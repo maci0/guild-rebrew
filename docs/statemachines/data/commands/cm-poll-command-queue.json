@@ -1,0 +1,165 @@
+{
+  "id": "cm-poll-command-queue",
+  "title": "Poll incoming packets",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Moves every fully received packet from the single receive slot into the execute queue. Does nothing offline. Stops with 1 when the node pool is empty.",
+  "stateVar": "nt_RecvBuffer",
+  "sources": [
+    {
+      "function": "cm_PollCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c4940",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c"
+    },
+    {
+      "function": "cm_EnqueueCommand",
+      "module": "GOLDTL",
+      "va": "0x004c49f0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueCommand.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "online",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ClientSocket != -1."
+    },
+    {
+      "name": "ready",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 60,
+      "doc": "Complete packets the socket can deliver now."
+    },
+    {
+      "name": "free_nodes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_CommandQueueFreeHead != 0."
+    },
+    {
+      "name": "polled",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_PolledCommandCount."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "poll",
+      "label": "cm_PollCommandQueue()",
+      "doc": "The network step collects what the server has relayed."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "Nothing is being received."
+    },
+    {
+      "id": "receiving",
+      "label": "Receive loop",
+      "doc": "Reads commands the server relayed, one packet at a time. nt_RecvBuffer == 0 means the packet in cm_RecvCommandSlot is complete.",
+      "kind": "choice"
+    },
+    {
+      "id": "pool-full",
+      "label": "No free command node, returns 1",
+      "doc": "A packet arrived but there was no memory to keep it. The connection is given up. cm_EnqueueCommand closes the connection in this case."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "poll",
+      "guard": "!online",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_PollCommandQueue.c:15",
+      "doc": "Single player has no socket to read."
+    },
+    {
+      "from": "idle",
+      "to": "receiving",
+      "event": "poll",
+      "calls": [
+        "nt_Recv"
+      ],
+      "src": "cm_PollCommandQueue.c:17",
+      "doc": "Multiplayer: ask the socket for data."
+    },
+    {
+      "from": "receiving",
+      "to": "idle",
+      "guard": "ready == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No further complete packet is available right now. Also the loop exit at cm_PollCommandQueue.c:30.",
+      "src": "cm_PollCommandQueue.c:20"
+    },
+    {
+      "from": "receiving",
+      "to": "pool-full",
+      "guard": "!free_nodes",
+      "actions": [
+        "polled++",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_EnqueueCommand",
+        "nt_CloseClientConnection"
+      ],
+      "src": "cm_PollCommandQueue.c:26",
+      "doc": "A packet arrived and could not be stored because the command memory is used up."
+    },
+    {
+      "from": "receiving",
+      "to": "receiving",
+      "actions": [
+        "polled++",
+        "ready--"
+      ],
+      "calls": [
+        "cm_EnqueueCommand",
+        "nt_Recv"
+      ],
+      "src": "cm_PollCommandQueue.c:25",
+      "doc": "A complete packet is put at the end of the execute queue and the next one is requested."
+    },
+    {
+      "from": "pool-full",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_PollCommandQueue.c:26",
+      "doc": "The caller is told about the failure."
+    }
+  ]
+}

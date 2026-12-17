@@ -1,0 +1,186 @@
+{
+  "id": "app-init-scene-context",
+  "title": "Interior scene loading per building and Objekt type",
+  "level": 2,
+  "parent": "app-overview",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "Interior scenes are loaded on demand into scene contexts (universes). A table entry per Gebaeude category (d3_BuildingCategorySceneIndices) and per Objekt type (init_SceneContextIndices) remembers the context. The first request loads scenes/*gb_<name>.ed3 into a free context; a context marked dirty is reloaded in place and the characters living in it are put back on their positions.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",
+      "function": "init_LoadGebaeudeScene",
+      "module": "GOLDTL",
+      "va": "0x005110d0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/init_LoadObjektScene.c",
+      "function": "init_LoadObjektScene",
+      "module": "GOLDTL",
+      "va": "0x00510c90",
+      "basis": "native",
+      "status": "NEAR_MATCHING"
+    }
+  ],
+  "variables": [
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_LoadScene() succeeded."
+    },
+    {
+      "name": "visible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud is set and no modal overlay is counted, so the player would see the load."
+    },
+    {
+      "name": "faded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The screen was faded to black before loading."
+    },
+    {
+      "name": "loads",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Scene files loaded."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "init_LoadGebaeudeScene / init_LoadObjektScene",
+      "doc": "The game needs the interior of a building category or Objekt type, for example because the player enters it."
+    },
+    {
+      "id": "mark-dirty",
+      "label": "Reload byte set",
+      "doc": "Some code sets the reload byte of the scene context so that the interior is rebuilt at the next request."
+    }
+  ],
+  "initial": "unloaded",
+  "states": [
+    {
+      "id": "unloaded",
+      "label": "No context",
+      "value": "0xff",
+      "doc": "The interior of this building category or Objekt type has never been shown in this session."
+    },
+    {
+      "id": "loaded",
+      "label": "Scene in a context",
+      "doc": "The interior is in memory. Entering the building needs no loading."
+    },
+    {
+      "id": "stale",
+      "label": "Context marked for reload",
+      "doc": "The scene is in memory but out of date, for example after the building changed. The next request loads it again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unloaded",
+      "to": "loaded",
+      "event": "request",
+      "guard": "load_ok",
+      "actions": [
+        "loads++",
+        "faded = visible"
+      ],
+      "calls": [
+        "d2_StartScreenFade",
+        "main_RunFrameLoop",
+        "d3_FindFreeSceneContext",
+        "d3_SelectSceneContext",
+        "init_GetGebaeudeSceneName",
+        "d3_LoadScene",
+        "d3_UpdateSceneDetailLevel",
+        "d3_TraverseSceneObjects"
+      ],
+      "doc": "The screen fades to black if the player would see the load, a free context is taken and the scene file is loaded, with progress callback 0x526bf0 when the screen was faded. The scene objects are then passed through the callbacks at 0x5105a0 and 0x510bd0, whose work is outside this slice.",
+      "src": "init_LoadGebaeudeScene.c:118"
+    },
+    {
+      "from": "unloaded",
+      "to": "unloaded",
+      "event": "request",
+      "actions": [
+        "faded = visible"
+      ],
+      "calls": [
+        "d3_FindFreeSceneContext",
+        "d3_LoadScene",
+        "d3_SelectSceneContext"
+      ],
+      "doc": "The scene file could not be loaded. The previous context is selected again and the table entry stays empty.",
+      "src": "init_LoadGebaeudeScene.c:104"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "request",
+      "doc": "Already loaded and the reload byte (universe + 0x3d5) is 0: nothing to do.",
+      "src": "init_LoadGebaeudeScene.c:125"
+    },
+    {
+      "from": "loaded",
+      "to": "stale",
+      "event": "mark-dirty",
+      "doc": "Something asked for a rebuild of this interior. The writer of the reload byte is outside this slice; the cited line is where the byte is read.",
+      "src": "init_LoadGebaeudeScene.c:125"
+    },
+    {
+      "from": "stale",
+      "to": "loaded",
+      "event": "request",
+      "guard": "load_ok",
+      "actions": [
+        "loads++",
+        "faded = visible"
+      ],
+      "calls": [
+        "d2_StartScreenFade",
+        "main_RunFrameLoop",
+        "d3_SelectSceneContext",
+        "d3_LoadScene",
+        "gv_Free3Fields",
+        "d3sm_GetSceneSuperMap",
+        "d3sm_Rebuild",
+        "d3_TraverseSceneObjects",
+        "CompareVector3WithinTolerance",
+        "ch_SelectRandomDummy",
+        "d3_FindSceneObject",
+        "d3_TransformPoint",
+        "ch_SetPosition"
+      ],
+      "doc": "The scene is loaded again into the same context and its walk map is rebuilt. Characters in that context keep their position; those still at the origin are placed at dummy_TRANSPORTER, a random dummy, dummy_EINGANG (entrance) or dummy_TRANSPORTER_ENTRY.",
+      "src": "init_LoadGebaeudeScene.c:182"
+    },
+    {
+      "from": "stale",
+      "to": "stale",
+      "event": "request",
+      "calls": [
+        "d3_LoadScene",
+        "d3_SelectSceneContext"
+      ],
+      "doc": "The reload failed; the context stays marked.",
+      "src": "init_LoadGebaeudeScene.c:145"
+    }
+  ],
+  "notes": [
+    "init_LoadGebaeudeScene is RELOC in GoldTL and GoldDETL; neither function is listed for Gold. init_LoadObjektScene is NEAR_MATCHING, so its branch structure was read from the GoldTL bytes at 0x510c90; it agrees with the C source.",
+    "Both functions pause the game clock callback (gm_AdvanceGameClock) around the load when mode bit 0x08 is set and it was not already paused, and resume it on every exit path.",
+    "Differences of init_LoadObjektScene: it fades before the cache check with loop flags | 0x100080 (the Gebaeude version uses | 0x80 and, for a first load, also fades when d2_InsideBuildingActive is set), traverses with mask 0x1e0 instead of 0x160, and calls ch_PlaceOnGround for characters that keep their position.",
+    "When no free context exists the code reports \"init_LoadGebaeudeScene:Could not find a free universe...\" and still continues with index -1.",
+    "No transition back to unloaded exists in these two functions. d3_ResetSceneContextIndices, called from main_OpenEngine, is outside this slice."
+  ]
+}

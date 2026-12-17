@@ -1,0 +1,129 @@
+{
+  "id": "ui-d2-trade-route-stop-number",
+  "title": "Stop number on the trade route map",
+  "level": 4,
+  "parent": "ui-d2-trade-route-editor",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Number badge of one of up to eight route stops. The picture is swapped when the stop's place in the route changes, for example after an earlier stop was deleted.",
+  "stateVar": "d2_Controls[slot->id].image",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c",
+      "function": "d2_UpdateRoutePointImage",
+      "module": "GOLDTL",
+      "va": "0x004bfbc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c",
+      "function": "d2_UpdateAllRoutePointImages",
+      "module": "GOLDTL",
+      "va": "0x004bfc10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c",
+      "function": "d2_UpdateActiveSlotImages",
+      "module": "GOLD",
+      "va": "0x004bf3b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FindLinkedRecordIndex.c",
+      "function": "d2_FindLinkedRecordIndex",
+      "module": "GOLDTL",
+      "va": "0x004be300",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "used",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The badge slot belongs to a stop (slot id is not -1)."
+    },
+    {
+      "name": "index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Current place of the stop in the route, counted from 0.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "image",
+      "role": "output",
+      "type": "int",
+      "init": 1979,
+      "doc": "Picture shown on the badge: 0x7bb plus the place in the route."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateAllRoutePointImages()",
+      "doc": "One frame of the trade route editor."
+    }
+  ],
+  "initial": "current",
+  "states": [
+    {
+      "id": "current",
+      "label": "Badge matches the route",
+      "doc": "The number on the map is the stop's place in the route."
+    },
+    {
+      "id": "compare",
+      "label": "Check the number",
+      "doc": "The stop is looked up in the route list again.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "current",
+      "to": "compare",
+      "event": "frame",
+      "guard": "used",
+      "calls": [
+        "d2_FindLinkedRecordIndex"
+      ],
+      "doc": "The badge of a used stop is checked against the route.",
+      "src": "d2_UpdateAllRoutePointImages.c:12"
+    },
+    {
+      "from": "current",
+      "to": "current",
+      "event": "frame",
+      "doc": "The slot has no stop, so there is nothing to number.",
+      "src": "d2_UpdateAllRoutePointImages.c:12"
+    },
+    {
+      "from": "compare",
+      "to": "current",
+      "guard": "image != 0x7bb + index",
+      "actions": [
+        "image = 0x7bb + index"
+      ],
+      "calls": [
+        "d2_SetElementImage"
+      ],
+      "doc": "The stop moved up or down in the route, so the badge gets its new number.",
+      "src": "d2_UpdateRoutePointImage.c:29"
+    },
+    {
+      "from": "compare",
+      "to": "current",
+      "doc": "The number is still right and the picture is left alone.",
+      "src": "d2_UpdateRoutePointImage.c:29"
+    }
+  ],
+  "notes": [
+    "A stop that is not found in the list gets the number after the last one, because d2_FindLinkedRecordIndex returns the list length.",
+    "d2_UpdateActiveSlotImages is the GOLD build of d2_UpdateAllRoutePointImages."
+  ]
+}

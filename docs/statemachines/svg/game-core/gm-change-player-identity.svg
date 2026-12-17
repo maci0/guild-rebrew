@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1114 874" width="1114" height="874" role="img" aria-labelledby="t d" data-machine="gm-change-player-identity" data-body="0 74 1114 800">
+<title id="t">Heir takes over (gm_ChangePlayerIdentityImpl)</title><desc id="d">Swaps two characters so that the heir continues in the slot, id and role of the old dynasty head. The old head's data moves to the heir's former slot with the heir's id, gets role 9 and is killed with its data kept.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1114" height="874" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · game-core · 12 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Heir takes over (gm_ChangePlayerIdentityImpl)</text>
+<line class="fa-rule" x1="24" y1="66" x2="541" y2="66"/><line class="fa-rule" x1="573" y1="66" x2="1090" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="557.0" cy="66.0" r="7"/><circle cx="557.0" cy="66.0" r="2.4"/><line x1="564.0" y1="66.0" x2="567.0" y2="66.0"/><line x1="561.9" y1="70.9" x2="564.1" y2="73.1"/><line x1="557.0" y1="73.0" x2="557.0" y2="76.0"/><line x1="552.1" y1="70.9" x2="549.9" y2="73.1"/><line x1="550.0" y1="66.0" x2="547.0" y2="66.0"/><line x1="552.1" y1="61.1" x2="549.9" y2="58.9"/><line x1="557.0" y1="59.0" x2="557.0" y2="56.0"/><line x1="561.9" y1="61.1" x2="564.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M232.0,110.0 L232.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M232.0,110.0 L232.0,154.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M202.0,198.0 L202.0,209.0 Q202.0,220.0 191.0,220.0 L103.0,220.0 Q77.0,220.0 77.0,246.0 L77.0,666.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M202.0,198.0 L202.0,209.0 Q202.0,220.0 191.0,220.0 L103.0,220.0 Q77.0,220.0 77.0,246.0 L77.0,666.0"/>
+<rect class="fa-lbg" x="28.0" y="394.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="77.0" y="408.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="77.0" y="422.0" text-anchor="middle">[!from_found]</text>
+<text class="fa-ac" x="77.0" y="436.0" text-anchor="middle">/ ret = -1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M262.0,198.0 L262.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M262.0,198.0 L262.0,306.0"/>
+<rect class="fa-lbg" x="241.0" y="242.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="261.5" y="256.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M262.0,350.0 L262.0,486.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M262.0,350.0 L262.0,486.0"/>
+<rect class="fa-lbg" x="241.0" y="408.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="261.5" y="422.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M237.0,530.0 L237.0,541.0 Q237.0,552.0 226.0,552.0 L223.5,552.0 Q210.0,552.0 210.0,565.5 L210.0,618.0 Q210.0,644.0 184.0,644.0 L140.0,644.0 Q129.0,644.0 129.0,655.0 L129.0,666.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M237.0,530.0 L237.0,541.0 Q237.0,552.0 226.0,552.0 L223.5,552.0 Q210.0,552.0 210.0,565.5 L210.0,618.0 Q210.0,644.0 184.0,644.0 L140.0,644.0 Q129.0,644.0 129.0,655.0 L129.0,666.0"/>
+<rect class="fa-lbg" x="167.0" y="574.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="209.5" y="588.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="209.5" y="602.0" text-anchor="middle">[!to_found]</text>
+<text class="fa-ac" x="209.5" y="616.0" text-anchor="middle">/ ret = -2</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M287.0,530.0 L287.0,666.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M287.0,530.0 L287.0,666.0"/>
+<rect class="fa-lbg" x="266.0" y="588.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="286.5" y="602.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M287.0,710.0 L287.0,750.0 Q287.0,776.0 313.0,776.0 L406.0,776.0 Q432.0,776.0 432.0,750.0 L432.0,50.0 Q432.0,24.0 458.0,24.0 L558.0,24.0 Q584.0,24.0 584.0,50.0 L584.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M287.0,710.0 L287.0,750.0 Q287.0,776.0 313.0,776.0 L406.0,776.0 Q432.0,776.0 432.0,750.0 L432.0,50.0 Q432.0,24.0 458.0,24.0 L558.0,24.0 Q584.0,24.0 584.0,50.0 L584.0,154.0"/>
+<rect class="fa-lbg" x="563.0" y="90.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="583.5" y="104.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M584.0,198.0 L584.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M584.0,198.0 L584.0,306.0"/>
+<rect class="fa-lbg" x="563.0" y="242.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="583.5" y="256.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M584.0,350.0 L584.0,486.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M584.0,350.0 L584.0,486.0"/>
+<rect class="fa-lbg" x="563.0" y="408.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="583.5" y="422.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M584.0,530.0 L584.0,666.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M584.0,530.0 L584.0,666.0"/>
+<rect class="fa-lbg" x="563.0" y="588.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="583.5" y="602.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M584.0,710.0 L584.0,750.0 Q584.0,776.0 610.0,776.0 L708.0,776.0 Q734.0,776.0 734.0,750.0 L734.0,50.0 Q734.0,24.0 760.0,24.0 L907.0,24.0 Q933.0,24.0 933.0,50.0 L933.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M584.0,710.0 L584.0,750.0 Q584.0,776.0 610.0,776.0 L708.0,776.0 Q734.0,776.0 734.0,750.0 L734.0,50.0 Q734.0,24.0 760.0,24.0 L907.0,24.0 Q933.0,24.0 933.0,50.0 L933.0,154.0"/>
+<rect class="fa-lbg" x="912.0" y="90.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="932.5" y="104.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M933.0,198.0 L933.0,306.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M933.0,198.0 L933.0,306.0"/>
+<rect class="fa-lbg" x="912.0" y="242.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="932.5" y="256.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M933.0,350.0 L933.0,486.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M933.0,350.0 L933.0,486.0"/>
+<rect class="fa-lbg" x="897.0" y="401.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="933.0" y="415.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="933.0" y="429.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="232" cy="102" r="6"/>
+<g class="fa-state fa-initial" data-id="lookup-from">
+<rect x="141" y="154" width="182" height="44" rx="22"/>
+<text x="232" y="181" text-anchor="middle">Find the old head</text>
+</g>
+<g class="fa-state" data-id="release-residences">
+<rect x="132" y="306" width="260" height="44" rx="22"/>
+<text x="262" y="333" text-anchor="middle">Hand residences to the town</text>
+</g>
+<g class="fa-state" data-id="lookup-to">
+<rect x="187" y="486" width="150" height="44" rx="22"/>
+<text x="262" y="513" text-anchor="middle">Find the heir</text>
+</g>
+<g class="fa-state" data-id="clear-offices">
+<rect x="212" y="666" width="150" height="44" rx="22"/>
+<text x="287" y="693" text-anchor="middle">Clear offices</text>
+</g>
+<g class="fa-state" data-id="build-records">
+<rect x="489" y="154" width="189" height="44" rx="22"/>
+<text x="583.5" y="181" text-anchor="middle">Build both records</text>
+</g>
+<g class="fa-state" data-id="swap-slots">
+<rect x="497" y="306" width="174" height="44" rx="22"/>
+<text x="584" y="333" text-anchor="middle">Write both slots</text>
+</g>
+<g class="fa-state" data-id="reparent-objects">
+<rect x="481" y="486" width="205" height="44" rx="22"/>
+<text x="583.5" y="513" text-anchor="middle">Fix inventory owners</text>
+</g>
+<g class="fa-state" data-id="swap-relations">
+<rect x="473" y="666" width="221" height="44" rx="22"/>
+<text x="583.5" y="693" text-anchor="middle">Swap family references</text>
+</g>
+<g class="fa-state" data-id="transfer-items">
+<rect x="818" y="154" width="229" height="44" rx="22"/>
+<text x="932.5" y="181" text-anchor="middle">Carry over kind 9 items</text>
+</g>
+<g class="fa-state" data-id="finish">
+<rect x="775" y="306" width="315" height="44" rx="22"/>
+<text x="932.5" y="333" text-anchor="middle">Set wealth and retire the old head</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="834" y="486" width="197" height="44" rx="22"/>
+<rect class="fa-inner" x="837.5" y="489.5" width="190" height="37" rx="18.5"/>
+<text x="932.5" y="513" text-anchor="middle">Slot index returned</text>
+</g>
+<g class="fa-state fa-final" data-id="failed">
+<rect x="24" y="666" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="669.5" width="151" height="37" rx="18.5"/>
+<text x="103" y="693" text-anchor="middle">Error returned</text>
+</g>
+</g></svg>

@@ -1,0 +1,239 @@
+{
+  "id": "ui-d2-alchemy-order",
+  "title": "Alchemy order confirmation",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Places an order in the alchemist workshop from the alchemy screen. The player needs enough money and the workshop must be free. After a yes or no question the order is sent as a command, the screen keeps drawing until the command is answered, and on success the price is charged.",
+  "sources": [
+    {
+      "function": "d2_DispatchAlchemyOrder",
+      "file": "src/Develop/Units/d2.v1/d2_DispatchAlchemyOrder.c",
+      "module": "GOLDTL",
+      "va": "0x00584f00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(local player, cost, town) is nonzero."
+    },
+    {
+      "name": "workshop_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ahm_GetWorkshopOwner(building) is not null."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ShowModalMessageBox(question, 1) returned nonzero."
+    },
+    {
+      "name": "command_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ahm_DispatchAlchemistCommand returned an id other than -1."
+    },
+    {
+      "name": "status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(id).",
+      "values": {
+        "0": "0 pending",
+        "1": "1 accepted",
+        "2": "other: refused"
+      }
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when the order was placed and paid."
+    }
+  ],
+  "events": [
+    {
+      "id": "order",
+      "label": "d2_DispatchAlchemyOrder(building, order, cost)",
+      "doc": "The player chose a recipe slot on the alchemy screen and asked to have it made."
+    },
+    {
+      "id": "answered",
+      "label": "Message box closes",
+      "doc": "The player closed the notice or answered the yes or no question."
+    },
+    {
+      "id": "frame",
+      "label": "One frame while waiting",
+      "doc": "One screen frame passed while the order command waits for its answer from the game logic or the network."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order selected",
+      "doc": "The player picked a recipe slot in the alchemy screen."
+    },
+    {
+      "id": "check",
+      "label": "Money and workshop check",
+      "kind": "choice",
+      "doc": "Without enough money nothing happens. A busy workshop gets a notice instead of the question."
+    },
+    {
+      "id": "busy-notice",
+      "label": "Workshop busy notice",
+      "doc": "A message box with one button tells the player the workshop is occupied (box style 0x100)."
+    },
+    {
+      "id": "confirm",
+      "label": "Confirm the order",
+      "doc": "A yes or no box names the order, built from text 0x4044 and two name tables indexed by the slot's row and column."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for the command",
+      "doc": "The order command is on its way. The screen keeps running with frame mask 0x20007 until the command has a status."
+    },
+    {
+      "id": "placed",
+      "label": "Order placed",
+      "kind": "final",
+      "doc": "The recipe slot is cleared and the price is moved from the player's money."
+    },
+    {
+      "id": "not-placed",
+      "label": "No order",
+      "kind": "final",
+      "doc": "Nothing was ordered and nothing was charged."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "order",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_GetWorkshopOwner",
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The alchemy screen asks to place the order.",
+      "src": "d2_DispatchAlchemyOrder.c:41"
+    },
+    {
+      "from": "check",
+      "to": "not-placed",
+      "guard": "!can_pay",
+      "doc": "The player cannot pay the price. The function returns without any message.",
+      "src": "d2_DispatchAlchemyOrder.c:42"
+    },
+    {
+      "from": "check",
+      "to": "busy-notice",
+      "guard": "workshop_busy",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The workshop already has an owner record for a running job.",
+      "src": "d2_DispatchAlchemyOrder.c:45"
+    },
+    {
+      "from": "check",
+      "to": "confirm",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The order is possible, so the player is asked to confirm it.",
+      "src": "d2_DispatchAlchemyOrder.c:48"
+    },
+    {
+      "from": "busy-notice",
+      "to": "not-placed",
+      "event": "answered",
+      "doc": "The player closed the notice.",
+      "src": "d2_DispatchAlchemyOrder.c:72"
+    },
+    {
+      "from": "confirm",
+      "to": "not-placed",
+      "event": "answered",
+      "guard": "!confirmed",
+      "doc": "The player answered no, so nothing is ordered and nothing is charged.",
+      "src": "d2_DispatchAlchemyOrder.c:54"
+    },
+    {
+      "from": "confirm",
+      "to": "waiting",
+      "event": "answered",
+      "guard": "command_valid",
+      "calls": [
+        "ahm_DispatchAlchemistCommand"
+      ],
+      "doc": "The player answered yes and the order command was queued.",
+      "src": "d2_DispatchAlchemyOrder.c:55"
+    },
+    {
+      "from": "confirm",
+      "to": "not-placed",
+      "event": "answered",
+      "doc": "The command could not be queued (id -1). The status of id -1 is then read once; the model assumes it is not 1.",
+      "src": "d2_DispatchAlchemyOrder.c:59"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "frame",
+      "guard": "status == 0",
+      "calls": [
+        "main_RunFrameLoop",
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The command has no answer yet.",
+      "src": "d2_DispatchAlchemyOrder.c:57"
+    },
+    {
+      "from": "waiting",
+      "to": "placed",
+      "event": "frame",
+      "guard": "status == 1",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "ahm_ClearDrawSlot",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The command was accepted. The player pays.",
+      "src": "d2_DispatchAlchemyOrder.c:60"
+    },
+    {
+      "from": "waiting",
+      "to": "not-placed",
+      "event": "frame",
+      "doc": "The game refused the order. Nothing is made and the player keeps the money.",
+      "src": "d2_DispatchAlchemyOrder.c:72"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x0057c820), GOLDDETL (0x0056abc0) and GOLDTL (301 bytes).",
+    "ahm_GetWorkshopOwner is read here as a busy test because a non null result leads to the notice at string pointer 0x14b5440 (GOLDTL). The text itself was not read."
+  ]
+}

@@ -1,0 +1,472 @@
+{
+  "id": "ai-start-bestechung",
+  "title": "AI method 0x9 Bestechung (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x9: bribe someone (Bestechung). Without a residence it delegates to a sub-method, without object 0x14 in the residence it buys one, otherwise it picks a bribe target (office rival with the lowest favor, or a ranked candidate) and an amount within a third of the treasury.",
+  "sources": [
+    {
+      "function": "ai_StartBestechung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBestechung.c",
+      "module": "GOLDTL",
+      "va": "0x00496810",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x170 is set."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "flag_400",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x400 of entity+0x1e8."
+    },
+    {
+      "name": "rnd8",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(8), read when bit 0x400 is set."
+    },
+    {
+      "name": "flag_2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the byte at entity+0x1e8 (kind 3 entities need it)."
+    },
+    {
+      "name": "has_0x14",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The residence contains object 0x14."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Return value of ai_SelectBestMethod(9, entity, 1, ...)."
+    },
+    {
+      "name": "out1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "7": "entity preset"
+      },
+      "doc": "Type byte of the incoming first record: 0 = choose target, 7 = target preset."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Entity byte +0x168 (office applied for)."
+    },
+    {
+      "name": "rival_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "With an office: amt_CollectOfficeCandidates(office, 6) has a candidate other than the feud target; the lowest favor below 100 wins."
+    },
+    {
+      "name": "flags_1c000",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bits 0x1c000 of entity+0x1cc."
+    },
+    {
+      "name": "ranked_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Without an office: ai_SelectRankedCandidates(mask 0x10000500, gm_RandomMod(0x19)+10) finds a target."
+    },
+    {
+      "name": "preset_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Preset target resolves and is not the feud target."
+    },
+    {
+      "name": "strength",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "0.33 * gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "minimum",
+      "role": "input",
+      "type": "int",
+      "init": 1600,
+      "doc": "max(|wealth(actor) + wealth(target)| * 0.0007843137, 1600)."
+    },
+    {
+      "name": "lo",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Lower bound of the bribe amount."
+    },
+    {
+      "name": "hi",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Upper bound of the bribe amount. The amount is lo + gm_RandomFloat01() * (hi - lo)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBestechung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBestechung()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-mode",
+      "label": "mode == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-home",
+      "label": "Has residence or is kind 3?",
+      "kind": "choice",
+      "doc": "Bribing is done from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead."
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "c-target",
+      "label": "Target source",
+      "kind": "choice",
+      "doc": "The victim is either named by the calling method (record type 7) or chosen here."
+    },
+    {
+      "id": "c-rival",
+      "label": "Office rival found?",
+      "kind": "choice",
+      "doc": "An actor applying for an office bribes the competing candidate who likes it least, never its feud target."
+    },
+    {
+      "id": "c-ranked",
+      "label": "Ranked candidate found?",
+      "kind": "choice",
+      "doc": "Without an application the actor bribes a highly ranked candidate from its relations."
+    },
+    {
+      "id": "c-amount",
+      "label": "Minimum within strength?",
+      "doc": "out1 = {type 7, target entity id, 1}.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-preset",
+      "label": "Preset target valid?",
+      "kind": "choice",
+      "doc": "The entity named by the caller must exist and must not be the feud target."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 9 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-mode",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBestechung.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-mode",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBestechung.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-mode",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBestechung.c:21",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-mode",
+      "to": "rejected",
+      "guard": "mode != 0",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:38",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-mode",
+      "to": "c-home",
+      "src": "ai_StartBestechung.c:40",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!has_home && !kind3",
+      "doc": "Bribes are paid from a residence, and the character has none, so it first tries to get one. It asks the other methods with an empty request and f = 0.66 (0x3f28f5c3).",
+      "src": "ai_StartBestechung.c:48"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "flag_400 && rnd8 != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartBestechung.c:52",
+      "doc": "Flag 0x400 at +0x1e8 is set (meaning not established) and the one in eight roll failed."
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "kind3 && !flag_2",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:56",
+      "doc": "A kind 3 entity without flag bit 2 cannot bribe."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!kind3 && !has_0x14",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "Buy request {type 2, object 0x14, 1, f 0.22 (0x3e6147ae)} for the residence {type 4, building id}.",
+      "src": "ai_StartBestechung.c:67"
+    },
+    {
+      "from": "c-home",
+      "to": "c-target",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "src": "ai_StartBestechung.c:70",
+      "doc": "The actor is equipped. A third of its treasury is the most it will offer."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartBestechung.c:170",
+      "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:174",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    },
+    {
+      "from": "c-target",
+      "to": "c-preset",
+      "guard": "out1_kind == 7",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "ai_StartBestechung.c:150",
+      "doc": "The calling method named the person to bribe."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "out1_kind != 0",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:148",
+      "doc": "The caller passed a request this method does not understand."
+    },
+    {
+      "from": "c-target",
+      "to": "c-rival",
+      "guard": "office != 0",
+      "calls": [
+        "amt_CollectOfficeCandidates",
+        "gm_CalcEntityFavor"
+      ],
+      "src": "ai_StartBestechung.c:76",
+      "doc": "The actor is applying for an office and looks at its competitors."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "flags_1c000",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:99",
+      "doc": "Flag bits 0x1c000 at +0x1cc are set (meaning not established), which forbids a free bribe."
+    },
+    {
+      "from": "c-target",
+      "to": "c-ranked",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartBestechung.c:102",
+      "doc": "No application is running. A candidate is chosen from the actor's relations."
+    },
+    {
+      "from": "c-rival",
+      "to": "rejected",
+      "guard": "!rival_found",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:91",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-rival",
+      "to": "c-amount",
+      "src": "ai_StartBestechung.c:117",
+      "doc": "A competitor is chosen. Next is the amount."
+    },
+    {
+      "from": "c-ranked",
+      "to": "rejected",
+      "guard": "!ranked_found",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:110",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-ranked",
+      "to": "c-amount",
+      "src": "ai_StartBestechung.c:117",
+      "doc": "A candidate is chosen. Next is the amount."
+    },
+    {
+      "from": "c-amount",
+      "to": "rejected",
+      "guard": "minimum > strength",
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "returns": "0",
+      "src": "ai_StartBestechung.c:132",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-amount",
+      "to": "selected",
+      "actions": [
+        "lo = minimum",
+        "hi = min(strength, minimum + 320000)",
+        "ret = 9"
+      ],
+      "calls": [
+        "gm_RandomFloat01"
+      ],
+      "returns": "9",
+      "doc": "The character will bribe the chosen person, with a larger sum when its treasury is full. out2 = {type 0x12, 0, amount, f4 = amount * 500 / combined wealth}.",
+      "src": "ai_StartBestechung.c:138"
+    },
+    {
+      "from": "c-preset",
+      "to": "rejected",
+      "guard": "!preset_ok",
+      "returns": "0",
+      "src": "ai_StartBestechung.c:152",
+      "doc": "The named person is gone or is the feud target."
+    },
+    {
+      "from": "c-preset",
+      "to": "selected",
+      "actions": [
+        "lo = max(strength / 100, 3200)",
+        "hi = min(strength * 15 / 100, 160000)",
+        "ret = 9"
+      ],
+      "calls": [
+        "gm_RandomFloat01",
+        "gm_CalcPersonWealth"
+      ],
+      "returns": "9",
+      "src": "ai_StartBestechung.c:160",
+      "doc": "The amount is drawn between 1% (at least 3200) and 15% (at most 160000) of the bribe budget."
+    }
+  ],
+  "notes": [
+    "GOLDDETL status is NEAR_MATCHING; GOLD and GOLDTL match the C body, which is the evidence used here."
+  ]
+}

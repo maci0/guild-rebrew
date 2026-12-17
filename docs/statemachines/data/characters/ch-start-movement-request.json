@@ -1,0 +1,185 @@
+{
+  "id": "ch-start-movement-request",
+  "title": "Start movement request (packet 0x35)",
+  "level": 3,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "protocol",
+  "summary": "ch_StartMovement builds the client packet 0x35 that asks the server to move an entity. For mode 0 without a target it first resolves the target from the destination record and falls back to mode 1 when nothing is found.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StartMovement.c",
+      "function": "ch_StartMovement",
+      "module": "GOLDTL",
+      "va": "0x004c5da0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity_dead",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity record exists and its byte +8 is 0."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Mode argument."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Target argument, -1 for none."
+    },
+    {
+      "name": "record_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67(key) returned a record."
+    },
+    {
+      "name": "query_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The entity query on that record returned a match."
+    },
+    {
+      "name": "out_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Mode byte of the packet."
+    },
+    {
+      "name": "out_target_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The packet carries a target other than -1."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "-1 when rejected, otherwise the result of cm_EnqueueClientPacket (shown as 0)."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "ch_StartMovement()",
+      "doc": "The player or the game logic orders a person to move somewhere."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No request",
+      "doc": "No move order is being sent."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected locally",
+      "doc": "The order was dropped on the client and nothing was sent."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve target",
+      "kind": "choice",
+      "doc": "The client looks up the concrete target that belongs to the destination."
+    },
+    {
+      "id": "sent",
+      "label": "Packet 0x35 queued",
+      "doc": "The move order is on its way to the server."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "request",
+      "guard": "entity_dead",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "ch_StartMovement.c:64",
+      "doc": "The person does not exist any more, so the order is dropped."
+    },
+    {
+      "from": "*",
+      "to": "resolve",
+      "event": "request",
+      "guard": "mode == 0 && target == -1",
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "src": "ch_StartMovement.c:66",
+      "doc": "The order names a destination without a target, so the target is looked up first."
+    },
+    {
+      "from": "*",
+      "to": "sent",
+      "event": "request",
+      "actions": [
+        "out_mode = mode",
+        "out_target_set = target != -1",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "ch_StartMovement.c:88",
+      "doc": "The order is complete and is sent to the server as it is."
+    },
+    {
+      "from": "resolve",
+      "to": "sent",
+      "guard": "record_found && query_found",
+      "actions": [
+        "out_mode = 0",
+        "out_target_set = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_CheckEntityType",
+        "gm_QueryEntities",
+        "gm_SetupEntityQuery",
+        "cm_EnqueueClientPacket"
+      ],
+      "doc": "The person is sent to the exact object found at its destination. The target comes from gm_QueryEntities(record +0x5d, 1, 0, 0xfd) for records that pass gm_CheckEntityType, and from gm_SetupEntityQuery otherwise.",
+      "src": "ch_StartMovement.c:72"
+    },
+    {
+      "from": "resolve",
+      "to": "sent",
+      "actions": [
+        "out_mode = 1",
+        "out_target_set = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_EnqueueClientPacket"
+      ],
+      "src": "ch_StartMovement.c:84",
+      "doc": "No target was found for the destination, so the order is sent in the plain move mode."
+    }
+  ],
+  "notes": [
+    "Packet layout (0x99 bytes): type 0x35, who, key, target, mode, name[0x20], text[0x20].",
+    "The server side handling of packet 0x35 is outside this slice."
+  ]
+}

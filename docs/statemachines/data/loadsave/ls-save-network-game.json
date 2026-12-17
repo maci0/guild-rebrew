@@ -1,0 +1,227 @@
+{
+  "id": "ls-save-network-game",
+  "title": "ls_SaveNetworkGame: saving a network game",
+  "level": 2,
+  "parent": "loadsave-overview",
+  "subsystem": "loadsave",
+  "kind": "protocol",
+  "summary": "Saving in a network game. The saving client syncs all clients, writes a header only file to compute a checksum of the save header, announces it with a system message, waits until every player answered, syncs again and then writes two files: the server part (.SRV, flags 6) and the client part (.SAV, flags 5).",
+  "stateVar": "ls_NetSavePeerChecksums[8].id, position in ls_SaveNetworkGame",
+  "sources": [
+    {
+      "file": "src/Develop/Units/vfs/ls_SaveNetworkGame.c",
+      "function": "ls_SaveNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x005e41b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+      "function": "ls_SaveGame",
+      "module": "GOLDTL",
+      "va": "0x0051e080",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode4",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ClientModeFlags & 4. The same bit gates other network only code. Its exact name is not in the code."
+    },
+    {
+      "name": "players",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "gm_PlayerCount after the recount: used entity slots of kind 6 or 7."
+    },
+    {
+      "name": "answers",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Entries of ls_NetSavePeerChecksums whose id is not -1."
+    },
+    {
+      "name": "files",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Full save files written."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ls_SaveNetworkGame(name, title)",
+      "doc": "The player saves during a network game."
+    },
+    {
+      "id": "step",
+      "label": "Next call or loop pass",
+      "doc": "The next statement group or one pass of the answer wait loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not saving",
+      "doc": "No network save is running."
+    },
+    {
+      "id": "sync-before",
+      "label": "Sync before save",
+      "doc": "Bit 0x20000 is set in main_LoopFlags and the eight answer entries are cleared. cm_SaveGameAndWait brings all clients to the same point while text 7355 is shown."
+    },
+    {
+      "id": "probe",
+      "label": "Header probe",
+      "doc": "The players are counted, the title and slot are stored, a preview is loaded and a file with only the header is written to Gamedata\\network\\<name>.SAV. It is read back and a CRC32 over its first 0x78 bytes is computed."
+    },
+    {
+      "id": "collect",
+      "label": "Collect answers",
+      "doc": "System message 0x10 carries the saving player's entity id and the header checksum to everyone. The client steps the command queue until as many answers as players have arrived."
+    },
+    {
+      "id": "sync-after",
+      "label": "Sync after answers",
+      "doc": "All clients come to the same point of the game, so that everyone saves the same state. cm_SaveGameAndWait runs a second time."
+    },
+    {
+      "id": "write-srv",
+      "label": "Write server part",
+      "doc": "The short save that the server needs to continue the game later is written. ls_SaveGame writes <name>.SRV with flags 6."
+    },
+    {
+      "id": "write-sav",
+      "label": "Write client part",
+      "doc": "The full save that each player loads from his own disk later is written. ls_SaveGame writes <name>.SAV with flags 5."
+    },
+    {
+      "id": "done",
+      "label": "Saved",
+      "doc": "The status banner is cleared.",
+      "kind": "final"
+    },
+    {
+      "id": "skipped",
+      "label": "Nothing saved",
+      "doc": "The mode bit is clear, so only the loop flag and the answer table were touched.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "skipped",
+      "event": "call",
+      "guard": "!mode4",
+      "doc": "The game is not in the mode that allows a network save.",
+      "src": "ls_SaveNetworkGame.c:56"
+    },
+    {
+      "from": "idle",
+      "to": "sync-before",
+      "event": "call",
+      "actions": [
+        "answers = 0"
+      ],
+      "doc": "A network save starts and old answers are forgotten.",
+      "src": "ls_SaveNetworkGame.c:52"
+    },
+    {
+      "from": "sync-before",
+      "to": "probe",
+      "event": "step",
+      "calls": [
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "All clients stand at the same point.",
+      "src": "ls_SaveNetworkGame.c:57"
+    },
+    {
+      "from": "probe",
+      "to": "collect",
+      "event": "step",
+      "calls": [
+        "ls_LoadSavePreview",
+        "ls_WriteSaveHeader",
+        "ls_LoadSavegameHeader",
+        "vfs_CalcCrc32",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "The header checksum is known and announced to all players.",
+      "src": "ls_SaveNetworkGame.c:84"
+    },
+    {
+      "from": "collect",
+      "to": "collect",
+      "event": "step",
+      "guard": "answers < players",
+      "calls": [
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Some players have not answered yet.",
+      "src": "ls_SaveNetworkGame.c:86"
+    },
+    {
+      "from": "collect",
+      "to": "sync-after",
+      "event": "step",
+      "doc": "Every player has reported, so all can save together.",
+      "src": "ls_SaveNetworkGame.c:95"
+    },
+    {
+      "from": "sync-after",
+      "to": "write-srv",
+      "event": "step",
+      "calls": [
+        "cm_SaveGameAndWait"
+      ],
+      "doc": "All clients are at the same point again.",
+      "src": "ls_SaveNetworkGame.c:95"
+    },
+    {
+      "from": "write-srv",
+      "to": "write-sav",
+      "event": "step",
+      "actions": [
+        "files++"
+      ],
+      "calls": [
+        "ls_SaveGame"
+      ],
+      "doc": "The file for the server is on disk. Next comes the player's own file.",
+      "src": "ls_SaveNetworkGame.c:97"
+    },
+    {
+      "from": "write-sav",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "files++"
+      ],
+      "calls": [
+        "ls_SaveGame",
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The client part is on disk. It replaces the header only probe file of the same name.",
+      "src": "ls_SaveNetworkGame.c:99"
+    }
+  ],
+  "notes": [
+    "The handler of system message 0x10 fills ls_NetSavePeerChecksums (command.c, case 16). What the other clients do with the checksum and whether they write their own files in that handler was not traced. It belongs to the command slice.",
+    "The results of both ls_SaveGame calls and of the header probe are not checked.",
+    "The answer wait loop has no timeout and does not pump window messages (ls_SaveNetworkGame.c:86).",
+    "GOLD 0x005d7680 and GOLDDETL 0x005c55c0 build the same body, status RELOC."
+  ]
+}

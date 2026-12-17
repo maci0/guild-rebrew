@@ -1,0 +1,165 @@
+{
+ "id": "ui-d2-choose-character-intro-dialog",
+ "title": "Character creation mode dialog",
+ "level": 4,
+ "parent": "ui-d2-choose-history-dialog",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "New game step that offers two radio options for how the character is created. Returns 1 on accept, 0 on the cancel button and -1 on Esc or right click.",
+ "sources": [
+  {
+   "function": "d2_RunChooseCharacterIntroDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseCharacterIntroDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0053e8a0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "values": {
+    "1": "accepted",
+    "0": "cancel button",
+    "-1": "Esc or right click"
+   },
+   "doc": "Return value."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseCharacterIntroDialog()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button."
+  },
+  {
+   "id": "key-enter",
+   "label": "Enter (scancode 0x1c)",
+   "doc": "The player presses Enter."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Cancel (action 1)",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc (scancode 1)",
+   "doc": "The player presses Esc."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Options shown",
+   "doc": "Texts 0x1adf, 0x1ae0 when a mission is selected, and 0x1ae1 with a two item radio group."
+  },
+  {
+   "id": "accepted",
+   "label": "Returned 1",
+   "kind": "final",
+   "doc": "The player chose the guided creation with parents."
+  },
+  {
+   "id": "cancelled",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "The player chose the cancel button, which the wizard reads as the quick profession choice."
+  },
+  {
+   "id": "backed",
+   "label": "Returned -1",
+   "kind": "final",
+   "doc": "The player wants to go one step back in the wizard."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_CreateRadioGroup"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:51"
+  },
+  {
+   "from": "open",
+   "to": "accepted",
+   "event": "click-accept",
+   "actions": [
+    "ret = 1"
+   ],
+   "doc": "The player confirms with the accept button.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:68"
+  },
+  {
+   "from": "open",
+   "to": "accepted",
+   "event": "key-enter",
+   "actions": [
+    "ret = 1"
+   ],
+   "doc": "The player confirms with Enter.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:68"
+  },
+  {
+   "from": "open",
+   "to": "cancelled",
+   "event": "click-cancel",
+   "doc": "The player presses the cancel button.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:72"
+  },
+  {
+   "from": "open",
+   "to": "backed",
+   "event": "key-esc",
+   "actions": [
+    "ret = -1"
+   ],
+   "doc": "The player presses Esc to leave the dialog.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:63"
+  },
+  {
+   "from": "open",
+   "to": "backed",
+   "event": "right-click",
+   "actions": [
+    "ret = -1"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseCharacterIntroDialog.c:63"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "GOLD tests the accept action against 0 (line 34).",
+  "Loop flags 0xc6.",
+  "The caller, choose-history-dialog, maps 1 to the parent profession selection, 0 to the profession dialog and -1 to going back."
+ ]
+}

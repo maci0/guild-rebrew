@@ -1,0 +1,206 @@
+{
+  "id": "ui-d2-ablass-dialog",
+  "title": "Ablass (indulgence) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Church dialog that sells an indulgence. The price follows the sum of crime severity and the player's wealth, clamped to 3200..320000 and halved by special object 0x2c6. Buying clears all Straftaten (crimes), pays the church owner and continues with the church top five screen.",
+  "sources": [
+    {
+      "function": "d2_RunAblassDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAblassDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005ab3e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cost",
+      "role": "input",
+      "type": "int",
+      "init": 3200,
+      "min": 0,
+      "max": 320000,
+      "doc": "Computed price. 0 when gm_SumStraftatSeverity is 0."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, cost, town) returned nonzero."
+    },
+    {
+      "name": "foreign_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The church owner slot is valid and is not the local player."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "bought",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local flag changed. The indulgence was paid."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAblassDialog(church, message)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "buy",
+      "label": "Buy button pressed",
+      "doc": "d2_CurrentElementId is the list item made from text 0x1963."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open-offer",
+      "label": "Open with buy button",
+      "doc": "cost is above 0."
+    },
+    {
+      "id": "open-none",
+      "label": "Open, nothing to absolve",
+      "doc": "cost is 0. No button exists (item is -1)."
+    },
+    {
+      "id": "top5",
+      "label": "Kirche top five screen",
+      "doc": "d2_ShowKircheTop5() runs after a purchase.",
+      "kind": "final"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open-offer",
+      "event": "enter",
+      "guard": "cost > 0",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player asks for an Ablass (indulgence) and has crimes on record. The church shows the price and a buy button.",
+      "src": "d2_RunAblassDialog.c:93"
+    },
+    {
+      "from": "idle",
+      "to": "open-none",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "doc": "The player has no crimes on record. The church dialog only shows a text, there is nothing to buy.",
+      "src": "d2_RunAblassDialog.c:98"
+    },
+    {
+      "from": "open-offer",
+      "to": "open-offer",
+      "event": "buy",
+      "guard": "stock_ok",
+      "actions": [
+        "bought = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "gs_ClearTargetStraftaten",
+        "cm_RequestMoveCredits",
+        "he_NotifyAblassPurchase",
+        "cm_StepCommandQueue",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player buys the indulgence and can pay. All crimes are wiped and a message box confirms it. In a foreign church the owner receives cost / log10(cost) of the price.",
+      "src": "d2_RunAblassDialog.c:107"
+    },
+    {
+      "from": "open-offer",
+      "to": "open-offer",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunAblassDialog.c:104"
+    },
+    {
+      "from": "open-none",
+      "to": "open-none",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunAblassDialog.c:104"
+    },
+    {
+      "from": "open-offer",
+      "to": "top5",
+      "guard": "close_requested && bought",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_ShowKircheTop5"
+      ],
+      "doc": "The indulgence was bought. The dialog is replaced by the church's top five donor screen.",
+      "src": "d2_RunAblassDialog.c:146"
+    },
+    {
+      "from": "open-offer",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player left without buying. The dialog disappears and the camera returns to the church interior.",
+      "src": "d2_RunAblassDialog.c:150"
+    },
+    {
+      "from": "open-none",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player dismissed the text. The dialog disappears and the camera returns to the church interior.",
+      "src": "d2_RunAblassDialog.c:150"
+    }
+  ],
+  "notes": [
+    "foreign_owner only changes which credit moves are sent. It is listed for the reader and has no guard.",
+    "Price: severity * factor * wealth * 0.005, then a tenth of that clamped to 3200..320000. factor is 1.5 in the player's own church, else (200 - favor) * 0.01 (lines 71-85)."
+  ]
+}

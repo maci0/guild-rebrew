@@ -1,0 +1,290 @@
+{
+  "id": "music-scheduler",
+  "title": "Background music scheduler",
+  "level": 2,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "Chooses the background music while the world HUD is shown. main_RunFrameLoop calls msx_StopOutdoorTrackOnSeason every frame. It stops the outdoor track when the season changes, starts a pause when a track ends, starts a location or outdoor track when the pause is over, and may interrupt the running track when the player moves to another building.",
+  "stateVar": "tp_msx_CurrentTrack, msx_PauseStartTime",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "function": "msx_StopOutdoorTrackOnSeason",
+      "module": "GOLDTL",
+      "va": "0x004c2860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+      "function": "msx_SelectOutdoorTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2430",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+      "function": "msx_StartLocationTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2100",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud != 0 and msx_MusicFrequency > 0.0. Nothing happens otherwise."
+    },
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding or d2_InteriorBuilding is set."
+    },
+    {
+      "name": "outdoor_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The group with id 0x2694 (outdoor) has active != 0."
+    },
+    {
+      "name": "pause_over",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_PauseStartTime == 0 or msx_PauseStartTime + msx_PauseLengthMs < now."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 127,
+      "doc": "gm_RandomMod(0x80) for the interrupt decision."
+    },
+    {
+      "name": "score",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "doc": "score of the active track group. See music-group-score."
+    },
+    {
+      "name": "covered",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new location id is one of the ids of the active group, so the running track already fits."
+    },
+    {
+      "name": "season_known",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A season was recorded at an earlier update, so a change of season can be noticed (msx_LastMusicSeason)."
+    },
+    {
+      "name": "paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The scheduler is inside the silent pause between two pieces (msx_PauseStartTime is set)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "msx_StopOutdoorTrackOnSeason()",
+      "doc": "Frame call with no season change and a running track that is not due for a location check."
+    },
+    {
+      "id": "season-change",
+      "label": "frame: gm_GetSeason differs from msx_LastMusicSeason",
+      "doc": "The game calendar moved to another season since the last frame."
+    },
+    {
+      "id": "track-ended",
+      "label": "frame: current track is neither active nor queued",
+      "doc": "The current piece finished and nothing is queued behind it."
+    },
+    {
+      "id": "location-change",
+      "label": "frame: location check due",
+      "doc": "More than 40000 ms since msx_LastLocationCheckTick, the current track is not the override track, and the visited or interior building differs from msx_LastVisitedBuilding. Also taken when the selected building changed and the last visited building has category 2."
+    }
+  ],
+  "initial": "silence",
+  "states": [
+    {
+      "id": "silence",
+      "label": "No current track",
+      "doc": "No background piece plays. Either nothing has been chosen yet or the scheduler waits out a silent pause before the next piece."
+    },
+    {
+      "id": "pick",
+      "label": "Pick next track",
+      "kind": "choice",
+      "doc": "A new piece is due. The scheduler chooses between the music of the building the player is in and the seasonal outdoor music."
+    },
+    {
+      "id": "location",
+      "label": "Location track",
+      "doc": "Music of the building the player visits is playing (chosen by msx_StartLocationTrack).",
+      "machine": "music-location-track-start"
+    },
+    {
+      "id": "outdoor",
+      "label": "Outdoor track",
+      "doc": "A seasonal outdoor piece is playing (chosen by msx_SelectOutdoorTrack).",
+      "machine": "music-outdoor-track-select"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "silence",
+      "event": "season-change",
+      "guard": "enabled && !season_known",
+      "actions": [
+        "season_known = 1"
+      ],
+      "doc": "First call only records the season. The state does not change in the game; the simulator starts in silence.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:94"
+    },
+    {
+      "from": "outdoor",
+      "to": "silence",
+      "event": "season-change",
+      "guard": "enabled && outdoor_active",
+      "actions": [
+        "paused = 1"
+      ],
+      "calls": [
+        "msx_StopTrack"
+      ],
+      "doc": "The season has changed, so the outdoor piece of the old season fades out and a new one can follow. Outdoor group: score -= 0x1e, active = 0, remembered name cleared. The track fades out, its name goes to msx_LastOutdoorTrackName and msx_PauseStartTime is set to 1.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:81"
+    },
+    {
+      "from": "location",
+      "to": "location",
+      "event": "season-change",
+      "guard": "enabled",
+      "doc": "The outdoor group is not active. Only its remembered track name is cleared and the location track keeps playing.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:88"
+    },
+    {
+      "from": "outdoor",
+      "to": "outdoor",
+      "event": "season-change",
+      "guard": "enabled",
+      "src": "msx_StopOutdoorTrackOnSeason.c:88",
+      "doc": "The season changed while outdoor music plays but the outdoor group is not marked active. Only the remembered outdoor piece is forgotten so the next outdoor start draws a piece for the new season."
+    },
+    {
+      "from": "silence",
+      "to": "silence",
+      "event": "season-change",
+      "guard": "enabled",
+      "src": "msx_StopOutdoorTrackOnSeason.c:88",
+      "doc": "The season changed during silence. The remembered outdoor piece is forgotten so the next outdoor start fits the new season."
+    },
+    {
+      "from": "location",
+      "to": "silence",
+      "event": "track-ended",
+      "guard": "enabled",
+      "actions": [
+        "paused = 1"
+      ],
+      "doc": "The building's piece has ended and a silent pause begins, longer when the player set music to play less often. Active group: active = 0, and the remembered name is cleared when fewer than 20000 ms were left. msx_PauseLengthMs = (1.0 - msx_MusicFrequency) * 240000.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:113"
+    },
+    {
+      "from": "outdoor",
+      "to": "silence",
+      "event": "track-ended",
+      "guard": "enabled",
+      "actions": [
+        "paused = 1"
+      ],
+      "src": "msx_StopOutdoorTrackOnSeason.c:113",
+      "doc": "The outdoor piece played to its end. A silent pause starts whose length depends on the music frequency option: the lower the frequency, the longer the pause (up to 4 minutes)."
+    },
+    {
+      "from": "silence",
+      "to": "pick",
+      "event": "frame",
+      "guard": "enabled && pause_over",
+      "actions": [
+        "paused = 0"
+      ],
+      "src": "msx_StopOutdoorTrackOnSeason.c:184",
+      "doc": "The silent pause is over, so the next piece is chosen."
+    },
+    {
+      "from": "location",
+      "to": "pick",
+      "event": "location-change",
+      "guard": "enabled && roll < score && !covered",
+      "doc": "The player has moved and chance decides that the running piece is interrupted. Random decision to interrupt the running track. msx_LastLocationCheckTick = now.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:173"
+    },
+    {
+      "from": "outdoor",
+      "to": "pick",
+      "event": "location-change",
+      "guard": "enabled && roll < score && !covered",
+      "src": "msx_StopOutdoorTrackOnSeason.c:173",
+      "doc": "The player entered a building while outdoor music plays and the random roll decided to interrupt it with fitting music."
+    },
+    {
+      "from": "location",
+      "to": "location",
+      "event": "location-change",
+      "guard": "enabled",
+      "doc": "Roll failed: the next check is allowed 15000 ms earlier. When the roll passed but the group covers the location nothing is written.",
+      "src": "msx_StopOutdoorTrackOnSeason.c:177"
+    },
+    {
+      "from": "outdoor",
+      "to": "outdoor",
+      "event": "location-change",
+      "guard": "enabled",
+      "src": "msx_StopOutdoorTrackOnSeason.c:177",
+      "doc": "The player changed location but the roll decided to keep the outdoor piece. The next check comes 15 seconds earlier than the normal 40 second spacing."
+    },
+    {
+      "from": "pick",
+      "to": "location",
+      "guard": "in_building",
+      "calls": [
+        "msx_StartLocationTrack"
+      ],
+      "src": "msx_StopOutdoorTrackOnSeason.c:192",
+      "doc": "The player is inside a building, so that building's music is started."
+    },
+    {
+      "from": "pick",
+      "to": "outdoor",
+      "calls": [
+        "msx_SelectOutdoorTrack"
+      ],
+      "src": "msx_StopOutdoorTrackOnSeason.c:195",
+      "doc": "The player is in the open town, so seasonal outdoor music is started."
+    }
+  ],
+  "notes": [
+    "The two start functions can return without starting a track (no group for the key, no table row, empty name). tp_msx_CurrentTrack then keeps its old value. The simulator does not model that.",
+    "After an interrupt the old track is not stopped here. msx_StartTrack queues the new track behind it and fades the old one out (see music-track-channel).",
+    "On a season change with a running track that is not the outdoor track the code only logs \"Track still running after seasonchange is %s\".",
+    "msx_PauseStartTime = 1 after a season stop makes the pause test compare 1 + msx_PauseLengthMs with the current time, so the old pause length still applies from time 1.",
+    "The interrupt score is read from msx_LocationTrackGroups[msx_FindActiveGroup()] without a check for -1."
+  ]
+}

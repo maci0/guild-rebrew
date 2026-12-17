@@ -1,0 +1,286 @@
+{
+  "id": "ui-d2-equipment-dialog",
+  "title": "Worker equipment dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Hands weapons from a building's store to its workers and takes them back. The left side shows the store grid, the right side one row per worker. A right click first clears pending selections and only then closes.",
+  "stateVar": "CountDisplayCounters() != 0",
+  "sources": [
+    {
+      "function": "d2_RunEquipmentDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunEquipmentDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c72f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+    },
+    {
+      "name": "has_store",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building has a container entity of kind 0x2a or 0x116."
+    },
+    {
+      "name": "item_is_weapon",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupWeaponSpec(selected item) is nonzero."
+    },
+    {
+      "name": "worker_armed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetEquippedCombatGear(worker) reports gear already."
+    },
+    {
+      "name": "fits_worker",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckBuildingCategoryForItem(worker, item) is nonzero."
+    },
+    {
+      "name": "handed_out",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Weapons moved from the store to a worker."
+    },
+    {
+      "name": "taken_back",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Take back requests sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunEquipmentDialog(building)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "mark-item",
+      "label": "Tick an item in the store grid",
+      "doc": "The player ticks a store item or a worker's gear slot; a display counter goes up."
+    },
+    {
+      "id": "click-worker",
+      "label": "Click a worker row",
+      "doc": "The player clicks the row button of a worker while an item is ticked."
+    },
+    {
+      "id": "click-take-back",
+      "label": "Left click in the worker window",
+      "doc": "The player clicks into the worker list after ticking gear slots there (d2_UpdateTrainingRows returned nonzero)."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-pre",
+      "label": "May open?",
+      "kind": "choice",
+      "doc": "The owner must be free to act and the building needs a weapon store."
+    },
+    {
+      "id": "refused",
+      "label": "Not opened",
+      "kind": "final",
+      "doc": "Nothing is shown, or only the message that no store exists."
+    },
+    {
+      "id": "clean",
+      "label": "Nothing selected",
+      "doc": "Store grid and worker rows are shown and redrawn every frame. No tick is pending."
+    },
+    {
+      "id": "marked",
+      "label": "Selection pending",
+      "doc": "At least one item or gear slot is ticked. The next click on a worker or into the list acts on it."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The form is destroyed and the camera mode ends."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "open",
+      "calls": [
+        "d2_CheckOwnerBlocked",
+        "gm_QueryEntities"
+      ],
+      "doc": "The owner opens the equipment view of a building.",
+      "src": "d2_RunEquipmentDialog.c:82"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "owner_blocked || !has_store",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The owner is blocked, or there is no store and message g_14aba98 says so.",
+      "src": "d2_RunEquipmentDialog.c:91"
+    },
+    {
+      "from": "c-pre",
+      "to": "clean",
+      "calls": [
+        "d2_LoadForm",
+        "d2_ResetTrainingRows",
+        "d2_ResetBuildingUiSlots",
+        "d2_CreateWindowScrollbar"
+      ],
+      "doc": "The dialog opens with header text 0x19db.",
+      "src": "d2_RunEquipmentDialog.c:95"
+    },
+    {
+      "from": "clean",
+      "to": "marked",
+      "event": "mark-item",
+      "calls": [
+        "d2_SyncProduktionSlotGrid",
+        "d2_UpdateTrainingRows"
+      ],
+      "doc": "The player ticks a weapon in the store or a gear slot of a worker. The next click decides who gets it or where it goes.",
+      "src": "d2_RunEquipmentDialog.c:125"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "mark-item",
+      "calls": [
+        "d2_UpdateTrainingRows"
+      ],
+      "doc": "The player ticks something else as well.",
+      "src": "d2_RunEquipmentDialog.c:222"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "click-worker",
+      "guard": "!item_is_weapon",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The ticked item is not a weapon; message g_14aba94.",
+      "src": "d2_RunEquipmentDialog.c:169"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "click-worker",
+      "guard": "worker_armed",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The worker already carries a weapon; message g_14aba9c.",
+      "src": "d2_RunEquipmentDialog.c:142"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "click-worker",
+      "guard": "!fits_worker",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "This kind of worker may not carry the item; message g_14abaa0.",
+      "src": "d2_RunEquipmentDialog.c:165"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "click-worker",
+      "actions": [
+        "handed_out++"
+      ],
+      "calls": [
+        "cm_BeginCommandSync",
+        "cm_SendSellObjekt",
+        "d2_SetElementValue",
+        "cm_EndCommandSync",
+        "ch_UpdateHeldObjectAttachment"
+      ],
+      "doc": "One piece moves from the store to the worker and the ticked count drops by one. The worker model is updated once the server has answered.",
+      "src": "d2_RunEquipmentDialog.c:148"
+    },
+    {
+      "from": "marked",
+      "to": "marked",
+      "event": "click-take-back",
+      "actions": [
+        "taken_back++"
+      ],
+      "calls": [
+        "cm_BeginCommandSync",
+        "cm_SendSellObjekt",
+        "cm_EndCommandSync",
+        "ch_UpdateHeldObjectAttachment"
+      ],
+      "doc": "Every ticked gear slot of every worker goes back to the store.",
+      "src": "d2_RunEquipmentDialog.c:223"
+    },
+    {
+      "from": "marked",
+      "to": "clean",
+      "event": "right-click",
+      "calls": [
+        "CountDisplayCounters",
+        "ResetDisplayCounters",
+        "d2_SetElementValue"
+      ],
+      "doc": "The first right click only clears all ticks.",
+      "src": "d2_RunEquipmentDialog.c:271"
+    },
+    {
+      "from": "clean",
+      "to": "closed",
+      "event": "right-click",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "With nothing ticked the right click closes the dialog.",
+      "src": "d2_RunEquipmentDialog.c:267"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The worker rows and display counters are shared with the Diebesgilde training dialog (d2_TrainingRows, d2_UpdateTrainingRows).",
+    "The trade cart slots are scanned after the store slots with the same rules, except that the armed check is skipped (lines 174 to 206).",
+    "Whether the store grid or the ware grid is drawn depends on the container type and the item definition class 0x11 or 0x05 (lines 118 to 127).",
+    "Loop flags are 0x7d6c6 when bit 0x10000 of main_LoopFlags is set, otherwise 0x677c7. GoldTL and GoldDETL only."
+  ]
+}

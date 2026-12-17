@@ -1,0 +1,156 @@
+{
+  "id": "action-0x27-geldbote",
+  "title": "Action 0x27 (HE_GELDBOTE) money messenger",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Runs kind 0x27, named HE_GELDBOTE (money messenger). The create handler schedules it 24 hours ahead. The single dispatch tells the owner (text 0x190b) and books the amount at +0xb4 for the town at +0xb0 with cm_SendSellObjekt, then frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x27.c",
+      "function": "he_RunAction0x27",
+      "module": "GOLDTL",
+      "va": "0x00565880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x27.c",
+      "function": "he_StartAction0x27",
+      "module": "GOLDTL",
+      "va": "0x00565800",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the building."
+    },
+    {
+      "name": "delivered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after the message and cm_SendSellObjekt were issued."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartAction0x27",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "Inside he_CreateEventFromRequest, action_state = 0."
+    },
+    {
+      "id": "s0",
+      "label": "0 In transit",
+      "value": "0",
+      "doc": "The messenger is on the road with the money and arrives one day after leaving. due_time = creation + 24 hours."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who should get the money no longer exists, so nothing is delivered. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The messenger has delivered the money, or the delivery was dropped. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "building_found",
+      "calls": [
+        "gm_GetBuildingTechEffect",
+        "gm_AddTime"
+      ],
+      "src": "he_StartAction0x27.c:23",
+      "doc": "The messenger sets off. The money will arrive in 24 hours."
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartAction0x27.c:28",
+      "doc": "The building that should receive the money does not exist, so no messenger is sent."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "building_found",
+      "actions": [
+        "delivered = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSellObjekt",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x27.c:28",
+      "doc": "The messenger arrives: the owner reads how much money came from which town and the amount is booked."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Building gone: free without delivery.",
+      "src": "he_RunAction0x27.c:53"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x27 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x27.c:57",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "State -1 is handled like -2 (line 56) but no writer of -1 for this kind was found."
+  ]
+}

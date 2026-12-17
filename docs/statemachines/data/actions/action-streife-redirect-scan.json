@@ -1,0 +1,293 @@
+{
+  "id": "action-streife-redirect-scan",
+  "title": "Streife (patrol) selection redirect scan",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "One pass over the 768 entity rows that redirects the selected patrol members to the group in he_StreifeTargetGroup. A local scan state starts at 0 and switches to 0x43 at the first selected row that has an assigned action and a group. From then on only rows of the same group and action are handled. Members already in the target group are sent walking to it; members of another group are collected, up to four, into one kind 0x43 (Streife) request. Kind 0x43 is HE_STREIFE (patrol) in he_ActionNames.",
+  "stateVar": "local scan state in he_RedirectStreifeSelection",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RedirectStreifeSelection.c",
+      "function": "he_RedirectStreifeSelection",
+      "module": "GOLDTL",
+      "va": "0x00531320",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Row flag at +0x1c of the scan view is nonzero. It is cleared after the row is handled."
+    },
+    {
+      "name": "has_action",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Row's assigned action pointer (+0x10 of the view) is not 0."
+    },
+    {
+      "name": "has_group",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Row's group field (+0 of the view) is not 0."
+    },
+    {
+      "name": "kind_is_streife",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "First byte of the assigned action is 0x43."
+    },
+    {
+      "name": "in_target_group",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Row's group equals he_StreifeTargetGroup."
+    },
+    {
+      "name": "same_as_first",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 0x43 only: row's group equals the stored first group and its action equals the stored action."
+    },
+    {
+      "name": "first_set",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first group was stored (only the collecting branch of state 0 stores it)."
+    },
+    {
+      "name": "action_found",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "An assigned action pointer was stored (set on leaving state 0)."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Entity ids collected into the request.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "walk_orders",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Members sent walking to the target group."
+    },
+    {
+      "name": "set_he_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendSetHE(action_state, action) was sent for the found action."
+    },
+    {
+      "name": "request_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The kind 0x43 request was sent with cm_SendCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "row",
+      "label": "next entity row",
+      "doc": "The loop reaches the next row of the entity table."
+    },
+    {
+      "id": "end",
+      "label": "end of table",
+      "doc": "The row pointer passed the last entity row."
+    }
+  ],
+  "initial": "scan0",
+  "states": [
+    {
+      "id": "scan0",
+      "label": "0 Looking for first member",
+      "value": "0",
+      "doc": "No patrol member has been found among the selected characters yet."
+    },
+    {
+      "id": "scan43",
+      "label": "0x43 Collecting same group",
+      "value": "0x43",
+      "doc": "Entered at the first selected row with an action and a group, even when that action is not kind 0x43."
+    },
+    {
+      "id": "flush",
+      "label": "Send results",
+      "doc": "After the loop.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "The pass is finished and the selection flags of the handled characters are cleared."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scan0",
+      "to": "scan0",
+      "event": "row",
+      "guard": "!selected",
+      "doc": "This character is not part of the player's selection and is skipped.",
+      "src": "0x0053136a"
+    },
+    {
+      "from": "scan0",
+      "to": "scan0",
+      "event": "row",
+      "guard": "!has_action || !has_group",
+      "doc": "A selected character without a task or a group cannot be a patrol member. It is dropped from the selection.",
+      "src": "0x0053137d"
+    },
+    {
+      "from": "scan0",
+      "to": "scan43",
+      "event": "row",
+      "guard": "!kind_is_streife",
+      "actions": [
+        "action_found = 1"
+      ],
+      "doc": "The first selected character is busy with something other than a Streife (patrol), so he is not redirected, and patrol members after him are missed too. State and action pointer are stored before the kind test, so the scan locks onto this action although nothing is done for the row.",
+      "src": "0x0053139c"
+    },
+    {
+      "from": "scan0",
+      "to": "scan43",
+      "event": "row",
+      "guard": "in_target_group",
+      "actions": [
+        "action_found = 1",
+        "walk_orders++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement"
+      ],
+      "doc": "Removes the entity id from the action's four member slots (+0xc4), calls he_AssignActionSlot(target group, 0, entity index, 0), cancels the character's actions and starts movement to the target group.",
+      "src": "0x00531439"
+    },
+    {
+      "from": "scan0",
+      "to": "scan43",
+      "event": "row",
+      "actions": [
+        "action_found = 1",
+        "first_set = 1",
+        "count = 1"
+      ],
+      "doc": "The first member of a patrol is taken out of his group to join the target group. The request starts with kind 0x43, flag +0x36 = 2, owner = local player entity id, +0x58 = target group id, +0x5c = this group's id, ids[0] = entity id, remaining ids = -1. The id is removed from the action's member slots.",
+      "src": "0x005313aa"
+    },
+    {
+      "from": "scan43",
+      "to": "scan43",
+      "event": "row",
+      "guard": "!selected",
+      "src": "0x0053136a",
+      "doc": "This character is not selected, so it is skipped."
+    },
+    {
+      "from": "scan43",
+      "to": "scan43",
+      "event": "row",
+      "guard": "!same_as_first",
+      "doc": "Row of another group or action.",
+      "src": "0x005314cf"
+    },
+    {
+      "from": "scan43",
+      "to": "scan43",
+      "event": "row",
+      "guard": "in_target_group",
+      "actions": [
+        "walk_orders++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement"
+      ],
+      "doc": "Same walk order as in state 0.",
+      "src": "0x0053153a"
+    },
+    {
+      "from": "scan43",
+      "to": "flush",
+      "event": "row",
+      "guard": "count >= 3",
+      "actions": [
+        "count++"
+      ],
+      "doc": "The fourth patrol member is collected. A request holds at most four, so the pass stops looking.",
+      "src": "0x0053152d"
+    },
+    {
+      "from": "scan43",
+      "to": "scan43",
+      "event": "row",
+      "actions": [
+        "count++"
+      ],
+      "doc": "Another member of the same patrol joins the move to the target group. Appends the entity id to the request and removes it from the action's member slots.",
+      "src": "0x005314e2"
+    },
+    {
+      "from": "scan0",
+      "to": "flush",
+      "event": "end",
+      "src": "0x005315de",
+      "doc": "All characters have been looked at. The pass goes on to send what it collected."
+    },
+    {
+      "from": "scan43",
+      "to": "flush",
+      "event": "end",
+      "src": "0x005315de",
+      "doc": "All characters have been looked at. The pass goes on to send what it collected."
+    },
+    {
+      "from": "flush",
+      "to": "done",
+      "actions": [
+        "set_he_sent = action_found",
+        "request_sent = first_set"
+      ],
+      "calls": [
+        "cm_SendSetHE",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "If an action was found: cm_SendSetHE(action->action_state, action) to publish its changed member slots. If the request kind byte was set: cm_SendCopyEntityData(request).",
+      "src": "0x005315e4"
+    }
+  ],
+  "notes": [
+    "he_RedirectStreifeSelection is SIZE_MISMATCH in all three client editions. The GOLDTL native code at 0x00531320 (757 bytes) was read in full and agrees with the C body in every branch. GOLD (0x0052bbf0) and GOLDDETL (0x00519ca0) were not read; the C source differs between editions only in the scan table addresses.",
+    "The scan state is a local variable; nothing persists between calls except the cleared selection flags and the edited member slots of the Streife action.",
+    "In state 0x43 a row must have the stored first group. That group is only stored by the collecting branch, where it differs from the target group, so the walk branch of state 0x43 (0x0053153a) can only run when the stored group is still 0 and he_StreifeTargetGroup is 0 too. The machine keeps the branch because the code has it.",
+    "The Streife action itself (kind 0x43, he_InitStreife and he_UpdateRobberyAction) is documented by its own machine."
+  ]
+}

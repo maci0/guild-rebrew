@@ -1,0 +1,183 @@
+{
+  "id": "plant-model-select",
+  "title": "Plant model load (init_SetPflanzenMap)",
+  "level": 4,
+  "parent": "plant-slot-lifecycle",
+  "subsystem": "plants",
+  "kind": "sequence",
+  "summary": "init_SetPflanzenMap loads the 3D object for one plant slot. The file name is built from the plant name and the model stage, with the _FALL suffix when the mode argument is nonzero, and the object is placed on the floor cell of the slot.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c",
+      "function": "init_SetPflanzenMap",
+      "module": "GOLDTL",
+      "va": "0x004bcf20",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Second argument. Nonzero selects the _FALL file."
+    },
+    {
+      "name": "stage",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 127,
+      "doc": "Growth stage of the plant (slot byte +0xd, signed)."
+    },
+    {
+      "name": "divisor",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 255,
+      "doc": "Growth stages that share one 3D model (plant info byte +0x43)."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The 3D model file of the plant could be loaded."
+    },
+    {
+      "name": "floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The floor pointer at 0x6b8300 is not null."
+    },
+    {
+      "name": "model_stage",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Digit used in the file name: max(1, stage / divisor)."
+    },
+    {
+      "name": "fall",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The model with the _FALL suffix is used. What this variant shows was not established from the code."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "init_SetPflanzenMap(slot, mode)",
+      "doc": "The game needs the 3D object of one plant refreshed, after planting, growth, or a change of worker."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No model load is running for the slot."
+    },
+    {
+      "id": "name",
+      "label": "Build file name",
+      "kind": "choice",
+      "doc": "The plant's model file is chosen from its name, its growth stage and whether the normal or the _FALL look is wanted."
+    },
+    {
+      "id": "load",
+      "label": "Load object",
+      "kind": "choice",
+      "doc": "The 3D object file is loaded from the vegetation group directory."
+    },
+    {
+      "id": "load-failed",
+      "label": "Load failed",
+      "doc": "Reports \"init_SetPflanzenMap(): Could not load 3D-Objekt-roup '%s'...\" through ReportClientMessage. Slot +0x14 is not written."
+    },
+    {
+      "id": "unplaced",
+      "label": "Loaded, not placed",
+      "doc": "The plant model is loaded, but it stays at its default position. Slot +0x14 is set, the object name gets the suffix _ID<slot id> and object +0x224 is set to 1. No floor is active, so no position is set."
+    },
+    {
+      "id": "placed",
+      "label": "Loaded and placed",
+      "doc": "Position is the floor origin (+0x50) plus map_x times the +0x60 axis, map_y times the +0x70 axis and the floor height byte of the cell times the +0x80 axis."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "name",
+      "event": "call",
+      "actions": [
+        "model_stage = max(1, stage / divisor)"
+      ],
+      "src": "0x004bcf50",
+      "doc": "A plant needs its 3D object: after planting, after a round update, or when a worker claims or releases it. The growth stage is divided by the plant's stage divisor to pick one of the model files, never below model 1."
+    },
+    {
+      "from": "name",
+      "to": "load",
+      "guard": "mode == 0",
+      "actions": [
+        "fall = 0"
+      ],
+      "doc": "\"%svegetation/*pfl_%s_0%i.ogr\"",
+      "src": "0x004bcf6d"
+    },
+    {
+      "from": "name",
+      "to": "load",
+      "actions": [
+        "fall = 1"
+      ],
+      "doc": "\"%svegetation/*pfl_%s_0%i_FALL.ogr\"",
+      "src": "0x004bcf8a"
+    },
+    {
+      "from": "load",
+      "to": "load-failed",
+      "guard": "!load_ok",
+      "calls": [
+        "d3_LoadObjectFile",
+        "ReportClientMessage"
+      ],
+      "src": "0x004bcfbf",
+      "doc": "The model file is missing or broken. The player gets an error message and the plant stays invisible."
+    },
+    {
+      "from": "load",
+      "to": "unplaced",
+      "guard": "!floor",
+      "calls": [
+        "d3_LoadObjectFile"
+      ],
+      "src": "0x004bd037",
+      "doc": "The model loaded but no building floor is active, so the plant object is not moved to its cell."
+    },
+    {
+      "from": "load",
+      "to": "placed",
+      "calls": [
+        "d3_LoadObjectFile",
+        "d3_SetNodePosition"
+      ],
+      "src": "0x004bd12f",
+      "doc": "The model loaded and is placed on its garden cell at the height of the floor there. It becomes clickable (pick mask 1)."
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH, so the transitions were read from GOLDTL 0x004bcf20. The native control flow agrees with the C body.",
+    "GOLDDETL 0x004aada0 is the German twin. It reads the floor pointer from 0x661620.",
+    "The function does not check the PlantInfo pointer before reading +0x43."
+  ]
+}

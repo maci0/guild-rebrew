@@ -1,0 +1,246 @@
+{
+  "id": "cut-prozess-ai-choice",
+  "title": "Computer decisions in court",
+  "level": 3,
+  "parent": "cut-prozess-trial",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Answers the questions of the trial for a computer character. The phase of the trial selects the rule of thumb that is used.",
+  "stateVar": "ev[0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_HandleProzessEvent.c",
+      "function": "cut_HandleProzessEvent",
+      "module": "GOLDTL",
+      "va": "0x004dfba0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldConfessTrialTorture.c",
+      "function": "ai_ShouldConfessTrialTorture",
+      "module": "GOLDTL",
+      "va": "0x00493640",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldSpareTrialTorture.c",
+      "function": "ai_ShouldSpareTrialTorture",
+      "module": "GOLDTL",
+      "va": "0x00493800",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ai_ShouldAcquitTrial.c",
+      "function": "ai_ShouldAcquitTrial",
+      "module": "GOLDTL",
+      "va": "0x00493a30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ai_ChooseProzessSentence.c",
+      "function": "ai_ChooseProzessSentence",
+      "module": "GOLDTL",
+      "va": "0x00493ce0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/IsRandomSecondChoice.c",
+      "function": "IsRandomSecondChoice",
+      "module": "GOLDTL",
+      "va": "0x004937d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "plea of the defendant",
+        "1": "accuser may pay for torture",
+        "2": "accuser picks the instrument",
+        "3": "torturer may go easy",
+        "4": "vote of the three judges",
+        "5": "sentence by the judge",
+        "6": "unused question to the defendant"
+      },
+      "doc": "Phase of the trial."
+    },
+    {
+      "name": "concerned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This character is the one who has to decide in this phase."
+    },
+    {
+      "name": "decision",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "Result of the rule of thumb."
+    },
+    {
+      "name": "answer",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 9,
+      "values": {
+        "-1": "not asked"
+      },
+      "doc": "Answer handed to the court."
+    }
+  ],
+  "events": [
+    {
+      "id": "ask",
+      "label": "Question to everybody",
+      "doc": "The court starts a turn round and this character is called."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Listening",
+      "doc": "The character follows the trial."
+    },
+    {
+      "id": "route",
+      "label": "Is it my decision?",
+      "kind": "choice",
+      "doc": "The phase shows who is meant."
+    },
+    {
+      "id": "answered",
+      "label": "Answer given",
+      "kind": "final",
+      "doc": "The character has decided, or somebody else was meant."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "ask",
+      "actions": [
+        "answer = -1"
+      ],
+      "src": "cut_HandleProzessEvent.c:21",
+      "doc": "The court waits for an answer."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "concerned == 0",
+      "src": "cut_HandleProzessEvent.c:66",
+      "doc": "Somebody else has to decide."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 0",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "ai_ShouldConfessTrialTorture"
+      ],
+      "src": "cut_HandleProzessEvent.c:27",
+      "doc": "The defendant denies light charges, confesses very heavy ones, and otherwise weighs his strength and the mood of the court."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 1",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "IsRandomSecondChoice"
+      ],
+      "src": "cut_HandleProzessEvent.c:32",
+      "doc": "The accuser decides by chance whether to pay for torture."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 2",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "ai_SelectRandomTorture"
+      ],
+      "src": "cut_HandleProzessEvent.c:37",
+      "doc": "The accuser picks any instrument."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 3",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "ai_ShouldSpareTrialTorture",
+        "cm_RequestCopyEntityData"
+      ],
+      "src": "cut_HandleProzessEvent.c:42",
+      "doc": "The torturer goes easy if he likes the defendant clearly better than the accuser. Their relation then improves by 35 points."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 4",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "ai_ShouldAcquitTrial"
+      ],
+      "src": "cut_HandleProzessEvent.c:57",
+      "doc": "A judge finds a confessed defendant guilty. Otherwise sympathy and skill of the parties count."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 5",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "ai_ChooseProzessSentence"
+      ],
+      "src": "cut_HandleProzessEvent.c:63",
+      "doc": "The judge gives a milder sentence to people he likes and avoids sentences that would have no effect."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "guard": "phase == 6",
+      "actions": [
+        "answer = decision"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "cut_HandleProzessEvent.c:50",
+      "doc": "The unused question is answered by chance."
+    },
+    {
+      "from": "route",
+      "to": "answered",
+      "src": "cut_HandleProzessEvent.c:22",
+      "doc": "No such phase exists."
+    }
+  ]
+}

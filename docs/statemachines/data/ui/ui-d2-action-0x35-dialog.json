@@ -1,0 +1,252 @@
+{
+  "id": "ui-d2-action-0x35-dialog",
+  "title": "Pamphlet (smear campaign) order dialog, action 0x35",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The player orders a pamphlet that lowers the town's opinion of another person. Scroll dialog (misc\\perga_rolle) that starts action 0x35, HE_PAMPHLET, after five prechecks. The accept button sends the packet with a random value below 0x1d. The action itself is actions/action-0x35-pamphlet.",
+  "sources": [
+    {
+      "function": "d2_RunAction0x35Dialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c0d90",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target is not null, its slot is not 0xffff and it is not the local player."
+    },
+    {
+      "name": "has_actions",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_CountEntityActions(player, target, &cnt) returned nonzero."
+    },
+    {
+      "name": "no_action_0x88",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x88(target, player) returned nonzero."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Number of matching actions already counted by he_CountEntityActions. More than 3 blocks a new one."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, 1) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "res",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when the player accepted and the action was sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "text 0x190f",
+        "2": "text 0x409f",
+        "3": "text 0x190e"
+      },
+      "doc": "Message box shown by a failed precheck."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAction0x35Dialog(target)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "accept",
+      "label": "Button action 2",
+      "doc": "d2_DialogButtonAction is 2 in GOLDTL, 0 in GOLD (lines 109-113)."
+    },
+    {
+      "id": "decline",
+      "label": "Button action 1",
+      "doc": "The player presses the button that backs out without ordering anything."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "Five conditions must hold before the player may start a pamphlet against the person. The first one that fails ends the request."
+    },
+    {
+      "id": "open",
+      "label": "Scroll dialog open",
+      "doc": "The player sees a parchment scroll showing the target's status and accept and decline buttons."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "doc": "The player chose to have a pamphlet (action 0x35) written about another person.",
+      "src": "d2_RunAction0x35Dialog.c:53"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!target_valid",
+      "doc": "The target is missing, has no dynasty slot or is the player's own character. Nothing happens.",
+      "src": "d2_RunAction0x35Dialog.c:53"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!has_actions",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The action count lookup for this target fails. Message 0x190f is shown (wording not in this file) and nothing starts.",
+      "src": "d2_RunAction0x35Dialog.c:62"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!no_action_0x88",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already runs a Heimsuchung (haunting, action 0x88) against the target. Message 0x409f is shown and nothing starts.",
+      "src": "d2_RunAction0x35Dialog.c:71"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "count > 3",
+      "actions": [
+        "msgbox = 3"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "More than three such actions already exist. Message 0x190e is shown and nothing starts.",
+      "src": "d2_RunAction0x35Dialog.c:79"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!blocker_ok",
+      "doc": "The player lacks the 1 action point the order costs. The blocker check shows its own message.",
+      "src": "d2_RunAction0x35Dialog.c:84"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_DrawLawCandidateStatus"
+      ],
+      "doc": "All checks pass. The scroll appears with the target's status drawn on it.",
+      "src": "d2_RunAction0x35Dialog.c:88"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "actions": [
+        "res = 1",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_RandomMod",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player accepts. The action is sent with a random helper person and a random strength below 0x1d, and the scroll closes.",
+      "src": "d2_RunAction0x35Dialog.c:107"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "decline",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player declines. Nothing is sent and the scroll closes.",
+      "src": "d2_RunAction0x35Dialog.c:134"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunAction0x35Dialog.c:103"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "src": "d2_RunAction0x35Dialog.c:138"
+    }
+  ],
+  "notes": [
+    "Action type 0x35 is HE_PAMPHLET (pamphlet) in he_ActionNames."
+  ]
+}

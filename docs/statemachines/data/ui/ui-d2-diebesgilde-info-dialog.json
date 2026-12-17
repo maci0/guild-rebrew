@@ -1,0 +1,162 @@
+{
+ "id": "ui-d2-diebesgilde-info-dialog",
+ "title": "Diebesgilde info list",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "List in the Diebesgilde (thieves' guild) of up to eight linked objects of kind 0xca, each shown with its target building and loot value. The button removes the selected entry and rebuilds the list.",
+ "sources": [
+  {
+   "function": "d2_RunDiebesgildeInfoDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunDiebesgildeInfoDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005ada30",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "entries",
+   "role": "input",
+   "type": "int",
+   "init": 2,
+   "min": 0,
+   "max": 8,
+   "doc": "Linked objects of kind 0xca whose target building still has an owner."
+  },
+  {
+   "name": "selected",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_GetRadioGroupSelection returns an index of 0 or more."
+  },
+  {
+   "name": "removed",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Number of cm_SendRemoveLinkedObject requests sent."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunDiebesgildeInfoDialog(p)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "frame",
+   "label": "Next frame",
+   "doc": "One more pass of the frame loop without player input."
+  },
+  {
+   "id": "click-remove",
+   "label": "List item with text 0x1ba6",
+   "doc": "The player presses the button below the list."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "dirty",
+   "label": "List needs rebuild",
+   "doc": "The list is out of date: at start and after a removal. The next frame rebuilds it."
+  },
+  {
+   "id": "listed",
+   "label": "List shown",
+   "doc": "The player sees one radio row per entry (text 0x19fc) with building, owner and two value figures."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The dialog is gone; the radio group is cleared and the camera mode ends."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "dirty",
+   "event": "open",
+   "calls": [
+    "d2_LoadForm",
+    "d2_ResetSelectionAndInput",
+    "d2_AddWindowScrollButtons"
+   ],
+   "doc": "The guild master opens the list; header text 0x19fb.",
+   "src": "d2_RunDiebesgildeInfoDialog.c:86"
+  },
+  {
+   "from": "dirty",
+   "to": "listed",
+   "event": "frame",
+   "calls": [
+    "gm_QueryEntities",
+    "gm_StartFilteredEntitySearch",
+    "gm_EvalEntityInventoryValue",
+    "d2_CreateRadioGroup",
+    "cm_RequestFreeEntity"
+   ],
+   "doc": "The rows are rebuilt from the building's linked objects. An entry whose target no longer exists is freed on the server.",
+   "src": "d2_RunDiebesgildeInfoDialog.c:99"
+  },
+  {
+   "from": "listed",
+   "to": "dirty",
+   "event": "click-remove",
+   "guard": "entries > 0 && selected",
+   "actions": [
+    "removed++"
+   ],
+   "calls": [
+    "d2_GetRadioGroupSelection",
+    "cm_SendRemoveLinkedObject",
+    "cm_StepCommandQueue"
+   ],
+   "doc": "The player removes the selected entry. The dialog waits for the server and then rebuilds the list.",
+   "src": "d2_RunDiebesgildeInfoDialog.c:165"
+  },
+  {
+   "from": "listed",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_ClearRadioGroup",
+    "d3_EndCameraAndUiMode",
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+  },
+  {
+   "from": "dirty",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d3_EndCameraAndUiMode",
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunDiebesgildeInfoDialog.c:96"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "What the 0xca objects stand for (planned burglaries, by the texts) was not established from this file alone.",
+  "GOLD uses other control field offsets through the GUILD_ macros. Loop flags 0x677c7."
+ ]
+}

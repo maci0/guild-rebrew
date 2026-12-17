@@ -1,0 +1,121 @@
+{
+ "id": "ui-d2-world-hud-smoke-phase",
+ "title": "World HUD chimney smoke phase",
+ "level": 4,
+ "parent": "ui-d2-world-hud-loop",
+ "subsystem": "ui",
+ "kind": "fsm",
+ "summary": "Local phase counter of the town view loop that switches building smoke scripts off outside opening hours and on inside them. It only advances; after one full day cycle it stays in phase 3.",
+ "stateVar": "state (local of d2_RunWorldHudLoop)",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
+   "function": "d2_RunWorldHudLoop",
+   "module": "GOLDTL",
+   "va": "0x0059a340",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "open",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Game hour is at or after gm_BuildingOpenHours[season] and before gm_BuildingCloseHours[season]. The season is read once when the loop starts."
+  },
+  {
+   "name": "smoke",
+   "role": "output",
+   "type": "bool",
+   "init": 1,
+   "doc": "Smoke scripts of type 6 buildings are running."
+  }
+ ],
+ "events": [
+  {
+   "id": "frame",
+   "label": "HUD frame",
+   "doc": "One frame of the town view."
+  }
+ ],
+ "initial": "s0",
+ "states": [
+  {
+   "id": "s0",
+   "label": "0 Initial",
+   "value": "0",
+   "doc": "The town view was just entered; chimneys keep whatever smoke they had."
+  },
+  {
+   "id": "s1",
+   "label": "1 Smoke stopped, waiting for opening",
+   "value": "1",
+   "doc": "It is night: workshop chimneys have stopped smoking and wait for the morning."
+  },
+  {
+   "id": "s2",
+   "label": "2 Smoke running, waiting for closing",
+   "value": "2",
+   "doc": "It is working time: workshop chimneys smoke."
+  },
+  {
+   "id": "s3",
+   "label": "3 Smoke stopped, final",
+   "value": "3",
+   "doc": "No branch handles 3; smoke is not restarted until the HUD loop is entered again."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "s0",
+   "to": "s1",
+   "event": "frame",
+   "guard": "!open",
+   "actions": [
+    "smoke = 0"
+   ],
+   "calls": [
+    "gm_StartFilteredEntitySearch",
+    "evt_FindScriptById",
+    "evt_RequestScriptExit"
+   ],
+   "src": "d2_RunWorldHudLoop.c:127",
+   "doc": "Closing time has come, so all workshop chimney smoke is switched off."
+  },
+  {
+   "from": "s1",
+   "to": "s2",
+   "event": "frame",
+   "guard": "open",
+   "actions": [
+    "smoke = 1"
+   ],
+   "calls": [
+    "gm_StartFilteredEntitySearch",
+    "gm_UpdateBuildingSmokeEffect"
+   ],
+   "src": "d2_RunWorldHudLoop.c:144",
+   "doc": "Opening time has come, so chimney smoke is started on every workshop that lacks it."
+  },
+  {
+   "from": "s2",
+   "to": "s3",
+   "event": "frame",
+   "guard": "!open",
+   "actions": [
+    "smoke = 0"
+   ],
+   "calls": [
+    "gm_StartFilteredEntitySearch",
+    "evt_FindScriptById",
+    "evt_RequestScriptExit"
+   ],
+   "src": "d2_RunWorldHudLoop.c:157",
+   "doc": "Closing time has come again and the smoke is switched off for good in this visit."
+  }
+ ],
+ "notes": [
+  "If the loop is entered during opening hours the counter stays at 0 until the first closing time, so the sequence seen is 0, 1, 2, 3."
+ ]
+}

@@ -1,0 +1,415 @@
+{
+  "id": "ui-radio-group-update",
+  "title": "Radio group selection update",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Per frame update of one radio group (a list of up to 32 control ids with one selected index). The selection follows the hovered control while the mouse moves, steps with the arrow keys or the mouse wheel, and Enter presses the selected control. A static flag remembers whether the mouse or the keyboard moved the selection last.",
+  "stateVar": "d2_RadioGroupCursorInit",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
+      "function": "d2_UpdateRadioGroup",
+      "module": "GOLDTL",
+      "va": "0x00469630",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SelectRadioGroup.c",
+      "function": "d2_SelectRadioGroup",
+      "module": "GOLDTL",
+      "va": "0x004695a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 32,
+      "doc": "g_102cbc4[group].count (group +0x04). A group with count <= 0 is skipped."
+    },
+    {
+      "name": "moved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cursor (io_ActiveCursorX/Y, 0x14ce8c0 and 0x14ce8c2) differs from the saved position d2_RadioGroupLastMouseX/Y (0x6b8af8, 0x6b8afc)."
+    },
+    {
+      "name": "hover",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 31,
+      "doc": "Index inside the group of the control that equals d2_CurrentElementId (0x67d370), or -1 when the hovered control is not in the group."
+    },
+    {
+      "name": "clickOnly",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0 of the group flags (group +0x00). When set, hovering selects only while io_LeftButtonClicked (0x14ce8cc) is nonzero."
+    },
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonClicked (0x14ce8cc)."
+    },
+    {
+      "name": "fieldSelected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_d2_SelectedControl (0x7725d0) is nonzero: a text or value field owns the input, so the hover scan is skipped."
+    },
+    {
+      "name": "key",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "200": "0xC8 Up",
+        "208": "0xD0 Down",
+        "28": "0x1C Enter"
+      },
+      "doc": "io_LastKeyScancode (0x14cf950)."
+    },
+    {
+      "name": "wheelDown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_MouseWheelDown (0x14ce904). Steps the selection back by one."
+    },
+    {
+      "name": "wheelUp",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_MouseWheelUp (0x14ce900). Steps the selection forward by one."
+    },
+    {
+      "name": "wheelFree",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_HoverWheelWindow (0x67d38c) equals -1: no scrollable window under the cursor claims the wheel."
+    },
+    {
+      "name": "isTextButton",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The selected control has kind 9 (d2_CONTROL_TEXT_BUTTON, control +0x20)."
+    },
+    {
+      "name": "buttonFlag10",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of the selected control's byte +0x1d0."
+    },
+    {
+      "name": "controlValue",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Field +0x08 of the selected control. Used as the dialog action for controls that are not text buttons."
+    },
+    {
+      "name": "mouseFlag",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_RadioGroupCursorInit (0x67d3d0). 1 while the mouse is steering the selection."
+    },
+    {
+      "name": "cur",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Working copy of the selected index during one call."
+    },
+    {
+      "name": "sel",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 31,
+      "doc": "g_102cbc4[group].sel (group +0x08). -1 means nothing is selected."
+    },
+    {
+      "name": "selectCalls",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of d2_SelectRadioGroup calls. Each call sets value 1 on the selected control and 0 on all others."
+    },
+    {
+      "name": "dialogAction",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_DialogButtonAction (0x100f1dc) written by Enter."
+    },
+    {
+      "name": "pressed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonPressed (0x14ce8d8) set to 1 by Enter, so the frame loop treats Enter as a click on the selected control."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateRadioGroup(group)",
+      "doc": "One call from a dialog frame loop. Set the input variables first."
+    }
+  ],
+  "initial": "keyboard",
+  "states": [
+    {
+      "id": "keyboard",
+      "label": "0 Keyboard or settled",
+      "value": "0",
+      "doc": "d2_RadioGroupCursorInit is 0. d2_SelectRadioGroup is repeated on every call."
+    },
+    {
+      "id": "mouse",
+      "label": "1 Mouse steering",
+      "value": "1",
+      "doc": "d2_RadioGroupCursorInit is 1. The hover scan runs on every call until the hovered index equals the stored selection."
+    },
+    {
+      "id": "scan",
+      "label": "Hover scan",
+      "kind": "choice",
+      "doc": "Loop over the group ids at 0x4696a7."
+    },
+    {
+      "id": "keys",
+      "label": "Key and wheel step",
+      "kind": "choice",
+      "doc": "Tests at 0x4696e4."
+    },
+    {
+      "id": "apply",
+      "label": "Apply selection",
+      "kind": "choice",
+      "doc": "Tests at 0x4697aa."
+    },
+    {
+      "id": "enter",
+      "label": "Enter test",
+      "kind": "choice",
+      "doc": "Test at 0x4697e6."
+    },
+    {
+      "id": "settle",
+      "label": "Return",
+      "kind": "choice",
+      "doc": "End of the call: the flag value picks the resting state."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "keyboard",
+      "to": "scan",
+      "event": "frame",
+      "guard": "count > 0 && moved",
+      "actions": [
+        "cur = sel",
+        "mouseFlag = 1"
+      ],
+      "doc": "The cursor left the saved position: switch to mouse steering.",
+      "src": "0x00469688"
+    },
+    {
+      "from": "keyboard",
+      "to": "keys",
+      "event": "frame",
+      "guard": "count > 0",
+      "actions": [
+        "cur = sel"
+      ],
+      "doc": "Cursor unchanged: skip the hover scan.",
+      "src": "0x00469686"
+    },
+    {
+      "from": "mouse",
+      "to": "scan",
+      "event": "frame",
+      "guard": "count > 0",
+      "actions": [
+        "cur = sel"
+      ],
+      "src": "0x00469668",
+      "doc": "Mouse steering is active: run the hover scan again."
+    },
+    {
+      "from": "scan",
+      "to": "keys",
+      "guard": "fieldSelected",
+      "doc": "A selected field blocks the scan. The flag stays 1.",
+      "src": "0x00469699"
+    },
+    {
+      "from": "scan",
+      "to": "keys",
+      "guard": "hover >= 0 && hover < count && (!clickOnly || clicked) && hover != sel",
+      "actions": [
+        "cur = hover"
+      ],
+      "doc": "The hovered control is another group member: it becomes the candidate.",
+      "src": "0x004696cc"
+    },
+    {
+      "from": "scan",
+      "to": "keys",
+      "actions": [
+        "mouseFlag = 0"
+      ],
+      "doc": "The candidate equals the stored selection: mouse steering ends.",
+      "src": "0x004696da"
+    },
+    {
+      "from": "keys",
+      "to": "apply",
+      "guard": "key == 0xc8 || (wheelDown && wheelFree)",
+      "actions": [
+        "cur = cur - 1",
+        "mouseFlag = 0",
+        "cur = (cur < 0 ? count - 1 : cur) % count"
+      ],
+      "calls": [
+        "io_SetMouseCursorPos"
+      ],
+      "doc": "Up or wheel down: previous entry, wrapping to the last. The cursor position is saved. When the wheel caused it the cursor warps to the center of the new control.",
+      "src": "0x00469722"
+    },
+    {
+      "from": "keys",
+      "to": "apply",
+      "guard": "key == 0xd0 || (wheelUp && wheelFree)",
+      "actions": [
+        "cur = cur + 1",
+        "mouseFlag = 0",
+        "cur = (cur < 0 ? count - 1 : cur) % count"
+      ],
+      "calls": [
+        "io_SetMouseCursorPos"
+      ],
+      "doc": "Down or wheel up: next entry, wrapping to the first.",
+      "src": "0x0046971f"
+    },
+    {
+      "from": "keys",
+      "to": "apply",
+      "src": "0x004697aa",
+      "doc": "No step key and no usable wheel input."
+    },
+    {
+      "from": "apply",
+      "to": "settle",
+      "guard": "cur == -1 && sel != -1",
+      "actions": [
+        "sel = -1",
+        "selectCalls++"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "Nothing selected any more: clear all group controls.",
+      "src": "0x0046986b"
+    },
+    {
+      "from": "apply",
+      "to": "settle",
+      "guard": "cur == -1",
+      "src": "0x00469869",
+      "doc": "Nothing is selected and nothing was selected before."
+    },
+    {
+      "from": "apply",
+      "to": "enter",
+      "guard": "cur != sel || !mouseFlag",
+      "actions": [
+        "cur = (cur < 0 ? count - 1 : cur) % count",
+        "sel = cur",
+        "selectCalls++"
+      ],
+      "calls": [
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "New index, or keyboard mode: write the selection to the controls.",
+      "src": "0x004697dc"
+    },
+    {
+      "from": "apply",
+      "to": "enter",
+      "doc": "Mouse mode and unchanged index: no write.",
+      "src": "0x004697da"
+    },
+    {
+      "from": "enter",
+      "to": "settle",
+      "guard": "key == 0x1c && isTextButton",
+      "actions": [
+        "pressed = 1",
+        "key = 0",
+        "dialogAction = buttonFlag10 ? 1 : 2"
+      ],
+      "doc": "Enter on a text button. d2_CurrentElementId becomes the selected control id. Action 1 when bit 0x10 of +0x1d0 is set, else 2.",
+      "src": "0x00469839"
+    },
+    {
+      "from": "enter",
+      "to": "settle",
+      "guard": "key == 0x1c",
+      "actions": [
+        "pressed = 1",
+        "key = 0",
+        "dialogAction = controlValue"
+      ],
+      "doc": "Enter on any other control: the action is the control's +0x08 field.",
+      "src": "0x00469854"
+    },
+    {
+      "from": "enter",
+      "to": "settle",
+      "src": "0x004697ed",
+      "doc": "The last key is not Enter: return."
+    },
+    {
+      "from": "settle",
+      "to": "mouse",
+      "guard": "mouseFlag",
+      "src": "0x00469876",
+      "doc": "The flag is 1: stay in mouse steering."
+    },
+    {
+      "from": "settle",
+      "to": "keyboard",
+      "src": "0x00469876",
+      "doc": "The flag is 0: keyboard or settled."
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH in GOLDTL, GOLDDETL and GOLD. All transitions were read from the GOLDTL bytes at 0x00469630 and agree with the C text.",
+    "The initial value of d2_RadioGroupCursorInit (0x67d3d0, initialized data) was not read from the image. The model starts with 0.",
+    "The flag and the saved cursor position are single globals shared by all radio groups, not per group fields.",
+    "GOLD (0x0046c6b0): the Enter branch is reversed for kind 9. It writes d2_DialogButtonAction = (flags byte +0x1c0 & 0x10) >> 4 for kind 9 and the +0x08 value for every other kind, per the C text for that edition. That branch was not checked against GOLD bytes.",
+    "A group record is 0x8c bytes: flags, count, sel, then 32 ids (0x102cbc0 base in GOLDTL)."
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "he-update-geb-abreissen",
+  "title": "GebAbreissen (demolish building) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x20. The start handler marks the building, state 0 sends everyone who has it as home to a fallback public building, state 1 informs the other players and requests the demolition. Kind 0x20 is HE_GEB_ABREISSEN (demolish a building) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_UpdateGebAbreissen.c",
+      "function": "he_UpdateGebAbreissen",
+      "module": "GOLDTL",
+      "va": "0x00564210",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGebAbreissen.c",
+      "function": "he_StartGebAbreissen",
+      "module": "GOLDTL",
+      "va": "0x005641b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bld_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch finds the building (+0xac)."
+    },
+    {
+      "name": "is_cat_0f",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building prototype category is 0xf."
+    },
+    {
+      "name": "demolished",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestDestroyBuilding was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "start handler",
+      "doc": "The start handler runs once when the record is created."
+    },
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "cancel (-1 / -2)",
+      "doc": "action_state is set to -1 or -2 from outside (cm_ExSetHE or a cancel request)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "The action record exists but its start handler has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Evict occupants",
+      "value": "0",
+      "doc": "The Gebaeude (building) is marked for demolition. Everyone who lives or works there must leave first."
+    },
+    {
+      "id": "s1",
+      "label": "1 Demolish",
+      "value": "1",
+      "doc": "The occupants have been given time to leave. The building is now torn down and the other players are told."
+    },
+    {
+      "id": "end",
+      "label": "-1 / -2 End requested",
+      "value": "-1, -2",
+      "doc": "End or cancel was requested. The next handler call cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The demolition is done or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The owner has ordered the demolition and the building is marked for it. Bit 0x400 is set in the building word at +0x5a when the building exists; due time is now. action_state keeps its allocation value 0.",
+      "src": "he_StartGebAbreissen.c:16"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!bld_found",
+      "src": "he_UpdateGebAbreissen.c:53",
+      "doc": "The building cannot be found right now, so the eviction waits."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "cm_RequestCancelEntityEvent",
+        "gm_FindFallbackPublicBuilding",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "For each of the 768 entity slots whose +0x16c points at the building: cancels its running event and starts a movement named GebAbreissen. Next call after 5 minutes.",
+      "src": "he_UpdateGebAbreissen.c:72"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "demolished = bld_found && !is_cat_0f"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestDestroyBuilding",
+        "he_FreeAction"
+      ],
+      "doc": "Message 0x1c52 to every player slot (type 6 or 7) other than the owner, then the destroy request. Skipped when the building is gone or of category 0xf.",
+      "src": "he_UpdateGebAbreissen.c:94"
+    },
+    {
+      "from": "end",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_UpdateGebAbreissen.c:98",
+      "doc": "The demolition was called off; the record is removed and the building stays."
+    },
+    {
+      "from": "*",
+      "to": "end",
+      "event": "cancel",
+      "src": "he_UpdateGebAbreissen.c:96",
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+    }
+  ],
+  "notes": [
+    "The cancel path does not clear bit 0x400 that the start handler set.",
+    "The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x00564210 as RELOC.",
+    "Registered in he_RegisterActionHandlers.c:164."
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "id": "cm-command-group-check",
+  "title": "Command group hold and all-or-nothing check",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Commands between a type 5 packet and a type 6 packet form a group. The queue walker holds the group until the type 6 packet is present, then runs every member's check handler. The result is written into the type bytes: 1 for accepted, 2 for rejected.",
+  "stateVar": "held / node->cmd",
+  "sources": [
+    {
+      "function": "cm_CheckCommandGroup",
+      "module": "GOLDTL",
+      "va": "0x004c4d30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 255,
+      "doc": "Type byte of the packet the walker is looking at."
+    },
+    {
+      "name": "check_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Some member's check handler returned nonzero."
+    },
+    {
+      "name": "head_mark",
+      "role": "output",
+      "type": "int",
+      "init": 5,
+      "doc": "Type byte of the group's first packet after the check."
+    },
+    {
+      "name": "member_mark",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the members keep their ids and will run, 2 when every member was overwritten with 2."
+    }
+  ],
+  "events": [
+    {
+      "id": "packet",
+      "label": "walker visits a packet",
+      "doc": "The queue walker comes to the next packet in the queue."
+    },
+    {
+      "id": "resume",
+      "label": "walker continues after the check",
+      "doc": "The verdict is written. The walker goes back to the head of the group."
+    }
+  ],
+  "initial": "no-group",
+  "states": [
+    {
+      "id": "no-group",
+      "label": "No group open",
+      "doc": "Commands run one by one as they arrive. held == 0."
+    },
+    {
+      "id": "collecting",
+      "label": "Group open, members held",
+      "doc": "A group has started. Its members wait until the whole group has arrived. held points at the type 5 packet. Every later packet is skipped, so nothing after the group start runs either."
+    },
+    {
+      "id": "checking",
+      "label": "Run member checks",
+      "doc": "The whole group is here. Every member is tested before any of them is allowed to change the world. Walks from the packet after the head until a packet of type 6. The loop stops early on the first failing check.",
+      "kind": "choice",
+      "machine": "cm-chain-check-dispatch"
+    },
+    {
+      "id": "accepted",
+      "label": "Accepted",
+      "value": "1",
+      "doc": "Every member passed. The group will now run in order. Head and terminator get type 1. The members keep their command ids."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "value": "2",
+      "doc": "One member would fail, so the whole group is cancelled. The player's combined action (for example pay and receive) does not happen at all. Head, every member and the terminator get type 2."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-group",
+      "to": "collecting",
+      "event": "packet",
+      "guard": "type == 5",
+      "doc": "A group start arrives. From here on commands are held back. Server twin: server.c:1653.",
+      "src": "cm_IsQueuedCommandComplete.c:115"
+    },
+    {
+      "from": "no-group",
+      "to": "no-group",
+      "event": "packet",
+      "guard": "type != 5",
+      "src": "cm_IsQueuedCommandComplete.c:131",
+      "doc": "An ordinary command outside any group. It runs on its own."
+    },
+    {
+      "from": "collecting",
+      "to": "checking",
+      "event": "packet",
+      "guard": "type == 6",
+      "calls": [
+        "cm_CheckCommandGroup"
+      ],
+      "doc": "The group end arrives, so the group is complete and can be judged. Server twin: server.c:1658.",
+      "src": "cm_IsQueuedCommandComplete.c:120"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "packet",
+      "guard": "type != 6",
+      "doc": "One more command of the group arrives and waits, because the group runs as a whole or not at all. pass = 0. Server twin: server.c:1667.",
+      "src": "cm_IsQueuedCommandComplete.c:129"
+    },
+    {
+      "from": "checking",
+      "to": "rejected",
+      "guard": "check_failed",
+      "actions": [
+        "head_mark = 2",
+        "member_mark = 2"
+      ],
+      "src": "command.c:1971",
+      "doc": "A member's precondition does not hold."
+    },
+    {
+      "from": "checking",
+      "to": "accepted",
+      "actions": [
+        "head_mark = 1",
+        "member_mark = 1"
+      ],
+      "src": "command.c:1961",
+      "doc": "Every command of the group may run, so the whole group is accepted."
+    },
+    {
+      "from": "accepted",
+      "to": "no-group",
+      "event": "resume",
+      "doc": "The walker resumes at the head. Type 1 dispatches to cm_MarkAndReturn, then each member runs through its normal handler, then the terminator (type 1).",
+      "src": "cm_IsQueuedCommandComplete.c:126"
+    },
+    {
+      "from": "rejected",
+      "to": "no-group",
+      "event": "resume",
+      "doc": "Every packet of the group now dispatches to slot 2, cm_RejectCommand, which returns 1. On the server that sends the packet back to its sender only (server.c:1731).",
+      "src": "cm_IsQueuedCommandComplete.c:126"
+    }
+  ],
+  "notes": [
+    "cm_CheckCommandGroup returns 1 on both paths, so the 'returned 0' branch of the callers never runs.",
+    "If a check fails, the loop in cm_CheckCommandGroup exits through its condition and jumps to the error path without visiting the remaining members.",
+    "The checks run before any member executes, so a later member is validated against the state before the earlier members changed it."
+  ]
+}

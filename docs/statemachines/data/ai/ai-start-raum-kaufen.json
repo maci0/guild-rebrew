@@ -1,0 +1,366 @@
+{
+  "id": "ai-start-raum-kaufen",
+  "title": "AI method 0xe Raum kaufen (pick)",
+  "level": 4,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0xe: buy a room extension (Raum) for a building. It only answers a nested request (code 1) for an object of prototype kind 2 in a named building and accepts when the owner can pay and the room limit, counting pending actions 0x1f, is not reached.",
+  "sources": [
+    {
+      "function": "ai_StartRaumKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartRaumKaufen.c",
+      "module": "GOLDTL",
+      "va": "0x004974e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Third argument (request code). Must be 1."
+    },
+    {
+      "name": "item_type",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Type byte of the item request. Must be 2."
+    },
+    {
+      "name": "proto_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Kind of the object prototype. Must be 2."
+    },
+    {
+      "name": "bld_type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Type byte of the building request. Must be 4."
+    },
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SearchTable67(building id) finds a building with an owner slot other than 0xffff."
+    },
+    {
+      "name": "budget",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "doc": "Owner treasury, multiplied by the request fraction f when 0 < f < 1."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "gm_GetSeasonPrice(object id, active town)."
+    },
+    {
+      "name": "rooms",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Objects of kind 4/2 in the building whose id is not 0xfd."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Active actions 0x1f for this building."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Prototype byte +0x21: room limit of the building type."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartRaumKaufen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartRaumKaufen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-kind",
+      "label": "Not kind 3?",
+      "kind": "choice",
+      "doc": "Rooms are not bought for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-mode",
+      "label": "Request code 1?",
+      "kind": "choice",
+      "doc": "The method only answers a request to put an item into a building (request code 1)."
+    },
+    {
+      "id": "c-item",
+      "label": "Item request type 2?",
+      "kind": "choice",
+      "doc": "The first record must name an object to buy."
+    },
+    {
+      "id": "c-proto",
+      "label": "Prototype kind 2?",
+      "kind": "choice",
+      "doc": "The object must be a room (object prototype kind 2)."
+    },
+    {
+      "id": "c-bld",
+      "label": "Building request type 4?",
+      "kind": "choice",
+      "doc": "The second record must name the building."
+    },
+    {
+      "id": "c-building",
+      "label": "Building with owner?",
+      "kind": "choice",
+      "doc": "The building must exist and have an owner."
+    },
+    {
+      "id": "c-price",
+      "label": "Budget covers price?",
+      "kind": "choice",
+      "doc": "The owner's treasury, limited to the budget share in the request, must cover the price."
+    },
+    {
+      "id": "c-rooms",
+      "label": "Rooms below limit?",
+      "kind": "choice",
+      "doc": "Each building type allows a fixed number of rooms."
+    },
+    {
+      "id": "c-pending",
+      "label": "Rooms plus pending below limit?",
+      "kind": "choice",
+      "doc": "Rooms already ordered (action 0x1f, HE_GEB_RAUM_UPGRADEN) count against the limit too."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0xe)",
+      "value": "0xe",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRaumKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRaumKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-kind",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRaumKaufen.c:23",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-kind",
+      "to": "rejected",
+      "guard": "kind3",
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:32",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-kind",
+      "to": "c-mode",
+      "src": "ai_StartRaumKaufen.c:32",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-mode",
+      "to": "rejected",
+      "guard": "mode != 1",
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:35",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-mode",
+      "to": "c-item",
+      "src": "ai_StartRaumKaufen.c:35",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-item",
+      "to": "rejected",
+      "guard": "item_type != 2",
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:38",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-item",
+      "to": "c-proto",
+      "src": "ai_StartRaumKaufen.c:38",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-proto",
+      "to": "rejected",
+      "guard": "proto_kind != 2",
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:41",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-proto",
+      "to": "c-bld",
+      "src": "ai_StartRaumKaufen.c:41",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-bld",
+      "to": "rejected",
+      "guard": "bld_type != 4",
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:44",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-bld",
+      "to": "c-building",
+      "src": "ai_StartRaumKaufen.c:44",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "!building_ok",
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:48",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-building",
+      "to": "c-price",
+      "src": "ai_StartRaumKaufen.c:48",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-price",
+      "to": "rejected",
+      "guard": "budget < price",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_GetSeasonPrice"
+      ],
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:59",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-price",
+      "to": "c-rooms",
+      "src": "ai_StartRaumKaufen.c:59",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-rooms",
+      "to": "rejected",
+      "guard": "rooms >= limit",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_NextEntityQueryMatch"
+      ],
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:71",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-rooms",
+      "to": "c-pending",
+      "src": "ai_StartRaumKaufen.c:71",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-pending",
+      "to": "rejected",
+      "guard": "rooms + pending >= limit",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "0",
+      "src": "ai_StartRaumKaufen.c:79",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pending",
+      "to": "selected",
+      "actions": [
+        "ret = 0xe"
+      ],
+      "src": "ai_StartRaumKaufen.c:79",
+      "doc": "There is still space for one more room, so the purchase is offered."
+    }
+  ],
+  "notes": [
+    "ai_StartRaumKaufen exists in GOLDTL and GOLDDETL only. The request records are not modified."
+  ]
+}

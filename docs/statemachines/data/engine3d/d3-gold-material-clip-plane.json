@@ -1,0 +1,154 @@
+{
+  "id": "d3-gold-material-clip-plane",
+  "title": "Per-frame clip plane object (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+  "stateVar": "0x0063344c",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c",
+      "function": "d3_PrepareObjectMaterialClipPlane",
+      "module": "GOLD",
+      "va": "0x004554a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_RenderScene.c",
+      "function": "d3_RenderScene",
+      "module": "GOLD",
+      "va": "0x0043e200",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_material",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The object has a mesh with a model and one of its materials has bit 0x20 at +0x68."
+    },
+    {
+      "name": "refresh",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 3 of the object flag byte at +0x210 (copied to the context's update bit)."
+    },
+    {
+      "name": "has_face",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A face with bit 0x80 at +0x24 uses that material."
+    },
+    {
+      "name": "buffer",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The context holds a clip buffer."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Context flag bit 0: a plane was computed."
+    }
+  ],
+  "events": [
+    {
+      "id": "prepare",
+      "label": "d3_PrepareObjectMaterialClipPlane(object, context)",
+      "doc": "During scene traversal an object is offered as the frame's clip plane object."
+    },
+    {
+      "id": "frame-start",
+      "label": "d3_RenderScene resets the slot",
+      "doc": "A new frame begins rendering."
+    }
+  ],
+  "initial": "unclaimed",
+  "states": [
+    {
+      "id": "unclaimed",
+      "label": "No clip plane object this frame",
+      "value": "0",
+      "doc": "No object has claimed the slot; the pass that needs the plane (d3_RenderScene.c:112) is skipped if this stays so."
+    },
+    {
+      "id": "claimed",
+      "label": "Clip plane object chosen",
+      "doc": "One object owns the plane for this frame; all later objects are ignored."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "claimed",
+      "to": "claimed",
+      "event": "prepare",
+      "doc": "The slot is taken, so the object is not examined.",
+      "src": "d3_PrepareObjectMaterialClipPlane.c:77"
+    },
+    {
+      "from": "unclaimed",
+      "to": "unclaimed",
+      "event": "prepare",
+      "guard": "!has_material",
+      "doc": "The object has no mesh, no model or no flagged material.",
+      "src": "d3_PrepareObjectMaterialClipPlane.c:90"
+    },
+    {
+      "from": "unclaimed",
+      "to": "claimed",
+      "event": "prepare",
+      "guard": "refresh ? has_face : buffer",
+      "actions": [
+        "active = refresh ? 1 : active",
+        "buffer = 1"
+      ],
+      "calls": [
+        "d3_TransformDirectionToView",
+        "d3_AllocMaterialClipBuffer"
+      ],
+      "doc": "The object qualifies. When it is flagged for refresh the old buffer is freed, the plane normal is taken from the first matching face and turned into view space, the plane distance is computed from the face's first vertex and a new buffer is allocated. Otherwise the buffer from an earlier frame is reused.",
+      "src": "d3_PrepareObjectMaterialClipPlane.c:140"
+    },
+    {
+      "from": "unclaimed",
+      "to": "unclaimed",
+      "event": "prepare",
+      "actions": [
+        "active = refresh ? 0 : active",
+        "buffer = refresh ? 0 : buffer"
+      ],
+      "doc": "The material is present but no plane buffer results: either no face is marked 0x80 after a refresh, or there never was a buffer.",
+      "src": "d3_PrepareObjectMaterialClipPlane.c:119"
+    },
+    {
+      "from": "claimed",
+      "to": "unclaimed",
+      "event": "frame-start",
+      "doc": "A new frame starts and the slot is cleared.",
+      "src": "d3_RenderScene.c:89"
+    },
+    {
+      "from": "unclaimed",
+      "to": "unclaimed",
+      "event": "frame-start",
+      "doc": "A new frame starts with the slot already empty.",
+      "src": "d3_RenderScene.c:89"
+    }
+  ],
+  "notes": [
+    "What material flag 0x20 stands for (a mirror or water surface would fit the clip plane and the condition at d3_RenderScene.c:112) is not established in the source.",
+    "The function is declared to return an object but falls off its end on the non-claiming paths; callers must not use the result there.",
+    "d3_AllocMaterialClipBuffer may return 0; the simulator assumes it succeeds."
+  ]
+}

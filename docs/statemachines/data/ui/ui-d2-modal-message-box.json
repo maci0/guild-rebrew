@@ -1,0 +1,190 @@
+{
+ "id": "ui-d2-modal-message-box",
+ "title": "Modal message box",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Modal message box. A reentrancy lock makes a nested call return 0 at once. Buttons form a radio group; button action 2 returns the selected index plus 1, button action 1 or the Escape key returns 0. Flag bits add a timeout gauge, an auto close after 500 game ticks and a keep on top mode.",
+ "stateVar": "d2_ModalMsgBoxActiveLock",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowModalMessageBox.c",
+   "function": "d2_ShowModalMessageBox",
+   "module": "GOLDTL",
+   "va": "0x00526120",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "locked",
+   "role": "internal",
+   "type": "bool",
+   "init": 0,
+   "doc": "d2_ModalMsgBoxActiveLock: a box of this kind is already open."
+  },
+  {
+   "name": "flags",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "doc": "Flags argument. Form by flag: 2 Messagebox_Autosize, 0x10 Messagebox_BIG, 0x20 Messagebox_VERY_BIG, 0x100 Messagebox_NONE_PERGA, else Messagebox. 4 auto close after 500 ticks, 8 loop flags 0x717c6, 0x40 bring to front every frame, 0x80 show a 0 to 500 tick gauge."
+  },
+  {
+   "name": "sel",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 3,
+   "doc": "Selected radio item."
+  },
+  {
+   "name": "result",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "The function is called."
+  },
+  {
+   "id": "btn2",
+   "label": "Button action 2 (confirm)",
+   "doc": "The player presses the confirm button (dialog button action 2)."
+  },
+  {
+   "id": "btn1",
+   "label": "Button action 1 or key scancode 1 (Escape)",
+   "doc": "The player presses the cancel button (dialog button action 1)."
+  },
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "io_RightButtonReleased is nonzero in a frame."
+  },
+  {
+   "id": "timeout",
+   "label": "gm_GameTicks passes start + 500",
+   "doc": "The auto close time of 500 game ticks has passed."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not shown",
+   "value": "0",
+   "doc": "No message box of this kind is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Box open",
+   "value": "1",
+   "doc": "Loop flags are main_LoopFlags without bits 0x38, or 0x717c6 with flag 8. d2_UpdateRadioGroup runs every frame."
+  },
+  {
+   "id": "refused",
+   "label": "Nested call returned 0",
+   "kind": "final",
+   "doc": "A second box was requested while one is already open; the request is dropped and reports 0 (no)."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "call",
+   "actions": [
+    "locked = 1",
+    "result = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "io_AppendText",
+    "d2_CenterDialogWindows",
+    "d2_CreateRadioGroup",
+    "d2_SelectRadioGroup"
+   ],
+   "src": "d2_ShowModalMessageBox.c:84",
+   "doc": "A message or question is put in front of the player and the game waits for the answer."
+  },
+  {
+   "from": "open",
+   "to": "refused",
+   "event": "call",
+   "guard": "locked",
+   "doc": "Only reachable from code that runs inside the box frame loop.",
+   "src": "d2_ShowModalMessageBox.c:66"
+  },
+  {
+   "from": "open",
+   "to": "idle",
+   "event": "btn2",
+   "actions": [
+    "result = sel + 1",
+    "locked = 0"
+   ],
+   "calls": [
+    "d2_ClearRadioGroup",
+    "d2_DestroyForm"
+   ],
+   "src": "d2_ShowModalMessageBox.c:120",
+   "doc": "The player confirms. The caller gets the chosen button number, so any nonzero value means yes."
+  },
+  {
+   "from": "open",
+   "to": "idle",
+   "event": "btn1",
+   "actions": [
+    "result = 0",
+    "locked = 0"
+   ],
+   "calls": [
+    "d2_ClearRadioGroup",
+    "d2_DestroyForm"
+   ],
+   "src": "d2_ShowModalMessageBox.c:124",
+   "doc": "The player cancels with the cancel button or Escape; the caller gets 0, meaning no."
+  },
+  {
+   "from": "open",
+   "to": "idle",
+   "event": "rmb",
+   "actions": [
+    "locked = 0"
+   ],
+   "calls": [
+    "d2_ClearRadioGroup",
+    "d2_DestroyForm"
+   ],
+   "doc": "The result keeps its value, 0 unless a button fired in the same frame.",
+   "src": "d2_ShowModalMessageBox.c:128"
+  },
+  {
+   "from": "open",
+   "to": "idle",
+   "event": "timeout",
+   "guard": "(flags & 4) != 0",
+   "actions": [
+    "locked = 0"
+   ],
+   "calls": [
+    "d2_ClearRadioGroup",
+    "d2_DestroyForm"
+   ],
+   "src": "d2_ShowModalMessageBox.c:134",
+   "doc": "The box was opened with the auto close flag and its 500 game ticks are over, so it disappears by itself."
+  }
+ ],
+ "notes": [
+  "Button actions count only while d2_HoveredWindow is the text window of the box; the Escape key works regardless.",
+  "Callers in this slice pass flags 0 for an information box, 1 or 0x101 for a yes/no question and test the result for nonzero. Bit 1 is not tested inside this function; the buttons come from the text markup."
+ ]
+}

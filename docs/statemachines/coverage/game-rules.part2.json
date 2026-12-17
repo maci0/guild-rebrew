@@ -1,0 +1,713 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg2eSendAction4a.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg30DamageWorker.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg32DeductGood.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg33DeductBuildingGood.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg39DebitWealth.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg3aBoostSkill.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg3bReduceSkill.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg3eGrantBonus.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg3fCheckState.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg40ConsumeSlotBit.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg41ClearSickness.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg42PostNews.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg43PostNews.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg44PostNews.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsgGrantPercentWealth.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsgReturnUnsupported.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleOffice0x0bPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleOfficeAppealPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleOfficeIncomePrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleOfficeSupportPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePostSpouseSeasonMsg.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege24.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege25.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege51.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilege52.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot23.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot32.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrivilegeSlot56.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleRank5DomizilPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleRank8Privilege.c",
+    "verdict": "machine",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleRank9Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleResidence3Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank4Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleSkill3Rank5Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleSpionageDurationPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleStaffRiot.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleStenchFavorLoss.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleTrialImmunityPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-info-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c",
+    "verdict": "machine",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleUnusedUpdate.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c",
+    "verdict": "machine",
+    "machine": "verhoer-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2Privilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c",
+    "verdict": "machine",
+    "machine": "wunder-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c",
+    "verdict": "part-of",
+    "machine": "privilege-action-handler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
+    "verdict": "machine",
+    "machine": "mission-action-counter"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitCardGame.c",
+    "verdict": "machine",
+    "machine": "card-game-session"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitChurchAndGuildStocks.c",
+    "verdict": "stateless",
+    "reason": "One time stock fill for buildings of type 0x1e to 0x20."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitGameSession.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "Sets up the session; the app slice machine already covers this step."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c",
+    "verdict": "part-of",
+    "machine": "weather-day"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IsActionAllowedForEntity.c",
+    "verdict": "lookup",
+    "reason": "Predicate that checks an owner selector 0 to 7 against the entity; stores nothing."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IsBuildingTypeAllowed.c",
+    "verdict": "lookup",
+    "reason": "Predicate on building type and owner; returns 0, 1 or 2 and stores nothing."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_LeaveEntityStateUnchanged.c",
+    "verdict": "stateless",
+    "reason": "Empty function body."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_LookupEntityRecordIn32SlotTable.c",
+    "verdict": "lookup",
+    "reason": "Scans the 32 slot battle table for an id, with a tile score and an AI weight row selection in the same file; no stored state."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_MapClassToBuildingCategory.c",
+    "verdict": "lookup",
+    "reason": "Pure map from class to building category."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_MapEntityToCategorySlot.c",
+    "verdict": "lookup",
+    "reason": "Pure map from a category number to a slot number."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_MapJobClassToSkillPair.c",
+    "verdict": "lookup",
+    "reason": "Pure map from job class to two skill numbers."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_MapZunftToBuildingCategory.c",
+    "verdict": "lookup",
+    "reason": "Pure map from Zunft (guild) to building category."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_NotifyDomizilCallback.c",
+    "verdict": "stateless",
+    "reason": "Forwards one of three records as status 0, 1 or 2 to a local player and keeps nothing."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ObjAdjustSkills.c",
+    "verdict": "stateless",
+    "reason": "Object use that sends two action 0x82 packets in one call."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ObjDisruptTargetRivals.c",
+    "verdict": "stateless",
+    "reason": "One object use: picks a target and up to three random rivals and applies the effect in the same call."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_PickRandomWorkerHeadSet.c",
+    "verdict": "stateless",
+    "reason": "Random pick of a head set."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_PickWirtshausGuest.c",
+    "verdict": "stateless",
+    "reason": "Rolls one tavern guest into a scratch record; nothing carries over to the next call."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c",
+    "verdict": "machine",
+    "machine": "object-query-setup"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RemoveClientEntityLink.c",
+    "verdict": "stateless",
+    "reason": "One shot cleanup of an object: ends its pending action record, destroys its character and unlinks it from its building."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ReplaceCardSlot.c",
+    "verdict": "machine",
+    "machine": "card-deck-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResetWarehouseStock.c",
+    "verdict": "stateless",
+    "reason": "Sets the quantity of warehouse goods to 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c",
+    "verdict": "part-of",
+    "machine": "card-game-session",
+    "reason": "Computes the winning seat used by the showdown transitions."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDinnerParty.c",
+    "verdict": "stateless",
+    "reason": "Computes favor and cost of a banquet in one call."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResolveDuelHit.c",
+    "verdict": "machine",
+    "machine": "duel-hit-resolution"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RunDuelChallengeAction.c",
+    "verdict": "machine",
+    "machine": "duel-challenge-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
+    "verdict": "machine",
+    "machine": "gebaeude-visit"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c",
+    "verdict": "machine",
+    "machine": "intimidation-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundPostActionsNoop.c",
+    "verdict": "stateless",
+    "reason": "Empty function body, called once from the round update."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+    "verdict": "machine",
+    "machine": "round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ShutdownGameRuntime.c",
+    "verdict": "part-of",
+    "machine": "app-game-session",
+    "reason": "Tears the session down; the app slice machine already covers this step."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c",
+    "verdict": "part-of",
+    "machine": "loot-carry-phase",
+    "reason": "Starts the pick up animation of phase 1."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundPickupAnimation.c",
+    "verdict": "part-of",
+    "machine": "loot-carry-phase",
+    "reason": "Puts the carried object down at the end of phase 2."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+    "verdict": "machine",
+    "machine": "card-game-round"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c",
+    "verdict": "machine",
+    "machine": "city-population"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_StepEntityCandidateRing.c",
+    "verdict": "part-of",
+    "machine": "ai-candidate-ring",
+    "reason": "Advances the ring that the machine seeds and returns the current candidate."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_SubmitCrimeReport.c",
+    "verdict": "part-of",
+    "machine": "crime-report-attempt",
+    "reason": "Gold edition body of the same function."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c",
+    "verdict": "machine",
+    "machine": "timed-object-expiry"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
+    "verdict": "machine",
+    "machine": "ai-slot-upgrade"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
+    "verdict": "machine",
+    "machine": "crime-report-attempt"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
+    "verdict": "machine",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllBuildingLevels.c",
+    "verdict": "part-of",
+    "machine": "title-rank-advance",
+    "reason": "Holds gm_UpdateAllTitles, the loop that calls gm_AdvanceTitle for every character."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllCityMarkets.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Gold twin of gm_UpdateAllTownSeasonPrices, the loop over the towns."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Loop that calls the price update for every town."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
+    "verdict": "machine",
+    "machine": "ambient-animal-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
+    "verdict": "machine",
+    "machine": "ambient-audio"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingGridStats.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "First step of the round change."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c",
+    "verdict": "machine",
+    "machine": "building-smoke-effect"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSubsidies.c",
+    "verdict": "part-of",
+    "machine": "round-update",
+    "reason": "One of the yearly host passes: settles the dole between treasury and residents."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c",
+    "verdict": "part-of",
+    "machine": "city-population"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketAndPrices.c",
+    "verdict": "part-of",
+    "machine": "town-season-price-update",
+    "reason": "Gold twin of gm_UpdateTownSeasonPrices; its difference from native is in the findings."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c",
+    "verdict": "part-of",
+    "machine": "market-foreign-slot",
+    "reason": "Gold twin of gm_UpdateMarketStockSlots."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c",
+    "verdict": "part-of",
+    "machine": "city-population"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDaylightSchedule.c",
+    "verdict": "stateless",
+    "reason": "Fills the six daylight phase times from the season table; the phases themselves are in d3-daylight-phase."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDiceGameState.c",
+    "verdict": "machine",
+    "machine": "dice-game-state"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c",
+    "verdict": "machine",
+    "machine": "disaster-scheduler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c",
+    "verdict": "part-of",
+    "machine": "city-population",
+    "reason": "Round step that moves the population figures toward their target."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityAgingAndTraining.c",
+    "verdict": "machine",
+    "machine": "meisterpruefung-trigger"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c",
+    "verdict": "machine",
+    "machine": "pregnancy-cycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateGraveyardFlags.c",
+    "verdict": "stateless",
+    "reason": "Recomputes bit 1 of +0x20 on every graveyard object from scratch; the old value is cleared without being read."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+    "verdict": "machine",
+    "machine": "market-foreign-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c",
+    "verdict": "machine",
+    "machine": "owner-building-round-pass"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateResidenceOwnerDecor.c",
+    "verdict": "stateless",
+    "reason": "Refreshes the decoration meshes of a residence from the current owner data."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
+    "verdict": "machine",
+    "machine": "combat-unit-task"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTownSeasonPrices.c",
+    "verdict": "machine",
+    "machine": "town-season-price-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+    "verdict": "machine",
+    "machine": "weather-day"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c",
+    "verdict": "part-of",
+    "machine": "weather-day"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c",
+    "verdict": "machine",
+    "machine": "worker-hour-latch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
+    "verdict": "part-of",
+    "machine": "card-game-session"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
+    "verdict": "part-of",
+    "machine": "disaster-scheduler"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
+    "verdict": "machine",
+    "machine": "entity-turn-event-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_hire_wages.c",
+    "verdict": "lookup",
+    "reason": "Maps a building category to a guild slot and returns the hire wage times 3 or 9."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_stat_range.c",
+    "verdict": "lookup",
+    "reason": "Pure switch maps from job or building category numbers to category and id values."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sonnenstrahlen.c",
+    "verdict": "machine",
+    "machine": "d3-sun-rays-fade"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
+    "verdict": "part-of",
+    "machine": "runtime-tb-callback-slots",
+    "reason": "Clears a timer callback slot."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimalSlot.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_BoostRandomBuildingLevel.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ChangeBuildingRoom.c",
+    "verdict": "part-of",
+    "machine": "gebaeude-visit"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+    "verdict": "part-of",
+    "machine": "entity-kind-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DealInitialCards.c",
+    "verdict": "part-of",
+    "machine": "card-deck-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DestroyAmbientAnimal.c",
+    "verdict": "part-of",
+    "machine": "ambient-animal-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_DrawCard.c",
+    "verdict": "part-of",
+    "machine": "card-deck-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_NotifyEntityEventTarget.c",
+    "verdict": "part-of",
+    "machine": "entity-turn-event-handlers-2d-44"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
+    "verdict": "part-of",
+    "machine": "card-game-session"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+    "verdict": "part-of",
+    "machine": "d3-sun-rays-fade"
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_UpdateSunRays.c",
+    "verdict": "part-of",
+    "machine": "d3-sun-rays-fade"
+  }
+]

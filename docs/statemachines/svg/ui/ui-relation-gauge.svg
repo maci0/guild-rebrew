@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1578 766" width="1578" height="766" role="img" aria-labelledby="t d" data-machine="ui-relation-gauge" data-body="0 74 1578 692">
+<title id="t">Person relation gauge widget</title><desc id="d">A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1578" height="766" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · ui · 4 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Person relation gauge widget</text>
+<line class="fa-rule" x1="24" y1="66" x2="773" y2="66"/><line class="fa-rule" x1="805" y1="66" x2="1554" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="789.0" cy="66.0" r="7"/><circle cx="789.0" cy="66.0" r="2.4"/><line x1="796.0" y1="66.0" x2="799.0" y2="66.0"/><line x1="793.9" y1="70.9" x2="796.1" y2="73.1"/><line x1="789.0" y1="73.0" x2="789.0" y2="76.0"/><line x1="784.1" y1="70.9" x2="781.9" y2="73.1"/><line x1="782.0" y1="66.0" x2="779.0" y2="66.0"/><line x1="784.1" y1="61.1" x2="781.9" y2="58.9"/><line x1="789.0" y1="59.0" x2="789.0" y2="56.0"/><line x1="793.9" y1="61.1" x2="796.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M719.0,40.0 C719.0,40.0 719.0,62.0 719.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M719.0,40.0 C719.0,40.0 719.0,62.0 719.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M719.0,128.0 C719.0,150.0 719.0,166.0 719.0,182.0 C719.0,198.0 719.0,214.0 719.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M719.0,128.0 C719.0,150.0 719.0,166.0 719.0,182.0 C719.0,198.0 719.0,214.0 719.0,236.0"/>
+<rect class="fa-lbg" x="691.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="718.5" y="186.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M719.0,280.0 C719.0,302.0 719.0,321.5 719.0,341.0 C719.0,360.5 719.0,380.0 719.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M719.0,280.0 C719.0,302.0 719.0,321.5 719.0,341.0 C719.0,360.5 719.0,380.0 719.0,402.0"/>
+<rect class="fa-lbg" x="667.0" y="324.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="719.0" y="338.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="719.0" y="352.0" text-anchor="middle">/ textId = 0 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M680.0,624.0 C271.0,588.0 271.0,570.0 271.0,558.2 C271.0,546.3 271.0,540.7 271.0,535.0 C271.0,529.3 271.0,523.7 271.0,511.8 C271.0,500.0 271.0,482.0 676.0,446.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M680.0,624.0 C271.0,588.0 271.0,570.0 271.0,558.2 C271.0,546.3 271.0,540.7 271.0,535.0 C271.0,529.3 271.0,523.7 271.0,511.8 C271.0,500.0 271.0,482.0 676.0,446.0"/>
+<rect class="fa-lbg" x="219.0" y="518.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="271.0" y="532.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="271.0" y="546.0" text-anchor="middle">/ textId = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M697.0,446.0 C460.0,482.0 460.0,500.0 460.0,511.8 C460.0,523.7 460.0,529.3 460.0,535.0 C460.0,540.7 460.0,546.3 460.0,558.2 C460.0,570.0 460.0,588.0 699.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M697.0,446.0 C460.0,482.0 460.0,500.0 460.0,511.8 C460.0,523.7 460.0,529.3 460.0,535.0 C460.0,540.7 460.0,546.3 460.0,558.2 C460.0,570.0 460.0,588.0 699.0,624.0"/>
+<rect class="fa-lbg" x="337.0" y="518.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="459.5" y="532.0" text-anchor="middle">[amount != 0 &amp;&amp; !blocked &amp;&amp; role =…]</text>
+<text class="fa-ac" x="459.5" y="546.0" text-anchor="middle">/ textId = 0x1a39 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M719.0,446.0 C719.0,482.0 719.0,508.5 719.0,535.0 C719.0,561.5 719.0,588.0 719.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M719.0,446.0 C719.0,482.0 719.0,508.5 719.0,535.0 C719.0,561.5 719.0,588.0 719.0,624.0"/>
+<rect class="fa-lbg" x="596.0" y="518.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="718.5" y="532.0" text-anchor="middle">[amount != 0 &amp;&amp; !blocked &amp;&amp; role =…]</text>
+<text class="fa-ac" x="718.5" y="546.0" text-anchor="middle">/ textId = 0x1a3a …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M741.0,446.0 C978.0,482.0 978.0,500.0 978.0,511.8 C978.0,523.7 978.0,529.3 978.0,535.0 C978.0,540.7 978.0,546.3 978.0,558.2 C978.0,570.0 978.0,588.0 739.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M741.0,446.0 C978.0,482.0 978.0,500.0 978.0,511.8 C978.0,523.7 978.0,529.3 978.0,535.0 C978.0,540.7 978.0,546.3 978.0,558.2 C978.0,570.0 978.0,588.0 739.0,624.0"/>
+<rect class="fa-lbg" x="855.0" y="518.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="977.5" y="532.0" text-anchor="middle">[amount == 0 &amp;&amp; !blocked &amp;&amp; role =…]</text>
+<text class="fa-ac" x="977.5" y="546.0" text-anchor="middle">/ textId = 0x1a3b …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M763.0,446.0 C1237.0,482.0 1237.0,500.0 1237.0,511.8 C1237.0,523.7 1237.0,529.3 1237.0,535.0 C1237.0,540.7 1237.0,546.3 1237.0,558.2 C1237.0,570.0 1237.0,588.0 759.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M763.0,446.0 C1237.0,482.0 1237.0,500.0 1237.0,511.8 C1237.0,523.7 1237.0,529.3 1237.0,535.0 C1237.0,540.7 1237.0,546.3 1237.0,558.2 C1237.0,570.0 1237.0,588.0 759.0,624.0"/>
+<rect class="fa-lbg" x="1114.0" y="518.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="1236.5" y="532.0" text-anchor="middle">[amount == 0 &amp;&amp; !blocked &amp;&amp; role =…]</text>
+<text class="fa-ac" x="1236.5" y="546.0" text-anchor="middle">/ textId = 0x1a3c …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M784.0,446.0 C1464.0,482.0 1464.0,500.0 1464.0,511.8 C1464.0,523.7 1464.0,529.3 1464.0,535.0 C1464.0,540.7 1464.0,546.3 1464.0,558.2 C1464.0,570.0 1464.0,588.0 778.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M784.0,446.0 C1464.0,482.0 1464.0,500.0 1464.0,511.8 C1464.0,523.7 1464.0,529.3 1464.0,535.0 C1464.0,540.7 1464.0,546.3 1464.0,558.2 C1464.0,570.0 1464.0,588.0 778.0,624.0"/>
+<rect class="fa-lbg" x="1373.0" y="518.0" width="181" height="34" rx="4"/>
+<text class="fa-gd" x="1463.5" y="532.0" text-anchor="middle">[!blocked]</text>
+<text class="fa-ac" x="1463.5" y="546.0" text-anchor="middle">/ segBars = full ? 2 : 0 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M654.0,446.0 C115.0,482.0 115.0,500.0 115.0,511.8 C115.0,523.7 115.0,529.3 115.0,535.0 C115.0,540.7 115.0,546.3 115.0,558.2 C115.0,570.0 115.0,588.0 660.0,624.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M654.0,446.0 C115.0,482.0 115.0,500.0 115.0,511.8 C115.0,523.7 115.0,529.3 115.0,535.0 C115.0,540.7 115.0,546.3 115.0,558.2 C115.0,570.0 115.0,588.0 660.0,624.0"/>
+<rect class="fa-lbg" x="24.0" y="525.0" width="181" height="20" rx="4"/>
+<text class="fa-ac" x="114.5" y="539.0" text-anchor="middle">/ segBars = full ? 2 : 0 …</text>
+</g>
+<circle class="fa-dot" cx="719" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="unbuilt">
+<rect x="632" y="84" width="174" height="44" rx="22"/>
+<text x="719" y="111" text-anchor="middle">Record not built</text>
+</g>
+<g class="fa-state" data-id="empty">
+<rect x="608" y="236" width="221" height="44" rx="22"/>
+<text x="718.5" y="263" text-anchor="middle">0 Frame without person</text>
+</g>
+<g class="fa-state fa-choice" data-id="status-text">
+<rect x="632" y="402" width="174" height="44" rx="22"/>
+<text x="719" y="429" text-anchor="middle">Pick status text</text>
+</g>
+<g class="fa-state" data-id="bound">
+<rect x="640" y="624" width="158" height="44" rx="22"/>
+<text x="719" y="651" text-anchor="middle">1 Person bound</text>
+</g>
+</g></svg>

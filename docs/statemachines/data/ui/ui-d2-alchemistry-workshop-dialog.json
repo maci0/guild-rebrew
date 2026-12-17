@@ -1,0 +1,342 @@
+{
+  "id": "ui-d2-alchemistry-workshop-dialog",
+  "title": "Alchemist contract (workshop) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows the hired alchemist of a Domizil with four skill bars, a training button and a dismiss button. The panel is rebuilt when the running action kind changes or 0x32 game ticks passed. Without an alchemist only a text is shown.",
+  "sources": [
+    {
+      "function": "d2_RunAlchemistryWorkshopDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00585910",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ahm_GetWorkshopOwner(building) returned a record."
+    },
+    {
+      "name": "action_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "idle",
+        "1": "text 0x404b",
+        "2": "text 0x404c with an object name",
+        "3": "text 0x404d with a skill name"
+      },
+      "doc": "What the hired alchemist is doing right now (he_GetActionProgress): idle or one of three tasks, each with its own text."
+    },
+    {
+      "name": "fire_confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ConfirmFireAlchemist returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "progress_shown",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Progress gauge and text of the last frame, same values as action_kind."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAlchemistryWorkshopDialog(building)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "refresh",
+      "label": "Action kind changed or 0x32 ticks passed",
+      "doc": "action_kind differs from the value at entry or gm_GameTicks is above the entry tick + 0x32."
+    },
+    {
+      "id": "skill-button",
+      "label": "One of four skill buttons pressed",
+      "doc": "ids[5]..ids[8]."
+    },
+    {
+      "id": "train-button",
+      "label": "Training button pressed",
+      "doc": "ids[4], text 0x42f9."
+    },
+    {
+      "id": "fire-button",
+      "label": "Dismiss button pressed",
+      "doc": "ids[3], text 0x4049."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Sub dialog returns",
+      "doc": "The nested dialog ended and control is back in this loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Alchemist present?",
+      "kind": "choice",
+      "doc": "The Domizil may or may not have a hired alchemist. The dialog content depends on that."
+    },
+    {
+      "id": "empty",
+      "label": "Open without alchemist",
+      "doc": "Loop identity is d2_ShowAlchemyFormulaBook (line 133)."
+    },
+    {
+      "id": "open",
+      "label": "Workshop panel open",
+      "entry": [
+        "progress_shown = action_kind"
+      ],
+      "doc": "The player sees the hired alchemist with four skill bars, a training button and a dismiss button, plus a progress gauge while he works."
+    },
+    {
+      "id": "recheck",
+      "label": "Reload the alchemist",
+      "kind": "choice",
+      "doc": "After a refresh the alchemist is looked up again, because he may have left or been dismissed in the meantime."
+    },
+    {
+      "id": "skill-confirm",
+      "label": "Skill confirm dialog",
+      "doc": "d2_RunDomizilSkillConfirmDialog(building, workshop, index)."
+    },
+    {
+      "id": "skill-dialog",
+      "label": "Skill training dialog",
+      "doc": "d2_RunDomizilSkillDialog(building, workshop)."
+    },
+    {
+      "id": "fire-confirm",
+      "label": "Dismiss confirmation",
+      "doc": "d2_ConfirmFireAlchemist(building, workshop)."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "calls": [
+        "ahm_GetWorkshopOwner",
+        "he_GetActionProgress",
+        "d2_LoadForm"
+      ],
+      "doc": "The player opens the alchemist contract. The game looks up the hired alchemist and what he is doing.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:111"
+    },
+    {
+      "from": "check",
+      "to": "empty",
+      "guard": "!has_owner",
+      "doc": "No alchemist is hired. The dialog only shows a text saying so.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:126"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_AddWindowValueGauge",
+        "d2_AddWindowTextButton",
+        "d2_DrawSegmentedBar",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "An alchemist is hired. His skill bars and the training and dismiss buttons are drawn.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:137"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the empty contract dialog.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:130"
+    },
+    {
+      "from": "empty",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The empty contract dialog is removed from the screen.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:133"
+    },
+    {
+      "from": "open",
+      "to": "recheck",
+      "event": "refresh",
+      "calls": [
+        "ahm_GetWorkshopOwner"
+      ],
+      "doc": "The alchemist started or finished a task, or some game time passed. The panel is rebuilt so the bars show current values.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:240"
+    },
+    {
+      "from": "recheck",
+      "to": "closed",
+      "guard": "!has_owner",
+      "calls": [
+        "main_RunFrameLoop",
+        "d2_DestroyForm"
+      ],
+      "doc": "The alchemist is gone after the refresh. The dialog closes on its own after one more frame.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:242"
+    },
+    {
+      "from": "recheck",
+      "to": "open",
+      "calls": [
+        "d2_AddWindowValueGauge",
+        "d2_AddWindowTextButton",
+        "d2_DrawSegmentedBar"
+      ],
+      "doc": "The alchemist is still there. His bars and buttons are drawn again with fresh values.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:248"
+    },
+    {
+      "from": "open",
+      "to": "skill-confirm",
+      "event": "skill-button",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunDomizilSkillConfirmDialog"
+      ],
+      "doc": "The player clicks one of the four skills. The panel is hidden and a dialog asks to confirm improving that skill.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:339"
+    },
+    {
+      "from": "skill-confirm",
+      "to": "open",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The skill confirm dialog closed. The contract panel is shown again.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:343"
+    },
+    {
+      "from": "open",
+      "to": "skill-dialog",
+      "event": "train-button",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunDomizilSkillDialog"
+      ],
+      "doc": "The player presses the training button. The panel is hidden and the skill training dialog opens.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:347"
+    },
+    {
+      "from": "skill-dialog",
+      "to": "open",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The training dialog closed. The contract panel is shown again.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:350"
+    },
+    {
+      "from": "open",
+      "to": "fire-confirm",
+      "event": "fire-button",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ConfirmFireAlchemist"
+      ],
+      "doc": "The player presses the dismiss button. The panel is hidden and a dialog asks whether to fire the alchemist.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:352"
+    },
+    {
+      "from": "fire-confirm",
+      "to": "open",
+      "event": "sub-closed",
+      "guard": "fire_confirmed",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player confirmed firing the alchemist. The contract panel has nothing left to show and closes.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:354"
+    },
+    {
+      "from": "fire-confirm",
+      "to": "open",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player kept the alchemist. The contract panel is shown again.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:357"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the contract panel.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:335"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The contract panel is removed and the camera returns to the room.",
+      "src": "d2_RunAlchemistryWorkshopDialog.c:360"
+    }
+  ],
+  "notes": [
+    "The progress gauge and its text are redrawn every frame while action_kind is nonzero (lines 204-239).",
+    "The entry action kind and tick are not updated after a rebuild in the C body, so after 0x32 ticks the panel is rebuilt on every frame."
+  ]
+}

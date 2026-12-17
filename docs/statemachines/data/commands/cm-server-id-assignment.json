@@ -1,0 +1,186 @@
+{
+  "id": "cm-server-id-assignment",
+  "title": "Server assigned ids for created records",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "protocol",
+  "summary": "Commands that create a record must produce the same id on every machine. The server handler writes the next id (and often a random seed) into the packet before relaying it. Each client then adopts that id when it is connected, or uses its own counter when it runs without a server.",
+  "sources": [
+    {
+      "function": "cm_ExAddStraftat",
+      "module": "SERVER",
+      "va": "0x1000f080",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExSetHE",
+      "module": "SERVER",
+      "va": "0x1000ef90",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAllocCutscene",
+      "module": "SERVER",
+      "va": "0x1000f0a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAddStraftat",
+      "module": "GOLDTL",
+      "va": "0x004c9a10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAllocCutscene",
+      "module": "GOLDTL",
+      "va": "0x004c9e20",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAllocThemaPredigt",
+      "module": "GOLDTL",
+      "va": "0x004ca2e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "online",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ClientSocket != -1."
+    },
+    {
+      "name": "server_next",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "The server's counter for this record type."
+    },
+    {
+      "name": "local_next",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "The client's counter."
+    },
+    {
+      "name": "packet_id",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Id field in the packet."
+    },
+    {
+      "name": "used_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Id the client gives the new record."
+    }
+  ],
+  "events": [
+    {
+      "id": "server-exec",
+      "label": "server handler runs",
+      "doc": "The server handles the creation request."
+    },
+    {
+      "id": "client-exec",
+      "label": "client handler runs",
+      "doc": "A client applies the creation command."
+    },
+    {
+      "id": "again",
+      "label": "next request",
+      "doc": "Another record is to be created."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Request queued, id field unset",
+      "doc": "A client has asked for a new record but cannot know which id it will get."
+    },
+    {
+      "id": "stamped",
+      "label": "Server wrote the id into the packet",
+      "doc": "The server has decided the id. The packet now carries it to everybody."
+    },
+    {
+      "id": "adopted",
+      "label": "Client took the server's id",
+      "doc": "The client created the record under the server's id, so it matches all other machines."
+    },
+    {
+      "id": "local",
+      "label": "Client used its own counter",
+      "doc": "Single player: the client numbered the record itself."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "stamped",
+      "event": "server-exec",
+      "actions": [
+        "packet_id = server_next",
+        "server_next++"
+      ],
+      "doc": "The server handles the request and assigns the next free id. Crime id. Same pattern: action chain id (command.c:5529), cutscene id with timeGetTime stamp (command.c:6027), object ids from gm_NextObjectId (for example command.c:3169, 3224, 4710, 6261).",
+      "src": "command.c:5881"
+    },
+    {
+      "from": "stamped",
+      "to": "adopted",
+      "event": "client-exec",
+      "guard": "online",
+      "actions": [
+        "used_id = packet_id",
+        "local_next = packet_id"
+      ],
+      "doc": "The command arrives at a client that is connected to a server. Also command.c:6061 (cutscene), command.c:6310 (sermon topic object), command.c:7011 (building).",
+      "src": "command.c:5935"
+    },
+    {
+      "from": "requested",
+      "to": "local",
+      "event": "client-exec",
+      "guard": "!online",
+      "actions": [
+        "local_next++",
+        "used_id = local_next"
+      ],
+      "src": "command.c:5938",
+      "doc": "There is no server, so the client is its own authority."
+    },
+    {
+      "from": "adopted",
+      "to": "requested",
+      "event": "again",
+      "src": "command.c:5935",
+      "doc": "The next creation request starts the same exchange."
+    },
+    {
+      "from": "local",
+      "to": "requested",
+      "event": "again",
+      "src": "command.c:5938",
+      "doc": "The next creation request is again numbered locally."
+    }
+  ],
+  "notes": [
+    "Handlers that need randomness do the same with a seed: the server stores rand() in the packet and seeds itself, the client seeds from the packet (for example command.c:3225-3227 and cm_ClientExEmployWorker.c:33-39).",
+    "The offline path for the crime id increments first and uses the new value (command.c:5938). Other record types let their allocator advance the counter.",
+    "Offline there is no server step: cm_FlushCommandQueue moves the request straight into the execute queue."
+  ]
+}

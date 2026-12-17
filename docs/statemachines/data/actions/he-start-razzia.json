@@ -1,0 +1,142 @@
+{
+  "id": "he-start-razzia",
+  "title": "Razzia: create decision (kind 0x44)",
+  "level": 4,
+  "parent": "action-razzia",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the Razzia (raid) action. A record with flags & 2 requests state 0 one second ahead; a missing target building also sends a cancel first. Kind 0x44 is HE_RAZZIA (raid by the guards) in he_ActionNames. Create step of the parent machine action-razzia.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartRazzia.c",
+      "function": "he_StartRazzia",
+      "module": "GOLDTL",
+      "va": "0x0054e2d0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 at +0x78 of the action record. Only records with this bit run the decision part of the handler; what sets the bit is outside these files."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, f_ac) returned a building."
+    },
+    {
+      "name": "cancel_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when cm_SendSetHE(-1) was sent before the state 0 request."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "seeded-0",
+      "label": "0 Seeded, no decision",
+      "kind": "final",
+      "doc": "This copy of the record does not decide (flags & 2 clear), so the handler does nothing at all. flags & 2 clear: nothing is written.",
+      "value": "0"
+    },
+    {
+      "id": "cancel-sent",
+      "label": "-1 sent, no return",
+      "kind": "choice",
+      "doc": "The building to be raided is gone and a cancel was sent, but the code keeps going instead of stopping."
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested",
+      "kind": "final",
+      "doc": "The Razzia (raid) is requested to start almost immediately. pending_command_id holds the id of the state 0 command.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "seeded-0",
+      "event": "create",
+      "guard": "!host",
+      "src": "he_StartRazzia.c:29",
+      "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
+    },
+    {
+      "from": "created",
+      "to": "cancel-sent",
+      "event": "create",
+      "guard": "!building_found",
+      "actions": [
+        "cancel_sent = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartRazzia.c:30",
+      "doc": "The target building no longer exists, so the handler asks for the raid to be cancelled."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartRazzia.c:35",
+      "doc": "The target building exists and the raid is started."
+    },
+    {
+      "from": "cancel-sent",
+      "to": "armed",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartRazzia.c:35",
+      "doc": "Because of the missing return a start request follows the cancel request."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x44; the per-step handler is he_RunRazzia, which owns the states after this decision.",
+    "Lines 30 to 37: the missing-building branch has no return, so both cm_SendSetHE(-1) and cm_SendSetHE(0) are sent, in that order. Which one he_RunRazzia sees last depends on command processing outside this file.",
+    "The meaning of flags & 2 is not established in this file."
+  ]
+}

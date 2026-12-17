@@ -1,0 +1,224 @@
+{
+  "id": "ui-d2-trade-search",
+  "title": "Handel suchen (raw material search) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "GOLD only modal dialog (form HANDEL\\HANDEL_SUCHEN) that sends selected workers to search for one of two or three raw goods, action 0x8c. Each frame it recounts the running searches per good and rewrites the button labels.",
+  "sources": [
+    {
+      "function": "d2_OpenTradeSearch",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c",
+      "module": "GOLD",
+      "va": "0x00585030",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) returned nonzero."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Upgrade level of the building. From level 2 on a third raw good can be searched."
+    },
+    {
+      "name": "workers_selected",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 4,
+      "doc": "Entity slots with byte +0x184 set, capped at 4."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "good_count",
+      "role": "output",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of good buttons, 3 from level 2 on."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The search order (packet 0x8c) was sent to the server."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "txt_NoWorkerSelectedMsg was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenTradeSearch(building)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "pick-good",
+      "label": "Good button pressed",
+      "doc": "Player input: good button pressed."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus returns nonzero",
+      "doc": "The server acknowledged the command that was sent."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Owner check",
+      "kind": "choice",
+      "doc": "The building's owner may be blocked from acting (d2_CheckOwnerBlocked). In that case the search dialog is not offered."
+    },
+    {
+      "id": "open",
+      "label": "Dialog open",
+      "doc": "Per frame: sync the production slot grid, recount searches, relabel buttons (lines 152-199)."
+    },
+    {
+      "id": "waiting",
+      "label": "Wait for the command",
+      "doc": "Runs main_RunFrameLoop(0, 0x20007) until the command status is nonzero."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "actions": [
+        "good_count = level >= 2 ? 3 : 2"
+      ],
+      "doc": "The player opens the raw material search in a trade building. A building of level 2 or higher offers three goods, lower levels two.",
+      "src": "d2_OpenTradeSearch.c:79"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "owner_blocked",
+      "doc": "The owner is blocked from giving orders in this building, so no dialog appears.",
+      "src": "d2_OpenTradeSearch.c:99"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_OpenPlayerBar",
+        "d2_ResetBuildingUiSlots",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The dialog appears with one button per raw good, and the HUD switches to the player bar so workers can be selected.",
+      "src": "d2_OpenTradeSearch.c:121"
+    },
+    {
+      "from": "open",
+      "to": "waiting",
+      "event": "pick-good",
+      "guard": "workers_selected != 0",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player picks a good with workers selected. The search order is sent and the dialog waits for the server to accept it.",
+      "src": "d2_OpenTradeSearch.c:234"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-good",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The player picks a good without any worker selected. A message box says nobody is selected and the dialog stays open.",
+      "src": "d2_OpenTradeSearch.c:247"
+    },
+    {
+      "from": "waiting",
+      "to": "open",
+      "event": "command-done",
+      "calls": [
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The server processed the search order. The worker selection is cleared and the dialog takes input again.",
+      "src": "d2_OpenTradeSearch.c:238"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_OpenTradeSearch.c:253"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "sv_ClearObjectSelection",
+        "d2_RestoreHudAfterDialog",
+        "d2_FreeWindowSlot",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
+      "src": "d2_OpenTradeSearch.c:151"
+    }
+  ],
+  "notes": [
+    "No GOLDTL row exists for this function in functions.tsv.",
+    "Prototype category 0x1f offers goods 0x293, 0x294, 0x295, every other category 0x225, 0x226, 0x227 (lines 81-98).",
+    "The right button is only read in frames without a button action (else-if at line 253).",
+    "When cm_SendCopyEntityData returns -1 the wait is skipped (line 236)."
+  ]
+}

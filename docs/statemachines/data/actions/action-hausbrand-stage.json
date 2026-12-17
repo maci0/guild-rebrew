@@ -1,0 +1,149 @@
+{
+  "id": "action-hausbrand-stage",
+  "title": "Hausbrand fire stage counter",
+  "level": 4,
+  "parent": "action-hausbrand",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Byte +0xb4 of a Hausbrand action counts the fire stages lit so far. Each call of he_RunHausbrand in action_state 0 lights the next stage on the building and increments the byte; at 3 the action moves on to burning. Kind 0x4f is HE_EVT_BRAND (event: fire) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->f_b4.u8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c",
+      "function": "he_RunHausbrand",
+      "module": "GOLDTL",
+      "va": "0x0056cfc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartHausbrand.c",
+      "function": "he_StartHausbrand",
+      "module": "GOLDTL",
+      "va": "0x0056ce70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building has a scene object."
+    },
+    {
+      "name": "local_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building slot is gm_LocalPlayerSlot."
+    },
+    {
+      "name": "announce",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x104 of the action is nonzero. Gates the stage 0 message box."
+    },
+    {
+      "name": "message_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x5ed with text 0x42d6 was shown to the local player."
+    },
+    {
+      "name": "loop_sound",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The looped fire sound str_Brand_l is attached to the building."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunHausbrand(action) in state 0",
+      "doc": "One call while action_state is 0 and the building exists."
+    }
+  ],
+  "initial": "st0",
+  "states": [
+    {
+      "id": "st0",
+      "label": "0 Not burning",
+      "value": "0",
+      "doc": "The building is about to catch fire, but no flame is visible yet. he_StartHausbrand sets the stage byte to 0."
+    },
+    {
+      "id": "st1",
+      "label": "1 Flash flame",
+      "value": "1",
+      "doc": "Effect at dummy_FAHNE."
+    },
+    {
+      "id": "st2",
+      "label": "2 Smoke and helpers",
+      "value": "2",
+      "doc": "Effect at dummy_RAUCH_0. Residents were sent for water."
+    },
+    {
+      "id": "st3",
+      "label": "3 Full fire",
+      "value": "3",
+      "doc": "Effect at dummy_BRAND. The next call in state 0 moves action_state to 1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "st0",
+      "to": "st1",
+      "event": "tick",
+      "actions": [
+        "message_shown = has_scene && local_owner && announce"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_PlayObjectSound",
+        "d3snd_QueueSound",
+        "he_MessageBoxQuickjump",
+        "evt_LoadGfxScript"
+      ],
+      "doc": "Sound str_Stichflamme_s on the building. For the local owner also the queued sound str_Brand_Betroffen and, when +0x104 is set, message 0x5ed. Effect script at dummy_FAHNE.",
+      "src": "he_RunHausbrand.c:224"
+    },
+    {
+      "from": "st1",
+      "to": "st2",
+      "event": "tick",
+      "actions": [
+        "loop_sound = has_scene"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_AttachSoundSource",
+        "d3snd_PlaySource",
+        "evt_LoadGfxScript",
+        "gm_FindNearestBuildingByKind",
+        "ch_StartMovement"
+      ],
+      "doc": "Looped sound str_Brand_l. Effect script at dummy_RAUCH_0. On the master instance the residents are collected as helpers (the helper block tests the stage before the increment, line 199).",
+      "src": "he_RunHausbrand.c:224"
+    },
+    {
+      "from": "st2",
+      "to": "st3",
+      "event": "tick",
+      "calls": [
+        "evt_LoadGfxScript"
+      ],
+      "doc": "Effect script at dummy_BRAND.",
+      "src": "he_RunHausbrand.c:224"
+    }
+  ],
+  "notes": [
+    "Each effect is placed at the named dummy object, or at dummy_FAHNE when that is missing, with a random offset of up to 32 units in x and z and 20 units lower (he_RunHausbrand.c:150 to 177).",
+    "Without a scene object no effect or sound starts but the byte still counts up on instances without flags bit 2."
+  ]
+}

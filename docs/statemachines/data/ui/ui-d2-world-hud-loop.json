@@ -1,0 +1,330 @@
+{
+  "id": "ui-d2-world-hud-loop",
+  "title": "World HUD loop (town view)",
+  "level": 2,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Main loop of the 3D town view. Setup saves the mouse bounds and starts ambience; each frame handles jail, camera, chimney smoke, the build button, entering the selected building and the pending building entry flag; teardown restores cursor and bounds.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
+      "function": "d2_RunWorldHudLoop",
+      "module": "GOLDTL",
+      "va": "0x0059a340",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "uiFlag1",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetEntityUiFlags(local player, selected building) has bit 1."
+    },
+    {
+      "name": "locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building byte +0x5a has bit 1."
+    },
+    {
+      "name": "hasInterior",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityType(building) != 0."
+    },
+    {
+      "name": "warehouse",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_IsWarehouse(building) != 0."
+    },
+    {
+      "name": "tutorialOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchTutorialEvent returns 1 (event 0x1b for interiors, 0x19 for visits)."
+    },
+    {
+      "name": "haveObjekt",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_EnteredBuildingObjekt is not null."
+    },
+    {
+      "name": "insidePending",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InsideBuildingActive."
+    },
+    {
+      "name": "inHud",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_InWorldHud and d3snd_AmbientEnabled."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "d2_RunWorldHudLoop is entered."
+    },
+    {
+      "id": "frame",
+      "label": "HUD frame",
+      "doc": "One frame of the town view."
+    },
+    {
+      "id": "build-btn",
+      "label": "Info panel build button clicked",
+      "doc": "d2_DialogButtonAction != -1 and d2_CurrentElementId == d2_InfoPanelBuildBtnId."
+    },
+    {
+      "id": "enter-click",
+      "label": "Click or drag on the selected building",
+      "doc": "The hovered building is the selected one and io_LeftButtonDragLock is set, or the left button was clicked with cursor state 0xb."
+    },
+    {
+      "id": "request-entry",
+      "label": "d2_InsideBuildingActive set by other code",
+      "doc": "Code outside this loop marks a building as entered."
+    },
+    {
+      "id": "dbl-click",
+      "label": "Double click on a hovered building",
+      "doc": "The player double clicks a building."
+    },
+    {
+      "id": "returned",
+      "label": "Nested screen returns",
+      "doc": "The nested screen has closed."
+    },
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The town view frame loop ends."
+    }
+  ],
+  "initial": "setup",
+  "states": [
+    {
+      "id": "setup",
+      "label": "Setup",
+      "doc": "Resets the world scene, rebuilds floor geometry if dirty, saves mouse bounds. With client mode bit 4 it may open d2_ChooseWappen; with bit 1 on turn tick 1 it snaps the camera to the first own building that is not the residence."
+    },
+    {
+      "id": "town",
+      "label": "Town view frame loop",
+      "doc": "Loop flags 0x67fff. Calls lc_PlayerInJail while the jail byte is positive, d3_UpdateCameraController, d3_HandleCameraLevelKey and d2_HandleMarketSquareObjects each frame.",
+      "machine": "ui-d2-world-hud-smoke-phase"
+    },
+    {
+      "id": "build-menu",
+      "label": "In d2_ShowBuildingMenu",
+      "machine": "ui-d2-building-menu",
+      "doc": "The player is choosing a building to construct."
+    },
+    {
+      "id": "interior",
+      "label": "In d2_EnterGebaeudeInterior",
+      "doc": "Building interior screen."
+    },
+    {
+      "id": "visit",
+      "label": "In gm_RunGebaeudeVisit",
+      "doc": "Visit of a building without an own interior HUD."
+    },
+    {
+      "id": "teardown",
+      "label": "Teardown",
+      "doc": "Stops ambience, clears tooltip, banner and selection, resets cursor state, restores the saved mouse bounds and calls main_RunFrameLoop(0, 0x67fff).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "setup",
+      "to": "town",
+      "event": "call",
+      "actions": [
+        "inHud = 1"
+      ],
+      "calls": [
+        "d3_ResetWorldSceneState",
+        "d2_ChooseWappen",
+        "snd_PlayMarketAmbient",
+        "tb_SetCallbackPaused"
+      ],
+      "src": "d2_RunWorldHudLoop.c:78",
+      "doc": "The player arrives in the town view. Ambient sound starts and the game clock runs."
+    },
+    {
+      "from": "town",
+      "to": "build-menu",
+      "event": "build-btn",
+      "calls": [
+        "d2_ShowBuildingMenu"
+      ],
+      "src": "d2_RunWorldHudLoop.c:178",
+      "doc": "The player presses the build button in the info panel."
+    },
+    {
+      "from": "build-menu",
+      "to": "town",
+      "event": "returned",
+      "src": "d2_RunWorldHudLoop.c:179",
+      "doc": "The player has closed the build menu and is back in the town view."
+    },
+    {
+      "from": "town",
+      "to": "interior",
+      "event": "enter-click",
+      "guard": "uiFlag1 && !locked && hasInterior && tutorialOk",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "d2_EnterGebaeudeInterior"
+      ],
+      "src": "d2_RunWorldHudLoop.c:189",
+      "doc": "The player clicks the selected building to go inside, and it has an interior the player may enter."
+    },
+    {
+      "from": "town",
+      "to": "visit",
+      "event": "enter-click",
+      "guard": "uiFlag1 && !locked && !warehouse && tutorialOk",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "gm_RunGebaeudeVisit"
+      ],
+      "doc": "Also taken when the building has an interior but tutorial event 0x1b was refused.",
+      "src": "d2_RunWorldHudLoop.c:192"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "request-entry",
+      "actions": [
+        "insidePending = 1"
+      ],
+      "src": "d2_RunWorldHudLoop.c:203",
+      "doc": "Another part of the game asks the town view to walk into a building."
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "frame",
+      "guard": "insidePending && !haveObjekt",
+      "actions": [
+        "insidePending = 0"
+      ],
+      "calls": [
+        "d3_FocusCameraOnEntity"
+      ],
+      "src": "d2_RunWorldHudLoop.c:227",
+      "doc": "The requested building has no entry object, so the camera only centres on it."
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "frame",
+      "guard": "insidePending && locked",
+      "actions": [
+        "insidePending = 0"
+      ],
+      "src": "d2_RunWorldHudLoop.c:207",
+      "doc": "The requested building is locked, so the request is dropped."
+    },
+    {
+      "from": "town",
+      "to": "interior",
+      "event": "frame",
+      "guard": "insidePending && hasInterior",
+      "calls": [
+        "d3_SnapCameraToEntity",
+        "d2_EnterGebaeudeInterior"
+      ],
+      "doc": "The flag is not cleared on this path.",
+      "src": "d2_RunWorldHudLoop.c:211"
+    },
+    {
+      "from": "town",
+      "to": "visit",
+      "event": "frame",
+      "guard": "insidePending && !warehouse",
+      "calls": [
+        "d3_SnapCameraToEntity",
+        "gm_RunGebaeudeVisit"
+      ],
+      "doc": "The flag is not cleared on this path.",
+      "src": "d2_RunWorldHudLoop.c:215"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "frame",
+      "guard": "insidePending && warehouse",
+      "actions": [
+        "insidePending = 0"
+      ],
+      "calls": [
+        "d3_FocusCameraOnEntity"
+      ],
+      "src": "d2_RunWorldHudLoop.c:219",
+      "doc": "The requested building is a warehouse, which has no visit screen, so the camera only centres on it."
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "dbl-click",
+      "calls": [
+        "d3_FocusCameraOnEntity"
+      ],
+      "doc": "Needs the right button up and no active camera animation.",
+      "src": "d2_RunWorldHudLoop.c:175"
+    },
+    {
+      "from": "interior",
+      "to": "town",
+      "event": "returned",
+      "src": "d2_RunWorldHudLoop.c:233",
+      "doc": "The player has left the building interior."
+    },
+    {
+      "from": "visit",
+      "to": "town",
+      "event": "returned",
+      "src": "d2_RunWorldHudLoop.c:233",
+      "doc": "The building visit has ended."
+    },
+    {
+      "from": "town",
+      "to": "teardown",
+      "event": "exit",
+      "actions": [
+        "inHud = 0"
+      ],
+      "calls": [
+        "snd_StopMarketAmbient",
+        "sv_ResetSelectionState",
+        "io_SetMouseCursorPos"
+      ],
+      "src": "d2_RunWorldHudLoop.c:235",
+      "doc": "The town view ends, for example on leaving the game or entering a full screen mode."
+    }
+  ],
+  "notes": [
+    "On the pending entry paths that enter an interior or a visit, d2_InsideBuildingActive is left set by this function; whoever clears it is outside this file.",
+    "GOLD is 1445 bytes, GOLDTL and GOLDDETL 1443; GOLD casts the cursor position to short.",
+    "main_BaseFrameLoopDepth is set to main_FrameLoopDepth every frame."
+  ]
+}

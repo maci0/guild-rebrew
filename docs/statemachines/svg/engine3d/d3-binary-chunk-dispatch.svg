@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 841 375" width="841" height="375" role="img" aria-labelledby="t d" data-machine="d3-binary-chunk-dispatch" data-body="0 74 841 301">
+<title id="t">Binary model chunk dispatcher</title><desc id="d">d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="841" height="375" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · engine3d · 2 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Binary model chunk dispatcher</text>
+<line class="fa-rule" x1="24" y1="66" x2="404.5" y2="66"/><line class="fa-rule" x1="436.5" y1="66" x2="817" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="420.5" cy="66.0" r="7"/><circle cx="420.5" cy="66.0" r="2.4"/><line x1="427.5" y1="66.0" x2="430.5" y2="66.0"/><line x1="425.4" y1="70.9" x2="427.6" y2="73.1"/><line x1="420.5" y1="73.0" x2="420.5" y2="76.0"/><line x1="415.6" y1="70.9" x2="413.4" y2="73.1"/><line x1="413.5" y1="66.0" x2="410.5" y2="66.0"/><line x1="415.6" y1="61.1" x2="413.4" y2="58.9"/><line x1="420.5" y1="59.0" x2="420.5" y2="56.0"/><line x1="425.4" y1="61.1" x2="427.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,190.0 C40.0,190.0 62.0,190.0 84.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,190.0 C40.0,190.0 62.0,190.0 84.0,190.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M352.0,201.0 C374.0,253.0 385.0,253.0 408.8,253.0 C432.5,253.0 469.0,253.0 505.5,253.0 C542.0,253.0 578.5,253.0 602.3,253.0 C626.0,253.0 637.0,253.0 659.0,201.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,201.0 C374.0,253.0 385.0,253.0 408.8,253.0 C432.5,253.0 469.0,253.0 505.5,253.0 C542.0,253.0 578.5,253.0 602.3,253.0 C626.0,253.0 637.0,253.0 659.0,201.0"/>
+<rect class="fa-lbg" x="450.0" y="228.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="505.5" y="242.0" text-anchor="middle">token-read</text>
+<text class="fa-gd" x="505.5" y="256.0" text-anchor="middle">[token == 0x27]</text>
+<text class="fa-ac" x="505.5" y="270.0" text-anchor="middle">/ depth -= 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M352.0,190.0 C374.0,190.0 439.8,190.0 505.5,190.0 C571.3,190.0 637.0,190.0 659.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,190.0 C374.0,190.0 439.8,190.0 505.5,190.0 C571.3,190.0 637.0,190.0 659.0,190.0"/>
+<rect class="fa-lbg" x="396.0" y="165.0" width="219" height="48" rx="4"/>
+<text class="fa-ev" x="505.5" y="179.0" text-anchor="middle">token-read</text>
+<text class="fa-gd" x="505.5" y="193.0" text-anchor="middle">[token == 0x2f || token == 0x2b]</text>
+<text class="fa-ac" x="505.5" y="207.0" text-anchor="middle">/ depth -= 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M352.0,179.0 C374.0,127.0 385.0,127.0 408.8,127.0 C432.5,127.0 469.0,127.0 505.5,127.0 C542.0,127.0 578.5,127.0 602.3,127.0 C626.0,127.0 637.0,127.0 659.0,179.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M352.0,179.0 C374.0,127.0 385.0,127.0 408.8,127.0 C432.5,127.0 469.0,127.0 505.5,127.0 C542.0,127.0 578.5,127.0 602.3,127.0 C626.0,127.0 637.0,127.0 659.0,179.0"/>
+<rect class="fa-lbg" x="450.0" y="102.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="505.5" y="116.0" text-anchor="middle">token-read</text>
+<text class="fa-gd" x="505.5" y="130.0" text-anchor="middle">[token == 0x28]</text>
+<text class="fa-ac" x="505.5" y="144.0" text-anchor="middle">/ depth -= 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M198.9,168.0 C198.9,158.0 208.4,155.0 218.0,155.0 C227.6,155.0 237.1,158.0 237.1,168.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.9,168.0 C198.9,158.0 208.4,155.0 218.0,155.0 C227.6,155.0 237.1,158.0 237.1,168.0"/>
+<rect class="fa-lbg" x="162.5" y="118.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="218.0" y="132.0" text-anchor="middle">token-read</text>
+<text class="fa-gd" x="218.0" y="146.0" text-anchor="middle">[known &amp;&amp; leaf]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M160.6,168.0 C160.6,104.0 189.3,101.0 218.0,101.0 C246.7,101.0 275.4,104.0 275.4,168.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M160.6,168.0 C160.6,104.0 189.3,101.0 218.0,101.0 C246.7,101.0 275.4,104.0 275.4,168.0"/>
+<rect class="fa-lbg" x="177.5" y="64.0" width="81" height="34" rx="4"/>
+<text class="fa-ev" x="218.0" y="78.0" text-anchor="middle">token-read</text>
+<text class="fa-gd" x="218.0" y="92.0" text-anchor="middle">[known]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M122.3,168.0 C122.3,50.0 170.1,47.0 218.0,47.0 C265.9,47.0 313.7,50.0 313.7,168.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M122.3,168.0 C122.3,50.0 170.1,47.0 218.0,47.0 C265.9,47.0 313.7,50.0 313.7,168.0"/>
+<rect class="fa-lbg" x="177.5" y="24.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="218.0" y="38.0" text-anchor="middle">token-read</text>
+</g>
+<circle class="fa-dot" cx="32" cy="190" r="6"/>
+<g class="fa-state fa-initial" data-id="reading">
+<rect x="84" y="168" width="268" height="44" rx="22"/>
+<text x="218" y="195" text-anchor="middle">Reading tokens of this block</text>
+</g>
+<g class="fa-state fa-final" data-id="returned">
+<rect x="659" y="168" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="662.5" y="171.5" width="151" height="37" rx="18.5"/>
+<text x="738" y="195" text-anchor="middle">Block finished</text>
+</g>
+</g></svg>

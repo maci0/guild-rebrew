@@ -1,0 +1,158 @@
+{
+  "id": "msx-ail-lifecycle",
+  "title": "Miles Sound System startup flag",
+  "level": 2,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "msx_Initialized guards every msx wrapper around the Miles Sound System (AIL). msx_InitAIL sets it to -1 after AIL_startup and msx_ShutdownAIL clears it after closing all streams, samples and wave drivers. Every other wrapper returns -1 while it is 0.",
+  "stateVar": "msx_Initialized",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_InitAIL.c",
+      "function": "msx_InitAIL",
+      "module": "GOLDTL",
+      "va": "0x0042a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ShutdownAIL.c",
+      "function": "msx_ShutdownAIL",
+      "module": "GOLDTL",
+      "va": "0x0042a0b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
+      "function": "msx_CloseAllWaveDrivers",
+      "module": "GOLDTL",
+      "va": "0x0042a350",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
+      "function": "msx_CloseAllStreams",
+      "module": "GOLDTL",
+      "va": "0x0042ad00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result reported to the caller: 0 success, -1 failure."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "msx_InitAIL()",
+      "doc": "Game start: bring up the sound library."
+    },
+    {
+      "id": "shutdown",
+      "label": "msx_ShutdownAIL()",
+      "doc": "Game exit: close everything and stop the sound library."
+    },
+    {
+      "id": "wrapper-call",
+      "label": "any other msx_ wrapper",
+      "doc": "Any stream, sample or driver call made by the game."
+    }
+  ],
+  "initial": "down",
+  "states": [
+    {
+      "id": "down",
+      "label": "0 AIL down",
+      "value": "0",
+      "doc": "The Miles sound library is not running. Every sound call of the game fails quietly with -1."
+    },
+    {
+      "id": "up",
+      "label": "-1 AIL started",
+      "value": "-1",
+      "machine": "msx-wave-driver",
+      "doc": "The Miles sound library is running. Wave drivers, streams and samples can be opened."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "down",
+      "to": "up",
+      "event": "init",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "MSS_auto_cleanup",
+        "AIL_startup",
+        "AIL_last_error"
+      ],
+      "src": "msx_InitAIL.c:19",
+      "doc": "The sound library is started once at game start."
+    },
+    {
+      "from": "up",
+      "to": "up",
+      "event": "init",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_InitAIL.c:22",
+      "doc": "A second start request is refused because the library already runs."
+    },
+    {
+      "from": "up",
+      "to": "down",
+      "event": "shutdown",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "msx_CloseAllStreams",
+        "msx_ReleaseAllWaveSamples",
+        "msx_CloseAllWaveDrivers",
+        "AIL_shutdown"
+      ],
+      "src": "msx_ShutdownAIL.c:19",
+      "doc": "All streams, samples and wave drivers are closed and the library is shut down."
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "shutdown",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_ShutdownAIL.c:22",
+      "doc": "A shutdown without a running library is refused."
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "wrapper-call",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "Example: msx_StartStream. All handle wrappers share this test.",
+      "src": "msx_StartStream.c:22"
+    },
+    {
+      "from": "up",
+      "to": "up",
+      "event": "wrapper-call",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The game uses one of the sound functions while the library is running, and the call is passed on. Returns -1 instead when the handle is not in the game's handle tables.",
+      "src": "msx_StartStream.c:15"
+    }
+  ],
+  "notes": [
+    "msx_CloseAllWaveDrivers walks all 4 entries of msx_WaveDrivers and returns -1 when any msx_ReleaseWaveDriver fails. msx_CloseAllStreams closes every nonzero entry of msx_StreamHandles for every open driver."
+  ]
+}

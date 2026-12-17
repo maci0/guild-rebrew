@@ -1,0 +1,333 @@
+{
+  "id": "ui-dialog-loop",
+  "title": "Modal dialog run loop",
+  "level": 2,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "protocol",
+  "summary": "Shared run loop of every modal 2D dialog (d2_Run*, d2_Open*, cut_Run*). The dialog loads a form, then calls main_RunFrameLoop(handler, flags) once per frame. The first call pushes the handler on main_FrameHandlerStack, later calls return 1 while the handler is on top. The dialog body reads d2_DialogButtonAction and d2_CurrentElementId, and ends the loop by writing d2_DialogCloseRequested. The next call pops the handler and returns 0, after which the dialog destroys its form.",
+  "sources": [
+    {
+      "function": "main_RunFrameLoop",
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_ProcessMouseInput",
+      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474e80",
+      "basis": "native"
+    },
+    {
+      "function": "d2_ChoosePlayerCount",
+      "file": "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c",
+      "module": "GOLDTL",
+      "va": "0x00539380",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. Number of handler levels that still have to return. Each popped handler takes one.",
+      "min": 0
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "main_FrameLoopDepth, counted from the level below this dialog.",
+      "min": 0
+    },
+    {
+      "name": "on_stack_elsewhere",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The handler address is already stored in one of the 128 stack slots."
+    },
+    {
+      "name": "mouse_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 4: d2_ProcessMouseInput runs this frame."
+    },
+    {
+      "name": "left_click",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonPressed."
+    },
+    {
+      "name": "hit_action",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_HitTestGui result stored in d2_HoveredControlId. -1 means no control was hit."
+    },
+    {
+      "name": "clickable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hit control has field +0x58 or +0x5c set and its kind is not 0x45 (slider)."
+    },
+    {
+      "name": "unwind_levels",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Value an outside caller writes to d2_DialogCloseRequested, for example main_FrameLoopDepth - main_BaseFrameLoopDepth.",
+      "min": 1
+    },
+    {
+      "name": "button_action",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction read by the dialog body. -1 means no button this frame."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of main_RunFrameLoop. 0 ends the dialog loop."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "Dialog function entered",
+      "doc": "d2_LoadForm, a centering call, d2_SetForm and control setup."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop(handler, flags)",
+      "doc": "One call from the dialog loop condition."
+    },
+    {
+      "id": "request-close",
+      "label": "Dialog body writes d2_DialogCloseRequested = 1",
+      "doc": "Typical causes: right button released, Escape, a button action."
+    },
+    {
+      "id": "request-unwind",
+      "label": "Outside code writes d2_DialogCloseRequested",
+      "doc": "Jail cutscene rule, cutscene start, round end and d2_EnterBuildingObjekt close several nested dialogs at once."
+    },
+    {
+      "id": "destroy",
+      "label": "Dialog frees its form",
+      "doc": "d2_DestroyForm or d2_FreeWindowSlot after the loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Dialog not running",
+      "doc": "No dialog of this kind is open. The player sees the screen below it (world, menu or another dialog)."
+    },
+    {
+      "id": "form-loaded",
+      "label": "Form loaded, handler not registered",
+      "doc": "Dialogs written as do/while run their body once in this state before the first main_RunFrameLoop call."
+    },
+    {
+      "id": "register",
+      "label": "First call: register handler",
+      "kind": "choice",
+      "doc": "The first frame call decides whether the dialog may start: a pending close request or a handler that is already running refuses it."
+    },
+    {
+      "id": "running",
+      "label": "Handler on top of the stack",
+      "doc": "Each frame: window messages, input queue, mouse hit test, game update, render, present. The body runs after each call that returned 1.",
+      "machine": "ui-dialog-button-action"
+    },
+    {
+      "id": "returned",
+      "label": "main_RunFrameLoop returned 0",
+      "doc": "The loop condition failed. The dialog function continues behind its loop."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "kind": "final",
+      "doc": "The dialog windows are gone and the function returns its result to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "form-loaded",
+      "event": "open",
+      "actions": [
+        "button_action = -1",
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_GetWindowListItem",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The dialog builds its windows from a form file and fills in texts and buttons. The player sees the dialog appear.",
+      "src": "d2_ChoosePlayerCount.c:51"
+    },
+    {
+      "from": "form-loaded",
+      "to": "register",
+      "event": "frame",
+      "actions": [
+        "button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action"
+      ],
+      "calls": [
+        "main_PumpWindowMessages",
+        "io_PopQueuedInputState",
+        "io_ClearInputState",
+        "d2_ProcessMouseInput"
+      ],
+      "doc": "The handler differs from the stack top, so io_ClearInputState runs first (line 230).",
+      "src": "main_RunFrameLoop.c:246"
+    },
+    {
+      "from": "register",
+      "to": "returned",
+      "guard": "close_requested != 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "A pending close request refuses the registration. The handler is not pushed and the counter is not decremented.",
+      "src": "main_RunFrameLoop.c:260"
+    },
+    {
+      "from": "register",
+      "to": "returned",
+      "guard": "on_stack_elsewhere",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Message MASTER: Function already registrated.",
+      "src": "main_RunFrameLoop.c:268"
+    },
+    {
+      "from": "register",
+      "to": "running",
+      "actions": [
+        "depth++",
+        "ret = 1"
+      ],
+      "doc": "The dialog becomes the active modal layer: it is pushed on the handler stack and the loop body starts to run.",
+      "src": "main_RunFrameLoop.c:275"
+    },
+    {
+      "from": "running",
+      "to": "returned",
+      "event": "frame",
+      "guard": "close_requested != 0",
+      "actions": [
+        "close_requested--",
+        "depth--",
+        "ret = 0"
+      ],
+      "doc": "The stack slot is cleared and main_FrameLoopDepth decremented. A counter above 1 stays nonzero and also ends the enclosing loops.",
+      "src": "main_RunFrameLoop.c:279"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame",
+      "actions": [
+        "button_action = mouse_flag ? ((left_click && hit_action != -1 && clickable) ? hit_action : (left_click ? button_action : -1)) : button_action",
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_ProcessMouseInput",
+        "he_RunQueuedActions",
+        "d2_RenderAllElements",
+        "io_PollMouseInput",
+        "d3_PresentFrame"
+      ],
+      "doc": "A normal frame while the dialog is open: input is polled, the game and the screen are updated, and the body may react to a button.",
+      "src": "main_RunFrameLoop.c:257"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "request-close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The dialog decides to close, for example after a right click, Escape or a pressed button. The close takes effect at the next frame call.",
+      "src": "d2_ChoosePlayerCount.c:67"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "request-unwind",
+      "actions": [
+        "close_requested = unwind_levels"
+      ],
+      "doc": "Outside code asks for open dialogs to close while this dialog is not running. The request stays pending and blocks the next dialog from starting.",
+      "src": "main_RunFrameLoop.c:240"
+    },
+    {
+      "from": "form-loaded",
+      "to": "form-loaded",
+      "event": "request-unwind",
+      "actions": [
+        "close_requested = unwind_levels"
+      ],
+      "doc": "A close request arrives after the form was built but before the first frame call. The dialog will not register and ends at once.",
+      "src": "main_RunFrameLoop.c:240"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "request-unwind",
+      "actions": [
+        "close_requested = unwind_levels"
+      ],
+      "calls": [
+        "cut_FindCutsceneById",
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Line 240: local player in entity state 6 or 7 with a kind 8 cutscene. Line 301: cut_UpdateCutscenes with main_AdvanceDialogActive. Line 590: round end while d2_RunWorldHudLoop is on top.",
+      "src": "main_RunFrameLoop.c:240"
+    },
+    {
+      "from": "returned",
+      "to": "closed",
+      "event": "destroy",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_FreeWindowSlot"
+      ],
+      "doc": "The dialog removes its windows from the screen and returns.",
+      "src": "d2_ChoosePlayerCount.c:80"
+    }
+  ],
+  "notes": [
+    "main_RunFrameLoop is RELOC in GOLDTL and GOLDDETL and a stub in GOLD (0x005309d0). The GOLD loop was not read.",
+    "d2_ProcessMouseInput is SIZE_MISMATCH. The write of d2_DialogButtonAction was read from GOLDTL 0x00474f2a..0x004750fc and matches the C body.",
+    "d2_ChoosePlayerCount stands in for the dialog side of the protocol. Every d2_Run* dialog repeats lines 51 to 80 with its own form and buttons.",
+    "Button action codes used by the dialogs: 1 is cancel in all editions, the accept code is 2 in GOLDTL and GOLDDETL and 0 in GOLD (see the *_ACCEPT macros in the dialog files).",
+    "A call with handler 0 never touches the stack and always returns 1 (main_RunFrameLoop.c:289). Fade loops and command waits use it.",
+    "The frame mask (flags) selects what a frame does: 1 game actions, 4 mouse, 0x40 3D scene, 0x80 2D render and present, 0x100 building camera, 0x2000 hotkeys and pause menu, 0x10000 no cutscenes and no round end. Common masks are 0x677c7 (dialog over the world) and 0x24087 (menu)."
+  ]
+}

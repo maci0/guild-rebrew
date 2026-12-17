@@ -1,0 +1,200 @@
+{
+  "id": "ai-entity-turn-scheduler",
+  "title": "AI entity turn scheduler",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Spreads the computer players' decision turns over game time. Each game tick it converts the elapsed game minutes into a number of entity slots to visit (12.8 per minute, so all 768 slots in one hour) and continues round robin from the saved cursor. It runs between hour 6 and hour 22 only.",
+  "stateVar": "ai_NextTurnEntityIndex",
+  "sources": [
+    {
+      "function": "ai_StepEntityTurns",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c",
+      "module": "GOLDTL",
+      "va": "0x0047da10",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_UpdateEntityTurn",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
+      "module": "GOLDTL",
+      "va": "0x0047d810",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "minutes",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "doc": "gm_GetElapsedMinutes(ai_LastTurnTimestamp, now)."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour of gm_GameTime."
+    },
+    {
+      "name": "new_day",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_LastTurnTimestamp.unit_0 < now.unit_0: the saved timestamp is from an earlier time unit (day)."
+    },
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 767,
+      "doc": "ai_NextTurnEntityIndex: next entity slot to visit."
+    },
+    {
+      "name": "carry5",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "ai_TurnCarryAccumulator in fifths: fractional slots carried to the next tick."
+    },
+    {
+      "name": "visited",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of entity slots visited by this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ai_StepEntityTurns()",
+      "doc": "Called once per game tick from cm_ExAdvanceGameTick while ai_TickEnabled is set."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting for the next tick",
+      "doc": "Between ticks. The cursor and the fractional carry keep their values."
+    },
+    {
+      "id": "gate",
+      "label": "Time gate",
+      "doc": "The computer players only think during the day and only when game time has advanced.",
+      "kind": "choice"
+    },
+    {
+      "id": "budget",
+      "label": "How many slots this tick?",
+      "doc": "Elapsed minutes become a number of slots. A gap of more than an hour is capped at one full round.",
+      "kind": "choice"
+    },
+    {
+      "id": "visit",
+      "label": "Visit slots",
+      "doc": "The scheduler walks the slots from the cursor. Each used slot gets its Meister objects repaired, possibly a decision turn, and possibly a money correction.",
+      "kind": "choice",
+      "machine": "ai-entity-turn"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "gate",
+      "event": "tick",
+      "actions": [
+        "visited = 0"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes"
+      ],
+      "doc": "A game tick arrives. The difficulty factors are refreshed from gm_DifficultyLevel on every call.",
+      "src": "ai_StepEntityTurns.c:165"
+    },
+    {
+      "from": "gate",
+      "to": "waiting",
+      "guard": "minutes <= 0 || hour > 0x16 || hour < 6",
+      "doc": "No game time has passed, or it is night: nobody takes a turn.",
+      "src": "ai_StepEntityTurns.c:182"
+    },
+    {
+      "from": "gate",
+      "to": "waiting",
+      "guard": "new_day",
+      "doc": "The saved timestamp is from an earlier day. It is set to now and the turns resume with the next tick.",
+      "src": "ai_StepEntityTurns.c:185"
+    },
+    {
+      "from": "gate",
+      "to": "budget",
+      "doc": "Daytime and time has passed, so slots are scheduled.",
+      "src": "ai_StepEntityTurns.c:189"
+    },
+    {
+      "from": "budget",
+      "to": "visit",
+      "guard": "minutes > 0x3c",
+      "actions": [
+        "visited = 0x300"
+      ],
+      "doc": "More than an hour has passed. One full round of 768 slots is run and the saved timestamp advances by only one hour, so the backlog is worked off over the following ticks.",
+      "src": "ai_StepEntityTurns.c:190"
+    },
+    {
+      "from": "budget",
+      "to": "visit",
+      "guard": "carry5 + (minutes * 64) % 5 >= 5",
+      "actions": [
+        "visited = minutes * 64 / 5 + 1",
+        "carry5 = carry5 + (minutes * 64) % 5 - 5"
+      ],
+      "doc": "12.8 slots per minute. The fractional rest has added up to a whole slot, which is visited now.",
+      "src": "ai_StepEntityTurns.c:194"
+    },
+    {
+      "from": "budget",
+      "to": "visit",
+      "actions": [
+        "visited = minutes * 64 / 5",
+        "carry5 = carry5 + (minutes * 64) % 5"
+      ],
+      "doc": "12.8 slots per minute. The fractional rest is carried to the next tick.",
+      "src": "ai_StepEntityTurns.c:194"
+    },
+    {
+      "from": "visit",
+      "to": "waiting",
+      "actions": [
+        "cursor = (cursor + visited) % 0x300"
+      ],
+      "calls": [
+        "ai_RepairMeisterObjects",
+        "ai_UpdateEntityTurn",
+        "gm_IsLocalSimEntity",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "Every visited slot in use is processed and the cursor is saved for the next tick. An entity gets a decision turn only between hour 7 and 21, outside client mode flag 0x80, and for kinds other than 5 only when its id parity matches the hour.",
+      "src": "ai_StepEntityTurns.c:203"
+    }
+  ],
+  "notes": [
+    "The wrap test at ai_StepEntityTurns.c:224 (cursor == 0x300) can never be true because the cursor is reduced modulo 0x300 in the loop. The hour increment and carry reset behind it are dead code.",
+    "After each visit a local entity with money, or any entity with flag bits 0x3000 at +0x1cc, gets a change request of -11% (v = -x + 0.89 x) on its field +0x24 (lines 212..218). The field is named gold in the C struct; what this deduction represents in the game is not established.",
+    "The debug strings 'Player count: ...' and 'Next Player: %i' are formatted into a local buffer and not shown.",
+    "ai_DifficultyFactor = gm_DifficultyLevel and ai_DifficultyRate = gm_DifficultyLevel * 0.0625 + 0.5 are written on every call, also at night."
+  ]
+}

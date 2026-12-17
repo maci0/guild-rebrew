@@ -1,0 +1,138 @@
+{
+  "id": "ui-d2-weinkeller-dialog",
+  "title": "Weinkeller (wine cellar) money dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Slider dialog that moves money between the local player and the selected building. Button 2 compares the slider amount with the current building stock and requests a transfer in the needed direction.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWeinkellerDialog.c",
+      "function": "d2_RunWeinkellerDialog",
+      "module": "GOLDTL",
+      "va": "0x005a3e10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stock",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100000,
+      "doc": "gm_SumContainerCredits of the selected building."
+    },
+    {
+      "name": "slider",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100000,
+      "doc": "Slider value converted back with gm_ConvertUnitsToAmount."
+    },
+    {
+      "name": "deposit",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount moved from the player to the building."
+    },
+    {
+      "name": "withdraw",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount moved from the building to the player."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn1",
+      "label": "Button action 1 (cancel)",
+      "doc": "The player presses the cancel button (dialog button action 1)."
+    },
+    {
+      "id": "btn2",
+      "label": "Button action 2 (accept)",
+      "doc": "The player presses the confirm button (dialog button action 2)."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open with slider",
+      "doc": "Slider range 0 to stock plus player money, start value stock. Loop flags 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The money dialog of the Weinkeller (wine cellar) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunWeinkellerDialog.c:58",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunWeinkellerDialog.c:58",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn2",
+      "guard": "stock < slider",
+      "actions": [
+        "deposit = slider - stock"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunWeinkellerDialog.c:63",
+      "doc": "The player raised the amount above what is stored, so the difference is paid in from the player's money."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn2",
+      "actions": [
+        "withdraw = stock - slider"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "Also taken when the slider equals the stock; the request then carries amount 0.",
+      "src": "d2_RunWeinkellerDialog.c:72"
+    }
+  ]
+}

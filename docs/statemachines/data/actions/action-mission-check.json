@@ -1,0 +1,344 @@
+{
+  "id": "action-mission-check",
+  "title": "Mission check action (0x4c)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x4c. Polls the mission job of the action's house in gm_MissionJobs. When the mission condition holds it marks the job, then asks for system message 8 (the mission result) once no other mission message is active, and follows the command status of that request. Kind 0x4c is HE_MISSION_SUPERVISOR (mission supervisor) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMissionCheck.c",
+      "function": "he_RunMissionCheck",
+      "module": "GOLDTL",
+      "va": "0x005754e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartMissionCheck.c",
+      "function": "he_StartMissionCheck",
+      "module": "GOLDTL",
+      "va": "0x00575470",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mission_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SelectedMissionIndex (as char) is greater than -1."
+    },
+    {
+      "name": "job_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 128 gm_MissionJobs entries is used and belongs to the house's entity."
+    },
+    {
+      "name": "before_22",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Hour word of gm_GameTime is below 0x16."
+    },
+    {
+      "name": "condition_met",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckMissionCondition(job) is nonzero."
+    },
+    {
+      "name": "job_flag",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Byte +0x20 of the job record: 1 after the condition was met."
+    },
+    {
+      "name": "other_mission_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ActiveMissionEntityId is not -1."
+    },
+    {
+      "name": "cmd_status",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "pending",
+        "1": "1",
+        "2": "other"
+      },
+      "doc": "cm_GetCommandStatus of the system message request stored in +0xac."
+    },
+    {
+      "name": "delay_minutes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Minutes added to the due time at +0x52 by the last tick (hours counted as 60)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMissionCheck(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Watch condition",
+      "value": "0",
+      "doc": "The game watches whether the house has met its mission condition. he_StartMissionCheck sets this state, +0xac = -1 and the first check 10 minutes after the start time."
+    },
+    {
+      "id": "s1",
+      "label": "1 Condition met, wait for message slot",
+      "value": "1",
+      "doc": "The house has met its mission condition. The result message waits until it is before 22:00 and no other mission message is being shown."
+    },
+    {
+      "id": "s2",
+      "label": "2 System message requested",
+      "value": "2",
+      "doc": "The mission result message has been requested and the action waits to learn whether it was delivered."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The mission is no longer being watched. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!mission_selected",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "No mission selected: the action is freed in any state.",
+      "src": "he_RunMissionCheck.c:42"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!job_found",
+      "actions": [
+        "delay_minutes = 30"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:53",
+      "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!job_found",
+      "actions": [
+        "delay_minutes = 30"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:53",
+      "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!job_found",
+      "actions": [
+        "delay_minutes = 30"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:53",
+      "doc": "The house has no mission job right now. The check is tried again in 30 minutes."
+    },
+    {
+      "from": "cancelled",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!job_found",
+      "actions": [
+        "delay_minutes = 30"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The job lookup runs before the state switch, so a cancelled action without a job is not freed.",
+      "src": "he_RunMissionCheck.c:53"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "job_flag == 0 && before_22 && condition_met",
+      "actions": [
+        "job_flag = 1",
+        "delay_minutes = 1"
+      ],
+      "calls": [
+        "gm_CheckMissionCondition",
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:62",
+      "doc": "The house has just fulfilled its mission condition. The job is marked so the result can be announced."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "delay_minutes = 10"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:65",
+      "doc": "The mission condition is not fulfilled yet (or it is too late in the day). The action looks again in 10 minutes."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "job_flag == 1 && before_22 && !other_mission_active",
+      "actions": [
+        "delay_minutes = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "The house has met its mission condition and the result is now announced. cm_RequestSysMessage(8, {job entity}) is sent and its command id stored in +0xac.",
+      "src": "he_RunMissionCheck.c:73"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "actions": [
+        "delay_minutes = 61"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The mission result cannot be announced yet, because it is 22:00 or later or another mission message is active. The next try is 1 hour and 1 minute later (1 minute is added first, then 1 hour).",
+      "src": "he_RunMissionCheck.c:77"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "cmd_status == 0",
+      "actions": [
+        "delay_minutes = 1"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_AddTime"
+      ],
+      "src": "he_RunMissionCheck.c:82",
+      "doc": "The result message has not been handled yet. The action asks again in a minute."
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "guard": "cmd_status == 1",
+      "actions": [
+        "delay_minutes = 1441"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_AddTime"
+      ],
+      "doc": "Status 1: back to watching, next check 24 hours later.",
+      "src": "he_RunMissionCheck.c:86"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "tick",
+      "actions": [
+        "delay_minutes = 31"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "gm_AddTime"
+      ],
+      "doc": "Any other status: retry the message in 30 minutes.",
+      "src": "he_RunMissionCheck.c:90"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunMissionCheck.c:93",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMissionCheck.c:93",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMissionCheck.c:93",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMissionCheck.c:93",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "job_flag is never reset in this function; who clears byte +0x20 of the job record was not traced.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
+    "GOLD 0x0056d0e0 and GOLDDETL 0x0055b440 have the same size (524 bytes)."
+  ]
+}

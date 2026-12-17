@@ -1,0 +1,260 @@
+{
+  "id": "runtime-gold-resolution-fallback",
+  "title": "GOLD resolution fallback",
+  "level": 3,
+  "parent": "runtime-display-setup",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "GOLD edition only. main_InitGraphicsAndUi asks DirectDraw which of the three supported 16 bit resolutions exist (800x600, 1024x768, 1152x864) and keeps the configured one when the display has it. Otherwise it falls back to another supported resolution in a fixed order.",
+  "sources": [
+    {
+      "function": "main_InitGraphicsAndUi",
+      "file": "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c",
+      "module": "GOLD",
+      "va": "0x00531cb0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enum_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "dd_EnumerateDisplayModes could reach DirectDraw."
+    },
+    {
+      "name": "configured",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "800x600",
+        "1": "1024x768",
+        "2": "1152x864"
+      },
+      "doc": "Resolution index stored at 0x006f2f94, from the player's settings."
+    },
+    {
+      "name": "has800",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "dd_HasMode800x600."
+    },
+    {
+      "name": "has1024",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "dd_HasMode1024x768."
+    },
+    {
+      "name": "has1152",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "dd_HasMode1152x864."
+    },
+    {
+      "name": "chosen",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "none",
+        "0": "800x600",
+        "1": "1024x768",
+        "2": "1152x864"
+      },
+      "doc": "Resolution index the game starts with, -1 when none."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "0 when the function gave up at this step."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "main_InitGraphicsAndUi(mode)",
+      "doc": "GOLD client start reaches the display setup."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not chosen",
+      "doc": "No resolution has been picked yet."
+    },
+    {
+      "id": "probe",
+      "label": "Ask DirectDraw for modes",
+      "doc": "The display modes with 16 bit colour are listed and three flags record which supported sizes exist.",
+      "kind": "choice",
+      "machine": "runtime-dd-display-mode-enum"
+    },
+    {
+      "id": "pick",
+      "label": "Pick a resolution",
+      "doc": "The configured index is checked against the three flags.",
+      "kind": "choice"
+    },
+    {
+      "id": "chosen",
+      "label": "Resolution fixed",
+      "doc": "When the index changed, screen width and height are read from the size table at 0x0062d7b8. A kept index leaves the configured width and height as they are (jump to 0x00531e0b).",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "No usable mode",
+      "doc": "The display offers none of the three sizes in 16 bit, or DirectDraw is missing. The function returns 0.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "probe",
+      "event": "init",
+      "actions": [
+        "chosen = -1",
+        "ret = 0"
+      ],
+      "calls": [
+        "dd_EnumerateDisplayModes"
+      ],
+      "doc": "Before the window is sized the game checks what the display can do.",
+      "src": "0x00531cb0"
+    },
+    {
+      "from": "probe",
+      "to": "failed",
+      "guard": "!enum_ok",
+      "doc": "DirectDraw could not be created, so no mode list exists.",
+      "src": "0x00531d7d"
+    },
+    {
+      "from": "probe",
+      "to": "failed",
+      "guard": "!has800 && !has1024 && !has1152",
+      "doc": "None of the three supported sizes is available.",
+      "src": "0x00531d9d"
+    },
+    {
+      "from": "probe",
+      "to": "pick",
+      "doc": "At least one supported size exists.",
+      "src": "0x00531d9d"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 0 && has800",
+      "actions": [
+        "chosen = 0",
+        "ret = 1"
+      ],
+      "doc": "The player's 800x600 setting is supported and kept.",
+      "src": "0x00531dae"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 0 && has1024",
+      "actions": [
+        "chosen = 1",
+        "ret = 1"
+      ],
+      "doc": "800x600 is configured but missing: 1024x768 is used.",
+      "src": "0x00531db4"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 0",
+      "actions": [
+        "chosen = 2",
+        "ret = 1"
+      ],
+      "doc": "800x600 is configured and only 1152x864 exists.",
+      "src": "0x00531de4"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 1 && has1024",
+      "actions": [
+        "chosen = 1",
+        "ret = 1"
+      ],
+      "doc": "The player's 1024x768 setting is supported and kept.",
+      "src": "0x00531dbe"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 2 && has1152",
+      "actions": [
+        "chosen = 2",
+        "ret = 1"
+      ],
+      "doc": "The player's 1152x864 setting is supported and kept.",
+      "src": "0x00531dcc"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "(configured == 1 || configured == 2) && has800",
+      "actions": [
+        "chosen = 0",
+        "ret = 1"
+      ],
+      "doc": "The configured size is missing: the fallback starts at the smallest size, 800x600.",
+      "src": "0x00531dd8"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "(configured == 1 || configured == 2) && has1024",
+      "actions": [
+        "chosen = 1",
+        "ret = 1"
+      ],
+      "doc": "Fallback second choice, 1024x768.",
+      "src": "0x00531db4"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "guard": "configured == 1 || configured == 2",
+      "actions": [
+        "chosen = 2",
+        "ret = 1"
+      ],
+      "doc": "Fallback last choice, 1152x864.",
+      "src": "0x00531de4"
+    },
+    {
+      "from": "pick",
+      "to": "chosen",
+      "actions": [
+        "chosen = configured",
+        "ret = 1"
+      ],
+      "doc": "An index other than 0, 1 or 2 is used as it is, without a check.",
+      "src": "0x00531dc4"
+    }
+  ],
+  "notes": [
+    "main_InitGraphicsAndUi is SIZE_MISMATCH. The branch layout above was read from the native GOLD code. The chosen index is stored back at 0x00531de6.",
+    "The rest of main_InitGraphicsAndUi (window sizing, driver start, d2_Open) was compared with the C only at the level of the call order and is not modeled here. The GOLDTL counterpart of that part is runtime-display-setup.",
+    "The function lives in Units/vfs/main_ShutdownClientSubsystems.c because of its address."
+  ]
+}

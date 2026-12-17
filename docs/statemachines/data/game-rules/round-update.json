@@ -1,0 +1,459 @@
+{
+  "id": "round-update",
+  "title": "Round change update",
+  "level": 2,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
+  "sources": [
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateOwnerBuildings",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c",
+      "module": "GOLDTL",
+      "va": "0x005422c0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateActiveEntities",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
+      "module": "GOLDTL",
+      "va": "0x004ff0f0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateEconomyStats",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c",
+      "module": "GOLDTL",
+      "va": "0x004fb390",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateBuildingSubsidies",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSubsidies.c",
+      "module": "GOLDTL",
+      "va": "0x004fcc20",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateBuildingGridStats",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingGridStats.c",
+      "module": "GOLDTL",
+      "va": "0x004fa750",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateAllTownSeasonPrices",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c",
+      "module": "GOLDTL",
+      "va": "0x005016c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "multiplayer",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ClientModeFlags bit 4: a network game."
+    },
+    {
+      "name": "disc_roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 9,
+      "doc": "gm_RandomMod(10). Above 6 the game disc is checked (about three rounds in ten)."
+    },
+    {
+      "name": "disc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CheckGameDisc found the game disc. The German Gold edition calls a function that always returns 1."
+    },
+    {
+      "name": "retry",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player confirmed the insert disc message box."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_NetSyncFlags bit 8 is set or there is no client socket: this machine owns the simulation."
+    },
+    {
+      "name": "show_ui",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_PendingCutscenesReady: the round forms may be shown."
+    },
+    {
+      "name": "game_won",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RoundSkipPromptFlag: set when the game is over and the final scroll should be shown."
+    },
+    {
+      "name": "disaster_uninit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first int of the disaster state is -1, so it was never set up."
+    },
+    {
+      "name": "exit_game",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitGameLoopFlag: the game loop ends after this round update."
+    }
+  ],
+  "events": [
+    {
+      "id": "round-end",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "The round timer ran out and the game loop starts the round change."
+    },
+    {
+      "id": "box-closed",
+      "label": "Message box closed",
+      "doc": "The player answered the insert disc box."
+    },
+    {
+      "id": "scroll-closed",
+      "label": "Final scroll closed",
+      "doc": "The player dismissed the end of game scroll."
+    }
+  ],
+  "initial": "playing",
+  "states": [
+    {
+      "id": "playing",
+      "label": "Round running",
+      "doc": "Normal play. The round change has not started."
+    },
+    {
+      "id": "reset",
+      "label": "Per round reset",
+      "machine": "round-entity-flag-reset",
+      "doc": "Building grid statistics are refreshed, every character gets its stat text reformatted and its once per round latches cleared, and the local player slot is found again."
+    },
+    {
+      "id": "disc-check",
+      "label": "Copy protection roll",
+      "kind": "choice",
+      "doc": "In single player the game checks for the original disc in roughly three of ten rounds."
+    },
+    {
+      "id": "disc-prompt",
+      "label": "Insert disc prompt",
+      "doc": "A modal box (text 0x79) asks for the game disc and is shown again every second until the disc is found."
+    },
+    {
+      "id": "season-prices",
+      "label": "Town prices and plants",
+      "machine": "town-season-price-update",
+      "doc": "Farm plants grow a stage and the goods prices of every town follow the price curves of the year."
+    },
+    {
+      "id": "cutscenes",
+      "label": "Pending cutscenes and round form",
+      "doc": "Event slots are reset, queued cutscenes play, deal and action point events tick, and the form Runden\\Spielerrunde_Beginn_NEU announces the new round with the date."
+    },
+    {
+      "id": "host-check",
+      "label": "Host or client?",
+      "kind": "choice",
+      "doc": "Only the machine that owns the simulation may run the yearly passes; a network client just advances its counters."
+    },
+    {
+      "id": "owner-pass",
+      "label": "Building pass for every owner",
+      "machine": "owner-building-round-pass",
+      "doc": "For each living character: upkeep of the buildings he owns, wages for his workers, worker mood and the emptying of cash boxes."
+    },
+    {
+      "id": "people-pass",
+      "label": "Ageing and kinship",
+      "machine": "entity-kind-lifecycle",
+      "doc": "All characters grow a year older, newborns become children, and the kinship statistics are rebuilt."
+    },
+    {
+      "id": "counters",
+      "label": "Advance round counters",
+      "machine": "round-counters-advance",
+      "doc": "Statistic histories move on by one year, tax slots are recomputed and the per round building counters are cleared (mode 3 on the host)."
+    },
+    {
+      "id": "client-counters",
+      "label": "Advance round counters on a client",
+      "machine": "round-counters-advance",
+      "doc": "A network client runs the same counter step in mode 2; everything else arrives from the host."
+    },
+    {
+      "id": "host-passes",
+      "label": "Remaining yearly passes on the host",
+      "doc": "Subsidies, taxes, offices, daily action upkeep, titles, NPC plans and economy run in a fixed order, with the command queue stepped between them."
+    },
+    {
+      "id": "disaster",
+      "label": "Disaster scheduler",
+      "machine": "disaster-scheduler",
+      "doc": "The random disaster state is created on first use, otherwise stepped once per round."
+    },
+    {
+      "id": "sync",
+      "label": "Immigrants and sync",
+      "doc": "New citizens arrive, all character records are pushed to the clients and vacant office candidates are refilled."
+    },
+    {
+      "id": "wrapup",
+      "label": "Wrap up",
+      "kind": "choice",
+      "doc": "The per round counter at character +0x1e8 is cleared for everyone, then the end of game scroll or the history scroll may be shown."
+    },
+    {
+      "id": "final-scroll",
+      "label": "End of game scroll",
+      "doc": "A parchment with the final text 0x1ba0 and a fanfare is shown until the player closes it; then the outro movie plays."
+    },
+    {
+      "id": "ended",
+      "label": "Game loop ends",
+      "kind": "final",
+      "doc": "The game is over for the player and returns to the menu. main_ExitGameLoopFlag is set."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "playing",
+      "to": "reset",
+      "event": "round-end",
+      "calls": [
+        "gm_UpdateBuildingGridStats",
+        "srv_FormatStatEntity",
+        "he_DispatchFlaggedEvents"
+      ],
+      "doc": "The round is over; the reset loop walks all 768 character slots.",
+      "src": "gm_RunRoundUpdate.c:106"
+    },
+    {
+      "from": "reset",
+      "to": "disc-check",
+      "doc": "Flagged events are dispatched and the disc check decides how to go on.",
+      "src": "gm_RunRoundUpdate.c:58"
+    },
+    {
+      "from": "disc-check",
+      "to": "disc-prompt",
+      "guard": "!multiplayer && disc_roll > 6 && !disc_ok",
+      "doc": "The disc is missing, so the player is asked to insert it.",
+      "src": "gm_RunRoundUpdate.c:121"
+    },
+    {
+      "from": "disc-check",
+      "to": "cutscenes",
+      "calls": [
+        "cut_ResetEventSlots",
+        "cut_RunPendingCutscenes",
+        "he_TickEventDeals",
+        "he_TickApEvents"
+      ],
+      "doc": "No check this round, or the disc is present. In a network game the machines wait for each other first.",
+      "src": "gm_RunRoundUpdate.c:139"
+    },
+    {
+      "from": "disc-prompt",
+      "to": "ended",
+      "event": "box-closed",
+      "guard": "!retry",
+      "actions": [
+        "exit_game = 1"
+      ],
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The player cancelled the prompt and the game quits to the menu.",
+      "src": "gm_RunRoundUpdate.c:126"
+    },
+    {
+      "from": "disc-prompt",
+      "to": "cutscenes",
+      "event": "box-closed",
+      "guard": "disc_ok",
+      "doc": "The disc was found on the retry.",
+      "src": "gm_RunRoundUpdate.c:132"
+    },
+    {
+      "from": "disc-prompt",
+      "to": "disc-prompt",
+      "event": "box-closed",
+      "doc": "Still no disc: wait one second and ask again.",
+      "src": "gm_RunRoundUpdate.c:131"
+    },
+    {
+      "from": "season-prices",
+      "to": "host-check",
+      "calls": [
+        "gm_PushCityHistorySample"
+      ],
+      "doc": "A sample of the city figures is stored for the history charts.",
+      "src": "gm_RunRoundUpdate.c:195"
+    },
+    {
+      "from": "cutscenes",
+      "to": "season-prices",
+      "calls": [
+        "plt_UpdatePlantStages",
+        "gm_UpdateAllTownSeasonPrices"
+      ],
+      "doc": "The year turns on the farms and in the markets. Fields of every farm (building type 0x1e) grow one stage, category 7 buildings get their field +0x69 cleared, and town prices follow the season.",
+      "src": "gm_RunRoundUpdate.c:194"
+    },
+    {
+      "from": "owner-pass",
+      "to": "people-pass",
+      "calls": [
+        "gm_UpdateActiveEntities",
+        "gm_RefreshEntityChainStats"
+      ],
+      "doc": "All owners are settled; now the characters themselves are updated.",
+      "src": "gm_RunRoundUpdate.c:210"
+    },
+    {
+      "from": "people-pass",
+      "to": "counters",
+      "calls": [
+        "gm_AdvanceRoundCounters"
+      ],
+      "doc": "The yearly statistics are closed after ageing is done.",
+      "src": "gm_RunRoundUpdate.c:216"
+    },
+    {
+      "from": "counters",
+      "to": "host-passes",
+      "calls": [
+        "gm_UpdateBuildingSubsidies",
+        "gm_CollectAllTaxes",
+        "amt_UpdateAllOffices",
+        "he_RunDailyActionMaintenance",
+        "gm_UpdateAllTitles",
+        "ai_RollNpcActionFlags",
+        "gm_UpdateEconomyStats"
+      ],
+      "doc": "With the counters advanced, money, offices and titles are settled.",
+      "src": "gm_RunRoundUpdate.c:36"
+    },
+    {
+      "from": "host-check",
+      "to": "owner-pass",
+      "guard": "is_host",
+      "calls": [
+        "cm_PruneCompletedStraftaten",
+        "gm_UpdateOwnerBuildings"
+      ],
+      "doc": "The host starts the yearly passes. Settled Straftaten (crimes) are pruned first.",
+      "src": "gm_RunRoundUpdate.c:197"
+    },
+    {
+      "from": "host-check",
+      "to": "client-counters",
+      "calls": [
+        "gm_AdvanceRoundCounters"
+      ],
+      "doc": "A client only advances its round counters (mode 2) and waits for the data of the host.",
+      "src": "gm_RunRoundUpdate.c:254"
+    },
+    {
+      "from": "client-counters",
+      "to": "wrapup",
+      "doc": "The client has nothing more to compute.",
+      "src": "gm_RunRoundUpdate.c:254"
+    },
+    {
+      "from": "host-passes",
+      "to": "disaster",
+      "calls": [
+        "gm_GetDisasterState"
+      ],
+      "doc": "After the economy pass the disaster scheduler gets its turn.",
+      "src": "gm_RunRoundUpdate.c:235"
+    },
+    {
+      "from": "disaster",
+      "to": "sync",
+      "calls": [
+        "ai_SpawnRoundImmigrants",
+        "cm_RequestCopyEntityData",
+        "gm_ReplenishOfficeCandidates"
+      ],
+      "doc": "Immigrants are spawned and the full character table is sent to the clients (copy mode 3 per slot, mode 4 as end marker).",
+      "src": "gm_RunRoundUpdate.c:242"
+    },
+    {
+      "from": "sync",
+      "to": "wrapup",
+      "doc": "The host has finished the yearly changes for buildings, people and offices, and everybody has the new state. The round is wrapped up.",
+      "src": "gm_RunRoundUpdate.c:251"
+    },
+    {
+      "from": "wrapup",
+      "to": "final-scroll",
+      "guard": "show_ui && game_won && !multiplayer",
+      "calls": [
+        "d2_CreateScrollPerga",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The single player game is over: the final scroll opens with the fanfare FanfarePositivHeldenhaftLang.",
+      "src": "gm_RunRoundUpdate.c:268"
+    },
+    {
+      "from": "wrapup",
+      "to": "playing",
+      "calls": [
+        "hst_ShowDueHistoryScroll",
+        "gm_ApplyHourlyEntityUpdates"
+      ],
+      "doc": "A history scroll is shown if one is due for this year, the host applies the hourly character updates, and the next round starts.",
+      "src": "gm_RunRoundUpdate.c:47"
+    },
+    {
+      "from": "final-scroll",
+      "to": "ended",
+      "event": "scroll-closed",
+      "actions": [
+        "exit_game = 1"
+      ],
+      "calls": [
+        "main_PlayOutroMovie"
+      ],
+      "doc": "The outro movie plays and the game loop is told to exit.",
+      "src": "gm_RunRoundUpdate.c:57"
+    }
+  ],
+  "notes": [
+    "Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.",
+    "gm_UpdateOwnerBuildings runs for every character slot with a valid id and a nonzero alive byte. Its body was checked against native code; see owner-building-round-pass.",
+    "gm_UpdateActiveEntities (NEAR_MATCHING, GoldTL 0x004ff0f0) was checked against native code: it turns newborn state 0x12 into 8 and ages active characters. See entity-kind-lifecycle.",
+    "gm_UpdateEconomyStats (NEAR_MATCHING, GoldTL 0x004fb390) was checked against native code; see city-population.",
+    "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
+    "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",
+    "gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance."
+  ]
+}

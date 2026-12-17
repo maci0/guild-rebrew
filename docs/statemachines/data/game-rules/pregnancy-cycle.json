@@ -1,0 +1,187 @@
+{
+  "id": "pregnancy-cycle",
+  "title": "Pregnancy and birth",
+  "level": 3,
+  "parent": "entity-kind-lifecycle",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Each time a married woman is aged, gm_UpdateEntityPregnancy rolls a fertility value into the float at character +0x7c. A value above 1.0 means a child is born on the next update; the value then drops below zero.",
+  "stateVar": "entity + 0x7c",
+  "sources": [
+    {
+      "function": "gm_UpdateEntityPregnancy",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c",
+      "module": "GOLDTL",
+      "va": "0x004ff490",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind below 10, alive, gender byte +9 is 1 (female), blocker byte +0x1b1 is 0 and flag 0x40000 of +0x1c8 is clear."
+    },
+    {
+      "name": "husband_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The spouse (id at +0x5c) exists and is alive, and the woman is at most 0x26 (38) years old."
+    },
+    {
+      "name": "children",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "Living children in the family slots."
+    },
+    {
+      "name": "heir_grown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One of the children is already a player or dynasty character (kind 5, 6 or 7)."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 60,
+      "min": 0,
+      "max": 250,
+      "doc": "New fertility value times 100: (1 + rand01) * gm_PregnancyAgeWeights[children]."
+    },
+    {
+      "name": "fertility",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": -250,
+      "max": 250,
+      "doc": "Float +0x7c times 100."
+    },
+    {
+      "name": "births",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Children born."
+    }
+  ],
+  "events": [
+    {
+      "id": "age-tick",
+      "label": "gm_UpdateEntityPregnancy(entity)",
+      "doc": "Called from gm_AgeAndUpdateEntity for every aged character."
+    }
+  ],
+  "initial": "not-pregnant",
+  "states": [
+    {
+      "id": "not-pregnant",
+      "label": "Not expecting",
+      "value": "+0x7c <= 1.0",
+      "doc": "The woman is not expecting. Every eligible tick rolls a new fertility value."
+    },
+    {
+      "id": "expecting",
+      "label": "Expecting",
+      "value": "+0x7c > 1.0",
+      "doc": "The last roll went above 1.0. The child is born on the next tick."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "not-pregnant",
+      "to": "not-pregnant",
+      "event": "age-tick",
+      "guard": "!eligible || !husband_ok",
+      "doc": "Men, the dead, the unmarried, women over 38 and blocked characters are skipped.",
+      "src": "gm_UpdateEntityPregnancy.c:48"
+    },
+    {
+      "from": "not-pregnant",
+      "to": "not-pregnant",
+      "event": "age-tick",
+      "guard": "heir_grown || children >= 4",
+      "doc": "Families with a grown heir or four children get no more.",
+      "src": "gm_UpdateEntityPregnancy.c:179"
+    },
+    {
+      "from": "not-pregnant",
+      "to": "expecting",
+      "event": "age-tick",
+      "guard": "roll > 100",
+      "actions": [
+        "fertility = roll"
+      ],
+      "calls": [
+        "cm_RequestChangeFloat"
+      ],
+      "doc": "The roll is high enough: she is expecting. The table gm_PregnancyAgeWeights makes this less likely with each child.",
+      "src": "gm_UpdateEntityPregnancy.c:200"
+    },
+    {
+      "from": "not-pregnant",
+      "to": "not-pregnant",
+      "event": "age-tick",
+      "actions": [
+        "fertility = roll"
+      ],
+      "calls": [
+        "cm_RequestChangeFloat"
+      ],
+      "doc": "The roll stays at or below 1.0; try again next tick.",
+      "src": "gm_UpdateEntityPregnancy.c:199"
+    },
+    {
+      "from": "expecting",
+      "to": "not-pregnant",
+      "event": "age-tick",
+      "guard": "eligible && husband_ok",
+      "actions": [
+        "fertility = -25",
+        "births++"
+      ],
+      "calls": [
+        "cm_RequestChangeFloat",
+        "cm_RequestAllocSpieler"
+      ],
+      "doc": "The child is born into the home of the family and the value is pushed below zero (rand01 * -0.5 minus the old value is added).",
+      "src": "gm_UpdateEntityPregnancy.c:131"
+    },
+    {
+      "from": "expecting",
+      "to": "not-pregnant",
+      "event": "age-tick",
+      "guard": "eligible",
+      "actions": [
+        "fertility = -25"
+      ],
+      "calls": [
+        "cm_RequestChangeFloat"
+      ],
+      "doc": "The husband record is gone: the value is reset and no child is created.",
+      "src": "gm_UpdateEntityPregnancy.c:66"
+    },
+    {
+      "from": "expecting",
+      "to": "expecting",
+      "event": "age-tick",
+      "doc": "The woman is no longer eligible (for example dead); nothing happens.",
+      "src": "gm_UpdateEntityPregnancy.c:45"
+    }
+  ],
+  "notes": [
+    "The name of the table says \"age weights\" but it is indexed by the number of living children (0 to 4).",
+    "For a couple with a human player the limit is checked a second time on the husband with slots 3 to 7 and a limit of five.",
+    "What byte +0x1b1 and flag 0x40000 of +0x1c8 stand for is not established here; both block the whole function.",
+    "The last argument of cm_RequestAllocSpieler is 2, or the gender byte of the player parent when that parent has no children yet. Its meaning in the allocator was not read.",
+    "Kind of the new record: see entity-kind-lifecycle."
+  ]
+}

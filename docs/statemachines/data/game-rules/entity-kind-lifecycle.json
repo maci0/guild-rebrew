@@ -1,0 +1,460 @@
+{
+  "id": "entity-kind-lifecycle",
+  "title": "Character kind changes",
+  "level": 2,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "lifecycle",
+  "summary": "The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty.",
+  "stateVar": "entity + 2",
+  "sources": [
+    {
+      "function": "gm_UpdateActiveEntities",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c",
+      "module": "GOLDTL",
+      "va": "0x004ff0f0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_TransferEntityBuildings",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TransferEntityBuildings.c",
+      "module": "GOLDTL",
+      "va": "0x005099e0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_TransferDynastyEstate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c",
+      "module": "GOLDTL",
+      "va": "0x00509620",
+      "basis": "native"
+    },
+    {
+      "function": "gm_ResetDynastySlot",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResetDynastySlot.c",
+      "module": "GOLDTL",
+      "va": "0x005413d0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateEntityPregnancy",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEntityPregnancy.c",
+      "module": "GOLDTL",
+      "va": "0x004ff490",
+      "basis": "source"
+    },
+    {
+      "function": "gm_IsNpcEntityState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
+      "module": "GOLDTL",
+      "va": "0x0047d220",
+      "basis": "source"
+    },
+    {
+      "function": "gm_CreateCharacterEntity",
+      "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+      "module": "GOLD",
+      "va": "0x00507690",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 22,
+      "doc": "Kind argument of the character allocation."
+    },
+    {
+      "name": "player_parent",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One parent of the newborn is a human player character (kind 6 or 7)."
+    },
+    {
+      "name": "got_buildings",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one building that is not city property went to the heir."
+    },
+    {
+      "name": "from_dynasty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The deceased was a computer dynasty character (kind 5)."
+    },
+    {
+      "name": "alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Alive byte +8 of the record is nonzero."
+    },
+    {
+      "name": "players_left",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Some record with kind 6 is still alive."
+    },
+    {
+      "name": "kind",
+      "role": "output",
+      "type": "int",
+      "init": 8,
+      "values": {
+        "3": "citizen kind 3",
+        "4": "AI owner",
+        "5": "computer dynasty",
+        "6": "local human player",
+        "7": "remote human player",
+        "8": "dependant",
+        "9": "replaced record",
+        "18": "0x12 newborn of a player"
+      },
+      "min": 0,
+      "max": 20,
+      "doc": "Value of the kind byte."
+    },
+    {
+      "name": "game_over",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitGameLoopFlag was set because no human player is left."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "Character allocated",
+      "doc": "Game setup, immigration or another caller creates a character with a given kind (see character-entity-create)."
+    },
+    {
+      "id": "born",
+      "label": "Birth",
+      "doc": "gm_UpdateEntityPregnancy allocates a child record."
+    },
+    {
+      "id": "round",
+      "label": "Round change",
+      "doc": "gm_UpdateActiveEntities in the round update."
+    },
+    {
+      "id": "inherit",
+      "label": "gm_TransferEntityBuildings(dead, heir)",
+      "doc": "A character died and this record is the heir."
+    },
+    {
+      "id": "succeed",
+      "label": "gm_TransferDynastyEstate(dead, heir)",
+      "doc": "This record is the heir that takes over the identity of a dead player character."
+    },
+    {
+      "id": "dynasty-lost",
+      "label": "gm_ResetDynastySlot(slot)",
+      "doc": "The round summary found this player slot dead."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "No record",
+      "doc": "The person does not exist yet."
+    },
+    {
+      "id": "newborn",
+      "label": "0x12 Newborn of a player",
+      "value": "18",
+      "doc": "A baby of a human player. The birth is announced to the player by a scheduled event the next morning; the kind keeps the baby out of the normal updates until the round change."
+    },
+    {
+      "id": "dependant",
+      "label": "8 Dependant",
+      "value": "8",
+      "doc": "A family member without property: a child or relative that is aged each round but takes no AI turns (gm_IsNpcEntityState is false for 8)."
+    },
+    {
+      "id": "citizen",
+      "label": "3 or 9 Other non owning kinds",
+      "value": "3, 9",
+      "doc": "Kinds 3 and 9 are treated like 8 by the inheritance code. Kind 3 gets AI turns. Their exact roles are not established in this file set."
+    },
+    {
+      "id": "owner",
+      "label": "4 AI character with property",
+      "value": "4",
+      "doc": "A non player character that owns buildings and acts for itself through the AI."
+    },
+    {
+      "id": "dynasty",
+      "label": "5 Computer dynasty",
+      "value": "5",
+      "doc": "A rival dynasty run by the AI; it gets an AI turn on every sweep."
+    },
+    {
+      "id": "player",
+      "label": "6 or 7 Human player",
+      "value": "6, 7",
+      "doc": "The character of a human player: 6 on this machine, 7 for a remote player."
+    },
+    {
+      "id": "husk",
+      "label": "9 Replaced record",
+      "value": "9",
+      "doc": "The old slot of an heir after succession. It holds the data of the deceased, is marked 9 and killed at once."
+    },
+    {
+      "id": "ended",
+      "label": "Game over",
+      "kind": "final",
+      "doc": "No human player is alive; the game loop exits."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "player",
+      "event": "create",
+      "guard": "start_kind == 6 || start_kind == 7",
+      "actions": [
+        "kind = start_kind"
+      ],
+      "doc": "A human player character is created at game start.",
+      "src": "0x00507772"
+    },
+    {
+      "from": "unborn",
+      "to": "dynasty",
+      "event": "create",
+      "guard": "start_kind == 5",
+      "actions": [
+        "kind = 5"
+      ],
+      "doc": "A computer dynasty character is created.",
+      "src": "0x00507772"
+    },
+    {
+      "from": "unborn",
+      "to": "owner",
+      "event": "create",
+      "guard": "start_kind == 4",
+      "actions": [
+        "kind = 4"
+      ],
+      "doc": "An AI character with property is created.",
+      "src": "0x00507772"
+    },
+    {
+      "from": "unborn",
+      "to": "dependant",
+      "event": "create",
+      "guard": "start_kind == 8",
+      "actions": [
+        "kind = 8"
+      ],
+      "doc": "A dependant is created directly.",
+      "src": "0x00507772"
+    },
+    {
+      "from": "unborn",
+      "to": "citizen",
+      "event": "create",
+      "actions": [
+        "kind = start_kind"
+      ],
+      "doc": "Any other kind. Only 3 and 9 matter for this machine; the other kinds (workers, servants, scratch records) never change kind here.",
+      "src": "0x00507772"
+    },
+    {
+      "from": "unborn",
+      "to": "newborn",
+      "event": "born",
+      "guard": "player_parent",
+      "actions": [
+        "kind = 0x12"
+      ],
+      "calls": [
+        "cm_RequestAllocSpieler",
+        "cm_EnqueueStagedPacket"
+      ],
+      "doc": "A player couple has a child: the record is created and marked 0x12, and a birth event is staged for 8 to 11 in the morning.",
+      "src": "gm_UpdateEntityPregnancy.c:142"
+    },
+    {
+      "from": "unborn",
+      "to": "dependant",
+      "event": "born",
+      "actions": [
+        "kind = 8"
+      ],
+      "calls": [
+        "cm_RequestAllocSpieler"
+      ],
+      "doc": "Other couples get a child record of kind 8 without ceremony.",
+      "src": "gm_UpdateEntityPregnancy.c:131"
+    },
+    {
+      "from": "newborn",
+      "to": "dependant",
+      "event": "round",
+      "actions": [
+        "kind = 8"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "At the round change every newborn becomes an ordinary dependant.",
+      "src": "0x004ff126"
+    },
+    {
+      "from": "dependant",
+      "to": "dependant",
+      "event": "round",
+      "guard": "alive",
+      "calls": [
+        "gm_AgeAndUpdateEntity"
+      ],
+      "doc": "Each round the person ages by a year. A child that comes of age gets the model stallbursche_MANN or magd_FRAU.",
+      "src": "0x004ff18a"
+    },
+    {
+      "from": "dependant",
+      "to": "dynasty",
+      "event": "inherit",
+      "guard": "got_buildings && from_dynasty",
+      "actions": [
+        "kind = 5"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The heir of a computer dynasty character continues the dynasty and receives treasury and buildings.",
+      "src": "0x00509c4d"
+    },
+    {
+      "from": "dependant",
+      "to": "owner",
+      "event": "inherit",
+      "guard": "got_buildings",
+      "actions": [
+        "kind = 4"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "An heir who receives buildings becomes an AI character with property.",
+      "src": "0x00509c4d"
+    },
+    {
+      "from": "dependant",
+      "to": "dependant",
+      "event": "inherit",
+      "doc": "Nothing but money was inherited (the only buildings went to the city), so the kind stays.",
+      "src": "0x00509cc2"
+    },
+    {
+      "from": "citizen",
+      "to": "dynasty",
+      "event": "inherit",
+      "guard": "got_buildings && from_dynasty",
+      "actions": [
+        "kind = 5"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "Same rule for kinds 3 and 9: the heir of a computer dynasty continues it.",
+      "src": "0x00509c4d"
+    },
+    {
+      "from": "citizen",
+      "to": "owner",
+      "event": "inherit",
+      "guard": "got_buildings",
+      "actions": [
+        "kind = 4"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "Same rule for kinds 3 and 9: inherited buildings make an AI owner.",
+      "src": "0x00509c4d"
+    },
+    {
+      "from": "dependant",
+      "to": "husk",
+      "event": "succeed",
+      "actions": [
+        "kind = 9"
+      ],
+      "calls": [
+        "he_ClearEntityActions",
+        "amt_ClearEntityOffices",
+        "gm_KillSpieler"
+      ],
+      "doc": "Succession: the data of the heir moves into the slot of the dead player (which keeps id, kind and slot index, so the player goes on as the heir). The old heir slot gets the data of the deceased, kind 9, and is killed.",
+      "src": "0x00509891"
+    },
+    {
+      "from": "player",
+      "to": "player",
+      "event": "succeed",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_AddObjekt"
+      ],
+      "doc": "Seen from the player slot: it now holds the heir, with 4 action points, cleared per round flags, the wealth figure of the deceased and the kind 9 objects (heirlooms) of the deceased.",
+      "src": "0x005099b0"
+    },
+    {
+      "from": "player",
+      "to": "dynasty",
+      "event": "dynasty-lost",
+      "guard": "!alive && players_left",
+      "actions": [
+        "kind = 5"
+      ],
+      "calls": [
+        "he_FreeAction",
+        "cut_FreeCutscene"
+      ],
+      "doc": "A human player died without an heir while others still play: the slot becomes a computer dynasty with a new random name and family serial, and its running actions and cutscenes are freed.",
+      "src": "gm_ResetDynastySlot.c:100"
+    },
+    {
+      "from": "player",
+      "to": "ended",
+      "event": "dynasty-lost",
+      "guard": "!players_left",
+      "actions": [
+        "game_over = 1"
+      ],
+      "doc": "No living human player is left, so the game ends.",
+      "src": "gm_ResetDynastySlot.c:78"
+    },
+    {
+      "from": "player",
+      "to": "player",
+      "event": "dynasty-lost",
+      "doc": "The slot is alive; nothing changes.",
+      "src": "gm_ResetDynastySlot.c:81"
+    }
+  ],
+  "notes": [
+    "Native checks (GoldTL): gm_UpdateActiveEntities 0x004ff0f0 (NEAR_MATCHING) writes kind 8 over 0x12 through a field delta and ages records with kind below 10 or equal to 0x14 whose alive byte is set. gm_TransferEntityBuildings 0x005099e0 (SIZE_MISMATCH) computes the new kind as 4 + (kind of deceased == 5) at 0x00509c49 and applies it only if buildings were transferred and the heir kind is 3, 8 or 9. gm_TransferDynastyEstate 0x00509620 (NEAR_MATCHING) writes kind 9 into the copy at 0x00509891, sets the action points (+0x194) to 4 and +0x1c8 to 0 at 0x005099b0 and calls gm_KillSpieler at 0x005099c4.",
+    "The create event relies on the Gold edition body of gm_CreateCharacterEntity (SIZE_MISMATCH, 0x00507690): at 0x00507772 the kind argument is written to byte +2 of the new record. The rest of that function is documented in character-entity-create and was not re-read here. GoldTL allocates through cm_RequestAllocSpieler with the kind as first argument.",
+    "Kind names: 6 and 7 as human player and 5 as computer dynasty agree with the ai and actions slices; 0x0f marks a dead record (character-entity-create). The names used here for 4, 8, 3 and 9 are inferred from this code and gm_IsNpcEntityState, which counts 2, 3, 4 and 5 as AI driven.",
+    "gm_TransferEntityBuildings also returns category 2 buildings to the city, moves the treasury, and writes the news texts 0x1c4a to 0x1c4e. When the city inherits a workshop, action 0x1b (HE_GEB_VERKAUFEN) offers it for sale and employees get action 0x31 (HE_ENTLASSEN).",
+    "In gm_ResetDynastySlot the second inner loop compares against the kill list instead of the keep list (kill[i] == u->kind under the keep loop bound), so action_state = -1 is applied to kinds 0x5d (HE_NACHWUCHS) and 0x11 (HE_MESSAGEBOX) only if they survived the first loop, which they do not. This is as written in the source."
+  ]
+}

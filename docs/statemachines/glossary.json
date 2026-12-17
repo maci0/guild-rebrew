@@ -1,0 +1,386 @@
+[
+  {
+    "term": "State",
+    "meaning": "A situation the machine stays in until something happens. Drawn as a rounded shape; the double outline marks an end state."
+  },
+  {
+    "term": "Event",
+    "meaning": "Something that happens from outside, such as a click, a tick, a command or a finished animation. It can move the machine to another state."
+  },
+  {
+    "term": "Guard",
+    "meaning": "The condition in square brackets on an arrow. The step is taken only when it is true."
+  },
+  {
+    "term": "Action on a step",
+    "meaning": "The assignments after the slash on an arrow. They change internal or output values when the step is taken."
+  },
+  {
+    "term": "Input",
+    "meaning": "A value the machine reads but does not change: a skill, an option, the result of another function."
+  },
+  {
+    "term": "Internal value",
+    "meaning": "A value the machine keeps for itself between steps, such as a counter or a phase."
+  },
+  {
+    "term": "Output",
+    "meaning": "A value other code reads after the machine wrote it, such as a result code or a flag."
+  },
+  {
+    "term": "Choice state",
+    "meaning": "A state that decides at once. It has no event of its own and leaves by the first true guard."
+  },
+  {
+    "term": "Dispatcher",
+    "meaning": "A machine that reads a number or key and passes control to the matching handler."
+  },
+  {
+    "term": "Evidence: native",
+    "meaning": "The steps were read from the machine code of the shipped program."
+  },
+  {
+    "term": "Evidence: source",
+    "meaning": "The steps were read from the reconstructed C source, which compiles to the same or nearly the same machine code."
+  },
+  {
+    "term": "EXACT",
+    "meaning": "The reconstructed C compiles to the same bytes as the shipped function."
+  },
+  {
+    "term": "RELOC",
+    "meaning": "The bytes match except for addresses that the linker fills in."
+  },
+  {
+    "term": "NEAR_MATCHING",
+    "meaning": "At least 60 percent of the bytes agree with the shipped function. Its machine was read from the native code where the difference could change the behavior."
+  },
+  {
+    "term": "SIZE_MISMATCH",
+    "meaning": "The compiled function has another size than the shipped one. Its machine was read from the native code where the source could not be trusted."
+  },
+  {
+    "term": "STUB",
+    "meaning": "The function has no body yet or agrees too little with the shipped one. Its machine was read from the native code."
+  },
+  {
+    "term": "GOLD",
+    "meaning": "The English Gold edition of the game with the DirectDraw and older Direct3D renderer."
+  },
+  {
+    "term": "GoldTL",
+    "meaning": "The English Gold edition with the Direct3D 8 renderer (T&L, transform and lighting). Most native reading was done on this edition."
+  },
+  {
+    "term": "GoldDETL",
+    "meaning": "The German Gold edition with the Direct3D 8 renderer."
+  },
+  {
+    "term": "Server",
+    "meaning": "The program module server.dll. It runs the shared world of a game and checks the commands of the clients."
+  },
+  {
+    "term": "Command packet",
+    "meaning": "A message of up to 0x99 bytes that asks for a change of the world. Its first byte selects the handler. Local games use the same packets without a network."
+  },
+  {
+    "term": "Round",
+    "meaning": "One turn of the game, a day on the clock that stands for a year of the characters' lives. Elections, upkeep and ageing happen at the round end."
+  },
+  {
+    "term": "Game clock",
+    "meaning": "Hour, minute and second of the current day plus the round counter."
+  },
+  {
+    "term": "Tick",
+    "meaning": "One step of the game timer. Waiting times in the machines are given in ticks."
+  },
+  {
+    "term": "Action points (AP)",
+    "meaning": "The budget a character spends on orders during a round."
+  },
+  {
+    "term": "Entity",
+    "meaning": "A character record. The table has 0x300 places and holds human players, computer players, family members, workers and other townspeople."
+  },
+  {
+    "term": "Dynasty",
+    "meaning": "The family a player leads. When the head dies an heir takes over."
+  },
+  {
+    "term": "Hotspot",
+    "meaning": "A named spot in a 3D room that the player can point at and click."
+  },
+  {
+    "term": "HUD",
+    "meaning": "The controls drawn over the 3D view: buttons, panels, map and messages."
+  },
+  {
+    "term": "Interior",
+    "meaning": "The 3D room of a building."
+  },
+  {
+    "term": "Scene context (universe)",
+    "meaning": "One loaded 3D scene with its own objects, camera and characters. The town and each visited room have one."
+  },
+  {
+    "term": "Form",
+    "meaning": "A dialog layout loaded from the resource files."
+  },
+  {
+    "term": "Mip chain",
+    "meaning": "Smaller copies of a texture used for distant surfaces."
+  },
+  {
+    "term": "LOD",
+    "meaning": "Level of detail: a simpler model or coarser mesh for things far away."
+  },
+  {
+    "term": "Spieler",
+    "meaning": "German for player. In the code it means any person record, not only the human player."
+  },
+  {
+    "term": "Gebaeude",
+    "meaning": "Building. A record with a type, an owner, rooms and a condition."
+  },
+  {
+    "term": "Objekt",
+    "meaning": "Object. Goods, rooms, storage places, furniture and carts are all Objekte. They hang in a tree below a building or a person."
+  },
+  {
+    "term": "Handlung",
+    "meaning": "Action. An order or event that takes time and is kept as a record until it ends."
+  },
+  {
+    "term": "Ereignis",
+    "meaning": "World event, stored in the same table as the actions."
+  },
+  {
+    "term": "Methode",
+    "meaning": "One of the plans a computer player can choose, such as courting, bribing or building."
+  },
+  {
+    "term": "Meister",
+    "meaning": "Master. The person who runs a workshop for its owner."
+  },
+  {
+    "term": "Meisterbrief",
+    "meaning": "Master craftsman's certificate. It allows a character to run a workshop of the trade."
+  },
+  {
+    "term": "Amt, Aemter",
+    "meaning": "Public office, public offices. Held by a person after an election and tied to privileges."
+  },
+  {
+    "term": "Amtsbewerbung",
+    "meaning": "Application for a public office."
+  },
+  {
+    "term": "Rathaus",
+    "meaning": "Town hall. Offices, laws and council sessions are handled here."
+  },
+  {
+    "term": "Stadtkasse",
+    "meaning": "Town treasury."
+  },
+  {
+    "term": "Privileg",
+    "meaning": "A right that comes with an office or a title, such as ordering an interrogation or a raid."
+  },
+  {
+    "term": "Titel",
+    "meaning": "Title of nobility. It depends on wealth and opens better residences and privileges."
+  },
+  {
+    "term": "Zunft",
+    "meaning": "Guild of a trade. Its elected master has special privileges."
+  },
+  {
+    "term": "Gericht, Prozess",
+    "meaning": "Court, trial. Judges decide on the evidence for recorded crimes."
+  },
+  {
+    "term": "Straftat",
+    "meaning": "Crime on record. It can be used as evidence until it expires."
+  },
+  {
+    "term": "Beweis",
+    "meaning": "Evidence against a person. It can be collected, forged, used for blackmail or brought to court."
+  },
+  {
+    "term": "Verhoer",
+    "meaning": "Interrogation ordered by an office holder."
+  },
+  {
+    "term": "Erpressung",
+    "meaning": "Blackmail with collected evidence."
+  },
+  {
+    "term": "Entfuehrung",
+    "meaning": "Kidnapping of a person for a ransom."
+  },
+  {
+    "term": "Loesegeld",
+    "meaning": "Ransom paid for a kidnapped person."
+  },
+  {
+    "term": "Einbruch",
+    "meaning": "Burglary in a building."
+  },
+  {
+    "term": "Raubzug",
+    "meaning": "Raid by robbers."
+  },
+  {
+    "term": "Razzia",
+    "meaning": "Search of a building ordered by an office holder."
+  },
+  {
+    "term": "Streife",
+    "meaning": "Patrol of guards."
+  },
+  {
+    "term": "Umland",
+    "meaning": "The land around the town, where robbers wait for carts."
+  },
+  {
+    "term": "Gegenspionage",
+    "meaning": "Counter espionage: a search for spies in the own house."
+  },
+  {
+    "term": "Blutrache",
+    "meaning": "Blood feud. A character turns allies against a person or a whole family."
+  },
+  {
+    "term": "Duell",
+    "meaning": "Duel between two persons."
+  },
+  {
+    "term": "Werbung",
+    "meaning": "Courtship. It leads to a marriage when the affection is high enough."
+  },
+  {
+    "term": "Geliebte",
+    "meaning": "Lover of a married character."
+  },
+  {
+    "term": "Domizil, Wohnsitz",
+    "meaning": "Residence of a dynasty. It has upgrade levels and private rooms."
+  },
+  {
+    "term": "Kabinett",
+    "meaning": "Cabinet, the private room of the residence where plots are ordered."
+  },
+  {
+    "term": "Personalbuch",
+    "meaning": "Staff book. The list of the workers of a building."
+  },
+  {
+    "term": "Soeldnerbuch",
+    "meaning": "Mercenary book. Used to hire fighters."
+  },
+  {
+    "term": "Produktion",
+    "meaning": "Production of goods in a workshop."
+  },
+  {
+    "term": "Lager",
+    "meaning": "Storage room of a building."
+  },
+  {
+    "term": "Transporter",
+    "meaning": "Cart that moves goods between buildings and the market."
+  },
+  {
+    "term": "Markt, Marktplatz",
+    "meaning": "Market and market square. Goods are bought and sold here at changing prices."
+  },
+  {
+    "term": "Einkauf",
+    "meaning": "Purchase. The shop counter of a building of another owner."
+  },
+  {
+    "term": "Geldleihe",
+    "meaning": "Money lender's house, which gives loans."
+  },
+  {
+    "term": "Schmiede",
+    "meaning": "Smithy."
+  },
+  {
+    "term": "Tischlerei",
+    "meaning": "Joinery."
+  },
+  {
+    "term": "Steinmetz",
+    "meaning": "Stonemason."
+  },
+  {
+    "term": "Brauerei",
+    "meaning": "Brewery."
+  },
+  {
+    "term": "Wirtshaus",
+    "meaning": "Tavern. Guests play dice and cards here and hear rumours."
+  },
+  {
+    "term": "Stammtisch",
+    "meaning": "Regulars' table in the tavern, a circle of up to four people who vote together."
+  },
+  {
+    "term": "Kirche",
+    "meaning": "Church, with sermon (Predigt), confession (Beichtstuhl) and indulgence (Ablass)."
+  },
+  {
+    "term": "Friedhof",
+    "meaning": "Graveyard, run as a business with rented graves and forbidden arts."
+  },
+  {
+    "term": "Zigeuner",
+    "meaning": "Word the game uses for the travelling people whose camp offers fortune telling, homage and curses. The original name is kept here only because the code and files use it."
+  },
+  {
+    "term": "Diebesgilde",
+    "meaning": "Thieves' guild. Burglary, kidnapping and beggars start here."
+  },
+  {
+    "term": "Raeuberlager",
+    "meaning": "Robber camp outside the town."
+  },
+  {
+    "term": "Wachhof, Wachstube",
+    "meaning": "Guard yard and guard room. Guards train and are equipped here."
+  },
+  {
+    "term": "Kerker",
+    "meaning": "Dungeon. Convicted persons sit out their sentence here."
+  },
+  {
+    "term": "Zollamt",
+    "meaning": "Customs office."
+  },
+  {
+    "term": "Kanone",
+    "meaning": "Cannon on a building. The player aims it in its own view."
+  },
+  {
+    "term": "Sensenmann",
+    "meaning": "Grim reaper who walks through the town during a plague."
+  },
+  {
+    "term": "Bauplatz",
+    "meaning": "Building site, an empty plot that can be bought."
+  },
+  {
+    "term": "Bepflanzung",
+    "meaning": "Planting of a plot with herbs or other plants."
+  },
+  {
+    "term": "Kraeuter",
+    "meaning": "Herbs, searched for or grown as ingredients."
+  },
+  {
+    "term": "Meisterpruefung",
+    "meaning": "Exam for the master craftsman's certificate."
+  }
+]

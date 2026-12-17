@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 837 378" width="837" height="378" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-actions-hud" data-body="0 74 837 304">
+<title id="t">Sabotage actions menu loop</title><desc id="d">Modal click menu for the covert actions of a character. Each frame it registers four status texts and routes a click to the city map picker for sabotage, the person picker for a beating, the Talente (talents) dialog or the bribe payment picker.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="837" height="378" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Sabotage actions menu loop</text>
+<line class="fa-rule" x1="24" y1="66" x2="402.5" y2="66"/><line class="fa-rule" x1="434.5" y1="66" x2="813" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="418.5" cy="66.0" r="7"/><circle cx="418.5" cy="66.0" r="2.4"/><line x1="425.5" y1="66.0" x2="428.5" y2="66.0"/><line x1="423.4" y1="70.9" x2="425.6" y2="73.1"/><line x1="418.5" y1="73.0" x2="418.5" y2="76.0"/><line x1="413.6" y1="70.9" x2="411.4" y2="73.1"/><line x1="411.5" y1="66.0" x2="408.5" y2="66.0"/><line x1="413.6" y1="61.1" x2="411.4" y2="58.9"/><line x1="418.5" y1="59.0" x2="418.5" y2="56.0"/><line x1="423.4" y1="61.1" x2="425.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,258.0 C40.0,258.0 62.0,258.0 84.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,258.0 C40.0,258.0 62.0,258.0 84.0,258.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M219.0,258.0 C241.0,258.0 274.8,258.0 308.5,258.0 C342.3,258.0 376.0,258.0 416.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M219.0,258.0 C241.0,258.0 274.8,258.0 308.5,258.0 C342.3,258.0 376.0,258.0 416.0,258.0"/>
+<rect class="fa-lbg" x="263.0" y="240.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="308.5" y="254.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="308.5" y="268.0" text-anchor="middle">/ opened = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M468.9,236.0 C468.9,226.0 472.2,223.0 475.5,223.0 C478.8,223.0 482.1,226.0 482.1,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M468.9,236.0 C468.9,226.0 472.2,223.0 475.5,223.0 C478.8,223.0 482.1,226.0 482.1,236.0"/>
+<rect class="fa-lbg" x="421.5" y="186.0" width="108" height="34" rx="4"/>
+<text class="fa-ev" x="475.5" y="200.0" text-anchor="middle">click-sabotage</text>
+<text class="fa-ac" x="475.5" y="214.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M455.7,236.0 C455.7,172.0 465.6,169.0 475.5,169.0 C485.4,169.0 495.3,172.0 495.3,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.7,236.0 C455.7,172.0 465.6,169.0 475.5,169.0 C485.4,169.0 495.3,172.0 495.3,236.0"/>
+<rect class="fa-lbg" x="411.5" y="132.0" width="128" height="34" rx="4"/>
+<text class="fa-ev" x="475.5" y="146.0" text-anchor="middle">click-verpruegeln</text>
+<text class="fa-ac" x="475.5" y="160.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M442.4,236.0 C442.4,118.0 459.0,115.0 475.5,115.0 C492.0,115.0 508.6,118.0 508.6,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M442.4,236.0 C442.4,118.0 459.0,115.0 475.5,115.0 C492.0,115.0 508.6,118.0 508.6,236.0"/>
+<rect class="fa-lbg" x="398.0" y="78.0" width="155" height="34" rx="4"/>
+<text class="fa-ev" x="475.5" y="92.0" text-anchor="middle">click-nacht-und-nebel</text>
+<text class="fa-ac" x="475.5" y="106.0" text-anchor="middle">/ opened = 3</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M429.2,236.0 C429.2,64.0 452.4,61.0 475.5,61.0 C498.6,61.0 521.8,64.0 521.8,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M429.2,236.0 C429.2,64.0 452.4,61.0 475.5,61.0 C498.6,61.0 521.8,64.0 521.8,236.0"/>
+<rect class="fa-lbg" x="415.0" y="24.0" width="121" height="34" rx="4"/>
+<text class="fa-ev" x="475.5" y="38.0" text-anchor="middle">click-bestechung</text>
+<text class="fa-ac" x="475.5" y="52.0" text-anchor="middle">/ opened = 4</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M535.0,258.0 C575.0,258.0 603.0,258.0 631.0,258.0 C659.0,258.0 687.0,258.0 709.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M535.0,258.0 C575.0,258.0 603.0,258.0 631.0,258.0 C659.0,258.0 687.0,258.0 709.0,258.0"/>
+<rect class="fa-lbg" x="597.0" y="247.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="631.0" y="261.0" text-anchor="middle">loop-end</text>
+</g>
+<circle class="fa-dot" cx="32" cy="258" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="236" width="135" height="44" rx="22"/>
+<text x="151.5" y="263" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state" data-id="menu">
+<rect x="416" y="236" width="119" height="44" rx="22"/>
+<text x="475.5" y="263" text-anchor="middle">Menu loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="709" y="236" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="712.5" y="239.5" width="97" height="37" rx="18.5"/>
+<text x="761" y="263" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

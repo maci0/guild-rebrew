@@ -1,0 +1,120 @@
+{
+  "id": "d3-object-highlight-mode",
+  "title": "Node kind 5 and 6 switch",
+  "level": 4,
+  "parent": "d3-object-spawn",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_SetHighlightMode visits every scene node with mask 6 and switches r named nodes between kind 5 and kind 6, then relights the scene. The graphics options call it with 0 or 1.",
+  "sources": [
+    {
+      "function": "d3_SetHighlightMode",
+      "file": "src/Develop/Units/d3/d3_SetHighlightMode.c",
+      "module": "GOLDTL",
+      "va": "0x0043ace0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ToggleObjectHighlightCallback",
+      "file": "src/Develop/Units/d3/d3_ToggleObjectHighlightCallback.c",
+      "module": "GOLDTL",
+      "va": "0x0043ac80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "name_r",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The node name starts with r."
+    }
+  ],
+  "events": [
+    {
+      "id": "on",
+      "label": "d3_SetHighlightMode(1)",
+      "doc": "The graphics options (or the intro gate) switch the feature on for the whole scene."
+    },
+    {
+      "id": "off",
+      "label": "d3_SetHighlightMode(0)",
+      "doc": "The graphics options switch the feature off for the whole scene."
+    }
+  ],
+  "initial": "k5",
+  "states": [
+    {
+      "id": "k5",
+      "label": "Kind 5",
+      "value": "5",
+      "doc": "The r named node is in its kind 5 variant, the one used while the option is off or in editor mode."
+    },
+    {
+      "id": "k6",
+      "label": "Kind 6",
+      "value": "6",
+      "doc": "The r named node is in its kind 6 variant, the one used while the graphics option is on. What it looks like compared with kind 5 is unknown. gm_GameTicks is stored at +0x40 when the node enters this kind."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "k5",
+      "to": "k6",
+      "event": "on",
+      "guard": "name_r",
+      "calls": [
+        "d3_InvalidateSubTreeFlags",
+        "UpdateSceneLighting"
+      ],
+      "src": "d3_ToggleObjectHighlightCallback.c:13",
+      "doc": "An r named node changes to kind 6 and its subtree is invalidated so the scene is relit with the new variant."
+    },
+    {
+      "from": "k5",
+      "to": "k5",
+      "event": "on",
+      "calls": [
+        "UpdateSceneLighting"
+      ],
+      "src": "d3_ToggleObjectHighlightCallback.c:12",
+      "doc": "Nodes with other names are not affected; only the scene relighting runs."
+    },
+    {
+      "from": "k6",
+      "to": "k5",
+      "event": "off",
+      "calls": [
+        "d3_InvalidateSubTreeFlags",
+        "UpdateSceneLighting"
+      ],
+      "src": "d3_ToggleObjectHighlightCallback.c:20",
+      "doc": "Every kind 6 node falls back to kind 5 when the option is turned off."
+    },
+    {
+      "from": "k6",
+      "to": "k6",
+      "event": "on",
+      "calls": [
+        "UpdateSceneLighting"
+      ],
+      "src": "d3_ToggleObjectHighlightCallback.c:12",
+      "doc": "The node is already kind 6; switching on again changes nothing for it."
+    },
+    {
+      "from": "k5",
+      "to": "k5",
+      "event": "off",
+      "calls": [
+        "UpdateSceneLighting"
+      ],
+      "src": "d3_ToggleObjectHighlightCallback.c:19",
+      "doc": "The node is already kind 5; switching off changes nothing for it."
+    }
+  ],
+  "notes": [
+    "The function name comes from the reconstruction. The callers pass a graphics option (d3_ApplyGraphicsOptions, d2_RunIntroCutsceneGate), so the two kinds are probably two render variants of the same r object; the code here does not show which.",
+    "GOLD 0x0043e180 and GOLDDETL 0x00433aa0 are RELOC twins of d3_SetHighlightMode."
+  ]
+}

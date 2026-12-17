@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 516" width="420" height="516" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-level2-start" data-body="0 74 420 442">
+<title id="t">Guild level 2 action start</title><desc id="d">Entry point of a Zunft (guild) action that needs a target building. amt_CanUpgradeBuildingTier2 decides whether the player may use it. If so the city map opens as a picker and the pick goes to d2_RunZunftLevel2Dialog.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="516" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 3 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Guild level 2 action start</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(3.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M214.0,316.0 C214.0,316.0 214.7,345.0 221.0,374.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M214.0,316.0 C214.0,316.0 214.7,345.0 221.0,374.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M244.0,374.0 C244.0,345.0 244.0,327.3 244.0,312.5 C244.0,297.7 244.0,285.8 244.0,262.3 C244.0,238.7 244.0,203.3 244.0,179.8 C244.0,156.2 244.0,144.3 244.0,129.5 C244.0,114.8 244.0,97.0 244.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M244.0,374.0 C244.0,345.0 244.0,327.3 244.0,312.5 C244.0,297.7 244.0,285.8 244.0,262.3 C244.0,238.7 244.0,203.3 244.0,179.8 C244.0,156.2 244.0,144.3 244.0,129.5 C244.0,114.8 244.0,97.0 244.0,68.0"/>
+<rect class="fa-lbg" x="220.0" y="211.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="244.0" y="225.0" text-anchor="middle">start</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M209.0,68.0 C107.0,97.0 107.0,111.5 107.0,122.3 C107.0,133.0 107.0,140.0 107.0,148.7 C107.0,157.5 107.0,168.0 107.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M209.0,68.0 C107.0,97.0 107.0,111.5 107.0,122.3 C107.0,133.0 107.0,140.0 107.0,148.7 C107.0,157.5 107.0,168.0 107.0,190.0"/>
+<rect class="fa-lbg" x="67.0" y="126.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="106.5" y="140.0" text-anchor="middle">[can == 1]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M278.0,68.0 C325.0,97.0 325.0,111.5 325.0,122.3 C325.0,133.0 325.0,140.0 325.0,147.0 C325.0,154.0 325.0,161.0 325.0,182.2 C325.0,203.3 325.0,238.7 325.0,259.8 C325.0,281.0 325.0,288.0 325.0,295.0 C325.0,302.0 325.0,309.0 325.0,319.7 C325.0,330.5 325.0,345.0 266.0,374.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,68.0 C325.0,97.0 325.0,111.5 325.0,122.3 C325.0,133.0 325.0,140.0 325.0,147.0 C325.0,154.0 325.0,161.0 325.0,182.2 C325.0,203.3 325.0,238.7 325.0,259.8 C325.0,281.0 325.0,288.0 325.0,295.0 C325.0,302.0 325.0,309.0 325.0,319.7 C325.0,330.5 325.0,345.0 266.0,374.0"/>
+<rect class="fa-lbg" x="282.0" y="211.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="324.5" y="225.0" text-anchor="middle">[can == -1]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M313.0,68.0 C389.0,97.0 389.0,111.5 389.0,122.3 C389.0,133.0 389.0,140.0 389.0,147.0 C389.0,154.0 389.0,161.0 389.0,182.2 C389.0,203.3 389.0,238.7 389.0,259.8 C389.0,281.0 389.0,288.0 389.0,295.0 C389.0,302.0 389.0,309.0 389.0,319.7 C389.0,330.5 389.0,345.0 289.0,374.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M313.0,68.0 C389.0,97.0 389.0,111.5 389.0,122.3 C389.0,133.0 389.0,140.0 389.0,147.0 C389.0,154.0 389.0,161.0 389.0,182.2 C389.0,203.3 389.0,238.7 389.0,259.8 C389.0,281.0 389.0,288.0 389.0,295.0 C389.0,302.0 389.0,309.0 389.0,319.7 C389.0,330.5 389.0,345.0 289.0,374.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M107.0,252.0 C126.0,274.0 126.0,285.0 126.0,292.2 C126.0,299.3 126.0,302.7 126.0,306.0 C126.0,309.3 126.0,312.7 126.0,321.6 C126.0,330.5 126.0,345.0 199.0,374.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M107.0,252.0 C126.0,274.0 126.0,285.0 126.0,292.2 C126.0,299.3 126.0,302.7 126.0,306.0 C126.0,309.3 126.0,312.7 126.0,321.6 C126.0,330.5 126.0,345.0 199.0,374.0"/>
+<rect class="fa-lbg" x="75.0" y="296.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="125.5" y="310.0" text-anchor="middle">picker-closed</text>
+</g>
+<circle class="fa-dot" cx="214" cy="308" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="176" y="374" width="135" height="44" rx="22"/>
+<text x="243.5" y="401" text-anchor="middle">Not started</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="174" y="24" width="174" height="44" rx="22"/>
+<text x="261" y="51" text-anchor="middle">Permission check</text>
+</g>
+<g class="fa-state fa-sub" data-id="city-map" data-child="ui-d2-city-scroll-map-dialog">
+<rect x="24" y="190" width="166" height="62" rx="31"/>
+<text x="107" y="217" text-anchor="middle">City map picker</text>
+<text class="fa-child" x="107" y="235" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

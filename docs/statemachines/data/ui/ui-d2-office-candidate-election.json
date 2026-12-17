@@ -1,0 +1,229 @@
+{
+  "id": "ui-d2-office-candidate-election",
+  "title": "Office candidate vote prompt",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Timed prompt in a council session (form cutscenes\\sitzungen). It lists up to four candidates for an office as buttons under a countdown gauge. The AI choice is computed first and stays the result unless the player clicks a candidate before the gauge runs out.",
+  "sources": [
+    {
+      "function": "d2_RunOfficeCandidateElection",
+      "file": "src/Develop/Unassigned/d2_RunOfficeCandidateElection.c",
+      "module": "GOLD",
+      "va": "0x004dab50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_FindOfficeSlotByKey found the office slot."
+    },
+    {
+      "name": "template_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_GetRoleTemplate found the role."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Entity records found for the four ids, 0 to 4.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Index of the clicked candidate button.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "chosen",
+      "role": "output",
+      "type": "int",
+      "init": -2,
+      "doc": "Candidate the vote goes to: an index 0 to 3 picked by the player, 4 when the precomputed choice is kept, -1 when the prompt could not run.",
+      "values": {
+        "-2": "not run",
+        "-1": "error return -1",
+        "4": "AI choice kept",
+        "0": "candidate 0",
+        "1": "candidate 1",
+        "2": "candidate 2",
+        "3": "candidate 3"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunOfficeCandidateElection(key, out, ids, flag)",
+      "doc": "A council session reaches a vote in which the local player may choose a candidate."
+    },
+    {
+      "id": "pick",
+      "label": "Candidate button clicked",
+      "doc": "The player clicks one of the candidate buttons before the time is up."
+    },
+    {
+      "id": "timeout",
+      "label": "d2_UpdateProgressBar returns 0",
+      "doc": "The countdown gauge ran out. The choice computed for the computer player stands."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "check",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The office slot, its role and the candidate records are looked up before anything is shown."
+    },
+    {
+      "id": "voting",
+      "label": "Countdown prompt",
+      "doc": "Gauge resource 0x75, d2_UpdateProgressBar(slider, 0x5dc, 1). Frame mask cut_EventLoopFlags, registered handler d2_RunCouncilVoteDialog.",
+      "machine": "ui-progress-bar-countdown"
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The prompt is gone. The caller receives the chosen candidate."
+    },
+    {
+      "id": "failed",
+      "label": "Returned -1",
+      "kind": "final",
+      "doc": "The office or its candidates could not be resolved. The caller receives -1 and no prompt was shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "actions": [
+        "chosen = -2",
+        "close_requested = 0"
+      ],
+      "doc": "A council session asks the local player to vote for an office candidate.",
+      "src": "d2_RunOfficeCandidateElection.c:53"
+    },
+    {
+      "from": "check",
+      "to": "failed",
+      "guard": "!slot_found",
+      "actions": [
+        "chosen = -1"
+      ],
+      "doc": "The office slot for the given key does not exist, so there is nothing to vote on.",
+      "src": "d2_RunOfficeCandidateElection.c:54"
+    },
+    {
+      "from": "check",
+      "to": "failed",
+      "guard": "!template_found",
+      "actions": [
+        "chosen = -1"
+      ],
+      "doc": "The role of the office has no template entry, so the vote cannot be described.",
+      "src": "d2_RunOfficeCandidateElection.c:57"
+    },
+    {
+      "from": "check",
+      "to": "failed",
+      "guard": "candidates == 0",
+      "actions": [
+        "chosen = -1"
+      ],
+      "doc": "None of the four candidate ids belongs to a living entity.",
+      "src": "d2_RunOfficeCandidateElection.c:73"
+    },
+    {
+      "from": "check",
+      "to": "voting",
+      "actions": [
+        "chosen = 4"
+      ],
+      "calls": [
+        "ai_SelectOfficeCandidate",
+        "d2_LoadForm",
+        "d2_CenterForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_AddWindowSlider",
+        "d2_UpdateProgressBar"
+      ],
+      "doc": "Headline text 0x12dc for fewer than two open seats, 0x12dd otherwise. d2_DialogButtonAction is reset to -1.",
+      "src": "d2_RunOfficeCandidateElection.c:77"
+    },
+    {
+      "from": "voting",
+      "to": "voting",
+      "event": "timeout",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The countdown ran out before the player clicked. The vote the AI computed for the player is used.",
+      "src": "d2_RunOfficeCandidateElection.c:111"
+    },
+    {
+      "from": "voting",
+      "to": "voting",
+      "event": "pick",
+      "guard": "picked < candidates",
+      "actions": [
+        "chosen = picked",
+        "close_requested = 1"
+      ],
+      "doc": "The result becomes the entity id of the clicked candidate (record +4).",
+      "src": "d2_RunOfficeCandidateElection.c:116"
+    },
+    {
+      "from": "voting",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "calls": [
+        "d2_FreeWindowSlot"
+      ],
+      "doc": "The prompt window is removed and the session continues.",
+      "src": "d2_RunOfficeCandidateElection.c:125"
+    }
+  ],
+  "notes": [
+    "GOLD only (0x004dab50, RELOC).",
+    "The loop passes d2_RunCouncilVoteDialog as the frame handler, not its own address.",
+    "The unit of the 0x5dc gauge duration is defined by d2_UpdateProgressBar (ui-progress-bar-countdown)."
+  ]
+}

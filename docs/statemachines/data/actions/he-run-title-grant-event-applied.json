@@ -1,0 +1,79 @@
+{
+  "id": "he-run-title-grant-event-applied",
+  "title": "Title applied flag",
+  "level": 4,
+  "parent": "he-run-title-grant-event",
+  "subsystem": "actions",
+  "kind": "flags",
+  "summary": "f_b4 of the title grant action guards the write of the new title byte to the player's own character, so that rebuilding the popup (state 1 back to state 0) does not send the change twice. Kind 0x69 is HE_TITEL_VERGABE (granting of a title) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) obj)->f_b4.s32",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTitleGrantEvent.c",
+      "function": "he_RunTitleGrantEvent",
+      "module": "GOLDTL",
+      "va": "0x00554f00",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "own_character",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character f_b0 is the house's own record."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "state 0 builds the popup",
+      "doc": "One pass through state 0 with a popup slot."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "0 Not applied",
+      "value": "0",
+      "doc": "The new title has not been written to the character yet."
+    },
+    {
+      "id": "set",
+      "label": "1 Applied",
+      "value": "1",
+      "doc": "The character now carries the new title. cm_RequestChangeAttribute sent field 0xd with the byte at +0xac."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "show",
+      "guard": "own_character",
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "0x0055509c",
+      "doc": "First announcement for the player's own character: the title is written to the character record."
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "show",
+      "doc": "Another character's title: nothing is written.",
+      "src": "0x00555068"
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "show",
+      "src": "0x00555076",
+      "doc": "The popup is rebuilt after the title was applied: it is not sent again."
+    }
+  ]
+}

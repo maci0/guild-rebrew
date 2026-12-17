@@ -1,0 +1,442 @@
+{
+  "id": "music-outdoor-track-select",
+  "title": "Outdoor track selection by season",
+  "level": 3,
+  "parent": "music-scheduler",
+  "subsystem": "audio",
+  "kind": "dispatcher",
+  "summary": "msx_SelectOutdoorTrack starts the outdoor music. It resumes the remembered outdoor track when the outdoor group (id 0x2694) still has a name. Otherwise it draws a track for the current season and repeats the draw while the result equals the last outdoor track.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+      "function": "msx_SelectOutdoorTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2430",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "group",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_FindGroupByKey(0x2694) found the outdoor group."
+    },
+    {
+      "name": "has_name",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The outdoor group remembers a piece that was interrupted and can be resumed."
+    },
+    {
+      "name": "season",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "GM_SPRING",
+        "1": "GM_SUMMER",
+        "2": "GM_AUTUMN",
+        "3": "GM_WINTER"
+      },
+      "doc": "Season of the current game date; each season has its own pieces."
+    },
+    {
+      "name": "special",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 10,
+      "doc": "gm_RandomMod(0xb): selects the season's special track when below the limit."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Random number 0 to 3 that picks one of the pieces of the season."
+    },
+    {
+      "name": "same_as_last",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_LastOutdoorTrackName is not empty and equals the drawn name."
+    },
+    {
+      "name": "track",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "CD2\\KraeuterUndPhiolen.mp3",
+        "2": "cd1\\Burgfraeulein.mp3",
+        "3": "cd1\\ImFruehling.mp3",
+        "4": "CD3\\Crescendo.mp3",
+        "5": "CD3\\Heldenglanz.mp3",
+        "6": "cd1\\ZurSommerzeit.mp3",
+        "7": "CD3\\MitFlinkemStich.mp3",
+        "8": "CD3\\DerStolzenTraum.mp3",
+        "9": "cd1\\AufDenStrassen.mp3",
+        "10": "cd1\\ImHerbst.mp3",
+        "11": "CD3\\BurgUndFeste.mp3",
+        "12": "CD3\\SchmerzlichErinnerung.mp3",
+        "13": "cd1\\InkalterNovembernacht.mp3",
+        "14": "cd1\\ImmerKalt.mp3",
+        "15": "remembered track"
+      },
+      "doc": "Music file that is started for the outdoor view."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_StartTrack was called and tp_msx_CurrentTrack and tp_msx_BackgroundTrack were set."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "msx_SelectOutdoorTrack()",
+      "doc": "The scheduler wants outdoor music because the player is not inside a building."
+    },
+    {
+      "id": "reroll",
+      "label": "next loop pass",
+      "doc": "New random values for the repeated draw."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No outdoor music selection is running."
+    },
+    {
+      "id": "find",
+      "label": "Find outdoor group",
+      "kind": "choice",
+      "doc": "The currently active music group has been retired. The outdoor group (id 0x2694) is looked up."
+    },
+    {
+      "id": "none",
+      "label": "No outdoor group",
+      "doc": "The group table has no outdoor entry, so no outdoor music can start."
+    },
+    {
+      "id": "season",
+      "label": "switch (season)",
+      "kind": "choice",
+      "doc": "No outdoor piece is remembered, so a new one is drawn for the current season."
+    },
+    {
+      "id": "s0",
+      "label": "0 GM_SPRING",
+      "value": "0",
+      "kind": "choice",
+      "doc": "It is spring. One of the four spring pieces is drawn."
+    },
+    {
+      "id": "s1",
+      "label": "1 GM_SUMMER",
+      "value": "1",
+      "kind": "choice",
+      "doc": "It is summer. One of the four summer pieces is drawn."
+    },
+    {
+      "id": "s2",
+      "label": "2 GM_AUTUMN",
+      "value": "2",
+      "kind": "choice",
+      "doc": "It is autumn. One of the four autumn pieces is drawn."
+    },
+    {
+      "id": "s3",
+      "label": "3 GM_WINTER",
+      "value": "3",
+      "kind": "choice",
+      "doc": "It is winter. One of the four winter pieces is drawn."
+    },
+    {
+      "id": "check",
+      "label": "Compare with last outdoor track",
+      "kind": "choice",
+      "doc": "A piece was drawn. It must differ from the outdoor piece that played last, so the same music does not repeat back to back."
+    },
+    {
+      "id": "reroll",
+      "label": "Draw again",
+      "doc": "The do/while loop repeats with new random values."
+    },
+    {
+      "id": "started",
+      "label": "Track started",
+      "doc": "The outdoor piece is playing or queued as the current background music."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "find",
+      "event": "call",
+      "actions": [
+        "track = 0",
+        "started = 0"
+      ],
+      "doc": "The active group, if any, loses 0x1e score and its active flag first.",
+      "src": "msx_SelectOutdoorTrack.c:27"
+    },
+    {
+      "from": "find",
+      "to": "none",
+      "guard": "!group",
+      "src": "msx_SelectOutdoorTrack.c:34",
+      "doc": "No outdoor group exists in the table. The function gives up without starting music."
+    },
+    {
+      "from": "find",
+      "to": "started",
+      "guard": "has_name",
+      "actions": [
+        "track = 15",
+        "started = 1"
+      ],
+      "calls": [
+        "msx_StartTrack"
+      ],
+      "doc": "The outdoor piece starts. The outdoor group becomes active and its score rises by 30, so the next change of place is more likely to interrupt it.",
+      "src": "msx_SelectOutdoorTrack.c:38"
+    },
+    {
+      "from": "find",
+      "to": "season",
+      "src": "msx_SelectOutdoorTrack.c:46",
+      "doc": "No remembered piece: go on to the seasonal draw."
+    },
+    {
+      "from": "season",
+      "to": "s0",
+      "guard": "season == 0",
+      "src": "msx_SelectOutdoorTrack.c:47",
+      "doc": "The calendar season is spring."
+    },
+    {
+      "from": "s0",
+      "to": "check",
+      "guard": "special < 4",
+      "actions": [
+        "track = 1"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:49",
+      "doc": "The first roll picked the season's featured piece, the herbal piece KraeuterUndPhiolen (chance 4 in 11)."
+    },
+    {
+      "from": "s0",
+      "to": "check",
+      "guard": "roll == 0",
+      "actions": [
+        "track = 2"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:53",
+      "doc": "The second roll came up 0 (1 in 4): Burgfraeulein is chosen."
+    },
+    {
+      "from": "s0",
+      "to": "check",
+      "guard": "roll == 1",
+      "actions": [
+        "track = 3"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:56",
+      "doc": "The second roll came up 1 (1 in 4): ImFruehling is chosen."
+    },
+    {
+      "from": "s0",
+      "to": "check",
+      "actions": [
+        "track = 4"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:59",
+      "doc": "The second roll came up 2 or 3 (2 in 4): Crescendo is chosen."
+    },
+    {
+      "from": "season",
+      "to": "s1",
+      "guard": "season == 1",
+      "src": "msx_SelectOutdoorTrack.c:64",
+      "doc": "The calendar season is summer."
+    },
+    {
+      "from": "s1",
+      "to": "check",
+      "guard": "special < 3",
+      "actions": [
+        "track = 5"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:66",
+      "doc": "The first roll picked the season's featured piece, Heldenglanz (chance 3 in 11)."
+    },
+    {
+      "from": "s1",
+      "to": "check",
+      "guard": "roll == 0",
+      "actions": [
+        "track = 2"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:70",
+      "doc": "The second roll came up 0 (1 in 4): Burgfraeulein is chosen."
+    },
+    {
+      "from": "s1",
+      "to": "check",
+      "guard": "roll == 1",
+      "actions": [
+        "track = 6"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:73",
+      "doc": "The second roll came up 1 (1 in 4): ZurSommerzeit is chosen."
+    },
+    {
+      "from": "s1",
+      "to": "check",
+      "actions": [
+        "track = 7"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:76",
+      "doc": "The second roll came up 2 or 3 (2 in 4): MitFlinkemStich is chosen."
+    },
+    {
+      "from": "season",
+      "to": "s2",
+      "guard": "season == 2",
+      "src": "msx_SelectOutdoorTrack.c:81",
+      "doc": "The calendar season is autumn."
+    },
+    {
+      "from": "s2",
+      "to": "check",
+      "guard": "special < 3",
+      "actions": [
+        "track = 8"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:83",
+      "doc": "The first roll picked the season's featured piece, DerStolzenTraum (chance 3 in 11)."
+    },
+    {
+      "from": "s2",
+      "to": "check",
+      "guard": "roll == 0",
+      "actions": [
+        "track = 9"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:87",
+      "doc": "The second roll came up 0 (1 in 4): AufDenStrassen is chosen."
+    },
+    {
+      "from": "s2",
+      "to": "check",
+      "guard": "roll == 1",
+      "actions": [
+        "track = 10"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:90",
+      "doc": "The second roll came up 1 (1 in 4): ImHerbst is chosen."
+    },
+    {
+      "from": "s2",
+      "to": "check",
+      "actions": [
+        "track = 11"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:93",
+      "doc": "The second roll came up 2 or 3 (2 in 4): BurgUndFeste is chosen."
+    },
+    {
+      "from": "season",
+      "to": "s3",
+      "guard": "season == 3",
+      "src": "msx_SelectOutdoorTrack.c:98",
+      "doc": "The calendar season is winter."
+    },
+    {
+      "from": "s3",
+      "to": "check",
+      "guard": "special < 4",
+      "actions": [
+        "track = 12"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:100",
+      "doc": "The first roll picked the season's featured piece, SchmerzlichErinnerung (chance 4 in 11)."
+    },
+    {
+      "from": "s3",
+      "to": "check",
+      "guard": "roll == 0",
+      "actions": [
+        "track = 9"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:104",
+      "doc": "The second roll came up 0 (1 in 4): AufDenStrassen is chosen."
+    },
+    {
+      "from": "s3",
+      "to": "check",
+      "guard": "roll == 1",
+      "actions": [
+        "track = 13"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:107",
+      "doc": "The second roll came up 1 (1 in 4): InkalterNovembernacht is chosen."
+    },
+    {
+      "from": "s3",
+      "to": "check",
+      "actions": [
+        "track = 14"
+      ],
+      "src": "msx_SelectOutdoorTrack.c:110",
+      "doc": "The second roll came up 2 or 3 (2 in 4): ImmerKalt is chosen."
+    },
+    {
+      "from": "check",
+      "to": "reroll",
+      "guard": "same_as_last",
+      "src": "msx_SelectOutdoorTrack.c:121",
+      "doc": "The draw produced the same piece that played last, so it is thrown away and drawn again."
+    },
+    {
+      "from": "check",
+      "to": "started",
+      "actions": [
+        "started = 1"
+      ],
+      "calls": [
+        "msx_StartTrack"
+      ],
+      "doc": "The drawn seasonal piece starts as the new outdoor music. score += 0x1e, msx_LastOutdoorTrackName cleared, active = 1.",
+      "src": "msx_SelectOutdoorTrack.c:125"
+    },
+    {
+      "from": "reroll",
+      "to": "season",
+      "event": "reroll",
+      "src": "msx_SelectOutdoorTrack.c:45",
+      "doc": "A fresh pair of random numbers is drawn for the season."
+    }
+  ],
+  "notes": [
+    "A season value outside 0 to 3 leaves the name unchanged (default case). The simulator limits season to 0..3.",
+    "The special track limit is 4 of 11 in spring and winter and 3 of 11 in summer and autumn.",
+    "The GOLD and GOLDDETL twins were not compared."
+  ]
+}

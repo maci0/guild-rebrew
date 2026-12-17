@@ -1,0 +1,131 @@
+{
+  "id": "server-transfer-sleep-throttle",
+  "title": "Transfer loop sleep throttle (German server)",
+  "level": 4,
+  "parent": "server-save-relay",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "In server_de.dll the receive, send and allocation loops call Sleep(15) only when a pass counter is a multiple of 16. The English server.dll sleeps 30 ms on every pass and has no counter.",
+  "stateVar": "sleep_count (local of ServerMainThread, SERVERDE only)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVERDE",
+      "va": "0x10008d20",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "sleep_count."
+    },
+    {
+      "name": "sleeps",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sleep(15) calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "Transfer loop pass",
+      "doc": "One pass of a transfer loop ends."
+    },
+    {
+      "id": "reset",
+      "label": "sleep_count = 0",
+      "doc": "Before the receive loop and again after srv_RecvGame."
+    }
+  ],
+  "initial": "slept",
+  "states": [
+    {
+      "id": "slept",
+      "label": "Pass with sleep",
+      "doc": "The loop paused 15 ms in this pass."
+    },
+    {
+      "id": "skipped",
+      "label": "Pass without sleep",
+      "doc": "The loop ran this pass without a pause to move data faster."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "slept",
+      "to": "slept",
+      "event": "pass",
+      "guard": "count % 0x10 == 0",
+      "actions": [
+        "count++",
+        "sleeps++"
+      ],
+      "src": "server.c:136",
+      "doc": "Every sixteenth pass the loop pauses."
+    },
+    {
+      "from": "slept",
+      "to": "skipped",
+      "event": "pass",
+      "actions": [
+        "count++"
+      ],
+      "src": "server.c:136",
+      "doc": "The other fifteen passes run without a pause."
+    },
+    {
+      "from": "skipped",
+      "to": "slept",
+      "event": "pass",
+      "guard": "count % 0x10 == 0",
+      "actions": [
+        "count++",
+        "sleeps++"
+      ],
+      "src": "server.c:136",
+      "doc": "Every sixteenth pass the loop pauses."
+    },
+    {
+      "from": "skipped",
+      "to": "skipped",
+      "event": "pass",
+      "actions": [
+        "count++"
+      ],
+      "src": "server.c:136",
+      "doc": "The other fifteen passes run without a pause."
+    },
+    {
+      "from": "slept",
+      "to": "slept",
+      "event": "reset",
+      "actions": [
+        "count = 0"
+      ],
+      "src": "server.c:487",
+      "doc": "A new transfer phase starts counting from zero."
+    },
+    {
+      "from": "skipped",
+      "to": "slept",
+      "event": "reset",
+      "actions": [
+        "count = 0"
+      ],
+      "src": "server.c:487",
+      "doc": "A new transfer phase starts counting from zero."
+    }
+  ],
+  "notes": [
+    "The counter is not reset between the send loop and the allocation loop.",
+    "English server.dll: SRV_TRANSFER_SLEEP is Sleep(0x1e) (server.c:140)."
+  ]
+}

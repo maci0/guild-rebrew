@@ -1,0 +1,288 @@
+{
+  "id": "character-entity-create",
+  "title": "Character entity creation",
+  "level": 2,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_CreateCharacterEntity (Gold) claims one of the 768 entity slots and fills a new character. Preset characters and rulers take short paths. Everyone else is built from the parents when both exist, otherwise as a founder with a new family id.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CreateCharacterEntity.c",
+      "function": "gm_CreateCharacterEntity",
+      "module": "GOLD",
+      "va": "0x00507690",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A slot with index word 0xffff exists."
+    },
+    {
+      "name": "dead_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A slot with kind byte +2 equal to 0x0f exists. Kind 0x0f marks a dead character."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 22,
+      "doc": "First argument, written to kind byte +2."
+    },
+    {
+      "name": "preset_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_PickUnusedPresetCharacter returns a preset."
+    },
+    {
+      "name": "mother_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The mother id argument resolves to a character."
+    },
+    {
+      "name": "father_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The father id argument resolves to a character."
+    },
+    {
+      "name": "player_families",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Counter at 0x6f1bbc, families of kinds 5, 6 and 7."
+    },
+    {
+      "name": "active",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 768,
+      "doc": "Counter at 0x6f1bc0, characters in use."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "-1 on failure, otherwise 0 stands for the slot index."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "gm_CreateCharacterEntity(kind, mother, father, ...)",
+      "doc": "The game needs a new person: a townsman at start, a newborn child, a player or a ruler."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No character is being created."
+    },
+    {
+      "id": "find",
+      "label": "Find slot",
+      "doc": "Looks for a place in the 768 entry character table.",
+      "kind": "choice"
+    },
+    {
+      "id": "init",
+      "label": "Init record",
+      "doc": "A slot is claimed. The kind of person decides how it is filled.",
+      "kind": "choice"
+    },
+    {
+      "id": "general",
+      "label": "Location and parents",
+      "doc": "An ordinary person is being made. Whether both parents exist decides between a child and a founder.",
+      "kind": "choice"
+    },
+    {
+      "id": "family",
+      "label": "Assign family id",
+      "doc": "A person without parents starts a new family and needs a family number.",
+      "kind": "choice"
+    },
+    {
+      "id": "finish",
+      "label": "Finish",
+      "doc": "Attributes are set. The first name and the last details are still to come.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Created",
+      "doc": "The new character exists and its slot index was returned."
+    },
+    {
+      "id": "failed",
+      "label": "Failed",
+      "doc": "No character was created and the caller got -1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "find",
+      "event": "create",
+      "doc": "The game needs a new person, for example a newborn child, and looks for a free place in the character table.",
+      "src": "0x00507690"
+    },
+    {
+      "from": "find",
+      "to": "init",
+      "guard": "free_slot",
+      "actions": [
+        "active++"
+      ],
+      "doc": "An unused slot is taken and the count of characters goes up.",
+      "src": "0x005076a5"
+    },
+    {
+      "from": "find",
+      "to": "init",
+      "guard": "dead_slot",
+      "doc": "The table is full, so the slot of the first dead character (kind 0x0f) is reused. The count is decremented and incremented again.",
+      "src": "0x005076fb"
+    },
+    {
+      "from": "find",
+      "to": "failed",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The table is full and nobody is dead. The person cannot be created.",
+      "src": "0x0050770c"
+    },
+    {
+      "from": "init",
+      "to": "done",
+      "guard": "kind == 0x10 && preset_found",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_PickUnusedPresetCharacter",
+        "gm_FindHeadIconIndex",
+        "gm_RandomQuadratic"
+      ],
+      "doc": "A preset townsman is requested: the record is copied from an unused entry of the preset character list and its kind becomes 3 (0x00507856). Returns at 0x00507a44.",
+      "src": "0x0050784f"
+    },
+    {
+      "from": "init",
+      "to": "done",
+      "guard": "kind == 0x15 || kind == 0x16",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "amt_InitRulerEntity"
+      ],
+      "doc": "Kinds 0x15 and 0x16 are rulers. Their record is filled by the office module.",
+      "src": "0x00508599"
+    },
+    {
+      "from": "init",
+      "to": "general",
+      "doc": "Everyone else starts from a zeroed record with a fresh id and the lowest title (2 for kinds 3, 0x10 and 0x13).",
+      "src": "0x00507a58"
+    },
+    {
+      "from": "general",
+      "to": "finish",
+      "guard": "mother_found && father_found",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_RandomMod",
+        "gm_RandomFloat01"
+      ],
+      "doc": "A child is born: it inherits faith, family and name from a parent and its attributes are mixed from both parents.",
+      "src": "0x00507b7c"
+    },
+    {
+      "from": "general",
+      "to": "family",
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_RandomStatModifier",
+        "gm_RandomMod"
+      ],
+      "doc": "No parents: the person is a founder with random attributes from the template of its profession or category.",
+      "src": "0x00508072"
+    },
+    {
+      "from": "family",
+      "to": "failed",
+      "guard": "(kind == 6 || kind == 7 || kind == 5) && player_families >= 0x10",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "A player or rival dynasty is requested but 16 such families exist already. The slot stays initialised when this path fails.",
+      "src": "0x0050835e"
+    },
+    {
+      "from": "family",
+      "to": "finish",
+      "guard": "kind == 6 || kind == 7 || kind == 5",
+      "calls": [
+        "gm_GetEntityTableEntry"
+      ],
+      "doc": "Players and rival dynasties (kinds 5, 6, 7) get a dynasty number with bit 0x8000 set in the family word +0x50.",
+      "src": "0x0050836a"
+    },
+    {
+      "from": "family",
+      "to": "finish",
+      "guard": "kind >= 0xa",
+      "doc": "Non person kinds get the fixed family word 0x7fff, meaning no family.",
+      "src": "0x00508335"
+    },
+    {
+      "from": "family",
+      "to": "finish",
+      "doc": "An ordinary townsman founds the next numbered family (counter at 0x6f1bb8).",
+      "src": "0x00508340"
+    },
+    {
+      "from": "finish",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_ResetEntityState",
+        "gm_RandomMod"
+      ],
+      "doc": "The person gets a random first name matching its sex. Kinds 3, 4, 2 and 0x13 get a bonus of 0x2a on one random attribute.",
+      "src": "0x00508524"
+    }
+  ],
+  "notes": [
+    "Read from Gold 0x00507690 (3872 bytes, C status SIZE_MISMATCH). The function has no GoldTL or GoldDETL address in the repository.",
+    "Verified in the listing: the two slot searches, the -1 returns at 0x0050770c and 0x0050835e, the kind 0x10 and 0x15/0x16 branches, both parent lookups at 0x00507b4d and 0x00507b60, the family id branches at 0x00508321..0x0050836a and the call to ahm_ResetEntityState at 0x00508524.",
+    "Not verified: the attribute, relation, age and name computations between 0x00507b83 and 0x00508072 (child path) and between 0x00508072 and 0x00508321 (founder path), the home or work building assignment at 0x00507a58..0x00507ab7, and where the child path joins the tail. The player_families increment was not located.",
+    "The reading of kinds 5, 6 and 7 as dynasties and of 0x0f as dead follows their use in this function and in the privilege handlers. Other kind values were not named."
+  ]
+}

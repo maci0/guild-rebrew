@@ -1,0 +1,373 @@
+{
+  "id": "ai-entity-feud",
+  "title": "Computer character feud (Fehde) life cycle",
+  "level": 3,
+  "parent": "ai-entity-turn",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods), and ends after a cool-down or when either side stops qualifying.",
+  "stateVar": "entity+0x210 (enemy id, -1 none), entity+0x215 (counter) against entity+0x216 (length)",
+  "sources": [
+    {
+      "function": "ai_UpdateEntityFeud",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c",
+      "module": "GOLDTL",
+      "va": "0x0047d2a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "counter",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 80,
+      "doc": "Byte at entity+0x215: feud progress counter. 0..3 build-up, 4 up to length-1 active, length and above cool-down."
+    },
+    {
+      "name": "length",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 60,
+      "doc": "Byte at entity+0x216: feud length, set at declaration to |score|/3 + 1 clamped to 2*difficulty+0xf .. 2*difficulty+0x23."
+    },
+    {
+      "name": "self_qualifies",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character holds an office (+0x166), has byte +0x169 set, or is of kind 5."
+    },
+    {
+      "name": "enemy_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The scan of 256 entity slots found a rival: a kind 6 or 7 entity or a computer character with +0x164 or +0x167 set, whose relation score is below 128 and whose favor value (cm_GetFavorValue) is below 34."
+    },
+    {
+      "name": "hate_enough",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "relation[enemy][self]/2 + delta[enemy][self] is below -50 - rand(0x20)."
+    },
+    {
+      "name": "new_length",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "min": 15,
+      "max": 45,
+      "doc": "Length computed at declaration."
+    },
+    {
+      "name": "enemy_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The stored enemy still exists and holds an office, has +0x169 set, or is of kind 5, 6 or 7."
+    },
+    {
+      "name": "reconciled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "delta[enemy][self] plus the delta stored at +0x214 at declaration is above 0: the relation improved since the feud began."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 2,
+      "doc": "gm_RandomMod(2) + 1, the build-up step."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 stands for the enemy entity pointer (feud active this turn), 0 for NULL."
+    }
+  ],
+  "events": [
+    {
+      "id": "turn",
+      "label": "ai_UpdateEntityFeud(entity)",
+      "doc": "Called from the character's turn update (ai_UpdateEntityTurn)."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No feud",
+      "value": "+0x210 == -1",
+      "doc": "The character has no enemy. Each turn it may pick one."
+    },
+    {
+      "id": "brewing",
+      "label": "Feud declared, building up",
+      "value": "+0x215 <= 3",
+      "doc": "A feud was declared and both sides were told, but the character does not act on it yet. The counter rises by 1 or 2 per turn."
+    },
+    {
+      "id": "active",
+      "label": "Feud active",
+      "value": "3 < +0x215 < +0x216",
+      "doc": "The feud is on. Every turn the routine hands the enemy to the turn logic, which can then choose hostile methods against that character."
+    },
+    {
+      "id": "cooling",
+      "label": "Feud running out",
+      "value": "+0x215 >= +0x216",
+      "doc": "The feud has run its length or the two reconciled. The counter rises by 1 per turn for up to five more turns, then the feud ends."
+    },
+    {
+      "id": "c-declare",
+      "label": "Declare a feud?",
+      "doc": "The character looks for the rival it likes least and checks whether the dislike is strong enough.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-step",
+      "label": "Build-up finished?",
+      "doc": "The build-up counter was raised by 1 or 2. Above 3 the feud becomes active.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "none",
+      "event": "turn",
+      "guard": "!self_qualifies",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Only office holders and similar characters of standing start feuds. Others do nothing.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "none",
+      "to": "c-declare",
+      "event": "turn",
+      "calls": [
+        "gm_IsNpcEntityState",
+        "cm_GetFavorValue"
+      ],
+      "doc": "The character scans the first 256 entity slots for the rival with the lowest relation score, weighted by how close their ranks are.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "c-declare",
+      "to": "none",
+      "guard": "!enemy_found || !hate_enough",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "Nobody is disliked enough this turn. A random part of the threshold makes the moment of declaration vary.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "c-declare",
+      "to": "brewing",
+      "actions": [
+        "counter = 0",
+        "length = new_length",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_NotifyFeudDeclared"
+      ],
+      "doc": "The feud is declared: the enemy id, the current relation delta and the feud length are stored and both parties are notified. Harder difficulty gives longer feuds.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "brewing",
+      "to": "none",
+      "event": "turn",
+      "guard": "!self_qualifies || !enemy_valid || counter > length + 5",
+      "actions": [
+        "counter = 0",
+        "length = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_NotifyFeudEnded"
+      ],
+      "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "brewing",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "counter >= length",
+      "actions": [
+        "counter = counter + 1",
+        "ret = 0"
+      ],
+      "doc": "The feud has run its length. The counter keeps rising through the cool-down and the enemy is no longer handed to the turn logic.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "brewing",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "reconciled",
+      "actions": [
+        "counter = length + 1",
+        "ret = 0"
+      ],
+      "doc": "The relation improved since the declaration, so the feud is cut short and jumps straight into the cool-down.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "active",
+      "to": "none",
+      "event": "turn",
+      "guard": "!self_qualifies || !enemy_valid || counter > length + 5",
+      "actions": [
+        "counter = 0",
+        "length = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_NotifyFeudEnded"
+      ],
+      "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "active",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "counter >= length",
+      "actions": [
+        "counter = counter + 1",
+        "ret = 0"
+      ],
+      "doc": "The feud has run its length. The counter keeps rising through the cool-down and the enemy is no longer handed to the turn logic.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "active",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "reconciled",
+      "actions": [
+        "counter = length + 1",
+        "ret = 0"
+      ],
+      "doc": "The relation improved since the declaration, so the feud is cut short and jumps straight into the cool-down.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "cooling",
+      "to": "none",
+      "event": "turn",
+      "guard": "!self_qualifies || !enemy_valid || counter > length + 5",
+      "actions": [
+        "counter = 0",
+        "length = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "he_NotifyFeudEnded"
+      ],
+      "doc": "The feud ends: one side lost its standing or is gone, or the cool-down ran out. All feud fields are cleared, and if the enemy still exists both are told the feud is over.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "cooling",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "counter >= length",
+      "actions": [
+        "counter = counter + 1",
+        "ret = 0"
+      ],
+      "doc": "The feud has run its length. The counter keeps rising through the cool-down and the enemy is no longer handed to the turn logic.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "cooling",
+      "to": "cooling",
+      "event": "turn",
+      "guard": "reconciled",
+      "actions": [
+        "counter = length + 1",
+        "ret = 0"
+      ],
+      "doc": "The relation improved since the declaration, so the feud is cut short and jumps straight into the cool-down.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "turn",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The feud stays active and the enemy is returned. This routine does not raise the counter here; what advances it during the active phase was not established in this routine.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "brewing",
+      "to": "c-step",
+      "event": "turn",
+      "actions": [
+        "counter = counter + roll"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The feud builds up by one or two steps this turn.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "c-step",
+      "to": "active",
+      "guard": "counter > 3",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "he_NotifyFeudEscalated"
+      ],
+      "doc": "The build-up is over. The feud escalates, the parties are notified, and the enemy is returned for the first time. Byte +0x217 is copied to +0x218 at this point.",
+      "src": "0x0047d2a0"
+    },
+    {
+      "from": "c-step",
+      "to": "brewing",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Still building up. Nothing hostile happens this turn.",
+      "src": "0x0047d2a0"
+    }
+  ],
+  "notes": [
+    "GOLDTL status is SIZE_MISMATCH. Transitions were read from the GOLDTL decompile at 0x0047d2a0; ai_UpdateEntityFeud.c agrees with it.",
+    "Field writes go through the packet helpers (begin at 0x004c4510, set 0x004c4570, add 0x004c4670, commit 0x004c5360), so they replicate to network peers.",
+    "Byte +0x218 is set to 1 on feud end, on each cool-down step and on reconciliation, and receives byte +0x217 on escalation. entity_record.h names +0x218 method_eligibility_mask; its exact meaning for method choice is unknown here.",
+    "The candidate score is delta[self-row offset][candidate] * (10 - 0.5 * |rank difference|) * 0.1, lower is worse. The rank values come from the function at 0x00508eb0.",
+    "The counter is not raised by this routine while the feud is active (counter above 3 and below the length). The code that advances it there was not located."
+  ]
+}

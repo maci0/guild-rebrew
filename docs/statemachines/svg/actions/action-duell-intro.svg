@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1432 798" width="1432" height="798" role="img" aria-labelledby="t d" data-machine="action-duell-intro" data-body="0 74 1432 724">
+<title id="t">Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)</title><desc id="d">Action kind 0x46, HE_BELEIDIGUNG_MSG (message about an insult) in he_ActionNames, created by he_StartDuellCutscene for a player target. It opens an action popup that asks the target to accept or decline the Duell (duel), waits up to 2 game hours for a button, and reports the answer to the kind 0x47 record whose serial it carries at +0xac. The record has flags 9, so he_RunQueuedActions steps it on every pass instead of he_RunDueActions.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1432" height="798" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · actions · 5 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Duell prompt popup, kind 0x46 (HE_BELEIDIGUNG_MSG)</text>
+<line class="fa-rule" x1="24" y1="66" x2="700" y2="66"/><line class="fa-rule" x1="732" y1="66" x2="1408" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="716.0" cy="66.0" r="7"/><circle cx="716.0" cy="66.0" r="2.4"/><line x1="723.0" y1="66.0" x2="726.0" y2="66.0"/><line x1="720.9" y1="70.9" x2="723.1" y2="73.1"/><line x1="716.0" y1="73.0" x2="716.0" y2="76.0"/><line x1="711.1" y1="70.9" x2="708.9" y2="73.1"/><line x1="709.0" y1="66.0" x2="706.0" y2="66.0"/><line x1="711.1" y1="61.1" x2="708.9" y2="58.9"/><line x1="716.0" y1="59.0" x2="716.0" y2="56.0"/><line x1="720.9" y1="61.1" x2="723.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M616.0,40.0 C616.0,40.0 616.0,62.0 616.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M616.0,40.0 C616.0,40.0 616.0,62.0 616.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M616.0,128.0 C616.0,150.0 616.0,166.0 616.0,182.0 C616.0,198.0 616.0,214.0 616.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M616.0,128.0 C616.0,150.0 616.0,166.0 616.0,182.0 C616.0,198.0 616.0,214.0 616.0,236.0"/>
+<rect class="fa-lbg" x="588.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="615.5" y="186.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M581.0,280.0 C398.0,302.0 398.0,313.0 398.0,323.2 C398.0,333.3 398.0,342.7 398.0,352.0 C398.0,361.3 398.0,370.7 398.0,393.0 C398.0,415.3 398.0,450.7 398.0,475.3 C398.0,500.0 398.0,514.0 398.0,528.0 C398.0,542.0 398.0,556.0 398.0,573.8 C398.0,591.5 398.0,613.0 708.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M581.0,280.0 C398.0,302.0 398.0,313.0 398.0,323.2 C398.0,333.3 398.0,342.7 398.0,352.0 C398.0,361.3 398.0,370.7 398.0,393.0 C398.0,415.3 398.0,450.7 398.0,475.3 C398.0,500.0 398.0,514.0 398.0,528.0 C398.0,542.0 398.0,556.0 398.0,573.8 C398.0,591.5 398.0,613.0 708.0,656.0"/>
+<rect class="fa-lbg" x="298.0" y="402.0" width="200" height="48" rx="4"/>
+<text class="fa-ev" x="398.0" y="416.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="398.0" y="430.0" text-anchor="middle">[!duel_valid]</text>
+<text class="fa-ac" x="398.0" y="444.0" text-anchor="middle">/ answer = duel_found ? 3 : 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M652.0,280.0 C739.0,302.0 739.0,313.0 739.0,321.3 C739.0,329.7 739.0,335.3 739.0,341.0 C739.0,346.7 739.0,352.3 739.0,360.7 C739.0,369.0 739.0,380.0 1087.0,405.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M652.0,280.0 C739.0,302.0 739.0,313.0 739.0,321.3 C739.0,329.7 739.0,335.3 739.0,341.0 C739.0,346.7 739.0,352.3 739.0,360.7 C739.0,369.0 739.0,380.0 1087.0,405.3"/>
+<rect class="fa-lbg" x="639.0" y="324.0" width="200" height="34" rx="4"/>
+<text class="fa-ev" x="739.0" y="338.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="739.0" y="352.0" text-anchor="middle">[duel_valid &amp;&amp; popup_created]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M616.0,280.0 C616.0,302.0 616.0,321.5 616.0,337.8 C616.0,354.0 616.0,367.0 616.0,391.2 C616.0,415.3 616.0,450.7 616.0,475.3 C616.0,500.0 616.0,514.0 616.0,528.0 C616.0,542.0 616.0,556.0 616.0,573.7 C616.0,591.5 616.0,613.0 723.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M616.0,280.0 C616.0,302.0 616.0,321.5 616.0,337.8 C616.0,354.0 616.0,367.0 616.0,391.2 C616.0,415.3 616.0,450.7 616.0,475.3 C616.0,500.0 616.0,514.0 616.0,528.0 C616.0,542.0 616.0,556.0 616.0,573.7 C616.0,591.5 616.0,613.0 723.0,656.0"/>
+<rect class="fa-lbg" x="512.0" y="409.0" width="207" height="34" rx="4"/>
+<text class="fa-ev" x="615.5" y="423.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="615.5" y="437.0" text-anchor="middle">[duel_valid &amp;&amp; !popup_created]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1018.0,449.3 C739.0,486.0 739.0,504.0 739.0,520.6 C739.0,537.2 739.0,552.3 739.0,571.3 C739.0,590.2 739.0,613.0 739.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1018.0,449.3 C739.0,486.0 739.0,504.0 739.0,520.6 C739.0,537.2 739.0,552.3 739.0,571.3 C739.0,590.2 739.0,613.0 739.0,656.0"/>
+<rect class="fa-lbg" x="639.0" y="522.0" width="200" height="48" rx="4"/>
+<text class="fa-ev" x="739.0" y="536.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="739.0" y="550.0" text-anchor="middle">[!duel_valid]</text>
+<text class="fa-ac" x="739.0" y="564.0" text-anchor="middle">/ answer = duel_found ? 3 : 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1052.0,449.3 C915.0,486.0 915.0,504.0 915.0,517.0 C915.0,530.0 915.0,538.0 915.0,546.0 C915.0,554.0 915.0,562.0 915.0,576.8 C915.0,591.5 915.0,613.0 755.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1052.0,449.3 C915.0,486.0 915.0,504.0 915.0,517.0 C915.0,530.0 915.0,538.0 915.0,546.0 C915.0,554.0 915.0,562.0 915.0,576.8 C915.0,591.5 915.0,613.0 755.0,656.0"/>
+<rect class="fa-lbg" x="853.0" y="522.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="914.5" y="536.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="914.5" y="550.0" text-anchor="middle">[deadline_passed]</text>
+<text class="fa-ac" x="914.5" y="564.0" text-anchor="middle">/ answer = 2</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M984.0,420.0 C974.0,420.0 971.0,423.7 971.0,427.3 C971.0,431.0 974.0,434.7 984.0,434.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M984.0,420.0 C974.0,420.0 971.0,423.7 971.0,427.3 C971.0,431.0 974.0,434.7 984.0,434.7"/>
+<rect class="fa-lbg" x="749.0" y="410.3" width="219" height="34" rx="4"/>
+<text class="fa-ev" x="858.5" y="424.3" text-anchor="middle">tick</text>
+<text class="fa-gd" x="858.5" y="438.3" text-anchor="middle">[!prompt_active || button == -1]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1087.0,449.3 C1039.0,486.0 1039.0,504.0 1039.0,517.0 C1039.0,530.0 1039.0,538.0 1039.0,546.0 C1039.0,554.0 1039.0,562.0 1039.0,576.8 C1039.0,591.5 1039.0,613.0 771.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1087.0,449.3 C1039.0,486.0 1039.0,504.0 1039.0,517.0 C1039.0,530.0 1039.0,538.0 1039.0,546.0 C1039.0,554.0 1039.0,562.0 1039.0,576.8 C1039.0,591.5 1039.0,613.0 771.0,656.0"/>
+<rect class="fa-lbg" x="990.0" y="522.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="1039.0" y="536.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1039.0" y="550.0" text-anchor="middle">[button == 2]</text>
+<text class="fa-ac" x="1039.0" y="564.0" text-anchor="middle">/ answer = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1121.0,449.3 C1151.0,486.0 1151.0,504.0 1151.0,517.0 C1151.0,530.0 1151.0,538.0 1151.0,546.0 C1151.0,554.0 1151.0,562.0 1151.0,576.8 C1151.0,591.5 1151.0,613.0 786.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1121.0,449.3 C1151.0,486.0 1151.0,504.0 1151.0,517.0 C1151.0,530.0 1151.0,538.0 1151.0,546.0 C1151.0,554.0 1151.0,562.0 1151.0,576.8 C1151.0,591.5 1151.0,613.0 786.0,656.0"/>
+<rect class="fa-lbg" x="1102.0" y="522.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="1151.0" y="536.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1151.0" y="550.0" text-anchor="middle">[button == 1]</text>
+<text class="fa-ac" x="1151.0" y="564.0" text-anchor="middle">/ answer = 2</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1155.0,449.3 C1311.0,486.0 1311.0,504.0 1311.0,517.0 C1311.0,530.0 1311.0,538.0 1311.0,546.0 C1311.0,554.0 1311.0,562.0 1311.0,576.8 C1311.0,591.5 1311.0,613.0 802.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1155.0,449.3 C1311.0,486.0 1311.0,504.0 1311.0,517.0 C1311.0,530.0 1311.0,538.0 1311.0,546.0 C1311.0,554.0 1311.0,562.0 1311.0,576.8 C1311.0,591.5 1311.0,613.0 802.0,656.0"/>
+<rect class="fa-lbg" x="1214.0" y="529.0" width="194" height="34" rx="4"/>
+<text class="fa-ev" x="1311.0" y="543.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1311.0" y="557.0" text-anchor="middle">[button != 1 &amp;&amp; button != 2]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M146.0,280.0 C146.0,302.0 146.0,321.5 146.0,341.0 C146.0,360.5 146.0,380.0 146.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M146.0,280.0 C146.0,302.0 146.0,321.5 146.0,341.0 C146.0,360.5 146.0,380.0 146.0,404.0"/>
+<rect class="fa-lbg" x="118.0" y="331.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="145.5" y="345.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M146.0,448.0 C276.0,486.0 276.0,504.0 276.0,517.0 C276.0,530.0 276.0,538.0 276.0,546.0 C276.0,554.0 276.0,562.0 276.0,576.8 C276.0,591.5 276.0,613.0 692.0,656.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M146.0,448.0 C276.0,486.0 276.0,504.0 276.0,517.0 C276.0,530.0 276.0,538.0 276.0,546.0 C276.0,554.0 276.0,562.0 276.0,576.8 C276.0,591.5 276.0,613.0 692.0,656.0"/>
+<rect class="fa-lbg" x="176.0" y="529.0" width="200" height="34" rx="4"/>
+<text class="fa-ev" x="276.0" y="543.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="276.0" y="557.0" text-anchor="middle">/ answer = duel_found ? 3 : 0</text>
+</g>
+<circle class="fa-dot" cx="616" cy="32" r="6"/>
+<g class="fa-any"><rect x="104" y="250" width="84" height="30" rx="15"/><text x="146" y="269" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="529" y="84" width="174" height="44" rx="22"/>
+<text x="616" y="111" text-anchor="middle">Record allocated</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="545" y="236" width="142" height="44" rx="22"/>
+<text x="616" y="263" text-anchor="middle">0 Open popup</text>
+</g>
+<g class="fa-state" data-id="s1">
+<rect x="984" y="405.3333333333333" width="205" height="44" rx="22"/>
+<text x="1086.5" y="432.3333333333333" text-anchor="middle">1 Waiting for button</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="24" y="404" width="244" height="44" rx="22"/>
+<text x="146" y="431" text-anchor="middle">-2 Cancelled by framework</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="676" y="656" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="679.5" y="659.5" width="135" height="37" rx="18.5"/>
+<text x="747" y="683" text-anchor="middle">Record freed</text>
+</g>
+</g></svg>

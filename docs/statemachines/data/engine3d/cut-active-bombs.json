@@ -1,0 +1,127 @@
+{
+  "id": "cut-active-bombs",
+  "title": "Thrown bomb slot",
+  "level": 3,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "A bomb thrown in a fight occupies one of 32 slots (scene object and spawn tick). cut_UpdateActiveBombs lets it explode 350 ticks later, hurts every fighter within 170 units and frees the slot.",
+  "stateVar": "d3_ActiveBombs[i].object",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/cut_UpdateActiveBombs.c",
+      "function": "cut_UpdateActiveBombs",
+      "module": "GOLDTL",
+      "va": "0x004cf180",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_SpawnBombObject.c",
+      "function": "d3_SpawnBombObject",
+      "module": "GOLDTL",
+      "va": "0x004cf110",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "age",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "gm_GameTicks minus the slot's spawn tick."
+    },
+    {
+      "name": "alive",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value contribution: bombs seen alive in this update."
+    }
+  ],
+  "events": [
+    {
+      "id": "spawn",
+      "label": "d3_SpawnBombObject(pos)",
+      "doc": "A fighter throws a bomb to a place on the battlefield."
+    },
+    {
+      "id": "update",
+      "label": "cut_UpdateActiveBombs()",
+      "doc": "The fight loop checks all bombs once per update."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Slot empty",
+      "value": "0",
+      "doc": "No bomb uses the slot."
+    },
+    {
+      "id": "armed",
+      "label": "Bomb lying on the ground",
+      "doc": "The 'ob_BOMBE' model is in the scene and its fuse is burning."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "armed",
+      "event": "spawn",
+      "calls": [
+        "d3_CreateSceneModelObject"
+      ],
+      "doc": "A bomb model is created at the given place in the first free slot and the current tick is stored as fuse start.",
+      "src": "d3_SpawnBombObject.c:24"
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "update",
+      "guard": "age <= 0x15e",
+      "actions": [
+        "alive += 1"
+      ],
+      "doc": "The fuse of 0x15e (350) ticks has not run out; the bomb is counted as alive.",
+      "src": "cut_UpdateActiveBombs.c:81"
+    },
+    {
+      "from": "armed",
+      "to": "empty",
+      "event": "update",
+      "actions": [
+        "alive += 1"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "d3_CreateSmokeEmitter",
+        "d3_SpawnRockDebrisEffect",
+        "d3_CreateExplosionEmitter",
+        "d3_ScheduleActionTimer",
+        "cut_HandleUnitDefeat",
+        "ch_QueuePlayAnimation",
+        "d3_DestroyObject"
+      ],
+      "doc": "The bomb explodes: a sound plays and smoke, debris and a fireball appear. Each active fighter closer than 170 units loses hit points, a random value in the range of weapon spec 0x174 scaled by the fighter's percentage at +0x1c and falling off linearly with distance. Survivors play the 'Explosion_s' animation. The model is destroyed.",
+      "src": "cut_UpdateActiveBombs.c:146"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "update",
+      "doc": "No bomb lies here, so nothing can explode.",
+      "src": "cut_UpdateActiveBombs.c:79"
+    }
+  ],
+  "notes": [
+    "cut_UpdateActiveBombs is RELOC in GOLDTL and NEAR_MATCHING in GOLD and GOLDDETL; the GOLDTL C text was used.",
+    "d3_SpawnBombObject returns 0 when all 32 slots are used. The slot table is zeroed in main_InitFrameProfile.c:15 (seen by grep only).",
+    "The damage timer argument is 1 when the fighter belongs to the defender's side and 2 otherwise."
+  ]
+}

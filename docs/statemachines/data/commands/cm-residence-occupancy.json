@@ -1,0 +1,152 @@
+{
+  "id": "cm-residence-occupancy",
+  "title": "Residence occupant counter (command 0x39)",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Command 0x39 moves a character into a building as its Wohnsitz (residence). Buildings whose type class is 1 count their residents in byte +0x65 and refuse a move when the count has reached the type's limit.",
+  "stateVar": "*(unsigned char*) (building + 0x65)",
+  "sources": [
+    {
+      "function": "cm_ExSetWohnsitz",
+      "module": "SERVER",
+      "va": "0x1000f480",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cap",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 255,
+      "doc": "First limit from gm_GetBuildingSlotLimits for the building type."
+    },
+    {
+      "name": "counted",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Type class byte of the building type is 1."
+    },
+    {
+      "name": "occ",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Building byte +0x65."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "move-in",
+      "label": "a character takes this residence",
+      "doc": "A character chooses this building as its home."
+    },
+    {
+      "id": "move-out",
+      "label": "a resident takes another residence",
+      "doc": "A resident chooses a different home."
+    }
+  ],
+  "initial": "has-room",
+  "states": [
+    {
+      "id": "has-room",
+      "label": "Below the limit",
+      "doc": "The house can take another resident."
+    },
+    {
+      "id": "full",
+      "label": "At the limit",
+      "doc": "The house has as many residents as its type allows. Nobody else can move in."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "has-room",
+      "to": "full",
+      "event": "move-in",
+      "guard": "counted && occ + 1 >= cap",
+      "actions": [
+        "occ++",
+        "ret = 0"
+      ],
+      "src": "command.c:6463",
+      "doc": "A character moves in and takes the last free place."
+    },
+    {
+      "from": "has-room",
+      "to": "has-room",
+      "event": "move-in",
+      "guard": "counted",
+      "actions": [
+        "occ++",
+        "ret = 0"
+      ],
+      "src": "command.c:6463",
+      "doc": "A character moves in and places remain."
+    },
+    {
+      "from": "has-room",
+      "to": "has-room",
+      "event": "move-in",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The building is not a counted residence type, so there is no limit to enforce. Buildings of another class are not counted.",
+      "src": "command.c:6472"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "move-in",
+      "guard": "counted",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A character tries to move into a full house and is refused. Logs 'cm_ExSetWohnsitz(): Residence is full'.",
+      "src": "command.c:6461"
+    },
+    {
+      "from": "full",
+      "to": "has-room",
+      "event": "move-out",
+      "guard": "occ > 0",
+      "actions": [
+        "occ--"
+      ],
+      "src": "command.c:6469",
+      "doc": "A resident moves to another home, which frees a place."
+    },
+    {
+      "from": "has-room",
+      "to": "has-room",
+      "event": "move-out",
+      "guard": "occ > 0",
+      "actions": [
+        "occ--"
+      ],
+      "src": "command.c:6469",
+      "doc": "A resident moves to another home."
+    }
+  ],
+  "notes": [
+    "The old residence loses one occupant only if it is also class 1 and its count is above 0 (command.c:6466-6469).",
+    "The handler dereferences the resident record even when the id was -1 and no record was found (command.c:6441 and command.c:6466).",
+    "Client handler: cm_ExAssignResidence.c (GOLDTL 0x004cb6f0), not a candidate of this slice."
+  ]
+}

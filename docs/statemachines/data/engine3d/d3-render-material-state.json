@@ -1,0 +1,252 @@
+{
+  "id": "d3-render-material-state",
+  "title": "Render material state cache",
+  "level": 3,
+  "parent": "d3-render-scene-frame",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "Caches the Direct3D blend, alpha test, cull and sphere map state so d3_SetRenderMaterialState only issues device calls when a draw node needs a different state. The blend mode is opaque, alpha blended or additive.",
+  "sources": [
+    {
+      "function": "d3_SetRenderMaterialState",
+      "file": "src/Develop/Units/d3/d3_SetRenderMaterialState.c",
+      "module": "GOLDTL",
+      "va": "0x004372d0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ResetRenderStates",
+      "file": "src/Develop/Units/d3/d3_ResetRenderStates.c",
+      "module": "GOLDTL",
+      "va": "0x00436aa0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_alpha",
+      "role": "input",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "Argument alpha."
+    },
+    {
+      "name": "in_add",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags bit 0: additive blending."
+    },
+    {
+      "name": "in_envmap",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags bit 1: sphere environment map."
+    },
+    {
+      "name": "in_test",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument test: alpha test."
+    },
+    {
+      "name": "in_cull",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument cull: 1 disables culling."
+    },
+    {
+      "name": "alpha_test",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_AlphaTestActive."
+    },
+    {
+      "name": "cull_disabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CullDisabled."
+    },
+    {
+      "name": "env_map",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SphereEnvMapActive."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d3_SetRenderMaterialState()",
+      "doc": "One call per draw node or particle batch."
+    },
+    {
+      "id": "reset",
+      "label": "d3_ResetRenderStates()",
+      "doc": "The device state is put back to defaults, for example after a device reset or before a 2D pass."
+    }
+  ],
+  "initial": "opaque",
+  "states": [
+    {
+      "id": "opaque",
+      "label": "Opaque",
+      "value": "0/0",
+      "doc": "d3_RenderAmbientOnly = 0, d3_AdditiveBlendActive = 0. Blending off, lighting on."
+    },
+    {
+      "id": "alpha",
+      "label": "Alpha blended",
+      "value": "1/0",
+      "doc": "d3_RenderAmbientOnly = 1. Source blend 5, destination blend 6, fog on when the pass uses fog."
+    },
+    {
+      "id": "additive",
+      "label": "Additive",
+      "value": "1/1",
+      "doc": "d3_AdditiveBlendActive = 1. Both blend factors 2, fog off."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "opaque",
+      "to": "additive",
+      "event": "set",
+      "guard": "in_add",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:43",
+      "doc": "The next surface is a glow or fire texture: switch from solid drawing to additive blending so it brightens what is behind it."
+    },
+    {
+      "from": "opaque",
+      "to": "alpha",
+      "event": "set",
+      "guard": "in_alpha < 255",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:51",
+      "doc": "The next surface is partly transparent (glass, fading object): switch on alpha blending."
+    },
+    {
+      "from": "opaque",
+      "to": "opaque",
+      "event": "set",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:71",
+      "doc": "Another solid surface: the blend mode is already right, only test, cull and environment map flags are refreshed."
+    },
+    {
+      "from": "alpha",
+      "to": "additive",
+      "event": "set",
+      "guard": "in_add",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:43",
+      "doc": "From see-through drawing to a glow surface: change the blend factors to additive and turn fog off."
+    },
+    {
+      "from": "alpha",
+      "to": "opaque",
+      "event": "set",
+      "guard": "in_alpha >= 255",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:60",
+      "doc": "A fully opaque surface follows a transparent one: blending is switched off again and lighting is restored."
+    },
+    {
+      "from": "alpha",
+      "to": "alpha",
+      "event": "set",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:51",
+      "doc": "Another transparent surface: blending stays on, no device call for the blend mode."
+    },
+    {
+      "from": "additive",
+      "to": "alpha",
+      "event": "set",
+      "guard": "!in_add && in_alpha < 255",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:51",
+      "doc": "A glow surface is followed by an ordinary transparent one: back to normal alpha blending with fog."
+    },
+    {
+      "from": "additive",
+      "to": "opaque",
+      "event": "set",
+      "guard": "!in_add",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:60",
+      "doc": "A glow surface is followed by a solid one: blending off."
+    },
+    {
+      "from": "additive",
+      "to": "additive",
+      "event": "set",
+      "actions": [
+        "alpha_test = in_test",
+        "cull_disabled = in_cull",
+        "env_map = in_envmap"
+      ],
+      "src": "d3_SetRenderMaterialState.c:43",
+      "doc": "Another glow surface: the additive state is kept."
+    },
+    {
+      "from": "*",
+      "to": "opaque",
+      "event": "reset",
+      "actions": [
+        "alpha_test = 0",
+        "env_map = 0"
+      ],
+      "src": "d3_ResetRenderStates.c:68",
+      "doc": "A reset drops the cache to the solid default so the next draw call sets what it needs."
+    }
+  ],
+  "notes": [
+    "The material colour and alpha are cached too (d3_CachedMaterialAlpha, d3_CachedMaterialColor) and d3_SetScaledMaterial runs only when either changes (d3_SetRenderMaterialState.c:71).",
+    "With alpha test on, the alpha reference is 0 while blending and 0xbf while opaque (line 84).",
+    "With culling enabled the cull mode is 2 during the reflection pass and 3 otherwise (line 88).",
+    "d3_ResetRenderStates does not write d3_CullDisabled; d3_RenderScene re-applies the cull mode after the alpha list.",
+    "GOLDDETL twin at 0x004307d0. GOLD has no function of this name in functions.tsv."
+  ]
+}

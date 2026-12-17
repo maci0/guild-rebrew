@@ -1,0 +1,142 @@
+{
+  "id": "ui-d2-law-target-dialog-dispatch",
+  "title": "Law target dialog dispatch",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point for choosing the target of a law related action on a building. Buildings whose type has a building category slot get no dialog and an empty selection. All others open the law target selection dialog.",
+  "sources": [
+    {
+      "function": "d2_DispatchLawTargetDialog",
+      "file": "src/Develop/Units/d2.v1/d2_DispatchLawTargetDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d0460",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building pointer is not null."
+    },
+    {
+      "name": "has_category_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetBuildingCategorySlot(type) returned nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value (1 stands for the dialog result)."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "d2_DispatchLawTargetDialog(building, a2, a3, a4)",
+      "doc": "A law related action on a building needs the player to choose a target."
+    },
+    {
+      "id": "closed",
+      "label": "Dialog returns",
+      "doc": "The player finished or cancelled the target selection."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "No law target is being chosen."
+    },
+    {
+      "id": "route",
+      "label": "Does the building need the dialog?",
+      "kind": "choice",
+      "doc": "A null building or a building type with a category slot skips the dialog."
+    },
+    {
+      "id": "dialog",
+      "label": "Law target selection dialog",
+      "doc": "The player picks the target in the selection dialog.",
+      "machine": "ui-d2-law-target-select-dialog"
+    },
+    {
+      "id": "empty",
+      "label": "Empty selection",
+      "kind": "final",
+      "doc": "No dialog was shown. The caller gets 0."
+    },
+    {
+      "id": "selected",
+      "label": "Dialog result returned",
+      "kind": "final",
+      "doc": "The dialog's result goes back to the caller unchanged."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "call",
+      "doc": "A caller needs a law target for this building.",
+      "src": "0x005d0460"
+    },
+    {
+      "from": "route",
+      "to": "empty",
+      "guard": "!has_building",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Without a building there is nothing to choose.",
+      "src": "0x005d0467"
+    },
+    {
+      "from": "route",
+      "to": "empty",
+      "guard": "has_category_slot",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_GetBuildingCategorySlot",
+        "d2_ReturnEmptyLawTargetSelection"
+      ],
+      "doc": "The building type belongs to a category that has no target choice. A helper that always returns 0 is tail called.",
+      "src": "0x005d048c"
+    },
+    {
+      "from": "route",
+      "to": "dialog",
+      "calls": [
+        "d2_RunLawTargetSelectDialog"
+      ],
+      "doc": "The selection dialog opens with the caller's three arguments.",
+      "src": "0x005d04a1"
+    },
+    {
+      "from": "dialog",
+      "to": "selected",
+      "event": "closed",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player has finished the target selection and its result goes to the caller.",
+      "src": "0x005d04a6"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in GOLD (0x005c4250), GOLDDETL (0x005b1e70) and GOLDTL (75 bytes). The GOLDTL listing was read: null test at 0x005d0467, gm_GetBuildingCategorySlot at 0x005d0477, tail jump at 0x005d048c, dialog call at 0x005d04a1. It matches the C body.",
+    "GOLD calls am_RunBuergermeisterUpgrade as the zero returning helper according to the C body. The GOLD listing was not read.",
+    "Which building categories have a slot was not traced, so the game reason for skipping the dialog is unknown."
+  ]
+}

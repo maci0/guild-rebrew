@@ -1,0 +1,91 @@
+{
+ "id": "ui-d2-show-mission-dialog",
+ "title": "Mission dialog",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Shows text 0x1b97 for the active mission entity and stays open until gm_ActiveMissionEntityId becomes -1. It has no buttons of its own.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowMissionDialog.c",
+   "function": "d2_ShowMissionDialog",
+   "module": "GOLDTL",
+   "va": "0x004b6210",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "exitFlag",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "main_ExitGameLoopFlag at the moment the mission id turns -1."
+  },
+  {
+   "name": "mode",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Local mode: 1 normal end, 2 leave to the game loop."
+  }
+ ],
+ "events": [
+  {
+   "id": "mission-cleared",
+   "label": "gm_ActiveMissionEntityId becomes -1",
+   "doc": "The mission script clears the active mission entity."
+  }
+ ],
+ "initial": "open",
+ "states": [
+  {
+   "id": "open",
+   "label": "Form special_mission open",
+   "doc": "Loop flags are the argument or 0x80."
+  },
+  {
+   "id": "closed",
+   "label": "Form destroyed",
+   "kind": "final",
+   "doc": "The mission text has been taken off screen and play continues."
+  },
+  {
+   "id": "exit",
+   "label": "main_ExitToGameLoop(arg) called",
+   "kind": "final",
+   "doc": "The mission ended the session; the game leaves the current game loop."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "open",
+   "to": "exit",
+   "event": "mission-cleared",
+   "guard": "exitFlag",
+   "actions": [
+    "mode = 2"
+   ],
+   "calls": [
+    "d2_DestroyForm",
+    "main_ExitToGameLoop"
+   ],
+   "src": "d2_ShowMissionDialog.c:39",
+   "doc": "The mission is over and the game was told to quit the running game loop, so the dialog hands control back to the menu level."
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "mission-cleared",
+   "actions": [
+    "mode = 1"
+   ],
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "src": "d2_ShowMissionDialog.c:33",
+   "doc": "The mission is over and the briefing text disappears."
+  }
+ ]
+}

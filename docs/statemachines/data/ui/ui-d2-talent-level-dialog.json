@@ -1,0 +1,246 @@
+{
+  "id": "ui-d2-talent-level-dialog",
+  "title": "Talent level popup",
+  "level": 4,
+  "parent": "ui-d2-action-popup-focus",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Action handler that tells the local player about a new talent level (form SPECIAL\\TALENT_STUFE). It creates an action popup with a fanfare and spoken lines, waits until the player opens and dismisses it, then frees the action.",
+  "stateVar": "action->state (+0x70)",
+  "sources": [
+    {
+      "function": "d2_HandleTalentLevelDialog",
+      "file": "src/Develop/Units/d2.v1/d2_HandleTalentLevelDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00555a80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_local",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The action's entity slot is the local player."
+    },
+    {
+      "name": "in_world",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud is set."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The action's start time has been reached."
+    },
+    {
+      "name": "cancelled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The action state is -1 or -2, or the entity no longer exists."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A popup slot exists for the action."
+    },
+    {
+      "name": "touched",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The popup's form is the active prompt, or d2_UiActionModalActive is set, or a button was pressed."
+    },
+    {
+      "name": "ok_pressed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogButtonAction is the accept code (2, GOLD 0)."
+    },
+    {
+      "name": "modal_dismiss",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_UiActionModalActive is set and this popup is the focused one."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_FreeAction was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "Action handler call",
+      "doc": "The action system calls the handler of the talent level notice on each of its update passes."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Not announced yet",
+      "value": "0",
+      "doc": "The talent level was gained but the player has not been told."
+    },
+    {
+      "id": "s1",
+      "label": "1 Popup waiting for the player",
+      "value": "1",
+      "doc": "A popup button sits in the bar. Opening it shows the talent name and the new level."
+    },
+    {
+      "id": "ended",
+      "label": "Action freed",
+      "kind": "final",
+      "doc": "The popup is gone and the action record was released."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!(is_local && in_world && due)",
+      "doc": "Only the local player in the world view gets the popup, and only once the action is due.",
+      "src": "d2_HandleTalentLevelDialog.c:52"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!(is_local && in_world && due)",
+      "doc": "Not the right moment to handle the popup.",
+      "src": "d2_HandleTalentLevelDialog.c:52"
+    },
+    {
+      "from": "s0",
+      "to": "ended",
+      "event": "tick",
+      "guard": "cancelled",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The action was cancelled or its character is gone before the popup appeared.",
+      "src": "d2_HandleTalentLevelDialog.c:126"
+    },
+    {
+      "from": "s1",
+      "to": "ended",
+      "event": "tick",
+      "guard": "cancelled",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The action was cancelled or its character is gone. The popup is removed.",
+      "src": "d2_HandleTalentLevelDialog.c:127"
+    },
+    {
+      "from": "s0",
+      "to": "ended",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "doc": "No popup slot could be created (all 16 in use), so the notice is dropped.",
+      "src": "d2_HandleTalentLevelDialog.c:102"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The popup is created. A fanfare plays, the talent is named by voice (_TALENT_MAIN) and the level line follows (_TALENT_STUFE below level 6, _TALENT_MAX at the top level).",
+      "src": "d2_HandleTalentLevelDialog.c:99"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "doc": "The popup slot was lost. The notice starts over.",
+      "src": "d2_HandleTalentLevelDialog.c:75"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!touched",
+      "doc": "The player has not interacted with the popup.",
+      "src": "d2_HandleTalentLevelDialog.c:79"
+    },
+    {
+      "from": "s1",
+      "to": "ended",
+      "event": "tick",
+      "guard": "ok_pressed",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player pressed the accept button of the popup.",
+      "src": "d2_HandleTalentLevelDialog.c:83"
+    },
+    {
+      "from": "s1",
+      "to": "ended",
+      "event": "tick",
+      "guard": "modal_dismiss",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The popup was shown as a modal notice and the player dismissed it. The modal marker is cleared.",
+      "src": "d2_HandleTalentLevelDialog.c:94"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "doc": "Some other button or popup was involved. This one keeps waiting.",
+      "src": "d2_HandleTalentLevelDialog.c:88"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x0054da20), GOLDDETL (0x0053be30) and GOLDTL.",
+    "Text ids: 0x16c8 headline, 0x16c9 + base + kind * 6 talent name, 0x16e6 + level for levels below 6, 0x16ec + kind at the top level, 0x16f1 button line.",
+    "Who writes action state -1 or -2 was not traced. The values are treated as cancel markers because the handler frees the action on them."
+  ]
+}

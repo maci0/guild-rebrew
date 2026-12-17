@@ -1,0 +1,105 @@
+{
+  "id": "ui-d2-create-player-wizard",
+  "title": "Create player wizard",
+  "level": 2,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Runs the player data wizard and the profession dialog for an existing player record, then copies name, coat of arms, gender, faith and profession back into the record.",
+  "sources": [
+    {
+      "function": "d2_RunCreatePlayerWizard",
+      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
+      "module": "GOLDTL",
+      "va": "0x005144a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value, always 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCreatePlayerWizard(p, s)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "player-closed",
+      "label": "d2_RunChoosePlayerDialog returns",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "profession-closed",
+      "label": "d2_ShowChooseProfessionDialog returns",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "player",
+      "label": "Player data wizard",
+      "doc": "The player enters name, gender, faith and coat of arms for an existing player record. The wizard is called with flags 0xc6 and a1 = 1, so back at step 0 does not close it.",
+      "machine": "ui-d2-choose-player-dialog"
+    },
+    {
+      "id": "profession",
+      "label": "Profession dialog",
+      "doc": "The player picks a profession."
+    },
+    {
+      "id": "done",
+      "label": "Returned 1",
+      "kind": "final",
+      "doc": "The player record holds the new name, look and profession."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "player",
+      "event": "open",
+      "calls": [
+        "d2_RunChoosePlayerDialog"
+      ],
+      "doc": "Seeds the name globals from the record and sets the city name to \"Eurer Stadt\".",
+      "src": "d2_RunCreatePlayerWizard.c:20"
+    },
+    {
+      "from": "player",
+      "to": "profession",
+      "event": "player-closed",
+      "calls": [
+        "d2_ShowChooseProfessionDialog"
+      ],
+      "doc": "The player data is entered and the profession choice follows. The result of the wizard is ignored.",
+      "src": "d2_RunCreatePlayerWizard.c:24"
+    },
+    {
+      "from": "profession",
+      "to": "done",
+      "event": "profession-closed",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The result is ignored; the record is always updated.",
+      "src": "d2_RunCreatePlayerWizard.c:25"
+    }
+  ],
+  "notes": [
+    "Only GoldTL has this function (0x005144a0)."
+  ]
+}

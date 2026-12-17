@@ -1,0 +1,199 @@
+{
+  "id": "ui-d2-handel-suchen-dialog",
+  "title": "Handel suchen (search for trade) dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Dialog HANDEL\\HANDEL_SUCHEN of a trading building with three buttons, one per good (object ids 0x1c1, 0x1c2, 0x1c3). Each button shows how many search actions (Handlung type 0x15) already run for that good. A click sends the marked people of the entity table, at most six, on a new search.",
+  "sources": [
+    {
+      "function": "d2_RunHandelSuchenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunHandelSuchenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0059ecc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked returned nonzero."
+    },
+    {
+      "name": "marked",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Entity slots with a nonzero byte at offset 0x184, counted up to 6."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Search orders sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunHandelSuchenDialog(building, a1)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-good",
+      "label": "Click one of the three good buttons",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus nonzero",
+      "doc": "The network command for the new Handlung was processed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-owner",
+      "label": "Owner blocked?",
+      "kind": "choice",
+      "doc": "The dialog is refused when the owner check fails."
+    },
+    {
+      "id": "shown",
+      "label": "Three goods shown",
+      "doc": "Button texts are refreshed each frame: text 0x1807 for one running search, 0x1808 for several, the plain good name for none."
+    },
+    {
+      "id": "c-marked",
+      "label": "Anyone to send?",
+      "kind": "choice",
+      "doc": "The entity table is scanned for marked slots."
+    },
+    {
+      "id": "sending",
+      "label": "Waiting for command",
+      "doc": "A nested frame loop with flags 0x20007 runs until the command is processed."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "Selection cleared, HUD restored, form destroyed, camera mode ended; or the owner check refused the dialog."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-owner",
+      "event": "open",
+      "calls": [
+        "gm_QueryEntities",
+        "d2_CheckOwnerBlocked"
+      ],
+      "doc": "The player opens the trade search in the building.",
+      "src": "0x0059ecfc"
+    },
+    {
+      "from": "c-owner",
+      "to": "closed",
+      "guard": "owner_blocked",
+      "doc": "The owner of the trading building is blocked at the moment, so no search for trade can be ordered.",
+      "src": "0x0059ed06"
+    },
+    {
+      "from": "c-owner",
+      "to": "shown",
+      "actions": [
+        "sent = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_LoadForm",
+        "d2_AddElementToWindow",
+        "d2_SyncWareProduktionSlotGrid",
+        "d2_RefreshWorkshopInventoryGrids"
+      ],
+      "doc": "The form opens with title text 0x1806 and the three good buttons.",
+      "src": "0x0059ed6d"
+    },
+    {
+      "from": "shown",
+      "to": "c-marked",
+      "event": "click-good",
+      "doc": "A request of kind 0x15 for the clicked good is filled in.",
+      "src": "0x0059f013"
+    },
+    {
+      "from": "c-marked",
+      "to": "sending",
+      "guard": "marked > 0",
+      "actions": [
+        "sent++"
+      ],
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "sv_ClearObjectSelection",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The marked people acknowledge with a voice line and the order is sent.",
+      "src": "0x0059f0e7"
+    },
+    {
+      "from": "c-marked",
+      "to": "shown",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Nobody is marked; a message box (text pointer 0x14ab324) says so.",
+      "src": "0x0059f127"
+    },
+    {
+      "from": "sending",
+      "to": "shown",
+      "event": "command-done",
+      "calls": [
+        "cm_GetCommandResult"
+      ],
+      "doc": "The order is registered and the dialog continues.",
+      "src": "0x0059f115"
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "right-click",
+      "calls": [
+        "sv_ClearObjectSelection",
+        "d2_RestoreHudAfterDialog",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "0x0059f13a"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Status SIZE_MISMATCH in GoldTL and GoldDETL (GOLD is RELOC with its own body). The native control flow of GoldTL 0x0059ecc0..0x0059f187 was compared with the C body and agrees in call order, constants and branches.",
+    "The meaning of the entity byte at offset 0x184 (scan from 0x7f4ca4 to 0x85a0a4 in steps of 0x21c) is not established; the worker voice call suggests the currently selected employees. The wording of the message at 0x14ab324 was not read.",
+    "The running searches are counted per good from Handlung field 0xae (good id) and byte 0xac (count).",
+    "Loop flags 0x677c7."
+  ]
+}

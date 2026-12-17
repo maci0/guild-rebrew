@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1402 391" width="1402" height="391" role="img" aria-labelledby="t d" data-machine="map-engine3d-loading" data-body="0 74 1402 317">
+<title id="t">Model, scene and texture files</title><desc id="d">Model, scene and texture files: the 5 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1402" height="391" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 6 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Model, scene and texture files</text>
+<line class="fa-rule" x1="24" y1="66" x2="685" y2="66"/><line class="fa-rule" x1="717" y1="66" x2="1378" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="701.0" cy="66.0" r="7"/><circle cx="701.0" cy="66.0" r="2.4"/><line x1="708.0" y1="66.0" x2="711.0" y2="66.0"/><line x1="705.9" y1="70.9" x2="708.1" y2="73.1"/><line x1="701.0" y1="73.0" x2="701.0" y2="76.0"/><line x1="696.1" y1="70.9" x2="693.9" y2="73.1"/><line x1="694.0" y1="66.0" x2="691.0" y2="66.0"/><line x1="696.1" y1="61.1" x2="693.9" y2="58.9"/><line x1="701.0" y1="59.0" x2="701.0" y2="56.0"/><line x1="705.9" y1="61.1" x2="708.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M562.0,83.0 C562.0,83.0 598.0,90.3 634.0,156.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M562.0,83.0 C562.0,83.0 598.0,90.3 634.0,156.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M634.0,151.0 C598.0,35.0 580.0,35.0 554.8,35.0 C529.5,35.0 497.0,35.0 464.5,35.0 C432.0,35.0 399.5,35.0 377.8,35.0 C356.0,35.0 345.0,35.0 323.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M634.0,151.0 C598.0,35.0 580.0,35.0 554.8,35.0 C529.5,35.0 497.0,35.0 464.5,35.0 C432.0,35.0 399.5,35.0 377.8,35.0 C356.0,35.0 345.0,35.0 323.0,68.0"/>
+<rect class="fa-lbg" x="367.0" y="24.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="38.0" text-anchor="middle">to-d3-binary-chunk-dispatch</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M323.0,88.0 C345.0,132.0 356.0,132.0 377.8,132.0 C399.5,132.0 432.0,132.0 464.5,132.0 C497.0,132.0 529.5,132.0 554.8,132.0 C580.0,132.0 598.0,132.0 634.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,88.0 C345.0,132.0 356.0,132.0 377.8,132.0 C399.5,132.0 432.0,132.0 464.5,132.0 C497.0,132.0 529.5,132.0 554.8,132.0 C580.0,132.0 598.0,132.0 634.0,162.0"/>
+<rect class="fa-lbg" x="444.0" y="121.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="135.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M792.0,163.0 C821.0,163.0 878.5,163.0 926.4,163.0 C974.3,163.0 1012.7,163.0 1037.3,163.0 C1062.0,163.0 1073.0,163.0 1095.0,148.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M792.0,163.0 C821.0,163.0 878.5,163.0 926.4,163.0 C974.3,163.0 1012.7,163.0 1037.3,163.0 C1062.0,163.0 1073.0,163.0 1095.0,148.0"/>
+<rect class="fa-lbg" x="850.0" y="152.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="950.5" y="166.0" text-anchor="middle">to-d3-scene-node-tree-writer</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1095.0,128.0 C1073.0,128.0 1017.3,128.0 970.8,128.0 C924.3,128.0 887.2,128.0 861.3,128.0 C835.5,128.0 821.0,128.0 792.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1095.0,128.0 C1073.0,128.0 1017.3,128.0 970.8,128.0 C924.3,128.0 887.2,128.0 861.3,128.0 C835.5,128.0 821.0,128.0 792.0,154.0"/>
+<rect class="fa-lbg" x="930.0" y="117.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="950.5" y="131.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M634.0,178.0 C598.0,237.0 580.0,237.0 554.8,237.0 C529.5,237.0 497.0,237.0 464.5,237.0 C432.0,237.0 399.5,237.0 377.8,237.0 C356.0,237.0 345.0,237.0 323.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M634.0,178.0 C598.0,237.0 580.0,237.0 554.8,237.0 C529.5,237.0 497.0,237.0 464.5,237.0 C432.0,237.0 399.5,237.0 377.8,237.0 C356.0,237.0 345.0,237.0 323.0,252.0"/>
+<rect class="fa-lbg" x="380.5" y="226.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="240.0" text-anchor="middle">to-d3-text-block-parser</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M323.0,272.0 C345.0,272.0 399.3,272.0 444.5,272.0 C489.7,272.0 525.8,272.0 552.9,272.0 C580.0,272.0 598.0,272.0 634.0,184.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,272.0 C345.0,272.0 399.3,272.0 444.5,272.0 C489.7,272.0 525.8,272.0 552.9,272.0 C580.0,272.0 598.0,272.0 634.0,184.0"/>
+<rect class="fa-lbg" x="444.0" y="261.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="275.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M634.0,173.0 C598.0,202.0 580.0,202.0 554.8,202.0 C529.5,202.0 497.0,202.0 464.5,202.0 C432.0,202.0 399.5,202.0 377.8,202.0 C356.0,202.0 345.0,202.0 323.0,180.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M634.0,173.0 C598.0,202.0 580.0,202.0 554.8,202.0 C529.5,202.0 497.0,202.0 464.5,202.0 C432.0,202.0 399.5,202.0 377.8,202.0 C356.0,202.0 345.0,202.0 323.0,180.0"/>
+<rect class="fa-lbg" x="374.0" y="191.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="205.0" text-anchor="middle">to-d3-texture-bank-reload</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M323.0,160.0 C345.0,167.0 356.0,167.0 380.8,167.0 C405.5,167.0 444.0,167.0 492.1,167.0 C540.2,167.0 598.0,167.0 634.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,160.0 C345.0,167.0 356.0,167.0 380.8,167.0 C405.5,167.0 444.0,167.0 492.1,167.0 C540.2,167.0 598.0,167.0 634.0,167.0"/>
+<rect class="fa-lbg" x="444.0" y="156.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="464.5" y="170.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M792.0,180.0 C821.0,233.0 835.5,233.0 859.5,233.0 C883.5,233.0 917.0,233.0 950.5,233.0 C984.0,233.0 1017.5,233.0 1039.8,233.0 C1062.0,233.0 1073.0,233.0 1095.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M792.0,180.0 C821.0,233.0 835.5,233.0 859.5,233.0 C883.5,233.0 917.0,233.0 950.5,233.0 C984.0,233.0 1017.5,233.0 1039.8,233.0 C1062.0,233.0 1073.0,233.0 1095.0,240.0"/>
+<rect class="fa-lbg" x="856.5" y="222.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="950.5" y="236.0" text-anchor="middle">to-d3-gold-mip-chain-build</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1095.0,220.0 C1073.0,198.0 1062.0,198.0 1039.8,198.0 C1017.5,198.0 984.0,198.0 950.5,198.0 C917.0,198.0 883.5,198.0 859.5,198.0 C835.5,198.0 821.0,198.0 792.0,171.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1095.0,220.0 C1073.0,198.0 1062.0,198.0 1039.8,198.0 C1017.5,198.0 984.0,198.0 950.5,198.0 C917.0,198.0 883.5,198.0 859.5,198.0 C835.5,198.0 821.0,198.0 792.0,171.0"/>
+<rect class="fa-lbg" x="930.0" y="187.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="950.5" y="201.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="554" cy="83" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="634" y="145" width="158" height="44" rx="22"/>
+<text x="713" y="172" text-anchor="middle">Between frames</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-binary-chunk-dispatch" data-child="d3-binary-chunk-dispatch">
+<rect x="47" y="47" width="276" height="62" rx="31"/>
+<text x="185" y="74" text-anchor="middle">Binary model chunk dispatcher</text>
+<text class="fa-child" x="185" y="92" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-scene-node-tree-writer" data-child="d3-scene-node-tree-writer">
+<rect x="1095" y="107" width="283" height="62" rx="31"/>
+<text x="1236.5" y="134" text-anchor="middle">Scene tree writer record types</text>
+<text class="fa-child" x="1236.5" y="152" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-text-block-parser" data-child="d3-text-block-parser">
+<rect x="94" y="231" width="229" height="62" rx="31"/>
+<text x="208.5" y="258" text-anchor="middle">Text model block parser</text>
+<text class="fa-child" x="208.5" y="276" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-texture-bank-reload" data-child="d3-texture-bank-reload">
+<rect x="24" y="139" width="299" height="62" rx="31"/>
+<text x="173.5" y="166" text-anchor="middle">Texture bank reload and shutdown</text>
+<text class="fa-child" x="173.5" y="184" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-gold-mip-chain-build" data-child="d3-gold-mip-chain-build">
+<rect x="1095" y="199" width="229" height="62" rx="31"/>
+<text x="1209.5" y="226" text-anchor="middle">Texture mip chain build</text>
+<text class="fa-child" x="1209.5" y="244" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

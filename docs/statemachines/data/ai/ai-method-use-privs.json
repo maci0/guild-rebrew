@@ -1,0 +1,265 @@
+{
+  "id": "ai-method-use-privs",
+  "title": "AI method 0x2d Use Privs",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x2d: use an office privilege (Privileg). The pick callback asks ai_SelectPrivTarget for a privilege and target. The run callback forwards to ai_DispatchPrivilege.",
+  "sources": [
+    {
+      "function": "ai_StartUsePrivs",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUsePrivs.c",
+      "module": "GOLDTL",
+      "va": "0x0049d180",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUsePrivs",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUsePrivs.c",
+      "module": "GOLDTL",
+      "va": "0x0049d200",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_SelectPrivTarget",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivTarget.c",
+      "module": "GOLDTL",
+      "va": "0x004aa240",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectPrivTarget returns nonzero."
+    },
+    {
+      "name": "dispatch_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_DispatchPrivilege returns nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUsePrivs. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunUsePrivs. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUsePrivs()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunUsePrivs()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-target",
+      "label": "Select privilege and target",
+      "doc": "Request starts as {type 0, privilege 0, check kind 0}.",
+      "kind": "choice",
+      "machine": "ai-select-priv-target"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x2d)",
+      "value": "0x2d",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-dispatch",
+      "label": "ai_DispatchPrivilege",
+      "kind": "choice",
+      "doc": "The stored privilege request is handed to the privilege dispatcher, which performs the privilege against the chosen target."
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUsePrivs.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUsePrivs.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUsePrivs.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUsePrivs.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUsePrivs.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-dispatch",
+      "event": "run",
+      "src": "ai_RunUsePrivs.c:4",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "action_kind != 0 || busy != 0",
+      "returns": "0",
+      "src": "ai_StartUsePrivs.c:30",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-target",
+      "src": "ai_StartUsePrivs.c:36",
+      "doc": "The call is top-level, so the actor looks for a privilege it holds and a target for it."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_ok",
+      "calls": [
+        "ai_SelectPrivTarget"
+      ],
+      "returns": "0",
+      "src": "ai_StartUsePrivs.c:40",
+      "doc": "The actor holds no usable privilege or no target fits, so the method is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "selected",
+      "actions": [
+        "ret = 0x2d"
+      ],
+      "returns": "0x2d",
+      "doc": "Both 0x18 byte records are copied to the outputs.",
+      "src": "ai_StartUsePrivs.c:44"
+    },
+    {
+      "from": "r-dispatch",
+      "to": "run-ok",
+      "guard": "dispatch_ok",
+      "actions": [
+        "run_ret = 0x2d"
+      ],
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0x2d",
+      "src": "ai_RunUsePrivs.c:6",
+      "doc": "The privilege was carried out. The method counts as executed."
+    },
+    {
+      "from": "r-dispatch",
+      "to": "run-failed",
+      "calls": [
+        "ai_DispatchPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_RunUsePrivs.c:6",
+      "doc": "The dispatcher refused the stored request, so nothing happens."
+    }
+  ],
+  "notes": [
+    "ai_RunUsePrivs has a native body in GOLD, GOLDTL and GOLDDETL; the C file carries only the GOLDDETL address annotation."
+  ]
+}

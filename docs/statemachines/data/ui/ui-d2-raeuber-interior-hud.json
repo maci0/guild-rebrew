@@ -1,0 +1,355 @@
+{
+  "id": "ui-d2-raeuber-interior-hud",
+  "title": "Raeuber interior HUD loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu inside a Raeuber (robber) building. Each frame it registers the status texts allowed by d2_SelectedEntityUiFlags bits 0x200 and 0x400, updates the interior state and routes a click to one of ten actions. It ends when main_RunFrameLoop returns 0.",
+  "sources": [
+    {
+      "function": "d2_RunRaeuberInteriorHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunRaeuberInteriorHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059de00",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200. Enables the nine robber action entries."
+    },
+    {
+      "name": "ui_flag_400",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x400. Enables contact_LAGER, contact_GELAGE and TRANSPORT."
+    },
+    {
+      "name": "has_strohpuppe",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x35) is nonzero, so ob_STROHPUPPE is registered."
+    },
+    {
+      "name": "has_zielscheibe",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(e+0x5d, 2, 6, 0, 0x34) is nonzero, so ob_ZIELSCHEIBE is registered."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowLagerOptions",
+        "2": "d2_RunGelageDialog",
+        "3": "d2_OpenTransportPanel",
+        "4": "d2_RunEquipmentDialog",
+        "5": "d2_RunWorkerTrainingDialog",
+        "6": "d2_OpenUeberfallDialog",
+        "7": "d2_SelectPickpocketTarget",
+        "8": "d2_SelectSchutzgeldTarget",
+        "9": "d2_SelectBriberyTarget",
+        "10": "d2_StartRaubzugTargetSelect"
+      },
+      "doc": "Last action started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRaeuberInteriorHud(e)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER",
+      "doc": "The player clicks the storage (Lager) spot of the room."
+    },
+    {
+      "id": "click-gelage",
+      "label": "Click contact_GELAGE",
+      "doc": "The player clicks the Gelage (feast) spot."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click TRANSPORT",
+      "doc": "The player clicks the transport spot."
+    },
+    {
+      "id": "click-ausruesten",
+      "label": "Click contact_AUSRUESTEN",
+      "doc": "The player clicks the equip (Ausruesten) spot."
+    },
+    {
+      "id": "click-zielscheibe",
+      "label": "Click ob_ZIELSCHEIBE",
+      "doc": "The player clicks the archery target (Zielscheibe), which only exists when the room has one."
+    },
+    {
+      "id": "click-strohpuppe",
+      "label": "Click ob_STROHPUPPE",
+      "doc": "The player clicks the straw dummy (Strohpuppe), which only exists when the room has one."
+    },
+    {
+      "id": "click-regeneration",
+      "label": "Click contact_REGENERATION",
+      "doc": "The player clicks the Regeneration (rest) spot."
+    },
+    {
+      "id": "click-auf-lauer",
+      "label": "Click contact_AUF_LAUER_LEGEN",
+      "doc": "The player clicks Auf Lauer legen (lie in ambush)."
+    },
+    {
+      "id": "click-angriff",
+      "label": "Click contact_ANGRIFF",
+      "doc": "The player clicks Angriff (attack)."
+    },
+    {
+      "id": "click-schutzgeld",
+      "label": "Click contact_SCHUTZGELD_ERPRESSEN",
+      "doc": "The player clicks Schutzgeld erpressen (extort protection money)."
+    },
+    {
+      "id": "click-ausspionieren",
+      "label": "Click contact_GEBAEUDE_AUSSPIONIEREN",
+      "doc": "The player clicks Gebaeude ausspionieren (spy on a building)."
+    },
+    {
+      "id": "click-raubueberfall",
+      "label": "Click contact_RAUBUEBERFALL",
+      "doc": "The player clicks Raubueberfall (robbery raid)."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The player leaves the room or the game closes the screen, so the frame loop ends."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "menu",
+      "label": "HUD loop",
+      "doc": "The room is on screen. The player can click its objects and contact points, each of which opens its own dialog. Frame mask 0x67fff. d3_UpdateBuildingInteriorState runs every frame before the click test."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The screen is gone and control returns to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:29",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player enters the inside of a Raeuber (robber) building and the clickable room objects become active."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-lager",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:54",
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "Opens the storage options of this building so goods can be moved in and out."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-gelage",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:57",
+      "calls": [
+        "d2_RunGelageDialog"
+      ],
+      "doc": "Opens the feast dialog, where the gang is treated to a drinking bout."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-transport",
+      "guard": "ui_flag_400",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:60",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "Opens the transport panel to load a cart of this building."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ausruesten",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:63",
+      "calls": [
+        "d2_RunEquipmentDialog"
+      ],
+      "doc": "Opens the equipment dialog to arm the robbers."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-zielscheibe",
+      "guard": "ui_flag_200 && has_zielscheibe",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:66",
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "Opens the worker training dialog. The archery target is one of three ways into it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-strohpuppe",
+      "guard": "ui_flag_200 && has_strohpuppe",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:66",
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "Opens the worker training dialog. The straw dummy is one of three ways into it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-regeneration",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:66",
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "Opens the worker training dialog. Why the rest spot shares this dialog with the two training objects is not clear from this file."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-auf-lauer",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:69",
+      "calls": [
+        "d2_OpenUeberfallDialog"
+      ],
+      "doc": "Opens the Ueberfall (ambush) dialog to post robbers on a road."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-angriff",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 7"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:72",
+      "calls": [
+        "d2_SelectPickpocketTarget"
+      ],
+      "doc": "Starts choosing a victim for an attack. The handler behind contact_ANGRIFF is named d2_SelectPickpocketTarget in the source."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-schutzgeld",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 8"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:75",
+      "calls": [
+        "d2_SelectSchutzgeldTarget"
+      ],
+      "doc": "Starts choosing the building whose owner is to pay protection money."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ausspionieren",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 9"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:78",
+      "calls": [
+        "d2_SelectBriberyTarget"
+      ],
+      "doc": "Starts choosing the building to spy on. The handler behind contact_GEBAEUDE_AUSSPIONIEREN is named d2_SelectBriberyTarget in the source."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-raubueberfall",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 10"
+      ],
+      "src": "d2_RunRaeuberInteriorHud.c:81",
+      "calls": [
+        "d2_StartRaubzugTargetSelect"
+      ],
+      "doc": "Starts choosing the target of a Raubzug (raid)."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRaeuberInteriorHud.c:84",
+      "doc": "The player leaves the robber building. Nothing needs to be cleaned up."
+    }
+  ],
+  "notes": [
+    "Status text names were read from the GOLDTL string pushes at 0x0059de6a to 0x0059df9d. The C file refers to them by address only.",
+    "Handles are kept across frames, so a handle registered in an earlier frame can still match after its flag bit clears. The guards model the currently registered case.",
+    "The click chain is an else-if chain in the order lager, gelage, transport, ausruesten, training, auf lauer, angriff, schutzgeld, ausspionieren, raubueberfall."
+  ]
+}

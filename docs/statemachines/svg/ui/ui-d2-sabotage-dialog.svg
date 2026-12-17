@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1640 726" width="1640" height="726" role="img" aria-labelledby="t d" data-machine="ui-d2-sabotage-dialog" data-body="0 74 1640 652">
+<title id="t">Sabotage order dialog</title><desc id="d">Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five of them with a message box), then shows a scroll form with one order entry. Choosing the entry sends action 0x19 and closes with result 1.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1640" height="726" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 14 transitions</text>
+<text class="fa-title" x="24" y="53">Sabotage order dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="804" y2="66"/><line class="fa-rule" x1="836" y1="66" x2="1616" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="820.0" cy="66.0" r="7"/><circle cx="820.0" cy="66.0" r="2.4"/><line x1="827.0" y1="66.0" x2="830.0" y2="66.0"/><line x1="824.9" y1="70.9" x2="827.1" y2="73.1"/><line x1="820.0" y1="73.0" x2="820.0" y2="76.0"/><line x1="815.1" y1="70.9" x2="812.9" y2="73.1"/><line x1="813.0" y1="66.0" x2="810.0" y2="66.0"/><line x1="815.1" y1="61.1" x2="812.9" y2="58.9"/><line x1="820.0" y1="59.0" x2="820.0" y2="56.0"/><line x1="824.9" y1="61.1" x2="827.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M428.0,40.0 C428.0,40.0 428.0,62.0 428.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M428.0,40.0 C428.0,40.0 428.0,62.0 428.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M428.0,128.0 C428.0,150.0 428.0,169.5 428.0,189.0 C428.0,208.5 428.0,228.0 428.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M428.0,128.0 C428.0,150.0 428.0,169.5 428.0,189.0 C428.0,208.5 428.0,228.0 428.0,250.0"/>
+<rect class="fa-lbg" x="376.0" y="172.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="428.0" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="428.0" y="200.0" text-anchor="middle">/ msgbox = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M394.0,294.0 C207.0,337.0 207.0,358.5 207.0,372.9 C207.0,387.3 207.0,394.7 207.0,402.0 C207.0,409.3 207.0,416.7 207.0,429.3 C207.0,442.0 207.0,460.0 393.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M394.0,294.0 C207.0,337.0 207.0,358.5 207.0,372.9 C207.0,387.3 207.0,394.7 207.0,402.0 C207.0,409.3 207.0,416.7 207.0,429.3 C207.0,442.0 207.0,460.0 393.0,496.0"/>
+<rect class="fa-lbg" x="161.0" y="392.0" width="91" height="20" rx="4"/>
+<text class="fa-gd" x="206.5" y="406.0" text-anchor="middle">[!target_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M408.0,294.0 C306.0,337.0 306.0,358.5 306.0,372.9 C306.0,387.3 306.0,394.7 306.0,402.0 C306.0,409.3 306.0,416.7 306.0,429.3 C306.0,442.0 306.0,460.0 407.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M408.0,294.0 C306.0,337.0 306.0,358.5 306.0,372.9 C306.0,387.3 306.0,394.7 306.0,402.0 C306.0,409.3 306.0,416.7 306.0,429.3 C306.0,442.0 306.0,460.0 407.0,496.0"/>
+<rect class="fa-lbg" x="266.0" y="392.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="305.5" y="406.0" text-anchor="middle">[!can_pay]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M421.0,294.0 C421.0,337.0 421.0,367.8 421.0,398.5 C421.0,429.3 421.0,460.0 421.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M421.0,294.0 C421.0,337.0 421.0,367.8 421.0,398.5 C421.0,429.3 421.0,460.0 421.0,496.0"/>
+<rect class="fa-lbg" x="359.0" y="385.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="420.5" y="399.0" text-anchor="middle">[already_ordered]</text>
+<text class="fa-ac" x="420.5" y="413.0" text-anchor="middle">/ msgbox = 0x1702</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M434.0,294.0 C558.0,337.0 558.0,358.5 558.0,372.9 C558.0,387.3 558.0,394.7 558.0,402.0 C558.0,409.3 558.0,416.7 558.0,429.3 C558.0,442.0 558.0,460.0 434.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M434.0,294.0 C558.0,337.0 558.0,358.5 558.0,372.9 C558.0,387.3 558.0,394.7 558.0,402.0 C558.0,409.3 558.0,416.7 558.0,429.3 C558.0,442.0 558.0,460.0 434.0,496.0"/>
+<rect class="fa-lbg" x="496.0" y="385.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="557.5" y="399.0" text-anchor="middle">[blocked_4b]</text>
+<text class="fa-ac" x="557.5" y="413.0" text-anchor="middle">/ msgbox = 0x1703</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M447.0,294.0 C695.0,337.0 695.0,358.5 695.0,372.9 C695.0,387.3 695.0,394.7 695.0,402.0 C695.0,409.3 695.0,416.7 695.0,429.3 C695.0,442.0 695.0,460.0 448.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M447.0,294.0 C695.0,337.0 695.0,358.5 695.0,372.9 C695.0,387.3 695.0,394.7 695.0,402.0 C695.0,409.3 695.0,416.7 695.0,429.3 C695.0,442.0 695.0,460.0 448.0,496.0"/>
+<rect class="fa-lbg" x="633.0" y="385.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="694.5" y="399.0" text-anchor="middle">[blocked_2e]</text>
+<text class="fa-ac" x="694.5" y="413.0" text-anchor="middle">/ msgbox = 0x1704</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M461.0,294.0 C832.0,337.0 832.0,358.5 832.0,372.9 C832.0,387.3 832.0,394.7 832.0,402.0 C832.0,409.3 832.0,416.7 832.0,429.3 C832.0,442.0 832.0,460.0 462.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M461.0,294.0 C832.0,337.0 832.0,358.5 832.0,372.9 C832.0,387.3 832.0,394.7 832.0,402.0 C832.0,409.3 832.0,416.7 832.0,429.3 C832.0,442.0 832.0,460.0 462.0,496.0"/>
+<rect class="fa-lbg" x="770.0" y="385.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="831.5" y="399.0" text-anchor="middle">[blocked_62]</text>
+<text class="fa-ac" x="831.5" y="413.0" text-anchor="middle">/ msgbox = 0x1705</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M381.0,294.0 C86.0,337.0 86.0,358.5 86.0,372.9 C86.0,387.3 86.0,394.7 86.0,402.0 C86.0,409.3 86.0,416.7 86.0,429.3 C86.0,442.0 86.0,460.0 379.0,496.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M381.0,294.0 C86.0,337.0 86.0,358.5 86.0,372.9 C86.0,387.3 86.0,394.7 86.0,402.0 C86.0,409.3 86.0,416.7 86.0,429.3 C86.0,442.0 86.0,460.0 379.0,496.0"/>
+<rect class="fa-lbg" x="24.0" y="385.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="85.5" y="399.0" text-anchor="middle">[blocked_88]</text>
+<text class="fa-ac" x="85.5" y="413.0" text-anchor="middle">/ msgbox = 0x409f</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M474.0,294.0 C474.0,294.0 1441.5,337.0 1549.0,380.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M474.0,294.0 C474.0,294.0 1441.5,337.0 1549.0,380.0"/>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1481.0,399.6 C1471.0,399.6 1468.0,400.8 1468.0,402.0 C1468.0,403.2 1471.0,404.4 1481.0,404.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1481.0,399.6 C1471.0,399.6 1468.0,400.8 1468.0,402.0 C1468.0,403.2 1471.0,404.4 1481.0,404.4"/>
+<rect class="fa-lbg" x="1316.0" y="385.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="1390.5" y="399.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="1390.5" y="413.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1481.0,394.7 C1302.0,394.7 1299.0,398.3 1299.0,402.0 C1299.0,405.7 1302.0,409.3 1481.0,409.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1481.0,394.7 C1302.0,394.7 1299.0,398.3 1299.0,402.0 C1299.0,405.7 1302.0,409.3 1481.0,409.3"/>
+<rect class="fa-lbg" x="1147.0" y="385.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="1221.5" y="399.0" text-anchor="middle">press-close</text>
+<text class="fa-ac" x="1221.5" y="413.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1481.0,389.8 C1133.0,389.8 1130.0,395.9 1130.0,402.0 C1130.0,408.1 1133.0,414.2 1481.0,414.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1481.0,389.8 C1133.0,389.8 1130.0,395.9 1130.0,402.0 C1130.0,408.1 1133.0,414.2 1481.0,414.2"/>
+<rect class="fa-lbg" x="991.0" y="385.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="1059.0" y="399.0" text-anchor="middle">choose-order</text>
+<text class="fa-ac" x="1059.0" y="413.0" text-anchor="middle">/ msgbox = 0x1701 …</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M1549.0,424.0 C1549.0,460.0 1549.0,485.5 1549.0,511.0 C1549.0,536.5 1549.0,562.0 1549.0,584.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1549.0,424.0 C1549.0,460.0 1549.0,485.5 1549.0,511.0 C1549.0,536.5 1549.0,562.0 1549.0,584.0"/>
+<rect class="fa-lbg" x="1487.0" y="501.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="1548.5" y="515.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1548.5" y="529.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M1481.0,384.9 C977.0,384.9 974.0,393.4 974.0,402.0 C974.0,410.6 977.0,419.1 1481.0,419.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1481.0,384.9 C977.0,384.9 974.0,393.4 974.0,402.0 C974.0,410.6 977.0,419.1 1481.0,419.1"/>
+<rect class="fa-lbg" x="923.0" y="392.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="947.0" y="406.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="428" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="360" y="84" width="135" height="44" rx="22"/>
+<text x="427.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="precheck">
+<rect x="368" y="250" width="119" height="44" rx="22"/>
+<text x="427.5" y="277" text-anchor="middle">Prechecks</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="1481" y="380" width="135" height="44" rx="22"/>
+<text x="1548.5" y="407" text-anchor="middle">Dialog loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1497" y="584" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="1500.5" y="587.5" width="97" height="37" rx="18.5"/>
+<text x="1549" y="611" text-anchor="middle">Closed</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="365" y="496" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="368.5" y="499.5" width="104" height="37" rx="18.5"/>
+<text x="420.5" y="523" text-anchor="middle">Rejected</text>
+</g>
+</g></svg>

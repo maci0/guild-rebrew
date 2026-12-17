@@ -1,0 +1,254 @@
+{
+  "id": "cut-combat-attack",
+  "title": "One attack of a fighter",
+  "level": 3,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Shows one blow, shot or throw on every machine after the host has rolled the result. The weapon decides about the animation and whether the fighter needs a new order afterwards.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c",
+      "function": "cut_StartCombatAttack",
+      "module": "GOLDTL",
+      "va": "0x004d8200",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "weapon",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "fists or close combat weapon",
+        "1": "other weapon",
+        "2": "one-time weapon 0x16e or 0x172",
+        "3": "bomb (0x174)",
+        "4": "pot (0x176)"
+      },
+      "doc": "Weapon in hand."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The order slot still holds a fighter and an order."
+    },
+    {
+      "name": "in_range",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slot byte +0x1d: the target is within reach."
+    },
+    {
+      "name": "idle",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The fighter has no other movement to finish."
+    },
+    {
+      "name": "hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The host rolled a hit."
+    },
+    {
+      "name": "damage",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 1000,
+      "doc": "Damage rolled by the host."
+    },
+    {
+      "name": "target_health",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "min": -1000,
+      "max": 1000,
+      "doc": "Health of the target as shown on screen."
+    },
+    {
+      "name": "order_kept",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The fighter keeps attacking on his own after this blow."
+    }
+  ],
+  "events": [
+    {
+      "id": "attack",
+      "label": "Attack starts",
+      "doc": "The host reports an attack of this fighter."
+    },
+    {
+      "id": "impact",
+      "label": "Moment of impact",
+      "doc": "The animation reaches the point where the weapon strikes or leaves the hand."
+    },
+    {
+      "id": "recovered",
+      "label": "Ready again",
+      "doc": "The short pause of 140 to 169 ticks after the blow is over."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "Ready",
+      "doc": "The fighter can strike."
+    },
+    {
+      "id": "route",
+      "label": "Choosing the attack",
+      "kind": "choice",
+      "doc": "The weapon decides how the attack looks."
+    },
+    {
+      "id": "strike",
+      "label": "Striking",
+      "doc": "The fighter hits or shoots. About one time in ten he shouts a battle cry."
+    },
+    {
+      "id": "bomb",
+      "label": "Throwing a bomb",
+      "machine": "cut-combat-thrown-weapon",
+      "doc": "The fighter lights and throws a bomb."
+    },
+    {
+      "id": "pot",
+      "label": "Throwing a pot",
+      "machine": "cut-combat-thrown-weapon",
+      "doc": "The fighter throws a pot at a place."
+    },
+    {
+      "id": "recover",
+      "label": "Catching breath",
+      "doc": "The fighter needs a moment before the next attack."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "route",
+      "event": "attack",
+      "guard": "valid",
+      "src": "cut_StartCombatAttack.c:61",
+      "doc": "The fighter carries out his attack order."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "attack",
+      "src": "cut_StartCombatAttack.c:64",
+      "doc": "The order is already gone."
+    },
+    {
+      "from": "route",
+      "to": "bomb",
+      "guard": "weapon == 3 && hit",
+      "calls": [
+        "ch_CreateQueuedAction"
+      ],
+      "src": "cut_StartCombatAttack.c:139",
+      "doc": "The bomb goes off only if the host allowed the throw."
+    },
+    {
+      "from": "route",
+      "to": "pot",
+      "guard": "weapon == 4 && in_range",
+      "actions": [
+        "order_kept = 0"
+      ],
+      "calls": [
+        "ch_CreateQueuedAction",
+        "sb_PlayVoice"
+      ],
+      "src": "cut_StartCombatAttack.c:170",
+      "doc": "The target place is near enough for a throw."
+    },
+    {
+      "from": "route",
+      "to": "strike",
+      "guard": "weapon < 3 && in_range && idle && hit",
+      "actions": [
+        "target_health = target_health - damage",
+        "order_kept = weapon == 2 ? 0 : 1"
+      ],
+      "calls": [
+        "ch_CreateQueuedAction"
+      ],
+      "src": "cut_StartCombatAttack.c:101",
+      "doc": "The blow hits. The health bar of the target drops at once."
+    },
+    {
+      "from": "route",
+      "to": "strike",
+      "guard": "weapon < 3 && in_range && idle",
+      "calls": [
+        "ch_CreateQueuedAction"
+      ],
+      "src": "cut_StartCombatAttack.c:113",
+      "doc": "The blow misses."
+    },
+    {
+      "from": "route",
+      "to": "ready",
+      "src": "cut_StartCombatAttack.c:89",
+      "doc": "The fighter is too far away or still busy, so nothing is shown."
+    },
+    {
+      "from": "strike",
+      "to": "recover",
+      "event": "impact",
+      "calls": [
+        "gm_ResolveDuelHit"
+      ],
+      "src": "cut_StartCombatAttack.c:133",
+      "doc": "The target reacts with blood, a dodge or a fall."
+    },
+    {
+      "from": "bomb",
+      "to": "ready",
+      "event": "impact",
+      "actions": [
+        "order_kept = 0"
+      ],
+      "calls": [
+        "gm_FindBestBalancedTile",
+        "cm_RequestChTalkAction"
+      ],
+      "src": "cut_StartCombatAttack.c:161",
+      "doc": "The bomb flies. The fighter walks to a safer place and waits for a new order."
+    },
+    {
+      "from": "pot",
+      "to": "recover",
+      "event": "impact",
+      "src": "cut_StartCombatAttack.c:179",
+      "doc": "The pot flies."
+    },
+    {
+      "from": "recover",
+      "to": "ready",
+      "event": "recovered",
+      "src": "cut_StartCombatAttack.c:133",
+      "doc": "The fighter can strike again."
+    }
+  ],
+  "notes": [
+    "Line 135 reads the weapon record without the null check of line 74, so a fighter without any weapon record would crash the game; whether that can happen is unknown."
+  ]
+}

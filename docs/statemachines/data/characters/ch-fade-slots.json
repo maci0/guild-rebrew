@@ -1,0 +1,147 @@
+{
+  "id": "ch-fade-slots",
+  "title": "Global fade slots",
+  "level": 3,
+  "parent": "ch-update-frame",
+  "subsystem": "characters",
+  "kind": "lifecycle",
+  "summary": "ch_FadeSlots holds 16 fades that run outside the action queue. ch_StartFade claims the first free slot, ch_UpdateFades steps every used slot at the end of ch_Update and frees it when alpha reaches 0 or 255.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_StartFade.c",
+      "function": "ch_StartFade",
+      "module": "GOLDTL",
+      "va": "0x00402950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFades.c",
+      "function": "ch_UpdateFades",
+      "module": "GOLDTL",
+      "va": "0x004027b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_available",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 16 slots has a null character pointer."
+    },
+    {
+      "name": "fade_in",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Direction byte of the slot."
+    },
+    {
+      "name": "progress",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "(ch_UpdateTime - start) * 2 in percent."
+    },
+    {
+      "name": "visible",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument of the last ch_SetVisible call."
+    },
+    {
+      "name": "fading_flag",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character flag 0x40."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ch_StartFade()",
+      "doc": "Game code starts a fade of a model outside any character's action queue."
+    },
+    {
+      "id": "update",
+      "label": "ch_UpdateFades()",
+      "doc": "The end of the per frame character update steps all running slot fades."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Slot free",
+      "value": "obj = 0",
+      "doc": "The slot holds no fade and can be claimed."
+    },
+    {
+      "id": "fading",
+      "label": "Slot fading",
+      "value": "obj set",
+      "doc": "The slot drives the transparency of one model toward visible or hidden."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "start",
+      "guard": "!slot_available",
+      "doc": "The request is dropped silently.",
+      "src": "ch_StartFade.c:35"
+    },
+    {
+      "from": "free",
+      "to": "fading",
+      "event": "start",
+      "actions": [
+        "visible = 1",
+        "fading_flag = 1"
+      ],
+      "calls": [
+        "ch_SetVisible",
+        "d3_ChangeObjectTransparency"
+      ],
+      "doc": "Start time is ch_UpdateTime - 1 and alpha starts at 0xff.",
+      "src": "ch_StartFade.c:38"
+    },
+    {
+      "from": "fading",
+      "to": "free",
+      "event": "update",
+      "guard": "progress >= 100",
+      "actions": [
+        "fading_flag = 0",
+        "visible = fade_in"
+      ],
+      "calls": [
+        "d3_ChangeObjectTransparency",
+        "ch_SetVisible"
+      ],
+      "src": "ch_UpdateFades.c:79",
+      "doc": "The fade reached its end, the model is fully shown or hidden and the slot is released."
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "update",
+      "calls": [
+        "d3_ChangeObjectTransparency"
+      ],
+      "src": "ch_UpdateFades.c:69",
+      "doc": "One fade step: the model's transparency moves toward the target."
+    }
+  ],
+  "notes": [
+    "ch_StartFade exists as a separate function only in GOLDTL (0x00402950).",
+    "The intermediate alpha of an attached model is written with the main model's material pointer (ch_UpdateFades.c:74); the final reset uses the attached model's own pointer (ch_UpdateFades.c:86).",
+    "Unlike the fade action, the slots do not touch the low poly model."
+  ]
+}

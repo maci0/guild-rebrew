@@ -1,0 +1,188 @@
+{
+  "id": "d3-lightning-flash",
+  "title": "Lightning flash and thunder",
+  "level": 3,
+  "parent": "d3-daylight-phase",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "During hours marked as stormy in the hourly table g_7e4408, d3_UpdateLightningAndThunder rolls for a lightning strike every frame. A strike records the start tick and a length of 8 to 15 ticks and plays the thunder sample DonnerMittel_s. While the flash lasts, d3_UpdateDaylightPhase freezes the normal lighting.",
+  "sources": [
+    {
+      "function": "d3_UpdateLightningAndThunder",
+      "file": "src/Develop/Units/d3/d3_UpdateLightningAndThunder.c",
+      "module": "GOLDTL",
+      "va": "0x00537080",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateDaylightPhase",
+      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+      "module": "GOLDTL",
+      "va": "0x0052a960",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWeatherAndSky",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+      "module": "GOLDTL",
+      "va": "0x0052a3a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "storm",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Entry of g_7e4408 for the current hour: 0 no storm, 3 the heaviest level seen in the code."
+    },
+    {
+      "name": "roll300",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(300) returned 0."
+    },
+    {
+      "name": "roll100",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(100) returned 0."
+    },
+    {
+      "name": "elapsed",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Ticks since the flash started."
+    },
+    {
+      "name": "length",
+      "role": "internal",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 15,
+      "doc": "Flash length g_7e446c in ticks."
+    },
+    {
+      "name": "thunder",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Thunder samples played."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateLightningAndThunder()",
+      "doc": "Per frame weather pass; it also draws the rain and snow lines."
+    },
+    {
+      "id": "tick",
+      "label": "Game tick",
+      "doc": "gm_GameTicks advances."
+    },
+    {
+      "id": "reset",
+      "label": "gm_UpdateWeatherAndSky()",
+      "doc": "Weather setup clears flash start and length."
+    }
+  ],
+  "initial": "dark",
+  "states": [
+    {
+      "id": "dark",
+      "label": "No flash",
+      "doc": "Normal weather lighting. In a stormy hour every frame has a small chance of a strike."
+    },
+    {
+      "id": "flash",
+      "label": "Flash",
+      "doc": "The sky and town are lit by lightning and thunder is heard. Lasts 8 to 15 game ticks."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "flash",
+      "event": "frame",
+      "guard": "storm != 0 && (roll300 || (storm == 3 && roll100))",
+      "actions": [
+        "elapsed = 0",
+        "length = 8",
+        "thunder++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "sb_PlayVoice"
+      ],
+      "doc": "Lightning strikes: a 1 in 300 chance per frame in any storm hour, plus 1 in 100 at storm level 3. A strike during a flash restarts it.",
+      "src": "d3_UpdateLightningAndThunder.c:40"
+    },
+    {
+      "from": "flash",
+      "to": "dark",
+      "event": "tick",
+      "guard": "elapsed + 1 >= length",
+      "actions": [
+        "elapsed = length"
+      ],
+      "doc": "The flash length has passed. The next daylight update unfreezes the lighting.",
+      "src": "d3_UpdateDaylightPhase.c:103"
+    },
+    {
+      "from": "flash",
+      "to": "flash",
+      "event": "tick",
+      "actions": [
+        "elapsed++"
+      ],
+      "doc": "The flash still lights up the sky and the town.",
+      "src": "d3_UpdateDaylightPhase.c:103"
+    },
+    {
+      "from": "dark",
+      "to": "dark",
+      "event": "tick",
+      "doc": "No flash is running, so time passing changes nothing.",
+      "src": "d3_UpdateDaylightPhase.c:103"
+    },
+    {
+      "from": "dark",
+      "to": "dark",
+      "event": "frame",
+      "doc": "Calm hour or no luck on the roll: no strike this frame.",
+      "src": "d3_UpdateLightningAndThunder.c:37"
+    },
+    {
+      "from": "flash",
+      "to": "flash",
+      "event": "frame",
+      "doc": "No new strike; the running flash continues.",
+      "src": "d3_UpdateLightningAndThunder.c:37"
+    },
+    {
+      "from": "*",
+      "to": "dark",
+      "event": "reset",
+      "actions": [
+        "length = 0"
+      ],
+      "doc": "New weather is set up and any flash is cancelled.",
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:151"
+    }
+  ],
+  "notes": [
+    "The real length is gm_RandomMod(8) + 8; the simulator uses 8.",
+    "The thunder volume is 127 times d3snd_AmbientVolumeScale (line 47).",
+    "GOLD 0x005306a0 and GOLDDETL 0x0051ea40 are RELOC twins."
+  ]
+}

@@ -1,0 +1,172 @@
+{
+  "id": "city-population",
+  "title": "City population drift",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "The shown city population moves toward a target. gm_UpdateCityStats (and its Gold add on twin gm_UpdateEconomyStats in the round update) sets the target from the city statistics; gm_StepCityPopulation moves the population along a slope during the day hours.",
+  "stateVar": "gm_CityPopulation, gm_TargetCityPopulation",
+  "sources": [
+    {
+      "function": "gm_UpdateCityStats",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityStats.c",
+      "module": "GOLDTL",
+      "va": "0x004fb2c0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_StepCityPopulation",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c",
+      "module": "GOLDTL",
+      "va": "0x004fc180",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateEconomyStats",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c",
+      "module": "GOLDTL",
+      "va": "0x004fb390",
+      "basis": "native"
+    },
+    {
+      "function": "gm_UpdateCityEconomyStats",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateCityEconomyStats.c",
+      "module": "GOLDTL",
+      "va": "0x004fb4e0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "projected",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 100000,
+      "doc": "(1 + change ratio from gm_GetCityStatsSummary) * previous population."
+    },
+    {
+      "name": "minutes",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 1440,
+      "doc": "Game minutes since the last population step."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 23,
+      "doc": "Hour of the game clock."
+    },
+    {
+      "name": "population",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_CityPopulation, the number shown to the player."
+    },
+    {
+      "name": "target",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_TargetCityPopulation."
+    },
+    {
+      "name": "slope1000",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_CityPopulationSlope times 1000 game minutes: (target - population) * 0.7336."
+    }
+  ],
+  "events": [
+    {
+      "id": "stats",
+      "label": "gm_UpdateCityStats()",
+      "doc": "The city statistics are recomputed, once per round."
+    },
+    {
+      "id": "tick",
+      "label": "gm_StepCityPopulation()",
+      "doc": "The game clock advanced."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "No population yet",
+      "value": "gm_CityPopulation == 0",
+      "doc": "A new city: no population figure has been computed."
+    },
+    {
+      "id": "drift",
+      "label": "Drifting toward target",
+      "doc": "The population follows the target. It changes only between 7:00 and 20:59 and never falls below a quarter of the target."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "drift",
+      "event": "stats",
+      "actions": [
+        "target = projected",
+        "population = projected * 3 / 4",
+        "slope1000 = (target - population) * 734 / 1000"
+      ],
+      "doc": "First statistics pass: the target is the projection and the city starts at three quarters of it, so it visibly grows in the first year.",
+      "src": "gm_UpdateCityStats.c:36"
+    },
+    {
+      "from": "drift",
+      "to": "drift",
+      "event": "stats",
+      "actions": [
+        "target += (projected - target) / 2",
+        "slope1000 = (target - population) * 734 / 1000"
+      ],
+      "doc": "Later passes move the target only half way to the new projection, which smooths jumps. The slope is set so the gap closes over about 1363 game minutes.",
+      "src": "gm_UpdateCityStats.c:42"
+    },
+    {
+      "from": "drift",
+      "to": "drift",
+      "event": "tick",
+      "guard": "minutes > 0 && target != 0 && hour > 6 && hour < 21",
+      "actions": [
+        "population += minutes * slope1000 / 1000",
+        "population = max(population, target / 4)"
+      ],
+      "doc": "During the day people arrive or leave in proportion to the minutes that passed.",
+      "src": "gm_StepCityPopulation.c:37"
+    },
+    {
+      "from": "drift",
+      "to": "drift",
+      "event": "tick",
+      "doc": "At night, or when no time has passed, the population stands still.",
+      "src": "gm_StepCityPopulation.c:32"
+    },
+    {
+      "from": "unset",
+      "to": "unset",
+      "event": "tick",
+      "doc": "Without a target there is nothing to move toward.",
+      "src": "gm_StepCityPopulation.c:36"
+    }
+  ],
+  "notes": [
+    "gm_UpdateEconomyStats (GoldTL 0x004fb390, NEAR_MATCHING) and gm_UpdateCityEconomyStats (GoldTL 0x004fb4e0, SIZE_MISMATCH) were checked against native code: with population 0 they set target = stat and population = stat * 0.95, otherwise target += (stat - target) * 0.5. They write the same globals (GoldTL 0x00773d4c and 0x00773d50). The 0.95 start factor differs from the 0.75 in gm_UpdateCityStats.",
+    "The constant 0.0007336182331406322 is the slope factor per game minute.",
+    "Integer arithmetic stands in for the floats of the game."
+  ]
+}

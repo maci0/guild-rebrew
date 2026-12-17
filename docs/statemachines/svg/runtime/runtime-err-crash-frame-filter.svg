@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1035 400" width="1035" height="400" role="img" aria-labelledby="t d" data-machine="runtime-err-crash-frame-filter" data-body="0 74 1035 326">
+<title id="t">Crash dump frame line filter</title><desc id="d">EmitCrashModuleLine decides for each stack walk candidate whether a symbol line is written. It keeps the start address of the function printed last (st[4]) and compares it with the call target decoded in front of the next candidate (st[3]). A candidate that does not call the previous function is printed with a marker or dropped.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1035" height="400" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · runtime · 2 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Crash dump frame line filter</text>
+<line class="fa-rule" x1="24" y1="66" x2="501.5" y2="66"/><line class="fa-rule" x1="533.5" y1="66" x2="1011" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="517.5" cy="66.0" r="7"/><circle cx="517.5" cy="66.0" r="2.4"/><line x1="524.5" y1="66.0" x2="527.5" y2="66.0"/><line x1="522.4" y1="70.9" x2="524.6" y2="73.1"/><line x1="517.5" y1="73.0" x2="517.5" y2="76.0"/><line x1="512.6" y1="70.9" x2="510.4" y2="73.1"/><line x1="510.5" y1="66.0" x2="507.5" y2="66.0"/><line x1="512.6" y1="61.1" x2="510.4" y2="58.9"/><line x1="517.5" y1="59.0" x2="517.5" y2="56.0"/><line x1="522.4" y1="61.1" x2="524.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M881.0,40.0 C881.0,40.0 881.0,62.0 881.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M881.0,40.0 C881.0,40.0 881.0,62.0 881.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M766.0,100.7 C756.0,100.7 753.0,104.3 753.0,108.0 C753.0,111.7 756.0,115.3 766.0,115.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,100.7 C756.0,100.7 753.0,104.3 753.0,108.0 C753.0,111.7 756.0,115.3 766.0,115.3"/>
+<rect class="fa-lbg" x="639.0" y="84.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="694.5" y="98.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="694.5" y="112.0" text-anchor="middle">[!in_symbols]</text>
+<text class="fa-ac" x="694.5" y="126.0" text-anchor="middle">/ emitted = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M881.0,130.0 C881.0,154.0 881.0,173.5 881.0,193.0 C881.0,212.5 881.0,232.0 881.0,256.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M881.0,130.0 C881.0,154.0 881.0,173.5 881.0,193.0 C881.0,212.5 881.0,232.0 881.0,256.0"/>
+<rect class="fa-lbg" x="825.0" y="176.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="880.5" y="190.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="880.5" y="204.0" text-anchor="middle">/ emitted = 1 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M751.0,276.0 C741.0,276.0 738.0,277.0 738.0,278.0 C738.0,279.0 741.0,280.0 751.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M751.0,276.0 C741.0,276.0 738.0,277.0 738.0,278.0 C738.0,279.0 741.0,280.0 751.0,280.0"/>
+<rect class="fa-lbg" x="624.0" y="254.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="679.5" y="268.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="679.5" y="282.0" text-anchor="middle">[!in_symbols]</text>
+<text class="fa-ac" x="679.5" y="296.0" text-anchor="middle">/ emitted = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M751.0,272.0 C610.0,272.0 607.0,275.0 607.0,278.0 C607.0,281.0 610.0,284.0 751.0,284.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M751.0,272.0 C610.0,272.0 607.0,275.0 607.0,278.0 C607.0,281.0 610.0,284.0 751.0,284.0"/>
+<rect class="fa-lbg" x="487.0" y="254.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="545.5" y="268.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="545.5" y="282.0" text-anchor="middle">[calls_previous]</text>
+<text class="fa-ac" x="545.5" y="296.0" text-anchor="middle">/ chain++ …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M751.0,268.0 C473.0,268.0 470.0,273.0 470.0,278.0 C470.0,283.0 473.0,288.0 751.0,288.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M751.0,268.0 C473.0,268.0 470.0,273.0 470.0,278.0 C470.0,283.0 473.0,288.0 751.0,288.0"/>
+<rect class="fa-lbg" x="286.0" y="254.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="376.5" y="268.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="376.5" y="282.0" text-anchor="middle">[budget &gt; 0 &amp;&amp; chain &lt;= 1]</text>
+<text class="fa-ac" x="376.5" y="296.0" text-anchor="middle">/ budget-- …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M751.0,264.0 C272.0,264.0 269.0,271.0 269.0,278.0 C269.0,285.0 272.0,292.0 751.0,292.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M751.0,264.0 C272.0,264.0 269.0,271.0 269.0,278.0 C269.0,285.0 272.0,292.0 751.0,292.0"/>
+<rect class="fa-lbg" x="155.0" y="254.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="210.5" y="268.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="210.5" y="282.0" text-anchor="middle">[all_frames]</text>
+<text class="fa-ac" x="210.5" y="296.0" text-anchor="middle">/ emitted = 3 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M751.0,260.0 C141.0,260.0 138.0,269.0 138.0,278.0 C138.0,287.0 141.0,296.0 751.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M751.0,260.0 C141.0,260.0 138.0,269.0 138.0,278.0 C138.0,287.0 141.0,296.0 751.0,296.0"/>
+<rect class="fa-lbg" x="24.0" y="261.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="79.5" y="275.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="79.5" y="289.0" text-anchor="middle">/ emitted = 0 …</text>
+</g>
+<circle class="fa-dot" cx="881" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="first">
+<rect x="766" y="86" width="229" height="44" rx="22"/>
+<text x="880.5" y="113" text-anchor="middle">No function printed yet</text>
+</g>
+<g class="fa-state" data-id="tracking">
+<rect x="751" y="256" width="260" height="44" rx="22"/>
+<text x="881" y="283" text-anchor="middle">Expecting a caller of st[4]</text>
+</g>
+</g></svg>

@@ -1,0 +1,416 @@
+{
+  "id": "ui-d2-building-view-right-click",
+  "title": "Right click and Enter handling in the world and building views",
+  "level": 2,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Per frame input handler shared by the world HUD and building interiors. It decides what a right click or the Enter key means: confirm or dismiss the open action popup, leave a room for the building overview, leave the building for the town, or just clear the selection. Clicking a door inside a building changes the room.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c",
+      "function": "d2_UpdateBuildingCameraAndUi",
+      "module": "GOLDTL",
+      "va": "0x00533090",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "popup_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action popup is the active HUD popup (tp_d2_ActiveHudSlot)."
+    },
+    {
+      "name": "popup_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First byte of the popup's record. 0x11, 0x26 and 0x69 are popups with their own confirm logic, 0x87 is the tutorial page."
+    },
+    {
+      "name": "world_input",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Loop flag 0x800 is set: the view accepts world interaction."
+    },
+    {
+      "name": "something_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Persons are selected, the selection guard flag is set, or a carried item of type 0x1d is selected."
+    },
+    {
+      "name": "tutorial_allows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchTutorialEvent did not return 0 for the leave event (0x1a room, 0x1c building)."
+    },
+    {
+      "name": "modal_confirm",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_UiActionModalActive: 1 asks the popup's own handler to treat the input as its confirmation."
+    },
+    {
+      "name": "close_levels",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to d2_DialogCloseRequested: how many nested frame loops should end."
+    }
+  ],
+  "events": [
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The player releases the right mouse button."
+    },
+    {
+      "id": "enter",
+      "label": "Enter key (scancode 0x1c)",
+      "doc": "The player presses Enter."
+    },
+    {
+      "id": "door-click",
+      "label": "interior door or stair selected",
+      "doc": "Inside a building the player selects an interior object that leads to another room."
+    },
+    {
+      "id": "enter-building",
+      "label": "building entered",
+      "doc": "Other code opened a building interior (d2_VisitedBuilding or d2_InteriorBuilding set)."
+    },
+    {
+      "id": "enter-room",
+      "label": "room entered",
+      "doc": "Other code switched to a room of the building (sv_SelectedBuilding set)."
+    }
+  ],
+  "initial": "town",
+  "states": [
+    {
+      "id": "town",
+      "label": "Town view",
+      "doc": "The player looks at the town. No building interior is open."
+    },
+    {
+      "id": "building",
+      "label": "Building overview",
+      "doc": "A building interior is open and no room is selected."
+    },
+    {
+      "id": "room",
+      "label": "Inside a room",
+      "doc": "A room of the building is shown; sv_SelectedBuilding names the room object."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "town",
+      "to": "town",
+      "event": "right-click",
+      "guard": "popup_open && (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69)",
+      "actions": [
+        "modal_confirm = 1"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "src": "0x00533125"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "right-click",
+      "guard": "popup_open && popup_type == 0x87",
+      "calls": [
+        "d2_StepTutorialStateMachine",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "The tutorial page is open: the click advances the tutorial directly.",
+      "src": "0x00533132"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "right-click",
+      "guard": "popup_open",
+      "calls": [
+        "d2_HighlightSelectedControl",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Any other popup is open: the click closes it by removing the control highlight.",
+      "src": "0x0053313a"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "enter",
+      "guard": "popup_open",
+      "actions": [
+        "modal_confirm = (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69) ? 1 : modal_confirm"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Enter does the same as a right click on the open popup, and the key is consumed.",
+      "src": "0x00533104"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "popup_open && (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69)",
+      "actions": [
+        "modal_confirm = 1"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "src": "0x00533125"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "popup_open && popup_type == 0x87",
+      "calls": [
+        "d2_StepTutorialStateMachine",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "The tutorial page is open: the click advances the tutorial directly.",
+      "src": "0x00533132"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "popup_open",
+      "calls": [
+        "d2_HighlightSelectedControl",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Any other popup is open: the click closes it by removing the control highlight.",
+      "src": "0x0053313a"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "enter",
+      "guard": "popup_open",
+      "actions": [
+        "modal_confirm = (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69) ? 1 : modal_confirm"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Enter does the same as a right click on the open popup, and the key is consumed.",
+      "src": "0x00533104"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "popup_open && (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69)",
+      "actions": [
+        "modal_confirm = 1"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "An action popup of type 0x11, 0x26 or 0x69 is open: the click is handed to the popup as its confirmation by setting the modal flag.",
+      "src": "0x00533125"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "popup_open && popup_type == 0x87",
+      "calls": [
+        "d2_StepTutorialStateMachine",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "The tutorial page is open: the click advances the tutorial directly.",
+      "src": "0x00533132"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "popup_open",
+      "calls": [
+        "d2_HighlightSelectedControl",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Any other popup is open: the click closes it by removing the control highlight.",
+      "src": "0x0053313a"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "enter",
+      "guard": "popup_open",
+      "actions": [
+        "modal_confirm = (popup_type == 0x11 || popup_type == 0x26 || popup_type == 0x69) ? 1 : modal_confirm"
+      ],
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Enter does the same as a right click on the open popup, and the key is consumed.",
+      "src": "0x00533104"
+    },
+    {
+      "from": "building",
+      "to": "room",
+      "event": "enter-room",
+      "doc": "A room becomes the shown part of the building. This handler only reads the result (sv_SelectedBuilding).",
+      "src": "0x0053361b"
+    },
+    {
+      "from": "town",
+      "to": "building",
+      "event": "enter-building",
+      "doc": "A building interior was opened by other code.",
+      "src": "0x005336e6"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "door-click",
+      "guard": "world_input && !something_selected",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The player picked a door: the room change sound plays, the target room is stored in the building and one extra loop level is closed so the caller reopens the new room. The camera is put back on its stored spot.",
+      "src": "0x00533254"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "door-click",
+      "guard": "world_input && !something_selected",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The player picked a door: the room change sound plays, the target room is stored and the current room view is closed so the new one opens.",
+      "src": "0x00533254"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "world_input && something_selected",
+      "calls": [
+        "sv_ResetSelectionState",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Something is selected, so the right click only clears the selection.",
+      "src": "0x00533342"
+    },
+    {
+      "from": "room",
+      "to": "room",
+      "event": "right-click",
+      "guard": "world_input && !tutorial_allows",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "io_ClearMouseAndKeyState"
+      ],
+      "doc": "The tutorial does not allow leaving now. The click is swallowed.",
+      "src": "0x00533390"
+    },
+    {
+      "from": "room",
+      "to": "building",
+      "event": "right-click",
+      "guard": "world_input",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "sv_ResetSelectionState",
+        "d3_AnimateCameraToStoredTransform"
+      ],
+      "doc": "The player steps back from the room to the building overview. The room view is closed and the camera returns to its stored transform.",
+      "src": "0x00533672"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "world_input && something_selected",
+      "calls": [
+        "sv_ResetSelectionState",
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "Something is selected, so the right click only clears the selection.",
+      "src": "0x00533342"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "right-click",
+      "guard": "world_input && !tutorial_allows",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "io_ClearMouseAndKeyState"
+      ],
+      "doc": "The tutorial does not allow leaving the building now. The click is swallowed.",
+      "src": "0x00533390"
+    },
+    {
+      "from": "building",
+      "to": "town",
+      "event": "right-click",
+      "guard": "world_input",
+      "actions": [
+        "close_levels = 1"
+      ],
+      "calls": [
+        "sv_ResetSelectionState",
+        "d3_AnimateCameraToStoredTransform"
+      ],
+      "doc": "The player leaves the building. Both building pointers are cleared, the interior loop is closed and the camera flies back to where it was.",
+      "src": "0x0053346f"
+    },
+    {
+      "from": "town",
+      "to": "town",
+      "event": "right-click",
+      "guard": "world_input",
+      "calls": [
+        "sb_PlayVoice",
+        "sv_ResetSelectionState"
+      ],
+      "doc": "In the town a right click plays the click sound when something was selected and clears the selection.",
+      "src": "0x005330e9"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00533090 (1798 bytes) is SIZE_MISMATCH in all three editions. Verified from the native body: the popup type compares 0x11, 0x26, 0x69, 0x87 and their three outcomes, the Enter scancode 0x1c, the 0x800, 0x100 and 8 flag tests, the tutorial event ids 0x1a and 0x1c, the room change call, the close request writes and the call order.",
+    "Not verified instruction by instruction: the camera branch between 0x005333a0 and 0x005334d0 (comparing camera position and rotation with the stored transform within 0.1, freeing a running camera animation, and the choice between closing one loop level and starting the fly back). The model reduces it to 'leave one level'.",
+    "Not modelled: a right click on a popup's own button writes -1 to the popup record field +0x70 and clears the modal flag (0x005331bd); room object 0xf2 leads to gm_SetupEntityQuery and a room change instead of leaving (0x0053361b); the scene object callback at +0x18c is called with 3 when the view is left (0x005334ce).",
+    "After the input part the function refreshes the selection panels (flag 0x100), scrolls the camera at the screen edges for own buildings (flag 8) and recomputes d2_SelectedEntityUiFlags when the shown building or room changed.",
+    "The frame handler address compared at 0x005330a8 is 0x59a340 in GOLDTL, 0x57f660 in GOLDDETL and 0x591600 in GOLD."
+  ]
+}

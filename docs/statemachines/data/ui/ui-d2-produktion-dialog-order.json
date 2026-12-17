@@ -1,0 +1,325 @@
+{
+  "id": "ui-d2-produktion-dialog-order",
+  "title": "Produktion dialog order checks",
+  "level": 4,
+  "parent": "ui-d2-produktion-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Decision chain run when a ware row button is pressed while workers are selected in the Produktion dialog. It checks storage room and the four ingredients, looks for a running type 4 action for the ware, otherwise asks the tutorial and sends a new production request and waits for its result, then assigns the selected workers.",
+  "sources": [
+    {
+      "function": "d2_RunProduktionDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005944d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_eval_SlotVoll(store, ware, batch size) is nonzero."
+    },
+    {
+      "name": "ware_kind_special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "First byte of the ware prototype is 0x25 or 0x17. Selects the second refusal text."
+    },
+    {
+      "name": "materials_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "For each of up to four ingredient ids (prototype +0x2e, stops at 0, skips 0xffff) the store holds at least the needed amount (prototype +0x26)."
+    },
+    {
+      "name": "action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 4, 3, building id) finds a type 4 action whose ware (+0xac) is this row's ware."
+    },
+    {
+      "name": "tutorial_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchTutorialEvent(0x20, building, 0, ware) == 1."
+    },
+    {
+      "name": "send_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_SendCopyEntityData did not return -1."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "text at 0x14a561c",
+        "2": "text at 0x14a5618",
+        "3": "text at 0x14a5620"
+      },
+      "doc": "Refusal message box."
+    },
+    {
+      "name": "request_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 4 request was sent."
+    },
+    {
+      "name": "assigned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_AssignActionSlot ran for the selected workers."
+    }
+  ],
+  "events": [
+    {
+      "id": "press-ware",
+      "label": "Ware row button pressed with workers selected",
+      "doc": "The player clicks a ware row while workers are picked, which is a production order."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus returns nonzero",
+      "doc": "The game answers the request that was sent, so its result can be read."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for a press",
+      "doc": "No order is being checked."
+    },
+    {
+      "id": "check-slot",
+      "label": "Storage room check",
+      "kind": "choice",
+      "doc": "Is there room in the store for one more batch of this ware?"
+    },
+    {
+      "id": "check-materials",
+      "label": "Ingredient check",
+      "kind": "choice",
+      "doc": "Does the store hold every ingredient one batch needs?"
+    },
+    {
+      "id": "find-action",
+      "label": "Search running action",
+      "kind": "choice",
+      "doc": "Does the workshop already run a production job for this ware that the workers can join?"
+    },
+    {
+      "id": "tutorial-gate",
+      "label": "Tutorial event 0x20",
+      "kind": "choice",
+      "doc": "During the tutorial the game may forbid starting this production."
+    },
+    {
+      "id": "send",
+      "label": "Send request",
+      "kind": "choice",
+      "doc": "The request to start a new production job goes to the game."
+    },
+    {
+      "id": "wait-command",
+      "label": "Waiting for the request result",
+      "doc": "The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero."
+    },
+    {
+      "id": "assigned",
+      "label": "Workers assigned",
+      "kind": "final",
+      "doc": "The picked workers have their new job. d3snd_PlayWorkerOrderVoice, then he_AssignActionSlot for each selected worker, which is then deselected. Field +0x70 of a non null action record is set to 1 if it was 0."
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "kind": "final",
+      "doc": "The order was turned down and the player was told why. A message box was shown. The selection is kept."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check-slot",
+      "event": "press-ware",
+      "actions": [
+        "msgbox = 0",
+        "request_sent = 0",
+        "assigned = 0"
+      ],
+      "src": "0x005947c0",
+      "calls": [
+        "gm_eval_SlotVoll"
+      ],
+      "doc": "A production order starts its checks."
+    },
+    {
+      "from": "check-slot",
+      "to": "refused",
+      "guard": "!slot_free && !ware_kind_special",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x005947de",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The store is full. The player sees the general no room message."
+    },
+    {
+      "from": "check-slot",
+      "to": "refused",
+      "guard": "!slot_free",
+      "actions": [
+        "msgbox = 2"
+      ],
+      "src": "0x005947f4",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The store cannot take this ware and the ware is of kind 0x25 or 0x17, which has its own message. What those two kinds are is not established here."
+    },
+    {
+      "from": "check-slot",
+      "to": "check-materials",
+      "src": "0x005947ca",
+      "doc": "There is room for the product, so the ingredients are checked next."
+    },
+    {
+      "from": "check-materials",
+      "to": "refused",
+      "guard": "!materials_ok",
+      "actions": [
+        "msgbox = 3"
+      ],
+      "src": "0x00594856",
+      "calls": [
+        "gm_QueryEntities",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "An ingredient is missing or too scarce. The player sees the missing materials message."
+    },
+    {
+      "from": "check-materials",
+      "to": "find-action",
+      "src": "0x00594870",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "doc": "All ingredients are in stock."
+    },
+    {
+      "from": "find-action",
+      "to": "assigned",
+      "guard": "action_exists",
+      "actions": [
+        "assigned = 1"
+      ],
+      "src": "0x00594893",
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "he_AssignActionSlot"
+      ],
+      "doc": "A job for this ware already runs, so the picked workers simply join it."
+    },
+    {
+      "from": "find-action",
+      "to": "tutorial-gate",
+      "src": "0x005948af",
+      "calls": [
+        "d2_DispatchTutorialEvent"
+      ],
+      "doc": "No job for this ware runs yet. The tutorial is asked whether a new one may start."
+    },
+    {
+      "from": "tutorial-gate",
+      "to": "assigned",
+      "guard": "!tutorial_ok",
+      "actions": [
+        "assigned = 1"
+      ],
+      "src": "0x005948ba",
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "he_AssignActionSlot"
+      ],
+      "doc": "The tutorial does not allow a new job. The assign step still runs, with no job to assign. No request is sent. The workers are passed a null action record."
+    },
+    {
+      "from": "tutorial-gate",
+      "to": "send",
+      "actions": [
+        "request_sent = 1"
+      ],
+      "src": "0x00594985",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "A new production job for this ware is requested from the game. Request: type byte 4, owner entity id (building owner, or the local player when building+0x27 is 0xffff), building id, game time, byte +0x36 = 1, ware id at +0x58, -1 at +0x5c, building id at +0x68, store object id at +0x6c."
+    },
+    {
+      "from": "send",
+      "to": "wait-command",
+      "guard": "send_ok",
+      "src": "0x00594995",
+      "calls": [
+        "cm_GetCommandStatus",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The request is on its way. The dialog keeps drawing frames until the answer arrives."
+    },
+    {
+      "from": "send",
+      "to": "assigned",
+      "actions": [
+        "assigned = 1"
+      ],
+      "src": "0x00594992",
+      "calls": [
+        "cm_GetCommandResult",
+        "d2_DispatchTutorialInput",
+        "d3snd_PlayWorkerOrderVoice",
+        "he_AssignActionSlot"
+      ],
+      "doc": "The request could not be queued, so there is nothing to wait for. A handle of -1 skips the wait and goes straight to cm_GetCommandResult."
+    },
+    {
+      "from": "wait-command",
+      "to": "assigned",
+      "event": "command-done",
+      "actions": [
+        "assigned = 1"
+      ],
+      "src": "0x005949b2",
+      "calls": [
+        "cm_GetCommandResult",
+        "d2_DispatchTutorialInput",
+        "d3snd_PlayWorkerOrderVoice",
+        "he_AssignActionSlot"
+      ],
+      "doc": "The new job exists. The picked workers join it and the tutorial is told the order was given."
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL listing 0x00594792 to 0x00594a1e. The message text globals are named PROD_MESSAGE_FULL, PROD_MESSAGE_TYPE and PROD_MESSAGE_MATERIALS in the C source.",
+    "The parent machine reports this chain through its order-assigned and order-refused events."
+  ]
+}

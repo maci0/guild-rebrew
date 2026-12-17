@@ -1,0 +1,428 @@
+{
+  "id": "ui-message-box",
+  "title": "Message box dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal message box. The flags pick one of five forms, an optional 500 tick timeout with a countdown gauge, and a wider frame loop mode. All buttons of the form go into a radio group. The loop ends on a button, Escape, a right click or the timeout, and the call returns the selected button index plus 1 for a confirm and 0 otherwise. A lock byte makes nested calls return 0 at once.",
+  "stateVar": "d2_MessageBoxActiveLock",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_group.c",
+      "function": "d2_ShowMessageBox",
+      "module": "GOLDTL",
+      "va": "0x004e6eb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Second argument. 0x02 autosize form, 0x10 big form, 0x20 very big form, 0x100 form without parchment, 0x04 close after 500 ticks, 0x08 frame loop mode 0x717c6, 0x40 keep the form in front, 0x80 show the countdown gauge."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "1 cancel",
+        "2": "2 confirm"
+      },
+      "doc": "d2_DialogButtonAction after the frame."
+    },
+    {
+      "name": "overBox",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_HoveredWindow equals the message box window id."
+    },
+    {
+      "name": "selIndex",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "Selected index of the radio group (d2_RadioGroupItems[list].n)."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_GameTicks minus the tick count at entry."
+    },
+    {
+      "name": "locked",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_MessageBoxActiveLock."
+    },
+    {
+      "name": "form",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "misc\\Messagebox",
+        "2": "misc\\Messagebox_Autosize",
+        "3": "misc\\Messagebox_BIG",
+        "4": "misc\\Messagebox_VERY_BIG",
+        "5": "misc\\Messagebox_NONE_PERGA"
+      },
+      "doc": "Form loaded for this call."
+    },
+    {
+      "name": "gauge",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The countdown gauge (0..500, resource 0x83) exists."
+    },
+    {
+      "name": "closeRequested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "d2_ShowMessageBox(text, flags)",
+      "doc": "Game code has a message or question for the player."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns nonzero",
+      "doc": "One pass of the loop body. Set action, overBox, selIndex and elapsed first."
+    },
+    {
+      "id": "key-escape",
+      "label": "Escape (scancode 1)",
+      "doc": "The player dismisses the message with Escape."
+    },
+    {
+      "id": "right-click",
+      "label": "io_RightButtonReleased",
+      "doc": "The player dismisses the message with the right mouse button."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop of the box has handled the close request."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "0 No message box",
+      "value": "0",
+      "doc": "No message box is open and the lock byte is 0."
+    },
+    {
+      "id": "pick-form",
+      "label": "Pick form",
+      "kind": "choice",
+      "doc": "Choose the form from the flag bits, first match wins."
+    },
+    {
+      "id": "open",
+      "label": "1 Open, frame loop",
+      "value": "1",
+      "doc": "Each pass first runs d2_UpdateRadioGroup on the button group."
+    },
+    {
+      "id": "closing",
+      "label": "Close requested",
+      "doc": "d2_DialogCloseRequested is 1. The loop body can still run until main_RunFrameLoop returns 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "open",
+      "event": "show",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "Nested call while a box is open: returns 0 without showing anything.",
+      "src": "d2_group.c:86"
+    },
+    {
+      "from": "closing",
+      "to": "closing",
+      "event": "show",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_group.c:86",
+      "doc": "Nested call during the close: returns 0."
+    },
+    {
+      "from": "closed",
+      "to": "pick-form",
+      "event": "show",
+      "actions": [
+        "result = 0",
+        "closeRequested = 0",
+        "gauge = 0"
+      ],
+      "src": "d2_group.c:83",
+      "doc": "Record the start tick, clear the result and pass the lock test."
+    },
+    {
+      "from": "pick-form",
+      "to": "open",
+      "guard": "flags & 2",
+      "actions": [
+        "form = 2",
+        "locked = 1",
+        "gauge = (flags & 0x80) != 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "src": "d2_group.c:91",
+      "doc": "Flag 0x02: load misc\\Messagebox_Autosize."
+    },
+    {
+      "from": "pick-form",
+      "to": "open",
+      "guard": "flags & 0x10",
+      "actions": [
+        "form = 3",
+        "locked = 1",
+        "gauge = (flags & 0x80) != 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "src": "d2_group.c:94",
+      "doc": "Flag 0x10: load misc\\Messagebox_BIG."
+    },
+    {
+      "from": "pick-form",
+      "to": "open",
+      "guard": "flags & 0x20",
+      "actions": [
+        "form = 4",
+        "locked = 1",
+        "gauge = (flags & 0x80) != 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "src": "d2_group.c:97",
+      "doc": "Flag 0x20: load misc\\Messagebox_VERY_BIG."
+    },
+    {
+      "from": "pick-form",
+      "to": "open",
+      "guard": "flags & 0x100",
+      "actions": [
+        "form = 5",
+        "locked = 1",
+        "gauge = (flags & 0x80) != 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "src": "d2_group.c:100",
+      "doc": "Flag 0x100: load misc\\Messagebox_NONE_PERGA and select it with d2_SetForm(h, 1)."
+    },
+    {
+      "from": "pick-form",
+      "to": "open",
+      "actions": [
+        "form = 1",
+        "locked = 1",
+        "gauge = (flags & 0x80) != 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_CenterDialogWindows",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_SelectRadioGroup",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "Default form. In every branch: the text is appended, the windows are centered, every control of the form that is not of kind 0x40 (window) joins a new radio group, and entry 0 is selected.",
+      "src": "d2_group.c:104"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 2 && overBox",
+      "actions": [
+        "result = selIndex + 1",
+        "closeRequested = 1"
+      ],
+      "calls": [
+        "d2_UpdateRadioGroup",
+        "d2_BringFormToFront",
+        "d2_SetElementValue"
+      ],
+      "doc": "Confirm: the result is the selected button index plus 1.",
+      "src": "d2_group.c:145"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 1 && overBox",
+      "actions": [
+        "result = 0",
+        "closeRequested = 1"
+      ],
+      "calls": [
+        "d2_UpdateRadioGroup",
+        "d2_BringFormToFront",
+        "d2_SetElementValue"
+      ],
+      "doc": "Cancel button over the box: result 0 and close.",
+      "src": "d2_group.c:149"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "frame",
+      "guard": "(flags & 4) && elapsed > 500",
+      "actions": [
+        "closeRequested = 1"
+      ],
+      "calls": [
+        "d2_UpdateRadioGroup",
+        "d2_SetElementValue"
+      ],
+      "doc": "Timeout. The result keeps its value (0 unless a confirm came first).",
+      "src": "d2_group.c:159"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "calls": [
+        "d2_UpdateRadioGroup",
+        "d2_BringFormToFront",
+        "d2_SetElementValue"
+      ],
+      "doc": "Nothing decided. With flag 0x40 the form is raised each frame. With flag 0x80 the gauge shows the elapsed ticks out of 500.",
+      "src": "d2_group.c:140"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "key-escape",
+      "actions": [
+        "result = 0",
+        "closeRequested = 1"
+      ],
+      "src": "d2_group.c:148",
+      "doc": "The player presses Escape to dismiss the message box. The result is 0 and the box closes."
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "right-click",
+      "actions": [
+        "closeRequested = 1"
+      ],
+      "doc": "A right button release closes without changing the result.",
+      "src": "d2_group.c:153"
+    },
+    {
+      "from": "closing",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 2 && overBox",
+      "actions": [
+        "result = selIndex + 1"
+      ],
+      "src": "d2_group.c:145",
+      "doc": "A confirm on a later pass still overwrites the result."
+    },
+    {
+      "from": "closing",
+      "to": "closed",
+      "event": "loop-end",
+      "actions": [
+        "locked = 0",
+        "form = 0",
+        "gauge = 0"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_group.c:162",
+      "doc": "The loop ended: clear the lock, clear the radio group and destroy the form."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "loop-end",
+      "actions": [
+        "locked = 0",
+        "form = 0",
+        "gauge = 0"
+      ],
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop can also end for reasons outside this function.",
+      "src": "d2_group.c:162"
+    }
+  ],
+  "notes": [
+    "The frame loop mode is main_LoopFlags with bits 0x38 cleared, or 0x717c6 when flag 0x08 is set.",
+    "Which button writes d2_DialogButtonAction 1 or 2 is decided by the button's flag bit 0x10 in d2_UpdateRadioGroup (Enter) and by the click handling in the frame loop.",
+    "functions.tsv lists d2_ShowMessageBox for GOLDTL (0x004e6eb0) and GOLDDETL (0x004d3650) only. The file keeps a REBREW_GOLD branch for the control kind test, but no GOLD address row exists for this function."
+  ]
+}

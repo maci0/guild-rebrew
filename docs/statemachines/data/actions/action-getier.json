@@ -1,0 +1,215 @@
+{
+  "id": "action-getier",
+  "title": "Getier fangen (catch small animals) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x15, Getier. State 0 sends every listed worker to its home building and picks a random delay. State 1 waits for the delay, then sells a random quantity of the goods at +0xae into the building and tells the owner. The function sets action_state to -1 itself; the next call releases the workers and frees the record. Kind 0x15 is HE_GETIER_FANGEN (catch small animals) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGetier.c",
+      "function": "he_RunGetier",
+      "module": "GOLDTL",
+      "va": "0x005609c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGetier.c",
+      "function": "he_StartGetier",
+      "module": "GOLDTL",
+      "va": "0x00560940",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0: the delay has passed."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0x10) finds the building."
+    },
+    {
+      "name": "storage_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(object list, 2, 6, 0, 0x2a) finds the target object."
+    },
+    {
+      "name": "notify",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The house slot has state 6 or 7 and the building owner is absent or has bit 0 of +0x1b4 clear."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(5).",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "quantity",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Quantity passed to cm_SendSellObjekt: (roll + 5) * (1.0 + 0.01 * gm_GetBuildingTechEffect(building, 0xb, 1)). The simulator leaves out the tech factor."
+    },
+    {
+      "name": "message_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Quickjump message 0x5ec with texts 0x1809 and 0x180a."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGetier(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Send workers",
+      "value": "0",
+      "doc": "The workers have been picked to catch vermin and are about to go. he_StartGetier assigned the +0xac workers listed at +0x8c to the action and set +0x52 to +0x44 plus 1 minute."
+    },
+    {
+      "id": "s1",
+      "label": "1 Waiting",
+      "value": "1",
+      "doc": "The workers are out catching; the action waits for the random delay to pass."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "Written by state 1 (-1) or from outside."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The hunt is over and the workers are free. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "doc": "For each worker with a home building (+0x16c): cancel its actions and walk it there (tag str_Getier). Next call at now + 2 hours and 0 to 29 minutes.",
+      "src": "he_RunGetier.c:67"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!due",
+      "doc": "The catching delay has not passed yet.",
+      "src": "he_RunGetier.c:90"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "tick",
+      "guard": "due && !building_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The home building no longer exists, so the catch is dropped and the action ends.",
+      "src": "he_RunGetier.c:95"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "tick",
+      "guard": "due && building_found && !storage_found",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_FindBuildingPrimarySlot"
+      ],
+      "doc": "The building has no storage object for the catch, so nothing is delivered and the action ends.",
+      "src": "he_RunGetier.c:151"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "tick",
+      "guard": "due && building_found && storage_found",
+      "actions": [
+        "quantity = roll + 5",
+        "message_shown = notify"
+      ],
+      "calls": [
+        "gm_FindBuildingOwner",
+        "gm_GetBuildingTechEffect",
+        "gm_RandomMod",
+        "cm_SendSellObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "The catch is brought into the building's storage and the owner is told. cm_SendSellObjekt(object, -1, goods at +0xae, quantity, town, 0), then the message when notify holds.",
+      "src": "he_RunGetier.c:134"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Release every listed worker from the action slot, then free.",
+      "src": "he_RunGetier.c:84"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The hunt is called off before the workers set out. Other code writes -1 or -2.",
+      "src": "he_RunGetier.c:71"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The hunt is called off while the workers are out, so there is no catch. Other code writes -1 or -2.",
+      "src": "he_RunGetier.c:71"
+    }
+  ],
+  "notes": [
+    "The jump target object is looked up with gm_QueryEntities(list, 1, 0, 0xdd), falling back to gm_FindBuildingPrimarySlot. When it is found the message box gets -1 as the second jump id; when it is null the native code at 0x560c80 still reads its +2 field (comment at he_RunGetier.c:137).",
+    "GOLD has no he_RunGetier entry in functions.tsv; GOLDDETL 0x00546b90 and GOLDTL 0x005609c0 are RELOC."
+  ]
+}

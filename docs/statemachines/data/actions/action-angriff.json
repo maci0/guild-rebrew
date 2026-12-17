@@ -1,0 +1,398 @@
+{
+  "id": "action-angriff",
+  "title": "Angriff (attack on a building) action (kind 0x49)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs an Angriff (armed attack on a building), kind 0x49. Up to 8 attacker entities (+0x8c) walk to the target building (+0xac). When all have arrived a roll of attack strength against the target's defence decides: repelled, plundered at once when one side has no fighters, or a fight cutscene. Afterwards the attackers walk back to their home building (+0xb0) and the record is freed. Kind 0x49 is HE_ANGRIFF (attack) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "function": "he_RunAngriff",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAngriff.c",
+      "module": "GOLDTL",
+      "va": "0x0056bfd0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitAngriff.c",
+      "function": "he_InitAngriff",
+      "module": "GOLDTL",
+      "va": "0x0056bf90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "buildings_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 0: gm_StartFilteredEntitySearch found both +0xac and +0xb0."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1: some attacker has a character with +0x128 != 0."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: the building at +0xac exists."
+    },
+    {
+      "name": "attack_wins",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomMod(0x4b) + value * 100 > prob * 125, with prob = gm_GetBuildingTechEffect(target, 5, 1) * 0.01 + 1 and value = (byte 0x37 of the linked object + 100) * 0.01, or 10 when gm_AllEntitiesControllable is set."
+    },
+    {
+      "name": "both_have_fighters",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one attacker id and at least one entity assigned to the target building (up to 6 each)."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 3: cm_GetCommandStatus(+0xb4) != 0."
+    },
+    {
+      "name": "cutscene_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 4: cut_FindCutsceneById(+0xb8) != 0."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Outcome of state 2.",
+      "values": {
+        "0": "none",
+        "1": "repelled",
+        "2": "plundered without a fight",
+        "3": "fight cutscene staged"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Send attackers",
+      "value": "0",
+      "doc": "The attack order was just given. The attackers have not been sent yet."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for arrival",
+      "value": "1",
+      "doc": "The attackers are walking to the target building. The action checks every 10 minutes whether all have arrived."
+    },
+    {
+      "id": "s2",
+      "label": "2 Resolve attack",
+      "value": "2",
+      "doc": "Everyone has arrived. The attack is decided here: repelled, plundered, or a fight."
+    },
+    {
+      "id": "s3",
+      "label": "3 Wait for cutscene command",
+      "value": "3",
+      "doc": "A fight was requested. The action waits until the fight cutscene has been created."
+    },
+    {
+      "id": "s4",
+      "label": "4 Fight cutscene running",
+      "value": "4",
+      "doc": "The fight cutscene between attackers and defenders is playing. The action waits for it to end."
+    },
+    {
+      "id": "s5",
+      "label": "5 Send attackers home",
+      "value": "5",
+      "doc": "The attack is over. The attackers are sent back to their home building."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Due time = now + 1 second.",
+      "src": "he_InitAngriff.c:10"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x49 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!buildings_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Jumps to the shared he_FreeAction at 0x0056c8af.",
+      "src": "0x0056c02c"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "gm_AddTime"
+      ],
+      "doc": "For each of the 8 actor ids that is not -1: cancel its actions, walk to the target building, assign this record to its entity slot. Due time = now + 10 minutes.",
+      "src": "0x0056c0cf"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "walking",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Due time = now + 10 minutes.",
+      "src": "0x0056c190"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Due time = now + 1 second.",
+      "src": "0x0056c14d"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "doc": "The building under attack is gone, so there is nothing left to attack. action_state = -1 is written directly; the next dispatch runs the cleanup and sends the attackers home.",
+      "src": "0x0056c1bc"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!attack_wins",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_GetBuildingTechEffect",
+        "gm_QueryEntities",
+        "gm_RandomMod",
+        "cut_GetBuildingCombatType",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Branch at 0x0056c2ce. Text 0x114b to the attacker's owner; text 0x1c56 to the target's owner when that owner has entity type 6 or 7.",
+      "src": "0x0056c6ed"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "both_have_fighters",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket",
+        "gm_AddTime",
+        "cm_SendRemoveLinkedObject"
+      ],
+      "doc": "Attackers and defenders are both on the spot, so the attack becomes a fight shown as a cutscene in 30 minutes. The packet (byte 8 = 3, byte 0x26 = 0xa2) takes up to 6 defenders and 6 attackers; +0xb4 = command id. Due time = now + 1 second. The linked object that gave the bonus is used up and removed from the home building.",
+      "src": "0x0056c468"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "tick",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_TransferAndSellAssets",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "gm_AddTime",
+        "cm_SendRemoveLinkedObject"
+      ],
+      "doc": "Branch at 0x0056c3d8. gm_TransferAndSellAssets moves the loot; its value is added to home building+0x4d. Text 0x1c54 to the victim's owner, 0x1c55 to the attacker's owner.",
+      "src": "0x0056c5b2"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "0x0056c710",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_AddTime"
+      ],
+      "doc": "The fight cutscene has been created and the action now follows it. +0xb8 = cutscene id from the command result. Due time = now + 1 minute.",
+      "src": "0x0056c761"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "cutscene_running",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The fight is still going on. The attackers stay where they are and the action looks again in 5 minutes (due time = now + 5 minutes).",
+      "src": "0x0056c7b5"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Due time = now + 1 second.",
+      "src": "0x0056c7ff"
+    },
+    {
+      "from": "s5",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_SetupEntityQuery",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Every remaining attacker: cancel actions, walk to the home building (+0xb0) when it exists, clear the slot assignment.",
+      "src": "0x0056c8b0"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Jump table at 0x0056c8c4 sends -1, -2 and 5 to the same block at 0x0056c811.",
+      "src": "0x0056c8b0"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x0056c8b0",
+      "doc": "The cancelled action is removed and its record slot released."
+    }
+  ],
+  "notes": [
+    "he_RunAngriff is SIZE_MISMATCH in all three clients. The machine was read from GoldTL 0x0056bfd0: the jump table at 0x0056c8c4 (index = action_state + 2, 8 entries), every write to +0x70 and every call were compared with he_RunAngriff.c.",
+    "The fight result itself (who wins the cutscene, loot after a fight) is not decided in this function. After the cutscene the handler only sends the attackers home.",
+    "Float constants of the roll (100, 125, 0.01) are taken from the C source; the native constants at 0x00662cf8 and 0x00665e88 were not decoded.",
+    "GOLD 0x00563c60 and GoldDETL 0x00551fd0 were not disassembled. The C file differs between editions only in data addresses.",
+    "he_AssignActionSlot.c:161 (C body, function is SIZE_MISMATCH and was not checked natively by this machine) calls he_FreeAction directly on a kind 73 (0x49) record when one of its actors gets another assignment. That path skips the cleanup of state 5.",
+    "All state changes are direct writes; no cm_SendSetHE and no replica check."
+  ],
+  "findings": [
+    "Difference found: in state 2 the native code looks up the building at +0xac first (0x0056c1a3) and writes -1 when it is missing. he_RunAngriff.c:118 reads +0xb0 there. The machine follows the native code."
+  ]
+}

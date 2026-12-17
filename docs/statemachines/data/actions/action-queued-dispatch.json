@@ -1,0 +1,157 @@
+{
+  "id": "action-queued-dispatch",
+  "title": "Active action list dispatch (he_RunQueuedActions)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "dispatcher",
+  "summary": "Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunQueuedActions.c",
+      "function": "he_RunQueuedActions",
+      "module": "GOLDTL",
+      "va": "0x00546d90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "max_index",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": -1,
+      "max": 255,
+      "doc": "he_MaxActiveEventIndex."
+    },
+    {
+      "name": "slot_used",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_ActiveActions[i] is not null."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 255,
+      "doc": "First byte of the record (action kind)."
+    },
+    {
+      "name": "i",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 256,
+      "doc": "Position in the active action list during this frame's pass. At most 0x100 entries are visited."
+    },
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Handlers called in this pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "he_RunQueuedActions()",
+      "doc": "Call from main_RunFrameLoop (main_RunFrameLoop.c:295)."
+    },
+    {
+      "id": "next",
+      "label": "next list entry",
+      "doc": "One loop iteration."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "Between frames. Nothing is dispatched until the frame loop calls again."
+    },
+    {
+      "id": "scan",
+      "label": "Scan entry i",
+      "doc": "The loop looks at one entry of the active action list and decides whether its handler runs."
+    },
+    {
+      "id": "check",
+      "label": "Loop test",
+      "kind": "choice",
+      "doc": "Loop condition: continue while the index is within the used part of the list and below 256."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "frame",
+      "actions": [
+        "i = 0",
+        "dispatched = 0"
+      ],
+      "doc": "A new frame starts a fresh pass over the active action list.",
+      "src": "he_RunQueuedActions.c:13"
+    },
+    {
+      "from": "check",
+      "to": "scan",
+      "guard": "i <= max_index && i < 0x100",
+      "doc": "There are more entries to look at in this frame.",
+      "src": "he_RunQueuedActions.c:13"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "!(i <= max_index && i < 0x100)",
+      "doc": "All used entries have been visited; the pass ends until the next frame.",
+      "src": "he_RunQueuedActions.c:13"
+    },
+    {
+      "from": "scan",
+      "to": "check",
+      "event": "next",
+      "guard": "slot_used && kind < 0xa7",
+      "actions": [
+        "dispatched++",
+        "i++"
+      ],
+      "calls": [
+        "he_CancelInvalidBuildingAction",
+        "he_EventDispatchHandlers[kind]"
+      ],
+      "doc": "The action gets its step for this frame, after a check that its owner still exists. he_CancelInvalidBuildingAction may write -2 into action_state, then the kind's run handler is called with the record.",
+      "src": "he_RunQueuedActions.c:17"
+    },
+    {
+      "from": "scan",
+      "to": "check",
+      "event": "next",
+      "guard": "!(slot_used && kind < 0xa7)",
+      "actions": [
+        "i++"
+      ],
+      "doc": "Empty entry or kind out of range: skipped.",
+      "src": "he_RunQueuedActions.c:15"
+    }
+  ],
+  "notes": [
+    "he_ActiveActions is filled by he_CreateEventFromRequest (he_CreateEventFromRequest.c:97) and cleared by he_FreeAction (he_FreeAction.c:54); both belong to other machines of this slice.",
+    "The file carries only the GOLDDETL address annotation; functions.tsv lists GOLD 0x0053f050, GOLDDETL 0x0052d410 and GOLDTL 0x00546d90, all 71 bytes, status RELOC."
+  ]
+}

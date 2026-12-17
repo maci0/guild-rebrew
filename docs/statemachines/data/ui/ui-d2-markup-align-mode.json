@@ -1,0 +1,188 @@
+{
+  "id": "ui-d2-markup-align-mode",
+  "title": "Text markup alignment mode",
+  "level": 4,
+  "parent": "ui-d2-markup-text-escapes",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "The alignment that the markup renderer applies to the following text. It starts left aligned and is switched by the commands $L, $R, $B and $Z. The value is kept as flag bits 0, 0x40, 0x80 and 0x100.",
+  "stateVar": "alignment flags local of d2_RenderMarkupText",
+  "sources": [
+    {
+      "function": "d2_RenderMarkupText",
+      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
+      "module": "GOLDTL",
+      "va": "0x0046c5a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "cmd-l",
+      "label": "$L",
+      "doc": "Left align command."
+    },
+    {
+      "id": "cmd-r",
+      "label": "$R",
+      "doc": "Right align command."
+    },
+    {
+      "id": "cmd-b",
+      "label": "$B",
+      "doc": "Justify command (Blocksatz)."
+    },
+    {
+      "id": "cmd-z",
+      "label": "$Z",
+      "doc": "Center command (zentriert)."
+    }
+  ],
+  "initial": "left",
+  "states": [
+    {
+      "id": "left",
+      "label": "Left ($L)",
+      "value": "0",
+      "doc": "Following text is left aligned, and the pen returns to the left margin."
+    },
+    {
+      "id": "right",
+      "label": "Right ($R)",
+      "value": "64",
+      "doc": "Following text is right aligned."
+    },
+    {
+      "id": "justify",
+      "label": "Justified ($B)",
+      "value": "128",
+      "doc": "Following text is justified (Blocksatz), filling the line width."
+    },
+    {
+      "id": "center",
+      "label": "Centered ($Z)",
+      "value": "256",
+      "doc": "Following text is centered (zentriert)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "left",
+      "to": "left",
+      "event": "cmd-l",
+      "doc": "The text asks for left text. The following lines are left aligned, and the pen returns to the left margin (no change).",
+      "src": "0x0046d40d"
+    },
+    {
+      "from": "left",
+      "to": "right",
+      "event": "cmd-r",
+      "doc": "The text asks for right text. The following lines are right aligned.",
+      "src": "0x0046d3bb"
+    },
+    {
+      "from": "left",
+      "to": "justify",
+      "event": "cmd-b",
+      "doc": "The text asks for justified text. The following lines are justified (Blocksatz), filling the line width.",
+      "src": "0x0046d3fa"
+    },
+    {
+      "from": "left",
+      "to": "center",
+      "event": "cmd-z",
+      "doc": "The text asks for centered text. The following lines are centered (zentriert).",
+      "src": "0x0046d3a8"
+    },
+    {
+      "from": "right",
+      "to": "left",
+      "event": "cmd-l",
+      "doc": "The text asks for left text. The following lines are left aligned, and the pen returns to the left margin.",
+      "src": "0x0046d40d"
+    },
+    {
+      "from": "right",
+      "to": "right",
+      "event": "cmd-r",
+      "doc": "The text asks for right text. The following lines are right aligned (no change).",
+      "src": "0x0046d3bb"
+    },
+    {
+      "from": "right",
+      "to": "justify",
+      "event": "cmd-b",
+      "doc": "The text asks for justified text. The following lines are justified (Blocksatz), filling the line width.",
+      "src": "0x0046d3fa"
+    },
+    {
+      "from": "right",
+      "to": "center",
+      "event": "cmd-z",
+      "doc": "The text asks for centered text. The following lines are centered (zentriert).",
+      "src": "0x0046d3a8"
+    },
+    {
+      "from": "justify",
+      "to": "left",
+      "event": "cmd-l",
+      "doc": "The text asks for left text. The following lines are left aligned, and the pen returns to the left margin.",
+      "src": "0x0046d40d"
+    },
+    {
+      "from": "justify",
+      "to": "right",
+      "event": "cmd-r",
+      "doc": "The text asks for right text. The following lines are right aligned.",
+      "src": "0x0046d3bb"
+    },
+    {
+      "from": "justify",
+      "to": "justify",
+      "event": "cmd-b",
+      "doc": "The text asks for justified text. The following lines are justified (Blocksatz), filling the line width (no change).",
+      "src": "0x0046d3fa"
+    },
+    {
+      "from": "justify",
+      "to": "center",
+      "event": "cmd-z",
+      "doc": "The text asks for centered text. The following lines are centered (zentriert).",
+      "src": "0x0046d3a8"
+    },
+    {
+      "from": "center",
+      "to": "left",
+      "event": "cmd-l",
+      "doc": "The text asks for left text. The following lines are left aligned, and the pen returns to the left margin.",
+      "src": "0x0046d40d"
+    },
+    {
+      "from": "center",
+      "to": "right",
+      "event": "cmd-r",
+      "doc": "The text asks for right text. The following lines are right aligned.",
+      "src": "0x0046d3bb"
+    },
+    {
+      "from": "center",
+      "to": "justify",
+      "event": "cmd-b",
+      "doc": "The text asks for justified text. The following lines are justified (Blocksatz), filling the line width.",
+      "src": "0x0046d3fa"
+    },
+    {
+      "from": "center",
+      "to": "center",
+      "event": "cmd-z",
+      "doc": "The text asks for centered text. The following lines are centered (zentriert) (no change).",
+      "src": "0x0046d3a8"
+    }
+  ],
+  "notes": [
+    "Native: $Z loads 0x100 at 0x0046d3a8, $R 0x40 at 0x0046d3bb, $B 0x80 at 0x0046d3fa, $L 0 at 0x0046d40d. The shared store is at 0x0046d3eb.",
+    "The start value left is taken from the C body. The native initialisation was not located."
+  ]
+}

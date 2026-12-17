@@ -1,0 +1,241 @@
+{
+  "id": "ui-d2-sell-gebaeude-dialog",
+  "title": "Gebaeude purchase offer dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog on form Panel\\Gebaeude_Verkaufen_pergament that lets the local player bid for a Gebaeude (building). It needs gm_CanBuildBuildingType to return 1. The amount control starts at the building value. OK checks the player's funds, sends a type 0x21 message with the bid and sets bit 0x200 on the building. The dialog also closes when the building is flagged or no longer listed.",
+  "sources": [
+    {
+      "function": "d2_RunSellGebaeudeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSellGebaeudeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c35d0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_build",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanBuildBuildingType(building type, local slot) returns 1."
+    },
+    {
+      "name": "building_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte building+0x5b has bit 4 set or gm_SearchTable67(building id) returns 0."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(local slot, bid, town) is nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The 0x21 message and the bit change were sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message box with the text at 0x14ab29c."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSellGebaeudeDialog(building)",
+      "doc": "The player opens the purchase offer for another owner's building."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "ok",
+      "label": "d2_DialogButtonAction is 2",
+      "doc": "The player presses OK to submit the bid."
+    },
+    {
+      "id": "cancel",
+      "label": "d2_DialogButtonAction is 1",
+      "doc": "The player presses Cancel."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "precheck",
+      "label": "Permission check",
+      "kind": "choice",
+      "doc": "The game checks that the player is allowed to own this type of building."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the building's value and sets the amount to offer. Frame mask 0x677c7. Text 0x17de. The control range is value * 0.5 to value * 10 with the value as start."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The offer dialog is removed. d2_DestroyForm."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The player may not own this building type and is told so. No offer dialog opens."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005c35f4",
+      "calls": [
+        "gm_CanBuildBuildingType"
+      ],
+      "doc": "The permission to own this building type is looked up."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!can_build",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x005c35ff",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player lacks the right to this building type; a message box explains it. Call at 0x5c3609."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "0x005c3625",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "gm_CalculateGebaeudeValue",
+        "gm_AmountToUnits",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_SetElementValue",
+        "d2_SetOverlayAnimation",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The offer parchment opens with the building's value as the suggested price. One frame runs with a null handler at 0x5c36b5 before the loop."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c36ef",
+      "doc": "The player dismisses the dialog with the right mouse button. Nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "can_pay",
+      "actions": [
+        "sent = 1",
+        "close_requested = 1"
+      ],
+      "src": "0x005c3744",
+      "calls": [
+        "d2_GetControlValue",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendCopyEntityData",
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The player can pay the bid: the offer goes to the owner and the building is marked as having an open offer (bit 0x200, meaning inferred from this use). Message type 0x21, sub type 9, owner entity, building id, bid, bidder entity (0x5c37ba). Then cm_RequestChangeBits(building, 0x5a, 2, 0x200, 0) at 0x5c37ce."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c3744",
+      "doc": "The player cannot pay the bid. The dialog closes without an offer and without a message. Without enough funds the dialog closes and nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005c37e4",
+      "doc": "The player withdraws without bidding."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested || building_gone",
+      "src": "0x005c3800",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog ends, either on the player's decision or because the building was flagged or removed while the dialog was open. The building test at 0x5c36cc sets d2_DialogCloseRequested at the top of every pass."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005c37f6",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "NEAR_MATCHING in GOLDDETL and GOLDTL, no GOLD row in functions.tsv although the C file has a REBREW_GOLD block. All transitions were read from the GOLDTL listing and decompile of 0x005c35d0 (586 bytes). The control flow equals the C body.",
+    "The function name says sell, but the checks (gm_CanBuildBuildingType for the local player, the local player's funds, the owner as message subject) show the local player as the bidder.",
+    "The reject text address differs by edition according to the C file: GOLDTL 0x14ab29c, GOLDDETL 0x14501fc, GOLD 0x144013c."
+  ]
+}

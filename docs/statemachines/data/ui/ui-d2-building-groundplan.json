@@ -1,0 +1,161 @@
+{
+  "id": "ui-d2-building-groundplan",
+  "title": "Building floor plan widget",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The small picture at the top right of the HUD. In the town it shows the city's coat of arms. Inside a building it shows the floor plan; each room has its own colour in a hidden mask image, so hovering names the room and clicking walks there.",
+  "stateVar": "d2_GroundplanCachedVisitedBldg, d2_GroundplanCachedSelectedBldg",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c",
+      "function": "d2_UpdateBuildingGroundplan",
+      "module": "GOLDTL",
+      "va": "0x005279f0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding or d2_InteriorBuilding is set."
+    },
+    {
+      "name": "changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The 3D context, the selected room or the visited building differs from the cached values, or the dirty flag is set."
+    },
+    {
+      "name": "room_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cursor is over a mask colour that maps to one of up to 15 rooms and a room object was found."
+    },
+    {
+      "name": "may_enter",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The tutorial allows the room (event 0x19 returns 1), the player is not blocked and the room's UI flags have bit 0x4000."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateBuildingGroundplan(flags)",
+      "doc": "Per frame HUD update."
+    },
+    {
+      "id": "left-press",
+      "label": "left mouse button pressed on the plan",
+      "doc": "The player clicks a room on the plan (only with loop flag 0x2000)."
+    }
+  ],
+  "initial": "crest",
+  "states": [
+    {
+      "id": "crest",
+      "label": "City coat of arms",
+      "doc": "No building is open. The sprite _STADTWAPPEN_<city> is drawn, or the Berlin one when the city has none."
+    },
+    {
+      "id": "plan",
+      "label": "Floor plan",
+      "doc": "The plan texture of the open building is drawn and the 15 plan elements exist."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "crest",
+      "to": "plan",
+      "event": "update",
+      "guard": "in_building && changed",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_LoadBuildingGroundplan"
+      ],
+      "doc": "A building was entered: old plan elements are destroyed and the plan and its colour mask are loaded.",
+      "src": "0x00527a6f"
+    },
+    {
+      "from": "plan",
+      "to": "plan",
+      "event": "update",
+      "guard": "in_building && changed",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_LoadBuildingGroundplan"
+      ],
+      "doc": "The room or building changed, so the plan is rebuilt.",
+      "src": "0x00527a6f"
+    },
+    {
+      "from": "plan",
+      "to": "crest",
+      "event": "update",
+      "guard": "!in_building",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_DrawSpriteFromSet"
+      ],
+      "doc": "The building was left. The plan elements are destroyed and the coat of arms returns.",
+      "src": "0x00527a46"
+    },
+    {
+      "from": "plan",
+      "to": "plan",
+      "event": "update",
+      "calls": [
+        "d2_QueueTexturedQuad",
+        "d2_ReadSurfacePixel",
+        "d2_SetMouseTooltip"
+      ],
+      "doc": "The plan is drawn. Over a room the mouse tooltip shows the room's name.",
+      "src": "0x00527daa"
+    },
+    {
+      "from": "crest",
+      "to": "crest",
+      "event": "update",
+      "calls": [
+        "d2_FindResourceByName",
+        "d2_DrawSpriteFromSet"
+      ],
+      "doc": "The player is in the town, so the corner of the HUD shows the city's coat of arms.",
+      "src": "0x00527b39"
+    },
+    {
+      "from": "plan",
+      "to": "plan",
+      "event": "left-press",
+      "guard": "room_hit && may_enter",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "gm_GetEntityUiFlags",
+        "gm_ChangeBuildingRoom",
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "The player clicked another room that may be entered: in a visited building the room is changed, in an own interior the room object is entered.",
+      "src": "0x00527d8f"
+    },
+    {
+      "from": "plan",
+      "to": "plan",
+      "event": "left-press",
+      "doc": "The click hit no room, the current room, or a room that may not be entered. Nothing changes.",
+      "src": "0x00527d4e"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005279f0 and GOLDDETL 0x00510c00 are SIZE_MISMATCH, GOLD 0x005229f0 is a STUB. Verified from the GOLDTL native body: the three cache compares and the dirty flag (0x00527a16 to 0x00527a26), the 15 element loop, the mask lookup against 15 RGB triples (table end 0x6a2519), the room object kinds 2 and 6, the excluded object type 0xfd, tutorial event 0x19, the 0x4000 flag test and both room change calls.",
+    "For buildings of prototype category 2 the room list comes from an entity query instead of the prototype's component list.",
+    "The dirty flag d2_GroundplanDirtyFlag is cleared at the end of every call (0x00527ef7)."
+  ]
+}

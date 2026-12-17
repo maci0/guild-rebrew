@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 671 526" width="671" height="526" role="img" aria-labelledby="t d" data-machine="ui-d2-text-input-keys" data-body="0 74 671 452">
+<title id="t">Input field key handling</title><desc id="d">Handles one key press for the input field that has the keyboard focus. Backspace deletes the last character, Enter ends the input, Tab moves the focus to the next or previous visible field of the same window, Escape and the function keys are left for others, and any other key appends a character if the field has room.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="671" height="526" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · ui · 2 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Input field key handling</text>
+<line class="fa-rule" x1="24" y1="66" x2="319.5" y2="66"/><line class="fa-rule" x1="351.5" y1="66" x2="647" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="335.5" cy="66.0" r="7"/><circle cx="335.5" cy="66.0" r="2.4"/><line x1="342.5" y1="66.0" x2="345.5" y2="66.0"/><line x1="340.4" y1="70.9" x2="342.6" y2="73.1"/><line x1="335.5" y1="73.0" x2="335.5" y2="76.0"/><line x1="330.6" y1="70.9" x2="328.4" y2="73.1"/><line x1="328.5" y1="66.0" x2="325.5" y2="66.0"/><line x1="330.6" y1="61.1" x2="328.4" y2="58.9"/><line x1="335.5" y1="59.0" x2="335.5" y2="56.0"/><line x1="340.4" y1="61.1" x2="342.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,406.0 C40.0,406.0 62.0,406.0 101.5,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,406.0 C40.0,406.0 62.0,406.0 101.5,406.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M193.4,384.0 C193.4,374.0 196.7,371.0 200.0,371.0 C203.3,371.0 206.6,374.0 206.6,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M193.4,384.0 C193.4,374.0 196.7,371.0 200.0,371.0 C203.3,371.0 206.6,374.0 206.6,384.0"/>
+<rect class="fa-lbg" x="100.0" y="334.0" width="200" height="34" rx="4"/>
+<text class="fa-ev" x="200.0" y="348.0" text-anchor="middle">key-backspace</text>
+<text class="fa-ac" x="200.0" y="362.0" text-anchor="middle">/ length = max(length - 1, 0)</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M298.5,406.0 C338.0,406.0 370.3,406.0 402.5,406.0 C434.8,406.0 467.0,406.0 489.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M298.5,406.0 C338.0,406.0 370.3,406.0 402.5,406.0 C434.8,406.0 467.0,406.0 489.0,406.0"/>
+<rect class="fa-lbg" x="360.0" y="388.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="402.5" y="402.0" text-anchor="middle">key-enter</text>
+<text class="fa-ac" x="402.5" y="416.0" text-anchor="middle">/ caret = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M180.3,384.0 C180.3,320.0 190.1,317.0 200.0,317.0 C209.8,317.0 219.7,320.0 219.7,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M180.3,384.0 C180.3,320.0 190.1,317.0 200.0,317.0 C209.8,317.0 219.7,320.0 219.7,384.0"/>
+<rect class="fa-lbg" x="138.5" y="266.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="200.0" y="280.0" text-anchor="middle">key-tab</text>
+<text class="fa-gd" x="200.0" y="294.0" text-anchor="middle">[other_field]</text>
+<text class="fa-ac" x="200.0" y="308.0" text-anchor="middle">/ focus_moves++ …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M167.2,384.0 C167.2,252.0 183.6,249.0 200.0,249.0 C216.4,249.0 232.8,252.0 232.8,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M167.2,384.0 C167.2,252.0 183.6,249.0 200.0,249.0 C216.4,249.0 232.8,252.0 232.8,384.0"/>
+<rect class="fa-lbg" x="169.5" y="226.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="200.0" y="240.0" text-anchor="middle">key-tab</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M154.0,384.0 C154.0,212.0 177.0,209.0 200.0,209.0 C223.0,209.0 246.0,212.0 246.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M154.0,384.0 C154.0,212.0 177.0,209.0 200.0,209.0 C223.0,209.0 246.0,212.0 246.0,384.0"/>
+<rect class="fa-lbg" x="152.5" y="186.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="200.0" y="200.0" text-anchor="middle">key-reserved</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M140.9,384.0 C140.9,172.0 170.4,169.0 200.0,169.0 C229.5,169.0 259.1,172.0 259.1,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M140.9,384.0 C140.9,172.0 170.4,169.0 200.0,169.0 C229.5,169.0 259.1,172.0 259.1,384.0"/>
+<rect class="fa-lbg" x="84.0" y="132.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="200.0" y="146.0" text-anchor="middle">key-other</text>
+<text class="fa-gd" x="200.0" y="160.0" text-anchor="middle">[numeric &amp;&amp; (!digit_key || shift)]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M127.8,384.0 C127.8,118.0 163.9,115.0 200.0,115.0 C236.1,115.0 272.2,118.0 272.2,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M127.8,384.0 C127.8,118.0 163.9,115.0 200.0,115.0 C236.1,115.0 272.2,118.0 272.2,384.0"/>
+<rect class="fa-lbg" x="90.5" y="64.0" width="219" height="48" rx="4"/>
+<text class="fa-ev" x="200.0" y="78.0" text-anchor="middle">key-other</text>
+<text class="fa-gd" x="200.0" y="92.0" text-anchor="middle">[length &lt; max_len &amp;&amp; fits_width]</text>
+<text class="fa-ac" x="200.0" y="106.0" text-anchor="middle">/ length++</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M114.6,384.0 C114.6,50.0 157.3,47.0 200.0,47.0 C242.7,47.0 285.4,50.0 285.4,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M114.6,384.0 C114.6,50.0 157.3,47.0 200.0,47.0 C242.7,47.0 285.4,50.0 285.4,384.0"/>
+<rect class="fa-lbg" x="162.5" y="24.0" width="75" height="20" rx="4"/>
+<text class="fa-ev" x="200.0" y="38.0" text-anchor="middle">key-other</text>
+</g>
+<circle class="fa-dot" cx="32" cy="406" r="6"/>
+<g class="fa-state fa-initial" data-id="editing">
+<rect x="101.5" y="384" width="197" height="44" rx="22"/>
+<text x="200" y="411" text-anchor="middle">Field has the focus</text>
+</g>
+<g class="fa-state fa-final" data-id="released">
+<rect x="489" y="384" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="492.5" y="387.5" width="151" height="37" rx="18.5"/>
+<text x="568" y="411" text-anchor="middle">Focus released</text>
+</g>
+</g></svg>

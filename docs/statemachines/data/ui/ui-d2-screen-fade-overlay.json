@@ -1,0 +1,273 @@
+{
+  "id": "ui-d2-screen-fade-overlay",
+  "title": "Full screen fade overlay",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "A textured rectangle that fades in or out over the picture, normally a black screen wipe between views. Up to 32 can exist. The flag word on each overlay says which way it fades, whether it has finished and whether it removes itself.",
+  "stateVar": "overlay->fade_flags",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+      "function": "d2_StartScreenFade",
+      "module": "GOLDTL",
+      "va": "0x004730c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_screen_fades.c",
+      "function": "d2_UpdateScreenFade",
+      "module": "GOLDTL",
+      "va": "0x00473190",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c",
+      "function": "d2_SweepFadeOverlays",
+      "module": "GOLDTL",
+      "va": "0x00473320",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c",
+      "function": "d2_ReleaseOverlaySprite",
+      "module": "GOLDTL",
+      "va": "0x00473150",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_TickFadeOverlays.c",
+      "function": "d2_TickFadeOverlays",
+      "module": "GOLD",
+      "va": "0x00472a50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c",
+      "function": "d2_CreateOverlaySprite",
+      "module": "GOLD",
+      "va": "0x004767c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 32 overlay slots is unused."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Fade flags given by the caller.",
+      "min": 0,
+      "max": 15,
+      "values": {
+        "1": "fade to covered",
+        "2": "fade to clear",
+        "9": "fade to covered, then remove",
+        "10": "fade to clear, then remove"
+      }
+    },
+    {
+      "name": "time_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The fade's duration in timer ticks has passed, so the overlay reached full or zero opacity."
+    },
+    {
+      "name": "finished",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag bit 4. Screens wait for it before they swap the view behind the overlay."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "d2_StartScreenFade(...)",
+      "doc": "A screen change begins and asks for a fade."
+    },
+    {
+      "id": "draw",
+      "label": "d2_UpdateScreenFade(overlay)",
+      "doc": "One rendered frame while the overlay exists."
+    },
+    {
+      "id": "sweep",
+      "label": "d2_SweepFadeOverlays()",
+      "doc": "A frame passes without 2D rendering while a building transition is active, so the fade cannot be drawn."
+    },
+    {
+      "id": "release",
+      "label": "d2_ReleaseOverlaySprite(overlay)",
+      "doc": "The screen that started the fade removes it."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No overlay",
+      "doc": "The slot is free and the picture is not covered by this overlay."
+    },
+    {
+      "id": "fading",
+      "label": "Fading",
+      "doc": "The overlay's opacity runs toward covered or clear."
+    },
+    {
+      "id": "done",
+      "label": "Fade finished",
+      "doc": "The final opacity is reached. A covering overlay keeps the screen dark until somebody removes it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "none",
+      "event": "start",
+      "guard": "!slot_free",
+      "returns": "0",
+      "doc": "All 32 slots are taken, so the screen changes without a fade and the caller gets a null pointer.",
+      "src": "d2_StartScreenFade.c:41"
+    },
+    {
+      "from": "none",
+      "to": "fading",
+      "event": "start",
+      "actions": [
+        "finished = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "d3_LoadTextureWithDefaultTint"
+      ],
+      "doc": "The overlay is created with its texture (often BLACK) and starts to fade.",
+      "src": "d2_StartScreenFade.c:44"
+    },
+    {
+      "from": "fading",
+      "to": "done",
+      "event": "draw",
+      "guard": "time_up && (flags & 3)",
+      "actions": [
+        "finished = 1"
+      ],
+      "calls": [
+        "d2_DrawTexturedQuad"
+      ],
+      "doc": "The overlay reached its end value. Waiting screens now see that they may continue.",
+      "src": "d2_screen_fades.c:56"
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "draw",
+      "calls": [
+        "d2_DrawTexturedQuad"
+      ],
+      "doc": "The next step of the fade is drawn. A long frame advances the fade by at most 3 ticks so it never jumps.",
+      "src": "d2_screen_fades.c:43"
+    },
+    {
+      "from": "done",
+      "to": "none",
+      "event": "draw",
+      "guard": "flags & 8",
+      "actions": [
+        "finished = 0"
+      ],
+      "calls": [
+        "d2_ReleaseOverlaySprite"
+      ],
+      "doc": "A self removing fade is drawn once more and then freed.",
+      "src": "d2_screen_fades.c:52"
+    },
+    {
+      "from": "done",
+      "to": "done",
+      "event": "draw",
+      "calls": [
+        "d2_DrawTexturedQuad"
+      ],
+      "doc": "The overlay stays at its final opacity, for example as a black cover while the next screen loads.",
+      "src": "d2_screen_fades.c:47"
+    },
+    {
+      "from": "fading",
+      "to": "none",
+      "event": "sweep",
+      "guard": "flags & 8",
+      "actions": [
+        "finished = 0"
+      ],
+      "calls": [
+        "d2_ReleaseOverlaySprite"
+      ],
+      "doc": "Nothing is drawn now, so a self removing fade is dropped without playing to its end.",
+      "src": "d2_SweepFadeOverlays.c:17"
+    },
+    {
+      "from": "done",
+      "to": "none",
+      "event": "sweep",
+      "guard": "flags & 8",
+      "actions": [
+        "finished = 0"
+      ],
+      "calls": [
+        "d2_ReleaseOverlaySprite"
+      ],
+      "doc": "Nothing is drawn now, so a self removing fade that just ended is removed.",
+      "src": "d2_SweepFadeOverlays.c:17"
+    },
+    {
+      "from": "fading",
+      "to": "done",
+      "event": "sweep",
+      "actions": [
+        "finished = 1"
+      ],
+      "doc": "Nothing is drawn now, so the fade counts as finished at once and no waiting screen hangs.",
+      "src": "d2_SweepFadeOverlays.c:22"
+    },
+    {
+      "from": "fading",
+      "to": "none",
+      "event": "release",
+      "calls": [
+        "d3_SafeReleaseSceneResource",
+        "m_FreeTracked"
+      ],
+      "doc": "The owner removes the overlay before it finished and the picture behind it is visible.",
+      "src": "d2_ReleaseOverlaySprite.c:13"
+    },
+    {
+      "from": "done",
+      "to": "none",
+      "event": "release",
+      "actions": [
+        "finished = 0"
+      ],
+      "calls": [
+        "d3_SafeReleaseSceneResource",
+        "m_FreeTracked"
+      ],
+      "doc": "The owner has swapped the view and removes the cover, so the new picture is visible.",
+      "src": "d2_ReleaseOverlaySprite.c:13"
+    }
+  ],
+  "notes": [
+    "d2_TickFadeOverlays and d2_CreateOverlaySprite are the GOLD builds of d2_SweepFadeOverlays and d2_StartScreenFade. GOLD passes 1 instead of 0 as the second texture load argument.",
+    "With neither flag 1 nor 2 set the opacity is never assigned in d2_UpdateScreenFade; no such caller was looked for.",
+    "main_RunFrameLoop.c:475 calls the sweep only when the render branch was skipped and d2_InsideBuildingActive is set."
+  ]
+}

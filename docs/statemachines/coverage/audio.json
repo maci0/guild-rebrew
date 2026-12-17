@@ -1,0 +1,242 @@
+[
+  {
+    "file": "src/Develop/Units/Msx/msx.c",
+    "verdict": "machine",
+    "machine": "music-track-channel"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CloseAllStreams.c",
+    "verdict": "part-of",
+    "machine": "msx-stream-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CloseAllWaveDrivers.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CloseStream.c",
+    "verdict": "part-of",
+    "machine": "msx-stream-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_CloseWaveStreams.c",
+    "verdict": "part-of",
+    "machine": "msx-stream-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_EndSample.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_OpenStream.c",
+    "verdict": "machine",
+    "machine": "msx-stream-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_OverrideMusicTrack.c",
+    "verdict": "machine",
+    "machine": "music-override"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SelectOutdoorTrack.c",
+    "verdict": "machine",
+    "machine": "music-outdoor-track-select"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+    "verdict": "machine",
+    "machine": "music-location-track-start"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StartSample.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StartSamplePlayback.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StartStream.c",
+    "verdict": "part-of",
+    "machine": "msx-stream-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_UpdateTracks.c",
+    "verdict": "machine",
+    "machine": "music-track-fade"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_CheckVoicePlaying.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_InitializeVoicePlayback.c",
+    "verdict": "part-of",
+    "machine": "voice-start"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_ResetVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_ResumeOrStartVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetVoiceCallback.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetVoiceLoopCount.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetVoicePan.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_SetVoiceVolume.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_StartVoice.c",
+    "verdict": "machine",
+    "machine": "voice-start"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_StopVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
+    "verdict": "machine",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sbs_UpdateSampleSizes.c",
+    "verdict": "stateless",
+    "reason": "Read in full. One pass over the root samples and every set that stores each sample's file size and the byte totals, replacing %lang in the path. It returns -1 on the first missing file. No value is compared across calls and nothing is dispatched."
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+    "verdict": "machine",
+    "machine": "music-scheduler"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_RestoreMusicVolume.c",
+    "verdict": "part-of",
+    "machine": "music-override"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_PlayOrFadeTrack.c",
+    "verdict": "part-of",
+    "machine": "music-override"
+  },
+  {
+    "file": "src/Develop/Units/Msx/FadeMasterVolume.c",
+    "verdict": "machine",
+    "machine": "music-master-fade"
+  },
+  {
+    "file": "src/Develop/Units/Msx/SetMasterVolume.c",
+    "verdict": "part-of",
+    "machine": "music-master-fade"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FadeMasterVolumeIfTrackActive.c",
+    "verdict": "part-of",
+    "machine": "music-master-fade"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_SetFadeDuration.c",
+    "verdict": "part-of",
+    "machine": "music-track-fade"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_FindActiveGroup.c",
+    "verdict": "part-of",
+    "machine": "music-group-score"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_thread.c",
+    "verdict": "machine",
+    "machine": "music-driver-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ShutdownDrivers.c",
+    "verdict": "part-of",
+    "machine": "music-driver-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_InitAIL.c",
+    "verdict": "machine",
+    "machine": "msx-ail-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ShutdownAIL.c",
+    "verdict": "part-of",
+    "machine": "msx-ail-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
+    "verdict": "machine",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReleaseDigitalHandle.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReacquireWaveDriver.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_sample_handles.c",
+    "verdict": "machine",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ReleaseSampleHandle.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_StopSample.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/msx_ResumeSample.c",
+    "verdict": "part-of",
+    "machine": "msx-sample-handle"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_AllocVoice.c",
+    "verdict": "part-of",
+    "machine": "voice-playback"
+  },
+  {
+    "file": "src/Develop/Units/Msx/sb_StopAllVoices.c",
+    "verdict": "machine",
+    "machine": "voice-stop-all-fade"
+  }
+]

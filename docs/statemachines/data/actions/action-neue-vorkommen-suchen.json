@@ -1,0 +1,153 @@
+{
+  "id": "action-neue-vorkommen-suchen",
+  "title": "Neue Vorkommen suchen (new deposit found) message",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0xa. Shows the popup Misc\\EventMessagebox with a placeholder text (\"HE_NEUE_VORKOMMEN_SUCHEN_MSG: Ich bin ein Bug !!! %s gefunden!!\") naming the found resource (+0xac) and waits for the dismiss button.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunNeueVorkommenSuchen.c",
+      "function": "he_RunNeueVorkommenSuchen",
+      "module": "GOLDTL",
+      "va": "0x00572da0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartVorkommenGefundenMsg.c",
+      "function": "he_StartVorkommenGefundenMsg",
+      "module": "GOLDTL",
+      "va": "0x00572d90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 dismisses the popup."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunNeueVorkommenSuchen(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "A new resource deposit was found and the message for the player is about to be shown."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for dismiss",
+      "value": "1",
+      "doc": "The popup is on screen and the action waits for the player to press a button."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The message about the new deposit was dismissed or dropped. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "src": "he_RunNeueVorkommenSuchen.c:26",
+      "doc": "The player is shown the message that a deposit of the named resource was found."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "prompt_active && button == 2",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "Falls through into the -1 / -2 case.",
+      "src": "he_RunNeueVorkommenSuchen.c:37"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunNeueVorkommenSuchen.c:29",
+      "doc": "The player has not dismissed the message yet, so it stays open."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunNeueVorkommenSuchen.c:34",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "GOLD compares the button with 0 instead of 2; GOLD 0x0056a9b0 is 156 bytes, GOLDTL and GOLDDETL 160.",
+    "State 0 does not check the popup slot before it reads +0x74.",
+    "The registered start handler he_StartVorkommenGefundenMsg is an empty function (1 byte).",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
+  ]
+}

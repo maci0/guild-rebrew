@@ -1,0 +1,358 @@
+{
+  "id": "ai-buy-stall-goods",
+  "title": "AI Meister building upkeep purchases",
+  "level": 3,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_BuyStallGoods lets the AI Meister spend on the home building at game hours 7, 12 and 18, once per hour. It may pay for a repair (message kind 0x1c, HE_GEB_RENOVIEREN) when the building's condition value is low, then looks for a building component the prototype lists but the building lacks and buys it with a kind 2 message (HE_UPGRADE_DUMMY). A completed pass sets bit 8 of +0x1c8, which blocks later calls.",
+  "sources": [
+    {
+      "function": "ai_BuyStallGoods",
+      "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
+      "module": "GOLDTL",
+      "va": "0x00487470",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTimeHour."
+    },
+    {
+      "name": "owner_state",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 10,
+      "doc": "entity_state of the building owner's entity record. Only 6 and 7 continue."
+    },
+    {
+      "name": "f1b4_bit8",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 8 of the Meister field +0x1b4."
+    },
+    {
+      "name": "condition",
+      "role": "input",
+      "type": "int",
+      "init": 60,
+      "min": 0,
+      "max": 100,
+      "doc": "Result of gm_GetEntityMood called on the home building record."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 19,
+      "doc": "gm_RandomMod(0x14)."
+    },
+    {
+      "name": "budget_in",
+      "role": "input",
+      "type": "int",
+      "init": 2000,
+      "min": 0,
+      "max": 100000,
+      "doc": "ai_spending_budget (+0x1b8) at the call."
+    },
+    {
+      "name": "repair_cost",
+      "role": "input",
+      "type": "int",
+      "init": 128,
+      "min": 128,
+      "max": 100000,
+      "doc": "max(128, gm_CalculateGebaeudeValue(home, 100) * 0.005 * 0.005)."
+    },
+    {
+      "name": "missing_component",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The component search found an object id the building does not hold."
+    },
+    {
+      "name": "holder_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(home +0x5d, 1, 0, cand) returns an object."
+    },
+    {
+      "name": "component_price",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "max": 100000,
+      "doc": "eval_ObjektPreis2Credits(found, 100) as integer."
+    },
+    {
+      "name": "hour_latch",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x400 of +0x1b4."
+    },
+    {
+      "name": "done",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 8 of +0x1c8."
+    },
+    {
+      "name": "budget",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_spending_budget after the call."
+    },
+    {
+      "name": "msg_repair",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A kind 0x1c message was sent."
+    },
+    {
+      "name": "msg_component",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A kind 2 message was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_BuyStallGoods(actor)",
+      "doc": "One call from a building master routine."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The master is not checking its building."
+    },
+    {
+      "id": "owner-check",
+      "label": "Owner state and bit 8",
+      "kind": "choice",
+      "machine": "ai-buy-stall-goods-hour-latch",
+      "doc": "The routine spends only for buildings of human players (owner state 6 or 7) whose master has bit 8 of +0x1b4 set, presumably the permission to do so."
+    },
+    {
+      "id": "repair-check",
+      "label": "Repair needed and affordable?",
+      "kind": "choice",
+      "doc": "The master compares the building's condition with a random threshold of 75 to 94 and the cost with three quarters of its budget."
+    },
+    {
+      "id": "repair",
+      "label": "Pay for repair",
+      "entry": [
+        "msg_repair = 1",
+        "budget -= repair_cost"
+      ],
+      "doc": "Message kind 0x1c with +0x58 building id and +0x5c = 100 minus building byte +0x5c, between cm_SendLogAction and cm_SendTraceEnd with the tag in str_renovieren. cm_RequestMoveCredits(-1, owner id, town, cost) moves the money and the owner's table entry field +0x44 grows by the cost."
+    },
+    {
+      "id": "find-component",
+      "label": "Search missing component",
+      "kind": "choice",
+      "doc": "Two passes over the prototype's component list (BUILDING_PROTOTYPE.components, low 15 bits are an object id). A component whose object prototype type is 2 or 6 becomes cand. Any other component counts as found when gm_QueryEntities(home +0x5d, 2, 6, 0, id) returns 0, in pass one only while cand differs from its start value 0xfd, in pass two (cand restarted at 0) only while cand equals 0xfd."
+    },
+    {
+      "id": "buy-check",
+      "label": "Holder present and affordable?",
+      "kind": "choice",
+      "doc": "A missing component was found. It is bought only when somebody holds one and the budget is above three times its price."
+    },
+    {
+      "id": "buy-component",
+      "label": "Buy component",
+      "entry": [
+        "msg_component = 1",
+        "budget -= component_price"
+      ],
+      "doc": "Message kind 2 with +0x58 object id, +0x5c the holder's field +2 and +0x64 = 1, between cm_SendLogAction and cm_SendTraceEnd with the tag in str_upgrade_meister_ai. cm_RequestMoveCredits(-1, owner id, town, price) moves the money and the owner's table entry field +0x40 grows by the price."
+    },
+    {
+      "id": "mark-done",
+      "label": "Set done bit",
+      "entry": [
+        "done = 1"
+      ],
+      "machine": "ai-buy-stall-goods-done-flag",
+      "doc": "The master has finished its building purchases for this round."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "done",
+      "src": "ai_BuyStallGoods.c:67",
+      "doc": "The purchases of this round are done already."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "hour != 7 && hour != 0xc && hour != 0x12",
+      "actions": [
+        "hour_latch = 0"
+      ],
+      "src": "ai_BuyStallGoods.c:71",
+      "doc": "Not a purchase hour; the hour latch is released."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "hour_latch",
+      "src": "ai_BuyStallGoods.c:74",
+      "doc": "The check already ran in this hour."
+    },
+    {
+      "from": "idle",
+      "to": "owner-check",
+      "event": "call",
+      "actions": [
+        "hour_latch = 1",
+        "budget = budget_in",
+        "msg_repair = 0",
+        "msg_component = 0"
+      ],
+      "src": "ai_BuyStallGoods.c:78",
+      "doc": "One of the three purchase hours: the check starts."
+    },
+    {
+      "from": "owner-check",
+      "to": "idle",
+      "guard": "owner_state != 6 && owner_state != 7",
+      "src": "ai_BuyStallGoods.c:80",
+      "doc": "The building belongs to a computer player or nobody; nothing is bought here."
+    },
+    {
+      "from": "owner-check",
+      "to": "idle",
+      "guard": "!f1b4_bit8",
+      "src": "ai_BuyStallGoods.c:83",
+      "doc": "The master lacks the permission bit; nothing is bought."
+    },
+    {
+      "from": "owner-check",
+      "to": "repair-check",
+      "src": "ai_BuyStallGoods.c:86",
+      "doc": "The master may spend; repair comes first."
+    },
+    {
+      "from": "repair-check",
+      "to": "repair",
+      "guard": "condition < roll + 0x4b && budget * 3 > repair_cost * 4",
+      "doc": "The building is worn and the master can afford the repair (the code tests budget * 0.75 > cost in floats).",
+      "calls": [
+        "gm_GetEntityMood",
+        "gm_RandomMod",
+        "gm_CalculateGebaeudeValue"
+      ],
+      "src": "ai_BuyStallGoods.c:91"
+    },
+    {
+      "from": "repair-check",
+      "to": "find-component",
+      "src": "ai_BuyStallGoods.c:119",
+      "doc": "The building is in order or the repair is too expensive."
+    },
+    {
+      "from": "repair",
+      "to": "find-component",
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
+        "gm_GetEntityTableEntry"
+      ],
+      "src": "ai_BuyStallGoods.c:116",
+      "doc": "The repair (Gebaeude reparieren) is ordered and paid."
+    },
+    {
+      "from": "find-component",
+      "to": "idle",
+      "guard": "!missing_component",
+      "doc": "The building has all its components. The done bit is not set, so the next purchase hour checks again.",
+      "src": "ai_BuyStallGoods.c:177"
+    },
+    {
+      "from": "find-component",
+      "to": "buy-check",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "src": "ai_BuyStallGoods.c:181",
+      "doc": "A component the building type should have is missing."
+    },
+    {
+      "from": "buy-check",
+      "to": "buy-component",
+      "guard": "holder_found && budget > component_price * 3",
+      "calls": [
+        "eval_ObjektPreis2Credits"
+      ],
+      "src": "ai_BuyStallGoods.c:184",
+      "doc": "The component is for sale and affordable."
+    },
+    {
+      "from": "buy-check",
+      "to": "mark-done",
+      "src": "ai_BuyStallGoods.c:217",
+      "doc": "The component is not available or too expensive; the master does not try again this round."
+    },
+    {
+      "from": "buy-component",
+      "to": "mark-done",
+      "calls": [
+        "gm_GetEntityTableEntry",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "src": "ai_BuyStallGoods.c:214",
+      "doc": "The component is ordered and paid."
+    },
+    {
+      "from": "mark-done",
+      "to": "idle",
+      "src": "ai_BuyStallGoods.c:217",
+      "doc": "The master has dealt with the repair and the missing component of its building and goes back to other work. The done bit keeps it from spending again this round."
+    }
+  ],
+  "notes": [
+    "The function is byte matched (RELOC) in GOLD, GOLDTL and GOLDDETL, so the C body is the evidence. The three editions differ only in the entity table base address.",
+    "The header comment in the C file describes a trade partner pick for a market stall. The code does not do that; this machine follows the code.",
+    "The function name says stall goods, but the purchased object comes from the building prototype's component list and the log tag is \"upgrade_meister_ai\". Which game objects these ids stand for was not traced.",
+    "The second search pass also returns at line 152 when the prototype has no components.",
+    "gm_GetEntityMood is called with the home building record. The input is named condition here because the repair message carries 100 minus the building byte +0x5c; the helper's own semantics were not checked."
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "id": "cm-cutscene-entity-lock",
+  "title": "Cutscene participant reservation (command 0x59)",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Command 0x59 reserves up to 16 characters for one cutscene by writing the cutscene id into each record's field +0x20c. A character of kind 6 or 7 that is already reserved for another cutscene makes the whole command fail.",
+  "stateVar": "*(int*) (entity + 0x20c)",
+  "sources": [
+    {
+      "function": "cm_ChkCutsceneReady",
+      "module": "SERVER",
+      "va": "0x1000d260",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExCutsceneReady",
+      "module": "SERVER",
+      "va": "0x1000ff60",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cut_id",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": -1,
+      "max": 1000,
+      "doc": "Cutscene id at +0x10."
+    },
+    {
+      "name": "player_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Record kind byte +2 is 6 or 7."
+    },
+    {
+      "name": "owner",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Field +0x20c of the record."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "reserve",
+      "label": "command 0x59 executes",
+      "doc": "A cutscene wants to cast this character."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Not reserved",
+      "value": "-1",
+      "doc": "The character is not taking part in any cutscene and may be cast."
+    },
+    {
+      "id": "reserved",
+      "label": "Reserved for a cutscene",
+      "value": "cutscene id",
+      "doc": "The character is cast in a cutscene (a trial, a wedding, an election). Other cutscenes cannot take it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "reserve",
+      "guard": "cut_id == -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:3047",
+      "doc": "A reservation without a cutscene id is refused."
+    },
+    {
+      "from": "free",
+      "to": "reserved",
+      "event": "reserve",
+      "actions": [
+        "owner = cut_id",
+        "ret = 0"
+      ],
+      "src": "command.c:7418",
+      "doc": "A cutscene casts the character."
+    },
+    {
+      "from": "reserved",
+      "to": "reserved",
+      "event": "reserve",
+      "guard": "cut_id == -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:3047",
+      "doc": "A reservation without a cutscene id is refused."
+    },
+    {
+      "from": "reserved",
+      "to": "reserved",
+      "event": "reserve",
+      "guard": "player_kind && owner != cut_id",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Logs 'cm_ChkCutsceneReady(): failed...'. The handler writes status 2.",
+      "src": "command.c:3059"
+    },
+    {
+      "from": "reserved",
+      "to": "reserved",
+      "event": "reserve",
+      "actions": [
+        "owner = cut_id",
+        "ret = 0"
+      ],
+      "doc": "Same cutscene, or a record of another kind, which is overwritten without a test.",
+      "src": "command.c:7418"
+    }
+  ],
+  "notes": [
+    "The release back to -1 is not in the command files. It was not located for this slice.",
+    "The handler calls the check itself (command.c:7406), so the test also runs outside a group.",
+    "Client handler: cm_ExCutsceneReady.c (GOLDTL 0x004cd590), not a candidate of this slice."
+  ]
+}

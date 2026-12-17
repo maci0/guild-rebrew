@@ -1,0 +1,103 @@
+{
+  "id": "ch-wait-action",
+  "title": "Wait action (kind 59)",
+  "level": 4,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 59 (0x3b). The first call stores gm_GameTicks in the entry, later calls remove the entry once the duration parameter has passed or the entry was cancelled.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWait.c",
+      "function": "ch_UpdateWait",
+      "module": "GOLDTL",
+      "va": "0x0040bd80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameTicks is greater than start (+0x34) plus duration (+0x30)."
+    },
+    {
+      "name": "cancel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cancel_requested byte (+0x190)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_UpdateWait()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The wait was queued and its start time is not stored yet."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting",
+      "doc": "The character does nothing until the wait time has passed."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The wait is over and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "cancel",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateWait.c:14",
+      "doc": "The wait was cancelled before it started."
+    },
+    {
+      "from": "new",
+      "to": "waiting",
+      "event": "tick",
+      "src": "ch_UpdateWait.c:11",
+      "doc": "The wait starts and remembers the current game time."
+    },
+    {
+      "from": "waiting",
+      "to": "removed",
+      "event": "tick",
+      "guard": "elapsed || cancel",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateWait.c:13",
+      "doc": "The wait time has passed or the wait was cancelled, so the next action can run."
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "tick",
+      "src": "ch_UpdateWait.c:13",
+      "doc": "The wait time has not passed yet."
+    }
+  ],
+  "notes": [
+    "The comparison is unsigned and strict, so a duration of 0 still waits one tick.",
+    "ch_UpdateFade inserts this action with a duration of 0x4b (75) ticks."
+  ]
+}

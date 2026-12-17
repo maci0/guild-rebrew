@@ -1,0 +1,117 @@
+{
+  "id": "ui-d2-wohnsitz-weinkeller-dialog",
+  "title": "Wine cellar dialog in the residence",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Dialog locations\\wohnsitz\\weinkeller (wine cellar of the Wohnsitz, the player's residence). Confirming ends the life of the player character: gm_ApplyEntityHealthDelta takes 2000 health, more than anyone has, and the death action 0x72 follows. It is only offered when gm_CountChildren allows it, otherwise a message explains why not.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowWeinkellerDialog.c",
+      "function": "d2_ShowWeinkellerDialog",
+      "module": "GOLDTL",
+      "va": "0x005a06a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "allowed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CountChildren returned nonzero for the player's house."
+    },
+    {
+      "name": "child_count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "The count gm_CountChildren wrote; it picks the refusal text."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowWeinkellerDialog()",
+      "doc": "The player uses the wine cellar."
+    },
+    {
+      "id": "confirm",
+      "label": "button action 2 (0 in GOLD)",
+      "doc": "The player clicks the confirm entry."
+    },
+    {
+      "id": "cancel",
+      "label": "button action 1, right click or key",
+      "doc": "The player clicks the second entry, releases the right mouse button or the key flag at io_RightButtonReleased + 0xe21 is set."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog closed",
+      "doc": "The wine cellar dialog is not shown."
+    },
+    {
+      "id": "open",
+      "label": "Offer shown",
+      "doc": "Texts 0x42cf and 0x42d1 describe the offer and the two choices."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText"
+      ],
+      "doc": "The form is loaded and filled.",
+      "src": "d2_ShowWeinkellerDialog.c:32"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "allowed",
+      "calls": [
+        "gm_CountChildren",
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "The player character loses 2000 health and dies: the result is not above zero, so the death action 0x72 (HE_KILL_PLAYER) is created. The dialog itself stays open.",
+      "src": "d2_ShowWeinkellerDialog.c:48"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "confirm",
+      "calls": [
+        "gm_CountChildren",
+        "d2_ShowModalMessageBox",
+        "d2_DestroyForm"
+      ],
+      "doc": "Not allowed: a message box shows text 0x42d3 when the count is nonzero or 0x42d2 when it is zero, then the dialog closes.",
+      "src": "d2_ShowWeinkellerDialog.c:51"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player leaves the wine cellar dialog.",
+      "src": "d2_ShowWeinkellerDialog.c:39"
+    }
+  ],
+  "notes": [
+    "gm_ApplyEntityHealthDelta changes the real health, not the action points. The texts 0x42cf and 0x42d1 were not read.",
+    "GOLD uses button action 0 for confirm (272 bytes against 277).",
+    "ui-d2-weinkeller-dialog documents a different function, d2_RunWeinkellerDialog."
+  ]
+}

@@ -1,0 +1,92 @@
+# AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)
+
+Generated from [`data/ai/ai-blackjack-action.json`](../../data/ai/ai-blackjack-action.json). Do not edit.
+
+[Atlas](../../README.md) / [ai](README.md) / [All systems of the game](../app/game-systems.md) / [Computer players overview](ai-overview.md)
+
+Chooses the next stage for an NPC opponent (entity kind 0x0a) in the Wirtshaus (tavern) dice game, where the dice sum should come close to 17. Its current stage selects the rule: before the start it opens, after a roll it rolls again while far from 17 and otherwise gambles or stands, and once standing it stands or gives up.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ai-blackjack-action)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| dispatcher | 2 (Feature) | 6 | 8 |  |
+
+![AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](../../svg/ai/ai-blackjack-action.svg)
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Not asked" as s0
+    state "No decision" as s1
+    state "Open the game" as s2
+    state "Raise and roll" as s3
+    state "Stand" as s4
+    state "Give up" as s5
+    state "any state" as any_state
+    [*] --> s0
+    any_state --> s1: eval [!is_npc || seat == 0 || mode ＞ 3]
+    any_state --> s2: eval [mode == 0]
+    any_state --> s3: eval [(mode == 1 || mode == 2) && 17 - total ≥ 6]
+    any_state --> s4: eval [(mode == 1 || mode == 2) && total == 17]
+    any_state --> s3: eval [(mode == 1 || mode == 2) && lucky]
+    any_state --> s4: eval [mode == 1 || mode == 2]
+    any_state --> s4: eval [mode3_stand]
+    any_state --> s5: eval
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Not asked |  | initial | The NPC has not been asked in this round. |  |
+| No decision |  | normal | The player is not an NPC of this game or has already given up. |  |
+| Open the game |  | normal | The NPC pays the opening stake and rolls three dice. |  |
+| Raise and roll |  | normal | The NPC pays the second stake and rolls one more die. |  |
+| Stand |  | normal | The NPC pays the second stake but keeps its dice as they are. |  |
+| Give up |  | normal | The NPC pays nothing more and loses the game to the other side. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | any state | eval | `!is_npc \|\| seat == 0 \|\| mode > 3` | No decision | Only tavern NPCs (kind 0x0a) seated in this game are played by this routine. | `ret = 0`<br>returns `0` |  | `0x00492e5c` |
+| 1 | any state | eval | `mode == 0` | Open the game | The game has not started for this seat: the NPC opens. | `ret = 1`<br>returns `1` |  | `0x00492ee9` |
+| 2 | any state | eval | `(mode == 1 \|\| mode == 2) && 17 - total >= 6` | Raise and roll | After a roll: with 11 or less one more die cannot push the sum above 17. | `ret = 2`<br>returns `2` |  | `0x00492f05` |
+| 3 | any state | eval | `(mode == 1 \|\| mode == 2) && total == 17` | Stand | After a roll: exactly 17, the best sum. | `ret = 3`<br>returns `3` |  | `0x00492f15` |
+| 4 | any state | eval | `(mode == 1 \|\| mode == 2) && lucky` | Raise and roll | After a roll: close to 17, the NPC gambles. The chance is (17 - total) / 6, raised by up to a quarter by the counter byte at +0x14 or +0x38 of the seat. | `ret = 2`<br>returns `2` | `gm_RandomFloat01` | `0x00492f5d` |
+| 5 | any state | eval | `mode == 1 \|\| mode == 2` | Stand | After a roll: the NPC does not gamble and stands. | `ret = 3`<br>returns `3` | `gm_RandomFloat01` | `0x00492fce` |
+| 6 | any state | eval | `mode3_stand` | Stand | Already standing: the sum is at 17 or the comparison with the number of opposing dice favours staying in. | `ret = 3`<br>returns `3` |  | `0x00492f8e` |
+| 7 | any state | eval |  | Give up | Already standing: the comparison with the opponent is unfavourable and the NPC gives up. | `ret = 4`<br>returns `4` |  | `0x00492fda` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `eval` | ai_EvalBlackjackAction(state, player) | The game asks the NPC for its move. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `is_npc` | input | bool | 1 |  | The player's kind byte is 0x0a. |
+| `seat` | input | int | 1 | 0..2 | Which seat the player holds: 1 first, 2 second, 0 not in this game. |
+| `mode` | input | int | 1 | 0 = 0 not started, 1 = 1 opened, 2 = 2 raised, 3 = 3 standing, 4 = 4 gave up | Current dice stage of the seat (+0x28 or +0x4c of the game state), the value gm_AdvanceDiceStage writes. |
+| `total` | input | int | 12 | 0..30 | Sum of the player's dice. |
+| `lucky` | input | bool | 0 |  | After a roll: the random draw fell below the threshold. |
+| `mode3_stand` | input | bool | 1 |  | Standing: the float comparison chose answer 3. |
+| `ret` | output | int | 0 | 0 = 0 no decision, 1 = 1 open, 2 = 2 raise and roll, 3 = 3 stand, 4 = 4 give up | Stage the NPC asks for, passed on to gm_ExecuteDiceStage. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `ai_EvalBlackjackAction` | native disassembly | NEAR_MATCHING | GOLDTL `0x00492e50` | [`ai_EvalBlackjackAction.c`](../../../../src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c) |
+
+## Notes
+
+- NEAR_MATCHING in all editions (GOLD 0x00493880, GOLDTL 0x00492e50, GOLDDETL 0x00481d00). Confirmed natively: kind test 0x0a, the two seat tests (+0x0c, +0x30), the field offsets per seat, the jump table at 0x00492ff0 (stage 0, stages 1 and 2 shared, stage 3) and the constants returned.
+- The float formulas (threshold in stages 1 and 2, the stage 3 comparison with 1/17 and 3.5) were taken from the C body; the native compare senses were not decoded instruction by instruction.
+- The reconstruction calls this blackjack, cards and strategy. It is the dice game: the callers d2_ShowWirtshausDialog.c:359 and 465 pass the answer to gm_ExecuteDiceStage as the next stage, and the 'strategy mode' is the stage field of the seat. See dice-game-player-stage and dice-game-state.
+- What the counter byte at +0x14 and +0x38 counts was not established.
+- A negative difference (total above 17) also reaches the gamble branch after a roll.

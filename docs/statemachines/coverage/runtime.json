@@ -1,0 +1,197 @@
+[
+  {
+    "file": "src/Develop/Units/Error/Error.c",
+    "verdict": "machine",
+    "machine": "runtime-err-report-dispatch"
+  },
+  {
+    "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+    "verdict": "machine",
+    "machine": "runtime-dd-line-batch"
+  },
+  {
+    "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+    "verdict": "machine",
+    "machine": "runtime-dd-display-mode-enum"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/PrepareFloorWater.c",
+    "verdict": "machine",
+    "machine": "runtime-d3-floor-water-prepare"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+    "verdict": "machine",
+    "machine": "runtime-emitter-mode-flags"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+    "verdict": "machine",
+    "machine": "runtime-d3sndw-tables"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/hp_UpdateProdSetting.c",
+    "verdict": "machine",
+    "machine": "runtime-hp-prod-share-normalize"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+    "verdict": "machine",
+    "machine": "runtime-display-setup"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/msx_OpenDigOutput.c",
+    "verdict": "machine",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/sbs_Compile.c",
+    "verdict": "machine",
+    "machine": "runtime-sbs-compile"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tb_OpenFunction.c",
+    "verdict": "machine",
+    "machine": "runtime-tb-callback-slots"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tb_StartTimer.c",
+    "verdict": "machine",
+    "machine": "runtime-tb-timer-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tb_TimerCallback.c",
+    "verdict": "machine",
+    "machine": "runtime-tb-timer-tick"
+  },
+  {
+    "file": "src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c",
+    "verdict": "machine",
+    "machine": "runtime-ls-net-save-load"
+  },
+  {
+    "file": "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c",
+    "verdict": "machine",
+    "machine": "runtime-gold-resolution-fallback"
+  },
+  {
+    "file": "src/Develop/Units/vfs/txt_OpenText.c",
+    "verdict": "machine",
+    "machine": "runtime-txt-compile"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs.c",
+    "verdict": "machine",
+    "machine": "runtime-vfs-stream-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs_OpenFastChunk.c",
+    "verdict": "machine",
+    "machine": "runtime-vfs-fast-chunk-scan"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs_low.c",
+    "verdict": "machine",
+    "machine": "ui-bmp-rle8-decode"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/m_alloc.c",
+    "verdict": "machine",
+    "machine": "runtime-m-alloc-block-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+    "verdict": "machine",
+    "machine": "runtime-d2-debug-hotkey-dispatch"
+  },
+  {
+    "file": "src/Develop/Units/Error/ErrorContext.c",
+    "verdict": "machine",
+    "machine": "runtime-err-context-stack"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/main_InitRuntime.c",
+    "verdict": "machine",
+    "machine": "runtime-engine-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterTextureMode.c",
+    "verdict": "part-of",
+    "machine": "runtime-emitter-mode-flags"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d3sndw_Shutdown.c",
+    "verdict": "part-of",
+    "machine": "runtime-d3sndw-tables"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tb_ShutdownTimer.c",
+    "verdict": "part-of",
+    "machine": "runtime-tb-timer-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/vfs/txt_CompileTextResources.c",
+    "verdict": "part-of",
+    "machine": "runtime-txt-compile"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs_OpenMemoryStream.c",
+    "verdict": "part-of",
+    "machine": "runtime-vfs-stream-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/d8_vesa/d8_vesa.c",
+    "verdict": "part-of",
+    "machine": "runtime-dd-line-batch"
+  },
+  {
+    "file": "src/Develop/Units/d3/dd_EnumVideoModesCallback.c",
+    "verdict": "part-of",
+    "machine": "runtime-dd-display-mode-enum"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+    "verdict": "part-of",
+    "machine": "runtime-err-context-stack"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterIsTrigger.c",
+    "verdict": "part-of",
+    "machine": "runtime-emitter-mode-flags"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/SetEmitterTriggerOnce.c",
+    "verdict": "part-of",
+    "machine": "runtime-emitter-mode-flags"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/tb_IsCallbackPaused.c",
+    "verdict": "part-of",
+    "machine": "runtime-tb-callback-slots"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/msx_ReleaseWaveDriver.c",
+    "verdict": "part-of",
+    "machine": "msx-wave-driver"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs_SeekFastChunkOffset.c",
+    "verdict": "part-of",
+    "machine": "runtime-vfs-fast-chunk-scan"
+  },
+  {
+    "file": "src/Develop/Units/vfs/vfs_ReadStreamToken.c",
+    "verdict": "part-of",
+    "machine": "runtime-vfs-fast-chunk-scan"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c",
+    "verdict": "part-of",
+    "machine": "runtime-tb-callback-slots"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
+    "verdict": "part-of",
+    "machine": "runtime-tb-callback-slots"
+  }
+]

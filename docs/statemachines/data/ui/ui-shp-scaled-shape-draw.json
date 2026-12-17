@@ -1,0 +1,263 @@
+{
+  "id": "ui-shp-scaled-shape-draw",
+  "title": "Scaled shape draw from a shape bank",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Draws one shape of a shape bank scaled down by an integer factor. The call checks the bank and the index, then, unless drawing is suppressed, routes by the shape's type byte and by the sign of the scale argument. It also records the scaled size of the last shape.",
+  "stateVar": "entry->type (shape +0x0c), shp_SuppressDraw",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
+      "function": "shp_ShowScaledShapeFromBank",
+      "module": "GOLDTL",
+      "va": "0x00479c30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hasBank",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bank pointer is not null."
+    },
+    {
+      "name": "indexValid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "shapeIndex <= bank shape count (word at bank +0x2a)."
+    },
+    {
+      "name": "suppress",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "shp_SuppressDraw, set by shp_InitRenderState."
+    },
+    {
+      "name": "shapeType",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 255,
+      "doc": "Byte at shape +0x0c."
+    },
+    {
+      "name": "scale",
+      "role": "input",
+      "type": "int",
+      "init": -2,
+      "min": -128,
+      "max": 127,
+      "doc": "Signed char scale argument. Only negative values draw. The divisor is abs(scale)."
+    },
+    {
+      "name": "alt",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Last argument. Selects the alternate blitter, which is a no-op in this build."
+    },
+    {
+      "name": "drawn",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "d2_DrawScaledRleSprite",
+        "2": "d2_DrawAlternateScaledSpriteNoop"
+      },
+      "doc": "Blitter called."
+    },
+    {
+      "name": "sizeRecorded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_LastDrawnShapeWidth and d2_LastDrawnShapeHeight were written with shape width (+0x06) and height (+0x0a) divided by abs(scale)."
+    },
+    {
+      "name": "widthSwapped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_RenderSurfaceWidth still holds the target surface width (+0x10) after the call because the early returns skip the restore."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "shp_ShowScaledShapeFromBank(x, y, surface, bank, index, scale, alt)",
+      "doc": "The game draws a sprite at a reduced size."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No draw call is in progress."
+    },
+    {
+      "id": "by-type",
+      "label": "switch (shape type)",
+      "kind": "choice",
+      "doc": "Switch on the shape type byte at +0x0c."
+    },
+    {
+      "id": "record-size",
+      "label": "Record scaled size",
+      "kind": "choice",
+      "doc": "Tail that writes the scaled size globals."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "show",
+      "guard": "!hasBank",
+      "actions": [
+        "ret = 0",
+        "drawn = 0",
+        "sizeRecorded = 0"
+      ],
+      "src": "shp_ShowScaledShapeFromBank.c:22",
+      "doc": "There is no shape bank, so nothing is drawn. Returns 0."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "show",
+      "guard": "!indexValid",
+      "actions": [
+        "ret = 0",
+        "drawn = 0",
+        "sizeRecorded = 0"
+      ],
+      "calls": [
+        "sprintf"
+      ],
+      "doc": "Index above the bank count: an error text with the bank name (+0x0a) is formatted into a local buffer and dropped.",
+      "src": "shp_ShowScaledShapeFromBank.c:25"
+    },
+    {
+      "from": "idle",
+      "to": "record-size",
+      "event": "show",
+      "guard": "suppress",
+      "actions": [
+        "drawn = 0",
+        "ret = 1"
+      ],
+      "doc": "Drawing suppressed: only the size is recorded.",
+      "src": "shp_ShowScaledShapeFromBank.c:30"
+    },
+    {
+      "from": "idle",
+      "to": "by-type",
+      "event": "show",
+      "actions": [
+        "drawn = 0",
+        "ret = 1",
+        "widthSwapped = 1"
+      ],
+      "doc": "d2_RenderSurfaceWidth is saved and replaced by the surface width (+0x10).",
+      "src": "shp_ShowScaledShapeFromBank.c:31"
+    },
+    {
+      "from": "by-type",
+      "to": "idle",
+      "guard": "shapeType == 0",
+      "actions": [
+        "ret = 0",
+        "sizeRecorded = 0"
+      ],
+      "doc": "A shape of type 0 is not drawn. Returns 0.",
+      "src": "shp_ShowScaledShapeFromBank.c:35"
+    },
+    {
+      "from": "by-type",
+      "to": "idle",
+      "guard": "shapeType == 1 && scale < 0 && alt",
+      "actions": [
+        "drawn = 2",
+        "sizeRecorded = 0"
+      ],
+      "calls": [
+        "d2_DrawAlternateScaledSpriteNoop"
+      ],
+      "doc": "The return value is the blitter's result.",
+      "src": "shp_ShowScaledShapeFromBank.c:39"
+    },
+    {
+      "from": "by-type",
+      "to": "idle",
+      "guard": "shapeType == 1 && scale < 0",
+      "actions": [
+        "drawn = 1",
+        "sizeRecorded = 0"
+      ],
+      "calls": [
+        "d2_DrawScaledRleSprite"
+      ],
+      "doc": "Type 1 RLE shape drawn at 1/abs(scale). The return value is the blitter's result.",
+      "src": "shp_ShowScaledShapeFromBank.c:42"
+    },
+    {
+      "from": "by-type",
+      "to": "idle",
+      "guard": "shapeType == 1",
+      "actions": [
+        "sizeRecorded = 0"
+      ],
+      "doc": "A type 1 shape can only be drawn with a negative scale, so with scale >= 0 nothing appears. Returns 1.",
+      "src": "shp_ShowScaledShapeFromBank.c:45"
+    },
+    {
+      "from": "by-type",
+      "to": "idle",
+      "guard": "shapeType == 2",
+      "actions": [
+        "sizeRecorded = 0"
+      ],
+      "doc": "Type 2: nothing is drawn, return 1.",
+      "src": "shp_ShowScaledShapeFromBank.c:47"
+    },
+    {
+      "from": "by-type",
+      "to": "record-size",
+      "actions": [
+        "widthSwapped = 0"
+      ],
+      "doc": "Any other type: d2_RenderSurfaceWidth is restored.",
+      "src": "shp_ShowScaledShapeFromBank.c:49"
+    },
+    {
+      "from": "record-size",
+      "to": "idle",
+      "actions": [
+        "sizeRecorded = 1"
+      ],
+      "doc": "Width and height divided by abs(scale). A scale of 0 would divide by zero here.",
+      "src": "shp_ShowScaledShapeFromBank.c:51"
+    }
+  ],
+  "notes": [
+    "For shape types 0, 1 and 2 the function returns from inside the switch, so d2_RenderSurfaceWidth is not restored and the last drawn size is not updated. The size is recorded only when drawing is suppressed or the type is above 2.",
+    "The function has a GOLDTL address only (0x00479c30, RELOC)."
+  ]
+}

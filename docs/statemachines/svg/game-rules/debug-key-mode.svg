@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 758 336" width="758" height="336" role="img" aria-labelledby="t d" data-machine="debug-key-mode" data-body="0 74 758 262">
+<title id="t">Debug key mode</title><desc id="d">gm_DispatchDebugMode (GoldTL) routes a pressed key to one of three sets of developer hotkeys. Numpad 0, 1 and 2 select the set, and the choice is kept in gm_CachedDebugMode for later keys.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="758" height="336" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 2 · game-rules · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Debug key mode</text>
+<line class="fa-rule" x1="24" y1="66" x2="363" y2="66"/><line class="fa-rule" x1="395" y1="66" x2="734" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="379.0" cy="66.0" r="7"/><circle cx="379.0" cy="66.0" r="2.4"/><line x1="386.0" y1="66.0" x2="389.0" y2="66.0"/><line x1="383.9" y1="70.9" x2="386.1" y2="73.1"/><line x1="379.0" y1="73.0" x2="379.0" y2="76.0"/><line x1="374.1" y1="70.9" x2="371.9" y2="73.1"/><line x1="372.0" y1="66.0" x2="369.0" y2="66.0"/><line x1="374.1" y1="61.1" x2="371.9" y2="58.9"/><line x1="379.0" y1="59.0" x2="379.0" y2="56.0"/><line x1="383.9" y1="61.1" x2="386.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M467.0,132.0 C467.0,132.0 463.2,154.0 429.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M467.0,132.0 C467.0,132.0 463.2,154.0 429.0,176.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M385.0,54.0 C570.0,76.0 570.0,87.0 570.0,95.3 C570.0,103.7 570.0,109.3 570.0,115.0 C570.0,120.7 570.0,126.3 570.0,134.7 C570.0,143.0 570.0,154.0 655.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M385.0,54.0 C570.0,76.0 570.0,87.0 570.0,95.3 C570.0,103.7 570.0,109.3 570.0,115.0 C570.0,120.7 570.0,126.3 570.0,134.7 C570.0,143.0 570.0,154.0 655.0,176.0"/>
+<rect class="fa-lbg" x="505.0" y="98.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="570.0" y="112.0" text-anchor="middle">key</text>
+<text class="fa-gd" x="570.0" y="126.0" text-anchor="middle">[scancode == 0x4f]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M343.0,54.0 C220.0,76.0 220.0,87.0 220.0,95.3 C220.0,103.7 220.0,109.3 220.0,115.0 C220.0,120.7 220.0,126.3 220.0,134.7 C220.0,143.0 220.0,154.0 146.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M343.0,54.0 C220.0,76.0 220.0,87.0 220.0,95.3 C220.0,103.7 220.0,109.3 220.0,115.0 C220.0,120.7 220.0,126.3 220.0,134.7 C220.0,143.0 220.0,154.0 146.0,176.0"/>
+<rect class="fa-lbg" x="155.0" y="98.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="220.0" y="112.0" text-anchor="middle">key</text>
+<text class="fa-gd" x="220.0" y="126.0" text-anchor="middle">[scancode == 0x50]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M364.0,54.0 C364.0,76.0 364.0,95.5 364.0,115.0 C364.0,134.5 364.0,154.0 364.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M364.0,54.0 C364.0,76.0 364.0,95.5 364.0,115.0 C364.0,134.5 364.0,154.0 364.0,176.0"/>
+<rect class="fa-lbg" x="299.0" y="98.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="364.0" y="112.0" text-anchor="middle">key</text>
+<text class="fa-gd" x="364.0" y="126.0" text-anchor="middle">[scancode == 0x52]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M298.0,196.7 C288.0,196.7 285.0,201.8 285.0,207.0 C285.0,212.2 288.0,217.3 298.0,217.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M298.0,196.7 C288.0,196.7 285.0,201.8 285.0,207.0 C285.0,212.2 288.0,217.3 298.0,217.3"/>
+<rect class="fa-lbg" x="247.0" y="197.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="264.5" y="211.0" text-anchor="middle">key</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M576.0,196.7 C566.0,196.7 563.0,201.8 563.0,207.0 C563.0,212.2 566.0,217.3 576.0,217.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M576.0,196.7 C566.0,196.7 563.0,201.8 563.0,207.0 C563.0,212.2 566.0,217.3 576.0,217.3"/>
+<rect class="fa-lbg" x="525.0" y="197.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="542.5" y="211.0" text-anchor="middle">key</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M75.0,190.7 C65.0,190.7 62.0,194.3 62.0,198.0 C62.0,201.7 65.0,205.3 75.0,205.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M75.0,190.7 C65.0,190.7 62.0,194.3 62.0,198.0 C62.0,201.7 65.0,205.3 75.0,205.3"/>
+<rect class="fa-lbg" x="24.0" y="188.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="41.5" y="202.0" text-anchor="middle">key</text>
+</g>
+<circle class="fa-dot" cx="467" cy="124" r="6"/>
+<g class="fa-any"><rect x="322" y="24" width="84" height="30" rx="15"/><text x="364" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial fa-sub" data-id="mode0" data-child="debug-subsystem-toggles">
+<rect x="298" y="176" width="197" height="62" rx="31"/>
+<text x="396.5" y="203" text-anchor="middle">0 Subsystem toggles</text>
+<text class="fa-child" x="396.5" y="221" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="mode1" data-child="debug-action-keys">
+<rect x="576" y="176" width="158" height="62" rx="31"/>
+<text x="655" y="203" text-anchor="middle">1 Action tests</text>
+<text class="fa-child" x="655" y="221" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="mode2">
+<rect x="75" y="176" width="142" height="44" rx="22"/>
+<text x="146" y="203" text-anchor="middle">2 d2 hotkeys</text>
+</g>
+</g></svg>

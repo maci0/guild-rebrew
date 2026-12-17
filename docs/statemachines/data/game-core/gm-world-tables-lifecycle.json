@@ -1,0 +1,208 @@
+{
+  "id": "gm-world-tables-lifecycle",
+  "title": "Game world tables lifecycle",
+  "level": 2,
+  "parent": "game-core-overview",
+  "subsystem": "game-core",
+  "kind": "lifecycle",
+  "summary": "Tracks the four heap tables every spiel.c function depends on: building prototypes (lpGebaeudePROT), building instances (lpGebaeudeINST), object prototypes (lpObjektePROT) and object instances (lpObjekteINST). gm_Open allocates and loads them, the reset functions empty them, gm_CleanupAllEntities frees them.",
+  "stateVar": "g_entity_type_table, g_entity_ptr, g_item_def_table, g_query_base",
+  "sources": [
+    {
+      "function": "gm_Open",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10015950",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResetAllEntities",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005012b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_CleanupObjectEntities",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x005012f0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_CleanupAllEntities",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00501550",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fail_step",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "no failure",
+        "1": "building prototype alloc",
+        "2": "building instance alloc",
+        "3": "A_Geb.dat open",
+        "4": "object prototype alloc",
+        "5": "object instance alloc",
+        "6": "A_Obj.dat open"
+      },
+      "doc": "Step of gm_Open that fails. 0 means success."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of gm_Open: 0 or -1..-6."
+    },
+    {
+      "name": "tables",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of the four tables that are allocated."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "gm_Open(map_id)",
+      "doc": "A game is started or loaded and the world data of the chosen map is read."
+    },
+    {
+      "id": "reset-buildings",
+      "label": "gm_ResetAllEntities()",
+      "doc": "Cleans every used building slot and zeroes the 0xa900-byte instance table."
+    },
+    {
+      "id": "reset-objects",
+      "label": "gm_CleanupObjectEntities()",
+      "doc": "Removes every object record and zeroes the 0x14f218-byte instance table."
+    },
+    {
+      "id": "close",
+      "label": "gm_CleanupAllEntities()",
+      "doc": "The game session ends and all world data is released."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Closed",
+      "doc": "All four table pointers are null. gm_ff_Objekt, gm_AllocObjekt, gm_AllocGebaeude, gm_StartFilteredEntitySearch and gm_ResolveEntityById return 0 in this state."
+    },
+    {
+      "id": "opening",
+      "label": "Loading",
+      "kind": "choice",
+      "machine": "gm-open-load-sequence",
+      "doc": "The map's prototype files are being read and the instance tables allocated."
+    },
+    {
+      "id": "open",
+      "label": "Open",
+      "doc": "Tables loaded. Buildings, objects and characters can be allocated."
+    },
+    {
+      "id": "partial",
+      "label": "Partly allocated",
+      "doc": "Loading the game data broke off, so no world can be created. gm_Open returned an error. Tables allocated before the failing step stay allocated, gm_Open frees nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "opening",
+      "event": "open",
+      "doc": "The game begins loading the world for the chosen map.",
+      "src": "spiel.c:862"
+    },
+    {
+      "from": "opening",
+      "to": "open",
+      "guard": "fail_step == 0",
+      "actions": [
+        "ret = 0",
+        "tables = 4"
+      ],
+      "doc": "Everything loaded. The world can now hold buildings, goods and characters.",
+      "src": "spiel.c:1027"
+    },
+    {
+      "from": "opening",
+      "to": "partial",
+      "guard": "fail_step != 0",
+      "actions": [
+        "ret = 0 - fail_step",
+        "tables = fail_step == 1 ? 0 : fail_step == 2 ? 1 : fail_step <= 4 ? 2 : fail_step == 5 ? 3 : 4"
+      ],
+      "doc": "Loading failed part way. The caller gets a negative code and must still close to release what was allocated.",
+      "src": "spiel.c:919"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "reset-buildings",
+      "calls": [
+        "gm_CleanupBuildingEntity"
+      ],
+      "doc": "All buildings are removed while the prototypes stay loaded, as before loading a saved game.",
+      "src": "spiel.c:1045"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "reset-objects",
+      "calls": [
+        "gm_ResolveEntityById",
+        "gm_RemoveObjectByType",
+        "gm_ClearObjektResources"
+      ],
+      "doc": "All goods and other objects are removed while the prototypes stay loaded.",
+      "src": "spiel.c:1071"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "tables = 0"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_CleanupBuildingEntity",
+        "m_FreeTracked"
+      ],
+      "doc": "Cleans every building found by the any-match filter search, then frees each non-null table and zeroes its pointer.",
+      "src": "spiel.c:1130"
+    },
+    {
+      "from": "partial",
+      "to": "closed",
+      "event": "close",
+      "actions": [
+        "tables = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Each table is freed only when its pointer is non-null. The building walk is skipped when lpGebaeudePROT is null.",
+      "src": "spiel.c:1137"
+    }
+  ],
+  "notes": [
+    "gm_Open has rows only for the two servers in functions.tsv (SERVER EXACT, SERVERDE RELOC). The client copy of this function is not part of this source file.",
+    "Pure lookup switches in spiel.c that hold no state and are not modelled: gm_GetBuildingTypeCategory (spiel.c:3354), gm_EntityClassCheck (4207), gm_GetGuildBuildingKind (4317), gm_GetStatBuildingKind (4358), gm_GetRangeBuildingKind (4400), gm_GetRangeStatId (4492), gm_GetKindStatRange (4559), gm_MapEntityStatRange (4627), gm_MapItemPairRange (4747), gm_GetBuildingLevel (6507), gm_GetTypeGuild (7729). gm_GetGuildHall (7697) maps a guild number to a building filter search by prototype category."
+  ]
+}

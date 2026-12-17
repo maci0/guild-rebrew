@@ -1,0 +1,208 @@
+{
+  "id": "ls-net-sync-flags",
+  "title": "Client network sync flags (nt_NetSyncFlags)",
+  "level": 3,
+  "parent": "ls-start-network-game",
+  "subsystem": "loadsave",
+  "kind": "flags",
+  "summary": "A bit set on the client that the server controls with commands. During a network start it tells the client its role and when to go. During play one bit says whether this client is the first in the server's list at the last round end.",
+  "stateVar": "nt_NetSyncFlags",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_OrCommandFlags.c",
+      "function": "cm_OrCommandFlags",
+      "module": "GOLDTL",
+      "va": "0x004c7600",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
+      "function": "ls_StartNetworkGame",
+      "module": "GOLD",
+      "va": "0x00510e80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
+      "function": "ls_LoadNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x00514a20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "payload",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "values": {
+        "9": "host: upload",
+        "2": "client: wait for data",
+        "4": "go"
+      },
+      "doc": "Byte 0x10 of the server command handled by cm_OrCommandFlags. The server sends 9 to the host, 2 to other clients and later 4 to all."
+    },
+    {
+      "name": "leader",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Dword of the round end system message (command 0x20 sub 2): 1 for the first connected slot."
+    },
+    {
+      "name": "flags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "nt_NetSyncFlags."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "Network start begins",
+      "doc": "ls_StartNetworkGame or ls_LoadNetworkGame writes 0."
+    },
+    {
+      "id": "server-flags",
+      "label": "Server flag command",
+      "doc": "cm_OrCommandFlags ORs the payload byte into the flags."
+    },
+    {
+      "id": "round-end",
+      "label": "Round end message",
+      "doc": "System message 2 from the server."
+    }
+  ],
+  "initial": "cleared",
+  "states": [
+    {
+      "id": "cleared",
+      "label": "Cleared",
+      "value": "0",
+      "doc": "The client waits for the server to say what its role is."
+    },
+    {
+      "id": "role-known",
+      "label": "Role known",
+      "doc": "Bit 1 set: this client is the host and uploads the savegame. Bit 2 set: it is a joining client. The host value 9 also sets bit 8."
+    },
+    {
+      "id": "go",
+      "label": "Go received",
+      "value": "4",
+      "doc": "Bit 4 set: the server released the start of the game."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "cleared",
+      "to": "role-known",
+      "event": "server-flags",
+      "guard": "payload != 4",
+      "actions": [
+        "flags |= payload"
+      ],
+      "doc": "The server's start command tells the client whether to upload or to wait.",
+      "src": "cm_OrCommandFlags.c:8"
+    },
+    {
+      "from": "cleared",
+      "to": "go",
+      "event": "server-flags",
+      "actions": [
+        "flags |= payload"
+      ],
+      "doc": "A go command arrives while no role bit is set.",
+      "src": "cm_OrCommandFlags.c:8"
+    },
+    {
+      "from": "role-known",
+      "to": "go",
+      "event": "server-flags",
+      "guard": "payload == 4",
+      "actions": [
+        "flags |= payload"
+      ],
+      "doc": "Every player is allocated and the server lets all clients start.",
+      "src": "cm_OrCommandFlags.c:8"
+    },
+    {
+      "from": "role-known",
+      "to": "role-known",
+      "event": "server-flags",
+      "actions": [
+        "flags |= payload"
+      ],
+      "doc": "Another role command only adds bits.",
+      "src": "cm_OrCommandFlags.c:8"
+    },
+    {
+      "from": "go",
+      "to": "go",
+      "event": "server-flags",
+      "actions": [
+        "flags |= payload"
+      ],
+      "doc": "Further flag commands only add bits.",
+      "src": "cm_OrCommandFlags.c:8"
+    },
+    {
+      "from": "go",
+      "to": "go",
+      "event": "round-end",
+      "guard": "leader",
+      "actions": [
+        "flags = (flags & 0xffffffef) | 8"
+      ],
+      "doc": "This client is first in the server's list for the new round and gets bit 8.",
+      "src": "command.c:5682"
+    },
+    {
+      "from": "go",
+      "to": "go",
+      "event": "round-end",
+      "actions": [
+        "flags = (flags & 0xfffffff7) | 0x10"
+      ],
+      "doc": "Another client is first. This client gets bit 0x10 instead of bit 8.",
+      "src": "command.c:5685"
+    },
+    {
+      "from": "go",
+      "to": "cleared",
+      "event": "reset",
+      "actions": [
+        "flags = 0"
+      ],
+      "doc": "A new network start clears all bits.",
+      "src": "ls_StartNetworkGame.c:84"
+    },
+    {
+      "from": "role-known",
+      "to": "cleared",
+      "event": "reset",
+      "actions": [
+        "flags = 0"
+      ],
+      "doc": "A new network start clears all bits.",
+      "src": "ls_StartNetworkGame.c:84"
+    },
+    {
+      "from": "cleared",
+      "to": "cleared",
+      "event": "reset",
+      "actions": [
+        "flags = 0"
+      ],
+      "doc": "The flags are already clear.",
+      "src": "ls_LoadNetworkGame.c:36"
+    }
+  ],
+  "notes": [
+    "Bit 8 is read as a gate in gm_RunRoundUpdate.c:196, main_RunGameLoop.c:571, cut_UpdateCutscenes.c:59 and hst_ShowDueHistoryScroll.c:16, always together with the single player test nt_ClientSocket == -1. The code suggests that the client with bit 8 does work that must happen once per session. The exact duties were not traced.",
+    "That the server's type 4 command is dispatched to cm_OrCommandFlags was not checked in the client dispatch table. It follows from the payload values 9, 2 and 4 the server sends (server.c:418, server.c:646) and the bit tests in ls_StartNetworkGame.",
+    "The round end message is sent by the server at hour 23 (server.c:761). See server-game-loop-tick."
+  ]
+}

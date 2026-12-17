@@ -1,0 +1,498 @@
+{
+  "id": "music-track-channel",
+  "title": "Music track channel (msx_Tracks slot)",
+  "level": 2,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "One of the 10 music track slots in msx_Tracks. A slot is started by name, may wait behind the track that is still playing, fades in or out, and is closed when its stream ends or its fade out finishes. The music thread advances it every 50 ms through msx_UpdateTracks.",
+  "stateVar": "Chan_14cc460.active, .queued, .fade_mode, .handle",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrack",
+      "module": "GOLDTL",
+      "va": "0x0041fd70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrackInternal",
+      "module": "GOLDTL",
+      "va": "0x0041fe10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StopTrack",
+      "module": "GOLDTL",
+      "va": "0x00420120",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrackFade",
+      "module": "GOLDTL",
+      "va": "0x00420700",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartAmbientTrack",
+      "module": "GOLDTL",
+      "va": "0x00420780",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StopAmbientTrack",
+      "module": "GOLDTL",
+      "va": "0x00420840",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_UpdateTracks.c",
+      "function": "msx_UpdateTracks",
+      "module": "GOLDTL",
+      "va": "0x00420210",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_OpenStream succeeded for the track file."
+    },
+    {
+      "name": "other_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_FindActiveTrack found another non-ambient track with active != 0."
+    },
+    {
+      "name": "resume",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "position_ms is nonzero and, for a non-ambient track, at least 10000 ms remain. The track then continues from position_ms."
+    },
+    {
+      "name": "ambient",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "track->is_ambient. Ambient tracks never queue and never fade."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The channel is in use: a piece is playing or fading (track->active)."
+    },
+    {
+      "name": "queued",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A piece was requested and its stream is opened at the next update (track->queued)."
+    },
+    {
+      "name": "handle",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "An open music stream belongs to the channel (track->handle)."
+    },
+    {
+      "name": "fade_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "fade in",
+        "2": "fade out"
+      },
+      "doc": "Whether the channel is getting louder, getting quieter or steady (track->fade_mode)."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "msx_StartTrack / msx_StartAmbientTrack",
+      "doc": "The game starts a piece of music by file name, or starts it again."
+    },
+    {
+      "id": "stop-fade",
+      "label": "msx_StopTrack(track, 1)",
+      "doc": "The game ends the piece with a gentle fade to silence."
+    },
+    {
+      "id": "stop-now",
+      "label": "msx_StopTrack(track, 0)",
+      "doc": "Stop at once. msx_StopAmbientTrack always uses this."
+    },
+    {
+      "id": "predecessor-closed",
+      "label": "msx_UpdateTracks: previous track closed",
+      "doc": "The track this one waits behind was closed by the update."
+    },
+    {
+      "id": "stream-ended",
+      "label": "msx_UpdateTracks: stream status not 4 and not 0x10",
+      "doc": "The piece has played to its end, so its stream is no longer running."
+    },
+    {
+      "id": "fade-complete",
+      "label": "msx_UpdateTracks: fade reached its end",
+      "doc": "See music-track-fade for the volume arithmetic."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The channel is silent. It remembers the last play position, so a later start can resume the piece there."
+    },
+    {
+      "id": "queued",
+      "label": "Queued behind the active track",
+      "doc": "The new piece is open and paused. It waits until the piece that is still playing has faded out, then takes over."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "doc": "The piece is heard at its normal loudness, without a fade."
+    },
+    {
+      "id": "fade-in",
+      "label": "Fading in",
+      "value": "1",
+      "machine": "music-track-fade",
+      "doc": "The music is audible and getting louder. Used when a piece is resumed in the middle or when a fade out is turned around."
+    },
+    {
+      "id": "fade-out",
+      "label": "Fading out",
+      "value": "2",
+      "machine": "music-track-fade",
+      "doc": "The music is getting quieter and will stop when it reaches silence. Used when another piece takes over or the game stops the music softly."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "start",
+      "guard": "!open_ok",
+      "calls": [
+        "msx_OpenStream"
+      ],
+      "returns": "-1",
+      "doc": "The music file could not be opened, so the channel stays silent. msx_StartTrack then returns 0 instead of the track.",
+      "src": "msx.c:87"
+    },
+    {
+      "from": "idle",
+      "to": "queued",
+      "event": "start",
+      "guard": "other_active && !ambient",
+      "actions": [
+        "queued = 1",
+        "handle = 1",
+        "fade_mode = resume"
+      ],
+      "calls": [
+        "msx_OpenStream",
+        "msx_StartTrackFade"
+      ],
+      "doc": "Another piece is playing: it begins to fade out and the new piece waits for its turn. The active track gets fade_mode 2 and next = this track.",
+      "src": "msx.c:126"
+    },
+    {
+      "from": "idle",
+      "to": "fade-in",
+      "event": "start",
+      "guard": "resume && !ambient",
+      "actions": [
+        "active = 1",
+        "queued = 0",
+        "handle = 1",
+        "fade_mode = 1"
+      ],
+      "calls": [
+        "msx_OpenStream",
+        "msx_PauseStream"
+      ],
+      "doc": "Stream is positioned at position_ms with volume 0.",
+      "src": "msx.c:112"
+    },
+    {
+      "from": "idle",
+      "to": "playing",
+      "event": "start",
+      "actions": [
+        "active = 1",
+        "queued = 0",
+        "handle = 1",
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_OpenStream",
+        "msx_StartStream",
+        "msx_PauseStream"
+      ],
+      "doc": "Fresh start at position 0 with target_volume, or an ambient track resumed at its old position with volume 0 until msx_SetTrackVolume runs.",
+      "src": "msx.c:133"
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "start",
+      "guard": "other_active",
+      "calls": [
+        "msx_StartTrackFade"
+      ],
+      "src": "msx.c:126",
+      "doc": "The piece is asked for again while it still waits behind the playing one. It keeps waiting and the playing piece keeps fading out."
+    },
+    {
+      "from": "queued",
+      "to": "fade-in",
+      "event": "start",
+      "guard": "fade_mode == 1",
+      "actions": [
+        "active = 1",
+        "queued = 0"
+      ],
+      "src": "msx.c:133",
+      "doc": "The piece waited in the queue but nothing else plays any more, so it starts right away and fades in from its remembered position."
+    },
+    {
+      "from": "queued",
+      "to": "playing",
+      "event": "start",
+      "actions": [
+        "active = 1",
+        "queued = 0"
+      ],
+      "src": "msx.c:133",
+      "doc": "The piece waited in the queue but nothing else plays any more, so it starts right away at full volume."
+    },
+    {
+      "from": "queued",
+      "to": "fade-in",
+      "event": "predecessor-closed",
+      "guard": "fade_mode == 1",
+      "actions": [
+        "active = 1",
+        "queued = 0"
+      ],
+      "calls": [
+        "msx_PauseStream"
+      ],
+      "src": "0x004202df",
+      "doc": "The previous piece has faded out and was closed. This piece takes over and fades in from the position where it was interrupted earlier."
+    },
+    {
+      "from": "queued",
+      "to": "playing",
+      "event": "predecessor-closed",
+      "actions": [
+        "active = 1",
+        "queued = 0"
+      ],
+      "calls": [
+        "msx_PauseStream"
+      ],
+      "src": "0x004202df",
+      "doc": "The previous piece has faded out and was closed. This piece takes over from its beginning at full volume."
+    },
+    {
+      "from": "fade-out",
+      "to": "fade-in",
+      "event": "start",
+      "actions": [
+        "fade_mode = 1"
+      ],
+      "calls": [
+        "msx_StartTrackFade"
+      ],
+      "doc": "A track that is still fading out is turned around.",
+      "src": "msx.c:137"
+    },
+    {
+      "from": "playing",
+      "to": "fade-out",
+      "event": "stop-fade",
+      "actions": [
+        "fade_mode = 2"
+      ],
+      "calls": [
+        "msx_StartTrackFade"
+      ],
+      "src": "msx.c:152",
+      "doc": "The game asks for a soft stop, for example because a new piece was queued. The music starts to fade out."
+    },
+    {
+      "from": "fade-in",
+      "to": "fade-out",
+      "event": "stop-fade",
+      "actions": [
+        "fade_mode = 2"
+      ],
+      "calls": [
+        "msx_StartTrackFade"
+      ],
+      "src": "msx.c:152",
+      "doc": "A soft stop arrives while the piece is still fading in. The fade turns around from the current loudness."
+    },
+    {
+      "from": "fade-out",
+      "to": "fade-out",
+      "event": "stop-fade",
+      "doc": "The fade restarts from the current volume.",
+      "src": "msx.c:152"
+    },
+    {
+      "from": "playing",
+      "to": "idle",
+      "event": "stop-now",
+      "actions": [
+        "active = 0",
+        "handle = 0"
+      ],
+      "calls": [
+        "msx_PauseStream",
+        "msx_CloseStream"
+      ],
+      "src": "msx.c:156",
+      "doc": "Hard stop: the music is cut without a fade and its stream is closed."
+    },
+    {
+      "from": "fade-in",
+      "to": "idle",
+      "event": "stop-now",
+      "actions": [
+        "active = 0",
+        "handle = 0"
+      ],
+      "calls": [
+        "msx_PauseStream",
+        "msx_CloseStream"
+      ],
+      "doc": "The game stops the piece at once while it was still getting louder. fade_mode is not cleared here.",
+      "src": "msx.c:156"
+    },
+    {
+      "from": "fade-out",
+      "to": "idle",
+      "event": "stop-now",
+      "actions": [
+        "active = 0",
+        "handle = 0"
+      ],
+      "calls": [
+        "msx_PauseStream",
+        "msx_CloseStream"
+      ],
+      "src": "msx.c:156",
+      "doc": "Hard stop during a fade out: the rest of the fade is skipped and the stream is closed."
+    },
+    {
+      "from": "playing",
+      "to": "idle",
+      "event": "stream-ended",
+      "guard": "!ambient",
+      "actions": [
+        "active = 0",
+        "handle = 0",
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_GetStreamStatus",
+        "msx_CloseStream"
+      ],
+      "src": "0x004202c1",
+      "doc": "The piece played to its end. The slot is freed and a queued piece, if any, starts."
+    },
+    {
+      "from": "fade-in",
+      "to": "idle",
+      "event": "stream-ended",
+      "guard": "!ambient",
+      "actions": [
+        "active = 0",
+        "handle = 0",
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_GetStreamStatus",
+        "msx_CloseStream"
+      ],
+      "src": "0x004202c1",
+      "doc": "The piece reached its end while still fading in. The slot is freed and a queued piece starts."
+    },
+    {
+      "from": "fade-out",
+      "to": "idle",
+      "event": "stream-ended",
+      "guard": "!ambient",
+      "actions": [
+        "active = 0",
+        "handle = 0",
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_GetStreamStatus",
+        "msx_CloseStream"
+      ],
+      "src": "0x004202c1",
+      "doc": "The piece reached its end during its fade out. The slot is freed and a queued piece starts."
+    },
+    {
+      "from": "fade-in",
+      "to": "playing",
+      "event": "fade-complete",
+      "actions": [
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "src": "0x00420357",
+      "doc": "The fade in reached the target loudness. The piece now plays normally."
+    },
+    {
+      "from": "fade-out",
+      "to": "idle",
+      "event": "fade-complete",
+      "actions": [
+        "active = 0",
+        "handle = 0",
+        "fade_mode = 0"
+      ],
+      "calls": [
+        "msx_SetStreamVolume",
+        "msx_CloseStream"
+      ],
+      "doc": "The queued next track, if any, is unpaused and becomes active.",
+      "src": "0x004203e4"
+    }
+  ],
+  "notes": [
+    "msx_UpdateTracks has status SIZE_MISMATCH. Its transitions were read from GOLDTL 0x00420210 and agree branch for branch with the C body.",
+    "An active slot whose handle is 0 is deactivated by the update (0x00420239), and its queued successor is started if that successor has a handle.",
+    "Ambient tracks (is_ambient) are started on msx_AmbientDriver, always loop (loop count 0), close an existing handle before each start and are skipped by the fade and end-of-stream logic at 0x0042028c.",
+    "stop-fade and stop-now do nothing while the track is only queued, because msx_StopTrack tests track->active.",
+    "msx_StartTrack passes restart 0, which sets loop count 1. msx_StartAmbientTrack passes 1, which sets loop count 0.",
+    "When no free slot exists msx_StartTrack writes is_ambient through a null pointer. The code has no check.",
+    "GOLD 0x00423a90 and GOLDDETL 0x0041cd80 carry the same functions."
+  ]
+}

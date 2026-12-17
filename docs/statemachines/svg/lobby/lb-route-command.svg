@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 865 526" width="865" height="526" role="img" aria-labelledby="t d" data-machine="lb-route-command" data-body="0 74 865 452">
+<title id="t">Lobby chat routing</title><desc id="d">Server handler of lobby request 6 (cm_RouteCommand). A message with a target id is delivered to that player and echoed to the sender. A message without target goes to every lobby member. Clients append it to the chat log.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="865" height="526" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · lobby · 5 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Lobby chat routing</text>
+<line class="fa-rule" x1="24" y1="66" x2="416.5" y2="66"/><line class="fa-rule" x1="448.5" y1="66" x2="841" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="432.5" cy="66.0" r="7"/><circle cx="432.5" cy="66.0" r="2.4"/><line x1="439.5" y1="66.0" x2="442.5" y2="66.0"/><line x1="437.4" y1="70.9" x2="439.6" y2="73.1"/><line x1="432.5" y1="73.0" x2="432.5" y2="76.0"/><line x1="427.6" y1="70.9" x2="425.4" y2="73.1"/><line x1="425.5" y1="66.0" x2="422.5" y2="66.0"/><line x1="427.6" y1="61.1" x2="425.4" y2="58.9"/><line x1="432.5" y1="59.0" x2="432.5" y2="56.0"/><line x1="437.4" y1="61.1" x2="439.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M271.0,326.0 C271.0,326.0 272.3,355.0 284.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M271.0,326.0 C271.0,326.0 272.3,355.0 284.0,384.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M301.0,384.0 C301.0,355.0 301.0,335.5 301.0,319.3 C301.0,303.0 301.0,290.0 301.0,267.7 C301.0,245.3 301.0,213.7 301.0,190.7 C301.0,167.8 301.0,153.7 301.0,136.0 C301.0,118.3 301.0,97.0 301.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M301.0,384.0 C301.0,355.0 301.0,335.5 301.0,319.3 C301.0,303.0 301.0,290.0 301.0,267.7 C301.0,245.3 301.0,213.7 301.0,190.7 C301.0,167.8 301.0,153.7 301.0,136.0 C301.0,118.3 301.0,97.0 301.0,68.0"/>
+<rect class="fa-lbg" x="270.0" y="216.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="300.5" y="230.0" text-anchor="middle">request</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M271.0,68.0 C208.0,97.0 208.0,111.5 208.0,121.6 C208.0,131.7 208.0,137.3 208.0,143.0 C208.0,148.7 208.0,154.3 208.0,162.7 C208.0,171.0 208.0,182.0 205.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M271.0,68.0 C208.0,97.0 208.0,111.5 208.0,121.6 C208.0,131.7 208.0,137.3 208.0,143.0 C208.0,148.7 208.0,154.3 208.0,162.7 C208.0,171.0 208.0,182.0 205.0,204.0"/>
+<rect class="fa-lbg" x="136.0" y="126.0" width="143" height="34" rx="4"/>
+<text class="fa-gd" x="207.5" y="140.0" text-anchor="middle">[in_game_or_leaving]</text>
+<text class="fa-ac" x="207.5" y="154.0" text-anchor="middle">/ reply = 2 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M331.0,68.0 C476.0,97.0 476.0,111.5 476.0,123.4 C476.0,135.3 476.0,144.7 476.0,156.3 C476.0,168.0 476.0,182.0 476.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M331.0,68.0 C476.0,97.0 476.0,111.5 476.0,123.4 C476.0,135.3 476.0,144.7 476.0,156.3 C476.0,168.0 476.0,182.0 476.0,204.0"/>
+<rect class="fa-lbg" x="376.0" y="126.0" width="200" height="34" rx="4"/>
+<text class="fa-gd" x="476.0" y="140.0" text-anchor="middle">[target != 0 &amp;&amp; target_found]</text>
+<text class="fa-ac" x="476.0" y="154.0" text-anchor="middle">/ recipients = 1 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M240.0,68.0 C73.0,97.0 73.0,111.5 73.0,121.6 C73.0,131.7 73.0,137.3 73.0,143.0 C73.0,148.7 73.0,154.3 73.0,162.7 C73.0,171.0 73.0,182.0 171.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M240.0,68.0 C73.0,97.0 73.0,111.5 73.0,121.6 C73.0,131.7 73.0,137.3 73.0,143.0 C73.0,148.7 73.0,154.3 73.0,162.7 C73.0,171.0 73.0,182.0 171.0,204.0"/>
+<rect class="fa-lbg" x="24.0" y="126.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="73.0" y="140.0" text-anchor="middle">[target != 0]</text>
+<text class="fa-ac" x="73.0" y="154.0" text-anchor="middle">/ reply = 2 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M362.0,68.0 C655.0,97.0 655.0,111.5 655.0,121.6 C655.0,131.7 655.0,137.3 655.0,143.0 C655.0,148.7 655.0,154.3 655.0,162.7 C655.0,171.0 655.0,182.0 731.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M362.0,68.0 C655.0,97.0 655.0,111.5 655.0,121.6 C655.0,131.7 655.0,137.3 655.0,143.0 C655.0,148.7 655.0,154.3 655.0,162.7 C655.0,171.0 655.0,182.0 731.0,204.0"/>
+<rect class="fa-lbg" x="590.0" y="133.0" width="130" height="20" rx="4"/>
+<text class="fa-ac" x="655.0" y="147.0" text-anchor="middle">/ recipients = 2 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M476.0,248.0 C352.0,277.0 352.0,291.5 352.0,300.4 C352.0,309.3 352.0,312.7 352.0,316.0 C352.0,319.3 352.0,322.7 352.0,331.6 C352.0,340.5 352.0,355.0 318.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M476.0,248.0 C352.0,277.0 352.0,291.5 352.0,300.4 C352.0,309.3 352.0,312.7 352.0,316.0 C352.0,319.3 352.0,322.7 352.0,331.6 C352.0,340.5 352.0,355.0 318.0,384.0"/>
+<rect class="fa-lbg" x="324.0" y="306.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="351.5" y="320.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M731.0,248.0 C421.0,277.0 421.0,291.5 421.0,300.4 C421.0,309.3 421.0,312.7 421.0,316.0 C421.0,319.3 421.0,322.7 421.0,331.6 C421.0,340.5 421.0,355.0 336.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M731.0,248.0 C421.0,277.0 421.0,291.5 421.0,300.4 C421.0,309.3 421.0,312.7 421.0,316.0 C421.0,319.3 421.0,322.7 421.0,331.6 C421.0,340.5 421.0,355.0 336.0,384.0"/>
+<rect class="fa-lbg" x="393.0" y="306.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="420.5" y="320.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M188.0,248.0 C206.0,277.0 206.0,291.5 206.0,300.4 C206.0,309.3 206.0,312.7 206.0,316.0 C206.0,319.3 206.0,322.7 206.0,331.6 C206.0,340.5 206.0,355.0 266.0,384.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M188.0,248.0 C206.0,277.0 206.0,291.5 206.0,300.4 C206.0,309.3 206.0,312.7 206.0,316.0 C206.0,319.3 206.0,322.7 206.0,331.6 C206.0,340.5 206.0,355.0 266.0,384.0"/>
+<rect class="fa-lbg" x="178.0" y="306.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="205.5" y="320.0" text-anchor="middle">return</text>
+</g>
+<circle class="fa-dot" cx="271" cy="318" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="249" y="384" width="104" height="44" rx="22"/>
+<text x="301" y="411" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="210" y="24" width="182" height="44" rx="22"/>
+<text x="301" y="51" text-anchor="middle">Choose recipients</text>
+</g>
+<g class="fa-state" data-id="whisper">
+<rect x="361" y="204" width="229" height="44" rx="22"/>
+<text x="475.5" y="231" text-anchor="middle">Delivered to one player</text>
+</g>
+<g class="fa-state" data-id="broadcast">
+<rect x="620" y="204" width="221" height="44" rx="22"/>
+<text x="730.5" y="231" text-anchor="middle">Delivered to the lobby</text>
+</g>
+<g class="fa-state" data-id="refused">
+<rect x="136" y="204" width="104" height="44" rx="22"/>
+<text x="188" y="231" text-anchor="middle">Refused</text>
+</g>
+</g></svg>

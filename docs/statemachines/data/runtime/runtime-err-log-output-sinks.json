@@ -1,0 +1,234 @@
+{
+  "id": "runtime-err-log-output-sinks",
+  "title": "Log output sink selection",
+  "level": 4,
+  "parent": "runtime-err-handler-lifecycle",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "DispatchLogOutput sends one text line to up to three sinks chosen by flag bits: a log file picked by severity level, the debugger and the console. The file sink falls back to the default log when the level is unknown or its file cannot be opened.",
+  "sources": [
+    {
+      "function": "DispatchLogOutput",
+      "file": "src/Develop/Units/Error/Error.c",
+      "module": "GOLDTL",
+      "va": "0x0041caa0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "log file",
+        "4": "OutputDebugString",
+        "8": "console"
+      },
+      "doc": "Low byte of the output mask argument."
+    },
+    {
+      "name": "level_index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 11,
+      "values": {
+        "-1": "not in table",
+        "0": "1 _error.log",
+        "1": "2 _ai.log",
+        "2": "4 _sim.log",
+        "3": "8 _dbg.log",
+        "4": "0x10 _script.log",
+        "5": "0x20 _cutscene.log",
+        "6": "0x40 _meister.log",
+        "7": "0x80 _d3.log",
+        "8": "0x100 _stats.log",
+        "9": "0x200 _msx.log",
+        "10": "0x400 ___tracker.log",
+        "11": "0x800 _meister2.log"
+      },
+      "doc": "Index of the severity in g_log_level_table, -1 when it is not one of the 12 level bits."
+    },
+    {
+      "name": "file_opens",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "fopen(level file, \"at\") succeeds."
+    },
+    {
+      "name": "default_opens",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "fopen(_error.log, \"at\") succeeds."
+    },
+    {
+      "name": "file_index",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Log file written: table index, or -1 for none."
+    },
+    {
+      "name": "wrote_file",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The line was appended to a log file on disk."
+    },
+    {
+      "name": "wrote_debugger",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The line was sent to the debugger with OutputDebugString."
+    },
+    {
+      "name": "wrote_console",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The line was printed in the console window."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispatch",
+      "label": "DispatchLogOutput(text, mask, severity)",
+      "doc": "One formatted line from a report or log function, with the output mask and the severity level that selects the log file."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No text is being written. The next report or log line starts a pass over the three outputs."
+    },
+    {
+      "id": "file-sink",
+      "label": "File sink",
+      "kind": "choice",
+      "doc": "Decides whether the line goes to a log file on disk and which one."
+    },
+    {
+      "id": "debug-sink",
+      "label": "Debugger sink",
+      "kind": "choice",
+      "doc": "Decides whether the line is also sent to an attached debugger."
+    },
+    {
+      "id": "console-sink",
+      "label": "Console sink",
+      "kind": "choice",
+      "doc": "Decides whether the line is also printed in the text console window."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "file-sink",
+      "event": "dispatch",
+      "actions": [
+        "file_index = -1",
+        "wrote_file = 0",
+        "wrote_debugger = 0",
+        "wrote_console = 0"
+      ],
+      "src": "Error.c:228",
+      "doc": "A report function hands over one finished text line together with the enabled outputs and the topic of the line."
+    },
+    {
+      "from": "file-sink",
+      "to": "debug-sink",
+      "guard": "(flags & 1) == 0",
+      "src": "Error.c:230",
+      "doc": "Log files are disabled for this line, so nothing is written to disk."
+    },
+    {
+      "from": "file-sink",
+      "to": "debug-sink",
+      "guard": "level_index >= 0 && file_opens",
+      "actions": [
+        "file_index = level_index",
+        "wrote_file = 1"
+      ],
+      "calls": [
+        "sprintf",
+        "fopen",
+        "fputs",
+        "fclose"
+      ],
+      "doc": "Path is \"<log dir>\\<name>\", name taken from g_log_format_table + index * 32. The line and a newline are appended.",
+      "src": "Error.c:241"
+    },
+    {
+      "from": "file-sink",
+      "to": "debug-sink",
+      "guard": "default_opens",
+      "actions": [
+        "file_index = 0",
+        "wrote_file = 1"
+      ],
+      "calls": [
+        "fopen",
+        "fputs",
+        "fclose"
+      ],
+      "doc": "Fallback to g_log_default_name (_error.log).",
+      "src": "Error.c:248"
+    },
+    {
+      "from": "file-sink",
+      "to": "debug-sink",
+      "doc": "Neither file opens. The file sink is skipped.",
+      "src": "Error.c:250"
+    },
+    {
+      "from": "debug-sink",
+      "to": "console-sink",
+      "guard": "flags & 4",
+      "actions": [
+        "wrote_debugger = 1"
+      ],
+      "calls": [
+        "OutputDebugStringA"
+      ],
+      "src": "Error.c:261",
+      "doc": "Debugger output is enabled: the line appears in the debugger's output window."
+    },
+    {
+      "from": "debug-sink",
+      "to": "console-sink",
+      "src": "Error.c:261",
+      "doc": "Debugger output is disabled for this line."
+    },
+    {
+      "from": "console-sink",
+      "to": "idle",
+      "guard": "flags & 8",
+      "actions": [
+        "wrote_console = 1"
+      ],
+      "calls": [
+        "WriteConsoleA"
+      ],
+      "src": "Error.c:266",
+      "doc": "Console output is enabled: the line is printed in the console that was opened at handler start."
+    },
+    {
+      "from": "console-sink",
+      "to": "idle",
+      "src": "Error.c:266",
+      "doc": "Console output is disabled. The line is done."
+    }
+  ],
+  "notes": [
+    "SERVER and SERVERDE: the level table has three entries (1 __server.log, 2 gilde_server.log, 8 __dbg.log) and the default file is __server.log (Error.c:170).",
+    "Flag bit 2 (message box) is handled by the callers, not here."
+  ]
+}

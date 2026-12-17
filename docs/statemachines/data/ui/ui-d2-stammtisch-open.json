@@ -1,0 +1,141 @@
+{
+  "id": "ui-d2-stammtisch-open",
+  "title": "Stammtisch (regulars' table) entry",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point of the Stammtisch (regulars' table) of a tavern. It needs the table object (type 0x12d) and a running action of type 0x2a for the building, then opens the owner dialog in the player's own tavern or the guest dialog elsewhere.",
+  "sources": [
+    {
+      "function": "d2_OpenStammtischDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenStammtischDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a2500",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "spot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The room has an object of type 0x12d and he_StartHandlungSearch finds a type 0x2a action for the building."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner slot is the local player."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenStammtischDialog(building, room)",
+      "doc": "The player clicks the Stammtisch (regulars' table) in a tavern."
+    },
+    {
+      "id": "dialog-closed",
+      "label": "The opened dialog returns",
+      "doc": "The owner or guest dialog ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The player stands in the tavern room."
+    },
+    {
+      "id": "route",
+      "label": "Owner or guest",
+      "doc": "The tavern owner manages the Stammtisch (regulars' table), every other player uses it as a guest.",
+      "kind": "choice"
+    },
+    {
+      "id": "owner",
+      "label": "Owner dialog",
+      "doc": "The owner's dialog for the Stammtisch (regulars' table) is on screen (d2_RunStammtischDialog).",
+      "machine": "ui-d2-stammtisch-dialog"
+    },
+    {
+      "id": "guest",
+      "label": "Guest dialog",
+      "doc": "The guest's dialog for the Stammtisch (regulars' table) is on screen (d2_RunPlayerStammtischDialog).",
+      "machine": "ui-d2-player-stammtisch-dialog"
+    },
+    {
+      "id": "closed",
+      "label": "Back in the room",
+      "doc": "The camera and UI mode are restored.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter",
+      "calls": [
+        "gm_QueryEntities",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The game looks up the Stammtisch (regulars' table) object of this room.",
+      "src": "d2_OpenStammtischDialog.c:19"
+    },
+    {
+      "from": "route",
+      "to": "closed",
+      "guard": "!spot_found",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The room has no usable Stammtisch (regulars' table) right now. Only the camera mode is ended.",
+      "src": "d2_OpenStammtischDialog.c:29"
+    },
+    {
+      "from": "route",
+      "to": "owner",
+      "guard": "own_building",
+      "calls": [
+        "d2_RunStammtischDialog"
+      ],
+      "doc": "The player owns the tavern and gets the owner's dialog.",
+      "src": "d2_OpenStammtischDialog.c:23"
+    },
+    {
+      "from": "route",
+      "to": "guest",
+      "calls": [
+        "d2_RunPlayerStammtischDialog"
+      ],
+      "doc": "The player is a guest in a foreign tavern and gets the guest dialog.",
+      "src": "d2_OpenStammtischDialog.c:26"
+    },
+    {
+      "from": "owner",
+      "to": "closed",
+      "event": "dialog-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The owner dialog closed. The camera returns to the room.",
+      "src": "d2_OpenStammtischDialog.c:29"
+    },
+    {
+      "from": "guest",
+      "to": "closed",
+      "event": "dialog-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The guest dialog closed. The camera returns to the room.",
+      "src": "d2_OpenStammtischDialog.c:29"
+    }
+  ]
+}

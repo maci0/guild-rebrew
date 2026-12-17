@@ -1,0 +1,204 @@
+{
+  "id": "d3-universe-state-flags",
+  "title": "Universe state flags (released scene buffers)",
+  "level": 3,
+  "parent": "d3-scene-context",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "d3_UniverseStateFlags records which runtime buffers of the current context are released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given.",
+  "stateVar": "d3_UniverseStateFlags",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_DeinitUniverse.c",
+      "function": "d3_DeinitUniverse",
+      "module": "GOLDTL",
+      "va": "0x0043a9c0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_InitUniverse.c",
+      "function": "d3_InitUniverse",
+      "module": "GOLDTL",
+      "va": "0x0043aa30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Unassigned/d3_SetSceneVisitFlags.c",
+      "function": "d3_SetSceneVisitFlags",
+      "module": "GOLD",
+      "va": "0x0043db30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Unassigned/d3_RefreshSceneForFlags.c",
+      "function": "d3_RefreshSceneForFlags",
+      "module": "GOLD",
+      "va": "0x0043deb0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSceneState.c",
+      "function": "d3_ClearSceneState",
+      "module": "GOLDTL",
+      "va": "0x00442e30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_DisposeSceneContext.c",
+      "function": "d3_DisposeSceneContext",
+      "module": "GOLDTL",
+      "va": "0x004437a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "arg",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "flags argument of the call."
+    },
+    {
+      "name": "f",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Value written to d3_UniverseStateFlags."
+    }
+  ],
+  "events": [
+    {
+      "id": "deinit",
+      "label": "d3_DeinitUniverse(arg) / GOLD d3_SetSceneVisitFlags(arg)",
+      "doc": "A scene that is not shown is told to release runtime buffers to save memory; the argument names which groups."
+    },
+    {
+      "id": "init",
+      "label": "d3_InitUniverse(arg) / GOLD d3_RefreshSceneForFlags(arg)",
+      "doc": "A scene is about to be used again and the named buffer groups are rebuilt."
+    },
+    {
+      "id": "clear",
+      "label": "scene cleared",
+      "doc": "d3_ClearSceneState or d3_DisposeSceneContext zero the flags."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Everything live",
+      "value": "0",
+      "doc": "The current scene is fully usable: object render banks and floor geometry are in memory."
+    },
+    {
+      "id": "s1",
+      "label": "1 Object banks released",
+      "value": "1",
+      "doc": "The per-object render banks of the current scene were released to save memory; objects must be inflated again before drawing."
+    },
+    {
+      "id": "s2",
+      "label": "2 Floor buffers released",
+      "value": "2",
+      "doc": "The floor (terrain) geometry buffers of the current scene were released; the terrain must be rebuilt before drawing."
+    },
+    {
+      "id": "s3",
+      "label": "3 Objects and floor released",
+      "value": "3",
+      "doc": "Both object banks and floor geometry are released, the state of a scene that is parked in the background."
+    },
+    {
+      "id": "route",
+      "label": "Store new value",
+      "kind": "choice",
+      "doc": "Transient point where the freshly computed flag value picks one of the four flag states."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "route",
+      "event": "deinit",
+      "actions": [
+        "f = arg"
+      ],
+      "calls": [
+        "d3_UniverseCleanupNoop",
+        "d3_ReleaseTerrainSurfaces"
+      ],
+      "doc": "GOLDTL and GOLDDETL: with a floor, bit 2 calls d3_UniverseCleanupNoop and d3_ReleaseTerrainSurfaces always runs. GOLD: bit 2 with a floor calls d3_ReleaseFloorGeometryBuffers, bit 1 visits all nodes (mask 0x1ff) with d3_FreeObjectInflatedBanks (d3_SetSceneVisitFlags.c:25-31). The argument is stored unmasked.",
+      "src": "d3_DeinitUniverse.c:45"
+    },
+    {
+      "from": "*",
+      "to": "route",
+      "event": "init",
+      "actions": [
+        "f = ~arg & 3"
+      ],
+      "calls": [
+        "d3_RebuildFloorMeshes",
+        "d3_UniverseFloorInitNoop",
+        "d3sm_Rebuild"
+      ],
+      "doc": "GOLDTL and GOLDDETL: with a floor d3_RebuildFloorMeshes runs and bit 2 adds d3_UniverseFloorInitNoop. GOLD: bit 2 with a floor calls d3_InitFloorGeometryBuffers, bit 1 visits all nodes with d3_InflateObject (d3_RefreshSceneForFlags.c:28-36). If the result is 0, a supermap exists and there is no floor, the supermap is rebuilt.",
+      "src": "d3_InitUniverse.c:32"
+    },
+    {
+      "from": "*",
+      "to": "s0",
+      "event": "clear",
+      "actions": [
+        "f = 0"
+      ],
+      "doc": "Also d3_DisposeSceneContext.c:74.",
+      "src": "d3_ClearSceneState.c:137"
+    },
+    {
+      "from": "route",
+      "to": "s0",
+      "guard": "f == 0",
+      "doc": "Nothing is released any more; the scene can be drawn.",
+      "src": "d3_InitUniverse.c:32"
+    },
+    {
+      "from": "route",
+      "to": "s1",
+      "guard": "f == 1",
+      "doc": "Only the object render banks are marked released.",
+      "src": "d3_DeinitUniverse.c:45"
+    },
+    {
+      "from": "route",
+      "to": "s2",
+      "guard": "f == 2",
+      "doc": "Only the floor geometry is marked released.",
+      "src": "d3_DeinitUniverse.c:45"
+    },
+    {
+      "from": "route",
+      "to": "s3",
+      "guard": "f == 3",
+      "doc": "Objects and floor are both marked released.",
+      "src": "d3_DeinitUniverse.c:45"
+    }
+  ],
+  "notes": [
+    "The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext.c:97 and :175).",
+    "Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.",
+    "d3_InflateObject (GOLD 0x0043dbc0, NEAR_MATCHING) is only referenced as a callee. Its body was not used as evidence."
+  ]
+}

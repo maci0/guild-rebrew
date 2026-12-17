@@ -1,0 +1,702 @@
+[
+  {
+    "file": "src/Develop/Units/d2.v1/d2_CheckTutorialCueClicked.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "External writer or guard of the tutorial state word."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-person-speech-label",
+    "reason": "Frees the label of a removed character."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ClearSelectedControl.c",
+    "verdict": "part-of",
+    "machine": "ui-selected-control",
+    "reason": "Clears the selection on drag reset."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "GOLD build of d2_StartScreenFade."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DrawStatusBannerText.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-status-banner",
+    "reason": "Draws the banner and clears it after 0x15e ticks."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-person-speech-label",
+    "reason": "Draws and expires the labels."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetBuildingUiSlots.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-stock-slot",
+    "reason": "Resets the 16 stock slots (line 85). The rest of the file was not ruled on."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ResetTrainingRows.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-training-row",
+    "reason": "Resets all 32 rows."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SelectRadioGroup.c",
+    "verdict": "part-of",
+    "machine": "ui-radio-group-update",
+    "reason": "Writes the selected index and the control values."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SetHoverTooltip.c",
+    "verdict": "machine",
+    "machine": "ui-d2-person-speech-label"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c",
+    "verdict": "machine",
+    "machine": "ui-d2-sound-options-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowStatusBanner.c",
+    "verdict": "machine",
+    "machine": "ui-d2-status-banner"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowSupermap.c",
+    "verdict": "machine",
+    "machine": "ui-d2-supermap-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTabbedSelectionDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tabbed-selection-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tech-tree-effects-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTitleAward.c",
+    "verdict": "machine",
+    "machine": "ui-d2-title-award-popup"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-cue-form"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWeinkellerDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-wohnsitz-weinkeller-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDiceStep.c",
+    "verdict": "machine",
+    "machine": "ui-d2-wirtshaus-dice-step"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartEinbruchTargetSelect.c",
+    "verdict": "machine",
+    "machine": "ui-d2-target-select-launch"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartEntfuehrungDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-entfuehrung-start"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartGrabpflege.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-select-launch",
+    "reason": "Grabpflege variant with the graveyard picker."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
+    "verdict": "machine",
+    "machine": "ui-d2-new-game-city-entry"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartRaubzugTargetSelect.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-select-launch",
+    "reason": "Raubzug variant of the launcher."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-new-game-city-entry",
+    "reason": "Single player entry into the same city choice."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartThievesGuildSpyPicker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-select-launch",
+    "reason": "Spy variant of the launcher."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartTutorial.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-lesson"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartZollkasseTargetSelect.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-select-launch",
+    "reason": "Zollkasse variant of the launcher."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StartZunftLevel2Action.c",
+    "verdict": "machine",
+    "machine": "ui-d2-zunft-level2-start"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StepFadeOverlay.c",
+    "verdict": "machine",
+    "machine": "ui-d2-image-crossfade-gold"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-lesson"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "Finishes fades when nothing is rendered."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-stock-slot",
+    "reason": "Releases stock slots whose item left the storage (line 119). The rest of the file was not ruled on."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_TestTutorialFlag.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-message-filter-mask",
+    "reason": "GOLD reader of the same nine bits."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_TickFadeOverlays.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "GOLD build of d2_SweepFadeOverlays."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ToggleMessageFilterFlag.c",
+    "verdict": "machine",
+    "machine": "ui-d2-message-filter-mask"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_TurnBookPages.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-paged-panel",
+    "reason": "Moves the visible pair of pages and starts the page turn animation."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
+    "verdict": "machine",
+    "machine": "ui-d2-action-popup-focus"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c",
+    "verdict": "machine",
+    "machine": "ui-d2-inventory-item-slot"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateActiveSlotImages.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-route-stop-number",
+    "reason": "GOLD build of the same loop."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateAllRoutePointImages.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-trade-route-stop-number",
+    "reason": "Loops over the eight badge slots."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
+    "verdict": "machine",
+    "machine": "ui-d2-animation-slot"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c",
+    "verdict": "machine",
+    "machine": "ui-d2-building-view-right-click"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c",
+    "verdict": "machine",
+    "machine": "ui-d2-building-groundplan"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInterior0x4d.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-building-interior-idle-loop",
+    "reason": "Identical GOLD copy."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInterior0xd6.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-building-interior-idle-loop",
+    "reason": "Identical GOLD copy."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingInteriorLoop.c",
+    "verdict": "machine",
+    "machine": "ui-d2-building-interior-idle-loop"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c",
+    "verdict": "machine",
+    "machine": "ui-d2-building-worker-row"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateCardGameBetGauge.c",
+    "verdict": "machine",
+    "machine": "ui-d2-card-game-bet-gauge"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateCityScrollMap.c",
+    "verdict": "machine",
+    "machine": "ui-d2-city-map-person-marker",
+    "reason": "The same function also feeds ui-d2-city-map-scroll-input."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
+    "verdict": "machine",
+    "machine": "ui-d2-combat-turn-frame"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
+    "verdict": "machine",
+    "machine": "ui-d2-combat-unit-select-toggle",
+    "reason": "Also primary source of ui-d2-combat-unit-weapon-icon."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-deal-summary-log"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c",
+    "verdict": "machine",
+    "machine": "ui-d2-dependency-node-state",
+    "reason": "Native evidence, GOLDTL 0x0050ee80."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateEntityOverlays.c",
+    "verdict": "stateless",
+    "reason": "Closes all entity status popups and reopens one for each of the 32 small entities whose active byte is set. Nothing persists in this file."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c",
+    "verdict": "part-of",
+    "machine": "ui-floating-stat-text",
+    "reason": "GOLD build of d2_UpdateFloatingStatTexts; unstyled numbers get a minus sign."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateFormPageTextures.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-paged-panel",
+    "reason": "Binds a page form to the book page textures when d2_TurnBookPages turns a page."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateHoverSlotDialogs.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-action-popup-focus",
+    "reason": "GOLD build of d2_UpdateActionPopupFocus."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateHoverTooltip.c",
+    "verdict": "machine",
+    "machine": "ui-d2-person-speech-click"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c",
+    "verdict": "machine",
+    "machine": "ui-d2-hud-visible-flag"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateKanoneCamera.c",
+    "verdict": "machine",
+    "machine": "ui-d2-kanone-camera-drag",
+    "reason": "Native evidence, GOLDTL 0x005875c0. Also primary source of ui-d2-kanone-shift-ramp."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateKanoneDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-kanone-dialog-controls",
+    "reason": "Also contributes the fire gate to ui-d2-kanone-shift-ramp."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c",
+    "verdict": "machine",
+    "machine": "ui-d2-marktplatz-click-dispatch"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateMatchAttitudeBars.c",
+    "verdict": "stateless",
+    "reason": "Writes the current favour of each listed person toward a reference person into its bar. Pairs where both are of kind 6 or 7 show 0. Nothing is kept between calls."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateMouseCursorOffset.c",
+    "verdict": "lookup",
+    "reason": "Maps the cursor state id (1, 3, 6, 7, 8 are screen edge scroll arrows, see d3_PanCameraFromInput) to a fixed hotspot offset. It never changes the state id."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
+    "verdict": "machine",
+    "machine": "ui-d2-hover-latch",
+    "reason": "The same function also feeds ui-d2-window-scroll-input."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c",
+    "verdict": "machine",
+    "machine": "ui-d2-paged-panel"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-panel",
+    "reason": "Native evidence, GOLDTL 0x00594de0."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-stock-slot"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-slot-tile"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c",
+    "verdict": "machine",
+    "machine": "ui-d2-progress-overlay"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c",
+    "verdict": "machine",
+    "machine": "ui-d2-quick-chat-overlay"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c",
+    "verdict": "machine",
+    "machine": "ui-radio-group-update",
+    "reason": "Selection index and mouse or keyboard steering flag, read from GOLDTL bytes (C is SIZE_MISMATCH)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c",
+    "verdict": "machine",
+    "machine": "ui-d2-trade-route-map-marker"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateRoutePointImage.c",
+    "verdict": "machine",
+    "machine": "ui-d2-trade-route-stop-number"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSceneLoadProgress.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-progress-overlay",
+    "reason": "Second progress reporter with a last percent cache; described in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c",
+    "verdict": "machine",
+    "machine": "ui-d2-scene-tooltip",
+    "reason": "Native evidence, GOLDTL 0x00590670."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
+    "verdict": "machine",
+    "machine": "ui-selected-control",
+    "reason": "Selected field pointer, button latch, drag and caret state, read from GOLDTL bytes (C is SIZE_MISMATCH). Also primary source of ui-text-caret-element. CountDisplayCounters in the same file is a stateless counter used as a guard."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControlDrag.c",
+    "verdict": "part-of",
+    "machine": "ui-selected-control",
+    "reason": "Starts and continues the spin drag (d2_ActiveDragState)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c",
+    "verdict": "machine",
+    "machine": "ui-d2-selection-panel-refresh",
+    "reason": "Native evidence, GOLDTL 0x0052ea30. Also primary source of ui-d2-building-panel-work-icon."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c",
+    "verdict": "machine",
+    "machine": "ui-d2-selection-info-panel",
+    "reason": "Native evidence, GOLDTL 0x0052f7b0. Also primary source of ui-d2-selection-panel-buttons."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateSpinValue.c",
+    "verdict": "part-of",
+    "machine": "ui-selected-control",
+    "reason": "Turns the drag distance into the field value and clamps it."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTextureBytes.c",
+    "verdict": "stateless",
+    "reason": "Stores the memory size of a texture (surface size plus 0x5c) in its record after creation. No state is compared and nothing is dispatched."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
+    "verdict": "machine",
+    "machine": "ui-d2-training-row",
+    "reason": "Also primary source of ui-d2-training-row-item-button."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh1Cat0aStep.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Lesson event filter with one completing event; it writes state 11."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-ch1-focus-filter"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Action110Step.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Lesson event filter with one completing event; it writes state 11."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Cat0dStep.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-ch2-visit-filter"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node13Step.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-ch2-visit-filter",
+    "reason": "Same filter for room object type 0x13 with events 0x19 and 0x1a."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh2Node74Step.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-lesson",
+    "reason": "Lesson event filter with one completing event; it writes state 11."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat02Msg10Step.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-ch4-action-filter"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg10Step.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-ch4-action-filter",
+    "reason": "Variant for building category 0x12 with actions 0xc and 0x1df."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutCh4Cat12Msg11Step.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-ch4-action-filter",
+    "reason": "Variant for building category 0x12, panel event 0x11, actions 0x78 to 0x7a."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutorialArrow.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-arrow"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateTutorialProgress.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-progress-gauge"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateUiAndPresent.c",
+    "verdict": "stateless",
+    "reason": "GOLD helper that flushes dirty rectangles, locks the screen, draws all elements and presents. It keeps no state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateViewportCenter.c",
+    "verdict": "stateless",
+    "reason": "Computes the dialog centre point from the loop flags and the viewport on every call. The result does not depend on earlier calls."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyIcons.c",
+    "verdict": "machine",
+    "machine": "ui-d2-vote-tally-rows"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateVoteTallyMarkers.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-vote-tally-rows",
+    "reason": "GOLD build of d2_UpdateVoteTallyIcons."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateWindowDrag.c",
+    "verdict": "machine",
+    "machine": "ui-window-drag",
+    "reason": "Static drag flag with saved mouse bounds."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
+    "verdict": "machine",
+    "machine": "ui-window-scroll",
+    "reason": "Pending scroll distance per axis stepped per call, read from GOLDTL bytes (C is NEAR_MATCHING)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateWindowSpriteBounds.c",
+    "verdict": "stateless",
+    "reason": "GOLD helper that copies a frame sprite's size and four fixed margins into a window record. No condition depends on earlier calls."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c",
+    "verdict": "machine",
+    "machine": "ui-d2-worker-overlay-slot"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
+    "verdict": "machine",
+    "machine": "ui-surface-pixel-write",
+    "reason": "Switch on surface bit depth selects the pixel storage path."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
+    "verdict": "machine",
+    "machine": "ui-relation-gauge",
+    "reason": "Gauge record created empty, then bound to a person with state byte 1."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_group.c",
+    "verdict": "machine",
+    "machine": "ui-message-box",
+    "reason": "d2_ShowMessageBox modal loop with lock byte. d2_UpdateProgressBar in the same file is the primary source of ui-progress-bar-countdown."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_screen_fades.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "Advances and draws the fades."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/gfx_CreateSurface.c",
+    "verdict": "machine",
+    "machine": "ui-gfx-create-surface",
+    "reason": "Storage and pixel format dispatch read from GOLD bytes (C is a STUB)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/gm_HandleErpressung.c",
+    "verdict": "machine",
+    "machine": "ui-d2-erpressung-victim-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c",
+    "verdict": "machine",
+    "machine": "ui-d2-verhoer-mode2"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/main_Menue.c",
+    "verdict": "machine",
+    "machine": "ui-main-menu",
+    "reason": "Main menu setup, button dispatch loop and teardown."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/msx_StartMusicIfAllowed.c",
+    "verdict": "stateless",
+    "reason": "Guards two calls (stop tracked voices, override music track) with cut_SkipMode == 0. It keeps no state and dispatches nothing."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/shp_InitRenderState.c",
+    "verdict": "machine",
+    "machine": "ui-shp-render-state-flags",
+    "reason": "Writes the suppress draw flag and blend mode that gate shape drawing."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/shp_ShowScaledShapeFromBank.c",
+    "verdict": "machine",
+    "machine": "ui-shp-scaled-shape-draw",
+    "reason": "Dispatch on shape type and scale sign, gated by shp_SuppressDraw. Also the reader in ui-shp-render-state-flags."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/shp_ShowShapeFromBankMode2.c",
+    "verdict": "machine",
+    "machine": "ui-shp-mode2-override",
+    "reason": "Save, force and restore of the shape mode byte around one blit."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ClearActionTimers.c",
+    "verdict": "part-of",
+    "machine": "ui-floating-stat-text",
+    "reason": "Releases all slots."
+  },
+  {
+    "file": "src/Develop/Units/d3/d3_ScheduleActionTimer.c",
+    "verdict": "part-of",
+    "machine": "ui-floating-stat-text",
+    "reason": "Fills a free slot."
+  },
+  {
+    "file": "src/Develop/Units/d3/shp_CreateShapeFromSurface.c",
+    "verdict": "part-of",
+    "machine": "ui-shp-create-sprite-from-surface",
+    "reason": "GOLD only twin of shp_CreateSpriteFromSurface. Differences are in the machine notes."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+    "verdict": "machine",
+    "machine": "ui-element-destroy",
+    "reason": "Teardown dispatch on control kind and slot release."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+    "verdict": "machine",
+    "machine": "runtime-d2-debug-hotkey-dispatch",
+    "reason": "Jump table on scancode, read from GOLDTL bytes (C is SIZE_MISMATCH)."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+    "verdict": "machine",
+    "machine": "ui-bmp-rle8-decode",
+    "reason": "RLE8 escape code dispatch with row and column counters."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_OpenJournalBook.c",
+    "verdict": "machine",
+    "machine": "ui-journal-book-open",
+    "reason": "Book record creation with per page form loop and failure exits."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-screen-fade-overlay",
+    "reason": "Frees an overlay and its slot."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+    "verdict": "machine",
+    "machine": "ui-d2-screen-fade-overlay"
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+    "verdict": "machine",
+    "machine": "ui-floating-stat-text",
+    "reason": "Slot lifecycle: scheduled, element shown, expired."
+  },
+  {
+    "file": "src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c",
+    "verdict": "machine",
+    "machine": "ui-shp-create-sprite-from-surface",
+    "reason": "Grabber dispatch on alpha and bit depth."
+  }
+]

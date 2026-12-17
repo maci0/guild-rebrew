@@ -1,0 +1,193 @@
+{
+  "id": "ui-d2-slider-input",
+  "title": "Slider control input",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Per frame input for the slider control (kind 0x45) under the mouse. While the left button is held on the bar the value follows the mouse position. A click on one of the two arrow ends steps the value by one. The value is clamped to the slider range and to an optional upper limit.",
+  "sources": [
+    {
+      "function": "d2_HandleSliderInput",
+      "file": "src/Develop/Units/d2.v1/d2_HandleSliderInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474040",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "on_slider",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CurrentElementId is a kind 0x45 control without flag 0x40 (disabled)."
+    },
+    {
+      "name": "held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld."
+    },
+    {
+      "name": "pressed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonPressed, or a double click on a slider whose maximum is at least 100."
+    },
+    {
+      "name": "on_bar",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slider flags 8 and 0x40 are clear and the mouse x is between the two arrow ends (add-on test; GOLD tests the range per orientation)."
+    },
+    {
+      "name": "mouse_value",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "doc": "Value that corresponds to the mouse position on the bar."
+    },
+    {
+      "name": "arrow",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Arrow end under the mouse.",
+      "values": {
+        "0": "none",
+        "1": "decrease arrow",
+        "2": "increase arrow"
+      }
+    },
+    {
+      "name": "lo",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Minimum (+0x90)."
+    },
+    {
+      "name": "hi",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Maximum (+0x94)."
+    },
+    {
+      "name": "has_limit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x10: an extra upper limit applies."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "doc": "Upper limit (+0xa0)."
+    },
+    {
+      "name": "x",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Candidate value before clamping."
+    },
+    {
+      "name": "value",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Slider value (+0x8c)."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_HandleSliderInput()",
+      "doc": "The control update runs once per frame and looks at the control under the mouse."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not touching a slider",
+      "doc": "The mouse is not on an enabled slider or no button is down. The value keeps its last position."
+    },
+    {
+      "id": "dragging",
+      "label": "Dragging the bar",
+      "doc": "The player holds the button on the bar. The handle follows the mouse and the slider is redrawn."
+    },
+    {
+      "id": "stepped",
+      "label": "Stepped by an arrow",
+      "doc": "The player clicked an arrow end. The value moved by one unit."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "frame",
+      "guard": "!on_slider",
+      "doc": "No enabled slider is under the mouse, so nothing happens.",
+      "src": "d2_HandleSliderInput.c:121"
+    },
+    {
+      "from": "*",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "held && on_bar",
+      "actions": [
+        "x = mouse_value",
+        "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
+      ],
+      "doc": "The value is computed from the mouse position along the bar (horizontal with flag 2, vertical with flag 1) and clamped.",
+      "src": "d2_HandleSliderInput.c:154"
+    },
+    {
+      "from": "*",
+      "to": "stepped",
+      "event": "frame",
+      "guard": "pressed && arrow == 1",
+      "actions": [
+        "x = value - 1",
+        "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
+      ],
+      "doc": "A click on the first arrow lowers the value by one.",
+      "src": "d2_HandleSliderInput.c:195"
+    },
+    {
+      "from": "*",
+      "to": "stepped",
+      "event": "frame",
+      "guard": "pressed && arrow == 2",
+      "actions": [
+        "x = value + 1",
+        "value = x < lo ? lo : ((has_limit && x > limit) ? limit : (x > hi ? hi : x))"
+      ],
+      "doc": "A click on the second arrow raises the value by one.",
+      "src": "d2_HandleSliderInput.c:207"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "frame",
+      "doc": "The mouse is on the slider but neither drags nor clicks an arrow.",
+      "src": "d2_HandleSliderInput.c:189"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLDTL and GOLDDETL (694 bytes). GOLD (0x00477b90, 807 bytes) is SIZE_MISMATCH and was not read from the binary.",
+    "In the code a drag and an arrow step can both run in the same call. The model takes the drag first.",
+    "Per the GOLD branch of the C body, GOLD keeps the dragged slider captured in a global at 0x5febcc while the button is held and reverses the arrow direction for horizontal sliders. The add-on editions have no capture.",
+    "When the slider's window is itself being dragged (owner +0x198), the stored capture coordinates replace the live mouse position."
+  ]
+}

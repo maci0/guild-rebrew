@@ -1,0 +1,200 @@
+{
+  "id": "d3-display-setup-dialog",
+  "title": "Display setup dialog procedure",
+  "level": 3,
+  "parent": "d3-graphics-device-create",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Dialog procedure of the display setup dialog. It fills the adapter list on WM_INITDIALOG, refills the mode list when the adapter selection changes and saves both selections to the registry on WM_CLOSE.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_DisplaySetupDlgProc.c",
+      "function": "d3_DisplaySetupDlgProc",
+      "module": "GOLDTL",
+      "va": "0x0041adc0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "windowed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_WindowedModeFlag."
+    },
+    {
+      "name": "adapters",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "d3_DisplayAdapterCount."
+    },
+    {
+      "name": "sel",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Selected adapter index in the combo box."
+    },
+    {
+      "name": "last_adapter",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "d3_DisplaySetupLastAdapter."
+    },
+    {
+      "name": "close_posted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A WM_CLOSE was posted to the dialog."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Dialog procedure result (1 handled, 0 not handled)."
+    }
+  ],
+  "events": [
+    {
+      "id": "wm-initdialog",
+      "label": "WM_INITDIALOG (0x110)",
+      "doc": "Windows created the setup dialog and asks it to fill its controls."
+    },
+    {
+      "id": "adapter-changed",
+      "label": "WM_COMMAND (0x111) from control 0x66",
+      "doc": "The player touched the graphics adapter drop-down list."
+    },
+    {
+      "id": "ok",
+      "label": "WM_COMMAND (0x111) with id 1",
+      "doc": "The player pressed the OK button or Enter."
+    },
+    {
+      "id": "wm-close",
+      "label": "WM_CLOSE (0x10)",
+      "doc": "The dialog is asked to close, by the OK button, the window close box or its own automatic close."
+    },
+    {
+      "id": "other",
+      "label": "any other message",
+      "doc": "Any other Windows message sent to the dialog."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog not shown",
+      "doc": "No setup dialog is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Dialog open",
+      "doc": "The player sees two drop-down lists: graphics adapters (control 0x66) and screen modes (control 0x67). The mouse cursor is forced visible."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "wm-initdialog",
+      "actions": [
+        "ret = 1",
+        "close_posted = windowed && adapters <= 1"
+      ],
+      "doc": "The dialog is set up: title and labels from the string table, one list entry per adapter with its name and driver version. In windowed mode the mode list is disabled, and with a single adapter the dialog closes itself at once because there is nothing to choose.",
+      "src": "0x0041af56"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "adapter-changed",
+      "guard": "sel == last_adapter",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The same adapter was picked again, so the mode list is left alone.",
+      "src": "0x0041ae2c"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "adapter-changed",
+      "actions": [
+        "last_adapter = sel",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_GetFormatName",
+        "d3_GetFormatBpp"
+      ],
+      "doc": "A different card was picked: the mode list is emptied and refilled with that adapter's modes as 'width x height x bits', first entry selected.",
+      "src": "0x0041ae32"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "actions": [
+        "close_posted = 1",
+        "ret = 1"
+      ],
+      "doc": "The OK button only posts WM_CLOSE; saving happens in the close handler.",
+      "src": "0x0041af3e"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "wm-close",
+      "actions": [
+        "ret = 1",
+        "close_posted = 0"
+      ],
+      "calls": [
+        "io_OpenRegistryKey",
+        "d3_FormatGuid",
+        "d3_FormatDisplayMode",
+        "io_WriteRegistryString",
+        "io_CloseRegistryKey"
+      ],
+      "doc": "The selected adapter GUID is stored as 'd8_Guid' and the selected mode as 'd8_Mode' under the 'd8_vesa' key, the cursor is hidden again and EndDialog returns 0 to the caller.",
+      "src": "0x0041b0c6"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "other",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Unhandled messages go back to the default dialog handling.",
+      "src": "0x0041adfd"
+    },
+    {
+      "from": "closed",
+      "to": "closed",
+      "event": "other",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Messages before WM_INITDIALOG are not handled.",
+      "src": "0x0041adfd"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x0041adc0 (NEAR_MATCHING in GOLDTL and GOLDDETL). The message dispatch is the subtract chain at 0x0041adca-0x0041adfb.",
+    "The initial value of d3_DisplaySetupLastAdapter (0x6777a8) was not read; the simulator starts it at -1.",
+    "Combo box messages used: 0x147 get selection, 0x14b reset, 0x143 add string, 0x151 set item data, 0x150 get item data, 0x14e set selection."
+  ]
+}

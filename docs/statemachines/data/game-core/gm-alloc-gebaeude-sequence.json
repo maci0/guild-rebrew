@@ -1,0 +1,256 @@
+{
+  "id": "gm-alloc-gebaeude-sequence",
+  "title": "gm_AllocGebaeude setup sequence",
+  "level": 3,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Steps gm_AllocGebaeude runs on a free building record: common defaults, on the clients a name pick, the walk over the prototype's component list, the interior object id, the per type init switch and finally worker limits and starting goods.",
+  "sources": [
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x100174d0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
+      "module": "GOLDTL",
+      "va": "0x005043d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "gm_SetBuildingWorkerLimits",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00504300",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocBuildingDefaults",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10017330",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SetupEntityQuery",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00504b30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_tables",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lpGebaeudePROT is loaded."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A free record exists."
+    },
+    {
+      "name": "is_client",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Client build."
+    },
+    {
+      "name": "indoor_type",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityType: prototype category 0xb, 0xc, 0xd, 0x10, 0x1c, 0x1d or 0x1f."
+    },
+    {
+      "name": "f30",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Record field +0x30."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the record is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "find-slot",
+  "states": [
+    {
+      "id": "find-slot",
+      "label": "Find free record",
+      "doc": "A new building is requested, for example when a map is set up or a player builds. The game first needs a free building record."
+    },
+    {
+      "id": "base-defaults",
+      "label": "Common defaults",
+      "doc": "id = next id (gm_NextObjectId on the servers, gm_NextEntityId on the clients), counter incremented. +0x25 and +0x27 = owner. +0x39 = 0x7d00, +0x3d = 100, +0x41 = 2, +0x45 = 100, +0x49 = 1.0f, +0x5c = 100, +0x95 = -1, +0xa5 = -1, +0x99 |= 1. +0x65..+0x94 zeroed. The client header names these ai_budget_allowance, wage_percent, work_intensity_level, goods_price_percent, trade_price_multiplier, condition_percent and smoke_script_id."
+    },
+    {
+      "id": "pick-name",
+      "label": "Pick building name",
+      "doc": "Client only. Copies the default name of the prototype's name row. Then collects the row's twelve alias names that no existing building uses and are shorter than 0x20, and picks one by gm_RandomMod(n). Longer names only format 'Building name too long: %s'."
+    },
+    {
+      "id": "components",
+      "label": "Walk component list",
+      "machine": "gm-alloc-gebaeude-room-mode",
+      "doc": "The building gets its rooms and furnishings as listed in its prototype."
+    },
+    {
+      "id": "interior-object",
+      "label": "Set interior object id",
+      "doc": "The game decides which room of the building counts as its inside. Field +0x29 first gets the type id of the first kind 2 object that is not 0xfd, then the result of gm_SetupEntityQuery when that is non-null. Buildings for which gm_CheckEntityType is true also get +0x30 = 0x1388."
+    },
+    {
+      "id": "type-init",
+      "label": "Per type init",
+      "machine": "gm-alloc-gebaeude-type-init",
+      "doc": "The building gets the data only its kind needs, for example the graves of a graveyard or the plant map of planting plots."
+    },
+    {
+      "id": "limits-and-goods",
+      "label": "Worker limits and starting goods",
+      "doc": "Prototype index 0x26 forces +0x29 = 0x10e. gm_SetBuildingWorkerLimits copies the prototype's slot limits (+0x23d, +0x23e, +0x23f) into the 0x2a and 0x116 storage objects. The starting goods come from gm_AllocBuildingDefaults on the servers and gm_InitBuildingStartingGoods on the clients."
+    },
+    {
+      "id": "done",
+      "label": "Record returned",
+      "kind": "final",
+      "doc": "The building exists with rooms, storage limits and starting goods. The caller gets its record."
+    },
+    {
+      "id": "failed",
+      "label": "Null returned",
+      "kind": "final",
+      "doc": "No building was created: the world tables are not loaded or all 256 building records are in use."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "find-slot",
+      "to": "failed",
+      "event": "step",
+      "guard": "!has_tables || !slot_free",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The building cannot be created because the tables are missing or the building table is full.",
+      "src": "spiel.c:3073"
+    },
+    {
+      "from": "find-slot",
+      "to": "base-defaults",
+      "event": "step",
+      "calls": [
+        "gm_SearchStruct"
+      ],
+      "doc": "A free record was found and becomes the new building.",
+      "src": "spiel.c:3077"
+    },
+    {
+      "from": "base-defaults",
+      "to": "pick-name",
+      "event": "step",
+      "guard": "is_client",
+      "calls": [
+        "hp_AddProdSetting"
+      ],
+      "doc": "The client calls hp_AddProdSetting here when the owner slot's state byte is 6 (0x005044c6).",
+      "src": "gm_AllocGebaeude.c:105"
+    },
+    {
+      "from": "base-defaults",
+      "to": "components",
+      "event": "step",
+      "guard": "!is_client",
+      "doc": "Servers have no display names, so they go straight to creating the building's contents.",
+      "src": "spiel.c:3106"
+    },
+    {
+      "from": "pick-name",
+      "to": "components",
+      "event": "step",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The building has its display name, a random unused one from the prototype's list when there is one.",
+      "src": "gm_AllocGebaeude.c:155"
+    },
+    {
+      "from": "components",
+      "to": "interior-object",
+      "event": "step",
+      "calls": [
+        "gm_AllocRaum",
+        "gm_AllocObjekt"
+      ],
+      "doc": "All rooms and loose objects exist. Next the game records which object represents the building's interior.",
+      "src": "spiel.c:3164"
+    },
+    {
+      "from": "interior-object",
+      "to": "type-init",
+      "event": "step",
+      "actions": [
+        "f30 = indoor_type ? 0x1388 : 0"
+      ],
+      "calls": [
+        "gm_ff_Objekt",
+        "gm_NextEntityQueryMatch",
+        "gm_SetupEntityQuery",
+        "gm_CheckEntityType"
+      ],
+      "doc": "The interior object is recorded. Buildings of an indoor category also get a start value of 5000 in field +0x30, whose game meaning is not visible here.",
+      "src": "spiel.c:3199"
+    },
+    {
+      "from": "type-init",
+      "to": "limits-and-goods",
+      "event": "step",
+      "doc": "The kind specific fields are set.",
+      "src": "spiel.c:3216"
+    },
+    {
+      "from": "limits-and-goods",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_SetBuildingWorkerLimits",
+        "gm_GetBuildingTypeCategory",
+        "gm_AllocBuildingDefaults"
+      ],
+      "doc": "Worker and storage limits are copied from the prototype and the building receives its starting goods.",
+      "src": "spiel.c:3303"
+    }
+  ],
+  "notes": [
+    "The client body in spiel_c/gm_AllocGebaeude.c is SIZE_MISMATCH. The GOLDTL bytes at 0x005043d0 were read: the call order (gm_SearchStruct, hp_AddProdSetting, gm_RandomMod, gm_AllocObjekt, gm_AllocRaum, gm_QueryEntities, gm_NextEntityQueryMatch, gm_SetupEntityQuery, gm_CheckEntityType, the switch, gm_SetBuildingWorkerLimits, gm_GetBuildingTypeCategory, gm_InitBuildingStartingGoods) and the field stores agree with the C body. The name loop between 0x005044fb and 0x0050469b was checked only for its calls and strings, not instruction by instruction.",
+    "GOLD compiles the spiel.c body (REBREW_GOLD) and has no row for gm_AllocGebaeude in functions.tsv.",
+    "gm_SetupEntityQuery returns object 0xfd for indoor types, object 0x54 for prototype category 4, else the first kind 2 object that is not 0xfd (spiel.c:3325)."
+  ]
+}

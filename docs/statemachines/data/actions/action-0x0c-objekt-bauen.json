@@ -1,0 +1,206 @@
+{
+  "id": "action-0x0c-objekt-bauen",
+  "title": "Action 0x0c (HE_OBJEKT_BAUEN) object creation",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Runs kind 0x0c, named HE_OBJEKT_BAUEN (build object) in he_ActionNames. It requests one object with cm_SendSellObjekt, waits for the command result to learn the new object id, then polls once per minute until the progress counter at +0xc4 passes the limit at +0xc0 and binds the scene object.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x0c.c",
+      "function": "he_RunAction0x0c",
+      "module": "GOLDTL",
+      "va": "0x00573a80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x0c.c",
+      "function": "he_StartAction0x0c",
+      "module": "GOLDTL",
+      "va": "0x00573a10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) <= 0: the start time (creation + 1 minute) has passed."
+    },
+    {
+      "name": "cmd_status",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(f_c8): 0 pending, 1 done, 2 failed.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      }
+    },
+    {
+      "name": "progress_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_c4 (+0xc4) > f_c0 (+0xc0, set to 0x20)."
+    },
+    {
+      "name": "bound",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after d3_BindEntitySceneObject showed the finished object."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Wait for start",
+      "value": "0",
+      "doc": "The order exists but the object has not been requested yet. The action waits one minute after creation."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for create command",
+      "value": "1",
+      "doc": "Command id in +0xc8."
+    },
+    {
+      "id": "s2",
+      "label": "2 Building",
+      "value": "2",
+      "doc": "Object id in +0xb8, limit 0x20 in +0xc0, counter 0 in +0xc4."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who ordered the object no longer exists, so the order is void. Set by he_CancelInvalidBuildingAction; the next dispatch removes the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The building order is over, either with the finished object or without one. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "start_due",
+      "calls": [
+        "cm_SendSellObjekt"
+      ],
+      "doc": "The start delay is over and the new object is ordered from the server. cm_SendSellObjekt(+0xac, -1, +0xb4, 1, gm_ActiveTownIndex, 0) asks for one object of type +0xb4 in the container +0xac, without a seller (-1).",
+      "src": "he_RunAction0x0c.c:26"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "src": "he_RunAction0x0c.c:23",
+      "doc": "Still inside the one minute start delay. Nothing happens."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_status == 2",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x0c.c:40",
+      "doc": "The server refused to create the object, so the order is dropped without result."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "cmd_status == 1",
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_AddTime"
+      ],
+      "src": "he_RunAction0x0c.c:43",
+      "doc": "The object now exists. The action remembers its id and starts checking its build progress once per minute."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunAction0x0c.c:37",
+      "doc": "The create request is still travelling to the server and back."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "progress_done",
+      "actions": [
+        "bound = 1"
+      ],
+      "calls": [
+        "gm_ResolveEntityById",
+        "d3_BindEntitySceneObject",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x0c.c:57",
+      "doc": "The build counter passed its limit of 0x20 (32). The finished object is shown in the scene and the order ends."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The object is still under construction. The action looks again one game minute later: due_time advances by 1 minute per loop pass.",
+      "src": "he_RunAction0x0c.c:56"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x0c is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x0c.c:67",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "he_RunAction0x0c never increments +0xc4. No writer was found by grep in the game sources, so what makes progress_done true is unverified; it may arrive through the 0xa0 byte payload of cm_ExSetHE.",
+    "State -1 is freed like -2 (line 65) but no writer of -1 for this kind was found; it is left out of the state list.",
+    "In state 2 the loop at lines 54-62 calls he_FreeAction and then still evaluates gm_CompareGameTime on the cleared record before leaving."
+  ]
+}

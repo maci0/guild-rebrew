@@ -1,0 +1,320 @@
+{
+  "id": "runtime-m-alloc-block-lifecycle",
+  "title": "Tracked heap block lifecycle",
+  "level": 4,
+  "parent": "runtime-m-alloc-heap-lifecycle",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "Life of one heap block from m_alloc to m_FreeTracked. A block is tracked when a 16 byte slot holds its pointer, tag, size and group node. The call also maintains the global byte and block counters, their peaks and the per group statistics.",
+  "sources": [
+    {
+      "function": "m_alloc",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041db70",
+      "basis": "source"
+    },
+    {
+      "function": "m_FreeTracked",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041ddd0",
+      "basis": "source"
+    },
+    {
+      "function": "m_is_tracked",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041dd90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "heap_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_TrackedSlotArray != 0."
+    },
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 64,
+      "min": 0,
+      "doc": "Requested size in bytes."
+    },
+    {
+      "name": "malloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The CRT malloc returns memory."
+    },
+    {
+      "name": "new_group",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The tag has a ':' and no group node carries its prefix yet."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_AllocatedBlockCount < m_TrackedSlotCapacity."
+    },
+    {
+      "name": "balance",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_AllocationBalance: m_alloc calls minus m_FreeTracked calls."
+    },
+    {
+      "name": "blocks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_AllocatedBlockCount."
+    },
+    {
+      "name": "bytes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_AllocatedBytes."
+    },
+    {
+      "name": "peak_blocks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_PeakBlockCount."
+    },
+    {
+      "name": "peak_bytes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "m_PeakBytes."
+    },
+    {
+      "name": "groups",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Group nodes in the list. The root \"_main_:\" always exists."
+    },
+    {
+      "name": "block_size",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Size stored in the slot."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when m_alloc returned a pointer, 0 for a null result."
+    },
+    {
+      "name": "tracked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Result of m_is_tracked for this pointer."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "m_alloc(size, tag)",
+      "doc": "Game code asks for zero filled memory and tags the request with a \"group:purpose\" text used in leak reports."
+    },
+    {
+      "id": "free",
+      "label": "m_FreeTracked(ptr)",
+      "doc": "Game code returns a block it no longer needs."
+    },
+    {
+      "id": "is-tracked",
+      "label": "m_is_tracked(ptr)",
+      "doc": "Game code checks whether a pointer is a live block, used as a handle check by script commands."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Not allocated",
+      "doc": "No slot holds the pointer."
+    },
+    {
+      "id": "tracked",
+      "label": "Tracked",
+      "value": "slot.ptr == ptr",
+      "doc": "Memory is zero filled. Slot layout: +0 group node, +4 tag, +8 pointer, +0xc size. A block can in turn hold a pool of small fixed size records.",
+      "machine": "runtime-m-pool-block-lifecycle"
+    },
+    {
+      "id": "untracked",
+      "label": "Allocated without slot",
+      "doc": "All slots were in use. The memory is valid but the allocator cannot free it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "alloc",
+      "guard": "!heap_ready",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "m_alloc.c:513",
+      "doc": "The allocator is not set up (before client start or after exit), so the request yields no memory."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "alloc",
+      "guard": "size == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "m_alloc.c:523",
+      "doc": "A request for zero bytes yields no memory and is not counted."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "alloc",
+      "guard": "!malloc_ok",
+      "actions": [
+        "balance++",
+        "groups += new_group",
+        "ret = 0"
+      ],
+      "calls": [
+        "malloc",
+        "sprintf"
+      ],
+      "doc": "Formats \"Out of Memory Error: Malloc - Failed %s for %u bytes\". The balance and the group's call counter were already raised.",
+      "src": "m_alloc.c:580"
+    },
+    {
+      "from": "free",
+      "to": "tracked",
+      "event": "alloc",
+      "guard": "slot_free",
+      "actions": [
+        "balance++",
+        "groups += new_group",
+        "block_size = size",
+        "blocks++",
+        "bytes += size",
+        "peak_blocks = max(peak_blocks, blocks)",
+        "peak_bytes = max(peak_bytes, bytes)",
+        "ret = 1"
+      ],
+      "calls": [
+        "strchr",
+        "malloc"
+      ],
+      "doc": "Finds or creates the group node named by the tag prefix up to and including the first ':', zero fills the block, takes the first slot with a null pointer and updates global and group totals and peaks.",
+      "src": "m_alloc.c:635"
+    },
+    {
+      "from": "free",
+      "to": "untracked",
+      "event": "alloc",
+      "actions": [
+        "balance++",
+        "groups += new_group",
+        "ret = 1"
+      ],
+      "calls": [
+        "malloc"
+      ],
+      "doc": "No free slot. The pointer is returned without being recorded.",
+      "src": "m_alloc.c:661"
+    },
+    {
+      "from": "tracked",
+      "to": "free",
+      "event": "free",
+      "actions": [
+        "balance--",
+        "blocks--",
+        "bytes -= block_size",
+        "block_size = 0"
+      ],
+      "calls": [
+        "free"
+      ],
+      "doc": "The game no longer needs this memory and gives it back. Clears the slot pointer, frees the memory and lowers the global and the group counts and byte totals.",
+      "src": "m_alloc.c:797"
+    },
+    {
+      "from": "untracked",
+      "to": "untracked",
+      "event": "free",
+      "actions": [
+        "balance--"
+      ],
+      "doc": "The pointer is not found in the slot table. The function returns without freeing.",
+      "src": "m_alloc.c:794"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "free",
+      "actions": [
+        "balance--"
+      ],
+      "doc": "Double free or foreign pointer: only the balance changes. A null pointer returns before that (m_alloc.c:782).",
+      "src": "m_alloc.c:794"
+    },
+    {
+      "from": "tracked",
+      "to": "tracked",
+      "event": "is-tracked",
+      "actions": [
+        "tracked = 1"
+      ],
+      "src": "m_alloc.c:723",
+      "doc": "The pointer is known to the allocator, so callers may treat it as a valid game object handle."
+    },
+    {
+      "from": "untracked",
+      "to": "untracked",
+      "event": "is-tracked",
+      "actions": [
+        "tracked = 0"
+      ],
+      "src": "m_alloc.c:723",
+      "doc": "The pointer has no slot, so the allocator does not recognise it even though the memory is valid."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "is-tracked",
+      "actions": [
+        "tracked = 0"
+      ],
+      "src": "m_alloc.c:723",
+      "doc": "The pointer was freed or never came from the allocator and is reported as unknown."
+    }
+  ],
+  "notes": [
+    "m_is_tracked(0) returns 1 (m_alloc.c:725). Script commands such as SetEmitterFlags use it as their handle check.",
+    "A tag prefix of 16 or more characters formats the warning \"m_alloc_debug: GroupInformation too long: %s\" and is still copied into a 16 byte stack buffer (m_alloc.c:532).",
+    "SERVER: the untracked case raises the fatal error \"No more free memory slots...\" and m_FreeTracked logs \"Memory freed more than once or tried to free invalid pointer\" and raises \"Memory-Underflow Error\" when the byte total goes negative (m_alloc.c:663, m_alloc.c:755, m_alloc.c:774). SERVERDE keeps the log line but not the fatal errors.",
+    "Group nodes are never removed before shutdown, so the groups variable only grows."
+  ]
+}

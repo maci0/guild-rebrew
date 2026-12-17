@@ -1,0 +1,203 @@
+{
+  "id": "runtime-dd-device-enum",
+  "title": "GOLD Direct3D device list callback",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "protocol",
+  "summary": "GOLD edition only. dd_EnumDevicesCallback is called once per Direct3D device. It keeps a device when it can render at the wanted colour depth, is not a mono (ramp) device and has triangle capabilities, copies its GUID, description, name and capability block into the next free entry of dd_Devices, and stops the enumeration after eight entries.",
+  "stateVar": "dd_DeviceCount",
+  "sources": [
+    {
+      "function": "dd_EnumDevicesCallback",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
+      "module": "GOLD",
+      "va": "0x0041c460",
+      "status": "STUB",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hardware",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hardware description has a colour model (field +8 nonzero), so the device is hardware accelerated."
+    },
+    {
+      "name": "depth_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The render bit depth mask at +0x9c of the chosen description contains the wanted depth."
+    },
+    {
+      "name": "mono",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The colour model at +8 of the chosen description is 1."
+    },
+    {
+      "name": "tricaps",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x40 at +4 of the chosen description is set."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "dd_DeviceCount."
+    },
+    {
+      "name": "kept_software",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The last kept device was marked as software (bit 4 of byte 0x30d in its entry)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Callback result: 1 continues the enumeration, 0 ends it."
+    }
+  ],
+  "events": [
+    {
+      "id": "device",
+      "label": "dd_EnumDevicesCallback(guid, desc, name, hw, sw, depth)",
+      "doc": "Direct3D reports one device with its hardware and software descriptions."
+    }
+  ],
+  "initial": "collecting",
+  "states": [
+    {
+      "id": "collecting",
+      "label": "Collecting devices",
+      "value": "dd_DeviceCount < 8",
+      "doc": "The device table has room. Each suitable device is added."
+    },
+    {
+      "id": "full",
+      "label": "Table full",
+      "value": "dd_DeviceCount == 8",
+      "doc": "Eight devices are stored. The callback has told Direct3D to stop.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "hardware && !depth_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A hardware device that cannot render at the wanted colour depth is skipped.",
+      "src": "0x0041c486"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "hardware && mono",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A hardware device with the mono colour model is skipped.",
+      "src": "0x0041c497"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "hardware && !tricaps",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A hardware device without triangle capabilities is skipped.",
+      "src": "0x0041c4a6"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "!hardware && !depth_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A software device that cannot render at the wanted colour depth is skipped.",
+      "src": "0x0041c59d"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "!hardware && mono",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The software ramp device (mono colour model) is skipped.",
+      "src": "0x0041c5ab"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "guard": "!hardware && !tricaps",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A software device without triangle capabilities is skipped.",
+      "src": "0x0041c5bd"
+    },
+    {
+      "from": "collecting",
+      "to": "full",
+      "event": "device",
+      "guard": "count == 7",
+      "actions": [
+        "count++",
+        "kept_software = !hardware",
+        "ret = 0"
+      ],
+      "calls": [
+        "dd_GetBitDepthFlag",
+        "dd_ExtractDeviceCaps"
+      ],
+      "doc": "The eighth suitable device fills the table and the callback asks Direct3D to stop.",
+      "src": "0x0041c6d7"
+    },
+    {
+      "from": "collecting",
+      "to": "collecting",
+      "event": "device",
+      "actions": [
+        "count++",
+        "kept_software = !hardware",
+        "ret = 1"
+      ],
+      "calls": [
+        "dd_GetBitDepthFlag",
+        "dd_ExtractDeviceCaps"
+      ],
+      "doc": "A suitable device is stored in the next 0x338 byte entry: GUID, description, name and 0xfc bytes of capabilities. The device selection dialog fills its list this way.",
+      "src": "0x0041c6c9"
+    }
+  ],
+  "notes": [
+    "The function is STUB in the reconstruction, so the native GOLD code is the evidence: hardware branch rejections at 0x0041c486, 0x0041c494, 0x0041c4a2, software branch from 0x0041c592 with rejections at 0x0041c59d, 0x0041c5ab, 0x0041c5bd, the count increment at 0x0041c6c9 and the compare with 8 at 0x0041c6d7.",
+    "The field meanings (colour model, render bit depth, triangle capability flag 0x40) follow the layout of the Direct3D device description structure and the C draft of the function. They were not confirmed through debug strings.",
+    "Unverified remainder: the copy steps of the hardware branch (0x0041c4b4 to 0x0041c592) were not read instruction by instruction. Both branches meet at the shared count increment.",
+    "The callers set dd_DeviceCount to 0 before each enumeration (dd_SelectDeviceDialogProc.c:112, dd_SelectDeviceDialogProc.c:190, d3_SelectBaseMorphSlot.c:191). The model covers one enumeration."
+  ]
+}

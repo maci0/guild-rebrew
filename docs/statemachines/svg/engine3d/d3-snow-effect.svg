@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 364" width="587" height="364" role="img" aria-labelledby="t d" data-machine="d3-snow-effect" data-body="0 74 587 290">
+<title id="t">Snow effect lifecycle</title><desc id="d">The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="587" height="364" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · engine3d · 3 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Snow effect lifecycle</text>
+<line class="fa-rule" x1="24" y1="66" x2="277.5" y2="66"/><line class="fa-rule" x1="309.5" y1="66" x2="563" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="293.5" cy="66.0" r="7"/><circle cx="293.5" cy="66.0" r="2.4"/><line x1="300.5" y1="66.0" x2="303.5" y2="66.0"/><line x1="298.4" y1="70.9" x2="300.6" y2="73.1"/><line x1="293.5" y1="73.0" x2="293.5" y2="76.0"/><line x1="288.6" y1="70.9" x2="286.4" y2="73.1"/><line x1="286.5" y1="66.0" x2="283.5" y2="66.0"/><line x1="288.6" y1="61.1" x2="286.4" y2="58.9"/><line x1="293.5" y1="59.0" x2="293.5" y2="56.0"/><line x1="298.4" y1="61.1" x2="300.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M141.0,146.0 C141.0,146.0 141.0,175.0 141.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M141.0,146.0 C141.0,146.0 141.0,175.0 141.0,204.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M164.0,204.0 C207.0,175.0 207.0,160.5 207.0,149.2 C207.0,137.8 207.0,129.7 207.0,119.5 C207.0,109.3 207.0,97.0 207.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M164.0,204.0 C207.0,175.0 207.0,160.5 207.0,149.2 C207.0,137.8 207.0,129.7 207.0,119.5 C207.0,109.3 207.0,97.0 207.0,68.0"/>
+<rect class="fa-lbg" x="179.0" y="126.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="206.5" y="140.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M230.0,68.0 C288.0,97.0 288.0,111.5 288.0,120.4 C288.0,129.3 288.0,132.7 288.0,136.0 C288.0,139.3 288.0,142.7 288.0,151.6 C288.0,160.5 288.0,175.0 188.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M230.0,68.0 C288.0,97.0 288.0,111.5 288.0,120.4 C288.0,129.3 288.0,132.7 288.0,136.0 C288.0,139.3 288.0,142.7 288.0,151.6 C288.0,160.5 288.0,175.0 188.0,204.0"/>
+<rect class="fa-lbg" x="248.0" y="126.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="287.5" y="140.0" text-anchor="middle">[!info_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M185.0,68.0 C64.0,97.0 64.0,111.5 64.0,120.4 C64.0,129.3 64.0,132.7 64.0,136.0 C64.0,139.3 64.0,142.7 64.0,151.6 C64.0,160.5 64.0,175.0 117.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M185.0,68.0 C64.0,97.0 64.0,111.5 64.0,120.4 C64.0,129.3 64.0,132.7 64.0,136.0 C64.0,139.3 64.0,142.7 64.0,151.6 C64.0,160.5 64.0,175.0 117.0,204.0"/>
+<rect class="fa-lbg" x="24.0" y="126.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="63.5" y="140.0" text-anchor="middle">[!list_ok]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M252.0,68.0 C406.0,97.0 406.0,111.5 406.0,120.4 C406.0,129.3 406.0,132.7 406.0,136.0 C406.0,139.3 406.0,142.7 406.0,151.6 C406.0,160.5 406.0,175.0 492.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M252.0,68.0 C406.0,97.0 406.0,111.5 406.0,120.4 C406.0,129.3 406.0,132.7 406.0,136.0 C406.0,139.3 406.0,142.7 406.0,151.6 C406.0,160.5 406.0,175.0 492.0,204.0"/>
+<rect class="fa-lbg" x="341.0" y="126.0" width="130" height="20" rx="4"/>
+<text class="fa-ac" x="406.0" y="140.0" text-anchor="middle">/ active = count …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M421.0,228.8 C411.0,228.8 408.0,231.9 408.0,235.0 C408.0,238.1 411.0,241.2 421.0,241.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M421.0,228.8 C411.0,228.8 408.0,231.9 408.0,235.0 C408.0,238.1 411.0,241.2 421.0,241.2"/>
+<rect class="fa-lbg" x="317.0" y="225.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="361.0" y="239.0" text-anchor="middle">set-options</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M421.0,216.4 C303.0,216.4 300.0,225.7 300.0,235.0 C300.0,244.3 303.0,253.6 421.0,253.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M421.0,216.4 C303.0,216.4 300.0,225.7 300.0,235.0 C300.0,244.3 303.0,253.6 421.0,253.6"/>
+<rect class="fa-lbg" x="242.0" y="225.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="269.5" y="239.0" text-anchor="middle">update</text>
+</g>
+<circle class="fa-dot" cx="141" cy="138" r="6"/>
+<g class="fa-state fa-initial" data-id="absent">
+<rect x="93" y="204" width="119" height="44" rx="22"/>
+<text x="152.5" y="231" text-anchor="middle">No effect</text>
+</g>
+<g class="fa-state fa-choice" data-id="alloc">
+<rect x="163" y="24" width="111" height="44" rx="22"/>
+<text x="218.5" y="51" text-anchor="middle">Allocate</text>
+</g>
+<g class="fa-state fa-sub" data-id="alive" data-child="d3-snow-effect-options">
+<rect x="421" y="204" width="142" height="62" rx="31"/>
+<text x="492" y="231" text-anchor="middle">Effect alive</text>
+<text class="fa-child" x="492" y="249" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

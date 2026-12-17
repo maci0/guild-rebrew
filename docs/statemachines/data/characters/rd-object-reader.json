@@ -1,0 +1,381 @@
+{
+  "id": "rd-object-reader",
+  "title": "Scene object record reader (rd_object)",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "dispatcher",
+  "summary": "rd_object reads one object record from a scene stream and recurses into its child and sibling records. The object kind selects which field block follows the header. The stream version gates most optional fields.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/rd_object.c",
+      "function": "rd_object",
+      "module": "GOLDTL",
+      "va": "0x00447110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "version_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Stream version is 0x3a6c000b or newer."
+    },
+    {
+      "name": "present",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Presence byte of the record."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "values": {
+        "0": "kind 0",
+        "1": "hidden",
+        "2": "node",
+        "3": "camera",
+        "4": "model",
+        "5": "light 5",
+        "6": "light 6",
+        "7": "light 7",
+        "8": "light 8",
+        "9": "unknown"
+      },
+      "doc": "Object kind after spawning."
+    },
+    {
+      "name": "has_child",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Child byte after the record."
+    },
+    {
+      "name": "has_sibling",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Sibling byte after the child subtree."
+    },
+    {
+      "name": "placeholder",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A STRANGEFUCK placeholder object stands in for an absent record."
+    },
+    {
+      "name": "returned_object",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The call returns an object pointer."
+    }
+  ],
+  "events": [
+    {
+      "id": "read",
+      "label": "rd_object()",
+      "doc": "The scene loader reads the next object record from a scene file."
+    },
+    {
+      "id": "next",
+      "label": "next step",
+      "doc": "The reader moves on to the next part of the record."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not reading",
+      "doc": "No object record is being read."
+    },
+    {
+      "id": "header",
+      "label": "Header read, object spawned",
+      "doc": "Name, two aux dwords by version, type and hidden marker."
+    },
+    {
+      "id": "mesh",
+      "label": "Hidden or model block",
+      "doc": "Flag bytes and model or LOD names.",
+      "value": "1, 4"
+    },
+    {
+      "id": "transform",
+      "label": "Position and rotation block",
+      "doc": "Shared tail of kinds 1 to 4.",
+      "value": "2, 3"
+    },
+    {
+      "id": "kind0",
+      "label": "Kind 0 block",
+      "value": "0",
+      "doc": "The record describes a plain node with position and rotation."
+    },
+    {
+      "id": "light",
+      "label": "Light block",
+      "doc": "Light slots, 7 per object.",
+      "value": "5..8"
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown kind",
+      "doc": "Reports \"Unkown Object-Type in rd_object()!\"."
+    },
+    {
+      "id": "placeholder-node",
+      "label": "Placeholder for an absent record",
+      "doc": "The file marks the record as absent, so an empty node stands in for it."
+    },
+    {
+      "id": "children",
+      "label": "Child subtree",
+      "doc": "The objects that hang below this object are read."
+    },
+    {
+      "id": "siblings",
+      "label": "Sibling chain",
+      "doc": "The objects that follow this object on the same level are read."
+    },
+    {
+      "id": "finish",
+      "label": "Events and pick mask",
+      "doc": "The object's events and its mouse pick mask are read and the object is complete."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "read",
+      "guard": "!version_ok",
+      "actions": [
+        "returned_object = 0"
+      ],
+      "src": "rd_object.c:75",
+      "doc": "The file version is not supported, so no object is created."
+    },
+    {
+      "from": "idle",
+      "to": "header",
+      "event": "read",
+      "guard": "present",
+      "actions": [
+        "placeholder = 0"
+      ],
+      "calls": [
+        "vfs_ReadByte",
+        "vfs_ReadCString",
+        "d3_SpawnObject"
+      ],
+      "doc": "Versions before 0x3a6c00a6 map the stored type 0..8 to a kind; later versions store the kind.",
+      "src": "rd_object.c:129"
+    },
+    {
+      "from": "idle",
+      "to": "placeholder-node",
+      "event": "read",
+      "actions": [
+        "placeholder = 1"
+      ],
+      "calls": [
+        "d3_SpawnObject"
+      ],
+      "src": "rd_object.c:358",
+      "doc": "The record is marked absent and an empty node is created in its place."
+    },
+    {
+      "from": "header",
+      "to": "mesh",
+      "event": "next",
+      "guard": "kind == 1 || kind == 4",
+      "src": "rd_object.c:138",
+      "doc": "The object is a mesh, so the mesh data follows."
+    },
+    {
+      "from": "header",
+      "to": "transform",
+      "event": "next",
+      "guard": "kind == 2 || kind == 3",
+      "src": "rd_object.c:206",
+      "doc": "The object is a transform node, so position and rotation follow."
+    },
+    {
+      "from": "header",
+      "to": "kind0",
+      "event": "next",
+      "guard": "kind == 0",
+      "src": "rd_object.c:224",
+      "doc": "The object is a plain node without a look of its own. Only its position and rotation follow."
+    },
+    {
+      "from": "header",
+      "to": "light",
+      "event": "next",
+      "guard": "kind >= 5 && kind <= 8",
+      "src": "rd_object.c:235",
+      "doc": "The object is a light, so the light settings follow."
+    },
+    {
+      "from": "header",
+      "to": "unknown",
+      "event": "next",
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "src": "rd_object.c:342",
+      "doc": "The object kind is unknown. The game reports it and reads no kind data."
+    },
+    {
+      "from": "mesh",
+      "to": "transform",
+      "event": "next",
+      "calls": [
+        "d3_LoadModel",
+        "d3_AttachCachedModelParts",
+        "d3_AddObjectDrawData"
+      ],
+      "doc": "Falls through to the transform block.",
+      "src": "rd_object.c:208"
+    },
+    {
+      "from": "transform",
+      "to": "children",
+      "event": "next",
+      "calls": [
+        "vfs_ReadVec3",
+        "d3_SetObjectRotation",
+        "d3_SetNodePosition"
+      ],
+      "src": "rd_object.c:345",
+      "doc": "The transform is applied and the reader goes on to the children."
+    },
+    {
+      "from": "kind0",
+      "to": "children",
+      "event": "next",
+      "calls": [
+        "vfs_ReadDword",
+        "vfs_ReadVec3",
+        "d3_SetObjectRotation",
+        "d3_SetNodePosition"
+      ],
+      "src": "rd_object.c:345",
+      "doc": "The plain node's data is applied and the reader goes on to the children."
+    },
+    {
+      "from": "light",
+      "to": "children",
+      "event": "next",
+      "calls": [
+        "d3_GetSceneVersionSlotCount",
+        "vfs_ReadDword",
+        "vfs_ReadVec3"
+      ],
+      "doc": "Missing light slots up to 7 are filled from the last one read.",
+      "src": "rd_object.c:345"
+    },
+    {
+      "from": "unknown",
+      "to": "children",
+      "event": "next",
+      "src": "rd_object.c:345",
+      "doc": "Nothing was read for the unknown kind and the reader goes on to the children."
+    },
+    {
+      "from": "placeholder-node",
+      "to": "children",
+      "event": "next",
+      "src": "rd_object.c:366",
+      "doc": "The empty node has no data of its own and the reader goes on to the children."
+    },
+    {
+      "from": "children",
+      "to": "siblings",
+      "event": "next",
+      "guard": "has_child",
+      "calls": [
+        "rd_object",
+        "d3_AttachSceneNode",
+        "d3_RegisterSceneObjectTl"
+      ],
+      "src": "rd_object.c:368",
+      "doc": "The object has children, which are read and attached below it."
+    },
+    {
+      "from": "children",
+      "to": "siblings",
+      "event": "next",
+      "calls": [
+        "d3_RegisterSceneObjectTl"
+      ],
+      "doc": "A root object that is not a placeholder is registered with the scene.",
+      "src": "rd_object.c:370"
+    },
+    {
+      "from": "siblings",
+      "to": "finish",
+      "event": "next",
+      "guard": "placeholder && !has_child && !has_sibling",
+      "actions": [
+        "returned_object = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "An empty placeholder is freed and the call returns null.",
+      "src": "rd_object.c:378"
+    },
+    {
+      "from": "siblings",
+      "to": "finish",
+      "event": "next",
+      "guard": "has_sibling",
+      "actions": [
+        "returned_object = 1"
+      ],
+      "calls": [
+        "rd_object",
+        "d3_AppendObjectSibling"
+      ],
+      "src": "rd_object.c:375",
+      "doc": "More objects follow on the same level, which are read and chained to this one."
+    },
+    {
+      "from": "siblings",
+      "to": "finish",
+      "event": "next",
+      "actions": [
+        "returned_object = 1"
+      ],
+      "src": "rd_object.c:381",
+      "doc": "No further object follows on this level."
+    },
+    {
+      "from": "finish",
+      "to": "idle",
+      "event": "next",
+      "calls": [
+        "d3_ReadObjectEvents",
+        "d3_LoadTextureSurfaceTl"
+      ],
+      "doc": "Events are read from version 0x3a6c00a7. The pick mask is 0 for typed objects whose scene kind is not 2, 3 or 4 and -1 otherwise. With the resources argument set, the textures of up to three LODs are loaded.",
+      "src": "rd_object.c:413"
+    }
+  ],
+  "notes": [
+    "GOLD rd_object (0x0044abb0, 3432 bytes) is a STUB in C and was not reversed here; this machine describes GOLDTL 0x00447110 and GOLDDETL 0x0043e890, both RELOC. Unverified remainder: the whole GOLD variant.",
+    "A hidden marker makes the object invisible and prefixes its name with '!'.",
+    "Kind numbers: d3_OBJECT_HIDDEN 1, d3_OBJECT_CAMERA 3, d3_OBJECT_MODEL 4 (object_kinds.h).",
+    "The model block has two formats: from version 0x3a6c00a4 one optional LOD name, before that a list of model names plus a shadow model."
+  ]
+}

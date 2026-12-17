@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 830 628" width="830" height="628" role="img" aria-labelledby="t d" data-machine="cut-prozess-punishment" data-body="0 74 830 554">
+<title id="t">Carrying out a sentence</title><desc id="d">Turns the sentence of the judge into consequences for the convicted person. The hosting machine sends the needed commands.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="830" height="628" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · cutscenes · 8 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Carrying out a sentence</text>
+<line class="fa-rule" x1="24" y1="66" x2="399" y2="66"/><line class="fa-rule" x1="431" y1="66" x2="806" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="415.0" cy="66.0" r="7"/><circle cx="415.0" cy="66.0" r="2.4"/><line x1="422.0" y1="66.0" x2="425.0" y2="66.0"/><line x1="419.9" y1="70.9" x2="422.1" y2="73.1"/><line x1="415.0" y1="73.0" x2="415.0" y2="76.0"/><line x1="410.1" y1="70.9" x2="407.9" y2="73.1"/><line x1="408.0" y1="66.0" x2="405.0" y2="66.0"/><line x1="410.1" y1="61.1" x2="407.9" y2="58.9"/><line x1="415.0" y1="59.0" x2="415.0" y2="56.0"/><line x1="419.9" y1="61.1" x2="422.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M535.0,187.0 C535.0,187.0 564.0,181.4 593.0,131.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M535.0,187.0 C535.0,187.0 564.0,181.4 593.0,131.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M593.0,120.0 C564.0,139.0 549.5,139.0 521.8,139.0 C494.2,139.0 453.3,139.0 412.5,139.0 C371.7,139.0 330.8,139.0 297.9,139.0 C265.0,139.0 240.0,139.0 190.0,263.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M593.0,120.0 C564.0,139.0 549.5,139.0 521.8,139.0 C494.2,139.0 453.3,139.0 412.5,139.0 C371.7,139.0 330.8,139.0 297.9,139.0 C265.0,139.0 240.0,139.0 190.0,263.0"/>
+<rect class="fa-lbg" x="358.5" y="128.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="412.5" y="142.0" text-anchor="middle">sentence-given</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M190.0,271.0 C240.0,271.0 313.8,271.0 375.2,271.0 C436.7,271.0 485.8,271.0 517.7,271.0 C549.5,271.0 564.0,271.0 593.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,271.0 C240.0,271.0 313.8,271.0 375.2,271.0 C436.7,271.0 485.8,271.0 517.7,271.0 C549.5,271.0 564.0,271.0 593.0,268.0"/>
+<rect class="fa-lbg" x="303.0" y="260.0" width="219" height="20" rx="4"/>
+<text class="fa-gd" x="412.5" y="274.0" text-anchor="middle">[sentence == 0 || sentence == 2]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M190.0,283.0 C240.0,411.0 265.0,411.0 297.9,411.0 C330.8,411.0 371.7,411.0 412.5,411.0 C453.3,411.0 494.2,411.0 521.8,411.0 C549.5,411.0 564.0,411.0 593.0,423.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,283.0 C240.0,411.0 265.0,411.0 297.9,411.0 C330.8,411.0 371.7,411.0 412.5,411.0 C453.3,411.0 494.2,411.0 521.8,411.0 C549.5,411.0 564.0,411.0 593.0,423.0"/>
+<rect class="fa-lbg" x="319.0" y="393.0" width="187" height="34" rx="4"/>
+<text class="fa-gd" x="412.5" y="407.0" text-anchor="middle">[sentence == 1]</text>
+<text class="fa-ac" x="412.5" y="421.0" text-anchor="middle">/ fine = wealth * 3 / 100 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M190.0,279.0 C240.0,362.0 265.0,362.0 297.9,362.0 C330.8,362.0 371.7,362.0 412.5,362.0 C453.3,362.0 494.2,362.0 521.8,362.0 C549.5,362.0 564.0,362.0 593.0,409.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,279.0 C240.0,362.0 265.0,362.0 297.9,362.0 C330.8,362.0 371.7,362.0 412.5,362.0 C453.3,362.0 494.2,362.0 521.8,362.0 C549.5,362.0 564.0,362.0 593.0,409.0"/>
+<rect class="fa-lbg" x="319.0" y="344.0" width="187" height="34" rx="4"/>
+<text class="fa-gd" x="412.5" y="358.0" text-anchor="middle">[sentence == 3]</text>
+<text class="fa-ac" x="412.5" y="372.0" text-anchor="middle">/ fine = wealth * 3 / 100 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M190.0,275.0 C240.0,313.0 265.0,313.0 297.9,313.0 C330.8,313.0 371.7,313.0 412.5,313.0 C453.3,313.0 494.2,313.0 521.8,313.0 C549.5,313.0 564.0,313.0 593.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,275.0 C240.0,313.0 265.0,313.0 297.9,313.0 C330.8,313.0 371.7,313.0 412.5,313.0 C453.3,313.0 494.2,313.0 521.8,313.0 C549.5,313.0 564.0,313.0 593.0,342.0"/>
+<rect class="fa-lbg" x="290.0" y="295.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="412.5" y="309.0" text-anchor="middle">[sentence == 4 || sentence == 6 ||…]</text>
+<text class="fa-ac" x="412.5" y="323.0" text-anchor="middle">/ block_term = sentence / 2 - 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M190.0,255.0 C240.0,73.0 265.0,73.0 297.9,73.0 C330.8,73.0 371.7,73.0 412.5,73.0 C453.3,73.0 494.2,73.0 521.8,73.0 C549.5,73.0 564.0,73.0 593.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,255.0 C240.0,73.0 265.0,73.0 297.9,73.0 C330.8,73.0 371.7,73.0 412.5,73.0 C453.3,73.0 494.2,73.0 521.8,73.0 C549.5,73.0 564.0,73.0 593.0,46.0"/>
+<rect class="fa-lbg" x="357.0" y="62.0" width="111" height="20" rx="4"/>
+<text class="fa-gd" x="412.5" y="76.0" text-anchor="middle">[sentence == 5]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M190.0,267.0 C240.0,236.0 265.0,236.0 297.9,236.0 C330.8,236.0 371.7,236.0 412.5,236.0 C453.3,236.0 494.2,236.0 521.8,236.0 C549.5,236.0 564.0,236.0 593.0,194.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,267.0 C240.0,236.0 265.0,236.0 297.9,236.0 C330.8,236.0 371.7,236.0 412.5,236.0 C453.3,236.0 494.2,236.0 521.8,236.0 C549.5,236.0 564.0,236.0 593.0,194.0"/>
+<rect class="fa-lbg" x="357.0" y="225.0" width="111" height="20" rx="4"/>
+<text class="fa-gd" x="412.5" y="239.0" text-anchor="middle">[sentence == 7]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M190.0,291.0 C240.0,509.0 265.0,509.0 300.3,509.0 C335.7,509.0 381.3,509.0 438.4,509.0 C495.5,509.0 564.0,509.0 593.0,509.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,291.0 C240.0,509.0 265.0,509.0 300.3,509.0 C335.7,509.0 381.3,509.0 438.4,509.0 C495.5,509.0 564.0,509.0 593.0,509.0"/>
+<rect class="fa-lbg" x="312.5" y="491.0" width="200" height="34" rx="4"/>
+<text class="fa-gd" x="412.5" y="505.0" text-anchor="middle">[sentence == 9 &amp;&amp; has_office]</text>
+<text class="fa-ac" x="412.5" y="519.0" text-anchor="middle">/ block_term = 255</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M190.0,287.0 C240.0,460.0 265.0,460.0 297.9,460.0 C330.8,460.0 371.7,460.0 412.5,460.0 C453.3,460.0 494.2,460.0 521.8,460.0 C549.5,460.0 564.0,460.0 593.0,489.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,287.0 C240.0,460.0 265.0,460.0 297.9,460.0 C330.8,460.0 371.7,460.0 412.5,460.0 C453.3,460.0 494.2,460.0 521.8,460.0 C549.5,460.0 564.0,460.0 593.0,489.0"/>
+<rect class="fa-lbg" x="347.5" y="442.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="412.5" y="456.0" text-anchor="middle">[sentence == 9]</text>
+<text class="fa-ac" x="412.5" y="470.0" text-anchor="middle">/ block_term = 255</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M190.0,259.0 C240.0,105.0 265.0,105.0 297.9,105.0 C330.8,105.0 371.7,105.0 412.5,105.0 C453.3,105.0 494.2,105.0 521.8,105.0 C549.5,105.0 564.0,105.0 593.0,109.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,259.0 C240.0,105.0 265.0,105.0 297.9,105.0 C330.8,105.0 371.7,105.0 412.5,105.0 C453.3,105.0 494.2,105.0 521.8,105.0 C549.5,105.0 564.0,105.0 593.0,109.0"/>
+</g>
+<circle class="fa-dot" cx="527" cy="187" r="6"/>
+<g class="fa-state fa-initial" data-id="waiting">
+<rect x="593" y="98" width="213" height="44" rx="22"/>
+<text x="699.5" y="125" text-anchor="middle">Awaiting the sentence</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="24" y="251" width="166" height="44" rx="22"/>
+<text x="107" y="278" text-anchor="middle">Which sentence?</text>
+</g>
+<g class="fa-state fa-final" data-id="public">
+<rect x="593" y="246" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="596.5" y="249.5" width="97" height="37" rx="18.5"/>
+<text x="645" y="273" text-anchor="middle">Pillory</text>
+</g>
+<g class="fa-state fa-final" data-id="fined">
+<rect x="593" y="394" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="596.5" y="397.5" width="97" height="37" rx="18.5"/>
+<text x="645" y="421" text-anchor="middle">Fine</text>
+</g>
+<g class="fa-state fa-final" data-id="blocked">
+<rect x="593" y="320" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="596.5" y="323.5" width="112" height="37" rx="18.5"/>
+<text x="652.5" y="347" text-anchor="middle">Locked up</text>
+</g>
+<g class="fa-state fa-final" data-id="dismissed">
+<rect x="593" y="24" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="596.5" y="27.5" width="128" height="37" rx="18.5"/>
+<text x="660.5" y="51" text-anchor="middle">Office lost</text>
+</g>
+<g class="fa-state fa-final" data-id="demoted">
+<rect x="593" y="172" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="596.5" y="175.5" width="128" height="37" rx="18.5"/>
+<text x="660.5" y="199" text-anchor="middle">Lower title</text>
+</g>
+<g class="fa-state fa-final fa-sub" data-id="condemned" data-child="cut-hinrichtung">
+<rect x="593" y="468" width="189" height="62" rx="31"/>
+<rect class="fa-inner" x="596.5" y="471.5" width="182" height="55" rx="27.5"/>
+<text x="687.5" y="495" text-anchor="middle">Condemned to death</text>
+<text class="fa-child" x="687.5" y="513" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

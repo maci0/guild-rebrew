@@ -1,0 +1,187 @@
+{
+  "id": "ai-target-search",
+  "title": "Search for eligible target persons",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_CollectEligibleEntities gathers up to 'count' persons that an action of the given kind may target. The current feud target is taken first if it passes the filter. The rest are found by probing the 768 entity slots from a random start with a random step, at most 768 probes per person. A person must pass gm_MatchesTargetFilter, lie inside the favor window if one is given, and hold an office whose level is within 'range' of the searcher's.",
+  "sources": [
+    {
+      "function": "ai_CollectEligibleEntities",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectEligibleEntities.c",
+      "module": "GOLDTL",
+      "va": "0x004a5c40",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Number of persons wanted.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "feud_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A feud target is published and passes the target filter."
+    },
+    {
+      "name": "hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The probe loop found a person that passes filter, favor window and office level distance."
+    },
+    {
+      "name": "have",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Persons collected so far; the return value.",
+      "min": 0,
+      "max": 8
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "ai_CollectEligibleEntities(...)",
+      "doc": "A start routine needs targets (seen in ai_StartBlutrache)."
+    },
+    {
+      "id": "probe",
+      "label": "search one more person",
+      "doc": "One pass of the outer loop, up to 768 probes."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No search",
+      "doc": "The output array holds whatever the last search left."
+    },
+    {
+      "id": "searching",
+      "label": "Probing entity slots",
+      "doc": "Already found persons are excluded from later probes by adding them to the filter's exclusion list."
+    },
+    {
+      "id": "complete",
+      "label": "All found",
+      "doc": "The wanted number of persons was collected."
+    },
+    {
+      "id": "short",
+      "label": "Ran out of candidates",
+      "doc": "A full sweep found nobody else; the caller gets fewer persons than asked for."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "searching",
+      "event": "collect",
+      "guard": "feud_ok && count > 1",
+      "actions": [
+        "have = 1"
+      ],
+      "calls": [
+        "gm_MatchesTargetFilter",
+        "amt_GetRoleLevel"
+      ],
+      "doc": "The rival of the current feud is always the first choice.",
+      "src": "ai_CollectEligibleEntities.c:47"
+    },
+    {
+      "from": "*",
+      "to": "complete",
+      "event": "collect",
+      "guard": "feud_ok && count == 1",
+      "actions": [
+        "have = 1"
+      ],
+      "returns": "have",
+      "doc": "Only one person was wanted and the feud target fits.",
+      "src": "ai_CollectEligibleEntities.c:59"
+    },
+    {
+      "from": "*",
+      "to": "complete",
+      "event": "collect",
+      "guard": "count == 0",
+      "actions": [
+        "have = 0"
+      ],
+      "returns": "have",
+      "doc": "The caller wants no persons, so nobody is looked for. The function returns 0.",
+      "src": "ai_CollectEligibleEntities.c:59"
+    },
+    {
+      "from": "*",
+      "to": "searching",
+      "event": "collect",
+      "actions": [
+        "have = 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "No feud target applies; the random probing starts.",
+      "src": "ai_CollectEligibleEntities.c:59"
+    },
+    {
+      "from": "searching",
+      "to": "short",
+      "event": "probe",
+      "guard": "!hit",
+      "returns": "have",
+      "doc": "768 probes found no further person.",
+      "src": "ai_CollectEligibleEntities.c:89"
+    },
+    {
+      "from": "searching",
+      "to": "complete",
+      "event": "probe",
+      "guard": "have + 1 >= count",
+      "actions": [
+        "have++"
+      ],
+      "calls": [
+        "gm_MatchesTargetFilter",
+        "gm_CalcEntityFavor",
+        "amt_GetRoleLevel"
+      ],
+      "returns": "have",
+      "doc": "The last wanted person was found.",
+      "src": "ai_CollectEligibleEntities.c:92"
+    },
+    {
+      "from": "searching",
+      "to": "searching",
+      "event": "probe",
+      "actions": [
+        "have++"
+      ],
+      "calls": [
+        "gm_MatchesTargetFilter",
+        "gm_CalcEntityFavor",
+        "amt_GetRoleLevel"
+      ],
+      "doc": "A person was found and more are wanted.",
+      "src": "ai_CollectEligibleEntities.c:92"
+    }
+  ],
+  "notes": [
+    "The favor window is only applied when it is narrower than 0..100 and min < max (ai_CollectEligibleEntities.c:55).",
+    "Only the most recently found person and the searcher are written into the exclusion slots as coded (ai_CollectEligibleEntities.c:62 to 67); earlier entries stay from previous iterations.",
+    "No GOLD address in the source header; functions.tsv lists GOLD 0x004a61d0."
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "he-run-talent-boost",
+  "title": "Talent gain of a player character",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Runs action kind 96. One shot: when due in state 0 it raises one talent byte of the house's character by f_ac byte 0 minus a random part, capped at 252, notifies a human player and frees the record. Kind 0x60 is HE_TALENT_SPIELER (talent of a player character) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c",
+      "function": "he_RunTalentBoost",
+      "module": "GOLDTL",
+      "va": "0x00551d50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity_state of the house slot is 6."
+    },
+    {
+      "name": "level_up",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The talent level (value * 0.0238, 42 points per level) rises through the boost."
+    },
+    {
+      "name": "notice",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "What the player gets.",
+      "values": {
+        "0": "nothing",
+        "1": "level-up packet 0x6a",
+        "2": "text message 0x16f2"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunTalentBoost()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "abort",
+      "label": "action_state = -2",
+      "doc": "Abort request."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1",
+      "doc": "Cancel request. The handler has no case for it."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Boost pending",
+      "value": "0",
+      "doc": "A talent gain is waiting for its due time."
+    },
+    {
+      "id": "ab",
+      "label": "-2 Abort requested",
+      "value": "-2",
+      "doc": "The boost was aborted before it was applied."
+    },
+    {
+      "id": "ignored",
+      "label": "-1 or other value",
+      "value": "-1",
+      "doc": "The handler returns without freeing for every state other than 0 and -2."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "ab",
+      "event": "abort",
+      "src": "he_RunTalentBoost.c:43",
+      "doc": "The game aborts the boost, for example when the house is removed."
+    },
+    {
+      "from": "s0",
+      "to": "ignored",
+      "event": "cancel",
+      "src": "he_RunTalentBoost.c:44",
+      "doc": "A plain cancel (-1) arrives. The handler has no branch for it."
+    },
+    {
+      "from": "ignored",
+      "to": "ab",
+      "event": "abort",
+      "src": "he_RunTalentBoost.c:43",
+      "doc": "An abort still works on a record stuck after a cancel."
+    },
+    {
+      "from": "ignored",
+      "to": "ignored",
+      "event": "step",
+      "src": "he_RunTalentBoost.c:45",
+      "doc": "Nothing happens: the handler returns for every state except 0 and -2, so the record stays allocated."
+    },
+    {
+      "from": "ab",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTalentBoost.c:109",
+      "doc": "Aborted: the record is released, the talent is unchanged."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "human && level_up",
+      "actions": [
+        "notice = 1"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_RequestModifyEntityLevel",
+        "cm_SendCopyEntityData",
+        "cm_RequestUpdateResidenceDecor",
+        "he_FreeAction"
+      ],
+      "doc": "Packet kind 0x6a, sub kind 9, with the talent index and the new level.",
+      "src": "he_RunTalentBoost.c:91"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "human",
+      "actions": [
+        "notice = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "cm_RequestModifyEntityLevel",
+        "he_PostEntityMessage",
+        "cm_RequestUpdateResidenceDecor",
+        "he_FreeAction"
+      ],
+      "doc": "Text 0x16f2 with the talent name 0x16f3 + index, icon 0x5fd.",
+      "src": "he_RunTalentBoost.c:102"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "gm_RandomMod",
+        "cm_RequestModifyEntityLevel",
+        "cm_RequestUpdateResidenceDecor",
+        "he_FreeAction"
+      ],
+      "src": "he_RunTalentBoost.c:106",
+      "doc": "A computer house gets the talent gain without any message."
+    }
+  ],
+  "notes": [
+    "f_ac bytes: 0 = base gain, 1 = random range subtracted, 2 = talent index (byte at slot +0x80 + index).",
+    "The create handler he_AllocTalentBoost is not covered by this machine."
+  ]
+}

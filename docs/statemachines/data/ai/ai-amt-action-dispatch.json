@@ -1,0 +1,362 @@
+{
+  "id": "ai-amt-action-dispatch",
+  "title": "AI office action dispatch (ai_ExecuteAmtAction)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Turns an office action order (kind 0x10, action numbers 0x12 to 0x37) into a gm_CheckPrivilege call. The switch decides which fields of the two orders are copied into the query: no argument, one target, two targets, a target and a value, or two values. Used by ai_RunUseAmt (method 0x27).",
+  "sources": [
+    {
+      "function": "ai_ExecuteAmtAction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_ExecuteAmtAction.c",
+      "module": "GOLDTL",
+      "va": "0x004aa0c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Kind byte of the first order.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "k",
+      "role": "input",
+      "type": "int",
+      "init": 19,
+      "doc": "Office action number, field +4 of the first order.",
+      "min": 0,
+      "max": 64
+    },
+    {
+      "name": "variant",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Field +8 of the first order, the request mode of gm_CheckPrivilege.",
+      "min": 0,
+      "max": 8,
+      "values": {
+        "1": "1 query own privilege",
+        "2": "2 query through blackmailed person",
+        "3": "3 execute own privilege",
+        "4": "4 execute through blackmailed person"
+      }
+    },
+    {
+      "name": "challenger",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 0x100 of the character: it is blackmailing an office holder."
+    },
+    {
+      "name": "challenge_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A blackmail action (kind 0x45, HE_ERPRESSUNG) run by the character exists."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckPrivilege result & 0x60 is nonzero."
+    },
+    {
+      "name": "shape",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Which argument layout was used.",
+      "values": {
+        "0": "none",
+        "1": "two ids",
+        "2": "target and value",
+        "3": "one target",
+        "4": "target pair",
+        "5": "own value",
+        "6": "no argument"
+      }
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the office action went through."
+    }
+  ],
+  "events": [
+    {
+      "id": "execute",
+      "label": "ai_ExecuteAmtAction(entity, cmd, params)",
+      "doc": "ai_RunUseAmt forwards its two orders."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No office action requested",
+      "doc": "The order has not been looked at yet."
+    },
+    {
+      "id": "done",
+      "label": "Office action carried out",
+      "doc": "The game executed the office power."
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "doc": "Wrong order, unknown action, missing blackmail action or blocked by the game."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "o1_kind != 0x10",
+      "actions": [
+        "ret = 0",
+        "shape = 0"
+      ],
+      "returns": "0",
+      "doc": "The character has not planned to use an office power: the first order is not of kind 0x10. Nothing happens and the routine returns 0.",
+      "src": "ai_ExecuteAmtAction.c:29"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "challenger && variant == 4 && !challenge_found",
+      "actions": [
+        "ret = 0",
+        "shape = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "0",
+      "doc": "A blackmailer (f_1c8 bit 0x100) wants to use the office of its victim (variant 4), but the blackmail action (0x45, HE_ERPRESSUNG) that names the victim was not found.",
+      "src": "ai_ExecuteAmtAction.c:40"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x13 || k == 0x14) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 1"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:50"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x13 || k == 0x14",
+      "actions": [
+        "ret = 0",
+        "shape = 1"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "Office actions 0x13 and 0x14 take two values from the second order. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x1c) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 2"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "Office action 0x1c takes a target and a value. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:54"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x1c",
+      "actions": [
+        "ret = 0",
+        "shape = 2"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "Office action 0x1c takes a target and a value. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x27 || k == 0x12 || k == 0x2c || k == 0x31 || k == 0x32 || k == 0x35 || k == 0x37) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "These office actions take one target from the second order. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:58"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x27 || k == 0x12 || k == 0x2c || k == 0x31 || k == 0x32 || k == 0x35 || k == 0x37",
+      "actions": [
+        "ret = 0",
+        "shape = 3"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "These office actions take one target from the second order. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x25 || k == 0x28 || k == 0x2a) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "These office actions take two targets. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:63"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x25 || k == 0x28 || k == 0x2a",
+      "actions": [
+        "ret = 0",
+        "shape = 4"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "These office actions take two targets. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x2b) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 5"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "Office action 0x2b takes its value from the first order itself. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:67"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x2b",
+      "actions": [
+        "ret = 0",
+        "shape = 5"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "Office action 0x2b takes its value from the first order itself. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "done",
+      "event": "execute",
+      "guard": "(k == 0x1d || k == 0x21 || k == 0x24 || k == 0x29 || k == 0x2d) && !blocked",
+      "actions": [
+        "ret = 1",
+        "shape = 6"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "1",
+      "doc": "These office actions need no argument. The game accepts the action.",
+      "src": "ai_ExecuteAmtAction.c:82"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "guard": "k == 0x1d || k == 0x21 || k == 0x24 || k == 0x29 || k == 0x2d",
+      "actions": [
+        "ret = 0",
+        "shape = 6"
+      ],
+      "calls": [
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "doc": "These office actions need no argument. The game blocks it (result bits 0x60).",
+      "src": "ai_ExecuteAmtAction.c:86"
+    },
+    {
+      "from": "*",
+      "to": "refused",
+      "event": "execute",
+      "actions": [
+        "ret = 0",
+        "shape = 0"
+      ],
+      "returns": "0",
+      "doc": "The action number is not one the AI knows how to fill in.",
+      "src": "ai_ExecuteAmtAction.c:84"
+    }
+  ],
+  "notes": [
+    "The in game names of the office action numbers are not established here; they are the same number space as the privileges checked by gm_CheckPrivilege.",
+    "Source header lists only GOLDDETL (0x00498400); GOLD 0x004a9fa0 and GOLDTL 0x004aa0c0 from functions.tsv. All three are RELOC."
+  ]
+}

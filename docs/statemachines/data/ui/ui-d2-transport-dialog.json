@@ -1,0 +1,279 @@
+{
+  "id": "ui-d2-transport-dialog",
+  "title": "Trade transport dialog (import/export pages)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Trade post dialog with an import page and an export page. The local sel holds the wanted page and shown the built page; when they differ the form is destroyed and rebuilt. Each frame syncs and draws the production slot grid of the page.",
+  "stateVar": "sel (local), compared with shown",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTransportDialog.c",
+      "function": "d2_RunTransportDialog",
+      "module": "GOLDTL",
+      "va": "0x0059e090",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "isG",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "First byte of the building record is the letter G."
+    },
+    {
+      "name": "hasImport",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(building, 2, 0, 0x1db, 6) != 0."
+    },
+    {
+      "name": "hasExport",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(building, 2, 0, 0x1dc, 6) != 0."
+    },
+    {
+      "name": "sel",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "Wanted page: 1 import, 0 export."
+    },
+    {
+      "name": "shown",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Built page, -1 before the first build."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Title text id of the built page."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "frame",
+      "label": "Frame",
+      "doc": "One pass of the frame loop."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-import",
+      "label": "Button \"Import\" (action 2)",
+      "doc": "The player presses the Import button."
+    },
+    {
+      "id": "btn-export",
+      "label": "Button \"Export\" (action 2)",
+      "doc": "The player presses the Export button."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry check",
+      "doc": "The player opens the trade post goods dialog."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned: record is not a building",
+      "kind": "final",
+      "doc": "The object is not a building, so nothing opens."
+    },
+    {
+      "id": "rebuild",
+      "label": "Page change pending",
+      "doc": "sel differs from shown. The next frame destroys the old form and loads Handel\\Handel_Transport again."
+    },
+    {
+      "id": "import",
+      "label": "Import page shown",
+      "value": "1",
+      "doc": "Text 0x1c47. The Import button is disabled."
+    },
+    {
+      "id": "export",
+      "label": "Export page shown",
+      "value": "0",
+      "doc": "Text 0x1c48. The Export button is disabled."
+    },
+    {
+      "id": "aborted",
+      "label": "Returned from inside the loop",
+      "doc": "The slot group query returned 0. The function returns without destroying the form it just loaded.",
+      "kind": "final"
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The import and export dialog of the trade post is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!isG",
+      "src": "d2_RunTransportDialog.c:80",
+      "doc": "The record is not a building record."
+    },
+    {
+      "from": "entry",
+      "to": "rebuild",
+      "event": "call",
+      "actions": [
+        "sel = 1",
+        "shown = -1"
+      ],
+      "src": "d2_RunTransportDialog.c:83",
+      "doc": "The dialog starts on the import page."
+    },
+    {
+      "from": "rebuild",
+      "to": "aborted",
+      "event": "frame",
+      "guard": "(sel == 1 && !hasImport) || (sel == 0 && !hasExport)",
+      "calls": [
+        "d2_LoadForm",
+        "gm_QueryEntities"
+      ],
+      "src": "d2_RunTransportDialog.c:110",
+      "doc": "The trade post has no goods slots for the wanted direction, so the dialog gives up."
+    },
+    {
+      "from": "rebuild",
+      "to": "import",
+      "event": "frame",
+      "guard": "sel == 1",
+      "actions": [
+        "shown = 1",
+        "textId = 0x1c47"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_ResetBuildingUiSlots"
+      ],
+      "src": "d2_RunTransportDialog.c:108",
+      "doc": "The import page is built: goods this trade post brings in from the partner town."
+    },
+    {
+      "from": "rebuild",
+      "to": "export",
+      "event": "frame",
+      "guard": "sel == 0",
+      "actions": [
+        "shown = 0",
+        "textId = 0x1c48"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_ResetBuildingUiSlots"
+      ],
+      "src": "d2_RunTransportDialog.c:116",
+      "doc": "The export page is built: goods this trade post sends to the partner town."
+    },
+    {
+      "from": "import",
+      "to": "rebuild",
+      "event": "btn-export",
+      "actions": [
+        "sel = 0"
+      ],
+      "src": "d2_RunTransportDialog.c:142",
+      "doc": "The player switches to the export page."
+    },
+    {
+      "from": "export",
+      "to": "rebuild",
+      "event": "btn-import",
+      "actions": [
+        "sel = 1"
+      ],
+      "src": "d2_RunTransportDialog.c:139",
+      "doc": "The player switches to the import page."
+    },
+    {
+      "from": "import",
+      "to": "import",
+      "event": "frame",
+      "calls": [
+        "d2_SyncProduktionSlotGrid",
+        "d2_DrawProduktionSlotGrid"
+      ],
+      "src": "d2_RunTransportDialog.c:136",
+      "doc": "The import slots are kept up to date and drawn."
+    },
+    {
+      "from": "export",
+      "to": "export",
+      "event": "frame",
+      "calls": [
+        "d2_SyncProduktionSlotGrid",
+        "d2_DrawProduktionSlotGrid"
+      ],
+      "src": "d2_RunTransportDialog.c:136",
+      "doc": "The export slots are kept up to date and drawn."
+    },
+    {
+      "from": "import",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTransportDialog.c:87",
+      "doc": "The player right clicks to close the trade post dialog."
+    },
+    {
+      "from": "export",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTransportDialog.c:87",
+      "doc": "The player right clicks to close the trade post dialog."
+    },
+    {
+      "from": "rebuild",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The close request is raised before the rebuild of the same frame.",
+      "src": "d2_RunTransportDialog.c:87"
+    }
+  ],
+  "notes": [
+    "The form background fades in: window alpha = min(0.25, (gm_GameTicks - t0) * 0.00133) with t0 taken at each rebuild.",
+    "The button row has three buttons; the first (text g_14a566c) is hidden, the second is Import and the third Export.",
+    "The source file has no ADDRESS annotation; functions.tsv lists GOLDTL 0x0059e090 only."
+  ]
+}

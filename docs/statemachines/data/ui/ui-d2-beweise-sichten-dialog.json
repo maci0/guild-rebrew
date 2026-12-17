@@ -1,0 +1,259 @@
+{
+  "id": "ui-d2-beweise-sichten-dialog",
+  "title": "Beweise sichten (review evidence) dialog",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Privilege handler that lists every person the actor holds evidence against as a card with counts. A click on a card opens the evidence details, from where a court trial can be started. Non player actors skip the UI and start the trial directly.",
+  "sources": [
+    {
+      "function": "d2_RunBeweiseSichtenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005da250",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBeweiseSichtenAltDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenAltDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005da820",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity type byte e+2 is 6 or 7, a human player's character."
+    },
+    {
+      "name": "actor_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State byte e+0x166 of the acting character is not 0xd (the state that bars it from accusing, not named in the code)."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The requested target record exists and its byte +0x166 is not 0xd."
+    },
+    {
+      "name": "evidence_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "gs_CollectEvidenceIndicesForTarget result."
+    },
+    {
+      "name": "trial_result",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "doc": "Value returned by gs_StartCourtTrial or by the details dialog."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 32,
+      "doc": "Return code, 0x20 by default and 0x60 when the AI path has no case."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunBeweiseSichtenDialog(e, request)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "card-click",
+      "label": "Person card pressed",
+      "doc": "Player input: person card pressed."
+    },
+    {
+      "id": "details-closed",
+      "label": "Details dialog returns",
+      "doc": "The nested dialog ended and control is back in this loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "route",
+      "label": "Player or AI",
+      "kind": "choice",
+      "doc": "The same handler serves the human player and computer dynasties. Only the human player gets dialogs."
+    },
+    {
+      "id": "ai",
+      "label": "AI path",
+      "kind": "choice",
+      "doc": "A computer controlled character decides without UI whether it can take its target to court."
+    },
+    {
+      "id": "open",
+      "label": "Card list open",
+      "doc": "Form privillegien\\Beweise_Sichten. Text per card: count (total) and 0x1748 or 0x1749."
+    },
+    {
+      "id": "details",
+      "label": "Evidence details",
+      "machine": "ui-d2-beweise-details-trial-dialog",
+      "doc": "The evidence against the clicked person is listed in a second dialog."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter",
+      "doc": "A character uses the privilege to review evidence it holds against others.",
+      "src": "d2_RunBeweiseSichtenDialog.c:63"
+    },
+    {
+      "from": "route",
+      "to": "ai",
+      "guard": "!is_player",
+      "doc": "The character is computer controlled, so no dialog is shown.",
+      "src": "d2_RunBeweiseSichtenDialog.c:64"
+    },
+    {
+      "from": "route",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "gm_CollectEntityCrimesByGroup",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard"
+      ],
+      "doc": "The character is the human player. Every person the player holds evidence against is shown as a card with the number of proofs.",
+      "src": "d2_RunBeweiseSichtenDialog.c:78"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "!actor_ok",
+      "actions": [
+        "result = 0x60"
+      ],
+      "doc": "The computer character is in state 0xd (probably dead or absent, not named in the code) and cannot accuse anyone.",
+      "src": "d2_RunBeweiseSichtenDialog.c:65"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "!target_ok",
+      "actions": [
+        "result = 0x60"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The requested target does not exist or is in state 0xd. There is no case.",
+      "src": "d2_RunBeweiseSichtenDialog.c:68"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "guard": "evidence_count == 0",
+      "actions": [
+        "result = 0x60"
+      ],
+      "calls": [
+        "gs_CollectEvidenceIndicesForTarget"
+      ],
+      "doc": "The computer character holds no evidence against the target. There is no case.",
+      "src": "d2_RunBeweiseSichtenDialog.c:72"
+    },
+    {
+      "from": "ai",
+      "to": "closed",
+      "actions": [
+        "result = trial_result"
+      ],
+      "calls": [
+        "gs_StartCourtTrial"
+      ],
+      "doc": "The computer character has evidence. The court trial against the target starts at once.",
+      "src": "d2_RunBeweiseSichtenDialog.c:76"
+    },
+    {
+      "from": "open",
+      "to": "details",
+      "event": "card-click",
+      "calls": [
+        "d2_RunBeweiseDetailsTrialDialog"
+      ],
+      "doc": "The player clicks a person's card. The list of evidence against that person opens.",
+      "src": "d2_RunBeweiseSichtenDialog.c:131"
+    },
+    {
+      "from": "details",
+      "to": "open",
+      "event": "details-closed",
+      "actions": [
+        "result = trial_result"
+      ],
+      "doc": "The details dialog closed. If a trial was started there, its result becomes the handler's result.",
+      "src": "d2_RunBeweiseSichtenDialog.c:132"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunBeweiseSichtenDialog.c:120"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The card list is removed from the screen and the handler returns its result.",
+      "src": "d2_RunBeweiseSichtenDialog.c:135"
+    }
+  ],
+  "notes": [
+    "d2_RunBeweiseSichtenAltDialog (0x005da820, d2_RunBeweiseSichtenAltDialog.c:196-270) is the same flow. Its AI path starts the trial with last argument 1 instead of 0 (line 215), and its loop also registers d2_RunBeweiseSichtenDialog as the frame loop identity (line 268).",
+    "The details dialog sets d2_DialogCloseRequested to 3 when a trial starts, which also ends this loop on the next frame loop call.",
+    "GOLD body of the Alt variant: 0x005ce2f0, lines 101-186 of the same file."
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "ai-run-resource-master-plant-latch",
+  "title": "Field planting latch",
+  "level": 4,
+  "parent": "ai-run-resource-master",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Bit 0x20 of meister->f_1b4 limits planting in a category 0xb building to one round per odd game hour. Passes in even hours clear the bit. The check is only reached when the pass has free workers and tasks.",
+  "stateVar": "meister->f_1b4 & 0x20",
+  "sources": [
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "category_b",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building prototype category is 0xb."
+    },
+    {
+      "name": "gate_open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The pass has at least one free worker and one task, so it reaches the planting check."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 23,
+      "doc": "Current game hour."
+    },
+    {
+      "name": "scene_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building has a scene record with its field grid."
+    },
+    {
+      "name": "free_cells",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 64,
+      "doc": "Free cells of the plantable zone that pass plt_CheckZoneAvailability."
+    },
+    {
+      "name": "crop_drawn",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The random draws hit a plan row of object kind 0x17."
+    },
+    {
+      "name": "orders_sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Planting orders sent with cm_SendChainRecordLookup in this pass, at most 4."
+    },
+    {
+      "name": "aborted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The function returned early because the scene record is missing."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "ai_RunResourceMaster pass",
+      "doc": "One planning pass of the Meister."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Bit 0x20 clear",
+      "value": "0",
+      "doc": "The Meister may plant in the next odd hour pass."
+    },
+    {
+      "id": "planted",
+      "label": "Bit 0x20 set",
+      "value": "0x20",
+      "doc": "Planting was done in this odd hour. Further passes in the hour do not plant."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "pass",
+      "guard": "!category_b || !gate_open",
+      "actions": [
+        "orders_sent = 0",
+        "aborted = 0"
+      ],
+      "src": "0x0047ffbf",
+      "doc": "The check is not reached or the building has no fields."
+    },
+    {
+      "from": "planted",
+      "to": "planted",
+      "event": "pass",
+      "guard": "!category_b || !gate_open",
+      "actions": [
+        "orders_sent = 0",
+        "aborted = 0"
+      ],
+      "src": "0x0047ff70",
+      "doc": "The check is not reached, so the bit stays set."
+    },
+    {
+      "from": "*",
+      "to": "armed",
+      "event": "pass",
+      "guard": "hour % 2 == 0",
+      "actions": [
+        "orders_sent = 0",
+        "aborted = 0"
+      ],
+      "src": "0x0047ffed",
+      "doc": "Even hour: the bit is cleared."
+    },
+    {
+      "from": "planted",
+      "to": "planted",
+      "event": "pass",
+      "actions": [
+        "orders_sent = 0",
+        "aborted = 0"
+      ],
+      "src": "0x0047fffc",
+      "doc": "Odd hour and already planted: nothing happens."
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "pass",
+      "guard": "!scene_ok",
+      "actions": [
+        "orders_sent = 0",
+        "aborted = 1"
+      ],
+      "src": "0x00480024",
+      "doc": "The scene record is missing. The function returns before setting the bit."
+    },
+    {
+      "from": "armed",
+      "to": "planted",
+      "event": "pass",
+      "actions": [
+        "orders_sent = crop_drawn ? min(free_cells, 4) : 0",
+        "aborted = 0"
+      ],
+      "calls": [
+        "plt_FindPlantInfo",
+        "plt_CheckZoneAvailability",
+        "cm_SendChainRecordLookup"
+      ],
+      "src": "0x0048017b",
+      "doc": "Odd hour: up to 4 planting orders for one random crop are sent and the bit is set. Without a drawn crop the bit is set with no orders."
+    }
+  ],
+  "notes": [
+    "Bit 0x20 shares the flag word f_1b4 with bit 1 (AI evaluated), bit 0x100 (ai-plan-master-hour-latch) and bit 0x800 (ai_StartGrabpflege)."
+  ]
+}

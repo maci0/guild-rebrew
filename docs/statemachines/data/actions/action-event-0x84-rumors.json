@@ -1,0 +1,166 @@
+{
+  "id": "action-event-0x84-rumors",
+  "title": "Event 0x84: rumor hint messages",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Posts the 27 hint texts (indices 0 to 0x1a of the shuffled order in he_RumorMessageOrder) to the local player, one every 8 to 11 hours (gm_RandomMod(4) + 8), while the hints option is on. With hints off it only checks once per hour. After the last text the action parks in state 1.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent0x84Rumors.c",
+      "function": "he_RunEvent0x84Rumors",
+      "module": "GOLDTL",
+      "va": "0x00570250",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitEvent0x84Rumors.c",
+      "function": "he_InitEvent0x84Rumors",
+      "module": "GOLDTL",
+      "va": "0x005701d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hints_on",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_OptHints != 0."
+    },
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 27,
+      "doc": "f_ac (+0xac): next entry of he_RumorMessageOrder."
+    },
+    {
+      "name": "posted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of texts posted with kind 0x5f9."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunEvent0x84Rumors(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Posting",
+      "value": "0",
+      "doc": "Hint texts are still left: each call shows the local player the next one when hints are enabled."
+    },
+    {
+      "id": "s1",
+      "label": "1 All posted",
+      "value": "1",
+      "doc": "No case handles 1. The record stays allocated until -1 or -2 is written from outside."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The player gets no more hints from this action. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!hints_on",
+      "doc": "The player has switched hints off, so no hint is shown and the option is checked again in an hour. +0x52 = now, gm_AddTime(+0x52, 1, 0, 0).",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunEvent0x84Rumors.c:42"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "hints_on && index < 0x1a",
+      "actions": [
+        "index++",
+        "posted++"
+      ],
+      "doc": "The player gets the next hint, and another follows in 8 to 11 hours. +0x52 = now, gm_AddTime(+0x52, gm_RandomMod(4) + 8, 0, 0).",
+      "calls": [
+        "he_PostEntityMessage",
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "src": "he_RunEvent0x84Rumors.c:34"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "hints_on && index >= 0x1a",
+      "actions": [
+        "index++",
+        "posted++"
+      ],
+      "doc": "Index passes 0x1a. The time at +0x52 is still rearmed.",
+      "calls": [
+        "he_PostEntityMessage",
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "src": "he_RunEvent0x84Rumors.c:36"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent0x84Rumors.c:22",
+      "doc": "The cancelled action is released on its next call; nothing else happens."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunEvent0x84Rumors.c:20",
+      "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunEvent0x84Rumors.c:20",
+      "doc": "Code outside this handler cancels the action by writing -1 or -2 to action_state."
+    }
+  ],
+  "notes": [
+    "GOLD 0x00567ea0, GOLDTL 0x00570250 and GOLDDETL 0x00556210 are RELOC with the same size.",
+    "he_InitEvent0x84Rumors shuffles the order with gm_GenerateShuffledIndices(0x1a, he_RumorMessageOrder) and sets the first call to 8:00 today, or 8:00 four days later when a kind 0x83 action exists (he_InitEvent0x84Rumors.c:19). The shuffle is called with 0x1a while the run handler reads indices 0 through 0x1a; whether entry 0x1a is initialised was not checked.",
+    "The writer of -1 / -2 is outside this function."
+  ]
+}

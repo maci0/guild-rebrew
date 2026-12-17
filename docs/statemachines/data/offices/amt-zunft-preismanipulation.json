@@ -1,0 +1,279 @@
+{
+  "id": "amt-zunft-preismanipulation",
+  "title": "Guild price manipulation",
+  "level": 3,
+  "parent": "amt-zunft-privileges",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Execution of the tier 1 guild privilege (Preismanipulation). The best building of the chosen guild's trade is found, one or two of its products are picked at random, and their market price in the active town is scaled up or down by an amount that grows with the actor's skill. All players are told.",
+  "sources": [
+    {
+      "function": "gm_ExecZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb3e0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request_kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "packet[0]. Must be 3."
+    },
+    {
+      "name": "guild",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "packet[1], the guild number 1 to 7."
+    },
+    {
+      "name": "direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "packet[2]: 1 raise prices, -1 lower prices."
+    },
+    {
+      "name": "category_known",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_MapZunftToBuildingCategory returned a building category for the guild."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A building of that category with a prototype level above 0 exists."
+    },
+    {
+      "name": "recipe_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the 37 recipe rows belongs to the building type."
+    },
+    {
+      "name": "products",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 10,
+      "doc": "Nonzero product ids in the recipe row."
+    },
+    {
+      "name": "market_has_first",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The active town's market has a slot for the first product."
+    },
+    {
+      "name": "market_has_second",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The market has a slot for the second product."
+    },
+    {
+      "name": "goods_changed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of market prices changed. Their ids are returned in packet[3] and packet[4]."
+    },
+    {
+      "name": "marked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the used bit 0x4000000 was requested."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "gm_ExecZunftPreismanipulation(actor, packet)",
+      "doc": "The dialog or the AI action starts the manipulation with a filled request."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No manipulation is running."
+    },
+    {
+      "id": "validate",
+      "label": "Validate request",
+      "doc": "The request must name a guild 1 to 7 and a direction.",
+      "kind": "choice"
+    },
+    {
+      "id": "find",
+      "label": "Find building and products",
+      "doc": "The highest level building of the guild's trade decides which goods can be manipulated.",
+      "kind": "choice"
+    },
+    {
+      "id": "apply",
+      "label": "Change market prices",
+      "doc": "The price factor of the picked goods is scaled in the town market.",
+      "kind": "choice"
+    },
+    {
+      "id": "rejected",
+      "label": "Nothing done",
+      "doc": "The function returns 0 and the privilege is not marked as used.",
+      "kind": "final"
+    },
+    {
+      "id": "done",
+      "label": "Prices changed",
+      "doc": "The market shows the new prices, the actor lost 3 action points and every player got the news.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "exec",
+      "actions": [
+        "goods_changed = 0",
+        "marked = 0"
+      ],
+      "doc": "The result fields of the request are cleared and the request is checked.",
+      "src": "aemter.c:4518"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "request_kind != 3",
+      "doc": "The request is not a price manipulation request.",
+      "src": "aemter.c:4520"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "direction != 1 && direction != -1",
+      "doc": "The request names neither a price rise nor a price cut.",
+      "src": "aemter.c:4523"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "guild < 1 || guild > 7",
+      "doc": "The guild number is out of range.",
+      "src": "aemter.c:4526"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "!category_known",
+      "doc": "The guild has no building category.",
+      "src": "aemter.c:4530"
+    },
+    {
+      "from": "validate",
+      "to": "find",
+      "calls": [
+        "gm_MapZunftToBuildingCategory",
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The request is valid. The town's buildings of the guild's trade are searched.",
+      "src": "aemter.c:4533"
+    },
+    {
+      "from": "find",
+      "to": "rejected",
+      "guard": "!building_found",
+      "doc": "The town has no such building, so the guild has no goods to manipulate.",
+      "src": "aemter.c:4545"
+    },
+    {
+      "from": "find",
+      "to": "rejected",
+      "guard": "!recipe_found",
+      "doc": "The building type produces nothing according to the recipe table.",
+      "src": "aemter.c:4557"
+    },
+    {
+      "from": "find",
+      "to": "rejected",
+      "guard": "products == 0",
+      "doc": "The recipe row lists no products.",
+      "src": "aemter.c:4571"
+    },
+    {
+      "from": "find",
+      "to": "apply",
+      "calls": [
+        "gm_GenerateShuffledIndices",
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01"
+      ],
+      "doc": "The products are shuffled and the first one or two are picked. The factor is 1.2 + (random + 1) * skill * 0.4 for a rise, or 1.0 minus (0.2 + (random + 1) * skill * 0.3) for a cut, with skill number 2 of the actor.",
+      "src": "aemter.c:4574"
+    },
+    {
+      "from": "apply",
+      "to": "rejected",
+      "guard": "!market_has_first",
+      "doc": "The market does not trade the first product. Nothing changes and the privilege stays unused.",
+      "src": "aemter.c:4591"
+    },
+    {
+      "from": "apply",
+      "to": "done",
+      "guard": "market_has_second && products > 1",
+      "actions": [
+        "goods_changed = 2",
+        "marked = 1"
+      ],
+      "calls": [
+        "cm_SendMarktSlotDelta",
+        "cm_RequestChangeBits",
+        "gm_ModifyHealth",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Both goods get the new price factor. The privilege is marked used, the actor loses 3 action points, players get text 0x1655 (rise) or 0x1659 (cut) and the acting local player sees it as a message box.",
+      "src": "aemter.c:4598"
+    },
+    {
+      "from": "apply",
+      "to": "done",
+      "actions": [
+        "goods_changed = 1",
+        "marked = 1"
+      ],
+      "calls": [
+        "cm_SendMarktSlotDelta",
+        "cm_RequestChangeBits",
+        "gm_ModifyHealth",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Only the first product gets the new price factor. The same mark, action point cost and news follow.",
+      "src": "aemter.c:4595"
+    }
+  ],
+  "notes": [
+    "The function returns 0 on every path, also after a successful manipulation. Callers read packet[3] and packet[4].",
+    "The news text is built from a random variant (0x1656 to 0x1658 for a rise, 0x165a to 0x165c for a cut) plus the guild name id 0x1648 + guild and the two product name ids. With a single product the second name id is built from product id 0.",
+    "The function exists in GoldTL (0x004eb3e0) and GoldDETL. functions.tsv lists no Gold address for it."
+  ]
+}

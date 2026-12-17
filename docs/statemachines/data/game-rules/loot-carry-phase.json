@@ -1,0 +1,223 @@
+{
+  "id": "loot-carry-phase",
+  "title": "Loot carry phases",
+  "level": 3,
+  "parent": "combat-unit-task",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Sub phases of the carry loot task (state 6) in a tactical battle: walk to the goods item on the ground, pick it up, carry it to the WARENSAVE (goods store) marker of the own side and put it down.",
+  "stateVar": "task + 0x22",
+  "sources": [
+    {
+      "function": "gm_UpdateTaskProgress",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
+      "module": "GOLDTL",
+      "va": "0x004d8d00",
+      "basis": "native"
+    },
+    {
+      "function": "gm_StartGroundCollectAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundCollectAction.c",
+      "module": "GOLDTL",
+      "va": "0x004d8660",
+      "basis": "source"
+    },
+    {
+      "function": "gm_StartGroundPickupAnimation",
+      "file": "src/Develop/DieGildeAddOn/game/gm_StartGroundPickupAnimation.c",
+      "module": "GOLDTL",
+      "va": "0x004d8700",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The previous command of the unit has finished."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character has a current action (character +0x128 is not null), for example it is still walking."
+    },
+    {
+      "name": "at_item",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit is within 50 units of the item tile stored at task +0x20 and +0x21."
+    },
+    {
+      "name": "at_store",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit is within 50 units of the store tile."
+    },
+    {
+      "name": "tile_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A walkable tile near the goal was found."
+    },
+    {
+      "name": "is_defender",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The owner of the unit is cut_CombatDefenderEntity."
+    },
+    {
+      "name": "carrying",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The unit carries the item."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "gm_UpdateTaskProgress, case 6",
+      "doc": "One battle frame for a unit with a carry task."
+    }
+  ],
+  "initial": "p0",
+  "states": [
+    {
+      "id": "p0",
+      "label": "0 Go to the item",
+      "value": "0",
+      "doc": "The unit walks to the item on the ground."
+    },
+    {
+      "id": "p1",
+      "label": "1 Picking up",
+      "value": "1",
+      "doc": "The collect action plays; when it ends the unit looks for the goods store of its side."
+    },
+    {
+      "id": "p2",
+      "label": "2 Carrying to the store",
+      "value": "2",
+      "doc": "The unit carries the item to the store marker."
+    },
+    {
+      "id": "done",
+      "label": "Delivered",
+      "kind": "final",
+      "doc": "The item was put down at the store and the task was reported as finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "p0",
+      "to": "p0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "The previous command is still running; wait.",
+      "src": "0x004d9885"
+    },
+    {
+      "from": "p0",
+      "to": "p0",
+      "event": "tick",
+      "guard": "!busy && tile_found",
+      "calls": [
+        "cm_SendCutCommand55",
+        "gm_FindNearestWalkableTile",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "The unit stands idle, so a walk to the item is requested (again, if it was interrupted).",
+      "src": "0x004d9953"
+    },
+    {
+      "from": "p0",
+      "to": "p1",
+      "event": "tick",
+      "guard": "busy && at_item",
+      "actions": [
+        "carrying = 1"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "cm_SendCutCommand51",
+        "gm_StartGroundCollectAction"
+      ],
+      "doc": "The unit reached the item: the collect action starts (cut command 4) and the phase byte is sent as 1.",
+      "src": "0x004d99bd"
+    },
+    {
+      "from": "p0",
+      "to": "p0",
+      "event": "tick",
+      "doc": "The fighter is still walking to the goods on the ground.",
+      "src": "0x004d9992"
+    },
+    {
+      "from": "p1",
+      "to": "p1",
+      "event": "tick",
+      "guard": "!cmd_done || busy",
+      "doc": "The pick up animation is still playing.",
+      "src": "0x004d99ca"
+    },
+    {
+      "from": "p1",
+      "to": "p2",
+      "event": "tick",
+      "guard": "tile_found",
+      "calls": [
+        "d3_FindSceneObject",
+        "d3sm_3D2SuperMap",
+        "gm_FindNearestWalkableTile",
+        "cm_SendCutCommand51",
+        "cm_RequestChTalkAction"
+      ],
+      "doc": "The store marker is looked up (dummy_sp_OFF_WARENSAVE when the owner is the defender entity, else dummy_sp_DEF_WARENSAVE), its tile is stored in the task and the walk there starts.",
+      "src": "0x004d9a7e"
+    },
+    {
+      "from": "p1",
+      "to": "p1",
+      "event": "tick",
+      "doc": "No walkable tile at the store yet; try again next frame.",
+      "src": "0x004d9a50"
+    },
+    {
+      "from": "p2",
+      "to": "p2",
+      "event": "tick",
+      "guard": "!cmd_done || !at_store",
+      "doc": "The fighter is still carrying the goods to the store of its side.",
+      "src": "0x004d9ae0"
+    },
+    {
+      "from": "p2",
+      "to": "done",
+      "event": "tick",
+      "actions": [
+        "carrying = 0"
+      ],
+      "calls": [
+        "cm_SendCutCommand55",
+        "gm_StartGroundPickupAnimation",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "At the store the put down animation starts (cut command 5), the carried object is placed in the world and the task is reported as done.",
+      "src": "0x004d9b11"
+    }
+  ],
+  "notes": [
+    "Phase changes are sent with cm_SendCutCommand51 (the whole task record with the new phase byte), not written locally.",
+    "gm_StartGroundCollectAction (EXACT or RELOC) queues the character action cut_CollectGroundItem with the pickup animation and writes the home building id of the unit into the item. gm_StartGroundPickupAnimation makes the carried object (unit field +0x1ac) visible at the position of the unit and clears the field. Both are reached through the cut command dispatcher cm_ExDispatchCutsceneAction, codes 4 and 5.",
+    "The marker choice reads inverted (OFF marker for the defender entity); it is as written in the native code at 0x004d99fc and its meaning was not resolved further.",
+    "The native call order of this case and the tolerance of 50.0 were verified in GoldTL (0x004d987c to 0x004d9b11)."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "map-game-rules-economy",
+  "title": "Buildings, goods and the market",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Buildings, goods and the market: the 6 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
+      "module": "GOLDTL",
+      "va": "0x00487970",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateMarketStockSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c",
+      "module": "GOLDTL",
+      "va": "0x005017a0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_RunGebaeudeVisit",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
+      "module": "GOLDTL",
+      "va": "0x005a76b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_QueryEntities",
+      "file": "src/Develop/DieGildeAddOn/game/gm_QueryEntities.c",
+      "module": "GOLDTL",
+      "va": "0x00502cd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c",
+      "function": "gm_AdjustProductionShare",
+      "module": "GOLDTL",
+      "va": "0x005b1ce0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateBuildingSmokeEffect",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSmokeEffect.c",
+      "module": "GOLDTL",
+      "va": "0x0052db70",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ai-slot-upgrade",
+      "label": "AI building slot upgrade",
+      "doc": "A building, its stock or a price is updated: AI building slot upgrade."
+    },
+    {
+      "id": "to-market-foreign-slot",
+      "label": "Foreign town goods availability",
+      "doc": "A building, its stock or a price is updated: Foreign town goods availability."
+    },
+    {
+      "id": "to-gebaeude-visit",
+      "label": "Gebaeude visit",
+      "doc": "A building, its stock or a price is updated: Gebaeude (building) visit."
+    },
+    {
+      "id": "to-object-query-setup",
+      "label": "Object query filter setup",
+      "doc": "A building, its stock or a price is updated: Object query filter setup."
+    },
+    {
+      "id": "to-production-share-adjust",
+      "label": "Production share adjust",
+      "doc": "A building, its stock or a price is updated: Production share adjust."
+    },
+    {
+      "id": "to-building-smoke-effect",
+      "label": "Workshop chimney smoke",
+      "doc": "A building, its stock or a price is updated: Workshop chimney smoke."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "ai-slot-upgrade",
+      "label": "AI building slot upgrade",
+      "doc": "gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
+      "machine": "ai-slot-upgrade"
+    },
+    {
+      "id": "market-foreign-slot",
+      "label": "Foreign town goods availability",
+      "doc": "For towns other than the active one, each of the 85 goods slots of the market table has a byte counter that decides whether the good is on offer there.",
+      "machine": "market-foreign-slot"
+    },
+    {
+      "id": "gebaeude-visit",
+      "label": "Gebaeude visit",
+      "doc": "gm_RunGebaeudeVisit takes the player inside a building: it checks entry, plays the door sound, then loops over rooms, loading each interior scene and running the room menu until the player leaves, and finally restores the city view.",
+      "machine": "gebaeude-visit"
+    },
+    {
+      "id": "object-query-setup",
+      "label": "Object query filter setup",
+      "doc": "gm_QueryEntities starts a search through an object list (inventory, room contents, the global instance table). Its variable arguments are filter opcodes that set the global query filters; the search itself is then stepped with gm_NextEntityQueryMatch.",
+      "machine": "object-query-setup"
+    },
+    {
+      "id": "production-share-adjust",
+      "label": "Production share adjust",
+      "doc": "gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog.",
+      "machine": "production-share-adjust"
+    },
+    {
+      "id": "building-smoke-effect",
+      "label": "Workshop chimney smoke",
+      "doc": "A building smokes while someone works in it. gm_UpdateBuildingSmokeEffect starts the script effekte\\Schornstein_dunkel.esc at the chimney marker when a worker of the building is in work state 4 during opening hours, and stops it when nobody works.",
+      "machine": "building-smoke-effect"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ai-slot-upgrade",
+      "event": "to-ai-slot-upgrade",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "ai-slot-upgrade",
+      "to": "idle",
+      "event": "done",
+      "doc": "AI building slot upgrade has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "market-foreign-slot",
+      "event": "to-market-foreign-slot",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "market-foreign-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Foreign town goods availability has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "gebaeude-visit",
+      "event": "to-gebaeude-visit",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "gebaeude-visit",
+      "to": "idle",
+      "event": "done",
+      "doc": "Gebaeude visit has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "object-query-setup",
+      "event": "to-object-query-setup",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "object-query-setup",
+      "to": "idle",
+      "event": "done",
+      "doc": "Object query filter setup has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "production-share-adjust",
+      "event": "to-production-share-adjust",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "production-share-adjust",
+      "to": "idle",
+      "event": "done",
+      "doc": "Production share adjust has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "building-smoke-effect",
+      "event": "to-building-smoke-effect",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "building-smoke-effect",
+      "to": "idle",
+      "event": "done",
+      "doc": "Workshop chimney smoke has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

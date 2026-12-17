@@ -1,0 +1,164 @@
+{
+  "id": "amt-council-office-22-fill",
+  "title": "Council office 0x22 by wealth",
+  "level": 3,
+  "parent": "amt-council-office-reconcile",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Gives council office 0x22 to the richest owner of a building of category 7 whose profession lies in 0xd to 0x12. A richer candidate replaces the current holder.",
+  "sources": [
+    {
+      "function": "amt_FillOffice0x22FromRichest",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ea9a0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 64,
+      "doc": "Category 7 buildings with an owner and bit 1 of +0x5a clear."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Distinct owners of category 7 buildings whose profession byte lies in 0xd to 0x12."
+    },
+    {
+      "name": "has_holder",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Council seat 0x22 currently has a holder."
+    },
+    {
+      "name": "richer",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A candidate other than the holder is richer than the holder, or has wealth above 0 when the office is empty."
+    },
+    {
+      "name": "appointed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the call gave the seat to a new holder."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "amt_FillOffice0x22FromRichest()",
+      "doc": "The wealth based council seat 0x22 is reviewed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No review is running."
+    },
+    {
+      "id": "gate",
+      "label": "Enough buildings",
+      "kind": "choice",
+      "doc": "Checks that the town has enough buildings of category 7."
+    },
+    {
+      "id": "pick",
+      "label": "Pick by wealth",
+      "kind": "choice",
+      "doc": "The richest candidate is compared with the current holder."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "The review of seat 0x22 is finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "run",
+      "actions": [
+        "appointed = 0"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The owners of category 7 buildings are collected as candidates.",
+      "src": "aemter.c:3829"
+    },
+    {
+      "from": "gate",
+      "to": "done",
+      "guard": "total < 3 || candidates == 0",
+      "doc": "Fewer than three such buildings or no fitting owner: the seat is left as it is.",
+      "src": "aemter.c:3845"
+    },
+    {
+      "from": "gate",
+      "to": "pick",
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "doc": "Enough candidates exist. Their wealth is compared.",
+      "src": "aemter.c:3863"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "richer && has_holder",
+      "actions": [
+        "appointed = 1"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeLost",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "A richer candidate replaces the holder. Players are told who lost and who got the seat.",
+      "src": "aemter.c:3872"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "richer",
+      "actions": [
+        "appointed = 1"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "The seat was empty and the richest candidate takes it. Players are told.",
+      "src": "aemter.c:3877"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "doc": "The current holder is still the richest, so nothing changes.",
+      "src": "aemter.c:3870"
+    }
+  ],
+  "notes": [
+    "Unlike the 0x1c and 0x1d fill, this scan does not exclude buildings owned by the city character.",
+    "amt_NotifyOfficeAppointed and amt_NotifyOfficeLost only act for characters of type 5, 6 or 7 and post the text to every character of type 6 (message class 0x5fd) and 7 (0x5fe)."
+  ]
+}

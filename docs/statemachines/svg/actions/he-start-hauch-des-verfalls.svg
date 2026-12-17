@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 936 406" width="936" height="406" role="img" aria-labelledby="t d" data-machine="he-start-hauch-des-verfalls" data-body="0 74 936 332">
+<title id="t">Hauch des Verfalls: create decision (kind 0x89)</title><desc id="d">Create handler of the Hauch des Verfalls (breath of decay) action. A duplicate cast by the same house on the same target is cancelled and freed; a missing f_b4 entity frees the record; otherwise the house pays action points and the crime is recorded. Create step of the parent machine action-hauch-des-verfalls.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="936" height="406" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · actions · 5 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Hauch des Verfalls: create decision (kind 0x89)</text>
+<line class="fa-rule" x1="24" y1="66" x2="452" y2="66"/><line class="fa-rule" x1="484" y1="66" x2="912" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="468.0" cy="66.0" r="7"/><circle cx="468.0" cy="66.0" r="2.4"/><line x1="475.0" y1="66.0" x2="478.0" y2="66.0"/><line x1="472.9" y1="70.9" x2="475.1" y2="73.1"/><line x1="468.0" y1="73.0" x2="468.0" y2="76.0"/><line x1="463.1" y1="70.9" x2="460.9" y2="73.1"/><line x1="461.0" y1="66.0" x2="458.0" y2="66.0"/><line x1="463.1" y1="61.1" x2="460.9" y2="58.9"/><line x1="468.0" y1="59.0" x2="468.0" y2="56.0"/><line x1="472.9" y1="61.1" x2="475.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M386.0,40.0 C386.0,40.0 386.0,62.0 386.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,40.0 C386.0,40.0 386.0,62.0 386.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M414.0,128.0 C474.0,150.0 474.0,161.0 474.0,170.5 C474.0,180.0 474.0,188.0 474.0,196.0 C474.0,204.0 474.0,212.0 474.0,221.5 C474.0,231.0 474.0,242.0 555.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M414.0,128.0 C474.0,150.0 474.0,161.0 474.0,170.5 C474.0,180.0 474.0,188.0 474.0,196.0 C474.0,204.0 474.0,212.0 474.0,221.5 C474.0,231.0 474.0,242.0 555.0,264.0"/>
+<rect class="fa-lbg" x="446.0" y="179.0" width="55" height="34" rx="4"/>
+<text class="fa-ev" x="473.5" y="193.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="473.5" y="207.0" text-anchor="middle">[hold]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M469.0,128.0 C599.0,150.0 599.0,161.0 599.0,170.5 C599.0,180.0 599.0,188.0 599.0,196.0 C599.0,204.0 599.0,212.0 599.0,221.5 C599.0,231.0 599.0,242.0 806.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M469.0,128.0 C599.0,150.0 599.0,161.0 599.0,170.5 C599.0,180.0 599.0,188.0 599.0,196.0 C599.0,204.0 599.0,212.0 599.0,221.5 C599.0,231.0 599.0,242.0 806.0,264.0"/>
+<rect class="fa-lbg" x="515.0" y="172.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="599.0" y="186.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="599.0" y="200.0" text-anchor="middle">[duplicate]</text>
+<text class="fa-ac" x="599.0" y="214.0" text-anchor="middle">/ requested_state = -1 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M303.0,128.0 C198.0,150.0 198.0,161.0 198.0,170.5 C198.0,180.0 198.0,188.0 198.0,196.0 C198.0,204.0 198.0,212.0 198.0,221.5 C198.0,231.0 198.0,242.0 150.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M303.0,128.0 C198.0,150.0 198.0,161.0 198.0,170.5 C198.0,180.0 198.0,188.0 198.0,196.0 C198.0,204.0 198.0,212.0 198.0,221.5 C198.0,231.0 198.0,242.0 150.0,264.0"/>
+<rect class="fa-lbg" x="126.0" y="172.0" width="143" height="48" rx="4"/>
+<text class="fa-ev" x="197.5" y="186.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="197.5" y="200.0" text-anchor="middle">[!f_b4_entity_found]</text>
+<text class="fa-ac" x="197.5" y="214.0" text-anchor="middle">/ freed = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M358.0,128.0 C358.0,150.0 358.0,173.0 358.0,196.0 C358.0,219.0 358.0,242.0 358.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M358.0,128.0 C358.0,150.0 358.0,173.0 358.0,196.0 C358.0,219.0 358.0,242.0 358.0,264.0"/>
+<rect class="fa-lbg" x="283.0" y="179.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="357.5" y="193.0" text-anchor="middle">create</text>
+<text class="fa-ac" x="357.5" y="207.0" text-anchor="middle">/ requested_state = 0</text>
+</g>
+<circle class="fa-dot" cx="386" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="248" y="84" width="276" height="44" rx="22"/>
+<text x="386" y="111" text-anchor="middle">Record filled, action_state 0</text>
+</g>
+<g class="fa-state fa-final" data-id="untouched">
+<rect x="440" y="264" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="443.5" y="267.5" width="222" height="37" rx="18.5"/>
+<text x="554.5" y="291" text-anchor="middle">0 Untouched (hold flag)</text>
+</g>
+<g class="fa-state fa-final" data-id="freed-duplicate">
+<rect x="699" y="264" width="213" height="44" rx="22"/>
+<rect class="fa-inner" x="702.5" y="267.5" width="206" height="37" rx="18.5"/>
+<text x="805.5" y="291" text-anchor="middle">Cancel sent and freed</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="24" y="264" width="252" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="267.5" width="245" height="37" rx="18.5"/>
+<text x="150" y="291" text-anchor="middle">Freed: f_b4 entity missing</text>
+</g>
+<g class="fa-state fa-final" data-id="armed">
+<rect x="306" y="264" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="309.5" y="267.5" width="97" height="37" rx="18.5"/>
+<text x="358" y="291" text-anchor="middle">0 Armed</text>
+</g>
+</g></svg>

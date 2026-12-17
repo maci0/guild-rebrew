@@ -1,0 +1,139 @@
+{
+  "id": "ui-d2-dunkle-ecke-open",
+  "title": "Dunkle Ecke (dark corner) entry",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point of the Dunkle Ecke (dark corner) of a tavern, where shady services are offered. It looks up the corner object (type 0x12c) and opens the owner dialog in the player's own tavern or the guest view elsewhere.",
+  "sources": [
+    {
+      "function": "d2_OpenDunkleEcke",
+      "file": "src/Develop/Units/d2.v1/d2_OpenDunkleEcke.c",
+      "module": "GOLDTL",
+      "va": "0x005a2d60",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "spot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found an object of type 0x12c in the room."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner slot is the local player."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenDunkleEcke(building, room)",
+      "doc": "The player clicks the Dunkle Ecke (dark corner) in a tavern."
+    },
+    {
+      "id": "dialog-closed",
+      "label": "The opened dialog returns",
+      "doc": "The owner or guest dialog ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The player stands in the tavern room."
+    },
+    {
+      "id": "route",
+      "label": "Owner or guest",
+      "doc": "The tavern owner manages the Dunkle Ecke (dark corner), every other player uses it as a guest.",
+      "kind": "choice"
+    },
+    {
+      "id": "owner",
+      "label": "Owner dialog",
+      "doc": "The owner's dialog for the Dunkle Ecke (dark corner) is on screen (d2_RunDunkleEckeOwnerDialog).",
+      "machine": "ui-d2-dunkle-ecke-owner-dialog"
+    },
+    {
+      "id": "guest",
+      "label": "Guest dialog",
+      "doc": "The guest's dialog for the Dunkle Ecke (dark corner) is on screen (d2_ShowDunkleEcke)."
+    },
+    {
+      "id": "closed",
+      "label": "Back in the room",
+      "doc": "The camera and UI mode are restored.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The game looks up the Dunkle Ecke (dark corner) object of this room.",
+      "src": "d2_OpenDunkleEcke.c:12"
+    },
+    {
+      "from": "route",
+      "to": "closed",
+      "guard": "!spot_found",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The room has no usable Dunkle Ecke (dark corner) right now. Only the camera mode is ended.",
+      "src": "d2_OpenDunkleEcke.c:21"
+    },
+    {
+      "from": "route",
+      "to": "owner",
+      "guard": "own_building",
+      "calls": [
+        "d2_RunDunkleEckeOwnerDialog"
+      ],
+      "doc": "The player owns the tavern and gets the owner's dialog.",
+      "src": "d2_OpenDunkleEcke.c:15"
+    },
+    {
+      "from": "route",
+      "to": "guest",
+      "calls": [
+        "d2_ShowDunkleEcke"
+      ],
+      "doc": "The player is a guest in a foreign tavern and gets the guest dialog.",
+      "src": "d2_OpenDunkleEcke.c:18"
+    },
+    {
+      "from": "owner",
+      "to": "closed",
+      "event": "dialog-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The owner dialog closed. The camera returns to the room.",
+      "src": "d2_OpenDunkleEcke.c:21"
+    },
+    {
+      "from": "guest",
+      "to": "closed",
+      "event": "dialog-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The guest dialog closed. The camera returns to the room.",
+      "src": "d2_OpenDunkleEcke.c:21"
+    }
+  ]
+}

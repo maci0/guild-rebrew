@@ -1,0 +1,237 @@
+{
+  "id": "runtime-vfs-write-dispatch",
+  "title": "Stream write dispatch",
+  "level": 4,
+  "parent": "runtime-vfs-stream-lifecycle",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "vfs_fwrite checks the stream and the request and then writes through the back end named by the stream mode byte: zlib deflate into memory, memory copy, gzip file or C file.",
+  "sources": [
+    {
+      "function": "vfs_fwrite",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00430910",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stream_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The stream pointer is not null."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "values": {
+        "1": "read",
+        "2": "binary",
+        "8": "compressed",
+        "32": "memory"
+      },
+      "doc": "Mode byte at stream + 0x13c."
+    },
+    {
+      "name": "has_handle",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The file handle at stream + 0x100 is set."
+    },
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "min": 0,
+      "doc": "size * count, the number of bytes to write."
+    },
+    {
+      "name": "room",
+      "role": "input",
+      "type": "int",
+      "init": 64,
+      "min": 0,
+      "doc": "Bytes left in a raw memory stream."
+    },
+    {
+      "name": "buf_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The source pointer is not null."
+    },
+    {
+      "name": "backend",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "deflate into memory",
+        "2": "copy into memory",
+        "4": "gzip file",
+        "5": "C file"
+      },
+      "doc": "Back end that took the data."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result. -1 for a rejected call, 0 when there is nothing to write. The model returns the requested byte count for file back ends."
+    }
+  ],
+  "events": [
+    {
+      "id": "write",
+      "label": "vfs_fwrite(buf, size, count, stream)",
+      "doc": "Game code writes size * count bytes to a stream."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No write is in progress."
+    },
+    {
+      "id": "select",
+      "label": "Select back end",
+      "doc": "The request passed the checks. The mode byte picks the back end.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "write",
+      "guard": "!stream_ok",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "A null stream is rejected. SERVER builds log \"vfs_fwrite(): stream == NULL\".",
+      "src": "vfs.c:2439"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "write",
+      "guard": "mode & 1",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "The stream was opened for reading. SERVER builds log \"vfs_fwrite(): stream is read-only\".",
+      "src": "vfs.c:2445"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "write",
+      "guard": "!has_handle && (mode & 0x20) == 0",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "A file stream without a handle is rejected.",
+      "src": "vfs.c:2451"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "write",
+      "guard": "total == 0 || ((mode & 0x28) == 0x20 && room == 0)",
+      "actions": [
+        "ret = 0",
+        "backend = 0"
+      ],
+      "doc": "Nothing to write, or the raw memory buffer is full.",
+      "src": "vfs.c:2461"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "write",
+      "guard": "!buf_ok",
+      "actions": [
+        "ret = -1",
+        "backend = 0"
+      ],
+      "doc": "No data was given, so nothing is written (null source).",
+      "src": "vfs.c:2465"
+    },
+    {
+      "from": "idle",
+      "to": "select",
+      "event": "write",
+      "doc": "The request is in order; next the kind of file decides how it is written.",
+      "src": "vfs.c:2470"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "(mode & 0x28) == 0x28",
+      "actions": [
+        "backend = 1",
+        "ret = total"
+      ],
+      "calls": [
+        "deflate",
+        "crc32"
+      ],
+      "doc": "Compressed memory stream: the data is deflated into the buffer and added to the running CRC that the close call stores in the gzip trailer.",
+      "src": "vfs.c:2474"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "mode & 0x20",
+      "actions": [
+        "backend = 2",
+        "ret = min(total, room)"
+      ],
+      "doc": "Raw memory stream: bytes are copied into the buffer, at most as many as fit.",
+      "src": "vfs.c:2480"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "guard": "mode & 8",
+      "actions": [
+        "backend = 4",
+        "ret = total"
+      ],
+      "calls": [
+        "gzwrite"
+      ],
+      "doc": "The data is compressed by the gzip layer and written to a file on disk.",
+      "src": "vfs.c:2509"
+    },
+    {
+      "from": "select",
+      "to": "idle",
+      "actions": [
+        "backend = 5",
+        "ret = total"
+      ],
+      "calls": [
+        "fwrite"
+      ],
+      "doc": "Plain C file. The result is the item count returned by fwrite.",
+      "src": "vfs.c:2512"
+    }
+  ],
+  "notes": [
+    "There is no zip member back end: archives are read only."
+  ]
+}

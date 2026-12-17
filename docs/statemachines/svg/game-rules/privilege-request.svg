@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1219 802" width="1219" height="802" role="img" aria-labelledby="t d" data-machine="privilege-request" data-body="0 74 1219 728">
+<title id="t">Privileg request protocol</title><desc id="d">Shared flow of a Privileg handler. The request mode selects a query or an execution, on the entity's own office or through the office of a person it is blackmailing. The handler returns 1 (not available), 2 (available), 9 (blocked, because the entity itself is being blackmailed) or 10 (available by proxy, the blackmailed person).</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1219" height="802" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 3 · game-rules · 8 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Privileg request protocol</text>
+<line class="fa-rule" x1="24" y1="66" x2="593.5" y2="66"/><line class="fa-rule" x1="625.5" y1="66" x2="1195" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="609.5" cy="66.0" r="7"/><circle cx="609.5" cy="66.0" r="2.4"/><line x1="616.5" y1="66.0" x2="619.5" y2="66.0"/><line x1="614.4" y1="70.9" x2="616.6" y2="73.1"/><line x1="609.5" y1="73.0" x2="609.5" y2="76.0"/><line x1="604.6" y1="70.9" x2="602.4" y2="73.1"/><line x1="602.5" y1="66.0" x2="599.5" y2="66.0"/><line x1="604.6" y1="61.1" x2="602.4" y2="58.9"/><line x1="609.5" y1="59.0" x2="609.5" y2="56.0"/><line x1="614.4" y1="61.1" x2="616.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M76.0,40.0 C76.0,40.0 76.0,62.0 76.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M76.0,40.0 C76.0,40.0 76.0,62.0 76.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M522.0,178.0 C522.0,200.0 522.0,219.5 522.0,239.0 C522.0,258.5 522.0,278.0 522.0,300.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M522.0,178.0 C522.0,200.0 522.0,219.5 522.0,239.0 C522.0,258.5 522.0,278.0 522.0,300.0"/>
+<rect class="fa-lbg" x="466.0" y="222.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="521.5" y="236.0" text-anchor="middle">request</text>
+<text class="fa-ac" x="521.5" y="250.0" text-anchor="middle">/ tooltip = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M492.0,344.0 C416.0,366.0 416.0,377.0 416.0,385.3 C416.0,393.7 416.0,399.3 416.0,405.0 C416.0,410.7 416.0,416.3 416.0,424.7 C416.0,433.0 416.0,444.0 348.0,466.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M492.0,344.0 C416.0,366.0 416.0,377.0 416.0,385.3 C416.0,393.7 416.0,399.3 416.0,405.0 C416.0,410.7 416.0,416.3 416.0,424.7 C416.0,433.0 416.0,444.0 348.0,466.0"/>
+<rect class="fa-lbg" x="332.0" y="388.0" width="168" height="34" rx="4"/>
+<text class="fa-gd" x="416.0" y="402.0" text-anchor="middle">[mode == 3 || mode == 1]</text>
+<text class="fa-ac" x="416.0" y="416.0" text-anchor="middle">/ tooltip = is_local</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M551.0,344.0 C629.0,366.0 629.0,377.0 629.0,385.3 C629.0,393.7 629.0,399.3 629.0,405.0 C629.0,410.7 629.0,416.3 629.0,424.7 C629.0,433.0 629.0,444.0 847.0,466.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M551.0,344.0 C629.0,366.0 629.0,377.0 629.0,385.3 C629.0,393.7 629.0,399.3 629.0,405.0 C629.0,410.7 629.0,416.3 629.0,424.7 C629.0,433.0 629.0,444.0 847.0,466.0"/>
+<rect class="fa-lbg" x="545.0" y="395.0" width="168" height="20" rx="4"/>
+<text class="fa-gd" x="629.0" y="409.0" text-anchor="middle">[mode == 4 || mode == 2]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M522.0,344.0 C522.0,366.0 522.0,385.5 522.0,401.8 C522.0,418.0 522.0,431.0 522.0,453.3 C522.0,475.7 522.0,507.3 522.0,530.8 C522.0,554.3 522.0,569.7 522.0,588.8 C522.0,608.0 522.0,631.0 522.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M522.0,344.0 C522.0,366.0 522.0,385.5 522.0,401.8 C522.0,418.0 522.0,431.0 522.0,453.3 C522.0,475.7 522.0,507.3 522.0,530.8 C522.0,554.3 522.0,569.7 522.0,588.8 C522.0,608.0 522.0,631.0 522.0,660.0"/>
+<rect class="fa-lbg" x="486.0" y="478.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="522.0" y="492.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M398.0,510.0 C458.0,539.0 458.0,553.5 458.0,563.6 C458.0,573.7 458.0,579.3 458.0,585.0 C458.0,590.7 458.0,596.3 458.0,606.4 C458.0,616.5 458.0,631.0 489.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M398.0,510.0 C458.0,539.0 458.0,553.5 458.0,563.6 C458.0,573.7 458.0,579.3 458.0,585.0 C458.0,590.7 458.0,596.3 458.0,606.4 C458.0,616.5 458.0,631.0 489.0,660.0"/>
+<rect class="fa-lbg" x="415.0" y="568.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="457.5" y="582.0" text-anchor="middle">[!eligible]</text>
+<text class="fa-ac" x="457.5" y="596.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M298.0,510.0 C148.0,539.0 148.0,553.5 148.0,563.6 C148.0,573.7 148.0,579.3 148.0,585.0 C148.0,590.7 148.0,596.3 148.0,606.4 C148.0,616.5 148.0,631.0 135.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M298.0,510.0 C148.0,539.0 148.0,553.5 148.0,563.6 C148.0,573.7 148.0,579.3 148.0,585.0 C148.0,590.7 148.0,596.3 148.0,606.4 C148.0,616.5 148.0,631.0 135.0,660.0"/>
+<rect class="fa-lbg" x="112.0" y="568.0" width="72" height="34" rx="4"/>
+<text class="fa-gd" x="148.0" y="582.0" text-anchor="middle">[used]</text>
+<text class="fa-ac" x="148.0" y="596.0" text-anchor="middle">/ ret = 9</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M331.0,510.0 C257.0,539.0 257.0,553.5 257.0,563.6 C257.0,573.7 257.0,579.3 257.0,585.0 C257.0,590.7 257.0,596.3 257.0,606.4 C257.0,616.5 257.0,631.0 320.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M331.0,510.0 C257.0,539.0 257.0,553.5 257.0,563.6 C257.0,573.7 257.0,579.3 257.0,585.0 C257.0,590.7 257.0,596.3 257.0,606.4 C257.0,616.5 257.0,631.0 320.0,660.0"/>
+<rect class="fa-lbg" x="198.0" y="568.0" width="117" height="34" rx="4"/>
+<text class="fa-gd" x="256.5" y="582.0" text-anchor="middle">[mode == 3]</text>
+<text class="fa-ac" x="256.5" y="596.0" text-anchor="middle">/ executed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M365.0,510.0 C365.0,539.0 365.0,562.0 365.0,585.0 C365.0,608.0 365.0,631.0 365.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M365.0,510.0 C365.0,539.0 365.0,562.0 365.0,585.0 C365.0,608.0 365.0,631.0 365.0,660.0"/>
+<rect class="fa-lbg" x="329.0" y="575.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="365.0" y="589.0" text-anchor="middle">/ ret = 2</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M808.0,510.0 C652.0,539.0 652.0,553.5 652.0,563.6 C652.0,573.7 652.0,579.3 652.0,585.0 C652.0,590.7 652.0,596.3 652.0,606.4 C652.0,616.5 652.0,631.0 556.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M808.0,510.0 C652.0,539.0 652.0,553.5 652.0,563.6 C652.0,573.7 652.0,579.3 652.0,585.0 C652.0,590.7 652.0,596.3 652.0,606.4 C652.0,616.5 652.0,631.0 556.0,660.0"/>
+<rect class="fa-lbg" x="545.0" y="568.0" width="213" height="34" rx="4"/>
+<text class="fa-gd" x="651.5" y="582.0" text-anchor="middle">[!proxy_flag || !proxy_present]</text>
+<text class="fa-ac" x="651.5" y="596.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M834.0,510.0 C834.0,539.0 834.0,554.8 834.0,567.9 C834.0,581.0 834.0,591.5 834.0,604.0 C834.0,616.5 834.0,631.0 589.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M834.0,510.0 C834.0,539.0 834.0,554.8 834.0,567.9 C834.0,581.0 834.0,591.5 834.0,604.0 C834.0,616.5 834.0,631.0 589.0,660.0"/>
+<rect class="fa-lbg" x="772.0" y="568.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="833.5" y="582.0" text-anchor="middle">[!proxy_eligible]</text>
+<text class="fa-ac" x="833.5" y="596.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M859.0,510.0 C968.0,539.0 968.0,553.5 968.0,566.0 C968.0,578.5 968.0,589.0 968.0,602.1 C968.0,615.3 968.0,631.0 968.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M859.0,510.0 C968.0,539.0 968.0,553.5 968.0,566.0 C968.0,578.5 968.0,589.0 968.0,602.1 C968.0,615.3 968.0,631.0 968.0,660.0"/>
+<rect class="fa-lbg" x="909.0" y="568.0" width="117" height="34" rx="4"/>
+<text class="fa-gd" x="967.5" y="582.0" text-anchor="middle">[mode == 4]</text>
+<text class="fa-ac" x="967.5" y="596.0" text-anchor="middle">/ executed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M885.0,510.0 C1118.0,539.0 1118.0,553.5 1118.0,563.6 C1118.0,573.7 1118.0,579.3 1118.0,585.0 C1118.0,590.7 1118.0,596.3 1118.0,606.4 C1118.0,616.5 1118.0,631.0 1039.0,660.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M885.0,510.0 C1118.0,539.0 1118.0,553.5 1118.0,563.6 C1118.0,573.7 1118.0,579.3 1118.0,585.0 C1118.0,590.7 1118.0,596.3 1118.0,606.4 C1118.0,616.5 1118.0,631.0 1039.0,660.0"/>
+<rect class="fa-lbg" x="1040.0" y="575.0" width="155" height="20" rx="4"/>
+<text class="fa-ac" x="1117.5" y="589.0" text-anchor="middle">/ tooltip = is_local …</text>
+</g>
+<circle class="fa-dot" cx="76" cy="32" r="6"/>
+<g class="fa-any"><rect x="480" y="148" width="84" height="30" rx="15"/><text x="522" y="167" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="24" y="84" width="104" height="44" rx="22"/>
+<text x="76" y="111" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="decide">
+<rect x="462" y="300" width="119" height="44" rx="22"/>
+<text x="521.5" y="327" text-anchor="middle">Read mode</text>
+</g>
+<g class="fa-state fa-choice" data-id="own">
+<rect x="265" y="466" width="166" height="44" rx="22"/>
+<text x="348" y="493" text-anchor="middle">Own office path</text>
+</g>
+<g class="fa-state fa-choice" data-id="proxy">
+<rect x="783" y="466" width="127" height="44" rx="22"/>
+<text x="846.5" y="493" text-anchor="middle">Proxy path</text>
+</g>
+<g class="fa-state" data-id="r1">
+<rect x="456" y="660" width="166" height="44" rx="22"/>
+<text x="539" y="687" text-anchor="middle">1 Not available</text>
+</g>
+<g class="fa-state" data-id="r2">
+<rect x="275" y="660" width="135" height="44" rx="22"/>
+<text x="342.5" y="687" text-anchor="middle">2 Available</text>
+</g>
+<g class="fa-state" data-id="r9">
+<rect x="24" y="660" width="221" height="44" rx="22"/>
+<text x="134.5" y="687" text-anchor="middle">9 Blocked by blackmail</text>
+</g>
+<g class="fa-state" data-id="r10">
+<rect x="897" y="660" width="213" height="44" rx="22"/>
+<text x="1003.5" y="687" text-anchor="middle">10 Available by proxy</text>
+</g>
+</g></svg>

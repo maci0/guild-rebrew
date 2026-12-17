@@ -1,0 +1,148 @@
+{
+  "id": "ui-d2-action-popup-focus",
+  "title": "Action popup focus",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Up to 16 action popups (event notices, tutorial pages and similar) sit as buttons on the HUD. At most one is open at a time. Selecting a popup button opens its form and closes the previous one. Popups of a pausing kind stop the game clock while open in single player.",
+  "stateVar": "tp_d2_ActiveHudSlot",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
+      "function": "d2_UpdateActionPopupFocus",
+      "module": "GOLDTL",
+      "va": "0x00545aa0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateHoverSlotDialogs.c",
+      "function": "d2_UpdateHoverSlotDialogs",
+      "module": "GOLD",
+      "va": "0x0053dd50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ActionPopupSelectedIndex is not -1."
+    },
+    {
+      "name": "active_deselected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The open popup's button is no longer selected (control field +0x38 is 0)."
+    },
+    {
+      "name": "other_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another popup slot's button is selected."
+    },
+    {
+      "name": "pausing_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The popup's record is of type 0x11 with bit 0x40 at +0xf0, or of type 0x87 (tutorial page), and gm_ClientModeFlags bit 4 is clear."
+    },
+    {
+      "name": "timer_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_TimerPaused as written by this function."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateActionPopupFocus()",
+      "doc": "Per frame HUD update."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No popup open",
+      "doc": "None of the popups on the HUD is open; the player sees only their buttons. tp_d2_ActiveHudSlot is 0 and all popup forms are hidden."
+    },
+    {
+      "id": "open",
+      "label": "A popup is open",
+      "doc": "The player has one popup open, for example an event notice or a tutorial page. tp_d2_ActiveHudSlot points at one of the 16 slots, whose form is visible and in front."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "open",
+      "event": "update",
+      "guard": "enabled && other_selected",
+      "actions": [
+        "timer_paused = pausing_kind"
+      ],
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_BringFormToFront"
+      ],
+      "doc": "The player selected another popup button. The old form is hidden and its button deselected, the new form is shown in front, and the clock is paused if the new popup is of a pausing kind.",
+      "src": "d2_UpdateActionPopupFocus.c:51"
+    },
+    {
+      "from": "open",
+      "to": "none",
+      "event": "update",
+      "guard": "enabled && active_deselected",
+      "actions": [
+        "timer_paused = 0"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player deselected the open popup's button. Its form is hidden and a paused clock runs again.",
+      "src": "d2_UpdateActionPopupFocus.c:40"
+    },
+    {
+      "from": "none",
+      "to": "open",
+      "event": "update",
+      "guard": "enabled && other_selected",
+      "actions": [
+        "timer_paused = pausing_kind"
+      ],
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_BringFormToFront"
+      ],
+      "doc": "The player selected a popup button. Its form is shown in front and the clock is paused for pausing kinds.",
+      "src": "d2_UpdateActionPopupFocus.c:51"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "update",
+      "doc": "The player has selected no popup button, so all popups stay closed.",
+      "src": "d2_UpdateActionPopupFocus.c:37"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "update",
+      "doc": "The open popup stays as it is.",
+      "src": "d2_UpdateActionPopupFocus.c:37"
+    }
+  ],
+  "notes": [
+    "d2_UpdateHoverSlotDialogs is the GOLD build of the same function (control size 0x2ec, selected flag at +0x28, active slot at 0x6f262c).",
+    "Record type 0x11 with bit 0x40, and type 0x87, are the kinds that pause. 0x87 is the tutorial page (see d2_PollTutorialVoiceDone). The meaning of 0x11 is not named here.",
+    "The unpause on closing only happens for pausing kinds; timer_paused = 0 in the model is exact only then."
+  ]
+}

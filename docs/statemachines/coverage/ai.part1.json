@@ -1,0 +1,538 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c",
+    "verdict": "part-of",
+    "machine": "ai-method-verfluchen",
+    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartSabotieren.c",
+    "verdict": "part-of",
+    "machine": "ai-start-sabotieren",
+    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c",
+    "verdict": "part-of",
+    "machine": "ai-start-use-object-military",
+    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartWohnsitzUpgraden.c",
+    "verdict": "part-of",
+    "machine": "ai-method-wohnsitz-upgraden",
+    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c",
+    "verdict": "machine",
+    "machine": "ai-action-candidates"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
+    "verdict": "machine",
+    "machine": "ai-buy-stall-goods",
+    "reason": "Upkeep purchase sequence with the hour latch (f_1b4 bit 0x400) and done bit (f_1c8 bit 8). Byte matched, C is the evidence."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+    "verdict": "machine",
+    "machine": "ai-collect-building-goods-plan",
+    "reason": "Rebuilds ai_ProductionGoodsPlans and ai_ResourceRequests and sets the class flags."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CollectEligibleEntities.c",
+    "verdict": "machine",
+    "machine": "ai-target-search"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CollectGoodsResources.c",
+    "verdict": "machine",
+    "machine": "ai-collect-goods-resources",
+    "reason": "Appends weapon and armor rows to ai_ResourceRequests and advances ai_ResourceCount."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CollectMatchingBuildings.c",
+    "verdict": "part-of",
+    "machine": "ai-building-filter"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_DispatchDunkleEcke.c",
+    "verdict": "part-of",
+    "machine": "ai-run-dunkle-ecke"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c",
+    "verdict": "machine",
+    "machine": "ai-meister-action-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c",
+    "verdict": "machine",
+    "machine": "ai-privilege-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_DispatchWorkerRecovery.c",
+    "verdict": "machine",
+    "machine": "ai-worker-training"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvalBlackjackAction.c",
+    "verdict": "machine",
+    "machine": "ai-blackjack-action"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x09.c",
+    "verdict": "machine",
+    "machine": "ai-law-rate-proposal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateLaw0x0a.c",
+    "verdict": "machine",
+    "machine": "ai-law-rate-proposal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ExecuteAmtAction.c",
+    "verdict": "machine",
+    "machine": "ai-amt-action-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FindEntityInFavorRange.c",
+    "verdict": "part-of",
+    "machine": "ai-building-filter"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FlagIdleWorkersForRecovery.c",
+    "verdict": "machine",
+    "machine": "ai-worker-training"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_FlagWorkerTrainingNeeded.c",
+    "verdict": "machine",
+    "machine": "ai-worker-training"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c",
+    "verdict": "machine",
+    "machine": "ai-meister-worker-hiring"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c",
+    "verdict": "machine",
+    "machine": "ai-building-filter"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+    "verdict": "machine",
+    "machine": "ai-meister-trade",
+    "reason": "Trade pass sequence read from GOLDTL 0x00489a70. Also source of ai-meister-trade-price-pass, ai-meister-trade-cart-unload, ai-meister-trade-price-latch, ai-meister-trade-sell-quantity and ai-meister-trade-dispatch-counter."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
+    "verdict": "machine",
+    "machine": "ai-meister-trade-allgemein",
+    "reason": "Request type 0x116 variant of the trade pass, read from GOLDTL 0x0048b220."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c",
+    "verdict": "machine",
+    "machine": "ai-meister-trade-fern-einkauf",
+    "reason": "Purchase led cart loop of the Lager master, read from GOLDTL 0x0048c5b0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+    "verdict": "machine",
+    "machine": "ai-plan-good-ingredients",
+    "reason": "Routes each ingredient by kind and writes request and plan flags. Native basis (SIZE_MISMATCH)."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+    "verdict": "machine",
+    "machine": "ai-plan-master-production",
+    "reason": "Graveyard Meister pass. Native basis (SIZE_MISMATCH). Also source of ai-plan-master-hour-latch and the flag and count micro machines."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PlayCardGameTurn.c",
+    "verdict": "machine",
+    "machine": "ai-card-game-turn"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RebalanceCityStock.c",
+    "verdict": "machine",
+    "machine": "ai-rebalance-city-stock",
+    "reason": "Sale led cart loop of the Lager master, read from GOLDTL 0x0048cdb0."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RequestAusbauUpgrade.c",
+    "verdict": "machine",
+    "machine": "ai-ausbau-upgrade-request"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
+    "verdict": "machine",
+    "machine": "ai-wirtshaus-dice"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunAblassKaufen.c",
+    "verdict": "machine",
+    "machine": "ai-run-ablass-kaufen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunAlchemistryItems.c",
+    "verdict": "machine",
+    "machine": "ai-run-alchemistry-items"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunAmtsbewerbung.c",
+    "verdict": "machine",
+    "machine": "ai-run-amtsbewerbung"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBaumeister.c",
+    "verdict": "machine",
+    "machine": "ai-run-baumeister"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBeatUp.c",
+    "verdict": "machine",
+    "machine": "ai-run-beat-up"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBeleidigen.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBerufsausbildung.c",
+    "verdict": "machine",
+    "machine": "ai-run-berufsausbildung"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c",
+    "verdict": "machine",
+    "machine": "ai-run-bestechung"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebBauen.c",
+    "verdict": "machine",
+    "machine": "ai-run-betrieb-bauen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgraden.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebUpgradenAP.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBildung.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBildungBeruf.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBlutrache.c",
+    "verdict": "machine",
+    "machine": "ai-run-blutrache"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterKerker.c",
+    "verdict": "machine",
+    "machine": "ai-run-buergermeister-upgrade"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c",
+    "verdict": "machine",
+    "machine": "ai-run-buergermeister-upgrade"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergerrecht.c",
+    "verdict": "machine",
+    "machine": "ai-run-buergerrecht"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunBuyObject.c",
+    "verdict": "machine",
+    "machine": "ai-run-buy-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunCannonTower.c",
+    "verdict": "machine",
+    "machine": "ai-run-cannon-tower"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunChangeProfession.c",
+    "verdict": "machine",
+    "machine": "ai-run-change-profession"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunDeathPact.c",
+    "verdict": "machine",
+    "machine": "ai-run-graveyard-owner"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunDomizil.c",
+    "verdict": "machine",
+    "machine": "ai-run-domizil-sculpture"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunDrohen.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunDummyVergnuegen.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunDunkleEcke.c",
+    "verdict": "machine",
+    "machine": "ai-run-dunkle-ecke"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunEducationObject.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunEhrerbietung.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunErpressen.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunGraveyardOwner.c",
+    "verdict": "machine",
+    "machine": "ai-run-graveyard-owner"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunHandleGrave.c",
+    "verdict": "machine",
+    "machine": "ai-run-handle-grave"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunKreditNehmen.c",
+    "verdict": "machine",
+    "machine": "ai-run-kredit-nehmen"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunObjektKaufen.c",
+    "verdict": "machine",
+    "machine": "ai-run-market-purchase"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunRaumKaufen.c",
+    "verdict": "machine",
+    "machine": "ai-run-market-purchase"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunRepairBuilding.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+    "verdict": "machine",
+    "machine": "ai-run-resource-master",
+    "reason": "Raw material Meister pass. Native basis (SIZE_MISMATCH). Also source of the setup latch, plant latch and flag 0x10 micro machines."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSabotieren.c",
+    "verdict": "machine",
+    "machine": "ai-run-sabotieren"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSculpture.c",
+    "verdict": "machine",
+    "machine": "ai-run-domizil-sculpture"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecretRoom.c",
+    "verdict": "machine",
+    "machine": "ai-run-secret-room"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecretRoomDomizilAttack.c",
+    "verdict": "machine",
+    "machine": "ai-run-secret-room"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecretRoomMode1.c",
+    "verdict": "machine",
+    "machine": "ai-run-secret-room"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecretRoomMode2.c",
+    "verdict": "machine",
+    "machine": "ai-run-secret-room"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecretRoomSpyKiller.c",
+    "verdict": "machine",
+    "machine": "ai-run-secret-room"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSecurityObject.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c",
+    "verdict": "machine",
+    "machine": "ai-run-selected-method"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunSpionage.c",
+    "verdict": "machine",
+    "machine": "ai-run-spionage"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunStammtisch.c",
+    "verdict": "machine",
+    "machine": "ai-run-stammtisch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunStudium.c",
+    "verdict": "machine",
+    "machine": "ai-run-studium"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunTheater.c",
+    "verdict": "machine",
+    "machine": "ai-run-unconditional-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUpgradeZunft.c",
+    "verdict": "machine",
+    "machine": "ai-run-upgrade-zunft"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUseAmt.c",
+    "verdict": "machine",
+    "machine": "ai-run-social-methods"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUseDynastyObject.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectAnsehen.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectGemeinheit.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectMilitary.c",
+    "verdict": "machine",
+    "machine": "ai-run-use-special-object"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c",
+    "verdict": "machine",
+    "machine": "ai-active-method-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c",
+    "verdict": "machine",
+    "machine": "ai-active-method-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c",
+    "verdict": "machine",
+    "machine": "ai-active-method-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c",
+    "verdict": "machine",
+    "machine": "ai-attack-calculation"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c",
+    "verdict": "machine",
+    "machine": "ai-method-selection"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CancelBlockedActions.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-action-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c",
+    "verdict": "machine",
+    "machine": "ai-wache-duty",
+    "reason": "Caller. Only the call sequence around 0x00480370 was read natively. The rest of the function is not covered by this machine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c",
+    "verdict": "part-of",
+    "machine": "ai-method-selection"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
+    "verdict": "machine",
+    "machine": "ai-sub-method-selection"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-trade",
+    "reason": "Lines 139 to 153 choose between ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock. Only that choice is used here; the rest of the function belongs to its owner's machine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-trade-dispatch-counter",
+    "reason": "Returns the trade cap (5..16 by city population) used in the skip byte guard."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ExAdvanceGameTick.c",
+    "verdict": "part-of",
+    "machine": "ai-meister-trade-dispatch-counter",
+    "reason": "Line 41 resets ai_DispatchedTradeCount each game tick. Only that reset is used here."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_EvaluateMeister.c",
+    "verdict": "part-of",
+    "machine": "ai-master-production",
+    "reason": "Supplies the eligibility test and the routing by building category. Only that routing is used here."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-goods-resources",
+    "reason": "Caller. Only the call site 0x0048144b was read natively. The rest of the function is not covered by this machine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c",
+    "verdict": "part-of",
+    "machine": "ai-collect-goods-resources",
+    "reason": "Caller. Only the call site 0x00482407 was read natively. The rest of the function is not covered by this machine."
+  }
+]

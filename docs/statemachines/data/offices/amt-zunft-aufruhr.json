@@ -1,0 +1,199 @@
+{
+  "id": "amt-zunft-aufruhr",
+  "title": "Guild unrest (Aufruhr)",
+  "level": 3,
+  "parent": "amt-zunft-privileges",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Execution of the tier 2 guild privilege. The guild master pays a sum to incite the workers of another owner's building. Each worker's relation to the owner drops, the money is split among the workers, and the owner and all players are told.",
+  "sources": [
+    {
+      "function": "gm_ExecZunftAufruhr",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb780",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "msg[0]. Must be 2."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msg[1] resolves to a building."
+    },
+    {
+      "name": "foreign_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building has an owner and the owner is not the actor."
+    },
+    {
+      "name": "workers",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 768,
+      "doc": "Characters whose workplace pointer (+0x16c) is the building, other than the owner."
+    },
+    {
+      "name": "bribe",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "doc": "msg[2], the money the actor spends."
+    },
+    {
+      "name": "share",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Money each worker receives."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the unrest was carried out."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "gm_ExecZunftAufruhr(actor, msg)",
+      "doc": "The level 2 guild dialog or the AI action starts the unrest against a chosen building."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No unrest is being carried out."
+    },
+    {
+      "id": "validate",
+      "label": "Validate target",
+      "doc": "The target must be a building owned by somebody else.",
+      "kind": "choice"
+    },
+    {
+      "id": "pay",
+      "label": "Pay and incite",
+      "doc": "The actor's money is taken and the workers turn against their employer.",
+      "kind": "choice"
+    },
+    {
+      "id": "rejected",
+      "label": "Nothing done",
+      "doc": "Returns 0. No money is spent and the privilege stays unused.",
+      "kind": "final"
+    },
+    {
+      "id": "done",
+      "label": "Unrest carried out",
+      "doc": "Returns 1. The actor lost 5 action points and the tier 2 privilege is marked used.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "exec",
+      "actions": [
+        "ret = 0",
+        "share = 0"
+      ],
+      "doc": "The request is checked before any money moves.",
+      "src": "aemter.c:4641"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "request_kind != 2",
+      "doc": "The request is not an unrest request.",
+      "src": "aemter.c:4641"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "!building_found",
+      "doc": "The target building no longer exists.",
+      "src": "aemter.c:4645"
+    },
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "!foreign_owned",
+      "doc": "A guild master cannot incite his own workers, and an ownerless building has nobody to harm.",
+      "src": "aemter.c:4648"
+    },
+    {
+      "from": "validate",
+      "to": "pay",
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "doc": "The actor pays the bribe. The relation loss per worker is ((random + 1) * skill 4 * 15 + 5) * 2.55.",
+      "src": "aemter.c:4653"
+    },
+    {
+      "from": "pay",
+      "to": "done",
+      "guard": "workers > 0",
+      "actions": [
+        "share = bribe / workers + 0x20",
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "returns": "1",
+      "doc": "Every worker's relation to the owner drops and each gets an equal share of the bribe plus 0x20. A player owner gets text 0x1663 with a jump to the building, other players get 0x1662, the acting player sees 0x1661.",
+      "src": "aemter.c:4668"
+    },
+    {
+      "from": "pay",
+      "to": "done",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "cm_RequestChangeBits",
+        "he_MessageBoxQuickjump",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "returns": "1",
+      "doc": "The building has no workers. The bribe is spent without effect, but the action point cost, the used mark and the news still happen.",
+      "src": "aemter.c:4682"
+    }
+  ],
+  "notes": [
+    "The function exists in GoldTL (0x004eb780) and GoldDETL only.",
+    "The bribe is taken from the actor before the worker count is known."
+  ]
+}

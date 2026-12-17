@@ -1,0 +1,120 @@
+{
+  "id": "action-0x9b-delayed-notice",
+  "title": "Action 0x9b: skills halved for 48 hours",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "A character hit by an assassin's job has weaker skills for two days. Kind 0x9b, registered by he_RegisterAssassinHandlers, no name in he_ActionNames. he_TryTriggerAction0x9b creates it for the victim (+0xac) after two skill checks, with the owner of the assassin's building at +0xb0. While the record exists gm_GetEntitySkill multiplies the victim's skills by 0.5, or by 0.75 with special object 0x2c4, and he_HasNoActiveAction0x9b blocks a second one. After 48 hours the dispatch posts text 0x4035 to the victim and text 0x4036 to the entity at +0xb0, then frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x9b.c",
+      "function": "he_RunAction0x9b",
+      "module": "GOLDTL",
+      "va": "0x00577790",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9b.c",
+      "function": "he_StartAction0x9b",
+      "module": "GOLDTL",
+      "va": "0x00577730",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "first_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The victim still exists: gm_LookupEntityRecordById(+0xac) != 0."
+    },
+    {
+      "name": "second_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner of the assassin's building still exists: gm_LookupEntityRecordById(+0xb0) != 0."
+    },
+    {
+      "name": "notices",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Messages posted."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Skills halved",
+      "value": "0",
+      "doc": "The victim's skills count only half (three quarters with special object 0x2c4), because gm_GetEntitySkill looks for this action. The effect lasts until due_time = creation + 48 hours, sent with cm_SendSetHE(0)."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who owns the record no longer exists, so no messages are sent. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The victim has the full skills back. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "notices = first_found + second_found"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x9b.c:21",
+      "doc": "Two days have passed and the victim's skills return to normal. The victim gets text 0x4035 and the other party text 0x4036 (wording not read), then the record is removed."
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x9b is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Any nonzero state frees without messages.",
+      "src": "he_RunAction0x9b.c:32"
+    }
+  ],
+  "notes": [
+    "he_RunAction0x9b.c:28 dereferences p1 when only p2 was found. The handler has no replica check, so every peer posts the messages.",
+    "he_TryTriggerAction0x9b compares skill 2 and skill 3 of the building owner with half of those of the victim plus a random part. On failure nothing is created and texts 0x4032 and 0x4034 are posted; on success texts 0x4031 and 0x4033."
+  ]
+}

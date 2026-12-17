@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 908 1146" width="908" height="1146" role="img" aria-labelledby="t d" data-machine="amt-council-office-reconcile" data-body="0 74 908 1072">
+<title id="t">Round update of the council offices</title><desc id="d">Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22): a holder who died, no longer carries the office or changed to a profession outside the range of the office is removed. Then the guild master offices and the richest citizen offices are filled again.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="908" height="1146" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · offices · 7 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Round update of the council offices</text>
+<line class="fa-rule" x1="24" y1="66" x2="438" y2="66"/><line class="fa-rule" x1="470" y1="66" x2="884" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="454.0" cy="66.0" r="7"/><circle cx="454.0" cy="66.0" r="2.4"/><line x1="461.0" y1="66.0" x2="464.0" y2="66.0"/><line x1="458.9" y1="70.9" x2="461.1" y2="73.1"/><line x1="454.0" y1="73.0" x2="454.0" y2="76.0"/><line x1="449.1" y1="70.9" x2="446.9" y2="73.1"/><line x1="447.0" y1="66.0" x2="444.0" y2="66.0"/><line x1="449.1" y1="61.1" x2="446.9" y2="58.9"/><line x1="454.0" y1="59.0" x2="454.0" y2="56.0"/><line x1="458.9" y1="61.1" x2="461.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M766.0,40.0 C766.0,40.0 766.0,62.0 766.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,40.0 C766.0,40.0 766.0,62.0 766.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M766.0,128.0 C766.0,150.0 766.0,169.5 766.0,189.0 C766.0,208.5 766.0,228.0 766.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,128.0 C766.0,150.0 766.0,169.5 766.0,189.0 C766.0,208.5 766.0,228.0 766.0,252.0"/>
+<rect class="fa-lbg" x="717.0" y="172.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="766.0" y="186.0" text-anchor="middle">start</text>
+<text class="fa-ac" x="766.0" y="200.0" text-anchor="middle">/ removed = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M648.0,270.9 C638.0,270.9 635.0,272.4 635.0,274.0 C635.0,275.6 638.0,277.1 648.0,277.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M648.0,270.9 C638.0,270.9 635.0,272.4 635.0,274.0 C635.0,275.6 638.0,277.1 648.0,277.1"/>
+<rect class="fa-lbg" x="541.0" y="257.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="586.5" y="271.0" text-anchor="middle">check-slot</text>
+<text class="fa-gd" x="586.5" y="285.0" text-anchor="middle">[!slot_held]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M648.0,264.6 C527.0,264.6 524.0,269.3 524.0,274.0 C524.0,278.7 527.0,283.4 648.0,283.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M648.0,264.6 C527.0,264.6 524.0,269.3 524.0,274.0 C524.0,278.7 527.0,283.4 648.0,283.4"/>
+<rect class="fa-lbg" x="276.0" y="250.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="398.5" y="264.0" text-anchor="middle">check-slot</text>
+<text class="fa-gd" x="398.5" y="278.0" text-anchor="middle">[holder_alive &amp;&amp; office_byte_match…]</text>
+<text class="fa-ac" x="398.5" y="292.0" text-anchor="middle">/ lo = role == 0x1c ? 1 : (role =…</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M648.0,258.3 C262.0,258.3 259.0,266.1 259.0,274.0 C259.0,281.9 262.0,289.7 648.0,289.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M648.0,258.3 C262.0,258.3 259.0,266.1 259.0,274.0 C259.0,281.9 262.0,289.7 648.0,289.7"/>
+<rect class="fa-lbg" x="24.0" y="257.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="140.0" y="271.0" text-anchor="middle">check-slot</text>
+<text class="fa-ac" x="140.0" y="285.0" text-anchor="middle">/ lo = role == 0x1c ? 1 : (role… …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M766.0,296.0 C766.0,320.0 766.0,336.0 766.0,352.0 C766.0,368.0 766.0,384.0 766.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M766.0,296.0 C766.0,320.0 766.0,336.0 766.0,352.0 C766.0,368.0 766.0,384.0 766.0,406.0"/>
+<rect class="fa-lbg" x="725.0" y="342.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="765.5" y="356.0" text-anchor="middle">slots-done</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M798.0,450.0 C798.0,472.0 798.0,498.5 798.0,520.6 C798.0,542.7 798.0,560.3 798.0,585.2 C798.0,610.0 798.0,642.0 798.0,664.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M798.0,450.0 C798.0,472.0 798.0,498.5 798.0,520.6 C798.0,542.7 798.0,560.3 798.0,585.2 C798.0,610.0 798.0,642.0 798.0,664.0"/>
+<rect class="fa-lbg" x="723.0" y="515.0" width="149" height="20" rx="4"/>
+<text class="fa-gd" x="797.5" y="529.0" text-anchor="middle">[action_0x80_running]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M733.0,450.0 C733.0,450.0 559.3,472.0 540.0,494.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M733.0,450.0 C733.0,450.0 559.3,472.0 540.0,494.0"/>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M540.0,556.0 C727.0,578.0 727.0,589.0 727.0,598.0 C727.0,607.0 727.0,614.0 727.0,622.7 C727.0,631.5 727.0,642.0 727.0,664.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M540.0,556.0 C727.0,578.0 727.0,589.0 727.0,598.0 C727.0,607.0 727.0,614.0 727.0,622.7 C727.0,631.5 727.0,642.0 727.0,664.0"/>
+<rect class="fa-lbg" x="706.0" y="600.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="726.5" y="614.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M763.0,726.0 C763.0,748.0 763.0,764.0 763.0,780.0 C763.0,796.0 763.0,812.0 763.0,834.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M763.0,726.0 C763.0,748.0 763.0,764.0 763.0,780.0 C763.0,796.0 763.0,812.0 763.0,834.0"/>
+<rect class="fa-lbg" x="742.0" y="770.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="762.5" y="784.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M763.0,896.0 C763.0,918.0 763.0,934.0 763.0,950.0 C763.0,966.0 763.0,982.0 763.0,1004.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M763.0,896.0 C763.0,918.0 763.0,934.0 763.0,950.0 C763.0,966.0 763.0,982.0 763.0,1004.0"/>
+<rect class="fa-lbg" x="742.0" y="940.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="762.5" y="954.0" text-anchor="middle">step</text>
+</g>
+<circle class="fa-dot" cx="766" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="714" y="84" width="104" height="44" rx="22"/>
+<text x="766" y="111" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state" data-id="checking">
+<rect x="648" y="252" width="236" height="44" rx="22"/>
+<text x="766" y="279" text-anchor="middle">Checking council holders</text>
+</g>
+<g class="fa-state fa-choice" data-id="guild-gate">
+<rect x="667" y="406" width="197" height="44" rx="22"/>
+<text x="765.5" y="433" text-anchor="middle">Action 0x80 running</text>
+</g>
+<g class="fa-state fa-sub" data-id="guild-masters" data-child="amt-zunft-master-selection">
+<rect x="386" y="494" width="307" height="62" rx="31"/>
+<text x="539.5" y="521" text-anchor="middle">Guild master offices 0x1e to 0x21</text>
+<text class="fa-child" x="539.5" y="539" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="richest" data-child="amt-council-richest-fill">
+<rect x="656" y="664" width="213" height="62" rx="31"/>
+<text x="762.5" y="691" text-anchor="middle">Offices 0x1c and 0x1d</text>
+<text class="fa-child" x="762.5" y="709" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="office-22" data-child="amt-council-office-22-fill">
+<rect x="695" y="834" width="135" height="62" rx="31"/>
+<text x="762.5" y="861" text-anchor="middle">Office 0x22</text>
+<text class="fa-child" x="762.5" y="879" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="711" y="1004" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="714.5" y="1007.5" width="97" height="37" rx="18.5"/>
+<text x="763" y="1031" text-anchor="middle">Done</text>
+</g>
+</g></svg>

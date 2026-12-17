@@ -1,0 +1,199 @@
+{
+ "id": "ui-d2-buergerrecht-dialog",
+ "title": "Buergerrecht purchase dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Town hall dialog that sells the Buergerrecht (citizenship) for 0x3e80. Any button closes it; the accept button also pays and grants the right when the stock check passes.",
+ "sources": [
+  {
+   "function": "d2_RunBuergerrechtDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunBuergerrechtDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005a92c0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "wealth_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_AccumulateTyped2(local player) >= 0x3e80."
+  },
+  {
+   "name": "can_pay",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_CheckEntityStock(player, 0x3e80, town) result."
+  },
+  {
+   "name": "granted",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Local ok flag: the purchase was sent."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunBuergerrechtDialog(p)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept button (action 2)",
+   "doc": "d2_DialogButtonAction is -1 when idle, 2 for the accept button (0 in the GOLD build) and 1 for the cancel button."
+  },
+  {
+   "id": "click-other",
+   "label": "Any other button",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "check",
+   "label": "Wealth check",
+   "kind": "choice",
+   "doc": "Decides whether the player is rich enough to be offered citizenship."
+  },
+  {
+   "id": "refused",
+   "label": "Too poor",
+   "kind": "final",
+   "doc": "Message box with text 0x1a00, then d3_EndCameraAndUiMode. No form is loaded."
+  },
+  {
+   "id": "open",
+   "label": "Offer shown",
+   "doc": "Form str_Locations_Rathaus_Buergerrecht with text 0x19fe. d2_DialogButtonAction is reset to -1."
+  },
+  {
+   "id": "pay",
+   "label": "Accept pressed",
+   "kind": "choice",
+   "doc": "The player wants to buy; the money is checked once more."
+  },
+  {
+   "id": "bought",
+   "label": "Closed, right granted",
+   "kind": "final",
+   "doc": "After d2_DestroyForm the tutorial input 0x2e is dispatched a second time with argument 1."
+  },
+  {
+   "id": "closed",
+   "label": "Closed without purchase",
+   "kind": "final",
+   "doc": "The dialog is gone and nothing was bought."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "check",
+   "event": "open",
+   "actions": [
+    "granted = 0"
+   ],
+   "calls": [
+    "gm_AccumulateTyped2",
+    "gm_QueryEntities"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunBuergerrechtDialog.c:65"
+  },
+  {
+   "from": "check",
+   "to": "refused",
+   "guard": "!wealth_ok",
+   "calls": [
+    "io_FormatTextBuffer",
+    "d2_ShowModalMessageBox",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player owns too little, so only a refusal message appears.",
+   "src": "d2_RunBuergerrechtDialog.c:68"
+  },
+  {
+   "from": "check",
+   "to": "open",
+   "calls": [
+    "d2_LoadForm",
+    "d2_SetOverlayAnimation",
+    "d2_CenterDialogWindows"
+   ],
+   "doc": "The town hall shows the offer with its price.",
+   "src": "d2_RunBuergerrechtDialog.c:76"
+  },
+  {
+   "from": "open",
+   "to": "pay",
+   "event": "click-accept",
+   "doc": "The player agrees to buy the citizenship.",
+   "src": "d2_RunBuergerrechtDialog.c:87"
+  },
+  {
+   "from": "pay",
+   "to": "bought",
+   "guard": "can_pay",
+   "actions": [
+    "granted = 1"
+   ],
+   "calls": [
+    "cm_SendCopyEntityData",
+    "cm_RequestTransferCurrencyNoKill",
+    "cm_RequestChangeBits",
+    "d2_DispatchTutorialInput",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "Sends message type 0x69 for the buyer and for every other entity of type 6 or 7, moves 0x3e80 to the town hall entity and sets bit 0x4000 at offset 0x1c8. Confirmation text 0x19ff.",
+   "src": "d2_RunBuergerrechtDialog.c:87"
+  },
+  {
+   "from": "pay",
+   "to": "closed",
+   "doc": "The money is missing after all, so the dialog just closes.",
+   "src": "d2_RunBuergerrechtDialog.c:181"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "click-other",
+   "doc": "The player declines with another button.",
+   "src": "d2_RunBuergerrechtDialog.c:181"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunBuergerrechtDialog.c:83"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The message time is game time plus 5 hours while the tutorial is active, otherwise plus 1 to 3 days (lines 123 to 128).",
+  "The loop is a do/while, so the button test runs once before the first main_RunFrameLoop call."
+ ]
+}

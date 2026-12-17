@@ -1,0 +1,139 @@
+{
+  "id": "ui-d2-werbung-dialog",
+  "title": "Werbung (courtship) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Confirms the start of a courtship with the target. Accept sends command 0x41 and steps the command queue until the command has a status, then returns 1.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWerbungDialog.c",
+      "function": "d2_RunWerbungDialog",
+      "module": "GOLDTL",
+      "va": "0x005d2d30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "acked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(handle) is nonzero."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-accept",
+      "label": "Accept button action",
+      "doc": "The player presses the accept button."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Button action 1",
+      "doc": "The player presses the cancel button."
+    },
+    {
+      "id": "step",
+      "label": "cm_StepCommandQueue pass",
+      "doc": "One pass of the client command queue while the dialog waits for the server."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open (text 0x1ce5)",
+      "doc": "Shows the target and the step count from gm_CalcWerbungSteps. Loop flags 0x657c7."
+    },
+    {
+      "id": "wait",
+      "label": "Waiting for command status",
+      "doc": "Busy loop: cm_StepCommandQueue until cm_GetCommandStatus is nonzero."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The question whether to start the Werbung (courtship) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "io_ClearInputButtonFlags"
+      ],
+      "src": "d2_RunWerbungDialog.c:83",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "wait",
+      "event": "btn-accept",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "d2_RunWerbungDialog.c:87",
+      "doc": "The player agrees to start courting the target and the order is sent."
+    },
+    {
+      "from": "wait",
+      "to": "wait",
+      "event": "step",
+      "guard": "!acked",
+      "calls": [
+        "cm_StepCommandQueue"
+      ],
+      "src": "d2_RunWerbungDialog.c:97",
+      "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
+    },
+    {
+      "from": "wait",
+      "to": "closed",
+      "event": "step",
+      "guard": "acked",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "io_ClearInputButtonFlags"
+      ],
+      "src": "d2_RunWerbungDialog.c:100",
+      "doc": "The server confirmed; the courtship has started and the caller is told so."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm",
+        "io_ClearInputButtonFlags"
+      ],
+      "src": "d2_RunWerbungDialog.c:103",
+      "doc": "The player declines. The dialog closes without doing anything."
+    }
+  ],
+  "notes": [
+    "The accept code is the macro WERBUNG_ACCEPT; GOLD is 395 bytes, GOLDTL and GOLDDETL 398.",
+    "d2_DialogButtonAction is reset to -1 and io_ClearInputButtonFlags(0x11) runs on exit."
+  ]
+}

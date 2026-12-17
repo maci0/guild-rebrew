@@ -1,0 +1,166 @@
+{
+  "id": "ai-slot-upgrade",
+  "title": "AI building slot upgrade",
+  "level": 3,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_TryAutoUpgradeBuildingSlots lets a computer dynasty enlarge its residence at most once per round: if a roll succeeds, the home still has room for more slots and the spending budget is at least 24000, it starts an extension action, pays 8000 and tells the home owner.",
+  "sources": [
+    {
+      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
+      "module": "GOLDTL",
+      "va": "0x00487970",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building argument is not null."
+    },
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 8 of owner +0x1c8: an upgrade was already bought this round."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomMod(100)."
+    },
+    {
+      "name": "chance",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 100,
+      "doc": "Threshold passed by the caller; the upgrade goes on only when roll >= chance."
+    },
+    {
+      "name": "room_x",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -8,
+      "max": 8,
+      "doc": "Free slot columns: prototype limit +0x240 minus current and already ordered columns."
+    },
+    {
+      "name": "room_y",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -8,
+      "max": 8,
+      "doc": "Free slot rows: prototype limit +0x241 minus current and already ordered rows."
+    },
+    {
+      "name": "budget",
+      "role": "internal",
+      "type": "int",
+      "init": 30000,
+      "min": 0,
+      "max": 1000000,
+      "doc": "owner->ai_spending_budget."
+    },
+    {
+      "name": "bought",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Number of directions extended (1 or 2)."
+    }
+  ],
+  "events": [
+    {
+      "id": "try",
+      "label": "gm_TryAutoUpgradeBuildingSlots(building, owner, chance)",
+      "doc": "The AI considers an extension for one of its buildings."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No upgrade is being considered."
+    },
+    {
+      "id": "gate",
+      "label": "May it upgrade?",
+      "kind": "choice",
+      "doc": "Once per round, a random roll, free room and enough budget are all required."
+    },
+    {
+      "id": "ordered",
+      "label": "Extension ordered",
+      "doc": "The extension action (kind 0x12) was sent and paid, and the owner got a message with a jump link to the building."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "try",
+      "doc": "A computer dynasty wants more room in its home, and the conditions for that are checked.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:45"
+    },
+    {
+      "from": "ordered",
+      "to": "gate",
+      "event": "try",
+      "doc": "The AI asks again, for the same or another building.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:45"
+    },
+    {
+      "from": "gate",
+      "to": "idle",
+      "guard": "!has_building || used || roll < chance",
+      "doc": "No building, already upgraded this round, or the roll failed.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:64"
+    },
+    {
+      "from": "gate",
+      "to": "idle",
+      "guard": "(room_x <= 0 && room_y <= 0) || budget < 24000",
+      "doc": "The home is at its size limit, counting extensions already under way, or the dynasty cannot afford it.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:81"
+    },
+    {
+      "from": "gate",
+      "to": "ordered",
+      "actions": [
+        "bought = (room_x != 0) + (room_y != 0)",
+        "budget -= bought * 8000",
+        "used = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestMoveCredits",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "The extension is ordered in each direction that has room. 0x1f40 (8000) is moved from the home owner, the budget drops by 8000 per direction and the round latch is set.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+    }
+  ],
+  "notes": [
+    "The latch bit 8 of +0x1c8 is cleared by the round change mask; see round-entity-flag-reset.",
+    "cm_RequestMoveCredits moves 8000 once even when two directions are bought, while the internal budget is reduced by 8000 per direction.",
+    "Texts 0x1bbc (one direction) and 0x1bbd (several) are used for both language cases of the switch.",
+    "dx != 0 is also true for a negative remainder; the guard before only excludes the case where both are zero or negative."
+  ]
+}

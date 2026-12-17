@@ -1,0 +1,606 @@
+{
+  "id": "game-systems",
+  "title": "All systems of the game",
+  "level": 0,
+  "parent": null,
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "Map of the whole client: the frame loop in the middle and the subsystems it calls. Open a subsystem to see its machines. The server runs in its own thread and has its own machine.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+      "function": "WinMain",
+      "module": "GOLDTL",
+      "va": "0x00544c50",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
+      "function": "d2_UpdateActionPopupFocus",
+      "module": "GOLDTL",
+      "va": "0x00545aa0",
+      "basis": "source"
+    },
+    {
+      "function": "cm_StepCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x00535960",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+    },
+    {
+      "function": "gm_UpdateAmbientAnimals",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
+      "module": "GOLDTL",
+      "va": "0x004bbd70",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AddTime",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500bb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c",
+      "function": "he_CreateEventFromRequest",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x00545fe0"
+    },
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",
+      "function": "ob_HandleBepflanzung",
+      "module": "GOLDTL",
+      "va": "0x005c5310",
+      "basis": "native"
+    },
+    {
+      "function": "gs_RemoveStraftat",
+      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f5940",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
+      "function": "evt_AllocScriptEngineBuffers",
+      "module": "GOLDTL",
+      "va": "0x00429920",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
+      "function": "cut_RunAuction",
+      "module": "GOLDTL",
+      "va": "0x004e33a0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ExAllocAlchemist",
+      "module": "SERVER",
+      "va": "0x1000bdf0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
+      "function": "plt_SetPlantMapSlot",
+      "module": "GOLDTL",
+      "va": "0x004bcda0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StopOutdoorTrackOnSeason.c",
+      "function": "msx_StopOutdoorTrackOnSeason",
+      "module": "GOLDTL",
+      "va": "0x004c2860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
+      "function": "d3_BeginScenePass",
+      "module": "GOLDTL",
+      "va": "0x00437160",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_LoadNetworkGame.c",
+      "function": "ls_LoadNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x00514a20",
+      "basis": "source"
+    },
+    {
+      "function": "lb_ExPlayerRecordBroadcast",
+      "module": "GOLD",
+      "va": "0x004f6f10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_ConnectTcp.c",
+      "function": "nt_ConnectTcp",
+      "module": "GOLDTL",
+      "va": "0x00420db0",
+      "basis": "source"
+    },
+    {
+      "function": "dd_BeginLines",
+      "file": "src/Develop/Units/dd_vesa/dd_BeginLines.c",
+      "module": "GOLDTL",
+      "va": "0x0041b5b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-app-overview",
+      "label": "Client program overview",
+      "doc": "The program starts, or the next frame is due: Client program overview."
+    },
+    {
+      "id": "to-ui-overview",
+      "label": "User interface overview",
+      "doc": "The player looks at or clicks something: User interface overview."
+    },
+    {
+      "id": "to-commands-overview",
+      "label": "Command system overview",
+      "doc": "A change of the world is ordered: Command system overview."
+    },
+    {
+      "id": "to-game-rules-overview",
+      "label": "Game rules overview",
+      "doc": "Time passes or an order has to follow a rule: Game rules overview."
+    },
+    {
+      "id": "to-game-core-overview",
+      "label": "World records overview",
+      "doc": "A record of the world is created, read or changed: World records overview."
+    },
+    {
+      "id": "to-actions-overview",
+      "label": "Actions overview",
+      "doc": "An order or event takes time to carry out: Actions (Handlungen) overview."
+    },
+    {
+      "id": "to-ai-overview",
+      "label": "Computer players overview",
+      "doc": "A computer controlled character is due: Computer players overview."
+    },
+    {
+      "id": "to-characters-overview",
+      "label": "Characters overview",
+      "doc": "People move in the 3D world: Characters overview."
+    },
+    {
+      "id": "to-offices-overview",
+      "label": "Offices and court overview",
+      "doc": "An office, a vote or a trial is involved: Offices and court overview."
+    },
+    {
+      "id": "to-events-overview",
+      "label": "Event scripts overview",
+      "doc": "A scripted scene plays: Event scripts overview."
+    },
+    {
+      "id": "to-cutscenes-overview",
+      "label": "Cutscenes overview",
+      "doc": "A fight or another full screen scene starts: Cutscenes overview."
+    },
+    {
+      "id": "to-crafts-overview",
+      "label": "Crafts overview",
+      "doc": "A special workshop or place is used: Crafts overview."
+    },
+    {
+      "id": "to-plants-overview",
+      "label": "Plants overview",
+      "doc": "A garden grows or is worked: Plants overview."
+    },
+    {
+      "id": "to-audio-overview",
+      "label": "Sound and music overview",
+      "doc": "A sound or music is wanted: Sound and music overview."
+    },
+    {
+      "id": "to-engine3d-overview",
+      "label": "3D engine overview",
+      "doc": "The scene has to be drawn: 3D engine overview."
+    },
+    {
+      "id": "to-loadsave-overview",
+      "label": "Saving and loading overview",
+      "doc": "A world is saved or loaded: Saving and loading overview."
+    },
+    {
+      "id": "to-lobby-overview",
+      "label": "Multiplayer lobby overview",
+      "doc": "Players gather for a network game: Multiplayer lobby overview."
+    },
+    {
+      "id": "to-network-overview",
+      "label": "Network overview",
+      "doc": "Data goes to or comes from another computer: Network overview."
+    },
+    {
+      "id": "to-runtime-overview",
+      "label": "Runtime services overview",
+      "doc": "A part of the program needs a base service: Runtime services overview."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop",
+      "doc": "The client runs its frame loop. Each frame passes through the systems around it."
+    },
+    {
+      "id": "app-overview",
+      "label": "Client program overview",
+      "doc": "The client process outside the game rules: start and end of the program, one frame, window messages, input, text formatting and interior scene loading.",
+      "machine": "app-overview"
+    },
+    {
+      "id": "ui-overview",
+      "label": "User interface overview",
+      "doc": "Everything the player sees and clicks: the town and building views, room menus, dialogs, books, the tutorial, the widgets and the drawing code below them.",
+      "machine": "ui-overview"
+    },
+    {
+      "id": "commands-overview",
+      "label": "Command system overview",
+      "doc": "Every change to the game world travels as a command packet. The map shows the client pipeline, the server queue and the table that routes a packet to its handler.",
+      "machine": "commands-overview"
+    },
+    {
+      "id": "game-rules-overview",
+      "label": "Game rules overview",
+      "doc": "The rules that move the world: rounds and time, people and dynasties, buildings and the market, crimes and privileges, fights, tavern games and missions.",
+      "machine": "game-rules-overview"
+    },
+    {
+      "id": "game-core-overview",
+      "label": "World records overview",
+      "doc": "The records the whole game is built on: the world tables, buildings (Gebaeude), objects (Objekte), characters, the market availability and the game clock.",
+      "machine": "game-core-overview"
+    },
+    {
+      "id": "actions-overview",
+      "label": "Actions overview",
+      "doc": "An action (Handlung) is an order or event that takes time: a raid, a courtship, a fire, a birth. The map shows the request check, the life of an action record and the two countdown tables next to it.",
+      "machine": "actions-overview"
+    },
+    {
+      "id": "ai-overview",
+      "label": "Computer players overview",
+      "doc": "How computer controlled characters and workshop masters decide what to do: turn scheduling, drives, the choice of a method, production and trade planning, law proposals and the moves in the tavern games.",
+      "machine": "ai-overview"
+    },
+    {
+      "id": "characters-overview",
+      "label": "Characters overview",
+      "doc": "What a person in the 3D world does: the update pass, the action queue, movement, flags, held objects and creation, together with the scene records and paths they use.",
+      "machine": "characters-overview"
+    },
+    {
+      "id": "offices-overview",
+      "label": "Offices and court overview",
+      "doc": "City offices, council offices and title offices: applying, electing, dismissing and using the privileges of an office, and the crime records and trials that belong to the court.",
+      "machine": "offices-overview"
+    },
+    {
+      "id": "events-overview",
+      "label": "Event scripts overview",
+      "doc": "The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.",
+      "machine": "events-overview"
+    },
+    {
+      "id": "cutscenes-overview",
+      "label": "Cutscenes overview",
+      "doc": "Scripted scenes that take over the screen: fights, court, council, duels and the test scene.",
+      "machine": "cutscenes-overview"
+    },
+    {
+      "id": "crafts-overview",
+      "label": "Crafts overview",
+      "doc": "Special crafts and places: the laboratory of the alchemist, the graveyard, planting plots and the helpers that live in the same source files.",
+      "machine": "crafts-overview"
+    },
+    {
+      "id": "plants-overview",
+      "label": "Plants overview",
+      "doc": "Plants in the gardens of buildings, from the seed to the harvest.",
+      "machine": "plants-overview"
+    },
+    {
+      "id": "audio-overview",
+      "label": "Sound and music overview",
+      "doc": "Music tracks, the music scheduler, the master fade, the sample voices and the start and stop of the Miles Sound System.",
+      "machine": "audio-overview"
+    },
+    {
+      "id": "engine3d-overview",
+      "label": "3D engine overview",
+      "doc": "The 3D engine as the game uses it: frame rendering, scene objects, terrain and sky, effects, camera, sound positions, loading and the display device.",
+      "machine": "engine3d-overview"
+    },
+    {
+      "id": "loadsave-overview",
+      "label": "Saving and loading overview",
+      "doc": "Savegames on disk and the transfer of a world between the players of a network game.",
+      "machine": "loadsave-overview"
+    },
+    {
+      "id": "lobby-overview",
+      "label": "Multiplayer lobby overview",
+      "doc": "The time between joining a network session and the start of the game: lobby requests, player states, chat and the ready protocol.",
+      "machine": "lobby-overview"
+    },
+    {
+      "id": "network-overview",
+      "label": "Network overview",
+      "doc": "Connections between client and server, the search for servers on the local network and the buffer that moves the savegame.",
+      "machine": "network-overview"
+    },
+    {
+      "id": "runtime-overview",
+      "label": "Runtime services overview",
+      "doc": "Services below the game: start and stop of the engine runtime, the virtual file system, text and sound compilation, display setup and drawing helpers.",
+      "machine": "runtime-overview"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "app-overview",
+      "event": "to-app-overview",
+      "doc": "The program starts, or the next frame is due."
+    },
+    {
+      "from": "app-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client program overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-overview",
+      "event": "to-ui-overview",
+      "doc": "The player looks at or clicks something."
+    },
+    {
+      "from": "ui-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "User interface overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "commands-overview",
+      "event": "to-commands-overview",
+      "doc": "A change of the world is ordered."
+    },
+    {
+      "from": "commands-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Command system overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "game-rules-overview",
+      "event": "to-game-rules-overview",
+      "doc": "Time passes or an order has to follow a rule."
+    },
+    {
+      "from": "game-rules-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Game rules overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "game-core-overview",
+      "event": "to-game-core-overview",
+      "doc": "A record of the world is created, read or changed."
+    },
+    {
+      "from": "game-core-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "World records overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "actions-overview",
+      "event": "to-actions-overview",
+      "doc": "An order or event takes time to carry out."
+    },
+    {
+      "from": "actions-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Actions overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ai-overview",
+      "event": "to-ai-overview",
+      "doc": "A computer controlled character is due."
+    },
+    {
+      "from": "ai-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Computer players overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "characters-overview",
+      "event": "to-characters-overview",
+      "doc": "People move in the 3D world."
+    },
+    {
+      "from": "characters-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Characters overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "offices-overview",
+      "event": "to-offices-overview",
+      "doc": "An office, a vote or a trial is involved."
+    },
+    {
+      "from": "offices-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Offices and court overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "events-overview",
+      "event": "to-events-overview",
+      "doc": "A scripted scene plays."
+    },
+    {
+      "from": "events-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Event scripts overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cutscenes-overview",
+      "event": "to-cutscenes-overview",
+      "doc": "A fight or another full screen scene starts."
+    },
+    {
+      "from": "cutscenes-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cutscenes overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "crafts-overview",
+      "event": "to-crafts-overview",
+      "doc": "A special workshop or place is used."
+    },
+    {
+      "from": "crafts-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Crafts overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "plants-overview",
+      "event": "to-plants-overview",
+      "doc": "A garden grows or is worked."
+    },
+    {
+      "from": "plants-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Plants overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "audio-overview",
+      "event": "to-audio-overview",
+      "doc": "A sound or music is wanted."
+    },
+    {
+      "from": "audio-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Sound and music overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "engine3d-overview",
+      "event": "to-engine3d-overview",
+      "doc": "The scene has to be drawn."
+    },
+    {
+      "from": "engine3d-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "3D engine overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "loadsave-overview",
+      "event": "to-loadsave-overview",
+      "doc": "A world is saved or loaded."
+    },
+    {
+      "from": "loadsave-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Saving and loading overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "lobby-overview",
+      "event": "to-lobby-overview",
+      "doc": "Players gather for a network game."
+    },
+    {
+      "from": "lobby-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Multiplayer lobby overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "network-overview",
+      "event": "to-network-overview",
+      "doc": "Data goes to or comes from another computer."
+    },
+    {
+      "from": "network-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Network overview has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "runtime-overview",
+      "event": "to-runtime-overview",
+      "doc": "A part of the program needs a base service."
+    },
+    {
+      "from": "runtime-overview",
+      "to": "idle",
+      "event": "done",
+      "doc": "Runtime services overview has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

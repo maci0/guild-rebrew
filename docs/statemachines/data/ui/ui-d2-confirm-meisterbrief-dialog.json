@@ -1,0 +1,215 @@
+{
+  "id": "ui-d2-confirm-meisterbrief-dialog",
+  "title": "Meisterbrief request dialog",
+  "level": 4,
+  "parent": "ui-d2-open-meisterbrief-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Asks the player to request the master craftsman certificate for a workshop. Mode 0x20 shows text 0x1938 with a confirm and a decline entry, mode 0x10 shows texts 0x1949 and 0x194b with one confirm entry. Confirming sends a type 7 action packet unless one is already queued, then shows a notice.",
+  "sources": [
+    {
+      "function": "d2_ConfirmMeisterbrief",
+      "file": "src/Develop/Units/d2.v1/d2_ConfirmMeisterbrief.c",
+      "module": "GOLDTL",
+      "va": "0x005ceb20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "doc": "Mode argument.",
+      "values": {
+        "16": "0x10 one entry",
+        "32": "0x20 two entries"
+      }
+    },
+    {
+      "name": "action_queued",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 7 action for this building with byte +0xac equal to 0 exists."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "request_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendCopyEntityData was called with the type 7 packet."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_ConfirmMeisterbrief(building, mode)",
+      "doc": "The player asked for a Meisterbrief (master craftsman certificate) action in a workshop and must confirm it."
+    },
+    {
+      "id": "right-click",
+      "label": "Right button released",
+      "doc": "The player backs out with a right click."
+    },
+    {
+      "id": "confirm",
+      "label": "First entry clicked",
+      "doc": "The player clicks the first answer, which agrees to the action and its price."
+    },
+    {
+      "id": "decline",
+      "label": "Second entry clicked",
+      "doc": "The player clicks the second answer, which refuses."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "setup",
+      "label": "Build entries by mode",
+      "kind": "choice",
+      "doc": "The dialog text and its entries depend on the mode the dispatcher chose."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "Frame mask 0x677c7. The body runs once before the first main_RunFrameLoop call."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "d2_DestroyForm."
+    },
+    {
+      "id": "rejected",
+      "label": "Unknown mode",
+      "kind": "final",
+      "doc": "Form destroyed at once."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "setup",
+      "event": "enter",
+      "actions": [
+        "request_sent = 0",
+        "close_requested = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The request window appears centered over the workshop view.",
+      "src": "d2_ConfirmMeisterbrief.c:84"
+    },
+    {
+      "from": "setup",
+      "to": "open",
+      "guard": "mode == 0x20",
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player does not yet meet the listed level: the text explains this and offers to request anyway or to leave.",
+      "src": "d2_ConfirmMeisterbrief.c:91"
+    },
+    {
+      "from": "setup",
+      "to": "open",
+      "guard": "mode == 0x10",
+      "calls": [
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player meets the level: two text lines and a single confirm entry are shown.",
+      "src": "d2_ConfirmMeisterbrief.c:96"
+    },
+    {
+      "from": "setup",
+      "to": "rejected",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "Any other mode has no layout here, so the window is removed again without a loop.",
+      "src": "d2_ConfirmMeisterbrief.c:101"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "A right click leaves the dialog without a request.",
+      "src": "d2_ConfirmMeisterbrief.c:106"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "request_sent = !action_queued",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_CheckEntityType",
+        "cm_SendCopyEntityData",
+        "io_FormatTextBuffer",
+        "d2_ResetSelectionAndInput",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Packet: type 7, actor is the local player, target is the building, field +0x5c is 1, field +0x60 is -1 for an entity type record or the selected room id. Notice text 0x1939.",
+      "src": "d2_ConfirmMeisterbrief.c:110"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "decline",
+      "guard": "mode == 0x20",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player chooses the decline entry, which exists only in the two entry layout.",
+      "src": "d2_ConfirmMeisterbrief.c:142"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The request window is removed.",
+      "src": "d2_ConfirmMeisterbrief.c:147"
+    }
+  ],
+  "notes": [
+    "Same code in GOLD 0x005c2900 and GOLDDETL 0x005b0540 (all RELOC, 593 bytes)."
+  ]
+}

@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1267 830" width="1267" height="830" role="img" aria-labelledby="t d" data-machine="entity-kind-lifecycle" data-body="0 74 1267 756">
+<title id="t">Character kind changes</title><desc id="d">The kind byte at character +2 says what a person is: human player, computer dynasty, ordinary citizen, newborn. This machine collects the kind changes made by the yearly update, by inheritance, by succession after the death of a player character and by the loss of a player dynasty.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1267" height="830" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · game-rules · 9 states · 19 transitions</text>
+<text class="fa-title" x="24" y="53">Character kind changes</text>
+<line class="fa-rule" x1="24" y1="66" x2="617.5" y2="66"/><line class="fa-rule" x1="649.5" y1="66" x2="1243" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="633.5" cy="66.0" r="7"/><circle cx="633.5" cy="66.0" r="2.4"/><line x1="640.5" y1="66.0" x2="643.5" y2="66.0"/><line x1="638.4" y1="70.9" x2="640.6" y2="73.1"/><line x1="633.5" y1="73.0" x2="633.5" y2="76.0"/><line x1="628.6" y1="70.9" x2="626.4" y2="73.1"/><line x1="626.5" y1="66.0" x2="623.5" y2="66.0"/><line x1="628.6" y1="61.1" x2="626.4" y2="58.9"/><line x1="633.5" y1="59.0" x2="633.5" y2="56.0"/><line x1="638.4" y1="61.1" x2="640.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M530.0,40.0 C530.0,40.0 530.0,62.0 530.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M530.0,40.0 C530.0,40.0 530.0,62.0 530.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M559.0,128.0 C1038.0,164.0 1038.0,182.0 1038.0,195.0 C1038.0,208.0 1038.0,216.0 1038.0,224.0 C1038.0,232.0 1038.0,240.0 1038.0,249.5 C1038.0,259.0 1038.0,270.0 1062.0,294.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M559.0,128.0 C1038.0,164.0 1038.0,182.0 1038.0,195.0 C1038.0,208.0 1038.0,216.0 1038.0,224.0 C1038.0,232.0 1038.0,240.0 1038.0,249.5 C1038.0,259.0 1038.0,270.0 1062.0,294.7"/>
+<rect class="fa-lbg" x="915.0" y="200.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1037.5" y="214.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="1037.5" y="228.0" text-anchor="middle">[start_kind == 6 || start_kind == 7]</text>
+<text class="fa-ac" x="1037.5" y="242.0" text-anchor="middle">/ kind = start_kind</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M574.0,128.0 C1182.0,164.0 1182.0,182.0 1182.0,196.8 C1182.0,211.7 1182.0,223.3 1182.0,235.0 C1182.0,246.7 1182.0,258.3 1182.0,279.5 C1182.0,300.7 1182.0,331.3 1182.0,354.3 C1182.0,377.3 1182.0,392.7 1182.0,408.0 C1182.0,423.3 1182.0,438.7 1182.0,462.8 C1182.0,487.0 1182.0,520.0 1182.0,542.9 C1182.0,565.8 1182.0,578.7 1182.0,591.5 C1182.0,604.3 1182.0,617.2 1182.0,630.8 C1182.0,644.5 1182.0,659.0 1023.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M574.0,128.0 C1182.0,164.0 1182.0,182.0 1182.0,196.8 C1182.0,211.7 1182.0,223.3 1182.0,235.0 C1182.0,246.7 1182.0,258.3 1182.0,279.5 C1182.0,300.7 1182.0,331.3 1182.0,354.3 C1182.0,377.3 1182.0,392.7 1182.0,408.0 C1182.0,423.3 1182.0,438.7 1182.0,462.8 C1182.0,487.0 1182.0,520.0 1182.0,542.9 C1182.0,565.8 1182.0,578.7 1182.0,591.5 C1182.0,604.3 1182.0,617.2 1182.0,630.8 C1182.0,644.5 1182.0,659.0 1023.0,688.0"/>
+<rect class="fa-lbg" x="1120.0" y="384.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="1181.5" y="398.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="1181.5" y="412.0" text-anchor="middle">[start_kind == 5]</text>
+<text class="fa-ac" x="1181.5" y="426.0" text-anchor="middle">/ kind = 5</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M485.0,128.0 C86.0,164.0 86.0,182.0 86.0,196.8 C86.0,211.7 86.0,223.3 86.0,235.0 C86.0,246.7 86.0,258.3 86.0,279.5 C86.0,300.7 86.0,331.3 86.0,354.3 C86.0,377.3 86.0,392.7 86.0,408.0 C86.0,423.3 86.0,438.7 86.0,462.8 C86.0,487.0 86.0,520.0 86.0,542.9 C86.0,565.8 86.0,578.7 86.0,591.5 C86.0,604.3 86.0,617.2 86.0,630.8 C86.0,644.5 86.0,659.0 239.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M485.0,128.0 C86.0,164.0 86.0,182.0 86.0,196.8 C86.0,211.7 86.0,223.3 86.0,235.0 C86.0,246.7 86.0,258.3 86.0,279.5 C86.0,300.7 86.0,331.3 86.0,354.3 C86.0,377.3 86.0,392.7 86.0,408.0 C86.0,423.3 86.0,438.7 86.0,462.8 C86.0,487.0 86.0,520.0 86.0,542.9 C86.0,565.8 86.0,578.7 86.0,591.5 C86.0,604.3 86.0,617.2 86.0,630.8 C86.0,644.5 86.0,659.0 239.0,688.0"/>
+<rect class="fa-lbg" x="24.0" y="384.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="85.5" y="398.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="85.5" y="412.0" text-anchor="middle">[start_kind == 4]</text>
+<text class="fa-ac" x="85.5" y="426.0" text-anchor="middle">/ kind = 4</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M530.0,128.0 C530.0,164.0 530.0,190.5 530.0,212.6 C530.0,234.7 530.0,252.3 530.0,276.5 C530.0,300.7 530.0,331.3 530.0,352.5 C530.0,373.7 530.0,385.3 530.0,397.0 C530.0,408.7 530.0,420.3 530.0,431.7 C530.0,443.0 530.0,454.0 448.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M530.0,128.0 C530.0,164.0 530.0,190.5 530.0,212.6 C530.0,234.7 530.0,252.3 530.0,276.5 C530.0,300.7 530.0,331.3 530.0,352.5 C530.0,373.7 530.0,385.3 530.0,397.0 C530.0,408.7 530.0,420.3 530.0,431.7 C530.0,443.0 530.0,454.0 448.0,478.0"/>
+<rect class="fa-lbg" x="468.0" y="292.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="529.5" y="306.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="529.5" y="320.0" text-anchor="middle">[start_kind == 8]</text>
+<text class="fa-ac" x="529.5" y="334.0" text-anchor="middle">/ kind = 8</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M544.0,128.0 C673.0,164.0 673.0,182.0 673.0,196.8 C673.0,211.7 673.0,223.3 673.0,235.0 C673.0,246.7 673.0,258.3 673.0,279.5 C673.0,300.7 673.0,331.3 673.0,352.5 C673.0,373.7 673.0,385.3 673.0,397.0 C673.0,408.7 673.0,420.3 673.0,431.7 C673.0,443.0 673.0,454.0 675.0,478.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M544.0,128.0 C673.0,164.0 673.0,182.0 673.0,196.8 C673.0,211.7 673.0,223.3 673.0,235.0 C673.0,246.7 673.0,258.3 673.0,279.5 C673.0,300.7 673.0,331.3 673.0,352.5 C673.0,373.7 673.0,385.3 673.0,397.0 C673.0,408.7 673.0,420.3 673.0,431.7 C673.0,443.0 673.0,454.0 675.0,478.7"/>
+<rect class="fa-lbg" x="605.0" y="299.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="673.0" y="313.0" text-anchor="middle">create</text>
+<text class="fa-ac" x="673.0" y="327.0" text-anchor="middle">/ kind = start_kind</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M500.0,128.0 C338.0,164.0 338.0,182.0 338.0,195.0 C338.0,208.0 338.0,216.0 338.0,224.0 C338.0,232.0 338.0,240.0 338.0,249.5 C338.0,259.0 338.0,270.0 227.0,294.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M500.0,128.0 C338.0,164.0 338.0,182.0 338.0,195.0 C338.0,208.0 338.0,216.0 338.0,224.0 C338.0,232.0 338.0,240.0 338.0,249.5 C338.0,259.0 338.0,270.0 227.0,294.0"/>
+<rect class="fa-lbg" x="282.0" y="200.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="337.5" y="214.0" text-anchor="middle">born</text>
+<text class="fa-gd" x="337.5" y="228.0" text-anchor="middle">[player_parent]</text>
+<text class="fa-ac" x="337.5" y="242.0" text-anchor="middle">/ kind = 0x12</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M515.0,128.0 C415.0,164.0 415.0,182.0 415.0,196.8 C415.0,211.7 415.0,223.3 415.0,235.0 C415.0,246.7 415.0,258.3 415.0,279.5 C415.0,300.7 415.0,331.3 415.0,354.3 C415.0,377.3 415.0,392.7 415.0,411.8 C415.0,431.0 415.0,454.0 415.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M515.0,128.0 C415.0,164.0 415.0,182.0 415.0,196.8 C415.0,211.7 415.0,223.3 415.0,235.0 C415.0,246.7 415.0,258.3 415.0,279.5 C415.0,300.7 415.0,331.3 415.0,354.3 C415.0,377.3 415.0,392.7 415.0,411.8 C415.0,431.0 415.0,454.0 415.0,478.0"/>
+<rect class="fa-lbg" x="375.0" y="299.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="414.5" y="313.0" text-anchor="middle">born</text>
+<text class="fa-ac" x="414.5" y="327.0" text-anchor="middle">/ kind = 8</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M227.0,338.0 C227.0,362.0 227.0,379.5 227.0,394.1 C227.0,408.7 227.0,420.3 227.0,431.7 C227.0,443.0 227.0,454.0 381.0,478.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M227.0,338.0 C227.0,362.0 227.0,379.5 227.0,394.1 C227.0,408.7 227.0,420.3 227.0,431.7 C227.0,443.0 227.0,454.0 381.0,478.0"/>
+<rect class="fa-lbg" x="187.0" y="391.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="226.5" y="405.0" text-anchor="middle">round</text>
+<text class="fa-ac" x="226.5" y="419.0" text-anchor="middle">/ kind = 8</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M347.0,495.6 C337.0,495.6 334.0,497.8 334.0,500.0 C334.0,502.2 337.0,504.4 347.0,504.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,495.6 C337.0,495.6 334.0,497.8 334.0,500.0 C334.0,502.2 337.0,504.4 347.0,504.4"/>
+<rect class="fa-lbg" x="272.0" y="483.0" width="59" height="34" rx="4"/>
+<text class="fa-ev" x="301.5" y="497.0" text-anchor="middle">round</text>
+<text class="fa-gd" x="301.5" y="511.0" text-anchor="middle">[alive]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M448.0,522.0 C575.0,553.0 575.0,567.5 575.0,578.8 C575.0,590.0 575.0,598.0 575.0,606.0 C575.0,614.0 575.0,622.0 575.0,633.3 C575.0,644.5 575.0,659.0 910.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M448.0,522.0 C575.0,553.0 575.0,567.5 575.0,578.8 C575.0,590.0 575.0,598.0 575.0,606.0 C575.0,614.0 575.0,622.0 575.0,633.3 C575.0,644.5 575.0,659.0 910.0,688.0"/>
+<rect class="fa-lbg" x="468.0" y="582.0" width="213" height="48" rx="4"/>
+<text class="fa-ev" x="574.5" y="596.0" text-anchor="middle">inherit</text>
+<text class="fa-gd" x="574.5" y="610.0" text-anchor="middle">[got_buildings &amp;&amp; from_dynasty]</text>
+<text class="fa-ac" x="574.5" y="624.0" text-anchor="middle">/ kind = 5</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M381.0,522.0 C306.0,553.0 306.0,567.5 306.0,581.2 C306.0,594.8 306.0,607.7 306.0,623.7 C306.0,639.7 306.0,659.0 306.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M381.0,522.0 C306.0,553.0 306.0,567.5 306.0,581.2 C306.0,594.8 306.0,607.7 306.0,623.7 C306.0,639.7 306.0,659.0 306.0,688.0"/>
+<rect class="fa-lbg" x="250.0" y="582.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="305.5" y="596.0" text-anchor="middle">inherit</text>
+<text class="fa-gd" x="305.5" y="610.0" text-anchor="middle">[got_buildings]</text>
+<text class="fa-ac" x="305.5" y="624.0" text-anchor="middle">/ kind = 4</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M347.0,486.8 C258.0,486.8 255.0,493.4 255.0,500.0 C255.0,506.6 258.0,513.2 347.0,513.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,486.8 C258.0,486.8 255.0,493.4 255.0,500.0 C255.0,506.6 258.0,513.2 347.0,513.2"/>
+<rect class="fa-lbg" x="191.0" y="490.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="221.5" y="504.0" text-anchor="middle">inherit</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M721.0,522.7 C948.0,553.0 948.0,567.5 948.0,581.2 C948.0,594.8 948.0,607.7 948.0,623.7 C948.0,639.7 948.0,659.0 948.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M721.0,522.7 C948.0,553.0 948.0,567.5 948.0,581.2 C948.0,594.8 948.0,607.7 948.0,623.7 C948.0,639.7 948.0,659.0 948.0,688.0"/>
+<rect class="fa-lbg" x="841.0" y="582.0" width="213" height="48" rx="4"/>
+<text class="fa-ev" x="947.5" y="596.0" text-anchor="middle">inherit</text>
+<text class="fa-gd" x="947.5" y="610.0" text-anchor="middle">[got_buildings &amp;&amp; from_dynasty]</text>
+<text class="fa-ac" x="947.5" y="624.0" text-anchor="middle">/ kind = 5</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M629.0,522.7 C751.0,553.0 751.0,567.5 751.0,578.8 C751.0,590.0 751.0,598.0 751.0,606.0 C751.0,614.0 751.0,622.0 751.0,633.3 C751.0,644.5 751.0,659.0 373.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M629.0,522.7 C751.0,553.0 751.0,567.5 751.0,578.8 C751.0,590.0 751.0,598.0 751.0,606.0 C751.0,614.0 751.0,622.0 751.0,633.3 C751.0,644.5 751.0,659.0 373.0,688.0"/>
+<rect class="fa-lbg" x="695.0" y="582.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="750.5" y="596.0" text-anchor="middle">inherit</text>
+<text class="fa-gd" x="750.5" y="610.0" text-anchor="middle">[got_buildings]</text>
+<text class="fa-ac" x="750.5" y="624.0" text-anchor="middle">/ kind = 4</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M415.0,522.0 C415.0,553.0 415.0,572.3 415.0,588.3 C415.0,604.3 415.0,617.2 415.0,630.8 C415.0,644.5 415.0,659.0 561.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M415.0,522.0 C415.0,553.0 415.0,572.3 415.0,588.3 C415.0,604.3 415.0,617.2 415.0,630.8 C415.0,644.5 415.0,659.0 561.0,688.0"/>
+<rect class="fa-lbg" x="375.0" y="589.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="414.5" y="603.0" text-anchor="middle">succeed</text>
+<text class="fa-ac" x="414.5" y="617.0" text-anchor="middle">/ kind = 9</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M963.0,312.3 C953.0,312.3 950.0,314.5 950.0,316.7 C950.0,318.9 953.0,321.1 963.0,321.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M963.0,312.3 C953.0,312.3 950.0,314.5 950.0,316.7 C950.0,318.9 953.0,321.1 963.0,321.1"/>
+<rect class="fa-lbg" x="886.0" y="306.7" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="916.5" y="320.7" text-anchor="middle">succeed</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M1094.0,338.7 C1076.0,362.0 1076.0,373.0 1076.0,384.3 C1076.0,395.7 1076.0,407.3 1076.0,419.0 C1076.0,430.7 1076.0,442.3 1076.0,464.7 C1076.0,487.0 1076.0,520.0 1076.0,542.9 C1076.0,565.8 1076.0,578.7 1076.0,591.5 C1076.0,604.3 1076.0,617.2 1076.0,630.8 C1076.0,644.5 1076.0,659.0 985.0,688.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1094.0,338.7 C1076.0,362.0 1076.0,373.0 1076.0,384.3 C1076.0,395.7 1076.0,407.3 1076.0,419.0 C1076.0,430.7 1076.0,442.3 1076.0,464.7 C1076.0,487.0 1076.0,520.0 1076.0,542.9 C1076.0,565.8 1076.0,578.7 1076.0,591.5 C1076.0,604.3 1076.0,617.2 1076.0,630.8 C1076.0,644.5 1076.0,659.0 985.0,688.0"/>
+<rect class="fa-lbg" x="992.0" y="476.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1076.0" y="490.0" text-anchor="middle">dynasty-lost</text>
+<text class="fa-gd" x="1076.0" y="504.0" text-anchor="middle">[!alive &amp;&amp; players_left]</text>
+<text class="fa-ac" x="1076.0" y="518.0" text-anchor="middle">/ kind = 5</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M1029.0,338.7 C903.0,362.0 903.0,373.0 903.0,384.3 C903.0,395.7 903.0,407.3 903.0,421.9 C903.0,436.5 903.0,454.0 903.0,476.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1029.0,338.7 C903.0,362.0 903.0,373.0 903.0,384.3 C903.0,395.7 903.0,407.3 903.0,421.9 C903.0,436.5 903.0,454.0 903.0,476.0"/>
+<rect class="fa-lbg" x="847.0" y="384.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="902.5" y="398.0" text-anchor="middle">dynasty-lost</text>
+<text class="fa-gd" x="902.5" y="412.0" text-anchor="middle">[!players_left]</text>
+<text class="fa-ac" x="902.5" y="426.0" text-anchor="middle">/ game_over = 1</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M963.0,303.5 C872.0,303.5 869.0,310.1 869.0,316.7 C869.0,323.3 872.0,329.9 963.0,329.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M963.0,303.5 C872.0,303.5 869.0,310.1 869.0,316.7 C869.0,323.3 872.0,329.9 963.0,329.9"/>
+<rect class="fa-lbg" x="771.0" y="306.7" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="818.5" y="320.7" text-anchor="middle">dynasty-lost</text>
+</g>
+<circle class="fa-dot" cx="530" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="unborn">
+<rect x="470" y="84" width="119" height="44" rx="22"/>
+<text x="529.5" y="111" text-anchor="middle">No record</text>
+</g>
+<g class="fa-state" data-id="newborn">
+<rect x="109" y="294" width="236" height="44" rx="22"/>
+<text x="227" y="321" text-anchor="middle">0x12 Newborn of a player</text>
+</g>
+<g class="fa-state" data-id="dependant">
+<rect x="347" y="478" width="135" height="44" rx="22"/>
+<text x="414.5" y="505" text-anchor="middle">8 Dependant</text>
+</g>
+<g class="fa-state" data-id="citizen">
+<rect x="537" y="478.6666666666667" width="276" height="44" rx="22"/>
+<text x="675" y="505.6666666666667" text-anchor="middle">3 or 9 Other non owning kinds</text>
+</g>
+<g class="fa-state" data-id="owner">
+<rect x="172" y="688" width="268" height="44" rx="22"/>
+<text x="306" y="715" text-anchor="middle">4 AI character with property</text>
+</g>
+<g class="fa-state" data-id="dynasty">
+<rect x="872" y="688" width="189" height="44" rx="22"/>
+<text x="966.5" y="715" text-anchor="middle">5 Computer dynasty</text>
+</g>
+<g class="fa-state" data-id="player">
+<rect x="963" y="294.6666666666667" width="197" height="44" rx="22"/>
+<text x="1061.5" y="321.6666666666667" text-anchor="middle">6 or 7 Human player</text>
+</g>
+<g class="fa-state" data-id="husk">
+<rect x="470" y="688" width="182" height="44" rx="22"/>
+<text x="561" y="715" text-anchor="middle">9 Replaced record</text>
+</g>
+<g class="fa-state fa-final" data-id="ended">
+<rect x="843" y="476" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="846.5" y="479.5" width="112" height="37" rx="18.5"/>
+<text x="902.5" y="503" text-anchor="middle">Game over</text>
+</g>
+</g></svg>

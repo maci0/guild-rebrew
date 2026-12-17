@@ -1,0 +1,187 @@
+{
+  "id": "action-countdown",
+  "title": "Countdown action, kind 0x80",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A repeat counter at +0xac that the driving peer decrements once per dispatch, moving the due time 24 hours ahead and broadcasting the record with cm_SendSetHE(0). The record is freed on the first dispatch that finds the counter at zero or below, or a negative action_state.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCountdownAction.c",
+      "function": "he_RunCountdownAction",
+      "module": "GOLDTL",
+      "va": "0x0055a860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCountdownAction.c",
+      "function": "he_StartCountdownAction",
+      "module": "GOLDTL",
+      "va": "0x0055a820",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4: this peer does not drive the action."
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "doc": "+0xac, set by the request. On a replica it changes only through the payload copied by cm_ExSetHE."
+    },
+    {
+      "name": "broadcasts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cm_SendSetHE(0) calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartCountdownAction()",
+      "doc": "Create handler."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunCountdownAction()",
+      "doc": "One dispatch from he_RunDueActions."
+    },
+    {
+      "id": "sync",
+      "label": "cm_ExSetHE()",
+      "doc": "A replica receives the driver's broadcast: due time and the payload at +0xac are overwritten, action_state is set to 0."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner slot is no longer valid."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled, but the create handler of this action has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Counting",
+      "value": "0",
+      "doc": "The countdown is running. Each due step uses up one of the remaining repeats and schedules the next step."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "Any negative action_state takes this path."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is empty and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "This peer only holds a copy of the countdown and gets the counter from the driving peer. Nothing is done.",
+      "src": "he_StartCountdownAction.c:9"
+    },
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "broadcasts++"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The countdown starts and all peers are told. What it counts for is unknown. due time = time at +0x44, pending_command_id = cm_SendSetHE(0).",
+      "src": "he_StartCountdownAction.c:11"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x80 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunCountdownAction.c:14",
+      "doc": "Cleanup of a cancelled action: the record is released without further effect."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "remaining <= 0",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunCountdownAction.c:14",
+      "doc": "All repeats are used up, so the action ends."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "doc": "Replica waits for the driver.",
+      "src": "he_RunCountdownAction.c:17"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "remaining--",
+        "broadcasts++"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "One day is counted off and the next follows in 24 hours. due = now + 24 hours, pending_command_id = cm_SendSetHE(0).",
+      "src": "he_RunCountdownAction.c:21"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "sync",
+      "guard": "replica && remaining > 0",
+      "actions": [
+        "remaining--"
+      ],
+      "doc": "The broadcast payload carries the driver's decremented counter.",
+      "src": "command.c:5568"
+    }
+  ],
+  "notes": [
+    "The handler has no effect besides the countdown; what the counter stands for is decided by whoever queries records of kind 0x80. That reader was not traced here.",
+    "The handler does not test pending_command_id.",
+    "GOLD 0x00552770 and GOLDDETL 0x00540b50 are the same function (119 bytes each)."
+  ]
+}

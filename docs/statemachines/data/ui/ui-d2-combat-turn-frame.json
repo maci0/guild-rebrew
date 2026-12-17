@@ -1,0 +1,103 @@
+{
+  "id": "ui-d2-combat-turn-frame",
+  "title": "Combat turn frame update",
+  "level": 3,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
+      "function": "d2_UpdateCombatFrame",
+      "module": "GOLDTL",
+      "va": "0x004d7d70",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "clock_expired",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_ClockExpired is nonzero."
+    },
+    {
+      "name": "cancelled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatCancelledEntity is nonzero."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateCombatFrame(record)",
+      "doc": "One frame of the combat screen."
+    },
+    {
+      "id": "special-click",
+      "label": "click on the special action button",
+      "doc": "The player presses the button d2_CombatSpecialActionBtnId."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Turn running",
+      "doc": "The timer gauge shows cut_ClockDeadline minus cut_CurrentTick out of cut_TurnDurationTicks. The player can select and order units."
+    },
+    {
+      "id": "closing",
+      "label": "Turn screen closing",
+      "doc": "d2_DialogCloseRequested is 1; the combat frame loop ends.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "closing",
+      "event": "frame",
+      "guard": "clock_expired || cancelled",
+      "doc": "Time is up or a side gave up, so the turn screen is closed.",
+      "src": "d2_UpdateCombatFrame.c:51"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame",
+      "calls": [
+        "d2_SetElementValue",
+        "d3_UpdateCameraAtScreenEdges",
+        "d2_UpdateCombatUnitHud",
+        "cut_UpdateCombatHoverTarget",
+        "d2_SelectClickedCombatWorker",
+        "cut_UpdateCombatSelectionBox",
+        "cut_UpdateCombatEffects",
+        "d2_UpdateEntityOverlays",
+        "cut_UpdateActiveBombs",
+        "d3_UpdateMineExplosions"
+      ],
+      "doc": "All combat overlays are refreshed for this frame.",
+      "src": "d2_UpdateCombatFrame.c:41"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "special-click",
+      "calls": [
+        "gm_FindOrCreateEntitySlot",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "doc": "The player's entity slot of the fight is sent to the server with order code 5.",
+      "src": "d2_UpdateCombatFrame.c:58"
+    }
+  ],
+  "notes": [
+    "What order code 5 means (for example flee or surrender) is not named in the code."
+  ]
+}

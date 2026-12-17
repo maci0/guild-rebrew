@@ -1,0 +1,105 @@
+{
+  "id": "ch-low-poly-mode",
+  "title": "Low poly character mode",
+  "level": 3,
+  "parent": "d3-graphics-options-apply",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "ch_SetLowPolyMode applies the character detail option to every character slot and stores ch_LowPolyMode = 2 - option. Characters either get a low poly stand-in model for distant views or lose it.",
+  "stateVar": "ch_LowPolyMode",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/ch_SetLowPolyMode.c",
+      "function": "ch_SetLowPolyMode",
+      "module": "GOLDTL",
+      "va": "0x00403330",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Argument, the character detail option."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "ch_SetLowPolyMode(mode)",
+      "doc": "The character detail option is applied to all characters."
+    }
+  ],
+  "initial": "v0",
+  "states": [
+    {
+      "id": "v2",
+      "label": "2 Stand-ins on (option 0)",
+      "value": "2",
+      "doc": "Every character has a low poly stand-in. ch_Updatelowpoly treats values other than 1 differently from 1 (ch_Updatelowpoly.c:281); the exact visual difference was not read."
+    },
+    {
+      "id": "v1",
+      "label": "1 Stand-ins on (option 1)",
+      "value": "1",
+      "doc": "Every character has a low poly stand-in, in the variant ch_Updatelowpoly selects for value 1."
+    },
+    {
+      "id": "v0",
+      "label": "0 Stand-ins off (option 2)",
+      "value": "0",
+      "doc": "Characters are always drawn with their full model; ch_CreateMesh and ch_Updatelowpoly skip the low poly path."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "v2",
+      "event": "set",
+      "guard": "mode == 0",
+      "calls": [
+        "d3_SelectSceneContext",
+        "ch_LeaveLowPolyUnchanged",
+        "ch_Updatelowpoly"
+      ],
+      "doc": "Lowest character detail: each character without a stand-in gets one built in its own scene context.",
+      "src": "ch_SetLowPolyMode.c:34"
+    },
+    {
+      "from": "*",
+      "to": "v1",
+      "event": "set",
+      "guard": "mode == 1",
+      "calls": [
+        "d3_SelectSceneContext",
+        "ch_LeaveLowPolyUnchanged",
+        "ch_Updatelowpoly"
+      ],
+      "doc": "Medium character detail: stand-ins are built the same way, only the stored mode differs.",
+      "src": "ch_SetLowPolyMode.c:34"
+    },
+    {
+      "from": "*",
+      "to": "v0",
+      "event": "set",
+      "guard": "mode == 2",
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_RemoveObjectAnim",
+        "d3_DestroyObject"
+      ],
+      "doc": "Highest character detail: each character's stand-in object (+0x22c) loses its animation and is destroyed.",
+      "src": "ch_SetLowPolyMode.c:27"
+    }
+  ],
+  "notes": [
+    "The function loops over all 0x300 character slots, selects each character's scene context quietly and restores the previous context at the end.",
+    "The value before the first call was not established; the simulator starts at 0.",
+    "For an argument above 2 no stand-in work is done but 2 - mode is still stored."
+  ]
+}

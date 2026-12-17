@@ -1,0 +1,133 @@
+{
+  "id": "action-periodic-ap-drain",
+  "title": "Pranger (pillory), kind 0x5c (HE_PRANGER): daily loss of action points",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A convicted character stands in the pillory and has fewer action points every day. Kind 0x5c (92), HE_PRANGER (pillory) in he_ActionNames. Every 24 hours he_RegisterApEvent books a loss of f_ac action points for the house, f_b0 times, then the record is freed. The first loss comes 5 minutes after creation.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunPeriodicApDrain.c",
+      "function": "he_RunPeriodicApDrain",
+      "module": "GOLDTL",
+      "va": "0x00551330",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicApDrain.c",
+      "function": "he_StartPeriodicApDrain",
+      "module": "GOLDTL",
+      "va": "0x005512f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "repeats_left",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "doc": "f_b0: remaining repetitions. Set by the creator of the action; 3 is a simulator default."
+    },
+    {
+      "name": "losses",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Losses of action points booked so far."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunPeriodicApDrain(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Repeating",
+      "value": "0",
+      "doc": "The sentence is being served. One loss of action points is booked per day."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The sentence has been served or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "repeats_left <= 1",
+      "actions": [
+        "repeats_left--",
+        "losses++"
+      ],
+      "calls": [
+        "he_RegisterApEvent",
+        "he_FreeAction"
+      ],
+      "doc": "The character suffers the last of the daily losses and the sentence ends. One more loss of f_ac action points is booked and the counter f_b0 is used up.",
+      "src": "he_RunPeriodicApDrain.c:18"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "repeats_left > 1",
+      "actions": [
+        "repeats_left--",
+        "losses++"
+      ],
+      "calls": [
+        "he_RegisterApEvent",
+        "gm_AddTime"
+      ],
+      "doc": "The character loses f_ac action points and the next day follows: due time = now + 24 hours.",
+      "src": "he_RunPeriodicApDrain.c:27"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunPeriodicApDrain.c:6",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunPeriodicApDrain.c:16",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
+    "GOLD 0x005492d0 and GOLDDETL 0x005376e0 have the same size (137 bytes).",
+    "The third argument of he_RegisterApEvent is the change of action points, the fourth the money. This handler passes (-f_ac, 0), so the pillory costs no money. The sum is applied at the start of the round (main_RundenBeginn.c:145)."
+  ]
+}

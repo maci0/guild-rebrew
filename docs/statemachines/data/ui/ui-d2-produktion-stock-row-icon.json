@@ -1,0 +1,274 @@
+{
+  "id": "ui-d2-produktion-stock-row-icon",
+  "title": "Produktion stock row status icon",
+  "level": 4,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Each goods row of the Produktion (production) stock list can carry a small status icon. On every refresh the game looks for an action of type 4, then type 3, tied to the row's good, and shows the icon that matches: working, waiting, or the type 3 icon. The row's progress bar is fed from the same action.",
+  "stateVar": "row icon control resource id (control +8)",
+  "sources": [
+    {
+      "function": "d2_RenderProduktionStockRows",
+      "file": "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c",
+      "module": "GOLDTL",
+      "va": "0x00595330",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of type 4 or 3 for the building has field +0xac equal to the row's good and a nonzero amount in +0x14 or +0x18."
+    },
+    {
+      "name": "action_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "3": "type 3",
+        "4": "type 4"
+      },
+      "doc": "Kind byte of the action tied to the row's good: 4 or 3. The game names of both kinds are not in the code."
+    },
+    {
+      "name": "in_open_hours",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The game hour lies between gm_BuildingOpenHours and gm_BuildingCloseHours for the season."
+    },
+    {
+      "name": "held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The action's field +0xc8 is nonzero."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "Row refresh in d2_RenderProduktionStockRows",
+      "doc": "The stock list is redrawn, once per row."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No icon",
+      "value": "-1",
+      "doc": "The row has no running order. The progress value of the row is 0."
+    },
+    {
+      "id": "open-hours",
+      "label": "Icon 0x4fc",
+      "value": "0x4fc",
+      "doc": "A type 4 action runs for this row, the building is within its opening hours and the action's field +0xc8 is 0. The row shows icon 0x4fc (probably 'in progress', the art was not inspected)."
+    },
+    {
+      "id": "type4-waiting",
+      "label": "Icon 0x50b",
+      "value": "0x50b",
+      "doc": "A type 4 action exists for this row but the building is closed or the action's field +0xc8 is set. The row shows icon 0x50b (probably 'paused')."
+    },
+    {
+      "id": "type3",
+      "label": "Icon 0x50c",
+      "value": "0x50c",
+      "doc": "A type 3 action runs for this row. The row shows icon 0x50c. The game meaning of type 3 against type 4 is not named in the code."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "open-hours",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4 && in_open_hours && !held",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_GetSeason",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order for this good is being worked on right now.",
+      "src": "0x00595945"
+    },
+    {
+      "from": "none",
+      "to": "type4-waiting",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held.",
+      "src": "0x00595954"
+    },
+    {
+      "from": "none",
+      "to": "type3",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 3",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A type 3 action is tied to this good.",
+      "src": "0x0059595f"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "refresh",
+      "doc": "No action with pending amounts is tied to this good. The row stays without icon.",
+      "src": "d2_RenderProduktionStockRows.c:264"
+    },
+    {
+      "from": "open-hours",
+      "to": "open-hours",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4 && in_open_hours && !held",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_GetSeason",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order for this good is being worked on right now. The icon is already right and is kept.",
+      "src": "0x00595945"
+    },
+    {
+      "from": "open-hours",
+      "to": "type4-waiting",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first.",
+      "src": "0x00595954"
+    },
+    {
+      "from": "open-hours",
+      "to": "type3",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 3",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A type 3 action is tied to this good. The old icon is removed first.",
+      "src": "0x0059595f"
+    },
+    {
+      "from": "open-hours",
+      "to": "none",
+      "event": "refresh",
+      "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
+      "src": "d2_RenderProduktionStockRows.c:264"
+    },
+    {
+      "from": "type4-waiting",
+      "to": "open-hours",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4 && in_open_hours && !held",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_GetSeason",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order for this good is being worked on right now. The old icon is removed first.",
+      "src": "0x00595945"
+    },
+    {
+      "from": "type4-waiting",
+      "to": "type4-waiting",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The icon is already right and is kept.",
+      "src": "0x00595954"
+    },
+    {
+      "from": "type4-waiting",
+      "to": "type3",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 3",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A type 3 action is tied to this good. The old icon is removed first.",
+      "src": "0x0059595f"
+    },
+    {
+      "from": "type4-waiting",
+      "to": "none",
+      "event": "refresh",
+      "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
+      "src": "d2_RenderProduktionStockRows.c:264"
+    },
+    {
+      "from": "type3",
+      "to": "open-hours",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4 && in_open_hours && !held",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_GetSeason",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order for this good is being worked on right now. The old icon is removed first.",
+      "src": "0x00595945"
+    },
+    {
+      "from": "type3",
+      "to": "type4-waiting",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 4",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "The order exists but work is stopped, because the workshop is closed for the night or the order is held. The old icon is removed first.",
+      "src": "0x00595954"
+    },
+    {
+      "from": "type3",
+      "to": "type3",
+      "event": "refresh",
+      "guard": "has_action && action_kind == 3",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "A type 3 action is tied to this good. The icon is already right and is kept.",
+      "src": "0x0059595f"
+    },
+    {
+      "from": "type3",
+      "to": "none",
+      "event": "refresh",
+      "doc": "No action with pending amounts is tied to this good. The icon is removed and the progress value reset.",
+      "src": "d2_RenderProduktionStockRows.c:264"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH). Verified 0x00595900 to 0x005959a0: icon 0x4fc at 0x00595945, 0x50b at 0x00595954, 0x50c at 0x0059595f, the compare of the existing icon's resource id and its removal at 0x0059597d to 0x0059598c, then the add. The rest of the function (row layout, slot icons, texts) was not read natively.",
+    "An action of another kind than 3 or 4 would add an icon with resource id 0 (C line 233). The two searches only return types 4 and 3, so this is not modeled.",
+    "Progress: type 4 uses 1 - f_b4 / f_b8, type 3 uses 1 - f_b0 / f_b4 (C lines 255-261).",
+    "The slot states of the same list are documented by another machine (ui-d2-produktion-stock-slot)."
+  ]
+}

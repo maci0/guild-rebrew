@@ -1,0 +1,241 @@
+{
+  "id": "script-call-frame-stack",
+  "title": "Script call frame stack",
+  "level": 3,
+  "parent": "script-statement-dispatch",
+  "subsystem": "events",
+  "kind": "fsm",
+  "summary": "A script has 16 call frames of 0xb0 bytes at +0x128. evt_EnterFunction opens the first free frame for a script function and binds the arguments to new local variables; evt_PopCallFrame closes the top frame at the function's closing brace or at return. The first frame belongs to main (or to exit) and takes its arguments from the start line instead of from expressions.",
+  "stateVar": "script +0xc28 (current frame) and the 16 frame slots at +0x128",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c",
+      "function": "evt_EnterFunction",
+      "module": "GOLDTL",
+      "va": "0x00427c40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c",
+      "function": "evt_PopCallFrame",
+      "module": "GOLDTL",
+      "va": "0x00427b40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c",
+      "function": "evt_ReturnFromFunction",
+      "module": "GOLDTL",
+      "va": "0x00427530",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c",
+      "function": "evt_BindScriptCallArguments",
+      "module": "GOLD",
+      "va": "0x004293b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fn_known",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The function descriptor passed to evt_EnterFunction is not null."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A local variable could be allocated for every parameter."
+    },
+    {
+      "name": "in_exit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The current frame belongs to the function named exit."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "How deep script functions are nested at the moment; at most 16."
+    },
+    {
+      "name": "running",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The script's running flag as far as this stack controls it."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "evt_EnterFunction(script, fn)",
+      "doc": "The interpreter calls a script function, or a start routine enters main or exit."
+    },
+    {
+      "id": "leave",
+      "label": "evt_PopCallFrame(script)",
+      "doc": "The closing brace of a function or a return statement is executed."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "No frame",
+      "value": "0",
+      "doc": "No script function is active. This is the state before main is entered and after main has returned."
+    },
+    {
+      "id": "active",
+      "label": "In a function",
+      "doc": "At least one frame is in use. The frame pointer at +0xc28 names the function whose statements run."
+    },
+    {
+      "id": "failed",
+      "label": "Out of memory",
+      "doc": "A parameter variable could not be allocated. The script is asked to end.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "enter",
+      "guard": "!fn_known",
+      "calls": [
+        "evt_LogScriptError"
+      ],
+      "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
+      "src": "evt_EnterFunction.c:4"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "enter",
+      "guard": "!fn_known",
+      "calls": [
+        "evt_LogScriptError"
+      ],
+      "doc": "A call to a function that does not exist is logged as Unknown function and ignored.",
+      "src": "evt_EnterFunction.c:4"
+    },
+    {
+      "from": "empty",
+      "to": "active",
+      "event": "enter",
+      "guard": "alloc_ok",
+      "actions": [
+        "depth = 1",
+        "running = 1"
+      ],
+      "calls": [
+        "evt_AllocateLocalVariable"
+      ],
+      "doc": "main or exit is entered. Its parameters take the values the starter placed in the command line argument buffers (integers) and the string argument buffer (strings).",
+      "src": "evt_EnterFunction.c:100"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "enter",
+      "guard": "depth < 16 && alloc_ok",
+      "actions": [
+        "depth = depth + 1"
+      ],
+      "calls": [
+        "evt_EvaluateExpression",
+        "evt_AllocateLocalVariable"
+      ],
+      "doc": "A nested call. One expression per parameter is evaluated from the script text, a new frame is opened and the values are stored into the callee's parameter variables by type: 1 integer, 2 byte, 7 float, 6 string.",
+      "src": "evt_EnterFunction.c:81"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "enter",
+      "guard": "depth >= 16",
+      "calls": [
+        "evt_LogScriptError"
+      ],
+      "doc": "All 16 frames are taken. The call is logged as Callstack overflow and not made.",
+      "src": "evt_EnterFunction.c:3"
+    },
+    {
+      "from": "empty",
+      "to": "failed",
+      "event": "enter",
+      "calls": [
+        "evt_LogScriptError",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "No room for a parameter variable. The error is logged and the script ends.",
+      "src": "evt_EnterFunction.c:2"
+    },
+    {
+      "from": "active",
+      "to": "failed",
+      "event": "enter",
+      "calls": [
+        "evt_LogScriptError",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "No room for a parameter variable. The error is logged and the script ends.",
+      "src": "evt_EnterFunction.c:120"
+    },
+    {
+      "from": "active",
+      "to": "empty",
+      "event": "leave",
+      "guard": "in_exit",
+      "actions": [
+        "depth = 0",
+        "running = 0"
+      ],
+      "returns": "0",
+      "doc": "The exit function is finished. evt_PopCallFrame reports 0 without touching the frame, and the caller raises the exit request that frees the script.",
+      "src": "evt_PopCallFrame.c:40"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "leave",
+      "guard": "depth > 1",
+      "actions": [
+        "depth = depth - 1"
+      ],
+      "returns": "1",
+      "doc": "A called function returns. Its eight loop entries are cleared, its result is copied to the script, and the caller's frame and read position become current again.",
+      "src": "evt_PopCallFrame.c:56"
+    },
+    {
+      "from": "active",
+      "to": "empty",
+      "event": "leave",
+      "actions": [
+        "depth = 0",
+        "running = 0"
+      ],
+      "returns": "0",
+      "doc": "main returns. The last frame is released and the running flag cleared; the caller then asks the script to exit, which runs the exit function if there is one.",
+      "src": "evt_PopCallFrame.c:67"
+    }
+  ],
+  "notes": [
+    "evt_EnterFunction ends by setting the script position (+0x118) and the frame position to the function's start offset (+0x20 of the descriptor) and clearing the frame flags.",
+    "evt_ReturnFromFunction evaluates the return expression first, then pops the frame and stores the value in evt_ReturnValue.",
+    "GOLD compiles the same routine as evt_BindScriptCallArguments (0x004293b0); it differs only in calling evt_EvaluateScriptExpression, the GOLD name of the expression evaluator.",
+    "evt_PopCallFrame finds the top frame by scanning from slot 15 down for a non null function pointer."
+  ]
+}

@@ -1,0 +1,204 @@
+{
+  "id": "server-thread-lifecycle",
+  "title": "Server thread lifecycle (Init, Exit)",
+  "level": 2,
+  "parent": "server-overview",
+  "subsystem": "server",
+  "kind": "lifecycle",
+  "summary": "Creation and shutdown of the server thread in server.dll. Init starts ServerMainThread and keeps the handle. Exit raises srv_ShutdownRequested, waits until the thread clears it, then terminates the thread and closes the handle.",
+  "stateVar": "srv_ThreadHandle, srv_ShutdownRequested",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "Init",
+      "module": "SERVER",
+      "va": "0x10009320",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "Exit",
+      "module": "SERVER",
+      "va": "0x10009350",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "create_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CreateThread returned a handle."
+    },
+    {
+      "name": "shutdown_requested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_ShutdownRequested."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of Init."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "Init(param)",
+      "doc": "The host game calls the DLL export with the 0x6a byte session record."
+    },
+    {
+      "id": "exit",
+      "label": "Exit()",
+      "doc": "The host game calls the DLL export."
+    },
+    {
+      "id": "thread-sees-flag",
+      "label": "Game loop pass reads the flag",
+      "doc": "ServerMainThread reaches the top of its game loop with srv_ShutdownRequested set."
+    },
+    {
+      "id": "thread-aborts",
+      "label": "Thread leaves through cleanup_and_exit",
+      "doc": "A transfer error, a full command buffer or the host leaving the lobby ends the thread."
+    }
+  ],
+  "initial": "not-started",
+  "states": [
+    {
+      "id": "not-started",
+      "label": "No thread",
+      "value": "0",
+      "doc": "No server is running. srv_ThreadHandle is 0."
+    },
+    {
+      "id": "running",
+      "label": "Thread running",
+      "doc": "ServerMainThread runs. Its phases are in server-main-thread-phases."
+    },
+    {
+      "id": "stopping",
+      "label": "Exit waits",
+      "doc": "The host ends the game and waits until the server has stopped. srv_ShutdownRequested is 1. Exit sleeps 10 ms per poll until the thread writes 0."
+    },
+    {
+      "id": "thread-ended",
+      "label": "Thread ended on its own",
+      "doc": "The thread returned after srv_CleanupSockets. The handle is still stored and the flag was not touched."
+    },
+    {
+      "id": "exit-blocked",
+      "label": "Exit waits without a thread",
+      "doc": "Exit set the flag after the thread had already returned, or the thread returned before it read the flag. Nothing in the reviewed code writes 0 again."
+    },
+    {
+      "id": "terminated",
+      "label": "Thread terminated",
+      "doc": "TerminateThread and CloseHandle ran. The handle variable keeps its old value.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "not-started",
+      "to": "running",
+      "event": "init",
+      "guard": "create_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "CreateThread",
+        "ServerMainThread"
+      ],
+      "src": "server.c:202",
+      "doc": "The host game starts the server and the thread begins to run."
+    },
+    {
+      "from": "not-started",
+      "to": "not-started",
+      "event": "init",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "CreateThread failed. The handle stays 0.",
+      "src": "server.c:203"
+    },
+    {
+      "from": "not-started",
+      "to": "not-started",
+      "event": "exit",
+      "doc": "Exit returns at once when the handle is 0.",
+      "src": "server.c:215"
+    },
+    {
+      "from": "running",
+      "to": "stopping",
+      "event": "exit",
+      "actions": [
+        "shutdown_requested = 1"
+      ],
+      "src": "server.c:218",
+      "doc": "The host game asks the server to stop and waits for it."
+    },
+    {
+      "from": "running",
+      "to": "thread-ended",
+      "event": "thread-aborts",
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:819",
+      "doc": "The server stopped by itself after an error or because the host left the lobby."
+    },
+    {
+      "from": "stopping",
+      "to": "terminated",
+      "event": "thread-sees-flag",
+      "actions": [
+        "shutdown_requested = 0"
+      ],
+      "calls": [
+        "TerminateThread",
+        "CloseHandle"
+      ],
+      "doc": "The thread clears the flag and returns (server.c:658). Exit leaves its wait loop (server.c:221) and terminates the thread handle (server.c:223).",
+      "src": "server.c:657"
+    },
+    {
+      "from": "stopping",
+      "to": "exit-blocked",
+      "event": "thread-aborts",
+      "doc": "The server thread ends because of an error while the host waits for it to stop. cleanup_and_exit does not clear the flag, so the wait never ends.",
+      "src": "server.c:819"
+    },
+    {
+      "from": "thread-ended",
+      "to": "exit-blocked",
+      "event": "exit",
+      "actions": [
+        "shutdown_requested = 1"
+      ],
+      "src": "server.c:218",
+      "doc": "The host game asks an already ended server to stop and waits for an answer that cannot come."
+    }
+  ],
+  "notes": [
+    "The flag is cleared only at server.c:658, inside the game loop. The lobby loop and the receive loop leave their loop when the flag is set (server.c:307, server.c:440) and continue with the next phase, so the flag is cleared only once the thread reaches the game loop.",
+    "The send loop (server.c:493) and the player allocation loop (server.c:602) do not test the flag.",
+    "exit-blocked follows from the code paths above. It was not observed at run time.",
+    "SERVERDE: Init uses _beginthread and treats -1 as failure. Exit does not call TerminateThread or CloseHandle (server.c:222)."
+  ]
+}

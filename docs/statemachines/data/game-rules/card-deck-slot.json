@@ -1,0 +1,218 @@
+{
+  "id": "card-deck-slot",
+  "title": "Card deck slot owner",
+  "level": 3,
+  "parent": "card-game-session",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Where one of the 24 cards of the tavern card game is: in the deck, in the hand of a seat, or discarded. The owner field of gm_CardGameSlots changes on draw, exchange and round reset.",
+  "stateVar": "gm_CardGameSlots[i].count",
+  "sources": [
+    {
+      "function": "gm_DrawCard",
+      "file": "src/Develop/DieGildeAddOn/game/gm_DrawCard.c",
+      "module": "GOLDTL",
+      "va": "0x004a7880",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ReplaceCardSlot",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ReplaceCardSlot.c",
+      "module": "GOLDTL",
+      "va": "0x004a7af0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ResetCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_ResetCardGameRound.c",
+      "module": "GOLDTL",
+      "va": "0x004a6ea0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_SettleCardGameRound",
+      "file": "src/Develop/DieGildeAddOn/game/gm_card_game_settlement.c",
+      "module": "GOLDTL",
+      "va": "0x004a87b0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_DealInitialCards",
+      "file": "src/Develop/DieGildeAddOn/game/gm_DealInitialCards.c",
+      "module": "GOLDTL",
+      "va": "0x004a8640",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "deck_left",
+      "role": "internal",
+      "type": "int",
+      "init": 24,
+      "min": 0,
+      "max": 24,
+      "doc": "Game byte +0xb4: cards left in the deck."
+    },
+    {
+      "name": "seat",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "local player",
+        "1": "guest 1",
+        "2": "guest 2"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "Seat that draws."
+    },
+    {
+      "name": "slot_idx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Hand position passed to gm_ReplaceCardSlot. Only positions 0 and 1, the two hidden cards, can be exchanged."
+    },
+    {
+      "name": "holder",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "doc": "Seat that holds the card, -1 if none."
+    },
+    {
+      "name": "face_up",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot field +0xc: the card lies open on the table."
+    }
+  ],
+  "events": [
+    {
+      "id": "draw",
+      "label": "gm_DrawCard(seat)",
+      "doc": "This card is the one picked for a seat."
+    },
+    {
+      "id": "deal-open",
+      "label": "Third, fourth or fifth card dealt",
+      "doc": "The deal functions mark the card as face up."
+    },
+    {
+      "id": "replace",
+      "label": "gm_ReplaceCardSlot(seat, slotIdx)",
+      "doc": "A seat throws this card away and draws a new one."
+    },
+    {
+      "id": "reset",
+      "label": "Round reset or settlement",
+      "doc": "gm_ResetCardGameRound or gm_SettleCardGameRound collects all cards."
+    }
+  ],
+  "initial": "deck",
+  "states": [
+    {
+      "id": "deck",
+      "label": "3 In deck",
+      "value": "3",
+      "doc": "The card is available to be drawn."
+    },
+    {
+      "id": "held",
+      "label": "0..2 In a hand",
+      "value": "0, 1, 2",
+      "doc": "The card belongs to the seat whose index is stored in the field. The first two cards of a hand are hidden, later ones lie face up."
+    },
+    {
+      "id": "discarded",
+      "label": "4 Discarded",
+      "value": "4",
+      "doc": "The card was exchanged away and is out of play for this round."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "deck",
+      "to": "held",
+      "event": "draw",
+      "guard": "deck_left > 0",
+      "actions": [
+        "holder = seat",
+        "deck_left--",
+        "face_up = 0"
+      ],
+      "doc": "The card is drawn for a seat. With more than 10 cards left the pick is random, otherwise the first free card is taken.",
+      "src": "gm_DrawCard.c:37"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "deal-open",
+      "actions": [
+        "face_up = 1"
+      ],
+      "doc": "The third card of the initial deal and the fourth and fifth cards are dealt face up for all to see.",
+      "src": "gm_DealInitialCards.c:25"
+    },
+    {
+      "from": "held",
+      "to": "discarded",
+      "event": "replace",
+      "guard": "slot_idx < 2",
+      "actions": [
+        "holder = -1"
+      ],
+      "calls": [
+        "gm_DrawCard"
+      ],
+      "doc": "The seat exchanges one of its two hidden cards: this card is discarded and a replacement is drawn face down for the same seat.",
+      "src": "gm_ReplaceCardSlot.c:25"
+    },
+    {
+      "from": "held",
+      "to": "deck",
+      "event": "reset",
+      "actions": [
+        "holder = -1",
+        "deck_left = 24",
+        "face_up = 0"
+      ],
+      "doc": "The round ends or restarts and the card goes back into the deck.",
+      "src": "gm_card_game_settlement.c:65"
+    },
+    {
+      "from": "discarded",
+      "to": "deck",
+      "event": "reset",
+      "actions": [
+        "deck_left = 24",
+        "face_up = 0"
+      ],
+      "doc": "The round ends or restarts and the discarded card goes back into the deck.",
+      "src": "gm_ResetCardGameRound.c:52"
+    },
+    {
+      "from": "deck",
+      "to": "deck",
+      "event": "reset",
+      "actions": [
+        "deck_left = 24",
+        "face_up = 0"
+      ],
+      "doc": "A reset leaves an undrawn card in the deck and refills the counter.",
+      "src": "gm_ResetCardGameRound.c:45"
+    }
+  ],
+  "notes": [
+    "gm_DrawCard returns -1 without drawing when the deck counter is 0.",
+    "The source uses three names for the same 0x10 byte slot record: fields rank, suit, count (+8) and owner (+0xc) in gm_DrawCard, a to d in gm_ResetCardGameRound, state and flag in gm_ReplaceCardSlot.",
+    "gm_DealFourthCard and gm_DealFifthCard set the face up flag the same way; they are outside this file set."
+  ]
+}

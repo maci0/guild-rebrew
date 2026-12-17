@@ -1,0 +1,510 @@
+{
+  "id": "action-raubzug",
+  "title": "Raubzug (robbery raid) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x75, Raubzug: up to eight actors (ids at +0x8c) walk from their home building (+0xb0) to the target building (+0xac). If a patrol is near they are caught, held and fined. Otherwise they threaten the occupants for 15 minutes and then loot 35 percent of the inventory value plus part of the stored goods, unless the victim is protected. Each he_RunRaubzug call handles the current action_state.",
+  "stateVar": "((HE_ACTION_RECORD*) actionRecord)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunRaubzug.c",
+      "function": "he_RunRaubzug",
+      "module": "GOLDTL",
+      "va": "0x0056ee80",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitRaubzug.c",
+      "function": "he_InitRaubzug",
+      "module": "GOLDTL",
+      "va": "0x0056ee40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_CancelInvalidBuildingAction.c",
+      "function": "he_CancelInvalidBuildingAction",
+      "module": "GOLDTL",
+      "va": "0x00546be0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) finds the target building."
+    },
+    {
+      "name": "home_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xb0) finds the raiders' home building."
+    },
+    {
+      "name": "house_entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 5: gm_LookupEntityRecordById finds the entity of the action's house."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1: no listed actor with a character instance fails gm_IsEntityAtBuilding(actor, target)."
+    },
+    {
+      "name": "patrol_detected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 2: he_DetectNearbyPatrolAction finds a patrol near the target (radius constant 0x451c4000 = 2500.0f)."
+    },
+    {
+      "name": "cmd_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 3: +0xb4 is not -1 and cm_GetCommandStatus(+0xb4) == 0."
+    },
+    {
+      "name": "arrest_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 3: target building and patrol action (+0xb8) exist, the patrol action's +0xd4 equals this serial and +0xb4 is not -1."
+    },
+    {
+      "name": "patrol_holds",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "released",
+        "1": "still holding",
+        "2": "gone"
+      },
+      "doc": "State 4: 1 = patrol action exists and its +0xd4 still equals this serial, 0 = it points elsewhere, 2 = patrol action is gone."
+    },
+    {
+      "name": "victim_unprotected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 5: he_HasNoActiveAction0x62(victim's entity row) returned nonzero."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "looted",
+        "2": "repelled or no home building",
+        "3": "caught and fined",
+        "4": "aborted"
+      },
+      "doc": "How the raid ended: the raiders took loot, were repelled, were caught by a patrol and fined, or the target no longer existed."
+    },
+    {
+      "name": "crime_recorded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_TryRecordCrime(0x17, 1, ...) was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunRaubzug(action)",
+      "doc": "One call from the action dispatcher."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2 (owner invalid)",
+      "doc": "he_CancelInvalidBuildingAction writes -2 when the action's house entity no longer matches its owner id or has type 0xf."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Set out",
+      "value": "0",
+      "doc": "The raiders have their orders and are about to leave. he_InitRaubzug set +0x52 to now + 1 second."
+    },
+    {
+      "id": "s1",
+      "label": "1 Walking to target",
+      "value": "1",
+      "doc": "Re-checked every 4 minutes."
+    },
+    {
+      "id": "s2",
+      "label": "2 Arrived, patrol check",
+      "value": "2",
+      "doc": "All raiders stand at the target building. The game checks whether a patrol is close enough to catch them."
+    },
+    {
+      "id": "s3",
+      "label": "3 Caught, wait for crime record",
+      "value": "3",
+      "doc": "A patrol caught the raiders. The action waits until the crime has been recorded so the evidence can be linked to the patrol."
+    },
+    {
+      "id": "s4",
+      "label": "4 Held by patrol",
+      "value": "4",
+      "doc": "The patrol holds the raiders. When it lets go they are fined, hurt and sent home."
+    },
+    {
+      "id": "s5",
+      "label": "5 Threatening, then loot",
+      "value": "5",
+      "doc": "Entered with +0x52 = now + 15 minutes."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Abort",
+      "value": "-1",
+      "doc": "The raid was abandoned after the arrest could not be completed. The next call sends the raiders home and ends the action."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "The raid was cancelled, either by this handler when the target or the raiding house vanished or from outside. The next call sends the raiders home and ends the action."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The raid is over. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!target_found",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "he_FreeAction"
+      ],
+      "doc": "Target building missing: frees the record at once.",
+      "src": "0x0056ef52"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "target_found",
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "Binds each existing actor to the action slot, cancels its actions and starts its walk to the target. +0x52 = now + 4 minutes.",
+      "src": "0x0056efe7"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!all_arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "doc": "Some raiders are still on the way to the target. The next check is 4 minutes from now (+0x52).",
+      "src": "0x0056f096"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "all_arrived",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "All raiders have reached the target building. The patrol check follows 1 second from now (+0x52).",
+      "src": "0x0056f084"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "target_found && patrol_detected",
+      "actions": [
+        "crime_recorded = 1"
+      ],
+      "calls": [
+        "he_DetectNearbyPatrolAction",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "Records crime 0x17 (command id to +0xb4), stores the patrol action's serial in +0xb8 and its +0xb0 in +0xbc, +0x52 = now.",
+      "src": "0x0056f184"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!(target_found && patrol_detected)",
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_RandomMod",
+        "cm_RequestPlayAnimation",
+        "gm_AddTime"
+      ],
+      "doc": "Each actor moves into the target and plays one of three random gestures (gestik_mit_faust_droh, gestikg_herranwinken, spezial_meckern). +0x52 = now + 15 minutes.",
+      "src": "0x0056f236"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "cmd_pending",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The crime record for the caught raid is still being processed.",
+      "src": "0x0056f297"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!cmd_pending && arrest_valid",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_GetCommandResult",
+        "cm_RequestLinkEvidence",
+        "gm_AddTime"
+      ],
+      "doc": "Links the crime evidence to the patrol entity when both exist, adds 10 minutes to +0x52.",
+      "src": "0x0056f313"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!cmd_pending && !arrest_valid",
+      "doc": "The arrest cannot be completed because the target, the patrol or the crime record is gone, so the raid is aborted.",
+      "src": "0x0056f337"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "patrol_holds == 2",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The patrol action that held the raiders no longer exists, so the raid is aborted.",
+      "src": "0x0056f360"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "patrol_holds == 1",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The patrol still holds the raiders. The next check is 6 minutes later (added to +0x52).",
+      "src": "0x0056f387"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "patrol_holds == 0 && home_found",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "gm_ConvertUnitsToAmount",
+        "he_PostEntityMessage",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyEntityHealthDelta",
+        "gm_SetupEntityQuery",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "If the target still exists: fine of gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226) paid by the raiding house to the patrol's house with texts 0x19ea and 0x19eb, and attribute 0x65 of building +0xbc raised by the fine. Every actor takes a health delta of -(100 + gm_RandomMod(100)). Actors walk home and the record is freed.",
+      "src": "0x0056f5a2"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "patrol_holds == 0 && !home_found",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "gm_ApplyEntityHealthDelta",
+        "he_FreeAction"
+      ],
+      "doc": "Same fine and health loss, but no home building: freed without sending the actors home.",
+      "src": "0x0056f54b"
+    },
+    {
+      "from": "s5",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!target_found || !house_entity_found",
+      "doc": "The target building or the raiding house is gone, so the raiders leave without loot. The function writes action_state = -2 itself.",
+      "src": "0x0056fb6e"
+    },
+    {
+      "from": "s5",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && house_entity_found && home_found && victim_unprotected",
+      "actions": [
+        "result = 1",
+        "crime_recorded = 1"
+      ],
+      "calls": [
+        "gm_TryRecordCrime",
+        "he_HasNoActiveAction0x62",
+        "gm_EvalEntityInventoryValue",
+        "cm_RequestMoveCredits",
+        "cm_RequestChangeAttribute",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt",
+        "gm_GetSeasonPrice",
+        "gm_GetEntityTableEntry",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "Actors walk home and are unbound, crime 0x17 is recorded. Loot: 35 percent of gm_EvalEntityInventoryValue(target) moved with cm_RequestMoveCredits and attribute 0x69 of the target changed by it; if the home has storage (object 0x116) each good in the target's store (object 0x2a) is taken with a gm_RandomMod(100) > 0x32 roll, quantity scaled by 0.1 per actor, minimum 1 (cm_SendSellObjekt); without storage the text \"Leider besitzt Ihr keinen Lagerraum...\" is used. Texts 0x1a85 (raider) and 0x1a86 (victim) go to player types 6 and 7.",
+      "src": "0x0056fa7f"
+    },
+    {
+      "from": "s5",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && house_entity_found && !(home_found && victim_unprotected)",
+      "actions": [
+        "result = 2",
+        "crime_recorded = home_found"
+      ],
+      "calls": [
+        "he_HasNoActiveAction0x62",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "No loot. If the home building exists the actors still walk home and crime 0x17 is recorded. Texts 0x19e7 (raider) and 0x19e9 (victim) go to player types 6 and 7.",
+      "src": "0x0056fb59"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "result = result ? result : 4"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Each existing actor has its actions cancelled, walks to the home building (or to -1 if it is missing) and is unbound from the slot.",
+      "src": "0x0056fc30"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "result = result ? result : 4"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Same cleanup as -1 (shared jump table target 0x56fb7e).",
+      "src": "0x0056fc30"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "s1",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "s2",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "s3",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "s4",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "s5",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "sm1",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owning house was removed or replaced while the action ran, so the scheduler marks the record cancelled before its handler is called.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    }
+  ],
+  "notes": [
+    "he_RunRaubzug is SIZE_MISMATCH in GOLDTL (3556 bytes), so the machine was read from the native code: dispatch at 0x56ef21 (action_state + 2, jump table at 0x56fc44 with 8 entries for -2..5), every write to +0x70 (0x56efe7, 0x56f084, 0x56f184, 0x56f236, 0x56f313, 0x56f337, 0x56f360, 0x56fb6e) and every branch that leads to he_FreeAction. The C body in he_RunRaubzug.c agrees with that control flow. The arithmetic inside the state 5 loot loop (0x56f858 to 0x56f958) was checked only at call level.",
+    "No state tests the due time in this function; the states only write +0x52. he_RunDueActions (he_RunDueActions.c:22) calls a handler only when gm_GameTime is past +0x52, so each write sets the delay until the next tick. That gate is not modelled here.",
+    "In state 2, when the target building is missing, the native code still runs the actor loop with a null building pointer (0x56f1bc).",
+    "GOLD 0x00566ad0 is 12 bytes larger (3568) and also SIZE_MISMATCH; it was not disassembled. GOLDDETL 0x00554e40 has the same size as GOLDTL.",
+    "he_InitRaubzug is the creation handler for kind 0x75 (he_RegisterActionHandlers.c:267)."
+  ]
+}

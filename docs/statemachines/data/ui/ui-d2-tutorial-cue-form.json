@@ -1,0 +1,225 @@
+{
+  "id": "ui-d2-tutorial-cue-form",
+  "title": "Tutorial cue box placement",
+  "level": 3,
+  "parent": "ui-d2-tutorial-lesson",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Owns the cue box that explains one screen area at a time. Each cue names a side of the screen. The form is reused while consecutive cues use the same side and rebuilt when the side changes. Past the last cue the form is destroyed.",
+  "stateVar": "d2_TutorialState[0x11]",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowTutorialStep.c",
+      "function": "d2_ShowTutorialStep",
+      "module": "GOLDTL",
+      "va": "0x005806d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Side named by the current cue (cue record +4): 0 left, 1 right, 2 top, 3 bottom.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "past_last",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cue index reached the cue count of the lesson."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0, or -4 when the cue names a side above 3 or no lesson exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "show",
+      "label": "d2_ShowTutorialStep()",
+      "doc": "The lesson sequencer asks for the current cue to be shown."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "4 No cue form",
+      "value": "4",
+      "doc": "No cue box exists. Form and button handles are -1."
+    },
+    {
+      "id": "left",
+      "label": "0 Left form",
+      "value": "0",
+      "doc": "The cue box tutorial\\left_form is on screen."
+    },
+    {
+      "id": "right",
+      "label": "1 Right form",
+      "value": "1",
+      "doc": "The cue box tutorial\\right_form is on screen."
+    },
+    {
+      "id": "top",
+      "label": "2 Top form",
+      "value": "2",
+      "doc": "The cue box tutorial\\top_form is on screen."
+    },
+    {
+      "id": "bottom",
+      "label": "3 Bottom form",
+      "value": "3",
+      "doc": "The cue box tutorial\\bottom_form is on screen."
+    },
+    {
+      "id": "pick",
+      "label": "Load form for side",
+      "doc": "The old form is gone and the form for the cue's side is loaded.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "show",
+      "guard": "past_last",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "All cues were shown: the lesson's cue callback runs and the cue box is destroyed.",
+      "src": "d2_ShowTutorialStep.c:50"
+    },
+    {
+      "from": "left",
+      "to": "left",
+      "event": "show",
+      "guard": "kind == 0",
+      "calls": [
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
+      "src": "d2_ShowTutorialStep.c:62"
+    },
+    {
+      "from": "right",
+      "to": "right",
+      "event": "show",
+      "guard": "kind == 1",
+      "calls": [
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
+      "src": "d2_ShowTutorialStep.c:62"
+    },
+    {
+      "from": "top",
+      "to": "top",
+      "event": "show",
+      "guard": "kind == 2",
+      "calls": [
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
+      "src": "d2_ShowTutorialStep.c:62"
+    },
+    {
+      "from": "bottom",
+      "to": "bottom",
+      "event": "show",
+      "guard": "kind == 3",
+      "calls": [
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "Same side as before: the box is cleared and filled with the new cue text, button and voice line.",
+      "src": "d2_ShowTutorialStep.c:62"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "show",
+      "guard": "kind >= 4",
+      "actions": [
+        "ret = -4"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The cue names a side above 3. The old form is destroyed and the call fails with -4.",
+      "src": "d2_ShowTutorialStep.c:77"
+    },
+    {
+      "from": "*",
+      "to": "pick",
+      "event": "show",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The cue uses a different side, so the old box is destroyed before a new one is loaded.",
+      "src": "d2_ShowTutorialStep.c:70"
+    },
+    {
+      "from": "pick",
+      "to": "left",
+      "guard": "kind == 0",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm"
+      ],
+      "doc": "Side 0: the box is placed at the left edge.",
+      "src": "d2_ShowTutorialStep.c:82"
+    },
+    {
+      "from": "pick",
+      "to": "right",
+      "guard": "kind == 1",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm"
+      ],
+      "doc": "Side 1: the box is placed at the right edge.",
+      "src": "d2_ShowTutorialStep.c:85"
+    },
+    {
+      "from": "pick",
+      "to": "top",
+      "guard": "kind == 2",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm"
+      ],
+      "doc": "Side 2: the box is placed at the top edge.",
+      "src": "d2_ShowTutorialStep.c:88"
+    },
+    {
+      "from": "pick",
+      "to": "bottom",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm"
+      ],
+      "doc": "Side 3: the box is placed at the bottom edge.",
+      "src": "d2_ShowTutorialStep.c:91"
+    }
+  ],
+  "notes": [
+    "The state word is d2_TutorialState[0x11] (struct tutor field state at +0x44). 4 means no form.",
+    "After filling the box the lesson's cue callback (lesson +0x54) runs, and a running voice line is stopped before the cue's own sound starts."
+  ]
+}

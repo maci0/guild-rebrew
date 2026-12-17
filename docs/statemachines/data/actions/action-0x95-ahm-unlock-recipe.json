@@ -1,0 +1,249 @@
+{
+  "id": "action-0x95-ahm-unlock-recipe",
+  "title": "Action 0x95 alchemist recipe research",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x95, registered as erforschen (research) by he_RegisterAhmHandlers. The alchemist at +0xac researches a random unknown recipe (+0xb0). Work time (+0xb4) counts down only during opening hours and while the lab object 0x24b is free; when it reaches zero the recipe is unlocked and the owner is told.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAhmUnlockRecipe.c",
+      "function": "he_RunAhmUnlockRecipe",
+      "module": "GOLDTL",
+      "va": "0x00575ab0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAhmUnlockRecipe.c",
+      "function": "he_StartAhmUnlockRecipe",
+      "module": "GOLDTL",
+      "va": "0x005759b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The create handler found the alchemist and a positive result to work toward."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Alchemist record found and ahm_CheckFlag != 0."
+    },
+    {
+      "name": "open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Current hour is inside gm_BuildingOpenHours..gm_BuildingCloseHours for the season."
+    },
+    {
+      "name": "lab_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ahm_HasActiveLabFeature(home building, 0x24b) != 0: the lab object is in use, work pauses."
+    },
+    {
+      "name": "minutes_left",
+      "role": "internal",
+      "type": "int",
+      "init": 15,
+      "doc": "Remaining work minutes. The simulator burns 5 per step.",
+      "min": 0
+    },
+    {
+      "name": "completed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after the result was applied and the owner notified."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartAhmUnlockRecipe",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "The request for this action was accepted and its create handler is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Working",
+      "value": "0",
+      "doc": "Dispatched every 5 minutes; the elapsed minutes since the last stamp are subtracted from the remaining time."
+    },
+    {
+      "id": "s1",
+      "label": "1 Work done",
+      "value": "1",
+      "doc": "Result is applied on the next dispatch inside opening hours."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Invalid",
+      "value": "-2",
+      "doc": "Written by the handler itself when the alchemist or the research subject is gone, or by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The research has ended and the alchemist is free for other work. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "start_ok",
+      "calls": [
+        "gm_AddTime",
+        "he_AssignActionSlot",
+        "d3snd_PlayWorkerOrderVoice"
+      ],
+      "doc": "The alchemist goes to the lab and starts to research a recipe nobody in the house knows yet. Stores the result and duration, stamps the time and attaches the record to the alchemist with he_AssignActionSlot.",
+      "src": "he_StartAhmUnlockRecipe.c:33"
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartAhmUnlockRecipe.c:44",
+      "doc": "The alchemist is missing or there is nothing to gain, so the research order is dropped at once."
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!valid",
+      "src": "he_RunAhmUnlockRecipe.c:31",
+      "doc": "The alchemist left the profession or the subject of the research disappeared. The order is abandoned."
+    },
+    {
+      "from": "s1",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!valid",
+      "src": "he_RunAhmUnlockRecipe.c:31",
+      "doc": "The alchemist left the profession or the subject of the research disappeared before the result was applied. The work is lost."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAhmUnlockRecipe.c:68",
+      "doc": "The abandoned order is removed in the same handler call."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Closed: restamp and retry in 1 hour.",
+      "src": "he_RunAhmUnlockRecipe.c:65"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_RunAhmUnlockRecipe.c:65",
+      "doc": "The work is finished but the lab is closed. The result is handed over when it opens again."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "completed = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "he_NotifyDomizil01",
+        "ahm_UnlockSlotRecipe",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Notify the owner, apply the result, detach the alchemist, free.",
+      "src": "he_RunAhmUnlockRecipe.c:42"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "lab_busy",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Restamp and retry in 15 minutes.",
+      "src": "he_RunAhmUnlockRecipe.c:49"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "minutes_left <= 5",
+      "actions": [
+        "minutes_left = 0"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_AddTime"
+      ],
+      "src": "he_RunAhmUnlockRecipe.c:60",
+      "doc": "The last minutes of work are done. The result will be applied on the next dispatch."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "minutes_left -= 5"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_AddTime"
+      ],
+      "src": "he_RunAhmUnlockRecipe.c:55",
+      "doc": "Five more minutes of lab work are counted off the remaining time."
+    }
+  ],
+  "notes": [
+    "These handlers have no replica check and no cm_SendSetHE: every peer steps its own copy from local time. The -2 state is consumed in the same call that writes it (the write and the free are in one handler pass); the model shows it as a state so the cancel path is visible.",
+    "State 1 is checked before the lab busy test (lines 36 and 47), so a finished research completes even while the lab is in use. Refine (0x96) orders the two tests the other way.",
+    "State -1 also frees the record (line 33)."
+  ]
+}

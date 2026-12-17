@@ -1,0 +1,276 @@
+{
+  "id": "map-engine3d-device",
+  "title": "Display device and options",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Display device and options: the 8 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_Init.c",
+      "function": "d3_Init",
+      "module": "GOLDTL",
+      "va": "0x00439020",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ApplyGraphicsOptions.c",
+      "function": "d3_ApplyGraphicsOptions",
+      "module": "GOLDTL",
+      "va": "0x005e22a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_CreateGraphicsDevice.c",
+      "function": "d3_CreateGraphicsDevice",
+      "module": "GOLDTL",
+      "va": "0x0041a970",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "dd_SelectDeviceDialogProc",
+      "file": "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c",
+      "module": "GOLD",
+      "va": "0x0041c830",
+      "basis": "source"
+    },
+    {
+      "function": "d3_EnumerateDisplayAdapters",
+      "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+      "module": "GOLDTL",
+      "va": "0x0041a380",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "GOLD 0x0041d2e0 (display mode setup, no source file)",
+      "module": "GOLD",
+      "va": "0x0041d2e0",
+      "basis": "native"
+    },
+    {
+      "function": "dd_ReleaseDisplayResources",
+      "file": "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c",
+      "module": "GOLD",
+      "va": "0x0041be00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
+      "function": "d3_ApplyLobbySceneUpdate",
+      "module": "GOLDTL",
+      "va": "0x004ce430",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-engine-init",
+      "label": "3D engine initialized flag",
+      "doc": "The display device or a graphics option changes: 3D engine initialized flag."
+    },
+    {
+      "id": "to-d3-graphics-options-apply",
+      "label": "Apply graphics options to the engine",
+      "doc": "The display device or a graphics option changes: Apply graphics options to the engine."
+    },
+    {
+      "id": "to-d3-graphics-device-create",
+      "label": "Direct3D device creation with fallbacks",
+      "doc": "The display device or a graphics option changes: Direct3D device creation with fallbacks."
+    },
+    {
+      "id": "to-dd-select-device-dialog",
+      "label": "Display device selection dialog",
+      "doc": "The display device or a graphics option changes: Display device selection dialog (Gold)."
+    },
+    {
+      "id": "to-d3-display-adapter-enumeration",
+      "label": "Display mode filter per adapter",
+      "doc": "The display device or a graphics option changes: Display mode filter per adapter."
+    },
+    {
+      "id": "to-dd-gold-display-mode-setup",
+      "label": "Display mode setup",
+      "doc": "The display device or a graphics option changes: Display mode setup (GOLD)."
+    },
+    {
+      "id": "to-dd-display-mode-release",
+      "label": "Display mode teardown",
+      "doc": "The display device or a graphics option changes: Display mode teardown (Gold)."
+    },
+    {
+      "id": "to-d3-lobby-scene-update",
+      "label": "Lobby scene table updates",
+      "doc": "The display device or a graphics option changes: Lobby scene table updates."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-engine-init",
+      "label": "3D engine initialized flag",
+      "doc": "d3_Init brings the 3D engine up once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test the flag before doing any work.",
+      "machine": "d3-engine-init"
+    },
+    {
+      "id": "d3-graphics-options-apply",
+      "label": "Apply graphics options to the engine",
+      "doc": "d3_ApplyGraphicsOptions pushes the option screen settings into the engine: shadow detail, model LOD mode, texture scale, fog density, character mirror flag, low poly characters, camera limits, floor mipmapping, highlight mode and gamma.",
+      "machine": "d3-graphics-options-apply"
+    },
+    {
+      "id": "d3-graphics-device-create",
+      "label": "Direct3D device creation with fallbacks",
+      "doc": "d3_CreateGraphicsDevice picks a display adapter and mode (saved settings, or the setup dialog until settings exist) and then tries IDirect3D8::CreateDevice with decreasing demands: behavior flags 0x50, 0x40, then 0x20, each tried a second time when triple buffering was requested.",
+      "machine": "d3-graphics-device-create"
+    },
+    {
+      "id": "dd-select-device-dialog",
+      "label": "Display device selection dialog",
+      "doc": "Gold only: a Windows dialog in which the player picks the DirectDraw driver (combo 0x66) and the Direct3D device on it (combo 0x67). Changing the driver refills the device list. Closing the dialog stores both choices as GUID strings in the registry key dd_vesa.",
+      "machine": "dd-select-device-dialog"
+    },
+    {
+      "id": "d3-display-adapter-enumeration",
+      "label": "Display mode filter per adapter",
+      "doc": "At start the TL builds list every graphics adapter and its display modes through Direct3D 8.",
+      "machine": "d3-display-adapter-enumeration"
+    },
+    {
+      "id": "dd-gold-display-mode-setup",
+      "label": "Display mode setup",
+      "doc": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout.",
+      "machine": "dd-gold-display-mode-setup"
+    },
+    {
+      "id": "dd-display-mode-release",
+      "label": "Display mode teardown",
+      "doc": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
+      "machine": "dd-display-mode-release"
+    },
+    {
+      "id": "d3-lobby-scene-update",
+      "label": "Lobby scene table updates",
+      "doc": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
+      "machine": "d3-lobby-scene-update"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-engine-init",
+      "event": "to-d3-engine-init",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-engine-init",
+      "to": "idle",
+      "event": "done",
+      "doc": "3D engine initialized flag has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-graphics-options-apply",
+      "event": "to-d3-graphics-options-apply",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-graphics-options-apply",
+      "to": "idle",
+      "event": "done",
+      "doc": "Apply graphics options to the engine has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-graphics-device-create",
+      "event": "to-d3-graphics-device-create",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-graphics-device-create",
+      "to": "idle",
+      "event": "done",
+      "doc": "Direct3D device creation with fallbacks has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dd-select-device-dialog",
+      "event": "to-dd-select-device-dialog",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "dd-select-device-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Display device selection dialog has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-display-adapter-enumeration",
+      "event": "to-d3-display-adapter-enumeration",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-display-adapter-enumeration",
+      "to": "idle",
+      "event": "done",
+      "doc": "Display mode filter per adapter has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dd-gold-display-mode-setup",
+      "event": "to-dd-gold-display-mode-setup",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "dd-gold-display-mode-setup",
+      "to": "idle",
+      "event": "done",
+      "doc": "Display mode setup has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dd-display-mode-release",
+      "event": "to-dd-display-mode-release",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "dd-display-mode-release",
+      "to": "idle",
+      "event": "done",
+      "doc": "Display mode teardown has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-lobby-scene-update",
+      "event": "to-d3-lobby-scene-update",
+      "doc": "The display device or a graphics option changes."
+    },
+    {
+      "from": "d3-lobby-scene-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Lobby scene table updates has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

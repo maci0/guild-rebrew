@@ -1,0 +1,185 @@
+{
+  "id": "mission-action-counter",
+  "title": "Mission deed counter",
+  "level": 4,
+  "parent": "map-game-rules-missions",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Campaign missions of five kinds count deeds of the player: gm_IncrementMissionActionCount adds one to the counter of the active mission when the deed kind matches the mission kind. Other mission kinds are checked from game state and ignore this call.",
+  "stateVar": "mission + 0x1c",
+  "sources": [
+    {
+      "function": "gm_IncrementMissionActionCount",
+      "file": "src/Develop/DieGildeAddOn/game/gm_IncrementMissionActionCount.c",
+      "module": "GOLDTL",
+      "va": "0x004b4650",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_mission",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindMissionByEntityId finds a mission for the character."
+    },
+    {
+      "name": "mission_kind",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "min": 0,
+      "max": 64,
+      "doc": "Kind of the active mission (mission +0)."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "values": {
+        "11": "0xb Erpressung (blackmail) started",
+        "19": "0x13 Prozess (trial)",
+        "23": "0x17 unknown",
+        "28": "0x1c battle ended as defender",
+        "40": "0x28 wedding"
+      },
+      "min": 0,
+      "max": 64,
+      "doc": "Deed kind passed by the caller."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Mission +0x1c: deeds counted."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Return value: 1 for a counting kind, else 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "deed",
+      "label": "gm_IncrementMissionActionCount(entity, kind)",
+      "doc": "A blackmail, a trial, a won defence or a wedding has just happened."
+    }
+  ],
+  "initial": "none-yet",
+  "states": [
+    {
+      "id": "none-yet",
+      "label": "No deed counted",
+      "value": "0",
+      "doc": "The mission counter is still 0: the player has not done the required deed."
+    },
+    {
+      "id": "counting",
+      "label": "Deeds counted",
+      "value": "> 0",
+      "doc": "At least one deed is counted. The comparison with the goal of the mission is made by the mission check, outside this file."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none-yet",
+      "to": "none-yet",
+      "event": "deed",
+      "guard": "!has_mission",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The character has no mission (free play or an AI character).",
+      "src": "gm_IncrementMissionActionCount.c:21"
+    },
+    {
+      "from": "none-yet",
+      "to": "counting",
+      "event": "deed",
+      "guard": "(kind == 0xb || kind == 0x13 || kind == 0x17 || kind == 0x1c || kind == 0x28) && mission_kind == kind",
+      "actions": [
+        "count++",
+        "ret = 1"
+      ],
+      "doc": "The first deed of the kind the mission asks for is counted.",
+      "src": "gm_IncrementMissionActionCount.c:31"
+    },
+    {
+      "from": "none-yet",
+      "to": "none-yet",
+      "event": "deed",
+      "guard": "kind == 0xb || kind == 0x13 || kind == 0x17 || kind == 0x1c || kind == 0x28",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A counting deed, but the mission asks for something else.",
+      "src": "gm_IncrementMissionActionCount.c:33"
+    },
+    {
+      "from": "none-yet",
+      "to": "none-yet",
+      "event": "deed",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "All other mission kinds are state checks, not counters.",
+      "src": "gm_IncrementMissionActionCount.c:59"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "deed",
+      "guard": "!has_mission",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The character has no mission (free play or an AI character).",
+      "src": "gm_IncrementMissionActionCount.c:21"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "deed",
+      "guard": "(kind == 0xb || kind == 0x13 || kind == 0x17 || kind == 0x1c || kind == 0x28) && mission_kind == kind",
+      "actions": [
+        "count++",
+        "ret = 1"
+      ],
+      "doc": "The deed is the one the mission asks for and is counted.",
+      "src": "gm_IncrementMissionActionCount.c:31"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "deed",
+      "guard": "kind == 0xb || kind == 0x13 || kind == 0x17 || kind == 0x1c || kind == 0x28",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A counting deed, but the mission asks for something else.",
+      "src": "gm_IncrementMissionActionCount.c:33"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "deed",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "All other mission kinds are state checks, not counters.",
+      "src": "gm_IncrementMissionActionCount.c:59"
+    }
+  ],
+  "notes": [
+    "Callers: he_StartDuellChallenge (0xb; despite its name it starts kind 0x45, HE_ERPRESSUNG (blackmail), and counts only a real blackmail of the local player, with +0xb4 = 0, not an interrogation), cut_RunProzess (0x13), d2_ShowCombatEndCutscene for the defender (0x1c), cut_PlayHochzeitCutscene for both partners (0x28). No caller for 0x17 was found.",
+    "Named non counting kinds in the source: HAS_THREE_FULLY_EQUIPPED_BUILDINGS, CHECK_SECONDARY_AMOUNT_THRESHOLD, HAS_MIN_ENTITY_GOLD, HAS_THREE_TYPE7_ENTITIES, HAS_THREE_ENTITY_HOLDINGS, HAS_ENTITY_TYPES13_AND_OPTIONAL_OWNERSHIP."
+  ]
+}

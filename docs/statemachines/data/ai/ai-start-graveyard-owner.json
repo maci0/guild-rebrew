@@ -1,0 +1,345 @@
+{
+  "id": "ai-start-graveyard-owner",
+  "title": "AI method 0x3d Graveyard Owner (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x3d: the owner of a graveyard uses one of four graveyard actions. All four planners run; a random start index then picks the first planner that produced a plan.",
+  "sources": [
+    {
+      "function": "ai_StartGraveyardOwner",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartGraveyardOwner.c",
+      "module": "GOLDTL",
+      "va": "0x0048fc30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a3",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x3d."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "stat_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(entity index, 0xd)."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0x20000000/0, 0..100) finds a building that resolves."
+    },
+    {
+      "name": "res0",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindGraveyardTargets result."
+    },
+    {
+      "name": "res1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_PlanGraveyardAction0x90 result."
+    },
+    {
+      "name": "res2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_PlanHauchDesVerfalls result."
+    },
+    {
+      "name": "res3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_PlanDeathPact result."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4): start index."
+    },
+    {
+      "name": "k",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Current planner index."
+    },
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Remaining probes."
+    },
+    {
+      "name": "plan",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "0": "ai_FindGraveyardTargets",
+        "1": "ai_PlanGraveyardAction0x90",
+        "2": "ai_PlanHauchDesVerfalls",
+        "3": "ai_PlanDeathPact"
+      },
+      "doc": "Index of the chosen planner, -1 for none."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartGraveyardOwner. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartGraveyardOwner()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-a3",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-a1",
+      "label": "Parent 0 or 0x3d?",
+      "kind": "choice",
+      "doc": "The method serves only itself (0x3d) and the top-level loop."
+    },
+    {
+      "id": "c-kind",
+      "label": "Not kind 3?",
+      "kind": "choice",
+      "doc": "The method is not available to entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-stat",
+      "label": "Has stat 0xd?",
+      "kind": "choice",
+      "doc": "The actor needs stat 0xd, the skill of the graveyard trade."
+    },
+    {
+      "id": "c-target",
+      "label": "Graveyard found?",
+      "kind": "choice",
+      "doc": "The actor's graveyard building is found through the favor filter."
+    },
+    {
+      "id": "c-probe",
+      "label": "Planner k has a plan?",
+      "kind": "choice",
+      "doc": "The four graveyard plans are tried in turn from a random start until one is feasible."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x3d)",
+      "value": "0x3d",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-a3",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "plan = -1"
+      ],
+      "src": "ai_StartGraveyardOwner.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-a3",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "plan = -1"
+      ],
+      "src": "ai_StartGraveyardOwner.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-a3",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "plan = -1"
+      ],
+      "src": "ai_StartGraveyardOwner.c:42",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-a3",
+      "to": "rejected",
+      "guard": "a3 != 0",
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:59",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-a3",
+      "to": "c-a1",
+      "src": "ai_StartGraveyardOwner.c:59",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-a1",
+      "to": "rejected",
+      "guard": "a1 != 0x3d && a1 != 0",
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:62",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-a1",
+      "to": "c-kind",
+      "src": "ai_StartGraveyardOwner.c:62",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-kind",
+      "to": "rejected",
+      "guard": "kind3",
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:65",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-kind",
+      "to": "c-stat",
+      "src": "ai_StartGraveyardOwner.c:65",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-stat",
+      "to": "rejected",
+      "guard": "stat_level == 0",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:68",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-stat",
+      "to": "c-target",
+      "src": "ai_StartGraveyardOwner.c:68",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
+      ],
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:72",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "c-probe",
+      "actions": [
+        "k = rnd4",
+        "n = 4"
+      ],
+      "calls": [
+        "ai_FindGraveyardTargets",
+        "ai_PlanGraveyardAction0x90",
+        "ai_PlanHauchDesVerfalls",
+        "ai_PlanDeathPact",
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartGraveyardOwner.c:79",
+      "doc": "The graveyard exists. All four planners are asked what they could do."
+    },
+    {
+      "from": "c-probe",
+      "to": "selected",
+      "guard": "n > 0 && ((k == 0 && res0) || (k == 1 && res1) || (k == 2 && res2) || (k == 3 && res3))",
+      "actions": [
+        "plan = k",
+        "ret = 0x3d"
+      ],
+      "returns": "0x3d",
+      "src": "ai_StartGraveyardOwner.c:85",
+      "doc": "This planner has a feasible plan and its request records are returned."
+    },
+    {
+      "from": "c-probe",
+      "to": "c-probe",
+      "guard": "n > 1",
+      "actions": [
+        "n--",
+        "k = (k + 1) % 4"
+      ],
+      "src": "ai_StartGraveyardOwner.c:90",
+      "doc": "This planner has nothing, so the next one is tried."
+    },
+    {
+      "from": "c-probe",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartGraveyardOwner.c:93",
+      "doc": "None of the four graveyard actions is feasible."
+    }
+  ],
+  "notes": [
+    "The C file annotates GOLD 0x00490680 and GOLDDETL; functions.tsv lists GOLDTL 0x0048fc30 and GOLDDETL 0x0047eb00."
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "id": "he-run-transport-travel-step",
+  "title": "Transport travel tick dispatch by type",
+  "level": 4,
+  "parent": "he-run-transport",
+  "kind": "dispatcher",
+  "summary": "Inside state 1 of the transport action each due tick calls one travel stepper selected by the transport type stored at +0xc8. Any other type only reports an error text. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->f_c8.s32",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTransport.c",
+      "function": "he_RunTransport",
+      "module": "GOLDTL",
+      "va": "0x0055ea30",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "travel_type",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "What kind of transport is travelling (record field +0xc8). It selects the routine that moves it this tick.",
+      "min": 0,
+      "max": 5,
+      "values": {
+        "1": "carrier",
+        "2": "cart",
+        "3": "Stadt to Stadt (city to city)",
+        "4": "entry into a Gebaeude"
+      }
+    },
+    {
+      "name": "error_reported",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ReportClientMessage(\"he_RunTransport: invalid type!\") was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "State 1 tick",
+      "doc": "he_RunTransport reached the dispatch in case 1."
+    },
+    {
+      "id": "return",
+      "label": "Stepper returns",
+      "doc": "The chosen stepper has done its work for this tick and control goes back to the transport action."
+    }
+  ],
+  "initial": "dispatch",
+  "states": [
+    {
+      "id": "dispatch",
+      "label": "Select stepper",
+      "doc": "The transport action is about to advance the journey and picks the routine that fits the kind of transport."
+    },
+    {
+      "id": "cart",
+      "label": "2 Cart",
+      "value": "2",
+      "machine": "he-step-transport-cart",
+      "doc": "A cart drives through the town to the destination."
+    },
+    {
+      "id": "carrier",
+      "label": "1 Carrier",
+      "value": "1",
+      "machine": "he-step-transport-carrier",
+      "doc": "A carrier walks the goods to the destination on foot."
+    },
+    {
+      "id": "city",
+      "label": "3 Stadt to Stadt",
+      "value": "3",
+      "machine": "he-transport-stadt-stadt",
+      "doc": "A transport between two towns, which passes through the off-map transit building."
+    },
+    {
+      "id": "entry",
+      "label": "4 Entry",
+      "value": "4",
+      "machine": "he-step-transport-entry",
+      "doc": "A transporter that walks into the destination building and continues inside it."
+    },
+    {
+      "id": "invalid",
+      "label": "Invalid type",
+      "doc": "The transport has an unknown kind; nothing moves and only a developer error text is reported."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "dispatch",
+      "to": "cart",
+      "event": "tick",
+      "guard": "travel_type == 2",
+      "calls": [
+        "he_StepTransportCart"
+      ],
+      "src": "0x0055eba8",
+      "doc": "The transport is a cart, so the cart routine advances it."
+    },
+    {
+      "from": "dispatch",
+      "to": "carrier",
+      "event": "tick",
+      "guard": "travel_type == 1",
+      "calls": [
+        "he_StepTransportCarrier"
+      ],
+      "src": "0x0055ebb5",
+      "doc": "The transport is a carrier on foot, so the carrier routine advances it."
+    },
+    {
+      "from": "dispatch",
+      "to": "city",
+      "event": "tick",
+      "guard": "travel_type == 3",
+      "calls": [
+        "he_TransportStadtStadt"
+      ],
+      "src": "0x0055ebc2",
+      "doc": "The transport runs between towns, so the town to town routine advances it."
+    },
+    {
+      "from": "dispatch",
+      "to": "entry",
+      "event": "tick",
+      "guard": "travel_type == 4",
+      "calls": [
+        "he_StepTransportEntry"
+      ],
+      "src": "0x0055ebcf",
+      "doc": "The transport ends inside a building, so the entry routine advances it."
+    },
+    {
+      "from": "dispatch",
+      "to": "invalid",
+      "event": "tick",
+      "actions": [
+        "error_reported = 1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "src": "0x0055ebdc",
+      "doc": "No routine exists for this kind of transport; the game reports an internal error."
+    },
+    {
+      "from": "cart",
+      "to": "dispatch",
+      "event": "return",
+      "src": "0x0055ebe6",
+      "doc": "The cart routine is done for this tick."
+    },
+    {
+      "from": "carrier",
+      "to": "dispatch",
+      "event": "return",
+      "src": "0x0055ebe6",
+      "doc": "The carrier routine is done for this tick."
+    },
+    {
+      "from": "city",
+      "to": "dispatch",
+      "event": "return",
+      "src": "0x0055ebe6",
+      "doc": "The town to town routine is done for this tick."
+    },
+    {
+      "from": "entry",
+      "to": "dispatch",
+      "event": "return",
+      "src": "0x0055ebe6",
+      "doc": "The entry routine is done for this tick."
+    },
+    {
+      "from": "invalid",
+      "to": "dispatch",
+      "event": "return",
+      "src": "0x0055ebe6",
+      "doc": "After the error report the tick continues as if a stepper had run."
+    }
+  ],
+  "notes": [
+    "Who writes +0xc8 was not traced; he_AllocTransport is the likely writer but only its field seeding was read."
+  ],
+  "subsystem": "actions"
+}

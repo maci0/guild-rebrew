@@ -1,0 +1,182 @@
+{
+  "id": "action-delayed-entity-demotion",
+  "title": "Meisterpruefung (master craftsman exam), kind 0x24 (HE_MEISTER_PRUEFUNG): delayed promotion",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A character has taken the Meisterpruefung (master craftsman exam) and moves up one professional rank when the delay is over. Kind 0x24, HE_MEISTER_PRUEFUNG in he_ActionNames. The handler counts down the field at +0xb8 once per dispatch. When it drops below zero, cm_RequestSetEntityLevel(id, occupation_code - 1) gives the character at +0xac the next rank; lower codes are higher ranks. A human player first gets request 0x26 (HE_MEISTER_BESTANDEN, exam passed), which shows the certificate. The file is named he_RunDelayedEntityDemotion.c, the function he_RunMeisterpruefungFinish.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDelayedEntityDemotion.c",
+      "function": "he_RunMeisterpruefungFinish",
+      "module": "GOLDTL",
+      "va": "0x00564fc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ResetActionEndTime.c",
+      "function": "he_ResetActionEndTime",
+      "module": "GOLDTL",
+      "va": "0x00564f90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "counter",
+      "role": "internal",
+      "type": "int",
+      "init": 2,
+      "doc": "+0xb8, set by the request. Decremented on every dispatch in state 0."
+    },
+    {
+      "name": "entity_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the character."
+    },
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity_state is 6 or 7 (human player)."
+    },
+    {
+      "name": "promoted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestSetEntityLevel(id, occupation_code - 1) was sent: the character gets the next higher rank."
+    },
+    {
+      "name": "notified",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Request 0x26 (HE_MEISTER_BESTANDEN, exam passed, flags 9) was sent with cm_SendCopyEntityData."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_ResetActionEndTime()",
+      "doc": "Create handler registered for kind 0x24."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefungFinish()",
+      "doc": "One dispatch from he_RunDueActions."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner slot is no longer valid."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled, but the create handler of this action has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Counting down",
+      "value": "0",
+      "doc": "The promotion is pending. Each dispatch takes one off the counter at +0xb8."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "-1 is handled by the same case."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is empty and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "doc": "The character's promotion is scheduled for the time given in the request. Copies the 14-byte time at +0x44 to the due time at +0x52.",
+      "src": "he_ResetActionEndTime.c:14"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x24 is not checked for a dead owner."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDelayedEntityDemotion.c:37",
+      "doc": "Cleanup of a cancelled action: the record is released without further effect."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "counter - 1 >= 0 || !entity_found",
+      "actions": [
+        "counter--"
+      ],
+      "doc": "Not expired yet, or the character no longer exists. In the second case the record is never freed by this handler.",
+      "src": "he_RunDelayedEntityDemotion.c:42"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "is_player",
+      "actions": [
+        "counter--",
+        "notified = 1",
+        "promoted = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestSetEntityLevel",
+        "he_FreeAction"
+      ],
+      "src": "he_RunDelayedEntityDemotion.c:51",
+      "doc": "The delay is over for a human player's character: the certificate popup (request 0x26) is ordered and the character gets the next higher rank."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "counter--",
+        "promoted = 1"
+      ],
+      "calls": [
+        "cm_RequestSetEntityLevel",
+        "he_FreeAction"
+      ],
+      "src": "he_RunDelayedEntityDemotion.c:53",
+      "doc": "The delay is over for a computer controlled character: it gets the next higher rank without a notice."
+    }
+  ],
+  "notes": [
+    "The handler never changes the due time, so after the first due dispatch it runs on every he_RunDueActions pass until the counter is below zero.",
+    "If the character lookup fails the counter keeps decreasing and the record stays allocated until a cancel value is written.",
+    "GOLD 0x0055cd50 and GOLDDETL 0x0054b140 are the same function (262 bytes each).",
+    "occupation_code - 1 is a promotion: he_RunMeisterpruefungPassed sets the same code - 1 while it shows the popup Berufe\\Meisterpruefung_BESTANDEN (exam passed), and gm_SetEntityLevel keeps the lowest code reached as the best rank per profession. The word demotion in the file name is wrong."
+  ]
+}

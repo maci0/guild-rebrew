@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1020 647" width="1020" height="647" role="img" aria-labelledby="t d" data-machine="runtime-vfs-mount-path" data-body="0 74 1020 573">
+<title id="t">Mount of one path</title><desc id="d">vfs_MountPath decides what a path is. A name with an archive extension is opened as a zip archive and its members are added under a directory named after the archive. Anything else is listed as a folder: sub folders recurse, archive files recurse into the archive branch and plain files are added with their last write time.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1020" height="647" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · runtime · 3 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Mount of one path</text>
+<line class="fa-rule" x1="24" y1="66" x2="494" y2="66"/><line class="fa-rule" x1="526" y1="66" x2="996" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="510.0" cy="66.0" r="7"/><circle cx="510.0" cy="66.0" r="2.4"/><line x1="517.0" y1="66.0" x2="520.0" y2="66.0"/><line x1="514.9" y1="70.9" x2="517.1" y2="73.1"/><line x1="510.0" y1="73.0" x2="510.0" y2="76.0"/><line x1="505.1" y1="70.9" x2="502.9" y2="73.1"/><line x1="503.0" y1="66.0" x2="500.0" y2="66.0"/><line x1="505.1" y1="61.1" x2="502.9" y2="58.9"/><line x1="510.0" y1="59.0" x2="510.0" y2="56.0"/><line x1="514.9" y1="61.1" x2="517.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M806.0,122.0 C806.0,122.0 849.0,149.4 892.0,396.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M806.0,122.0 C806.0,122.0 849.0,149.4 892.0,396.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M892.0,386.0 C849.0,42.0 827.5,42.0 806.3,42.0 C785.0,42.0 764.0,42.0 743.0,42.0 C722.0,42.0 701.0,42.0 642.3,42.0 C583.7,42.0 487.3,42.0 429.8,42.0 C372.2,42.0 353.3,42.0 334.5,42.0 C315.7,42.0 296.8,42.0 278.4,42.0 C260.0,42.0 242.0,42.0 206.0,120.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M892.0,386.0 C849.0,42.0 827.5,42.0 806.3,42.0 C785.0,42.0 764.0,42.0 743.0,42.0 C722.0,42.0 701.0,42.0 642.3,42.0 C583.7,42.0 487.3,42.0 429.8,42.0 C372.2,42.0 353.3,42.0 334.5,42.0 C315.7,42.0 296.8,42.0 278.4,42.0 C260.0,42.0 242.0,42.0 206.0,120.0"/>
+<rect class="fa-lbg" x="486.5" y="24.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="535.5" y="38.0" text-anchor="middle">mount</text>
+<text class="fa-ac" x="535.5" y="52.0" text-anchor="middle">/ files = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M206.0,127.0 C242.0,91.0 260.0,91.0 278.4,91.0 C296.8,91.0 315.7,91.0 334.5,91.0 C353.3,91.0 372.2,91.0 429.8,91.0 C487.3,91.0 583.7,91.0 642.3,91.0 C701.0,91.0 722.0,91.0 743.0,91.0 C764.0,91.0 785.0,91.0 806.3,91.0 C827.5,91.0 849.0,91.0 892.0,391.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,127.0 C242.0,91.0 260.0,91.0 278.4,91.0 C296.8,91.0 315.7,91.0 334.5,91.0 C353.3,91.0 372.2,91.0 429.8,91.0 C487.3,91.0 583.7,91.0 642.3,91.0 C701.0,91.0 722.0,91.0 743.0,91.0 C764.0,91.0 785.0,91.0 806.3,91.0 C827.5,91.0 849.0,91.0 892.0,391.0"/>
+<rect class="fa-lbg" x="413.0" y="73.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="535.5" y="87.0" text-anchor="middle">[!ends_with_slash &amp;&amp; ext_kind == 1…]</text>
+<text class="fa-ac" x="535.5" y="101.0" text-anchor="middle">/ archives = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M206.0,133.0 C242.0,133.0 279.3,133.0 310.3,133.0 C341.3,133.0 366.2,133.0 423.1,133.0 C480.0,133.0 569.0,133.0 617.2,133.0 C665.3,133.0 672.7,133.0 676.3,136.2 C680.0,139.3 680.0,145.7 683.7,148.8 C687.3,152.0 694.7,152.0 707.0,152.0 C719.3,152.0 736.7,152.0 754.0,152.0 C771.3,152.0 788.7,152.0 808.1,152.0 C827.5,152.0 849.0,152.0 892.0,401.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,133.0 C242.0,133.0 279.3,133.0 310.3,133.0 C341.3,133.0 366.2,133.0 423.1,133.0 C480.0,133.0 569.0,133.0 617.2,133.0 C665.3,133.0 672.7,133.0 676.3,136.2 C680.0,139.3 680.0,145.7 683.7,148.8 C687.3,152.0 694.7,152.0 707.0,152.0 C719.3,152.0 736.7,152.0 754.0,152.0 C771.3,152.0 788.7,152.0 808.1,152.0 C827.5,152.0 849.0,152.0 892.0,401.0"/>
+<rect class="fa-lbg" x="416.0" y="122.0" width="239" height="20" rx="4"/>
+<text class="fa-gd" x="535.5" y="136.0" text-anchor="middle">[!ends_with_slash &amp;&amp; ext_kind == 1]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M206.0,145.0 C242.0,516.0 260.0,516.0 278.4,516.0 C296.8,516.0 315.7,516.0 334.5,516.0 C353.3,516.0 372.2,516.0 429.8,516.0 C487.3,516.0 583.7,516.0 642.3,516.0 C701.0,516.0 722.0,516.0 743.0,516.0 C764.0,516.0 785.0,516.0 806.3,516.0 C827.5,516.0 849.0,516.0 892.0,415.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,145.0 C242.0,516.0 260.0,516.0 278.4,516.0 C296.8,516.0 315.7,516.0 334.5,516.0 C353.3,516.0 372.2,516.0 429.8,516.0 C487.3,516.0 583.7,516.0 642.3,516.0 C701.0,516.0 722.0,516.0 743.0,516.0 C764.0,516.0 785.0,516.0 806.3,516.0 C827.5,516.0 849.0,516.0 892.0,415.0"/>
+<rect class="fa-lbg" x="416.0" y="505.0" width="239" height="20" rx="4"/>
+<text class="fa-gd" x="535.5" y="519.0" text-anchor="middle">[!ends_with_slash &amp;&amp; ext_kind == 2]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M206.0,139.0 C242.0,444.0 260.0,444.0 278.4,444.0 C296.8,444.0 315.7,444.0 339.2,444.0 C362.7,444.0 391.0,444.0 460.3,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,139.0 C242.0,444.0 260.0,444.0 278.4,444.0 C296.8,444.0 315.7,444.0 339.2,444.0 C362.7,444.0 391.0,444.0 460.3,444.0"/>
+<rect class="fa-lbg" x="278.0" y="426.0" width="91" height="34" rx="4"/>
+<text class="fa-gd" x="323.5" y="440.0" text-anchor="middle">[dir_exists]</text>
+<text class="fa-ac" x="323.5" y="454.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M206.0,152.0 C242.0,548.0 260.0,548.0 278.4,548.0 C296.8,548.0 315.7,548.0 334.5,548.0 C353.3,548.0 372.2,548.0 429.8,548.0 C487.3,548.0 583.7,548.0 642.3,548.0 C701.0,548.0 722.0,548.0 743.0,548.0 C764.0,548.0 785.0,548.0 806.3,548.0 C827.5,548.0 849.0,548.0 892.0,420.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M206.0,152.0 C242.0,548.0 260.0,548.0 278.4,548.0 C296.8,548.0 315.7,548.0 334.5,548.0 C353.3,548.0 372.2,548.0 429.8,548.0 C487.3,548.0 583.7,548.0 642.3,548.0 C701.0,548.0 722.0,548.0 743.0,548.0 C764.0,548.0 785.0,548.0 806.3,548.0 C827.5,548.0 849.0,548.0 892.0,420.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M537.7,413.0 C537.7,403.0 542.5,400.0 547.3,400.0 C552.2,400.0 557.0,403.0 557.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M537.7,413.0 C537.7,403.0 542.5,400.0 547.3,400.0 C552.2,400.0 557.0,403.0 557.0,413.0"/>
+<rect class="fa-lbg" x="485.8" y="363.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="547.3" y="377.0" text-anchor="middle">entry</text>
+<text class="fa-gd" x="547.3" y="391.0" text-anchor="middle">[entry_kind == 0]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M518.3,413.0 C518.3,349.0 532.8,346.0 547.3,346.0 C561.8,346.0 576.3,349.0 576.3,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M518.3,413.0 C518.3,349.0 532.8,346.0 547.3,346.0 C561.8,346.0 576.3,349.0 576.3,413.0"/>
+<rect class="fa-lbg" x="485.8" y="295.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="547.3" y="309.0" text-anchor="middle">entry</text>
+<text class="fa-gd" x="547.3" y="323.0" text-anchor="middle">[entry_kind == 1]</text>
+<text class="fa-ac" x="547.3" y="337.0" text-anchor="middle">/ subdirs++</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M499.0,413.0 C499.0,281.0 523.2,278.0 547.3,278.0 C571.5,278.0 595.7,281.0 595.7,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M499.0,413.0 C499.0,281.0 523.2,278.0 547.3,278.0 C571.5,278.0 595.7,281.0 595.7,413.0"/>
+<rect class="fa-lbg" x="485.8" y="227.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="547.3" y="241.0" text-anchor="middle">entry</text>
+<text class="fa-gd" x="547.3" y="255.0" text-anchor="middle">[entry_kind == 2]</text>
+<text class="fa-ac" x="547.3" y="269.0" text-anchor="middle">/ archives++</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M479.7,413.0 C479.7,213.0 513.5,210.0 547.3,210.0 C581.2,210.0 615.0,213.0 615.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M479.7,413.0 C479.7,213.0 513.5,210.0 547.3,210.0 C581.2,210.0 615.0,213.0 615.0,413.0"/>
+<rect class="fa-lbg" x="511.3" y="173.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="547.3" y="187.0" text-anchor="middle">entry</text>
+<text class="fa-ac" x="547.3" y="201.0" text-anchor="middle">/ files++</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M634.3,454.0 C680.0,454.0 711.5,454.0 737.8,454.0 C764.0,454.0 785.0,454.0 806.2,454.0 C827.5,454.0 849.0,454.0 892.0,410.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M634.3,454.0 C680.0,454.0 711.5,454.0 737.8,454.0 C764.0,454.0 785.0,454.0 806.2,454.0 C827.5,454.0 849.0,454.0 892.0,410.0"/>
+<rect class="fa-lbg" x="702.0" y="429.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="754.0" y="443.0" text-anchor="middle">end-of-dir</text>
+<text class="fa-gd" x="754.0" y="457.0" text-anchor="middle">[is_root]</text>
+<text class="fa-ac" x="754.0" y="471.0" text-anchor="middle">/ finished = 1</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M634.3,434.0 C680.0,405.0 691.0,405.0 708.8,405.0 C726.5,405.0 751.0,405.0 781.6,405.0 C812.2,405.0 849.0,405.0 892.0,405.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M634.3,434.0 C680.0,405.0 691.0,405.0 708.8,405.0 C726.5,405.0 751.0,405.0 781.6,405.0 C812.2,405.0 849.0,405.0 892.0,405.0"/>
+<rect class="fa-lbg" x="713.5" y="394.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="754.0" y="408.0" text-anchor="middle">end-of-dir</text>
+</g>
+<circle class="fa-dot" cx="798" cy="122" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="892" y="381" width="104" height="44" rx="22"/>
+<text x="944" y="408" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="classify">
+<rect x="24" y="114" width="182" height="44" rx="22"/>
+<text x="115" y="141" text-anchor="middle">Classify the path</text>
+</g>
+<g class="fa-state fa-sub" data-id="listing" data-child="runtime-vfs-dir-node-lifecycle">
+<rect x="460.3333333333333" y="413" width="174" height="62" rx="31"/>
+<text x="547.3333333333333" y="440" text-anchor="middle">Listing a folder</text>
+<text class="fa-child" x="547.3333333333333" y="458" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

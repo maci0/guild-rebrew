@@ -1,0 +1,101 @@
+{
+  "id": "ui-d2-seance-contact-dialog",
+  "title": "Seance contact menu loop (GOLD)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu that offers contact_SEANCE and starts d2_RunSeanceAction on a click. It exists only in the GOLD edition.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceContactDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceContactDialog.c",
+      "module": "GOLD",
+      "va": "0x00587960",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "started",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of times d2_RunSeanceAction was started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceContactDialog(building)",
+      "doc": "In the GOLD edition the player stands at the seance spot of a graveyard."
+    },
+    {
+      "id": "click-seance",
+      "label": "Click contact_SEANCE",
+      "doc": "The player clicks the seance hot spot."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The shared frame loop returns 0, which ends the menu. What ends it is decided inside main_RunFrameLoop and is not visible in this function."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "machine": "ui-d2-seance-action",
+      "doc": "The seance hot spot is offered for clicking. Frame mask 0x67fff. The first main_RunFrameLoop call happens before the text is registered."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The menu is over."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "started = 0"
+      ],
+      "src": "d2_RunSeanceContactDialog.c:12",
+      "doc": "The player comes to the seance spot and can click it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-seance",
+      "actions": [
+        "started++"
+      ],
+      "src": "d2_RunSeanceContactDialog.c:19",
+      "calls": [
+        "d2_RunSeanceAction"
+      ],
+      "doc": "The whole seance flow runs and the menu continues afterwards."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunSeanceContactDialog.c:21",
+      "doc": "The player leaves the spot."
+    }
+  ],
+  "notes": [
+    "functions.tsv has only a GOLD row (0x00587960, RELOC). The string at GOLD 0x62a83c reads contact_SEANCE in the GOLD listing. The text id comes from GOLD 0x144a764.",
+    "In GOLDTL and GOLDDETL the seance is reached through d2_RunFriedhofSeanceMenu, which is not covered by this machine."
+  ]
+}

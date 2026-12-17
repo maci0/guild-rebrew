@@ -1,0 +1,308 @@
+{
+  "id": "ai-sub-method-selection",
+  "title": "Prerequisite method selection (ai_SelectBestMethod)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "A start routine that lacks something (an item, a building, money) describes the need in two order records and calls ai_SelectBestMethod. The function asks every other method whether it can satisfy that need and returns the method to execute first. The stack of active methods prevents a method from being asked while it is itself waiting for a prerequisite, which stops endless recursion.",
+  "sources": [
+    {
+      "function": "ai_SelectBestMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495400",
+      "basis": "source"
+    },
+    {
+      "function": "ai_IsMethodActive",
+      "file": "src/Develop/DieGildeAddOn/game/ai_IsMethodActive.c",
+      "module": "GOLDTL",
+      "va": "0x00495150",
+      "basis": "source"
+    },
+    {
+      "function": "ai_PushActiveMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PushActiveMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495120",
+      "basis": "source"
+    },
+    {
+      "function": "ai_PopActiveMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PopActiveMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495140",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "caller_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The calling method is already on the active stack."
+    },
+    {
+      "name": "mask",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "entity->method_eligibility_mask. A zero mask is replaced by 1 before the scan."
+    },
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Position in am_Methods.",
+      "min": 0,
+      "max": 73
+    },
+    {
+      "name": "usable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The record is registered, is not the entity's saved_method and is not on the active stack."
+    },
+    {
+      "name": "s1",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "First score reported by the method for this need.",
+      "min": -1000,
+      "max": 1000
+    },
+    {
+      "name": "s2",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Second score reported by the method for this need.",
+      "min": -1000,
+      "max": 1000
+    },
+    {
+      "name": "plan",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of the method's start routine for this need, 0 if it cannot help.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "best1",
+      "role": "internal",
+      "type": "int",
+      "init": -1000000,
+      "doc": "Best first score."
+    },
+    {
+      "name": "best2",
+      "role": "internal",
+      "type": "int",
+      "init": -1000000,
+      "doc": "Best second score."
+    },
+    {
+      "name": "res1",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Plan of the best first score."
+    },
+    {
+      "name": "res2",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Plan of the best second score."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_ActiveMethodCount while a candidate is being asked.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Method the caller should execute first, 0 if nobody can help."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_SelectBestMethod(who, ...)",
+      "doc": "A start routine asks for a prerequisite."
+    },
+    {
+      "id": "next",
+      "label": "examine next method",
+      "doc": "One loop iteration."
+    },
+    {
+      "id": "finish",
+      "label": "loop done",
+      "doc": "All 73 records were examined."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not searching",
+      "doc": "No prerequisite search is running."
+    },
+    {
+      "id": "scanning",
+      "label": "Asking the other methods",
+      "doc": "Each usable method is pushed on the active stack, rated with the caller's order records, asked for a plan and popped again.",
+      "machine": "ai-active-method-stack"
+    },
+    {
+      "id": "answered",
+      "label": "Answer returned",
+      "doc": "The order records of the winning helper were copied into the caller's records and its plan id returned."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "answered",
+      "event": "call",
+      "guard": "caller_active",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ai_IsMethodActive"
+      ],
+      "returns": "0",
+      "doc": "The caller is itself in the middle of being asked: refuse, otherwise two methods could ask each other forever.",
+      "src": "ai_SelectBestMethod.c:44"
+    },
+    {
+      "from": "idle",
+      "to": "scanning",
+      "event": "call",
+      "actions": [
+        "mask = mask == 0 ? 1 : mask",
+        "index = 0",
+        "best1 = -1000000",
+        "best2 = -1000000",
+        "res1 = 0",
+        "res2 = 0"
+      ],
+      "doc": "The search starts with empty bests.",
+      "src": "ai_SelectBestMethod.c:47"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && !usable",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "ai_IsMethodActive"
+      ],
+      "doc": "Unregistered, already stored or currently active methods are not asked.",
+      "src": "ai_SelectBestMethod.c:52"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && s1 < best1 && s2 < best2",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "ai_PushActiveMethod",
+        "ai_PopActiveMethod"
+      ],
+      "doc": "The helper scores below both bests; it is popped without being asked for a plan.",
+      "src": "ai_SelectBestMethod.c:62"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && plan == 0",
+      "actions": [
+        "index++"
+      ],
+      "calls": [
+        "ai_PushActiveMethod",
+        "ai_PopActiveMethod"
+      ],
+      "doc": "The helper cannot satisfy the need.",
+      "src": "ai_SelectBestMethod.c:66"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73",
+      "actions": [
+        "res1 = s1 >= best1 ? plan : res1",
+        "res2 = s2 >= best2 ? plan : res2",
+        "best1 = max(best1, s1)",
+        "best2 = max(best2, s2)",
+        "index++"
+      ],
+      "calls": [
+        "ai_PushActiveMethod",
+        "ai_PopActiveMethod"
+      ],
+      "doc": "The helper can satisfy the need and is remembered as best in one or both channels.",
+      "src": "ai_SelectBestMethod.c:67"
+    },
+    {
+      "from": "scanning",
+      "to": "answered",
+      "event": "finish",
+      "guard": "best1 != 0 && best1 >= best2",
+      "actions": [
+        "ret = res1"
+      ],
+      "returns": "res1",
+      "doc": "The first channel has a real winner; its plan is handed back.",
+      "src": "ai_SelectBestMethod.c:84"
+    },
+    {
+      "from": "scanning",
+      "to": "answered",
+      "event": "finish",
+      "actions": [
+        "ret = res2"
+      ],
+      "returns": "res2",
+      "doc": "Otherwise the best of the second channel is handed back, or 0.",
+      "src": "ai_SelectBestMethod.c:89"
+    },
+    {
+      "from": "answered",
+      "to": "idle",
+      "event": "next",
+      "doc": "The caller copies the records and returns to its own caller.",
+      "src": "ai_SelectBestMethod.c:91"
+    }
+  ],
+  "notes": [
+    "If a method has no score routine, s1 and s2 keep the values of the previous iteration (ai_SelectBestMethod.c:58); the model treats them as inputs.",
+    "The source header lists only the GOLDDETL address; functions.tsv gives GOLDTL 0x00495400.",
+    "The file also contains ai_StartBeatUp and ai_StartAnschwaerzen, which belong to part 2 machines."
+  ]
+}

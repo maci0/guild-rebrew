@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1379 674" width="1379" height="674" role="img" aria-labelledby="t d" data-machine="ui-d2-spionage-dialog" data-body="0 74 1379 600">
+<title id="t">Spionage dialog</title><desc id="d">Modal dialog that hires a spy on one person (action type 0x18). Prechecks walk the local player's running type 0x18 actions: an existing one on the same target leads to a cancel question, five or more lead to a refusal. In the loop a three step gauge sets the intensity and the price, confirm sends the action packet and returns 1.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1379" height="674" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Spionage dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="673.5" y2="66"/><line class="fa-rule" x1="705.5" y1="66" x2="1355" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="689.5" cy="66.0" r="7"/><circle cx="689.5" cy="66.0" r="2.4"/><line x1="696.5" y1="66.0" x2="699.5" y2="66.0"/><line x1="694.4" y1="70.9" x2="696.6" y2="73.1"/><line x1="689.5" y1="73.0" x2="689.5" y2="76.0"/><line x1="684.6" y1="70.9" x2="682.4" y2="73.1"/><line x1="682.5" y1="66.0" x2="679.5" y2="66.0"/><line x1="684.6" y1="61.1" x2="682.4" y2="58.9"/><line x1="689.5" y1="59.0" x2="689.5" y2="56.0"/><line x1="694.4" y1="61.1" x2="696.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M278.0,40.0 C278.0,40.0 278.0,62.0 278.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,40.0 C278.0,40.0 278.0,62.0 278.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M278.0,128.0 C278.0,150.0 278.0,169.5 278.0,189.0 C278.0,208.5 278.0,228.0 278.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,128.0 C278.0,150.0 278.0,169.5 278.0,189.0 C278.0,208.5 278.0,228.0 278.0,250.0"/>
+<rect class="fa-lbg" x="203.0" y="172.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="277.5" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="277.5" y="200.0" text-anchor="middle">/ cancelled_old = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M278.0,294.0 C278.0,323.0 278.0,347.7 278.0,372.4 C278.0,397.2 278.0,421.9 278.0,443.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,294.0 C278.0,323.0 278.0,347.7 278.0,372.4 C278.0,397.2 278.0,421.9 278.0,443.9"/>
+<rect class="fa-lbg" x="181.0" y="358.9" width="194" height="34" rx="4"/>
+<text class="fa-gd" x="278.0" y="372.9" text-anchor="middle">[same_target_running]</text>
+<text class="fa-ac" x="278.0" y="386.9" text-anchor="middle">/ cancelled_old = cancel_yes</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M226.0,294.0 C96.0,323.0 96.0,337.4 96.0,348.7 C96.0,359.9 96.0,367.9 96.0,375.9 C96.0,383.9 96.0,391.9 96.0,401.4 C96.0,410.9 96.0,421.9 241.0,443.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M226.0,294.0 C96.0,323.0 96.0,337.4 96.0,348.7 C96.0,359.9 96.0,367.9 96.0,375.9 C96.0,383.9 96.0,391.9 96.0,401.4 C96.0,410.9 96.0,421.9 241.0,443.9"/>
+<rect class="fa-lbg" x="24.0" y="365.9" width="143" height="20" rx="4"/>
+<text class="fa-gd" x="95.5" y="379.9" text-anchor="middle">[running_count &gt;= 5]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M329.0,294.0 C329.0,294.0 420.0,323.0 1239.0,353.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M329.0,294.0 C329.0,294.0 420.0,323.0 1239.0,353.9"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1171.0,373.9 C1161.0,373.9 1158.0,374.9 1158.0,375.9 C1158.0,376.9 1161.0,377.9 1171.0,377.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1171.0,373.9 C1161.0,373.9 1158.0,374.9 1158.0,375.9 C1158.0,376.9 1161.0,377.9 1171.0,377.9"/>
+<rect class="fa-lbg" x="1006.0" y="358.9" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="1080.5" y="372.9" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="1080.5" y="386.9" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1171.0,369.9 C992.0,369.9 989.0,372.9 989.0,375.9 C989.0,378.9 992.0,381.9 1171.0,381.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1171.0,369.9 C992.0,369.9 989.0,372.9 989.0,375.9 C989.0,378.9 992.0,381.9 1171.0,381.9"/>
+<rect class="fa-lbg" x="811.0" y="351.9" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="898.5" y="365.9" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="898.5" y="379.9" text-anchor="middle">[target_valid &amp;&amp; can_pay]</text>
+<text class="fa-ac" x="898.5" y="393.9" text-anchor="middle">/ sent_level = gauge …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1171.0,365.9 C797.0,365.9 794.0,370.9 794.0,375.9 C794.0,380.9 797.0,385.9 1171.0,385.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1171.0,365.9 C797.0,365.9 794.0,370.9 794.0,375.9 C794.0,380.9 797.0,385.9 1171.0,385.9"/>
+<rect class="fa-lbg" x="642.0" y="351.9" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="716.5" y="365.9" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="716.5" y="379.9" text-anchor="middle">[!target_valid]</text>
+<text class="fa-ac" x="716.5" y="393.9" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1171.0,361.9 C628.0,361.9 625.0,368.9 625.0,375.9 C625.0,382.9 628.0,389.9 1171.0,389.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1171.0,361.9 C628.0,361.9 625.0,368.9 625.0,375.9 C625.0,382.9 628.0,389.9 1171.0,389.9"/>
+<rect class="fa-lbg" x="473.0" y="358.9" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="547.5" y="372.9" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="547.5" y="386.9" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1239.0,397.9 C1239.0,421.9 1239.0,443.9 1239.0,465.9 C1239.0,487.9 1239.0,509.9 1239.0,531.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1239.0,397.9 C1239.0,421.9 1239.0,443.9 1239.0,465.9 C1239.0,487.9 1239.0,509.9 1239.0,531.9"/>
+<rect class="fa-lbg" x="1123.0" y="448.9" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="1239.0" y="462.9" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1239.0" y="476.9" text-anchor="middle">[close_requested || !target_valid]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1171.0,357.9 C459.0,357.9 456.0,366.9 456.0,375.9 C456.0,384.9 459.0,393.9 1171.0,393.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1171.0,357.9 C459.0,357.9 456.0,366.9 456.0,375.9 C456.0,384.9 459.0,393.9 1171.0,393.9"/>
+<rect class="fa-lbg" x="405.0" y="365.9" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="429.0" y="379.9" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="278" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="210" y="84" width="135" height="44" rx="22"/>
+<text x="277.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="precheck">
+<rect x="175" y="250" width="205" height="44" rx="22"/>
+<text x="277.5" y="277" text-anchor="middle">Running action check</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="1171" y="353.90909090909093" width="135" height="44" rx="22"/>
+<text x="1238.5" y="380.90909090909093" text-anchor="middle">Dialog loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1187" y="531.909090909091" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="1190.5" y="535.409090909091" width="97" height="37" rx="18.5"/>
+<text x="1239" y="558.909090909091" text-anchor="middle">Closed</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="204" y="443.90909090909093" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="207.5" y="447.40909090909093" width="104" height="37" rx="18.5"/>
+<text x="259.5" y="470.90909090909093" text-anchor="middle">Rejected</text>
+</g>
+</g></svg>

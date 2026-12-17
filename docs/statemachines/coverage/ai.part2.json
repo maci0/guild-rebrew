@@ -1,0 +1,476 @@
+[
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectUnversehrtheit.c",
+  "verdict": "part-of",
+  "machine": "ai-method-use-object-unversehrtheit",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunUseParfuem.c",
+  "verdict": "part-of",
+  "machine": "ai-method-use-parfuem",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunUsePrivs.c",
+  "verdict": "part-of",
+  "machine": "ai-method-use-privs",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunUseSeance.c",
+  "verdict": "stateless",
+  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. It is registered as a method callback in ai_RegisterGraveyardMethods.c, but because the pick callback always returns 0 the Seance method is never selected."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
+  "verdict": "machine",
+  "machine": "ai-run-use-trank"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c",
+  "verdict": "part-of",
+  "machine": "ai-method-verfluchen",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzBauen.c",
+  "verdict": "part-of",
+  "machine": "ai-method-wohnsitz-bauen",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzUpgraden.c",
+  "verdict": "part-of",
+  "machine": "ai-method-wohnsitz-upgraden",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c",
+  "verdict": "machine",
+  "machine": "ai-run-workshop-master",
+  "reason": "Its hour 8 and 13 reset code is also a source of ai-meister-building-update-hour-latch."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftAufruhr.c",
+  "verdict": "part-of",
+  "machine": "ai-method-zunft-aufruhr",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftLevel3.c",
+  "verdict": "part-of",
+  "machine": "ai-method-zunft-level3",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivTarget.c",
+  "verdict": "machine",
+  "machine": "ai-select-priv-target"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_SelectPrivilegeAction.c",
+  "verdict": "machine",
+  "machine": "ai-select-privilege-action"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode1.c",
+  "verdict": "machine",
+  "machine": "ai-secret-room-mode-setup"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode2.c",
+  "verdict": "part-of",
+  "machine": "ai-secret-room-mode-setup",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_SetupSecretRoomMode3.c",
+  "verdict": "part-of",
+  "machine": "ai-secret-room-mode-setup",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartAblassKaufen.c",
+  "verdict": "machine",
+  "machine": "ai-start-ablass-kaufen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartAlchemistryItems.c",
+  "verdict": "machine",
+  "machine": "ai-start-alchemistry-items"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartAmtsbewerbung.c",
+  "verdict": "machine",
+  "machine": "ai-start-amtsbewerbung"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartApsSparen.c",
+  "verdict": "machine",
+  "machine": "ai-start-aps-sparen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBaumeister.c",
+  "verdict": "machine",
+  "machine": "ai-start-baumeister"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBeleidigen.c",
+  "verdict": "machine",
+  "machine": "ai-start-beleidigen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBerufsausbildung.c",
+  "verdict": "machine",
+  "machine": "ai-start-berufsausbildung"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBestechung.c",
+  "verdict": "machine",
+  "machine": "ai-start-bestechung"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c",
+  "verdict": "machine",
+  "machine": "ai-start-betrieb-bauen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBetriebUpgraden.c",
+  "verdict": "machine",
+  "machine": "ai-start-betrieb-upgraden"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBildung.c",
+  "verdict": "machine",
+  "machine": "ai-start-bildung"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c",
+  "verdict": "machine",
+  "machine": "ai-start-bildung-beruf"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBlutrache.c",
+  "verdict": "machine",
+  "machine": "ai-start-blutrache"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeister.c",
+  "verdict": "machine",
+  "machine": "ai-start-buergermeister"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterKerker.c",
+  "verdict": "machine",
+  "machine": "ai-start-buergermeister-kerker"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterRathaus.c",
+  "verdict": "machine",
+  "machine": "ai-start-buergermeister-rathaus"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterUpgrade.c",
+  "verdict": "machine",
+  "machine": "ai-start-buergermeister-upgrade"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c",
+  "verdict": "machine",
+  "machine": "ai-start-buy-objekt"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartCannonTower.c",
+  "verdict": "machine",
+  "machine": "ai-start-cannon-tower"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartChangeProfession.c",
+  "verdict": "machine",
+  "machine": "ai-start-change-profession"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDomizil.c",
+  "verdict": "machine",
+  "machine": "ai-start-domizil"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDrohen.c",
+  "verdict": "machine",
+  "machine": "ai-start-drohen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyBeruf.c",
+  "verdict": "machine",
+  "machine": "ai-start-dummy-methods"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyFortpflanzung.c",
+  "verdict": "part-of",
+  "machine": "ai-start-dummy-methods",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyVergnuegen.c",
+  "verdict": "part-of",
+  "machine": "ai-start-dummy-methods",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartDunkleEcke.c",
+  "verdict": "machine",
+  "machine": "ai-start-dunkle-ecke"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
+  "verdict": "machine",
+  "machine": "ai-start-education-object",
+  "reason": "Also holds ai_RunUseObjectAps, the run callback documented in ai-method-use-object-aps."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartEhrerbietung.c",
+  "verdict": "machine",
+  "machine": "ai-start-ehrerbietung"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartErpressen.c",
+  "verdict": "machine",
+  "machine": "ai-start-erpressen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c",
+  "verdict": "machine",
+  "machine": "ai-meister-grabpflege-latch"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartGraveyardOwner.c",
+  "verdict": "machine",
+  "machine": "ai-start-graveyard-owner"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartHandleGrave.c",
+  "verdict": "machine",
+  "machine": "ai-start-handle-grave"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartKreditNehmen.c",
+  "verdict": "machine",
+  "machine": "ai-start-kredit-nehmen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c",
+  "verdict": "machine",
+  "machine": "ai-meister-start-production",
+  "reason": "Its hour 8 and 13 reset code is also a source of ai-meister-building-update-hour-latch."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartObjektKaufen.c",
+  "verdict": "machine",
+  "machine": "ai-start-objekt-kaufen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c",
+  "verdict": "machine",
+  "machine": "ai-start-pamphlete"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartRaumKaufen.c",
+  "verdict": "machine",
+  "machine": "ai-start-raum-kaufen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartRepairBuilding.c",
+  "verdict": "machine",
+  "machine": "ai-start-repair-building"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c",
+  "verdict": "machine",
+  "machine": "ai-start-sabotieren"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartSculpture.c",
+  "verdict": "machine",
+  "machine": "ai-start-sculpture"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartSecretRoom.c",
+  "verdict": "machine",
+  "machine": "ai-start-secret-room"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartSpionage.c",
+  "verdict": "machine",
+  "machine": "ai-start-spionage"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartStammtisch.c",
+  "verdict": "machine",
+  "machine": "ai-start-stammtisch"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartStudium.c",
+  "verdict": "machine",
+  "machine": "ai-start-studium"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartTheater.c",
+  "verdict": "machine",
+  "machine": "ai-start-theater"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUpgradeZunft.c",
+  "verdict": "machine",
+  "machine": "ai-start-upgrade-zunft"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseAmt.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-amt"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseDynastyObject.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-dynasty-object"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAnsehen.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-object-ansehen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectAps.c",
+  "verdict": "machine",
+  "machine": "ai-method-use-object-aps"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-object-gemeinheit"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-object-military"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectSicherheit.c",
+  "verdict": "machine",
+  "machine": "ai-start-use-object-sicherheit"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectUnversehrtheit.c",
+  "verdict": "machine",
+  "machine": "ai-method-use-object-unversehrtheit"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseParfuem.c",
+  "verdict": "machine",
+  "machine": "ai-method-use-parfuem"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUsePrivs.c",
+  "verdict": "machine",
+  "machine": "ai-method-use-privs"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartUseSeance.c",
+  "verdict": "stateless",
+  "reason": "The whole function is 'return 0' (GOLDTL only, 3 bytes, EXACT). It reads and writes no state. It is registered as a method callback in ai_RegisterGraveyardMethods.c, but because the pick callback always returns 0 the Seance method is never selected."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c",
+  "verdict": "machine",
+  "machine": "ai-method-verfluchen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c",
+  "verdict": "machine",
+  "machine": "ai-method-wohnsitz-bauen"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzUpgraden.c",
+  "verdict": "machine",
+  "machine": "ai-method-wohnsitz-upgraden"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c",
+  "verdict": "machine",
+  "machine": "ai-method-zunft-aufruhr",
+  "reason": "Also holds ai_RunZunftPreismanipulation, documented in ai-method-zunft-preismanipulation."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftLevel3.c",
+  "verdict": "machine",
+  "machine": "ai-method-zunft-level3"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c",
+  "verdict": "machine",
+  "machine": "ai-method-zunft-preismanipulation"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_StepEntityTurns.c",
+  "verdict": "machine",
+  "machine": "ai-entity-turn-scheduler"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c",
+  "verdict": "part-of",
+  "machine": "ai-entity-drives",
+  "reason": "Secondary source of the machine: the routine is one step or callback inside it."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c",
+  "verdict": "machine",
+  "machine": "ai-entity-drives"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c",
+  "verdict": "machine",
+  "machine": "ai-entity-feud"
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
+  "verdict": "machine",
+  "machine": "ai-entity-turn",
+  "reason": "Also a source of ai-entity-turn-scheduler."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c",
+  "verdict": "machine",
+  "machine": "ai-meister-building-update",
+  "reason": "Bit 0x100 is detailed in ai-meister-building-update-hour-latch."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c",
+  "verdict": "part-of",
+  "machine": "ai-method-verfluchen",
+  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartSabotieren.c",
+  "verdict": "part-of",
+  "machine": "ai-start-sabotieren",
+  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c",
+  "verdict": "part-of",
+  "machine": "ai-start-use-object-military",
+  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartWohnsitzUpgraden.c",
+  "verdict": "part-of",
+  "machine": "ai-method-wohnsitz-upgraden",
+  "reason": "GOLD edition variant of the same routine. Same control flow; only global names and declarations differ."
+ },
+ {
+  "file": "src/Develop/DieGildeAddOn/game/gm_IsNpcEntityState.c",
+  "verdict": "part-of",
+  "machine": "ai-entity-turn",
+  "reason": "Holds ai_IsEntityTurnActive, the first test of the entity turn. Not in the candidate list."
+ }
+]

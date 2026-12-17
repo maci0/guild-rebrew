@@ -1,0 +1,104 @@
+{
+  "id": "ui-d2-zunft-level2-menu",
+  "title": "Zunft (guild) level 2 menu",
+  "level": 3,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop of the guild hall that offers contact_ZUNFTLEVEL2 only while amt_CanUpgradeBuildingTier2 accepts the local player.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Menu.c",
+      "function": "d2_RunZunftLevel2Menu",
+      "module": "GOLDTL",
+      "va": "0x005aad40",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "canTier2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_CanUpgradeBuildingTier2(local player record) != 0."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-level2",
+      "label": "Click contact_ZUNFTLEVEL2",
+      "doc": "The player clicks the room object or contact point contact_ZUNFTLEVEL2."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-level2",
+      "label": "In d2_StartZunftLevel2Action",
+      "doc": "The player is inside the screen opened by d2_StartZunftLevel2Action. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-level2",
+      "event": "click-level2",
+      "guard": "canTier2",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_StartZunftLevel2Action"
+      ],
+      "doc": "The player clicked contact_ZUNFTLEVEL2 while it is offered, so the game opens d2_StartZunftLevel2Action on top of the room view.",
+      "src": "d2_RunZunftLevel2Menu.c:32"
+    },
+    {
+      "from": "in-level2",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunZunftLevel2Menu.c:32"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunZunftLevel2Menu.c:26"
+    }
+  ],
+  "notes": [
+    "The locals that hold hotspot handles start at 0 and keep the last registered handle. A click only matches a handle that was registered in this or an earlier frame, so the guards here use the flag test of the registering frame."
+  ]
+}

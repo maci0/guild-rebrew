@@ -1,0 +1,418 @@
+{
+  "id": "ai-start-sabotieren",
+  "title": "AI method 0x17 Sabotieren (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x17: sabotage a rival building (Sabotieren). After the residence and object 0x14 preparation it picks a building through the feud target or the favor filter, prices the job, and either delegates to a preparation sub-method on a failed skill roll or selects the sabotage when no blocking action is active.",
+  "sources": [
+    {
+      "function": "ai_StartSabotieren",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c",
+      "module": "GOLDTL",
+      "va": "0x00499090",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x170 is set."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "flag_2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the byte at entity+0x1e8 (needed by kind 3 entities)."
+    },
+    {
+      "name": "has_0x14",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The residence contains object 0x14."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "doc": "Return value of ai_SelectBestMethod(0x17, ...)."
+    },
+    {
+      "name": "law6",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Field 6 of law entry 0x18."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4)."
+    },
+    {
+      "name": "feud",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_FeudTargetEntity is set."
+    },
+    {
+      "name": "out1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record. Must be 0."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A target building is found (feud target kind 4 0..100, else kind 6 0..gm_RandomMod(0x20)+19, filter 0x344015/1), resolves, has an owner and no active action 0x88 against it."
+    },
+    {
+      "name": "cost",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "0.05 * building value + 0.02 * actor wealth, halved with privilege 0x1b."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "roll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CalcSkillDuelScore(entity, owner, 2) + gm_RandomFloat01() >= 1.0."
+    },
+    {
+      "name": "unblocked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "No active action 0x4b (HE_FURCHT_EINFLOESSEN), action 0x2e (HE_DROHEN), action 0x62 (HE_SCHUTZGELD) and action 0x88 on the target."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartSabotieren. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartSabotieren()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-home",
+      "label": "Residence and object 0x14?",
+      "kind": "choice",
+      "doc": "Sabotage is planned from the residence with object 0x14. Actors without a residence get one first; entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead) needs flag bit 2 instead."
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "c-law",
+      "label": "Law 0x18 deterrent roll?",
+      "kind": "choice",
+      "doc": "When law 0x18 is in force (its field 6 is the penalty level) the actor shies away one time in four, unless it has a feud target."
+    },
+    {
+      "id": "c-req",
+      "label": "Incoming request empty?",
+      "kind": "choice",
+      "doc": "The target is chosen here, so a preset request is refused."
+    },
+    {
+      "id": "c-target",
+      "label": "Target building?",
+      "kind": "choice",
+      "doc": "The victim's building comes from the feud target or from a disliked owner, and no sabotage may already run against that owner."
+    },
+    {
+      "id": "c-cost",
+      "label": "Cost within 44% of treasury?",
+      "kind": "choice",
+      "doc": "The price is 5% of the building value plus 2% of the actor's wealth, halved with privilege 0x1b. The actor spends at most 44% of its treasury."
+    },
+    {
+      "id": "c-roll",
+      "label": "Skill roll",
+      "kind": "choice",
+      "doc": "The actor's skill is measured against the owner's. A failed roll makes the actor prepare first."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x17 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartSabotieren.c:56",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartSabotieren.c:56",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartSabotieren.c:56",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:72",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-home",
+      "src": "ai_StartSabotieren.c:74",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!has_home && !kind3",
+      "doc": "Empty request, request code 1.",
+      "src": "ai_StartSabotieren.c:81"
+    },
+    {
+      "from": "c-home",
+      "to": "rejected",
+      "guard": "kind3 && !flag_2",
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:90",
+      "doc": "A kind 3 entity without flag bit 2 cannot sabotage."
+    },
+    {
+      "from": "c-home",
+      "to": "c-sub",
+      "guard": "!kind3 && !has_0x14",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "Buy request {type 2, object 0x14, 1, f 0.22} for {type 4, residence id, 1}, request code 1.",
+      "src": "ai_StartSabotieren.c:101"
+    },
+    {
+      "from": "c-home",
+      "to": "c-law",
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "src": "ai_StartSabotieren.c:108",
+      "doc": "The actor is equipped. The law is consulted."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The character first gets what it lacks: a residence, object 0x14 or, after a failed skill roll, a preparation for the sabotage. The records are copied at lines 83, 103 or 151.",
+      "src": "ai_StartSabotieren.c:82"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:86",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    },
+    {
+      "from": "c-law",
+      "to": "rejected",
+      "guard": "law6 != 0 && rnd4 == 0 && !feud",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:109",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-law",
+      "to": "c-req",
+      "src": "ai_StartSabotieren.c:109",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "out1_kind != 0",
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:112",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-req",
+      "to": "c-target",
+      "src": "ai_StartSabotieren.c:112",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_ok",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById",
+        "he_HasNoActiveAction0x88"
+      ],
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:120",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-target",
+      "to": "c-cost",
+      "src": "ai_StartSabotieren.c:120",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cost",
+      "to": "rejected",
+      "guard": "treasury * 44 / 100 < cost",
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_CalcPersonWealth",
+        "gm_CheckPrivilege"
+      ],
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:140",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-cost",
+      "to": "c-roll",
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01"
+      ],
+      "src": "ai_StartSabotieren.c:141",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-roll",
+      "to": "c-sub",
+      "guard": "!roll_ok",
+      "doc": "Request {type 0xe, a 2, b 1, f 0}, request code 0.",
+      "src": "ai_StartSabotieren.c:149"
+    },
+    {
+      "from": "c-roll",
+      "to": "rejected",
+      "guard": "!unblocked",
+      "calls": [
+        "he_HasNoActiveEvent04b",
+        "he_HasNoActiveAction0x2e",
+        "he_HasNoActiveAction0x62",
+        "he_HasNoActiveAction0x88"
+      ],
+      "returns": "0",
+      "src": "ai_StartSabotieren.c:186",
+      "doc": "Another event or action already affects the target, so sabotage is pointless now."
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "actions": [
+        "ret = 0x17"
+      ],
+      "returns": "0x17",
+      "doc": "The character will have the rival's building sabotaged. out1 = {type 4, building id, 1, d cost, f law6 * 2 + 1}.",
+      "src": "ai_StartSabotieren.c:170"
+    }
+  ],
+  "notes": [
+    "The C file annotates GOLDTL and GOLDDETL. GOLD.ai_StartSabotieren.c is the GOLD edition variant (GOLD 0x00499650)."
+  ]
+}

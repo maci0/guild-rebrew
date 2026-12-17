@@ -1,0 +1,234 @@
+{
+  "id": "history-date-parse",
+  "title": "Chronicle date label",
+  "level": 4,
+  "parent": "history-text-reader",
+  "subsystem": "events",
+  "kind": "sequence",
+  "summary": "hst_ParseDate reads a ten character date label DD.MM.YYYY from the history file. The year is returned relative to 1400. A day or month of 00 means the exact day or month is not known, and the displayed date becomes shorter.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ParseDate.c",
+      "function": "hst_ParseDate",
+      "module": "GOLDTL",
+      "va": "0x004b3010",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "hst_CommandlineErrorFlag is not 0 and a history text is loaded (hst_HistoryTextBase != -1)."
+    },
+    {
+      "name": "label_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The text label exists and is not longer than 0x17c0 characters."
+    },
+    {
+      "name": "length",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 64,
+      "doc": "Length of the label text. A date has exactly 10 characters."
+    },
+    {
+      "name": "day",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 31,
+      "doc": "Day in the label; 0 means no exact day is given."
+    },
+    {
+      "name": "month",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 12,
+      "doc": "Month in the label; 0 means only the year is given."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 7,
+      "values": {
+        "1": "remember the raw date as the last shown entry",
+        "2": "write a readable date line",
+        "4": "copy the raw date text"
+      },
+      "doc": "What the caller wants to have done with the date."
+    },
+    {
+      "name": "style",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "town, day month year",
+        "1": "town, month year",
+        "2": "town, year",
+        "3": "raw label",
+        "4": "no line"
+      },
+      "doc": "How the date appears above the chronicle text."
+    },
+    {
+      "name": "remembered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The raw date was stored in hst_EventHistoryFlags, where the commentary command looks it up."
+    }
+  ],
+  "events": [],
+  "initial": "check",
+  "states": [
+    {
+      "id": "check",
+      "label": "Check the label",
+      "doc": "The label is fetched from the text bank and tested for the shape of a date.",
+      "kind": "choice"
+    },
+    {
+      "id": "output",
+      "label": "Choose the date line",
+      "doc": "The date was read and the caller's flags choose how it is written out.",
+      "kind": "choice"
+    },
+    {
+      "id": "remember",
+      "label": "Remember the date",
+      "doc": "The date may be kept so that later commentary can refer to the same event.",
+      "kind": "choice"
+    },
+    {
+      "id": "rejected",
+      "label": "Not a date",
+      "doc": "Return value 0. The reader switches the chronicle off.",
+      "kind": "final"
+    },
+    {
+      "id": "done",
+      "label": "Date read",
+      "doc": "Return value 1 with the year counted from 1400.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "!enabled || !label_ok",
+      "returns": "0",
+      "doc": "No history text is loaded, or the label is missing or too long.",
+      "src": "hst_ParseDate.c:120"
+    },
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "length != 10",
+      "returns": "0",
+      "doc": "The label is ordinary text. The message 'Label is not a <<DATE>>' is formatted but not shown anywhere.",
+      "src": "hst_ParseDate.c:263"
+    },
+    {
+      "from": "check",
+      "to": "output",
+      "doc": "Day, month and year are cut out of the label at positions 0, 3 and 6; 0x578 is the year 1400.",
+      "src": "hst_ParseDate.c:157"
+    },
+    {
+      "from": "output",
+      "to": "remember",
+      "guard": "(flags & 4) != 0",
+      "actions": [
+        "style = 3"
+      ],
+      "doc": "The caller wants the label unchanged, to compare it with another date.",
+      "src": "hst_ParseDate.c:158"
+    },
+    {
+      "from": "output",
+      "to": "remember",
+      "guard": "(flags & 2) == 0",
+      "actions": [
+        "style = 4"
+      ],
+      "doc": "The caller only needs the year.",
+      "src": "hst_ParseDate.c:184"
+    },
+    {
+      "from": "output",
+      "to": "remember",
+      "guard": "month == 0",
+      "actions": [
+        "style = 2"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "Only the year is known: the line reads town name and year.",
+      "src": "hst_ParseDate.c:189"
+    },
+    {
+      "from": "output",
+      "to": "remember",
+      "guard": "day == 0",
+      "actions": [
+        "style = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The day is unknown: the line reads town name, month name and year.",
+      "src": "hst_ParseDate.c:197"
+    },
+    {
+      "from": "output",
+      "to": "remember",
+      "actions": [
+        "style = 0"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The full date is known and is written with the town name in front.",
+      "src": "hst_ParseDate.c:206"
+    },
+    {
+      "from": "remember",
+      "to": "done",
+      "guard": "(flags & 1) != 0",
+      "actions": [
+        "remembered = 1"
+      ],
+      "returns": "1",
+      "doc": "The date becomes the key of the current event for the KOMMENTARE (commentary) command.",
+      "src": "hst_ParseDate.c:215"
+    },
+    {
+      "from": "remember",
+      "to": "done",
+      "returns": "1",
+      "doc": "The date is only used by the caller.",
+      "src": "hst_ParseDate.c:261"
+    }
+  ],
+  "notes": [
+    "Month names are text ids month + 0x4f.",
+    "Labels with ids of 0x4800 and above are treated as direct string pointers."
+  ]
+}

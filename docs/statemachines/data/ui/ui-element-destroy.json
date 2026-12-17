@@ -1,0 +1,266 @@
+{
+  "id": "ui-element-destroy",
+  "title": "GUI element destroy by control kind",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Releases one GUI control slot. The control kind selects a kind specific teardown, then the common part drops the resource reference, removes the id from its parent window's child list, marks the screen area dirty, removes the control from the Z order stack and clears the 0x2f4 byte slot.",
+  "stateVar": "d2_Controls[id].kind (control +0x20), d2_Controls[id].value_004 (in use)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+      "function": "d2_DestroyElement",
+      "module": "GOLDTL",
+      "va": "0x0046b2b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "values": {
+        "4": "4 animation",
+        "9": "9 text button",
+        "64": "0x40 window",
+        "65": "0x41 field",
+        "67": "0x43 text",
+        "71": "0x47 bitmap element"
+      },
+      "doc": "Control kind at +0x20."
+    },
+    {
+      "name": "isSelectedField",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "For kind 0x41: tp_d2_SelectedControl points to this control's field record."
+    },
+    {
+      "name": "hasParent",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Parent window pointer (control +0x40) is not null."
+    },
+    {
+      "name": "isMaxId",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The id equals d2_MaxAllocatedElementId."
+    },
+    {
+      "name": "teardown",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "free text buffer",
+        "2": "clear animation slot",
+        "3": "destroy window",
+        "4": "release field record",
+        "5": "clear parent button link",
+        "6": "release surface"
+      },
+      "doc": "Kind specific step taken."
+    },
+    {
+      "name": "resourceReleased",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SubRefcount was called on the control's resource (+0x08)."
+    },
+    {
+      "name": "selectionCleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "tp_d2_SelectedControl was reset to 0."
+    },
+    {
+      "name": "destroyed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of slots cleared."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "A create function fills the slot",
+      "doc": "Outside this function. Sets control +0x04 nonzero."
+    },
+    {
+      "id": "destroy",
+      "label": "d2_DestroyElement(id)",
+      "doc": "A screen or widget removes one of its controls, for example when a dialog closes."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 Slot free",
+      "value": "0",
+      "doc": "Control +0x04 is 0. The slot holds only its own id at +0x00."
+    },
+    {
+      "id": "in-use",
+      "label": "Slot in use",
+      "doc": "Control +0x04 is nonzero."
+    },
+    {
+      "id": "by-kind",
+      "label": "switch (kind)",
+      "kind": "choice",
+      "doc": "Kind specific teardown selected by control +0x20."
+    },
+    {
+      "id": "common",
+      "label": "Common release",
+      "kind": "choice",
+      "doc": "Steps that run for every kind after the switch."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "in-use",
+      "event": "create",
+      "actions": [
+        "teardown = 0",
+        "resourceReleased = 0",
+        "selectionCleared = 0"
+      ],
+      "doc": "A dialog or HUD part created a control in this slot. That happens outside this function.",
+      "src": "d2_DestroyElement.c:34"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "destroy",
+      "doc": "The slot holds no control, so there is nothing to destroy.",
+      "src": "d2_DestroyElement.c:34"
+    },
+    {
+      "from": "in-use",
+      "to": "by-kind",
+      "event": "destroy",
+      "actions": [
+        "teardown = 0",
+        "resourceReleased = 0",
+        "selectionCleared = 0"
+      ],
+      "src": "d2_DestroyElement.c:37",
+      "doc": "Slot in use: read the kind and enter the switch."
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 0x43",
+      "actions": [
+        "teardown = 1"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Text control: free the buffer at +0x88 when present.",
+      "src": "d2_DestroyElement.c:39"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 4",
+      "actions": [
+        "teardown = 2"
+      ],
+      "calls": [
+        "d2_ClearAnimationSlot"
+      ],
+      "doc": "Animation control: release the animation slot in +0x88.",
+      "src": "d2_DestroyElement.c:44"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 0x40",
+      "actions": [
+        "teardown = 3"
+      ],
+      "calls": [
+        "d2_DestroyWindow"
+      ],
+      "doc": "Window control: destroy the window with index +0x88.",
+      "src": "d2_DestroyElement.c:47"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 0x41",
+      "actions": [
+        "teardown = 4",
+        "selectionCleared = isSelectedField"
+      ],
+      "calls": [
+        "d2_SubRefcount"
+      ],
+      "doc": "An input field is removed, and the player can no longer type into it. If its record d2_UiFields[+0x88] is the selected control, the selection is cleared. The record's definition reference is dropped unless it is -1, and the record is zeroed.",
+      "src": "d2_DestroyElement.c:50"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 9",
+      "actions": [
+        "teardown = 5"
+      ],
+      "doc": "Text button: field +0x3c4 of the parent window is set to 0.",
+      "src": "d2_DestroyElement.c:61"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "guard": "kind == 0x47",
+      "actions": [
+        "teardown = 6"
+      ],
+      "calls": [
+        "d2_ReleaseSurface"
+      ],
+      "doc": "Bitmap element: release the surface at +0x8c when present.",
+      "src": "d2_DestroyElement.c:67"
+    },
+    {
+      "from": "by-kind",
+      "to": "common",
+      "src": "d2_DestroyElement.c:72",
+      "doc": "Any other kind has no special teardown."
+    },
+    {
+      "from": "common",
+      "to": "free",
+      "actions": [
+        "resourceReleased = kind < 0x40",
+        "destroyed++"
+      ],
+      "calls": [
+        "d2_SubRefcount",
+        "d2_AddDirtyRect"
+      ],
+      "doc": "Kinds below 0x40 drop the resource reference at +0x08. With a parent window the id is removed from the child id list (+0x28, count +0x2c) and the count is decremented. When the owner at +0x50 has a nonzero field +0x198 the control rectangle is added as a dirty rect. The control is removed from d2_ZOrderStack. If the id was the highest allocated id that counter drops by one. The slot is zeroed and its id written back.",
+      "src": "d2_DestroyElement.c:75"
+    }
+  ],
+  "notes": [
+    "The Z order loop scans indices 0 to capacity - 2, so the test for the last index inside the loop can never be true.",
+    "The names of kinds 4 and 0x41 are inferred from the teardown calls. control_kinds.h names only 9, 0x40, 0x43, 0x46 and 0x47.",
+    "Same code in GOLDDETL (0x0045e930). GOLD uses a separate function, d2_DestroyGuiElement, which was not read here."
+  ]
+}

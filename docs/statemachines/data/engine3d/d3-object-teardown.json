@@ -1,0 +1,199 @@
+{
+  "id": "d3-object-teardown",
+  "title": "Scene object unlink and teardown",
+  "level": 2,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it. The helpers in the same file release what the object owns: the draw data with its model parts, textures and animations, and the four auxiliary slots.",
+  "stateVar": "object->flags0 bit 1",
+  "sources": [
+    {
+      "function": "d3_UnlinkObject",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x0043a0a0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_DestroyObject",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x00442be0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RemoveObjectFromList",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x00439b30",
+      "basis": "source"
+    },
+    {
+      "function": "d3_CleanupObjectDrawData",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x00439d80",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReleaseObjectResources",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x00439c90",
+      "basis": "source"
+    },
+    {
+      "function": "d3_CleanupObjectAuxSlots",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x00456b80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_camera",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "object->art is 3 and the object is d3_ActiveCamera."
+    },
+    {
+      "name": "has_draw",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "object->zeichendaten (draw data) is allocated."
+    },
+    {
+      "name": "camera_cleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ActiveCamera was reset to 0 by the removal."
+    }
+  ],
+  "events": [
+    {
+      "id": "unlink",
+      "label": "d3_UnlinkObject()",
+      "doc": "The object is taken out of its parent's child list."
+    },
+    {
+      "id": "remove-from-list",
+      "label": "d3_RemoveObjectFromList()",
+      "doc": "The object is taken out of a doubly linked list without touching the parent."
+    },
+    {
+      "id": "cleanup-draw",
+      "label": "d3_CleanupObjectDrawData()",
+      "doc": "The object's draw data is released."
+    },
+    {
+      "id": "destroy",
+      "label": "d3_DestroyObject()",
+      "doc": "The object is removed for good."
+    }
+  ],
+  "initial": "linked",
+  "states": [
+    {
+      "id": "linked",
+      "label": "Linked in scene",
+      "value": "flags0 & 2",
+      "doc": "The object is part of a scene tree and is visited by updates and rendering."
+    },
+    {
+      "id": "detached",
+      "label": "Detached",
+      "value": "!(flags0 & 2)",
+      "doc": "The object exists but belongs to no tree. Parent and sibling pointers are cleared."
+    },
+    {
+      "id": "destroyed",
+      "label": "Disposed",
+      "doc": "The object was handed to d3_DisposeObject and must not be used again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "linked",
+      "to": "detached",
+      "event": "unlink",
+      "doc": "The siblings are joined around the object. If it was the first child, the parent's child pointer moves to the next sibling.",
+      "src": "d3_object.c:235"
+    },
+    {
+      "from": "linked",
+      "to": "detached",
+      "event": "remove-from-list",
+      "actions": [
+        "camera_cleared = is_camera"
+      ],
+      "doc": "For object kinds 1 to 8 the neighbours are joined. If the removed object is the active camera, the engine is left without a camera.",
+      "src": "d3_object.c:145"
+    },
+    {
+      "from": "linked",
+      "to": "linked",
+      "event": "cleanup-draw",
+      "actions": [
+        "has_draw = 0"
+      ],
+      "calls": [
+        "d3_ReleaseObjectResources",
+        "m_FreeTracked"
+      ],
+      "doc": "The model parts are released: transparency reset, textures and animations given back, model released. The object stays in the tree without anything to draw.",
+      "src": "d3_object.c:210"
+    },
+    {
+      "from": "detached",
+      "to": "detached",
+      "event": "cleanup-draw",
+      "actions": [
+        "has_draw = 0"
+      ],
+      "calls": [
+        "d3_ReleaseObjectResources",
+        "m_FreeTracked"
+      ],
+      "doc": "The draw data of an already detached object is released.",
+      "src": "d3_object.c:210"
+    },
+    {
+      "from": "linked",
+      "to": "destroyed",
+      "event": "destroy",
+      "calls": [
+        "d3_UnlinkObject",
+        "d3_DisposeObject"
+      ],
+      "doc": "The object is unlinked and disposed in one call, which returns 1.",
+      "src": "d3_object.c:264"
+    },
+    {
+      "from": "detached",
+      "to": "destroyed",
+      "event": "destroy",
+      "calls": [
+        "d3_UnlinkObject",
+        "d3_DisposeObject"
+      ],
+      "doc": "A detached object is disposed. The unlink step runs again on the cleared pointers.",
+      "src": "d3_object.c:264"
+    }
+  ],
+  "notes": [
+    "d3_DestroyObject on a null pointer returns 0 and does nothing (line 272).",
+    "d3_UnlinkObject on an object with no siblings reads object->eltern (parent). Calling it on a detached object therefore dereferences a null parent. Whether callers avoid that was not checked.",
+    "d3_ReleaseObjectResources (TL builds) per model part: if the part's alpha byte +0x49c is below 0xff or bit 0 of +0x49e is set, transparency is reset to opaque first. Then the per-material texture array, the model (through its function pointer at +0x1ec) and three animation slots at +0x390 are released.",
+    "d3_CleanupObjectDrawData releases teile_anzahl parts and then always the part at index 3. Gold calls d3_ClearObjectDrawRecord instead.",
+    "d3_CleanupObjectAuxSlots releases the four zusatz (extra) slots when zusatz_flag is set. It does not change the link state.",
+    "d3_DisposeObject (GoldTL 0x004398d0) is not covered by this machine.",
+    "The Gold only function d3_ClipVertexList in this file (status STUB) is a polygon clipper and has no state. It was not modeled and its native body was not read.",
+    "The addresses in the file are annotated for GOLDDETL only. The GoldTL addresses come from functions.tsv."
+  ]
+}

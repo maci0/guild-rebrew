@@ -1,0 +1,289 @@
+{
+  "id": "drain-target-ap-action",
+  "title": "Drain target points action",
+  "level": 4,
+  "parent": "privilege-request",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "An office privilege that costs the actor 2 points and takes 3 points from a chosen person. Bit 0x8000 of flags +0x1c8 marks it as used and blocks a second use.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleDrainTargetAP.c",
+      "function": "gm_HandleDrainTargetAP",
+      "module": "GOLDTL",
+      "va": "0x005d7e80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_local",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity kind byte +2 equals 6 (local player)."
+    },
+    {
+      "name": "ap",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "min": 0,
+      "max": 20,
+      "doc": "Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action."
+    },
+    {
+      "name": "result",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Local result variable."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    },
+    {
+      "name": "used",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x8000 of entity flags +0x1c8: this privilege was already used."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "NPC: request +0x214 resolves to an entity, the person who loses points."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "gm_HandleDrainTargetAP(entity, request)",
+      "doc": "The privilege handler runs the action."
+    },
+    {
+      "id": "picked",
+      "label": "target picked",
+      "doc": "d2_OpenTargetPicker returns nonzero: the player chose a person."
+    },
+    {
+      "id": "picker-cancelled",
+      "label": "picker cancelled",
+      "doc": "The player left the target picker without a choice."
+    },
+    {
+      "id": "ok",
+      "label": "OK button",
+      "doc": "The player confirms the dialog."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button",
+      "doc": "The player presses cancel."
+    },
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The game treats a right click as closing the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The action has not been started."
+    },
+    {
+      "id": "branch",
+      "label": "NPC or player",
+      "doc": "AI persons act at once from the request data. The human player is asked through the interface.",
+      "kind": "choice"
+    },
+    {
+      "id": "picker",
+      "label": "Target picker open",
+      "doc": "The player chooses the person who will lose action points."
+    },
+    {
+      "id": "dialog",
+      "label": "Modal dialog open",
+      "doc": "The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set."
+    },
+    {
+      "id": "closed",
+      "label": "Dialog closing",
+      "doc": "The player closed the form. The result is passed on.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action function has returned to the privilege handler.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "branch",
+      "event": "start",
+      "actions": [
+        "result = 2"
+      ],
+      "doc": "An office holder starts the privilege that takes action points from another person. The German name of the privilege was not resolved.",
+      "src": "gm_HandleDrainTargetAP.c:42"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local && ap < 2",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The AI person has fewer than the 2 action points needed. The AI person cannot afford the action. Code 0x20 reports that to the AI caller; the exact meaning of the bit was not established.",
+      "src": "gm_HandleDrainTargetAP.c:55"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local && used",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The AI person already used this privilege. The same code 0x20 as for missing points is returned.",
+      "src": "gm_HandleDrainTargetAP.c:58"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local && !target_found",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The chosen victim no longer exists. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established.",
+      "src": "gm_HandleDrainTargetAP.c:62"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "!is_local",
+      "actions": [
+        "ap -= 2",
+        "used = 1",
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The AI person spends 2 points, the victim loses 3 and is told by a message, and the privilege is marked used. Code 0x10 tells the AI caller the action was carried out.",
+      "src": "gm_HandleDrainTargetAP.c:65"
+    },
+    {
+      "from": "branch",
+      "to": "done",
+      "guard": "used",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already used this privilege. A message box (text 0x1ce0) says so.",
+      "src": "gm_HandleDrainTargetAP.c:76"
+    },
+    {
+      "from": "branch",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player is shown the list of persons to choose a victim.",
+      "src": "gm_HandleDrainTargetAP.c:85"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-cancelled",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player left the picker. Nothing is spent.",
+      "src": "gm_HandleDrainTargetAP.c:86"
+    },
+    {
+      "from": "picker",
+      "to": "dialog",
+      "event": "picked",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "doc": "A victim is chosen. The player sees a confirmation form.",
+      "src": "gm_HandleDrainTargetAP.c:89"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "ok",
+      "guard": "blocker_ok",
+      "actions": [
+        "ap -= 2",
+        "used = 1",
+        "result = 0x81"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits",
+        "cm_StepCommandQueue",
+        "d2_ShowModalMessageBox",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The player confirms: 2 points are spent, the victim loses 3 and gets a message, and the privilege is marked used. The game waits for the flag change command before it shows the result box.",
+      "src": "gm_HandleDrainTargetAP.c:99"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "cancel",
+      "doc": "The player backs out with the cancel button. Nothing is spent.",
+      "src": "gm_HandleDrainTargetAP.c:125"
+    },
+    {
+      "from": "dialog",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "A right click closes the dialog like cancel. Nothing is spent.",
+      "src": "gm_HandleDrainTargetAP.c:129"
+    },
+    {
+      "from": "closed",
+      "to": "done",
+      "actions": [
+        "ret = result"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The form is removed and the privilege handler learns whether the action was carried out.",
+      "src": "gm_HandleDrainTargetAP.c:133"
+    }
+  ],
+  "notes": [
+    "Return code 0x81 marks the used case for the local player. Its bit meanings were not established."
+  ]
+}

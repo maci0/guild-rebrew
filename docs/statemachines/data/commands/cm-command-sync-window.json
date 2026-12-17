@@ -1,0 +1,229 @@
+{
+  "id": "cm-command-sync-window",
+  "title": "Batch completion window",
+  "level": 4,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Lets a caller queue several commands and wait for all of them. cm_BeginCommandSync and cm_EndCommandSync record the tick range, cm_AreQueuedCommandsDone scans the status slots of that range.",
+  "stateVar": "cm_CommandSyncStart, cm_CommandSyncEnd",
+  "sources": [
+    {
+      "function": "cm_BeginCommandSync",
+      "module": "GOLDTL",
+      "va": "0x004c44a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_BeginCommandSync.c"
+    },
+    {
+      "function": "cm_EndCommandSync",
+      "module": "GOLDTL",
+      "va": "0x004c44b0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EndCommandSync.c"
+    },
+    {
+      "function": "cm_AreQueuedCommandsDone",
+      "module": "GOLDTL",
+      "va": "0x004c44c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_AreQueuedCommandsDone.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pending",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Slots of the window with status 0."
+    },
+    {
+      "name": "failed",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Some slot of the window has status 2."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Last result of cm_AreQueuedCommandsDone."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "cm_BeginCommandSync()",
+      "doc": "A caller starts a batch of commands it wants to wait for."
+    },
+    {
+      "id": "request",
+      "label": "command queued",
+      "doc": "A command is queued inside the batch."
+    },
+    {
+      "id": "end",
+      "label": "cm_EndCommandSync()",
+      "doc": "The caller has queued the whole batch."
+    },
+    {
+      "id": "reply-ok",
+      "label": "a command finishes with status 1",
+      "doc": "A command of the batch came back and succeeded."
+    },
+    {
+      "id": "reply-fail",
+      "label": "a command finishes with status 2",
+      "doc": "A command of the batch came back refused."
+    },
+    {
+      "id": "query",
+      "label": "cm_AreQueuedCommandsDone()",
+      "doc": "The caller asks whether the batch is finished."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No window",
+      "doc": "No batch is being tracked."
+    },
+    {
+      "id": "open",
+      "label": "Window open",
+      "doc": "The caller is issuing a batch of commands. Everything queued from now on belongs to it. cm_CommandSyncStart = cm_CommandTick + 1."
+    },
+    {
+      "id": "sealed",
+      "label": "Window sealed, waiting",
+      "doc": "The batch is complete and on its way. The caller polls until all of it has come back. cm_CommandSyncEnd = cm_CommandTick + 1."
+    },
+    {
+      "id": "done-ok",
+      "label": "All done",
+      "value": "1",
+      "doc": "Every command of the batch was applied."
+    },
+    {
+      "id": "done-failed",
+      "label": "Done, at least one failed",
+      "value": "-1",
+      "doc": "The batch has finished and at least one command was refused."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "pending = 0",
+        "failed = 0"
+      ],
+      "src": "cm_BeginCommandSync.c:10",
+      "doc": "Game code starts a batch of commands and wants to know when all of them are done."
+    },
+    {
+      "from": "done-ok",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "pending = 0",
+        "failed = 0"
+      ],
+      "src": "cm_BeginCommandSync.c:10",
+      "doc": "A caller starts the next batch."
+    },
+    {
+      "from": "done-failed",
+      "to": "open",
+      "event": "begin",
+      "actions": [
+        "pending = 0",
+        "failed = 0"
+      ],
+      "src": "cm_BeginCommandSync.c:10",
+      "doc": "A caller starts a new batch after a failed one."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "request",
+      "actions": [
+        "pending++"
+      ],
+      "src": "cm_EnqueueClientPacket.c:56",
+      "doc": "A command is queued inside the batch."
+    },
+    {
+      "from": "open",
+      "to": "sealed",
+      "event": "end",
+      "src": "cm_EndCommandSync.c:10",
+      "doc": "The caller has queued everything and closes the batch."
+    },
+    {
+      "from": "sealed",
+      "to": "sealed",
+      "event": "reply-ok",
+      "guard": "pending > 0",
+      "actions": [
+        "pending--"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:152",
+      "doc": "One command of the batch came back and was applied."
+    },
+    {
+      "from": "sealed",
+      "to": "sealed",
+      "event": "reply-fail",
+      "guard": "pending > 0",
+      "actions": [
+        "pending--",
+        "failed = 1"
+      ],
+      "src": "cm_IsQueuedCommandComplete.c:153",
+      "doc": "One command of the batch came back refused."
+    },
+    {
+      "from": "sealed",
+      "to": "sealed",
+      "event": "query",
+      "guard": "pending > 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_AreQueuedCommandsDone.c:22",
+      "doc": "The caller asks and is told to keep waiting."
+    },
+    {
+      "from": "sealed",
+      "to": "done-failed",
+      "event": "query",
+      "guard": "failed",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "cm_AreQueuedCommandsDone.c:25",
+      "doc": "The caller asks. Everything is back but something was refused."
+    },
+    {
+      "from": "sealed",
+      "to": "done-ok",
+      "event": "query",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_AreQueuedCommandsDone.c:32",
+      "doc": "The caller asks. Everything is back and was applied."
+    }
+  ],
+  "notes": [
+    "The scan returns 0 at the first pending slot it meets, so a failed slot before a pending one is not reported until everything has finished.",
+    "Replies can also arrive while the window is still open. The simulator only counts them after the seal."
+  ]
+}

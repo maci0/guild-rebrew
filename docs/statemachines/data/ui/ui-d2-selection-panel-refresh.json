@@ -1,0 +1,542 @@
+{
+  "id": "ui-d2-selection-panel-refresh",
+  "title": "Selection info panel content refresh",
+  "level": 3,
+  "parent": "ui-d2-selection-info-panel",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Routes the per frame content refresh of the open info panel by what is selected: a building, a person or a Transporter (cart). Each branch rewrites the panel text and owns the four slot icon elements.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c",
+      "function": "d2_UpdateSelectionPanel",
+      "module": "GOLDTL",
+      "va": "0x0052ea30",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "form",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_InfoPanelFormId != -1."
+    },
+    {
+      "name": "building_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedBuilding != 0, d2_CurrentValueBar != -1 and d2_InfoPanelBuildingIconId != -1."
+    },
+    {
+      "name": "person",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedPerson != 0."
+    },
+    {
+      "name": "own_single",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person's employer building (+0x16c) belongs to the local player and sv_SelectedPersonCount is below 2."
+    },
+    {
+      "name": "transporter_win",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_TransporterPanelWinId != -1."
+    },
+    {
+      "name": "item",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "Transporter (prototype kind 0x1d)",
+        "2": "other Objekt"
+      },
+      "doc": "d2_SelectedItem."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateSelectionPanel()",
+      "doc": "Called by d2_UpdateSelectionPanels each frame and after each opener."
+    }
+  ],
+  "initial": "no-form",
+  "states": [
+    {
+      "id": "no-form",
+      "label": "No panel, nothing done",
+      "doc": "d2_InfoPanelFormId is -1 and the function returns at once."
+    },
+    {
+      "id": "building",
+      "label": "Building branch",
+      "doc": "Name line, mood gauge 0 to 100 and the work progress of the building icon.",
+      "machine": "ui-d2-building-panel-work-icon"
+    },
+    {
+      "id": "person-own",
+      "label": "Own single person branch",
+      "doc": "Health line, up to four gear icons from d2_GetEntityGearIcons (images for ids 0xdf to 0x3ba) and the portrait progress of the person's current action."
+    },
+    {
+      "id": "person-other",
+      "label": "Other person or group branch",
+      "doc": "Health line only when the count is below 2. The four slot icons are destroyed."
+    },
+    {
+      "id": "transporter",
+      "label": "Transporter branch",
+      "doc": "Load gauge from item+0x12, owner line, one image and amount label per cargo entry (x from 3 in steps of 0x20 while below 0x83). A click on d2_InfoPanelTradeRouteBtnId runs d2_RunTradeRouteEditor first."
+    },
+    {
+      "id": "cleared",
+      "label": "Nothing to show",
+      "doc": "The slot icons are destroyed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-form",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "no-form",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "no-form",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "no-form",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "no-form",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "no-form",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    },
+    {
+      "from": "building",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "building",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "building",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "building",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "building",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "building",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    },
+    {
+      "from": "person-own",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "person-own",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "person-own",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "person-own",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "person-own",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "person-own",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    },
+    {
+      "from": "person-other",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "person-other",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "person-other",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "person-other",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "person-other",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "person-other",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    },
+    {
+      "from": "transporter",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "transporter",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "transporter",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "transporter",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "transporter",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "transporter",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    },
+    {
+      "from": "cleared",
+      "to": "no-form",
+      "event": "refresh",
+      "guard": "!form",
+      "doc": "No panel form: the function returns at once.",
+      "src": "0x0052ea4d"
+    },
+    {
+      "from": "cleared",
+      "to": "building",
+      "event": "refresh",
+      "guard": "building_ready",
+      "calls": [
+        "gm_GetEntityMood",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "doc": "A building is selected and its gauge and icon exist: refresh the building panel.",
+      "src": "0x0052ea79"
+    },
+    {
+      "from": "cleared",
+      "to": "person-own",
+      "event": "refresh",
+      "guard": "person && own_single",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_GetEntityGearIcons",
+        "d2_AddWindowImage",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Own single person: rebuild the gear icons and update the action progress.",
+      "src": "0x0052ef4f"
+    },
+    {
+      "from": "cleared",
+      "to": "person-other",
+      "event": "refresh",
+      "guard": "person",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Foreign person or a group: destroy the slot icons.",
+      "src": "0x0052f47c"
+    },
+    {
+      "from": "cleared",
+      "to": "transporter",
+      "event": "refresh",
+      "guard": "transporter_win && item == 1",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "d2_ClearWindowChildren",
+        "d2_AddWindowImage",
+        "d2_ShowTxt"
+      ],
+      "doc": "Transporter selected and its window exists: rebuild the cargo list.",
+      "src": "0x0052f50d"
+    },
+    {
+      "from": "cleared",
+      "to": "cleared",
+      "event": "refresh",
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "Nothing matches: destroy the slot icons.",
+      "src": "0x0052f6dd"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH on GOLDTL, GOLDDETL and GOLD. The branch tests, the slot icon loops and the constants below were read from the GOLDTL bytes (3289 bytes) and agree with the C. The floating point arithmetic of the progress ratios was not checked instruction by instruction.",
+    "Portrait progress of an own person by the kind byte of its action record (+0x17c), read at 0x0052f028 to 0x0052f3d9: 0x8f, 0x16 elapsed from +0x44 to +0xb8; 0x40 phase (+0x70) below 2 gives 0.01, phase 2 runs from +0x44 to +0x52; 0x61 eight hours from +0xc4; 0x43 0x18 (24) hours from +0x44; 0x62 phase below 4 gives 0.01, phase 4 runs 0x60 (96) hours from +0x44; 0x65 phase below 2 gives 0.01, otherwise 0x18 (24) hours; 0x48 phase below 1 gives 0.01, phase 1 runs from +0x44 to +0xcc; 0x6c from +0x44 to +0xb4. Other kinds give 0. This is a pure mapping and has no machine of its own.",
+    "A transporter window with a selected item that is not a Transporter (0x0052f507) also ends in the cleared state after the icons are destroyed.",
+    "The trade route click needs d2_InfoPanelTradeRouteBtnId != -1, d2_DialogButtonAction != -1, the button as current element and bit 0x2000 of main_LoopFlags (0x0052f50d to 0x0052f531)."
+  ]
+}

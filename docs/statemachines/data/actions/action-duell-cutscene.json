@@ -1,0 +1,498 @@
+{
+  "id": "action-duell-cutscene",
+  "title": "Beleidigung (insult) and duel, kind 0x47 (HE_BELEIDIGUNG)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A character insults another, and the two may fight a Duell (duel). Kind 0x47, HE_BELEIDIGUNG (insult) in he_ActionNames. The create handler records crime 4 and decides the answer: a player target gets a prompt action (kind 0x46, HE_BELEIDIGUNG_MSG) and the record waits in state 1, an AI target accepts (state 2) or declines (state -1) on a skill roll. In state 2 the record waits for its due time, then the driving peer queues the duel cutscene packet and ends the action. Bit 0x400 in entity field +0x1c8 marks both duelists while the duel is pending.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartDuellCutscene.c",
+      "function": "he_StartDuellCutscene",
+      "module": "GOLDTL",
+      "va": "0x0054f910",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDuellCutscene.c",
+      "function": "he_RunDuellCutscene",
+      "module": "GOLDTL",
+      "va": "0x0054fd60",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDuell.c",
+      "function": "he_AcceptDuell",
+      "module": "GOLDTL",
+      "va": "0x0054f3b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDuell.c",
+      "function": "he_DeclineDuell",
+      "module": "GOLDTL",
+      "va": "0x0054f4a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "authority",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2: this peer drives the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0. he_RunDuellCutscene returns at once while this is 0."
+    },
+    {
+      "name": "lookup_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At creation, challenger or target was not found. Only then does the create handler test bit 0x400 (see notes)."
+    },
+    {
+      "name": "already_duelling",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x400 is set on challenger or target at creation."
+    },
+    {
+      "name": "target_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target entity_state is 6 or 7."
+    },
+    {
+      "name": "ai_accepts",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CalcSkillDuelScore(target, challenger, 3) + gm_RandomFloat01() >= 1.0."
+    },
+    {
+      "name": "synced_state",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "-1": "ended",
+        "1": "prompt pending",
+        "2": "accepted"
+      },
+      "doc": "Mode byte of the cm_ExSetHE packet that a peer without flags & 2 receives."
+    },
+    {
+      "name": "both_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both duelists still exist when state 2 becomes due."
+    },
+    {
+      "name": "marked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x400 is set on both duelists."
+    },
+    {
+      "name": "cutscene_queued",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The duel cutscene packet (type 4, id 0xa2, start now + 30 minutes) was enqueued."
+    },
+    {
+      "name": "favor_penalty",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "amt_AdjustOfficeHoldersFavor was applied to the target for declining."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartDuellCutscene()",
+      "doc": "Create handler, called once from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDuellCutscene()",
+      "doc": "Dispatch call from he_RunDueActions once due_time has passed."
+    },
+    {
+      "id": "accept",
+      "label": "he_AcceptDuell()",
+      "doc": "The target player pressed the accept button in the kind 0x46 prompt."
+    },
+    {
+      "id": "decline",
+      "label": "he_DeclineDuell()",
+      "doc": "The target player declined, or the 2 hour prompt deadline passed."
+    },
+    {
+      "id": "prompt-aborted",
+      "label": "he_RunDuellIntro() abort",
+      "doc": "The prompt action found itself cancelled or lost a duelist and sent cm_SendSetHE(-1) for this record."
+    },
+    {
+      "id": "set-he",
+      "label": "cm_ExSetHE()",
+      "doc": "State packet from the driving peer arrives on a peer without flags & 2."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner entity is gone or dead (kind 0x47 is in its list)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The challenger has demanded a duel and the target has not been asked yet. action_state is 0 and the create handler has not run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Waiting for state packet",
+      "value": "0",
+      "doc": "The create handler left action_state at 0: either this peer lacks flags & 2, or the cm_SendSetHE packet has not been applied yet. Dispatch does nothing in state 0."
+    },
+    {
+      "id": "s1",
+      "label": "1 Waiting for player answer",
+      "value": "1",
+      "machine": "action-duell-intro",
+      "doc": "A kind 0x46 prompt action runs on the target player's side. due_time = creation + 24 hours acts as a timeout."
+    },
+    {
+      "id": "s2",
+      "label": "2 Duel agreed, waiting for due time",
+      "value": "2",
+      "doc": "Both sides have agreed and the duel takes place one day after the challenge. due_time = creation + 24 hours (never rewritten by he_AcceptDuell)."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Ended",
+      "value": "-1",
+      "doc": "The duel request is finished: declined, timed out, rejected, or the cutscene has been handed off. The record only waits for its cleanup call."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The challenger stopped being valid while the duel was pending. The handler cleans up exactly as for a normal end."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. The record slot is zeroed and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "!authority",
+      "doc": "This peer does not decide about the duel and waits to hear the answer. pending_command_id = -1, due_time = now + 24 hours, +0x56 = 6, +0x58 = 0x1e. Nothing else without flags & 2.",
+      "src": "he_StartDuellCutscene.c:44"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "lookup_failed && already_duelling",
+      "doc": "The request is turned down because a duelist is missing and the pair is already marked for a duel. due_time = now + 2 minutes, cm_SendSetHE(-1).",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartDuellCutscene.c:54"
+    },
+    {
+      "from": "created",
+      "to": "s1",
+      "event": "create",
+      "guard": "target_is_player",
+      "actions": [
+        "marked = 1"
+      ],
+      "doc": "Crime 4 recorded. Sends a create request for action kind 0x46 (flags 9, owner = target, payload = this record's serial), then due_time = now + 24 hours, cm_SendSetHE(1) and bit 0x400 on both duelists.",
+      "calls": [
+        "gm_TryRecordCrime",
+        "gm_AdvanceGameTime",
+        "cm_SendCopyEntityData",
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "cm_RequestChangeBits"
+      ],
+      "src": "he_StartDuellCutscene.c:143"
+    },
+    {
+      "from": "created",
+      "to": "s2",
+      "event": "create",
+      "guard": "ai_accepts",
+      "actions": [
+        "marked = 1"
+      ],
+      "doc": "AI target accepts: bit 0x400 on both, due_time = now + 24 hours, text 0x1d83 to a player challenger, cm_SendSetHE(2).",
+      "calls": [
+        "gm_TryRecordCrime",
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartDuellCutscene.c:91"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "!ai_accepts",
+      "actions": [
+        "favor_penalty = 1"
+      ],
+      "doc": "AI target declines: text 0x1d81 to a player challenger, office holders' favor for the target drops by 9 + skill(challenger, 4) * 8 + random(0..7), cm_RequestCopyEntityData(target, challenger, -0x14, 1), due_time = now + 2 minutes, cm_SendSetHE(-1).",
+      "calls": [
+        "gm_TryRecordCrime",
+        "srv_GetEntityOfficeSlot",
+        "gm_RandomMod",
+        "gm_GetEntitySkill",
+        "amt_AdjustOfficeHoldersFavor",
+        "cm_RequestCopyEntityData",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartDuellCutscene.c:123"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "set-he",
+      "guard": "synced_state == 1",
+      "src": "command.c:5568",
+      "doc": "A peer that does not drive the action learns that the target player is being asked for an answer."
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "set-he",
+      "guard": "synced_state == 2",
+      "src": "command.c:5568",
+      "doc": "A peer that does not drive the action learns that the duel was accepted."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "set-he",
+      "guard": "synced_state == -1",
+      "src": "command.c:5568",
+      "doc": "A peer that does not drive the action learns that the duel request ended without a duel."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "doc": "Jump table entry for state 0 returns.",
+      "src": "0x00550088"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "accept",
+      "actions": [
+        "marked = 1"
+      ],
+      "doc": "The challenged player accepts, and both duelists are bound to the duel. Bit 0x400 is set on both, texts 0x1d83 and 0x1d82 go to player duelists, cm_SendSetHE(2).",
+      "calls": [
+        "cm_RequestChangeBits",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "src": "he_AcceptDuell.c:29"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "decline",
+      "actions": [
+        "favor_penalty = 1",
+        "marked = 0"
+      ],
+      "doc": "Text 0x1d81 to a player challenger, bit 0x400 cleared (only inside the player challenger branch), favor penalty for the target, cm_RequestCopyEntityData(challenger, target, -0x14, 1), due_time = now, cm_SendSetHE(-1).",
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_RequestChangeBits",
+        "srv_GetEntityOfficeSlot",
+        "amt_AdjustOfficeHoldersFavor",
+        "cm_RequestCopyEntityData",
+        "cm_SendSetHE"
+      ],
+      "src": "he_DeclineDuell.c:61"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "prompt-aborted",
+      "doc": "The question to the challenged player was withdrawn, so there is no duel. The prompt action sets due_time = now and sends cm_SendSetHE(-1).",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunDuellIntro.c:149"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!cmd_done || !authority",
+      "src": "0x0054ff0d",
+      "doc": "Still waiting: the state packet is not confirmed yet, or this peer does not drive the action. The player's prompt stays open."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "cmd_done && authority",
+      "actions": [
+        "marked = 0"
+      ],
+      "doc": "No answer within 24 hours: bit 0x400 cleared on each duelist found, due_time = now + 2 minutes, cm_SendSetHE(-1).",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054ffa7"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!cmd_done || !authority",
+      "src": "0x0054fdb0",
+      "doc": "The duel is agreed but this call does nothing: the state packet is not confirmed yet, or this peer does not drive the action."
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "cmd_done && authority && both_found",
+      "actions": [
+        "cutscene_queued = 1",
+        "marked = 0"
+      ],
+      "doc": "The day of the duel has come; it is fought in a cutscene 30 minutes later. Builds a 0x114 byte cutscene packet (byte +8 = 4, byte +0x26 = 0xa2, byte +0x30 = 2, actor = challenger, target = target, sender = local player's entity, start time = now + 30 minutes) and enqueues it. Then clears bit 0x400 on both, due_time = now + 2 minutes, cm_SendSetHE(-1).",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_AddTime",
+        "cm_EnqueueStagedPacket",
+        "cm_RequestChangeBits",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054fe77"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "cmd_done && authority && !both_found",
+      "actions": [
+        "marked = 0"
+      ],
+      "doc": "A duelist is gone: no cutscene. Bit 0x400 cleared on the one still found, cm_SendSetHE(-1).",
+      "calls": [
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054fef1"
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "0x0054fd86",
+      "doc": "Cleanup waits until the network command that ended the action has been confirmed."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done",
+      "actions": [
+        "marked = 0"
+      ],
+      "doc": "With flags & 2: bit 0x400 cleared again and one more cm_SendSetHE(-1). Then he_FreeAction.",
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "src": "0x0055006c"
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "0x0054fd86",
+      "doc": "Cleanup waits until the last network command sent for this record has been confirmed."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done",
+      "actions": [
+        "marked = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "src": "0x0055006c",
+      "doc": "Cleanup after a framework cancel: the driving peer removes the duel marker from both duelists and tells the other peers, then the record is freed."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The framework found the action's owner gone or dead and marked the record cancelled so the handler cleans up on its next call."
+    }
+  ],
+  "notes": [
+    "he_RunDuellCutscene is NEAR_MATCHING in GOLDTL and GOLDDETL. Its 820 native bytes at GOLDTL 0x0054fd60 were read in full: command gate at 0x0054fd86, jump table at 0x00550080 (-2 and -1 to 0x0054ffbf, 0 to return, 1 to 0x0054ff09, 2 to 0x0054fdac). The control flow and every cm_SendSetHE mode agree with the C body.",
+    "Create handler guard, confirmed in native code at 0x0054f99b: the bit 0x400 test runs only when challenger or target is NULL, and it then dereferences that pointer. When both are found the test is skipped, so a pair that is already marked is not rejected here. Modelled as written (inputs lookup_failed and already_duelling).",
+    "The cutscene itself (packet id 0xa2, presumably cut_MainDuell) is outside this machine.",
+    "he_AcceptDuell and he_DeclineDuell do not check the current state of this record; the model fires them from state 1 because the prompt action exists only on that path.",
+    "Create handler registered for action kind 0x47; the per-step handler is he_RunDuellCutscene, which owns the states after this decision.",
+    "Lines 49 to 57: the code tests the 0x400 bit only when one of the two lookups returned 0, so it reads through a null record in that case and never rejects a busy pair whose lookups both succeeded. The model follows the code as written; the simulator falls through to the later branches when lookup_failed is set without busy_0x400, where the native code would fault.",
+    "The meaning of flags & 2 is not established in this file."
+  ]
+}

@@ -1,0 +1,285 @@
+{
+  "id": "debug-subsystem-toggles",
+  "title": "Debug subsystem toggles",
+  "level": 3,
+  "parent": "debug-key-mode",
+  "subsystem": "game-rules",
+  "kind": "flags",
+  "summary": "Developer hotkeys of debug mode 0 (GoldTL). Eight keys each flip one global enable flag for a subsystem (actions, simulation, AI, 2D, characters, scripts, 3D scene, panels) and show a banner. Four more keys run one shot test actions.",
+  "stateVar": "he_ActionsTickEnabled, gm_PopulationTickEnabled, ai_TickEnabled, 0x006a343c, ch_UpdateCharactersEnabled, 0x006a2c10, main_RenderSceneLayerFlag, main_RenderHudLayerFlag",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugSubsystemKeys.c",
+      "function": "gm_DispatchDebugSubsystemKeys",
+      "module": "GOLDTL",
+      "va": "0x00535bd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scancode",
+      "role": "input",
+      "type": "int",
+      "init": 35,
+      "min": 0,
+      "max": 255,
+      "doc": "io_LastKeyScancode."
+    },
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedItem is set: something is selected in the town view."
+    },
+    {
+      "name": "net_host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of gm_ClientModeFlags."
+    },
+    {
+      "name": "he_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the action (Handlung) update runs."
+    },
+    {
+      "name": "sim_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the population simulation runs."
+    },
+    {
+      "name": "ai_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the AI of computer persons runs."
+    },
+    {
+      "name": "d2_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the 2D interface update (flag at 0x006a343c) runs."
+    },
+    {
+      "name": "chars_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the movement and animation of characters runs."
+    },
+    {
+      "name": "script_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the scene scripts (flag at 0x006a2c10) runs."
+    },
+    {
+      "name": "d3_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the drawing of the 3D scene runs."
+    },
+    {
+      "name": "panel_on",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 while the drawing of the interface panels runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "key",
+      "label": "gm_DispatchDebugSubsystemKeys()",
+      "doc": "gm_DispatchDebugMode passes a key in mode 0."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for key",
+      "doc": "The flags keep their values until the next debug key."
+    },
+    {
+      "id": "key",
+      "label": "Key dispatch",
+      "doc": "The scancode selects which flag flips or which test action runs.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "key",
+      "event": "key",
+      "doc": "A key arrives while the subsystem toggle set is selected.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:40"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 35",
+      "actions": [
+        "he_on = !he_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key H switches the action (Handlung) update on or off. A banner on screen shows the new state ('Update He on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:48"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 23",
+      "actions": [
+        "sim_on = !sim_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key I switches the population simulation on or off. A banner on screen shows the new state ('main update sim on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:65"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 30",
+      "actions": [
+        "ai_on = !ai_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key A switches the AI of computer persons on or off. A banner on screen shows the new state ('main update ai on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:73"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 32",
+      "actions": [
+        "d2_on = !d2_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key D switches the 2D interface update (flag at 0x006a343c) on or off. A banner on screen shows the new state ('main update d2 on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:81"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 46",
+      "actions": [
+        "chars_on = !chars_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key C switches the movement and animation of characters on or off. A banner on screen shows the new state ('update character on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:89"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 18",
+      "actions": [
+        "script_on = !script_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key E switches the scene scripts (flag at 0x006a2c10) on or off. A banner on screen shows the new state ('update script on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:109"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 4",
+      "actions": [
+        "d3_on = !d3_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key 3 switches the drawing of the 3D scene on or off. A banner on screen shows the new state ('update d3 on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:117"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 25",
+      "actions": [
+        "panel_on = !panel_on"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "Key P switches the drawing of the interface panels on or off. A banner on screen shows the new state ('update panel on' or 'off').",
+      "src": "gm_DispatchDebugSubsystemKeys.c:125"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 37 && selected",
+      "calls": [
+        "d2_BroadcastCutscene0xa2"
+      ],
+      "doc": "Key K sends cutscene message 0xa2 for the selected object. What that cutscene shows was not read.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:44"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 19",
+      "calls": [
+        "d2_RunTradeRouteEditor",
+        "gm_QueryEntities"
+      ],
+      "doc": "Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:58"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 20",
+      "calls": [
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:97"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "guard": "scancode == 21 && net_host",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "doc": "Key Y sends system message 0x11 with an empty record. Its effect on the host was not read.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:105"
+    },
+    {
+      "from": "key",
+      "to": "idle",
+      "doc": "Other keys do nothing in this set.",
+      "src": "gm_DispatchDebugSubsystemKeys.c:133"
+    }
+  ],
+  "notes": [
+    "The initial value 1 of the flags is an assumption for the simulation. Their start values were not read.",
+    "Key letters are the US layout names of the scancodes."
+  ]
+}

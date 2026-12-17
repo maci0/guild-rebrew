@@ -1,0 +1,262 @@
+{
+  "id": "music-location-track-start",
+  "title": "Location track start",
+  "level": 3,
+  "parent": "music-scheduler",
+  "subsystem": "audio",
+  "kind": "sequence",
+  "summary": "msx_StartLocationTrack starts the music of the building the player visits. It settles the score of the previously active track group, finds the group for the building category, and either resumes the group's remembered track or draws a new one from msx_LocationTrackTable by category, owner and season.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_StartLocationTrack.c",
+      "function": "msx_StartLocationTrack",
+      "module": "GOLDTL",
+      "va": "0x004c2100",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_VisitedBuilding or d2_InteriorBuilding is set."
+    },
+    {
+      "name": "prev",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "msx_FindActiveGroup found an active group."
+    },
+    {
+      "name": "prev_outdoor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The music before this was the outdoor group (first id 0x2694), so the player comes from outside."
+    },
+    {
+      "name": "prev_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_StartFilteredEntitySearch(2, 4, gm_LocalPlayerSlot, 5, id) found an entity for one of the previous group's ids."
+    },
+    {
+      "name": "group",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "msx_FindGroupByKey(category) found a group."
+    },
+    {
+      "name": "has_name",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The group holds a remembered track name."
+    },
+    {
+      "name": "owned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The same entity search succeeds for one of the new group's ids."
+    },
+    {
+      "name": "row",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A table row matches the category, the owner (0 or the selected building's word) and the season (-1 or current)."
+    },
+    {
+      "name": "name_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The drawn variant has a file name, so there is a piece to play."
+    },
+    {
+      "name": "prev_delta",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Change to the score of the group that played before. The score is the chance (out of 128) that a change of place interrupts the group's piece."
+    },
+    {
+      "name": "new_delta",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Change to the score of the group that starts now. The score is the chance (out of 128) that a change of place interrupts the group's piece."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "resumed",
+        "2": "new track"
+      },
+      "doc": "What the player hears afterwards: 0 nothing new, 1 the remembered piece continues, 2 a new piece."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "msx_StartLocationTrack()",
+      "doc": "The scheduler wants music for the building the player is visiting."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No location music start is running."
+    },
+    {
+      "id": "settle",
+      "label": "Settle previous group",
+      "kind": "choice",
+      "doc": "The group whose music played until now is retired and its interrupt score is lowered."
+    },
+    {
+      "id": "find",
+      "label": "Find group for category",
+      "kind": "choice",
+      "doc": "The music group that covers the category of the visited building is looked up."
+    },
+    {
+      "id": "table",
+      "label": "Search msx_LocationTrackTable",
+      "kind": "choice",
+      "doc": "The group has no remembered piece, so the location table is searched for a row that fits the building category, its owner and the season."
+    },
+    {
+      "id": "resumed",
+      "label": "Remembered track resumed",
+      "doc": "The group's earlier piece is playing or queued again. msx_StartTrack continues it where it was interrupted."
+    },
+    {
+      "id": "new",
+      "label": "New track started",
+      "doc": "A newly drawn piece for this kind of building is playing or queued."
+    },
+    {
+      "id": "nothing",
+      "label": "Nothing started",
+      "doc": "No location music was started. Whatever played before keeps playing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "settle",
+      "event": "call",
+      "guard": "building",
+      "actions": [
+        "prev_delta = 0",
+        "new_delta = 0",
+        "started = 0"
+      ],
+      "src": "msx_StartLocationTrack.c:47",
+      "doc": "The player is in or at a building, so its music is prepared."
+    },
+    {
+      "from": "*",
+      "to": "nothing",
+      "event": "call",
+      "actions": [
+        "prev_delta = 0",
+        "new_delta = 0",
+        "started = 0"
+      ],
+      "src": "msx_StartLocationTrack.c:41",
+      "doc": "No building is visited or entered, so there is no location to play music for."
+    },
+    {
+      "from": "settle",
+      "to": "find",
+      "guard": "!prev",
+      "src": "msx_StartLocationTrack.c:71",
+      "doc": "No music group was active before, so there is nothing to retire."
+    },
+    {
+      "from": "settle",
+      "to": "find",
+      "guard": "prev_outdoor || prev_owned",
+      "actions": [
+        "prev_delta = -0x1e"
+      ],
+      "doc": "The group that played before no longer counts as active. active = 0 for the previous group in every case.",
+      "src": "msx_StartLocationTrack.c:59"
+    },
+    {
+      "from": "settle",
+      "to": "find",
+      "actions": [
+        "prev_delta = -0x14"
+      ],
+      "src": "msx_StartLocationTrack.c:64",
+      "doc": "The previous group was a location group with no link to the player's own buildings. It loses 20 points of interrupt score."
+    },
+    {
+      "from": "find",
+      "to": "nothing",
+      "guard": "!group",
+      "src": "msx_StartLocationTrack.c:73",
+      "doc": "No music group covers this building category, so the building has no music of its own."
+    },
+    {
+      "from": "find",
+      "to": "resumed",
+      "guard": "has_name",
+      "actions": [
+        "new_delta = owned ? 0x1e : 0x14",
+        "started = 1"
+      ],
+      "calls": [
+        "msx_StartTrack"
+      ],
+      "doc": "The piece that was playing on the last visit goes on. active = 1. Logs with the format at s_68a14c (\"Resuming location-track ...\").",
+      "src": "msx_StartLocationTrack.c:93"
+    },
+    {
+      "from": "find",
+      "to": "table",
+      "src": "msx_StartLocationTrack.c:101",
+      "doc": "The group has no remembered piece. A new one must be drawn from the table."
+    },
+    {
+      "from": "table",
+      "to": "nothing",
+      "guard": "!row || !name_ok",
+      "src": "msx_StartLocationTrack.c:113",
+      "doc": "No table row fits this building, owner and season, or the drawn name is empty. Nothing is started."
+    },
+    {
+      "from": "table",
+      "to": "new",
+      "actions": [
+        "new_delta = owned ? 0x1e : 0x14",
+        "started = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "msx_StartTrack"
+      ],
+      "doc": "A new piece is drawn for this kind of building. The variant is names[gm_RandomMod(count)] with up to 6 names per row. The name is copied into the group, active = 1.",
+      "src": "msx_StartLocationTrack.c:132"
+    }
+  ],
+  "notes": [
+    "The meaning of the entity search (2, 4, gm_LocalPlayerSlot, 5, id) is not named in the code. The model calls its result owned.",
+    "Both start paths set tp_msx_CurrentTrack and tp_msx_BackgroundTrack to the started track."
+  ]
+}

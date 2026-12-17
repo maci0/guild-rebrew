@@ -1,0 +1,96 @@
+{
+  "id": "action-sabotage-effect-counter",
+  "title": "Sabotage explosion pass counter (+0xc2)",
+  "level": 4,
+  "parent": "action-sabotage",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Byte at +0xc2 of the Sabotage action record. State 4 clears it, state 5 plays the explosion once and increments it, and the next state 5 call sees it at 1 and moves on to state 6. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.",
+  "stateVar": "*(unsigned char*) (action + 0xc2)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSabotage.c",
+      "function": "he_RunSabotage",
+      "module": "GOLDTL",
+      "va": "0x00561380",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target building still exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "duel",
+      "label": "State 4 runs",
+      "doc": "he_RunSabotage in action_state 4 once +0x52 is due."
+    },
+    {
+      "id": "tick5",
+      "label": "State 5 runs",
+      "doc": "he_RunSabotage in action_state 5."
+    }
+  ],
+  "initial": "c0",
+  "states": [
+    {
+      "id": "c0",
+      "label": "0 Not played",
+      "value": "0",
+      "doc": "The explosion at the target building has not been shown yet for this sabotage."
+    },
+    {
+      "id": "c1",
+      "label": "1 Played",
+      "value": "1",
+      "doc": "State 5 sets action_state to 6 without touching the counter."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "duel",
+      "doc": "The outcome of the sabotage is about to be decided, so no explosion counts as shown. The counter is cleared at the start of the duel step.",
+      "src": "0x0056183a"
+    },
+    {
+      "from": "c1",
+      "to": "c0",
+      "event": "duel",
+      "doc": "A new duel step resets the counter, so the explosion can play once after it.",
+      "src": "0x0056183a"
+    },
+    {
+      "from": "c0",
+      "to": "c1",
+      "event": "tick5",
+      "guard": "target_found",
+      "doc": "Explosion effects and damage record, then increment.",
+      "src": "0x00562096"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick5",
+      "doc": "The target building is gone, so there is nothing to blow up and no explosion is shown. action_state = -1, the counter is unchanged.",
+      "src": "0x00561d51"
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick5",
+      "doc": "Compare with 1 at function entry of case 5; leaves for state 6.",
+      "src": "0x00561c33"
+    }
+  ],
+  "notes": [
+    "Values above 1 are never written, because state 5 is left when the counter is 1."
+  ]
+}

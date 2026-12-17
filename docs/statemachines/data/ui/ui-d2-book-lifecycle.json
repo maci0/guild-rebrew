@@ -1,0 +1,173 @@
+{
+  "id": "ui-d2-book-lifecycle",
+  "title": "3D book open and close (GOLD)",
+  "level": 3,
+  "parent": "map-ui-books",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "GOLD: a book is a 3D model in a room whose pages are UI forms rendered to textures. d2_OpenBook builds the book record and its pages and plays the opening sound. d2_CloseBook restores the room object, frees the pages and plays the closing sound.",
+  "sources": [
+    {
+      "function": "d2_OpenBook",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "module": "GOLD",
+      "va": "0x0052f390",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_CloseBook",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "module": "GOLD",
+      "va": "0x0052f560",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc of the 0x274 byte book record succeeded."
+    },
+    {
+      "name": "model_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindSceneObjectByName found the book model in the scene."
+    },
+    {
+      "name": "has_parent",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A parent object was passed. The room's book is hidden and a copy is spawned under the parent."
+    },
+    {
+      "name": "pages_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateRenderableForm succeeded for every page form."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_OpenBook returned a book record."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_OpenBook(model, parent, count, forms...)",
+      "doc": "A room menu opens one of its books, for example the worker roster."
+    },
+    {
+      "id": "close",
+      "label": "d2_CloseBook(book)",
+      "doc": "The book dialog ends."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "No book",
+      "doc": "No book record exists. The book model lies closed in the room."
+    },
+    {
+      "id": "building",
+      "label": "Build the book",
+      "doc": "The record, the 3D object and one renderable form per page are created.",
+      "kind": "choice"
+    },
+    {
+      "id": "open",
+      "label": "Book open",
+      "doc": "The player sees the open book with the first pages. Pages after the third start hidden."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "building",
+      "event": "open",
+      "calls": [
+        "m_alloc",
+        "d3_FindSceneObjectByName"
+      ],
+      "doc": "The game reserves the book record and looks for the book model by name.",
+      "src": "d2_OpenBook.c:30"
+    },
+    {
+      "from": "building",
+      "to": "closed",
+      "guard": "!alloc_ok",
+      "doc": "No memory for the book record. The caller gets no book.",
+      "src": "d2_OpenBook.c:32"
+    },
+    {
+      "from": "building",
+      "to": "closed",
+      "guard": "!model_found",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "The room has no model with that name. The record is freed and the caller gets no book.",
+      "src": "d2_OpenBook.c:38"
+    },
+    {
+      "from": "building",
+      "to": "closed",
+      "guard": "!pages_ok",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "A page form cannot be created. The record is freed and the caller gets no book.",
+      "src": "d2_OpenBook.c:63"
+    },
+    {
+      "from": "building",
+      "to": "open",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d3_SpawnModelObject",
+        "d3_UpdateObjectLighting",
+        "d2_CreateRenderableForm",
+        "d2_CaptureFormPageTextures",
+        "d2_RenderFormToTextures",
+        "sb_PlayVoice"
+      ],
+      "doc": "Every page form is drawn into the upper and lower page textures of the model and the page turning sound Aufklappen plays.",
+      "src": "d2_OpenBook.c:84"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "close",
+      "calls": [
+        "d3_RemoveObjectAnim",
+        "d3_DestroyObject",
+        "d2_RestoreFormPageTextures",
+        "d2_FreeWindowSlot",
+        "d2_DestroyGuiElement",
+        "m_FreeTracked",
+        "sb_PlayVoice"
+      ],
+      "doc": "The page animation stops, a spawned copy is destroyed and the room's own book is shown again. Page textures and forms are released and the closing sound plays.",
+      "src": "d2_OpenBook.c:120"
+    }
+  ],
+  "notes": [
+    "GOLD only. No GOLDTL row exists for these functions in functions.tsv.",
+    "When the byte at 0x63342d is nonzero the Z buffer is switched off while the book is open and on again in d2_CloseBook (lines 77-81 and 117-119).",
+    "A failed page leaves the page forms created so far allocated (line 62 frees only the record)."
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "id": "ui-d2-rent-a-grave-menu",
+  "title": "Graveyard rent menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal two button row on an already open graveyard form. The first button opens the graveyard confirm dialog, the second opens the rent grave dialog. Either sub dialog closes the menu when it returns 1. A right click closes it.",
+  "sources": [
+    {
+      "function": "d2_RunRentAGraveMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunRentAGraveMenu.c",
+      "module": "GOLDTL",
+      "va": "0x0058cc90",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "second_disabled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "*s->x1c equals 3, so the second button is disabled on entry."
+    },
+    {
+      "name": "sub_result",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sub dialog started by a button returns 1."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowGraveyardConfirm",
+        "2": "d2_RunRentGraveDialog"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRentAGraveMenu(input, s)",
+      "doc": "The graveyard screen asks the player to choose between its two actions."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI. Tested first. Button presses in the same frame are ignored."
+    },
+    {
+      "id": "press-first",
+      "label": "First button pressed",
+      "doc": "The player picks the first graveyard action. Its button text is not named in this file. d2_CurrentElementId equals ids[0], text g_14b5780."
+    },
+    {
+      "id": "press-second",
+      "label": "Second button pressed",
+      "doc": "The player picks the second action, renting a grave. d2_CurrentElementId equals ids[1], text g_14b5784."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The graveyard button row does not exist yet. The graveyard form is already on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Button loop",
+      "doc": "The player sees two buttons under the graveyard form and can pick one or cancel. d2_CreateButtonRow built two buttons in window s->x18. The form s->x0 is hidden while a sub dialog runs."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The button row is done. The player either finished a graveyard sub dialog or cancelled. The function returns nothing. The form is left to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunRentAGraveMenu.c:32",
+      "calls": [
+        "d2_CreateButtonRow",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The two buttons are created. The second one is greyed out when the caller's state value is 3, whose meaning is unknown here."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRentAGraveMenu.c:40",
+      "doc": "The player cancels the menu without choosing an action."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "press-first",
+      "actions": [
+        "opened = 1",
+        "close_requested = close_requested || sub_result"
+      ],
+      "src": "d2_RunRentAGraveMenu.c:44",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowGraveyardConfirm"
+      ],
+      "doc": "The graveyard form is hidden while the confirm dialog runs. If the player completed it the menu will close, otherwise the form comes back."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "press-second",
+      "guard": "!second_disabled",
+      "actions": [
+        "opened = 2",
+        "close_requested = close_requested || sub_result"
+      ],
+      "src": "d2_RunRentAGraveMenu.c:51",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunRentGraveDialog"
+      ],
+      "doc": "The graveyard form is hidden while the rent grave dialog runs. If the player completed it the menu will close, otherwise the form comes back."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunRentAGraveMenu.c:59",
+      "doc": "A cancel or a completed sub dialog ends the menu and control returns to the graveyard screen."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "frame",
+      "src": "d2_RunRentAGraveMenu.c:59",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL.",
+    "The meaning of the value 3 in *s->x1c is not visible in this file."
+  ]
+}

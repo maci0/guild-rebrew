@@ -1,0 +1,214 @@
+{
+  "id": "gm-kill-spieler",
+  "title": "gm_KillSpieler steps",
+  "level": 3,
+  "parent": "gm-spieler-slot-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "What happens when a character dies or is deleted. The first part marks the death and cleans up what the person held. The removeMode argument then decides whether the record stays for the family tree or is erased together with every reference to it.",
+  "sources": [
+    {
+      "function": "gm_KillSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506ab0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_KillSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10017fb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "was_dead",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The role byte is already 0xf."
+    },
+    {
+      "name": "is_client",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Client build (GOLDTL, GOLDDETL)."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "removeMode: 0 keeps the record, 1 and 2 erase it."
+    },
+    {
+      "name": "erased",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot was wiped and its id set to 0xffff."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "mark-dead",
+  "states": [
+    {
+      "id": "mark-dead",
+      "label": "Mark as dead",
+      "doc": "A living person gets health 0, the current year as year of death and role 0xf. Offices are cleared on the servers, pending actions on the clients."
+    },
+    {
+      "id": "purge-crimes",
+      "label": "Drop crime records",
+      "doc": "Client only. Crime records (Straftat) about the dead person are deleted with their evidence. If the local player's dynasty held evidence, the player is told that the case has lapsed."
+    },
+    {
+      "id": "free-objects",
+      "label": "Drop belongings",
+      "doc": "Everything the person carried is discarded."
+    },
+    {
+      "id": "detach-world",
+      "label": "Leave scene, home and work",
+      "doc": "Client only. The 3D figure is destroyed, the home loses one resident and the links to home and workplace are cut."
+    },
+    {
+      "id": "mode-check",
+      "label": "Keep or erase",
+      "doc": "The caller decides whether the dead person stays in the records.",
+      "kind": "choice"
+    },
+    {
+      "id": "unlink-refs",
+      "label": "Forget in all families",
+      "doc": "The population counter drops and every slot that names this person as parent, spouse or child gets -1 instead."
+    },
+    {
+      "id": "wipe-slot",
+      "label": "Erase the slot",
+      "doc": "The 0x21c bytes are zeroed, the id becomes 0xffff and the eight relation ids become -1."
+    },
+    {
+      "id": "held",
+      "label": "Dead, data kept",
+      "doc": "The person is dead and remains readable for family trees.",
+      "kind": "final"
+    },
+    {
+      "id": "removed",
+      "label": "Slot free",
+      "doc": "No trace of the person is left.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "mark-dead",
+      "to": "purge-crimes",
+      "event": "step",
+      "guard": "!was_dead && is_client",
+      "calls": [
+        "gm_CleanupPlayerActions"
+      ],
+      "doc": "A living person dies on a client.",
+      "src": "spiel.c:4051"
+    },
+    {
+      "from": "mark-dead",
+      "to": "free-objects",
+      "event": "step",
+      "calls": [
+        "gm_InitEntityIfValid"
+      ],
+      "doc": "On a server the death is recorded and offices are cleared. An already dead person skips this part.",
+      "src": "spiel.c:3964"
+    },
+    {
+      "from": "purge-crimes",
+      "to": "free-objects",
+      "event": "step",
+      "calls": [
+        "he_NotifyStraftatExpired"
+      ],
+      "doc": "Cases against the dead are closed.",
+      "src": "spiel.c:4069"
+    },
+    {
+      "from": "free-objects",
+      "to": "detach-world",
+      "event": "step",
+      "guard": "is_client",
+      "calls": [
+        "gm_FreeObjectListRecursive"
+      ],
+      "doc": "The inventory is gone. The client continues with the visible world.",
+      "src": "spiel.c:4094"
+    },
+    {
+      "from": "free-objects",
+      "to": "mode-check",
+      "event": "step",
+      "guard": "!is_client",
+      "calls": [
+        "gm_FreeObjectListRecursive"
+      ],
+      "doc": "The dead person's belongings are gone. On the server nothing visible has to be removed.",
+      "src": "spiel.c:3970"
+    },
+    {
+      "from": "detach-world",
+      "to": "mode-check",
+      "event": "step",
+      "calls": [
+        "ch_DestroyCharacter"
+      ],
+      "doc": "The figure disappears from the town and the house has room for someone else.",
+      "src": "spiel.c:4095"
+    },
+    {
+      "from": "mode-check",
+      "to": "held",
+      "guard": "mode == 0",
+      "doc": "The dead person stays on record for the family tree.",
+      "src": "spiel.c:4143"
+    },
+    {
+      "from": "mode-check",
+      "to": "unlink-refs",
+      "doc": "The person is to be erased, together with every reference to him or her.",
+      "src": "spiel.c:4107"
+    },
+    {
+      "from": "unlink-refs",
+      "to": "wipe-slot",
+      "event": "step",
+      "doc": "Relatives no longer point at the person.",
+      "src": "spiel.c:4111"
+    },
+    {
+      "from": "wipe-slot",
+      "to": "removed",
+      "event": "step",
+      "actions": [
+        "erased = 1"
+      ],
+      "doc": "The slot can hold a new person.",
+      "src": "spiel.c:4124"
+    }
+  ],
+  "notes": [
+    "Server body: spiel.c:3953..4011. Client body: spiel.c:4032..4144. GOLD compiles the server shaped body and has no row in functions.tsv.",
+    "The 'permanently' and 'holding data' messages are formatted into a local buffer and never output."
+  ]
+}

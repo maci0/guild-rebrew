@@ -1,0 +1,210 @@
+{
+  "id": "ui-d2-high-office-privilege-dialog",
+  "title": "High office privilege entry",
+  "level": 2,
+  "parent": "map-ui-office",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title.",
+  "sources": [
+    {
+      "function": "d2_RunHighOfficePrivilegeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aac20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "eligibility",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "may use the privilege",
+        "-1": "refused with a message",
+        "0": "other refusal"
+      },
+      "doc": "amt_CheckHighOfficeEligibility for the local player."
+    },
+    {
+      "name": "grade",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "values": {
+        "30": "0x1e dismissal",
+        "31": "0x1f discord",
+        "32": "0x20 feud",
+        "33": "0x21 discord"
+      },
+      "doc": "role_flags[4] of the local player."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunHighOfficePrivilegeDialog()",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-elig",
+      "label": "Eligible?",
+      "kind": "choice",
+      "doc": "The privilege has preconditions checked by the office code."
+    },
+    {
+      "id": "c-grade",
+      "label": "Which title?",
+      "kind": "choice",
+      "doc": "Each master title has its own privilege."
+    },
+    {
+      "id": "in-dismissal",
+      "label": "d2_OpenTargetPicker",
+      "doc": "Person picker whose pick is handled by d2_RunOfficeDismissalDialog."
+    },
+    {
+      "id": "in-discord",
+      "label": "d2_RunAmtChamberMenu (discord)",
+      "doc": "Office chamber menu with d2_RunOfficeDiscordDialog as handler."
+    },
+    {
+      "id": "in-feud",
+      "label": "d2_RunAmtChamberMenu (feud)",
+      "doc": "Office chamber menu with d2_RunOfficeFeudDialog as handler."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "Control goes back to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-elig",
+      "event": "open",
+      "calls": [
+        "amt_CheckHighOfficeEligibility"
+      ],
+      "doc": "The player uses the privilege action.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:40"
+    },
+    {
+      "from": "c-elig",
+      "to": "done",
+      "guard": "eligibility == -1",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The standard 'action failed' message is shown.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:43"
+    },
+    {
+      "from": "c-elig",
+      "to": "done",
+      "guard": "eligibility != 1",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "d2_CheckActionBlocker with cost 8 reports the lack of action points.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:46"
+    },
+    {
+      "from": "c-elig",
+      "to": "c-grade",
+      "doc": "The player may use the privilege. The guild master title now decides which dialog opens.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:49"
+    },
+    {
+      "from": "c-grade",
+      "to": "in-dismissal",
+      "guard": "grade == 0x1e",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "This master may dismiss an office holder.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:55"
+    },
+    {
+      "from": "c-grade",
+      "to": "in-discord",
+      "guard": "grade == 0x1f || grade == 0x21",
+      "calls": [
+        "d2_RunAmtChamberMenu"
+      ],
+      "doc": "These masters may sow discord in an office chamber.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:58"
+    },
+    {
+      "from": "c-grade",
+      "to": "in-feud",
+      "guard": "grade == 0x20",
+      "calls": [
+        "d2_RunAmtChamberMenu"
+      ],
+      "doc": "This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:61"
+    },
+    {
+      "from": "c-grade",
+      "to": "done",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "Any other grade has no privilege; only the camera mode is ended.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:63"
+    },
+    {
+      "from": "in-dismissal",
+      "to": "done",
+      "event": "sub-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:63"
+    },
+    {
+      "from": "in-discord",
+      "to": "done",
+      "event": "sub-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:63"
+    },
+    {
+      "from": "in-feud",
+      "to": "done",
+      "event": "sub-closed",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunHighOfficePrivilegeDialog.c:63"
+    }
+  ],
+  "notes": [
+    "Which guild each grade 0x1e..0x21 belongs to is not named in this file; the Gildenkasse dialog pairs them with building categories 0x17..0x1a.",
+    "The English names dismissal, discord and feud come from the callee names. Dismissal and discord fit the effect; the feud dialog raises the relation to the office holders instead (see amt-zunft-office-action)."
+  ]
+}

@@ -1,0 +1,550 @@
+{
+  "id": "ui-d2-trade-inventory-panel",
+  "title": "Handel/Transport panel (carts, storage and trade)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The trade and transport panel: the storage of a building or market on one side, up to 16 carts with three cargo places each, and the inventory of the player character. The player drags amounts between them, sends carts to a destination, sets escorts and trade routes, repairs, buys and sells carts. One function serves the own business, foreign buildings, the market, the market stalls and the import and export counters.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
+      "function": "d2_RunTradeInventoryPanel",
+      "module": "GOLDTL",
+      "va": "0x005ba910",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ownBuilding",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building belongs to the local player. Only then the repair, new cart and sell cart buttons stay visible."
+    },
+    {
+      "name": "stallMode",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "modeFlags bit 8: opened from the market, with a side form listing seven market stalls."
+    },
+    {
+      "name": "cartMode",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "modeFlags bit 1: cart management with the button row destination, repair, new cart, sell."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "CountDisplayCounters() != 0: some amount is picked up (shown as a counter) and not yet dropped."
+    },
+    {
+      "name": "listMode",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The option control (image 0x528) is switched on, which swaps the storage view for the inventory window."
+    },
+    {
+      "name": "tutClose",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CanCloseWindowDuringTutorial() == 1, the tutorial allows closing the panel now."
+    },
+    {
+      "name": "cartsSelected",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Number of carts the player has marked."
+    },
+    {
+      "name": "cartBusy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of cart byte +0x20: the cart is on the road or otherwise occupied."
+    },
+    {
+      "name": "yes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The yes/no box returned nonzero."
+    },
+    {
+      "name": "canPay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock finds enough money for the repair."
+    },
+    {
+      "name": "multi",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Sign bit of gm_ClientModeFlags is set. Repair, new cart and sell cart are ignored then; the meaning of the bit is not established (network client is likely)."
+    },
+    {
+      "name": "escort",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no escort",
+        "1": "light escort",
+        "2": "strong escort"
+      },
+      "min": 0,
+      "max": 2,
+      "doc": "Escort level of the clicked cart (cart byte +0x28)."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Carts sent off in this visit."
+    },
+    {
+      "name": "stallPicked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player chose another market stall; sv_SelectedBuilding is switched to it when the panel closes."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Function called",
+      "doc": "Game code opens this dialog."
+    },
+    {
+      "id": "frame",
+      "label": "Frame loop pass",
+      "doc": "One pass of the frame loop while this screen is active."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+    },
+    {
+      "id": "click-escort",
+      "label": "Click the escort icon of a cart",
+      "doc": "The player clicks the escort symbol beside a cart to change its guard."
+    },
+    {
+      "id": "click-route",
+      "label": "Click the trade route button of a cart",
+      "doc": "The player opens the route planner of one cart."
+    },
+    {
+      "id": "click-stall",
+      "label": "Click a market stall button",
+      "doc": "In market mode the player clicks one of the seven stall names."
+    },
+    {
+      "id": "btn-clear",
+      "label": "Trade control 0x527",
+      "doc": "The player presses the control that throws away the picked up amounts."
+    },
+    {
+      "id": "btn-destination",
+      "label": "Destination button",
+      "doc": "The player presses the first button of the row to send the marked carts somewhere."
+    },
+    {
+      "id": "btn-repair",
+      "label": "Repair button",
+      "doc": "The player asks to repair the marked carts."
+    },
+    {
+      "id": "btn-new-cart",
+      "label": "New cart button",
+      "doc": "The player wants to buy a cart."
+    },
+    {
+      "id": "btn-sell",
+      "label": "Sell cart button",
+      "doc": "The player wants to sell the marked carts."
+    },
+    {
+      "id": "answer",
+      "label": "Yes/no box answered",
+      "doc": "The player answers a confirmation box."
+    },
+    {
+      "id": "returned",
+      "label": "Nested dialog returns",
+      "doc": "The nested dialog or screen has ended and control comes back here."
+    },
+    {
+      "id": "exit",
+      "label": "Frame loop returns 0",
+      "doc": "The frame loop ends because the player left the screen or a close was requested."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Set up for the caller",
+      "doc": "The panel is opened from a business, a market, a stall or a trade counter. The storage object and the allowed directions are worked out; see machine ui-d2-trade-panel-mode.",
+      "machine": "ui-d2-trade-panel-mode"
+    },
+    {
+      "id": "open",
+      "label": "Panel open",
+      "doc": "Form Handel\\Handel_Transport. Every frame the cart list is rebuilt (carts that left are removed), buttons are greyed out to match the selection, and clicks move goods; see machine ui-d2-trade-inventory-transfer.",
+      "machine": "ui-d2-trade-inventory-transfer"
+    },
+    {
+      "id": "route-editor",
+      "label": "In d2_RunTradeRouteEditor",
+      "doc": "The panel is hidden while the player plans a standing trade route for one cart.",
+      "machine": "ui-d2-trade-route-editor"
+    },
+    {
+      "id": "confirm-clear",
+      "label": "Yes/no box: discard goods",
+      "doc": "The player is asked (text at 0x14a5704, box flags 0x101) to confirm throwing away the picked up amounts."
+    },
+    {
+      "id": "city-map",
+      "label": "In d2_RunCityScrollMapDialog",
+      "doc": "The panel is hidden and the town map is shown with text 0xce so the player can pick the destination building for the marked carts."
+    },
+    {
+      "id": "confirm-repair",
+      "label": "Yes/no box: repair price",
+      "doc": "Text 0xdd shows the repair price, the number of carts and the time the work will be finished. The price is the wear of each cart times its value times the factor at 0x665ee8; the time is 4 units per point of wear of the worst cart."
+    },
+    {
+      "id": "new-cart",
+      "label": "In d2_ShowNewCartDialog",
+      "doc": "The panel is hidden while the player chooses a cart to buy.",
+      "machine": "ui-d2-new-cart-dialog"
+    },
+    {
+      "id": "sell-carts",
+      "label": "In d2_SellObjectsDialog",
+      "doc": "The marked carts are offered for sale in their own dialog.",
+      "machine": "ui-d2-sell-objects-dialog"
+    },
+    {
+      "id": "closed",
+      "label": "Panel closed",
+      "doc": "The inventory panel and the form are destroyed, the pending cart cost display is cleared and the tutorial is told the panel closed (input 0x23, phase 1).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "calls": [
+        "d2_LoadForm",
+        "d2_DispatchTutorialInput",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "The panel opens and the tutorial is told so (input 0x23). In market mode the stall list form panel_infopanel_marktstand is loaded first (0x005baa89).",
+      "src": "0x005bacee"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "calls": [
+        "gm_IsGebaeudeOpen",
+        "d2_UpdateActiveItemSlots",
+        "d2_CalcTradeCartCost",
+        "main_RunFrameLoop"
+      ],
+      "doc": "Each frame the panel checks whether the building is still open for trade, redraws carts and cargo, and shows what the pending cart loads would cost. Loop flags are 0x657c7.",
+      "src": "0x005bb193"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-stall",
+      "guard": "stallMode",
+      "actions": [
+        "stallPicked = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The player picks another market stall. The stall building is looked up and a close is requested, so the caller can reopen the panel for that stall.",
+      "src": "0x005bb279"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-escort",
+      "guard": "cartBusy",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The cart is occupied, so the escort cannot be changed and the banner txt_TradeInventoryBannerText says why.",
+      "src": "0x005bb92f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "click-escort",
+      "actions": [
+        "escort = (escort + 1) % 3"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute"
+      ],
+      "doc": "The escort of the cart steps to the next level and wraps after the strongest. The new level is sent to the server; gm_CalcEscortCost supplies the price shown beside the cart.",
+      "src": "0x005bb8fb"
+    },
+    {
+      "from": "open",
+      "to": "route-editor",
+      "event": "click-route",
+      "guard": "!cartBusy",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunTradeRouteEditor"
+      ],
+      "doc": "The player opens the route planner for a free cart.",
+      "src": "0x005bb987"
+    },
+    {
+      "from": "route-editor",
+      "to": "open",
+      "event": "returned",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The route planner has closed and the panel is shown again.",
+      "src": "0x005bb98f"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "rmb",
+      "guard": "pending",
+      "calls": [
+        "d2_ClearSelectedControl",
+        "d2_SetElementValue",
+        "ResetDisplayCounters"
+      ],
+      "doc": "A right click with goods picked up puts everything back: all counters on carts, storage and inventory are zeroed and the selection is dropped.",
+      "src": "0x005bc052"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "rmb",
+      "guard": "listMode",
+      "actions": [
+        "listMode = 0"
+      ],
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "doc": "A right click with the inventory view switched on switches back to the storage view first.",
+      "src": "0x005bc131"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "guard": "tutClose",
+      "calls": [
+        "d2_CanCloseWindowDuringTutorial",
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "A right click with nothing pending closes the panel. The camera mode is ended only when no stall was picked and no building is selected.",
+      "src": "0x005bc164"
+    },
+    {
+      "from": "open",
+      "to": "confirm-clear",
+      "event": "btn-clear",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player wants to throw goods away and is asked to confirm.",
+      "src": "0x005bcdbf"
+    },
+    {
+      "from": "confirm-clear",
+      "to": "open",
+      "event": "answer",
+      "guard": "yes",
+      "calls": [
+        "cm_SendSellObjekt",
+        "cm_RequestClearLagerslot"
+      ],
+      "doc": "Confirmed. With amounts picked in the storage, each positive amount is removed from the storage (sent to target -1) and a negative amount clears the whole slot; this is skipped when the storage side charges a price. Without storage amounts, the picked amounts on cart cargo are removed instead (0x005bceb8).",
+      "src": "0x005bcdeb"
+    },
+    {
+      "from": "confirm-clear",
+      "to": "open",
+      "event": "answer",
+      "doc": "The player answers no and keeps the goods.",
+      "src": "0x005bcdbf"
+    },
+    {
+      "from": "open",
+      "to": "city-map",
+      "event": "btn-destination",
+      "calls": [
+        "d2_SetFormVisibility",
+        "io_FormatTextBuffer",
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "The player sends the marked carts on a trip and picks the target on the town map.",
+      "src": "0x005bd053"
+    },
+    {
+      "from": "city-map",
+      "to": "open",
+      "event": "returned",
+      "guard": "cartsSelected > 0",
+      "actions": [
+        "sent = sent + cartsSelected"
+      ],
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "cm_CompleteAction0x0f",
+        "cm_DispatchCartTransfer",
+        "d2_ShowStatusBanner",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "A target other than the current building was picked. Each marked cart drops its current order and is dispatched; banner 0xe3 reports how many left. A cart that is not of type 0x136 is refused for a target of type 0x47 with message 0xe9 (the names of both types were not read). The order voice is skipped inside buildings of type 0x1d and 0x1e.",
+      "src": "0x005bd14f"
+    },
+    {
+      "from": "city-map",
+      "to": "open",
+      "event": "returned",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The map was cancelled or the current building was picked, so no cart moves.",
+      "src": "0x005bd26b"
+    },
+    {
+      "from": "open",
+      "to": "confirm-repair",
+      "event": "btn-repair",
+      "guard": "!multi && cartsSelected > 0",
+      "calls": [
+        "eval_ObjektPreis2Credits",
+        "gm_AddTime",
+        "gm_PackGameTime",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The repair price and finishing time for the marked carts are worked out and shown for confirmation.",
+      "src": "0x005bd3cf"
+    },
+    {
+      "from": "confirm-repair",
+      "to": "open",
+      "event": "answer",
+      "guard": "yes && canPay",
+      "calls": [
+        "gm_CheckEntityStock",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player pays and each marked cart gets a repair order (building action 0x10 with kind 4 and the missing condition as amount).",
+      "src": "0x005bd431"
+    },
+    {
+      "from": "confirm-repair",
+      "to": "open",
+      "event": "answer",
+      "doc": "The player declined or cannot pay; nothing is repaired.",
+      "src": "0x005bd3cf"
+    },
+    {
+      "from": "open",
+      "to": "new-cart",
+      "event": "btn-new-cart",
+      "guard": "!multi",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowNewCartDialog"
+      ],
+      "doc": "The player opens the cart purchase dialog.",
+      "src": "0x005bd56f"
+    },
+    {
+      "from": "new-cart",
+      "to": "open",
+      "event": "returned",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SyncWareProduktionSlotGrid",
+        "d2_SyncProduktionSlotGrid"
+      ],
+      "doc": "The purchase dialog has closed; the panel returns and the storage grid is read again.",
+      "src": "0x005bd574"
+    },
+    {
+      "from": "open",
+      "to": "sell-carts",
+      "event": "btn-sell",
+      "guard": "!multi",
+      "calls": [
+        "d2_SellObjectsDialog"
+      ],
+      "doc": "The marked carts are handed to the sale dialog.",
+      "src": "0x005bd62a"
+    },
+    {
+      "from": "sell-carts",
+      "to": "open",
+      "event": "returned",
+      "doc": "The player has finished the cart sale and is back in the trade panel.",
+      "src": "0x005bd62f"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "exit",
+      "calls": [
+        "d2_CloseInventoryPanel",
+        "ResetDisplayCounters",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The frame loop ends, either through the close request above or because another screen took over. In market mode the stall form is destroyed too and the picked stall becomes the selected building.",
+      "src": "0x005bd74d"
+    }
+  ],
+  "notes": [
+    "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
+    "GOLDDETL (0x0059d110) has the same size, 11948 bytes. GOLD carries the same panel as d2_RunTradeTransportPanel (0x005af320, 11961 bytes); neither was compared instruction by instruction.",
+    "Unverified remainder: the per frame cart list rebuild and drawing (0x005bb30b to 0x005bbdd5, apart from the escort and route clicks), the button enable logic (0x005bbeb7 to 0x005bc052) and the address used for the return from d2_ShowNewCartDialog were read from the C mirror only and not checked against the disassembly.",
+    "The destination button is the only button of the row outside cart management mode. For a foreign building the repair, new cart and sell buttons are hidden again every frame (0x005bd632).",
+    "Two dispatch loops exist for the destination (0x005bd0a1 and 0x005bd177), chosen by gm_CheckEntityType of the target and of the current building; their bodies are the same in the C mirror."
+  ]
+}

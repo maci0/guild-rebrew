@@ -1,0 +1,208 @@
+{
+  "id": "ui-d2-entity-chooser",
+  "title": "City map building chooser",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "HUD handler for the city map button, the compass button and key scancode 0x32. It opens the scrollable city map, lets the player pick a building and then either moves the camera to it or requests entry into it.",
+  "sources": [
+    {
+      "function": "d2_HandleEntityChooser",
+      "file": "src/Develop/Units/d2.v1/d2_HandleEntityChooser.c",
+      "module": "GOLDTL",
+      "va": "0x00599f90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "trigger",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Scancode 0x32 was the last key, or the left button was pressed on the city map or compass button."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The map dialog returned a building and sv_SelectionGuardFlag is 0."
+    },
+    {
+      "name": "inside",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InteriorBuilding is not 0."
+    },
+    {
+      "name": "visiting",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding is not 0."
+    },
+    {
+      "name": "is_kontor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityType is nonzero and the building type is 0x47."
+    },
+    {
+      "name": "may_use",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetEntityUiFlags(local player, building) has bit 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "d2_HandleEntityChooser()",
+      "doc": "The HUD loop calls the handler once per frame to look for the map key or a click on the map buttons."
+    },
+    {
+      "id": "closed",
+      "label": "Map dialog returns",
+      "doc": "The player closed the city map, with or without picking a building."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "HUD",
+      "doc": "The player is in the world or interior HUD."
+    },
+    {
+      "id": "map",
+      "label": "City map open",
+      "doc": "The scrollable city map is shown in pick mode with title text 0x71f.",
+      "machine": "ui-d2-city-scroll-map-dialog"
+    },
+    {
+      "id": "route",
+      "label": "What to do with the pick",
+      "kind": "choice",
+      "doc": "Depends on where the player is and on the picked building's type."
+    },
+    {
+      "id": "focus",
+      "label": "Camera moved to the building",
+      "kind": "final",
+      "doc": "In the town view the camera jumps to the picked building."
+    },
+    {
+      "id": "enter",
+      "label": "Building entry requested",
+      "kind": "final",
+      "doc": "d2_EnterBuildingObjekt was called for the picked building.",
+      "machine": "ui-d2-enter-building-objekt"
+    },
+    {
+      "id": "nothing",
+      "label": "No action",
+      "kind": "final",
+      "doc": "Nothing was picked or the building may not be used."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "tick",
+      "guard": "!trigger",
+      "doc": "Neither the key nor one of the two buttons was used.",
+      "src": "d2_HandleEntityChooser.c:32"
+    },
+    {
+      "from": "idle",
+      "to": "map",
+      "event": "tick",
+      "calls": [
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "The player asked for the city map.",
+      "src": "d2_HandleEntityChooser.c:44"
+    },
+    {
+      "from": "map",
+      "to": "nothing",
+      "event": "closed",
+      "guard": "!picked",
+      "doc": "The map was closed without a pick, or selection is locked.",
+      "src": "d2_HandleEntityChooser.c:45"
+    },
+    {
+      "from": "map",
+      "to": "route",
+      "event": "closed",
+      "doc": "The player picked a building on the city map. The game now decides whether to move the camera there or to enter it.",
+      "src": "d2_HandleEntityChooser.c:48"
+    },
+    {
+      "from": "route",
+      "to": "enter",
+      "guard": "inside && is_kontor",
+      "calls": [
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "From inside a building the player goes to a Kontor's main room 0xfd.",
+      "src": "d2_HandleEntityChooser.c:50"
+    },
+    {
+      "from": "route",
+      "to": "enter",
+      "guard": "inside",
+      "calls": [
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "From inside a building the player goes to the picked building without a room id (-1).",
+      "src": "d2_HandleEntityChooser.c:53"
+    },
+    {
+      "from": "route",
+      "to": "enter",
+      "guard": "is_kontor && may_use",
+      "calls": [
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "A Kontor the player may use is entered directly at its main room.",
+      "src": "d2_HandleEntityChooser.c:58"
+    },
+    {
+      "from": "route",
+      "to": "nothing",
+      "guard": "is_kontor",
+      "doc": "A Kontor the player may not use is ignored.",
+      "src": "d2_HandleEntityChooser.c:60"
+    },
+    {
+      "from": "route",
+      "to": "focus",
+      "guard": "!visiting",
+      "calls": [
+        "d3_FocusCameraOnEntity"
+      ],
+      "doc": "In the town view other buildings are only shown, not entered.",
+      "src": "d2_HandleEntityChooser.c:63"
+    },
+    {
+      "from": "route",
+      "to": "enter",
+      "calls": [
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "While visiting a building the player switches to the picked one at its stored room id.",
+      "src": "d2_HandleEntityChooser.c:66"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x00591250), GOLDDETL (0x0057f2b0) and GOLDTL (323 bytes).",
+    "Scancode 0x32 is the M key on a standard layout. The key name is not stated in the code."
+  ]
+}

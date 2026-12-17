@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 678" width="420" height="678" role="img" aria-labelledby="t d" data-machine="round-counters-advance" data-body="0 74 420 604">
+<title id="t">Round counters advance</title><desc id="d">gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="678" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · game-rules · 6 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Round counters advance</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(29.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M330.0,326.0 C330.0,326.0 285.5,348.0 241.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M330.0,326.0 C330.0,326.0 285.5,348.0 241.0,370.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M241.0,414.0 C206.0,436.0 206.0,447.0 206.0,455.3 C206.0,463.7 206.0,469.3 206.0,475.0 C206.0,480.7 206.0,486.3 206.0,494.7 C206.0,503.0 206.0,514.0 149.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M241.0,414.0 C206.0,436.0 206.0,447.0 206.0,455.3 C206.0,463.7 206.0,469.3 206.0,475.0 C206.0,480.7 206.0,486.3 206.0,494.7 C206.0,503.0 206.0,514.0 149.0,536.0"/>
+<rect class="fa-lbg" x="163.0" y="458.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="205.5" y="472.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="205.5" y="486.0" text-anchor="middle">/ batch = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M107.0,414.0 C107.0,436.0 107.0,455.5 107.0,475.0 C107.0,494.5 107.0,514.0 107.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M107.0,414.0 C107.0,436.0 107.0,455.5 107.0,475.0 C107.0,494.5 107.0,514.0 107.0,536.0"/>
+<rect class="fa-lbg" x="64.0" y="458.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="106.5" y="472.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="106.5" y="486.0" text-anchor="middle">/ batch = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M66.0,536.0 C32.0,514.0 32.0,503.0 32.0,492.8 C32.0,482.7 32.0,473.3 32.0,464.0 C32.0,454.7 32.0,445.3 32.0,426.0 C32.0,406.7 32.0,377.3 32.0,355.3 C32.0,333.3 32.0,318.7 32.0,304.0 C32.0,289.3 32.0,274.7 32.0,249.7 C32.0,224.7 32.0,189.3 32.0,168.2 C32.0,147.0 32.0,140.0 32.0,133.0 C32.0,126.0 32.0,119.0 32.0,110.0 C32.0,101.0 32.0,90.0 89.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M66.0,536.0 C32.0,514.0 32.0,503.0 32.0,492.8 C32.0,482.7 32.0,473.3 32.0,464.0 C32.0,454.7 32.0,445.3 32.0,426.0 C32.0,406.7 32.0,377.3 32.0,355.3 C32.0,333.3 32.0,318.7 32.0,304.0 C32.0,289.3 32.0,274.7 32.0,249.7 C32.0,224.7 32.0,189.3 32.0,168.2 C32.0,147.0 32.0,140.0 32.0,133.0 C32.0,126.0 32.0,119.0 32.0,110.0 C32.0,101.0 32.0,90.0 89.0,68.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M139.0,68.0 C139.0,90.0 139.0,106.0 139.0,122.0 C139.0,138.0 139.0,154.0 139.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M139.0,68.0 C139.0,90.0 139.0,106.0 139.0,122.0 C139.0,138.0 139.0,154.0 139.0,176.0"/>
+<rect class="fa-lbg" x="55.0" y="112.0" width="168" height="20" rx="4"/>
+<text class="fa-gd" x="139.0" y="126.0" text-anchor="middle">[flag == 1 || flag == 3]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M188.0,68.0 C245.0,90.0 245.0,101.0 245.0,110.0 C245.0,119.0 245.0,126.0 245.0,133.0 C245.0,140.0 245.0,147.0 245.0,164.5 C245.0,182.0 245.0,210.0 245.0,229.5 C245.0,249.0 245.0,260.0 216.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M188.0,68.0 C245.0,90.0 245.0,101.0 245.0,110.0 C245.0,119.0 245.0,126.0 245.0,133.0 C245.0,140.0 245.0,147.0 245.0,164.5 C245.0,182.0 245.0,210.0 245.0,229.5 C245.0,249.0 245.0,260.0 216.0,282.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M139.0,238.0 C139.0,238.0 139.0,260.0 139.0,282.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M139.0,238.0 C139.0,238.0 139.0,260.0 139.0,282.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M178.0,326.0 C178.0,326.0 142.5,348.0 107.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M178.0,326.0 C178.0,326.0 142.5,348.0 107.0,370.0"/>
+</g>
+<circle class="fa-dot" cx="330" cy="318" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="189" y="370" width="104" height="44" rx="22"/>
+<text x="241" y="397" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="history">
+<rect x="24" y="536" width="166" height="44" rx="22"/>
+<text x="107" y="563" text-anchor="middle">Shift histories</text>
+</g>
+<g class="fa-state fa-choice" data-id="taxes">
+<rect x="40" y="24" width="197" height="44" rx="22"/>
+<text x="138.5" y="51" text-anchor="middle">Recompute tax slots</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="faith" data-child="faith-law-tick">
+<rect x="79" y="176" width="119" height="62" rx="31"/>
+<text x="138.5" y="203" text-anchor="middle">Faith law</text>
+<text class="fa-child" x="138.5" y="221" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-choice" data-id="buildings">
+<rect x="63" y="282" width="229" height="44" rx="22"/>
+<text x="177.5" y="309" text-anchor="middle">Reset building counters</text>
+</g>
+<g class="fa-state" data-id="done">
+<rect x="55" y="370" width="104" height="44" rx="22"/>
+<text x="107" y="397" text-anchor="middle">Done</text>
+</g>
+</g></svg>

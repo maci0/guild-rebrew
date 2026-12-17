@@ -1,0 +1,386 @@
+{
+  "id": "alchemy-command-dispatch",
+  "title": "Alchemy command dispatcher",
+  "level": 3,
+  "parent": "alchemy-lab-lifecycle",
+  "subsystem": "crafts",
+  "kind": "dispatcher",
+  "summary": "ahm_DispatchCommand executes one alchemy command on the laboratory of the named alchemist. The tag at cfg+0x10 is a four character code that selects one of six handlers. The reply record starts as failed (2) and becomes done (1) when the handler reports a change.",
+  "stateVar": "*(unsigned int*)(cfg + 0x10)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c",
+      "function": "ahm_DispatchCommand",
+      "module": "GOLDTL",
+      "va": "0x004cdb90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c",
+      "function": "ahm_SetMatchingSlotValue",
+      "module": "GOLDTL",
+      "va": "0x004eeb10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ApplyColorComponent",
+      "module": "GOLDTL",
+      "va": "0x004ee790",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+      "function": "ahm_HandleFireCommand",
+      "module": "GOLDTL",
+      "va": "0x004eec60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c",
+      "function": "ahm_AccumulateClampedValue",
+      "module": "GOLDTL",
+      "va": "0x004eebb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_SlotClearMatch",
+      "module": "GOLDTL",
+      "va": "0x004ee9c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_AllocateEntitySlot",
+      "module": "GOLDTL",
+      "va": "0x004ee8c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemy_command_tags.h",
+      "function": "AHM_COMMAND_TAG",
+      "module": "GOLDTL",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById found the character."
+    },
+    {
+      "name": "is_alchemist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ahm_CheckFlag: flag bit 4, home building category 0x1e, record present."
+    },
+    {
+      "name": "tag",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "other",
+        "1": "ahm_SET_MATCHING_SLOT_VALUE 0x61535263",
+        "2": "ahm_APPLY_COLOR_COMPONENT 0x61437353",
+        "3": "ahm_FIRE 0x46697245",
+        "4": "ahm_ACCUMULATE_CLAMPED_VALUE 0x61536d53",
+        "5": "ahm_SLOT_CLEAR_MATCH 0x61736452",
+        "6": "ahm_ALLOCATE_ENTITY_SLOT 0x61616452"
+      },
+      "doc": "Command tag, numbered here in switch order."
+    },
+    {
+      "name": "handler_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The chosen handler changed something (returned nonzero)."
+    },
+    {
+      "name": "status",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "Reply to the sender: whether the alchemy command was carried out."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result for the command queue: 0 handled, -1 to -3 the different reasons for refusing."
+    }
+  ],
+  "events": [
+    {
+      "id": "command",
+      "label": "ahm_DispatchCommand(cfg, out)",
+      "doc": "An alchemy command from the queue is executed for one laboratory."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No alchemy command is being executed."
+    },
+    {
+      "id": "check",
+      "label": "Find alchemist",
+      "doc": "The reply is preset to 'failed' (2). The command names a character, who must exist and be an alchemist in a staffed laboratory.",
+      "kind": "choice"
+    },
+    {
+      "id": "route",
+      "label": "switch (tag)",
+      "doc": "The four character tag at cfg+0x10 selects the handler.",
+      "kind": "choice"
+    },
+    {
+      "id": "no-entity",
+      "label": "-1 Character not found",
+      "value": "-1",
+      "doc": "The character id in the command matches nobody. The command is dropped."
+    },
+    {
+      "id": "not-alchemist",
+      "label": "-2 Not an alchemist",
+      "value": "-2",
+      "doc": "The character exists but is not an alchemist with a laboratory record. The command is dropped."
+    },
+    {
+      "id": "unknown",
+      "label": "-3 Unknown tag",
+      "value": "-3",
+      "doc": "The tag is none of the six alchemy commands. The command is dropped."
+    },
+    {
+      "id": "done",
+      "label": "0 Handled",
+      "value": "0",
+      "doc": "A handler ran. The reply byte is 1 when the handler reported a change and stays 2 otherwise."
+    },
+    {
+      "id": "h-set-value",
+      "label": "ahm_SET_MATCHING_SLOT_VALUE",
+      "value": "0x61535263",
+      "doc": "Sets the research progress of one known recipe to a given fraction. Handler: ahm_SetMatchingSlotValue."
+    },
+    {
+      "id": "h-essence",
+      "label": "ahm_APPLY_COLOR_COMPONENT",
+      "value": "0x61437353",
+      "doc": "Sets one of the four essence values of the laboratory. Handler: ahm_ApplyColorComponent."
+    },
+    {
+      "id": "h-fire",
+      "label": "ahm_FIRE",
+      "value": "0x46697245",
+      "doc": "Dismisses the alchemist and empties the laboratory record. Handler: ahm_HandleFireCommand."
+    },
+    {
+      "id": "h-skill",
+      "label": "ahm_ACCUMULATE_CLAMPED_VALUE",
+      "value": "0x61536d53",
+      "doc": "Adds a signed amount to the alchemist's skill factor and keeps it between 0.0 and 1.0. Handler: ahm_AccumulateClampedValue."
+    },
+    {
+      "id": "h-forget",
+      "label": "ahm_SLOT_CLEAR_MATCH",
+      "value": "0x61736452",
+      "doc": "Removes one recipe from the laboratory. Handler: ahm_SlotClearMatch."
+    },
+    {
+      "id": "h-learn",
+      "label": "ahm_ALLOCATE_ENTITY_SLOT",
+      "value": "0x61616452",
+      "doc": "Adds a new recipe to the first free recipe slot. Handler: ahm_AllocateEntitySlot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "check",
+      "event": "command",
+      "actions": [
+        "status = 2",
+        "ret = 0"
+      ],
+      "doc": "An alchemy command arrives from the command queue (sent by cm_RequestAhmCommand).",
+      "src": "ahm_DispatchCommand.c:20"
+    },
+    {
+      "from": "check",
+      "to": "no-entity",
+      "guard": "!entity",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "No character has the id given in the command.",
+      "src": "ahm_DispatchCommand.c:26"
+    },
+    {
+      "from": "check",
+      "to": "not-alchemist",
+      "guard": "!is_alchemist",
+      "actions": [
+        "ret = -2"
+      ],
+      "doc": "The command is refused because there is no alchemy laboratory to act on. ahm_CheckFlag is false: the character is no alchemist or the laboratory has no record.",
+      "src": "ahm_DispatchCommand.c:29"
+    },
+    {
+      "from": "check",
+      "to": "route",
+      "doc": "The alchemist is valid. The command is routed by its tag.",
+      "src": "ahm_DispatchCommand.c:32"
+    },
+    {
+      "from": "route",
+      "to": "h-set-value",
+      "guard": "tag == 1",
+      "calls": [
+        "ahm_SetMatchingSlotValue"
+      ],
+      "doc": "The tag reads ahm_SET_MATCHING_SLOT_VALUE (0x61535263).",
+      "src": "ahm_DispatchCommand.c:33"
+    },
+    {
+      "from": "h-set-value",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "h-essence",
+      "guard": "tag == 2",
+      "calls": [
+        "ahm_ApplyColorComponent"
+      ],
+      "doc": "The tag reads ahm_APPLY_COLOR_COMPONENT (0x61437353).",
+      "src": "ahm_DispatchCommand.c:36"
+    },
+    {
+      "from": "h-essence",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "h-fire",
+      "guard": "tag == 3",
+      "calls": [
+        "ahm_HandleFireCommand"
+      ],
+      "doc": "The tag reads ahm_FIRE (0x46697245).",
+      "src": "ahm_DispatchCommand.c:39"
+    },
+    {
+      "from": "h-fire",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "h-skill",
+      "guard": "tag == 4",
+      "calls": [
+        "ahm_AccumulateClampedValue"
+      ],
+      "doc": "The tag reads ahm_ACCUMULATE_CLAMPED_VALUE (0x61536d53).",
+      "src": "ahm_DispatchCommand.c:42"
+    },
+    {
+      "from": "h-skill",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "h-forget",
+      "guard": "tag == 5",
+      "calls": [
+        "ahm_SlotClearMatch"
+      ],
+      "doc": "The tag reads ahm_SLOT_CLEAR_MATCH (0x61736452).",
+      "src": "ahm_DispatchCommand.c:45"
+    },
+    {
+      "from": "h-forget",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "h-learn",
+      "guard": "tag == 6",
+      "calls": [
+        "ahm_AllocateEntitySlot"
+      ],
+      "doc": "The tag reads ahm_ALLOCATE_ENTITY_SLOT (0x61616452).",
+      "src": "ahm_DispatchCommand.c:48"
+    },
+    {
+      "from": "h-learn",
+      "to": "done",
+      "actions": [
+        "status = handler_ok ? 1 : 2",
+        "ret = 0"
+      ],
+      "doc": "The handler returned. A nonzero result is reported to the sender as success (reply byte 1).",
+      "src": "ahm_DispatchCommand.c:56"
+    },
+    {
+      "from": "route",
+      "to": "unknown",
+      "actions": [
+        "ret = -3"
+      ],
+      "doc": "The four character tag is none of the six alchemy commands, so nothing is done.",
+      "src": "ahm_DispatchCommand.c:52"
+    }
+  ],
+  "notes": [
+    "The tag names are inferred (alchemy_command_tags.h). Read as text the values are 'cRSa', 'SsCa', 'EriF', 'SmSa', 'Rdsa', 'Rdaa'.",
+    "Request side: ahm_RequestSetMatchingSlotValue, ahm_RequestApplyColorComponent, ahm_SendFireCommand, ahm_SendSetFloatValue, ahm_RequestSlotClearMatch and ahm_UnlockSlotRecipe build the command and pass it to cm_RequestAhmCommand. Each returns -1 without sending when ahm_CheckFlag fails, and the recipe requests also when the recipe is unknown or no slot is free.",
+    "The SERVER build has the fire handler as ahm_FireEntityAndCleanup and the set value handler as ahm_SearchAndSet in alchemistry_logic.c."
+  ]
+}

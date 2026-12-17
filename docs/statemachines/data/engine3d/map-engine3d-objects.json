@@ -1,0 +1,338 @@
+{
+  "id": "map-engine3d-objects",
+  "title": "Scene objects",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Scene objects: the 10 machines of this part of the game and what activates them. Game code creates, changes or removes a 3D object, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/PreloadAnim.c",
+      "function": "PreloadAnim",
+      "module": "GOLDTL",
+      "va": "0x0040eed0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateConquerFlag",
+      "file": "src/Develop/Units/d3/d3_UpdateConquerFlag.c",
+      "module": "GOLDTL",
+      "va": "0x004d87f0",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateBuildStageMeshes",
+      "file": "src/Develop/Units/d3/d3_UpdateBuildStageMeshes.c",
+      "module": "GOLDTL",
+      "va": "0x00573e10",
+      "basis": "source"
+    },
+    {
+      "function": "d3_HandleDebugObjectInput",
+      "file": "src/Develop/Units/d3/d3_debug_object_input.c",
+      "module": "GOLDTL",
+      "va": "0x00449630",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateSceneObjectLodAndBounds",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
+      "module": "GOLDTL",
+      "va": "0x00438450",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/anm_animal_queue.c",
+      "function": "anm_QueueAnimalModel",
+      "module": "GOLDTL",
+      "va": "0x004bcab0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_BindEntitySceneObject.c",
+      "function": "d3_BindEntitySceneObject",
+      "module": "GOLDTL",
+      "va": "0x00510820",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_DisposeObject.c",
+      "function": "d3_DisposeObject",
+      "module": "GOLDTL",
+      "va": "0x004398d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SpawnObject",
+      "file": "src/Develop/Units/d3/d3_SpawnObject.c",
+      "module": "GOLDTL",
+      "va": "0x00439750",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UnlinkObject",
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "module": "GOLDTL",
+      "va": "0x0043a0a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-anim-stream-preload",
+      "label": "Animation stream preload and attach",
+      "doc": "Game code creates, changes or removes a 3D object: Animation stream preload and attach."
+    },
+    {
+      "id": "to-d3-conquer-flag",
+      "label": "Battle flag point marker",
+      "doc": "Game code creates, changes or removes a 3D object: Battle flag point marker."
+    },
+    {
+      "id": "to-d3-build-stage-meshes",
+      "label": "Construction site stage meshes",
+      "doc": "Game code creates, changes or removes a 3D object: Construction site stage meshes."
+    },
+    {
+      "id": "to-d3-debug-object-drag",
+      "label": "Debug object mouse drag",
+      "doc": "Game code creates, changes or removes a 3D object: Debug object mouse drag."
+    },
+    {
+      "id": "to-d3-object-lod-bounds-refresh",
+      "label": "Object LOD and bounds refresh",
+      "doc": "Game code creates, changes or removes a 3D object: Object LOD and bounds refresh."
+    },
+    {
+      "id": "to-anm-queued-animal-models",
+      "label": "Queued animal models",
+      "doc": "Game code creates, changes or removes a 3D object: Queued animal models."
+    },
+    {
+      "id": "to-d3-bind-entity-scene-object",
+      "label": "Scene object binding to a game entity",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object binding to a game entity."
+    },
+    {
+      "id": "to-d3-object-dispose",
+      "label": "Scene object dispose sequence",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object dispose sequence."
+    },
+    {
+      "id": "to-d3-object-spawn",
+      "label": "Scene object spawn and node kind",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object spawn and node kind."
+    },
+    {
+      "id": "to-d3-object-teardown",
+      "label": "Scene object unlink and teardown",
+      "doc": "Game code creates, changes or removes a 3D object: Scene object unlink and teardown."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-anim-stream-preload",
+      "label": "Animation stream preload and attach",
+      "doc": "Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model.",
+      "machine": "d3-anim-stream-preload"
+    },
+    {
+      "id": "d3-conquer-flag",
+      "label": "Battle flag point marker",
+      "doc": "In battles a flag point is a scene object named in an order record. d3_UpdateConquerFlag keeps a flag model on it in step with the unit that holds the point: a new holder gets a fresh ub_FLUCHTFLAGGE (Fluchtflagge, escape flag) model with a waving animation and the colours of the holder's home building, and a point without holder loses its flag.",
+      "machine": "d3-conquer-flag"
+    },
+    {
+      "id": "d3-build-stage-meshes",
+      "label": "Construction site stage meshes",
+      "doc": "A building under construction is a scene object named he_<id> on the town map whose child meshes carry stage numbers in their names. d3_UpdateBuildStageMeshes shows the children that belong to the current build stage of the construction action, hides the site before work starts, and destroys it and reveals the finished building once the stage counter passes the total.",
+      "machine": "d3-build-stage-meshes"
+    },
+    {
+      "id": "d3-debug-object-drag",
+      "label": "Debug object mouse drag",
+      "doc": "Developer tool: with a debug node selected (d3_DebugSelectedNode), holding the left mouse button rotates it and holding the right button moves it, relative to the debug camera chosen by d3_DebugLightAxisMode. Each button has a drag flag.",
+      "machine": "d3-debug-object-drag"
+    },
+    {
+      "id": "d3-object-lod-bounds-refresh",
+      "label": "Object LOD and bounds refresh",
+      "doc": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing.",
+      "machine": "d3-object-lod-bounds-refresh"
+    },
+    {
+      "id": "anm-queued-animal-models",
+      "label": "Queued animal models",
+      "doc": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue when a scene is prepared and handed to gv_SpawnIfPending later. The queue count only grows.",
+      "machine": "anm-queued-animal-models"
+    },
+    {
+      "id": "d3-bind-entity-scene-object",
+      "label": "Scene object binding to a game entity",
+      "doc": "d3_BindEntitySceneObject names a scene object after its game entity and sets its scene kind. The kind argument selects the Gebaeude (building) or Objekt (object) path; other kinds only link the entity.",
+      "machine": "d3-bind-entity-scene-object"
+    },
+    {
+      "id": "d3-object-dispose",
+      "label": "Scene object dispose sequence",
+      "doc": "d3_DisposeObject releases one scene object: it switches to the object's universe if needed, runs the object's own dispose callback, drops attached effects and animation, unlinks it, recurses into children and unflagged siblings and frees the memory.",
+      "machine": "d3-object-dispose"
+    },
+    {
+      "id": "d3-object-spawn",
+      "label": "Scene object spawn and node kind",
+      "doc": "d3_SpawnObject allocates a 0x228 byte scene node and decides its node kind (art, +0x218). Requested kinds below 5 are kept. For 5 and above a 0x1ac byte extension block is added and the first letter of the name picks kind 5, 6, 7 or 8.",
+      "machine": "d3-object-spawn"
+    },
+    {
+      "id": "d3-object-teardown",
+      "label": "Scene object unlink and teardown",
+      "doc": "How a 3D scene object leaves the scene tree. Bit 1 of flags0 marks an object that is linked. d3_UnlinkObject takes it out of its parent's child list, d3_DestroyObject unlinks and then disposes it.",
+      "machine": "d3-object-teardown"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-anim-stream-preload",
+      "event": "to-d3-anim-stream-preload",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-anim-stream-preload",
+      "to": "idle",
+      "event": "done",
+      "doc": "Animation stream preload and attach has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-conquer-flag",
+      "event": "to-d3-conquer-flag",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-conquer-flag",
+      "to": "idle",
+      "event": "done",
+      "doc": "Battle flag point marker has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-build-stage-meshes",
+      "event": "to-d3-build-stage-meshes",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-build-stage-meshes",
+      "to": "idle",
+      "event": "done",
+      "doc": "Construction site stage meshes has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-debug-object-drag",
+      "event": "to-d3-debug-object-drag",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-debug-object-drag",
+      "to": "idle",
+      "event": "done",
+      "doc": "Debug object mouse drag has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-object-lod-bounds-refresh",
+      "event": "to-d3-object-lod-bounds-refresh",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-lod-bounds-refresh",
+      "to": "idle",
+      "event": "done",
+      "doc": "Object LOD and bounds refresh has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "anm-queued-animal-models",
+      "event": "to-anm-queued-animal-models",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "anm-queued-animal-models",
+      "to": "idle",
+      "event": "done",
+      "doc": "Queued animal models has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-bind-entity-scene-object",
+      "event": "to-d3-bind-entity-scene-object",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-bind-entity-scene-object",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object binding to a game entity has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-object-dispose",
+      "event": "to-d3-object-dispose",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-dispose",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object dispose sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-object-spawn",
+      "event": "to-d3-object-spawn",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-spawn",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object spawn and node kind has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-object-teardown",
+      "event": "to-d3-object-teardown",
+      "doc": "Game code creates, changes or removes a 3D object."
+    },
+    {
+      "from": "d3-object-teardown",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene object unlink and teardown has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

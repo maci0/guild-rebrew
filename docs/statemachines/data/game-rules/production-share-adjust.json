@@ -1,0 +1,220 @@
+{
+  "id": "production-share-adjust",
+  "title": "Production share adjust",
+  "level": 4,
+  "parent": "map-game-rules-economy",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_AdjustProductionShare sets the percentage of a workshop's capacity given to one product, as chosen on a slider of the production settings dialog. The difference is taken from or given to the other unlocked products one point at a time, round robin from a cursor that is kept between calls.",
+  "stateVar": "HP_PROD_NODE.share_adjust_cursor",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdjustProductionShare.c",
+      "function": "gm_AdjustProductionShare",
+      "module": "GOLDTL",
+      "va": "0x005b1ce0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "key",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 1000,
+      "doc": "Product key, second argument. 0 means no product."
+    },
+    {
+      "name": "requested",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 0,
+      "max": 100,
+      "doc": "New share in percent for the product."
+    },
+    {
+      "name": "current",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 100,
+      "doc": "The product's share before the call."
+    },
+    {
+      "name": "avail",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "100 minus the shares of locked products."
+    },
+    {
+      "name": "free_products",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 7,
+      "doc": "Products in the 7 slots that are in use and not locked."
+    },
+    {
+      "name": "product_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A slot holds this product key."
+    },
+    {
+      "name": "can_take",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot under the cursor is another used, unlocked product whose share can move one point without leaving 0..avail."
+    },
+    {
+      "name": "delta",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Points still to be moved to or from other products."
+    },
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "share_adjust_cursor of the production node, the slot where the next point is taken."
+    }
+  ],
+  "events": [
+    {
+      "id": "adjust",
+      "label": "gm_AdjustProductionShare(building, key, share)",
+      "doc": "The player moved a share slider in the production settings dialog."
+    },
+    {
+      "id": "visit-slot",
+      "label": "loop step",
+      "doc": "The redistribution loop looks at the slot under the cursor."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The shares are consistent. The cursor remembers where the last redistribution stopped."
+    },
+    {
+      "id": "check",
+      "label": "Check request",
+      "doc": "Tests whether the requested share can be granted at all.",
+      "kind": "choice"
+    },
+    {
+      "id": "spread",
+      "label": "Redistribute",
+      "doc": "The difference is being spread over the other products, one percentage point per visited slot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "adjust",
+      "calls": [
+        "hp_FindProdSettingNode"
+      ],
+      "doc": "A new share is requested for one product of the building.",
+      "src": "gm_AdjustProductionShare.c:19"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "key == 0",
+      "doc": "No product was named. Nothing changes.",
+      "src": "gm_AdjustProductionShare.c:22"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "requested > avail || free_products < 2",
+      "doc": "The request exceeds what the locked products leave over, or no second unlocked product exists to balance against. The slider change is ignored.",
+      "src": "gm_AdjustProductionShare.c:37"
+    },
+    {
+      "from": "check",
+      "to": "idle",
+      "guard": "!product_found || requested == current",
+      "doc": "The product is not made here or already has that share.",
+      "src": "gm_AdjustProductionShare.c:44"
+    },
+    {
+      "from": "check",
+      "to": "spread",
+      "guard": "requested > current",
+      "actions": [
+        "delta = requested - current"
+      ],
+      "doc": "The product gets more, so each point must be taken from another product (step -1).",
+      "src": "gm_AdjustProductionShare.c:47"
+    },
+    {
+      "from": "check",
+      "to": "spread",
+      "actions": [
+        "delta = current - requested"
+      ],
+      "doc": "The product gets less, so each point is handed to another product (step +1).",
+      "src": "gm_AdjustProductionShare.c:47"
+    },
+    {
+      "from": "spread",
+      "to": "idle",
+      "event": "visit-slot",
+      "guard": "can_take && delta == 1",
+      "actions": [
+        "delta = 0",
+        "cursor = (cursor + 1) % 7"
+      ],
+      "doc": "The last point is moved. The product receives its requested share and the cursor position is saved for the next call.",
+      "src": "gm_AdjustProductionShare.c:60"
+    },
+    {
+      "from": "spread",
+      "to": "spread",
+      "event": "visit-slot",
+      "guard": "can_take",
+      "actions": [
+        "delta--",
+        "cursor = (cursor + 1) % 7"
+      ],
+      "doc": "One point is moved to or from the product under the cursor, then the cursor steps on.",
+      "src": "gm_AdjustProductionShare.c:54"
+    },
+    {
+      "from": "spread",
+      "to": "spread",
+      "event": "visit-slot",
+      "actions": [
+        "cursor = (cursor + 1) % 7"
+      ],
+      "doc": "The slot under the cursor is empty, locked, the product itself or at its limit. It is skipped.",
+      "src": "gm_AdjustProductionShare.c:58"
+    }
+  ],
+  "notes": [
+    "The loop at lines 49 to 59 has no exit other than delta reaching 0. If no slot can take a point it does not terminate; the checks at line 36 make that unlikely but do not exclude it.",
+    "Callers are d2_RunProdSettingsDialog.c lines 140 and 217.",
+    "The file lists only GoldTL and GoldDETL addresses; functions.tsv also has Gold 0x005a8860."
+  ]
+}

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 843 396" width="843" height="396" role="img" aria-labelledby="t d" data-machine="city-population" data-body="0 74 843 322">
+<title id="t">City population drift</title><desc id="d">The shown city population moves toward a target. gm_UpdateCityStats (and its Gold add on twin gm_UpdateEconomyStats in the round update) sets the target from the city statistics; gm_StepCityPopulation moves the population along a slope during the day hours.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="843" height="396" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">City population drift</text>
+<line class="fa-rule" x1="24" y1="66" x2="405.5" y2="66"/><line class="fa-rule" x1="437.5" y1="66" x2="819" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="421.5" cy="66.0" r="7"/><circle cx="421.5" cy="66.0" r="2.4"/><line x1="428.5" y1="66.0" x2="431.5" y2="66.0"/><line x1="426.4" y1="70.9" x2="428.6" y2="73.1"/><line x1="421.5" y1="73.0" x2="421.5" y2="76.0"/><line x1="416.6" y1="70.9" x2="414.4" y2="73.1"/><line x1="414.5" y1="66.0" x2="411.5" y2="66.0"/><line x1="416.6" y1="61.1" x2="414.4" y2="58.9"/><line x1="421.5" y1="59.0" x2="421.5" y2="56.0"/><line x1="426.4" y1="61.1" x2="428.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M709.0,40.0 C709.0,40.0 709.0,62.0 709.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M709.0,40.0 C709.0,40.0 709.0,62.0 709.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M709.0,128.0 C709.0,150.0 709.0,169.5 709.0,189.0 C709.0,208.5 709.0,228.0 709.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M709.0,128.0 C709.0,150.0 709.0,169.5 709.0,189.0 C709.0,208.5 709.0,228.0 709.0,252.0"/>
+<rect class="fa-lbg" x="631.0" y="172.0" width="155" height="34" rx="4"/>
+<text class="fa-ev" x="708.5" y="186.0" text-anchor="middle">stats</text>
+<text class="fa-ac" x="708.5" y="200.0" text-anchor="middle">/ target = projected …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M598.0,270.9 C588.0,270.9 585.0,272.4 585.0,274.0 C585.0,275.6 588.0,277.1 598.0,277.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M598.0,270.9 C588.0,270.9 585.0,272.4 585.0,274.0 C585.0,275.6 588.0,277.1 598.0,277.1"/>
+<rect class="fa-lbg" x="350.0" y="257.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="466.0" y="271.0" text-anchor="middle">stats</text>
+<text class="fa-ac" x="466.0" y="285.0" text-anchor="middle">/ target += (projected - target… …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M598.0,264.6 C336.0,264.6 333.0,269.3 333.0,274.0 C333.0,278.7 336.0,283.4 598.0,283.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M598.0,264.6 C336.0,264.6 333.0,269.3 333.0,274.0 C333.0,278.7 336.0,283.4 598.0,283.4"/>
+<rect class="fa-lbg" x="85.0" y="250.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="207.5" y="264.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="207.5" y="278.0" text-anchor="middle">[minutes &gt; 0 &amp;&amp; target != 0 &amp;&amp; hou…]</text>
+<text class="fa-ac" x="207.5" y="292.0" text-anchor="middle">/ population += minutes * slope… …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M598.0,258.3 C71.0,258.3 68.0,266.1 68.0,274.0 C68.0,281.9 71.0,289.7 598.0,289.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M598.0,258.3 C71.0,258.3 68.0,266.1 68.0,274.0 C68.0,281.9 71.0,289.7 598.0,289.7"/>
+<rect class="fa-lbg" x="24.0" y="264.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="278.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M618.0,98.7 C608.0,98.7 605.0,102.3 605.0,106.0 C605.0,109.7 608.0,113.3 618.0,113.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M618.0,98.7 C608.0,98.7 605.0,102.3 605.0,106.0 C605.0,109.7 608.0,113.3 618.0,113.3"/>
+<rect class="fa-lbg" x="561.0" y="96.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="581.5" y="110.0" text-anchor="middle">tick</text>
+</g>
+<circle class="fa-dot" cx="709" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="unset">
+<rect x="618" y="84" width="182" height="44" rx="22"/>
+<text x="709" y="111" text-anchor="middle">No population yet</text>
+</g>
+<g class="fa-state" data-id="drift">
+<rect x="598" y="252" width="221" height="44" rx="22"/>
+<text x="708.5" y="279" text-anchor="middle">Drifting toward target</text>
+</g>
+</g></svg>

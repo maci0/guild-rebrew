@@ -1,0 +1,759 @@
+{
+  "id": "map-ui-workshops",
+  "title": "Workshop and guard rooms",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "d2_RunBrauenMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a2f70",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c",
+      "function": "d2_UpdateBuildingWorkerSlots",
+      "module": "GOLDTL",
+      "va": "0x00529890",
+      "basis": "native"
+    },
+    {
+      "function": "d2_HandleErnten",
+      "file": "src/Develop/Units/d2.v1/d2_HandleErnten.c",
+      "module": "GOLDTL",
+      "va": "0x005c5990",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunFriedhofActions",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofActions.c",
+      "module": "GOLDTL",
+      "va": "0x0058f0a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunFriedhofInteriorHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofInteriorHud.c",
+      "module": "GOLDTL",
+      "va": "0x00590330",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunFriedhofSeanceMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofSeanceMenu.c",
+      "module": "GOLDTL",
+      "va": "0x0058ff00",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunFriedhofKapelleMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofKapelleMenu.c",
+      "module": "GOLDTL",
+      "va": "0x0058fdc0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunGraveyardDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGraveyardDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058fa40",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunHolzfaellerInteriorHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunHolzfaellerInteriorHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059c9a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateWorkerOverlaySlots.c",
+      "function": "d2_UpdateWorkerOverlaySlots",
+      "module": "GOLDTL",
+      "va": "0x005b6130",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c",
+      "function": "d2_UpdateProduktionPanels",
+      "module": "GOLDTL",
+      "va": "0x00594de0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotTile.c",
+      "function": "d2_UpdateProduktionSlotTile",
+      "module": "GOLDTL",
+      "va": "0x00596d70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateProduktionSlotGrid.c",
+      "function": "d2_UpdateProduktionSlotGrid",
+      "module": "GOLDTL",
+      "va": "0x00597bb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunSteinbruchInteriorHud.c",
+      "function": "d2_RunSteinbruchInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x0059cb40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunSteinmetzMenu.c",
+      "function": "d2_RunSteinmetzMenu",
+      "module": "GOLDTL",
+      "va": "0x0059f570",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTischlereiInteriorHud.c",
+      "function": "d2_RunTischlereiInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x0059e5f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c",
+      "function": "d2_UpdateTrainingRows",
+      "module": "GOLDTL",
+      "va": "0x005c6a10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTutorialSchmiedeHud.c",
+      "function": "d2_RunTutorialSchmiedeHud",
+      "module": "GOLDTL",
+      "va": "0x0059e430",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunUpgradeTechTreeHud.c",
+      "function": "d2_RunUpgradeTechTreeHud",
+      "module": "GOLDTL",
+      "va": "0x0059b050",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWacheInteriorHud.c",
+      "function": "d2_RunWacheInteriorHud",
+      "module": "GOLDTL",
+      "va": "0x0059b140",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c",
+      "function": "d2_RunWachhofRegenMenu",
+      "module": "GOLDTL",
+      "va": "0x005b0010",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWachstubeMenu.c",
+      "function": "d2_RunWachstubeMenu",
+      "module": "GOLDTL",
+      "va": "0x005ae3e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWachstubeRegenMenu.c",
+      "function": "d2_RunWachstubeRegenMenu",
+      "module": "GOLDTL",
+      "va": "0x005ae600",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWorkshopBookHud.c",
+      "function": "d2_RunWorkshopBookHud",
+      "module": "GOLDTL",
+      "va": "0x0059b0b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-brauen-menu",
+      "label": "Brauerei contact menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Brauerei contact menu."
+    },
+    {
+      "id": "to-ui-d2-building-worker-row",
+      "label": "Building panel worker row",
+      "doc": "The player enters a workshop, a guard house or a farm: Building panel worker row."
+    },
+    {
+      "id": "to-ui-d2-ernten-hover",
+      "label": "Ernten hover and order",
+      "doc": "The player enters a workshop, a guard house or a farm: Ernten (harvest) hover and order."
+    },
+    {
+      "id": "to-ui-d2-friedhof-actions",
+      "label": "Friedhof action menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Friedhof action menu."
+    },
+    {
+      "id": "to-ui-d2-friedhof-interior-hud",
+      "label": "Friedhof interior menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Friedhof interior menu."
+    },
+    {
+      "id": "to-ui-d2-friedhof-seance-menu",
+      "label": "Friedhof seance menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Friedhof seance menu."
+    },
+    {
+      "id": "to-ui-d2-friedhof-kapelle-menu",
+      "label": "Friedhofskapelle menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Friedhofskapelle menu."
+    },
+    {
+      "id": "to-ui-d2-graveyard-dialog",
+      "label": "Graveyard grave entry",
+      "doc": "The player enters a workshop, a guard house or a farm: Graveyard grave entry."
+    },
+    {
+      "id": "to-ui-d2-holzfaeller-interior-hud",
+      "label": "Holzfaeller interior HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Holzfaeller interior HUD."
+    },
+    {
+      "id": "to-ui-d2-worker-overlay-slot",
+      "label": "Personalbuch worker location link",
+      "doc": "The player enters a workshop, a guard house or a farm: Personalbuch worker location link."
+    },
+    {
+      "id": "to-ui-d2-produktion-panel",
+      "label": "Produktion panel elements",
+      "doc": "The player enters a workshop, a guard house or a farm: Produktion panel elements."
+    },
+    {
+      "id": "to-ui-d2-produktion-slot-tile",
+      "label": "Produktion slot tile elements",
+      "doc": "The player enters a workshop, a guard house or a farm: Produktion slot tile elements."
+    },
+    {
+      "id": "to-ui-d2-produktion-stock-slot",
+      "label": "Produktion stock grid slot",
+      "doc": "The player enters a workshop, a guard house or a farm: Produktion stock grid slot."
+    },
+    {
+      "id": "to-ui-d2-steinbruch-interior-hud",
+      "label": "Steinbruch interior HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Steinbruch (quarry) interior HUD."
+    },
+    {
+      "id": "to-ui-d2-steinmetz-menu",
+      "label": "Steinmetz menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Steinmetz (stonemason) menu."
+    },
+    {
+      "id": "to-ui-d2-tischlerei-interior-hud",
+      "label": "Tischlerei interior HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Tischlerei (joinery) interior HUD."
+    },
+    {
+      "id": "to-ui-d2-training-row",
+      "label": "Training dialog unit row",
+      "doc": "The player enters a workshop, a guard house or a farm: Training dialog unit row."
+    },
+    {
+      "id": "to-ui-d2-tutorial-schmiede-hud",
+      "label": "Tutorial Schmiede HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Tutorial Schmiede (smithy) HUD."
+    },
+    {
+      "id": "to-ui-d2-upgrade-tech-tree-hud",
+      "label": "Upgrade tech tree HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Upgrade tech tree HUD."
+    },
+    {
+      "id": "to-ui-d2-wache-interior-hud",
+      "label": "Wache interior HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Wache (guard house) interior HUD."
+    },
+    {
+      "id": "to-ui-d2-wachhof-regen-menu",
+      "label": "Wachhof regeneration menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Wachhof (guard yard) regeneration menu."
+    },
+    {
+      "id": "to-ui-d2-wachstube-menu",
+      "label": "Wachstube menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Wachstube (guard room) menu."
+    },
+    {
+      "id": "to-ui-d2-wachstube-regen-menu",
+      "label": "Wachstube regeneration menu",
+      "doc": "The player enters a workshop, a guard house or a farm: Wachstube (guard room) regeneration menu."
+    },
+    {
+      "id": "to-ui-d2-workshop-book-hud",
+      "label": "Workshop book HUD",
+      "doc": "The player enters a workshop, a guard house or a farm: Workshop book HUD."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-brauen-menu",
+      "label": "Brauerei contact menu",
+      "doc": "Menu loop inside the Brauerei (brewery). Registers the contact texts allowed by d2_SelectedEntityUiFlags each frame and opens the dialog of the clicked contact.",
+      "machine": "ui-d2-brauen-menu"
+    },
+    {
+      "id": "ui-d2-building-worker-row",
+      "label": "Building panel worker row",
+      "doc": "One of 32 rows in the worker list of a building panel. A row binds to an employee of the building, shows portrait, name, health and up to two gear icons, and has a toggle that marks the worker as selected.",
+      "machine": "ui-d2-building-worker-row"
+    },
+    {
+      "id": "ui-d2-ernten-hover",
+      "label": "Ernten hover and order",
+      "doc": "Per frame handler of the Holzfaeller (lumberjack) interior for the plant under the mouse. With workers selected, a click on a grown plant orders every selected worker to harvest it. Otherwise a tooltip names the plant or says that it is not ready.",
+      "machine": "ui-d2-ernten-hover"
+    },
+    {
+      "id": "ui-d2-friedhof-actions",
+      "label": "Friedhof action menu",
+      "doc": "Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with bit 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.",
+      "machine": "ui-d2-friedhof-actions"
+    },
+    {
+      "id": "ui-d2-friedhof-interior-hud",
+      "label": "Friedhof interior menu",
+      "doc": "Menu loop of a Friedhof room with two owner contacts: improve the helpers and the fog of horror.",
+      "machine": "ui-d2-friedhof-interior-hud"
+    },
+    {
+      "id": "ui-d2-friedhof-seance-menu",
+      "label": "Friedhof seance menu",
+      "doc": "Menu loop with the single contact SEANCE, which starts the seance action.",
+      "machine": "ui-d2-friedhof-seance-menu"
+    },
+    {
+      "id": "ui-d2-friedhof-kapelle-menu",
+      "label": "Friedhofskapelle menu",
+      "doc": "Menu loop of the Friedhofskapelle (graveyard chapel) workshop: production, transport, master's certificate, helper book and store.",
+      "machine": "ui-d2-friedhof-kapelle-menu"
+    },
+    {
+      "id": "ui-d2-graveyard-dialog",
+      "label": "Graveyard grave entry",
+      "doc": "Entry point at the Friedhof (cemetery) for the family grave: a dynasty that already rents a grave here gets the grave menu, one without any grave gets the rent offer, one with a grave elsewhere gets a message.",
+      "machine": "ui-d2-graveyard-dialog"
+    },
+    {
+      "id": "ui-d2-holzfaeller-interior-hud",
+      "label": "Holzfaeller interior HUD",
+      "doc": "Room HUD of the Holzfaeller (woodcutter) hut: store, wood production, Gelage (feast for the workers), transport and two training objects. The harvest handling runs every frame and the planting button of the info panel is served here.",
+      "machine": "ui-d2-holzfaeller-interior-hud"
+    },
+    {
+      "id": "ui-d2-worker-overlay-slot",
+      "label": "Personalbuch worker location link",
+      "doc": "Lifetime of the location link next to one of up to three entries in the Personalbuch (staff book). The label names where the worker or cart is.",
+      "machine": "ui-d2-worker-overlay-slot"
+    },
+    {
+      "id": "ui-d2-produktion-panel",
+      "label": "Produktion panel elements",
+      "doc": "Lifetime of one product panel in the Produktion (production) dialog. The refresh creates the panel window on first use, adds or removes the progress overlay depending on a running production Handlung (action) and destroys the panels behind the requested count.",
+      "machine": "ui-d2-produktion-panel"
+    },
+    {
+      "id": "ui-d2-produktion-slot-tile",
+      "label": "Produktion slot tile elements",
+      "doc": "Lifetime of the GUI elements of one stock tile in the Produktion (production) and trade grids. While the slot holds an item type the missing elements are created and refreshed; when the type is 0 every element is destroyed.",
+      "machine": "ui-d2-produktion-slot-tile"
+    },
+    {
+      "id": "ui-d2-produktion-stock-slot",
+      "label": "Produktion stock grid slot",
+      "doc": "Ownership of one of the 16 stock tiles of the Produktion (production) grids. A stored item type claims the first free slot and keeps it while the type stays in storage. The tile elements of a claimed slot are handled by ui-d2-produktion-slot-tile.",
+      "machine": "ui-d2-produktion-stock-slot"
+    },
+    {
+      "id": "ui-d2-steinbruch-interior-hud",
+      "label": "Steinbruch interior HUD",
+      "doc": "Frame loop of the quarry and mine interior. Registers contact hotspots while UI flag 0x200 is set and routes a click on one of them to the matching dialog.",
+      "machine": "ui-d2-steinbruch-interior-hud"
+    },
+    {
+      "id": "ui-d2-steinmetz-menu",
+      "label": "Steinmetz menu",
+      "doc": "Frame loop of the stonemason workshop. Opens the purchase contact panel every frame and routes hotspot clicks to production, transport, staff book, storage and master certificate dialogs.",
+      "machine": "ui-d2-steinmetz-menu"
+    },
+    {
+      "id": "ui-d2-tischlerei-interior-hud",
+      "label": "Tischlerei interior HUD",
+      "doc": "Frame loop of the joinery. Same routing as the stonemason menu with the joinery production hotspot.",
+      "machine": "ui-d2-tischlerei-interior-hud"
+    },
+    {
+      "id": "ui-d2-training-row",
+      "label": "Training dialog unit row",
+      "doc": "Lifetime of one of the 32 unit rows in the equipment and training dialogs. A row is created for each entity of the listed group whose category slot is 10 to 12 and destroyed when its entity leaves the list.",
+      "machine": "ui-d2-training-row"
+    },
+    {
+      "id": "ui-d2-tutorial-schmiede-hud",
+      "label": "Tutorial Schmiede HUD",
+      "doc": "Frame loop of the smithy used by the tutorial. Every hotspot is registered only when d2_IsTutorialActionAllowed returns 1 for its mask bit; otherwise its handle is reset to 0 in that frame.",
+      "machine": "ui-d2-tutorial-schmiede-hud"
+    },
+    {
+      "id": "ui-d2-upgrade-tech-tree-hud",
+      "label": "Upgrade tech tree HUD",
+      "doc": "Frame loop that waits for a click on the object named UPGRADE and opens the tech tree dialog with argument 0x2c.",
+      "machine": "ui-d2-upgrade-tech-tree-hud"
+    },
+    {
+      "id": "ui-d2-wache-interior-hud",
+      "label": "Wache interior HUD",
+      "doc": "Frame loop of the guard house interior. With UI flag 0x200 it offers the mercenary book and the weapon rack.",
+      "machine": "ui-d2-wache-interior-hud"
+    },
+    {
+      "id": "ui-d2-wachhof-regen-menu",
+      "label": "Wachhof regeneration menu",
+      "doc": "Frame loop of the guard yard. Three hotspots (target, night, regeneration) all open the worker training dialog. Registration and the click test both need UI flag 0x200.",
+      "machine": "ui-d2-wachhof-regen-menu"
+    },
+    {
+      "id": "ui-d2-wachstube-menu",
+      "label": "Wachstube menu",
+      "doc": "Frame loop of the guard room. Flag 0x200 gives equipment and regeneration, flag 0x400 gives storage and transport.",
+      "machine": "ui-d2-wachstube-menu"
+    },
+    {
+      "id": "ui-d2-wachstube-regen-menu",
+      "label": "Wachstube regeneration menu",
+      "doc": "Frame loop with two hotspots (strings at 0x6aa3b0 and 0x6ab2a0) that both open the worker training dialog. Registration and the click test both need UI flag 0x200.",
+      "machine": "ui-d2-wachstube-regen-menu"
+    },
+    {
+      "id": "ui-d2-workshop-book-hud",
+      "label": "Workshop book HUD",
+      "doc": "Frame loop that offers only the master certificate and the staff book, both registered every frame without a flag test.",
+      "machine": "ui-d2-workshop-book-hud"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-brauen-menu",
+      "event": "to-ui-d2-brauen-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-brauen-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Brauerei contact menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-building-worker-row",
+      "event": "to-ui-d2-building-worker-row",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-building-worker-row",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building panel worker row has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-ernten-hover",
+      "event": "to-ui-d2-ernten-hover",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-ernten-hover",
+      "to": "idle",
+      "event": "done",
+      "doc": "Ernten hover and order has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-friedhof-actions",
+      "event": "to-ui-d2-friedhof-actions",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-friedhof-actions",
+      "to": "idle",
+      "event": "done",
+      "doc": "Friedhof action menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-friedhof-interior-hud",
+      "event": "to-ui-d2-friedhof-interior-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-friedhof-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Friedhof interior menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-friedhof-seance-menu",
+      "event": "to-ui-d2-friedhof-seance-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-friedhof-seance-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Friedhof seance menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-friedhof-kapelle-menu",
+      "event": "to-ui-d2-friedhof-kapelle-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-friedhof-kapelle-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Friedhofskapelle menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-graveyard-dialog",
+      "event": "to-ui-d2-graveyard-dialog",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-graveyard-dialog",
+      "to": "idle",
+      "event": "done",
+      "doc": "Graveyard grave entry has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-holzfaeller-interior-hud",
+      "event": "to-ui-d2-holzfaeller-interior-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-holzfaeller-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Holzfaeller interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-worker-overlay-slot",
+      "event": "to-ui-d2-worker-overlay-slot",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-worker-overlay-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Personalbuch worker location link has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-produktion-panel",
+      "event": "to-ui-d2-produktion-panel",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-produktion-panel",
+      "to": "idle",
+      "event": "done",
+      "doc": "Produktion panel elements has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-produktion-slot-tile",
+      "event": "to-ui-d2-produktion-slot-tile",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-produktion-slot-tile",
+      "to": "idle",
+      "event": "done",
+      "doc": "Produktion slot tile elements has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-produktion-stock-slot",
+      "event": "to-ui-d2-produktion-stock-slot",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-produktion-stock-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Produktion stock grid slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-steinbruch-interior-hud",
+      "event": "to-ui-d2-steinbruch-interior-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-steinbruch-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Steinbruch interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-steinmetz-menu",
+      "event": "to-ui-d2-steinmetz-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-steinmetz-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Steinmetz menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tischlerei-interior-hud",
+      "event": "to-ui-d2-tischlerei-interior-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-tischlerei-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tischlerei interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-training-row",
+      "event": "to-ui-d2-training-row",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-training-row",
+      "to": "idle",
+      "event": "done",
+      "doc": "Training dialog unit row has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-tutorial-schmiede-hud",
+      "event": "to-ui-d2-tutorial-schmiede-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-tutorial-schmiede-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tutorial Schmiede HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-upgrade-tech-tree-hud",
+      "event": "to-ui-d2-upgrade-tech-tree-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-upgrade-tech-tree-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Upgrade tech tree HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wache-interior-hud",
+      "event": "to-ui-d2-wache-interior-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-wache-interior-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wache interior HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wachhof-regen-menu",
+      "event": "to-ui-d2-wachhof-regen-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-wachhof-regen-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wachhof regeneration menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wachstube-menu",
+      "event": "to-ui-d2-wachstube-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-wachstube-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wachstube menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-wachstube-regen-menu",
+      "event": "to-ui-d2-wachstube-regen-menu",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-wachstube-regen-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "Wachstube regeneration menu has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-workshop-book-hud",
+      "event": "to-ui-d2-workshop-book-hud",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "ui-d2-workshop-book-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Workshop book HUD has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

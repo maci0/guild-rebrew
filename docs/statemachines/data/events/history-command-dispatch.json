@@ -1,0 +1,1040 @@
+{
+  "id": "history-command-dispatch",
+  "title": "Chronicle command line",
+  "level": 3,
+  "parent": "history-text-reader",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "The third label of a chronicle entry is a command line with space separated words. hst_ParseCommandline_2nd_Pass looks each word up in a table of 27 command names and calls the handler, which changes the town: fires, sieges, taxes, laws, punishments. Commands may name a person slot of the group that the entry text filled before.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c",
+      "function": "hst_ParseCommandline_2nd_Pass",
+      "module": "GOLDTL",
+      "va": "0x004b2670",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c",
+      "function": "hst_ParseCommandline_1st_Pass",
+      "module": "GOLDTL",
+      "va": "0x004b24c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleFest.c",
+      "function": "hst_HandleFest",
+      "module": "GOLDTL",
+      "va": "0x004aff10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c",
+      "function": "hst_HandleBelagerungStart",
+      "module": "GOLDTL",
+      "va": "0x004affc0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c",
+      "function": "hst_HandleAufstand",
+      "module": "GOLDTL",
+      "va": "0x004b0070",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c",
+      "function": "hst_CmdBrand",
+      "module": "GOLDTL",
+      "va": "0x004b0100",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c",
+      "function": "hst_HandleWirbelsturm",
+      "module": "GOLDTL",
+      "va": "0x004b0190",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c",
+      "function": "hst_CmdStadtkasse",
+      "module": "GOLDTL",
+      "va": "0x004b0220",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c",
+      "function": "hst_HandleVermoegenSteuer",
+      "module": "GOLDTL",
+      "va": "0x004b03e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c",
+      "function": "hst_HandleVermoegen",
+      "module": "GOLDTL",
+      "va": "0x004b04a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c",
+      "function": "hst_HandleAnsehenBeiAmtstraegern",
+      "module": "GOLDTL",
+      "va": "0x004b05e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c",
+      "function": "hst_HandleKillPlayer",
+      "module": "GOLDTL",
+      "va": "0x004b0720",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleStrafeHinrichtung",
+      "module": "GOLDTL",
+      "va": "0x004b0780",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c",
+      "function": "hst_HandleStrafeKerker",
+      "module": "GOLDTL",
+      "va": "0x004b0a20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c",
+      "function": "hst_CmdAmtstraegerInventarPlus",
+      "module": "GOLDTL",
+      "va": "0x004b0a90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c",
+      "function": "hst_HandleGesetz",
+      "module": "GOLDTL",
+      "va": "0x004b0b30",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c",
+      "function": "hst_HandleGesetzRel",
+      "module": "GOLDTL",
+      "va": "0x004b0c90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c",
+      "function": "cm_ParseChurchDebugArgument",
+      "module": "GOLDTL",
+      "va": "0x004b0e80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleAufruhr.c",
+      "function": "hst_HandleAufruhr",
+      "module": "GOLDTL",
+      "va": "0x004b1110",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_HandleGildensitzeBrach.c",
+      "function": "hst_HandleGildensitzeBrach",
+      "module": "GOLDTL",
+      "va": "0x004b11a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
+      "function": "hst_AdjustMarketCategoryPrices",
+      "module": "GOLDTL",
+      "va": "0x004b1320",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c",
+      "function": "he_ScheduleSellObjektForPersons",
+      "module": "GOLDTL",
+      "va": "0x004b1740",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdSoeldnerMarodieren.c",
+      "function": "hst_CmdSoeldnerMarodieren",
+      "module": "GOLDTL",
+      "va": "0x004b1820",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdFernhandelRaubritter.c",
+      "function": "hst_CmdFernhandelRaubritter",
+      "module": "GOLDTL",
+      "va": "0x004b1900",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_SendPlayerRoundNotice.c",
+      "function": "hst_SendPlayerRoundNotice",
+      "module": "GOLDTL",
+      "va": "0x004b19c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_SendPlayerMorningEvents.c",
+      "function": "gm_SendPlayerMorningEvents",
+      "module": "GOLDTL",
+      "va": "0x004b1a90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_TriggerDueEvent.c",
+      "function": "hst_TriggerDueEvent",
+      "module": "GOLDTL",
+      "va": "0x004b1b60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c",
+      "function": "gm_ParsePlagueCommand",
+      "module": "GOLDTL",
+      "va": "0x004b1d10",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_CmdInventarPlus.c",
+      "function": "hst_CmdInventarPlus",
+      "module": "GOLDTL",
+      "va": "0x004b1dd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 27,
+      "values": {
+        "0": "FEST",
+        "1": "BELAGERUNG_START",
+        "2": "AUFSTAND",
+        "3": "BRAND",
+        "4": "WIRBELSTURM",
+        "5": "STADTKASSE",
+        "6": "VERMOEGEN_STEUER",
+        "7": "VERMOEGEN",
+        "8": "ANSEHEN_BEI_AMTSTRAEGERN",
+        "9": "KILL_PLAYER",
+        "10": "STRAFE_HINRICHTUNG",
+        "11": "STRAFE_KERKER",
+        "12": "AMTSTRAEGER_INVENTAR_PLUS",
+        "13": "GESETZ",
+        "14": "GESETZ_REL",
+        "15": "GLAUBENSWECHSEL",
+        "16": "AUFRUHR",
+        "17": "GILDENSITZE_BRACH",
+        "18": "NACHFRAGE",
+        "19": "SOELDNER_PLUENDERN",
+        "20": "SOELDNER_MARODIEREN",
+        "21": "FERNHANDEL_RAUBRITTER",
+        "22": "SPENDE_ANSEHEN",
+        "23": "BETEILIGUNG",
+        "24": "KOMMENTARE",
+        "25": "PEST",
+        "26": "INVENTAR_PLUS",
+        "27": "unknown word"
+      },
+      "doc": "Index of the command word in hst_CommandNames."
+    },
+    {
+      "name": "group_given",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The line starts with a _SET or _USE group tag."
+    },
+    {
+      "name": "group_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The group number is 0 to 3 and the group is in use."
+    },
+    {
+      "name": "executed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Commands handed to a handler on this line."
+    }
+  ],
+  "events": [
+    {
+      "id": "parse",
+      "label": "hst_ParseCommandline_2nd_Pass(label)",
+      "doc": "The chronicle entry has been built and its command line is executed."
+    },
+    {
+      "id": "word",
+      "label": "word complete",
+      "doc": "A space or the end of the line completes a command word."
+    },
+    {
+      "id": "end",
+      "label": "end of line",
+      "doc": "The command line has been read completely."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No command line",
+      "doc": "No chronicle entry is being executed."
+    },
+    {
+      "id": "scan",
+      "label": "Reading words",
+      "doc": "The line is read word by word. A word may start with <n>_USE to name one of the eight person slots; slot 8 stands for no slot."
+    },
+    {
+      "id": "lookup",
+      "label": "Find the command",
+      "doc": "The word is compared with the 27 command names in table order.",
+      "kind": "choice"
+    },
+    {
+      "id": "fest",
+      "label": "FEST",
+      "value": "0",
+      "doc": "A town festival (Stadtfest) is scheduled for 12:00 if the number after the dash is positive."
+    },
+    {
+      "id": "belagerung-start",
+      "label": "BELAGERUNG_START",
+      "value": "1",
+      "doc": "A siege (Belagerung) begins. One event of kind 0x7f is sent for every player person at 8:00."
+    },
+    {
+      "id": "aufstand",
+      "label": "AUFSTAND",
+      "value": "2",
+      "doc": "An uprising (Aufstand) in the town: event kind 0x7d with variant 1 at 8:00."
+    },
+    {
+      "id": "brand",
+      "label": "BRAND",
+      "value": "3",
+      "doc": "A great fire (HE_EVT_GROSS_BRAND) breaks out at 7:00."
+    },
+    {
+      "id": "wirbelsturm",
+      "label": "WIRBELSTURM",
+      "value": "4",
+      "doc": "A tornado (Wirbelsturm) strikes the town at 16:00."
+    },
+    {
+      "id": "stadtkasse",
+      "label": "STADTKASSE",
+      "value": "5",
+      "doc": "The town treasury (Stadtkasse) gains or loses a percentage of its money."
+    },
+    {
+      "id": "vermoegen-steuer",
+      "label": "VERMOEGEN_STEUER",
+      "value": "6",
+      "doc": "A wealth tax: every active person pays the given percentage of his fortune into the town treasury."
+    },
+    {
+      "id": "vermoegen",
+      "label": "VERMOEGEN",
+      "value": "7",
+      "doc": "The person of the slot gains or loses a percentage of his cash.",
+      "machine": "history-signed-person-command"
+    },
+    {
+      "id": "ansehen-amtstraeger",
+      "label": "ANSEHEN_BEI_AMTSTRAEGERN",
+      "value": "8",
+      "doc": "The reputation (Ansehen) of the slot's person with all office holders rises or falls by twice the given number.",
+      "machine": "history-signed-person-command"
+    },
+    {
+      "id": "kill-player",
+      "label": "KILL_PLAYER",
+      "value": "9",
+      "doc": "The person of the slot dies: his health is reduced to below zero."
+    },
+    {
+      "id": "strafe-hinrichtung",
+      "label": "STRAFE_HINRICHTUNG",
+      "value": "10",
+      "doc": "The person of the slot is sentenced to death and a public execution is scheduled.",
+      "machine": "history-execution-command"
+    },
+    {
+      "id": "strafe-kerker",
+      "label": "STRAFE_KERKER",
+      "value": "11",
+      "doc": "The person of the slot is sent to the dungeon (Kerker). The given number is written to his attribute 0x1b1; its unit was not established."
+    },
+    {
+      "id": "amtstraeger-inventar",
+      "label": "AMTSTRAEGER_INVENTAR_PLUS",
+      "value": "12",
+      "doc": "Every office holder receives one piece of the named object."
+    },
+    {
+      "id": "gesetz",
+      "label": "GESETZ",
+      "value": "13",
+      "doc": "A law (Gesetz) is set to a fixed value.",
+      "machine": "history-law-command"
+    },
+    {
+      "id": "gesetz-rel",
+      "label": "GESETZ_REL",
+      "value": "14",
+      "doc": "A law is meant to be raised or lowered relative to its current value.",
+      "machine": "history-law-command"
+    },
+    {
+      "id": "glaubenswechsel",
+      "label": "GLAUBENSWECHSEL",
+      "value": "15",
+      "doc": "A share of the Catholic or Protestant population changes its faith, in batches of at most eight people."
+    },
+    {
+      "id": "aufruhr",
+      "label": "AUFRUHR",
+      "value": "16",
+      "doc": "Unrest (Aufruhr) in the town: event kind 0x7d with variant 0 at 8:00."
+    },
+    {
+      "id": "gildensitze-brach",
+      "label": "GILDENSITZE_BRACH",
+      "value": "17",
+      "doc": "The guild seats lie idle: office commands go out for the occupied guild master offices 0x1e to 0x21 and event kind 0x80 is sent for the town."
+    },
+    {
+      "id": "nachfrage",
+      "label": "NACHFRAGE",
+      "value": "18",
+      "doc": "Demand (Nachfrage) for weapons, books or finished goods changes, and market prices follow.",
+      "machine": "history-demand-command"
+    },
+    {
+      "id": "soeldner-pluendern",
+      "label": "SOELDNER_PLUENDERN",
+      "value": "19",
+      "doc": "Mercenaries loot the town: every living person gets the event HE_EVT_SOELDNER_PLUENDERN between 10:00 and 13:00."
+    },
+    {
+      "id": "soeldner-marodieren",
+      "label": "SOELDNER_MARODIEREN",
+      "value": "20",
+      "doc": "Mercenaries maraud: every living person gets the event HE_EVT_SOELDNER_MARODIEREN between 13:00 and 16:00."
+    },
+    {
+      "id": "raubritter",
+      "label": "FERNHANDEL_RAUBRITTER",
+      "value": "21",
+      "doc": "Robber barons (Raubritter) threaten long distance trade in one compass direction or in all of them."
+    },
+    {
+      "id": "spende",
+      "label": "SPENDE_ANSEHEN",
+      "value": "22",
+      "doc": "Up to eight players are asked at 12:00 for a donation (Spende) that affects their reputation."
+    },
+    {
+      "id": "beteiligung",
+      "label": "BETEILIGUNG",
+      "value": "23",
+      "doc": "Up to eight players get a message at 10:00 that offers them a share (Beteiligung) in an undertaking."
+    },
+    {
+      "id": "kommentare",
+      "label": "KOMMENTARE",
+      "value": "24",
+      "doc": "Commentary for the entry's date is looked up, and if there is some the event HE_EVT_KOMMENTARE is sent."
+    },
+    {
+      "id": "pest",
+      "label": "PEST",
+      "value": "25",
+      "doc": "The plague (Pest) reaches the town at 11:00 with a strength of 1 to 10."
+    },
+    {
+      "id": "inventar-plus",
+      "label": "INVENTAR_PLUS",
+      "value": "26",
+      "doc": "The person of the slot receives one piece of the named object."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "parse",
+      "guard": "group_given && !group_ok",
+      "returns": "0",
+      "doc": "The line refers to a person group that does not exist or was never filled, so none of its commands run.",
+      "src": "hst_ParseCommandline_1st_Pass.c:626"
+    },
+    {
+      "from": "idle",
+      "to": "scan",
+      "event": "parse",
+      "doc": "The group is found (or none is needed) and the commands are read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:638"
+    },
+    {
+      "from": "scan",
+      "to": "lookup",
+      "event": "word",
+      "doc": "A complete word is looked up in the command table.",
+      "src": "hst_ParseCommandline_1st_Pass.c:658"
+    },
+    {
+      "from": "scan",
+      "to": "idle",
+      "event": "end",
+      "returns": "1",
+      "doc": "All effects of the chronicle entry have been started.",
+      "src": "hst_ParseCommandline_1st_Pass.c:701"
+    },
+    {
+      "from": "lookup",
+      "to": "fest",
+      "guard": "cmd == 0",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleFest"
+      ],
+      "doc": "The word FEST calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleFest.c:14"
+    },
+    {
+      "from": "lookup",
+      "to": "belagerung-start",
+      "guard": "cmd == 1",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleBelagerungStart"
+      ],
+      "doc": "The word BELAGERUNG_START calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleBelagerungStart.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "aufstand",
+      "guard": "cmd == 2",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleAufstand"
+      ],
+      "doc": "The word AUFSTAND calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleAufstand.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "brand",
+      "guard": "cmd == 3",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdBrand"
+      ],
+      "doc": "The word BRAND calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdBrand.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "wirbelsturm",
+      "guard": "cmd == 4",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleWirbelsturm"
+      ],
+      "doc": "The word WIRBELSTURM calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleWirbelsturm.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "stadtkasse",
+      "guard": "cmd == 5",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdStadtkasse"
+      ],
+      "doc": "The word STADTKASSE calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdStadtkasse.c:15"
+    },
+    {
+      "from": "lookup",
+      "to": "vermoegen-steuer",
+      "guard": "cmd == 6",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleVermoegenSteuer"
+      ],
+      "doc": "The word VERMOEGEN_STEUER calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleVermoegenSteuer.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "vermoegen",
+      "guard": "cmd == 7",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleVermoegen"
+      ],
+      "doc": "The word VERMOEGEN calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleVermoegen.c:14"
+    },
+    {
+      "from": "lookup",
+      "to": "ansehen-amtstraeger",
+      "guard": "cmd == 8",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleAnsehenBeiAmtstraegern"
+      ],
+      "doc": "The word ANSEHEN_BEI_AMTSTRAEGERN calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleAnsehenBeiAmtstraegern.c:16"
+    },
+    {
+      "from": "lookup",
+      "to": "kill-player",
+      "guard": "cmd == 9",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleKillPlayer"
+      ],
+      "doc": "The word KILL_PLAYER calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleKillPlayer.c:11"
+    },
+    {
+      "from": "lookup",
+      "to": "strafe-hinrichtung",
+      "guard": "cmd == 10",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleStrafeHinrichtung"
+      ],
+      "doc": "The word STRAFE_HINRICHTUNG calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_person_token_handlers.c:1022"
+    },
+    {
+      "from": "lookup",
+      "to": "strafe-kerker",
+      "guard": "cmd == 11",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleStrafeKerker"
+      ],
+      "doc": "The word STRAFE_KERKER calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleStrafeKerker.c:15"
+    },
+    {
+      "from": "lookup",
+      "to": "amtstraeger-inventar",
+      "guard": "cmd == 12",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdAmtstraegerInventarPlus"
+      ],
+      "doc": "The word AMTSTRAEGER_INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdAmtstraegerInventarPlus.c:14"
+    },
+    {
+      "from": "lookup",
+      "to": "gesetz",
+      "guard": "cmd == 13",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleGesetz"
+      ],
+      "doc": "The word GESETZ calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleGesetz.c:25"
+    },
+    {
+      "from": "lookup",
+      "to": "gesetz-rel",
+      "guard": "cmd == 14",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleGesetzRel"
+      ],
+      "doc": "The word GESETZ_REL calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleGesetzRel.c:27"
+    },
+    {
+      "from": "lookup",
+      "to": "glaubenswechsel",
+      "guard": "cmd == 15",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "cm_ParseChurchDebugArgument"
+      ],
+      "doc": "The word GLAUBENSWECHSEL calls its handler. The text after the name is passed on as its argument.",
+      "src": "cm_ParseChurchDebugArgument.c:27"
+    },
+    {
+      "from": "lookup",
+      "to": "aufruhr",
+      "guard": "cmd == 16",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleAufruhr"
+      ],
+      "doc": "The word AUFRUHR calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleAufruhr.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "gildensitze-brach",
+      "guard": "cmd == 17",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_HandleGildensitzeBrach"
+      ],
+      "doc": "The word GILDENSITZE_BRACH calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_HandleGildensitzeBrach.c:25"
+    },
+    {
+      "from": "lookup",
+      "to": "nachfrage",
+      "guard": "cmd == 18",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_AdjustMarketCategoryPrices"
+      ],
+      "doc": "The word NACHFRAGE calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_AdjustMarketCategoryPrices.c:33"
+    },
+    {
+      "from": "lookup",
+      "to": "soeldner-pluendern",
+      "guard": "cmd == 19",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "he_ScheduleSellObjektForPersons"
+      ],
+      "doc": "The word SOELDNER_PLUENDERN calls its handler. The text after the name is passed on as its argument.",
+      "src": "he_ScheduleSellObjektForPersons.c:25"
+    },
+    {
+      "from": "lookup",
+      "to": "soeldner-marodieren",
+      "guard": "cmd == 20",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdSoeldnerMarodieren"
+      ],
+      "doc": "The word SOELDNER_MARODIEREN calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdSoeldnerMarodieren.c:18"
+    },
+    {
+      "from": "lookup",
+      "to": "raubritter",
+      "guard": "cmd == 21",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdFernhandelRaubritter"
+      ],
+      "doc": "The word FERNHANDEL_RAUBRITTER calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdFernhandelRaubritter.c:14"
+    },
+    {
+      "from": "lookup",
+      "to": "spende",
+      "guard": "cmd == 22",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_SendPlayerRoundNotice"
+      ],
+      "doc": "The word SPENDE_ANSEHEN calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_SendPlayerRoundNotice.c:22"
+    },
+    {
+      "from": "lookup",
+      "to": "beteiligung",
+      "guard": "cmd == 23",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "gm_SendPlayerMorningEvents"
+      ],
+      "doc": "The word BETEILIGUNG calls its handler. The text after the name is passed on as its argument.",
+      "src": "gm_SendPlayerMorningEvents.c:22"
+    },
+    {
+      "from": "lookup",
+      "to": "kommentare",
+      "guard": "cmd == 24",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_TriggerDueEvent"
+      ],
+      "doc": "The word KOMMENTARE calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_TriggerDueEvent.c:29"
+    },
+    {
+      "from": "lookup",
+      "to": "pest",
+      "guard": "cmd == 25",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "gm_ParsePlagueCommand"
+      ],
+      "doc": "The word PEST calls its handler. The text after the name is passed on as its argument.",
+      "src": "gm_ParsePlagueCommand.c:11"
+    },
+    {
+      "from": "lookup",
+      "to": "inventar-plus",
+      "guard": "cmd == 26",
+      "actions": [
+        "executed = executed + 1"
+      ],
+      "calls": [
+        "hst_CmdInventarPlus"
+      ],
+      "doc": "The word INVENTAR_PLUS calls its handler. The text after the name is passed on as its argument.",
+      "src": "hst_CmdInventarPlus.c:13"
+    },
+    {
+      "from": "lookup",
+      "to": "scan",
+      "doc": "An unknown word is skipped without an error.",
+      "src": "hst_ParseCommandline_1st_Pass.c:662"
+    },
+    {
+      "from": "fest",
+      "to": "scan",
+      "doc": "The handler for FEST has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "belagerung-start",
+      "to": "scan",
+      "doc": "The handler for BELAGERUNG_START has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "aufstand",
+      "to": "scan",
+      "doc": "The handler for AUFSTAND has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "brand",
+      "to": "scan",
+      "doc": "The handler for BRAND has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "wirbelsturm",
+      "to": "scan",
+      "doc": "The handler for WIRBELSTURM has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "stadtkasse",
+      "to": "scan",
+      "doc": "The handler for STADTKASSE has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "vermoegen-steuer",
+      "to": "scan",
+      "doc": "The handler for VERMOEGEN_STEUER has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "vermoegen",
+      "to": "scan",
+      "doc": "The handler for VERMOEGEN has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "ansehen-amtstraeger",
+      "to": "scan",
+      "doc": "The handler for ANSEHEN_BEI_AMTSTRAEGERN has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "kill-player",
+      "to": "scan",
+      "doc": "The handler for KILL_PLAYER has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "strafe-hinrichtung",
+      "to": "scan",
+      "doc": "The handler for STRAFE_HINRICHTUNG has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "strafe-kerker",
+      "to": "scan",
+      "doc": "The handler for STRAFE_KERKER has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "amtstraeger-inventar",
+      "to": "scan",
+      "doc": "The handler for AMTSTRAEGER_INVENTAR_PLUS has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "gesetz",
+      "to": "scan",
+      "doc": "The handler for GESETZ has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "gesetz-rel",
+      "to": "scan",
+      "doc": "The handler for GESETZ_REL has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "glaubenswechsel",
+      "to": "scan",
+      "doc": "The handler for GLAUBENSWECHSEL has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "aufruhr",
+      "to": "scan",
+      "doc": "The handler for AUFRUHR has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "gildensitze-brach",
+      "to": "scan",
+      "doc": "The handler for GILDENSITZE_BRACH has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "nachfrage",
+      "to": "scan",
+      "doc": "The handler for NACHFRAGE has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "soeldner-pluendern",
+      "to": "scan",
+      "doc": "The handler for SOELDNER_PLUENDERN has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "soeldner-marodieren",
+      "to": "scan",
+      "doc": "The handler for SOELDNER_MARODIEREN has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "raubritter",
+      "to": "scan",
+      "doc": "The handler for FERNHANDEL_RAUBRITTER has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "spende",
+      "to": "scan",
+      "doc": "The handler for SPENDE_ANSEHEN has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "beteiligung",
+      "to": "scan",
+      "doc": "The handler for BETEILIGUNG has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "kommentare",
+      "to": "scan",
+      "doc": "The handler for KOMMENTARE has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "pest",
+      "to": "scan",
+      "doc": "The handler for PEST has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    },
+    {
+      "from": "inventar-plus",
+      "to": "scan",
+      "doc": "The handler for INVENTAR_PLUS has returned. Its result is ignored and the next word is read.",
+      "src": "hst_ParseCommandline_1st_Pass.c:664"
+    }
+  ],
+  "notes": [
+    "The handler table (GOLDTL 0x00680798, 27 pointers) was read from the binary and matched to function names.",
+    "Names are compared by prefix in table order. VERMOEGEN_STEUER stands before VERMOEGEN, so it is found. GESETZ stands before GESETZ_REL, so the word GESETZ_REL-... matches GESETZ first, whose handler rejects it because the next character is not a dash. STRAFE_KERKER and AMTSTRAEGER_INVENTAR_PLUS are not affected.",
+    "The numeric event kinds 0x7d, 0x7f, 0x80 and 0x81 lie outside the 115 entry name table he_ActionNames, so their names are unknown.",
+    "hst_HandleStadtkasse is not this command: it fills the STADTKASSE placeholder in texts (see history-context-dispatch).",
+    "This machine has 30 states because the table has 27 handlers."
+  ]
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 438 410" width="438" height="410" role="img" aria-labelledby="t d" data-machine="cm-building-upgrade-level" data-body="0 74 438 336">
+<title id="t">Building upgrade step (command 0x3a)</title><desc id="d">Command 0x3a raises a building by one level. The building's type id is incremented, which selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="438" height="410" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · commands · 2 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Building upgrade step (command 0x3a)</text>
+<line class="fa-rule" x1="24" y1="66" x2="203" y2="66"/><line class="fa-rule" x1="235" y1="66" x2="414" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="219.0" cy="66.0" r="7"/><circle cx="219.0" cy="66.0" r="2.4"/><line x1="226.0" y1="66.0" x2="229.0" y2="66.0"/><line x1="223.9" y1="70.9" x2="226.1" y2="73.1"/><line x1="219.0" y1="73.0" x2="219.0" y2="76.0"/><line x1="214.1" y1="70.9" x2="211.9" y2="73.1"/><line x1="212.0" y1="66.0" x2="209.0" y2="66.0"/><line x1="214.1" y1="61.1" x2="211.9" y2="58.9"/><line x1="219.0" y1="59.0" x2="219.0" y2="56.0"/><line x1="223.9" y1="61.1" x2="226.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M316.0,40.0 C316.0,40.0 316.0,62.0 316.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,40.0 C316.0,40.0 316.0,62.0 316.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M217.0,103.6 C207.0,103.6 204.0,105.8 204.0,108.0 C204.0,110.2 207.0,112.4 217.0,112.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,103.6 C207.0,103.6 204.0,105.8 204.0,108.0 C204.0,110.2 207.0,112.4 217.0,112.4"/>
+<rect class="fa-lbg" x="129.0" y="84.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="165.0" y="98.0" text-anchor="middle">upgrade</text>
+<text class="fa-gd" x="165.0" y="112.0" text-anchor="middle">[!found]</text>
+<text class="fa-ac" x="165.0" y="126.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M316.0,130.0 C316.0,154.0 316.0,177.0 316.0,200.0 C316.0,223.0 316.0,246.0 316.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,130.0 C316.0,154.0 316.0,177.0 316.0,200.0 C316.0,223.0 316.0,246.0 316.0,268.0"/>
+<rect class="fa-lbg" x="232.0" y="176.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="316.0" y="190.0" text-anchor="middle">upgrade</text>
+<text class="fa-gd" x="316.0" y="204.0" text-anchor="middle">[level + 1 &gt;= max_level]</text>
+<text class="fa-ac" x="316.0" y="218.0" text-anchor="middle">/ level++ …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M217.0,94.8 C115.0,94.8 112.0,101.4 112.0,108.0 C112.0,114.6 115.0,121.2 217.0,121.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,94.8 C115.0,94.8 112.0,101.4 112.0,108.0 C112.0,114.6 115.0,121.2 217.0,121.2"/>
+<rect class="fa-lbg" x="24.0" y="91.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="105.0" text-anchor="middle">upgrade</text>
+<text class="fa-ac" x="66.5" y="119.0" text-anchor="middle">/ level++ …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M241.0,282.7 C231.0,282.7 228.0,286.3 228.0,290.0 C228.0,293.7 231.0,297.3 241.0,297.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M241.0,282.7 C231.0,282.7 228.0,286.3 228.0,290.0 C228.0,293.7 231.0,297.3 241.0,297.3"/>
+<rect class="fa-lbg" x="153.0" y="273.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="189.0" y="287.0" text-anchor="middle">upgrade</text>
+<text class="fa-ac" x="189.0" y="301.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="316" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="upgradable">
+<rect x="217" y="86" width="197" height="44" rx="22"/>
+<text x="315.5" y="113" text-anchor="middle">Below highest level</text>
+</g>
+<g class="fa-state" data-id="top">
+<rect x="241" y="268" width="150" height="44" rx="22"/>
+<text x="316" y="295" text-anchor="middle">Highest level</text>
+</g>
+</g></svg>

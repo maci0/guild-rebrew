@@ -1,0 +1,151 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1199 1008" width="1199" height="1008" role="img" aria-labelledby="t d" data-machine="ui-d2-building-upgrade-dialog" data-body="0 74 1199 934">
+<title id="t">Building upgrade request</title><desc id="d">Check chain for upgrading a Gebaeude (building) to its next level. Each failed check ends with a message box; a confirmed and affordable upgrade sends the building_upgrade request.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1199" height="1008" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · ui · 12 states · 14 transitions</text>
+<text class="fa-title" x="24" y="53">Building upgrade request</text>
+<line class="fa-rule" x1="24" y1="66" x2="583.5" y2="66"/><line class="fa-rule" x1="615.5" y1="66" x2="1175" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="599.5" cy="66.0" r="7"/><circle cx="599.5" cy="66.0" r="2.4"/><line x1="606.5" y1="66.0" x2="609.5" y2="66.0"/><line x1="604.4" y1="70.9" x2="606.6" y2="73.1"/><line x1="599.5" y1="73.0" x2="599.5" y2="76.0"/><line x1="594.6" y1="70.9" x2="592.4" y2="73.1"/><line x1="592.5" y1="66.0" x2="589.5" y2="66.0"/><line x1="594.6" y1="61.1" x2="592.4" y2="58.9"/><line x1="599.5" y1="59.0" x2="599.5" y2="56.0"/><line x1="604.4" y1="61.1" x2="606.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M319.0,128.0 C319.0,150.0 319.0,169.5 319.0,189.0 C319.0,208.5 319.0,228.0 319.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,128.0 C319.0,150.0 319.0,169.5 319.0,189.0 C319.0,208.5 319.0,228.0 319.0,250.0"/>
+<rect class="fa-lbg" x="279.0" y="172.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="318.5" y="186.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="318.5" y="200.0" text-anchor="middle">/ sent = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M284.0,294.0 C130.0,316.0 130.0,327.0 130.0,336.2 C130.0,345.3 130.0,352.7 130.0,360.0 C130.0,367.3 130.0,374.7 130.0,383.8 C130.0,393.0 130.0,404.0 127.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M284.0,294.0 C130.0,316.0 130.0,327.0 130.0,336.2 C130.0,345.3 130.0,352.7 130.0,360.0 C130.0,367.3 130.0,374.7 130.0,383.8 C130.0,393.0 130.0,404.0 127.0,426.0"/>
+<rect class="fa-lbg" x="78.0" y="350.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="130.0" y="364.0" text-anchor="middle">[at_max_level]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M355.0,294.0 C520.0,316.0 520.0,327.0 520.0,338.0 C520.0,349.0 520.0,360.0 520.0,373.7 C520.0,387.5 520.0,404.0 520.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M355.0,294.0 C520.0,316.0 520.0,327.0 520.0,338.0 C520.0,349.0 520.0,360.0 520.0,373.7 C520.0,387.5 520.0,404.0 520.0,426.0"/>
+<rect class="fa-lbg" x="455.0" y="350.0" width="130" height="20" rx="4"/>
+<text class="fa-gd" x="520.0" y="364.0" text-anchor="middle">[all_controllable]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M319.0,294.0 C319.0,294.0 319.0,316.0 319.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,294.0 C319.0,294.0 319.0,316.0 319.0,338.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M283.0,382.0 C305.0,404.0 305.0,415.0 305.0,426.0 C305.0,437.0 305.0,448.0 305.0,461.8 C305.0,475.5 305.0,492.0 305.0,514.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M283.0,382.0 C305.0,404.0 305.0,415.0 305.0,426.0 C305.0,437.0 305.0,448.0 305.0,461.8 C305.0,475.5 305.0,492.0 305.0,514.0"/>
+<rect class="fa-lbg" x="259.0" y="438.0" width="91" height="20" rx="4"/>
+<text class="fa-gd" x="304.5" y="452.0" text-anchor="middle">[!can_build]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M354.0,382.0 C354.0,382.0 415.5,404.0 477.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M354.0,382.0 C354.0,382.0 415.5,404.0 477.0,426.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M477.0,470.0 C477.0,492.0 477.0,514.0 477.0,536.0 C477.0,558.0 477.0,580.0 477.0,602.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M477.0,470.0 C477.0,492.0 477.0,514.0 477.0,536.0 C477.0,558.0 477.0,580.0 477.0,602.0"/>
+<rect class="fa-lbg" x="437.0" y="526.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="476.5" y="540.0" text-anchor="middle">[!site_ok]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M520.0,470.0 C520.0,470.0 704.5,492.0 725.0,514.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M520.0,470.0 C520.0,470.0 704.5,492.0 725.0,514.0"/>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M705.0,558.0 C705.0,580.0 705.0,602.0 705.0,624.0 C705.0,646.0 705.0,668.0 705.0,690.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M705.0,558.0 C705.0,580.0 705.0,602.0 705.0,624.0 C705.0,646.0 705.0,668.0 705.0,690.0"/>
+<rect class="fa-lbg" x="621.0" y="614.0" width="168" height="20" rx="4"/>
+<text class="fa-gd" x="705.0" y="628.0" text-anchor="middle">[kind == 3 || kind == 5]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M744.0,558.0 C811.0,580.0 811.0,591.0 811.0,600.2 C811.0,609.3 811.0,616.7 811.0,624.0 C811.0,631.3 811.0,638.7 811.0,647.8 C811.0,657.0 811.0,668.0 913.0,690.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M744.0,558.0 C811.0,580.0 811.0,591.0 811.0,600.2 C811.0,609.3 811.0,616.7 811.0,624.0 C811.0,631.3 811.0,638.7 811.0,647.8 C811.0,657.0 811.0,668.0 913.0,690.0"/>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M935.0,734.0 C1069.0,756.0 1069.0,767.0 1069.0,776.2 C1069.0,785.3 1069.0,792.7 1069.0,800.0 C1069.0,807.3 1069.0,814.7 1069.0,823.8 C1069.0,833.0 1069.0,844.0 713.0,866.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M935.0,734.0 C1069.0,756.0 1069.0,767.0 1069.0,776.2 C1069.0,785.3 1069.0,792.7 1069.0,800.0 C1069.0,807.3 1069.0,814.7 1069.0,823.8 C1069.0,833.0 1069.0,844.0 713.0,866.0"/>
+<rect class="fa-lbg" x="962.0" y="783.0" width="213" height="34" rx="4"/>
+<text class="fa-gd" x="1068.5" y="797.0" text-anchor="middle">[confirm &amp;&amp; can_pay &amp;&amp; slot_ok]</text>
+<text class="fa-ac" x="1068.5" y="811.0" text-anchor="middle">/ sent = 1</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M890.0,734.0 C890.0,734.0 890.0,756.0 890.0,778.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M890.0,734.0 C890.0,734.0 890.0,756.0 890.0,778.0"/>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M668.0,734.0 C653.0,756.0 653.0,767.0 653.0,778.0 C653.0,789.0 653.0,800.0 653.0,813.7 C653.0,827.5 653.0,844.0 653.0,866.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M668.0,734.0 C653.0,756.0 653.0,767.0 653.0,778.0 C653.0,789.0 653.0,800.0 653.0,813.7 C653.0,827.5 653.0,844.0 653.0,866.0"/>
+<rect class="fa-lbg" x="530.0" y="783.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="652.5" y="797.0" text-anchor="middle">[confirm &amp;&amp; can_pay &amp;&amp; (kind == 3 …]</text>
+<text class="fa-ac" x="652.5" y="811.0" text-anchor="middle">/ sent = 1</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M741.0,734.0 C741.0,734.0 794.0,756.0 847.0,778.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M741.0,734.0 C741.0,734.0 794.0,756.0 847.0,778.0"/>
+</g>
+<circle class="fa-dot" cx="319" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="255" y="84" width="127" height="44" rx="22"/>
+<text x="318.5" y="111" text-anchor="middle">Not called</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-level">
+<rect x="248" y="250" width="142" height="44" rx="22"/>
+<text x="319" y="277" text-anchor="middle">Level limit?</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-permit">
+<rect x="212" y="338" width="213" height="44" rx="22"/>
+<text x="318.5" y="365" text-anchor="middle">May build next level?</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-site">
+<rect x="435" y="426" width="127" height="44" rx="22"/>
+<text x="498.5" y="453" text-anchor="middle">Site fits?</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-kind">
+<rect x="665" y="514" width="119" height="44" rx="22"/>
+<text x="724.5" y="541" text-anchor="middle">Who pays?</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-own">
+<rect x="845" y="690" width="135" height="44" rx="22"/>
+<text x="912.5" y="717" text-anchor="middle">Player pays</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-public">
+<rect x="594" y="690" width="221" height="44" rx="22"/>
+<text x="704.5" y="717" text-anchor="middle">Guild or treasury pays</text>
+</g>
+<g class="fa-state fa-final" data-id="max-level">
+<rect x="24" y="426" width="205" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="429.5" width="198" height="37" rx="18.5"/>
+<text x="126.5" y="453" text-anchor="middle">Refused: level limit</text>
+</g>
+<g class="fa-state fa-final" data-id="no-permit">
+<rect x="202" y="514" width="205" height="44" rx="22"/>
+<rect class="fa-inner" x="205.5" y="517.5" width="198" height="37" rx="18.5"/>
+<text x="304.5" y="541" text-anchor="middle">Refused: not allowed</text>
+</g>
+<g class="fa-state fa-final" data-id="bad-site">
+<rect x="362" y="602" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="365.5" y="605.5" width="222" height="37" rx="18.5"/>
+<text x="476.5" y="629" text-anchor="middle">Refused: site too small</text>
+</g>
+<g class="fa-state fa-final" data-id="aborted">
+<rect x="805" y="778" width="127" height="44" rx="22"/>
+<rect class="fa-inner" x="808.5" y="781.5" width="120" height="37" rx="18.5"/>
+<text x="868.5" y="805" text-anchor="middle">No request</text>
+</g>
+<g class="fa-state fa-final" data-id="requested">
+<rect x="592" y="866" width="182" height="44" rx="22"/>
+<rect class="fa-inner" x="595.5" y="869.5" width="175" height="37" rx="18.5"/>
+<text x="683" y="893" text-anchor="middle">Upgrade requested</text>
+</g>
+</g></svg>

@@ -1,0 +1,142 @@
+{
+  "id": "d3-daylight-lamp-stage",
+  "title": "Daily lamp fade stage",
+  "level": 4,
+  "parent": "d3-daylight-phase",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_DaylightLampStage counts two one-time actions per weather cycle. The first phase change gives every light-like scene node a random positive rate, and the first phase change at phase 3 or later gives them a random negative rate. The random spread keeps the lamps of a town from all changing in the same frame.",
+  "sources": [
+    {
+      "function": "d3_UpdateDaylightPhase",
+      "file": "src/Develop/Units/d3/d3_UpdateDaylightPhase.c",
+      "module": "GOLDTL",
+      "va": "0x0052a960",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ToggleSceneObjFlag",
+      "file": "src/Develop/Units/d3/d3_ToggleSceneObjFlag.c",
+      "module": "GOLDDETL",
+      "va": "0x00513b20",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWeatherAndSky",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+      "module": "GOLDTL",
+      "va": "0x0052a3a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "New daylight phase index."
+    },
+    {
+      "name": "lit_context",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current scene context uses daylight."
+    }
+  ],
+  "events": [
+    {
+      "id": "phase-change",
+      "label": "Phase index changed",
+      "doc": "d3_UpdateDaylightPhase found a phase index different from the last one."
+    },
+    {
+      "id": "reset",
+      "label": "gm_UpdateWeatherAndSky()",
+      "doc": "The weather cycle is set up again."
+    }
+  ],
+  "initial": "stage0",
+  "states": [
+    {
+      "id": "stage0",
+      "label": "Nothing done yet",
+      "value": "0",
+      "doc": "Start of the cycle. No lamp rate has been handed out."
+    },
+    {
+      "id": "stage1",
+      "label": "First rate set",
+      "value": "1",
+      "doc": "Every node with an extension block got a rate between 0.3 and 0.9 at +0x1a4."
+    },
+    {
+      "id": "stage2",
+      "label": "Second rate set",
+      "value": "2",
+      "doc": "Every such node got a rate between -0.9 and -0.3. Nothing more happens until the reset."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "stage0",
+      "to": "stage1",
+      "event": "phase-change",
+      "guard": "lit_context",
+      "calls": [
+        "d3_VisitSceneObjects",
+        "d3_ToggleSceneObjFlag"
+      ],
+      "doc": "First phase change of the cycle: lamps and fires get a positive random rate. Whether positive means fading out (morning) or in is not established from this code.",
+      "src": "d3_UpdateDaylightPhase.c:133"
+    },
+    {
+      "from": "stage1",
+      "to": "stage2",
+      "event": "phase-change",
+      "guard": "lit_context && phase >= 3",
+      "calls": [
+        "d3_VisitSceneObjects",
+        "d3_ToggleSceneObjFlag"
+      ],
+      "doc": "The day has passed its midpoint: the same nodes get a negative random rate, the opposite direction of the morning change.",
+      "src": "d3_UpdateDaylightPhase.c:137"
+    },
+    {
+      "from": "stage1",
+      "to": "stage1",
+      "event": "phase-change",
+      "doc": "An early phase of the day, or an unlit context: the second change is not due yet.",
+      "src": "d3_UpdateDaylightPhase.c:135"
+    },
+    {
+      "from": "stage0",
+      "to": "stage0",
+      "event": "phase-change",
+      "doc": "Interiors without daylight do not touch the lamps.",
+      "src": "d3_UpdateDaylightPhase.c:130"
+    },
+    {
+      "from": "stage2",
+      "to": "stage2",
+      "event": "phase-change",
+      "doc": "Both changes of this cycle are done.",
+      "src": "d3_UpdateDaylightPhase.c:139"
+    },
+    {
+      "from": "*",
+      "to": "stage0",
+      "event": "reset",
+      "doc": "The weather setup starts a new cycle, so both lamp changes can happen again.",
+      "src": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c:243"
+    }
+  ],
+  "notes": [
+    "The visit uses mask 6, the same mask d3_SetHighlightMode uses for kind 5 and 6 nodes (see d3-object-highlight-mode).",
+    "The reader of the float at +0x1a4 of the extension block is not covered by this machine. d3_SpawnObject initialises that neighbourhood (+0x1a0 = 1.0 in GOLDTL).",
+    "d3_ToggleSceneObjFlag has only a GOLDDETL address annotation in its file."
+  ]
+}

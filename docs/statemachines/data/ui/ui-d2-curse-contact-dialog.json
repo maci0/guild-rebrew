@@ -1,0 +1,107 @@
+{
+  "id": "ui-d2-curse-contact-dialog",
+  "title": "Fluch (curse) contact menu",
+  "level": 2,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop with a single contact that casts a curse on the selected character.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunCurseContactDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCurseContactDialog.c",
+      "module": "GOLD",
+      "va": "0x005d9c70",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCurseContactDialog()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-fluch",
+      "label": "Click contact_FLUCH_WIRKEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-fluch",
+      "label": "he_ApplyFluchEffect",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The menu that offers the Fluch (curse) is over. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunCurseContactDialog.c:11"
+    },
+    {
+      "from": "menu",
+      "to": "in-fluch",
+      "event": "click-fluch",
+      "calls": [
+        "he_ApplyFluchEffect"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunCurseContactDialog.c:14"
+    },
+    {
+      "from": "in-fluch",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunCurseContactDialog.c:11"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunCurseContactDialog.c:11"
+    }
+  ],
+  "notes": [
+    "Only the GOLD edition has this function (0x005d9c70). he_ApplyFluchEffect is not a dialog; the loop continues after it returns.",
+    "Loop flags 0x67fff."
+  ]
+}

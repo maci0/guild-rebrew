@@ -1,0 +1,316 @@
+{
+ "id": "ui-d2-privilegien-dialog",
+ "title": "Privilegien (office privileges) list",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "fsm",
+ "summary": "List of the privileges the local player may use. Mode 2 lists the player's own privileges; mode 10 lists those the player may use through another office holder who is under the player's influence (action 0x45). Clicking a privilege hides the list and runs that privilege through gm_CheckPrivilege.",
+ "stateVar": "mode (local): 2 or 10",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowPrivilegien.c",
+   "function": "d2_ShowPrivilegien",
+   "module": "GOLDTL",
+   "va": "0x005d4a20",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "inJail",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Player byte +0x1b1 is nonzero; the privileges are blocked and only a message is shown. The exact meaning of the byte was not established here."
+  },
+  {
+   "name": "tutFlag",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_TutorialAllowsFlag(2) != 0."
+  },
+  {
+   "name": "proxy",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "An action 0x45 targets the local player, giving access to another person's privileges (ptr != 0)."
+  },
+  {
+   "name": "mode",
+   "role": "internal",
+   "type": "int",
+   "init": 2,
+   "values": {
+    "2": "own privileges",
+    "10": "privileges of the other office holder"
+   },
+   "doc": "Which list is shown."
+  },
+  {
+   "name": "usedOk",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "The privilege call returned a value with bit 0x80 (it was carried out)."
+  },
+  {
+   "name": "ran",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Number of privileges started from the list."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "Game code opens this dialog."
+  },
+  {
+   "id": "tick",
+   "label": "Periodic check",
+   "doc": "Every 500 game ticks, or at once after a change, the list entries are checked again with gm_CheckPrivilege for all 0x3a privileges."
+  },
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+  },
+  {
+   "id": "toggle",
+   "label": "Switch line clicked",
+   "doc": "The player clicks the line in window 3 that switches between the own list and the other person's list."
+  },
+  {
+   "id": "pick",
+   "label": "Privilege clicked",
+   "doc": "The player clicks one of the listed privileges."
+  },
+  {
+   "id": "returned",
+   "label": "Privilege handler returns",
+   "doc": "The dialog of the chosen privilege has closed."
+  }
+ ],
+ "initial": "entry",
+ "states": [
+  {
+   "id": "entry",
+   "label": "Entry checks",
+   "doc": "The player opens the privileges book."
+  },
+  {
+   "id": "blocked",
+   "label": "Privilege message shown",
+   "doc": "The player currently cannot use privileges and only gets a message (d2_ShowPrivilegMessage).",
+   "kind": "final"
+  },
+  {
+   "id": "rejected",
+   "label": "Returned: tutorial forbids",
+   "doc": "The tutorial has not unlocked the privileges book.",
+   "kind": "final"
+  },
+  {
+   "id": "own",
+   "label": "Own privileges listed",
+   "value": "2",
+   "doc": "Header text 0x1cdd. Usable privileges (check result 2) are clickable, known but unavailable ones (result 9) are greyed. If another office holder is available a switch line (text 0x1cdc) is shown."
+  },
+  {
+   "id": "other",
+   "label": "Other holder's privileges listed",
+   "value": "10",
+   "doc": "Header text 0x1cde. The list shows what the player can do through the other office holder (check result 10); the switch line (text 0x1cdb) leads back."
+  },
+  {
+   "id": "running",
+   "label": "Privilege dialog open (list hidden)",
+   "doc": "The chosen privilege runs its own dialog, for example law change, embezzlement or expelling a worker."
+  },
+  {
+   "id": "closed",
+   "label": "List closed",
+   "doc": "The privileges book is closed and the tutorial is told so (input 8, phase 1).",
+   "kind": "final"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "entry",
+   "to": "blocked",
+   "event": "call",
+   "guard": "inJail",
+   "calls": [
+    "d2_ShowPrivilegMessage"
+   ],
+   "doc": "The player is barred from using privileges, so only the notice appears.",
+   "src": "d2_ShowPrivilegien.c:123"
+  },
+  {
+   "from": "entry",
+   "to": "rejected",
+   "event": "call",
+   "guard": "!tutFlag",
+   "calls": [
+    "d2_TutorialAllowsFlag"
+   ],
+   "doc": "The tutorial does not allow the privileges book yet.",
+   "src": "d2_ShowPrivilegien.c:127"
+  },
+  {
+   "from": "entry",
+   "to": "own",
+   "event": "call",
+   "actions": [
+    "mode = 2"
+   ],
+   "calls": [
+    "d2_DispatchTutorialInput",
+    "d2_LoadForm"
+   ],
+   "doc": "The book opens on the player's own privileges.",
+   "src": "d2_ShowPrivilegien.c:135"
+  },
+  {
+   "from": "own",
+   "to": "other",
+   "event": "toggle",
+   "guard": "proxy",
+   "actions": [
+    "mode = 10"
+   ],
+   "doc": "The player switches to the privileges of the office holder they control.",
+   "src": "d2_ShowPrivilegien.c:248"
+  },
+  {
+   "from": "other",
+   "to": "own",
+   "event": "toggle",
+   "actions": [
+    "mode = 2"
+   ],
+   "doc": "The player switches back to their own privileges.",
+   "src": "d2_ShowPrivilegien.c:248"
+  },
+  {
+   "from": "other",
+   "to": "own",
+   "event": "tick",
+   "guard": "!proxy",
+   "actions": [
+    "mode = 2"
+   ],
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_CheckPrivilege"
+   ],
+   "doc": "The influence over the other office holder has ended, so the list falls back to the player's own privileges.",
+   "src": "d2_ShowPrivilegien.c:162"
+  },
+  {
+   "from": "own",
+   "to": "own",
+   "event": "tick",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_CheckPrivilege"
+   ],
+   "doc": "The list is checked again and redrawn if any privilege became available or unavailable.",
+   "src": "d2_ShowPrivilegien.c:172"
+  },
+  {
+   "from": "other",
+   "to": "other",
+   "event": "tick",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_CheckPrivilege"
+   ],
+   "doc": "The list is checked again and redrawn if any privilege changed.",
+   "src": "d2_ShowPrivilegien.c:172"
+  },
+  {
+   "from": "own",
+   "to": "running",
+   "event": "pick",
+   "actions": [
+    "ran++"
+   ],
+   "calls": [
+    "d2_SetFormVisibility",
+    "gm_CheckPrivilege"
+   ],
+   "doc": "The player uses one of their own privileges (request kind 3).",
+   "src": "d2_ShowPrivilegien.c:254"
+  },
+  {
+   "from": "other",
+   "to": "running",
+   "event": "pick",
+   "actions": [
+    "ran++"
+   ],
+   "calls": [
+    "d2_SetFormVisibility",
+    "gm_CheckPrivilege"
+   ],
+   "doc": "The player uses a privilege through the other office holder (request kind 4).",
+   "src": "d2_ShowPrivilegien.c:254"
+  },
+  {
+   "from": "running",
+   "to": "own",
+   "event": "returned",
+   "guard": "mode == 2",
+   "calls": [
+    "d2_SetFormVisibility"
+   ],
+   "doc": "The privilege dialog closed; if it was carried out the list is redrawn so the used privilege is no longer offered.",
+   "src": "d2_ShowPrivilegien.c:263"
+  },
+  {
+   "from": "running",
+   "to": "other",
+   "event": "returned",
+   "guard": "mode == 10",
+   "calls": [
+    "d2_SetFormVisibility"
+   ],
+   "doc": "The privilege dialog closed and the other holder's list is shown again.",
+   "src": "d2_ShowPrivilegien.c:263"
+  },
+  {
+   "from": "own",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d2_DispatchTutorialInput"
+   ],
+   "doc": "The player right clicks to close the book.",
+   "src": "d2_ShowPrivilegien.c:269"
+  },
+  {
+   "from": "other",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d2_DispatchTutorialInput"
+   ],
+   "doc": "The player right clicks to close the book.",
+   "src": "d2_ShowPrivilegien.c:269"
+  }
+ ],
+ "notes": [
+  "gm_CheckPrivilege is used in four request kinds: 1 and 2 query the state for the own or the other list, 3 and 4 execute. The privilege dialogs in this group (ui-d2-gesetz-dialog, ui-d2-unterschlagung-dialog, ui-d2-expel-worker-dialog) receive request kind 3 or 4 as their first request field.",
+  "More than 9 entries add scroll buttons to the list.",
+  "The form name and message are macros (PRIV_FORM, PRIV_MESSAGE) per edition. GOLD is 1403 bytes, GOLDTL and GOLDDETL 1400.",
+  "usedOk is declared for documentation; the redraw after a used privilege is not modelled as a separate state."
+ ]
+}

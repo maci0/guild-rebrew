@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1365 323" width="1365" height="323" role="img" aria-labelledby="t d" data-machine="cannon-aim-input" data-body="0 74 1365 249">
+<title id="t">Cannon aim input</title><desc id="d">Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1365" height="323" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · game-rules · 4 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Cannon aim input</text>
+<line class="fa-rule" x1="24" y1="66" x2="666.5" y2="66"/><line class="fa-rule" x1="698.5" y1="66" x2="1341" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="682.5" cy="66.0" r="7"/><circle cx="682.5" cy="66.0" r="2.4"/><line x1="689.5" y1="66.0" x2="692.5" y2="66.0"/><line x1="687.4" y1="70.9" x2="689.6" y2="73.1"/><line x1="682.5" y1="73.0" x2="682.5" y2="76.0"/><line x1="677.6" y1="70.9" x2="675.4" y2="73.1"/><line x1="675.5" y1="66.0" x2="672.5" y2="66.0"/><line x1="677.6" y1="61.1" x2="675.4" y2="58.9"/><line x1="682.5" y1="59.0" x2="682.5" y2="56.0"/><line x1="687.4" y1="61.1" x2="689.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1147.0,217.0 C1147.0,217.0 1169.0,215.0 1191.0,197.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1147.0,217.0 C1147.0,217.0 1169.0,215.0 1191.0,197.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1191.0,186.0 C1169.0,186.0 1146.0,186.0 1126.8,186.0 C1107.7,186.0 1092.3,186.0 1058.8,186.0 C1025.3,186.0 973.7,186.0 926.3,186.0 C879.0,186.0 836.0,186.0 793.0,186.0 C750.0,186.0 707.0,186.0 654.5,186.0 C602.0,186.0 540.0,186.0 487.2,186.0 C434.5,186.0 391.0,186.0 347.5,186.0 C304.0,186.0 260.5,186.0 231.5,186.0 C202.5,186.0 188.0,186.0 159.0,113.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1191.0,186.0 C1169.0,186.0 1146.0,186.0 1126.8,186.0 C1107.7,186.0 1092.3,186.0 1058.8,186.0 C1025.3,186.0 973.7,186.0 926.3,186.0 C879.0,186.0 836.0,186.0 793.0,186.0 C750.0,186.0 707.0,186.0 654.5,186.0 C602.0,186.0 540.0,186.0 487.2,186.0 C434.5,186.0 391.0,186.0 347.5,186.0 C304.0,186.0 260.5,186.0 231.5,186.0 C202.5,186.0 188.0,186.0 159.0,113.0"/>
+<rect class="fa-lbg" x="760.0" y="168.0" width="59" height="34" rx="4"/>
+<text class="fa-ev" x="789.5" y="182.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="789.5" y="196.0" text-anchor="middle">[shift]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1241.0,164.0 C1241.0,154.0 1253.5,151.0 1266.0,151.0 C1278.5,151.0 1291.0,154.0 1291.0,164.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1241.0,164.0 C1241.0,154.0 1253.5,151.0 1266.0,151.0 C1278.5,151.0 1291.0,154.0 1291.0,164.0"/>
+<rect class="fa-lbg" x="1242.0" y="128.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="1266.0" y="142.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M951.0,85.0 C922.0,42.0 907.5,42.0 881.2,42.0 C854.8,42.0 816.7,42.0 778.5,42.0 C740.3,42.0 702.2,42.0 652.1,42.0 C602.0,42.0 540.0,42.0 487.2,42.0 C434.5,42.0 391.0,42.0 347.5,42.0 C304.0,42.0 260.5,42.0 231.5,42.0 C202.5,42.0 188.0,42.0 159.0,83.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M951.0,85.0 C922.0,42.0 907.5,42.0 881.2,42.0 C854.8,42.0 816.7,42.0 778.5,42.0 C740.3,42.0 702.2,42.0 652.1,42.0 C602.0,42.0 540.0,42.0 487.2,42.0 C434.5,42.0 391.0,42.0 347.5,42.0 C304.0,42.0 260.5,42.0 231.5,42.0 C202.5,42.0 188.0,42.0 159.0,83.0"/>
+<rect class="fa-lbg" x="541.5" y="24.0" width="59" height="34" rx="4"/>
+<text class="fa-ev" x="571.0" y="38.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="571.0" y="52.0" text-anchor="middle">[shift]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1055.0,98.0 C1077.0,154.0 1088.0,154.0 1097.5,154.0 C1107.0,154.0 1115.0,154.0 1123.0,154.0 C1131.0,154.0 1139.0,154.0 1148.5,154.0 C1158.0,154.0 1169.0,154.0 1191.0,175.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1055.0,98.0 C1077.0,154.0 1088.0,154.0 1097.5,154.0 C1107.0,154.0 1115.0,154.0 1123.0,154.0 C1131.0,154.0 1139.0,154.0 1148.5,154.0 C1158.0,154.0 1169.0,154.0 1191.0,175.0"/>
+<rect class="fa-lbg" x="1099.0" y="143.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="1123.0" y="157.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M159.0,105.0 C188.0,147.0 202.5,147.0 229.7,147.0 C256.8,147.0 296.7,147.0 336.5,147.0 C376.3,147.0 416.2,147.0 441.6,147.0 C467.0,147.0 478.0,147.0 500.0,122.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,105.0 C188.0,147.0 202.5,147.0 229.7,147.0 C256.8,147.0 296.7,147.0 336.5,147.0 C376.3,147.0 416.2,147.0 441.6,147.0 C467.0,147.0 478.0,147.0 500.0,122.0"/>
+<rect class="fa-lbg" x="217.0" y="129.0" width="239" height="34" rx="4"/>
+<text class="fa-gd" x="336.5" y="143.0" text-anchor="middle">[left_pressed &amp;&amp; character_hovered]</text>
+<text class="fa-ac" x="336.5" y="157.0" text-anchor="middle">/ shots++ …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M159.0,98.0 C188.0,98.0 255.0,98.0 310.8,98.0 C366.7,98.0 411.3,98.0 439.2,98.0 C467.0,98.0 478.0,98.0 500.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,98.0 C188.0,98.0 255.0,98.0 310.8,98.0 C366.7,98.0 411.3,98.0 439.2,98.0 C467.0,98.0 478.0,98.0 500.0,111.0"/>
+<rect class="fa-lbg" x="284.5" y="80.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="336.5" y="94.0" text-anchor="middle">[left_pressed]</text>
+<text class="fa-ac" x="336.5" y="108.0" text-anchor="middle">/ shots++</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M159.0,91.0 C188.0,57.0 202.5,57.0 229.7,57.0 C256.8,57.0 296.7,57.0 336.5,57.0 C376.3,57.0 416.2,57.0 441.6,57.0 C467.0,57.0 478.0,57.0 500.0,100.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M159.0,91.0 C188.0,57.0 202.5,57.0 229.7,57.0 C256.8,57.0 296.7,57.0 336.5,57.0 C376.3,57.0 416.2,57.0 441.6,57.0 C467.0,57.0 478.0,57.0 500.0,100.0"/>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M642.0,111.0 C664.0,102.0 675.0,102.0 700.2,102.0 C725.3,102.0 764.7,102.0 813.8,102.0 C863.0,102.0 922.0,102.0 951.0,102.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,111.0 C664.0,102.0 675.0,102.0 700.2,102.0 C725.3,102.0 764.7,102.0 813.8,102.0 C863.0,102.0 922.0,102.0 951.0,102.0"/>
+<rect class="fa-lbg" x="686.0" y="84.0" width="207" height="34" rx="4"/>
+<text class="fa-gd" x="789.5" y="98.0" text-anchor="middle">[right_released &amp;&amp; ground_hit]</text>
+<text class="fa-ac" x="789.5" y="112.0" text-anchor="middle">/ bombs++</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M642.0,122.0 C664.0,144.0 675.0,144.0 697.8,144.0 C720.5,144.0 755.0,144.0 789.5,144.0 C824.0,144.0 858.5,144.0 883.0,144.0 C907.5,144.0 922.0,144.0 951.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,122.0 C664.0,144.0 675.0,144.0 697.8,144.0 C720.5,144.0 755.0,144.0 789.5,144.0 C824.0,144.0 858.5,144.0 883.0,144.0 C907.5,144.0 922.0,144.0 951.0,111.0"/>
+<rect class="fa-lbg" x="731.0" y="133.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="789.5" y="147.0" text-anchor="middle">[right_released]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M642.0,100.0 C664.0,61.0 675.0,61.0 697.8,61.0 C720.5,61.0 755.0,61.0 789.5,61.0 C824.0,61.0 858.5,61.0 883.0,61.0 C907.5,61.0 922.0,61.0 951.0,94.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M642.0,100.0 C664.0,61.0 675.0,61.0 697.8,61.0 C720.5,61.0 755.0,61.0 789.5,61.0 C824.0,61.0 858.5,61.0 883.0,61.0 C907.5,61.0 922.0,61.0 951.0,94.0"/>
+</g>
+<circle class="fa-dot" cx="1139" cy="217" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="1191" y="164" width="150" height="44" rx="22"/>
+<text x="1266" y="191" text-anchor="middle">Normal cursor</text>
+</g>
+<g class="fa-state" data-id="aiming">
+<rect x="951" y="76" width="104" height="44" rx="22"/>
+<text x="1003" y="103" text-anchor="middle">Aiming</text>
+</g>
+<g class="fa-state fa-choice" data-id="shoot">
+<rect x="24" y="76" width="135" height="44" rx="22"/>
+<text x="91.5" y="103" text-anchor="middle">Left click?</text>
+</g>
+<g class="fa-state fa-choice" data-id="bomb">
+<rect x="500" y="89" width="142" height="44" rx="22"/>
+<text x="571" y="116" text-anchor="middle">Right click?</text>
+</g>
+</g></svg>

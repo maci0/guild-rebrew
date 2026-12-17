@@ -1,0 +1,289 @@
+{
+  "id": "ui-d2-gegenspionage-dialog",
+  "title": "Gegenspionage (counter espionage) order",
+  "level": 2,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Office privilege that sets the two subordinate office holders on a spy hunt. The acting office rank must be 15, 21 or 27; the two ranks below it must be filled. A player confirms in a dialog for 6 action points, a computer character orders directly.",
+  "sources": [
+    {
+      "function": "d2_RunGegenspionageDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d7640",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Command type is 3, or 4 with a target."
+    },
+    {
+      "name": "rank",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "values": {
+        "15": "needs ranks 13 and 14",
+        "21": "needs ranks 19 and 20",
+        "27": "needs ranks 25 and 26"
+      },
+      "doc": "Office rank byte (role_flags[1]) of the actor or the command target."
+    },
+    {
+      "name": "both_filled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both subordinate ranks were found among the entity slots."
+    },
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity state is 6 or 7."
+    },
+    {
+      "name": "ai_threshold_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Non player path: role_threshold is at least 6."
+    },
+    {
+      "name": "can_act",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(ent, 6) is nonzero."
+    },
+    {
+      "name": "order_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_SendAndWaitOfficeCommand returned nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "96": "0x60 bad command",
+        "32": "0x20 not possible",
+        "16": "0x10 ordered by computer",
+        "0": "officials missing",
+        "1": "dialog shown"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunGegenspionageDialog(ent, cmd)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-yes",
+      "label": "First item of text 0x1dc9",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-no",
+      "label": "Second item of text 0x1dc9",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-cmd",
+      "label": "Valid command and rank?",
+      "kind": "choice",
+      "doc": "Only three office ranks hold this privilege."
+    },
+    {
+      "id": "c-who",
+      "label": "Player or computer?",
+      "kind": "choice",
+      "doc": "The two subordinate office holders have been searched."
+    },
+    {
+      "id": "ask",
+      "label": "Confirmation shown",
+      "doc": "Text 0x1dc9 names the cost of 6 and the two officials who would be sent."
+    },
+    {
+      "id": "bad",
+      "label": "Returned 0x60 or 0x20",
+      "kind": "final",
+      "doc": "The command is malformed or the actor's office has no such privilege."
+    },
+    {
+      "id": "ai-result",
+      "label": "Returned 0x10 or 0x20",
+      "kind": "final",
+      "doc": "The computer character ordered the hunt, or could not."
+    },
+    {
+      "id": "missing",
+      "label": "Returned 0",
+      "kind": "final",
+      "doc": "A message told the player that the subordinate offices are vacant."
+    },
+    {
+      "id": "closed",
+      "label": "Returned 1",
+      "kind": "final",
+      "doc": "The dialog was shown; whether the order went out was told in a message box."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-cmd",
+      "event": "open",
+      "doc": "An office holder uses the counter espionage privilege.",
+      "src": "d2_RunGegenspionageDialog.c:51"
+    },
+    {
+      "from": "c-cmd",
+      "to": "bad",
+      "guard": "!cmd_ok",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "The command carries neither type 3 nor type 4 with a target.",
+      "src": "d2_RunGegenspionageDialog.c:58"
+    },
+    {
+      "from": "c-cmd",
+      "to": "bad",
+      "guard": "rank != 15 && rank != 21 && rank != 27",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "This office rank has no subordinates to send.",
+      "src": "d2_RunGegenspionageDialog.c:73"
+    },
+    {
+      "from": "c-cmd",
+      "to": "c-who",
+      "doc": "All 768 entity slots are scanned for the two lower ranks.",
+      "src": "d2_RunGegenspionageDialog.c:75"
+    },
+    {
+      "from": "c-who",
+      "to": "ai-result",
+      "guard": "!is_player && ai_threshold_ok && both_filled && order_ok",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "amt_SendAndWaitOfficeCommand"
+      ],
+      "doc": "The computer character sends its officials.",
+      "src": "d2_RunGegenspionageDialog.c:92"
+    },
+    {
+      "from": "c-who",
+      "to": "ai-result",
+      "guard": "!is_player",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The computer character lacks the points, the officials or the order failed.",
+      "src": "d2_RunGegenspionageDialog.c:90"
+    },
+    {
+      "from": "c-who",
+      "to": "missing",
+      "guard": "!both_filled",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "An office is vacant; text 0x1dcb says the order cannot be given.",
+      "src": "d2_RunGegenspionageDialog.c:95"
+    },
+    {
+      "from": "c-who",
+      "to": "ask",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "doc": "The player is asked to confirm.",
+      "src": "d2_RunGegenspionageDialog.c:99"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-yes",
+      "guard": "can_act",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "amt_SendAndWaitOfficeCommand",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The order is sent. Text 0x1dca reports success, 0x1dcb failure.",
+      "src": "d2_RunGegenspionageDialog.c:111"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-yes",
+      "doc": "The player lacks the 6 action points; nothing happens.",
+      "src": "d2_RunGegenspionageDialog.c:110"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "click-no",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player declines, so no spy hunt is ordered.",
+      "src": "d2_RunGegenspionageDialog.c:121"
+    },
+    {
+      "from": "ask",
+      "to": "closed",
+      "event": "right-click",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunGegenspionageDialog.c:125"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The rank to subordinate mapping (lines 60 to 74) is a lookup embedded in this function.",
+    "The frame loop key is gm_HandleGegenspionage, not this function (line 128). Loop flags 0x657c7."
+  ]
+}

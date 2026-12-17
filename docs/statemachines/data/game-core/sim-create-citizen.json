@@ -1,0 +1,246 @@
+{
+  "id": "sim-create-citizen",
+  "title": "Citizen creation by flags",
+  "level": 3,
+  "parent": "gm-spieler-slot-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Creates a citizen for the simulation. Bit 0 of the flags asks for a child of two random existing citizens, otherwise a parentless person is generated. Bit 1 overrides occupation and worker role of the child. Bit 2, on the clients, also places the new figure in a building.",
+  "sources": [
+    {
+      "function": "sim_CreateCitizen",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "SERVER",
+      "va": "0x10015500",
+      "basis": "source"
+    },
+    {
+      "function": "sim_CreateCitizenClient",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500580",
+      "basis": "source"
+    },
+    {
+      "function": "sim_CreateCitizenFromFlags",
+      "file": "src/Develop/DieGildeAddOn/game/sim_CreateCitizenFromFlags.c",
+      "module": "GOLD",
+      "va": "0x004fddb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Bit 0 from parents, bit 1 set role and occupation, bit 2 spawn in building."
+    },
+    {
+      "name": "is_client",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Client build."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The allocator returns a slot (not 0xffff)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a slot record is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "Read flags",
+      "doc": "The caller wants a new citizen and says how it should come about."
+    },
+    {
+      "id": "from-parents",
+      "label": "Born to two citizens",
+      "doc": "Two existing adults are picked at random as mother and father.",
+      "machine": "sim-find-and-match-parents"
+    },
+    {
+      "id": "direct-alloc",
+      "label": "Generated without parents",
+      "doc": "A person of the given role, age, occupation and worker role is generated, with random gender."
+    },
+    {
+      "id": "override-role",
+      "label": "Force occupation and role",
+      "doc": "The child gets the worker role and occupation the caller asked for, replacing what it was created with."
+    },
+    {
+      "id": "spawn",
+      "label": "Place figure in building",
+      "doc": "Client only. The citizen's figure is spawned in the given building at the building's main object."
+    },
+    {
+      "id": "done",
+      "label": "Record returned",
+      "doc": "The citizen exists.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Null returned",
+      "doc": "No citizen was created. The servers log 'sim_CreateCitizen(): could not alloc spieler'.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "from-parents",
+      "event": "step",
+      "guard": "(flags & 1) != 0",
+      "doc": "The citizen is to be a child of residents.",
+      "src": "sim.c:743"
+    },
+    {
+      "from": "start",
+      "to": "direct-alloc",
+      "event": "step",
+      "doc": "The citizen is to be generated from scratch.",
+      "src": "sim.c:754"
+    },
+    {
+      "from": "from-parents",
+      "to": "failed",
+      "event": "step",
+      "guard": "!alloc_ok",
+      "calls": [
+        "sim_FindAndMatchParents"
+      ],
+      "doc": "No parents were found or no slot is free.",
+      "src": "sim.c:745"
+    },
+    {
+      "from": "from-parents",
+      "to": "override-role",
+      "event": "step",
+      "guard": "(flags & 2) != 0",
+      "calls": [
+        "sim_FindAndMatchParents"
+      ],
+      "doc": "The child exists and the caller wants a specific job for it.",
+      "src": "sim.c:748"
+    },
+    {
+      "from": "from-parents",
+      "to": "spawn",
+      "event": "step",
+      "guard": "(flags & 4) != 0 && is_client",
+      "calls": [
+        "sim_FindAndMatchParents"
+      ],
+      "doc": "The child exists and is to appear in a building.",
+      "src": "sim.c:821"
+    },
+    {
+      "from": "from-parents",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "sim_FindAndMatchParents"
+      ],
+      "doc": "The child is born and needs no special job or place.",
+      "src": "sim.c:769"
+    },
+    {
+      "from": "override-role",
+      "to": "spawn",
+      "event": "step",
+      "guard": "(flags & 4) != 0 && is_client",
+      "doc": "Job set, the figure is to appear in a building.",
+      "src": "sim.c:821"
+    },
+    {
+      "from": "override-role",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The child has the requested job and is returned.",
+      "src": "sim.c:769"
+    },
+    {
+      "from": "direct-alloc",
+      "to": "failed",
+      "event": "step",
+      "guard": "!alloc_ok",
+      "calls": [
+        "gm_AllocSpieler"
+      ],
+      "doc": "The town is full: no free character slot is left for a new person.",
+      "src": "sim.c:766"
+    },
+    {
+      "from": "direct-alloc",
+      "to": "spawn",
+      "event": "step",
+      "guard": "(flags & 4) != 0 && is_client",
+      "calls": [
+        "gm_AllocSpieler"
+      ],
+      "doc": "The person exists and is to appear in a building.",
+      "src": "sim.c:821"
+    },
+    {
+      "from": "direct-alloc",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_AllocSpieler"
+      ],
+      "doc": "The new person lives in the town and needs no special place.",
+      "src": "sim.c:769"
+    },
+    {
+      "from": "spawn",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "sim_StartEntityQueryByType",
+        "init_SpawnBuildingCharacter"
+      ],
+      "doc": "The figure stands in the building, if a building was given and it has a main object.",
+      "src": "sim.c:826"
+    }
+  ],
+  "notes": [
+    "The server version ignores its workplace argument and bit 2 (sim.c:741).",
+    "Clients allocate through gm_AllocClientSpieler, GOLD through gm_CreateCharacterEntity (sim_CreateCitizenFromFlags.c). The flag handling is the same in all three bodies."
+  ]
+}

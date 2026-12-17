@@ -1,0 +1,190 @@
+{
+  "id": "script-command-call",
+  "title": "Script engine command call",
+  "level": 3,
+  "parent": "script-statement-dispatch",
+  "subsystem": "events",
+  "kind": "sequence",
+  "summary": "evt_ExecuteCommand calls a registered engine command from a script. It evaluates one expression per declared parameter, converts each by type, checks the closing parenthesis and calls the C function with pointers to the values. A command that wants to wait stores itself in the script's wait field; the script then repeats the call through evt_InvokeExternalCommand on later steps until the command stops asking.",
+  "stateVar": "script +0xc60 (waiting function) and +0xc5c (waiting command descriptor)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c",
+      "function": "evt_ExecuteCommand",
+      "module": "GOLDTL",
+      "va": "0x00428ef0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c",
+      "function": "evt_InvokeExternalCommand",
+      "module": "GOLDTL",
+      "va": "0x00429490",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_Sleep.c",
+      "function": "ecmd_Sleep",
+      "module": "GOLDTL",
+      "va": "0x0040c630",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "argc",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Declared parameter count of the command (0 to 7)."
+    },
+    {
+      "name": "paren_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The token after the last argument was the closing parenthesis (id 0xd)."
+    },
+    {
+      "name": "wants_wait",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The command stored a function address in the wait field at +0xc60 during this call."
+    },
+    {
+      "name": "is_sleep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The command that waits is Sleep, which may wait in every step mode."
+    },
+    {
+      "name": "single_step",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The script runs in #singlestep mode, where actions must finish first."
+    },
+    {
+      "name": "args_saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The argument values were copied into the script (+0xc64) for repeat calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "evt_ExecuteCommand(cmd)",
+      "doc": "The interpreter meets a command name in a statement or expression."
+    },
+    {
+      "id": "tick",
+      "label": "evt_InvokeExternalCommand(script)",
+      "doc": "A later engine step finds the wait field set and calls the command again."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No command in progress",
+      "doc": "The script is not inside an engine command."
+    },
+    {
+      "id": "invoke",
+      "label": "Command function runs",
+      "doc": "The command's C function has been called with its arguments and has returned.",
+      "kind": "choice"
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting on the command",
+      "doc": "The command asked to be called again. The script executes no statements until the command stops asking: an actor finishes a walk, a sample ends, a Sleep time passes."
+    },
+    {
+      "id": "aborted",
+      "label": "Bad argument list",
+      "doc": "The argument list did not end with a closing parenthesis. The script is asked to end.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "aborted",
+      "event": "call",
+      "guard": "argc > 0 && !paren_ok",
+      "calls": [
+        "evt_EvaluateExpression",
+        "evt_LogScriptError",
+        "evt_RequestScriptExit"
+      ],
+      "returns": "0",
+      "doc": "Too many or too few arguments in the script. The log gets Expecting ')' with a hint about the parameter count.",
+      "src": "evt_ExecuteCommand.c:80"
+    },
+    {
+      "from": "idle",
+      "to": "invoke",
+      "event": "call",
+      "calls": [
+        "evt_EvaluateExpression"
+      ],
+      "doc": "The arguments are ready: integers and floats as 32 bit values, bytes sign extended, strings copied into 0x60 byte buffers. The function is called with one pointer per argument.",
+      "src": "evt_ExecuteCommand.c:88"
+    },
+    {
+      "from": "invoke",
+      "to": "waiting",
+      "guard": "wants_wait && (single_step || is_sleep)",
+      "actions": [
+        "args_saved = 1"
+      ],
+      "doc": "The command waits. Its arguments are stored in the script, strings in freshly allocated copies, together with the command descriptor so the call can be repeated.",
+      "src": "evt_ExecuteCommand.c:131"
+    },
+    {
+      "from": "invoke",
+      "to": "waiting",
+      "guard": "wants_wait",
+      "doc": "A command set the wait field outside single step mode and is not Sleep. The arguments are not saved here; what the repeat call then uses was not traced.",
+      "src": "evt_ExecuteCommand.c:118"
+    },
+    {
+      "from": "invoke",
+      "to": "idle",
+      "returns": "result",
+      "doc": "The command finished at once. A command declared with return type 7 (float) returns the bits left in evt_NativeMathResultBits.",
+      "src": "evt_ExecuteCommand.c:133"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "tick",
+      "guard": "wants_wait",
+      "doc": "The repeat call set the wait field again: still busy. The descriptor is kept for the next step.",
+      "src": "evt_InvokeExternalCommand.c:72"
+    },
+    {
+      "from": "waiting",
+      "to": "idle",
+      "event": "tick",
+      "actions": [
+        "args_saved = 0"
+      ],
+      "doc": "The repeat call left the wait field clear: done. Saved string copies are freed, the argument slots zeroed and the script continues.",
+      "src": "evt_InvokeExternalCommand.c:66"
+    }
+  ],
+  "notes": [
+    "During a repeat call evt_WaitingScriptTask points at the command descriptor. Commands test it to tell the repeat call from the first call (see ecmd_Sleep and PlayAnimation).",
+    "ecmd_Sleep: the first call records gm_GameTicks at +0xc88 and sets the wait field. Repeat calls keep waiting until the tick counter reaches the recorded value plus ticks / 14; a tick count of -1 waits forever.",
+    "The line counter of the script (+0x118) is advanced once on entry and once more for commands without parameters.",
+    "The descriptor layout used here: name 0x20 bytes, parameter count at +0x20, parameter types at +0x24, function at +0x44, return type after it."
+  ]
+}

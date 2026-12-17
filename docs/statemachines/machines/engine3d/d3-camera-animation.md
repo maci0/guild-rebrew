@@ -1,0 +1,91 @@
+# Scripted camera animation
+
+Generated from [`data/engine3d/d3-camera-animation.json`](../../data/engine3d/d3-camera-animation.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Camera and view](map-engine3d-camera.md) / [Player camera controller](d3-camera-controller.md)
+
+A cutscene or script can take the camera away from the player by attaching an animation to it. d3_CameraAnimating is set while it plays, which blocks mouse control, and d3_UpdateCameraAnimAndSunRays frees the animation and returns control when it has finished.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-camera-animation)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| lifecycle | 3 (Component) | 2 | 10 |  |
+
+![Scripted camera animation](../../svg/engine3d/d3-camera-animation.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Player control" as s0
+    state "Animation playing" as s1
+    state "any state" as any_state
+    [*] --> s0
+    s0 --> s1: start-anim
+    s1 --> s1: start-anim
+    s0 --> s1: start-flight [waypoints_found]
+    s0 --> s0: start-flight
+    s1 --> s1: start-flight
+    s1 --> s0: frame [finished]
+    s1 --> s1: frame
+    s0 --> s0: frame
+    any_state --> s0: stop
+    any_state --> s0: preset
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Player control | `0` | initial | No scripted animation owns the camera. The player can move it. |  |
+| Animation playing | `1` | normal | The camera follows a scripted path. Mouse dragging and the wheel are ignored until it ends. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Player control | start-anim |  | Animation playing | A timed move to a target pose begins. Bit 8 of the animation byte +0x2d is set on the new record (line 70); its meaning was not traced. | `animating = 1` |  | `d3_StartCameraAnimation.c:68` |
+| 1 | Animation playing | start-anim |  | Animation playing | A new move replaces the one that was playing. | `animating = 1` |  | `d3_StartCameraAnimation.c:68` |
+| 2 | Player control | start-flight | `waypoints_found` | Animation playing | A script starts a camera flight between two waypoints, used for cutscenes and establishing shots. | `animating = 1`<br>`ret = 1` |  | `0x00414f93` |
+| 3 | Player control | start-flight |  | Player control | A waypoint name does not exist in this scene, so the flight is refused and the script is told. | `ret = 0`<br>returns `0` |  | `0x00414e38` |
+| 4 | Animation playing | start-flight |  | Animation playing | A flight is refused while another camera animation is still playing. | `ret = 0`<br>returns `0` |  | `0x00414d41` |
+| 5 | Animation playing | frame | `finished` | Player control | The animation reached its last key. It is freed and the player gets the camera back. | `animating = 0` | `d3_FreeObjectAnimation` | `d3_UpdateCameraAnimAndSunRays.c:22` |
+| 6 | Animation playing | frame |  | Animation playing | The animation is still running; the flag is refreshed every frame. | `animating = 1` |  | `d3_UpdateCameraAnimAndSunRays.c:21` |
+| 7 | Player control | frame |  | Player control | No animation is registered, so there is nothing to check. |  |  | `d3_UpdateCameraAnimAndSunRays.c:20` |
+| 8 | any state | stop |  | Player control | The animation is cancelled and the player regains control at once. | `animating = 0` |  | `d3_RemoveCameraAnim.c:14` |
+| 9 | any state | preset |  | Player control | An edge view change frees any running animation and clears the flag. Its own short move is not registered as the active camera animation, so the mouse is not blocked by it. | `animating = 0` | `d3_FreeObjectAnimation` `d3_AnimateObjectTransform` | `0x0052b1e3` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `start-anim` | d3_StartCameraAnimation() | Game code moves the camera to a target pose over time. |
+| `start-flight` | d3_StartCameraFlight() | Script commands CameraFlight, NewCameraFlight and CameraFlightEnhanced fly the camera between named waypoints. |
+| `frame` | d3_UpdateCameraAnimAndSunRays() | Per frame check of the running animation. |
+| `stop` | d3_RemoveCameraAnim() / d3_StopCameraFlight() | The animation is cancelled, for example when a cutscene is skipped. |
+| `preset` | Edge view change | d3_UpdateCameraAtScreenEdges replaces any running animation by its own short move. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `waypoints_found` | input | bool | 1 |  | d3_StartCameraFlight found the named waypoint objects in the scene. |
+| `finished` | input | bool | 0 |  | Bit 0x20 of byte +0x2d of the animation record: the animation reached its end. |
+| `animating` | output | bool | 0 |  | d3_CameraAnimating. |
+| `ret` | output | int | 0 |  | Return value of d3_StartCameraFlight. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d3_StartCameraAnimation` | C source | RELOC | GOLDTL `0x00412900` | [`d3_StartCameraAnimation.c`](../../../../src/Develop/Units/d3/d3_StartCameraAnimation.c) |
+| `d3_StartCameraFlight` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00414d20` | [`d3_StartCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StartCameraFlight.c) |
+| `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_UpdateCameraAnimAndSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c) |
+| `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`d3_StopCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StopCameraFlight.c) |
+| `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`d3_RemoveCameraAnim.c`](../../../../src/Develop/Units/d3/d3_RemoveCameraAnim.c) |
+| `d3_UpdateCameraAtScreenEdges` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0052ae80` | [`d3_UpdateCameraAtScreenEdges.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c) |
+
+## Notes
+
+- d3_StartCameraFlight is SIZE_MISMATCH (GOLDDETL twin 0x004132d0). Read from GOLDTL bytes: the already animating return at 0x00414d41, the waypoint lookup failure return at 0x00414e38 and the two writes that register the animation and set the flag at 0x00414f86 and 0x00414f93. The spline setup between them was not checked.
+- d3_StopCameraFlight is the GOLD name (0x0040eea0) and d3_RemoveCameraAnim the GOLDTL and GOLDDETL name (0x0040fdb0, 0x0040ebb0) of the same 27 byte function.
+- d3_UpdateCameraAnimAndSunRays also updates the sun ray object (SonnenstrahlenObjekt) when it belongs to the active scene (line 28); see d3-sun-rays-window.

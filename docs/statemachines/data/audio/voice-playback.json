@@ -1,0 +1,725 @@
+{
+  "id": "voice-playback",
+  "title": "Sample voice playback",
+  "level": 2,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "One SOUND_VOICE of the sample bank voice pool (0x30 bytes, sb_Voices). A voice is taken from the pool, started with or without a fade in, and ends by itself, by a fade out or by an immediate stop. sb_UpdateVoices drives the fades, the timed repeat and the end callback.",
+  "stateVar": "SOUND_VOICE.playback_flags and msx_GetSampleStatus(sample_handle)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sb_AllocVoice.c",
+      "function": "sb_AllocVoice",
+      "module": "GOLDTL",
+      "va": "0x004229b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_StartVoice.c",
+      "function": "sb_StartVoice",
+      "module": "GOLDTL",
+      "va": "0x00423670",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_StopVoice.c",
+      "function": "sb_StopVoice",
+      "module": "GOLDTL",
+      "va": "0x004237f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
+      "function": "sb_UpdateVoices",
+      "module": "GOLDTL",
+      "va": "0x00422150",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_ResetVoice.c",
+      "function": "sb_ResetVoice",
+      "module": "GOLDTL",
+      "va": "0x004224f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_ResumeOrStartVoice.c",
+      "function": "sb_ResumeOrStartVoice",
+      "module": "GOLDTL",
+      "va": "0x00423550",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_CheckVoicePlaying.c",
+      "function": "sb_CheckVoicePlaying",
+      "module": "GOLDTL",
+      "va": "0x00423460",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_SetVoiceVolume.c",
+      "function": "sb_SetVoiceVolume",
+      "module": "GOLDTL",
+      "va": "0x00423890",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_SetVoicePan.c",
+      "function": "sb_SetVoicePan",
+      "module": "GOLDTL",
+      "va": "0x00423850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_SetVoiceLoopCount.c",
+      "function": "sb_SetVoiceLoopCount",
+      "module": "GOLDTL",
+      "va": "0x004238f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_SetVoiceCallback.c",
+      "function": "sb_SetVoiceCallback",
+      "module": "GOLDTL",
+      "va": "0x00423590",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_StopAllVoices.c",
+      "function": "sb_StopAllVoices",
+      "module": "GOLDTL",
+      "va": "0x00423010",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "start_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_StartVoice returns 0 (see voice-start)."
+    },
+    {
+      "name": "fade_in",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The caller wants the sound to start quietly and swell up."
+    },
+    {
+      "name": "interval",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "loopLimit argument of sb_StartVoice: the repeat interval in ms."
+    },
+    {
+      "name": "fade_over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "now - fade_start_tick >= sb_SampleFadeDuration."
+    },
+    {
+      "name": "interval_over",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "repeat_start_tick + repeat_interval < now."
+    },
+    {
+      "name": "loaded",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sound data is in memory and can be played at once."
+    },
+    {
+      "name": "new_vol",
+      "role": "input",
+      "type": "int",
+      "init": 127,
+      "min": -1,
+      "max": 128,
+      "doc": "Loudness the game asks for, 0 (silent) to 127 (full)."
+    },
+    {
+      "name": "flags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "SOUND_VOICE.playback_flags. Bit 1 fade in, bit 2 fade out, bit 4 fixed variation index taken from priority, bit 8 ended by the game, bit 0x10 keep (voice is not reused and its timestamps are refreshed)."
+    },
+    {
+      "name": "repeat_interval",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Time after which the sound is played again (voice->repeat_interval)."
+    },
+    {
+      "name": "loop_count",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Loop setting handed to the sample (voice->loop_count)."
+    },
+    {
+      "name": "has_callback",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A game function is called when the sound ends (voice->callback)."
+    },
+    {
+      "name": "vol",
+      "role": "output",
+      "type": "int",
+      "init": 127,
+      "min": 0,
+      "max": 127,
+      "doc": "Loudness of this voice, from 0 (silent) to 127 (full). A reset returns it to 127."
+    },
+    {
+      "name": "playing_query",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of sb_CheckVoicePlaying: -1 while AIL reports status 4, else 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc",
+      "label": "sb_AllocVoice()",
+      "doc": "The game takes a free voice from the pool to play a sound."
+    },
+    {
+      "id": "start",
+      "label": "sb_StartVoice(voice, fadeIn, loopLimit)",
+      "doc": "Play the voice's sample, optionally with a fade in and a repeat interval."
+    },
+    {
+      "id": "stop-fade",
+      "label": "sb_StopVoice(voice, 1)",
+      "doc": "The game lets the sound fade out and then end."
+    },
+    {
+      "id": "stop-now",
+      "label": "sb_StopVoice(voice, 0)",
+      "doc": "The game cuts the sound off at once, without a fade."
+    },
+    {
+      "id": "tick",
+      "label": "sb_UpdateVoices()",
+      "doc": "Runs only when sb_WaveDriver is set, sb_VoicesFadingOut is 0 and sb_SampleFadeDuration is not 0."
+    },
+    {
+      "id": "sample-done",
+      "label": "AIL: status is no longer 4",
+      "doc": "The sample finished playing by itself."
+    },
+    {
+      "id": "reset",
+      "label": "sb_ResetVoice(voice)",
+      "doc": "Halt the voice and restore default loudness and pan."
+    },
+    {
+      "id": "resume",
+      "label": "sb_ResumeOrStartVoice(voice)",
+      "doc": "The game continues a voice that was halted."
+    },
+    {
+      "id": "set-volume",
+      "label": "sb_SetVoiceVolume(voice, volume)",
+      "doc": "The game changes the loudness of the voice."
+    },
+    {
+      "id": "set-callback",
+      "label": "sb_SetVoiceCallback(voice, fn)",
+      "doc": "Register a function to be told when the sound has finished."
+    },
+    {
+      "id": "stop-all",
+      "label": "sb_StopAllVoices(0)",
+      "doc": "Silence every sound effect at once, for example on a scene change."
+    }
+  ],
+  "initial": "pooled",
+  "states": [
+    {
+      "id": "pooled",
+      "label": "In pool",
+      "doc": "Not playing. sb_AllocVoice may hand the voice out when bit 0x10 is clear; it prefers the voice with the oldest last_start_tick."
+    },
+    {
+      "id": "ready",
+      "label": "Allocated",
+      "doc": "flags 0, repeat_interval 0, loop_count 1, sample handle initialised."
+    },
+    {
+      "id": "playing",
+      "label": "Playing",
+      "value": "4",
+      "doc": "The sound is heard at its set loudness, without a fade."
+    },
+    {
+      "id": "fade-in",
+      "label": "Fading in",
+      "doc": "The sound is swelling up from silence to its set loudness. Bit 1 set. Volume = elapsed / sb_SampleFadeDuration * vol."
+    },
+    {
+      "id": "fade-out",
+      "label": "Fading out",
+      "doc": "The sound is dying away and will end when it is silent. Bit 2 set. Volume = (duration - elapsed) / duration * vol. When bit 1 is still set the fade in formula keeps being used until the duration is over."
+    },
+    {
+      "id": "repeat-wait",
+      "label": "Waiting to repeat",
+      "doc": "Sample finished, repeat_interval is set and no stop bit is set.",
+      "machine": "voice-repeat-timer"
+    },
+    {
+      "id": "halted",
+      "label": "Halted by reset",
+      "doc": "AIL_stop_sample was called. vol 0x7f, pan 0x3f, last_start_tick 0."
+    },
+    {
+      "id": "ended",
+      "label": "Ended",
+      "value": "8",
+      "doc": "Bit 8 set by an explicit stop."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "pooled",
+      "to": "ready",
+      "event": "alloc",
+      "actions": [
+        "flags = 0",
+        "repeat_interval = 0",
+        "loop_count = 1"
+      ],
+      "calls": [
+        "msx_InitSample"
+      ],
+      "src": "sb_AllocVoice.c:39",
+      "doc": "The game needs a voice for a new sound and takes this unused one. All settings are reset."
+    },
+    {
+      "from": "ended",
+      "to": "ready",
+      "event": "alloc",
+      "actions": [
+        "flags = 0",
+        "repeat_interval = 0",
+        "loop_count = 1"
+      ],
+      "calls": [
+        "msx_InitSample"
+      ],
+      "src": "sb_AllocVoice.c:39",
+      "doc": "A voice that was stopped earlier is reused for a new sound."
+    },
+    {
+      "from": "repeat-wait",
+      "to": "ready",
+      "event": "alloc",
+      "actions": [
+        "flags = 0",
+        "repeat_interval = 0",
+        "loop_count = 1"
+      ],
+      "calls": [
+        "msx_InitSample"
+      ],
+      "doc": "A voice that waits for its repeat is not playing, so the pool may reuse it.",
+      "src": "sb_AllocVoice.c:39"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "start",
+      "guard": "!start_ok",
+      "returns": "-1",
+      "src": "sb_StartVoice.c:38",
+      "doc": "The sample could not be loaded or prepared. No sound is heard and the caller gets -1."
+    },
+    {
+      "from": "ready",
+      "to": "fade-in",
+      "event": "start",
+      "guard": "fade_in",
+      "actions": [
+        "flags = (flags | 1) & ~8",
+        "repeat_interval = (flags & 4) == 0 ? interval : 0"
+      ],
+      "calls": [
+        "msx_SetSampleData",
+        "msx_SetSampleVolume",
+        "msx_StartSample"
+      ],
+      "src": "sb_StartVoice.c:83",
+      "doc": "The sound starts silent and rises to its loudness over the sample fade time."
+    },
+    {
+      "from": "ready",
+      "to": "playing",
+      "event": "start",
+      "actions": [
+        "flags = flags & ~8",
+        "repeat_interval = (flags & 4) == 0 ? interval : 0"
+      ],
+      "calls": [
+        "msx_SetSampleData",
+        "msx_SetSampleVolume",
+        "msx_StartSample"
+      ],
+      "src": "sb_StartVoice.c:103",
+      "doc": "The sound starts at its set loudness."
+    },
+    {
+      "from": "playing",
+      "to": "fade-out",
+      "event": "stop-fade",
+      "actions": [
+        "flags |= 2"
+      ],
+      "src": "sb_StopVoice.c:14",
+      "doc": "The game asks the sound to fade away, for example an ambience loop when the player leaves."
+    },
+    {
+      "from": "fade-in",
+      "to": "fade-out",
+      "event": "stop-fade",
+      "actions": [
+        "flags |= 2"
+      ],
+      "src": "sb_StopVoice.c:14",
+      "doc": "A fade out is requested while the sound is still fading in. It ends when the fade time is over."
+    },
+    {
+      "from": "playing",
+      "to": "ended",
+      "event": "stop-now",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "msx_EndSample"
+      ],
+      "src": "sb_StopVoice.c:19",
+      "doc": "The sound is cut off at once."
+    },
+    {
+      "from": "fade-in",
+      "to": "ended",
+      "event": "stop-now",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "msx_EndSample"
+      ],
+      "doc": "The sound is cut off while it was still fading in. The fade bits of the voice are not cleared here.",
+      "src": "sb_StopVoice.c:19"
+    },
+    {
+      "from": "fade-out",
+      "to": "ended",
+      "event": "stop-now",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "msx_EndSample"
+      ],
+      "src": "sb_StopVoice.c:19",
+      "doc": "The rest of the fade out is skipped and the sound is cut off."
+    },
+    {
+      "from": "playing",
+      "to": "ended",
+      "event": "stop-all",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "src": "sb_StopAllVoices.c:24",
+      "doc": "All sounds are silenced: this playing voice is cut off."
+    },
+    {
+      "from": "fade-in",
+      "to": "ended",
+      "event": "stop-all",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "src": "sb_StopAllVoices.c:24",
+      "doc": "All sounds are silenced: this voice is cut off during its fade in."
+    },
+    {
+      "from": "fade-out",
+      "to": "ended",
+      "event": "stop-all",
+      "actions": [
+        "flags |= 8"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "src": "sb_StopAllVoices.c:24",
+      "doc": "All sounds are silenced: this voice is cut off during its fade out."
+    },
+    {
+      "from": "fade-in",
+      "to": "playing",
+      "event": "tick",
+      "guard": "fade_over",
+      "actions": [
+        "flags &= ~3"
+      ],
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "src": "sb_UpdateVoices.c:71",
+      "doc": "The fade in time is over. The sound now plays at its full set loudness."
+    },
+    {
+      "from": "fade-in",
+      "to": "fade-in",
+      "event": "tick",
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "src": "sb_UpdateVoices.c:47",
+      "doc": "The fade in continues: the loudness is raised in proportion to the time since the start."
+    },
+    {
+      "from": "fade-out",
+      "to": "ended",
+      "event": "tick",
+      "guard": "fade_over",
+      "actions": [
+        "flags = (flags | 8) & ~3"
+      ],
+      "calls": [
+        "msx_EndSample"
+      ],
+      "src": "sb_UpdateVoices.c:64",
+      "doc": "The fade out time is over. The sound is ended and the voice can be reused."
+    },
+    {
+      "from": "fade-out",
+      "to": "fade-out",
+      "event": "tick",
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "src": "sb_UpdateVoices.c:57",
+      "doc": "The fade out continues: the loudness is lowered in proportion to the time since the stop request."
+    },
+    {
+      "from": "playing",
+      "to": "repeat-wait",
+      "event": "sample-done",
+      "guard": "repeat_interval != 0 && loop_count != 1 && (flags & 0xe) == 0",
+      "src": "sb_UpdateVoices.c:78",
+      "doc": "The sample finished and the voice has a repeat interval, so it waits to play again. Used for sounds that recur at intervals."
+    },
+    {
+      "from": "playing",
+      "to": "pooled",
+      "event": "sample-done",
+      "actions": [
+        "has_callback = 0"
+      ],
+      "doc": "On the next update the callback, if set, is called once and cleared.",
+      "src": "sb_UpdateVoices.c:95"
+    },
+    {
+      "from": "fade-in",
+      "to": "pooled",
+      "event": "sample-done",
+      "actions": [
+        "has_callback = 0"
+      ],
+      "src": "sb_UpdateVoices.c:95",
+      "doc": "The sample finished while fading in. The end callback is called and the voice returns to the pool."
+    },
+    {
+      "from": "fade-out",
+      "to": "pooled",
+      "event": "sample-done",
+      "actions": [
+        "has_callback = 0"
+      ],
+      "src": "sb_UpdateVoices.c:95",
+      "doc": "The sample finished before its fade out was over. The end callback is called and the voice returns to the pool."
+    },
+    {
+      "from": "repeat-wait",
+      "to": "playing",
+      "event": "tick",
+      "guard": "interval_over && start_ok",
+      "actions": [
+        "loop_count = loop_count != 0 ? loop_count - 1 : 0"
+      ],
+      "calls": [
+        "sb_StartVoice"
+      ],
+      "src": "sb_UpdateVoices.c:87",
+      "doc": "The repeat interval has passed. The sample plays again and one repeat is used up."
+    },
+    {
+      "from": "repeat-wait",
+      "to": "repeat-wait",
+      "event": "tick",
+      "src": "sb_UpdateVoices.c:91",
+      "doc": "The repeat interval is still running. The voice stays silent."
+    },
+    {
+      "from": "playing",
+      "to": "halted",
+      "event": "reset",
+      "actions": [
+        "vol = 127"
+      ],
+      "calls": [
+        "msx_StopSample"
+      ],
+      "src": "sb_ResetVoice.c:9",
+      "doc": "The voice is halted in the middle of its sample and its loudness and pan go back to the defaults."
+    },
+    {
+      "from": "fade-in",
+      "to": "halted",
+      "event": "reset",
+      "actions": [
+        "vol = 127"
+      ],
+      "calls": [
+        "msx_StopSample"
+      ],
+      "src": "sb_ResetVoice.c:9",
+      "doc": "The voice is halted during its fade in and its loudness and pan go back to the defaults."
+    },
+    {
+      "from": "fade-out",
+      "to": "halted",
+      "event": "reset",
+      "actions": [
+        "vol = 127"
+      ],
+      "calls": [
+        "msx_StopSample"
+      ],
+      "src": "sb_ResetVoice.c:9",
+      "doc": "The voice is halted during its fade out and its loudness and pan go back to the defaults."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "reset",
+      "actions": [
+        "vol = 127"
+      ],
+      "calls": [
+        "msx_StopSample"
+      ],
+      "src": "sb_ResetVoice.c:11",
+      "doc": "Reset of a voice that is not playing only restores default loudness and pan."
+    },
+    {
+      "from": "halted",
+      "to": "playing",
+      "event": "resume",
+      "guard": "loaded",
+      "calls": [
+        "msx_ResumeSample"
+      ],
+      "src": "sb_ResumeOrStartVoice.c:18",
+      "doc": "The halted sound continues from where it stopped."
+    },
+    {
+      "from": "halted",
+      "to": "playing",
+      "event": "resume",
+      "guard": "start_ok",
+      "actions": [
+        "flags = flags & ~8",
+        "repeat_interval = 0"
+      ],
+      "calls": [
+        "sb_StartVoice"
+      ],
+      "doc": "The payload was unloaded in the meantime, so the voice is started again from the beginning.",
+      "src": "sb_ResumeOrStartVoice.c:15"
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "set-volume",
+      "guard": "new_vol >= 0 && new_vol <= 0x7f && new_vol != vol",
+      "actions": [
+        "vol = new_vol"
+      ],
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "doc": "Out of range or unchanged values are ignored. sb_SetVoicePan follows the same rule for pan.",
+      "src": "sb_SetVoiceVolume.c:19"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "set-volume",
+      "guard": "new_vol >= 0 && new_vol <= 0x7f && new_vol != vol",
+      "actions": [
+        "vol = new_vol"
+      ],
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "src": "sb_SetVoiceVolume.c:19",
+      "doc": "The loudness of a prepared voice is set before it starts."
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "set-callback",
+      "actions": [
+        "has_callback = 1"
+      ],
+      "src": "sb_SetVoiceCallback.c:8",
+      "doc": "A finish callback is registered before the sound starts."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "set-callback",
+      "actions": [
+        "has_callback = 1"
+      ],
+      "src": "sb_SetVoiceCallback.c:8",
+      "doc": "A finish callback is registered for a sound that already plays."
+    }
+  ],
+  "notes": [
+    "Every function returns early when sb_WaveDriver is 0. sb_AllocVoice then returns the shared sb_DummyVoice and sb_CheckVoicePlaying returns 1.",
+    "sb_UpdateVoices returns before the per voice loop when sb_SampleFadeDuration is 0, so repeats and end callbacks also stop in that case.",
+    "No writer of flag bit 0x10 was found under src/Develop. sb_PreparePrioritizedVoice and sb_PlayPrioritizedVoice set bit 4.",
+    "playing_query is declared for sb_CheckVoicePlaying, which only reads the AIL status. The simulator does not update it.",
+    "sb_SetVoiceLoopCount stores loop_count and forwards it to msx_SetSampleLoopCount without a range check.",
+    "sb_StopAllVoices with a nonzero duration is modelled in voice-stop-all-fade."
+  ]
+}

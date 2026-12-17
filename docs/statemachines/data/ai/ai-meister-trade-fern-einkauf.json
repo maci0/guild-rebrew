@@ -1,0 +1,374 @@
+{
+  "id": "ai-meister-trade-fern-einkauf",
+  "title": "Lager Meister Fern-Einkauf (long distance purchase)",
+  "level": 3,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_MeisterTradeFernEinkauf is the purchase led trade routine of the Lager (warehouse) master. For every cart in ai_TradeCartList it sells the cart's load, lists up to three purchases starting with the first resource request, moves credits between town accounts to cover them, adds matching sale goods and sends a kind 0x0b trade message. It advances one cart per loop pass inside a single call.",
+  "sources": [
+    {
+      "function": "ai_MeisterTradeFernEinkauf",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c",
+      "module": "GOLDTL",
+      "va": "0x0048c5b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "first_request_value_positive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Float at +0x20 of ai_ResourceRequests[0] (0x100b0e0) is above 0."
+    },
+    {
+      "name": "first_request_quantity",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 999,
+      "doc": "Field +0x34 of ai_ResourceRequests[0] (0x100b0f4)."
+    },
+    {
+      "name": "cart_count",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "ai_TradeCartCount (0x100e74c)."
+    },
+    {
+      "name": "cart_byte12",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Unsigned byte +0x12 of the current cart."
+    },
+    {
+      "name": "active_trades",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Result of he_CountActiveTradeActions."
+    },
+    {
+      "name": "max_trades",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 5,
+      "max": 16,
+      "doc": "Result of ai_GetMaxActiveTradeActions."
+    },
+    {
+      "name": "abort_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_MeisterTradeAbortFlag (0x100b0a4)."
+    },
+    {
+      "name": "cart_index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Loop index into ai_TradeCartList (0x100dbc0)."
+    },
+    {
+      "name": "msg_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "16": "0x10 cart message",
+        "11": "0x0b trade"
+      },
+      "doc": "Byte +4 of the last message sent."
+    },
+    {
+      "name": "msg_skip",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x9d of the trade message."
+    },
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_DispatchedTradeCount (0x772620)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0 when the entry test fails, else 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_MeisterTradeFernEinkauf(meister, warehouse)",
+      "doc": "Called from ai_CalcMeisterLager."
+    },
+    {
+      "id": "cart",
+      "label": "process next cart",
+      "doc": "One pass of the cart loop. In the game all passes run inside the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The warehouse master is not running this routine."
+    },
+    {
+      "id": "cart-loop",
+      "label": "Cart loop",
+      "doc": "Runs while cart_index is below ai_TradeCartCount."
+    },
+    {
+      "id": "cart-check",
+      "label": "Check cart",
+      "kind": "choice",
+      "doc": "The condition of the current cart decides whether it can go on a trip."
+    },
+    {
+      "id": "cart-service",
+      "label": "Send kind 0x10 message",
+      "entry": [
+        "msg_type = 0x10"
+      ],
+      "doc": "Type 0x10, +0x58 cart id, +0x64 = 5, +0x5c = 100 minus cart byte +0x12, time stamp plus 10 through gm_AddTime."
+    },
+    {
+      "id": "sell-cart-load",
+      "label": "Sell the cart's load",
+      "doc": "Every cart position with a nonzero quantity is sold with cm_SendSellObjekt(-1, cart inventory id, goods, quantity, town, season price). The integer season price of one unit is added to ai_spending_budget and the position is zeroed."
+    },
+    {
+      "id": "pick-purchases",
+      "label": "List purchases",
+      "doc": "If ai_ResourceRequests[0] has a goods id, purchase line 0 is that good from its supplier (+0x08) with quantity min(cart capacity, first request quantity). Further records are scanned while their float +0x20 is not above 0 and fewer than 3 lines exist: a record with the same supplier entity id, nonzero +0x34 and a supplier adds a line with min(cart capacity, +0x34). For a supplier record whose first byte is 'G', quantity times price (+0x1c) is added to a total indexed by the supplier's field +0x65."
+    },
+    {
+      "id": "settle-credits",
+      "label": "Move credits for indexes 1..3",
+      "doc": "For index 1 to 3: have = gm_QueryEntitySum(owner record field at 0x7f4e18, index). If have is below the total, total * 9 / 8 is moved to that index and 1.03 times the amount is taken with index gm_ActiveTownIndex. Else if have is above twice the total, the surplus have minus total * 9 / 8 is moved the other way. Each case is wrapped in cm_SendLogAction and cm_SendTraceEnd with the tag \"Fernhaendler\" (long distance trader)."
+    },
+    {
+      "id": "pick-sales",
+      "label": "Add sale goods",
+      "doc": "While fewer than 3 sale lines exist, goods plans are scanned while their float +0x34 is not above 0. A plan whose holder (+0x14) has the entity id of purchase line 0's supplier and whose field +0x4c is nonzero is loaded into every empty cart lane with cm_SendSellObjekt(cart inventory, warehouse, goods, min(capacity, +0x4c), town, 0), one sale line per lane."
+    },
+    {
+      "id": "send-gate",
+      "label": "Abort flag clear?",
+      "kind": "choice",
+      "machine": "ai-meister-trade-dispatch-counter",
+      "doc": "The trip is prepared. Only the global abort flag can still stop it."
+    },
+    {
+      "id": "send-trade",
+      "label": "Send kind 0x0b trade message",
+      "entry": [
+        "msg_type = 0x0b",
+        "dispatched++"
+      ],
+      "doc": "The cart leaves to buy and sell goods in another town. The trade message of kind 0x0b (HE_AI_WATCH_TRANSPORT) carries the cart id at +0x58, the first sale target or else the first purchase supplier at +0x5c, and the Meister entity id at +0x60."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "!first_request_value_positive",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "src": "0x0048c5da",
+      "doc": "The most wanted resource has no positive value, so there is no reason to buy."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "first_request_quantity == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "src": "0x0048c5e6",
+      "doc": "The most wanted resource is needed in quantity zero; nothing to buy."
+    },
+    {
+      "from": "idle",
+      "to": "cart-loop",
+      "event": "call",
+      "actions": [
+        "cart_index = 0",
+        "msg_type = 0",
+        "msg_skip = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_CollectBuildingStock"
+      ],
+      "src": "0x0048c5ff",
+      "doc": "There is something worth buying; the master goes through its carts."
+    },
+    {
+      "from": "cart-loop",
+      "to": "idle",
+      "guard": "cart_index >= cart_count",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "src": "0x0048cd93",
+      "doc": "Every cart of the warehouse is on its way, in repair or left at home, so the master is done. The routine returns 1."
+    },
+    {
+      "from": "cart-loop",
+      "to": "cart-check",
+      "event": "cart",
+      "actions": [
+        "msg_type = 0",
+        "msg_skip = 0"
+      ],
+      "src": "0x0048c620",
+      "doc": "The next cart is looked at with an empty message."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-service",
+      "guard": "cart_byte12 < 0x21",
+      "src": "0x0048c63c",
+      "doc": "The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading."
+    },
+    {
+      "from": "cart-check",
+      "to": "sell-cart-load",
+      "actions": [
+        "msg_skip = active_trades > max_trades"
+      ],
+      "calls": [
+        "he_CountActiveTradeActions",
+        "ai_GetMaxActiveTradeActions",
+        "gm_CalcEntityInventoryStats",
+        "gm_QueryEntities"
+      ],
+      "src": "0x0048c705",
+      "doc": "The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows."
+    },
+    {
+      "from": "cart-service",
+      "to": "cart-loop",
+      "actions": [
+        "cart_index++"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048c6e6",
+      "doc": "The repair is ordered; the next cart follows."
+    },
+    {
+      "from": "sell-cart-load",
+      "to": "pick-purchases",
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048c90d",
+      "doc": "The cart is empty and the proceeds are booked; now the shopping list is made."
+    },
+    {
+      "from": "pick-purchases",
+      "to": "settle-credits",
+      "calls": [
+        "gm_GetStorageSlotCapacity"
+      ],
+      "src": "0x0048ca4c",
+      "doc": "Up to three purchases from one supplier are listed and their cost per account is known."
+    },
+    {
+      "from": "settle-credits",
+      "to": "pick-sales",
+      "calls": [
+        "gm_QueryEntitySum",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_SendTraceEnd"
+      ],
+      "src": "0x0048cb76",
+      "doc": "The accounts hold enough credit for the purchases; the cart's free room is used for sales."
+    },
+    {
+      "from": "pick-sales",
+      "to": "send-gate",
+      "calls": [
+        "gm_GetStorageSlotCapacity",
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048ccd6",
+      "doc": "Goods the same trade partner wants are on board."
+    },
+    {
+      "from": "send-gate",
+      "to": "cart-loop",
+      "guard": "abort_flag",
+      "actions": [
+        "cart_index++"
+      ],
+      "src": "0x0048cd68",
+      "doc": "The global abort flag is set, so the prepared trip is not sent."
+    },
+    {
+      "from": "send-gate",
+      "to": "send-trade",
+      "src": "0x0048cd6a",
+      "doc": "The trip is released; the message is filled in and sent."
+    },
+    {
+      "from": "send-trade",
+      "to": "cart-loop",
+      "actions": [
+        "cart_index++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048cd6f",
+      "doc": "The trade trip (action 0x0b, HE_AI_WATCH_TRANSPORT) is ordered and counted; the next cart follows."
+    }
+  ],
+  "notes": [
+    "The control skeleton was read from GOLDTL 0x48c5b0 to 0x48cdad: branches, call targets, global references and constant stores. The credit amounts (9 / 8, 1.03) and the argument order of cm_RequestMoveCredits are taken from the reconstructed C; natively only the calls and the two comparisons at 0x48ca7d and 0x48cadf were confirmed.",
+    "Unlike ai_MeisterTrade this routine has no sent flag: every cart that passes the byte +0x12 test gets a kind 0x0b message unless the abort flag is set.",
+    "The purchase line count is reset for each cart (0x48c924). The sale line count at [esp+0x14] is zeroed once at entry (0x48c5cd) and written back at 0x48ccd2, so it carries over from cart to cart and a later cart adds no sale lines once it reaches 3.",
+    "The cart position loop also searches ai_ResourceRequests for the goods id (0x48c7c6 to 0x48c7e2) but the result is not used by any later branch.",
+    "The meaning of the index 1..3 in the credit step is not established. It takes the argument position where the other calls pass gm_ActiveTownIndex.",
+    "GOLDDETL holds the function at 0x0047b480. Only the GOLDTL body was read."
+  ],
+  "findings": [
+    "ai_MeisterTradeFernEinkauf.c shows 'purchase line count at most 3' as a loop condition. Natively the loop head at 0x48c618 compares the count with 3 and a larger value runs into an int3 instruction at 0x48c61f, so it is an assertion, not an exit."
+  ]
+}

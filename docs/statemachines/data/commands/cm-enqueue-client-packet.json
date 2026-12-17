@@ -1,0 +1,212 @@
+{
+  "id": "cm-enqueue-client-packet",
+  "title": "Queue an outgoing command packet",
+  "level": 3,
+  "parent": "cm-client-command-pipeline",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Copies a request into the outgoing ring slot for the next command tick, marks its status slot pending and appends it to the outgoing list. A staged raw payload is cut into type 7 fragments that follow the packet.",
+  "sources": [
+    {
+      "function": "cm_EnqueueClientPacket",
+      "module": "GOLDTL",
+      "va": "0x004c4330",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
+    },
+    {
+      "function": "cm_FlushPendingDataPackets",
+      "module": "GOLDTL",
+      "va": "0x004c4090",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_FlushPendingDataPackets.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "closed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ConnectionClosed."
+    },
+    {
+      "name": "slot_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The ring slot for tick+1 is the packet in nt_SendBuffer or is still in the outgoing list."
+    },
+    {
+      "name": "staged_len",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1024,
+      "doc": "cm_StagedRawPacketLen."
+    },
+    {
+      "name": "is_sync",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Packet type 0x20 with sub type 0xe."
+    },
+    {
+      "name": "tick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_CommandTick."
+    },
+    {
+      "name": "last_sync",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_LastSyncCount."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Returned handle: the status slot index, or -1."
+    }
+  ],
+  "events": [
+    {
+      "id": "enqueue",
+      "label": "cm_EnqueueClientPacket(packet)",
+      "doc": "Game code hands in a filled command packet."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No request is being stored."
+    },
+    {
+      "id": "check",
+      "label": "Check connection and slot",
+      "kind": "choice",
+      "doc": "Decides whether the request can be taken at all right now."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns -1",
+      "doc": "The request was not taken. The caller gets -1 and must treat the action as not done."
+    },
+    {
+      "id": "stored",
+      "label": "Stored in ring slot",
+      "doc": "The request has its place in the outgoing ring and its handle reads 'pending'. packet_size from ahm_GetCommandPayloadSize, sender slot 0, status_slot_index and command_tick set, status slot set to 0 with its sequence id, packet appended to the tail of the outgoing list.",
+      "kind": "choice"
+    },
+    {
+      "id": "queued",
+      "label": "Queued",
+      "doc": "The request waits for the next network step. Nothing in the world has changed yet."
+    },
+    {
+      "id": "queued-with-fragments",
+      "label": "Queued with fragment chain",
+      "doc": "The request has a long attachment (a text or a record), which follows it in 128 byte pieces. next_fragment_tick of the packet holds the tick of the first type 7 fragment.",
+      "machine": "cm-raw-payload-staging"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enqueue",
+      "src": "cm_EnqueueClientPacket.c:32",
+      "doc": "Game code hands in a filled command packet."
+    },
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "closed",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "cm_EnqueueClientPacket.c:33",
+      "doc": "The connection is already lost, so no further requests are accepted."
+    },
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "slot_busy",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The place this request would take still holds an older packet that has not left yet. The ring of 0x8000 places has wrapped onto unsent data. Also cm_EnqueueClientPacket.c:43 for a slot still in the outgoing list.",
+      "src": "cm_EnqueueClientPacket.c:39"
+    },
+    {
+      "from": "check",
+      "to": "stored",
+      "actions": [
+        "tick++",
+        "ret = tick & 0x7fff",
+        "last_sync = is_sync ? tick : last_sync"
+      ],
+      "calls": [
+        "ahm_GetCommandPayloadSize"
+      ],
+      "src": "cm_EnqueueClientPacket.c:46",
+      "doc": "The request gets the next command number, and its handle is marked pending so the caller can wait for the outcome."
+    },
+    {
+      "from": "stored",
+      "to": "queued-with-fragments",
+      "guard": "staged_len != 0",
+      "actions": [
+        "tick += (staged_len + 0x7f) / 0x80"
+      ],
+      "calls": [
+        "cm_FlushPendingDataPackets"
+      ],
+      "src": "cm_EnqueueClientPacket.c:72",
+      "doc": "An attachment was staged before this call. It is cut into pieces and sent right behind the request."
+    },
+    {
+      "from": "stored",
+      "to": "queued",
+      "src": "cm_EnqueueClientPacket.c:74",
+      "doc": "A request without attachment is complete as it is."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_EnqueueClientPacket.c:33",
+      "doc": "The caller is told the request was refused."
+    },
+    {
+      "from": "queued",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_EnqueueClientPacket.c:74",
+      "doc": "The caller receives the handle of the request."
+    },
+    {
+      "from": "queued-with-fragments",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_EnqueueClientPacket.c:74",
+      "doc": "The caller receives the handle. The pieces of the attachment have handles of their own."
+    }
+  ],
+  "notes": [
+    "The same file holds cm_RequestAssignWorker (builds command 0x3d) and cm_SendCutCommand55 (builds command 0x55). Both only fill a packet and call cm_EnqueueClientPacket."
+  ]
+}

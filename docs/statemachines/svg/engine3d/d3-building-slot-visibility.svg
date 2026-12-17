@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 818 555" width="818" height="555" role="img" aria-labelledby="t d" data-machine="d3-building-slot-visibility" data-body="0 74 818 481">
+<title id="t">Building furniture slot visibility</title><desc id="d">Callback run for every node of a building scene. Nodes tagged with an Objekt (item) prototype id are furniture or equipment slots: they are shown when the building owns the matching item or room, hidden otherwise, and made clickable when the player may enter them. Nodes named no_... are placeholders shown only while the item is missing, and pfl_ / vg_ nodes (plants, vegetation) get the texture set of the season.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="818" height="555" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · engine3d · 2 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Building furniture slot visibility</text>
+<line class="fa-rule" x1="24" y1="66" x2="393" y2="66"/><line class="fa-rule" x1="425" y1="66" x2="794" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="409.0" cy="66.0" r="7"/><circle cx="409.0" cy="66.0" r="2.4"/><line x1="416.0" y1="66.0" x2="419.0" y2="66.0"/><line x1="413.9" y1="70.9" x2="416.1" y2="73.1"/><line x1="409.0" y1="73.0" x2="409.0" y2="76.0"/><line x1="404.1" y1="70.9" x2="401.9" y2="73.1"/><line x1="402.0" y1="66.0" x2="399.0" y2="66.0"/><line x1="404.1" y1="61.1" x2="401.9" y2="58.9"/><line x1="409.0" y1="59.0" x2="409.0" y2="56.0"/><line x1="413.9" y1="61.1" x2="416.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M544.0,55.0 C544.0,55.0 594.0,72.3 644.0,228.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M544.0,55.0 C544.0,55.0 594.0,72.3 644.0,228.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M644.0,232.0 C594.0,111.0 569.0,111.0 536.1,111.0 C503.2,111.0 462.3,111.0 421.5,111.0 C380.7,111.0 339.8,111.0 308.7,111.0 C277.5,111.0 256.0,111.0 213.0,231.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M644.0,232.0 C594.0,111.0 569.0,111.0 536.1,111.0 C503.2,111.0 462.3,111.0 421.5,111.0 C380.7,111.0 339.8,111.0 308.7,111.0 C277.5,111.0 256.0,111.0 213.0,231.0"/>
+<rect class="fa-lbg" x="376.0" y="93.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="421.5" y="107.0" text-anchor="middle">visit</text>
+<text class="fa-ac" x="421.5" y="121.0" text-anchor="middle">/ result = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M213.0,235.0 C256.0,153.0 277.5,153.0 308.7,153.0 C339.8,153.0 380.7,153.0 421.5,153.0 C462.3,153.0 503.2,153.0 536.1,153.0 C569.0,153.0 594.0,153.0 644.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,235.0 C256.0,153.0 277.5,153.0 308.7,153.0 C339.8,153.0 380.7,153.0 421.5,153.0 C462.3,153.0 503.2,153.0 536.1,153.0 C569.0,153.0 594.0,153.0 644.0,236.0"/>
+<rect class="fa-lbg" x="328.0" y="142.0" width="187" height="20" rx="4"/>
+<text class="fa-gd" x="421.5" y="156.0" text-anchor="middle">[tagged &amp;&amp; proto_kind == 2]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M213.0,240.0 C256.0,195.0 277.5,195.0 308.7,195.0 C339.8,195.0 380.7,195.0 421.5,195.0 C462.3,195.0 503.2,195.0 536.1,195.0 C569.0,195.0 594.0,195.0 644.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,240.0 C256.0,195.0 277.5,195.0 308.7,195.0 C339.8,195.0 380.7,195.0 421.5,195.0 C462.3,195.0 503.2,195.0 536.1,195.0 C569.0,195.0 594.0,195.0 644.0,240.0"/>
+<rect class="fa-lbg" x="299.0" y="177.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="191.0" text-anchor="middle">[tagged &amp;&amp; proto_kind == 1 &amp;&amp; owne…]</text>
+<text class="fa-ac" x="421.5" y="205.0" text-anchor="middle">/ result = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M213.0,244.0 C256.0,244.0 340.5,244.0 425.0,244.0 C509.5,244.0 594.0,244.0 644.0,244.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,244.0 C256.0,244.0 340.5,244.0 425.0,244.0 C509.5,244.0 594.0,244.0 644.0,244.0"/>
+<rect class="fa-lbg" x="299.0" y="226.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="240.0" text-anchor="middle">[tagged &amp;&amp; proto_kind == 1 &amp;&amp; owned]</text>
+<text class="fa-ac" x="421.5" y="254.0" text-anchor="middle">/ result = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M213.0,248.0 C256.0,293.0 277.5,293.0 308.7,293.0 C339.8,293.0 380.7,293.0 421.5,293.0 C462.3,293.0 503.2,293.0 536.1,293.0 C569.0,293.0 594.0,293.0 644.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,248.0 C256.0,293.0 277.5,293.0 308.7,293.0 C339.8,293.0 380.7,293.0 421.5,293.0 C462.3,293.0 503.2,293.0 536.1,293.0 C569.0,293.0 594.0,293.0 644.0,248.0"/>
+<rect class="fa-lbg" x="299.0" y="275.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="289.0" text-anchor="middle">[tagged &amp;&amp; proto_kind == 0 &amp;&amp; owned]</text>
+<text class="fa-ac" x="421.5" y="303.0" text-anchor="middle">/ result = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M213.0,253.0 C256.0,342.0 277.5,342.0 308.7,342.0 C339.8,342.0 380.7,342.0 421.5,342.0 C462.3,342.0 503.2,342.0 536.1,342.0 C569.0,342.0 594.0,342.0 644.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,253.0 C256.0,342.0 277.5,342.0 308.7,342.0 C339.8,342.0 380.7,342.0 421.5,342.0 C462.3,342.0 503.2,342.0 536.1,342.0 C569.0,342.0 594.0,342.0 644.0,252.0"/>
+<rect class="fa-lbg" x="376.0" y="324.0" width="91" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="338.0" text-anchor="middle">[tagged]</text>
+<text class="fa-ac" x="421.5" y="352.0" text-anchor="middle">/ result = 3</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M213.0,257.0 C256.0,391.0 277.5,391.0 308.7,391.0 C339.8,391.0 380.7,391.0 421.5,391.0 C462.3,391.0 503.2,391.0 536.1,391.0 C569.0,391.0 594.0,391.0 644.0,256.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,257.0 C256.0,391.0 277.5,391.0 308.7,391.0 C339.8,391.0 380.7,391.0 421.5,391.0 C462.3,391.0 503.2,391.0 536.1,391.0 C569.0,391.0 594.0,391.0 644.0,256.0"/>
+<rect class="fa-lbg" x="363.0" y="373.0" width="117" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="387.0" text-anchor="middle">[name_rule == 1]</text>
+<text class="fa-ac" x="421.5" y="401.0" text-anchor="middle">/ result = 4</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M213.0,262.0 C256.0,440.0 277.5,440.0 308.7,440.0 C339.8,440.0 380.7,440.0 421.5,440.0 C462.3,440.0 503.2,440.0 536.1,440.0 C569.0,440.0 594.0,440.0 644.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,262.0 C256.0,440.0 277.5,440.0 308.7,440.0 C339.8,440.0 380.7,440.0 421.5,440.0 C462.3,440.0 503.2,440.0 536.1,440.0 C569.0,440.0 594.0,440.0 644.0,260.0"/>
+<rect class="fa-lbg" x="363.0" y="422.0" width="117" height="34" rx="4"/>
+<text class="fa-gd" x="421.5" y="436.0" text-anchor="middle">[name_rule == 2]</text>
+<text class="fa-ac" x="421.5" y="450.0" text-anchor="middle">/ result = 5</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M213.0,226.0 C256.0,24.0 277.5,24.0 308.7,24.0 C339.8,24.0 380.7,24.0 421.5,24.0 C462.3,24.0 503.2,24.0 536.1,24.0 C569.0,24.0 594.0,24.0 644.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,226.0 C256.0,24.0 277.5,24.0 308.7,24.0 C339.8,24.0 380.7,24.0 421.5,24.0 C462.3,24.0 503.2,24.0 536.1,24.0 C569.0,24.0 594.0,24.0 644.0,224.0"/>
+</g>
+<circle class="fa-dot" cx="536" cy="55" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="644" y="220" width="150" height="44" rx="22"/>
+<text x="719" y="247" text-anchor="middle">Between nodes</text>
+</g>
+<g class="fa-state fa-choice" data-id="classify">
+<rect x="24" y="222" width="189" height="44" rx="22"/>
+<text x="118.5" y="249" text-anchor="middle">What is this node?</text>
+</g>
+</g></svg>

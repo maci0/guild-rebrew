@@ -1,0 +1,230 @@
+{
+  "id": "he-run-timed-effect-action",
+  "title": "Timed smoke or sparkle effect on a building",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 118. Spawns a particle effect on a building (0x177 Rauch = smoke, 0x178 Punkte = points), lets it run until the end time at +0xb4, then stops the emitter, waits for the effect object to finish and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTimedEffectAction.c",
+      "function": "he_RunTimedEffectAction",
+      "module": "GOLDTL",
+      "va": "0x00557fe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building f_ac resolves and has a scene object."
+    },
+    {
+      "name": "spawn_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The spawn function returned an effect object (stored at +0xb0). False also when the type word at +0xc2 is neither 0x177 nor 0x178."
+    },
+    {
+      "name": "expired",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(now, end at +0xb4) == 1."
+    },
+    {
+      "name": "effect_ptr",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The effect pointer at +0xb0 is nonzero."
+    },
+    {
+      "name": "effect_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the effect object's byte +0x20 is set."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunTimedEffectAction()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    },
+    {
+      "id": "pointer-lost",
+      "label": "+0xb0 cleared",
+      "doc": "The effect pointer is zero while the record is in state 1 or 2, for example after a load."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Spawn effect",
+      "value": "0",
+      "doc": "The effect is not in the scene yet. The handler creates smoke or sparkles on the building."
+    },
+    {
+      "id": "s1",
+      "label": "1 Effect running",
+      "value": "1",
+      "doc": "Smoke or sparkles are visible on the building until the end time."
+    },
+    {
+      "id": "s2",
+      "label": "2 Fading out",
+      "value": "2",
+      "doc": "The effect is ending. The emitter was stopped by clearing the effect field +0x24."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Frees a still tracked effect object with d3_FreeMeshObject, then the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "he_RunTimedEffectAction.c:55",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2). The handler also writes -1 itself when the effect is finished."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "effect_ptr = 0"
+      ],
+      "calls": [
+        "m_is_tracked",
+        "d3_SelectSceneContext",
+        "d3_FreeMeshObject",
+        "he_FreeAction"
+      ],
+      "src": "he_RunTimedEffectAction.c:65",
+      "doc": "The effect object is removed from the scene if it still exists and the record is released."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "pointer-lost",
+      "actions": [
+        "effect_ptr = 0"
+      ],
+      "src": "he_RunTimedEffectAction.c:46",
+      "doc": "The effect object is no longer referenced, for example after loading a saved game."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "pointer-lost",
+      "actions": [
+        "effect_ptr = 0"
+      ],
+      "src": "he_RunTimedEffectAction.c:51",
+      "doc": "The effect object is no longer referenced while fading; the next call treats the fade as finished."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!target_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTimedEffectAction.c:26",
+      "doc": "The building is gone or not in the scene, so there is nothing to attach the effect to."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "spawn_ok",
+      "actions": [
+        "effect_ptr = 1"
+      ],
+      "calls": [
+        "d3_SelectSceneContext",
+        "he_SpawnTimedRauchEffect",
+        "he_SpawnTimedPunkteEffect"
+      ],
+      "src": "he_RunTimedEffectAction.c:37",
+      "doc": "The effect was created on the building and starts playing."
+    },
+    {
+      "from": "s0",
+      "to": "cx",
+      "event": "step",
+      "doc": "The smoke or sparkles could not be created, so the building shows nothing and the action ends. There is no effect object: action_state = -1.",
+      "src": "he_RunTimedEffectAction.c:37"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "expired",
+      "calls": [
+        "m_is_tracked"
+      ],
+      "src": "he_RunTimedEffectAction.c:44",
+      "doc": "The effect's time is up: new particles stop and the remaining ones fade out."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "step",
+      "guard": "!effect_ptr",
+      "doc": "Pointer lost before the end time: spawn again.",
+      "src": "he_RunTimedEffectAction.c:47"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "src": "he_RunTimedEffectAction.c:40",
+      "doc": "The effect keeps playing; its end time has not come."
+    },
+    {
+      "from": "s2",
+      "to": "cx",
+      "event": "step",
+      "guard": "!effect_ptr || effect_done",
+      "doc": "The last smoke or sparkles have faded, or the effect is already gone, so the action can end. action_state = -1.",
+      "src": "he_RunTimedEffectAction.c:52"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "step",
+      "src": "he_RunTimedEffectAction.c:51",
+      "doc": "Particles are still fading out."
+    }
+  ],
+  "notes": [
+    "The create handler he_AllocSmokeEffect is not covered by this machine.",
+    "Only GOLDDETL is annotated in the file; functions.tsv lists GOLD 0x0054ff30, GOLDTL 0x00557fe0 and GOLDDETL 0x0053e340 as RELOC."
+  ]
+}

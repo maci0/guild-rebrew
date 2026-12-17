@@ -1,0 +1,248 @@
+{
+  "id": "ai-method-wohnsitz-upgraden",
+  "title": "AI method 0x12 Wohnsitz upgraden (Credits)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x12: upgrade the residence (Wohnsitz). It looks for a missing upgrade of the home building and delegates the purchase to a sub-method under parent id 0x15. The registered run callback is a stub that returns 0.",
+  "sources": [
+    {
+      "function": "ai_StartWohnsitzUpgraden",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzUpgraden.c",
+      "module": "GOLDTL",
+      "va": "0x00498570",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunWohnsitzUpgraden",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunWohnsitzUpgraden.c",
+      "module": "GOLDTL",
+      "va": "0x00498660",
+      "status": "EXACT",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "y",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code)."
+    },
+    {
+      "name": "out1_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity+0x170 (home building pointer) is set."
+    },
+    {
+      "name": "upgrade_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindMissingBuildingUpgrade returns nonzero and fills the item id and container id."
+    },
+    {
+      "name": "container",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Container id returned by ai_FindMissingBuildingUpgrade. -1 means none."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(0x15, entity, 1, ...)."
+    },
+    {
+      "name": "target_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Type of the second request record: 1 = container id, 4 = home building id."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartWohnsitzUpgraden. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartWohnsitzUpgraden()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Not kind 3, home set, empty request?",
+      "kind": "choice",
+      "doc": "The actor must have a residence (Wohnsitz), must not be entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead), and the caller must not have preset a request."
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Missing upgrade found?",
+      "kind": "choice",
+      "doc": "The residence is searched for an upgrade or furnishing it still lacks."
+    },
+    {
+      "id": "c-target",
+      "label": "Build request",
+      "doc": "b={type 2, item, 1}, a.f = 0.44.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate purchase",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartWohnsitzUpgraden.c:22",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "kind3 || !has_home || out1_type != 0",
+      "returns": "0",
+      "src": "ai_StartWohnsitzUpgraden.c:29",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-upgrade",
+      "src": "ai_StartWohnsitzUpgraden.c:29",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "!upgrade_found",
+      "calls": [
+        "ai_FindMissingBuildingUpgrade"
+      ],
+      "returns": "0",
+      "src": "ai_StartWohnsitzUpgraden.c:31",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-target",
+      "src": "ai_StartWohnsitzUpgraden.c:32",
+      "doc": "Something is missing. A purchase request for it is built."
+    },
+    {
+      "from": "c-target",
+      "to": "c-sub",
+      "guard": "container != -1",
+      "actions": [
+        "target_type = 1"
+      ],
+      "src": "ai_StartWohnsitzUpgraden.c:36",
+      "doc": "The item belongs into a known container (room) of the residence, so the request names that container."
+    },
+    {
+      "from": "c-target",
+      "to": "c-sub",
+      "actions": [
+        "target_type = 4"
+      ],
+      "src": "ai_StartWohnsitzUpgraden.c:40",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The missing piece for the residence will be bought by the method that answered the request. The order records are out1 = b and out2 = a.",
+      "src": "ai_StartWohnsitzUpgraden.c:45"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartWohnsitzUpgraden.c:52",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    }
+  ],
+  "notes": [
+    "ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.",
+    "The condition (y || out1->type == 0) at line 29 is implied by the later out1->type == 0 test.",
+    "GOLD.ai_StartWohnsitzUpgraden.c is the GOLD edition variant."
+  ]
+}

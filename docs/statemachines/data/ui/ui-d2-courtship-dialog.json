@@ -1,0 +1,302 @@
+{
+  "id": "ui-d2-courtship-dialog",
+  "title": "Werbung (courtship) dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point for courting a person. The running courtship Handlung (type 0x41) of the suitor selects the mode: start a new courtship, show progress, show the waiting text, or offer three gifts.",
+  "sources": [
+    {
+      "function": "d2_RunCourtshipDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d3120",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity type byte +2 is 6."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 4,
+      "doc": "1 no Handlung for this suitor, 2 running, 3 byte +0xbb set, 4 byte +0xba set (gift requested)."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Non player path: the requested target resolves and is alive."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(local player, gift price, town)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0x20 refused, 0x10 request sent, 2 dialog shown, or the d2_RunWerbungSelectDialog result."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCourtshipDialog(entity, request)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-gift",
+      "label": "One of the three gift items",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-decline",
+      "label": "Fourth item (text 0x1cf8)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "select-closed",
+      "label": "d2_RunWerbungSelectDialog returns",
+      "doc": "The nested dialog ends with this result and control comes back to this dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-type",
+      "label": "Player character?",
+      "kind": "choice",
+      "doc": "Player characters get dialogs, others only send the request."
+    },
+    {
+      "id": "c-npc",
+      "label": "Non player request",
+      "kind": "choice",
+      "doc": "A computer controlled suitor asks without any dialog."
+    },
+    {
+      "id": "c-mode",
+      "label": "Mode?",
+      "kind": "choice",
+      "doc": "Picks the view that fits the state of the courtship."
+    },
+    {
+      "id": "select",
+      "label": "d2_RunWerbungSelectDialog",
+      "doc": "Mode 1: its result is returned unchanged."
+    },
+    {
+      "id": "info",
+      "label": "Progress or waiting text",
+      "doc": "Modes 2 and 3. Form privillegien\\werbung2 with text 0x1ce7 (progress) or 0x1ce3 and 0x1d31."
+    },
+    {
+      "id": "gifts",
+      "label": "Gift choice",
+      "doc": "Mode 4. Text 0x1cf4 and items 0x1cf5 to 0x1cf8 with the three gift names and prices."
+    },
+    {
+      "id": "refused",
+      "label": "Returned 0x20",
+      "kind": "final",
+      "doc": "The courtship cannot start."
+    },
+    {
+      "id": "sent",
+      "label": "Returned 0x10",
+      "kind": "final",
+      "doc": "The courtship request is on its way."
+    },
+    {
+      "id": "selected",
+      "label": "Returned select result",
+      "kind": "final",
+      "doc": "The player went through the choice of whom to court."
+    },
+    {
+      "id": "closed",
+      "label": "Returned 2",
+      "kind": "final",
+      "doc": "The courtship view was shown and closed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-type",
+      "event": "open",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "doc": "A character wants to court someone.",
+      "src": "0x005d3147"
+    },
+    {
+      "from": "c-type",
+      "to": "c-npc",
+      "guard": "!is_player",
+      "doc": "The suitor is not a player character.",
+      "src": "0x005d31bb"
+    },
+    {
+      "from": "c-type",
+      "to": "c-mode",
+      "doc": "The suitor is a player character.",
+      "src": "0x005d3285"
+    },
+    {
+      "from": "c-npc",
+      "to": "refused",
+      "guard": "mode != 1 || !target_ok",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "The suitor already courts someone or the chosen person is gone.",
+      "src": "0x005d31cc"
+    },
+    {
+      "from": "c-npc",
+      "to": "sent",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Sends message type 0x41 with the suitor and target ids.",
+      "src": "0x005d326d"
+    },
+    {
+      "from": "c-mode",
+      "to": "select",
+      "guard": "mode == 1",
+      "calls": [
+        "d2_RunWerbungSelectDialog"
+      ],
+      "doc": "No courtship is running, so the player chooses whom to court.",
+      "src": "0x005d3293"
+    },
+    {
+      "from": "c-mode",
+      "to": "gifts",
+      "guard": "mode == 4",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The courted person expects a gift.",
+      "src": "0x005d3357"
+    },
+    {
+      "from": "c-mode",
+      "to": "info",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "doc": "A courtship is running; its progress or a waiting text is shown.",
+      "src": "0x005d32a6"
+    },
+    {
+      "from": "select",
+      "to": "selected",
+      "event": "select-closed",
+      "doc": "The choice dialog has ended.",
+      "src": "0x005d32a5"
+    },
+    {
+      "from": "info",
+      "to": "closed",
+      "event": "right-click",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "0x005d3475"
+    },
+    {
+      "from": "gifts",
+      "to": "closed",
+      "event": "click-gift",
+      "guard": "can_pay",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "gm_CheckEntityStock",
+        "gm_RandomMod",
+        "io_FormatTextBuffer",
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "cm_RequestMoveCredits",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Progress byte +0xb8 rises by 0 to 3 depending on how far the gift level exceeds the target's value. When it reaches byte +0xb9 the Handlung time is set to one hour from now. Byte +0xba is cleared and the reaction text 0x1cf9 is shown.",
+      "src": "0x005d34da"
+    },
+    {
+      "from": "gifts",
+      "to": "closed",
+      "event": "click-decline",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "cm_SendSetHE",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player gives no gift, so the courtship makes no progress this time. Clears byte +0xba and shows text 0x1cfa.",
+      "src": "0x005d365b"
+    },
+    {
+      "from": "gifts",
+      "to": "closed",
+      "event": "right-click",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "0x005d3475"
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x005d3120; it agrees with the C body.",
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Buttons are handled only in mode 4 (0x005d348c). A gift click that the player cannot pay leaves the dialog open.",
+    "Gift reaction text: 0x1d02 plus a random index; the range depends on the progress step (0x005d353b to 0x005d3594).",
+    "Loop flags 0x657c7."
+  ]
+}

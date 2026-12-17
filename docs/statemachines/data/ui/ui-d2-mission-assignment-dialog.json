@@ -1,0 +1,151 @@
+{
+  "id": "ui-d2-mission-assignment-dialog",
+  "title": "Mission assignment dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows one mission order (Auftrag, form special\\mission) with its text and plays the matching voice sample _AUFTRAEGE_VERGABE_HS_nn. The first button accepts, the second button or a right click declines.",
+  "sources": [
+    {
+      "function": "d2_RunMissionAssignmentDialog",
+      "file": "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c",
+      "module": "GOLD",
+      "va": "0x004b3d50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "voice_playing",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_CheckVoicePlaying(sound) after the loop."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested as seen by this loop."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 accepted, 0 declined."
+    },
+    {
+      "name": "voice_stopped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "sb_StopVoice(sound, 0x19) was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMissionAssignmentDialog(key, context)",
+      "doc": "A mission is offered to the player and must be accepted or refused."
+    },
+    {
+      "id": "accept",
+      "label": "Button action 0",
+      "doc": "The player presses the accept button and takes the mission."
+    },
+    {
+      "id": "decline",
+      "label": "Right button released or button action 1",
+      "doc": "The player refuses with a right click or the decline button."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "Frame mask is the context argument."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The order sheet is gone. The caller learns whether the player took the mission."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "result = 0",
+        "close_requested = 0",
+        "voice_stopped = 0"
+      ],
+      "calls": [
+        "gm_LookupMissionSpec",
+        "d2_LoadForm",
+        "d2_CenterTopLevelWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "Text id is spec +8 plus 1. Buttons are texts 0x7d and 0x7e.",
+      "src": "d2_RunMissionAssignmentDialog.c:29"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "actions": [
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "doc": "The player accepts the mission order.",
+      "src": "d2_RunMissionAssignmentDialog.c:45"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "decline",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player refuses the mission order.",
+      "src": "d2_RunMissionAssignmentDialog.c:42"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "voice_stopped = voice_playing"
+      ],
+      "calls": [
+        "d2_FreeWindowSlot",
+        "sb_CheckVoicePlaying",
+        "sb_StopVoice"
+      ],
+      "doc": "The sheet is removed. If the spoken briefing is still playing it is faded out.",
+      "src": "d2_RunMissionAssignmentDialog.c:51"
+    }
+  ],
+  "notes": [
+    "GOLD only (0x004b3d50, RELOC)."
+  ]
+}

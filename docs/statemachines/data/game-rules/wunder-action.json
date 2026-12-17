@@ -1,0 +1,258 @@
+{
+  "id": "wunder-action",
+  "title": "Wunder (miracle) action",
+  "level": 4,
+  "parent": "privilege-action-handler",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_HandleWunder lets a church office holder work a Wunder (miracle): it costs 4 action points (entity value +0x194) and applies one of six random miracle effects. AI persons do it at once, the local player confirms in a dialog.",
+  "sources": [
+    {
+      "function": "gm_HandleWunder",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleWunder.c",
+      "module": "GOLDTL",
+      "va": "0x005d96d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "values": {
+        "6": "local player",
+        "7": "other human player"
+      },
+      "min": 0,
+      "max": 20,
+      "doc": "Entity state byte +2: who controls the person."
+    },
+    {
+      "name": "x194",
+      "role": "internal",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 64,
+      "doc": "Action points of the character (+0x194)."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(entity, 4) allows the action (the player can afford 4 points)."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "gm_RandomMod(6): which of the six miracle effects happens."
+    },
+    {
+      "name": "effect",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Effect index passed to gm_ApplyMiracleEffect, -1 if no miracle happened."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing done",
+        "1": "player confirmed",
+        "16": "0x10 AI done",
+        "32": "0x20 not enough points"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "gm_HandleWunder(entity)",
+      "doc": "The miracle privilege is activated."
+    },
+    {
+      "id": "click-ok",
+      "label": "Dialog button 2 (0 in GOLD)",
+      "doc": "The player confirms the miracle."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Dialog button 1",
+      "doc": "The player backs out of the miracle dialog."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The usual shortcut that closes a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No miracle is being worked."
+    },
+    {
+      "id": "entry",
+      "label": "Who acts?",
+      "kind": "choice",
+      "doc": "AI persons act immediately; the local player gets a confirmation dialog; other human players are handled on their own machine."
+    },
+    {
+      "id": "dialog",
+      "label": "Miracle dialog open",
+      "doc": "The form privillegien\\wunder is on screen and names the cost of 4 points. The game loop keeps running underneath it."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action ended with or without a miracle."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "entry",
+      "event": "run",
+      "actions": [
+        "effect = -1",
+        "ret = 0"
+      ],
+      "doc": "The office holder invokes the miracle privilege.",
+      "src": "gm_HandleWunder.c:66"
+    },
+    {
+      "from": "done",
+      "to": "entry",
+      "event": "run",
+      "actions": [
+        "effect = -1",
+        "ret = 0"
+      ],
+      "doc": "The miracle privilege is invoked again.",
+      "src": "gm_HandleWunder.c:66"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7 && x194 < 4",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "returns": "0x20",
+      "doc": "An AI person with fewer than 4 points cannot afford the miracle; 0x20 tells the AI planner it failed.",
+      "src": "gm_HandleWunder.c:73"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7",
+      "actions": [
+        "x194 -= 4",
+        "effect = roll",
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "gm_ApplyMiracleEffect"
+      ],
+      "returns": "0x10",
+      "doc": "An AI person pays 4 points and a random miracle effect is applied; 0x10 reports the action as carried out.",
+      "src": "gm_HandleWunder.c:77"
+    },
+    {
+      "from": "entry",
+      "to": "dialog",
+      "guard": "kind == 6",
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The local player is shown the miracle dialog with its cost.",
+      "src": "gm_HandleWunder.c:34"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "For a remote human player (state 7) nothing happens on this machine.",
+      "src": "gm_HandleWunder.c:108"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "click-ok",
+      "guard": "blocker_ok",
+      "actions": [
+        "x194 -= 4",
+        "effect = roll",
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "cm_RequestModifyHealth",
+        "gm_ApplyMiracleEffect",
+        "d2_DestroyForm"
+      ],
+      "returns": "1",
+      "doc": "The player confirms and can afford it: 4 points are spent, a random miracle happens and the dialog closes.",
+      "src": "gm_HandleWunder.c:93"
+    },
+    {
+      "from": "dialog",
+      "to": "dialog",
+      "event": "click-ok",
+      "doc": "The player confirms but the action blocker refuses (not enough points); the dialog stays open.",
+      "src": "gm_HandleWunder.c:90"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "click-cancel",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "returns": "0",
+      "doc": "The player cancels; no points are spent.",
+      "src": "gm_HandleWunder.c:97"
+    },
+    {
+      "from": "dialog",
+      "to": "done",
+      "event": "right-click",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "returns": "0",
+      "doc": "A right click dismisses the dialog without a miracle.",
+      "src": "gm_HandleWunder.c:101"
+    }
+  ],
+  "notes": [
+    "The file holds two bodies. GOLD confirms on d2_DialogButtonAction 0, GoldTL and GOLDDETL on 2. Line references point at the non GOLD body.",
+    "The source names the cost call cm_RequestModifyHealth, but the command changes the action points at +0x194, the same field the AI branch tests against 4.",
+    "What the six miracle effects are is decided in gm_ApplyMiracleEffect, which was not read here."
+  ]
+}

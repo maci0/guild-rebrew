@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 647 600" width="647" height="600" role="img" aria-labelledby="t d" data-machine="ui-d2-fire-extinguish-dialog" data-body="0 74 647 526">
+<title id="t">Fire extinguish dialog</title><desc id="d">Offered on a burning Gebaeude (building). Three efforts cost 1, 2 or 4 action points and put the fire out with a chance of 20, 50 or 80 percent. The dialog closes by itself when the fire ends or the building is gone.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="647" height="600" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · ui · 3 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Fire extinguish dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="307.5" y2="66"/><line class="fa-rule" x1="339.5" y1="66" x2="623" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="323.5" cy="66.0" r="7"/><circle cx="323.5" cy="66.0" r="2.4"/><line x1="330.5" y1="66.0" x2="333.5" y2="66.0"/><line x1="328.4" y1="70.9" x2="330.6" y2="73.1"/><line x1="323.5" y1="73.0" x2="323.5" y2="76.0"/><line x1="318.6" y1="70.9" x2="316.4" y2="73.1"/><line x1="316.5" y1="66.0" x2="313.5" y2="66.0"/><line x1="318.6" y1="61.1" x2="316.4" y2="58.9"/><line x1="323.5" y1="59.0" x2="323.5" y2="56.0"/><line x1="328.4" y1="61.1" x2="330.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M361.0,40.0 C361.0,40.0 361.0,62.0 361.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M361.0,40.0 C361.0,40.0 361.0,62.0 361.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M361.0,128.0 C361.0,150.0 361.0,169.5 361.0,189.0 C361.0,208.5 361.0,228.0 361.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M361.0,128.0 C361.0,150.0 361.0,169.5 361.0,189.0 C361.0,208.5 361.0,228.0 361.0,250.0"/>
+<rect class="fa-lbg" x="312.0" y="172.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="361.0" y="186.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="361.0" y="200.0" text-anchor="middle">/ spent = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M278.0,267.6 C268.0,267.6 265.0,269.8 265.0,272.0 C265.0,274.2 268.0,276.4 278.0,276.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,267.6 C268.0,267.6 265.0,269.8 265.0,272.0 C265.0,274.2 268.0,276.4 278.0,276.4"/>
+<rect class="fa-lbg" x="167.0" y="255.0" width="95" height="34" rx="4"/>
+<text class="fa-ev" x="214.5" y="269.0" text-anchor="middle">click-effort</text>
+<text class="fa-gd" x="214.5" y="283.0" text-anchor="middle">[!can_act]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M344.0,294.0 C344.0,323.0 344.0,349.5 344.0,376.0 C344.0,402.5 344.0,429.0 344.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M344.0,294.0 C344.0,323.0 344.0,349.5 344.0,376.0 C344.0,402.5 344.0,429.0 344.0,458.0"/>
+<rect class="fa-lbg" x="276.0" y="352.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="344.0" y="366.0" text-anchor="middle">click-effort</text>
+<text class="fa-gd" x="344.0" y="380.0" text-anchor="middle">[roll_ok]</text>
+<text class="fa-ac" x="344.0" y="394.0" text-anchor="middle">/ spent += effort …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M278.0,258.8 C153.0,258.8 150.0,265.4 150.0,272.0 C150.0,278.6 153.0,285.2 278.0,285.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,258.8 C153.0,258.8 150.0,265.4 150.0,272.0 C150.0,278.6 153.0,285.2 278.0,285.2"/>
+<rect class="fa-lbg" x="24.0" y="255.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="85.5" y="269.0" text-anchor="middle">click-effort</text>
+<text class="fa-ac" x="85.5" y="283.0" text-anchor="middle">/ spent += effort</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M378.0,294.0 C474.0,323.0 474.0,337.5 474.0,348.8 C474.0,360.0 474.0,368.0 474.0,376.0 C474.0,384.0 474.0,392.0 474.0,403.3 C474.0,414.5 474.0,429.0 364.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,294.0 C474.0,323.0 474.0,337.5 474.0,348.8 C474.0,360.0 474.0,368.0 474.0,376.0 C474.0,384.0 474.0,392.0 474.0,403.3 C474.0,414.5 474.0,429.0 364.0,458.0"/>
+<rect class="fa-lbg" x="426.0" y="366.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="473.5" y="380.0" text-anchor="middle">click-cancel</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M411.0,294.0 C579.0,323.0 579.0,337.5 579.0,348.8 C579.0,360.0 579.0,368.0 579.0,376.0 C579.0,384.0 579.0,392.0 579.0,403.3 C579.0,414.5 579.0,429.0 385.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M411.0,294.0 C579.0,323.0 579.0,337.5 579.0,348.8 C579.0,360.0 579.0,368.0 579.0,376.0 C579.0,384.0 579.0,392.0 579.0,403.3 C579.0,414.5 579.0,429.0 385.0,458.0"/>
+<rect class="fa-lbg" x="535.0" y="366.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="579.0" y="380.0" text-anchor="middle">right-click</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M311.0,294.0 C225.0,323.0 225.0,337.5 225.0,348.8 C225.0,360.0 225.0,368.0 225.0,376.0 C225.0,384.0 225.0,392.0 225.0,403.3 C225.0,414.5 225.0,429.0 323.0,458.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M311.0,294.0 C225.0,323.0 225.0,337.5 225.0,348.8 C225.0,360.0 225.0,368.0 225.0,376.0 C225.0,384.0 225.0,392.0 225.0,403.3 C225.0,414.5 225.0,429.0 323.0,458.0"/>
+<rect class="fa-lbg" x="187.0" y="366.0" width="75" height="20" rx="4"/>
+<text class="fa-ev" x="224.5" y="380.0" text-anchor="middle">fire-gone</text>
+</g>
+<circle class="fa-dot" cx="361" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="305" y="84" width="111" height="44" rx="22"/>
+<text x="360.5" y="111" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state" data-id="ask">
+<rect x="278" y="250" width="166" height="44" rx="22"/>
+<text x="361" y="277" text-anchor="middle">Efforts offered</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="302" y="458" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="305.5" y="461.5" width="97" height="37" rx="18.5"/>
+<text x="354" y="485" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

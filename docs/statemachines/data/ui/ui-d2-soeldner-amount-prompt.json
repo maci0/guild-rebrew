@@ -1,0 +1,178 @@
+{
+  "id": "ui-d2-soeldner-amount-prompt",
+  "title": "Soeldner (mercenary) amount prompt",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal prompt with a value control for the amount spent on mercenaries. Accept shows a message box and returns the control value, cancel, key code 1 or right click return 0.",
+  "sources": [
+    {
+      "function": "d2_PromptSoeldnerAmountDialog",
+      "file": "src/Develop/Units/d2.v1/d2_PromptSoeldnerAmountDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b5750",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, 0x140, town) returned nonzero."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 150,
+      "doc": "d2_GetControlValue of the amount control. d2_SetElementValue(ctl, 0xa, v / 32, 0xa) sets it up with v = min(gm_AccumulateTyped2(player), 0x12c0)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the amount the player agreed to spend on mercenaries, or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_PromptSoeldnerAmountDialog()",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "accept",
+      "label": "Button action 2",
+      "doc": "d2_DialogButtonAction equals SOELDNER_ACCEPT, 2 in GOLDTL and 0 in GOLD."
+    },
+    {
+      "id": "cancel",
+      "label": "Button action 1 or key scancode 1",
+      "doc": "d2_DialogButtonAction is 1 or io_LastKeyScancode is 1 (Escape)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "check",
+      "label": "Stock check",
+      "kind": "choice",
+      "doc": "Hiring Soeldner (mercenaries) needs at least 0x140 (320) money. The game checks the player's funds before asking for an amount."
+    },
+    {
+      "id": "open",
+      "label": "Prompt open",
+      "doc": "The player sees a value control to choose how much to spend on mercenaries, with accept and cancel buttons."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "doc": "The player asks to hire mercenaries from the worker roster book.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:61"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "!stock_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The player cannot afford even the smallest mercenary payment, so no prompt appears and 0 is returned.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:61"
+    },
+    {
+      "from": "check",
+      "to": "open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem",
+        "gm_AccumulateTyped2"
+      ],
+      "doc": "The player can pay. The prompt appears with the control limited by the player's funds, capped at 0x12c0 (4800).",
+      "src": "d2_PromptSoeldnerAmountDialog.c:64"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "actions": [
+        "ret = amount",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "d2_GetControlValue"
+      ],
+      "doc": "The player accepts. A message box confirms the hiring and the chosen amount is returned to the roster book.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:81"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "ret = 0",
+        "close_requested = 1"
+      ],
+      "doc": "The player presses cancel or Escape. Nothing is spent and 0 is returned.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:75"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:85"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "src": "d2_PromptSoeldnerAmountDialog.c:88"
+    }
+  ],
+  "notes": [
+    "A right click after an accept in the same frame keeps the accepted value: line 85 only sets the close flag.",
+    "GOLD is at 0x005aa0d0 and compares the button action with 0 instead of 2 (lines 39 and 46)."
+  ]
+}

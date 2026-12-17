@@ -1,0 +1,528 @@
+{
+  "id": "action-einbruch",
+  "title": "Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 0x3f, Einbruch (burglary). Up to eight thieves (actor ids at +0x8c) walk from their home building (+0xb0) to the target building (+0xac). Once all have arrived the action checks for a patrol (Streife) within 5000 units. A patrol leads to the caught branch (states 3 and 4: crime evidence, a payment, injured thieves). Without a patrol the break-in takes 15 minutes and state 5 rolls for success, moves money and goods and reports to both owners. States -1 and -2 send the thieves home and free the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action_record)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartEinbruch.c",
+      "function": "he_StartEinbruch",
+      "module": "GOLDTL",
+      "va": "0x00569f70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c",
+      "function": "he_RunEinbruch",
+      "module": "GOLDTL",
+      "va": "0x00569ff0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At creation another kind 0x3f record already has the same target id at +0xac."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the target building."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "No thief with a character instance (+0x184) fails gm_IsEntityAtBuilding(thief, target)."
+    },
+    {
+      "name": "patrol_near",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_DetectNearbyPatrolAction found a patrol action within radius 5000.0 of the target."
+    },
+    {
+      "name": "crime_cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0xb4 is -1 or cm_GetCommandStatus(+0xb4) != 0. +0xb4 holds the gm_TryRecordCrime command id."
+    },
+    {
+      "name": "crime_recorded",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0xb4 != -1: gm_TryRecordCrime returned a command id."
+    },
+    {
+      "name": "patrol_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_StartHandlungSearch(1, 1, +0xb8) still finds the patrol action."
+    },
+    {
+      "name": "patrol_bound",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0xd4 of the patrol action equals this record's serial: the patrol is still dealing with this burglary."
+    },
+    {
+      "name": "boss_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The home building (+0xb0) exists and the entity that owns it was found. That entity is the burglars' employer."
+    },
+    {
+      "name": "roll_success",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() < chance - tech * 0.01 * 0.35, with chance = max(0.001, field +0x37 of the type 0xca object linked to this target * 0.01) and tech = gm_GetBuildingTechEffect(target, 7, 1)."
+    },
+    {
+      "name": "no_action_0x62",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x62(target) != 0. A zero result forces failure."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "running",
+        "1": "loot taken",
+        "2": "break-in failed",
+        "3": "caught by patrol",
+        "4": "aborted"
+      },
+      "doc": "Outcome of the burglary."
+    },
+    {
+      "name": "thieves_assigned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The thieves' entity slots point at this record (he_AssignActionSlot)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartEinbruch()",
+      "doc": "Create handler, called once from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunEinbruch()",
+      "doc": "Dispatch call from he_RunDueActions once due_time has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner entity slot no longer matches the record or is of type 0xf. Kind 0x3f is not in the dead owner list."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The burglary order has just been issued and the record exists, but no thief has moved yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Send thieves",
+      "value": "0",
+      "doc": "The burglary is accepted and the thieves are about to be sent from their hideout to the target building."
+    },
+    {
+      "id": "s1",
+      "label": "1 Thieves walking to target",
+      "value": "1",
+      "doc": "Rechecked every 4 minutes."
+    },
+    {
+      "id": "s2",
+      "label": "2 Patrol check",
+      "value": "2",
+      "doc": "All thieves stand at the target. The game checks once whether a Streife (patrol) is close enough to notice them."
+    },
+    {
+      "id": "s3",
+      "label": "3 Seen by patrol, crime command pending",
+      "value": "3",
+      "doc": "A patrol saw the thieves. The crime has been reported and the action waits for the crime record so it can be attached as evidence."
+    },
+    {
+      "id": "s4",
+      "label": "4 Patrol handling the burglars",
+      "value": "4",
+      "doc": "Rechecked every 6 minutes while the patrol action still names this record."
+    },
+    {
+      "id": "s5",
+      "label": "5 Break-in resolves",
+      "value": "5",
+      "doc": "Reached 15 minutes after the patrol check."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Abort, thieves go home",
+      "value": "-1",
+      "doc": "The burglary is over without loot: target lost, duplicate order, or the thieves were caught. The thieves are sent home on the next call."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The record's owner stopped being valid, so the framework called the burglary off. Cleanup is the same as for an abort."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The burglary is finished and reported. The record slot is released."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "duplicate",
+      "actions": [
+        "result = 4"
+      ],
+      "doc": "Another gang is already breaking into this building, so the second burglary is rejected. action_state = -1, due_time = now + 1 second.",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_AddTime"
+      ],
+      "src": "he_StartEinbruch.c:30"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "!duplicate",
+      "doc": "The burglary is on and the thieves leave in a moment. due_time = now + 1 second.",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_AddTime"
+      ],
+      "src": "he_StartEinbruch.c:35"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "0x0056a046",
+      "doc": "The target building no longer exists before the thieves set out, so the burglary is called off."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "target_found",
+      "actions": [
+        "thieves_assigned = 1"
+      ],
+      "doc": "The thieves drop what they are doing and walk to the target building. For each actor id != -1 that resolves: he_AssignActionSlot(target, 0, thief, record), cancel its character actions, ch_StartMovement to the target with tag \"Einbruch\" (burglary). due_time = now + 4 minutes.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "src": "0x0056a0e7"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "0x0056a112",
+      "doc": "The target building disappeared while the thieves were on their way, so the burglary is called off."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!all_arrived",
+      "doc": "A thief is not at the building yet: due_time = now + 4 minutes.",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "src": "0x0056a1dd"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "all_arrived",
+      "doc": "All thieves stand at the target building, and next they find out whether a patrol is near. due_time = now + 1 second.",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "src": "0x0056a19a"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "target_found && patrol_near",
+      "doc": "A patrol near the building sees the thieves and the burglary goes on record as a crime. +0xb4 = gm_TryRecordCrime(0x17, 1, owner of this record, target's owner, target). +0xb8 = serial of the patrol action, +0xbc = its field +0xb0. due_time = now.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "he_DetectNearbyPatrolAction",
+        "gm_TryRecordCrime"
+      ],
+      "src": "0x0056a29a"
+    },
+    {
+      "from": "s2",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!(target_found && patrol_near)",
+      "doc": "No patrol (or no target): due_time = now + 15 minutes.",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "0x0056a2d2"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!crime_cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "src": "0x0056a331",
+      "doc": "The crime report has not been processed yet. Wait for it before linking evidence."
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found || !patrol_found || !patrol_bound || !crime_recorded",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "0x0056a3f7",
+      "doc": "The caught branch cannot continue: the target or the patrol is gone, the patrol is no longer chasing these thieves, or no crime was recorded. The burglary is aborted."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "target_found && patrol_found && patrol_bound && crime_recorded",
+      "doc": "The patrol's owner now holds evidence of the burglary. Links the recorded crime to that owner (cm_RequestLinkEvidence with the command result). due_time += 10 minutes.",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_RequestLinkEvidence",
+        "gm_AddTime"
+      ],
+      "src": "0x0056a3ba"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!patrol_found",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "0x0056a3f7",
+      "doc": "The patrol that caught the thieves no longer exists, so the burglary ends without the payment."
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "patrol_found && patrol_bound",
+      "doc": "The patrol is still busy with the thieves. The action looks again later: due_time += 6 minutes.",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "0x0056a420"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "patrol_found && !patrol_bound",
+      "actions": [
+        "result = 3"
+      ],
+      "doc": "The patrol has dealt with the thieves and lets them go, hurt and empty-handed. If the target, the burglars' employer and the patrol's owner slot resolve: amount = gm_ConvertUnitsToAmount(550 + random(0..199)), messages 0x19ea (employer) and 0x19eb (patrol owner), cm_RequestTransferCurrencyNoKill(employer, patrol owner, town, amount), which credits the burglars' employer and charges the patrol's owner, attribute 0x65 of the entity at +0xbc set to the amount. Every thief loses 100 to 199 health. The thieves are sent home with tag \"Entdeckt\" (discovered).",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_LookupEntityRecordById",
+        "gm_RandomMod",
+        "gm_ConvertUnitsToAmount",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyEntityHealthDelta",
+        "gm_SetupEntityQuery",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement"
+      ],
+      "src": "0x0056a642"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found || !boss_found",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "0x0056a6aa",
+      "doc": "The target building or the thieves' employer is gone when the break-in should resolve, so it is aborted."
+    },
+    {
+      "from": "s5",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && boss_found && roll_success && no_action_0x62",
+      "actions": [
+        "result = 1",
+        "thieves_assigned = 0"
+      ],
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Money = inventory value of the target * (1 + random(0..49) * 0.001) * (1 + tech * 0.0025), floored at 0, moved with cm_RequestTransferCurrencyNoKill; attribute 0x69 of the home building set. Each object in the linked container is taken with a roll of random(0..99) > 50 unless its type is 0x1c1 to 0x1c7, 0x2af or 0x2b0 (cm_SendSellObjekt). Messages 0x19e6 (employer, with loot list) and 0x19e8 (victim). The type 0xca link object is removed, then he_FreeAction.",
+      "calls": [
+        "gm_SetupEntityQuery",
+        "gm_QueryEntities",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_GetScaledEntitySkill",
+        "he_AssignActionSlot",
+        "gm_GetBuildingTechEffect",
+        "gm_RandomFloat01",
+        "he_HasNoActiveAction0x62",
+        "gm_TryRecordCrime",
+        "gm_EvalEntityInventoryValue",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt",
+        "gm_GetSeasonPrice",
+        "gm_GetEntityTableEntry",
+        "he_MessageBoxQuickjump",
+        "cm_SendRemoveLinkedObject",
+        "he_FreeAction"
+      ],
+      "src": "0x0056ad0b"
+    },
+    {
+      "from": "s5",
+      "to": "freed",
+      "event": "tick",
+      "guard": "target_found && boss_found && !(roll_success && no_action_0x62)",
+      "actions": [
+        "result = 2",
+        "thieves_assigned = 0"
+      ],
+      "doc": "Thieves are sent home and unassigned. Crime 0x17 recorded. Messages 0x19e7 (employer, if a player) and 0x19e9 (victim, if a player). The type 0xca link object is removed, then he_FreeAction.",
+      "calls": [
+        "gm_TryRecordCrime",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_SendRemoveLinkedObject",
+        "he_FreeAction"
+      ],
+      "src": "0x0056ad1e"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "actions": [
+        "result = 4"
+      ],
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The framework found the action's owner gone and marked the record cancelled so the handler cleans up on its next call."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "thieves_assigned = 0"
+      ],
+      "doc": "Each thief found: character actions cancelled, ch_StartMovement to the home building (or to -1 if it is gone) with tag \"Einbruch\", he_AssignActionSlot(0, 0, thief, 0). Then he_FreeAction.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_SetupEntityQuery",
+        "gm_LookupEntityRecordById",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x0056ae76"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "thieves_assigned = 0"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x0056ae76",
+      "doc": "Cleanup after a framework cancel: the thieves stop what they do, walk home and are detached from the burglary, then the record is freed."
+    }
+  ],
+  "notes": [
+    "he_RunEinbruch is SIZE_MISMATCH in all editions. Verified against the 3772 native bytes at GOLDTL 0x00569ff0: the jump table at 0x0056ae8c (-2 and -1 to 0x0056adc4, 0 to 0x0056a02d, 1 to 0x0056a0f9, 2 to 0x0056a1f0, 3 to 0x0056a31b, 4 to 0x0056a3de, 5 to 0x0056a654), every write to +0x70, the full call sequence and the branch conditions of states 0 to 4 and the entry, success roll and exit of state 5 agree with the C body.",
+    "Unverified remainder in state 5 (0x0056a8cb to 0x0056acc7): the floating point arithmetic of the money amount, the per-object loot quantity and the exact message arguments were not checked instruction by instruction. The formulas in the transition docs are taken from the C body; only the call order and the constants 0x32 and 0x64 of the per-object roll were matched.",
+    "cm_RequestTransferCurrencyNoKill names the receiver first. Both calls pass (employer id, other party id, town, amount). In state 5 the loot goes from the victim to the burglars' employer. In state 4 the same order means that the patrol's owner pays the employer of the caught burglars, although the messages and the caught branch suggest a fine in the other direction. The sister action Raubzug passes the patrol's owner first in the same place (he_RunRaubzug.c:227), so the raiders pay there. Whether the order in Einbruch is an error of the original game is unknown.",
+    "State 5 also writes action_state = -1 at 0x0056a6d6 when the address of the victim's slot record is NULL. That address is a table base plus an offset and cannot be NULL, so the transition is omitted.",
+    "The handler never calls cm_SendSetHE: action_state is written locally. Whether other peers run this record was not determined from these two functions.",
+    "Kind 0x62 is registered with he_InitSchutzgeld and he_RunSchutzgeld (Schutzgeld, protection money); he_HasNoActiveAction0x62 itself was not read.",
+    "GoldDETL and Gold differ only in the addresses of the amount format string and the empty loot text (he_RunEinbruch.c:61-74).",
+    "Create handler registered for action kind 0x3f; the per-step handler is he_RunEinbruch, which owns the states after this decision.",
+    "Not present in the GOLD function table."
+  ]
+}

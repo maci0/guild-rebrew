@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 525 572" width="525" height="572" role="img" aria-labelledby="t d" data-machine="cut-combat-selection-box" data-body="0 74 525 498">
+<title id="t">Selecting fighters with the mouse</title><desc id="d">Lets the player pull a frame around his fighters, gives an order with a left click and drops the selection with a right click. Selected fighters are tinted.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="525" height="572" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · cutscenes · 3 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Selecting fighters with the mouse</text>
+<line class="fa-rule" x1="24" y1="66" x2="246.5" y2="66"/><line class="fa-rule" x1="278.5" y1="66" x2="501" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="262.5" cy="66.0" r="7"/><circle cx="262.5" cy="66.0" r="2.4"/><line x1="269.5" y1="66.0" x2="272.5" y2="66.0"/><line x1="267.4" y1="70.9" x2="269.6" y2="73.1"/><line x1="262.5" y1="73.0" x2="262.5" y2="76.0"/><line x1="257.6" y1="70.9" x2="255.4" y2="73.1"/><line x1="255.5" y1="66.0" x2="252.5" y2="66.0"/><line x1="257.6" y1="61.1" x2="255.4" y2="58.9"/><line x1="262.5" y1="59.0" x2="262.5" y2="56.0"/><line x1="267.4" y1="61.1" x2="269.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M241.0,174.0 C241.0,174.0 251.9,203.0 350.0,233.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M241.0,174.0 C241.0,174.0 251.9,203.0 350.0,233.6"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M363.0,277.6 C285.0,302.0 285.0,313.0 285.0,322.5 C285.0,332.0 285.0,340.0 285.0,348.0 C285.0,356.0 285.0,364.0 285.0,375.3 C285.0,386.5 285.0,401.0 244.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M363.0,277.6 C285.0,302.0 285.0,313.0 285.0,322.5 C285.0,332.0 285.0,340.0 285.0,348.0 C285.0,356.0 285.0,364.0 285.0,375.3 C285.0,386.5 285.0,401.0 244.0,430.0"/>
+<rect class="fa-lbg" x="233.0" y="324.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="285.0" y="338.0" text-anchor="middle">press</text>
+<text class="fa-gd" x="285.0" y="352.0" text-anchor="middle">[free]</text>
+<text class="fa-ac" x="285.0" y="366.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M173.0,68.0 C76.0,97.0 76.0,111.5 76.0,125.2 C76.0,138.8 76.0,151.7 76.0,164.5 C76.0,177.3 76.0,190.2 76.0,213.1 C76.0,236.0 76.0,269.0 76.0,291.3 C76.0,313.7 76.0,325.3 76.0,337.0 C76.0,348.7 76.0,360.3 76.0,373.4 C76.0,386.5 76.0,401.0 177.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M173.0,68.0 C76.0,97.0 76.0,111.5 76.0,125.2 C76.0,138.8 76.0,151.7 76.0,164.5 C76.0,177.3 76.0,190.2 76.0,213.1 C76.0,236.0 76.0,269.0 76.0,291.3 C76.0,313.7 76.0,325.3 76.0,337.0 C76.0,348.7 76.0,360.3 76.0,373.4 C76.0,386.5 76.0,401.0 177.0,430.0"/>
+<rect class="fa-lbg" x="24.0" y="232.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="76.0" y="246.0" text-anchor="middle">press</text>
+<text class="fa-gd" x="76.0" y="260.0" text-anchor="middle">[free]</text>
+<text class="fa-ac" x="76.0" y="274.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M210.0,430.0 C210.0,401.0 210.0,376.3 210.0,355.6 C210.0,335.0 210.0,318.5 210.0,293.8 C210.0,269.0 210.0,236.0 210.0,210.7 C210.0,185.3 210.0,167.7 210.0,145.6 C210.0,123.5 210.0,97.0 210.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M210.0,430.0 C210.0,401.0 210.0,376.3 210.0,355.6 C210.0,335.0 210.0,318.5 210.0,293.8 C210.0,269.0 210.0,236.0 210.0,210.7 C210.0,185.3 210.0,167.7 210.0,145.6 C210.0,123.5 210.0,97.0 210.0,68.0"/>
+<rect class="fa-lbg" x="142.0" y="232.0" width="136" height="48" rx="4"/>
+<text class="fa-ev" x="210.0" y="246.0" text-anchor="middle">release</text>
+<text class="fa-gd" x="210.0" y="260.0" text-anchor="middle">[caught &gt; 0]</text>
+<text class="fa-ac" x="210.0" y="274.0" text-anchor="middle">/ selected = caught</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M277.0,430.0 C382.0,401.0 382.0,386.5 382.0,375.3 C382.0,364.0 382.0,356.0 382.0,348.0 C382.0,340.0 382.0,332.0 382.0,322.5 C382.0,313.0 382.0,302.0 419.0,277.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M277.0,430.0 C382.0,401.0 382.0,386.5 382.0,375.3 C382.0,364.0 382.0,356.0 382.0,348.0 C382.0,340.0 382.0,332.0 382.0,322.5 C382.0,313.0 382.0,302.0 419.0,277.6"/>
+<rect class="fa-lbg" x="351.0" y="338.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="381.5" y="352.0" text-anchor="middle">release</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M246.0,68.0 C331.0,97.0 331.0,111.5 331.0,122.8 C331.0,134.0 331.0,142.0 331.0,150.0 C331.0,158.0 331.0,166.0 331.0,177.3 C331.0,188.5 331.0,203.0 391.0,233.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M246.0,68.0 C331.0,97.0 331.0,111.5 331.0,122.8 C331.0,134.0 331.0,142.0 331.0,150.0 C331.0,158.0 331.0,166.0 331.0,177.3 C331.0,188.5 331.0,203.0 391.0,233.6"/>
+<rect class="fa-lbg" x="279.0" y="126.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="331.0" y="140.0" text-anchor="middle">click</text>
+<text class="fa-gd" x="331.0" y="154.0" text-anchor="middle">[accepted]</text>
+<text class="fa-ac" x="331.0" y="168.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M137.0,38.7 C127.0,38.7 124.0,42.3 124.0,46.0 C124.0,49.7 127.0,53.3 137.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M137.0,38.7 C127.0,38.7 124.0,42.3 124.0,46.0 C124.0,49.7 127.0,53.3 137.0,53.3"/>
+<rect class="fa-lbg" x="73.0" y="36.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="97.0" y="50.0" text-anchor="middle">click</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M283.0,68.0 C449.0,97.0 449.0,111.5 449.0,122.8 C449.0,134.0 449.0,142.0 449.0,150.0 C449.0,158.0 449.0,166.0 449.0,177.3 C449.0,188.5 449.0,203.0 433.0,233.6" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M283.0,68.0 C449.0,97.0 449.0,111.5 449.0,122.8 C449.0,134.0 449.0,142.0 449.0,150.0 C449.0,158.0 449.0,166.0 449.0,177.3 C449.0,188.5 449.0,203.0 433.0,233.6"/>
+<rect class="fa-lbg" x="397.0" y="133.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="449.0" y="147.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="449.0" y="161.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<circle class="fa-dot" cx="241" cy="166" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="308" y="233.6" width="166" height="44" rx="22"/>
+<text x="391" y="260.6" text-anchor="middle">Nobody selected</text>
+</g>
+<g class="fa-state" data-id="dragging">
+<rect x="144" y="430" width="166" height="44" rx="22"/>
+<text x="227" y="457" text-anchor="middle">Pulling a frame</text>
+</g>
+<g class="fa-state" data-id="chosen">
+<rect x="137" y="24" width="182" height="44" rx="22"/>
+<text x="228" y="51" text-anchor="middle">Fighters selected</text>
+</g>
+</g></svg>

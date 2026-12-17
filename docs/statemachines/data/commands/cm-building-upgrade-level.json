@@ -1,0 +1,148 @@
+{
+  "id": "cm-building-upgrade-level",
+  "title": "Building upgrade step (command 0x3a)",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Command 0x3a raises a building by one level. The building's type id is incremented, which selects the next level's type entry, and half of the missing condition is restored. A building at its highest level is refused.",
+  "stateVar": "*(unsigned char*) building (type id)",
+  "sources": [
+    {
+      "function": "cm_ExSetGebUpgrade",
+      "module": "SERVER",
+      "va": "0x1000f590",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building id resolves."
+    },
+    {
+      "name": "level",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 8,
+      "doc": "Type entry byte +0x247."
+    },
+    {
+      "name": "max_level",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 1,
+      "max": 8,
+      "doc": "Type entry byte +0x248."
+    },
+    {
+      "name": "cond",
+      "role": "internal",
+      "type": "int",
+      "init": 60,
+      "min": 0,
+      "max": 100,
+      "doc": "Building byte +0x5c, the condition in percent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "upgrade",
+      "label": "command 0x3a executes",
+      "doc": "The owner orders an upgrade of the building."
+    }
+  ],
+  "initial": "upgradable",
+  "states": [
+    {
+      "id": "upgradable",
+      "label": "Below highest level",
+      "doc": "The building can still be extended."
+    },
+    {
+      "id": "top",
+      "label": "Highest level",
+      "doc": "The building is fully extended."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "upgradable",
+      "to": "upgradable",
+      "event": "upgrade",
+      "guard": "!found",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:6504",
+      "doc": "The building to upgrade does not exist."
+    },
+    {
+      "from": "upgradable",
+      "to": "top",
+      "event": "upgrade",
+      "guard": "level + 1 >= max_level",
+      "actions": [
+        "level++",
+        "cond += (100 - cond) / 2",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SetBuildingWorkerLimits",
+        "gm_AllocBuildingDefaults",
+        "gv_UpgradeField",
+        "gm_ObjectsAvailble"
+      ],
+      "src": "command.c:6514",
+      "doc": "The owner extends the building to its final level. Half of the damage is repaired on the way."
+    },
+    {
+      "from": "upgradable",
+      "to": "upgradable",
+      "event": "upgrade",
+      "actions": [
+        "level++",
+        "cond += (100 - cond) / 2",
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_SetBuildingWorkerLimits",
+        "gm_AllocBuildingDefaults",
+        "gv_UpgradeField",
+        "gm_ObjectsAvailble"
+      ],
+      "src": "command.c:6514",
+      "doc": "The owner extends the building by one level. Half of the damage is repaired on the way."
+    },
+    {
+      "from": "top",
+      "to": "top",
+      "event": "upgrade",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "No further upgrade exists for this building. Reports 'cm_ExSetGebUpgrade(): already highest level'.",
+      "src": "command.c:6511"
+    }
+  ],
+  "notes": [
+    "gv_UpgradeField runs only when the type's class byte is 0x1d (command.c:6520).",
+    "On success the result record gets status 2 (command.c:6527), the value other handlers use for failure. The server passes no result record, so this only matters for a caller with one.",
+    "The condition byte is read through a 16 bit pointer at index 0x2e, byte offset 0x5c.",
+    "Client handler: cm_ExGebUpgrade.c (GOLDTL 0x004cb7f0), not a candidate of this slice."
+  ]
+}

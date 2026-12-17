@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 618" width="708" height="618" role="img" aria-labelledby="t d" data-machine="ui-d2-soeldner-amount-prompt" data-body="0 74 708 544">
+<title id="t">Soeldner (mercenary) amount prompt</title><desc id="d">Modal prompt with a value control for the amount spent on mercenaries. Accept shows a message box and returns the control value, cancel, key code 1 or right click return 0.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="708" height="618" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 4 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Soeldner (mercenary) amount prompt</text>
+<line class="fa-rule" x1="24" y1="66" x2="338" y2="66"/><line class="fa-rule" x1="370" y1="66" x2="684" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="354.0" cy="66.0" r="7"/><circle cx="354.0" cy="66.0" r="2.4"/><line x1="361.0" y1="66.0" x2="364.0" y2="66.0"/><line x1="358.9" y1="70.9" x2="361.1" y2="73.1"/><line x1="354.0" y1="73.0" x2="354.0" y2="76.0"/><line x1="349.1" y1="70.9" x2="346.9" y2="73.1"/><line x1="347.0" y1="66.0" x2="344.0" y2="66.0"/><line x1="349.1" y1="61.1" x2="346.9" y2="58.9"/><line x1="354.0" y1="59.0" x2="354.0" y2="56.0"/><line x1="358.9" y1="61.1" x2="361.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M617.0,40.0 C617.0,40.0 617.0,62.0 617.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M617.0,40.0 C617.0,40.0 617.0,62.0 617.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M617.0,128.0 C617.0,150.0 617.0,166.0 617.0,182.0 C617.0,198.0 617.0,214.0 617.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M617.0,128.0 C617.0,150.0 617.0,166.0 617.0,182.0 C617.0,198.0 617.0,214.0 617.0,236.0"/>
+<rect class="fa-lbg" x="593.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="617.0" y="186.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M639.0,280.0 C639.0,302.0 639.0,324.0 639.0,342.3 C639.0,360.7 639.0,375.3 639.0,389.7 C639.0,404.0 639.0,418.0 639.0,430.5 C639.0,443.0 639.0,454.0 593.0,476.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M639.0,280.0 C639.0,302.0 639.0,324.0 639.0,342.3 C639.0,360.7 639.0,375.3 639.0,389.7 C639.0,404.0 639.0,418.0 639.0,430.5 C639.0,443.0 639.0,454.0 593.0,476.0"/>
+<rect class="fa-lbg" x="596.0" y="329.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="638.5" y="343.0" text-anchor="middle">[!stock_ok]</text>
+<text class="fa-ac" x="638.5" y="357.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M594.0,280.0 C594.0,280.0 584.5,302.0 499.0,324.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M594.0,280.0 C594.0,280.0 584.5,302.0 499.0,324.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M431.0,342.9 C421.0,342.9 418.0,344.4 418.0,346.0 C418.0,347.6 421.0,349.1 431.0,349.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M431.0,342.9 C421.0,342.9 418.0,344.4 418.0,346.0 C418.0,347.6 421.0,349.1 431.0,349.1"/>
+<rect class="fa-lbg" x="298.0" y="329.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="356.5" y="343.0" text-anchor="middle">accept</text>
+<text class="fa-ac" x="356.5" y="357.0" text-anchor="middle">/ ret = amount …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M431.0,336.6 C284.0,336.6 281.0,341.3 281.0,346.0 C281.0,350.7 284.0,355.4 431.0,355.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M431.0,336.6 C284.0,336.6 281.0,341.3 281.0,346.0 C281.0,350.7 284.0,355.4 431.0,355.4"/>
+<rect class="fa-lbg" x="193.0" y="329.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="235.5" y="343.0" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="235.5" y="357.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M431.0,330.3 C179.0,330.3 176.0,338.1 176.0,346.0 C176.0,353.9 179.0,361.7 431.0,361.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M431.0,330.3 C179.0,330.3 176.0,338.1 176.0,346.0 C176.0,353.9 179.0,361.7 431.0,361.7"/>
+<rect class="fa-lbg" x="24.0" y="329.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="343.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="357.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M499.0,368.0 C556.0,390.0 556.0,401.0 556.0,410.0 C556.0,419.0 556.0,426.0 556.0,434.7 C556.0,443.5 556.0,454.0 556.0,476.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M499.0,368.0 C556.0,390.0 556.0,401.0 556.0,410.0 C556.0,419.0 556.0,426.0 556.0,434.7 C556.0,443.5 556.0,454.0 556.0,476.0"/>
+<rect class="fa-lbg" x="494.0" y="412.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="555.5" y="426.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="617" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="549" y="84" width="135" height="44" rx="22"/>
+<text x="616.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="549" y="236" width="135" height="44" rx="22"/>
+<text x="616.5" y="263" text-anchor="middle">Stock check</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="431" y="324" width="135" height="44" rx="22"/>
+<text x="498.5" y="351" text-anchor="middle">Prompt open</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="519" y="476" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="522.5" y="479.5" width="104" height="37" rx="18.5"/>
+<text x="574.5" y="503" text-anchor="middle">Returned</text>
+</g>
+</g></svg>

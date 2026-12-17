@@ -1,0 +1,266 @@
+{
+  "id": "map-ui-combat",
+  "title": "Fight and cannon screens",
+  "level": 2,
+  "parent": "ui-overview",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
+      "function": "d2_ShowCombatEndCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d6170",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatSlotStatus.c",
+      "function": "d2_ShowCombatSlotStatus",
+      "module": "GOLDTL",
+      "va": "0x004cfe60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatFrame.c",
+      "function": "d2_UpdateCombatFrame",
+      "module": "GOLDTL",
+      "va": "0x004d7d70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
+      "function": "d2_UpdateCombatUnitHud",
+      "module": "GOLDTL",
+      "va": "0x004d0a20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c",
+      "function": "d2_UpdateDealSummaryLog",
+      "module": "GOLDTL",
+      "va": "0x00588000",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunKanoneUI",
+      "file": "src/Develop/Units/d2.v1/d2_RunKanoneUI.c",
+      "module": "GOLDTL",
+      "va": "0x00586c10",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_CheckKanoneFireInput",
+      "file": "src/Develop/Units/d2.v1/d2_CheckKanoneFireInput.c",
+      "module": "GOLDTL",
+      "va": "0x00587f90",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ui-d2-combat-end-cutscene",
+      "label": "Combat end cutscene",
+      "doc": "A fight or the cannon view is on screen: Combat end cutscene (result pages and spoils)."
+    },
+    {
+      "id": "to-ui-d2-combat-slot-status",
+      "label": "Combat slot status banner",
+      "doc": "A fight or the cannon view is on screen: Combat slot status banner."
+    },
+    {
+      "id": "to-ui-d2-combat-turn-frame",
+      "label": "Combat turn frame update",
+      "doc": "A fight or the cannon view is on screen: Combat turn frame update."
+    },
+    {
+      "id": "to-ui-d2-combat-unit-select-toggle",
+      "label": "Combat unit card selection toggle",
+      "doc": "A fight or the cannon view is on screen: Combat unit card selection toggle."
+    },
+    {
+      "id": "to-ui-d2-combat-unit-weapon-icon",
+      "label": "Combat unit card weapon icon",
+      "doc": "A fight or the cannon view is on screen: Combat unit card weapon icon."
+    },
+    {
+      "id": "to-ui-d2-deal-summary-log",
+      "label": "Hit result log box",
+      "doc": "A fight or the cannon view is on screen: Hit result log box."
+    },
+    {
+      "id": "to-ui-d2-kanone-ui",
+      "label": "Kanone aiming screen",
+      "doc": "A fight or the cannon view is on screen: Kanone (cannon) aiming screen."
+    },
+    {
+      "id": "to-ui-d2-kanone-fire-input",
+      "label": "Kanone fire trigger",
+      "doc": "A fight or the cannon view is on screen: Kanone (cannon) fire trigger."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "ui-d2-combat-end-cutscene",
+      "label": "Combat end cutscene",
+      "doc": "Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout.",
+      "machine": "ui-d2-combat-end-cutscene"
+    },
+    {
+      "id": "ui-d2-combat-slot-status",
+      "label": "Combat slot status banner",
+      "doc": "Formats the status banner for one fighter from the state field +4 of its combat entity slot. State 2 also tints the opponent red when it maps onto the super map.",
+      "machine": "ui-d2-combat-slot-status"
+    },
+    {
+      "id": "ui-d2-combat-turn-frame",
+      "label": "Combat turn frame update",
+      "doc": "Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.",
+      "machine": "ui-d2-combat-turn-frame"
+    },
+    {
+      "id": "ui-d2-combat-unit-select-toggle",
+      "label": "Combat unit card selection toggle",
+      "doc": "One bit per combat unit card: whether the unit is part of the selected group. A click on the card icon copies the icon control's toggle value into the unit; every frame the bit drives the icon state and the selected unit count.",
+      "machine": "ui-d2-combat-unit-select-toggle"
+    },
+    {
+      "id": "ui-d2-combat-unit-weapon-icon",
+      "label": "Combat unit card weapon icon",
+      "doc": "Lifetime of the weapon icon element on a combat unit card. The refresh compares the icon's resource id with the unit's current weapon and replaces the element when the weapon changed.",
+      "machine": "ui-d2-combat-unit-weapon-icon"
+    },
+    {
+      "id": "ui-d2-deal-summary-log",
+      "label": "Hit result log box",
+      "doc": "A text box owned by the Kanone (cannon) screen that reports the outcome of a shot. Three result rows wait in d2_KanoneHitTable; a row is pending while its state equals its own index.",
+      "machine": "ui-d2-deal-summary-log"
+    },
+    {
+      "id": "ui-d2-kanone-ui",
+      "label": "Kanone aiming screen",
+      "doc": "Full screen aiming mode of a town cannon.",
+      "machine": "ui-d2-kanone-ui"
+    },
+    {
+      "id": "ui-d2-kanone-fire-input",
+      "label": "Kanone fire trigger",
+      "doc": "Decides once per frame whether the cannon of the Kanone screen fires. A shot needs the cannon to be at rest and either a click on the fire control or a pending fire key. After a shot the trigger is locked until the recoil time has passed.",
+      "machine": "ui-d2-kanone-fire-input"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-end-cutscene",
+      "event": "to-ui-d2-combat-end-cutscene",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-end-cutscene",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat end cutscene has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-slot-status",
+      "event": "to-ui-d2-combat-slot-status",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-slot-status",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat slot status banner has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-turn-frame",
+      "event": "to-ui-d2-combat-turn-frame",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-turn-frame",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat turn frame update has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-unit-select-toggle",
+      "event": "to-ui-d2-combat-unit-select-toggle",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-unit-select-toggle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat unit card selection toggle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-combat-unit-weapon-icon",
+      "event": "to-ui-d2-combat-unit-weapon-icon",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-combat-unit-weapon-icon",
+      "to": "idle",
+      "event": "done",
+      "doc": "Combat unit card weapon icon has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-deal-summary-log",
+      "event": "to-ui-d2-deal-summary-log",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-deal-summary-log",
+      "to": "idle",
+      "event": "done",
+      "doc": "Hit result log box has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-kanone-ui",
+      "event": "to-ui-d2-kanone-ui",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-kanone-ui",
+      "to": "idle",
+      "event": "done",
+      "doc": "Kanone aiming screen has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ui-d2-kanone-fire-input",
+      "event": "to-ui-d2-kanone-fire-input",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "ui-d2-kanone-fire-input",
+      "to": "idle",
+      "event": "done",
+      "doc": "Kanone fire trigger has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

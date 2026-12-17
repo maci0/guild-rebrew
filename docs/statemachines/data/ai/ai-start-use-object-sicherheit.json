@@ -1,0 +1,298 @@
+{
+  "id": "ai-start-use-object-sicherheit",
+  "title": "AI method 0x22 UseObject (Sicherheit) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x22: use an object that gives safety (Sicherheit). Ten objects are candidates. A missing one is bought through a sub-method. An owned one is used directly, or through a sub-method for the first four slots.",
+  "sources": [
+    {
+      "function": "ai_StartUseObjectSicherheit",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectSicherheit.c",
+      "module": "GOLDTL",
+      "va": "0x0049b7c0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10,
+      "doc": "Counts.blocked over the 10 slots."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Counts.free: owned usable objects."
+    },
+    {
+      "name": "idx",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 9,
+      "doc": "Slot index of the owned object reached from the random start."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod."
+    },
+    {
+      "name": "request_code",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "2": "buy",
+        "3": "use, code 3",
+        "4": "use, code 4"
+      },
+      "doc": "Request code passed to ai_SelectBestMethod, 0 for direct use."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseObjectSicherheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseObjectSicherheit()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "doc": "The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-own",
+      "label": "Owns a safety object?",
+      "doc": "An owned object is used. Otherwise the actor buys a random missing one when a slot is free.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-use",
+      "label": "How is the object used?",
+      "doc": "Object 0x17c (slot 0) and objects 0x171, 0x16f, 0x15c (slots 1 to 3) need a helper method. The other six are used directly.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate to sub-method",
+      "doc": "The request is offered to the method table under parent id 0x22.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x22 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectSicherheit.c:39",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectSicherheit.c:39",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectSicherheit.c:39",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || kind != 0",
+      "returns": "0",
+      "src": "ai_StartUseObjectSicherheit.c:50",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-top",
+      "to": "c-slots",
+      "src": "ai_StartUseObjectSicherheit.c:50",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 10",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "src": "ai_StartUseObjectSicherheit.c:63",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-own",
+      "src": "ai_StartUseObjectSicherheit.c:64",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-own",
+      "to": "c-sub",
+      "guard": "cnt_total < 6 && cnt_free == 0",
+      "actions": [
+        "request_code = 2"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The character owns nothing that gives it safety, so it first wants to buy a random missing object. a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}.",
+      "src": "ai_StartUseObjectSicherheit.c:68"
+    },
+    {
+      "from": "c-own",
+      "to": "c-use",
+      "guard": "cnt_free != 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The actor owns at least one and picks one at random.",
+      "src": "ai_StartUseObjectSicherheit.c:90"
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Neither a usable object nor a free slot.",
+      "src": "ai_StartUseObjectSicherheit.c:123"
+    },
+    {
+      "from": "c-use",
+      "to": "c-sub",
+      "guard": "idx == 0",
+      "actions": [
+        "request_code = 4"
+      ],
+      "doc": "Object 0x17c is offered with request code 4, the same code the health method uses for it.",
+      "src": "ai_StartUseObjectSicherheit.c:102"
+    },
+    {
+      "from": "c-use",
+      "to": "c-sub",
+      "guard": "idx < 4",
+      "actions": [
+        "request_code = 3"
+      ],
+      "doc": "Slots 1 to 3 are offered with request code 3.",
+      "src": "ai_StartUseObjectSicherheit.c:110"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "actions": [
+        "request_code = 0",
+        "ret = 0x22"
+      ],
+      "returns": "0x22",
+      "doc": "The character will use the object that gives it safety. out1 = {type 1, object id}, out2 = {type 0, -1, -1, d 0x22}.",
+      "src": "ai_StartUseObjectSicherheit.c:117"
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A method takes the request and is returned in place of 0x22. Call sites at lines 79, 102 and 110.",
+      "src": "ai_StartUseObjectSicherheit.c:79"
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method takes the request.",
+      "src": "ai_StartUseObjectSicherheit.c:84"
+    }
+  ],
+  "notes": [
+    "The C file annotates only GOLDDETL; functions.tsv lists GOLD 0x0049bd80 and GOLDTL 0x0049b7c0 with status RELOC.",
+    "Slot order: 0x17c, 0x171, 0x16f, 0x15c, 0x15a, 0x22e, 0x22a, 0x2b4, 0x2b5, 0x2b3. The run callback is ai_RunSecurityObject, outside this slice part."
+  ]
+}

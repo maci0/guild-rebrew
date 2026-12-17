@@ -1,0 +1,118 @@
+{
+  "id": "ui-d2-hover-latch",
+  "title": "Held right button hover latch",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Holding the right mouse button over a control asks for information about it. The control is latched while the button stays down and the cursor stays within 5 pixels. Tooltips read the latch to decide what to explain.",
+  "stateVar": "d2_HoverLatchedFlag",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
+      "function": "d2_UpdateMouseHoverAndScroll",
+      "module": "GOLDTL",
+      "va": "0x00473b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "over_control",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cursor is over a control."
+    },
+    {
+      "name": "right_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The right button is being held (not just clicked)."
+    },
+    {
+      "name": "moved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cursor left the 5 pixel box around the anchor, changed to another control, or the left button is down."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateMouseHoverAndScroll()",
+      "doc": "Mouse input is processed once per frame."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "-1 Nothing latched",
+      "value": "-1",
+      "doc": "The player is not asking about any control."
+    },
+    {
+      "id": "latched",
+      "label": "Control latched",
+      "doc": "d2_HoverLatchedFlag holds the control id. The scene tooltip code shows information for it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "latched",
+      "event": "frame",
+      "guard": "over_control && right_held",
+      "doc": "The player holds the right button over a control: it becomes the subject of the tooltip.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:292"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "doc": "The player only moves the mouse or is not over a control.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:289"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "frame",
+      "guard": "moved && over_control && right_held",
+      "doc": "The player slid to another spot or control with the button still down, so the latch is taken again there.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:282"
+    },
+    {
+      "from": "latched",
+      "to": "none",
+      "event": "frame",
+      "guard": "moved",
+      "doc": "The player moved away from the control or pressed the left button, so the question is dropped.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:282"
+    },
+    {
+      "from": "latched",
+      "to": "none",
+      "event": "frame",
+      "guard": "!right_held",
+      "calls": [
+        "io_ClearInputButtonFlags"
+      ],
+      "doc": "The player let go of the button. The pending right click is discarded so that reading a tooltip does not also close the dialog.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:300"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "frame",
+      "doc": "The player keeps holding the button and the tooltip stays.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:297"
+    }
+  ],
+  "notes": [
+    "io_MiddleButtonHeld is misnamed: io_UpdateMouseClickState sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.",
+    "d2_HoverStartTime records when the latch was last dropped. No reader of it was found in the recovered C."
+  ]
+}

@@ -1,0 +1,243 @@
+{
+  "id": "ui-d2-verhoer-mode2",
+  "title": "Interrogation privilege, mode 2",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The second version of the Verhoer (interrogation) privilege. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 2 here. A human player picks a target from an office list and confirms in the dialog privillegien\\verhoer. A computer character decides at once and returns a status code.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c",
+      "function": "gm_HandleVerhoerMode2",
+      "module": "GOLDTL",
+      "va": "0x005db6a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The acting entity's kind byte +2 is 6."
+    },
+    {
+      "name": "already_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The actor's flag 0x100 at +0x1c8 is set (an action of this kind is already pending)."
+    },
+    {
+      "name": "ai_has_points",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Computer actor: it has at least 4 action points (+0x194)."
+    },
+    {
+      "name": "ai_target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Computer actor: the target record exists and its byte +0x166 is nonzero."
+    },
+    {
+      "name": "allowed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(actor, 4) is nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Status code: 0x10 sent by AI, 0x20 AI cannot, 0x60 AI has no target, 0x81 player already busy, 2 cancelled, 0x91 sent by player."
+    }
+  ],
+  "events": [
+    {
+      "id": "invoke",
+      "label": "gm_HandleVerhoerMode2(actor, office)",
+      "doc": "The privilege is used."
+    },
+    {
+      "id": "target-picked",
+      "label": "office list returns a person",
+      "doc": "The player chose a person in the office list (group 5)."
+    },
+    {
+      "id": "target-cancelled",
+      "label": "office list returns nothing",
+      "doc": "The player closed the office list."
+    },
+    {
+      "id": "ok",
+      "label": "first list entry",
+      "doc": "The player confirms the interrogation."
+    },
+    {
+      "id": "cancel",
+      "label": "second list entry or right click",
+      "doc": "The player backs out."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The privilege is not being used."
+    },
+    {
+      "id": "route",
+      "label": "Player or computer",
+      "doc": "The actor kind decides between the dialog path and the instant decision.",
+      "kind": "choice"
+    },
+    {
+      "id": "pick-target",
+      "label": "Office list open",
+      "doc": "The player chooses whom to interrogate. Only persons matching gm_TargetPersonTypeMask are listed."
+    },
+    {
+      "id": "confirm",
+      "label": "Confirm dialog",
+      "doc": "Text 0x1e1e names the chosen person and offers confirm and cancel."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "invoke",
+      "doc": "A character uses the Verhoer (interrogation) privilege.",
+      "src": "gm_HandleVerhoerMode2.c:52"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "!is_player && (already_busy || !ai_has_points)",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "doc": "Computer actor that is already busy or has fewer than 4 action points: it cannot interrogate.",
+      "src": "gm_HandleVerhoerMode2.c:53"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "!is_player && !ai_target_ok",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "doc": "Computer actor without a usable target.",
+      "src": "gm_HandleVerhoerMode2.c:60"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "!is_player",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "amt_SendAction0x45"
+      ],
+      "doc": "Computer actor: action 0x45 (HE_ERPRESSUNG, mode 2) is sent for the target at once.",
+      "src": "gm_HandleVerhoerMode2.c:66"
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "already_busy",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already has such an action pending. A message box says so.",
+      "src": "gm_HandleVerhoerMode2.c:72"
+    },
+    {
+      "from": "route",
+      "to": "pick-target",
+      "calls": [
+        "d2_RunOfficeListDialog"
+      ],
+      "doc": "The office list opens for the player.",
+      "src": "gm_HandleVerhoerMode2.c:78"
+    },
+    {
+      "from": "pick-target",
+      "to": "idle",
+      "event": "target-cancelled",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player chose nobody to interrogate, so the privilege is not used.",
+      "src": "gm_HandleVerhoerMode2.c:80"
+    },
+    {
+      "from": "pick-target",
+      "to": "confirm",
+      "event": "target-picked",
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText"
+      ],
+      "doc": "The confirm dialog is loaded for the chosen person.",
+      "src": "gm_HandleVerhoerMode2.c:82"
+    },
+    {
+      "from": "confirm",
+      "to": "idle",
+      "event": "ok",
+      "guard": "allowed",
+      "actions": [
+        "ret = 0x91"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "amt_SendAction0x45",
+        "cm_StepCommandQueue",
+        "d2_DestroyForm"
+      ],
+      "doc": "The interrogation is sent to the server and the client waits until the command is processed.",
+      "src": "gm_HandleVerhoerMode2.c:93"
+    },
+    {
+      "from": "confirm",
+      "to": "confirm",
+      "event": "ok",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The action blocker refused (it shows its own message). The dialog stays open.",
+      "src": "gm_HandleVerhoerMode2.c:92"
+    },
+    {
+      "from": "confirm",
+      "to": "idle",
+      "event": "cancel",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player backs out of the interrogation.",
+      "src": "gm_HandleVerhoerMode2.c:100"
+    }
+  ],
+  "notes": [
+    "The bits of the status codes are not decoded here.",
+    "ui-d2-verhoer-dialog documents the sibling d2_OpenVerhoerDialog with office group 4.",
+    "Field +0x194 holds the action points; he_StartDuellChallenge takes 4 of them when the mode is not 0."
+  ]
+}

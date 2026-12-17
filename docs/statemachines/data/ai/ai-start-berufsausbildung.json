@@ -1,0 +1,302 @@
+{
+  "id": "ai-start-berufsausbildung",
+  "title": "AI method 0x3a Berufsausbildung (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x3a: give a child a vocational training (Berufsausbildung). It picks the oldest eligible child, checks the treasury against six times the fee and chooses the profession.",
+  "sources": [
+    {
+      "function": "ai_StartBerufsausbildung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBerufsausbildung.c",
+      "module": "GOLDTL",
+      "va": "0x004a0bb0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "kind5",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity byte +2 == 5."
+    },
+    {
+      "name": "spouse_blocks",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity is not kind 5 and the record at +0x5c is kind 5, 6 or 7, or has byte +9 == 0 and gm_IsNpcEntityState != 0."
+    },
+    {
+      "name": "child_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the five children at +0x68 is alive, has age + 4 >= float +0x20, has no profession (+0x164 == 0) and no active action 0x5e."
+    },
+    {
+      "name": "fee",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "doc": "wealth * 0.015 (flt_0_015)."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "own_prof",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Entity byte +0x164 (own profession). Nonzero maps the child to the same range."
+    },
+    {
+      "name": "prof_source",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "random 1..15",
+        "2": "free slot of the kind 5 table entry",
+        "3": "parent profession range"
+      },
+      "doc": "How the profession index was chosen."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBerufsausbildung. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBerufsausbildung()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-spouse",
+      "label": "Partner record allows it?",
+      "kind": "choice",
+      "doc": "For a person the partner record at +0x5c is checked: certain partner states (kinds 5, 6, 7, or an NPC state) block family decisions."
+    },
+    {
+      "id": "c-child",
+      "label": "Eligible child?",
+      "kind": "choice",
+      "doc": "The oldest living child that is old enough, has no profession yet and is not already in training is chosen."
+    },
+    {
+      "id": "c-fee",
+      "label": "Treasury >= 6 * fee?",
+      "kind": "choice",
+      "doc": "The training fee is 1.5% of the actor's wealth. The actor wants six times that in its treasury."
+    },
+    {
+      "id": "c-prof",
+      "label": "Choose profession",
+      "kind": "choice",
+      "doc": "The profession follows the parent: a dynasty picks a profession slot it does not hold yet, a person passes on its own profession, otherwise it is random."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x3a)",
+      "value": "0x3a",
+      "doc": "out1 = {type 7, child entity id}, out2 = {type 0x17, stat id, +0x10 fee}."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBerufsausbildung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBerufsausbildung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBerufsausbildung.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "pending != 0 || busy != 0",
+      "returns": "0",
+      "src": "ai_StartBerufsausbildung.c:29",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-spouse",
+      "src": "ai_StartBerufsausbildung.c:29",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-spouse",
+      "to": "rejected",
+      "guard": "spouse_blocks",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_IsNpcEntityState"
+      ],
+      "returns": "0",
+      "src": "ai_StartBerufsausbildung.c:38",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-spouse",
+      "to": "c-child",
+      "src": "ai_StartBerufsausbildung.c:38",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-child",
+      "to": "rejected",
+      "guard": "!child_found",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_StartHandlungSearch"
+      ],
+      "returns": "0",
+      "src": "ai_StartBerufsausbildung.c:67",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-child",
+      "to": "c-fee",
+      "src": "ai_StartBerufsausbildung.c:67",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-fee",
+      "to": "rejected",
+      "guard": "treasury < fee * 6",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartBerufsausbildung.c:71",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-fee",
+      "to": "c-prof",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartBerufsausbildung.c:74",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-prof",
+      "to": "selected",
+      "guard": "kind5",
+      "actions": [
+        "prof_source = 2",
+        "ret = 0x3a"
+      ],
+      "calls": [
+        "gm_GetEntityTableEntry",
+        "gm_RandomMod",
+        "gm_GetRangeStatId"
+      ],
+      "returns": "0x3a",
+      "doc": "Probes 16 slots at table entry +0x74 from a random start for a nonzero index with a zero byte; keeps the random 1..15 value when none is found.",
+      "src": "ai_StartBerufsausbildung.c:76"
+    },
+    {
+      "from": "c-prof",
+      "to": "selected",
+      "guard": "own_prof != 0",
+      "actions": [
+        "prof_source = 3",
+        "ret = 0x3a"
+      ],
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_GetRangeStatId"
+      ],
+      "returns": "0x3a",
+      "src": "ai_StartBerufsausbildung.c:88",
+      "doc": "The parent has a profession and the child is trained in the same field."
+    },
+    {
+      "from": "c-prof",
+      "to": "selected",
+      "actions": [
+        "prof_source = 1",
+        "ret = 0x3a"
+      ],
+      "calls": [
+        "gm_GetRangeStatId"
+      ],
+      "returns": "0x3a",
+      "src": "ai_StartBerufsausbildung.c:91",
+      "doc": "The parent has no profession, so a random one is chosen."
+    }
+  ]
+}

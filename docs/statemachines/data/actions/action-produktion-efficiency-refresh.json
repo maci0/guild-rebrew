@@ -1,0 +1,142 @@
+{
+  "id": "action-produktion-efficiency-refresh",
+  "title": "Produktion hourly efficiency refresh counter",
+  "level": 4,
+  "parent": "action-produktion",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A byte counter at +0xd0 of the Produktion record adds up worked minutes. When it has reached 60 at the start of a state 1 pass, the action recomputes the average worker efficiency (+0xd4) and the favor bonus (+0xcc), recounts the workers and resets the counter. Kind 0x04 is HE_PRODUKTION (production) in he_ActionNames.",
+  "stateVar": "e[0xd0] (unsigned byte)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunProduktion.c",
+      "function": "he_RunProduktion",
+      "module": "GOLDTL",
+      "va": "0x00571870",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 255,
+      "doc": "gm_CalcElapsedWorkMinutes(+0x60, gm_GameTime, 0) for this pass."
+    },
+    {
+      "name": "minutes",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Counter byte +0xd0. Wraps at 256 in the game."
+    },
+    {
+      "name": "refreshes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of efficiency recomputations."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "state 1 pass",
+      "doc": "One pass through the main part of state 1 (building found, no pending command)."
+    }
+  ],
+  "initial": "counting",
+  "states": [
+    {
+      "id": "counting",
+      "label": "Counting worked minutes",
+      "doc": "minutes < 60 at the last test."
+    },
+    {
+      "id": "refresh-due",
+      "label": "Refresh due",
+      "doc": "minutes >= 60: the next pass recomputes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "counting",
+      "to": "refresh-due",
+      "event": "tick",
+      "guard": "minutes + elapsed >= 60",
+      "actions": [
+        "minutes = (minutes + elapsed) & 0xff"
+      ],
+      "calls": [
+        "gm_CalcElapsedWorkMinutes"
+      ],
+      "doc": "An hour of work has accumulated, so the workers' efficiency is recalculated on the next pass. The elapsed work minutes are added if positive.",
+      "src": "0x0057201e"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "tick",
+      "guard": "minutes + elapsed < 60",
+      "actions": [
+        "minutes += elapsed"
+      ],
+      "calls": [
+        "gm_CalcElapsedWorkMinutes"
+      ],
+      "doc": "Less than an hour of work has accumulated, so the efficiency values stay as they are.",
+      "src": "0x0057201e"
+    },
+    {
+      "from": "refresh-due",
+      "to": "refresh-due",
+      "event": "tick",
+      "guard": "elapsed >= 60",
+      "actions": [
+        "minutes = elapsed & 0xff",
+        "refreshes++"
+      ],
+      "calls": [
+        "gm_GetEntityHealthRatio",
+        "gm_GetEntitySkill",
+        "ahm_CalcRecipeProductivityBonus",
+        "gm_CountBuildingWorkers",
+        "gm_CalcAvgEntityFavor"
+      ],
+      "doc": "Recompute, reset to 0, then add this pass's minutes.",
+      "src": "0x00571ff0"
+    },
+    {
+      "from": "refresh-due",
+      "to": "counting",
+      "event": "tick",
+      "guard": "elapsed < 60",
+      "actions": [
+        "minutes = elapsed",
+        "refreshes++"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "gm_LookupEntityRecordById",
+        "gm_GetEntityHealthRatio",
+        "gm_GetEntitySkill",
+        "ahm_CalcRecipeProductivityBonus",
+        "gm_HasActiveSpecialObject",
+        "he_HasZigeunerAction0x9f",
+        "gm_CountBuildingWorkers",
+        "gm_CalcAvgEntityFavor"
+      ],
+      "doc": "For each of the 8 worker ids at +0x8c: health ratio, times (skill 1 + 0.5) for worker types 27 and 28 (0.01 if their +0x1b4 bit 0 is set), times the recipe bonus if +0x1cc bit 2 is set, times 1.25 if the house holds object 0x2ba. The average goes to +0xd4, times 0.9 if he_HasZigeunerAction0x9f. Favor bonus +0xcc = (average favor - 0.5) * 0.25. When the building's work intensity level is not 2, cm_RequestCopyEntityData(owner, worker, 2 - level, 0) is sent per worker.",
+      "src": "0x00571ff0"
+    }
+  ],
+  "notes": [
+    "Native evidence: test `cmp byte ptr [ebp + 0xd0], 0x3c; jb` at 0x571e44, reset at 0x571ff0, add at 0x57201e. The per-worker factors are taken from the C body, whose calls match the native call sequence between 0x571e51 and 0x571fe2; the floating point constants were not checked one by one.",
+    "This counter runs inside state 1 of action-produktion. That state's `machine` link points to action-produktion-work-cycle, so this machine is linked through its parent only."
+  ]
+}

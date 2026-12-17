@@ -1,0 +1,185 @@
+{
+  "id": "d3-spawn-model-object",
+  "title": "GOLD model object creation",
+  "level": 3,
+  "parent": "d3-object-spawn",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "GOLD d3_SpawnModelObject creates a kind 4 node, loads the model of the same name on demand, assigns the mesh, loads all LOD textures and places the object. A model without a first LOD mesh disposes the node again.",
+  "sources": [
+    {
+      "function": "d3_SpawnModelObject",
+      "file": "src/Develop/Units/d3/d3_SpawnModelObject.c",
+      "module": "GOLD",
+      "va": "0x00446e10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_SpawnObject returned a node."
+    },
+    {
+      "name": "has_parent",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A parent node was passed."
+    },
+    {
+      "name": "model_cached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_FindModelByName found the model."
+    },
+    {
+      "name": "mesh_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Model data and its first LOD mesh (+0x104) exist after d3_AssignObjectMesh."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A node pointer was returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "spawn",
+      "label": "d3_SpawnModelObject(parent, pos, rot, name)",
+      "doc": "Game code asks for a visible model, for example a building part or prop, at a position and rotation."
+    },
+    {
+      "id": "step",
+      "label": "Next stage",
+      "doc": "Advance to the next stage inside the same call."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No object",
+      "doc": "No model object exists yet, or the last attempt failed and its node was disposed."
+    },
+    {
+      "id": "node",
+      "label": "Node created",
+      "doc": "Attached to the parent when one was passed."
+    },
+    {
+      "id": "meshed",
+      "label": "Mesh assigned",
+      "doc": "Model loaded with d3_LoadModel when it was not cached, then d3_AssignObjectMesh."
+    },
+    {
+      "id": "placed",
+      "label": "Textured and placed",
+      "doc": "Every texture of every LOD mesh loaded, position and rotation set. Without a parent the node is registered as a root scene object."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "none",
+      "event": "spawn",
+      "guard": "!alloc_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3_SpawnObject"
+      ],
+      "src": "d3_SpawnModelObject.c:25",
+      "doc": "Out of memory for the node: the caller gets a null pointer."
+    },
+    {
+      "from": "none",
+      "to": "node",
+      "event": "spawn",
+      "calls": [
+        "d3_SpawnObject",
+        "d3_AttachSceneNode"
+      ],
+      "src": "d3_SpawnModelObject.c:28",
+      "doc": "The scene node exists and hangs under its parent when one was given."
+    },
+    {
+      "from": "node",
+      "to": "meshed",
+      "event": "step",
+      "guard": "model_cached",
+      "calls": [
+        "d3_AssignObjectMesh"
+      ],
+      "src": "d3_SpawnModelObject.c:33",
+      "doc": "The model file is already in memory from an earlier object, so only the mesh is attached."
+    },
+    {
+      "from": "node",
+      "to": "meshed",
+      "event": "step",
+      "calls": [
+        "d3_LoadModel",
+        "d3_AssignObjectMesh"
+      ],
+      "src": "d3_SpawnModelObject.c:31",
+      "doc": "First object of this model: the model file is loaded from disk before the mesh is attached."
+    },
+    {
+      "from": "meshed",
+      "to": "none",
+      "event": "step",
+      "guard": "!mesh_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3_DisposeObject"
+      ],
+      "src": "d3_SpawnModelObject.c:36",
+      "doc": "The model has no usable mesh (missing or broken file): the node is thrown away and the caller gets null."
+    },
+    {
+      "from": "meshed",
+      "to": "placed",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_LoadTextureSurface",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation",
+        "d3_RegisterSceneObject"
+      ],
+      "src": "d3_SpawnModelObject.c:56",
+      "doc": "The object receives its textures for all detail levels and appears at the requested place."
+    },
+    {
+      "from": "placed",
+      "to": "node",
+      "event": "spawn",
+      "guard": "alloc_ok",
+      "calls": [
+        "d3_SpawnObject",
+        "d3_AttachSceneNode"
+      ],
+      "doc": "A further call creates another object.",
+      "src": "d3_SpawnModelObject.c:28"
+    }
+  ],
+  "notes": [
+    "Only a GOLD address is listed. GOLDTL uses d3_CreateSceneModelObject (not covered by this machine) for the same job.",
+    "The LOD count is the byte at +0x96c of the model data; each LOD record is 0x198 bytes."
+  ]
+}

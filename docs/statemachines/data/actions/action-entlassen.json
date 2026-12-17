@@ -1,0 +1,207 @@
+{
+  "id": "action-entlassen",
+  "title": "Entlassen (dismiss worker) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x31, Entlassen (dismissal of an employee). The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event and sends the worker to a public building, then frees the record. Kind 0x31 is HE_ENTLASSEN (dismiss) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitEntlassen.c",
+      "function": "he_InitEntlassen",
+      "module": "GOLDTL",
+      "va": "0x005660d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleEntlassen.c",
+      "function": "he_HandleEntlassen",
+      "module": "GOLDTL",
+      "va": "0x00566110",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "worker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the worker and its health byte is not 0."
+    },
+    {
+      "name": "has_workplace",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The worker's home_building pointer is not 0."
+    },
+    {
+      "name": "fallback_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindFallbackPublicBuilding found a building to walk to."
+    },
+    {
+      "name": "dismissed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The dismissal commands were sent."
+    },
+    {
+      "name": "sent_away",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_StartMovement toward the fallback building was started."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest()",
+      "doc": "The create handler runs once with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions()",
+      "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework finds the owner entity gone and writes action_state = -2 with due_time = now."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "Not created",
+      "doc": "The action does not exist yet. A request for this kind has not been turned into a record."
+    },
+    {
+      "id": "s0",
+      "label": "0 Pending dismissal",
+      "value": "0",
+      "doc": "The employee has been dismissed but still stands at the workplace for a moment. due_time = now + 1 second."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Worker invalid",
+      "value": "-1",
+      "doc": "Written directly by the handler, without cm_SendSetHE."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework called the action off because the character it belongs to no longer exists. It waits to be removed."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is cleared and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The dismissal is queued to happen almost at once (one smallest time step later).",
+      "src": "he_InitEntlassen.c:8"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0x31 is not checked for a dead owner."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!worker_ok",
+      "doc": "The worker no longer exists or is dead, so there is nobody to dismiss. The action marks itself ended and is removed on the next dispatch.",
+      "src": "he_HandleEntlassen.c:34"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "has_workplace",
+      "actions": [
+        "dismissed = 1",
+        "sent_away = fallback_found"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "gm_GetEntityRelation",
+        "cm_RequestCopyEntityData",
+        "cm_RequestChangePlayerHe",
+        "cm_RequestCancelEntityEvent",
+        "gm_FindFallbackPublicBuilding",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "The worker loses the job. Clears the worker's home_building (+0x16c) by attribute command. If the relation to the employer is above -30 it requests the difference down to -30. Then clears the assigned action, cancels the entity event and starts the walk tagged 'Entlassen'.",
+      "src": "he_HandleEntlassen.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "dismissed = 1",
+        "sent_away = fallback_found"
+      ],
+      "calls": [
+        "cm_RequestChangePlayerHe",
+        "cm_RequestCancelEntityEvent",
+        "gm_FindFallbackPublicBuilding",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "The worker has no workplace on record, so only the current task is cancelled and the worker walks off to a public building.",
+      "src": "he_HandleEntlassen.c:62"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleEntlassen.c:83",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleEntlassen.c:83",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    }
+  ],
+  "notes": [
+    "he_InitEntlassen.c carries no ADDRESS annotation; functions.tsv lists it as RELOC at GOLDTL 0x005660d0.",
+    "The handler has no replica (flags & 4) check and no pending-command gate.",
+    "States other than 0, -1 and -2 are ignored by the switch.",
+    "ch_StartMovement gets mode 0 with the object id when gm_FindFallbackPublicBuilding returns an object, otherwise mode 1 with object -1."
+  ]
+}

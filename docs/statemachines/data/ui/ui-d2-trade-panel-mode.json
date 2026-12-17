@@ -1,0 +1,286 @@
+{
+ "id": "ui-d2-trade-panel-mode",
+ "title": "Trade panel: who may move goods in which direction",
+ "level": 4,
+ "parent": "ui-d2-trade-inventory-panel",
+ "subsystem": "ui",
+ "kind": "dispatcher",
+ "summary": "Decides at panel start, and again every frame, what kind of counterpart the storage side is: the own business, a foreign building, the market, or the import and export counters. The result is three permission flags that the transfer code tests.",
+ "stateVar": "v3c, v40, v4c",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c",
+   "function": "d2_RunTradeInventoryPanel",
+   "module": "GOLDTL",
+   "va": "0x005ba910",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "mode",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "values": {
+    "1": "cart management",
+    "2": "import counter",
+    "4": "export counter",
+    "8": "market stall",
+    "0": "plain"
+   },
+   "min": 0,
+   "max": 8,
+   "doc": "modeFlags argument of the panel."
+  },
+  {
+   "name": "own",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Owner field +0x27 of the building equals the local player slot."
+  },
+  {
+   "name": "market",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "Prototype kind of the building is 0xa, the market."
+  },
+  {
+   "name": "open",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_IsGebaeudeOpen reports the building open, or UI flag 0x200 is set."
+  },
+  {
+   "name": "permit",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "The player holds the active special object 0x299. Its name was not read; it grants delivery to any building."
+  },
+  {
+   "name": "free",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Frame field v4c: goods move without payment because both sides belong to the player."
+  },
+  {
+   "name": "deliver",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Frame field v3c: the player may put goods into this storage."
+  },
+  {
+   "name": "priced",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Frame field v40: transfers are sales at a price."
+  }
+ ],
+ "events": [
+  {
+   "id": "setup",
+   "label": "Panel start",
+   "doc": "The panel is being opened (0x005bada3)."
+  },
+  {
+   "id": "frame",
+   "label": "Frame loop pass",
+   "doc": "One pass of the frame loop while this screen is active."
+  }
+ ],
+ "initial": "undecided",
+ "states": [
+  {
+   "id": "undecided",
+   "label": "Not yet classified",
+   "doc": "The panel was just called and the storage object is being looked up: object 0x1db for import, 0x1dc for export, otherwise types 5 or 0x11 of the selected building or 0x2a or 0x116 of the building itself."
+  },
+  {
+   "id": "import",
+   "label": "Import counter",
+   "value": "2",
+   "doc": "The player buys foreign goods. Transfers are priced at the season price of the town of the counter (building byte +0x65)."
+  },
+  {
+   "id": "export",
+   "label": "Export counter",
+   "value": "4",
+   "doc": "The player delivers goods for export. Title text 0xcf."
+  },
+  {
+   "id": "own",
+   "label": "Own building",
+   "doc": "The storage belongs to the player; goods move freely between storage, carts and inventory."
+  },
+  {
+   "id": "market",
+   "label": "Market",
+   "doc": "The storage is the town market. The player buys and sells at 0.9 times the season price."
+  },
+  {
+   "id": "foreign",
+   "label": "Foreign building",
+   "doc": "Another owner. The player may deliver goods but the cart buttons for repair, purchase and sale are hidden."
+  },
+  {
+   "id": "shut",
+   "label": "Foreign building, closed",
+   "doc": "The building is closed and not the player's, so no direction is allowed this frame."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "undecided",
+   "to": "import",
+   "event": "setup",
+   "guard": "mode == 2",
+   "actions": [
+    "priced = 1"
+   ],
+   "calls": [
+    "gm_CalcLevelProductionBonus"
+   ],
+   "doc": "Opened at the import counter: everything taken is bought. The level bonus of the player is fetched for the lucky sale rule.",
+   "src": "0x005bada3"
+  },
+  {
+   "from": "undecided",
+   "to": "export",
+   "event": "setup",
+   "guard": "mode == 4",
+   "actions": [
+    "deliver = 1"
+   ],
+   "calls": [
+    "gm_CalcLevelProductionBonus"
+   ],
+   "doc": "Opened at the export counter: the player may deliver.",
+   "src": "0x005bada3"
+  },
+  {
+   "from": "undecided",
+   "to": "own",
+   "event": "setup",
+   "guard": "own",
+   "actions": [
+    "free = 1"
+   ],
+   "doc": "The building is the player's own.",
+   "src": "0x005bada3"
+  },
+  {
+   "from": "undecided",
+   "to": "market",
+   "event": "setup",
+   "guard": "market",
+   "actions": [
+    "priced = 1",
+    "deliver = 1"
+   ],
+   "calls": [
+    "gm_StartFilteredEntitySearch",
+    "gm_CalcLevelProductionBonus",
+    "d2_SetSlotVisibility"
+   ],
+   "doc": "A foreign building of the market kind: priced trade in both directions.",
+   "src": "0x005bae4e"
+  },
+  {
+   "from": "undecided",
+   "to": "foreign",
+   "event": "setup",
+   "actions": [
+    "deliver = 1"
+   ],
+   "calls": [
+    "d2_SetSlotVisibility"
+   ],
+   "doc": "Any other foreign building accepts deliveries only.",
+   "src": "0x005bae4e"
+  },
+  {
+   "from": "*",
+   "to": "own",
+   "event": "frame",
+   "guard": "own",
+   "actions": [
+    "free = 1"
+   ],
+   "calls": [
+    "gm_IsGebaeudeOpen"
+   ],
+   "doc": "The own building is always usable, open or not.",
+   "src": "0x005bb193"
+  },
+  {
+   "from": "*",
+   "to": "shut",
+   "event": "frame",
+   "guard": "!open",
+   "actions": [
+    "priced = 0",
+    "deliver = permit",
+    "free = 0"
+   ],
+   "calls": [
+    "gm_IsGebaeudeOpen",
+    "gm_HasActiveSpecialObject"
+   ],
+   "doc": "A foreign building that closed for the night stops all trade while the panel is still up. Only the holder of special object 0x299 keeps the right to deliver.",
+   "src": "0x005bb193"
+  },
+  {
+   "from": "*",
+   "to": "market",
+   "event": "frame",
+   "guard": "market",
+   "actions": [
+    "priced = 1",
+    "deliver = 1"
+   ],
+   "calls": [
+    "gm_IsGebaeudeOpen"
+   ],
+   "doc": "The open market keeps priced trade in both directions.",
+   "src": "0x005bb193"
+  },
+  {
+   "from": "import",
+   "to": "import",
+   "event": "frame",
+   "actions": [
+    "deliver = 1"
+   ],
+   "calls": [
+    "gm_IsGebaeudeOpen"
+   ],
+   "doc": "The open counter is a foreign building, so the per frame test adds the delivery right to the import setup.",
+   "src": "0x005bb193"
+  },
+  {
+   "from": "*",
+   "to": "foreign",
+   "event": "frame",
+   "actions": [
+    "deliver = 1"
+   ],
+   "calls": [
+    "gm_IsGebaeudeOpen"
+   ],
+   "doc": "An open foreign building accepts deliveries.",
+   "src": "0x005bb193"
+  }
+ ],
+ "notes": [
+  "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
+  "The per frame test does not clear flags set at setup except in the closed case, so the states describe the usual combinations, not every reachable one. The export state is left by the generic frame transitions.",
+  "The meanings given to the frame fields v3c, v40 and v4c are inferred from how the transfer code uses them."
+ ]
+}

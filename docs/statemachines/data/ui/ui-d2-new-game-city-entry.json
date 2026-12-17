@@ -1,0 +1,195 @@
+{
+  "id": "ui-d2-new-game-city-entry",
+  "title": "New game: city choice entry points",
+  "level": 3,
+  "parent": "map-ui-session",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The two main menu entries that lead into the city choice. The local session entry first asks for the number of players and then publishes a session on 127.0.0.1. The single player entry sets one player and goes straight to the city choice. Backing out repaints the menu backdrop.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartLocalSessionSetup.c",
+      "function": "d2_StartLocalSessionSetup",
+      "module": "GOLDTL",
+      "va": "0x00539490",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_StartSinglePlayerChooseCity.c",
+      "function": "d2_StartSinglePlayerChooseCity",
+      "module": "GOLDTL",
+      "va": "0x0053f460",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: nonzero when a city was chosen and the game setup continues."
+    }
+  ],
+  "events": [
+    {
+      "id": "start-local-session",
+      "label": "d2_StartLocalSessionSetup()",
+      "doc": "The player picks the local multiplayer entry."
+    },
+    {
+      "id": "start-single-player",
+      "label": "d2_StartSinglePlayerChooseCity()",
+      "doc": "The player picks the single player entry."
+    },
+    {
+      "id": "count-chosen",
+      "label": "player count accepted",
+      "doc": "d2_ChoosePlayerCount returned nonzero."
+    },
+    {
+      "id": "city-chosen",
+      "label": "city accepted",
+      "doc": "d2_RunChooseCityDialog returned nonzero."
+    },
+    {
+      "id": "back",
+      "label": "dialog cancelled",
+      "doc": "The open dialog returned 0."
+    }
+  ],
+  "initial": "menu",
+  "states": [
+    {
+      "id": "menu",
+      "label": "Main menu",
+      "doc": "The menu backdrop (resource 0x797) is shown."
+    },
+    {
+      "id": "player-count",
+      "label": "Player count dialog",
+      "doc": "The player chooses how many players take part."
+    },
+    {
+      "id": "city-local",
+      "label": "City choice (local session)",
+      "doc": "The city map list is open for a local session.",
+      "machine": "ui-d2-choose-city-dialog"
+    },
+    {
+      "id": "city-single",
+      "label": "City choice (single player)",
+      "doc": "The city map list is open for a single player game. gm_ClientModeFlags is 0 and the player count is 1.",
+      "machine": "ui-d2-choose-city-dialog"
+    },
+    {
+      "id": "setup",
+      "label": "Game setup continues",
+      "doc": "A city is chosen. The caller goes on with the next setup step.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "menu",
+      "to": "player-count",
+      "event": "start-local-session",
+      "calls": [
+        "d2_ChoosePlayerCount"
+      ],
+      "doc": "The player count dialog opens.",
+      "src": "d2_StartLocalSessionSetup.c:41"
+    },
+    {
+      "from": "player-count",
+      "to": "city-local",
+      "event": "count-chosen",
+      "calls": [
+        "d2_ClearBackdropResource",
+        "d2_RunChooseCityDialog"
+      ],
+      "doc": "The menu backdrop is released and the city choice opens.",
+      "src": "d2_StartLocalSessionSetup.c:42"
+    },
+    {
+      "from": "player-count",
+      "to": "menu",
+      "event": "back",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_SetBackdropResource"
+      ],
+      "doc": "The screen is cleared and the menu backdrop is shown again.",
+      "src": "d2_StartLocalSessionSetup.c:69"
+    },
+    {
+      "from": "city-local",
+      "to": "setup",
+      "event": "city-chosen",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetViewport"
+      ],
+      "doc": "The network save path is built from the city and player name, the host is set to 127.0.0.1, client mode bit 0x10 is set, the session record is published with slot state 0x3f and the 3D viewport is set.",
+      "src": "d2_StartLocalSessionSetup.c:44"
+    },
+    {
+      "from": "city-local",
+      "to": "menu",
+      "event": "back",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_SetBackdropResource"
+      ],
+      "doc": "The screen is cleared and the menu backdrop is shown again.",
+      "src": "d2_StartLocalSessionSetup.c:69"
+    },
+    {
+      "from": "menu",
+      "to": "city-single",
+      "event": "start-single-player",
+      "calls": [
+        "d2_SetOverlayAnimation",
+        "d2_RunChooseCityDialog"
+      ],
+      "doc": "Client mode flags are cleared, the mouse overlay is removed and the player count is set to 1.",
+      "src": "d2_StartSinglePlayerChooseCity.c:16"
+    },
+    {
+      "from": "city-single",
+      "to": "setup",
+      "event": "city-chosen",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The city dialog's result is passed on to the caller.",
+      "src": "d2_StartSinglePlayerChooseCity.c:24"
+    },
+    {
+      "from": "city-single",
+      "to": "menu",
+      "event": "back",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_SetBackdropResource"
+      ],
+      "doc": "The screen is cleared and the menu backdrop is shown again.",
+      "src": "d2_StartSinglePlayerChooseCity.c:21"
+    }
+  ],
+  "notes": [
+    "d2_StartLocalSessionSetup has no GOLD row in functions.tsv.",
+    "d2_ChoosePlayerCount was not read."
+  ]
+}

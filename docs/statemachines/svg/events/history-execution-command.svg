@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 513 558" width="513" height="558" role="img" aria-labelledby="t d" data-machine="history-execution-command" data-body="0 74 513 484">
+<title id="t">Chronicle execution</title><desc id="d">The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the date 0x18 time units ahead.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="513" height="558" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · events · 4 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Chronicle execution</text>
+<line class="fa-rule" x1="24" y1="66" x2="240.5" y2="66"/><line class="fa-rule" x1="272.5" y1="66" x2="489" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="256.5" cy="66.0" r="7"/><circle cx="256.5" cy="66.0" r="2.4"/><line x1="263.5" y1="66.0" x2="266.5" y2="66.0"/><line x1="261.4" y1="70.9" x2="263.6" y2="73.1"/><line x1="256.5" y1="73.0" x2="256.5" y2="76.0"/><line x1="251.6" y1="70.9" x2="249.4" y2="73.1"/><line x1="249.5" y1="66.0" x2="246.5" y2="66.0"/><line x1="251.6" y1="61.1" x2="249.4" y2="58.9"/><line x1="256.5" y1="59.0" x2="256.5" y2="56.0"/><line x1="261.4" y1="61.1" x2="263.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M205.0,40.0 C205.0,40.0 205.0,62.0 205.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M205.0,40.0 C205.0,40.0 205.0,62.0 205.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M236.0,128.0 C394.0,150.0 394.0,161.0 394.0,171.2 C394.0,181.3 394.0,190.7 394.0,202.3 C394.0,214.0 394.0,228.0 394.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,128.0 C394.0,150.0 394.0,161.0 394.0,171.2 C394.0,181.3 394.0,190.7 394.0,202.3 C394.0,214.0 394.0,228.0 394.0,250.0"/>
+<rect class="fa-lbg" x="303.0" y="172.0" width="181" height="34" rx="4"/>
+<text class="fa-gd" x="393.5" y="186.0" text-anchor="middle">[!person_ok || method &gt; 3]</text>
+<text class="fa-ac" x="393.5" y="200.0" text-anchor="middle">/ return 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M173.0,128.0 C173.0,150.0 173.0,169.5 173.0,189.0 C173.0,208.5 173.0,228.0 173.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M173.0,128.0 C173.0,150.0 173.0,169.5 173.0,189.0 C173.0,208.5 173.0,228.0 173.0,250.0"/>
+<rect class="fa-lbg" x="57.0" y="179.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="173.0" y="193.0" text-anchor="middle">/ code = method == 0 ? 3 : (metho…</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M205.0,294.0 C380.0,316.0 380.0,327.0 380.0,335.3 C380.0,343.7 380.0,349.3 380.0,355.0 C380.0,360.7 380.0,366.3 380.0,374.7 C380.0,383.0 380.0,394.0 205.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M205.0,294.0 C380.0,316.0 380.0,327.0 380.0,335.3 C380.0,343.7 380.0,349.3 380.0,355.0 C380.0,360.7 380.0,366.3 380.0,374.7 C380.0,383.0 380.0,394.0 205.0,416.0"/>
+<rect class="fa-lbg" x="270.0" y="338.0" width="219" height="34" rx="4"/>
+<text class="fa-gd" x="379.5" y="352.0" text-anchor="middle">[official_found]</text>
+<text class="fa-ac" x="379.5" y="366.0" text-anchor="middle">/ count = min(4 + players, 16) …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M140.0,294.0 C140.0,316.0 140.0,335.5 140.0,355.0 C140.0,374.5 140.0,394.0 140.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M140.0,294.0 C140.0,316.0 140.0,335.5 140.0,355.0 C140.0,374.5 140.0,394.0 140.0,416.0"/>
+<rect class="fa-lbg" x="24.0" y="345.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="140.0" y="359.0" text-anchor="middle">/ count = min(4 + players, 16) … …</text>
+</g>
+<circle class="fa-dot" cx="205" cy="32" r="6"/>
+<g class="fa-state fa-initial fa-choice" data-id="check">
+<rect x="110" y="84" width="189" height="44" rx="22"/>
+<text x="204.5" y="111" text-anchor="middle">Check the sentence</text>
+</g>
+<g class="fa-state fa-choice" data-id="cast">
+<rect x="74" y="250" width="197" height="44" rx="22"/>
+<text x="172.5" y="277" text-anchor="middle">Gather participants</text>
+</g>
+<g class="fa-state fa-final" data-id="ignored">
+<rect x="323" y="250" width="142" height="44" rx="22"/>
+<rect class="fa-inner" x="326.5" y="253.5" width="135" height="37" rx="18.5"/>
+<text x="394" y="277" text-anchor="middle">No execution</text>
+</g>
+<g class="fa-state fa-final" data-id="queued">
+<rect x="74" y="416" width="197" height="44" rx="22"/>
+<rect class="fa-inner" x="77.5" y="419.5" width="190" height="37" rx="18.5"/>
+<text x="172.5" y="443" text-anchor="middle">Execution scheduled</text>
+</g>
+</g></svg>

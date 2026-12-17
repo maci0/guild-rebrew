@@ -1,0 +1,245 @@
+{
+  "id": "gm-change-player-identity",
+  "title": "Heir takes over (gm_ChangePlayerIdentityImpl)",
+  "level": 3,
+  "parent": "gm-spieler-slot-lifecycle",
+  "subsystem": "game-core",
+  "kind": "sequence",
+  "summary": "Swaps two characters so that the heir continues in the slot, id and role of the old dynasty head. The old head's data moves to the heir's former slot with the heir's id, gets role 9 and is killed with its data kept.",
+  "sources": [
+    {
+      "function": "gm_ChangePlayerIdentityImpl",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018530",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ChangePlayerIdentityImpl",
+      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "from_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id of the old head resolves to a slot."
+    },
+    {
+      "name": "to_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The id of the heir resolves to a slot."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot index of the continuing character (shown as 1), -1 or -2."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next step",
+      "doc": "One step of the routine. The code runs all steps in one call, the event only lets the simulator walk them."
+    }
+  ],
+  "initial": "lookup-from",
+  "states": [
+    {
+      "id": "lookup-from",
+      "label": "Find the old head",
+      "doc": "The character to be replaced is looked up by id."
+    },
+    {
+      "id": "release-residences",
+      "label": "Hand residences to the town",
+      "doc": "Every residence (category 2) bound to the old head's slot is given to the town entity."
+    },
+    {
+      "id": "lookup-to",
+      "label": "Find the heir",
+      "doc": "The heir is looked up by id. The head's total wealth is computed first so it can be carried over."
+    },
+    {
+      "id": "clear-offices",
+      "label": "Clear offices",
+      "doc": "The heir joins the head's family number if it differs, and the old head loses all offices (Aemter)."
+    },
+    {
+      "id": "build-records",
+      "label": "Build both records",
+      "doc": "The continuing record is the heir's data under the head's id, slot index, role, rank byte and home. The occupation is kept from whichever of the two is further along in the same occupation group. The outgoing record is the head's data under the heir's id with role 9."
+    },
+    {
+      "id": "swap-slots",
+      "label": "Write both slots",
+      "doc": "Both prepared records are written into the slot table."
+    },
+    {
+      "id": "reparent-objects",
+      "label": "Fix inventory owners",
+      "doc": "The belongings in both slots get the id of the slot they now sit in as parent."
+    },
+    {
+      "id": "swap-relations",
+      "label": "Swap family references",
+      "doc": "In every slot's eight relation ids the two ids are exchanged, so everybody's parent, spouse and child links follow the people."
+    },
+    {
+      "id": "transfer-items",
+      "label": "Carry over kind 9 items",
+      "doc": "Objects of kind 9 held by the old head are added to the continuing character. gm_SumTreasury sums the same kind as the treasury, so this is the money."
+    },
+    {
+      "id": "finish",
+      "label": "Set wealth and retire the old head",
+      "doc": "The continuing slot gets the wealth computed earlier, 4 action points (+0x194) and cleared flags. The old head is killed with data kept."
+    },
+    {
+      "id": "done",
+      "label": "Slot index returned",
+      "doc": "The dynasty continues under the heir.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Error returned",
+      "doc": "One of the two characters does not exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "lookup-from",
+      "to": "failed",
+      "event": "step",
+      "guard": "!from_found",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The old head is unknown, nothing is changed.",
+      "src": "spiel.c:5292"
+    },
+    {
+      "from": "lookup-from",
+      "to": "release-residences",
+      "event": "step",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The old head of the family is found, so the handover can begin with his houses.",
+      "src": "spiel.c:5291"
+    },
+    {
+      "from": "release-residences",
+      "to": "lookup-to",
+      "event": "step",
+      "calls": [
+        "gm_GetBuildingTypeCategory",
+        "gm_AssignBuildingOwner",
+        "gm_CalcPersonWealth"
+      ],
+      "doc": "The residences are with the town for the moment.",
+      "src": "spiel.c:5298"
+    },
+    {
+      "from": "lookup-to",
+      "to": "failed",
+      "event": "step",
+      "guard": "!to_found",
+      "actions": [
+        "ret = -2"
+      ],
+      "doc": "The heir is unknown. The residences have already gone to the town.",
+      "src": "spiel.c:5315"
+    },
+    {
+      "from": "lookup-to",
+      "to": "clear-offices",
+      "event": "step",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The heir is found and takes over from the old head.",
+      "src": "spiel.c:5314"
+    },
+    {
+      "from": "clear-offices",
+      "to": "build-records",
+      "event": "step",
+      "calls": [
+        "amt_ClearEntityOffices"
+      ],
+      "doc": "Offices do not pass to the heir.",
+      "src": "spiel.c:5322"
+    },
+    {
+      "from": "build-records",
+      "to": "swap-slots",
+      "event": "step",
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_GetEntityTableEntry",
+        "gm_CheckStatLevel",
+        "gm_GetOppositeStatIndex"
+      ],
+      "doc": "Both records are ready in local buffers.",
+      "src": "spiel.c:5324"
+    },
+    {
+      "from": "swap-slots",
+      "to": "reparent-objects",
+      "event": "step",
+      "doc": "The two people have changed places in the table.",
+      "src": "spiel.c:5355"
+    },
+    {
+      "from": "reparent-objects",
+      "to": "swap-relations",
+      "event": "step",
+      "doc": "Inventories point at the right owner again.",
+      "src": "spiel.c:5358"
+    },
+    {
+      "from": "swap-relations",
+      "to": "transfer-items",
+      "event": "step",
+      "doc": "Family links are consistent again.",
+      "src": "spiel.c:5369"
+    },
+    {
+      "from": "transfer-items",
+      "to": "finish",
+      "event": "step",
+      "calls": [
+        "gm_AddObjekt"
+      ],
+      "doc": "The heir has the old head's money.",
+      "src": "spiel.c:5402"
+    },
+    {
+      "from": "finish",
+      "to": "done",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_KillSpieler"
+      ],
+      "doc": "The old head is dead and kept in the family tree.",
+      "src": "spiel.c:5413"
+    }
+  ],
+  "notes": [
+    "Only the servers have rows for this function in functions.tsv. spiel_c/gm_ChangePlayerIdentityImpl.c is a second copy of the same body that addresses the tables through raw server addresses (0x100358a0 and neighbours). It has no row of its own.",
+    "Field +0x194 = 4 gives the continuing character 4 action points."
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "id": "ui-d2-message-filter-dialog",
+  "title": "Message filter dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog with nine check boxes for message types 0x605 to 0x60d. A right click or the Escape key closes it and writes every box to d2_ToggleMessageFilterFlag.",
+  "sources": [
+    {
+      "function": "d2_RunMessageFilterDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMessageFilterDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005e4cd0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "applied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The nine filter flags were written."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMessageFilterDialog()",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "key-escape",
+      "label": "Key scancode 1",
+      "doc": "The player presses the Escape key."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player ticks which of nine message categories should be shown. Form menu\\messagefilter, frame mask 0x677c7. Each box starts checked when d2_IsPrivilegeMessageEnabled(id) is 0."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The filter dialog is gone. d2_DestroyForm."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "applied = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunMessageFilterDialog.c:32",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_AddElementToWindow",
+        "d2_SetControlText",
+        "d2_IsPrivilegeMessageEnabled"
+      ],
+      "doc": "The player opens the message filter from the options."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1",
+        "applied = 1"
+      ],
+      "src": "d2_RunMessageFilterDialog.c:48",
+      "calls": [
+        "d2_ToggleMessageFilterFlag"
+      ],
+      "doc": "The player right clicks. The nine check boxes are saved as the new message filter."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "key-escape",
+      "actions": [
+        "close_requested = 1",
+        "applied = 1"
+      ],
+      "src": "d2_RunMessageFilterDialog.c:48",
+      "calls": [
+        "d2_ToggleMessageFilterFlag"
+      ],
+      "doc": "The player presses Escape. The nine check boxes are saved as the new message filter."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunMessageFilterDialog.c:55",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunMessageFilterDialog.c:47",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "The loop calls main_RunFrameLoop first, so a close request made during the last frame is applied on the next loop pass only if the loop runs again. The apply step sits inside the loop body.",
+    "Only GOLDTL and GOLDDETL addresses exist for this function."
+  ]
+}

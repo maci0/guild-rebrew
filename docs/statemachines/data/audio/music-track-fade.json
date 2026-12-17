@@ -1,0 +1,381 @@
+{
+  "id": "music-track-fade",
+  "title": "Music track fade ramp",
+  "level": 3,
+  "parent": "music-track-channel",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "Volume ramp of one music track. fade_mode 1 raises current_volume from 0 to target_volume, fade_mode 2 lowers it to 0 and closes the stream. Each update derives the volume from the stream position, not from wall time.",
+  "stateVar": "Chan_14cc460.fade_mode",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_UpdateTracks.c",
+      "function": "msx_UpdateTracks",
+      "module": "GOLDTL",
+      "va": "0x00420210",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrackFade",
+      "module": "GOLDTL",
+      "va": "0x00420700",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_StartTrackInternal",
+      "module": "GOLDTL",
+      "va": "0x0041fe10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx.c",
+      "function": "msx_SetTrackVolume",
+      "module": "GOLDTL",
+      "va": "0x0041fc10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_SetFadeDuration.c",
+      "function": "msx_SetFadeDuration",
+      "module": "GOLDTL",
+      "va": "0x00420200",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "D",
+      "role": "input",
+      "type": "int",
+      "init": 2000,
+      "min": 0,
+      "doc": "msx_TrackFadeDuration in ms, set by msx_SetFadeDuration."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 127,
+      "min": 1,
+      "max": 127,
+      "doc": "track->target_volume. Set to 0x7f when the track length is first read."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "position_ms - fade_start_ms, clamped to 0 or more."
+    },
+    {
+      "name": "start_vol",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "track->fade_start_volume: the volume when the fade began."
+    },
+    {
+      "name": "dur",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Length of the fade used by this update, in milliseconds."
+    },
+    {
+      "name": "cur",
+      "role": "output",
+      "type": "int",
+      "init": 127,
+      "doc": "track->current_volume, sent to msx_SetStreamVolume."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin-in",
+      "label": "msx_StartTrackFade(track, 1)",
+      "doc": "The game turns a fading piece around so it becomes louder again."
+    },
+    {
+      "id": "begin-out",
+      "label": "msx_StartTrackFade(track, 2)",
+      "doc": "The game asks for a soft stop of the piece."
+    },
+    {
+      "id": "resume-start",
+      "label": "msx_StartTrackInternal resume branch",
+      "doc": "A track restarted in the middle begins silent and fades in."
+    },
+    {
+      "id": "fresh-start",
+      "label": "msx_StartTrackInternal fresh branch",
+      "doc": "A track started at position 0 plays at target volume at once."
+    },
+    {
+      "id": "set-volume",
+      "label": "msx_SetTrackVolume",
+      "doc": "The game asks for a new loudness; the track moves toward it."
+    },
+    {
+      "id": "tick",
+      "label": "msx_UpdateTracks",
+      "doc": "One update of an active non-ambient track."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "0 No fade",
+      "value": "0",
+      "doc": "The piece plays at its target loudness. Volume changes from the options take effect at once."
+    },
+    {
+      "id": "in",
+      "label": "1 Fade in",
+      "value": "1",
+      "doc": "The piece is getting louder with every update until it reaches the target loudness."
+    },
+    {
+      "id": "in-eval",
+      "label": "Fade in: pick duration",
+      "kind": "choice",
+      "doc": "The update works out how long this fade in lasts: the full fade time, or less when the piece was already partly audible."
+    },
+    {
+      "id": "in-step",
+      "label": "Fade in: new volume",
+      "kind": "choice",
+      "doc": "The update has computed the new loudness for the time played since the fade began and checks whether the target is reached."
+    },
+    {
+      "id": "out",
+      "label": "2 Fade out",
+      "value": "2",
+      "doc": "The piece is getting quieter with every update until it is silent."
+    },
+    {
+      "id": "out-eval",
+      "label": "Fade out: pick duration",
+      "kind": "choice",
+      "doc": "The update works out how long this fade out lasts. A piece that was quieter than its target fades out faster."
+    },
+    {
+      "id": "out-step",
+      "label": "Fade out: new volume",
+      "kind": "choice",
+      "doc": "The update has computed the new loudness and checks whether the piece is quiet enough to be stopped."
+    },
+    {
+      "id": "closed",
+      "label": "Stream closed",
+      "doc": "The piece has become silent and its stream is closed. fade_mode 0, current_volume 0, handle closed, active 0. The queued next track is started."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "in",
+      "event": "begin-in",
+      "actions": [
+        "start_vol = cur"
+      ],
+      "src": "msx.c:233",
+      "doc": "A fade in is requested for a piece that plays normally. The loudness at this moment is remembered as the starting point."
+    },
+    {
+      "from": "none",
+      "to": "out",
+      "event": "begin-out",
+      "actions": [
+        "start_vol = cur"
+      ],
+      "src": "msx.c:233",
+      "doc": "A soft stop begins. The loudness at this moment is remembered so the fade length matches it."
+    },
+    {
+      "from": "in",
+      "to": "out",
+      "event": "begin-out",
+      "actions": [
+        "start_vol = cur"
+      ],
+      "src": "msx.c:233",
+      "doc": "A soft stop arrives in the middle of a fade in. The fade turns around from the loudness reached so far."
+    },
+    {
+      "from": "out",
+      "to": "in",
+      "event": "begin-in",
+      "actions": [
+        "start_vol = cur"
+      ],
+      "src": "msx.c:233",
+      "doc": "The piece is wanted again while it fades out. The fade turns around and the piece becomes louder again."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "begin-out",
+      "actions": [
+        "start_vol = cur"
+      ],
+      "src": "msx.c:233",
+      "doc": "A second soft stop restarts the fade out from the current loudness."
+    },
+    {
+      "from": "closed",
+      "to": "in",
+      "event": "resume-start",
+      "actions": [
+        "cur = 0",
+        "start_vol = 0"
+      ],
+      "src": "msx.c:112",
+      "doc": "A piece that was interrupted earlier is started again in the middle. It begins silent and fades in so the jump is not heard."
+    },
+    {
+      "from": "closed",
+      "to": "none",
+      "event": "fresh-start",
+      "actions": [
+        "cur = target"
+      ],
+      "src": "msx.c:97",
+      "doc": "A piece is started from its beginning. No fade is needed, it plays at target loudness at once."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "set-volume",
+      "actions": [
+        "cur = target"
+      ],
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "doc": "Applied at once only while fade_mode is 0 and the track is active.",
+      "src": "msx.c:18"
+    },
+    {
+      "from": "in",
+      "to": "in-eval",
+      "event": "tick",
+      "actions": [
+        "dur = start_vol != 0 ? start_vol * D / target : D"
+      ],
+      "src": "0x00420314",
+      "doc": "The 50 ms music update looks at a piece that is fading in."
+    },
+    {
+      "from": "in-eval",
+      "to": "in-step",
+      "guard": "dur != 0 && dur > elapsed",
+      "actions": [
+        "cur = elapsed * target / dur"
+      ],
+      "src": "0x00420340",
+      "doc": "The fade in is still running: the loudness grows in proportion to the time played since the fade began."
+    },
+    {
+      "from": "in-eval",
+      "to": "none",
+      "actions": [
+        "cur = target"
+      ],
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "src": "0x00420357",
+      "doc": "The fade time is over (or is zero). The piece jumps to its target loudness and the fade ends."
+    },
+    {
+      "from": "in-step",
+      "to": "none",
+      "guard": "abs(target - cur) < 2",
+      "actions": [
+        "cur = target"
+      ],
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "src": "0x00420350",
+      "doc": "The loudness is within 2 steps of the target, so the fade in is finished."
+    },
+    {
+      "from": "in-step",
+      "to": "in",
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "src": "0x00420367",
+      "doc": "The new loudness is sent to the stream and the fade in continues on the next update."
+    },
+    {
+      "from": "out",
+      "to": "out-eval",
+      "event": "tick",
+      "actions": [
+        "dur = start_vol * D / target"
+      ],
+      "src": "0x00420396",
+      "doc": "The 50 ms music update looks at a piece that is fading out."
+    },
+    {
+      "from": "out-eval",
+      "to": "out-step",
+      "guard": "dur != 0 && dur > elapsed",
+      "actions": [
+        "cur = (dur - elapsed) * target / dur"
+      ],
+      "src": "0x004203b5",
+      "doc": "The fade out is still running: the loudness shrinks in proportion to the time played since the fade began."
+    },
+    {
+      "from": "out-eval",
+      "to": "closed",
+      "actions": [
+        "cur = 0"
+      ],
+      "calls": [
+        "msx_SetStreamVolume",
+        "msx_CloseStream",
+        "msx_PauseStream"
+      ],
+      "src": "0x00420428",
+      "doc": "The fade time is over, or the piece was already silent. The stream is closed and the next queued piece starts."
+    },
+    {
+      "from": "out-step",
+      "to": "out",
+      "guard": "cur > 2",
+      "calls": [
+        "msx_SetStreamVolume"
+      ],
+      "src": "0x004203c4",
+      "doc": "The piece is still audible. The new loudness is sent to the stream and the fade out continues."
+    },
+    {
+      "from": "out-step",
+      "to": "closed",
+      "actions": [
+        "cur = 0"
+      ],
+      "calls": [
+        "msx_SetStreamVolume",
+        "msx_CloseStream",
+        "msx_PauseStream"
+      ],
+      "src": "0x004203db",
+      "doc": "The piece is almost silent (2 steps or less). It is muted, closed, and the next queued piece starts."
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x00420210 (msx_UpdateTracks is SIZE_MISMATCH). The native code uses unsigned division.",
+    "A fade in that starts from a nonzero volume shortens the duration to start_vol * D / target, but the ramp still computes elapsed * target / dur, so the volume restarts from 0.",
+    "A fade out from volume 0 has dur 0 and closes the stream on the first update.",
+    "msx_StartTrackFade ignores a null track, an inactive track and mode 0."
+  ]
+}

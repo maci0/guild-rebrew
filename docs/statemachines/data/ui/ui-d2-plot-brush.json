@@ -1,0 +1,199 @@
+{
+  "id": "ui-d2-plot-brush",
+  "title": "Paintbox plot brush",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Draws one point into a paintbox window, a window with its own pixel surface used for charts. The global d2_PlotRadius selects the brush: a single pixel, a plus of 5 pixels or a diamond of 13 pixels.",
+  "sources": [
+    {
+      "function": "d2_Plot",
+      "file": "src/Develop/Units/d2.v1/d2_Plot.c",
+      "module": "GOLDTL",
+      "va": "0x00472960",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "window_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current window's active field is nonzero."
+    },
+    {
+      "name": "has_surface",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The current window has its own surface (it is a paintbox)."
+    },
+    {
+      "name": "in_bounds",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The point is at least the brush radius away from every window edge."
+    },
+    {
+      "name": "radius",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "0": "single pixel",
+        "1": "plus, 5 pixels",
+        "2": "diamond, 13 pixels"
+      },
+      "doc": "d2_PlotRadius as an unsigned byte."
+    },
+    {
+      "name": "pixels",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of pixels written."
+    }
+  ],
+  "events": [
+    {
+      "id": "plot",
+      "label": "d2_Plot(x, y, r, g, b)",
+      "doc": "A chart or graph draws one data point in the given color."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting for a point",
+      "doc": "Nothing is being drawn."
+    },
+    {
+      "id": "check",
+      "label": "May the point be drawn?",
+      "doc": "The window must be an active paintbox and the whole brush must fit inside it.",
+      "kind": "choice"
+    },
+    {
+      "id": "brush",
+      "label": "Pick the brush",
+      "doc": "The surface is locked for writing. The brush size decides the pixel pattern.",
+      "kind": "choice"
+    },
+    {
+      "id": "drawn",
+      "label": "Point drawn",
+      "doc": "The surface is unlocked again. The point shows on the next redraw of the window.",
+      "kind": "final"
+    },
+    {
+      "id": "skipped",
+      "label": "Nothing drawn",
+      "doc": "The call returned without touching any pixel.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "plot",
+      "doc": "Drawing code asks for a point in the current window.",
+      "src": "d2_Plot.c:80"
+    },
+    {
+      "from": "check",
+      "to": "skipped",
+      "guard": "!window_active",
+      "doc": "The current window is not in use, so the point is dropped.",
+      "src": "d2_Plot.c:82"
+    },
+    {
+      "from": "check",
+      "to": "skipped",
+      "guard": "!has_surface",
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "The window has no pixel surface. The message 'd2_Plot:Window is not a paintbox!' is reported.",
+      "src": "d2_Plot.c:85"
+    },
+    {
+      "from": "check",
+      "to": "skipped",
+      "guard": "!in_bounds",
+      "doc": "The brush would cross the window edge, so the point is dropped to avoid writing outside the surface.",
+      "src": "d2_Plot.c:90"
+    },
+    {
+      "from": "check",
+      "to": "brush",
+      "calls": [
+        "d2_LockSurface"
+      ],
+      "doc": "The point is valid. The window surface is locked for writing.",
+      "src": "d2_Plot.c:92"
+    },
+    {
+      "from": "brush",
+      "to": "drawn",
+      "guard": "radius == 0",
+      "actions": [
+        "pixels = 1"
+      ],
+      "calls": [
+        "d2_WriteSurfacePixel",
+        "d2_UnlockSurface"
+      ],
+      "doc": "Thin brush: exactly the one pixel is colored.",
+      "src": "d2_Plot.c:95"
+    },
+    {
+      "from": "brush",
+      "to": "drawn",
+      "guard": "radius == 1",
+      "actions": [
+        "pixels = 5"
+      ],
+      "calls": [
+        "d2_WriteSurfacePixel",
+        "d2_UnlockSurface"
+      ],
+      "doc": "Medium brush: the pixel and its four direct neighbors are colored.",
+      "src": "d2_Plot.c:98"
+    },
+    {
+      "from": "brush",
+      "to": "drawn",
+      "guard": "radius == 2",
+      "actions": [
+        "pixels = 13"
+      ],
+      "calls": [
+        "d2_WriteSurfacePixel",
+        "d2_UnlockSurface"
+      ],
+      "doc": "Thick brush: a diamond two pixels wide around the point is colored.",
+      "src": "d2_Plot.c:105"
+    },
+    {
+      "from": "brush",
+      "to": "drawn",
+      "calls": [
+        "d2_UnlockSurface"
+      ],
+      "doc": "Any other radius draws nothing. The surface is only locked and unlocked.",
+      "src": "d2_Plot.c:120"
+    }
+  ],
+  "notes": [
+    "Line numbers are for the GOLDTL body (lines 76-121).",
+    "d2_PlotRadius is set by other code. This function only reads it."
+  ]
+}

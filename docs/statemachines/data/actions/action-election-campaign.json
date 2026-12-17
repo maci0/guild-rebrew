@@ -1,0 +1,299 @@
+{
+  "id": "action-election-campaign",
+  "title": "Stammtisch (regulars' table) campaign meeting, kind 42",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Keeps a Stammtisch (regulars' table, the campaign meeting) session alive for the building named by +0xac. The phase is the int at +0xc0: 1 means a new session must be opened, 0 means a session is running. Each call waits for the pending network command, checks the building, its room object 0x12d and the owning dynasty, then sends the alliance command 'new ', 'exec' or the leave request 'cler' and reschedules itself. action_state is only tested for -1 and -2. Kind 0x2a is HE_STAMMTISCH (regulars' table) in he_ActionNames.",
+  "stateVar": "*(int*) (action + 0xc0)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunElectionCampaign.c",
+      "function": "he_RunElectionCampaign",
+      "module": "GOLDTL",
+      "va": "0x0054a210",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartElectionCampaign.c",
+      "function": "he_StartElectionCampaign",
+      "module": "GOLDTL",
+      "va": "0x00549b90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "paused",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of flags (+0x78). The handler does nothing while it is set."
+    },
+    {
+      "name": "cmd_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "pending_command_id (+0x84) is not -1 and cm_GetCommandStatus returns 0."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById found the building named by +0xac."
+    },
+    {
+      "name": "room_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object."
+    },
+    {
+      "name": "owner_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building owner slot (+0x27) is not 0xffff, is not gm_CityEntity, has nonzero health byte (+8) and entity_type (+2) is not 0xf."
+    },
+    {
+      "name": "deadline_open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0. The session deadline at +0xb0 (set 24 hours ahead) is not reached."
+    },
+    {
+      "name": "command",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "'new ' 0x6e657720",
+        "2": "'exec' 0x65786563",
+        "3": "'cler' 0x636c6572 leave request"
+      },
+      "doc": "Last command sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunElectionCampaign(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "c1",
+  "states": [
+    {
+      "id": "c1",
+      "label": "+0xc0 = 1 Open pending",
+      "value": "1",
+      "doc": "A new session must be opened. Set by he_StartElectionCampaign and after a clear."
+    },
+    {
+      "id": "c0",
+      "label": "+0xc0 = 0 Session running",
+      "value": "0",
+      "doc": "A session was opened with the 'new ' command."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The campaign at the Stammtisch (regulars' table) was called off. action_state is -1 or -2. The next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "No more campaign sessions are held through this action. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick",
+      "guard": "paused",
+      "doc": "The campaign table is not run by this peer, so it does not open a session. flags & 4: return.",
+      "src": "0x0054a231"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "guard": "paused",
+      "doc": "The session is run by another peer, so this one does nothing. flags & 4: return.",
+      "src": "0x0054a231"
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick",
+      "guard": "cmd_pending",
+      "doc": "Previous command not finished: return.",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "src": "0x0054a246"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "guard": "cmd_pending",
+      "doc": "Previous command not finished: return.",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "src": "0x0054a246"
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick",
+      "guard": "!building_found || !room_found",
+      "doc": "Building (0x54a27c) or room 0x12d (0x54a2b7) missing: gm_AddTime(+0x52, 0, 5, 0) (5 minutes), cm_SendSetHE(-1, action), return.",
+      "calls": [
+        "gm_ResolveEntityById",
+        "gm_QueryEntities",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a27c"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "guard": "!building_found || !room_found",
+      "doc": "Same retry path as in phase 1.",
+      "calls": [
+        "gm_ResolveEntityById",
+        "gm_QueryEntities",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a27c"
+    },
+    {
+      "from": "c1",
+      "to": "c0",
+      "event": "tick",
+      "guard": "owner_valid",
+      "actions": [
+        "command = 1"
+      ],
+      "doc": "Sends gm_HandleAllianceCommand('new ', building, room, -1), decrements +0xc0, sets +0x52 to now + 1 hour and +0xb0 to now + 24 hours, clears +0xb6, sets the short at +0xb4 to gm_RandomMod(4) + 0x13, cm_SendSetHE(0, action).",
+      "calls": [
+        "gm_HandleAllianceCommand",
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a332"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "guard": "owner_valid && deadline_open",
+      "doc": "Deadline not reached: gm_AddTime(+0x52, 1, 0, 0) (1 hour), cm_SendSetHE(0, action).",
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a3d3"
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "guard": "owner_valid && !deadline_open",
+      "actions": [
+        "command = 2"
+      ],
+      "doc": "Sends gm_HandleAllianceCommand('exec', building, room, -1) and rearms +0x52 (now + 1 hour), +0xb0 (now + 24 hours), +0xb6 and +0xb4 as on open.",
+      "calls": [
+        "gm_HandleAllianceCommand",
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a3f4"
+    },
+    {
+      "from": "c0",
+      "to": "c1",
+      "event": "tick",
+      "guard": "!owner_valid",
+      "actions": [
+        "command = 3"
+      ],
+      "doc": "No valid owner: logs \"stammtisch clear HE\", sends cm_RequestJoinLeaveElection({'cler', -1, building id}), increments +0xc0 and rearms the timers.",
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestJoinLeaveElection",
+        "cm_SendTraceEnd",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a4a4"
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick",
+      "guard": "!owner_valid",
+      "doc": "No valid owner and nothing to clear: only rearms the timers and calls cm_SendSetHE(0, action).",
+      "calls": [
+        "gm_AddTime",
+        "gm_RandomMod",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0054a4e5"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0054a581",
+      "doc": "The cancelled campaign record is released on its next call. No leave request is sent on this path."
+    },
+    {
+      "from": "c1",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x0054a220"
+    },
+    {
+      "from": "c0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x0054a220"
+    }
+  ],
+  "notes": [
+    "Status of he_RunElectionCampaign is SIZE_MISMATCH in GOLD (0x00542340), GOLDTL (0x0054a210) and GOLDDETL (0x005306f0), all 897 bytes. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
+    "This function never writes action_state. The -1 and -2 values come from outside; the cancel event stands for that.",
+    "With owner_valid the native code tests +0xc0 == 1 and treats every other value as the running phase. Only 0 and 1 are written by this function and he_StartElectionCampaign.",
+    "he_StartElectionCampaign returns without initialising anything when flags & 4 is set (he_StartElectionCampaign.c:15). Otherwise it sets +0xc0 = 1 (line 24), +0x52 = now + 1 hour, +0xb0 = now + 24 hours and stores the cm_SendSetHE(0, action) command id in pending_command_id.",
+    "The sign convention of gm_GetElapsedMinutes was not checked; deadline_open is the raw test result > 0."
+  ]
+}

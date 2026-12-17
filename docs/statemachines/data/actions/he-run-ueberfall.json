@@ -1,0 +1,320 @@
+{
+  "id": "he-run-ueberfall",
+  "title": "Ueberfall (highway ambush) action (kind 0x48)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "fsm",
+  "summary": "Up to 8 raiders walk to an ambush point named at +0xac and wait there. Each wait tick rolls for an attack; a hit stages a fight cutscene packet and the action follows the cutscene until it ends. The wait ends 48 hours after the start (deadline at +0xcc). Kind 0x48 is HE_UEBERFALL (ambush) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunUeberfall.c",
+      "function": "he_RunUeberfall",
+      "module": "GOLDTL",
+      "va": "0x0056b700",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartUeberfall.c",
+      "function": "he_StartUeberfall",
+      "module": "GOLDTL",
+      "va": "0x0056b680",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id (+0x84) is -1 or finished. Otherwise the call returns at once."
+    },
+    {
+      "name": "authority",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 at +0x78."
+    },
+    {
+      "name": "raiders",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Actor ids at +0x8c..+0xa8 that resolve to an entity record.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "point_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindSceneObject(0, 0x100, 0, +0xac) finds the ambush point in scene context 0."
+    },
+    {
+      "name": "cutscene_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_FindCutscene(3, -1) != 0."
+    },
+    {
+      "name": "attack_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(100) > limit. limit is 0x1e when an action of kind 0x51 exists, else 0x50, and 0 when gm_AllEntitiesControllable is set."
+    },
+    {
+      "name": "home_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Gebaeude at +0x10 resolves."
+    },
+    {
+      "name": "before_deadline",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(gm_GameTime, +0xcc) < 0."
+    },
+    {
+      "name": "packet_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(+0xdc) is nonzero."
+    },
+    {
+      "name": "packet_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult(+0xdc) is not null."
+    },
+    {
+      "name": "cutscene_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_FindCutsceneById(+0xe0) != 0."
+    },
+    {
+      "name": "attacks",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Cutscene packets staged."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state := -1 or -2",
+      "doc": "Both values share one case."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 March out",
+      "value": "0",
+      "doc": "A robber band has been ordered to ambush travellers and is about to leave its hideout. he_StartUeberfall seeded due = start + 1 second and the deadline +0xcc = start + 48 hours."
+    },
+    {
+      "id": "s1",
+      "label": "1 Lie in wait",
+      "value": "1",
+      "doc": "The band lies in wait at the ambush point and keeps checking for a chance to strike."
+    },
+    {
+      "id": "s2",
+      "label": "2 Await cutscene packet",
+      "value": "2",
+      "doc": "An attack was triggered and the game is waiting for the fight scene to be set up."
+    },
+    {
+      "id": "s3",
+      "label": "3 Cutscene running",
+      "value": "3",
+      "doc": "The ambush fight is being played out as a cutscene."
+    },
+    {
+      "id": "end",
+      "label": "-1 / -2 Return home",
+      "value": "-1",
+      "doc": "The ambush is over or called off and the band heads back home."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "end",
+      "event": "cancel",
+      "src": "0x0056bee1",
+      "doc": "The ambush is called off from outside or ended by one of its own steps."
+    },
+    {
+      "from": "s0",
+      "to": "end",
+      "event": "step",
+      "guard": "cmd_done && authority && raiders == 0",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "None of the assigned raiders exists any more, so the ambush is called off. No raider resolves: cm_SendSetHE(-1), +0xe4 = 0.",
+      "src": "0x0056b835"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "cmd_done",
+      "calls": [
+        "he_AssignActionSlot",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "The raiders are committed to the ambush and walk out to the ambush point. With authority every raider gets the action slot and walks to the point (tag \"Ueberfall\"); +0xe4 = average of the raiders' level byte. Due = now + 30 minutes. action_state is incremented directly.",
+      "src": "0x0056b81d"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "cmd_done && authority && point_found && !cutscene_busy && attack_roll && home_found",
+      "actions": [
+        "attacks++"
+      ],
+      "calls": [
+        "d3_FindSceneObject",
+        "he_CharacterBehavior",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_CalcEntityInventoryStats",
+        "gm_QueryEntities",
+        "gm_EquipDuelist",
+        "cm_EnqueueStagedPacket"
+      ],
+      "doc": "The band strikes: a fight cutscene is requested with the raiders and any suitable transports passing nearby as victims. Builds a kind 3 cutscene packet (sub type 0xa2, mode 2) with the raiders, up to 3 victim transporters and the home Gebaeude, start time now + 15 hours. The packet id goes to +0xdc and action_state is set to 2 directly.",
+      "src": "0x0056bd0f"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "cmd_done && authority && point_found && !cutscene_busy && attack_roll && !home_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0056bb65",
+      "doc": "The band would strike but its home building is gone, so the ambush is dropped on the spot."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "cmd_done && before_deadline",
+      "calls": [
+        "gm_RandomMod",
+        "gm_AddTime"
+      ],
+      "doc": "No attack this time; the band keeps waiting and checks again a little later. Due = now + gm_AddTime(0, gm_RandomMod(5) + 10, 0).",
+      "src": "0x0056bd67"
+    },
+    {
+      "from": "s1",
+      "to": "end",
+      "event": "step",
+      "guard": "cmd_done",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The band waited the whole allotted time without a fight and gives up. Deadline passed: cm_SendSetHE(-1).",
+      "src": "0x0056bd91"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "step",
+      "guard": "cmd_done && packet_done && !packet_result",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_SendSetHE"
+      ],
+      "doc": "The fight scene could not be created, so the band goes back to waiting. The packet produced no cutscene: cm_SendSetHE(1).",
+      "src": "0x0056bdd7"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "step",
+      "guard": "cmd_done && packet_done && packet_result",
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_AddTime"
+      ],
+      "doc": "The fight scene was created and is now running. +0xe0 = cutscene id from the result, due = now + 1 minute.",
+      "src": "0x0056be31"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "step",
+      "guard": "cmd_done && cutscene_running",
+      "calls": [
+        "cut_FindCutsceneById",
+        "gm_AddTime"
+      ],
+      "doc": "The fight is still going on; check again later. Due = now + 5 minutes.",
+      "src": "0x0056be87"
+    },
+    {
+      "from": "s3",
+      "to": "end",
+      "event": "step",
+      "guard": "cmd_done",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The fight is finished, so the ambush ends. Cutscene gone: action_state = -1 written directly, due = now + 1 second.",
+      "src": "0x0056bed3"
+    },
+    {
+      "from": "end",
+      "to": "freed",
+      "event": "step",
+      "guard": "cmd_done",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "ch_StartMovement",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The raiders walk home, are released for other work, and the ambush is removed. With authority every raider walks back to the Gebaeude at +0x10 (when it resolves) and its action slot is cleared.",
+      "src": "0x0056bf5f"
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in GOLD 0x005633d0, GOLDTL 0x0056b700 and GOLDDETL 0x00551700. The state dispatch (jump table 0x0056bf74, index action_state + 2), all state writes and all exits were read from GOLDTL native code and agree with the C body.",
+    "The attack roll does not depend on victims being present. Victim selection only fills the packet: when all raiders are within 25000.0 of the point, transport actions (kind 0x0f) of other houses whose cargo value fits a band chosen by +0xe4 * flt_inv_42 (0: 101..499, 1: 201..749, 2: 301..999, 3: 501..1499, 4: 601..1749, 5: above 700), or that are within 1500.0 of the point, are taken, at most 3 and all from the first victim's house. The value bands were compared with the native constants at 0x0056ba20..0x0056ba94.",
+    "A selected transport action gets byte +0xf0 = 1 so that it is not picked again (he_RunUeberfall.c:297). No reset of this flag was found in the files read.",
+    "Without authority, state 1 skips the attack logic and only runs the deadline test."
+  ],
+  "subsystem": "actions"
+}

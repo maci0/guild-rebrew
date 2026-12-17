@@ -1,0 +1,228 @@
+{
+  "id": "ch-footstep-sound",
+  "title": "Footstep sound latch",
+  "level": 4,
+  "parent": "ch-walk-on-path",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "ch_PlayFootstepSound plays one surface sample when the walk animation enters frame 4, 12, 18 or 24. Byte +0x100 of the walk entry latches the frame so that a frame sounds once, and ch_FootstepVoicesThisFrame limits the game to three footstep voices per ch_Update pass.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_PlayFootstepSound.c",
+      "function": "ch_PlayFootstepSound",
+      "module": "GOLDTL",
+      "va": "0x004098e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+      "function": "ch_Update",
+      "module": "GOLDTL",
+      "va": "0x00405e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "frame",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Current frame of the walk animation (first dword of the animation)."
+    },
+    {
+      "name": "last",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Latched frame byte (+0x100)."
+    },
+    {
+      "name": "gated",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "No animation, no footstep sample bank, character not in the active scene or not in the rendered scene."
+    },
+    {
+      "name": "audible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character is selectable (+4 bit 1) and its scene has a context index other than 0."
+    },
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Scene has a floor object (+0xac): surface samples are used."
+    },
+    {
+      "name": "surface",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Cell type from ch_AdjustHeightToGround."
+    },
+    {
+      "name": "voices",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "ch_FootstepVoicesThisFrame."
+    },
+    {
+      "name": "sample",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "normal_s",
+        "2": "Normal_s",
+        "3": "Stein_s",
+        "4": "Erde_s",
+        "5": "Wiese_s",
+        "6": "Pfuetze_s"
+      },
+      "doc": "Sample started in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "walk-step",
+      "label": "ch_PlayFootstepSound()",
+      "doc": "A walking character's frame update asks whether a footstep sound is due."
+    },
+    {
+      "id": "new-pass",
+      "label": "ch_Update starts",
+      "doc": "Resets the voice counter."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting for a footfall frame",
+      "value": "+0x100 != frame",
+      "doc": "No footfall frame has sounded since the walk started or since the last pass reset."
+    },
+    {
+      "id": "latched",
+      "label": "Footfall frame latched",
+      "value": "+0x100 == frame",
+      "doc": "A footfall frame has sounded and is remembered so that it does not sound twice."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "new-pass",
+      "actions": [
+        "voices = 0",
+        "sample = 0"
+      ],
+      "src": "ch_Update.c:52",
+      "doc": "A new character update pass starts, so the limit of three footstep voices per pass is reset."
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "walk-step",
+      "guard": "gated || frame == last",
+      "actions": [
+        "sample = 0"
+      ],
+      "src": "ch_PlayFootstepSound.c:36",
+      "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "walk-step",
+      "guard": "gated || frame == last",
+      "actions": [
+        "sample = 0"
+      ],
+      "src": "ch_PlayFootstepSound.c:49",
+      "doc": "The sound is suppressed, or the animation is still on the frame that already sounded."
+    },
+    {
+      "from": "latched",
+      "to": "waiting",
+      "event": "walk-step",
+      "guard": "frame != 4 && frame != 12 && frame != 18 && frame != 24",
+      "actions": [
+        "sample = 0"
+      ],
+      "doc": "The latch keeps the old frame.",
+      "src": "ch_PlayFootstepSound.c:52"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "walk-step",
+      "guard": "frame != 4 && frame != 12 && frame != 18 && frame != 24",
+      "actions": [
+        "sample = 0"
+      ],
+      "src": "ch_PlayFootstepSound.c:52",
+      "doc": "The walk animation is between footfalls, so no sound plays."
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "walk-step",
+      "guard": "audible && voices < 3 && !has_floor",
+      "actions": [
+        "sample = 1",
+        "voices++",
+        "last = frame"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_PlayObjectSound"
+      ],
+      "src": "ch_PlayFootstepSound.c:78",
+      "doc": "A foot touches down where no floor surface is known, so the default step sample plays."
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "walk-step",
+      "guard": "audible && voices < 3",
+      "actions": [
+        "sample = (surface == 6 || surface == 11 || surface == 8) ? 3 : surface == 3 ? 4 : surface == 4 ? 5 : surface == 10 ? 6 : 2",
+        "voices++",
+        "last = frame"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_PlayObjectSound"
+      ],
+      "src": "ch_PlayFootstepSound.c:58",
+      "doc": "A foot touches down and the sample is chosen by the floor surface under the character."
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "walk-step",
+      "actions": [
+        "sample = 0",
+        "last = frame"
+      ],
+      "doc": "Inaudible or the voice limit is reached. The frame is latched without a sound.",
+      "src": "ch_PlayFootstepSound.c:85"
+    }
+  ],
+  "notes": [
+    "The voice counter only grows when sb_PrepareVoice returned a voice (ch_PlayFootstepSound.c:80).",
+    "The sound plays at volume 0x28 with range 500.0.",
+    "ch_WalkOnPath58 contains an inlined copy of this logic (0x0040ae09 onward)."
+  ]
+}

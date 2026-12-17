@@ -1,0 +1,299 @@
+{
+  "id": "action-gebaeude-kaufangebot",
+  "title": "Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Handles an offer of the amount at +0xb0 by the bidder (+0xb4) for the building at +0xac. If the building owner is a player (slot state 6 or 7) a popup asks for accept or reject and state 1 waits for the button. For other owners the decision is computed once the time at +0x52 has passed: the offer is accepted when it exceeds the building value times a factor that depends on the building category, the owner's other buildings and the favor between both parties. On acceptance the bidder pays the owner and becomes the new owner.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c",
+      "function": "he_RunGebaeudeKaufangebot",
+      "module": "GOLDTL",
+      "va": "0x00564460",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeKaufangebot.c",
+      "function": "he_StartGebaeudeKaufangebot",
+      "module": "GOLDTL",
+      "va": "0x005643e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lookups_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 0: bidder entity (+0xb4) and building (gm_SearchTable67(+0xac)) both exist."
+    },
+    {
+      "name": "owner_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State byte of the owner slot (building +0x25) is 6 or 7."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) < 0."
+    },
+    {
+      "name": "offer_high_enough",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Offer (+0xb0) > (1.5 - favor * 0.01) * factor * building value. factor starts at 15.0; category 2: 5.0 when the building is the owner's current building, 1.2 when the owner's current building has a lower type byte; other categories: 8.0 when the owner has at most one building of that category and is in state 5, 6 or 7, else 1.6."
+    },
+    {
+      "name": "popup_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State 1: he_ActivePromptActorId equals the id of this action's popup (slot +8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "1": "reject",
+        "2": "accept (GOLDTL)"
+      },
+      "doc": "d2_DialogButtonAction ([0x100f1dc])."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "open",
+        "1": "accepted, text 0x17e9",
+        "2": "rejected, text 0x17ea",
+        "3": "cancelled"
+      },
+      "doc": "The building owner's answer to the purchase offer. Accepting moves the money from the bidder to the owner and the building to the bidder; cancelled means one of the parties or the building no longer exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGebaeudeKaufangebot(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Offer pending",
+      "value": "0",
+      "doc": "The offer was made and is undecided. A player owner gets a popup on the next call; an AI owner decides when the time at +0x52 has passed."
+    },
+    {
+      "id": "s1",
+      "label": "1 Popup open",
+      "value": "1",
+      "doc": "Waits for the owner's button in popup \"misc\\EventMessagebox_NULL\" (text 0x17e8)."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "Next call: clears building flag 0x200 in the 2-byte field +0x5a when the building exists, closes the popup and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The purchase offer is accepted, rejected or withdrawn. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!lookups_ok",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_SearchTable67",
+        "he_FreeAction"
+      ],
+      "src": "0x005647a0",
+      "doc": "The bidder or the building no longer exists, so the offer is dropped without a message."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "lookups_ok && owner_is_player",
+      "doc": "d2_CreateActionPopupSlot(action, 0, 0, \"misc\\EventMessagebox_NULL\", 0x5ec), d2_SetForm, io_AppendText(0x17e8, bidder, building, offer), action_state++ (0x5647f3).",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "src": "0x005647b2"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "lookups_ok && !owner_is_player && !due",
+      "calls": [
+        "gm_CompareGameTime"
+      ],
+      "src": "0x005644ee",
+      "doc": "The AI owner has not reached its decision time yet, so the offer stays open."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "lookups_ok && !owner_is_player && due && offer_high_enough",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "The AI owner sells. Text 0x17e9 to the bidder, cm_RequestChangeBits(building, 0x5a, 2, 2, 0x200), the bidder pays the offer to the owner with cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer), cm_SendSetGebBesitzer(building, bidder, bidder or -1), cm_RequestChangeBits(building, 0x5a, 2, 0, 2), he_FreeAction (0x564730).",
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "gm_CalcEntityFavor",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_SendSetGebBesitzer",
+        "he_FreeAction"
+      ],
+      "src": "0x00564680"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "lookups_ok && !owner_is_player && due && !offer_high_enough",
+      "actions": [
+        "result = 2"
+      ],
+      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, d2_CloseActionPopup, then he_FreeAction is called twice (0x564797 and 0x5647a0).",
+      "calls": [
+        "gm_CalculateGebaeudeValue",
+        "gm_CalcEntityFavor",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestChangeBits",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x0056474d"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!popup_active || button == -1",
+      "src": "0x0056480c",
+      "doc": "The owning player has not pressed a button in this action's popup yet, so the offer stays open."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "popup_active && button == 2",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "Same accept sequence as for an AI owner, then d2_CloseActionPopup and he_FreeAction (0x56490b).",
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_SendSetGebBesitzer",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00564858"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "popup_active && button == 1",
+      "actions": [
+        "result = 2"
+      ],
+      "doc": "Text 0x17ea to the bidder, clears building flag 0x200, d2_CloseActionPopup, he_FreeAction (0x5649a8).",
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestChangeBits",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00564932"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "popup_active && button != -1 && button != 1 && button != 2",
+      "doc": "Other button values: return.",
+      "src": "0x00564920"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "gm_SearchTable67",
+        "cm_RequestChangeBits",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "0x00564977",
+      "doc": "The cancelled offer is withdrawn: the building's offer flag 0x200 is cleared, the popup is closed and the record is released."
+    },
+    {
+      "from": "*",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "Jump table entries for -2 and -1 both point to 0x564977.",
+      "src": "0x005649bc"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLDTL (0x00564460, 1388 bytes) and GOLD (0x0055c220, 1392 bytes). There is no GOLDDETL row in functions.tsv. The machine was read from the GOLDTL disassembly; the C body shows the same control flow.",
+    "Edition difference recorded in the C source: GOLD compares d2_DialogButtonAction with 0 for accept (OFFER_ACCEPT_ACTION), GOLDTL with 2 (cmp eax, 2 at 0x564843). The GOLD binary was not disassembled.",
+    "The AI reject path frees the record twice in the native code (calls at 0x564797 and 0x5647a0). The player reject path frees it once.",
+    "In state 1 the bidder and building lookups are not null-checked before use.",
+    "he_StartGebaeudeKaufangebot sets +0x52 to now + gm_RandomMod(10) + 10 and sets building flag 0x200 in field +0x5a (he_StartGebaeudeKaufangebot.c:23).",
+    "The dispatch is a 4-entry jump table at 0x5649bc indexed by action_state + 2. cm_RequestTransferCurrencyNoKill(owner id, bidder id, town, offer) names the receiver first, so the bidder pays the owner."
+  ]
+}

@@ -1,0 +1,217 @@
+{
+  "id": "d3-scene-render-lock",
+  "title": "Scene render lock counter",
+  "level": 3,
+  "parent": "d3-render-scene-frame",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_SceneRenderLock is a re-entrancy counter around scene drawing. d3_RenderScene takes it only at 0 and gives it back at the end. Sky drawing and object relighting nest inside it by one level.",
+  "sources": [
+    {
+      "function": "d3_RenderScene",
+      "file": "src/Develop/Units/d3/d3_RenderScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043ad20",
+      "basis": "native"
+    },
+    {
+      "function": "d3_RenderSceneCameras",
+      "file": "src/Develop/Units/d3/d3_RenderSceneCameras.c",
+      "module": "GOLDTL",
+      "va": "0x004441c0",
+      "basis": "native"
+    },
+    {
+      "function": "d3_RenderSky",
+      "file": "src/Develop/Units/d3/d3_RenderSky.c",
+      "module": "GOLD",
+      "va": "0x0045d4f0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateAndRenderSky",
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderSky.c",
+      "module": "GOLDTL",
+      "va": "0x00459530",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateObjectLighting",
+      "file": "src/Develop/Units/d3/d3_UpdateObjectLighting.c",
+      "module": "GOLD",
+      "va": "0x00453270",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lock",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d3_SceneRenderLock (GOLDTL 0x006b86d4, GOLD 0x00633b04)."
+    },
+    {
+      "name": "sky_drawn",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Last sky request was allowed to draw."
+    }
+  ],
+  "events": [
+    {
+      "id": "scene-begin",
+      "label": "d3_RenderScene entry",
+      "doc": "A frame driver asks to draw the 3D scene."
+    },
+    {
+      "id": "scene-end",
+      "label": "d3_RenderScene exit",
+      "doc": "The scene pass reached its end and releases its hold."
+    },
+    {
+      "id": "sky",
+      "label": "Sky pass request",
+      "doc": "d3_UpdateAndRenderSky or GOLD d3_RenderSky."
+    },
+    {
+      "id": "relight-begin",
+      "label": "GOLD d3_UpdateObjectLighting entry",
+      "doc": "GOLD only: an object starts recomputing its vertex colours and blocks scene drawing while its buffers change."
+    },
+    {
+      "id": "relight-end",
+      "label": "GOLD d3_UpdateObjectLighting exit",
+      "doc": "GOLD only: the object finished relighting and releases its hold."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Free",
+      "value": "0",
+      "doc": "lock <= 0. d3_RenderSceneCameras also requires this state."
+    },
+    {
+      "id": "held",
+      "label": "Held",
+      "value": ">0",
+      "doc": "A scene pass or relight is running. A second d3_RenderScene call returns at once."
+    },
+    {
+      "id": "eval",
+      "label": "Lock value?",
+      "kind": "choice",
+      "doc": "After a release the counter is inspected: at 0 the scene may be drawn again, above 0 an outer pass still owns it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "held",
+      "event": "scene-begin",
+      "actions": [
+        "lock = 1"
+      ],
+      "doc": "A negative value is clamped to 0 first (0x0043ad2f).",
+      "src": "0x0043ad71"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "scene-begin",
+      "doc": "Rejected: the call returns without drawing.",
+      "src": "0x0043ad44"
+    },
+    {
+      "from": "held",
+      "to": "eval",
+      "event": "scene-end",
+      "actions": [
+        "lock = lock - 1"
+      ],
+      "src": "0x0043b159",
+      "doc": "The frame is finished, so the pass gives back its one level of the lock."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "sky",
+      "guard": "lock <= 1",
+      "actions": [
+        "sky_drawn = 1"
+      ],
+      "doc": "GOLD d3_RenderSky additionally increments the lock around its layers and decrements it after (d3_RenderSky.c:80, :87).",
+      "src": "d3_UpdateAndRenderSky.c:104"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "sky",
+      "actions": [
+        "sky_drawn = 0"
+      ],
+      "doc": "Nested deeper than one level: layers are advanced but not drawn.",
+      "src": "d3_UpdateAndRenderSky.c:104"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "sky",
+      "actions": [
+        "sky_drawn = 1"
+      ],
+      "src": "d3_RenderSky.c:79",
+      "doc": "GOLD can draw the sky outside a scene pass; it takes and releases the lock around its layers itself."
+    },
+    {
+      "from": "free",
+      "to": "held",
+      "event": "relight-begin",
+      "actions": [
+        "lock = lock + 1"
+      ],
+      "src": "0x004532bf",
+      "doc": "GOLD relighting outside a frame: the object holds the lock so no scene pass reads half written vertex colours."
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "relight-begin",
+      "actions": [
+        "lock = lock + 1"
+      ],
+      "src": "0x004532bf",
+      "doc": "GOLD relighting nested inside another holder: the counter goes one level deeper."
+    },
+    {
+      "from": "held",
+      "to": "eval",
+      "event": "relight-end",
+      "actions": [
+        "lock = lock - 1"
+      ],
+      "src": "0x00453552",
+      "doc": "Relighting of one object is finished and its level is released."
+    },
+    {
+      "from": "eval",
+      "to": "free",
+      "guard": "lock <= 0",
+      "src": "0x0043b159",
+      "doc": "Nobody holds the lock any more, so the next d3_RenderScene call will draw."
+    },
+    {
+      "from": "eval",
+      "to": "held",
+      "src": "0x0043b159",
+      "doc": "An outer holder remains, so scene drawing stays blocked."
+    }
+  ],
+  "notes": [
+    "Other files not covered by this machine also change the counter (d3_UpdateScene, d3_LoadScene, d3_LoadSceneStream, d3_SelectSceneContext, d3_RenderDefaultFrame, d3_CreateSceneResource, d3_SaveSceneFile, UpdateSceneLighting, d3_InitLightBuffers, d3_ResetLightBuffers). They are not modelled here.",
+    "The relight transitions exist only in GOLD (Europa1400Gold.exe 0x00453270, C status STUB, read from bytes)."
+  ]
+}

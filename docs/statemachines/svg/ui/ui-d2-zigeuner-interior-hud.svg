@@ -1,0 +1,163 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1518 562" width="1518" height="562" role="img" aria-labelledby="t d" data-machine="ui-d2-zigeuner-interior-hud" data-body="0 74 1518 488">
+<title id="t">Zigeuner (gypsy camp) interior HUD</title><desc id="d">Frame loop of the gypsy camp. Flag 0x200 registers ingredient search, transport, production, storage and begging; flag 0x400 registers staff book and master certificate. All clicks except the staff book are tested only while flag 0x200 is set.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1518" height="562" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 9 states · 15 transitions</text>
+<text class="fa-title" x="24" y="53">Zigeuner (gypsy camp) interior HUD</text>
+<line class="fa-rule" x1="24" y1="66" x2="743" y2="66"/><line class="fa-rule" x1="775" y1="66" x2="1494" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="759.0" cy="66.0" r="7"/><circle cx="759.0" cy="66.0" r="2.4"/><line x1="766.0" y1="66.0" x2="769.0" y2="66.0"/><line x1="763.9" y1="70.9" x2="766.1" y2="73.1"/><line x1="759.0" y1="73.0" x2="759.0" y2="76.0"/><line x1="754.1" y1="70.9" x2="751.9" y2="73.1"/><line x1="752.0" y1="66.0" x2="749.0" y2="66.0"/><line x1="754.1" y1="61.1" x2="751.9" y2="58.9"/><line x1="759.0" y1="59.0" x2="759.0" y2="56.0"/><line x1="763.9" y1="61.1" x2="766.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M589.0,146.0 C589.0,146.0 632.0,154.9 675.0,235.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M589.0,146.0 C589.0,146.0 632.0,154.9 675.0,235.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M675.0,226.0 C632.0,49.0 610.5,49.0 579.3,49.0 C548.2,49.0 507.3,49.0 466.5,49.0 C425.7,49.0 384.8,49.0 358.9,49.0 C333.0,49.0 322.0,49.0 300.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M675.0,226.0 C632.0,49.0 610.5,49.0 579.3,49.0 C548.2,49.0 507.3,49.0 466.5,49.0 C425.7,49.0 384.8,49.0 358.9,49.0 C333.0,49.0 322.0,49.0 300.0,84.0"/>
+<rect class="fa-lbg" x="382.5" y="24.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="466.5" y="38.0" text-anchor="middle">click-zutaten</text>
+<text class="fa-gd" x="466.5" y="52.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="466.5" y="66.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M300.0,98.0 C322.0,98.0 388.7,98.0 444.4,98.0 C500.0,98.0 544.5,98.0 577.5,98.0 C610.5,98.0 632.0,98.0 675.0,231.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,98.0 C322.0,98.0 388.7,98.0 444.4,98.0 C500.0,98.0 544.5,98.0 577.5,98.0 C610.5,98.0 632.0,98.0 675.0,231.0"/>
+<rect class="fa-lbg" x="432.5" y="87.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="466.5" y="101.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M966.0,250.0 C1002.0,293.0 1020.0,293.0 1043.0,293.0 C1066.0,293.0 1094.0,293.0 1122.0,293.0 C1150.0,293.0 1178.0,293.0 1197.5,293.0 C1217.0,293.0 1228.0,293.0 1250.0,290.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M966.0,250.0 C1002.0,293.0 1020.0,293.0 1043.0,293.0 C1066.0,293.0 1094.0,293.0 1122.0,293.0 C1150.0,293.0 1178.0,293.0 1197.5,293.0 C1217.0,293.0 1228.0,293.0 1250.0,290.0"/>
+<rect class="fa-lbg" x="1038.0" y="268.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1122.0" y="282.0" text-anchor="middle">click-transport</text>
+<text class="fa-gd" x="1122.0" y="296.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="1122.0" y="310.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1250.0,276.0 C1228.0,244.0 1217.0,244.0 1194.5,244.0 C1172.0,244.0 1138.0,244.0 1095.5,244.0 C1053.0,244.0 1002.0,244.0 966.0,244.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1250.0,276.0 C1228.0,244.0 1217.0,244.0 1194.5,244.0 C1172.0,244.0 1138.0,244.0 1095.5,244.0 C1053.0,244.0 1002.0,244.0 966.0,244.0"/>
+<rect class="fa-lbg" x="1088.0" y="233.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="1122.0" y="247.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M966.0,233.0 C1002.0,160.0 1020.0,160.0 1043.0,160.0 C1066.0,160.0 1094.0,160.0 1122.0,160.0 C1150.0,160.0 1178.0,160.0 1197.5,160.0 C1217.0,160.0 1228.0,160.0 1250.0,142.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M966.0,233.0 C1002.0,160.0 1020.0,160.0 1043.0,160.0 C1066.0,160.0 1094.0,160.0 1122.0,160.0 C1150.0,160.0 1178.0,160.0 1197.5,160.0 C1217.0,160.0 1228.0,160.0 1250.0,142.0"/>
+<rect class="fa-lbg" x="1038.0" y="135.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1122.0" y="149.0" text-anchor="middle">click-prod</text>
+<text class="fa-gd" x="1122.0" y="163.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="1122.0" y="177.0" text-anchor="middle">/ opened = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1250.0,128.0 C1228.0,111.0 1217.0,111.0 1197.5,111.0 C1178.0,111.0 1150.0,111.0 1122.0,111.0 C1094.0,111.0 1066.0,111.0 1043.0,111.0 C1020.0,111.0 1002.0,111.0 966.0,228.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1250.0,128.0 C1228.0,111.0 1217.0,111.0 1197.5,111.0 C1178.0,111.0 1150.0,111.0 1122.0,111.0 C1094.0,111.0 1066.0,111.0 1043.0,111.0 C1020.0,111.0 1002.0,111.0 966.0,228.0"/>
+<rect class="fa-lbg" x="1088.0" y="100.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="1122.0" y="114.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M675.0,248.0 C632.0,307.0 610.5,307.0 577.5,307.0 C544.5,307.0 500.0,307.0 444.4,307.0 C388.7,307.0 322.0,307.0 300.0,307.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M675.0,248.0 C632.0,307.0 610.5,307.0 577.5,307.0 C544.5,307.0 500.0,307.0 444.4,307.0 C388.7,307.0 322.0,307.0 300.0,307.0"/>
+<rect class="fa-lbg" x="382.5" y="282.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="466.5" y="296.0" text-anchor="middle">click-lager</text>
+<text class="fa-gd" x="466.5" y="310.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="466.5" y="324.0" text-anchor="middle">/ opened = 4</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M300.0,321.0 C322.0,356.0 333.0,356.0 358.9,356.0 C384.8,356.0 425.7,356.0 466.5,356.0 C507.3,356.0 548.2,356.0 579.3,356.0 C610.5,356.0 632.0,356.0 675.0,253.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,321.0 C322.0,356.0 333.0,356.0 358.9,356.0 C384.8,356.0 425.7,356.0 466.5,356.0 C507.3,356.0 548.2,356.0 579.3,356.0 C610.5,356.0 632.0,356.0 675.0,253.0"/>
+<rect class="fa-lbg" x="432.5" y="345.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="466.5" y="359.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M675.0,257.0 C632.0,405.0 610.5,405.0 577.5,405.0 C544.5,405.0 500.0,405.0 444.4,405.0 C388.7,405.0 322.0,405.0 300.0,405.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M675.0,257.0 C632.0,405.0 610.5,405.0 577.5,405.0 C544.5,405.0 500.0,405.0 444.4,405.0 C388.7,405.0 322.0,405.0 300.0,405.0"/>
+<rect class="fa-lbg" x="344.0" y="380.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="466.5" y="394.0" text-anchor="middle">click-meister</text>
+<text class="fa-gd" x="466.5" y="408.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0 &amp;&amp; (uiFlag…]</text>
+<text class="fa-ac" x="466.5" y="422.0" text-anchor="middle">/ opened = 5</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M300.0,419.0 C322.0,454.0 333.0,454.0 358.9,454.0 C384.8,454.0 425.7,454.0 466.5,454.0 C507.3,454.0 548.2,454.0 579.3,454.0 C610.5,454.0 632.0,454.0 675.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,419.0 C322.0,454.0 333.0,454.0 358.9,454.0 C384.8,454.0 425.7,454.0 466.5,454.0 C507.3,454.0 548.2,454.0 579.3,454.0 C610.5,454.0 632.0,454.0 675.0,262.0"/>
+<rect class="fa-lbg" x="432.5" y="443.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="466.5" y="457.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M675.0,244.0 C632.0,244.0 560.0,244.0 500.0,244.0 C440.0,244.0 392.0,244.0 362.5,244.0 C333.0,244.0 322.0,244.0 300.0,209.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M675.0,244.0 C632.0,244.0 560.0,244.0 500.0,244.0 C440.0,244.0 392.0,244.0 362.5,244.0 C333.0,244.0 322.0,244.0 300.0,209.0"/>
+<rect class="fa-lbg" x="382.5" y="219.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="466.5" y="233.0" text-anchor="middle">click-betteln</text>
+<text class="fa-gd" x="466.5" y="247.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="466.5" y="261.0" text-anchor="middle">/ opened = 6</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M300.0,195.0 C322.0,195.0 388.7,195.0 444.4,195.0 C500.0,195.0 544.5,195.0 577.5,195.0 C610.5,195.0 632.0,195.0 675.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M300.0,195.0 C322.0,195.0 388.7,195.0 444.4,195.0 C500.0,195.0 544.5,195.0 577.5,195.0 C610.5,195.0 632.0,195.0 675.0,240.0"/>
+<rect class="fa-lbg" x="432.5" y="184.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="466.5" y="198.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M966.0,261.0 C1002.0,391.0 1020.0,391.0 1043.0,391.0 C1066.0,391.0 1094.0,391.0 1122.0,391.0 C1150.0,391.0 1178.0,391.0 1197.5,391.0 C1217.0,391.0 1228.0,391.0 1250.0,364.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M966.0,261.0 C1002.0,391.0 1020.0,391.0 1043.0,391.0 C1066.0,391.0 1094.0,391.0 1122.0,391.0 C1150.0,391.0 1178.0,391.0 1197.5,391.0 C1217.0,391.0 1228.0,391.0 1250.0,364.0"/>
+<rect class="fa-lbg" x="1038.0" y="366.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1122.0" y="380.0" text-anchor="middle">click-personal</text>
+<text class="fa-gd" x="1122.0" y="394.0" text-anchor="middle">[(uiFlags &amp; 0x400) != 0]</text>
+<text class="fa-ac" x="1122.0" y="408.0" text-anchor="middle">/ opened = 7</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M1250.0,350.0 C1228.0,342.0 1217.0,342.0 1197.5,342.0 C1178.0,342.0 1150.0,342.0 1122.0,342.0 C1094.0,342.0 1066.0,342.0 1043.0,342.0 C1020.0,342.0 1002.0,342.0 966.0,255.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1250.0,350.0 C1228.0,342.0 1217.0,342.0 1197.5,342.0 C1178.0,342.0 1150.0,342.0 1122.0,342.0 C1094.0,342.0 1066.0,342.0 1043.0,342.0 C1020.0,342.0 1002.0,342.0 966.0,255.0"/>
+<rect class="fa-lbg" x="1088.0" y="331.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="1122.0" y="345.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M966.0,239.0 C1002.0,209.0 1020.0,209.0 1044.8,209.0 C1069.7,209.0 1101.3,209.0 1140.9,209.0 C1180.5,209.0 1228.0,209.0 1250.0,209.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M966.0,239.0 C1002.0,209.0 1020.0,209.0 1044.8,209.0 C1069.7,209.0 1101.3,209.0 1140.9,209.0 C1180.5,209.0 1228.0,209.0 1250.0,209.0"/>
+<rect class="fa-lbg" x="1101.5" y="198.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="1122.0" y="212.0" text-anchor="middle">exit</text>
+</g>
+<circle class="fa-dot" cx="581" cy="146" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="675" y="222" width="291" height="44" rx="22"/>
+<text x="820.5" y="249" text-anchor="middle">Frame loop: hotspots registered</text>
+</g>
+<g class="fa-state" data-id="in-zutaten">
+<rect x="24" y="69" width="276" height="44" rx="22"/>
+<text x="162" y="96" text-anchor="middle">In d2_RunRohstoffsuchenDialog</text>
+</g>
+<g class="fa-state" data-id="in-transport">
+<rect x="1250" y="261" width="236" height="44" rx="22"/>
+<text x="1368" y="288" text-anchor="middle">In d2_OpenTransportPanel</text>
+</g>
+<g class="fa-state" data-id="in-prod">
+<rect x="1250" y="113" width="244" height="44" rx="22"/>
+<text x="1372" y="140" text-anchor="middle">In d2_RunProduktionDialog</text>
+</g>
+<g class="fa-state" data-id="in-lager">
+<rect x="79" y="292" width="221" height="44" rx="22"/>
+<text x="189.5" y="319" text-anchor="middle">In d2_ShowLagerOptions</text>
+</g>
+<g class="fa-state" data-id="in-meister">
+<rect x="32" y="390" width="268" height="44" rx="22"/>
+<text x="166" y="417" text-anchor="middle">In d2_OpenMeisterbriefDialog</text>
+</g>
+<g class="fa-state" data-id="in-betteln">
+<rect x="56" y="180" width="244" height="44" rx="22"/>
+<text x="178" y="207" text-anchor="middle">In d2_OpenBlutracheDialog</text>
+</g>
+<g class="fa-state" data-id="in-personal">
+<rect x="1250" y="335" width="221" height="44" rx="22"/>
+<text x="1360.5" y="362" text-anchor="middle">In d2_ShowPersonalbuch</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1250" y="187" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="1253.5" y="190.5" width="151" height="37" rx="18.5"/>
+<text x="1329" y="214" text-anchor="middle">HUD loop ended</text>
+</g>
+</g></svg>

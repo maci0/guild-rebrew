@@ -1,0 +1,89 @@
+{
+  "id": "cut-combat-pause",
+  "title": "Battle pause switch",
+  "level": 4,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "flags",
+  "summary": "The space bar freezes and releases all fighters on the battle map.",
+  "stateVar": "cut_TacticalCombatPaused",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTacticalCombat.c",
+      "function": "cut_RunTacticalCombat",
+      "module": "GOLDTL",
+      "va": "0x004d9f20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "network",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Network game. The key does nothing there, because the other players cannot be stopped."
+    },
+    {
+      "name": "paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Animations of all fighters on the battle map stand still."
+    }
+  ],
+  "events": [
+    {
+      "id": "space",
+      "label": "Space bar",
+      "doc": "The player presses the space bar (scan code 0x39)."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Fight runs",
+      "value": "0",
+      "entry": [
+        "paused = 0"
+      ],
+      "doc": "Fighters move."
+    },
+    {
+      "id": "stopped",
+      "label": "Fight stands still",
+      "value": "1",
+      "entry": [
+        "paused = 1"
+      ],
+      "doc": "Fighters are frozen and a pause message is shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "stopped",
+      "event": "space",
+      "guard": "network == 0",
+      "calls": [
+        "ch_SetAnimationPaused",
+        "d2_ShowStatusBanner"
+      ],
+      "src": "cut_RunTacticalCombat.c:92",
+      "doc": "The player stops the fight."
+    },
+    {
+      "from": "stopped",
+      "to": "running",
+      "event": "space",
+      "guard": "network == 0",
+      "calls": [
+        "ch_SetAnimationPaused",
+        "d2_ShowStatusBanner"
+      ],
+      "src": "cut_RunTacticalCombat.c:92",
+      "doc": "The player lets the fight go on."
+    }
+  ]
+}

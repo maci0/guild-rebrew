@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1137 580" width="1137" height="580" role="img" aria-labelledby="t d" data-machine="action-grabpflege" data-body="0 74 1137 506">
+<title id="t">Grabpflege (grave care) action</title><desc id="d">Runs action kind 0x8d, Grabpflege (tend a grave on the Friedhof, the cemetery). While action_state is 0 and the cemetery is open, each call adds care progress for the elapsed minutes and reduces the time budget at +0xb8. When the budget is used up, the grave is full, or a participant is missing, the same call writes -1, books the progress, informs the house and frees the record.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1137" height="580" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Grabpflege (grave care) action</text>
+<line class="fa-rule" x1="24" y1="66" x2="552.5" y2="66"/><line class="fa-rule" x1="584.5" y1="66" x2="1113" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="568.5" cy="66.0" r="7"/><circle cx="568.5" cy="66.0" r="2.4"/><line x1="575.5" y1="66.0" x2="578.5" y2="66.0"/><line x1="573.4" y1="70.9" x2="575.6" y2="73.1"/><line x1="568.5" y1="73.0" x2="568.5" y2="76.0"/><line x1="563.6" y1="70.9" x2="561.4" y2="73.1"/><line x1="561.5" y1="66.0" x2="558.5" y2="66.0"/><line x1="563.6" y1="61.1" x2="561.4" y2="58.9"/><line x1="568.5" y1="59.0" x2="568.5" y2="56.0"/><line x1="573.4" y1="61.1" x2="575.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M473.0,40.0 C473.0,40.0 473.0,62.0 473.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M473.0,40.0 C473.0,40.0 473.0,62.0 473.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M413.0,103.6 C403.0,103.6 400.0,105.8 400.0,108.0 C400.0,110.2 403.0,112.4 413.0,112.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M413.0,103.6 C403.0,103.6 400.0,105.8 400.0,108.0 C400.0,110.2 403.0,112.4 413.0,112.4"/>
+<rect class="fa-lbg" x="338.0" y="91.0" width="59" height="34" rx="4"/>
+<text class="fa-ev" x="367.5" y="105.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="367.5" y="119.0" text-anchor="middle">[!open]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M453.0,130.0 C278.0,161.0 278.0,175.5 278.0,186.2 C278.0,197.0 278.0,204.0 278.0,211.0 C278.0,218.0 278.0,225.0 278.0,243.8 C278.0,262.7 278.0,293.3 278.0,313.3 C278.0,333.3 278.0,342.7 278.0,352.0 C278.0,361.3 278.0,370.7 278.0,382.6 C278.0,394.5 278.0,409.0 456.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M453.0,130.0 C278.0,161.0 278.0,175.5 278.0,186.2 C278.0,197.0 278.0,204.0 278.0,211.0 C278.0,218.0 278.0,225.0 278.0,243.8 C278.0,262.7 278.0,293.3 278.0,313.3 C278.0,333.3 278.0,342.7 278.0,352.0 C278.0,361.3 278.0,370.7 278.0,382.6 C278.0,394.5 278.0,409.0 456.0,438.0"/>
+<rect class="fa-lbg" x="219.0" y="261.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="277.5" y="275.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="277.5" y="289.0" text-anchor="middle">[open &amp;&amp; !valid]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M473.0,130.0 C473.0,161.0 473.0,178.8 473.0,193.5 C473.0,208.3 473.0,220.2 473.0,241.4 C473.0,262.7 473.0,293.3 473.0,315.8 C473.0,338.2 473.0,352.3 473.0,370.0 C473.0,387.8 473.0,409.0 473.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M473.0,130.0 C473.0,161.0 473.0,178.8 473.0,193.5 C473.0,208.3 473.0,220.2 473.0,241.4 C473.0,262.7 473.0,293.3 473.0,315.8 C473.0,338.2 473.0,352.3 473.0,370.0 C473.0,387.8 473.0,409.0 473.0,438.0"/>
+<rect class="fa-lbg" x="350.0" y="254.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="472.5" y="268.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="472.5" y="282.0" text-anchor="middle">[open &amp;&amp; valid &amp;&amp; !worker_found &amp;&amp;…]</text>
+<text class="fa-ac" x="472.5" y="296.0" text-anchor="middle">/ booked = care</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M492.0,130.0 C732.0,161.0 732.0,175.5 732.0,186.2 C732.0,197.0 732.0,204.0 732.0,211.0 C732.0,218.0 732.0,225.0 732.0,243.8 C732.0,262.7 732.0,293.3 732.0,313.3 C732.0,333.3 732.0,342.7 732.0,352.0 C732.0,361.3 732.0,370.7 732.0,382.6 C732.0,394.5 732.0,409.0 490.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M492.0,130.0 C732.0,161.0 732.0,175.5 732.0,186.2 C732.0,197.0 732.0,204.0 732.0,211.0 C732.0,218.0 732.0,225.0 732.0,243.8 C732.0,262.7 732.0,293.3 732.0,313.3 C732.0,333.3 732.0,342.7 732.0,352.0 C732.0,361.3 732.0,370.7 732.0,382.6 C732.0,394.5 732.0,409.0 490.0,438.0"/>
+<rect class="fa-lbg" x="609.0" y="261.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="731.5" y="275.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="731.5" y="289.0" text-anchor="middle">[open &amp;&amp; valid &amp;&amp; (!grave_found ||…]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M413.0,94.8 C324.0,94.8 321.0,101.4 321.0,108.0 C321.0,114.6 324.0,121.2 413.0,121.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M413.0,94.8 C324.0,94.8 321.0,101.4 321.0,108.0 C321.0,114.6 324.0,121.2 413.0,121.2"/>
+<rect class="fa-lbg" x="73.0" y="84.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="195.5" y="98.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="195.5" y="112.0" text-anchor="middle">[open &amp;&amp; valid &amp;&amp; worker_found &amp;&amp; …]</text>
+<text class="fa-ac" x="195.5" y="126.0" text-anchor="middle">/ care += (4 - grave_level) * e… …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M512.0,130.0 C991.0,161.0 991.0,175.5 991.0,186.2 C991.0,197.0 991.0,204.0 991.0,211.0 C991.0,218.0 991.0,225.0 991.0,243.8 C991.0,262.7 991.0,293.3 991.0,313.3 C991.0,333.3 991.0,342.7 991.0,352.0 C991.0,361.3 991.0,370.7 991.0,382.6 C991.0,394.5 991.0,409.0 508.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M512.0,130.0 C991.0,161.0 991.0,175.5 991.0,186.2 C991.0,197.0 991.0,204.0 991.0,211.0 C991.0,218.0 991.0,225.0 991.0,243.8 C991.0,262.7 991.0,293.3 991.0,313.3 C991.0,333.3 991.0,342.7 991.0,352.0 C991.0,361.3 991.0,370.7 991.0,382.6 C991.0,394.5 991.0,409.0 508.0,438.0"/>
+<rect class="fa-lbg" x="868.0" y="254.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="990.5" y="268.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="990.5" y="282.0" text-anchor="middle">[open &amp;&amp; valid &amp;&amp; worker_found &amp;&amp; …]</text>
+<text class="fa-ac" x="990.5" y="296.0" text-anchor="middle">/ care += (4 - grave_level) * e… …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M110.0,300.0 C140.0,324.0 140.0,335.0 140.0,343.3 C140.0,351.7 140.0,357.3 140.0,363.0 C140.0,368.7 140.0,374.3 140.0,384.4 C140.0,394.5 140.0,409.0 438.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M110.0,300.0 C140.0,324.0 140.0,335.0 140.0,343.3 C140.0,351.7 140.0,357.3 140.0,363.0 C140.0,368.7 140.0,374.3 140.0,384.4 C140.0,394.5 140.0,409.0 438.0,438.0"/>
+<rect class="fa-lbg" x="24.0" y="346.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="140.0" y="360.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="140.0" y="374.0" text-anchor="middle">/ booked = (grave_found &amp;&amp; care… …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M433.0,130.0 C229.0,161.0 229.0,175.5 229.0,184.4 C229.0,193.3 229.0,196.7 229.0,200.0 C229.0,203.3 229.0,206.7 229.0,213.8 C229.0,221.0 229.0,232.0 110.0,256.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M433.0,130.0 C229.0,161.0 229.0,175.5 229.0,184.4 C229.0,193.3 229.0,196.7 229.0,200.0 C229.0,203.3 229.0,206.7 229.0,213.8 C229.0,221.0 229.0,232.0 110.0,256.0"/>
+<rect class="fa-lbg" x="201.0" y="190.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="228.5" y="204.0" text-anchor="middle">cancel</text>
+</g>
+<circle class="fa-dot" cx="473" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="413" y="86" width="119" height="44" rx="22"/>
+<text x="472.5" y="113" text-anchor="middle">0 Tending</text>
+</g>
+<g class="fa-state" data-id="ending">
+<rect x="31" y="256" width="158" height="44" rx="22"/>
+<text x="110" y="283" text-anchor="middle">-1 / -2 Ending</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="421" y="438" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="424.5" y="441.5" width="97" height="37" rx="18.5"/>
+<text x="473" y="465" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

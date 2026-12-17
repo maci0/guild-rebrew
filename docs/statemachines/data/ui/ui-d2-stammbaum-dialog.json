@@ -1,0 +1,328 @@
+{
+  "id": "ui-d2-stammbaum-dialog",
+  "title": "Stammbaum dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal Stammbaum (family tree) view around one person: two records on the top row (fields +0x60 and +0x64), the person and the partner (+0x5c) in the middle with up to four more records from the +0x60 record's list, and up to five records from the person's own list on the bottom row. The mode byte decides which portraits are clickable and what a click does. A click that hits no portrait rebuilds the tree.",
+  "sources": [
+    {
+      "function": "d2_RunStammbaumDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d0660",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutorial_allows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(1) is nonzero."
+    },
+    {
+      "name": "person_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(first argument) found the record."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "values": {
+        "17": "0x11 HUD family tree button",
+        "10": "0xa death cutscene, choose from the family"
+      },
+      "doc": "Second argument, a flag byte."
+    },
+    {
+      "name": "hit_portrait",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CurrentElementId is one of the eleven portrait frames and its entity record resolves."
+    },
+    {
+      "name": "hit_self",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked record is the dialog's own person."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "rebuild",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Redraw flag at esp+0x40."
+    },
+    {
+      "name": "info_opened",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 1,
+      "doc": "Second argument of the last d2_ShowSpielerInfoDialog call, -1 when none."
+    },
+    {
+      "name": "rebuilds",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of tree redraws."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStammbaumDialog(personId, mode, titleText, frameFlags)",
+      "doc": "The family tree is opened, by the HUD button or by the death cutscene."
+    },
+    {
+      "id": "button",
+      "label": "Dialog button action",
+      "doc": "The player clicks something in the tree window. d2_DialogButtonAction is not -1."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "gate",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The tutorial and the existence of the person decide whether the tree may open."
+    },
+    {
+      "id": "draw",
+      "label": "Rebuild tree",
+      "kind": "choice",
+      "machine": "ui-d2-stammbaum-dialog-clickable",
+      "doc": "The tree is drawn again when needed. Clears the paintbox and the window children, collects the records, places a frame (element 0x5db) and portrait per record, draws the connecting lines and the name texts."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player looks at the family tree and can click a portrait. Form Special\\Stammbaum. The frame mask is the fourth argument. Title text is the third argument or text 0x9f when that is 0."
+    },
+    {
+      "id": "click",
+      "label": "Click dispatch",
+      "kind": "choice",
+      "doc": "The game finds out which relative, if any, was clicked."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The family tree is gone and the tutorial is told so. d2_DestroyForm and d2_DispatchTutorialInput(6, 0, 1, 0)."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No family tree was shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "enter",
+      "actions": [
+        "rebuild = 1",
+        "close_requested = 0",
+        "info_opened = -1",
+        "rebuilds = 0"
+      ],
+      "src": "0x005d0668",
+      "calls": [
+        "d2_TutorialAllowsFlag"
+      ],
+      "doc": "The tree is requested for one person."
+    },
+    {
+      "from": "gate",
+      "to": "rejected",
+      "guard": "!tutorial_allows",
+      "src": "0x005d0672",
+      "doc": "The tutorial does not allow the family tree yet."
+    },
+    {
+      "from": "gate",
+      "to": "rejected",
+      "guard": "!person_found",
+      "src": "0x005d069b",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The person does not exist any more, so there is no tree to show. d2_DispatchTutorialInput(6, 0, 0, 0) has already run and is not paired with the closing call on this path."
+    },
+    {
+      "from": "gate",
+      "to": "draw",
+      "src": "0x005d06ae",
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The tree window opens with its title."
+    },
+    {
+      "from": "draw",
+      "to": "open",
+      "guard": "rebuild",
+      "actions": [
+        "rebuild = 0",
+        "rebuilds++"
+      ],
+      "src": "0x005d072a",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "d2_SetForm",
+        "d2_ClearPaintbox",
+        "d2_ClearWindowChildren",
+        "d2_AddElementToWindow",
+        "d2_DrawLine",
+        "io_FormatTextBuffer",
+        "d2_ShowCenteredText"
+      ],
+      "doc": "The relatives are collected and drawn with portraits, names and connecting lines."
+    },
+    {
+      "from": "draw",
+      "to": "open",
+      "src": "0x005d072a",
+      "doc": "The picture is still valid and is kept."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "guard": "!(mode & 8)",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005d1601",
+      "doc": "The player closes the tree with the right mouse button. In a mode with bit 8 a right click does not close the dialog."
+    },
+    {
+      "from": "open",
+      "to": "click",
+      "event": "button",
+      "src": "0x005d1610",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The player clicked inside the tree. Searches the six middle row frames, then the two top row frames, then the five bottom row frames."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "guard": "!hit_portrait",
+      "actions": [
+        "rebuild = 1"
+      ],
+      "src": "0x005d173b",
+      "doc": "The click hit no relative; the tree is simply drawn again."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "guard": "mode & 0x10",
+      "actions": [
+        "info_opened = 0"
+      ],
+      "src": "0x005d1726",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowSpielerInfoDialog"
+      ],
+      "doc": "Opened from the HUD: the clicked relative's info sheet is shown. The form is hidden for the info dialog and shown again after it."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "guard": "mode & 8",
+      "actions": [
+        "info_opened = hit_self ? 0 : 1"
+      ],
+      "src": "0x005d1719",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowSpielerInfoDialog"
+      ],
+      "doc": "Opened by the death cutscene: the clicked relative's sheet is shown, with the second argument set for anyone but the tree's own person. The callee names that argument read_only; its effect was not traced."
+    },
+    {
+      "from": "click",
+      "to": "open",
+      "src": "0x005d1717",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "In other modes a click on a relative has no effect beyond a flicker of the window. Without bits 0x10 and 8 the form is only hidden and shown again."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005d1765",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player has closed the Stammbaum (family tree), so its window is removed."
+    },
+    {
+      "from": "open",
+      "to": "draw",
+      "event": "frame",
+      "src": "0x005d1750",
+      "doc": "Nothing closed the family tree, so it stays on screen and is drawn again when needed."
+    }
+  ],
+  "notes": [
+    "All editions are SIZE_MISMATCH. This machine was read from the GOLDTL listing and decompile of 0x005d0660 to 0x005d1785; the C body was used for names only.",
+    "The person shown never changes inside this function. A click on a relative opens d2_ShowSpielerInfoDialog for that relative; it does not move the tree.",
+    "In mode 0xa (bit 8) the dialog can only end through d2_DialogCloseRequested being set elsewhere. d2_ShowSpielerInfoDialog.c writes that global (values 1 and 2); the link was not traced further.",
+    "Callers: main_RunFrameLoop passes mode 0x11 and frame mask 0x657c7 for the HUD button, cut_PlayDeathCutscene passes mode 0xa.",
+    "The tree layout code 0x005d0730 to 0x005d15f1 was read from the decompile only. Its coordinates are not modeled. Which relatives the lists hold (parents, siblings, children) is inferred from the row layout and is not named in the code.",
+    "The partner at +0x5c is drawn only when neither record has bit 0x40000 in the flags at +0x1c8. Bottom row records need byte +2 at most 9 (compare at 0x005d08a1).",
+    "GOLD 0x005c42a0 is 4542 bytes against 4389 here. The GOLD body was not read."
+  ]
+}

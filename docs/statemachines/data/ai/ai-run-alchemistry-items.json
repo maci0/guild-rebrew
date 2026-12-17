@@ -1,0 +1,206 @@
+{
+  "id": "ai-run-alchemistry-items",
+  "title": "Run: alchemy items (buy or use)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x48. Order kind 2 buys an alchemy item, either directly (mode 1) or from the stock of a building of type 0x1e (mode 2). Order kind 1 uses an item the character already owns on a target.",
+  "sources": [
+    {
+      "function": "ai_RunAlchemistryItems",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunAlchemistryItems.c",
+      "module": "GOLDTL",
+      "va": "0x0048ef30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Kind of the first order: 2 buy item type, 1 use owned item.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Field +0x10 of the first order when buying: 1 buy outright, 2 buy from a seller building.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Kind of the second order: 4 names the seller building in mode 2.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "seller_has_stock",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The seller building of type 0x1e exists, has a goods store (object 0x2a) and more than one unit of the item."
+    },
+    {
+      "name": "item_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The item is in the character's inventory and is a known special object."
+    },
+    {
+      "name": "use_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_UseSpecialObject returned 1."
+    },
+    {
+      "name": "direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "effect_direction reported by the use: 1 helped, -1 backfired, 0 neutral.",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "name": "effect_sign",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sign applied to the method's stored effect after use: 2 full, -1 half and negative, 0 unchanged."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunAlchemistryItems()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "bought-direct",
+      "label": "Item bought",
+      "doc": "A purchase request for one unit was sent and bit 0x40000000 of flags_1cc was set on the character."
+    },
+    {
+      "id": "bought-from-seller",
+      "label": "Item bought from seller",
+      "doc": "One unit was bought from the seller's store."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "used",
+      "label": "Item used",
+      "doc": "The special object was applied. The method's stored effect is scaled by the object's strength."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "bought-direct",
+      "event": "run",
+      "guard": "o1_kind == 2 && mode == 1",
+      "actions": [
+        "ret = 0x48"
+      ],
+      "calls": [
+        "cm_SendSellObjekt",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x48",
+      "doc": "The character buys the item without a seller; the flag marks that it has done so.",
+      "src": "ai_RunAlchemistryItems.c:33"
+    },
+    {
+      "from": "*",
+      "to": "bought-from-seller",
+      "event": "run",
+      "guard": "o1_kind == 2 && mode == 2 && o2_kind == 4 && seller_has_stock",
+      "actions": [
+        "ret = 0x48"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "cm_SendSellObjekt"
+      ],
+      "returns": "0x48",
+      "doc": "The character buys the item from an alchemist who has it in stock.",
+      "src": "ai_RunAlchemistryItems.c:53"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "o1_kind == 2",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Unknown buy mode, or the seller is gone or sold out.",
+      "src": "ai_RunAlchemistryItems.c:39"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "run",
+      "guard": "o1_kind == 1 && item_owned && use_ok",
+      "actions": [
+        "ret = 0x1c",
+        "effect_sign = direction == 1 ? 2 : (direction == -1 ? -1 : 0)"
+      ],
+      "calls": [
+        "gm_LookupSpecialObject",
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0x1c",
+      "doc": "The character uses the item. Note that the routine reports method 0x1c (use object for Ansehen), not 0x48.",
+      "src": "ai_RunAlchemistryItems.c:70"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Wrong order kind, item not owned, or the use failed.",
+      "src": "ai_RunAlchemistryItems.c:81"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "On a backfire the stored effect becomes minus half the normal value (ai_RunAlchemistryItems.c:76).",
+    "Bit 0x40000000 of flags_1cc is set here. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset). Its reader was not traced."
+  ]
+}

@@ -1,0 +1,240 @@
+{
+  "id": "weather-day",
+  "title": "Daily weather roll",
+  "level": 2,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match.",
+  "stateVar": "gm_HourlyWeatherSlots.snow_mode",
+  "sources": [
+    {
+      "function": "gm_UpdateWeatherAndSky",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+      "module": "GOLDTL",
+      "va": "0x0052a3a0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_InitWeatherWave",
+      "file": "src/Develop/DieGildeAddOn/game/gm_InitWeatherWave.c",
+      "module": "GOLDTL",
+      "va": "0x005e8870",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWeatherWave",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherWave.c",
+      "module": "GOLDTL",
+      "va": "0x005e8b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "season",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_QuerySeason(now). Only 3 is tested here; it is winter (snow, no ambient animals)."
+    },
+    {
+      "name": "chance",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 100,
+      "doc": "gm_TownWeatherChance: weather chance of the active town for this season, from the town table at +0x108."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "gm_RandomMod(100) for the snow mode."
+    },
+    {
+      "name": "rain_effect",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_RainEffect exists."
+    },
+    {
+      "name": "snow_effect",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SnowEffect exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "new-day",
+      "label": "gm_UpdateWeatherAndSky(now, 1)",
+      "doc": "The day change command: a new weather day is rolled."
+    },
+    {
+      "id": "reapply",
+      "label": "gm_UpdateWeatherAndSky(now, 0)",
+      "doc": "The game loop starts (new game or load): effects are rebuilt from the stored roll."
+    }
+  ],
+  "initial": "rain-weather",
+  "states": [
+    {
+      "id": "rain-weather",
+      "label": "0 Rain weather",
+      "value": "0",
+      "doc": "Spring, summer or autumn. Precipitation falls as rain; hours with strength 999 or more also get one of three variants."
+    },
+    {
+      "id": "snow",
+      "label": "1 Snow",
+      "value": "1",
+      "doc": "A winter day with snow only. The rain effect is removed."
+    },
+    {
+      "id": "snow-rain",
+      "label": "2 Snow with rain",
+      "value": "2",
+      "doc": "A winter day where the rain effect runs together with the snow effect (sleet)."
+    },
+    {
+      "id": "roll",
+      "label": "Roll the day",
+      "kind": "choice",
+      "doc": "The season and a random roll pick the precipitation mode of the new day."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "rain-weather",
+      "to": "roll",
+      "event": "new-day",
+      "doc": "A new day begins after a day without snow, and its weather is rolled.",
+      "src": "gm_UpdateWeatherAndSky.c:99"
+    },
+    {
+      "from": "snow",
+      "to": "roll",
+      "event": "new-day",
+      "doc": "A new day begins after a day of snow, and its weather is rolled.",
+      "src": "gm_UpdateWeatherAndSky.c:99"
+    },
+    {
+      "from": "snow-rain",
+      "to": "roll",
+      "event": "new-day",
+      "doc": "A new day begins after a day of snow mixed with rain, and its weather is rolled.",
+      "src": "gm_UpdateWeatherAndSky.c:99"
+    },
+    {
+      "from": "roll",
+      "to": "snow-rain",
+      "guard": "season == 3 && roll < chance / 2",
+      "actions": [
+        "rain_effect = 1",
+        "snow_effect = 1"
+      ],
+      "calls": [
+        "d3_CreateRain",
+        "d3_CreateSnowEffect",
+        "gm_InitWeatherWave"
+      ],
+      "doc": "Winter, and the roll falls under half the weather chance of the town: snow mixed with rain.",
+      "src": "gm_UpdateWeatherAndSky.c:101"
+    },
+    {
+      "from": "roll",
+      "to": "snow",
+      "guard": "season == 3",
+      "actions": [
+        "rain_effect = 0",
+        "snow_effect = 1"
+      ],
+      "calls": [
+        "d3_DestroyRain",
+        "d3_CreateSnowEffect",
+        "gm_InitWeatherWave"
+      ],
+      "doc": "Winter otherwise: plain snow.",
+      "src": "gm_UpdateWeatherAndSky.c:161"
+    },
+    {
+      "from": "roll",
+      "to": "rain-weather",
+      "actions": [
+        "rain_effect = 1",
+        "snow_effect = 0"
+      ],
+      "calls": [
+        "d3_DestroySnowEffect",
+        "d3_CreateRain",
+        "gm_InitWeatherWave"
+      ],
+      "doc": "Any other season: no snow. The rain effect exists all day and is driven by the hourly strengths.",
+      "src": "gm_UpdateWeatherAndSky.c:104"
+    },
+    {
+      "from": "rain-weather",
+      "to": "rain-weather",
+      "event": "reapply",
+      "actions": [
+        "rain_effect = 1",
+        "snow_effect = 0"
+      ],
+      "calls": [
+        "d3_CreateRain",
+        "d3_ApplySceneLightingPreset",
+        "d3_UpdateDaylightPhase"
+      ],
+      "doc": "The stored day is applied again: effects, the three sky layers and the lighting of every loaded scene are rebuilt.",
+      "src": "gm_UpdateWeatherAndSky.c:80"
+    },
+    {
+      "from": "snow",
+      "to": "snow",
+      "event": "reapply",
+      "actions": [
+        "rain_effect = 0",
+        "snow_effect = 1"
+      ],
+      "calls": [
+        "d3_CreateSnowEffect",
+        "d3_ApplySceneLightingPreset",
+        "d3_UpdateDaylightPhase"
+      ],
+      "doc": "The stored snow day is applied again.",
+      "src": "gm_UpdateWeatherAndSky.c:79"
+    },
+    {
+      "from": "snow-rain",
+      "to": "snow-rain",
+      "event": "reapply",
+      "actions": [
+        "rain_effect = 1",
+        "snow_effect = 1"
+      ],
+      "calls": [
+        "d3_CreateRain",
+        "d3_CreateSnowEffect",
+        "d3_ApplySceneLightingPreset",
+        "d3_UpdateDaylightPhase"
+      ],
+      "doc": "The stored mixed day is applied again.",
+      "src": "gm_UpdateWeatherAndSky.c:79"
+    }
+  ],
+  "notes": [
+    "Hourly strength: each hour has the weather chance (in percent) to get rand(chance * 10); values above 700 become 999 or 1000, above 500 become 499 or 500, above 250 become 149 or 150, the rest 0. The effect objects are created with the maximum of the 24 values.",
+    "Every call also rebuilds the sky: layers Sky_Schoen_01, Sky_Schoen_02 and sky_dunkel_01, lightning timers cleared, daylight phase recomputed.",
+    "gm_InitWeatherWave fills a 24 hour table of wind like parameters (amplitude, frequency, shift) with ranges per season, and gm_UpdateWeatherWave reads the row of the current hour each frame into three particle globals. Both are table fills and reads without a state variable, so they are covered here.",
+    "The rolled day is sent by the day change command (command.c), so all machines of a network game share it."
+  ]
+}

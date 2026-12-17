@@ -1,0 +1,55 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+    "verdict": "machine",
+    "machine": "gm-world-tables-lifecycle",
+    "reason": "Primary source of 26 machines: world tables (gm-world-tables-lifecycle, gm-open-load-sequence), objects (gm-objekt-lifecycle, gm-alloc-objekt-type-init, gm-alloc-karren-spawn, gm-objekt-query-iterator, gm-objekt-query-filter-args, gm-objekt-query-traversal, gm-market-availability-refresh), buildings (gm-gebaeude-lifecycle, gm-alloc-gebaeude-sequence, gm-alloc-gebaeude-room-mode, gm-alloc-raum-sequence, gm-alloc-gebaeude-type-init, gm-cleanup-gebaeude-type, gm-assign-building-owner, gm-gebaeude-filter-search, gm-gebaeude-filter-args), characters (gm-spieler-slot-lifecycle, gm-alloc-spieler-sequence, gm-family-id-counters, gm-kill-spieler, gm-spieler-residence-link, gm-change-player-identity) and the season part of gm-game-clock. The remaining switches are pure lookups and are listed in the notes of gm-world-tables-lifecycle."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
+    "verdict": "machine",
+    "machine": "gm-alloc-gebaeude-sequence",
+    "reason": "Client body of gm_AllocGebaeude (SIZE_MISMATCH). Checked against the GOLDTL bytes at 0x005043d0. Also feeds gm-alloc-gebaeude-type-init and gm-alloc-gebaeude-room-mode."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_data.c",
+    "verdict": "part-of",
+    "machine": "gm-open-load-sequence",
+    "reason": "Data only, no functions. Holds gm_MarketDefaults, which gm_Open copies into every town market and gm_AllocRaum reads for market stalls, plus the stat profile and default item tables read by gm_AllocSpieler and gm_AllocBuildingDefaults."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sim.c",
+    "verdict": "machine",
+    "machine": "gm-game-clock",
+    "reason": "Clock carry (gm_AddTime, sim_AdvanceGameClock). Also primary source of sim-create-citizen, sim-find-and-match-parents, sim-service-building-cursor, gm-head-icon-table and gm-spieler-reserved-flag, and of the move-in transitions of gm-spieler-residence-link. gm_FindAvailableResidence, gm_CollectPopulationStats, sim_IsUnrelated and the directory walkers keep no state between calls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_ChangePlayerIdentityImpl.c",
+    "verdict": "part-of",
+    "machine": "gm-change-player-identity",
+    "reason": "Second copy of the spiel.c body that uses raw server table addresses."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_CanEvaluateMaster.c",
+    "verdict": "stateless",
+    "reason": "One predicate over a character slot (role 1 or 2, has occupation and home building, owner not role 7, shard test in network games). Reads only, nothing persists and nothing is dispatched."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_AllocClientSpieler.c",
+    "verdict": "part-of",
+    "machine": "gm-alloc-spieler-sequence",
+    "reason": "Client twin of gm_AllocSpieler (SIZE_MISMATCH). Control flow checked from the GOLDTL bytes at 0x0050a7e0, see the machine notes for the unverified remainder."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/sim_CreateCitizenFromFlags.c",
+    "verdict": "part-of",
+    "machine": "sim-create-citizen",
+    "reason": "GOLD variant of sim_CreateCitizenClient with the same flag handling."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command.c",
+    "verdict": "part-of",
+    "machine": "gm-spieler-reserved-flag",
+    "reason": "cm_ExEmployWorker clears bit 0x2000 of slot +0x1c8 (command.c:6736). Only that function was read for this slice."
+  }
+]

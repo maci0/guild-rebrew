@@ -1,0 +1,166 @@
+{
+  "id": "d3-gold-scene-lighting-update",
+  "title": "Scene relight request (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn. The floor light mask is rebuilt in every case.",
+  "stateVar": "d3_LightingUpdatePending",
+  "sources": [
+    {
+      "file": "src/Develop/Unassigned/GOLD.d3_UpdateSceneLighting.c",
+      "function": "d3_UpdateSceneLighting",
+      "module": "GOLD",
+      "va": "0x00453890",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_RebuildFloorLightMask.c",
+      "function": "d3_RebuildFloorLightMask",
+      "module": "GOLD",
+      "va": "0x00441860",
+      "status": "SIZE_MISMATCH",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "only in editor mode",
+        "1": "deferred relight",
+        "2": "immediate relight (any value above 1)"
+      },
+      "doc": "The caller's choice of how urgently objects must be relit."
+    },
+    {
+      "name": "editor",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_EditorModeEnabled."
+    },
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentFloor is set."
+    },
+    {
+      "name": "updates",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "LightingUpdateCount, incremented on every call."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateSceneLighting(mode)",
+      "doc": "Game code reports that scene lights changed, for example at a change of daytime or when a light is created."
+    }
+  ],
+  "initial": "clean",
+  "states": [
+    {
+      "id": "clean",
+      "label": "No deferred relight pending",
+      "value": "0",
+      "doc": "Objects keep the vertex colours computed for their current detail page."
+    },
+    {
+      "id": "pending",
+      "label": "Deferred relight pending",
+      "value": "1",
+      "doc": "d3_SelectObjectLod treats every object as needing new lighting even if its detail page did not change (d3_SelectObjectLod.c:67)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "pending",
+      "event": "update",
+      "guard": "mode == 1 || (mode == 0 && editor)",
+      "actions": [
+        "updates += 1"
+      ],
+      "calls": [
+        "d3_VisitSceneObjectsUntilStopped",
+        "d3_RebuildFloorLightMask"
+      ],
+      "doc": "A light was added, moved or removed: the cached light node lists of all objects (visit mask 2) are freed and the pending flag is set, spreading the relight over the next drawn frames.",
+      "src": "GOLD.d3_UpdateSceneLighting.c:49"
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "update",
+      "guard": "mode > 1",
+      "actions": [
+        "updates += 1"
+      ],
+      "calls": [
+        "d3_VisitSceneNodes",
+        "d3_UpdateObjectLighting",
+        "d3_RebuildFloorLightMask"
+      ],
+      "doc": "Immediate mode: every model node (mask 0x40) is relit inside this call, used when the result must be visible at once.",
+      "src": "GOLD.d3_UpdateSceneLighting.c:44"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "update",
+      "guard": "mode > 1",
+      "actions": [
+        "updates += 1"
+      ],
+      "calls": [
+        "d3_VisitSceneNodes",
+        "d3_UpdateObjectLighting",
+        "d3_RebuildFloorLightMask"
+      ],
+      "doc": "Immediate relight of all model nodes; the pending flag is not touched.",
+      "src": "GOLD.d3_UpdateSceneLighting.c:44"
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "update",
+      "actions": [
+        "updates += 1"
+      ],
+      "calls": [
+        "d3_RebuildFloorLightMask"
+      ],
+      "doc": "The objects keep their light; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
+      "src": "GOLD.d3_UpdateSceneLighting.c:40"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "update",
+      "actions": [
+        "updates += 1"
+      ],
+      "calls": [
+        "d3_RebuildFloorLightMask"
+      ],
+      "doc": "The objects wait for their new light until they are drawn; only the light on the ground is worked out again. This is mode 0 outside the editor, which rebuilds the floor light mask.",
+      "src": "GOLD.d3_UpdateSceneLighting.c:40"
+    }
+  ],
+  "notes": [
+    "No C file that clears d3_LightingUpdatePending was found by grep, so the machine has no way back to clean. Where the flag is reset is unknown.",
+    "The whole call runs with d3_SceneRenderLock raised by one (see d3-scene-render-lock).",
+    "d3_RebuildFloorLightMask (GOLD 0x00441860, SIZE_MISMATCH) was read in C only: it returns early when bit 2 of the floor render flags is set or the floor has no light mask, otherwise it invalidates the floor chunks, clears the mask and rebuilds it from the first light found by d3_CollectFloorLightCallback. Its arithmetic is not natively verified.",
+    "The Direct3D 8 editions have a separate UpdateSceneLighting (DieGildeAddOn/game/UpdateSceneLighting.c) not covered by this machine."
+  ]
+}

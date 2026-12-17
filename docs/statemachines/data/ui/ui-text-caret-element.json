@@ -1,0 +1,110 @@
+{
+ "id": "ui-text-caret-element",
+ "title": "Text caret element",
+ "level": 4,
+ "parent": "ui-selected-control",
+ "subsystem": "ui",
+ "kind": "lifecycle",
+ "summary": "The caret shown behind the text of a selected text field is one GUI element whose id is kept in d2_TextCaretElementId. It is created when a text field is selected, moved when the selection changes to another text field, and destroyed when the selection ends or moves to a field without the text flag.",
+ "stateVar": "d2_TextCaretElementId",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_UpdateSelectedControl.c",
+   "function": "d2_UpdateSelectedControl",
+   "module": "GOLDTL",
+   "va": "0x004748b0",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "moves",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Number of d2_PositionControl calls on the existing caret."
+  }
+ ],
+ "events": [
+  {
+   "id": "select-text-field",
+   "label": "Text field selected",
+   "doc": "A field with flag bit 0x01 becomes tp_d2_SelectedControl."
+  },
+  {
+   "id": "select-other-field",
+   "label": "Non-text field selected",
+   "doc": "A field without flag bit 0x01 becomes tp_d2_SelectedControl."
+  },
+  {
+   "id": "deselect",
+   "label": "Selection ends",
+   "doc": "Right button release with a field selected, or a frame that finds tp_d2_SelectedControl 0."
+  }
+ ],
+ "initial": "absent",
+ "states": [
+  {
+   "id": "absent",
+   "label": "-1 No caret",
+   "value": "-1",
+   "doc": "d2_TextCaretElementId (0x67d8ec) is -1."
+  },
+  {
+   "id": "shown",
+   "label": "Caret element exists",
+   "doc": "d2_TextCaretElementId holds an element id. Position: x = field x (+0x04) + d2_MeasureTextWidth(text +0x2c, font +0x138), y = field y (+0x08) - 7."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "absent",
+   "to": "shown",
+   "event": "select-text-field",
+   "calls": [
+    "d2_MeasureTextWidth",
+    "d2_CreateElement"
+   ],
+   "doc": "Created with resource d2_ExtraSymbolsResourceId + 8. d2_EditCursorPosX and d2_EditCursorPosY (0x100f898, 0x100f89c) record the text end.",
+   "src": "0x00474ac4"
+  },
+  {
+   "from": "shown",
+   "to": "shown",
+   "event": "select-text-field",
+   "actions": [
+    "moves++"
+   ],
+   "calls": [
+    "d2_MeasureTextWidth",
+    "d2_PositionControl"
+   ],
+   "doc": "The existing element is moved to the new field.",
+   "src": "0x00474ad6"
+  },
+  {
+   "from": "shown",
+   "to": "absent",
+   "event": "select-other-field",
+   "calls": [
+    "d2_DestroyElement"
+   ],
+   "src": "0x00474aea",
+   "doc": "The new selection has no text flag: destroy the caret."
+  },
+  {
+   "from": "shown",
+   "to": "absent",
+   "event": "deselect",
+   "calls": [
+    "d2_DestroyElement"
+   ],
+   "doc": "Two sites: the cleanup at function entry when nothing is selected (0x0047492d) and the right button release (0x00474bef).",
+   "src": "0x00474bef"
+  }
+ ],
+ "notes": [
+  "Read from the GOLDTL bytes of d2_UpdateSelectedControl (SIZE_MISMATCH C). The caret is not moved here while the user types. d2_HandleTextInput (0x00474300, SIZE_MISMATCH) also references the caret globals and was not read for this machine.",
+  "GOLD uses the Y offset global 0x5febac and the image global 0x5fe758 instead of the constants 7 and d2_ExtraSymbolsResourceId + 8 (C text only)."
+ ]
+}

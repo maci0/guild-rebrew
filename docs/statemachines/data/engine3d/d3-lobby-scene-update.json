@@ -1,0 +1,249 @@
+{
+  "id": "d3-lobby-scene-update",
+  "title": "Lobby scene table updates",
+  "level": 3,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Despite the d3 prefix this is multiplayer lobby state: d3_ApplyLobbySceneUpdate applies one network record to the lobby tables (player id table, 0x5b byte scene entries, chat log) and marks them dirty for redraw. d3_InitSceneState clears the tables.",
+  "stateVar": "d3_LobbySceneDirty",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c",
+      "function": "d3_ApplyLobbySceneUpdate",
+      "module": "GOLDTL",
+      "va": "0x004ce430",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_InitSceneState.c",
+      "function": "d3_InitSceneState",
+      "module": "GOLDTL",
+      "va": "0x004ce100",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "replace player id table",
+        "1": "set two fields of an entry",
+        "2": "add entry",
+        "3": "remove entry",
+        "4": "replace entry",
+        "5": "replace entry",
+        "6": "chat line"
+      },
+      "doc": "Record type at +0x10."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_LookupSceneEntry found the entry named by the id at +0x14."
+    },
+    {
+      "name": "has_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FindFreeSceneEntry found an empty entry."
+    },
+    {
+      "name": "kick_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x18 of a type 3 record is 1."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "applied",
+        "1": "unknown type",
+        "-1": "no free entry",
+        "-2": "entry not found"
+      },
+      "doc": "Return value."
+    },
+    {
+      "name": "ack",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "applied",
+        "2": "not applied"
+      },
+      "doc": "Byte written to the caller's result pointer."
+    },
+    {
+      "name": "removed_flag",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "g_9baa08, set when an entry is removed with its second field equal to 1. Its reader is unknown."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3_InitSceneState(clientId, sessionParam)",
+      "doc": "The player enters a multiplayer lobby and the local tables are reset."
+    },
+    {
+      "id": "update",
+      "label": "d3_ApplyLobbySceneUpdate(rec, out)",
+      "doc": "A lobby update record arrived from the network."
+    }
+  ],
+  "initial": "clean",
+  "states": [
+    {
+      "id": "clean",
+      "label": "Tables unchanged",
+      "value": "0",
+      "doc": "Nothing was applied since the lobby screen last consumed the dirty flag."
+    },
+    {
+      "id": "dirty",
+      "label": "Tables changed",
+      "value": "1",
+      "doc": "At least one record was applied; the lobby screen should rebuild its lists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "init",
+      "actions": [
+        "removed_flag = 0"
+      ],
+      "doc": "A lobby session starts: the player id table and all scene entries are zeroed, d3_LobbySceneState becomes 1 and the local client id and session parameter are stored.",
+      "src": "d3_InitSceneState.c:21"
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "init",
+      "actions": [
+        "removed_flag = 0"
+      ],
+      "doc": "Same reset. The init function does not clear the dirty flag.",
+      "src": "d3_InitSceneState.c:21"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "type == 0",
+      "actions": [
+        "ret = 0",
+        "ack = 1"
+      ],
+      "doc": "The host sent a new player id table (0x24 bytes), which replaces the local copy.",
+      "src": "d3_ApplyLobbySceneUpdate.c:43"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "type == 1 && found",
+      "actions": [
+        "ret = 0",
+        "ack = 1"
+      ],
+      "doc": "The first two fields of an existing entry are overwritten (its id and the value at +0x18).",
+      "src": "d3_ApplyLobbySceneUpdate.c:50"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "type == 2 && has_free",
+      "actions": [
+        "ret = 0",
+        "ack = 1"
+      ],
+      "doc": "A new entry (a player or game joining the list) is copied into the first free slot.",
+      "src": "d3_ApplyLobbySceneUpdate.c:58"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "type == 3 && found",
+      "actions": [
+        "ret = 0",
+        "ack = 1",
+        "removed_flag = kick_flag ? 1 : removed_flag"
+      ],
+      "doc": "An entry leaves the list and its slot is zeroed. When the record's second field is 1, g_9baa08 is set; its reader was not found.",
+      "src": "d3_ApplyLobbySceneUpdate.c:68"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "(type == 4 || type == 5) && found",
+      "actions": [
+        "ret = 0",
+        "ack = 1"
+      ],
+      "doc": "An existing entry is replaced as a whole. Types 4 and 5 do the same thing here.",
+      "src": "d3_ApplyLobbySceneUpdate.c:75"
+    },
+    {
+      "from": "*",
+      "to": "dirty",
+      "event": "update",
+      "guard": "type == 6",
+      "actions": [
+        "ret = 0",
+        "ack = 1"
+      ],
+      "calls": [
+        "lb_AppendChatLog"
+      ],
+      "doc": "A chat line (two ints and 0x40 bytes of text) is appended to the lobby chat log.",
+      "src": "d3_ApplyLobbySceneUpdate.c:86"
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "update",
+      "actions": [
+        "ack = 2",
+        "ret = type > 6 || type < 0 ? 1 : (type == 2 ? -1 : -2)"
+      ],
+      "doc": "The record could not be applied: unknown type (1), no free slot (-1) or unknown entry id (-2). The result byte stays 2.",
+      "src": "d3_ApplyLobbySceneUpdate.c:48"
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "update",
+      "actions": [
+        "ack = 2",
+        "ret = type > 6 || type < 0 ? 1 : (type == 2 ? -1 : -2)"
+      ],
+      "doc": "Same failure results; an earlier change stays pending.",
+      "src": "d3_ApplyLobbySceneUpdate.c:48"
+    }
+  ],
+  "notes": [
+    "The reader that clears d3_LobbySceneDirty is not covered by this machine; d3_LobbySceneDirty, d3_LobbySceneState and g_9baa08 are written only in these two files among the C sources searched.",
+    "The entry field meanings (21 ints, a short and a byte) are not named in the source."
+  ]
+}

@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1512 382" width="1512" height="382" role="img" aria-labelledby="t d" data-machine="gebaeude-visit-room-dispatch" data-body="0 74 1512 308">
+<title id="t">Room menu dispatcher</title><desc id="d">Inside a building the type id of the current room object selects one of 42 room menus, or the default interior for plain rooms. Tutorial hooks 0x19 and 0x1a fire before and after the menu.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1512" height="382" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · game-rules · 6 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Room menu dispatcher</text>
+<line class="fa-rule" x1="24" y1="66" x2="740" y2="66"/><line class="fa-rule" x1="772" y1="66" x2="1488" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="756.0" cy="66.0" r="7"/><circle cx="756.0" cy="66.0" r="2.4"/><line x1="763.0" y1="66.0" x2="766.0" y2="66.0"/><line x1="760.9" y1="70.9" x2="763.1" y2="73.1"/><line x1="756.0" y1="73.0" x2="756.0" y2="76.0"/><line x1="751.1" y1="70.9" x2="748.9" y2="73.1"/><line x1="749.0" y1="66.0" x2="746.0" y2="66.0"/><line x1="751.1" y1="61.1" x2="748.9" y2="58.9"/><line x1="756.0" y1="59.0" x2="756.0" y2="56.0"/><line x1="760.9" y1="61.1" x2="763.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,157.0 C40.0,157.0 62.0,157.0 84.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,157.0 C40.0,157.0 62.0,157.0 84.0,157.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M188.0,157.0 C210.0,157.0 241.3,157.0 272.5,157.0 C303.8,157.0 335.0,157.0 357.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M188.0,157.0 C210.0,157.0 241.3,157.0 272.5,157.0 C303.8,157.0 335.0,157.0 357.0,157.0"/>
+<rect class="fa-lbg" x="232.0" y="146.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="272.5" y="160.0" text-anchor="middle">enter-room</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1338.0,90.0 C1309.0,90.0 1276.0,90.0 1248.5,90.0 C1221.0,90.0 1199.0,90.0 1130.8,90.0 C1062.7,90.0 948.3,90.0 872.7,90.0 C797.0,90.0 760.0,90.0 723.0,90.0 C686.0,90.0 649.0,90.0 623.3,90.0 C597.5,90.0 583.0,90.0 554.0,153.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1338.0,90.0 C1309.0,90.0 1276.0,90.0 1248.5,90.0 C1221.0,90.0 1199.0,90.0 1130.8,90.0 C1062.7,90.0 948.3,90.0 872.7,90.0 C797.0,90.0 760.0,90.0 723.0,90.0 C686.0,90.0 649.0,90.0 623.3,90.0 C597.5,90.0 583.0,90.0 554.0,153.0"/>
+<rect class="fa-lbg" x="965.0" y="79.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="1005.5" y="93.0" text-anchor="middle">enter-room</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M554.0,161.0 C583.0,161.0 645.8,161.0 708.5,161.0 C771.3,161.0 834.0,161.0 856.0,161.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M554.0,161.0 C583.0,161.0 645.8,161.0 708.5,161.0 C771.3,161.0 834.0,161.0 856.0,161.0"/>
+<rect class="fa-lbg" x="618.5" y="150.0" width="187" height="20" rx="4"/>
+<text class="fa-gd" x="712.0" y="164.0" text-anchor="middle">[room &lt; 0x100 &amp;&amp; known_low]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M554.0,170.0 C583.0,196.0 597.5,196.0 621.4,196.0 C645.3,196.0 678.7,196.0 712.0,196.0 C745.3,196.0 778.7,196.0 800.8,196.0 C823.0,196.0 834.0,196.0 860.0,253.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M554.0,170.0 C583.0,196.0 597.5,196.0 621.4,196.0 C645.3,196.0 678.7,196.0 712.0,196.0 C745.3,196.0 778.7,196.0 800.8,196.0 C823.0,196.0 834.0,196.0 860.0,253.0"/>
+<rect class="fa-lbg" x="612.0" y="185.0" width="200" height="20" rx="4"/>
+<text class="fa-gd" x="712.0" y="199.0" text-anchor="middle">[room &gt;= 0x100 &amp;&amp; known_high]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M554.0,144.0 C554.0,144.0 583.0,55.8 625.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M554.0,144.0 C554.0,144.0 583.0,55.8 625.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1155.0,161.0 C1177.0,124.0 1188.0,124.0 1200.3,124.0 C1212.5,124.0 1226.0,124.0 1239.5,124.0 C1253.0,124.0 1266.5,124.0 1280.5,124.0 C1294.5,124.0 1309.0,124.0 1338.0,98.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1155.0,161.0 C1177.0,124.0 1188.0,124.0 1200.3,124.0 C1212.5,124.0 1226.0,124.0 1239.5,124.0 C1253.0,124.0 1266.5,124.0 1280.5,124.0 C1294.5,124.0 1309.0,124.0 1338.0,98.0"/>
+<rect class="fa-lbg" x="1199.0" y="113.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="1239.5" y="127.0" text-anchor="middle">leave-room</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1151.0,253.0 C1177.0,159.0 1188.0,159.0 1200.3,159.0 C1212.5,159.0 1226.0,159.0 1239.5,159.0 C1253.0,159.0 1266.5,159.0 1280.5,159.0 C1294.5,159.0 1309.0,159.0 1338.0,107.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1151.0,253.0 C1177.0,159.0 1188.0,159.0 1200.3,159.0 C1212.5,159.0 1226.0,159.0 1239.5,159.0 C1253.0,159.0 1266.5,159.0 1280.5,159.0 C1294.5,159.0 1309.0,159.0 1338.0,107.0"/>
+<rect class="fa-lbg" x="1199.0" y="148.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="1239.5" y="162.0" text-anchor="middle">leave-room</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M799.0,46.0 C834.0,55.0 845.0,55.0 877.3,55.0 C909.5,55.0 963.0,55.0 1016.5,55.0 C1070.0,55.0 1123.5,55.0 1167.4,55.0 C1211.3,55.0 1245.7,55.0 1270.1,55.0 C1294.5,55.0 1309.0,55.0 1338.0,81.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M799.0,46.0 C834.0,55.0 845.0,55.0 877.3,55.0 C909.5,55.0 963.0,55.0 1016.5,55.0 C1070.0,55.0 1123.5,55.0 1167.4,55.0 C1211.3,55.0 1245.7,55.0 1270.1,55.0 C1294.5,55.0 1309.0,55.0 1338.0,81.0"/>
+<rect class="fa-lbg" x="965.0" y="44.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="1005.5" y="58.0" text-anchor="middle">leave-room</text>
+</g>
+<circle class="fa-dot" cx="32" cy="157" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="135" width="104" height="44" rx="22"/>
+<text x="136" y="162" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="357" y="135" width="197" height="44" rx="22"/>
+<text x="455.5" y="162" text-anchor="middle">Switch on room type</text>
+</g>
+<g class="fa-state fa-sub" data-id="low" data-child="gebaeude-room-menus-low">
+<rect x="856" y="130" width="299" height="62" rx="31"/>
+<text x="1005.5" y="157" text-anchor="middle">Menu for a room type below 0x100</text>
+<text class="fa-child" x="1005.5" y="175" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="high" data-child="gebaeude-room-menus-high">
+<rect x="860" y="222" width="291" height="62" rx="31"/>
+<text x="1005.5" y="249" text-anchor="middle">Menu for a room type from 0x100</text>
+<text class="fa-child" x="1005.5" y="267" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="default">
+<rect x="625" y="24" width="174" height="44" rx="22"/>
+<text x="712" y="51" text-anchor="middle">Default interior</text>
+</g>
+<g class="fa-state" data-id="closed">
+<rect x="1338" y="72" width="150" height="44" rx="22"/>
+<text x="1413" y="99" text-anchor="middle">Menu returned</text>
+</g>
+</g></svg>

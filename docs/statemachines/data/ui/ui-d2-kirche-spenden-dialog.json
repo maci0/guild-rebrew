@@ -1,0 +1,287 @@
+{
+  "id": "ui-d2-kirche-spenden-dialog",
+  "title": "Kirche donation dialog",
+  "level": 4,
+  "parent": "ui-d2-kirche-menu",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal Spenden (donation) dialog in a church owned by another player. Four prechecks can skip it. If the local player cannot afford 1 percent of the combined wealth it only shows a refusal text. Otherwise the donate button moves the credits, raises favor with the owner and the owner's side, and closes.",
+  "sources": [
+    {
+      "function": "d2_RunKircheSpendenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunKircheSpendenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aaf60",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gebaeude is not null and its slot_index is not 0xffff."
+    },
+    {
+      "name": "foreign",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "slot_index differs from gm_LocalPlayerSlot."
+    },
+    {
+      "name": "priest_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(object_list_head, 2, 6, 0, 0xe8) returned an object. It receives the credits."
+    },
+    {
+      "name": "can_afford",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_AccumulateTyped2 of the local slot is at least 1 percent of the summed gm_CalcPersonWealth of both players (each at least 1)."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock accepts the amount chosen on the slider."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "donated",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestMoveCredits and the favor requests were sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKircheSpendenDialog(gebaeude)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "donate",
+      "label": "Donate button",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first item of text 0x1989."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button",
+      "doc": "d2_CurrentElementId is the second item of text 0x1989."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks that the church belongs to another player and has a recipient for the money."
+    },
+    {
+      "id": "refused",
+      "label": "Refusal text shown",
+      "doc": "The player is too poor to donate. Only an explanation is shown and the player can dismiss it. Text 0x1987. No slider and no buttons exist, the element ids stay -1."
+    },
+    {
+      "id": "open",
+      "label": "Amount slider shown",
+      "doc": "The player picks how much to donate to the church owner. Text 0x1988 with a slider from 1 percent of combined wealth up to the clamped balance, buttons from text 0x1989."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The donation dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "Donating is not possible here, so no dialog appeared. Returned before any form was loaded."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "donated = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunKircheSpendenDialog.c:113",
+      "doc": "The player clicked the donation box in a church."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!building_ok",
+      "src": "d2_RunKircheSpendenDialog.c:117",
+      "doc": "There is no church record or the church has no owner, so there is nobody to donate to."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!foreign",
+      "src": "d2_RunKircheSpendenDialog.c:123",
+      "doc": "The church belongs to the player. Donating to yourself is not allowed."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!priest_found",
+      "src": "d2_RunKircheSpendenDialog.c:127",
+      "doc": "No object of type 0xe8 was found in the church to receive the money (its exact role is unknown)."
+    },
+    {
+      "from": "precheck",
+      "to": "refused",
+      "guard": "!can_afford",
+      "src": "d2_RunKircheSpendenDialog.c:147",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText"
+      ],
+      "doc": "The player's funds are below the minimum donation of 1 percent of both players' wealth. The form shows a refusal text only."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunKircheSpendenDialog.c:155",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "d2_ClampAmountToRange",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player can afford the minimum. The form shows the amount slider and the donate and cancel buttons."
+    },
+    {
+      "from": "refused",
+      "to": "refused",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKircheSpendenDialog.c:177",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "refused",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunKircheSpendenDialog.c:222",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "refused",
+      "to": "refused",
+      "event": "frame",
+      "src": "d2_RunKircheSpendenDialog.c:222",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKircheSpendenDialog.c:177",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "donate",
+      "guard": "stock_ok",
+      "actions": [
+        "donated = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKircheSpendenDialog.c:184",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player donates. The money moves to the church, the owner's opinion of the player rises with the size of the gift, allies of the owner are pleased a little, and a thank you box is shown. Favor value is amount * 255 / combined wealth for the owner and 0.2 of that for every other slot on the owner's side."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "donate",
+      "src": "d2_RunKircheSpendenDialog.c:184",
+      "doc": "The player pressed donate but the chosen amount is not covered. Stock check failed. Nothing is sent and the dialog stays open."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKircheSpendenDialog.c:218",
+      "doc": "The player presses cancel and leaves without donating."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunKircheSpendenDialog.c:222",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunKircheSpendenDialog.c:222",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLD uses g_slot_table, form name g_62beb8 and d2_UpdateWindowSpriteBounds through macros. The control flow in the C body is shared by all three editions (all RELOC)."
+  ]
+}

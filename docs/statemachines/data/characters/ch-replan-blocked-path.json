@@ -1,0 +1,366 @@
+{
+  "id": "ch-replan-blocked-path",
+  "title": "Replan around blocking walkers",
+  "level": 4,
+  "parent": "ch-walk-waypoint-advance",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "ch_ReplanBlockedPath checks the walkers near a walking character, records them in the blocker cache (+0x90), marks their cells in the shared path grid and searches a new path for the next 16 waypoints. The return value tells ch_UpdateWalkOnPath to continue, wait or give up. Read from the native body (SIZE_MISMATCH in every edition).",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
+      "function": "ch_ReplanBlockedPath",
+      "module": "GOLDTL",
+      "va": "0x00408540",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
+      "function": "ch_ReplanBlockedPath",
+      "module": "GOLD",
+      "va": "0x004079b0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_ReplanBlockedPath.c",
+      "function": "ch_ReplanBlockedPath",
+      "module": "GOLDDETL",
+      "va": "0x004076e0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "head_is_walk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Kind byte (+0x9) of the character's head action is 0x2d."
+    },
+    {
+      "name": "blocker_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Number of nearby walkers passed in."
+    },
+    {
+      "name": "scan_flags",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "nobody in the way",
+        "1": "a blocker occupies my next cell",
+        "2": "slow down only",
+        "5": "blocker stands on my cell or is not walking"
+      },
+      "doc": "Result of the blocker scan."
+    },
+    {
+      "name": "own_cell_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_3D2SuperMap mapped the character position."
+    },
+    {
+      "name": "goal_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_FindWalkableCell found a free cell near the waypoint 16 steps ahead."
+    },
+    {
+      "name": "path_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "FindPath did not return -1."
+    },
+    {
+      "name": "start_is_goal",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Start cell equals goal cell after the search."
+    },
+    {
+      "name": "new_count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 1,
+      "doc": "Waypoint count returned by ch_DownsamplePath."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-2": "give up",
+        "-1": "wait",
+        "0": "continue"
+      },
+      "doc": "Return value."
+    },
+    {
+      "name": "cooldown",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Replan cooldown byte (+0x8e)."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ch_ReplanBlockedPath()",
+      "doc": "A walking character asks for a detour around other walkers near its path."
+    },
+    {
+      "id": "next",
+      "label": "next step",
+      "doc": "The detour search moves on to its next step within the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "No detour search is running."
+    },
+    {
+      "id": "scan",
+      "label": "Scan blockers",
+      "doc": "For each blocker the occupied cells from ch_CollectCharacterOccupiedCells are compared with the character's cell, its next waypoint cell and its cart cell."
+    },
+    {
+      "id": "record",
+      "label": "Record blockers",
+      "doc": "Cache +0x90 is cleared and filled with (blocker, flags) pairs."
+    },
+    {
+      "id": "mark-grid",
+      "label": "Mark blocker cells in the path grid",
+      "doc": "The cells occupied by the blocking characters are marked as walls in the path grid."
+    },
+    {
+      "id": "find-goal",
+      "label": "Find a free goal cell",
+      "doc": "The search looks for a free cell further along the old path to aim at."
+    },
+    {
+      "id": "find-path",
+      "label": "Search the detour",
+      "doc": "The path finder searches a way from the character to the goal cell."
+    },
+    {
+      "id": "splice",
+      "label": "Splice detour and old tail",
+      "doc": "The detour is joined with the untouched rest of the old path."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "!head_is_walk",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x00408578",
+      "doc": "The character's head action is not a walk, so there is nothing to replan."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "guard": "blocker_count <= 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00408672",
+      "doc": "No other walker is near, so the old path stays."
+    },
+    {
+      "from": "idle",
+      "to": "scan",
+      "event": "call",
+      "calls": [
+        "d3sm_GetObjectSuperMap",
+        "ch_CopyMapBounds",
+        "ch_ConvertGridPointToCharacterGrid",
+        "ch_WorldToGridCoordinates"
+      ],
+      "src": "0x00408584",
+      "doc": "Walkers are near, so the search collects the map area and the character's own cell."
+    },
+    {
+      "from": "scan",
+      "to": "idle",
+      "event": "next",
+      "guard": "scan_flags == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ch_CollectCharacterOccupiedCells"
+      ],
+      "src": "0x0040892d",
+      "doc": "None of the nearby walkers actually stands on the path ahead, so the old path stays."
+    },
+    {
+      "from": "scan",
+      "to": "record",
+      "event": "next",
+      "calls": [
+        "ch_CollectCharacterOccupiedCells"
+      ],
+      "doc": "Flags 2 also set the speed ramp (+0x1a4) to distance * 0.01 * 0.5, capped at 1.0.",
+      "src": "0x0040869c"
+    },
+    {
+      "from": "record",
+      "to": "idle",
+      "event": "next",
+      "guard": "(scan_flags & 1) == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Slow down only: the cache is written and the walk continues.",
+      "src": "0x0040892d"
+    },
+    {
+      "from": "record",
+      "to": "mark-grid",
+      "event": "next",
+      "calls": [
+        "ch_MarkGridDiamond"
+      ],
+      "doc": "The speed ramp is raised to at least 0.5. Two waypoints of every walking blocker are marked with value 1 (0xd for its last waypoint).",
+      "src": "0x00408a51"
+    },
+    {
+      "from": "mark-grid",
+      "to": "idle",
+      "event": "next",
+      "guard": "!own_cell_found",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d3sm_3D2SuperMap"
+      ],
+      "src": "0x00408c4b",
+      "doc": "The character's own cell could not be found on the map grid, so the old path stays."
+    },
+    {
+      "from": "mark-grid",
+      "to": "find-goal",
+      "event": "next",
+      "calls": [
+        "d3sm_3D2SuperMap",
+        "ch_MarkGridDiamond"
+      ],
+      "doc": "Walking blockers are marked with 0 and the search radius, standing ones with 0xd and a radius of at most 9, attached models with twice the radius.",
+      "src": "0x00408af2"
+    },
+    {
+      "from": "find-goal",
+      "to": "idle",
+      "event": "next",
+      "guard": "!goal_found",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "ch_FindWalkableCell",
+        "ch_RestoreGridRegion"
+      ],
+      "src": "0x00408d42",
+      "doc": "No free goal cell exists behind the blockers, so the replan fails and the grid is restored."
+    },
+    {
+      "from": "find-goal",
+      "to": "find-path",
+      "event": "next",
+      "calls": [
+        "ch_FindWalkableCell"
+      ],
+      "doc": "When the start cell has type 0xd a free start cell is searched too (0x00408df9).",
+      "src": "0x00408d31"
+    },
+    {
+      "from": "find-path",
+      "to": "idle",
+      "event": "next",
+      "guard": "!path_found",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "FindPath",
+        "ch_RestoreGridRegion"
+      ],
+      "src": "0x00408e56",
+      "doc": "The path finder found no way around the blockers, so the replan fails and the grid is restored."
+    },
+    {
+      "from": "find-path",
+      "to": "splice",
+      "event": "next",
+      "calls": [
+        "FindPath",
+        "m_FreeTracked",
+        "m_alloc",
+        "ch_DownsamplePath"
+      ],
+      "src": "0x00408e47",
+      "doc": "A detour was found and replaces the old waypoint buffer."
+    },
+    {
+      "from": "splice",
+      "to": "idle",
+      "event": "next",
+      "guard": "start_is_goal",
+      "actions": [
+        "ret = -2",
+        "cooldown = 4"
+      ],
+      "calls": [
+        "d3_GridPointToWorld",
+        "ch_RestoreGridRegion"
+      ],
+      "src": "0x00408fd1",
+      "doc": "The character already stands on the goal cell, so there is no detour to walk. A cooldown delays the next attempt."
+    },
+    {
+      "from": "splice",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "ret = new_count",
+        "cooldown = 4"
+      ],
+      "calls": [
+        "d3_GridPointToWorld",
+        "ch_RestoreGridRegion"
+      ],
+      "doc": "The entry gets the new buffer, index 0, count = detour plus kept tail, and the last waypoint as world target.",
+      "src": "0x00408fd1"
+    }
+  ],
+  "notes": [
+    "Native evidence: GOLDTL 0x00408540, 2776 bytes, read from the decompiler output. The C body matches it on all return paths.",
+    "Search radius: 50 / cell size + 0.5, capped at 10. The goal search uses radius * 5 in the city or with a current floor, radius * 2 otherwise.",
+    "The scan stops looking at further blockers once flags bit 1 is set (0x0040869c).",
+    "A blocker whose own cache lists this character with flag 2 counts as blocking (flags 1), which stops two walkers from both slowing down for each other.",
+    "GOLD uses a scene stride of 0x3e0 instead of 0x3dc and its own grid globals.",
+    "Unverified remainder: the per cell flag tests of the scan loop (0x004086d7 to 0x00408905) were read from the decompiler only and are summarized in the scan_flags input, not modeled cell by cell."
+  ]
+}

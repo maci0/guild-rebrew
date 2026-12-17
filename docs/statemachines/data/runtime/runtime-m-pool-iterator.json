@@ -1,0 +1,223 @@
+{
+  "id": "runtime-m-pool-iterator",
+  "title": "Pool item iterator",
+  "level": 4,
+  "parent": "runtime-m-pool-block-lifecycle",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "m_pool_first and m_pool_next walk all used items of a pool. The three word iterator holds the current block, the next slot index and the number of used items still to return from that block. It moves to the next block after the last used item.",
+  "stateVar": "it[0]",
+  "sources": [
+    {
+      "function": "m_pool_first",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041e3e0",
+      "basis": "source"
+    },
+    {
+      "function": "m_pool_next",
+      "file": "src/Develop/Units/m_alloc/m_alloc.c",
+      "module": "GOLDTL",
+      "va": "0x0041e350",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pool_blocks",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 30,
+      "doc": "Blocks in the pool when m_pool_first is called."
+    },
+    {
+      "name": "used_per_block",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "doc": "Used count of every block in this simulation."
+    },
+    {
+      "name": "blocks_left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Blocks from it[0] to the end of the list."
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "it[2]: records in use that the walk still has to return from the current block."
+    },
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "it[1]: slot number in the current block where the search continues."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when an item pointer was returned, 0 for the end."
+    }
+  ],
+  "events": [
+    {
+      "id": "first",
+      "label": "m_pool_first(head, it)",
+      "doc": "Start a walk over all records of a pool, for example all open file streams at exit."
+    },
+    {
+      "id": "next",
+      "label": "m_pool_next(it)",
+      "doc": "Continue the walk to the next record in use."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Iterator not started",
+      "doc": "The caller has not started a walk over the pool yet."
+    },
+    {
+      "id": "stepping",
+      "label": "Search next used slot",
+      "kind": "choice",
+      "doc": "The walk looks for the next record in use, moving to the next block when the current one has no more."
+    },
+    {
+      "id": "at-item",
+      "label": "Item returned",
+      "doc": "The walk stopped at a record in use and handed it to the caller."
+    },
+    {
+      "id": "done",
+      "label": "End of pool",
+      "value": "it[0] == 0",
+      "doc": "Every record in use was visited. Further calls return nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "stepping",
+      "event": "first",
+      "actions": [
+        "blocks_left = pool_blocks",
+        "index = 0",
+        "remaining = 0"
+      ],
+      "src": "m_alloc.c:1349",
+      "doc": "The caller starts a walk at the first block of the pool."
+    },
+    {
+      "from": "at-item",
+      "to": "stepping",
+      "event": "first",
+      "actions": [
+        "blocks_left = pool_blocks",
+        "index = 0",
+        "remaining = 0"
+      ],
+      "src": "m_alloc.c:1349",
+      "doc": "The caller restarts the walk from the first block."
+    },
+    {
+      "from": "done",
+      "to": "stepping",
+      "event": "first",
+      "actions": [
+        "blocks_left = pool_blocks",
+        "index = 0",
+        "remaining = 0"
+      ],
+      "src": "m_alloc.c:1349",
+      "doc": "The caller restarts a finished walk from the first block."
+    },
+    {
+      "from": "at-item",
+      "to": "stepping",
+      "event": "next",
+      "src": "m_alloc.c:1310",
+      "doc": "The caller asks for the record after the current one."
+    },
+    {
+      "from": "done",
+      "to": "done",
+      "event": "next",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "m_alloc.c:1310",
+      "doc": "The walk is over, so the caller gets nothing."
+    },
+    {
+      "from": "stepping",
+      "to": "done",
+      "guard": "blocks_left == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "m_alloc.c:1336",
+      "doc": "No blocks are left to look at. The walk ends."
+    },
+    {
+      "from": "stepping",
+      "to": "stepping",
+      "guard": "remaining == 0 && used_per_block == 0",
+      "actions": [
+        "blocks_left--"
+      ],
+      "doc": "Block without used items: move to its successor.",
+      "src": "m_alloc.c:1333"
+    },
+    {
+      "from": "stepping",
+      "to": "stepping",
+      "guard": "remaining == 0",
+      "actions": [
+        "remaining = used_per_block"
+      ],
+      "doc": "Entering a block: load its used count.",
+      "src": "m_alloc.c:1315"
+    },
+    {
+      "from": "stepping",
+      "to": "at-item",
+      "guard": "remaining == 1",
+      "actions": [
+        "remaining = 0",
+        "index = 0",
+        "blocks_left--",
+        "ret = 1"
+      ],
+      "doc": "Last used item of the block: the iterator already points at the next block.",
+      "src": "m_alloc.c:1321"
+    },
+    {
+      "from": "stepping",
+      "to": "at-item",
+      "actions": [
+        "remaining--",
+        "index++",
+        "ret = 1"
+      ],
+      "doc": "Free slots (header 0) are skipped. The returned pointer is slot + 4.",
+      "src": "m_alloc.c:1326"
+    }
+  ],
+  "notes": [
+    "it[1] is set from a local that was loaded once on entry and counted up per scanned slot, so it is the index after the returned slot (m_alloc.c:1326).",
+    "vfs_exit uses this pair to close every stream that is still in vfs_StreamPool (vfs.c:3055)."
+  ]
+}

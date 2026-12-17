@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 902 508" width="902" height="508" role="img" aria-labelledby="t d" data-machine="ui-d2-wirtshaus-contact-menu" data-body="0 74 902 434">
+<title id="t">Wirtshaus (tavern) contact menu</title><desc id="d">Frame loop of the tavern guest view. Offers dice game, regulars table and dark corner, and has two debug hotkeys.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="902" height="508" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 6 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Wirtshaus (tavern) contact menu</text>
+<line class="fa-rule" x1="24" y1="66" x2="435" y2="66"/><line class="fa-rule" x1="467" y1="66" x2="878" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="451.0" cy="66.0" r="7"/><circle cx="451.0" cy="66.0" r="2.4"/><line x1="458.0" y1="66.0" x2="461.0" y2="66.0"/><line x1="455.9" y1="70.9" x2="458.1" y2="73.1"/><line x1="451.0" y1="73.0" x2="451.0" y2="76.0"/><line x1="446.1" y1="70.9" x2="443.9" y2="73.1"/><line x1="444.0" y1="66.0" x2="441.0" y2="66.0"/><line x1="446.1" y1="61.1" x2="443.9" y2="58.9"/><line x1="451.0" y1="59.0" x2="451.0" y2="56.0"/><line x1="455.9" y1="61.1" x2="458.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,211.0 C40.0,211.0 62.0,211.0 84.0,211.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,211.0 C40.0,211.0 62.0,211.0 84.0,211.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M375.0,202.0 C418.0,127.0 439.5,127.0 462.2,127.0 C484.8,127.0 508.7,127.0 538.5,127.0 C568.3,127.0 604.0,127.0 626.0,127.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,202.0 C418.0,127.0 439.5,127.0 462.2,127.0 C484.8,127.0 508.7,127.0 538.5,127.0 C568.3,127.0 604.0,127.0 626.0,127.0"/>
+<rect class="fa-lbg" x="471.0" y="109.0" width="101" height="34" rx="4"/>
+<text class="fa-ev" x="521.5" y="123.0" text-anchor="middle">click-wuerfel</text>
+<text class="fa-ac" x="521.5" y="137.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M626.0,113.0 C604.0,85.0 593.0,85.0 577.4,85.0 C561.8,85.0 541.7,85.0 521.5,85.0 C501.3,85.0 481.2,85.0 460.3,85.0 C439.5,85.0 418.0,85.0 375.0,198.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.0,113.0 C604.0,85.0 593.0,85.0 577.4,85.0 C561.8,85.0 541.7,85.0 521.5,85.0 C501.3,85.0 481.2,85.0 460.3,85.0 C439.5,85.0 418.0,85.0 375.0,198.0"/>
+<rect class="fa-lbg" x="487.5" y="74.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="521.5" y="88.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M375.0,211.0 C418.0,211.0 464.5,211.0 511.0,211.0 C557.5,211.0 604.0,211.0 626.0,211.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,211.0 C418.0,211.0 464.5,211.0 511.0,211.0 C557.5,211.0 604.0,211.0 626.0,211.0"/>
+<rect class="fa-lbg" x="461.0" y="193.0" width="121" height="34" rx="4"/>
+<text class="fa-ev" x="521.5" y="207.0" text-anchor="middle">click-stammtisch</text>
+<text class="fa-ac" x="521.5" y="221.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M626.0,197.0 C604.0,169.0 593.0,169.0 577.4,169.0 C561.8,169.0 541.7,169.0 521.5,169.0 C501.3,169.0 481.2,169.0 460.3,169.0 C439.5,169.0 418.0,169.0 375.0,207.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.0,197.0 C604.0,169.0 593.0,169.0 577.4,169.0 C561.8,169.0 541.7,169.0 521.5,169.0 C501.3,169.0 481.2,169.0 460.3,169.0 C439.5,169.0 418.0,169.0 375.0,207.0"/>
+<rect class="fa-lbg" x="487.5" y="158.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="521.5" y="172.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M375.0,229.0 C418.0,393.0 439.5,393.0 460.3,393.0 C481.2,393.0 501.3,393.0 521.5,393.0 C541.7,393.0 561.8,393.0 577.4,393.0 C593.0,393.0 604.0,393.0 626.0,365.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,229.0 C418.0,393.0 439.5,393.0 460.3,393.0 C481.2,393.0 501.3,393.0 521.5,393.0 C541.7,393.0 561.8,393.0 577.4,393.0 C593.0,393.0 604.0,393.0 626.0,365.0"/>
+<rect class="fa-lbg" x="476.0" y="375.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="521.5" y="389.0" text-anchor="middle">click-ecke</text>
+<text class="fa-ac" x="521.5" y="403.0" text-anchor="middle">/ opened = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M626.0,351.0 C604.0,351.0 568.3,351.0 538.5,351.0 C508.7,351.0 484.8,351.0 462.2,351.0 C439.5,351.0 418.0,351.0 375.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.0,351.0 C604.0,351.0 568.3,351.0 538.5,351.0 C508.7,351.0 484.8,351.0 462.2,351.0 C439.5,351.0 418.0,351.0 375.0,224.0"/>
+<rect class="fa-lbg" x="487.5" y="340.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="521.5" y="354.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M375.0,220.0 C418.0,302.0 439.5,302.0 460.3,302.0 C481.2,302.0 501.3,302.0 521.5,302.0 C541.7,302.0 561.8,302.0 577.4,302.0 C593.0,302.0 604.0,302.0 626.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,220.0 C418.0,302.0 439.5,302.0 460.3,302.0 C481.2,302.0 501.3,302.0 521.5,302.0 C541.7,302.0 561.8,302.0 577.4,302.0 C593.0,302.0 604.0,302.0 626.0,291.0"/>
+<rect class="fa-lbg" x="476.0" y="277.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="521.5" y="291.0" text-anchor="middle">click-key17</text>
+<text class="fa-gd" x="521.5" y="305.0" text-anchor="middle">[debugKeys]</text>
+<text class="fa-ac" x="521.5" y="319.0" text-anchor="middle">/ opened = 4</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M626.0,277.0 C604.0,253.0 593.0,253.0 577.4,253.0 C561.8,253.0 541.7,253.0 521.5,253.0 C501.3,253.0 481.2,253.0 460.3,253.0 C439.5,253.0 418.0,253.0 375.0,215.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.0,277.0 C604.0,253.0 593.0,253.0 577.4,253.0 C561.8,253.0 541.7,253.0 521.5,253.0 C501.3,253.0 481.2,253.0 460.3,253.0 C439.5,253.0 418.0,253.0 375.0,215.0"/>
+<rect class="fa-lbg" x="487.5" y="242.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="521.5" y="256.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M375.0,193.0 C418.0,50.0 439.5,50.0 460.3,50.0 C481.2,50.0 501.3,50.0 521.5,50.0 C541.7,50.0 561.8,50.0 577.4,50.0 C593.0,50.0 604.0,50.0 626.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,193.0 C418.0,50.0 439.5,50.0 460.3,50.0 C481.2,50.0 501.3,50.0 521.5,50.0 C541.7,50.0 561.8,50.0 577.4,50.0 C593.0,50.0 604.0,50.0 626.0,46.0"/>
+<rect class="fa-lbg" x="501.0" y="39.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="521.5" y="53.0" text-anchor="middle">exit</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M181.0,189.0 C181.0,179.0 205.3,176.0 229.5,176.0 C253.8,176.0 278.0,179.0 278.0,189.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M181.0,189.0 C181.0,179.0 205.3,176.0 229.5,176.0 C253.8,176.0 278.0,179.0 278.0,189.0"/>
+<rect class="fa-lbg" x="187.0" y="125.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="229.5" y="139.0" text-anchor="middle">key12</text>
+<text class="fa-gd" x="229.5" y="153.0" text-anchor="middle">[debugKeys]</text>
+<text class="fa-ac" x="229.5" y="167.0" text-anchor="middle">/ sent74++</text>
+</g>
+<circle class="fa-dot" cx="32" cy="211" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="189" width="291" height="44" rx="22"/>
+<text x="229.5" y="216" text-anchor="middle">Frame loop: hotspots registered</text>
+</g>
+<g class="fa-state" data-id="in-wuerfel">
+<rect x="626" y="98" width="244" height="44" rx="22"/>
+<text x="748" y="125" text-anchor="middle">In d2_ShowWirtshausDialog</text>
+</g>
+<g class="fa-state" data-id="in-stammtisch">
+<rect x="626" y="182" width="252" height="44" rx="22"/>
+<text x="752" y="209" text-anchor="middle">In d2_OpenStammtischDialog</text>
+</g>
+<g class="fa-state" data-id="in-ecke">
+<rect x="626" y="336" width="205" height="44" rx="22"/>
+<text x="728.5" y="363" text-anchor="middle">In d2_OpenDunkleEcke</text>
+</g>
+<g class="fa-state" data-id="in-key17">
+<rect x="626" y="262" width="205" height="44" rx="22"/>
+<text x="728.5" y="289" text-anchor="middle">In d2_OpenDunkleEcke</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="626" y="24" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="629.5" y="27.5" width="151" height="37" rx="18.5"/>
+<text x="705" y="51" text-anchor="middle">HUD loop ended</text>
+</g>
+</g></svg>

@@ -1,0 +1,500 @@
+{
+  "id": "ui-d2-combat-end-cutscene",
+  "title": "Combat end cutscene (result pages and spoils)",
+  "level": 3,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Screen shown when a fight is over. It names the winner, lists both parties, and then settles the spoils: loot, the fate of a conquered building (take over, plunder, damage or spare), or the arena payout. A human winner chooses in a message box, a computer family rolls a die.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
+      "function": "d2_ShowCombatEndCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d6170",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "winnerD",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Party D (cut_CombatDefenderEntity) won. Without a cancellation the side with more surviving fighters wins (D only if it has strictly more); if one party broke off, the other wins."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "nothing to settle",
+        "1": "loot from the losers",
+        "2": "a building was fought over",
+        "4": "paid fight (arena style building)"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "Outcome flags of the fight (byte +0x7c of the combat record)."
+    },
+    {
+      "name": "localWon",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The winning party D is the local player, so the player decides about the building."
+    },
+    {
+      "name": "humanWinner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Party D is a player family (entity type 6 or 7). Computer families decide by themselves."
+    },
+    {
+      "name": "arena",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building of the fight has prototype category 0x13, the kind that pays its fighters."
+    },
+    {
+      "name": "choice",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "take over",
+        "2": "plunder",
+        "3": "damage",
+        "4": "spare"
+      },
+      "min": 1,
+      "max": 4,
+      "doc": "Answer of the choice box after the shift for buildings that cannot be taken over."
+    },
+    {
+      "name": "aiCannotOwn",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The computer family lacks the guild level for this building, or the building type is 0xb, 0xc or 0xd, so it cannot keep the building."
+    },
+    {
+      "name": "aiPick",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "spare",
+        "2": "plunder",
+        "3": "damage"
+      },
+      "min": 1,
+      "max": 3,
+      "doc": "gm_RandomMod(3) + 1, the die roll of a computer family that cannot keep the building."
+    },
+    {
+      "name": "fate",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not decided here",
+        "1": "taken over",
+        "2": "plundered",
+        "3": "damaged",
+        "4": "spared"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "What happened to the building."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Function called",
+      "doc": "Game code opens this dialog."
+    },
+    {
+      "id": "next",
+      "label": "Right click or button 2",
+      "doc": "The player right clicks or presses the continue button to turn the page."
+    },
+    {
+      "id": "pick",
+      "label": "Choice box answered",
+      "doc": "The winning player picks one of the offered fates for the building."
+    },
+    {
+      "id": "ok",
+      "label": "Message box closed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Work out the winner",
+      "doc": "The fight has ended. The game counts the survivors of both parties, or looks at who broke off, to name the winner."
+    },
+    {
+      "id": "result-page",
+      "label": "Result text",
+      "doc": "Form cutscenes\\combat_end, page 1. The text depends on the viewer: 0x1189 the local player won as party A (plus 0x118a when loot was taken), 0x118e the local player won as party D, 0x118c the local player lost (0x118d adds the loss of goods), 0x118f for a fight between others."
+    },
+    {
+      "id": "participants-page",
+      "label": "Both parties",
+      "doc": "Texts 0x1191 and 0x1193 with the fighters of both sides drawn by d2_DrawCombatParticipants, so the player sees who survived."
+    },
+    {
+      "id": "outcome",
+      "label": "Choose the outcome page",
+      "doc": "Page with header 0x1197. The outcome flags decide which settlement follows.",
+      "kind": "choice"
+    },
+    {
+      "id": "loot-page",
+      "label": "Loot list",
+      "doc": "The goods the winners took from the losers are listed (d2_DrawPartyStoreItems) and moved with cm_SendSellObjekt."
+    },
+    {
+      "id": "choice-box",
+      "label": "What to do with the building",
+      "doc": "Choice box 0x119f for the winning player: 0x11a0 take the building over, 0x11a1 plunder it, 0x11a2 damage it, 0x11a3 spare it. The take over line is left out for building types 0x1e, 0x1f and 0x20."
+    },
+    {
+      "id": "takeover-msg",
+      "label": "Message 0x11a4: taken over",
+      "doc": "The winner now owns the building; the box tells the player so."
+    },
+    {
+      "id": "plunder-msg",
+      "label": "Message 0x11a5: plundered",
+      "doc": "The winner empties the cash box and the stores of the building."
+    },
+    {
+      "id": "damage-msg",
+      "label": "Message 0x11a6: damaged",
+      "doc": "The winner wrecks part of the building."
+    },
+    {
+      "id": "spare-msg",
+      "label": "Message 0x11a7: spared",
+      "doc": "The winner leaves the building alone, which the people working there remember."
+    },
+    {
+      "id": "payout-page",
+      "label": "Fighter payout",
+      "doc": "Each fighter is drawn with a strength bar and the pay it earned; the sum goes to party D."
+    },
+    {
+      "id": "ai-pick",
+      "label": "Computer family decides",
+      "doc": "No box is shown. A computer family that may own the building keeps it, otherwise it rolls one of three fates.",
+      "kind": "choice"
+    },
+    {
+      "id": "final-wait",
+      "label": "Last page",
+      "doc": "The settlement is on screen and the game waits for the player to close the cutscene."
+    },
+    {
+      "id": "closed",
+      "label": "Cutscene closed",
+      "doc": "The form is destroyed and input flag 0x10 is cleared so the click does not reach the game world.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "result-page",
+      "event": "call",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm",
+        "io_AppendText"
+      ],
+      "doc": "The winner is known and the result page is written from the viewpoint of the local player.",
+      "src": "0x004d6493"
+    },
+    {
+      "from": "result-page",
+      "to": "participants-page",
+      "event": "next",
+      "calls": [
+        "io_AppendText",
+        "d2_DrawCombatParticipants"
+      ],
+      "doc": "The player has read the result and turns to the list of fighters.",
+      "src": "0x004d64b5"
+    },
+    {
+      "from": "participants-page",
+      "to": "outcome",
+      "event": "next",
+      "calls": [
+        "io_AppendText"
+      ],
+      "doc": "The player turns to the settlement page.",
+      "src": "0x004d6635"
+    },
+    {
+      "from": "outcome",
+      "to": "loot-page",
+      "guard": "flags == 1",
+      "calls": [
+        "d2_DrawPartyStoreItems",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "The fight was a robbery, so the loot is listed and handed to the winners.",
+      "src": "0x004d669d"
+    },
+    {
+      "from": "outcome",
+      "to": "choice-box",
+      "guard": "flags == 2 && winnerD && localWon",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The local player conquered a building and is asked what to do with it.",
+      "src": "0x004d69ee"
+    },
+    {
+      "from": "outcome",
+      "to": "payout-page",
+      "guard": "flags == 4 && arena",
+      "calls": [
+        "gm_LookupEntityRecordIn32SlotTable",
+        "d2_DrawSegmentedBar",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The fight took place in a building that pays its fighters. Party D collects the pay when it won; text 0x11b6 tells the local player when there is nothing to collect.",
+      "src": "0x004d7021"
+    },
+    {
+      "from": "outcome",
+      "to": "ai-pick",
+      "guard": "flags == 2 && winnerD && !humanWinner",
+      "calls": [
+        "gm_MapBuildingCatToGuildSlot",
+        "gm_CheckStatLevel"
+      ],
+      "doc": "A computer family conquered the building and decides without a dialog. The native test is flags != 0, so it also covers a computer winner after a loot fight that reached this branch.",
+      "src": "0x004d70ba"
+    },
+    {
+      "from": "outcome",
+      "to": "closed",
+      "calls": [
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "Nothing is left to settle for this viewer, so the cutscene ends.",
+      "src": "0x004d6a8f"
+    },
+    {
+      "from": "loot-page",
+      "to": "closed",
+      "event": "next",
+      "calls": [
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player has seen the loot and closes the cutscene.",
+      "src": "0x004d683b"
+    },
+    {
+      "from": "choice-box",
+      "to": "takeover-msg",
+      "event": "pick",
+      "guard": "choice == 1",
+      "actions": [
+        "fate = 1"
+      ],
+      "calls": [
+        "gm_IncrementMissionActionCount",
+        "cm_SendSetGebBesitzer",
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The player keeps the building. Ownership moves to party D; for building categories 4 and 0x10 the mission counter 0x1c is raised.",
+      "src": "0x004d6a57"
+    },
+    {
+      "from": "choice-box",
+      "to": "plunder-msg",
+      "event": "pick",
+      "guard": "choice == 2",
+      "actions": [
+        "fate = 2"
+      ],
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The player plunders the building.",
+      "src": "0x004d6afe"
+    },
+    {
+      "from": "choice-box",
+      "to": "damage-msg",
+      "event": "pick",
+      "guard": "choice == 3",
+      "actions": [
+        "fate = 3"
+      ],
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The player damages the building.",
+      "src": "0x004d73c3"
+    },
+    {
+      "from": "choice-box",
+      "to": "spare-msg",
+      "event": "pick",
+      "actions": [
+        "fate = 4"
+      ],
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The player spares the building.",
+      "src": "0x004d6dab"
+    },
+    {
+      "from": "ai-pick",
+      "to": "takeover-msg",
+      "guard": "!aiCannotOwn",
+      "actions": [
+        "fate = 1"
+      ],
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The computer family is able to run this kind of building and keeps it. Only the message is visible on this path; no owner change command was found here.",
+      "src": "0x004d70f4"
+    },
+    {
+      "from": "ai-pick",
+      "to": "spare-msg",
+      "guard": "aiPick == 1",
+      "actions": [
+        "fate = 4"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The computer winner spares the conquered building. The die rolled 1.",
+      "src": "0x004d743f"
+    },
+    {
+      "from": "ai-pick",
+      "to": "plunder-msg",
+      "guard": "aiPick == 2",
+      "actions": [
+        "fate = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The computer winner plunders the conquered building. The die rolled 2.",
+      "src": "0x004d7152"
+    },
+    {
+      "from": "ai-pick",
+      "to": "damage-msg",
+      "actions": [
+        "fate = 3"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "d2_ShowMessageBox"
+      ],
+      "doc": "The computer winner damages the conquered building. This is the remaining result of the die.",
+      "src": "0x004d73c3"
+    },
+    {
+      "from": "takeover-msg",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "The new owner is announced and the cutscene ends.",
+      "src": "0x004d6a8f"
+    },
+    {
+      "from": "plunder-msg",
+      "to": "final-wait",
+      "event": "ok",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendSellObjekt",
+        "gm_GetEntityTableEntry"
+      ],
+      "doc": "The money of the building goes to the winner and its goods are moved out. The page then shows the plunder text and the taken sum is booked on the winner record and the combat building.",
+      "src": "0x004d6afe"
+    },
+    {
+      "from": "damage-msg",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "gm_AdjustGebaeudeCondition",
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "The building loses between 1 and 0x14 condition points (0x14 minus a random value below 0x14).",
+      "src": "0x004d7400"
+    },
+    {
+      "from": "spare-msg",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "Persons with rank values 0xa to 0xc get a relation change request of kind 6 toward the winner, the reward for mercy.",
+      "src": "0x004d6dab"
+    },
+    {
+      "from": "payout-page",
+      "to": "final-wait",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "The paid sum is added to the takings of the building and the page stays up.",
+      "src": "0x004d7021"
+    },
+    {
+      "from": "final-wait",
+      "to": "closed",
+      "event": "next",
+      "calls": [
+        "io_ClearInputButtonFlags",
+        "d2_DestroyForm"
+      ],
+      "doc": "The player closes the last page.",
+      "src": "0x004d681a"
+    }
+  ],
+  "notes": [
+    "Reversed from the native GOLDTL code (status SIZE_MISMATCH); src references are native addresses. The C body in the repository mirrors the native control flow and was used as a reading aid.",
+    "The global names cut_CombatAttackerEntity and cut_CombatDefenderEntity are not reliable role names: the \"defender\" is the party that receives a conquered building. The machine calls them party A and party D.",
+    "All pages use the frame loop flags 0x7d6c6 and wait for a right click or dialog button action 2.",
+    "For building types 0x1e, 0x1f and 0x20 the choice box has three lines and the answer is raised by one, so the first line means plunder.",
+    "Unverified: the exact address of the frame loop that serves the final wait after plunder and payout (the C labels it sync; 0x004d681a is the last frame loop call in the function), and how flags values with several bits set are ordered beyond the tests bit 1, then bit 2, then bit 4.",
+    "GOLD (0x004d4d70, 4915 bytes) is 8 bytes shorter than GOLDTL and GOLDDETL (0x004c30c0); the difference was not located."
+  ]
+}

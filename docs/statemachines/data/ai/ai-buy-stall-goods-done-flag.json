@@ -1,0 +1,117 @@
+{
+  "id": "ai-buy-stall-goods-done-flag",
+  "title": "Upkeep purchase done bit (f_1c8 bit 8)",
+  "level": 4,
+  "parent": "ai-buy-stall-goods",
+  "subsystem": "ai",
+  "kind": "flags",
+  "summary": "Bit 8 of the Meister entity field +0x1c8 is tested at the top of ai_BuyStallGoods and set when a pass reaches the component purchase step. While it is set every call returns at once.",
+  "stateVar": "actor->f_1c8 & 8",
+  "sources": [
+    {
+      "function": "ai_BuyStallGoods",
+      "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
+      "module": "GOLDTL",
+      "va": "0x00487470",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "skipped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The last call returned at the bit test."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ai_BuyStallGoods(actor)",
+      "doc": "A call that ends before the component purchase step."
+    },
+    {
+      "id": "pass-complete",
+      "label": "component step reached",
+      "doc": "A call found a missing component and got past the purchase decision, with or without buying."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate()",
+      "doc": "A new round (game year turn) begins."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Bit clear",
+      "value": "0",
+      "doc": "The master has not completed its building purchases in this round."
+    },
+    {
+      "id": "set",
+      "label": "Bit set",
+      "value": "8",
+      "doc": "The master has completed its building purchases; ai_BuyStallGoods returns at once."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "call",
+      "actions": [
+        "skipped = 0"
+      ],
+      "src": "ai_BuyStallGoods.c:67",
+      "doc": "The call did not find anything to decide about; the master may try again."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "pass-complete",
+      "actions": [
+        "skipped = 0"
+      ],
+      "src": "ai_BuyStallGoods.c:217",
+      "doc": "The master bought a component, or decided it could not."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "call",
+      "actions": [
+        "skipped = 1"
+      ],
+      "src": "ai_BuyStallGoods.c:67",
+      "doc": "The master is done for this round; the call returns at once."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "pass-complete",
+      "actions": [
+        "skipped = 1"
+      ],
+      "doc": "Cannot be reached in the game: the call returns at the bit test first.",
+      "src": "ai_BuyStallGoods.c:67"
+    },
+    {
+      "from": "set",
+      "to": "clear",
+      "event": "round-change",
+      "actions": [
+        "skipped = 0"
+      ],
+      "src": "gm_RunRoundUpdate.c:110",
+      "doc": "The new round clears the bit; the master may buy again."
+    }
+  ],
+  "notes": [
+    "The same bit is set by ai_CalcMeisterBank.c:178, ai_MeisterCollectTrans.c:188, 221 and 277, ai_RequestAusbauUpgrade.c:62 and gm_TryAutoUpgradeBuildingSlots.c:138, and tested by ai_CalcMeisterBank.c:48. Those functions are not sources of this machine.",
+    "gm_RunRoundUpdate clears bit 8 of +0x1c8 at each round change (see round-entity-flag-reset), so the purchase happens at most once per round."
+  ]
+}

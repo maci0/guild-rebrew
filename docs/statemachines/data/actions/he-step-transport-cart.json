@@ -1,0 +1,130 @@
+{
+  "id": "he-step-transport-cart",
+  "title": "Transport stepper, cart (type 2)",
+  "level": 4,
+  "parent": "he-run-transport-travel-step",
+  "kind": "fsm",
+  "summary": "Travel stepper for carts. The departed flag at +0xd0 splits it into a departure call and arrival polling. On arrival it moves the cart object into the destination, posts the arrival message and requests state 3 of the transport action.",
+  "stateVar": "action[0xd0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StepTransportCart.c",
+      "function": "he_StepTransportCart",
+      "module": "GOLDTL",
+      "va": "0x0055d770",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "transport_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindRecordById(+0xac) finds the transporter. Without it the stepper returns at once."
+    },
+    {
+      "name": "idle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The transporter has a scene object and its +0x128 (running character action) is 0."
+    },
+    {
+      "name": "at_target",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The scene object is in d3_Universes and within tolerance 100.0 of the target position at +0xd8."
+    },
+    {
+      "name": "ticks_over_6",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the journey has taken more than 6 travel ticks (record field +0xd4). A late cart is treated as arrived so it cannot get stuck."
+    },
+    {
+      "name": "dest_warehouse",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_IsWarehouse(destination)."
+    },
+    {
+      "name": "moved_in",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestMoveObjekt(destination, transit, transporter) was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_StepTransportCart()",
+      "doc": "One call from state 1 of he_RunTransport."
+    }
+  ],
+  "initial": "d0",
+  "states": [
+    {
+      "id": "d0",
+      "label": "0 Not departed",
+      "value": "0",
+      "doc": "The cart is still parked at the origin building."
+    },
+    {
+      "id": "d1",
+      "label": "1 Under way",
+      "value": "1",
+      "doc": "The cart is driving through town toward the destination."
+    },
+    {
+      "id": "arrived",
+      "label": "Arrived, state 3 requested",
+      "kind": "final",
+      "doc": "The cart reached the destination and the transport action is told to continue with its arrival state."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "d0",
+      "to": "d1",
+      "event": "step",
+      "guard": "transport_found",
+      "calls": [
+        "he_ApplyTransportSpeedModifiers",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "cm_RequestMoveObjekt"
+      ],
+      "doc": "The cart leaves the origin: it starts driving and is booked out of the origin building. Starts the walk to the destination (tag \"Trans\"), moves the object from the origin into the transit Gebaeude (command id kept at +0xec).",
+      "src": "he_StepTransportCart.c:84"
+    },
+    {
+      "from": "d1",
+      "to": "arrived",
+      "event": "step",
+      "guard": "transport_found && idle && (at_target || ticks_over_6)",
+      "actions": [
+        "moved_in = !dest_warehouse"
+      ],
+      "calls": [
+        "gm_IsWarehouse",
+        "cm_RequestMoveObjekt",
+        "cm_SendCreateAction0x38",
+        "cm_RequestChangeBits",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetHE"
+      ],
+      "doc": "The cart has stopped at its target (or took too long and is treated as arrived): it is booked into the destination and the owner gets an arrival message. Clears bit 0x40 of transporter +0x13. Text 0x1c43 for a warehouse, 0x1c41 for other destinations unless the origin prototype kind is 0x1d or 0x1f (then 0x1c44). The message box (code 0x608) is shown only to slot kinds 6 and 7, not while the trade panel shows the destination, and only when transporter +0x20 bit 1 and +0xf2 are clear. Ends with cm_SendSetHE(3).",
+      "src": "he_StepTransportCart.c:103"
+    }
+  ],
+  "notes": [
+    "The stepper saves d3_CurrentContextIndex and restores it with d3_SelectSceneContext on every path after the transporter lookup."
+  ],
+  "subsystem": "actions"
+}

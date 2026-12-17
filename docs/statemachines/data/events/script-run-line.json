@@ -1,0 +1,205 @@
+{
+  "id": "script-run-line",
+  "title": "Script start line",
+  "level": 3,
+  "parent": "script-slot-lifecycle",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; numbers become integers, other tokens stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c",
+      "function": "evt_RunScriptLine",
+      "module": "GOLDTL",
+      "va": "0x004284d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_RunScript.c",
+      "function": "evt_RunScript",
+      "module": "GOLDTL",
+      "va": "0x00428230",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c",
+      "function": "evt_CallScriptFunction",
+      "module": "GOLDTL",
+      "va": "0x00428340",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_StartGfxScript.c",
+      "function": "evt_StartGfxScript",
+      "module": "GOLDTL",
+      "va": "0x004e44b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c",
+      "function": "ecmd_RunScriptInt",
+      "module": "GOLDTL",
+      "va": "0x0040c4c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c",
+      "function": "evt_RunScriptCommandLine",
+      "module": "GOLD",
+      "va": "0x00429c40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptWithArgument.c",
+      "function": "ecmd_RunScriptWithArgument",
+      "module": "GOLD",
+      "va": "0x0040b680",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "argc",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of space separated tokens on the argument line."
+    },
+    {
+      "name": "parse_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "evt_ParseScript accepted the script text."
+    },
+    {
+      "name": "has_main",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The script defines a function named main."
+    },
+    {
+      "name": "main_argc",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Parameter count declared by main (byte at +0x24 of the definition)."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The script was started (return value 1)."
+    }
+  ],
+  "events": [],
+  "initial": "split",
+  "states": [
+    {
+      "id": "split",
+      "label": "Count arguments",
+      "doc": "The argument line was split on spaces. The number of tokens selects how the script is started.",
+      "kind": "choice"
+    },
+    {
+      "id": "check",
+      "label": "Check script and main",
+      "doc": "The script is parsed and its main function looked up before anything runs.",
+      "kind": "choice"
+    },
+    {
+      "id": "ignored",
+      "label": "Too many arguments",
+      "doc": "More than seven tokens: the switch has no case, so nothing happens and the script stays loaded.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Not started",
+      "doc": "The script did not parse or has no main. Missing main is logged as No entrypoint(main) found.",
+      "kind": "final"
+    },
+    {
+      "id": "rejected",
+      "label": "Wrong parameter count",
+      "doc": "main expects a different number of arguments than the line gave. The error is logged and the script is asked to exit.",
+      "kind": "final"
+    },
+    {
+      "id": "started",
+      "label": "Started",
+      "doc": "main was entered with its arguments bound and the script is flagged running.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "split",
+      "to": "ignored",
+      "guard": "argc > 7",
+      "doc": "Lines with eight or more tokens are dropped without a message.",
+      "src": "evt_RunScriptLine.c:90"
+    },
+    {
+      "from": "split",
+      "to": "check",
+      "calls": [
+        "evt_RunScript",
+        "evt_CallScriptFunction"
+      ],
+      "doc": "Zero tokens start main without arguments; one to seven pass the converted values on.",
+      "src": "evt_RunScriptLine.c:65"
+    },
+    {
+      "from": "check",
+      "to": "failed",
+      "guard": "!parse_ok || !has_main",
+      "calls": [
+        "evt_ParseScript",
+        "evt_FindDefinition",
+        "evt_LogScriptError"
+      ],
+      "returns": "0",
+      "doc": "A broken script or one without main cannot start.",
+      "src": "0x00428375"
+    },
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "argc > 0 && argc != main_argc",
+      "calls": [
+        "evt_LogScriptError",
+        "evt_RequestScriptExit"
+      ],
+      "returns": "0",
+      "doc": "The caller passed the wrong number of arguments. The log gets Wrong parameter count and the script is ended, which runs its exit function if it has one.",
+      "src": "0x00428395"
+    },
+    {
+      "from": "check",
+      "to": "started",
+      "actions": [
+        "started = 1"
+      ],
+      "calls": [
+        "evt_EnterFunction"
+      ],
+      "returns": "1",
+      "doc": "Arguments are copied to the argument buffers by parameter type (1 integer, 2 byte, 6 string), main is entered, the running bit is set and Run script is logged.",
+      "src": "0x00428457"
+    }
+  ],
+  "notes": [
+    "Native check of evt_CallScriptFunction (GOLDTL 0x00428340, SIZE_MISMATCH in C): the branch order is null script, parse failure, missing main, count mismatch, argument copy loop with type tests 6, 1 and 2, evt_EnterFunction, or al,1 on the flags. It agrees with the C body.",
+    "evt_RunScript (no arguments) does not compare a parameter count; the guard argc > 0 on the rejected branch reflects that. evt_RunScript also resets the step mode at +0xc84 to 0, evt_CallScriptFunction does not.",
+    "The script log is a ring of 31 entries (evt_ScriptErrorCount wraps to 0 above 0x1e).",
+    "GOLD uses the twins evt_RunScriptCommandLine (same body) and ecmd_RunScriptWithArgument (same body as ecmd_RunScriptInt). They were compared in C only.",
+    "ecmd_RunScriptInt is the script command that loads another script, copies the caller's context fields +0x104, +0xc8c and +0xc90 into it and starts it with one integer argument. evt_StartGfxScript loads a script and runs it through this line parser unless cutscene skip mode is on."
+  ]
+}

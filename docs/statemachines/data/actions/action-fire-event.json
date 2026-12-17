@@ -1,0 +1,233 @@
+{
+  "id": "action-fire-event",
+  "title": "Fire event (Brand) spread controller, kind 0x4e",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Spreads a town fire over the building ids stored at +0xac (16 slots). State 0 plays the sound Brand_Beginn. State 1 picks the listed building nearest to the current one (+0xec). State 2 removes it from the list and queues a house fire action 0x4f for it, waits 10 minutes and returns to state 1. When no candidate is left, state 3 waits until no 0x4f action with this action's serial remains, plays Brand_Ende and frees the record. Kind 0x4e is HE_EVT_GROSS_BRAND (event: great fire) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunFireEvent.c",
+      "function": "he_RunFireEvent",
+      "module": "GOLDTL",
+      "va": "0x0056caf0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartFireEvent.c",
+      "function": "he_StartFireEvent",
+      "module": "GOLDTL",
+      "va": "0x0056c8f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "next_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 1: the current building (+0xec) still exists and another listed building was found. The nearest one becomes +0xec, otherwise +0xec = -1."
+    },
+    {
+      "name": "target_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: gm_StartFilteredEntitySearch(1, 1, +0xec) found the building."
+    },
+    {
+      "name": "fires_active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 3: an action of kind 0x4f whose field +0xf8 equals this action's serial exists."
+    },
+    {
+      "name": "has_target",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0xec != -1."
+    },
+    {
+      "name": "fires_started",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of kind 0x4f actions queued."
+    },
+    {
+      "name": "sound",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "Brand_Beginn",
+        "2": "Brand_Ende"
+      },
+      "doc": "Last sound queued."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunFireEvent(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Fire starts",
+      "value": "0",
+      "doc": "The fire has just broken out; the next call plays the fire start sound."
+    },
+    {
+      "id": "s1",
+      "label": "1 Pick next building",
+      "value": "1",
+      "doc": "The controller looks for the listed building closest to the one that burned last."
+    },
+    {
+      "id": "s2",
+      "label": "2 Ignite building",
+      "value": "2",
+      "doc": "The chosen building is set on fire, or the spread ends when none was chosen."
+    },
+    {
+      "id": "s3",
+      "label": "3 Wait for fires to end",
+      "value": "3",
+      "doc": "No building is left to ignite; the controller waits for the running house fires to burn out."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The next call frees the record without the end sound."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The town fire is over or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "actions": [
+        "sound = 1"
+      ],
+      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Beginn\", -1, 100); action_state++.",
+      "calls": [
+        "d3snd_QueueSound"
+      ],
+      "src": "0x0056cb25"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "actions": [
+        "has_target = next_found"
+      ],
+      "doc": "Scans the 16 ids, skipping -1 and the current building, and keeps the candidate with the smallest distance between the scene object positions (start value 1.0e8). Writes its id or -1 to +0xec (0x56cc28 / 0x56cc30), copies gm_GameTime to +0x52, action_state++ (0x56cc65).",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "d3_TransformPoint"
+      ],
+      "src": "0x0056cb4b"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "tick",
+      "guard": "has_target",
+      "actions": [
+        "fires_started += target_exists"
+      ],
+      "doc": "The fire jumps to the chosen building and spreads further 10 minutes later. If the building exists: every list slot equal to its id is set to -1 and a message with kind 0x4f, byte +0x36 = 2, +0x5c = 0x19, byte +0xb0 = 1 and +0xa4 = this action's serial is sent. Then +0x52 = now + 10 minutes and action_state = 1 (0x56cd91).",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_SendCopyEntityData",
+        "gm_AddTime"
+      ],
+      "src": "0x0056cc81"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!has_target",
+      "doc": "The fire finds no further building and stops spreading. +0xec is -1: action_state++.",
+      "src": "0x0056cda3"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "fires_active",
+      "doc": "Houses lit by this fire are still burning. The controller looks again in 10 minutes (+0x52 = now + 10 minutes).",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_AddTime"
+      ],
+      "src": "0x0056cdfe"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!fires_active",
+      "actions": [
+        "sound = 2"
+      ],
+      "doc": "d3snd_QueueSound(-8, 0, \"Brand_Ende\", -1, 100), he_FreeAction.",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "d3snd_QueueSound",
+        "he_FreeAction"
+      ],
+      "src": "0x0056cdd9"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0056ce40",
+      "doc": "The cancelled fire controller is released without playing the fire end sound."
+    },
+    {
+      "from": "*",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "Jump table entries for -2 and -1 both point to 0x56ce40.",
+      "src": "0x0056ce54"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x0056caf0 and GOLDDETL 0x00552af0 are NEAR_MATCHING (892 bytes). GOLD 0x00564780 is a STUB of 896 bytes and was not disassembled, so a GOLD difference of 4 bytes is unexplained. The machine was read from the GOLDTL disassembly; the C body agrees with it.",
+    "The dispatch is a 6-entry jump table at 0x56ce54 indexed by action_state + 2.",
+    "In state 2, when the building named by +0xec no longer exists, no fire is queued and the id stays in the list, but state 1 then finds no current building and writes +0xec = -1, which ends the spread.",
+    "he_StartFireEvent fills the list: slot 0 (+0xac) is the origin (random non-warehouse building with a scene object when +0xac was -1), further slots are buildings within the radius at +0xf0, and +0xec starts as the origin (he_StartFireEvent.c:43 and following). Because state 1 skips the current building, the origin itself is ignited only after the fire has moved on.",
+    "Kind 0x4f is he_RunHausbrand (house fire), documented by another machine of this slice."
+  ]
+}

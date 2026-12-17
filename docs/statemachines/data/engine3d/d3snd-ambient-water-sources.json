@@ -1,0 +1,183 @@
+{
+  "id": "d3snd-ambient-water-sources",
+  "title": "Ambient water sound sources",
+  "level": 2,
+  "parent": "map-engine3d-sound",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Finds water near the camera and plays up to two looping water sounds. The camera cell and rings of probe points around the camera (radius growing by 39.37 units per ring) are tested for water cells. Each kind of water (ids 1 to 3) has a sample, a base volume and a hearing range. Up to two different sources get a voice with volume by distance and camera height and pan by direction.",
+  "stateVar": "d3snd_AmbientVoiceSlotA, d3snd_AmbientVoiceSlotB",
+  "sources": [
+    {
+      "function": "d3snd_UpdateAmbientSources",
+      "file": "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c",
+      "module": "GOLDTL",
+      "va": "0x00419990",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "gate",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Floor loaded, probe table allocated, camera present and d3snd_AmbientEnabled set."
+    },
+    {
+      "name": "scene_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ActiveScene differs from the remembered scene d3snd_AmbientLastScene."
+    },
+    {
+      "name": "on_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The camera position maps to a terrain cell (d3_GetFloorHeight)."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Number of water sources found by the probe, after merging."
+    },
+    {
+      "name": "voices",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of ambient voices that are driven."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3snd_UpdateAmbientSources()",
+      "doc": "Called regularly by the game loop."
+    }
+  ],
+  "initial": "released",
+  "states": [
+    {
+      "id": "released",
+      "label": "Voices released",
+      "doc": "No water sound exists: both ambient voice slots are stopped, unflagged and cleared."
+    },
+    {
+      "id": "probe",
+      "label": "Probe result",
+      "doc": "The surroundings of the camera were scanned for water.",
+      "kind": "choice",
+      "machine": "d3snd-water-probe-slot"
+    },
+    {
+      "id": "quiet",
+      "label": "No water in range",
+      "doc": "No water is close enough to hear. Both voices are stopped but kept for reuse."
+    },
+    {
+      "id": "one",
+      "label": "One water source",
+      "doc": "One body of water is heard. The other voice slot is stopped.",
+      "machine": "d3snd-ambient-voice-slot"
+    },
+    {
+      "id": "two",
+      "label": "Two water sources",
+      "doc": "Two different waters, or the same water in two clearly different directions, are heard at once.",
+      "machine": "d3snd-water-splash-timer"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "released",
+      "event": "update",
+      "guard": "!gate || scene_changed",
+      "actions": [
+        "voices = 0"
+      ],
+      "calls": [
+        "sb_StopVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "Ambience is off, there is no outdoor map, or the player changed scene: water sounds are cut and their voices given back. The new scene is remembered.",
+      "src": "0x00419bf9"
+    },
+    {
+      "from": "*",
+      "to": "probe",
+      "event": "update",
+      "guard": "on_floor",
+      "calls": [
+        "d3_SampleAverageTerrainHeight",
+        "d3_GetFloorHeight",
+        "d3_GetFloorWaterType"
+      ],
+      "doc": "The camera is over the map, so water is searched around it. Camera height above ground (capped at 2000) scales all volumes down to zero.",
+      "src": "0x00419a55"
+    },
+    {
+      "from": "probe",
+      "to": "quiet",
+      "guard": "found == 0",
+      "actions": [
+        "voices = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "Nothing to hear: both voices are stopped.",
+      "src": "0x0041a25c"
+    },
+    {
+      "from": "probe",
+      "to": "one",
+      "guard": "found == 1",
+      "actions": [
+        "voices = 1"
+      ],
+      "calls": [
+        "d3snd_AcquireAmbientVoice",
+        "sb_SetVoiceVolume",
+        "sb_SetVoicePan",
+        "d3snd_PlaySource",
+        "sb_StopVoice"
+      ],
+      "doc": "The single source gets a voice with its volume and pan, and the voice in the other slot is stopped.",
+      "src": "0x0041a170"
+    },
+    {
+      "from": "probe",
+      "to": "two",
+      "actions": [
+        "voices = 2"
+      ],
+      "calls": [
+        "d3snd_AcquireAmbientVoice",
+        "sb_SetVoiceVolume",
+        "sb_SetVoicePan",
+        "d3snd_PlaySource"
+      ],
+      "doc": "Each of the two sources gets one of the two voice slots.",
+      "src": "0x0041a204"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00419990 (2307 bytes, C status SIZE_MISMATCH). The gates, the scene test, the slot state writes, the splash timer constants and the final dispatch were checked against the C text and agree.",
+    "When the camera is off the terrain grid the function returns without changing the voices (0x00419a4f). In the simulator that is an update with gate set and on_floor clear: nothing fires.",
+    "Camera standing in water of id 1 to 3: that water becomes source 1 at pan 63 (centre) with zero distance, and all probe slots start in state 3.",
+    "Two sources with the same id whose pans differ by less than 31 are merged into one (0x0041a115).",
+    "With one source the native code runs the single voice block and then also the loop for count entries, so the voice is acquired twice in that call (fallthrough at 0x0041a1e7).",
+    "Volume = (base[id] - base[id] * ring * ring / (range[id] * range[id])) * (2000 - height) * 0.0005. Pan = (mean of the probe sines + 1) * 63. Tables: range at 0x677684, base volume at 0x67769c, sample names at 0x6776b8 (25 byte records).",
+    "Gold has the body at 0x004183d0 with its own addresses (C status SIZE_MISMATCH there as well, not read). GOLDDETL 0x004176d0 not read.",
+    "Not verified: the float constants (39.37, 0.0005, 63) were taken from the C text."
+  ]
+}

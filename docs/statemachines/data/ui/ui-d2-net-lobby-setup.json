@@ -1,0 +1,573 @@
+{
+  "id": "ui-d2-net-lobby-setup",
+  "title": "Network lobby setup screen",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Runs the multiplayer lobby. It checks the scene state, loads the player profile from the INI file, registers the local player with the host (sync stamp 0x5f) and waits for the reply, then runs the lobby form until all players are ready, the player leaves or the connection drops. On exit it writes the profile back to the INI file. Returns 0, or -1 on failure or leave.",
+  "sources": [
+    {
+      "function": "d2_RunNetLobbySetup",
+      "file": "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c",
+      "module": "GOLDTL",
+      "va": "0x005926f0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scene_state",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_GetSceneState() returned a pointer (stored at 0x779ce4)."
+    },
+    {
+      "name": "sync_handle_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_SendSyncStamp0x5f(0x779c60) did not return -1."
+    },
+    {
+      "name": "sync_status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 2,
+      "values": {
+        "1": "accepted",
+        "2": "refused"
+      },
+      "doc": "cm_GetCommandStatus of the sync stamp once it is nonzero."
+    },
+    {
+      "name": "clear_handle_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_RequestClearSceneEntries() did not return -1."
+    },
+    {
+      "name": "local_entry",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_GetLocalSceneEntry() returned a pointer (stored at 0x779cb8)."
+    },
+    {
+      "name": "all_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AreAllMultiplayerReady() is nonzero."
+    },
+    {
+      "name": "unready_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "After lb_RequestToggleReady(0) the local entry field +4 is 0."
+    },
+    {
+      "name": "editor_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunPlayerEditorDialog(0x24087, 1) returned nonzero."
+    },
+    {
+      "name": "profession_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ChooseProfession(0x24087) returned nonzero."
+    },
+    {
+      "name": "ready",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local scene entry field +4, mirrored into the ready button control (+0x38)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "updates_sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cm_SendUpdateSceneEntry requests sent from the edit button."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "0",
+        "-1": "-1"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunNetLobbySetup()",
+      "doc": "The game calls the function and the screen or dialog opens."
+    },
+    {
+      "id": "right-click-or-esc",
+      "label": "Right click or key scancode 1",
+      "doc": "The player dismisses the message box. 0x14ce8e0 nonzero or io_LastKeyScancode (0x14cf950) equals 1. Only tested in the message box loops."
+    },
+    {
+      "id": "connection-lost",
+      "label": "Global 0x14cbca0 is -1",
+      "doc": "The network layer reports that the connection is gone."
+    },
+    {
+      "id": "ready-check",
+      "label": "gm_AreAllMultiplayerReady polled",
+      "doc": "The game asks whether every player in the lobby has pressed ready. Polled every frame before the buttons."
+    },
+    {
+      "id": "press-leave",
+      "label": "Leave button (control id at 0x6a9b98)",
+      "doc": "The player presses the button that leaves the lobby."
+    },
+    {
+      "id": "press-ready",
+      "label": "Ready button (control id at 0x6a9b90)",
+      "doc": "The player presses the ready button."
+    },
+    {
+      "id": "press-edit",
+      "label": "Edit button (control id at 0x6a9b94)",
+      "doc": "The player presses the button that opens the character editor."
+    },
+    {
+      "id": "click-player",
+      "label": "Click on a player row",
+      "doc": "The player clicks another player's entry in the list. A control id from the table at 0x779cc0, other than the row index at 0x779ce0."
+    },
+    {
+      "id": "scene-changed",
+      "label": "Scene state field +4 is nonzero",
+      "doc": "The host reports that the lobby contents changed. The host changed the scene entries."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen and the function has not been called."
+    },
+    {
+      "id": "scene-check",
+      "label": "Scene state check",
+      "kind": "choice",
+      "doc": "The game checks that a network session exists before showing the lobby. d2_ResetTextLog, zero 0x57 bytes at 0x779c60, lb_LobbyPlayerList = 0, d2_NetLobbySelectedPlayerId = -1."
+    },
+    {
+      "id": "profile",
+      "label": "Load profile and register",
+      "kind": "choice",
+      "doc": "The player's saved name, family name, coat of arms values and profession are loaded and sent to the host to join the lobby. Reads name, family name, three numeric keys and the profession key from the INI file (0x7e22c0) into the block at 0x779c60. When 0x9baadc is 0x7f the values at 0x9bada0 to 0x9badcc replace them. Then sends the sync stamp and steps the command queue until it has a status."
+    },
+    {
+      "id": "clear",
+      "label": "Clear scene entries",
+      "kind": "choice",
+      "doc": "The game asks the host for a fresh player list and looks up the local player's own lobby entry. cm_RequestClearSceneEntries and wait, d2_SetBackdropResource(0x7d6), d3_GetLocalSceneEntry."
+    },
+    {
+      "id": "error-box",
+      "label": "Message box 0x87",
+      "doc": "The player sees a plain message box with text 0x87 because the lobby cannot be entered. The wording of the text is unknown. Form misc\\Messagebox_NONE_PERGA with text 0x87, frame mask 0x24087. Shown when the scene state or the local scene entry is missing."
+    },
+    {
+      "id": "lobby",
+      "label": "Lobby loop",
+      "doc": "The player is in the multiplayer lobby: the player list, the chat and the ready, edit and leave buttons are on screen. Form at 0x6a9ba0, frame mask 0x24087. d2_DialogButtonAction (0x100f1dc) is reset to -1 every frame.",
+      "machine": "ui-d2-net-lobby-setup-chat-input"
+    },
+    {
+      "id": "save",
+      "label": "Save profile",
+      "kind": "final",
+      "doc": "The lobby is over. The local player's final name, family and profession are written back to the settings file for next time. d2_DestroyForm, copy the local entry fields to 0x7e23e2 to 0x7e240a (0x7e23e2 = 0x12), six WritePrivateProfileStringA calls, d2_ClearBackdropResource, return ret."
+    },
+    {
+      "id": "box-closed",
+      "label": "Returned 0 from message box",
+      "kind": "final",
+      "doc": "The message box was dismissed and the lobby was never shown."
+    },
+    {
+      "id": "failed",
+      "label": "Returned -1 before the lobby",
+      "kind": "final",
+      "doc": "Joining failed before the lobby appeared, and the caller is told so with -1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "scene-check",
+      "event": "enter",
+      "actions": [
+        "ret = 0",
+        "ready = 0",
+        "close_requested = 0",
+        "updates_sent = 0"
+      ],
+      "src": "0x00592703",
+      "calls": [
+        "d2_ResetTextLog",
+        "d3_GetSceneState"
+      ],
+      "doc": "The player enters the multiplayer lobby. Old chat text and the previous lobby data are cleared."
+    },
+    {
+      "from": "scene-check",
+      "to": "error-box",
+      "guard": "!scene_state",
+      "src": "0x00592750",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText"
+      ],
+      "doc": "There is no network scene state, so the lobby cannot be shown and a message box appears instead."
+    },
+    {
+      "from": "scene-check",
+      "to": "profile",
+      "src": "0x005927e0",
+      "calls": [
+        "GetPrivateProfileStringA",
+        "GetPrivateProfileIntA",
+        "gm_MapEntityStatRange",
+        "gm_GetRangeStatId"
+      ],
+      "doc": "A session exists, so the player's saved profile is read from the settings file."
+    },
+    {
+      "from": "profile",
+      "to": "failed",
+      "guard": "!sync_handle_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x00592923",
+      "calls": [
+        "cm_SendSyncStamp0x5f"
+      ],
+      "doc": "The join request could not even be sent."
+    },
+    {
+      "from": "profile",
+      "to": "failed",
+      "guard": "sync_status == 2",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x00592956",
+      "calls": [
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The host refused the join request, and the player is told so. Shows text 0x88 in a modal message box with flags 0x100."
+    },
+    {
+      "from": "profile",
+      "to": "clear",
+      "src": "0x00592989",
+      "calls": [
+        "cm_RequestClearSceneEntries"
+      ],
+      "doc": "The host accepted the player, so the game goes on to fetch the lobby contents."
+    },
+    {
+      "from": "clear",
+      "to": "failed",
+      "guard": "!clear_handle_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "0x00592992",
+      "doc": "The request for the lobby's player entries could not be sent."
+    },
+    {
+      "from": "clear",
+      "to": "error-box",
+      "guard": "!local_entry",
+      "src": "0x005929d5",
+      "calls": [
+        "d2_SetBackdropResource",
+        "d3_GetLocalSceneEntry",
+        "d2_LoadForm",
+        "io_AppendText"
+      ],
+      "doc": "The local player has no entry in the lobby, so a message box appears instead of the lobby."
+    },
+    {
+      "from": "clear",
+      "to": "lobby",
+      "src": "0x00592a66",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_InitNetLobbyScrollbar",
+        "d2_InitNetLobbyButtons",
+        "d2_DrawCityCoatOfArms",
+        "d3_FlushLoadAndPreloadQueue",
+        "d2_DrawNetLobbyPlayerInfo",
+        "d2_PopulateNetLobbyPlayerList",
+        "d2_SetBildArgument",
+        "d2_SetElementValue"
+      ],
+      "doc": "The lobby screen is built: buttons, the town's coat of arms, the player details and the player list."
+    },
+    {
+      "from": "error-box",
+      "to": "box-closed",
+      "event": "right-click-or-esc",
+      "actions": [
+        "close_requested = 1",
+        "ret = 0"
+      ],
+      "src": "0x00592a43",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player dismisses the message box with a right click or the Escape key (scancode 1)."
+    },
+    {
+      "from": "error-box",
+      "to": "box-closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x005927a1",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The message box was closed by the frame loop. Second box loop: 0x00592a24."
+    },
+    {
+      "from": "error-box",
+      "to": "error-box",
+      "event": "frame",
+      "src": "0x005927a1",
+      "doc": "The message box stays on screen."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "connection-lost",
+      "actions": [
+        "ret = -1",
+        "close_requested = 1"
+      ],
+      "src": "0x00592be7",
+      "doc": "The network connection is gone, so the lobby closes and reports failure."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "ready-check",
+      "guard": "all_ready",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x00592bf7",
+      "calls": [
+        "gm_AreAllMultiplayerReady"
+      ],
+      "doc": "Every player is ready, so the lobby closes and the game can start."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-leave",
+      "actions": [
+        "ret = -1",
+        "close_requested = 1"
+      ],
+      "src": "0x00592c26",
+      "calls": [
+        "lb_RequestLeaveLobby",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The player leaves the lobby. The host is told and the lobby closes with a failure result."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-ready",
+      "actions": [
+        "ready = !ready",
+        "close_requested = close_requested || all_ready"
+      ],
+      "src": "0x00592c7b",
+      "calls": [
+        "lb_RequestToggleReady",
+        "cm_StepCommandQueue",
+        "gm_AreAllMultiplayerReady"
+      ],
+      "doc": "The player toggles their own ready state. Requests the opposite of entry field +4, waits for the command, copies the field into the button control and closes when everyone is ready."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-edit",
+      "guard": "(!ready || unready_ok) && editor_ok && profession_ok",
+      "actions": [
+        "ready = 0",
+        "updates_sent += 2"
+      ],
+      "src": "0x00592de1",
+      "calls": [
+        "lb_RequestToggleReady",
+        "d2_RunPlayerEditorDialog",
+        "cm_SendUpdateSceneEntry",
+        "d2_ChooseProfession",
+        "cm_SendUpdateSceneEntry"
+      ],
+      "doc": "The player edits their character and then picks a profession; both changes are sent to the host. The second update carries the profession byte from 0x7e23e3."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-edit",
+      "guard": "(!ready || unready_ok) && editor_ok",
+      "actions": [
+        "ready = 0",
+        "updates_sent += 1"
+      ],
+      "src": "0x00592db6",
+      "calls": [
+        "lb_RequestToggleReady",
+        "d2_RunPlayerEditorDialog",
+        "cm_SendUpdateSceneEntry",
+        "d2_ChooseProfession"
+      ],
+      "doc": "The player edits their character but cancels the profession choice; only the character change is sent. Copies name, family name and three profile fields from 0x7e23e4 to 0x7e240a into the block at 0x779c60."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-edit",
+      "guard": "!ready || unready_ok",
+      "actions": [
+        "ready = 0"
+      ],
+      "src": "0x00592d53",
+      "calls": [
+        "lb_RequestToggleReady",
+        "d2_RunPlayerEditorDialog"
+      ],
+      "doc": "The player opens the character editor and cancels it; nothing is sent. A ready player is set to not ready first."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "press-edit",
+      "src": "0x00592cf5",
+      "calls": [
+        "lb_RequestToggleReady"
+      ],
+      "doc": "The player wanted to edit but could not be set to not ready. The entry is still ready after the request, so the editor is not opened."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "click-player",
+      "src": "0x00592eb0",
+      "doc": "The player clicks another player in the list to choose who receives private chat lines. Toggles the chat target. See ui-d2-net-lobby-setup-chat-target."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "scene-changed",
+      "guard": "all_ready",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x00592f15",
+      "calls": [
+        "gm_AreAllMultiplayerReady"
+      ],
+      "doc": "The host changed the lobby and now everyone is ready, so the lobby closes and the game can start."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "scene-changed",
+      "src": "0x00592f26",
+      "calls": [
+        "cm_RequestClearSceneEntries",
+        "cm_StepCommandQueue",
+        "lb_GetPlayerList",
+        "d2_DrawNetLobbyPlayerInfo",
+        "d2_PopulateNetLobbyPlayerList",
+        "d2_RefreshNetLobbyChatLog"
+      ],
+      "doc": "The host changed the lobby (someone joined, left or changed). The player list, details and chat are refreshed. Clears scene state field +4 afterwards."
+    },
+    {
+      "from": "lobby",
+      "to": "save",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x00592f7b",
+      "calls": [
+        "d2_DestroyForm",
+        "WritePrivateProfileStringA",
+        "sprintf",
+        "d2_ClearBackdropResource"
+      ],
+      "doc": "The lobby is closing; the window is removed and the player's profile is saved."
+    },
+    {
+      "from": "lobby",
+      "to": "lobby",
+      "event": "frame",
+      "src": "0x00592f7b",
+      "doc": "Nothing ended the lobby this frame; it stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005926f0 is SIZE_MISMATCH. Every transition was read from the GOLDTL listing.",
+    "Within one frame the order is: chat input, connection-lost test, ready poll, button dispatch, reset of d2_DialogButtonAction, scene-changed check. A lost connection or an all ready poll skips the button dispatch.",
+    "The ready variable assumes the host applies each toggle request. The code copies entry field +4 after the command finished and does not check the command status.",
+    "The edit button toggles ready off first when ready is set (0x00592cf5), then tests the field again before opening the editor.",
+    "The exit condition of main_RunFrameLoop is modeled as d2_DialogCloseRequested being set.",
+    "GOLD (0x0058a1e0) and GOLDDETL (0x005783a0) are also SIZE_MISMATCH and were not read. The C file lists different data addresses for them through ADDR_ macros."
+  ],
+  "findings": [
+    "The C body jumps past the scene refresh after the leave button (goto last). The native code at 0x00592c5d jumps to 0x00592ef9 and still runs the scene-changed check in that frame."
+  ]
+}

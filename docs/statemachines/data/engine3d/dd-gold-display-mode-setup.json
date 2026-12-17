@@ -1,0 +1,424 @@
+{
+  "id": "dd-gold-display-mode-setup",
+  "title": "Display mode setup (GOLD)",
+  "level": 2,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "GOLD sets up the screen once at 3D engine start: it picks a plain GDI window, a DirectDraw window or exclusive fullscreen, creates the surfaces for that choice and works out the pixel layout. Any hard failure releases what was created and the start of the engine fails.",
+  "stateVar": "int at 0x014635ac (display mode)",
+  "sources": [
+    {
+      "function": "GOLD 0x0041d2e0 (display mode setup, no source file)",
+      "module": "GOLD",
+      "va": "0x0041d2e0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "GDI window, software picture",
+        "1": "DirectDraw window",
+        "2": "DirectDraw window with a system memory picture",
+        "3": "exclusive fullscreen",
+        "4": "exclusive fullscreen with a system memory picture"
+      },
+      "doc": "Display mode the player settings ask for, argument 4, stored at 0x014635ac."
+    },
+    {
+      "name": "bpp",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "min": 8,
+      "max": 32,
+      "doc": "Colour depth in bits per pixel, argument 3. 8 bit modes skip the pixel layout step."
+    },
+    {
+      "name": "has_directdraw",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A DirectDraw object was created before, pointer at 0x00631204."
+    },
+    {
+      "name": "has_mmx",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CPUID reports bit 23, the MMX instructions. The game refuses to start without them."
+    },
+    {
+      "name": "want_triple",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Argument 7: ask for two back surfaces in fullscreen."
+    },
+    {
+      "name": "step_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The required DirectDraw or GDI calls of the current step succeeded."
+    },
+    {
+      "name": "triple_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "DirectDraw accepted a primary surface with two back surfaces."
+    },
+    {
+      "name": "mem_picture",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A system memory picture exists at 0x01463584 (tag dd:membuff, or the pixels of the DIB in mode 0)."
+    },
+    {
+      "name": "triple",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte 0x00631221: two back surfaces are in use. Frame display reads it to choose the Flip flags."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when the screen is ready, 0 when the setup failed."
+    }
+  ],
+  "events": [
+    {
+      "id": "setup",
+      "label": "display setup(width, height, bpp, mode, window, unused, triple)",
+      "doc": "The 3D engine starts and wants a screen in the configured size and mode."
+    }
+  ],
+  "initial": "no-screen",
+  "states": [
+    {
+      "id": "no-screen",
+      "label": "No screen",
+      "doc": "No display mode is active. This is the state before the first setup and after a failed one."
+    },
+    {
+      "id": "check",
+      "label": "Check the machine",
+      "kind": "choice",
+      "doc": "The size and mode are stored and the surface fields cleared. The processor is checked and the letter lookup table of the glyph renderer is built."
+    },
+    {
+      "id": "gdi",
+      "label": "GDI window",
+      "value": "0",
+      "kind": "choice",
+      "doc": "Mode 0: the picture is a DIB section in memory that Windows copies to the window."
+    },
+    {
+      "id": "window",
+      "label": "DirectDraw window",
+      "value": "1, 2",
+      "kind": "choice",
+      "doc": "Modes 1 and 2: the game shares the desktop and draws to a hidden surface of the window size."
+    },
+    {
+      "id": "fullscreen",
+      "label": "Exclusive fullscreen",
+      "value": "3, 4",
+      "kind": "choice",
+      "doc": "Modes 3 and 4: the game owns the screen and changes the monitor resolution."
+    },
+    {
+      "id": "flip-chain",
+      "label": "Fullscreen surfaces",
+      "kind": "choice",
+      "doc": "The screen resolution is set. The visible surface and its back surfaces are created as one chain."
+    },
+    {
+      "id": "layout",
+      "label": "Pixel layout",
+      "kind": "choice",
+      "doc": "The surfaces exist. The colour masks are turned into shift counts so software drawing can pack colours."
+    },
+    {
+      "id": "ready",
+      "label": "Screen ready",
+      "doc": "The picture is cleared, the clip rectangle covers the full size and the game can draw."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-screen",
+      "to": "no-screen",
+      "event": "setup",
+      "guard": "!has_directdraw",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "DirectDraw was never created, so there is nothing to set up.",
+      "src": "0x0041d2f5"
+    },
+    {
+      "from": "no-screen",
+      "to": "check",
+      "event": "setup",
+      "actions": [
+        "ret = 0",
+        "triple = 0",
+        "mem_picture = 0"
+      ],
+      "doc": "The engine start asks for a screen. All values of an earlier mode are cleared first.",
+      "src": "0x0041d300"
+    },
+    {
+      "from": "ready",
+      "to": "no-screen",
+      "event": "setup",
+      "guard": "!has_directdraw",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "DirectDraw is gone when the engine asks again, so the call fails.",
+      "src": "0x0041d2f5"
+    },
+    {
+      "from": "ready",
+      "to": "check",
+      "event": "setup",
+      "actions": [
+        "ret = 0",
+        "triple = 0",
+        "mem_picture = 0"
+      ],
+      "doc": "The engine asks for another screen setup. The stored surface pointers are not released here.",
+      "src": "0x0041d300"
+    },
+    {
+      "from": "check",
+      "to": "no-screen",
+      "guard": "!has_mmx",
+      "returns": "0",
+      "doc": "The processor has no MMX, which the software renderer needs. The engine start fails.",
+      "src": "0x0041d3ca"
+    },
+    {
+      "from": "check",
+      "to": "fullscreen",
+      "guard": "mode == 4",
+      "actions": [
+        "mem_picture = 1"
+      ],
+      "calls": [
+        "dd_BuildGlyphIndexTable",
+        "m_alloc"
+      ],
+      "doc": "Fullscreen with a software picture: a system memory buffer for one full frame is allocated and zeroed first.",
+      "src": "0x0041d3f7"
+    },
+    {
+      "from": "check",
+      "to": "window",
+      "guard": "mode == 2",
+      "actions": [
+        "mem_picture = 1"
+      ],
+      "calls": [
+        "dd_BuildGlyphIndexTable",
+        "m_alloc"
+      ],
+      "doc": "Window with a software picture: a system memory buffer for one full frame is allocated and zeroed first.",
+      "src": "0x0041d3f7"
+    },
+    {
+      "from": "check",
+      "to": "fullscreen",
+      "guard": "mode == 3",
+      "calls": [
+        "dd_BuildGlyphIndexTable"
+      ],
+      "doc": "The player uses fullscreen with hardware drawing.",
+      "src": "0x0041d44a"
+    },
+    {
+      "from": "check",
+      "to": "window",
+      "guard": "mode == 1",
+      "calls": [
+        "dd_BuildGlyphIndexTable"
+      ],
+      "doc": "The player uses a window with hardware drawing.",
+      "src": "0x0041d44a"
+    },
+    {
+      "from": "check",
+      "to": "gdi",
+      "guard": "mode == 0",
+      "calls": [
+        "dd_BuildGlyphIndexTable"
+      ],
+      "doc": "The player uses the plain Windows path.",
+      "src": "0x0041d44a"
+    },
+    {
+      "from": "check",
+      "to": "layout",
+      "calls": [
+        "dd_BuildGlyphIndexTable"
+      ],
+      "doc": "An unknown mode creates no surface and goes on to the pixel layout.",
+      "src": "0x0041d444"
+    },
+    {
+      "from": "gdi",
+      "to": "no-screen",
+      "guard": "!step_ok",
+      "returns": "0",
+      "doc": "Windows could not create the DIB section. The function returns without releasing the window device context.",
+      "src": "0x0041dc50"
+    },
+    {
+      "from": "gdi",
+      "to": "ready",
+      "actions": [
+        "mem_picture = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "CreateDIBSection",
+        "ReleaseDC",
+        "d3_ClearSoftwareViewport",
+        "dd_SetSoftwareClipRect"
+      ],
+      "returns": "1",
+      "doc": "The DIB is cleared. Fixed colour layouts are stored: 5 bits per colour for 16 bit, 8 bits for 24 and 32 bit.",
+      "src": "0x0041dc5b"
+    },
+    {
+      "from": "window",
+      "to": "no-screen",
+      "guard": "!step_ok",
+      "calls": [
+        "dd_ReleaseDisplayResources"
+      ],
+      "returns": "0",
+      "doc": "Window mode, the visible surface, the clipper or the hidden surface failed. Everything created so far is released.",
+      "src": "0x0041d9ad"
+    },
+    {
+      "from": "window",
+      "to": "layout",
+      "calls": [
+        "dd_EnumVideoModesCallback",
+        "dd_SetSurfaceStringTag",
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "The window has a visible surface with a clipper, so drawing stays inside it, and a hidden surface for the frame.",
+      "src": "0x0041d939"
+    },
+    {
+      "from": "fullscreen",
+      "to": "no-screen",
+      "guard": "!step_ok",
+      "calls": [
+        "dd_ReleaseDisplayResources"
+      ],
+      "returns": "0",
+      "doc": "Windows refused exclusive use or the monitor refused the resolution.",
+      "src": "0x0041d4c8"
+    },
+    {
+      "from": "fullscreen",
+      "to": "flip-chain",
+      "calls": [
+        "dd_EnumVideoModesCallback"
+      ],
+      "doc": "The game owns the screen and the resolution is active.",
+      "src": "0x0041d4d6"
+    },
+    {
+      "from": "flip-chain",
+      "to": "no-screen",
+      "guard": "!step_ok",
+      "calls": [
+        "dd_ReleaseDisplayResources"
+      ],
+      "returns": "0",
+      "doc": "No surface chain could be created, the back surface is missing or the surfaces cannot be restored.",
+      "src": "0x0041d5ee"
+    },
+    {
+      "from": "flip-chain",
+      "to": "layout",
+      "guard": "want_triple && triple_ok",
+      "actions": [
+        "triple = 1"
+      ],
+      "calls": [
+        "dd_SetSurfaceStringTag",
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "Two back surfaces fit into video memory. The game can prepare the next frame while the last one waits.",
+      "src": "0x0041d5fc"
+    },
+    {
+      "from": "flip-chain",
+      "to": "layout",
+      "calls": [
+        "dd_SetSurfaceStringTag",
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "One back surface is used, either by choice or because two did not fit.",
+      "src": "0x0041d5a2"
+    },
+    {
+      "from": "layout",
+      "to": "ready",
+      "guard": "bpp > 8",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_ClearSoftwareViewport",
+        "dd_SetSoftwareClipRect"
+      ],
+      "returns": "1",
+      "doc": "More than 8 bits per pixel: the colour masks come from the back surface and become shift counts and bit widths.",
+      "src": "0x0041d709"
+    },
+    {
+      "from": "layout",
+      "to": "ready",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_ClearSoftwareViewport",
+        "dd_SetSoftwareClipRect"
+      ],
+      "returns": "1",
+      "doc": "8 bit mode: no mask is read.",
+      "src": "0x0041d86a"
+    }
+  ],
+  "notes": [
+    "This function writes the mode values that dd-display-mode-release lists as unknown.",
+    "The caller is GOLD 0x0043bc20 at 0x0043bd60. It forces software drawing for modes 0, 2 and 4 by clearing the word at 0x00fe73f0.",
+    "Failures of EnumDisplayModes, SetHWnd, SetClipper and GetPixelFormat are only logged. step_ok does not cover them.",
+    "The flag names come from the failing call texts stored in the program (Dd_vesa.c lines 0x503 to 0x5b7). Surface caps: 0x2218 fullscreen chain, 0x200 window screen, 0x2040 hidden surface.",
+    "In mode 0 with a depth other than 16, 24 or 32 no colour layout is stored.",
+    "The argument at position 6 is not read in this function."
+  ]
+}

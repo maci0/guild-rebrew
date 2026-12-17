@@ -1,0 +1,576 @@
+{
+  "id": "ai-start-betrieb-bauen",
+  "title": "AI method 0x13 Betrieb bauen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x13: build, enlarge or buy a business (Betrieb). In order it tries: improve the home first when it lags behind the workshops, enlarge an owned workshop the actor is skilled enough for, build a new workshop for the actor's profession, and as a last resort buy a workshop that is for sale. Each plan is priced against 66% of the treasury, with the loan method as fallback when less than a quarter is missing.",
+  "sources": [
+    {
+      "function": "ai_StartBetriebBauen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c",
+      "module": "GOLDTL",
+      "va": "0x00498670",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity kind byte (+2) is 3."
+    },
+    {
+      "name": "kind5",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity kind byte (+2) is 5. Raises the cap on level 1 workshops from 2 to 3."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "phase",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Third argument (request code)."
+    },
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Type byte of the incoming first record."
+    },
+    {
+      "name": "has_workshops",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sum of prototype levels over the actor's buildings whose category maps to guild slots 1..15 is not 0."
+    },
+    {
+      "name": "home_lags",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "No home, or home type not 7 and (home level - level of type 4 + 1) / workshop level sum < 0.33."
+    },
+    {
+      "name": "home_ret",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "doc": "Return value of ai_StartWohnsitzBauen(0x13, actor, 0, ...)."
+    },
+    {
+      "name": "upgrade_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An owned workshop, not burning or under construction, below its level limit, outside guild slot 7, whose level is below half the actor's skill value (rounded up) for its guild slot."
+    },
+    {
+      "name": "up_price",
+      "role": "input",
+      "type": "int",
+      "init": 8000,
+      "doc": "0.3 * gm_GetTypeProductValue(workshop type + 1)."
+    },
+    {
+      "name": "slot7_next",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A guild slot 7 workshop passed the same skill test. Its next type becomes the type of a new building."
+    },
+    {
+      "name": "no_build",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x1000000 at actor+0x1c8 is set."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 10,
+      "doc": "Number of the actor's guild-slot buildings."
+    },
+    {
+      "name": "ones",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10,
+      "doc": "Number of those at prototype level 1."
+    },
+    {
+      "name": "tick_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GameTime.a modulo 8 equals the low three bits of the actor's entity id."
+    },
+    {
+      "name": "job_type",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "min": 0,
+      "max": 255,
+      "doc": "gm_JobToBuildingType(actor+0x164): building type for the actor's profession, 0 when none."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite(0, actor, phase, ...) finds a site for the new workshop."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "gm_CalcBuildingCost(actor, new type)."
+    },
+    {
+      "name": "sale_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A building of the profession's category, level within the actor's skill, flag 2 at +0x5a (for sale), with a matching action 0x1b exists."
+    },
+    {
+      "name": "sale_price",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "Asking price stored in the action 0x1b record (+0xb0)."
+    },
+    {
+      "name": "sale_loan_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Missing share of the asking price is below 0.25 - 0.5 * (price - value) / value, where value is gm_CalculateGebaeudeValue."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "0.66 * gm_GetSeasonTreasury(actor, active town)."
+    },
+    {
+      "name": "loan_ret",
+      "role": "input",
+      "type": "int",
+      "init": 51,
+      "doc": "Return value of ai_StartKreditNehmen."
+    },
+    {
+      "name": "shortfall",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Amount written to the loan request (type 0x12)."
+    },
+    {
+      "name": "plan",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "home first",
+        "2": "enlarge workshop",
+        "3": "new workshop",
+        "4": "buy workshop for sale"
+      },
+      "doc": "What the callback settled on."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBetriebBauen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBetriebBauen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Caller and request fit?",
+      "doc": "Entities of kind 3 never build. The callback takes no parent method, and a nested call must carry a building type request.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-home",
+      "label": "Home too small for the business?",
+      "doc": "An actor with workshops whose home level is less than a third of the summed workshop levels improves the home first. A home of type 7 (top house) is never improved.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-req",
+      "label": "Still an empty request?",
+      "doc": "The workshop plans below only run for the actor's own decision.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Workshop to enlarge?",
+      "doc": "The first owned workshop whose level is below half the actor's skill for that trade is enlarged to the next type for 30% of that type's value.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-limit",
+      "label": "May the actor open another workshop?",
+      "doc": "Flag 0x1000000 at actor+0x1c8 forbids it (meaning not established), and so do more than three workshops.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-site",
+      "label": "Site for a new workshop?",
+      "doc": "With a free site the workshop is built. Without one the actor looks for a workshop that is for sale.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-sale",
+      "label": "Workshop for sale?",
+      "doc": "A workshop for sale must be of the actor's trade and not above the level the actor's skill allows (level 3 for category 0x10).",
+      "kind": "choice"
+    },
+    {
+      "id": "c-loan",
+      "label": "Ask for a loan",
+      "doc": "The loan method is called directly with a shortfall request (type 0x12). Its answer becomes the answer of this callback.",
+      "kind": "choice",
+      "machine": "ai-start-kredit-nehmen"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x13, 0x11 or 0x33)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00498670",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00498670",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00498670",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "kind3 || action != 0 || (phase == 0 && req_type != 0) || (phase == 1 && req_type != 5)",
+      "returns": "0",
+      "src": "0x00498670",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-home",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_MapBuildingCatToGuildSlot"
+      ],
+      "doc": "The spending limit is set to 66% of the treasury and the actor's workshops are counted with their levels.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-home",
+      "to": "selected",
+      "guard": "has_workshops && home_lags && home_ret != 0",
+      "actions": [
+        "plan = 1",
+        "ret = home_ret"
+      ],
+      "calls": [
+        "ai_StartWohnsitzBauen"
+      ],
+      "doc": "The residence method takes over under parent id 0x13 and its answer (0x11 or a loan) is returned.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-home",
+      "to": "c-req",
+      "doc": "The home is adequate, or the residence method found nothing to do.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "req_type != 0",
+      "returns": "0",
+      "doc": "A nested building request is not served by the workshop plans.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-req",
+      "to": "c-upgrade",
+      "calls": [
+        "gm_CheckStatLevel",
+        "gm_GetOppositeStatIndex"
+      ],
+      "doc": "The actor's buildings are scanned for a workshop worth enlarging.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "selected",
+      "guard": "upgrade_found && up_price <= funds",
+      "actions": [
+        "plan = 2",
+        "ret = 0x13"
+      ],
+      "calls": [
+        "gm_GetTypeProductValue"
+      ],
+      "returns": "0x13",
+      "doc": "The character can afford to enlarge its workshop and will do so. out1 = {type 5, next type, 1}, out2 = {type 4, building id, 1}.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-loan",
+      "guard": "upgrade_found && (up_price - funds) * 4 < up_price",
+      "actions": [
+        "plan = 2",
+        "shortfall = up_price - funds"
+      ],
+      "doc": "Less than a quarter is missing, so the actor asks for a loan under parent id 0x13.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "upgrade_found",
+      "returns": "0",
+      "doc": "The enlargement is too expensive. The scan stops at this first candidate.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-limit",
+      "doc": "No workshop can be enlarged, so the actor thinks about a new one.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-limit",
+      "to": "rejected",
+      "guard": "no_build || count > 3",
+      "returns": "0",
+      "doc": "The actor is barred from building or already runs four workshops.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-limit",
+      "to": "c-site",
+      "guard": "slot7_next",
+      "doc": "A guild slot 7 workshop qualified for the next level. For that trade the next type is built as a new building.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-limit",
+      "to": "rejected",
+      "guard": "ones > 0 && (ones > 2 + kind5 || !tick_match)",
+      "returns": "0",
+      "doc": "With level 1 workshops still around the actor waits: at most 2 of them (3 for kind 5), and the plan is considered only on one tick in eight.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-limit",
+      "to": "rejected",
+      "guard": "job_type == 0",
+      "calls": [
+        "gm_JobToBuildingType"
+      ],
+      "returns": "0",
+      "doc": "The actor's profession has no workshop type.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-limit",
+      "to": "c-site",
+      "doc": "The workshop type of the actor's profession is chosen.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-site",
+      "to": "selected",
+      "guard": "site_ok && price <= funds",
+      "actions": [
+        "plan = 3",
+        "ret = 0x13"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite",
+        "gm_CalcBuildingCost"
+      ],
+      "returns": "0x13",
+      "doc": "The new workshop is affordable. The build order and the site record are returned.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-site",
+      "to": "c-loan",
+      "guard": "site_ok && (price - funds) * 4 < price",
+      "actions": [
+        "plan = 3",
+        "shortfall = price - funds"
+      ],
+      "doc": "Less than a quarter is missing. The loan request here is made with parent id 0, not 0x13.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-site",
+      "to": "rejected",
+      "guard": "site_ok",
+      "returns": "0",
+      "doc": "The new workshop is too expensive.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-site",
+      "to": "c-sale",
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_MapZunftToBuildingCategory",
+        "gm_StartFilteredEntitySearch",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "No building site is free, so the actor searches the buildings of its trade that are offered for sale (action 0x1b).",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-sale",
+      "to": "rejected",
+      "guard": "!sale_found",
+      "returns": "0",
+      "doc": "Nothing suitable is for sale.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-sale",
+      "to": "selected",
+      "guard": "sale_price <= funds",
+      "actions": [
+        "plan = 4",
+        "ret = 0x13"
+      ],
+      "returns": "0x13",
+      "doc": "The character can pay the asking price and will buy the workshop. out1 = {type 4, building id, 1}, out2 = {type 8, serial of the sale action}.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-sale",
+      "to": "c-loan",
+      "guard": "sale_loan_ok",
+      "actions": [
+        "plan = 4",
+        "shortfall = sale_price - funds"
+      ],
+      "calls": [
+        "gm_CalculateGebaeudeValue"
+      ],
+      "doc": "The missing share is small enough. The tolerated gap shrinks when the asking price is above the building's value.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-sale",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "The asking price is out of reach.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-loan",
+      "to": "selected",
+      "guard": "loan_ret != 0",
+      "actions": [
+        "ret = loan_ret"
+      ],
+      "calls": [
+        "ai_StartKreditNehmen"
+      ],
+      "doc": "A lender offers enough. The actor takes the loan (method 0x33) this turn and builds later.",
+      "src": "0x00498670"
+    },
+    {
+      "from": "c-loan",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No lender covers the shortfall.",
+      "src": "0x00498670"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. Transitions were read from the GOLDTL decompile at 0x00498670; ai_StartBetriebBauen.c agrees with it.",
+    "The home-first branch passes two cleared records to ai_StartWohnsitzBauen. The native clears the first record twice and leaves the second as initialised earlier (type, f1 and f2 are 0).",
+    "The guild slot comes from gm_MapBuildingCatToGuildSlot(prototype category), the skill value from gm_CheckStatLevel and gm_GetOppositeStatIndex. Which trade guild slot 7 is was not looked up.",
+    "The run callback of method 0x13 is outside this slice part."
+  ]
+}

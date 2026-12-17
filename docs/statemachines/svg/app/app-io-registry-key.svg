@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 420" width="497" height="420" role="img" aria-labelledby="t d" data-machine="app-io-registry-key" data-body="0 74 497 346">
+<title id="t">Registry key handle for display settings</title><desc id="d">io_OpenRegistryKey(sub, mode) opens Software\Ahead Entertainment\&lt;sub&gt; under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle. The display setup dialogs use the pair to store the chosen graphics device and mode.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="497" height="420" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · app · 3 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Registry key handle for display settings</text>
+<line class="fa-rule" x1="24" y1="66" x2="232.5" y2="66"/><line class="fa-rule" x1="264.5" y1="66" x2="473" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="248.5" cy="66.0" r="7"/><circle cx="248.5" cy="66.0" r="2.4"/><line x1="255.5" y1="66.0" x2="258.5" y2="66.0"/><line x1="253.4" y1="70.9" x2="255.6" y2="73.1"/><line x1="248.5" y1="73.0" x2="248.5" y2="76.0"/><line x1="243.6" y1="70.9" x2="241.4" y2="73.1"/><line x1="241.5" y1="66.0" x2="238.5" y2="66.0"/><line x1="243.6" y1="61.1" x2="241.4" y2="58.9"/><line x1="248.5" y1="59.0" x2="248.5" y2="56.0"/><line x1="253.4" y1="61.1" x2="255.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M188.0,40.0 C188.0,40.0 188.0,62.0 188.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M188.0,40.0 C188.0,40.0 188.0,62.0 188.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M174.0,128.0 C174.0,157.0 174.0,176.3 174.0,192.3 C174.0,208.3 174.0,221.2 174.0,233.1 C174.0,245.0 174.0,256.0 140.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M174.0,128.0 C174.0,157.0 174.0,176.3 174.0,192.3 C174.0,208.3 174.0,221.2 174.0,233.1 C174.0,245.0 174.0,256.0 140.0,278.0"/>
+<rect class="fa-lbg" x="99.0" y="186.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="173.5" y="200.0" text-anchor="middle">open</text>
+<text class="fa-gd" x="173.5" y="214.0" text-anchor="middle">[mode == 1 &amp;&amp; api_ok]</text>
+<text class="fa-ac" x="173.5" y="228.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M228.0,128.0 C399.0,157.0 399.0,171.5 399.0,182.8 C399.0,194.0 399.0,202.0 399.0,210.0 C399.0,218.0 399.0,226.0 399.0,235.5 C399.0,245.0 399.0,256.0 344.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M228.0,128.0 C399.0,157.0 399.0,171.5 399.0,182.8 C399.0,194.0 399.0,202.0 399.0,210.0 C399.0,218.0 399.0,226.0 399.0,235.5 C399.0,245.0 399.0,256.0 344.0,278.0"/>
+<rect class="fa-lbg" x="324.0" y="186.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="398.5" y="200.0" text-anchor="middle">open</text>
+<text class="fa-gd" x="398.5" y="214.0" text-anchor="middle">[mode == 2 &amp;&amp; api_ok]</text>
+<text class="fa-ac" x="398.5" y="228.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M120.0,98.7 C110.0,98.7 107.0,102.3 107.0,106.0 C107.0,109.7 110.0,113.3 120.0,113.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M120.0,98.7 C110.0,98.7 107.0,102.3 107.0,106.0 C107.0,109.7 110.0,113.3 120.0,113.3"/>
+<rect class="fa-lbg" x="25.0" y="89.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="64.5" y="103.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="64.5" y="117.0" text-anchor="middle">/ ret = -1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M82.0,278.0 C61.0,256.0 61.0,245.0 61.0,235.5 C61.0,226.0 61.0,218.0 61.0,210.0 C61.0,202.0 61.0,194.0 61.0,182.8 C61.0,171.5 61.0,157.0 147.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M82.0,278.0 C61.0,256.0 61.0,245.0 61.0,235.5 C61.0,226.0 61.0,218.0 61.0,210.0 C61.0,202.0 61.0,194.0 61.0,182.8 C61.0,171.5 61.0,157.0 147.0,128.0"/>
+<rect class="fa-lbg" x="37.0" y="200.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="61.0" y="214.0" text-anchor="middle">close</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M286.0,278.0 C286.0,256.0 286.0,238.5 286.0,223.9 C286.0,209.3 286.0,197.7 286.0,184.6 C286.0,171.5 286.0,157.0 201.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,278.0 C286.0,256.0 286.0,238.5 286.0,223.9 C286.0,209.3 286.0,197.7 286.0,184.6 C286.0,171.5 286.0,157.0 201.0,128.0"/>
+<rect class="fa-lbg" x="262.0" y="200.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="286.0" y="214.0" text-anchor="middle">close</text>
+</g>
+<circle class="fa-dot" cx="188" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="closed">
+<rect x="120" y="84" width="135" height="44" rx="22"/>
+<text x="187.5" y="111" text-anchor="middle">No key open</text>
+</g>
+<g class="fa-state" data-id="open-read">
+<rect x="24" y="278" width="174" height="44" rx="22"/>
+<text x="111" y="305" text-anchor="middle">Open for reading</text>
+</g>
+<g class="fa-state" data-id="open-write">
+<rect x="228" y="278" width="174" height="44" rx="22"/>
+<text x="315" y="305" text-anchor="middle">Open for writing</text>
+</g>
+</g></svg>

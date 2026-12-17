@@ -1,0 +1,294 @@
+{
+  "id": "ui-relation-gauge",
+  "title": "Person relation gauge widget",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "A small widget record (0x5c bytes) that shows one person: portrait frame, name label, a status text and a relation bar. d2_CreateGauge builds the empty frame and labels. d2_UpdateGauge binds a person to it, picks the status text from the person's role in the Gebaeude (building) prototype, and sets the bar from the relation value toward the local player.",
+  "stateVar": "g->state (gauge +0x20)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
+      "function": "d2_CreateGauge",
+      "module": "GOLDTL",
+      "va": "0x005b58a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_gauge_controls.c",
+      "function": "d2_UpdateGauge",
+      "module": "GOLDTL",
+      "va": "0x005b59c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Person field +0x174. Nonzero selects the texts that include a number."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Person byte +0x164 is nonzero. Then no status text is written."
+    },
+    {
+      "name": "role",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "neither",
+        "1": "equals prototype role_230",
+        "2": "equals prototype role_22f"
+      },
+      "doc": "Comparison of byte +0x165 of the gauge's owner object with the two role bytes of the building prototype."
+    },
+    {
+      "name": "full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Third argument of d2_UpdateGauge. Adds two segmented bars."
+    },
+    {
+      "name": "relation",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -128,
+      "max": 127,
+      "doc": "gm_GetEntityRelation(local player slot, owner id)."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "6713": "0x1a39",
+        "6714": "0x1a3a",
+        "6715": "0x1a3b",
+        "6716": "0x1a3c"
+      },
+      "doc": "Text id used for the status line."
+    },
+    {
+      "name": "barValue",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Relation bar value, (relation + 128) * 100 / 255."
+    },
+    {
+      "name": "segBars",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of segmented bars drawn (0 or 2)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "d2_CreateGauge(x, y, gauge)",
+      "doc": "A screen that lists staff or persons reserves a place for one of them."
+    },
+    {
+      "id": "update",
+      "label": "d2_UpdateGauge(person, gauge, full)",
+      "doc": "The screen assigns a person to the place."
+    }
+  ],
+  "initial": "unbuilt",
+  "states": [
+    {
+      "id": "unbuilt",
+      "label": "Record not built",
+      "doc": "d2_CreateGauge has not run on this record."
+    },
+    {
+      "id": "empty",
+      "label": "0 Frame without person",
+      "value": "0",
+      "doc": "Icon element 0x5db, name label with the 'no entity' text, empty status label. Bar id (+0x10) and portrait id (+0x1c) are -1, both 6 entry id arrays are -1."
+    },
+    {
+      "id": "status-text",
+      "label": "Pick status text",
+      "kind": "choice",
+      "doc": "Choose the status line from the amount, the block byte and the role."
+    },
+    {
+      "id": "bound",
+      "label": "1 Person bound",
+      "value": "1",
+      "doc": "Portrait, name, relation bar and status text are set. The icon element's associated object points to the person."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unbuilt",
+      "to": "empty",
+      "event": "create",
+      "calls": [
+        "d2_AddElementToWindow",
+        "d2_ShowTxt"
+      ],
+      "doc": "An empty portrait frame appears with the text for nobody.",
+      "src": "d2_gauge_controls.c:116"
+    },
+    {
+      "from": "empty",
+      "to": "status-text",
+      "event": "update",
+      "actions": [
+        "textId = 0",
+        "segBars = 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "A person is put into the frame: portrait, title and name appear, and the relation bar is added.",
+      "src": "d2_gauge_controls.c:155"
+    },
+    {
+      "from": "bound",
+      "to": "status-text",
+      "event": "update",
+      "actions": [
+        "textId = 0",
+        "segBars = 0"
+      ],
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "The place gets a person again. The old portrait and bar are not removed first, so they stay below the new ones.",
+      "src": "d2_gauge_controls.c:155"
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "guard": "amount != 0 && !blocked && role == 1",
+      "actions": [
+        "textId = 0x1a39",
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_SetLabelText",
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "doc": "The person has an amount (field +0x174) and the owner object matches the first role byte: the amount is shown with text 0x1a39. The wording was not looked up.",
+      "src": "d2_gauge_controls.c:167"
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "guard": "amount != 0 && !blocked && role == 2",
+      "actions": [
+        "textId = 0x1a3a",
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_SetLabelText",
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "src": "d2_gauge_controls.c:170",
+      "doc": "The person has an amount and the owner object matches the second role byte: the amount is shown with text 0x1a3a."
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "guard": "amount == 0 && !blocked && role == 1",
+      "actions": [
+        "textId = 0x1a3b",
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_SetLabelText",
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "src": "d2_gauge_controls.c:178",
+      "doc": "The person has no amount and the first role matches: text 0x1a3b stands alone."
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "guard": "amount == 0 && !blocked && role == 2",
+      "actions": [
+        "textId = 0x1a3c",
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_SetLabelText",
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "src": "d2_gauge_controls.c:181",
+      "doc": "The person has no amount and the second role matches: text 0x1a3c stands alone."
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "guard": "!blocked",
+      "actions": [
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "d2_SetLabelText",
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "doc": "The role is neither of the two, so the status line repeats the person's title and name.",
+      "src": "d2_gauge_controls.c:172"
+    },
+    {
+      "from": "status-text",
+      "to": "bound",
+      "actions": [
+        "segBars = full ? 2 : 0",
+        "barValue = (relation + 128) * 100 / 255"
+      ],
+      "calls": [
+        "d2_DrawSegmentedBar",
+        "d2_SetElementValue"
+      ],
+      "doc": "The person is marked (byte +0x164), so no status line is written.",
+      "src": "d2_gauge_controls.c:187"
+    }
+  ],
+  "notes": [
+    "The meaning of person fields +0x174 and +0x164, of the role bytes role_230 and role_22f, and of the four text ids 0x1a39 to 0x1a3c is not named in the source. The labels above use the raw values.",
+    "With full set, the two segmented bars show person bytes +0x83 and +0x82 with resource 0x4df at y + 0x64 and y + 0x74.",
+    "d2_UpdateGauge has addresses for GOLDTL and GOLDDETL only (GOLD 0x005aa340 is listed in functions.tsv as RELOC but has no ADDRESS comment in the file). d2_CreateGauge exists in all three client editions. GOLD writes x and y in the opposite order and uses control field offsets 0x4c and 0x5c instead of 0x5c and 0x6c."
+  ]
+}

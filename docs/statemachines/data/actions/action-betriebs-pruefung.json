@@ -1,0 +1,259 @@
+{
+  "id": "action-betriebs-pruefung",
+  "title": "Betriebspruefung (business inspection) action (kind 0x64)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs a Betriebspruefung (business inspection), kind 0x64. The inspector entity (+0xac) walks to the building (+0xb0), the building is checked for bad mood and for a matching object with condition below 0x50, a fine goes from the building owner to the action owner when the check fails, and the inspector walks back. Kind 0x64 is HE_BETRIEBS_PRUEFUNG (business inspection) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunBetriebsPruefung.c",
+      "function": "he_RunBetriebsPruefung",
+      "module": "GOLDTL",
+      "va": "0x00553cd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocBetriebsPruefung.c",
+      "function": "he_AllocBetriebsPruefung",
+      "module": "GOLDTL",
+      "va": "0x00553c60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "refs_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Inspector entity (+0xac) and building (+0xb0) exist and the building has an owner slot (slot_index != 0xffff)."
+    },
+    {
+      "name": "walking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "character_instance+0x128 != 0: the inspector is still moving."
+    },
+    {
+      "name": "violation",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "(100 - gm_GetEntityMood(building)) * 0.01 > 0.2, or gm_QueryEntities(0, 2, 7, 4, 0x1d) finds an object of this building with f_12 < 0x50."
+    },
+    {
+      "name": "fined",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestTransferCurrencyNoKill moved the fine (building value * mood deficit * 0.07) from the building owner to the action owner."
+    },
+    {
+      "name": "passed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Texts 0x1a76 and 0x1a78 were posted: nothing found."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Send inspector",
+      "value": "0",
+      "doc": "An inspection of the business was ordered. The inspector has not left yet."
+    },
+    {
+      "id": "s1",
+      "label": "1 Inspect on arrival",
+      "value": "1",
+      "doc": "The inspector is on his way to the business or has just arrived. On arrival the business is judged."
+    },
+    {
+      "id": "s2",
+      "label": "2 Send inspector back",
+      "value": "2",
+      "doc": "The verdict is given. The inspector still has to be released and sent back."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled (not handled)",
+      "value": "-1",
+      "doc": "No case handles -1. The record stays until a lookup fails or the framework writes -2."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime",
+        "cm_RequestChangeBits"
+      ],
+      "doc": "Due time = now + 2 minutes. Sets bit 0x800 at building+0x5a when the building exists.",
+      "src": "he_AllocBetriebsPruefung.c:18"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x64 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!refs_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunBetriebsPruefung.c:65",
+      "doc": "The inspector, the building or the building's owner no longer exists, so the inspection is dropped."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunBetriebsPruefung.c:65",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "doc": "The switch has no case for -1.",
+      "src": "he_RunBetriebsPruefung.c:68"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "Assigns the record to the inspector's entity slot, cancels his actions, starts the walk to the building. Due time = now + 10 minutes.",
+      "src": "he_RunBetriebsPruefung.c:76"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "walking",
+      "doc": "Due time = now + 4 minutes, state stays 1.",
+      "src": "he_RunBetriebsPruefung.c:83"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "violation",
+      "actions": [
+        "fined = 1"
+      ],
+      "calls": [
+        "gm_GetEntityMood",
+        "gm_QueryEntities",
+        "gm_CalculateGebaeudeValue",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_PostEntityMessage",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Fine = gm_CalculateGebaeudeValue(building, 100) * f * 0.07. Text 0x1a75 to the action owner and 0x1a77 to the building owner, each only for entity type 6 or 7.",
+      "src": "he_RunBetriebsPruefung.c:123"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "actions": [
+        "passed = 1"
+      ],
+      "calls": [
+        "gm_GetEntityMood",
+        "gm_QueryEntities",
+        "he_PostEntityMessage",
+        "he_MessageBoxQuickjump"
+      ],
+      "doc": "Text 0x1a76 to the action owner, 0x1a78 to the building owner.",
+      "src": "he_RunBetriebsPruefung.c:101"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "The inspector is done and walks back. Clears the slot assignment and walks him to the place stored in +0xb4 and +0xb8, then frees the record.",
+      "src": "he_RunBetriebsPruefung.c:136"
+    }
+  ],
+  "notes": [
+    "All state changes are direct writes; the handler never calls cm_SendSetHE and has no replica check.",
+    "The create handler sets bit 0x800 at building+0x5a. The run handler never clears it; where it is cleared is outside these files.",
+    "State -1 is not freed by this handler (he_RunBetriebsPruefung.c:64 tests only -2)."
+  ]
+}

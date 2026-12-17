@@ -1,0 +1,314 @@
+{
+  "id": "ui-d2-choose-player-dialog",
+  "title": "New game: player data wizard",
+  "level": 4,
+  "parent": "ui-d2-choose-history-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Six step wizard for first name, family name, gender, faith and coat of arms. A local step counter reveals one more form section per step; back input steps down or closes at step 0.",
+  "stateVar": "local wizard_step",
+  "sources": [
+    {
+      "function": "d2_RunChoosePlayerDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0053d490",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument. When nonzero, back at step 0 does not close."
+    },
+    {
+      "name": "gender",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_PlayerGender."
+    },
+    {
+      "name": "faith",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_PlayerFaith."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 after step 5."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunChoosePlayerDialog(flags, a1)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "key-enter",
+      "label": "Enter (scancode 0x1c)",
+      "doc": "The player presses Enter."
+    },
+    {
+      "id": "click-first",
+      "label": "First button of the current row",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-second",
+      "label": "Second button of the current row",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-coat",
+      "label": "Coat of arms icon (action 0x59a to 0x5a1)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "frame",
+      "label": "Next frame",
+      "doc": "One more pass of the frame loop without player input."
+    },
+    {
+      "id": "back",
+      "label": "Right click, Esc or the close list item (text 0x7e)",
+      "doc": "The player asks to go one step back."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "s0",
+      "label": "0 First name",
+      "value": "0",
+      "doc": "Edit field selected. Defaults come from the Network section of the game ini."
+    },
+    {
+      "id": "s1",
+      "label": "1 Family name",
+      "value": "1",
+      "doc": "The player types the family name."
+    },
+    {
+      "id": "s2",
+      "label": "2 Gender",
+      "value": "2",
+      "doc": "The player picks male or female."
+    },
+    {
+      "id": "s3",
+      "label": "3 Faith",
+      "value": "3",
+      "doc": "The player picks one of the two faiths."
+    },
+    {
+      "id": "s4",
+      "label": "4 Coat of arms",
+      "value": "4",
+      "doc": "Radio group of eight icons, resources 0x59a to 0x5a1."
+    },
+    {
+      "id": "s5",
+      "label": "5 Commit",
+      "value": "5",
+      "doc": "Clears setup bytes 0 and 1, sets byte 2 to 0x12 and stores the selected coat of arms resource."
+    },
+    {
+      "id": "under",
+      "label": "-1 Below first step",
+      "value": "-1",
+      "doc": "Only reachable with a1 nonzero. No step handler runs and every section is hidden."
+    },
+    {
+      "id": "done",
+      "label": "Returned 1",
+      "kind": "final",
+      "doc": "The player data is stored."
+    },
+    {
+      "id": "cancelled",
+      "label": "Returned 0",
+      "kind": "final",
+      "doc": "The player left the wizard at the first field."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "s0",
+      "event": "open",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "GetPrivateProfileStringA",
+        "GetPrivateProfileIntA",
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_CreateRadioGroup",
+        "d2_ResetSelectionAndInput"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "0x0053d490"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "key-enter",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SelectControl"
+      ],
+      "doc": "The player confirms the first name and goes on to the family name. The edit text is copied to d2_PlayerFirstName and the scancode is cleared.",
+      "src": "0x0053d8d0"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "key-enter",
+      "calls": [
+        "d2_GetControlValue"
+      ],
+      "doc": "The player confirms the family name and goes on to the gender. The edit text is copied to d2_PlayerFamilyName and the scancode is cleared.",
+      "src": "0x0053d90c"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "click-first",
+      "actions": [
+        "gender = 0"
+      ],
+      "doc": "The player picks the first gender button.",
+      "src": "0x0053d979"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "click-second",
+      "actions": [
+        "gender = 1"
+      ],
+      "doc": "The player picks the second gender button.",
+      "src": "0x0053d992"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "click-first",
+      "actions": [
+        "faith = 0"
+      ],
+      "doc": "The player picks the first faith button.",
+      "src": "0x0053d9fc"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "click-second",
+      "actions": [
+        "faith = 1"
+      ],
+      "doc": "The player picks the second faith button.",
+      "src": "0x0053d9d5"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "key-enter",
+      "doc": "The player keeps the highlighted coat of arms with Enter.",
+      "src": "0x0053da26"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "click-coat",
+      "doc": "The other seven icons are reset first.",
+      "src": "0x0053da35"
+    },
+    {
+      "from": "s5",
+      "to": "done",
+      "event": "frame",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The chosen values are written to the player setup.",
+      "src": "0x0053db08"
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "back",
+      "guard": "!a1",
+      "doc": "Going back from the first field leaves the wizard.",
+      "src": "0x0053d85a"
+    },
+    {
+      "from": "s0",
+      "to": "under",
+      "event": "back",
+      "doc": "The caller forbids leaving, yet the step counter still drops.",
+      "src": "0x0053d867"
+    },
+    {
+      "from": "under",
+      "to": "under",
+      "event": "back",
+      "doc": "The player keeps pressing back on a wizard that shows no section any more. The step counter keeps falling.",
+      "src": "0x0053d867"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "back",
+      "doc": "The player goes back to the first name.",
+      "src": "0x0053d867"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "back",
+      "doc": "The player goes back to the family name.",
+      "src": "0x0053d867"
+    },
+    {
+      "from": "s3",
+      "to": "s2",
+      "event": "back",
+      "doc": "The player goes back to the gender choice.",
+      "src": "0x0053d867"
+    },
+    {
+      "from": "s4",
+      "to": "s3",
+      "event": "back",
+      "doc": "The player goes back to the faith choice.",
+      "src": "0x0053d867"
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x0053d490.",
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "On exit the five values are written back to the Network section of the game ini (keys Name, Familienname, Wappen, Geschlecht, Glauben).",
+    "A redraw flag is set on every step change; the redraw shows list items 0 to step and hides the rest.",
+    "Callers: d2_RunChooseHistoryDialog and d2_RunChooseHistoryMenu, both with a1 = 0."
+  ],
+  "findings": [
+    "Difference to the C body: at step 5 the native code stores 1 to the result unconditionally (0x0053db08). The byte at 0x6a3440 is compared with 0xff but the loaded a1 value is not used, so the C lines 316 to 325 do not describe the result."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "d3-anim-slot-weight-fade",
+  "title": "Animation slot blend weight fade",
+  "level": 4,
+  "parent": "d3-anim-slot-playback",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Linear fade of the slot blend weight at slot+0x40 from slot+0x44 to slot+0x48 between the ticks at slot+0x34 and slot+0x38. When the end tick is reached the weight snaps to the target and both ticks are cleared. A target of exactly 0 stops the slot.",
+  "stateVar": "slot+0x34, slot+0x38",
+  "sources": [
+    {
+      "function": "d3_UpdateSceneObjectAnimCallback",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectAnimCallback.c",
+      "module": "GOLDTL",
+      "va": "0x00432480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_AttachAnimationToContext",
+      "file": "src/Develop/Units/d3/d3_anim_frames.c",
+      "module": "GOLDTL",
+      "va": "0x00434970",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Update tick (callback argument without bit 31)."
+    },
+    {
+      "name": "t0",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Start tick at slot+0x34."
+    },
+    {
+      "name": "t1",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "End tick at slot+0x38."
+    },
+    {
+      "name": "from",
+      "role": "internal",
+      "type": "int",
+      "init": 1000,
+      "doc": "slot+0x44 in thousandths."
+    },
+    {
+      "name": "to",
+      "role": "internal",
+      "type": "int",
+      "init": 1000,
+      "doc": "slot+0x48 in thousandths."
+    },
+    {
+      "name": "weight",
+      "role": "output",
+      "type": "int",
+      "init": 1000,
+      "doc": "slot+0x40 in thousandths."
+    },
+    {
+      "name": "stop",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Stop flag raised for d3-anim-slot-playback."
+    }
+  ],
+  "events": [
+    {
+      "id": "attach",
+      "label": "d3_AttachAnimationToContext",
+      "doc": "A new animation is bound to the slot."
+    },
+    {
+      "id": "fade-to-zero",
+      "label": "fade towards 0 started",
+      "doc": "The writer of slot+0x34, +0x38, +0x44 and +0x48 is not covered by this machine. Sample values are used."
+    },
+    {
+      "id": "update",
+      "label": "scene update",
+      "doc": "One scene update for the owning object."
+    }
+  ],
+  "initial": "steady",
+  "states": [
+    {
+      "id": "steady",
+      "label": "Steady",
+      "doc": "The animation has a constant influence on the model. slot+0x34 equals slot+0x38."
+    },
+    {
+      "id": "fading",
+      "label": "Fading",
+      "doc": "The animation is being blended in or out: its influence on the model changes a little every update."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "steady",
+      "event": "attach",
+      "actions": [
+        "t0 = 0",
+        "t1 = 0",
+        "from = 1000",
+        "to = 1000",
+        "weight = 1000",
+        "stop = 0"
+      ],
+      "src": "d3_anim_frames.c:189",
+      "doc": "A newly attached animation has full influence and no fade is running."
+    },
+    {
+      "from": "steady",
+      "to": "fading",
+      "event": "fade-to-zero",
+      "actions": [
+        "t0 = now",
+        "t1 = now + 100",
+        "from = weight",
+        "to = 0"
+      ],
+      "doc": "Code asks for the animation to be blended out over a short time, typically when another animation takes over. Start values are examples. Only the test t0 != t1 is native evidence.",
+      "src": "0x004325d9"
+    },
+    {
+      "from": "fading",
+      "to": "steady",
+      "event": "update",
+      "guard": "t1 <= now",
+      "actions": [
+        "weight = to",
+        "t0 = 0",
+        "t1 = 0",
+        "stop = to == 0"
+      ],
+      "src": "0x004325f3",
+      "doc": "The fade time is over. The animation has its final influence, and if that is zero it is stopped."
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "update",
+      "actions": [
+        "weight = from + (to - from) * (now - t0) / (t1 - t0)"
+      ],
+      "src": "0x00432613",
+      "doc": "The fade is under way, so the influence is moved towards the target in proportion to the time passed."
+    }
+  ],
+  "notes": [
+    "The weight is a float in the game. Thousandths are used here to keep integer math."
+  ]
+}

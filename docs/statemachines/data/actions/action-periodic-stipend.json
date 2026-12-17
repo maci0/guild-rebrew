@@ -1,0 +1,133 @@
+{
+  "id": "action-periodic-stipend",
+  "title": "Geldstrafe (fine), kind 0x5b (HE_GELDSTRAFE): daily payments",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A convicted house pays a fine in daily instalments. Kind 0x5b (91), HE_GELDSTRAFE (fine) in he_ActionNames. Every 24 hours it takes f_ac credits from the house, f_b0 times, then frees itself. cm_RequestMoveCredits(-1, house, town, f_ac) names nobody as receiver, so the money leaves the game. The first payment is due 5 minutes after creation.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunPeriodicStipend.c",
+      "function": "he_RunPeriodicStipend",
+      "module": "GOLDTL",
+      "va": "0x00551250",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartPeriodicStipend.c",
+      "function": "he_StartPeriodicStipend",
+      "module": "GOLDTL",
+      "va": "0x00551210",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "repeats_left",
+      "role": "internal",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "doc": "f_b0: remaining repetitions. Set by the creator of the action; 3 is a simulator default."
+    },
+    {
+      "name": "payments",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Instalments taken from the house so far."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunPeriodicStipend(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Repeating",
+      "value": "0",
+      "doc": "The fine is being paid off. One instalment is taken per day."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The fine has been paid or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "repeats_left <= 1",
+      "actions": [
+        "repeats_left--",
+        "payments++"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "he_FreeAction"
+      ],
+      "doc": "The house pays the last instalment and the fine is settled. f_ac credits are taken once more and the counter f_b0 is used up.",
+      "src": "he_RunPeriodicStipend.c:9"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "repeats_left > 1",
+      "actions": [
+        "repeats_left--",
+        "payments++"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "gm_AddTime"
+      ],
+      "doc": "The house pays f_ac credits and the next instalment follows: due time = now + 24 hours.",
+      "src": "he_RunPeriodicStipend.c:29"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunPeriodicStipend.c:25",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunPeriodicStipend.c:32",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "The loop ends when the decremented counter equals 0, so a start value of 0 or less never ends by itself.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer.",
+    "GOLD 0x00549230 and GOLDDETL 0x00537640 have the same size (159 bytes).",
+    "cm_RequestMoveCredits takes the receiver first. The call passes -1 as receiver and the house as payer, so the name he_RunPeriodicStipend is wrong: the house pays."
+  ]
+}

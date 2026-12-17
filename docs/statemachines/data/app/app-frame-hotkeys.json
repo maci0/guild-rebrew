@@ -1,0 +1,361 @@
+{
+  "id": "app-frame-hotkeys",
+  "title": "Frame loop key dispatch",
+  "level": 3,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "Routes io_LastKeyScancode (a DirectInput scan code) to its handler at the end of a frame. The keys are spread over main_RunFrameLoop, main_HandleHotkeyAction and main_ProcessGameHotkeys; several handlers can match in one frame, the machine shows them one at a time.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_HandleHotkeyAction.c",
+      "function": "main_HandleHotkeyAction",
+      "module": "GOLDTL",
+      "va": "0x005924d0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_ProcessGameHotkeys.c",
+      "function": "main_ProcessGameHotkeys",
+      "module": "GOLDTL",
+      "va": "0x00592470",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "key",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "Esc",
+        "16": "Q (0x10)",
+        "28": "Enter (0x1c)",
+        "31": "S (0x1f)",
+        "57": "Space (0x39)",
+        "74": "Numpad - (0x4a)",
+        "78": "Numpad + (0x4e)",
+        "88": "F12 (0x58)",
+        "207": "End (0xcf)"
+      },
+      "doc": "io_LastKeyScancode."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 8447,
+      "doc": "Frame loop flags."
+    },
+    {
+      "name": "in_world_hud",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud."
+    },
+    {
+      "name": "network",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Mode bit 0x04."
+    },
+    {
+      "name": "chat_field_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "tp_d2_SelectedControl == 0."
+    },
+    {
+      "name": "pause_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_PauseMenuOpen."
+    },
+    {
+      "name": "inside_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InsideBuildingActive == 1."
+    },
+    {
+      "name": "at_base_depth",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_FrameLoopDepth == main_BaseFrameLoopDepth and a HUD theme is loaded."
+    },
+    {
+      "name": "shift",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_ShiftKeyDown."
+    }
+  ],
+  "events": [
+    {
+      "id": "key-pressed",
+      "label": "Key in io_LastKeyScancode",
+      "doc": "The keyboard poll reported a key this frame; its scan code selects the hotkey handler."
+    },
+    {
+      "id": "done",
+      "label": "Handler returns",
+      "doc": "The hotkey handler finished and the frame goes on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No key handled",
+      "doc": "No shortcut is being handled; the game waits for the next key."
+    },
+    {
+      "id": "pause-menu",
+      "label": "Pause and options menu",
+      "value": "0x01",
+      "doc": "Music and effects volume drop to one third while d2_RunPauseOptionsMenu runs."
+    },
+    {
+      "id": "chat",
+      "label": "Chat console",
+      "value": "0x1c",
+      "doc": "In a network game Enter opens the chat line so the player can type a message."
+    },
+    {
+      "id": "end-round",
+      "label": "End round or fast-forward",
+      "value": "0xcf",
+      "doc": "Also triggered by a left click on the HUD clock (sv_ActiveSceneDialogId == d2_HudClockRectSlot). See app-round-end-request.",
+      "machine": "app-advance-game-dialog"
+    },
+    {
+      "id": "pause",
+      "label": "Pause game loop",
+      "value": "0x39",
+      "doc": "Space freezes the single player game until the player resumes."
+    },
+    {
+      "id": "screenshot",
+      "label": "Screenshot",
+      "value": "0x1f",
+      "doc": "The current screen is written to a picture file."
+    },
+    {
+      "id": "quicksave",
+      "label": "Quick save",
+      "value": "0x10",
+      "doc": "The game is saved to the quick save slot without a dialog."
+    },
+    {
+      "id": "speed",
+      "label": "Game speed",
+      "value": "0x4e, 0x4a",
+      "machine": "app-game-speed-hotkeys",
+      "doc": "The player changes how fast game time runs."
+    },
+    {
+      "id": "hotkey-help",
+      "label": "Building hotkeys dialog",
+      "value": "0x58",
+      "doc": "A dialog lists the building shortcut keys."
+    },
+    {
+      "id": "bookmark",
+      "label": "Camera bookmark",
+      "doc": "d2_FocusBookmarkSlot runs for every other key. With Shift held, a key that matches one of the 11 entries of main_CameraBookmarks stores the camera with d2_SaveBookmarkSlot."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pause-menu",
+      "event": "key-pressed",
+      "guard": "key == 1 && (flags & 0x2000)",
+      "calls": [
+        "SetMasterVolume",
+        "sb_SetMasterVolume",
+        "d2_RunPauseOptionsMenu"
+      ],
+      "doc": "Esc opens the pause and options menu; the sound is turned down while it is open.",
+      "src": "main_RunFrameLoop.c:486"
+    },
+    {
+      "from": "idle",
+      "to": "chat",
+      "event": "key-pressed",
+      "guard": "key == 0x1c && in_world_hud && network && chat_field_free && (flags & 0x2000)",
+      "calls": [
+        "d2_RunChatConsole"
+      ],
+      "doc": "Enter opens the chat console, only in a network game and when no text field has the focus.",
+      "src": "main_RunFrameLoop.c:499"
+    },
+    {
+      "from": "idle",
+      "to": "end-round",
+      "event": "key-pressed",
+      "guard": "key == 0xcf && in_world_hud && !(flags & 0x10000) && !network",
+      "calls": [
+        "main_RunAdvanceGameDialog",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "End (or a click on the HUD clock) ends the round or starts the fast-forward. Not available in network games.",
+      "src": "main_RunFrameLoop.c:503"
+    },
+    {
+      "from": "idle",
+      "to": "pause",
+      "event": "key-pressed",
+      "guard": "key == 0x39 && in_world_hud && !pause_open && !network && !(flags & 0x8000)",
+      "calls": [
+        "d2_PauseGameLoop"
+      ],
+      "doc": "Space pauses a single player game, unless the pause menu is already open.",
+      "src": "main_RunFrameLoop.c:516"
+    },
+    {
+      "from": "idle",
+      "to": "screenshot",
+      "event": "key-pressed",
+      "guard": "key == 0x1f && in_world_hud && !(flags & 0x300000) && !inside_building",
+      "calls": [
+        "d2_SaveScreenshot"
+      ],
+      "doc": "S takes a screenshot while in the world view.",
+      "src": "main_HandleHotkeyAction.c:24"
+    },
+    {
+      "from": "idle",
+      "to": "quicksave",
+      "event": "key-pressed",
+      "guard": "key == 0x10 && in_world_hud && !(flags & 0x310000) && !inside_building && chat_field_free",
+      "calls": [
+        "ls_QuickSave"
+      ],
+      "doc": "Q quick saves, unless a text field has the focus or saving is suppressed by the loop flags.",
+      "src": "main_HandleHotkeyAction.c:27"
+    },
+    {
+      "from": "idle",
+      "to": "speed",
+      "event": "key-pressed",
+      "guard": "(key == 0x4e || key == 0x4a) && in_world_hud && !(flags & 0x300000) && !inside_building",
+      "calls": [
+        "cm_RequestIncreaseGameSpeed",
+        "cm_SendDecreaseGameSpeed"
+      ],
+      "doc": "Numpad plus or minus changes the game speed.",
+      "src": "main_HandleHotkeyAction.c:30"
+    },
+    {
+      "from": "idle",
+      "to": "hotkey-help",
+      "event": "key-pressed",
+      "guard": "key == 0x58 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building",
+      "calls": [
+        "d2_RunGebHotkeysDialog",
+        "d2_FocusBookmarkSlot"
+      ],
+      "doc": "F12 shows the list of building shortcuts.",
+      "src": "main_ProcessGameHotkeys.c:21"
+    },
+    {
+      "from": "idle",
+      "to": "bookmark",
+      "event": "key-pressed",
+      "guard": "key != 0 && in_world_hud && at_base_depth && (flags & 0x2000) && !(flags & 0x100000) && !inside_building",
+      "calls": [
+        "d2_FocusBookmarkSlot",
+        "d2_SaveBookmarkSlot"
+      ],
+      "doc": "Any other key is tried as a camera bookmark: it jumps to the stored view, or stores the view when Shift is held.",
+      "src": "main_ProcessGameHotkeys.c:24"
+    },
+    {
+      "from": "pause-menu",
+      "to": "idle",
+      "event": "done",
+      "doc": "The pause menu closed; the previous volume is restored.",
+      "src": "main_RunFrameLoop.c:493"
+    },
+    {
+      "from": "chat",
+      "to": "idle",
+      "event": "done",
+      "doc": "The chat line has closed and keys work as shortcuts again.",
+      "src": "main_RunFrameLoop.c:500"
+    },
+    {
+      "from": "end-round",
+      "to": "idle",
+      "event": "done",
+      "doc": "The round end was requested or the fast-forward dialog closed.",
+      "src": "main_RunFrameLoop.c:513"
+    },
+    {
+      "from": "pause",
+      "to": "idle",
+      "event": "done",
+      "doc": "The player resumed the game.",
+      "src": "main_RunFrameLoop.c:518"
+    },
+    {
+      "from": "screenshot",
+      "to": "idle",
+      "event": "done",
+      "doc": "The picture file is written and play goes on.",
+      "src": "main_HandleHotkeyAction.c:25"
+    },
+    {
+      "from": "quicksave",
+      "to": "idle",
+      "event": "done",
+      "doc": "The game is saved to the quick save slot and play goes on.",
+      "src": "main_HandleHotkeyAction.c:28"
+    },
+    {
+      "from": "speed",
+      "to": "idle",
+      "event": "done",
+      "doc": "The speed change was applied or sent.",
+      "src": "main_HandleHotkeyAction.c:57"
+    },
+    {
+      "from": "hotkey-help",
+      "to": "idle",
+      "event": "done",
+      "doc": "The shortcut list was closed.",
+      "src": "main_ProcessGameHotkeys.c:22"
+    },
+    {
+      "from": "bookmark",
+      "to": "idle",
+      "event": "done",
+      "doc": "The bookmark was applied or stored.",
+      "src": "main_ProcessGameHotkeys.c:31"
+    }
+  ],
+  "notes": [
+    "Key names follow the DirectInput keyboard scan code table (DIK_ESCAPE 0x01, DIK_Q 0x10, DIK_RETURN 0x1c, DIK_S 0x1f, DIK_SPACE 0x39, DIK_SUBTRACT 0x4a, DIK_ADD 0x4e, DIK_F12 0x58, DIK_END 0xcf). The code compares raw numbers only.",
+    "In the code a bookmark scan also runs after key 0x58 and for the keys handled elsewhere; the dispatcher shows only the first match.",
+    "main_ProcessGameHotkeys and main_HandleHotkeyAction carry only a GoldDETL ADDRESS comment. functions.tsv lists both in GoldTL as RELOC (0x592470, 0x5924d0)."
+  ]
+}

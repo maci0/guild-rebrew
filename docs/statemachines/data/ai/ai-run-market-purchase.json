@@ -1,0 +1,145 @@
+{
+  "id": "ai-run-market-purchase",
+  "title": "Run: Objekt kaufen (market) and Raum kaufen",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes methods 0x0c (buy goods on the market for the character) and 0x0e (buy a room extension for a building). Both send one purchase at the current season price.",
+  "sources": [
+    {
+      "function": "ai_RunObjektKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunObjektKaufen.c",
+      "module": "GOLDTL",
+      "va": "0x0049c2b0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunRaumKaufen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunRaumKaufen.c",
+      "module": "GOLDTL",
+      "va": "0x00497670",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Kind of the first order: must be 2, goods type and amount.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Raum kaufen only: the building named in the second order exists."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Executed method id or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "run-objekt",
+      "label": "ai_RunObjektKaufen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    },
+    {
+      "id": "run-raum",
+      "label": "ai_RunRaumKaufen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "goods-bought",
+      "label": "Goods bought",
+      "doc": "The character bought the goods from the market named in the second order."
+    },
+    {
+      "id": "room-bought",
+      "label": "Room bought",
+      "doc": "The building received the room item."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "Not a goods order, or the building is gone."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "goods-bought",
+      "event": "run-objekt",
+      "guard": "o1_kind == 2",
+      "actions": [
+        "ret = 0x0c"
+      ],
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "returns": "0x0c",
+      "doc": "The character pays the season price for the goods.",
+      "src": "ai_RunObjektKaufen.c:18"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run-objekt",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The order is not a goods order.",
+      "src": "ai_RunObjektKaufen.c:15"
+    },
+    {
+      "from": "*",
+      "to": "room-bought",
+      "event": "run-raum",
+      "guard": "building_ok && o1_kind == 2",
+      "actions": [
+        "ret = 0x0e"
+      ],
+      "calls": [
+        "gm_SearchTable67",
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "returns": "0x0e",
+      "doc": "The owner buys a room extension for the building.",
+      "src": "ai_RunRaumKaufen.c:22"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run-raum",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The building is gone or the order is not a goods order.",
+      "src": "ai_RunRaumKaufen.c:16"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields."
+  ]
+}

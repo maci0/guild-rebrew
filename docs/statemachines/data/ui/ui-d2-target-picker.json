@@ -1,0 +1,242 @@
+{
+  "id": "ui-d2-target-picker",
+  "title": "Office overview target picker",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal overview of nine office buildings (form special\\amt1) used to pick a person as the target of an action. A picture button opens the office list of that building, the text button opens the tabbed list of all persons. The picker closes once a sub dialog returned a target, unless a callback or query flag 4 keeps it open.",
+  "sources": [
+    {
+      "function": "d2_OpenTargetPicker",
+      "file": "src/Develop/Units/d2.v1/d2_OpenTargetPicker.c",
+      "module": "GOLDTL",
+      "va": "0x005cd440",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "office7_occupied",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_HasOccupiedOfficeType7() returned nonzero. Polled every frame."
+    },
+    {
+      "name": "sub_result",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Value returned by the sub dialog. Nonzero is the picked record."
+    },
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The callback argument is not null."
+    },
+    {
+      "name": "keep_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Query byte +0x14 has bit 4 set: the caller wants the overview to stay open after a pick."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "btn8_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Ninth picture button is clickable (fields +0x5c = 1, +0x1d0 = 3)."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the picked person record, or 0 when nobody was picked."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenTargetPicker(query, title, unused, callback)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "office-button",
+      "label": "One of the nine picture buttons pressed",
+      "doc": "Player input: one of the nine picture buttons pressed."
+    },
+    {
+      "id": "list-button",
+      "label": "Text button pressed",
+      "doc": "List item of window 3 created from text 0x1687."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Sub dialog returns",
+      "doc": "The nested dialog ended and control is back in this loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open",
+      "label": "Office overview open",
+      "entry": [
+        "btn8_enabled = office7_occupied"
+      ],
+      "doc": "The player sees a picture of nine office buildings and a button for the full person list. The ninth building is only clickable while its office is occupied."
+    },
+    {
+      "id": "office-list",
+      "label": "Office list dialog",
+      "doc": "d2_RunOfficeListDialog(order[i], query, title, 0, callback). The overview is hidden."
+    },
+    {
+      "id": "tabbed-list",
+      "label": "Tabbed selection dialog",
+      "doc": "d2_ShowTabbedSelectionDialog(query, title, -1, callback). The overview is hidden."
+    },
+    {
+      "id": "after-sub",
+      "label": "Evaluate sub dialog result",
+      "kind": "choice",
+      "doc": "The game looks at what the sub dialog returned to decide whether the picker is finished."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_AddElementToWindow",
+        "d2_ShowCenteredText"
+      ],
+      "doc": "An action needs a person as target. The overview of the office buildings appears with the action's title.",
+      "src": "0x005cd494"
+    },
+    {
+      "from": "open",
+      "to": "office-list",
+      "event": "office-button",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunOfficeListDialog"
+      ],
+      "doc": "The player clicks one of the office buildings. The overview is hidden and the list of office holders in that building opens.",
+      "src": "0x005cd7d3"
+    },
+    {
+      "from": "open",
+      "to": "tabbed-list",
+      "event": "list-button",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowTabbedSelectionDialog"
+      ],
+      "doc": "The player clicks the list button. The overview is hidden and a tabbed list of all persons opens.",
+      "src": "0x005cd751"
+    },
+    {
+      "from": "office-list",
+      "to": "after-sub",
+      "event": "sub-closed",
+      "actions": [
+        "result = sub_result"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The office list closed. The overview is shown again and the picked person, if any, becomes the result.",
+      "src": "0x005cd7f5"
+    },
+    {
+      "from": "tabbed-list",
+      "to": "after-sub",
+      "event": "sub-closed",
+      "actions": [
+        "result = sub_result"
+      ],
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The tabbed list closed. The overview is shown again and the picked person, if any, becomes the result.",
+      "src": "0x005cd76e"
+    },
+    {
+      "from": "after-sub",
+      "to": "closed",
+      "guard": "result != 0 && !has_callback && !keep_open",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "A person was picked and the caller wants a single answer. The picker closes and returns that person.",
+      "src": "0x005cd778"
+    },
+    {
+      "from": "after-sub",
+      "to": "open",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "Nothing was picked, or the caller's callback or query flag 4 keeps the picker open for another choice. The overview stays on screen.",
+      "src": "0x005cd6d5"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "0x005cd71f"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player dismissed the overview without picking anyone. The picker returns no target.",
+      "src": "0x005cd7ac"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code because the C body has status SIZE_MISMATCH. The loop from 0x005cd6d5 to 0x005cd7ff was read instruction by instruction and matches the C body.",
+    "The button order table maps button index 0..8 to office groups 0, 8, 6, 4, 5, 1, 2, 3, 7 (stores at 0x005cd450).",
+    "The C body leaves button 1 unclickable when query+0x18 is nonzero. That setup loop (0x005cd5fe to 0x005cd69e) was not checked instruction by instruction.",
+    "Wrappers d2_OpenDuelTargetPicker, d2_OpenPaymentTargetPicker, d2_OpenSpionageTargetPicker and d2_OpenStraftatAccusePicker only fill the 0x50 byte query and pass a callback."
+  ]
+}

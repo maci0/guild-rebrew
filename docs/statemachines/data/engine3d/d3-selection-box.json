@@ -1,0 +1,137 @@
+{
+  "id": "d3-selection-box",
+  "title": "Drag selection box",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The rubber band rectangle the player drags in the 3D view to select characters. d3_BeginSelectionBox anchors it at the cursor, the per-frame update moves the free corner, and clearing the flag ends the drag.",
+  "stateVar": "d3_SelectionBoxActive",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_BeginSelectionBox.c",
+      "function": "d3_BeginSelectionBox",
+      "module": "GOLDTL",
+      "va": "0x00534520",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSelectionBox.c",
+      "function": "d3_ClearSelectionBox",
+      "module": "GOLDTL",
+      "va": "0x005345a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
+      "function": "d3_ResetSelectionBox",
+      "module": "GOLD",
+      "va": "0x0052ef00",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
+      "function": "d3_UpdateSelectionBoxHighlights",
+      "module": "GOLD",
+      "va": "0x0052ef10",
+      "status": "NEAR_MATCHING",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ResetSelectionBox.c",
+      "function": "d3_DrawDragSelectionBox",
+      "module": "GOLD",
+      "va": "0x0052f2f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "moves",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of corner updates during the drag."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "d3_BeginSelectionBox()",
+      "doc": "The player pressed the mouse button on the 3D view to start dragging a box."
+    },
+    {
+      "id": "update",
+      "label": "per-frame highlight update",
+      "doc": "Each frame the box follows the cursor and the characters inside are marked."
+    },
+    {
+      "id": "clear",
+      "label": "d3_ClearSelectionBox() or d3_ResetSelectionBox()",
+      "doc": "The drag is over: the button was released or the view changed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No box",
+      "value": "0",
+      "doc": "No drag is in progress; world clicks and camera scrolling work normally."
+    },
+    {
+      "id": "dragging",
+      "label": "Box being dragged",
+      "value": "1",
+      "doc": "A white outline is drawn from the anchor to the cursor. Callers skip hover picking and world click handling while it is up."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "dragging",
+      "event": "begin",
+      "actions": [
+        "moves = 0"
+      ],
+      "doc": "The player pressed the mouse button in the 3D view: both corners are set to the cursor position clamped into the viewport.",
+      "src": "d3_BeginSelectionBox.c:19"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "update",
+      "actions": [
+        "moves += 1"
+      ],
+      "calls": [
+        "gm_GetEntityUiFlags"
+      ],
+      "doc": "The free corner follows the clamped cursor. Each of the 32 scene characters gets its box highlight byte (+0x188) set when it is selectable (UI flag 0x800), in the active scene and its projected bounding box centre lies inside the rectangle.",
+      "src": "d3_ResetSelectionBox.c:32"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "update",
+      "doc": "Without a drag the update does nothing.",
+      "src": "d3_ResetSelectionBox.c:32"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "clear",
+      "doc": "The drag ends (button released or mode left); the outline disappears.",
+      "src": "d3_ClearSelectionBox.c:7"
+    }
+  ],
+  "notes": [
+    "d3_ClearSelectionBox has GOLDTL and GOLDDETL addresses; GOLD has the identical d3_ResetSelectionBox (d3_ResetSelectionBox.c:8).",
+    "The update and draw functions cited are the GOLD ones in d3_ResetSelectionBox.c. d3_UpdateSelectionBoxHighlights and d3_UpdateControllableBoxHighlights are NEAR_MATCHING; their bodies were read in C only and the per-character test is not natively verified.",
+    "The code that applies the selection when the drag ends is not covered by this machine (cut_UpdateCombatSelectionBox.c and sv_UpdateObjectSelection.c read the flag)."
+  ]
+}

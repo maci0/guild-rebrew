@@ -1,0 +1,122 @@
+{
+  "id": "map-game-rules-law",
+  "title": "Crimes, privileges and laws",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Crimes, privileges and laws: the 3 machines of this part of the game and what activates them. A deed, a privilege or a law is checked, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "gm_TryRecordCrime",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
+      "module": "GOLDTL",
+      "va": "0x004f4f60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleLoesegeld.c",
+      "function": "gm_HandleLoesegeld",
+      "module": "GOLDTL",
+      "va": "0x00569a90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
+      "function": "gm_CheckPrivilege",
+      "module": "GOLDTL",
+      "va": "0x004fa5b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-crime-report-attempt",
+      "label": "Crime report attempt",
+      "doc": "A deed, a privilege or a law is checked: Crime report attempt."
+    },
+    {
+      "id": "to-loesegeld-action",
+      "label": "Loesegeld ransom action",
+      "doc": "A deed, a privilege or a law is checked: Loesegeld ransom action."
+    },
+    {
+      "id": "to-privilege-dispatch",
+      "label": "Privileg handler dispatch",
+      "doc": "A deed, a privilege or a law is checked: Privileg handler dispatch."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "crime-report-attempt",
+      "label": "Crime report attempt",
+      "doc": "gm_TryRecordCrime decides whether a deed becomes a Straftat (recorded crime). The law table entry for the deed kind compares its value with the deed parameter, then the culprit can escape notice by a chance roll, and an alibi object halves what is left.",
+      "machine": "crime-report-attempt"
+    },
+    {
+      "id": "loesegeld-action",
+      "label": "Loesegeld ransom action",
+      "doc": "Loesegeld (ransom) action of the Diebesgilde (thieves guild). The entity in +0xac is asked to pay the amount in +0xb4 to the entity in +0xb0. A player answers a popup, an NPC decides by a roll once the due time passes.",
+      "machine": "loesegeld-action"
+    },
+    {
+      "id": "privilege-dispatch",
+      "label": "Privileg handler dispatch",
+      "doc": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
+      "machine": "privilege-dispatch"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "crime-report-attempt",
+      "event": "to-crime-report-attempt",
+      "doc": "A deed, a privilege or a law is checked."
+    },
+    {
+      "from": "crime-report-attempt",
+      "to": "idle",
+      "event": "done",
+      "doc": "Crime report attempt has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "loesegeld-action",
+      "event": "to-loesegeld-action",
+      "doc": "A deed, a privilege or a law is checked."
+    },
+    {
+      "from": "loesegeld-action",
+      "to": "idle",
+      "event": "done",
+      "doc": "Loesegeld ransom action has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "privilege-dispatch",
+      "event": "to-privilege-dispatch",
+      "doc": "A deed, a privilege or a law is checked."
+    },
+    {
+      "from": "privilege-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Privileg handler dispatch has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

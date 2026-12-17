@@ -1,0 +1,224 @@
+{
+  "id": "ui-d2-markup-line-tokens",
+  "title": "Text line drawing tokens",
+  "level": 3,
+  "parent": "ui-d2-markup-text-escapes",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Draws one already laid out text line. Most markup commands were consumed by the layout pass. A few remain in the line as $ tokens and are handled while drawing: tab positions, highlight, and the two bracket symbols.",
+  "sources": [
+    {
+      "function": "d2_RenderMarkupLine",
+      "file": "src/Develop/Units/d2.v1/d2_RenderMarkupLine.c",
+      "module": "GOLDTL",
+      "va": "0x0046b5f0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tok",
+      "role": "input",
+      "type": "int",
+      "init": 84,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "72": "H",
+        "77": "M",
+        "84": "T",
+        "91": "[",
+        "93": "]"
+      },
+      "doc": "Character code of the token letter that follows the $."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "d2_RenderMarkupLine(line)",
+      "doc": "The renderer draws one text line."
+    },
+    {
+      "id": "char",
+      "label": "Ordinary character",
+      "doc": "Any character other than $."
+    },
+    {
+      "id": "dollar",
+      "label": "$ token",
+      "doc": "A token kept from the layout pass."
+    },
+    {
+      "id": "end",
+      "label": "End of line",
+      "doc": "The terminating zero byte."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No line being drawn",
+      "doc": "The line renderer is not running."
+    },
+    {
+      "id": "glyphs",
+      "label": "Drawing glyphs",
+      "doc": "The characters of one laid out line are drawn left to right in the current font and color."
+    },
+    {
+      "id": "token",
+      "label": "Which token?",
+      "doc": "A $ token left in the line by the layout pass was reached. Its letter selects the case.",
+      "kind": "choice"
+    },
+    {
+      "id": "tab",
+      "label": "Tab token ($T)",
+      "doc": "The pen jumps to the x position that the layout pass stored for this tab stop."
+    },
+    {
+      "id": "highlight",
+      "label": "Highlight token ($H)",
+      "doc": "Highlighting is switched for the following glyphs, then the token is skipped like $M."
+    },
+    {
+      "id": "skip",
+      "label": "Skipped token ($M)",
+      "doc": "The token takes no space and draws nothing. What it marks was not decoded."
+    },
+    {
+      "id": "bracket-open",
+      "label": "Opening bracket ($[)",
+      "doc": "Special glyph 0, the opening bracket symbol, is drawn."
+    },
+    {
+      "id": "bracket-close",
+      "label": "Closing bracket ($])",
+      "doc": "Special glyph 1, the closing bracket symbol, is drawn."
+    },
+    {
+      "id": "other",
+      "label": "Other token",
+      "doc": "Any other letter after $ is handled by the default case. Its effect was not decoded."
+    },
+    {
+      "id": "done",
+      "label": "Line drawn",
+      "doc": "The line is on the surface.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "glyphs",
+      "event": "begin",
+      "doc": "A window is redrawn and one of its text lines is drawn.",
+      "src": "0x0046b5f0"
+    },
+    {
+      "from": "glyphs",
+      "to": "glyphs",
+      "event": "char",
+      "doc": "An ordinary character is drawn and the pen advances by its width.",
+      "src": "0x0046b5f0"
+    },
+    {
+      "from": "glyphs",
+      "to": "token",
+      "event": "dollar",
+      "doc": "The line contains a $ token that still matters at draw time.",
+      "src": "0x0046b5f0"
+    },
+    {
+      "from": "token",
+      "to": "tab",
+      "guard": "tok == 84",
+      "doc": "The token letter selects this case. Tab token ($T).",
+      "src": "0x0046b7d0"
+    },
+    {
+      "from": "tab",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b7d0"
+    },
+    {
+      "from": "token",
+      "to": "highlight",
+      "guard": "tok == 72",
+      "doc": "The token letter selects this case. Highlight token ($H).",
+      "src": "0x0046b7dd"
+    },
+    {
+      "from": "highlight",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b7dd"
+    },
+    {
+      "from": "token",
+      "to": "skip",
+      "guard": "tok == 77",
+      "doc": "The token letter selects this case. Skipped token ($M).",
+      "src": "0x0046b7e5"
+    },
+    {
+      "from": "skip",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b7e5"
+    },
+    {
+      "from": "token",
+      "to": "bracket-open",
+      "guard": "tok == 91",
+      "doc": "The token letter selects this case. Opening bracket ($[).",
+      "src": "0x0046b7ec"
+    },
+    {
+      "from": "bracket-open",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b7ec"
+    },
+    {
+      "from": "token",
+      "to": "bracket-close",
+      "guard": "tok == 93",
+      "doc": "The token letter selects this case. Closing bracket ($]).",
+      "src": "0x0046b811"
+    },
+    {
+      "from": "bracket-close",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b811"
+    },
+    {
+      "from": "token",
+      "to": "other",
+      "doc": "No other token matches. Other token.",
+      "src": "0x0046b83b"
+    },
+    {
+      "from": "other",
+      "to": "glyphs",
+      "doc": "The token is handled and drawing continues with the next character.",
+      "src": "0x0046b83b"
+    },
+    {
+      "from": "glyphs",
+      "to": "done",
+      "event": "end",
+      "doc": "The end of the line is reached.",
+      "src": "0x0046b5f0"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status SIZE_MISMATCH). The token switch uses the byte table at 0x0046bba4 and the jump table at 0x0046bb8c with base character 0x48. The case targets were decoded from the tables. The glyph loop and the default case at 0x0046b83b were only skimmed, and the transitions for the glyph loop cite the function start."
+  ]
+}

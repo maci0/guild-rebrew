@@ -1,0 +1,201 @@
+{
+  "id": "ui-d2-kredit-freigabe-dialog",
+  "title": "Kreditfreigabe dialog",
+  "level": 4,
+  "parent": "ui-d2-kredit-geber-dialog",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal credit release dialog of the Geldleihe (money lender). Two controls set the interest value (building field +0x65) and the capital kept in the building. Accept moves the difference between owner and building and writes the field, then closes.",
+  "sources": [
+    {
+      "function": "d2_RunKreditFreigabeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a4bb0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "wants_more",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The chosen capital is above the amount the building holds now (have < r)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "moved",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "owner to building",
+        "2": "building to owner"
+      },
+      "doc": "Direction of cm_RequestMoveCredits."
+    },
+    {
+      "name": "pending_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_PendingTradeCartCostDelta holds have minus the chosen amount while the dialog runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKreditFreigabeDialog(o)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "cancel",
+      "label": "Button action 1",
+      "doc": "The player presses the cancel button of the form."
+    },
+    {
+      "id": "accept",
+      "label": "Button action 2",
+      "doc": "FREIGABE_ACCEPT. GOLD uses action 0."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The lender adjusts the interest setting and how much money the business may lend out. Form locations\\geldleihe\\geldleihe_KreditFreigabe, frame mask 0x677c7. Control it1 ranges 5 to 0x28, control it2 from 0 to the owner's funds."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The settings dialog is gone and the lender overview continues. d2_DestroyForm, d2_PendingTradeCartCostDelta = 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "moved = 0",
+        "close_requested = 0",
+        "pending_shown = 1"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:59",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "gm_QueryEntitySum",
+        "gm_AccumulateTyped2",
+        "d2_SetElementValue"
+      ],
+      "doc": "The lender opens the credit release settings. The money display starts previewing the change."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:73",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:73",
+      "doc": "The lender presses cancel and keeps the old settings."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "guard": "wants_more",
+      "actions": [
+        "moved = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:82",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The lender raises the lending capital. The extra money moves from the owner to the building and the new interest value is stored."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "accept",
+      "actions": [
+        "moved = 2",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:91",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The lender lowers the lending capital. The surplus moves from the building back to the owner and the new interest value is stored. Also taken when the amount is unchanged, with a difference of 0."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "pending_shown = 0"
+      ],
+      "src": "d2_RunKreditFreigabeDialog.c:105",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes and the pending cost preview in the money display is cleared."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunKreditFreigabeDialog.c:72",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLD.d2_RunKreditFreigabeDialog.c holds the same body with the GOLD address. GOLD accepts on button action 0 and reads tables by fixed address.",
+    "This dialog does not call d3_EndCameraAndUiMode. Its caller d2_RunKreditGeberDialog keeps running."
+  ]
+}

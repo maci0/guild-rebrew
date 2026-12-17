@@ -1,0 +1,282 @@
+{
+  "id": "ai-start-betrieb-upgraden",
+  "title": "AI method 0x15 Betrieb upgraden (Credits) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x15: upgrade a workshop (Betrieb) with money. It finds an own building through the favor filter, asks ai_FindMissingBuildingUpgrade for a missing upgrade and delegates the purchase to a sub-method.",
+  "sources": [
+    {
+      "function": "ai_StartBetriebUpgraden",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBetriebUpgraden.c",
+      "module": "GOLDTL",
+      "va": "0x00498e20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "out1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Type byte of the incoming first record. Must be 0."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0xa07d7bb0/1, 0..100) finds a building."
+    },
+    {
+      "name": "upgrade_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindMissingBuildingUpgrade returns nonzero."
+    },
+    {
+      "name": "container",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Container id from ai_FindMissingBuildingUpgrade. -1 means none."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(0x15, entity, 1, ...)."
+    },
+    {
+      "name": "target_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Type of the second request record: 1 = container id, 4 = building id."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBetriebUpgraden. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBetriebUpgraden()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level, not kind 3?",
+      "kind": "choice",
+      "doc": "Workshop upgrades are planned only by the top-level loop and not for entity kind 3 (the meaning of kind 3 is not established; such entities have no residence and use flag bits at +0x1e8 instead)."
+    },
+    {
+      "id": "c-req",
+      "label": "Incoming request empty?",
+      "doc": "Lines 50 and 53 reject a nonzero type for both busy == 0 and busy != 0.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-building",
+      "label": "Building found?",
+      "kind": "choice",
+      "doc": "One of the actor's own business buildings is picked through the favor filter."
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Missing upgrade?",
+      "kind": "choice",
+      "doc": "The building is searched for an upgrade it still lacks."
+    },
+    {
+      "id": "c-target",
+      "label": "Build request",
+      "doc": "b1 = {type 2, item, 1, f 0.44}.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-sub",
+      "label": "Delegate purchase",
+      "kind": "choice",
+      "doc": "The actor lacks a prerequisite, so the callback asks the method table for another method that provides it."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "action_kind != 0 || kind3",
+      "returns": "0",
+      "src": "ai_StartBetriebUpgraden.c:47",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-req",
+      "src": "ai_StartBetriebUpgraden.c:47",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "out1_kind != 0",
+      "returns": "0",
+      "src": "ai_StartBetriebUpgraden.c:50",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-req",
+      "to": "c-building",
+      "src": "ai_StartBetriebUpgraden.c:50",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "!building_found",
+      "calls": [
+        "ai_FindEntityInFavorRange"
+      ],
+      "returns": "0",
+      "src": "ai_StartBetriebUpgraden.c:60",
+      "doc": "The actor does not own the building this action needs."
+    },
+    {
+      "from": "c-building",
+      "to": "c-upgrade",
+      "src": "ai_StartBetriebUpgraden.c:60",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "!upgrade_found",
+      "calls": [
+        "gm_ResolveEntityById",
+        "ai_FindMissingBuildingUpgrade"
+      ],
+      "returns": "0",
+      "src": "ai_StartBetriebUpgraden.c:65",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "c-target",
+      "src": "ai_StartBetriebUpgraden.c:68",
+      "doc": "An upgrade is missing. A purchase request for it is built."
+    },
+    {
+      "from": "c-target",
+      "to": "c-sub",
+      "guard": "container != -1",
+      "actions": [
+        "target_type = 1"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:73",
+      "doc": "The item belongs into a known container of the building, so the request names that container."
+    },
+    {
+      "from": "c-target",
+      "to": "c-sub",
+      "actions": [
+        "target_type = 4"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:78",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-sub",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "src": "ai_StartBetriebUpgraden.c:87",
+      "doc": "Another method can provide the prerequisite. That method and its request records are returned in place of this one."
+    },
+    {
+      "from": "c-sub",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartBetriebUpgraden.c:85",
+      "doc": "No method can provide the prerequisite right now, so the plan is dropped for this turn."
+    }
+  ],
+  "notes": [
+    "ai_StartBetriebUpgraden exists in GOLDTL and GOLDDETL only. The parent id passed to ai_SelectBestMethod is 0x15 itself, so ai_IsMethodActive blocks recursion."
+  ]
+}

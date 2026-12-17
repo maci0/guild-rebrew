@@ -1,0 +1,489 @@
+{
+  "id": "offices-overview",
+  "title": "Offices and court overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "offices",
+  "kind": "dispatcher",
+  "summary": "City offices, council offices and title offices: applying, electing, dismissing and using the privileges of an office, and the crime records and trials that belong to the court.",
+  "sources": [
+    {
+      "function": "gs_RemoveStraftat",
+      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004f5940",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ProcessOfficeElections",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9ee0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gm_CheckZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb220",
+      "status": "EXACT"
+    },
+    {
+      "function": "amt_SpawnHistoricalOfficeHolders",
+      "file": "src/Develop/DieGildeAddOn/game/amt_SpawnHistoricalOfficeHolders.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ad1c0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ApplyForOffice",
+      "file": "src/Develop/DieGildeAddOn/game/amt_ApplyForOffice.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e7d40",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SendOfficeCommand",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8240",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_HandleOfficeSupport",
+      "file": "src/Develop/DieGildeAddOn/game/amt_HandleOfficeSupport.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005dac90",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SendSameOfficeCommand",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8760",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_fio_LoadAemter",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ec520",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_FindOfficeWantingApplicants",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9530",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_UpdateAllOffices",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eafe0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gs_StartCourtTrial",
+      "file": "src/Develop/DieGildeAddOn/game/gs_StartCourtTrial.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005d9ca0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_NominateSpecialOfficeCandidates",
+      "file": "src/Develop/DieGildeAddOn/game/amt_NominateSpecialOfficeCandidates.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ad2e0",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-gs-straftat-record-state",
+      "label": "Crime record state",
+      "doc": "A crime is recorded, expires or goes to court: Crime record state (Straftat)."
+    },
+    {
+      "id": "to-amt-office-election-round",
+      "label": "Daily office election round",
+      "doc": "The day ends and the open city offices are decided: Daily office election round."
+    },
+    {
+      "id": "to-amt-zunft-privileges",
+      "label": "Guild master privileges",
+      "doc": "A guild master uses a privilege: Guild master privileges (three tiers)."
+    },
+    {
+      "id": "to-amt-historical-ruler-lifecycle",
+      "label": "Historical rulers of slots 0x26 and 0x27",
+      "doc": "A ruler slot is empty and the next historical ruler is due: Historical rulers of slots 0x26 and 0x27."
+    },
+    {
+      "id": "to-amt-office-application",
+      "label": "Office application",
+      "doc": "A person applies for a city office: Office application (Amtsbewerbung)."
+    },
+    {
+      "id": "to-amt-office-holder-flags",
+      "label": "Office bytes and title bits of a character",
+      "doc": "An office command changes the record of a person: Office bytes and title bits of a character."
+    },
+    {
+      "id": "to-amt-office-command",
+      "label": "Office command round trip",
+      "doc": "Someone requests a change of an office holder: Office command round trip."
+    },
+    {
+      "id": "to-amt-office-slot-status",
+      "label": "Office slot status",
+      "doc": "An office is taken, given up or put to a vote: Office slot status."
+    },
+    {
+      "id": "to-amt-office-support-privilege",
+      "label": "Office support privilege",
+      "doc": "A person publicly supports an office holder: Office support privilege."
+    },
+    {
+      "id": "to-amt-office-swap",
+      "label": "Office swap between two holders",
+      "doc": "Someone makes two office holders exchange their seats: Office swap between two holders."
+    },
+    {
+      "id": "to-amt-office-table-lifecycle",
+      "label": "Office table lifecycle",
+      "doc": "A world is started, loaded or saved: Office table lifecycle (reset, populate, save, load)."
+    },
+    {
+      "id": "to-amt-office-npc-candidate",
+      "label": "Outside candidates for unwanted offices",
+      "doc": "An unpopular office has too few applicants: Outside candidates for unwanted offices."
+    },
+    {
+      "id": "to-amt-council-office-reconcile",
+      "label": "Round update of the council offices",
+      "doc": "The round ends and the council offices are checked: Round update of the council offices."
+    },
+    {
+      "id": "to-gs-court-trial-start",
+      "label": "Start of a court trial",
+      "doc": "Someone brings an accusation to court: Start of a court trial (Prozess)."
+    },
+    {
+      "id": "to-amt-title-office-cycle",
+      "label": "Title offices 0x23 to 0x25: nominate,",
+      "doc": "A title office is due this year: Title offices 0x23 to 0x25: nominate, vacate, assign."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Offices unchanged",
+      "doc": "Every office keeps its holder and no trial is being prepared."
+    },
+    {
+      "id": "gs-straftat-record-state",
+      "label": "Crime record state",
+      "doc": "State of one of the 512 crime records. A record is created when a crime is committed, counts down while it is active, can be held by a running court action, and is freed when it expires, is pardoned or was tried.",
+      "machine": "gs-straftat-record-state"
+    },
+    {
+      "id": "amt-office-election-round",
+      "label": "Daily office election round",
+      "doc": "Runs once per day from the game loop. It walks the six city office groups from 6 down to 1, drops dismissal motions whose parties are gone, and decides per group whether a human player is involved. Groups without humans are resolved at once by AI votes.",
+      "machine": "amt-office-election-round"
+    },
+    {
+      "id": "amt-zunft-privileges",
+      "label": "Guild master privileges",
+      "doc": "A guild master (council offices 0x1e to 0x21) has three privileges of rising strength. Each has an eligibility check that the menus and the AI call first, and an execution function that marks the privilege as used.",
+      "machine": "amt-zunft-privileges"
+    },
+    {
+      "id": "amt-historical-ruler-lifecycle",
+      "label": "Historical rulers of slots 0x26 and 0x27",
+      "doc": "The two ruler slots (roles 0x26 and 0x27) are filled from a list of historical persons. When a slot is empty and the start year of the next entry is reached a ruler character is created.",
+      "machine": "amt-historical-ruler-lifecycle"
+    },
+    {
+      "id": "amt-office-application",
+      "label": "Office application",
+      "doc": "A character applies for a city office. The client picks the open seat or seats of the role and sends an assign office command. The command check counts the applicant on the seat and stores the applied role in the character.",
+      "machine": "amt-office-application"
+    },
+    {
+      "id": "amt-office-holder-flags",
+      "label": "Office bytes and title bits of a character",
+      "doc": "Office related fields of one character record: held city office, highest office reached, applied office, council office, and title bits.",
+      "machine": "amt-office-holder-flags"
+    },
+    {
+      "id": "amt-office-command",
+      "label": "Office command round trip",
+      "doc": "Every change of an office holder goes through one command. The sender builds a 11 byte request for a slot, the command layer validates it and applies it on all machines, and callers that need the result poll the command status while stepping the command queue.",
+      "machine": "amt-office-command"
+    },
+    {
+      "id": "amt-office-slot-status",
+      "label": "Office slot status",
+      "doc": "Status byte of one office slot (Amt). It tells whether the office is held, under a dismissal motion, vacant and open for applications, or vacant and closed.",
+      "machine": "amt-office-slot-status"
+    },
+    {
+      "id": "amt-office-support-privilege",
+      "label": "Office support privilege",
+      "doc": "A privilege used once per character: the actor publicly backs one office holder. The relation between the actor and that holder rises by 100 and the relation with every other holder of the same office group drops by 20.",
+      "machine": "amt-office-support-privilege"
+    },
+    {
+      "id": "amt-office-swap",
+      "label": "Office swap between two holders",
+      "doc": "A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.",
+      "machine": "amt-office-swap"
+    },
+    {
+      "id": "amt-office-table-lifecycle",
+      "label": "Office table lifecycle",
+      "doc": "Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.",
+      "machine": "amt-office-table-lifecycle"
+    },
+    {
+      "id": "amt-office-npc-candidate",
+      "label": "Outside candidates for unwanted offices",
+      "doc": "Office side of the daily council event: when a low or middle city office is vacant and has at most one applicant, one or two outside candidates are spawned. Each pays an application fee and applies for the office, so that elections do not run dry.",
+      "machine": "amt-office-npc-candidate"
+    },
+    {
+      "id": "amt-council-office-reconcile",
+      "label": "Round update of the council offices",
+      "doc": "Runs once per round from gm_RunRoundUpdate. It checks the seven council offices (roles 0x1c to 0x22): a holder who died, no longer carries the office or changed to a profession outside the range of the office is removed.",
+      "machine": "amt-council-office-reconcile"
+    },
+    {
+      "id": "gs-court-trial-start",
+      "label": "Start of a court trial",
+      "doc": "Turns an accusation into a trial request.",
+      "machine": "gs-court-trial-start"
+    },
+    {
+      "id": "amt-title-office-cycle",
+      "label": "Title offices 0x23 to 0x25: nominate,",
+      "doc": "Cycle that awards one of the three title offices per year. In years not divisible by 4 one title is selected by year modulo 4.",
+      "machine": "amt-title-office-cycle"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gs-straftat-record-state",
+      "event": "to-gs-straftat-record-state",
+      "doc": "A crime is recorded, expires or goes to court."
+    },
+    {
+      "from": "gs-straftat-record-state",
+      "to": "idle",
+      "event": "done",
+      "doc": "Crime record state has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-election-round",
+      "event": "to-amt-office-election-round",
+      "doc": "The day ends and the open city offices are decided."
+    },
+    {
+      "from": "amt-office-election-round",
+      "to": "idle",
+      "event": "done",
+      "doc": "Daily office election round has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-zunft-privileges",
+      "event": "to-amt-zunft-privileges",
+      "doc": "A guild master uses a privilege."
+    },
+    {
+      "from": "amt-zunft-privileges",
+      "to": "idle",
+      "event": "done",
+      "doc": "Guild master privileges has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-historical-ruler-lifecycle",
+      "event": "to-amt-historical-ruler-lifecycle",
+      "doc": "A ruler slot is empty and the next historical ruler is due."
+    },
+    {
+      "from": "amt-historical-ruler-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Historical rulers of slots 0x26 and 0x27 has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-application",
+      "event": "to-amt-office-application",
+      "doc": "A person applies for a city office."
+    },
+    {
+      "from": "amt-office-application",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office application has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-holder-flags",
+      "event": "to-amt-office-holder-flags",
+      "doc": "An office command changes the record of a person."
+    },
+    {
+      "from": "amt-office-holder-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office bytes and title bits of a character has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-command",
+      "event": "to-amt-office-command",
+      "doc": "Someone requests a change of an office holder."
+    },
+    {
+      "from": "amt-office-command",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office command round trip has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-slot-status",
+      "event": "to-amt-office-slot-status",
+      "doc": "An office is taken, given up or put to a vote."
+    },
+    {
+      "from": "amt-office-slot-status",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office slot status has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-support-privilege",
+      "event": "to-amt-office-support-privilege",
+      "doc": "A person publicly supports an office holder."
+    },
+    {
+      "from": "amt-office-support-privilege",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office support privilege has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-swap",
+      "event": "to-amt-office-swap",
+      "doc": "Someone makes two office holders exchange their seats."
+    },
+    {
+      "from": "amt-office-swap",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office swap between two holders has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-table-lifecycle",
+      "event": "to-amt-office-table-lifecycle",
+      "doc": "A world is started, loaded or saved."
+    },
+    {
+      "from": "amt-office-table-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office table lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-office-npc-candidate",
+      "event": "to-amt-office-npc-candidate",
+      "doc": "An unpopular office has too few applicants."
+    },
+    {
+      "from": "amt-office-npc-candidate",
+      "to": "idle",
+      "event": "done",
+      "doc": "Outside candidates for unwanted offices has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-council-office-reconcile",
+      "event": "to-amt-council-office-reconcile",
+      "doc": "The round ends and the council offices are checked."
+    },
+    {
+      "from": "amt-council-office-reconcile",
+      "to": "idle",
+      "event": "done",
+      "doc": "Round update of the council offices has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "gs-court-trial-start",
+      "event": "to-gs-court-trial-start",
+      "doc": "Someone brings an accusation to court."
+    },
+    {
+      "from": "gs-court-trial-start",
+      "to": "idle",
+      "event": "done",
+      "doc": "Start of a court trial has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "amt-title-office-cycle",
+      "event": "to-amt-title-office-cycle",
+      "doc": "A title office is due this year."
+    },
+    {
+      "from": "amt-title-office-cycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Title offices 0x23 to 0x25: nominate, has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

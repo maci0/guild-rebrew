@@ -1,0 +1,236 @@
+{
+  "id": "ui-d2-tutorial-schmiede-hud",
+  "title": "Tutorial Schmiede (smithy) HUD",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop of the smithy used by the tutorial. Every hotspot is registered only when d2_IsTutorialActionAllowed returns 1 for its mask bit; otherwise its handle is reset to 0 in that frame.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTutorialSchmiedeHud.c",
+      "function": "d2_RunTutorialSchmiedeHud",
+      "module": "GOLDTL",
+      "va": "0x0059e430",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "uiFlags",
+      "role": "input",
+      "type": "int",
+      "init": 1536,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+    },
+    {
+      "name": "allowed",
+      "role": "input",
+      "type": "int",
+      "init": 496,
+      "doc": "Set of tutorial action bits for which d2_IsTutorialActionAllowed returns 1: 0x10 storage, 0x20 production, 0x40 staff book, 0x80 master certificate, 0x100 transport."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-lager",
+      "label": "Click contact_LAGER (storage)",
+      "doc": "The player clicks the room object or contact point contact_LAGER (storage)."
+    },
+    {
+      "id": "click-prod",
+      "label": "Click contact_PRODUKTION_SCHMIEDEN",
+      "doc": "The player clicks the room object or contact point contact_PRODUKTION_SCHMIEDEN."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the room object or contact point contact_TRANSPORT."
+    },
+    {
+      "id": "click-personal",
+      "label": "Click ob_PERSONALBUCH (staff book)",
+      "doc": "The player clicks the room object or contact point ob_PERSONALBUCH (staff book)."
+    },
+    {
+      "id": "click-meister",
+      "label": "Click ob_MEISTERBRIEF (master certificate)",
+      "doc": "The player clicks the room object or contact point ob_MEISTERBRIEF (master certificate)."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-lager",
+      "label": "In d2_ShowLagerOptions",
+      "doc": "The player is inside the screen opened by d2_ShowLagerOptions. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-prod",
+      "label": "In d2_RunProduktionDialog",
+      "doc": "The player is inside the screen opened by d2_RunProduktionDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-transport",
+      "label": "In d2_OpenTransportPanel",
+      "doc": "The player is inside the screen opened by d2_OpenTransportPanel. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-personal",
+      "label": "In d2_ShowPersonalbuch",
+      "doc": "The player is inside the screen opened by d2_ShowPersonalbuch. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "in-meister",
+      "label": "In d2_OpenMeisterbriefDialog",
+      "doc": "The player is inside the screen opened by d2_OpenMeisterbriefDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-lager",
+      "event": "click-lager",
+      "guard": "(uiFlags & 0x400) != 0 && (allowed & 0x10) != 0",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_ShowLagerOptions"
+      ],
+      "doc": "The player clicked contact_LAGER (storage) while it is offered, so the game opens d2_ShowLagerOptions on top of the room view.",
+      "src": "d2_RunTutorialSchmiedeHud.c:71"
+    },
+    {
+      "from": "in-lager",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunTutorialSchmiedeHud.c:71"
+    },
+    {
+      "from": "idle",
+      "to": "in-prod",
+      "event": "click-prod",
+      "guard": "(uiFlags & 0x200) != 0 && (allowed & 0x20) != 0",
+      "actions": [
+        "opened = 2"
+      ],
+      "calls": [
+        "d2_RunProduktionDialog"
+      ],
+      "doc": "The player clicked contact_PRODUKTION_SCHMIEDEN while it is offered, so the game opens d2_RunProduktionDialog on top of the room view.",
+      "src": "d2_RunTutorialSchmiedeHud.c:74"
+    },
+    {
+      "from": "in-prod",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunTutorialSchmiedeHud.c:74"
+    },
+    {
+      "from": "idle",
+      "to": "in-transport",
+      "event": "click-transport",
+      "guard": "(uiFlags & 0x400) != 0 && (allowed & 0x100) != 0",
+      "actions": [
+        "opened = 3"
+      ],
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "The player clicked contact_TRANSPORT while it is offered, so the game opens d2_OpenTransportPanel on top of the room view.",
+      "src": "d2_RunTutorialSchmiedeHud.c:77"
+    },
+    {
+      "from": "in-transport",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunTutorialSchmiedeHud.c:77"
+    },
+    {
+      "from": "idle",
+      "to": "in-personal",
+      "event": "click-personal",
+      "guard": "(uiFlags & 0x400) != 0 && (allowed & 0x40) != 0",
+      "actions": [
+        "opened = 4"
+      ],
+      "calls": [
+        "d2_ShowPersonalbuch"
+      ],
+      "doc": "The player clicked ob_PERSONALBUCH (staff book) while it is offered, so the game opens d2_ShowPersonalbuch on top of the room view.",
+      "src": "d2_RunTutorialSchmiedeHud.c:80"
+    },
+    {
+      "from": "in-personal",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunTutorialSchmiedeHud.c:80"
+    },
+    {
+      "from": "idle",
+      "to": "in-meister",
+      "event": "click-meister",
+      "guard": "(uiFlags & 0x200) != 0 && (allowed & 0x80) != 0",
+      "actions": [
+        "opened = 5"
+      ],
+      "calls": [
+        "d2_OpenMeisterbriefDialog"
+      ],
+      "doc": "The player clicked ob_MEISTERBRIEF (master certificate) while it is offered, so the game opens d2_OpenMeisterbriefDialog on top of the room view.",
+      "src": "d2_RunTutorialSchmiedeHud.c:83"
+    },
+    {
+      "from": "in-meister",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunTutorialSchmiedeHud.c:83"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunTutorialSchmiedeHud.c:34"
+    }
+  ],
+  "notes": [
+    "d2_ClearStatusTextSlots runs again after the loop ends (line 88).",
+    "d2_OpenContactEinkaufPanel(e) runs at the end of every frame."
+  ]
+}

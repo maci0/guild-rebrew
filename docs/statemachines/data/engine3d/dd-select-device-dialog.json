@@ -1,0 +1,235 @@
+{
+  "id": "dd-select-device-dialog",
+  "title": "Display device selection dialog (Gold)",
+  "level": 2,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Gold only: a Windows dialog in which the player picks the DirectDraw driver (combo 0x66) and the Direct3D device on it (combo 0x67). Changing the driver refills the device list. Closing the dialog stores both choices as GUID strings in the registry key dd_vesa. In a second mode the driver is fixed and only the device can be chosen.",
+  "stateVar": "dd_LastDriver, dialog lifetime",
+  "sources": [
+    {
+      "function": "dd_SelectDeviceDialogProc",
+      "file": "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c",
+      "module": "GOLD",
+      "va": "0x0041c830",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "device_only",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "DialogArgument4 is nonzero: a DirectDraw object already exists and only the device is chosen."
+    },
+    {
+      "name": "sel",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Selected index of the driver combo."
+    },
+    {
+      "name": "last",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 7,
+      "doc": "dd_LastDriver: driver index whose devices are listed."
+    },
+    {
+      "name": "key_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_OpenRegistryKey(dd_vesa, 2) succeeded."
+    },
+    {
+      "name": "saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The choices were written to the registry."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "WM_INITDIALOG",
+      "doc": "Windows creates the dialog."
+    },
+    {
+      "id": "driver-changed",
+      "label": "WM_COMMAND 0x66",
+      "doc": "The driver combo reports a change, or the dialog sends this message to itself during setup."
+    },
+    {
+      "id": "ok",
+      "label": "WM_COMMAND 1 (OK)",
+      "doc": "The player presses the default button."
+    },
+    {
+      "id": "close",
+      "label": "WM_CLOSE",
+      "doc": "The dialog is asked to close, by the player or by its own OK handling."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Not set up",
+      "doc": "The dialog window exists but its lists are empty."
+    },
+    {
+      "id": "choosing",
+      "label": "Choosing driver and device",
+      "doc": "The player sees both lists. The device list shows the devices of the selected driver."
+    },
+    {
+      "id": "choosing-device",
+      "label": "Choosing device only",
+      "doc": "The driver list is greyed out, the title bar is removed and the mouse cursor is forced visible. Only the device can be chosen."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "doc": "The dialog ended with result 0 and the mouse cursor is hidden again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "choosing-device",
+      "event": "init",
+      "guard": "device_only",
+      "calls": [
+        "GetDlgItem",
+        "SetWindowTextA",
+        "EnableWindow",
+        "ShowCursor",
+        "EnumDevices",
+        "SendMessageA",
+        "BringWindowToTop"
+      ],
+      "doc": "The devices of the existing Direct3D object are listed. The last device without flag bit 4 is preselected.",
+      "src": "dd_SelectDeviceDialogProc.c:181"
+    },
+    {
+      "from": "created",
+      "to": "choosing",
+      "event": "init",
+      "actions": [
+        "last = 0"
+      ],
+      "calls": [
+        "GetDlgItem",
+        "SetWindowTextA",
+        "SendMessageA",
+        "BringWindowToTop"
+      ],
+      "doc": "All enumerated drivers are listed as description (name), the first is selected, and a driver change is sent to fill the device list.",
+      "src": "dd_SelectDeviceDialogProc.c:217"
+    },
+    {
+      "from": "choosing",
+      "to": "choosing",
+      "event": "driver-changed",
+      "guard": "sel != last",
+      "actions": [
+        "last = sel"
+      ],
+      "calls": [
+        "DirectDrawCreate",
+        "QueryInterface",
+        "EnumDevices",
+        "Release",
+        "SendMessageA"
+      ],
+      "doc": "Another graphics card was picked. A temporary DirectDraw object is created for it, its Direct3D devices are enumerated into the device list, and the object is released.",
+      "src": "dd_SelectDeviceDialogProc.c:109"
+    },
+    {
+      "from": "choosing",
+      "to": "choosing",
+      "event": "ok",
+      "calls": [
+        "PostMessageA"
+      ],
+      "doc": "OK only posts a close request to the dialog.",
+      "src": "dd_SelectDeviceDialogProc.c:169"
+    },
+    {
+      "from": "choosing-device",
+      "to": "choosing-device",
+      "event": "ok",
+      "calls": [
+        "PostMessageA"
+      ],
+      "doc": "OK only posts a close request to the dialog.",
+      "src": "dd_SelectDeviceDialogProc.c:169"
+    },
+    {
+      "from": "choosing",
+      "to": "closed",
+      "event": "close",
+      "guard": "key_ok",
+      "actions": [
+        "saved = 1"
+      ],
+      "calls": [
+        "io_OpenRegistryKey",
+        "d3_FormatGuid",
+        "io_WriteRegistryString",
+        "io_CloseRegistryKey",
+        "ShowCursor",
+        "EndDialog"
+      ],
+      "doc": "The driver GUID is stored as dd_Guid and the device GUID as d3d_Guid. A driver or device without a GUID is stored as all zeros.",
+      "src": "dd_SelectDeviceDialogProc.c:239"
+    },
+    {
+      "from": "choosing-device",
+      "to": "closed",
+      "event": "close",
+      "guard": "key_ok",
+      "actions": [
+        "saved = 1"
+      ],
+      "calls": [
+        "io_OpenRegistryKey",
+        "d3_FormatGuid",
+        "io_WriteRegistryString",
+        "io_CloseRegistryKey",
+        "ShowCursor",
+        "EndDialog"
+      ],
+      "doc": "Only the device GUID is stored as d3d_Guid. The driver entry is left alone.",
+      "src": "dd_SelectDeviceDialogProc.c:253"
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "close",
+      "calls": [
+        "ShowCursor",
+        "EndDialog"
+      ],
+      "doc": "The registry key could not be opened, so the dialog closes without saving.",
+      "src": "dd_SelectDeviceDialogProc.c:269"
+    }
+  ],
+  "notes": [
+    "The device preselection picks the last listed device whose flag byte has bit 4 clear (line 161). What the bit means comes from dd_ExtractDeviceCaps and was not traced.",
+    "A driver change to the already listed driver returns at once (line 106).",
+    "Error strings name the original file D:\\develop\\Units\\dd_vesa\\Dd_vesa.c, lines 889 to 947.",
+    "The TL builds use Direct3D 8 and have no such dialog. See d3-display-adapter-enumeration.",
+    "The driver list comes from dd-driver-enumeration."
+  ]
+}

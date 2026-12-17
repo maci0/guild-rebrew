@@ -1,0 +1,712 @@
+{
+  "id": "ai-meister-trade",
+  "title": "AI Meister trade pass",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Trade logic of the AI Meister (workshop master) of one building. ai_MeisterTrade stages surplus goods for sale, runs a pricing pass once per odd game hour, then walks the building's trade carts: it empties each cart, loads goods to sell, lists up to three purchases and sends a kind 0x0b trade message. The Lager (warehouse) master uses ai_MeisterTradeFernEinkauf or ai_RebalanceCityStock instead, and ai_BuyStallGoods handles building upkeep purchases.",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CalcMeisterLager",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CalcMeisterLager.c",
+      "module": "GOLDTL",
+      "va": "0x00482f20",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_BuyStallGoods",
+      "file": "src/Develop/DieGildeAddOn/game/ai_BuyStallGoods.c",
+      "module": "GOLDTL",
+      "va": "0x00487470",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "278": "0x116 general trade"
+      },
+      "doc": "Word at offset 0 of the second argument of ai_MeisterTrade. 0x116 hands the whole call to ai_MeisterTradeAllgemein."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "min": 0,
+      "max": 23,
+      "doc": "Low word of gm_GameTimeHour (0x7f4c04)."
+    },
+    {
+      "name": "price_latch",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x200 of the Meister entity field +0x1b4. Set while the hour is odd, cleared on an even hour."
+    },
+    {
+      "name": "cart_for_this_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Cart field +0x1c equals the entity id of the Meister's home building."
+    },
+    {
+      "name": "cart_byte12",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Unsigned byte +0x12 of the cart object. Below 0x21 the cart gets a kind 0x10 message instead of trade."
+    },
+    {
+      "name": "unload_action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 0xb, 3, building id) finds an action record whose field +0xac is this cart's entity id."
+    },
+    {
+      "name": "active_trades",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Result of he_CountActiveTradeActions."
+    },
+    {
+      "name": "max_trades",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 5,
+      "max": 16,
+      "doc": "Result of ai_GetMaxActiveTradeActions."
+    },
+    {
+      "name": "sale_lines",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Sale lines loaded onto the cart in the route and load steps (message ids at +0x7c, at most 3)."
+    },
+    {
+      "name": "purchase_lines",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "ai_ResourceRequests records with requested (+0x14) nonzero and a supplier (+0x08), at most 3 (message ids at +0x82)."
+    },
+    {
+      "name": "abort_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_MeisterTradeAbortFlag (0x100b0a4). Nonzero suppresses the kind 0x0b message."
+    },
+    {
+      "name": "lager_resource_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "ai_ResourceCount as seen by ai_CalcMeisterLager."
+    },
+    {
+      "name": "lager_goods_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "ai_ProductionGoodsCount as seen by ai_CalcMeisterLager."
+    },
+    {
+      "name": "lager_prefers_fern",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Result of the weighted comparison at ai_CalcMeisterLager.c:141 between the first resource request and the first goods plan."
+    },
+    {
+      "name": "routine",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "ai_MeisterTrade",
+        "2": "ai_MeisterTradeAllgemein",
+        "3": "ai_MeisterTradeFernEinkauf",
+        "4": "ai_RebalanceCityStock",
+        "5": "ai_BuyStallGoods"
+      },
+      "doc": "Trade routine that ran last."
+    },
+    {
+      "name": "priced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The pricing pass ran in this call."
+    },
+    {
+      "name": "msg_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "16": "0x10 cart message",
+        "11": "0x0b trade"
+      },
+      "doc": "Byte +4 of the last 0xf8 byte message sent through cm_SendCopyEntityData for the current cart."
+    },
+    {
+      "name": "msg_skip",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x9d of the trade message. Set when active_trades is above max_trades."
+    },
+    {
+      "name": "dispatched",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "ai_DispatchedTradeCount (0x772620), incremented after each kind 0x0b message."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_MeisterTrade."
+    }
+  ],
+  "events": [
+    {
+      "id": "call-trade",
+      "label": "ai_MeisterTrade(o, bld)",
+      "doc": "One call from a building master routine."
+    },
+    {
+      "id": "next-cart",
+      "label": "next cart found",
+      "doc": "gm_QueryEntities or gm_NextEntityQueryMatch returns another cart object of the home building."
+    },
+    {
+      "id": "no-more-carts",
+      "label": "cart query returns 0",
+      "doc": "The cart query is exhausted."
+    },
+    {
+      "id": "call-lager-trade",
+      "label": "ai_CalcMeisterLager trade choice",
+      "doc": "The Lager (warehouse) master reaches its trade step."
+    },
+    {
+      "id": "call-buy-stall-goods",
+      "label": "ai_BuyStallGoods(actor)",
+      "doc": "One call from a building master routine."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "Between calls. price_latch and dispatched persist."
+    },
+    {
+      "id": "route",
+      "label": "Check request type",
+      "kind": "choice",
+      "doc": "The request word decides whether this is the general trade variant (0x116) or the normal workshop trade."
+    },
+    {
+      "id": "allgemein",
+      "label": "General trade (0x116)",
+      "machine": "ai-meister-trade-allgemein",
+      "doc": "The master trades by the general rules instead of the normal workshop rules. ai_MeisterTradeAllgemein runs the whole pass and its result is returned."
+    },
+    {
+      "id": "stage-surplus",
+      "label": "Stage surplus resources",
+      "doc": "For each ai_ResourceRequests record with (flags & 6) == 0 and (flags & 8) != 0 whose stock (+0x28) is above a third of gm_GetStorageSlotCapacity: sell quantity (+0x18) = stock, or stock / 2 when the home building prototype category is 0x16."
+    },
+    {
+      "id": "price-gate",
+      "label": "Odd hour and latch clear?",
+      "kind": "choice",
+      "machine": "ai-meister-trade-price-latch",
+      "doc": "Sale amounts are decided only once in every odd game hour; the latch remembers that it was done."
+    },
+    {
+      "id": "price-pass",
+      "label": "Pricing pass",
+      "machine": "ai-meister-trade-price-pass",
+      "doc": "The master decides how much of each finished good he wants to sell. The amounts go into the sell quantities (+0x44) in ai_ProductionGoodsPlans."
+    },
+    {
+      "id": "collect-stock",
+      "label": "Collect store lanes",
+      "doc": "The master looks at what lies in the building's store. gm_CollectBuildingStock is called twice for the home building, with mode 1 and mode 0."
+    },
+    {
+      "id": "mark-lanes",
+      "label": "Mark store lanes",
+      "doc": "For each resource request with (flags & 6) != 0 whose store object exists and has field +0x1c != 4, an attribute change sets it to 4. For home building categories 0x0b, 0x0c and 0x0d, each goods plan with (flags & 6) == 0 whose store object has field +0x1c != 0 gets it set to 0."
+    },
+    {
+      "id": "cart-loop",
+      "label": "Cart loop",
+      "doc": "Waits for the next object from gm_QueryEntities(home +0x5d, 3, 6, 4, 0x1d, 3, owner slot)."
+    },
+    {
+      "id": "cart-check",
+      "label": "Check cart",
+      "kind": "choice",
+      "doc": "One cart of the query is examined: it must belong to this building, be in good condition and not be on a trip already."
+    },
+    {
+      "id": "cart-service",
+      "label": "Send kind 0x10 message",
+      "entry": [
+        "msg_type = 0x10"
+      ],
+      "doc": "Message with type 0x10, time stamp plus 10 through gm_AddTime, +0x58 cart id, +0x64 = 5 and +0x5c = 100 minus cart byte +0x12. The loop then advances without the query resync."
+    },
+    {
+      "id": "unload-cart",
+      "label": "Unload cart",
+      "machine": "ai-meister-trade-cart-unload",
+      "doc": "Every cart goods position is moved into the store or sold."
+    },
+    {
+      "id": "route-stock",
+      "label": "Route other store goods",
+      "doc": "Store goods that appear in neither ai_ProductionGoodsPlans nor ai_ResourceRequests are loaded onto the cart as sale lines while fewer than 3 exist. A lane emptied this way is cleared with cm_RequestClearLagerslot. The pass runs over both collected lane sets."
+    },
+    {
+      "id": "load-staged",
+      "label": "Load staged sell quantities",
+      "machine": "ai-meister-trade-sell-quantity",
+      "doc": "Goods plans with a sell quantity (+0x44), then resource requests with a sell quantity (+0x18), are loaded onto free or matching cart lanes while fewer than 3 sale lines exist. A resource good without a city holder (gm_FindCityItemHolder == 0) is sold directly and its quantity zeroed."
+    },
+    {
+      "id": "collect-purchases",
+      "label": "List purchases",
+      "doc": "Each resource request with requested (+0x14) != 0 and a supplier becomes a purchase line: goods id, supplier entity id, quantity min(cart capacity, requested). requested is zeroed. Stops at 3 lines."
+    },
+    {
+      "id": "send-gate",
+      "label": "Anything to send?",
+      "kind": "choice",
+      "machine": "ai-meister-trade-dispatch-counter",
+      "doc": "The cart has been filled and its purchases listed. A trip is only worth sending when there is at least one line."
+    },
+    {
+      "id": "send-trade",
+      "label": "Send kind 0x0b trade message",
+      "entry": [
+        "msg_type = 0x0b",
+        "dispatched++"
+      ],
+      "doc": "Message with type 0x0b, +0x58 cart id, +0x5c first sale target or else first purchase supplier, +0x60 Meister entity id."
+    },
+    {
+      "id": "lager-choice",
+      "label": "Lager: pick trade routine",
+      "kind": "choice",
+      "doc": "The warehouse master (Lager) compares what it lacks with what it has in excess to choose between buying and selling."
+    },
+    {
+      "id": "lager-fern",
+      "label": "Fern-Einkauf (long distance purchase)",
+      "machine": "ai-meister-trade-fern-einkauf",
+      "entry": [
+        "routine = 3"
+      ],
+      "doc": "The warehouse master sends carts mainly to buy goods it needs, and sells on the same trip."
+    },
+    {
+      "id": "lager-rebalance",
+      "label": "Rebalance city stock",
+      "machine": "ai-rebalance-city-stock",
+      "entry": [
+        "routine = 4"
+      ],
+      "doc": "The warehouse master sends carts mainly to sell its surplus, and buys on the same trip."
+    },
+    {
+      "id": "stall-goods",
+      "label": "Building upkeep purchases",
+      "machine": "ai-buy-stall-goods",
+      "entry": [
+        "routine = 5"
+      ],
+      "doc": "The master pays for repairs of its building and buys a missing building component."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "call-trade",
+      "actions": [
+        "msg_type = 0",
+        "msg_skip = 0",
+        "priced = 0",
+        "ret = 0",
+        "routine = 1"
+      ],
+      "src": "0x00489a70",
+      "doc": "A workshop master starts its trade pass."
+    },
+    {
+      "from": "route",
+      "to": "allgemein",
+      "guard": "request_type == 0x116",
+      "actions": [
+        "routine = 2"
+      ],
+      "calls": [
+        "ai_MeisterTradeAllgemein"
+      ],
+      "src": "0x00489a82",
+      "doc": "The request asks for the general trade variant, which handles the whole pass."
+    },
+    {
+      "from": "route",
+      "to": "stage-surplus",
+      "src": "0x00489a9d",
+      "doc": "Normal workshop trade: begin by looking for surplus raw materials."
+    },
+    {
+      "from": "allgemein",
+      "to": "idle",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "result of ai_MeisterTradeAllgemein",
+      "src": "0x00489a8e",
+      "doc": "The general variant has handled all carts."
+    },
+    {
+      "from": "stage-surplus",
+      "to": "price-gate",
+      "calls": [
+        "gm_GetStorageSlotCapacity"
+      ],
+      "src": "0x00489b20",
+      "doc": "Every resource with stock above a third of its storage space is now up for sale."
+    },
+    {
+      "from": "price-gate",
+      "to": "price-pass",
+      "guard": "hour % 2 == 1 && !price_latch",
+      "src": "0x00489b48",
+      "doc": "An odd hour whose pricing has not been done: decide what to sell."
+    },
+    {
+      "from": "price-gate",
+      "to": "collect-stock",
+      "guard": "hour % 2 == 1",
+      "actions": [
+        "price_latch = 1"
+      ],
+      "src": "0x00489eaf",
+      "doc": "The pricing was already done in this odd hour; the amounts still stand."
+    },
+    {
+      "from": "price-gate",
+      "to": "collect-stock",
+      "actions": [
+        "price_latch = 0"
+      ],
+      "src": "0x00489ebd",
+      "doc": "Even hour: no pricing, and the latch is released for the next odd hour."
+    },
+    {
+      "from": "price-pass",
+      "to": "collect-stock",
+      "actions": [
+        "price_latch = 1",
+        "priced = 1"
+      ],
+      "src": "0x00489eaf",
+      "doc": "Sale amounts are set and the latch blocks another pricing this hour."
+    },
+    {
+      "from": "collect-stock",
+      "to": "mark-lanes",
+      "calls": [
+        "gm_CollectBuildingStock"
+      ],
+      "src": "0x00489eda",
+      "doc": "The master knows what lies in the store."
+    },
+    {
+      "from": "mark-lanes",
+      "to": "cart-loop",
+      "calls": [
+        "gm_QueryEntities",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "0x0048a03a",
+      "doc": "The store lanes are marked as resource or goods lanes; the carts can be handled."
+    },
+    {
+      "from": "cart-loop",
+      "to": "idle",
+      "event": "no-more-carts",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "src": "0x0048a04a",
+      "doc": "The building has no more carts; the trade pass is over."
+    },
+    {
+      "from": "cart-loop",
+      "to": "cart-check",
+      "event": "next-cart",
+      "actions": [
+        "msg_type = 0",
+        "msg_skip = 0"
+      ],
+      "src": "0x0048b205",
+      "doc": "The next cart is looked at with an empty message."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-loop",
+      "guard": "!cart_for_this_building",
+      "src": "0x0048a061",
+      "doc": "The cart belongs to another building of the owner and is left alone."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-service",
+      "guard": "cart_byte12 < 0x21",
+      "src": "0x0048a06b",
+      "doc": "The cart's condition is below 33: it is sent to repair (Objekt-Reparatur, action 0x10) instead of trading."
+    },
+    {
+      "from": "cart-check",
+      "to": "cart-loop",
+      "guard": "unload_action_exists",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "src": "0x0048a145",
+      "doc": "The cart already has a running trade trip for this building; it is left alone."
+    },
+    {
+      "from": "cart-check",
+      "to": "unload-cart",
+      "actions": [
+        "msg_skip = active_trades > max_trades"
+      ],
+      "calls": [
+        "he_CountActiveTradeActions",
+        "ai_GetMaxActiveTradeActions",
+        "gm_CalcEntityInventoryStats"
+      ],
+      "src": "0x0048a179",
+      "doc": "The cart is fit for a trip. It is marked to be skipped when more trade trips run than the town allows."
+    },
+    {
+      "from": "cart-service",
+      "to": "cart-loop",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048a118",
+      "doc": "The repair is ordered; the next cart follows."
+    },
+    {
+      "from": "unload-cart",
+      "to": "route-stock",
+      "src": "0x0048a83f",
+      "doc": "The cart is empty; it can be filled with goods to sell."
+    },
+    {
+      "from": "route-stock",
+      "to": "load-staged",
+      "calls": [
+        "cm_SendSellObjekt",
+        "cm_RequestClearLagerslot"
+      ],
+      "src": "0x0048ac99",
+      "doc": "Goods the workshop neither makes nor needs are on the cart; next come the planned sales."
+    },
+    {
+      "from": "load-staged",
+      "to": "collect-purchases",
+      "calls": [
+        "cm_SendSellObjekt",
+        "gm_FindCityItemHolder"
+      ],
+      "src": "0x0048b006",
+      "doc": "The cart holds up to three goods to sell; next come the purchases."
+    },
+    {
+      "from": "collect-purchases",
+      "to": "send-gate",
+      "src": "0x0048b06d",
+      "doc": "Up to three purchases are listed for the trip."
+    },
+    {
+      "from": "send-gate",
+      "to": "cart-loop",
+      "guard": "sale_lines + purchase_lines == 0",
+      "doc": "Nothing was loaded and nothing is to be bought; the cart stays at home.",
+      "src": "0x0048b073"
+    },
+    {
+      "from": "send-gate",
+      "to": "cart-loop",
+      "guard": "abort_flag",
+      "src": "0x0048b1a5",
+      "doc": "The global abort flag is set, so the prepared trip is not sent."
+    },
+    {
+      "from": "send-gate",
+      "to": "send-trade",
+      "src": "0x0048b1a7",
+      "doc": "The trip is released; the message is filled in and sent."
+    },
+    {
+      "from": "send-trade",
+      "to": "cart-loop",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "0x0048b1ac",
+      "doc": "The trade trip (action 0x0b, HE_AI_WATCH_TRANSPORT) is ordered and counted; the next cart follows."
+    },
+    {
+      "from": "idle",
+      "to": "lager-choice",
+      "event": "call-lager-trade",
+      "actions": [
+        "routine = 0"
+      ],
+      "src": "ai_CalcMeisterLager.c:139",
+      "doc": "The warehouse master starts its trade."
+    },
+    {
+      "from": "lager-choice",
+      "to": "lager-fern",
+      "guard": "lager_resource_count != 0 && lager_goods_count != 0 && lager_prefers_fern",
+      "calls": [
+        "ai_MeisterTradeFernEinkauf"
+      ],
+      "src": "ai_CalcMeisterLager.c:142",
+      "doc": "It needs goods and has surplus, and the comparison says buying is more urgent."
+    },
+    {
+      "from": "lager-choice",
+      "to": "lager-rebalance",
+      "guard": "lager_resource_count != 0 && lager_goods_count != 0",
+      "calls": [
+        "ai_RebalanceCityStock"
+      ],
+      "src": "ai_CalcMeisterLager.c:145",
+      "doc": "It needs goods and has surplus, and the comparison says selling is worth more."
+    },
+    {
+      "from": "lager-choice",
+      "to": "lager-fern",
+      "guard": "lager_resource_count != 0",
+      "calls": [
+        "ai_MeisterTradeFernEinkauf"
+      ],
+      "src": "ai_CalcMeisterLager.c:149",
+      "doc": "The warehouse lacks goods and has no surplus, so its carts go out to buy."
+    },
+    {
+      "from": "lager-choice",
+      "to": "lager-rebalance",
+      "guard": "lager_goods_count != 0",
+      "calls": [
+        "ai_RebalanceCityStock"
+      ],
+      "src": "ai_CalcMeisterLager.c:153",
+      "doc": "The warehouse lacks nothing but has too much of some goods, so its carts go out to sell them."
+    },
+    {
+      "from": "lager-choice",
+      "to": "idle",
+      "src": "ai_CalcMeisterLager.c:152",
+      "doc": "It neither needs nor has anything; no trade."
+    },
+    {
+      "from": "lager-fern",
+      "to": "idle",
+      "src": "ai_CalcMeisterLager.c:142",
+      "doc": "The purchase trips are handled."
+    },
+    {
+      "from": "lager-rebalance",
+      "to": "idle",
+      "src": "ai_CalcMeisterLager.c:145",
+      "doc": "The sales trips are handled."
+    },
+    {
+      "from": "idle",
+      "to": "stall-goods",
+      "event": "call-buy-stall-goods",
+      "calls": [
+        "ai_BuyStallGoods"
+      ],
+      "src": "ai_BuyStallGoods.c:44",
+      "doc": "A building master checks repair and components during its pass."
+    },
+    {
+      "from": "stall-goods",
+      "to": "idle",
+      "src": "ai_BuyStallGoods.c:217",
+      "doc": "The building has been repaired and completed as far as the master's budget and the goods on sale permit. The master returns to other work."
+    }
+  ],
+  "notes": [
+    "The control skeleton of ai_MeisterTrade was read from GOLDTL 0x489a70 to 0x48b216: every branch, call target and global reference. Float comparison senses inside the pricing pass were not decoded instruction by instruction, see ai-meister-trade-price-pass.",
+    "ai_MeisterTrade does not call ai_DispatchMeisterAction or ai_CancelBlockedActions and uses no action context array. It sends its results directly with cm_SendSellObjekt, cm_RequestClearLagerslot, cm_RequestChangeAttribute and cm_SendCopyEntityData.",
+    "Goods tables: ai_ResourceRequests at 0x100b0c0 (0x40 bytes per record, count ai_ResourceCount at 0x100b0a8, flags at +0x3c) and ai_ProductionGoodsPlans at 0x100d0c0 (0x58 bytes per record, count ai_ProductionGoodsCount at 0x100b0ac, flags at +0x54). The trade functions only read the flags: mask 6 (bits 2 and 4) and bit 8 in the staging and pricing steps, bit 2 of a resource request in the cart unload. They write the sell quantity fields (+0x18 and +0x44) and zero requested (+0x14). The flag writers are outside this machine (ai_CollectBuildingGoodsPlan writes 0x24, 0x204, 0x404 and 0x40).",
+    "Native direct callers of ai_MeisterTrade in GOLDTL, found by scanning for call instructions: ai_UpdateMeisterBuilding (0x47eb2e, 0x47eba1), ai_StartMeisterProduction (0x47f672, 0x47f691), ai_RunResourceMaster (0x4802f0, 0x480316), ai_CalcMeisterWache (0x480395), ai_CalcMeisterDiebe (0x4814cb), ai_CalcMeisterRaeuber (0x48242c), ai_PlanMasterProduction (0x483ee5, 0x483f04), ai_RunWorkshopMaster (0x484974, 0x484993). ai_BuyStallGoods is called from the same eight functions. ai_MeisterTradeFernEinkauf and ai_RebalanceCityStock are called only from ai_CalcMeisterLager (0x483168, 0x483175).",
+    "The handler of message kind 0x10 and the meaning of cart byte +0x12 are outside this assignment and were not traced.",
+    "GOLD (0x0048a4c0) and GOLDDETL (0x00478940) carry the same function at other addresses. Only the GOLDTL body was read."
+  ],
+  "findings": [
+    "ai_MeisterTrade.c:942 clears the sent flag before the purchase list. Native code does not: [esp+0x24] is zeroed once per cart at 0x48a1f7 and set by every cart load (0x48aa0f, 0x48ac26, 0x48adb1, 0x48afc9) and every purchase line (0x48b05c). A cart with sale lines only therefore still gets its departure message (kind 0x0b) in the original."
+  ]
+}

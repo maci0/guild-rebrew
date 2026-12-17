@@ -1,0 +1,191 @@
+{
+  "id": "dd-display-mode-release",
+  "title": "Display mode teardown (Gold)",
+  "level": 2,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Gold only: the display layer keeps a mode number at 0x14635ac. dd_ReleaseDisplayResources first steps an active mode down to its released base mode (4 to 3, 2 to 1) and then frees what that base mode owns: COM objects for the DirectDraw based modes 3 and 1, a GDI object for mode 0.",
+  "stateVar": "int at 0x14635ac (Gold)",
+  "sources": [
+    {
+      "function": "dd_ReleaseDisplayResources",
+      "file": "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c",
+      "module": "GOLD",
+      "va": "0x0041be00",
+      "basis": "source"
+    },
+    {
+      "function": "dd_RestoreAllSurfacesIfActive",
+      "file": "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c",
+      "module": "GOLD",
+      "va": "0x0041bdd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 4,
+      "doc": "Display mode number at 0x14635ac."
+    }
+  ],
+  "events": [
+    {
+      "id": "release",
+      "label": "dd_ReleaseDisplayResources()",
+      "doc": "The display is shut down or about to be set up again."
+    },
+    {
+      "id": "enter-mode-4",
+      "label": "mode 4 set up",
+      "doc": "Display setup code not covered by this machine activates mode 4."
+    },
+    {
+      "id": "enter-mode-2",
+      "label": "mode 2 set up",
+      "doc": "Display setup code not covered by this machine activates mode 2."
+    },
+    {
+      "id": "enter-mode-0",
+      "label": "mode 0 set up",
+      "doc": "Display setup code not covered by this machine selects mode 0."
+    }
+  ],
+  "initial": "mode-4",
+  "states": [
+    {
+      "id": "mode-4",
+      "label": "Mode 4 active",
+      "value": "4",
+      "doc": "The active form of mode 3. It releases three COM objects and detaches an object from the main surface, which fits a Direct3D display, but the names are not in the code."
+    },
+    {
+      "id": "mode-3",
+      "label": "Mode 3 released",
+      "value": "3",
+      "doc": "Mode 3 with its objects released and pointers cleared."
+    },
+    {
+      "id": "mode-2",
+      "label": "Mode 2 active",
+      "value": "2",
+      "doc": "The active form of mode 1. It owns five COM objects, which fits a plain DirectDraw display with several surfaces. The names are not in the code."
+    },
+    {
+      "id": "mode-1",
+      "label": "Mode 1 released",
+      "value": "1",
+      "doc": "Mode 1 with its objects released and pointers cleared."
+    },
+    {
+      "id": "mode-0",
+      "label": "Mode 0",
+      "value": "0",
+      "doc": "A display without DirectDraw objects. Release only deletes one GDI object, so this is likely a GDI window mode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "mode-4",
+      "to": "mode-3",
+      "event": "release",
+      "actions": [
+        "mode = 3"
+      ],
+      "calls": [
+        "Release",
+        "m_FreeTracked",
+        "d3d_LogResultError"
+      ],
+      "doc": "The objects at 0x631210, 0x631204 and 0x631200 are released. Before its release, method 20 of the object at 0x631204 is called with the object at 0x1463574 and 8, and a failure is logged.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:31"
+    },
+    {
+      "from": "mode-3",
+      "to": "mode-3",
+      "event": "release",
+      "calls": [
+        "Release",
+        "m_FreeTracked"
+      ],
+      "doc": "Releasing again is harmless: every pointer is tested before use.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:40"
+    },
+    {
+      "from": "mode-2",
+      "to": "mode-1",
+      "event": "release",
+      "actions": [
+        "mode = 1"
+      ],
+      "calls": [
+        "Release",
+        "m_FreeTracked"
+      ],
+      "doc": "The objects at 0x631214, 0x631210, 0x631208, 0x631204 and 0x631200 are released in that order and the tracked buffer at 0x1463584 freed.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:35"
+    },
+    {
+      "from": "mode-1",
+      "to": "mode-1",
+      "event": "release",
+      "calls": [
+        "Release",
+        "m_FreeTracked"
+      ],
+      "doc": "Releasing again is harmless: every pointer is tested before use.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:67"
+    },
+    {
+      "from": "mode-0",
+      "to": "mode-0",
+      "event": "release",
+      "calls": [
+        "DeleteObject"
+      ],
+      "doc": "The GDI object at 0x14650e0 is deleted.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:98"
+    },
+    {
+      "from": "*",
+      "to": "mode-4",
+      "event": "enter-mode-4",
+      "actions": [
+        "mode = 4"
+      ],
+      "doc": "dd-gold-display-mode-setup has set up display mode 4. This machine only releases it.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:31"
+    },
+    {
+      "from": "*",
+      "to": "mode-2",
+      "event": "enter-mode-2",
+      "actions": [
+        "mode = 2"
+      ],
+      "doc": "dd-gold-display-mode-setup has set up display mode 2. This machine only releases it.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:35"
+    },
+    {
+      "from": "*",
+      "to": "mode-0",
+      "event": "enter-mode-0",
+      "actions": [
+        "mode = 0"
+      ],
+      "doc": "dd-gold-display-mode-setup has set up display mode 0. This machine only releases it.",
+      "src": "dd_RestoreAllSurfacesIfActive.c:98"
+    }
+  ],
+  "notes": [
+    "Every release also clears the int at 0x1463590 and the bytes 0x631222 and 0x631223 (lines 28 to 30).",
+    "The C comment says the native diagnostic names the original file Dd_vesa.c.",
+    "dd_RestoreAllSurfacesIfActive (line 9) returns 1 when the mode is 0 or no object exists at 0x631204. Otherwise it calls method 0x64 / 4 = 25 of that object and returns whether it succeeded. It does not change the mode.",
+    "Unknown: the writers of modes 0, 2 and 4, and the official meaning of each number. The state docs give what the released objects suggest."
+  ]
+}

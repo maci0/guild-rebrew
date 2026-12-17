@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1474 736" width="1474" height="736" role="img" aria-labelledby="t d" data-machine="map-engine3d-device" data-body="0 74 1474 662">
+<title id="t">Display device and options</title><desc id="d">Display device and options: the 8 machines of this part of the game and what activates them. The display device or a graphics option changes, and the matching machine takes over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1474" height="736" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 9 states · 16 transitions</text>
+<text class="fa-title" x="24" y="53">Display device and options</text>
+<line class="fa-rule" x1="24" y1="66" x2="721" y2="66"/><line class="fa-rule" x1="753" y1="66" x2="1450" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="737.0" cy="66.0" r="7"/><circle cx="737.0" cy="66.0" r="2.4"/><line x1="744.0" y1="66.0" x2="747.0" y2="66.0"/><line x1="741.9" y1="70.9" x2="744.1" y2="73.1"/><line x1="737.0" y1="73.0" x2="737.0" y2="76.0"/><line x1="732.1" y1="70.9" x2="729.9" y2="73.1"/><line x1="730.0" y1="66.0" x2="727.0" y2="66.0"/><line x1="732.1" y1="61.1" x2="729.9" y2="58.9"/><line x1="737.0" y1="59.0" x2="737.0" y2="56.0"/><line x1="741.9" y1="61.1" x2="744.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M465.0,258.0 C465.0,258.0 487.0,261.8 509.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M465.0,258.0 C465.0,258.0 487.0,261.8 509.0,296.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M667.0,288.0 C731.0,67.0 763.0,67.0 796.9,67.0 C830.8,67.0 866.7,67.0 902.5,67.0 C938.3,67.0 974.2,67.0 1002.8,67.0 C1031.5,67.0 1053.0,67.0 1096.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,288.0 C731.0,67.0 763.0,67.0 796.9,67.0 C830.8,67.0 866.7,67.0 902.5,67.0 C938.3,67.0 974.2,67.0 1002.8,67.0 C1031.5,67.0 1053.0,67.0 1096.0,45.0"/>
+<rect class="fa-lbg" x="838.5" y="56.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="70.0" text-anchor="middle">to-d3-engine-init</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1096.0,65.0 C1053.0,102.0 1031.5,102.0 1002.8,102.0 C974.2,102.0 938.3,102.0 902.5,102.0 C866.7,102.0 830.8,102.0 796.9,102.0 C763.0,102.0 731.0,102.0 667.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,65.0 C1053.0,102.0 1031.5,102.0 1002.8,102.0 C974.2,102.0 938.3,102.0 902.5,102.0 C866.7,102.0 830.8,102.0 796.9,102.0 C763.0,102.0 731.0,102.0 667.0,291.0"/>
+<rect class="fa-lbg" x="882.0" y="91.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="105.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M667.0,294.0 C731.0,137.0 763.0,137.0 800.5,137.0 C838.0,137.0 881.0,137.0 934.8,137.0 C988.5,137.0 1053.0,137.0 1096.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,294.0 C731.0,137.0 763.0,137.0 800.5,137.0 C838.0,137.0 881.0,137.0 934.8,137.0 C988.5,137.0 1053.0,137.0 1096.0,137.0"/>
+<rect class="fa-lbg" x="802.0" y="126.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="140.0" text-anchor="middle">to-d3-graphics-options-apply</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1096.0,157.0 C1053.0,172.0 1031.5,172.0 1002.8,172.0 C974.2,172.0 938.3,172.0 902.5,172.0 C866.7,172.0 830.8,172.0 796.9,172.0 C763.0,172.0 731.0,172.0 667.0,297.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,157.0 C1053.0,172.0 1031.5,172.0 1002.8,172.0 C974.2,172.0 938.3,172.0 902.5,172.0 C866.7,172.0 830.8,172.0 796.9,172.0 C763.0,172.0 731.0,172.0 667.0,297.0"/>
+<rect class="fa-lbg" x="882.0" y="161.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="175.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M667.0,300.0 C731.0,229.0 763.0,229.0 800.5,229.0 C838.0,229.0 881.0,229.0 934.8,229.0 C988.5,229.0 1053.0,229.0 1096.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,300.0 C731.0,229.0 763.0,229.0 800.5,229.0 C838.0,229.0 881.0,229.0 934.8,229.0 C988.5,229.0 1053.0,229.0 1096.0,229.0"/>
+<rect class="fa-lbg" x="802.0" y="218.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="232.0" text-anchor="middle">to-d3-graphics-device-create</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1096.0,249.0 C1053.0,264.0 1031.5,264.0 1002.8,264.0 C974.2,264.0 938.3,264.0 902.5,264.0 C866.7,264.0 830.8,264.0 796.9,264.0 C763.0,264.0 731.0,264.0 667.0,303.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,249.0 C1053.0,264.0 1031.5,264.0 1002.8,264.0 C974.2,264.0 938.3,264.0 902.5,264.0 C866.7,264.0 830.8,264.0 796.9,264.0 C763.0,264.0 731.0,264.0 667.0,303.0"/>
+<rect class="fa-lbg" x="882.0" y="253.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="267.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M667.0,306.0 C731.0,306.0 800.7,306.0 858.9,306.0 C917.0,306.0 963.5,306.0 997.5,306.0 C1031.5,306.0 1053.0,306.0 1096.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,306.0 C731.0,306.0 800.7,306.0 858.9,306.0 C917.0,306.0 963.5,306.0 997.5,306.0 C1031.5,306.0 1053.0,306.0 1096.0,321.0"/>
+<rect class="fa-lbg" x="808.5" y="295.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="309.0" text-anchor="middle">to-dd-select-device-dialog</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1096.0,341.0 C1053.0,341.0 988.5,341.0 934.8,341.0 C881.0,341.0 838.0,341.0 800.5,341.0 C763.0,341.0 731.0,341.0 667.0,308.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,341.0 C1053.0,341.0 988.5,341.0 934.8,341.0 C881.0,341.0 838.0,341.0 800.5,341.0 C763.0,341.0 731.0,341.0 667.0,308.0"/>
+<rect class="fa-lbg" x="882.0" y="330.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="344.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M667.0,311.0 C731.0,376.0 763.0,376.0 796.9,376.0 C830.8,376.0 866.7,376.0 902.5,376.0 C938.3,376.0 974.2,376.0 1002.8,376.0 C1031.5,376.0 1053.0,376.0 1096.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,311.0 C731.0,376.0 763.0,376.0 796.9,376.0 C830.8,376.0 866.7,376.0 902.5,376.0 C938.3,376.0 974.2,376.0 1002.8,376.0 C1031.5,376.0 1053.0,376.0 1096.0,413.0"/>
+<rect class="fa-lbg" x="795.0" y="365.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="379.0" text-anchor="middle">to-d3-display-adapter-enumera…</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1096.0,433.0 C1053.0,411.0 1031.5,411.0 1002.8,411.0 C974.2,411.0 938.3,411.0 902.5,411.0 C866.7,411.0 830.8,411.0 796.9,411.0 C763.0,411.0 731.0,411.0 667.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,433.0 C1053.0,411.0 1031.5,411.0 1002.8,411.0 C974.2,411.0 938.3,411.0 902.5,411.0 C866.7,411.0 830.8,411.0 796.9,411.0 C763.0,411.0 731.0,411.0 667.0,314.0"/>
+<rect class="fa-lbg" x="882.0" y="400.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="414.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M509.0,307.0 C487.0,307.0 424.0,307.0 361.0,307.0 C298.0,307.0 235.0,307.0 213.0,307.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M509.0,307.0 C487.0,307.0 424.0,307.0 361.0,307.0 C298.0,307.0 235.0,307.0 213.0,307.0"/>
+<rect class="fa-lbg" x="257.0" y="296.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="361.0" y="310.0" text-anchor="middle">to-dd-gold-display-mode-setup</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M213.0,327.0 C235.0,342.0 246.0,342.0 268.8,342.0 C291.7,342.0 326.3,342.0 361.0,342.0 C395.7,342.0 430.3,342.0 453.2,342.0 C476.0,342.0 487.0,342.0 509.0,318.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.0,327.0 C235.0,342.0 246.0,342.0 268.8,342.0 C291.7,342.0 326.3,342.0 361.0,342.0 C395.7,342.0 430.3,342.0 453.2,342.0 C476.0,342.0 487.0,342.0 509.0,318.0"/>
+<rect class="fa-lbg" x="340.5" y="331.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="361.0" y="345.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M667.0,317.0 C731.0,446.0 763.0,446.0 796.9,446.0 C830.8,446.0 866.7,446.0 902.5,446.0 C938.3,446.0 974.2,446.0 1002.8,446.0 C1031.5,446.0 1053.0,446.0 1096.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,317.0 C731.0,446.0 763.0,446.0 796.9,446.0 C830.8,446.0 866.7,446.0 902.5,446.0 C938.3,446.0 974.2,446.0 1002.8,446.0 C1031.5,446.0 1053.0,446.0 1096.0,505.0"/>
+<rect class="fa-lbg" x="808.5" y="435.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="449.0" text-anchor="middle">to-dd-display-mode-release</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M1096.0,525.0 C1053.0,481.0 1031.5,481.0 1002.8,481.0 C974.2,481.0 938.3,481.0 902.5,481.0 C866.7,481.0 830.8,481.0 796.9,481.0 C763.0,481.0 731.0,481.0 667.0,320.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,525.0 C1053.0,481.0 1031.5,481.0 1002.8,481.0 C974.2,481.0 938.3,481.0 902.5,481.0 C866.7,481.0 830.8,481.0 796.9,481.0 C763.0,481.0 731.0,481.0 667.0,320.0"/>
+<rect class="fa-lbg" x="882.0" y="470.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="484.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M667.0,323.0 C731.0,516.0 763.0,516.0 796.9,516.0 C830.8,516.0 866.7,516.0 902.5,516.0 C938.3,516.0 974.2,516.0 1002.8,516.0 C1031.5,516.0 1053.0,516.0 1096.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M667.0,323.0 C731.0,516.0 763.0,516.0 796.9,516.0 C830.8,516.0 866.7,516.0 902.5,516.0 C938.3,516.0 974.2,516.0 1002.8,516.0 C1031.5,516.0 1053.0,516.0 1096.0,597.0"/>
+<rect class="fa-lbg" x="815.0" y="505.0" width="175" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="519.0" text-anchor="middle">to-d3-lobby-scene-update</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M1096.0,617.0 C1053.0,551.0 1031.5,551.0 1002.8,551.0 C974.2,551.0 938.3,551.0 902.5,551.0 C866.7,551.0 830.8,551.0 796.9,551.0 C763.0,551.0 731.0,551.0 667.0,326.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1096.0,617.0 C1053.0,551.0 1031.5,551.0 1002.8,551.0 C974.2,551.0 938.3,551.0 902.5,551.0 C866.7,551.0 830.8,551.0 796.9,551.0 C763.0,551.0 731.0,551.0 667.0,326.0"/>
+<rect class="fa-lbg" x="882.0" y="540.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="902.5" y="554.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="457" cy="258" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="509" y="285" width="158" height="44" rx="22"/>
+<text x="588" y="312" text-anchor="middle">Between frames</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-engine-init" data-child="d3-engine-init">
+<rect x="1096" y="24" width="252" height="62" rx="31"/>
+<text x="1222" y="51" text-anchor="middle">3D engine initialized flag</text>
+<text class="fa-child" x="1222" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-graphics-options-apply" data-child="d3-graphics-options-apply">
+<rect x="1096" y="116" width="330" height="62" rx="31"/>
+<text x="1261" y="143" text-anchor="middle">Apply graphics options to the engine</text>
+<text class="fa-child" x="1261" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-graphics-device-create" data-child="d3-graphics-device-create">
+<rect x="1096" y="208" width="354" height="62" rx="31"/>
+<text x="1273" y="235" text-anchor="middle">Direct3D device creation with fallbacks</text>
+<text class="fa-child" x="1273" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="dd-select-device-dialog" data-child="dd-select-device-dialog">
+<rect x="1096" y="300" width="291" height="62" rx="31"/>
+<text x="1241.5" y="327" text-anchor="middle">Display device selection dialog</text>
+<text class="fa-child" x="1241.5" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-display-adapter-enumeration" data-child="d3-display-adapter-enumeration">
+<rect x="1096" y="392" width="291" height="62" rx="31"/>
+<text x="1241.5" y="419" text-anchor="middle">Display mode filter per adapter</text>
+<text class="fa-child" x="1241.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="dd-gold-display-mode-setup" data-child="dd-gold-display-mode-setup">
+<rect x="24" y="286" width="189" height="62" rx="31"/>
+<text x="118.5" y="313" text-anchor="middle">Display mode setup</text>
+<text class="fa-child" x="118.5" y="331" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="dd-display-mode-release" data-child="dd-display-mode-release">
+<rect x="1096" y="484" width="213" height="62" rx="31"/>
+<text x="1202.5" y="511" text-anchor="middle">Display mode teardown</text>
+<text class="fa-child" x="1202.5" y="529" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-lobby-scene-update" data-child="d3-lobby-scene-update">
+<rect x="1096" y="576" width="244" height="62" rx="31"/>
+<text x="1218" y="603" text-anchor="middle">Lobby scene table updates</text>
+<text class="fa-child" x="1218" y="621" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

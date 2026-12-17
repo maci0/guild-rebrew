@@ -1,0 +1,368 @@
+{
+  "id": "action-captive-release-offer",
+  "title": "Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "A prisoner A (+0xac) offers the jailer B (+0xb0) the amount at +0xb4 to be let go. Kind 0x39, HE_KERKER_MEISTER_BESTECHEN (bribe the jailer) in he_ActionNames. A player B (entity state 6 or 7) gets a popup and answers with a button. For any other B the outcome is rolled with gm_RollFavorRatioCheck once the due time has passed. If the bribe is accepted, A gets text 0x19b3 and is released: cm_SendBlockCharacter(A, -f_1b1) brings the block counter +0x1b1 to 0. If it is refused, A gets text 0x19b4 and stays locked up.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c",
+      "function": "he_RunCaptiveReleaseOffer",
+      "module": "GOLDTL",
+      "va": "0x00566d00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c",
+      "function": "he_StartCaptiveReleaseOffer",
+      "module": "GOLDTL",
+      "va": "0x00566cb0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c",
+      "function": "he_RunCaptiveReleaseOffer",
+      "module": "GOLD",
+      "va": "0x0055ea20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "both_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById found the prisoner A (+0xac) and the jailer B (+0xb0)."
+    },
+    {
+      "name": "b_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The jailer B is a human player: entity state 6 or 7."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(action+0x52, gm_GameTime) <= 0."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's dialog id (slot+8)."
+    },
+    {
+      "name": "selection",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction, the button the player pressed in the popup. GOLD uses 0 for accept, GoldTL and GoldDETL use 2. The machine follows GoldTL.",
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none yet",
+        "0": "accept in GOLD",
+        "1": "refuse",
+        "2": "accept in GoldTL and GoldDETL"
+      }
+    },
+    {
+      "name": "favor_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RollFavorRatioCheck(A index, B index, +0xb4, A->f_1b1 * 16000) != 0: the jailer takes the bribe. The chance rises with the amount and B's favor and falls with the prisoner's remaining block counter."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the bribe ended: the prisoner is released, refused, or the popup was closed without an answer.",
+      "values": {
+        "0": "none",
+        "1": "accepted: text 0x19b3, cm_SendBlockCharacter(A, -f_1b1) releases A",
+        "2": "refused: text 0x19b4",
+        "3": "closed without text"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "A human jailer is offered the bribe. The popup has not been shown yet."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The popup with the bribe is open and the jailer has not answered yet."
+    },
+    {
+      "id": "s2",
+      "label": "2 Automatic decision",
+      "value": "2",
+      "doc": "Written and handled in the same call when B is not a player.",
+      "kind": "choice"
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "calls": [
+        "gm_AddTime",
+        "gm_RandomMod"
+      ],
+      "doc": "Due time = now + 1 hour + (gm_RandomMod(0x1e) - 0x14) minutes.",
+      "src": "he_StartCaptiveReleaseOffer.c:11"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x39 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!both_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunCaptiveReleaseOffer.c:33",
+      "doc": "The prisoner or the jailer no longer exists, so the bribe is dropped."
+    },
+    {
+      "from": "*",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!b_is_player && due",
+      "doc": "The response time has passed, so the computer controlled jailer decides now. Every state value, including -1 and -2, is replaced by 2.",
+      "src": "he_RunCaptiveReleaseOffer.c:40"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!b_is_player",
+      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!b_is_player",
+      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!b_is_player",
+      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!b_is_player",
+      "src": "he_RunCaptiveReleaseOffer.c:38",
+      "doc": "A computer controlled jailer takes his time: nothing happens until the response time has passed."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "guard": "favor_roll",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_RollFavorRatioCheck",
+        "he_PostEntityMessage",
+        "cm_SendBlockCharacter",
+        "he_FreeAction"
+      ],
+      "src": "he_RunCaptiveReleaseOffer.c:86",
+      "doc": "The jailer takes the bribe. The prisoner A gets text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings the block counter down to 0."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_RollFavorRatioCheck",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "doc": "The jailer refuses the bribe. The prisoner A gets text 0x19b4 and stays locked up. cm_RequestCopyEntityData(A, B, 10, 1) also changes the favor between the two by 10.",
+      "src": "he_RunCaptiveReleaseOffer.c:91"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "Creates the popup (form Berufe Messagebox Meisterpruefung, type 0x5ec) with text 0x19b2.",
+      "src": "he_RunCaptiveReleaseOffer.c:49"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || selection == -1",
+      "src": "he_RunCaptiveReleaseOffer.c:53",
+      "doc": "The player has not pressed a button of this popup yet."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "selection == 2",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_SendBlockCharacter",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The player B, the jailer who was offered a bribe (kind 0x39 is HE_KERKER_MEISTER_BESTECHEN, bribe the jailer, in he_ActionNames), accepts. A is told with text 0x19b3 and walks free: cm_SendBlockCharacter(A, -f_1b1) brings A's block counter +0x1b1 down to 0. GoldTL and GoldDETL test selection == 2, GOLD tests selection == 0 here.",
+      "src": "he_RunCaptiveReleaseOffer.c:62"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "selection == 1",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The jailer, a human player, refuses the bribe. Only text 0x19b4 is sent; no cm_RequestCopyEntityData on this path.",
+      "src": "he_RunCaptiveReleaseOffer.c:66"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunCaptiveReleaseOffer.c:69",
+      "doc": "The popup was closed with a button that is neither accept nor refuse. The bribe ends without any message."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunCaptiveReleaseOffer.c:74",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunCaptiveReleaseOffer.c:74",
+      "doc": "The cancelled action is removed and its record slot released."
+    }
+  ],
+  "notes": [
+    "Edition difference: GOLD.he_RunCaptiveReleaseOffer.c:57 releases character A on selection == 0, GoldTL and GoldDETL on selection == 2. Nothing else differs.",
+    "The player refusal (selection 1) posts text 0x19b4 without cm_RequestCopyEntityData, unlike the automatic refusal. The handler moves no money on any path, so the bribe at +0xb4 is not paid here.",
+    "The texts 0x19b2 to 0x19b4 were not read. Accept and refuse follow from the calls: cm_SendBlockCharacter adds its delta to the block counter, and only the 0x19b3 path passes a negative delta."
+  ]
+}

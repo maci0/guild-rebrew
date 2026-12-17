@@ -1,0 +1,270 @@
+{
+  "id": "d3-scene-node-tree-writer",
+  "title": "Scene tree writer record types",
+  "level": 3,
+  "parent": "map-engine3d-loading",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved. The record body depends on the object kind: models, plain transform nodes, cameras, the root kind 0 and the light kinds 5 to 8 each have their own field list.",
+  "stateVar": "kind (local)",
+  "sources": [
+    {
+      "function": "d3_WriteSceneNodeTree",
+      "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+      "module": "GOLDTL",
+      "va": "0x00446540",
+      "basis": "source"
+    },
+    {
+      "function": "wr_object",
+      "file": "src/Develop/Units/d3/wr_object.c",
+      "module": "GOLD",
+      "va": "0x0044a2c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "saved",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Node flag bit 0x80: the node is written to the file."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 9,
+      "values": {
+        "0": "kind 0",
+        "1": "hidden",
+        "2": "kind 2",
+        "3": "camera",
+        "4": "model",
+        "5": "kind 5",
+        "6": "kind 6",
+        "7": "kind 7",
+        "8": "kind 8"
+      },
+      "doc": "Object kind. A hidden node (type 1) is written with the kind it had before hiding (n->kind)."
+    },
+    {
+      "name": "has_child",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A child with flag 0x80 exists."
+    },
+    {
+      "name": "has_next",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A later sibling with flag 0x80 exists (siblings with flag bit 0 are skipped)."
+    }
+  ],
+  "events": [
+    {
+      "id": "write",
+      "label": "d3_WriteSceneNodeTree(stream, node)",
+      "doc": "One call for one node, including the recursive calls."
+    }
+  ],
+  "initial": "header",
+  "states": [
+    {
+      "id": "header",
+      "label": "Presence byte",
+      "doc": "One byte tells the reader whether a record for this node follows."
+    },
+    {
+      "id": "kind",
+      "label": "Record type",
+      "doc": "The common header was written: name, two ints, the kind and a byte that says the node is hidden.",
+      "kind": "choice"
+    },
+    {
+      "id": "model",
+      "label": "Model fields",
+      "doc": "Render flag bytes and the model name, with a trailing _digit variant suffix removed."
+    },
+    {
+      "id": "transform",
+      "label": "Transform fields",
+      "doc": "Position, rotation, an optional second pair of vectors and ten vector pairs."
+    },
+    {
+      "id": "root",
+      "label": "Kind 0 fields",
+      "doc": "A short record: one flag byte, one int and three vectors."
+    },
+    {
+      "id": "light",
+      "label": "Kind 5 to 8 fields",
+      "doc": "Light style record: colours as ints, three vectors, and seven sub records with timing and vector values."
+    },
+    {
+      "id": "unknown",
+      "label": "Unknown kind",
+      "doc": "The kind is not known to the writer. Nothing is written for the body and a message is reported."
+    },
+    {
+      "id": "links",
+      "label": "Child and sibling",
+      "doc": "Two bytes say whether a child record and a sibling record follow. Each one is written by a recursive call."
+    },
+    {
+      "id": "done",
+      "label": "Event table written",
+      "doc": "The node's event table closes the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "header",
+      "to": "kind",
+      "event": "write",
+      "guard": "saved",
+      "calls": [
+        "vfs_WriteByte",
+        "vfs_WriteCString",
+        "vfs_WriteInt"
+      ],
+      "doc": "The node is saved. A leading ! in the name of a hidden node is dropped.",
+      "src": "d3_WriteSceneNodeTree.c:100"
+    },
+    {
+      "from": "header",
+      "to": "links",
+      "event": "write",
+      "calls": [
+        "vfs_WriteByte"
+      ],
+      "doc": "The node is not saved. Only a zero byte is written, but its children and siblings are still searched.",
+      "src": "d3_WriteSceneNodeTree.c:102"
+    },
+    {
+      "from": "kind",
+      "to": "model",
+      "guard": "kind == 1 || kind == 4",
+      "calls": [
+        "vfs_WriteByte",
+        "vfs_WriteInt",
+        "vfs_WriteCString"
+      ],
+      "doc": "The node shows a 3D model, visible or hidden, so its model data is written.",
+      "src": "d3_WriteSceneNodeTree.c:122"
+    },
+    {
+      "from": "kind",
+      "to": "transform",
+      "guard": "kind == 2 || kind == 3",
+      "calls": [
+        "vfs_WriteVec3",
+        "vfs_WriteByte"
+      ],
+      "doc": "Kind 2 nodes and cameras have only a transform.",
+      "src": "d3_WriteSceneNodeTree.c:147"
+    },
+    {
+      "from": "kind",
+      "to": "root",
+      "guard": "kind == 0",
+      "calls": [
+        "vfs_WriteByte",
+        "vfs_WriteInt32",
+        "vfs_WriteVec3"
+      ],
+      "doc": "Kind 0 has its own short record.",
+      "src": "d3_WriteSceneNodeTree.c:161"
+    },
+    {
+      "from": "kind",
+      "to": "light",
+      "guard": "kind >= 5 && kind <= 8",
+      "calls": [
+        "vfs_WriteByte",
+        "vfs_WriteInt32",
+        "vfs_WriteVec3",
+        "vfs_WriteInt"
+      ],
+      "doc": "Kinds 5 to 8 share the long record with seven sub records.",
+      "src": "d3_WriteSceneNodeTree.c:168"
+    },
+    {
+      "from": "kind",
+      "to": "unknown",
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Any other kind reports unknown object type.",
+      "src": "d3_WriteSceneNodeTree.c:193"
+    },
+    {
+      "from": "model",
+      "to": "transform",
+      "calls": [
+        "vfs_WriteVec3",
+        "vfs_WriteByte"
+      ],
+      "doc": "The model case has no break, so the transform fields follow the model fields.",
+      "src": "d3_WriteSceneNodeTree.c:146"
+    },
+    {
+      "from": "transform",
+      "to": "links",
+      "calls": [
+        "vfs_WriteByte"
+      ],
+      "doc": "Position and rotation of the node are written. Next come its children and siblings.",
+      "src": "d3_WriteSceneNodeTree.c:198"
+    },
+    {
+      "from": "root",
+      "to": "links",
+      "calls": [
+        "vfs_WriteByte"
+      ],
+      "doc": "The short record of the kind 0 node is written. Next come its children and siblings.",
+      "src": "d3_WriteSceneNodeTree.c:198"
+    },
+    {
+      "from": "light",
+      "to": "links",
+      "calls": [
+        "vfs_WriteByte"
+      ],
+      "doc": "The light record is written. Next come its children and siblings.",
+      "src": "d3_WriteSceneNodeTree.c:198"
+    },
+    {
+      "from": "unknown",
+      "to": "links",
+      "calls": [
+        "vfs_WriteByte"
+      ],
+      "doc": "The record continues without a body.",
+      "src": "d3_WriteSceneNodeTree.c:198"
+    },
+    {
+      "from": "links",
+      "to": "done",
+      "calls": [
+        "d3_WriteSceneNodeTree",
+        "d3_WriteEventTable"
+      ],
+      "doc": "The child subtree and then the remaining siblings are written by recursion (lines 202 and 214), then the event table.",
+      "src": "d3_WriteSceneNodeTree.c:216"
+    }
+  ],
+  "notes": [
+    "Kinds 5 to 8 are treated as lights elsewhere in the engine (d3_scene_slot_scan.c reads the same seven slot table). The exact names of kinds 0, 2, 5, 6, 7 and 8 are not defined in d3_object.h.",
+    "wr_object (Gold 0x0044a2c0) is the Gold writer with the same switch on kind (wr_object.c line 119). Its field lists were not compared field by field with the TL writer.",
+    "has_child and has_next are shown as variables for the reader. They only decide the two link bytes and the recursion, not the state path.",
+    "GOLDDETL 0x0043dfa0 shares the C text."
+  ]
+}

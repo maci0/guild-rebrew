@@ -1,0 +1,270 @@
+{
+  "id": "ai-start-repair-building",
+  "title": "AI method 0xf Repair Building (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0xf: repair a building. With an empty request it picks the own building in worst condition below a random limit and budgets 95% of the treasury. With a preset building request (type 4) it only prices the repair against the caller's budget.",
+  "sources": [
+    {
+      "function": "ai_StartRepairBuilding",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartRepairBuilding.c",
+      "module": "GOLDTL",
+      "va": "0x004976e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "choose",
+        "4": "preset"
+      },
+      "doc": "Type byte of the repair request: 0 = choose, 4 = building preset."
+    },
+    {
+      "name": "worst",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 0,
+      "max": 100,
+      "doc": "Lowest condition byte +0x5c among own buildings (owner word +0x25, flags 0x45 clear, category bit in 0x7c43b4). 100 when none."
+    },
+    {
+      "name": "rnd36",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 35,
+      "doc": "gm_RandomMod(0x24)."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "cost",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "doc": "gm_CalcBuildingRepairCost(building, percent)."
+    },
+    {
+      "name": "preset_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Preset path: a building with the requested id exists."
+    },
+    {
+      "name": "preset_flags5",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Preset path: the building has flag bits 5 at +0x5a."
+    },
+    {
+      "name": "budget",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "Preset path: treasury_request+8 (unsigned)."
+    },
+    {
+      "name": "percent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Repair percent written to request+0x10 (choose path)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartRepairBuilding. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartRepairBuilding()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-type",
+      "label": "Request type",
+      "kind": "choice",
+      "doc": "Either the actor chooses what to repair, or the caller names the building."
+    },
+    {
+      "id": "c-pick",
+      "label": "Building below rnd + 0x23?",
+      "kind": "choice",
+      "doc": "The actor's most damaged building is repaired when its condition is below a random limit between 35 and 70 percent and the repair fits 95% of the treasury."
+    },
+    {
+      "id": "c-preset",
+      "label": "Preset building repairable?",
+      "kind": "choice",
+      "doc": "The named building must exist, must not be burning or under construction (flag bits 5), and the repair must fit the caller's budget."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0xf)",
+      "value": "0xf",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-type",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRepairBuilding.c:12",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-type",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRepairBuilding.c:12",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-type",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartRepairBuilding.c:12",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-type",
+      "to": "c-pick",
+      "guard": "req_type == 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartRepairBuilding.c:23",
+      "doc": "No building is named, so the actor inspects its own."
+    },
+    {
+      "from": "c-type",
+      "to": "c-preset",
+      "guard": "req_type == 4",
+      "src": "ai_StartRepairBuilding.c:55",
+      "doc": "The caller named the building to repair."
+    },
+    {
+      "from": "c-type",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:70",
+      "doc": "The request is of a type this method does not serve."
+    },
+    {
+      "from": "c-pick",
+      "to": "rejected",
+      "guard": "worst >= rnd36 + 0x23",
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:70",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pick",
+      "to": "rejected",
+      "guard": "cost == 0 || cost > treasury * 95 / 100",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_CalcBuildingRepairCost"
+      ],
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:70",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pick",
+      "to": "selected",
+      "actions": [
+        "percent = worst < 50 ? 50 : 30",
+        "ret = 0xf"
+      ],
+      "returns": "0xf",
+      "doc": "The character will have its most damaged building repaired. request = {type 4, building id, 1, percent, f cost}, treasury request = {type 7, entity id, budget, d 1}.",
+      "src": "ai_StartRepairBuilding.c:41"
+    },
+    {
+      "from": "c-preset",
+      "to": "rejected",
+      "guard": "!preset_found",
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:70",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-preset",
+      "to": "rejected",
+      "guard": "preset_flags5",
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:59",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-preset",
+      "to": "rejected",
+      "guard": "cost == 0 || cost > budget",
+      "calls": [
+        "gm_CalcBuildingRepairCost"
+      ],
+      "returns": "0",
+      "src": "ai_StartRepairBuilding.c:66",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-preset",
+      "to": "selected",
+      "actions": [
+        "ret = 0xf"
+      ],
+      "returns": "0xf",
+      "doc": "Only request+0x14 (cost) is written.",
+      "src": "ai_StartRepairBuilding.c:63"
+    }
+  ],
+  "notes": [
+    "The first and third arguments are unused, so the callback also answers nested calls from the Baumeister and Buergermeister callbacks, which preset the building and pass the town funds as budget."
+  ]
+}

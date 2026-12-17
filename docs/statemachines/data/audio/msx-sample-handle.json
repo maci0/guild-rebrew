@@ -1,0 +1,342 @@
+{
+  "id": "msx-sample-handle",
+  "title": "Sample handle slot",
+  "level": 4,
+  "parent": "msx-wave-driver",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "A sample handle allocated on a wave driver is recorded in msx_SampleHandles[driver][slot]. The start, stop, resume and end wrappers only forward to AIL when the handle is in that table. Whether the sample plays is AIL state, read back with msx_GetSampleStatus (4 means playing).",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_sample_handles.c",
+      "function": "msx_AllocateSampleHandle",
+      "module": "GOLDTL",
+      "va": "0x0042a510",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ReleaseSampleHandle.c",
+      "function": "msx_ReleaseSampleHandle",
+      "module": "GOLDTL",
+      "va": "0x0042a6a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StartSample.c",
+      "function": "msx_StartSample",
+      "module": "GOLDTL",
+      "va": "0x0042a7f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_EndSample.c",
+      "function": "msx_EndSample",
+      "module": "GOLDTL",
+      "va": "0x0042a880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StopSample.c",
+      "function": "msx_StopSample",
+      "module": "GOLDTL",
+      "va": "0x0042a820",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ResumeSample.c",
+      "function": "msx_ResumeSample",
+      "module": "GOLDTL",
+      "va": "0x0042a850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_StartSamplePlayback.c",
+      "function": "msx_StartSamplePlayback",
+      "module": "GOLD",
+      "va": "0x0042bd30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ail_up",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Miles sound library (AIL) has been started (msx_Initialized)."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A free slot exists and AIL_allocate_sample_handle returned a handle."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result reported to the caller of the last function."
+    }
+  ],
+  "events": [
+    {
+      "id": "allocate",
+      "label": "msx_AllocateSampleHandle(driver, out)",
+      "doc": "The voice pool reserves a playback handle on the sample driver."
+    },
+    {
+      "id": "start",
+      "label": "msx_StartSample(handle)",
+      "doc": "The game plays the sound from its beginning."
+    },
+    {
+      "id": "stop",
+      "label": "msx_StopSample(handle)",
+      "doc": "The game pauses the sound so that it can go on later."
+    },
+    {
+      "id": "resume",
+      "label": "msx_ResumeSample(handle)",
+      "doc": "The game continues a sound that was paused."
+    },
+    {
+      "id": "end",
+      "label": "msx_EndSample(handle)",
+      "doc": "The game cuts the sound off for good."
+    },
+    {
+      "id": "sample-done",
+      "label": "AIL: sample played to its end",
+      "doc": "The sound has played to its end by itself."
+    },
+    {
+      "id": "release",
+      "label": "msx_ReleaseSampleHandle(handle)",
+      "doc": "Give the playback handle back to the sound library."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Not allocated",
+      "doc": "No sample handle exists in this table slot."
+    },
+    {
+      "id": "ready",
+      "label": "Allocated, not playing",
+      "doc": "A sample handle is reserved for a voice. It is silent and can be given sound data and started."
+    },
+    {
+      "id": "playing",
+      "label": "Playing (status 4)",
+      "value": "4",
+      "doc": "The sound effect or speech sample is audible."
+    },
+    {
+      "id": "stopped",
+      "label": "Stopped, can resume",
+      "doc": "The sample is paused in the middle and can continue from there."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "ready",
+      "event": "allocate",
+      "guard": "ail_up && alloc_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_allocate_sample_handle"
+      ],
+      "src": "msx_sample_handles.c:64",
+      "doc": "A playback handle is reserved and registered with its driver."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "allocate",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_sample_handles.c:68",
+      "doc": "No handle could be reserved: library down, table full or the sound library has none left."
+    },
+    {
+      "from": "ready",
+      "to": "playing",
+      "event": "start",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_start_sample"
+      ],
+      "src": "msx_StartSample.c:15",
+      "doc": "The sample starts playing from its beginning."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "start",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_start_sample"
+      ],
+      "doc": "The sound is asked for again while it plays, so it starts over from the beginning.",
+      "src": "msx_StartSample.c:15"
+    },
+    {
+      "from": "stopped",
+      "to": "playing",
+      "event": "start",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_start_sample"
+      ],
+      "src": "msx_StartSample.c:15",
+      "doc": "A paused sample is started again from its beginning."
+    },
+    {
+      "from": "playing",
+      "to": "stopped",
+      "event": "stop",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_stop_sample"
+      ],
+      "src": "msx_StopSample.c:12",
+      "doc": "The sample is paused where it is."
+    },
+    {
+      "from": "stopped",
+      "to": "playing",
+      "event": "resume",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_resume_sample"
+      ],
+      "src": "msx_ResumeSample.c:13",
+      "doc": "The paused sample continues."
+    },
+    {
+      "from": "playing",
+      "to": "ready",
+      "event": "end",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_end_sample"
+      ],
+      "src": "msx_EndSample.c:15",
+      "doc": "The sample is cut off. The handle stays reserved for the next sound."
+    },
+    {
+      "from": "stopped",
+      "to": "ready",
+      "event": "end",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_end_sample"
+      ],
+      "src": "msx_EndSample.c:15",
+      "doc": "A paused sample is discarded. The handle stays reserved."
+    },
+    {
+      "from": "playing",
+      "to": "ready",
+      "event": "sample-done",
+      "doc": "AIL behaviour, not game code. The game sees it as a status other than 4.",
+      "src": "sb_UpdateVoices.c:43"
+    },
+    {
+      "from": "ready",
+      "to": "none",
+      "event": "release",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_release_sample_handle"
+      ],
+      "src": "msx_ReleaseSampleHandle.c:20",
+      "doc": "The unused handle is given back."
+    },
+    {
+      "from": "playing",
+      "to": "none",
+      "event": "release",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_release_sample_handle"
+      ],
+      "src": "msx_ReleaseSampleHandle.c:20",
+      "doc": "The handle is given back while its sample plays. The sound stops."
+    },
+    {
+      "from": "stopped",
+      "to": "none",
+      "event": "release",
+      "guard": "ail_up",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "AIL_release_sample_handle"
+      ],
+      "src": "msx_ReleaseSampleHandle.c:20",
+      "doc": "The handle of a paused sample is given back."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "start",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_StartSample.c:18",
+      "doc": "Starting a handle the game does not know fails with -1."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "end",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "msx_EndSample.c:18",
+      "doc": "Ending a handle the game does not know fails with -1."
+    }
+  ],
+  "notes": [
+    "The playing and stopped states are AIL's. The game keeps only the handle table.",
+    "msx_StartSamplePlayback is the GOLD build's twin of msx_StartSample (it calls msx_FindSampleIndex). GOLD 0x0042bd30. It has no GOLDTL address.",
+    "msx_ReleaseWaveDriverSamples and msx_ReleaseAllWaveSamples release every handle of one or all drivers. They were not read line by line."
+  ]
+}

@@ -1,0 +1,212 @@
+{
+  "id": "crafts-overview",
+  "title": "Crafts overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "crafts",
+  "kind": "dispatcher",
+  "summary": "Special crafts and places: the laboratory of the alchemist, the graveyard, planting plots and the helpers that live in the same source files.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ExAllocAlchemist",
+      "module": "SERVER",
+      "va": "0x1000bdf0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c",
+      "function": "lc_UpdateBuildingVegetation",
+      "module": "GOLDTL",
+      "va": "0x005983d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c",
+      "function": "ahm_GetCommandPayloadSize",
+      "module": "GOLDTL",
+      "va": "0x004c3a50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "function": "d2_PauseGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005e4c50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+      "function": "gv_UpdateGraveyardPlots",
+      "module": "GOLDTL",
+      "va": "0x004f3ef0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "function": "d2_RunKerkerplanHotspot",
+      "module": "GOLDTL",
+      "va": "0x005acf90",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-alchemy-lab-lifecycle",
+      "label": "Alchemist laboratory lifecycle",
+      "doc": "A laboratory is built, staffed or used: Alchemist laboratory lifecycle."
+    },
+    {
+      "id": "to-bauplatz-vegetation-visibility",
+      "label": "Building site vegetation visibility",
+      "doc": "A building site is checked for a new or removed building: Building site vegetation visibility."
+    },
+    {
+      "id": "to-command-payload-size",
+      "label": "Command packet length by command id",
+      "doc": "The command queue needs the length of a packet: Command packet length by command id."
+    },
+    {
+      "id": "to-game-pause-loop",
+      "label": "Game pause",
+      "doc": "The player pauses the game: Game pause."
+    },
+    {
+      "id": "to-graveyard-round-update",
+      "label": "Graveyard plot upkeep pass",
+      "doc": "The upkeep pass reaches a graveyard: Graveyard (Friedhof) plot upkeep pass."
+    },
+    {
+      "id": "to-kerkerplan-hotspot-loop",
+      "label": "Kerkerplan hotspot loop",
+      "doc": "The player visits a building that offers the dungeon plan: Kerkerplan (dungeon plan) hotspot loop."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Building works",
+      "doc": "Nothing in the workshop changes."
+    },
+    {
+      "id": "alchemy-lab-lifecycle",
+      "label": "Alchemist laboratory lifecycle",
+      "doc": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired.",
+      "machine": "alchemy-lab-lifecycle"
+    },
+    {
+      "id": "bauplatz-vegetation-visibility",
+      "label": "Building site vegetation visibility",
+      "doc": "lc_UpdateBuildingVegetation decides whether the decorative vegetation of a building site (Bauplatz) is shown.",
+      "machine": "bauplatz-vegetation-visibility"
+    },
+    {
+      "id": "command-payload-size",
+      "label": "Command packet length by command id",
+      "doc": "ahm_GetCommandPayloadSize returns the length in bytes of a command packet from its first byte, the command id. The command queue and the network code call it for every packet they enqueue or send.",
+      "machine": "command-payload-size"
+    },
+    {
+      "id": "game-pause-loop",
+      "label": "Game pause",
+      "doc": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.",
+      "machine": "game-pause-loop"
+    },
+    {
+      "id": "graveyard-round-update",
+      "label": "Graveyard plot upkeep pass",
+      "doc": "gv_UpdateGraveyardPlots runs for a graveyard building from gm_UpdateOwnerBuildings.",
+      "machine": "graveyard-round-update"
+    },
+    {
+      "id": "kerkerplan-hotspot-loop",
+      "label": "Kerkerplan hotspot loop",
+      "doc": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.",
+      "machine": "kerkerplan-hotspot-loop"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "alchemy-lab-lifecycle",
+      "event": "to-alchemy-lab-lifecycle",
+      "doc": "A laboratory is built, staffed or used."
+    },
+    {
+      "from": "alchemy-lab-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Alchemist laboratory lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "bauplatz-vegetation-visibility",
+      "event": "to-bauplatz-vegetation-visibility",
+      "doc": "A building site is checked for a new or removed building."
+    },
+    {
+      "from": "bauplatz-vegetation-visibility",
+      "to": "idle",
+      "event": "done",
+      "doc": "Building site vegetation visibility has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "command-payload-size",
+      "event": "to-command-payload-size",
+      "doc": "The command queue needs the length of a packet."
+    },
+    {
+      "from": "command-payload-size",
+      "to": "idle",
+      "event": "done",
+      "doc": "Command packet length by command id has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "game-pause-loop",
+      "event": "to-game-pause-loop",
+      "doc": "The player pauses the game."
+    },
+    {
+      "from": "game-pause-loop",
+      "to": "idle",
+      "event": "done",
+      "doc": "Game pause has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "graveyard-round-update",
+      "event": "to-graveyard-round-update",
+      "doc": "The upkeep pass reaches a graveyard."
+    },
+    {
+      "from": "graveyard-round-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Graveyard plot upkeep pass has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "kerkerplan-hotspot-loop",
+      "event": "to-kerkerplan-hotspot-loop",
+      "doc": "The player visits a building that offers the dungeon plan."
+    },
+    {
+      "from": "kerkerplan-hotspot-loop",
+      "to": "idle",
+      "event": "done",
+      "doc": "Kerkerplan hotspot loop has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

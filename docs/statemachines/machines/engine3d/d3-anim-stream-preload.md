@@ -1,0 +1,83 @@
+# Animation stream preload and attach
+
+Generated from [`data/engine3d/d3-anim-stream-preload.json`](../../data/engine3d/d3-anim-stream-preload.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Scene objects](map-engine3d-objects.md)
+
+Helpers that make sure a .baf animation stream is in the animation cache and attach it to a model. PreloadAnim and d3_PreloadLowPolyAnims attach and immediately remove it again, which leaves the stream cached for later use; d3_AttachMatchingAnimation leaves it playing.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-anim-stream-preload)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| lifecycle | 3 (Component) | 4 | 7 |  |
+
+![Animation stream preload and attach](../../svg/engine3d/d3-anim-stream-preload.svg)
+
+```mermaid
+stateDiagram-v2
+    state "No request" as s0
+    state "Stream in cache" as s1
+    state "Attached to the model" as s2
+    state "Left playing" as s3
+    [*] --> s0
+    s0 --> s0: preload [!valid]
+    s0 --> s1: preload [cached]
+    s0 --> s1: preload [load_ok]
+    s0 --> s0: preload
+    s1 --> s2: step
+    s2 --> s0: step
+    s2 --> s3: keep
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| No request |  | initial | Nothing is being preloaded; whether the stream is cached is remembered in the animation list. |  |
+| Stream in cache |  | normal | The animation data is in memory, either found by name or just read from the .baf file. |  |
+| Attached to the model |  | normal | The model has the animation in a slot and would start showing it. |  |
+| Left playing |  | normal | The building or scenery model keeps the animation running, optionally from a random frame so that identical models do not move in sync. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | No request | preload | `!valid` | No request | Without a path or without a mesh on the object there is nothing to attach to, so the request is dropped. |  |  | `PreloadAnim.c:24` |
+| 1 | No request | preload | `cached` | Stream in cache | The stream was loaded earlier and is reused. |  |  | `PreloadAnim.c:25` |
+| 2 | No request | preload | `load_ok` | Stream in cache | First use: the .baf file is read into the animation cache. | `cached = 1` | `d3_LoadAnimStream` | `PreloadAnim.c:26` |
+| 3 | No request | preload |  | No request | The low poly preload skips a name whose file cannot be loaded and goes on with the next name. |  |  | `0x00404c25` |
+| 4 | Stream in cache | step |  | Attached to the model | The animation is put on the model with queue = 1 and loop = 1, which also leaves it in memory for later. PreloadAnim uses layer 0x10, the low poly variant layer 8, the matching variant layer 0x10 only for mode 1. |  | `d3_AttachAnimationToContext` | `PreloadAnim.c:35` |
+| 5 | Attached to the model | step |  | No request | Preloading only wanted the side effects of attaching, so the animation is taken off the model at once. The player never sees it play. |  | `d3_RemoveObjectAnimation` | `PreloadAnim.c:36` |
+| 6 | Attached to the model | keep |  | Left playing | The matching variant keeps the animation. With random_start the slot's current frame is set to rand() modulo (frame count - 1) and the next frame to that plus one. |  |  | `d3_AttachMatchingAnimation.c:53` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `preload` | preload or attach call | A model is prepared for an animation it will need, or a matching idle animation is attached to scenery. |
+| `step` | next phase | The same call continues with its next block; no outside stimulus is involved. |
+| `keep` | d3_AttachMatchingAnimation returns | The attach helper for scenery returns and leaves the animation on the model. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `valid` | input | bool | 1 |  | Path is not empty and the object has a mesh context at +0x1cc. |
+| `cached` | internal | bool | 0 |  | d3_FindAnimByName finds the stream. |
+| `load_ok` | input | bool | 1 |  | d3_LoadAnimStream returns a stream. |
+| `random_start` | input | bool | 0 |  | Motion record field +0xc4 is nonzero (d3_AttachMatchingAnimation only). |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `PreloadAnim` | C source | RELOC | GOLDTL `0x0040eed0` | [`PreloadAnim.c`](../../../../src/Develop/Units/d3/PreloadAnim.c) |
+| `d3_AttachMatchingAnimation` | C source | RELOC | GOLDTL `0x0040f1c0` | [`d3_AttachMatchingAnimation.c`](../../../../src/Develop/Units/d3/d3_AttachMatchingAnimation.c) |
+| `d3_PreloadLowPolyAnims` | native disassembly | NEAR_MATCHING | GOLDTL `0x00404b60` | [`d3_PreloadLowPolyAnims.c`](../../../../src/Develop/Units/d3/d3_PreloadLowPolyAnims.c) |
+
+## Notes
+
+- PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.
+- d3_PreloadLowPolyAnims (NEAR_MATCHING in all editions) was read from GOLDTL 0x00404b60: per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.
+- d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 26).

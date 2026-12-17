@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1376 310" width="1376" height="310" role="img" aria-labelledby="t d" data-machine="server-overview" data-body="0 74 1376 236">
+<title id="t">Game server overview</title><desc id="d">The game server as it runs in its own thread: the start and stop of the thread, its phases and the state of each client connection.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1376" height="310" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · server · 4 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">Game server overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="672" y2="66"/><line class="fa-rule" x1="704" y1="66" x2="1352" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="688.0" cy="66.0" r="7"/><circle cx="688.0" cy="66.0" r="2.4"/><line x1="695.0" y1="66.0" x2="698.0" y2="66.0"/><line x1="692.9" y1="70.9" x2="695.1" y2="73.1"/><line x1="688.0" y1="73.0" x2="688.0" y2="76.0"/><line x1="683.1" y1="70.9" x2="680.9" y2="73.1"/><line x1="681.0" y1="66.0" x2="678.0" y2="66.0"/><line x1="683.1" y1="61.1" x2="680.9" y2="58.9"/><line x1="688.0" y1="59.0" x2="688.0" y2="56.0"/><line x1="692.9" y1="61.1" x2="695.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M555.0,118.0 C555.0,118.0 584.0,118.0 613.0,118.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M555.0,118.0 C555.0,118.0 584.0,118.0 613.0,118.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M613.0,103.0 C584.0,35.0 569.5,35.0 546.6,35.0 C523.7,35.0 492.3,35.0 461.0,35.0 C429.7,35.0 398.3,35.0 377.2,35.0 C356.0,35.0 345.0,35.0 323.0,50.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M613.0,103.0 C584.0,35.0 569.5,35.0 546.6,35.0 C523.7,35.0 492.3,35.0 461.0,35.0 C429.7,35.0 398.3,35.0 377.2,35.0 C356.0,35.0 345.0,35.0 323.0,50.0"/>
+<rect class="fa-lbg" x="370.5" y="24.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="461.0" y="38.0" text-anchor="middle">to-server-connection-slot</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M323.0,70.0 C345.0,70.0 397.5,70.0 441.3,70.0 C485.0,70.0 520.0,70.0 544.8,70.0 C569.5,70.0 584.0,70.0 613.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,70.0 C345.0,70.0 397.5,70.0 441.3,70.0 C485.0,70.0 520.0,70.0 544.8,70.0 C569.5,70.0 584.0,70.0 613.0,111.0"/>
+<rect class="fa-lbg" x="440.5" y="59.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="461.0" y="73.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M613.0,125.0 C584.0,167.0 569.5,167.0 544.8,167.0 C520.0,167.0 485.0,167.0 441.3,167.0 C397.5,167.0 345.0,167.0 323.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M613.0,125.0 C584.0,167.0 569.5,167.0 544.8,167.0 C520.0,167.0 485.0,167.0 441.3,167.0 C397.5,167.0 345.0,167.0 323.0,167.0"/>
+<rect class="fa-lbg" x="367.0" y="156.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="461.0" y="170.0" text-anchor="middle">to-server-thread-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M323.0,187.0 C345.0,202.0 356.0,202.0 377.2,202.0 C398.3,202.0 429.7,202.0 461.0,202.0 C492.3,202.0 523.7,202.0 546.6,202.0 C569.5,202.0 584.0,202.0 613.0,133.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,187.0 C345.0,202.0 356.0,202.0 377.2,202.0 C398.3,202.0 429.7,202.0 461.0,202.0 C492.3,202.0 523.7,202.0 546.6,202.0 C569.5,202.0 584.0,202.0 613.0,133.0"/>
+<rect class="fa-lbg" x="440.5" y="191.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="461.0" y="205.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M834.0,111.0 C856.0,111.0 917.3,111.0 978.5,111.0 C1039.8,111.0 1101.0,111.0 1123.0,111.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M834.0,111.0 C856.0,111.0 917.3,111.0 978.5,111.0 C1039.8,111.0 1101.0,111.0 1123.0,111.0"/>
+<rect class="fa-lbg" x="878.0" y="100.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="978.5" y="114.0" text-anchor="middle">to-server-main-thread-phases</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1123.0,131.0 C1101.0,146.0 1090.0,146.0 1067.8,146.0 C1045.5,146.0 1012.0,146.0 978.5,146.0 C945.0,146.0 911.5,146.0 889.3,146.0 C867.0,146.0 856.0,146.0 834.0,125.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1123.0,131.0 C1101.0,146.0 1090.0,146.0 1067.8,146.0 C1045.5,146.0 1012.0,146.0 978.5,146.0 C945.0,146.0 911.5,146.0 889.3,146.0 C867.0,146.0 856.0,146.0 834.0,125.0"/>
+<rect class="fa-lbg" x="958.0" y="135.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="978.5" y="149.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="547" cy="118" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="613" y="96" width="221" height="44" rx="22"/>
+<text x="723.5" y="123" text-anchor="middle">Server thread sleeping</text>
+</g>
+<g class="fa-state fa-sub" data-id="server-connection-slot" data-child="server-connection-slot">
+<rect x="24" y="29" width="299" height="62" rx="31"/>
+<text x="173.5" y="56" text-anchor="middle">Server connection slot flag word</text>
+<text class="fa-child" x="173.5" y="74" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="server-thread-lifecycle" data-child="server-thread-lifecycle">
+<rect x="94" y="146" width="229" height="62" rx="31"/>
+<text x="208.5" y="173" text-anchor="middle">Server thread lifecycle</text>
+<text class="fa-child" x="208.5" y="191" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="server-main-thread-phases" data-child="server-main-thread-phases">
+<rect x="1123" y="90" width="229" height="62" rx="31"/>
+<text x="1237.5" y="117" text-anchor="middle">ServerMainThread phases</text>
+<text class="fa-child" x="1237.5" y="135" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

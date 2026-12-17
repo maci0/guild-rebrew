@@ -1,0 +1,328 @@
+{
+  "id": "app-sv-person-selection",
+  "title": "Selected people, selection box and move orders",
+  "level": 3,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Keeps the set of selected characters inside a building (selected flag per entity slot, sv_SelectedPersonCount) and turns clicks into orders for them: walk to a floor point, use a gate, or redirect a Streife (patrol). A left drag pulls a selection box. A right click clears the selection. The count is rebuilt from the slot flags every frame.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_UpdateObjectSelection.c",
+      "function": "sv_UpdateObjectSelection",
+      "module": "GOLDTL",
+      "va": "0x00531620",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c",
+      "function": "sv_HandleObjects",
+      "module": "GOLDTL",
+      "va": "0x005305d0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_ClearObjectSelection.c",
+      "function": "sv_ClearObjectSelection",
+      "module": "GOLDTL",
+      "va": "0x005305a0",
+      "basis": "source",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hits",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "Number of entity slots whose selected flag is set when the frame recounts."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player is inside a building owned by the local player (owner word at +0x27), the Windows cursor mode is on and no window is under the mouse."
+    },
+    {
+      "name": "right_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonHeld."
+    },
+    {
+      "name": "inside",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player is inside or visiting a building, its scene has a walk map and no window is under the mouse."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "sv_SelectedPersonCount."
+    },
+    {
+      "name": "orders",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Walk or gate orders sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "select-click",
+      "label": "Click on a controllable character",
+      "doc": "The player left-clicks one of the own characters in the scene."
+    },
+    {
+      "id": "drag-start",
+      "label": "Left drag latch set",
+      "doc": "The player holds the left button and moves the mouse far enough for the drag latch to set."
+    },
+    {
+      "id": "drag-end",
+      "label": "Left drag latch cleared",
+      "doc": "The player releases the left button after dragging a selection box."
+    },
+    {
+      "id": "ground-click",
+      "label": "Left click on the floor",
+      "doc": "The player left-clicks the floor of the interior while people are selected."
+    },
+    {
+      "id": "gate-click",
+      "label": "Left click on a gate or exit",
+      "doc": "The player left-clicks a gate, door or exit of the interior while people are selected."
+    },
+    {
+      "id": "patrol-click",
+      "label": "Click on a building while people are selected",
+      "doc": "The player left-clicks a building while people are selected."
+    },
+    {
+      "id": "right-click",
+      "label": "io_RightButtonReleased",
+      "doc": "The player releases the right mouse button."
+    },
+    {
+      "id": "recount",
+      "label": "End of frame recount",
+      "doc": "The end of the per-frame update, where the selected flags are counted again."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "Nobody selected",
+      "value": "0",
+      "doc": "No character is selected. Clicks on the floor do nothing."
+    },
+    {
+      "id": "selected",
+      "label": "People selected",
+      "doc": "One or more of the player's people are selected. They are tinted in the scene and their action counters are shown."
+    },
+    {
+      "id": "box",
+      "label": "Selection box open",
+      "doc": "The player holds the left button and drags a rectangle; characters inside it are being collected."
+    },
+    {
+      "id": "recounted",
+      "label": "Recount",
+      "doc": "The selected flags of all 0x300 entity slots are counted again and the grey tint of each character is brought in line with its flag.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "selected",
+      "event": "select-click",
+      "actions": [
+        "count = 1"
+      ],
+      "calls": [
+        "sv_ClearObjectSelection",
+        "d3snd_PlayObjectClickSound"
+      ],
+      "doc": "The player clicked one of his people, who is now selected. Done by sv_HandleObjects.",
+      "src": "0x005308ee"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "select-click",
+      "actions": [
+        "count = 1"
+      ],
+      "calls": [
+        "sv_ClearObjectSelection",
+        "d3snd_PlayObjectClickSound"
+      ],
+      "doc": "Clicking another person replaces the selection.",
+      "src": "0x005308ee"
+    },
+    {
+      "from": "none",
+      "to": "box",
+      "event": "drag-start",
+      "guard": "own_building && !right_held",
+      "calls": [
+        "d3_BeginSelectionBox"
+      ],
+      "doc": "The player starts to drag a box in an own building.",
+      "src": "0x005316c9"
+    },
+    {
+      "from": "selected",
+      "to": "box",
+      "event": "drag-start",
+      "guard": "own_building && !right_held",
+      "calls": [
+        "d3_BeginSelectionBox"
+      ],
+      "doc": "A new box is started; what it catches replaces the selection.",
+      "src": "0x005316c9"
+    },
+    {
+      "from": "box",
+      "to": "recounted",
+      "event": "drag-end",
+      "calls": [
+        "d3snd_PlaySelectedObjectClickSound",
+        "d3_ClearSelectionBox"
+      ],
+      "doc": "The button is released: a sound plays, the box disappears and the people it marked are counted.",
+      "src": "0x00531672"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "ground-click",
+      "guard": "inside",
+      "actions": [
+        "orders += count"
+      ],
+      "calls": [
+        "d3sm_RaycastScreenPoint",
+        "he_AssignActionSlot",
+        "evt_RequestScriptExit",
+        "cm_RequestWalkOnPath"
+      ],
+      "doc": "Every selected, controllable person is told to walk to the clicked floor cell. If that cell is blocked one of eight neighbour offsets is tried. A running action and script of the person are stopped first.",
+      "src": "0x005318f7"
+    },
+    {
+      "from": "selected",
+      "to": "none",
+      "event": "gate-click",
+      "actions": [
+        "orders += count",
+        "count = 0"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "he_AssignActionSlot",
+        "init_EnsureObjektSceneContext",
+        "init_AllocateGebaeudeSceneSlot",
+        "cm_RequestUseGate",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The people of the current scene are sent through the clicked gate or out of the building, and the selection is dropped.",
+      "src": "0x00531a23"
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "patrol-click",
+      "calls": [
+        "he_RedirectStreifeSelection"
+      ],
+      "doc": "The click recorded a building as target (global 0x7e4318). he_RedirectStreifeSelection sends the selected Streife (patrol) there; what else that function does is outside this slice.",
+      "src": "0x00531a58"
+    },
+    {
+      "from": "selected",
+      "to": "none",
+      "event": "right-click",
+      "actions": [
+        "count = 0"
+      ],
+      "calls": [
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "A right click deselects everybody.",
+      "src": "0x00531b64"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "right-click",
+      "doc": "The player right-clicked although nobody was selected, so nothing changes.",
+      "src": "0x00531b53"
+    },
+    {
+      "from": "none",
+      "to": "recounted",
+      "event": "recount",
+      "calls": [
+        "ResetDisplayCounters",
+        "d3_SetObjectGreyTint",
+        "d2_AddDisplayCounter"
+      ],
+      "doc": "The count is rebuilt from the slot flags, which other code may have changed.",
+      "src": "0x00531a5d"
+    },
+    {
+      "from": "selected",
+      "to": "recounted",
+      "event": "recount",
+      "calls": [
+        "ResetDisplayCounters",
+        "d3_SetObjectGreyTint",
+        "d2_AddDisplayCounter"
+      ],
+      "doc": "The count is rebuilt from the slot flags; the first selected slot becomes d2_SelectedPerson.",
+      "src": "0x00531a5d"
+    },
+    {
+      "from": "recounted",
+      "to": "selected",
+      "guard": "hits > 0",
+      "actions": [
+        "count = hits"
+      ],
+      "doc": "Some people are selected.",
+      "src": "0x00531af6"
+    },
+    {
+      "from": "recounted",
+      "to": "none",
+      "actions": [
+        "count = 0"
+      ],
+      "doc": "Nobody is selected.",
+      "src": "0x00531a5d"
+    }
+  ],
+  "notes": [
+    "Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects); both are SIZE_MISMATCH in all three client editions. The native control flow agrees with the C source.",
+    "The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.",
+    "GoldDETL 0x519fa0 and Gold 0x52bef0 have the same size (1363 bytes) and were not compared.",
+    "Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.",
+    "The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.",
+    "A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected."
+  ]
+}

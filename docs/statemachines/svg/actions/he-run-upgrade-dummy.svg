@@ -1,0 +1,84 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 724" width="645" height="724" role="img" aria-labelledby="t d" data-machine="he-run-upgrade-dummy" data-body="0 74 645 650">
+<title id="t">Upgrade dummy action (kind 2): finish a building item upgrade</title><desc id="d">Waits for the due time, then sells the placeholder item of a Gebaeude upgrade through cm_SendSellObjekt, waits for that command and applies the result: a section of the building is activated or an entity data copy is sent, and the owner gets a message. Kind 0x02 is HE_UPGRADE_DUMMY (upgrade placeholder) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="645" height="724" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · actions · 4 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Upgrade dummy action (kind 2): finish a building item u…</text>
+<line class="fa-rule" x1="24" y1="66" x2="306.5" y2="66"/><line class="fa-rule" x1="338.5" y1="66" x2="621" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="322.5" cy="66.0" r="7"/><circle cx="322.5" cy="66.0" r="2.4"/><line x1="329.5" y1="66.0" x2="332.5" y2="66.0"/><line x1="327.4" y1="70.9" x2="329.6" y2="73.1"/><line x1="322.5" y1="73.0" x2="322.5" y2="76.0"/><line x1="317.6" y1="70.9" x2="315.4" y2="73.1"/><line x1="315.5" y1="66.0" x2="312.5" y2="66.0"/><line x1="317.6" y1="61.1" x2="315.4" y2="58.9"/><line x1="322.5" y1="59.0" x2="322.5" y2="56.0"/><line x1="327.4" y1="61.1" x2="329.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M505.0,40.0 C505.0,40.0 505.0,62.0 505.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M505.0,40.0 C505.0,40.0 505.0,62.0 505.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M505.0,128.0 C505.0,150.0 505.0,166.0 505.0,182.0 C505.0,198.0 505.0,214.0 505.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M505.0,128.0 C505.0,150.0 505.0,166.0 505.0,182.0 C505.0,198.0 505.0,214.0 505.0,236.0"/>
+<rect class="fa-lbg" x="484.0" y="172.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="504.5" y="186.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M537.0,280.0 C537.0,302.0 537.0,321.5 537.0,337.8 C537.0,354.0 537.0,367.0 537.0,388.2 C537.0,409.3 537.0,438.7 537.0,459.2 C537.0,479.7 537.0,491.3 537.0,503.0 C537.0,514.7 537.0,526.3 537.0,537.7 C537.0,549.0 537.0,560.0 419.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M537.0,280.0 C537.0,302.0 537.0,321.5 537.0,337.8 C537.0,354.0 537.0,367.0 537.0,388.2 C537.0,409.3 537.0,438.7 537.0,459.2 C537.0,479.7 537.0,491.3 537.0,503.0 C537.0,514.7 537.0,526.3 537.0,537.7 C537.0,549.0 537.0,560.0 419.0,582.0"/>
+<rect class="fa-lbg" x="453.0" y="407.0" width="168" height="34" rx="4"/>
+<text class="fa-ev" x="537.0" y="421.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="537.0" y="435.0" text-anchor="middle">[due &amp;&amp; !building_found]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M472.0,280.0 C309.0,302.0 309.0,313.0 309.0,323.2 C309.0,333.3 309.0,342.7 309.0,354.3 C309.0,366.0 309.0,380.0 309.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M472.0,280.0 C309.0,302.0 309.0,313.0 309.0,323.2 C309.0,333.3 309.0,342.7 309.0,354.3 C309.0,366.0 309.0,380.0 309.0,402.0"/>
+<rect class="fa-lbg" x="285.0" y="324.0" width="47" height="34" rx="4"/>
+<text class="fa-ev" x="308.5" y="338.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="308.5" y="352.0" text-anchor="middle">[due]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M347.0,446.0 C393.0,468.0 393.0,479.0 393.0,490.3 C393.0,501.7 393.0,513.3 393.0,527.9 C393.0,542.5 393.0,560.0 393.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,446.0 C393.0,468.0 393.0,479.0 393.0,490.3 C393.0,501.7 393.0,513.3 393.0,527.9 C393.0,542.5 393.0,560.0 393.0,582.0"/>
+<rect class="fa-lbg" x="270.0" y="497.0" width="245" height="34" rx="4"/>
+<text class="fa-ev" x="392.5" y="511.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="392.5" y="525.0" text-anchor="middle">[cmd_done &amp;&amp; (!building_found || !…]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M270.0,446.0 C140.0,468.0 140.0,479.0 140.0,488.5 C140.0,498.0 140.0,506.0 140.0,514.0 C140.0,522.0 140.0,530.0 140.0,539.5 C140.0,549.0 140.0,560.0 367.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M270.0,446.0 C140.0,468.0 140.0,479.0 140.0,488.5 C140.0,498.0 140.0,506.0 140.0,514.0 C140.0,522.0 140.0,530.0 140.0,539.5 C140.0,549.0 140.0,560.0 367.0,582.0"/>
+<rect class="fa-lbg" x="24.0" y="490.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="140.0" y="504.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="140.0" y="518.0" text-anchor="middle">[cmd_done]</text>
+<text class="fa-ac" x="140.0" y="532.0" text-anchor="middle">/ section = item == 0x1f9 ? 1 :… …</text>
+</g>
+<circle class="fa-dot" cx="505" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="453" y="84" width="104" height="44" rx="22"/>
+<text x="505" y="111" text-anchor="middle">0 Start</text>
+</g>
+<g class="fa-state" data-id="s1">
+<rect x="406" y="236" width="197" height="44" rx="22"/>
+<text x="504.5" y="263" text-anchor="middle">1 Wait for due time</text>
+</g>
+<g class="fa-state" data-id="s2">
+<rect x="194" y="402" width="229" height="44" rx="22"/>
+<text x="308.5" y="429" text-anchor="middle">2 Wait for sell command</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="341" y="582" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="344.5" y="585.5" width="97" height="37" rx="18.5"/>
+<text x="393" y="609" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 484" width="420" height="484" role="img" aria-labelledby="t d" data-machine="he-run-unkendunk" data-body="0 74 420 410">
+<title id="t">Unkendunk event action (kind 119)</title><desc id="d">While active, every tick sends about half of the characters that live in the Gebaeude at +0xac and are currently inside another building back to that building's entrance. The action repeats every 30 minutes until the end time at +0xb0 has passed.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="484" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 3 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Unkendunk event action (kind 119)</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(4.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M168.0,118.0 C168.0,118.0 168.0,140.0 168.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M168.0,118.0 C168.0,118.0 168.0,140.0 168.0,162.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M321.0,54.0 C321.0,76.0 321.0,92.0 321.0,108.0 C321.0,124.0 321.0,140.0 321.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,54.0 C321.0,76.0 321.0,92.0 321.0,108.0 C321.0,124.0 321.0,140.0 321.0,162.0"/>
+<rect class="fa-lbg" x="293.0" y="98.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="320.5" y="112.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M321.0,206.0 C321.0,228.0 321.0,245.5 321.0,260.1 C321.0,274.7 321.0,286.3 321.0,297.7 C321.0,309.0 321.0,320.0 251.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,206.0 C321.0,228.0 321.0,245.5 321.0,260.1 C321.0,274.7 321.0,286.3 321.0,297.7 C321.0,309.0 321.0,320.0 251.0,342.0"/>
+<rect class="fa-lbg" x="300.0" y="264.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="320.5" y="278.0" text-anchor="middle">step</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M186.0,206.0 C225.0,228.0 225.0,239.0 225.0,250.3 C225.0,261.7 225.0,273.3 225.0,287.9 C225.0,302.5 225.0,320.0 225.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M186.0,206.0 C225.0,228.0 225.0,239.0 225.0,250.3 C225.0,261.7 225.0,273.3 225.0,287.9 C225.0,302.5 225.0,320.0 225.0,342.0"/>
+<rect class="fa-lbg" x="163.0" y="257.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="224.5" y="271.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="224.5" y="285.0" text-anchor="middle">[!building_found]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M149.0,206.0 C113.0,228.0 113.0,239.0 113.0,248.5 C113.0,258.0 113.0,266.0 113.0,274.0 C113.0,282.0 113.0,290.0 113.0,299.5 C113.0,309.0 113.0,320.0 199.0,342.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M149.0,206.0 C113.0,228.0 113.0,239.0 113.0,248.5 C113.0,258.0 113.0,266.0 113.0,274.0 C113.0,282.0 113.0,290.0 113.0,299.5 C113.0,309.0 113.0,320.0 199.0,342.0"/>
+<rect class="fa-lbg" x="77.0" y="250.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="113.0" y="264.0" text-anchor="middle">step</text>
+<text class="fa-gd" x="113.0" y="278.0" text-anchor="middle">[expired]</text>
+<text class="fa-ac" x="113.0" y="292.0" text-anchor="middle">/ ticks++</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M112.0,176.7 C102.0,176.7 99.0,180.3 99.0,184.0 C99.0,187.7 102.0,191.3 112.0,191.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M112.0,176.7 C102.0,176.7 99.0,180.3 99.0,184.0 C99.0,187.7 102.0,191.3 112.0,191.3"/>
+<rect class="fa-lbg" x="24.0" y="167.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="181.0" text-anchor="middle">step</text>
+<text class="fa-ac" x="60.0" y="195.0" text-anchor="middle">/ ticks++</text>
+</g>
+<circle class="fa-dot" cx="168" cy="110" r="6"/>
+<g class="fa-any"><rect x="279" y="24" width="84" height="30" rx="15"/><text x="321" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="112" y="162" width="111" height="44" rx="22"/>
+<text x="167.5" y="189" text-anchor="middle">0 Active</text>
+</g>
+<g class="fa-state" data-id="neg">
+<rect x="253" y="162" width="135" height="44" rx="22"/>
+<text x="320.5" y="189" text-anchor="middle">-1 / -2 End</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="173" y="342" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="176.5" y="345.5" width="97" height="37" rx="18.5"/>
+<text x="225" y="369" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

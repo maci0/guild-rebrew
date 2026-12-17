@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 989 982" width="989" height="982" role="img" aria-labelledby="t d" data-machine="ui-d2-mission-dialog" data-body="0 74 989 908">
+<title id="t">Mission end dialog</title><desc id="d">Modal dialog shown when the local player's mission job is found in gm_MissionJobs. It clears the job, replays the briefing, then offers up to three buttons: next mission (only for level 0 to 3), back to the game, and quit. After the loop it either allocates the next mission and shows its spec, exits to the game loop, or just returns.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="989" height="982" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 8 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Mission end dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="478.5" y2="66"/><line class="fa-rule" x1="510.5" y1="66" x2="965" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="494.5" cy="66.0" r="7"/><circle cx="494.5" cy="66.0" r="2.4"/><line x1="501.5" y1="66.0" x2="504.5" y2="66.0"/><line x1="499.4" y1="70.9" x2="501.6" y2="73.1"/><line x1="494.5" y1="73.0" x2="494.5" y2="76.0"/><line x1="489.6" y1="70.9" x2="487.4" y2="73.1"/><line x1="487.5" y1="66.0" x2="484.5" y2="66.0"/><line x1="489.6" y1="61.1" x2="487.4" y2="58.9"/><line x1="494.5" y1="59.0" x2="494.5" y2="56.0"/><line x1="499.4" y1="61.1" x2="501.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M656.0,40.0 C656.0,40.0 656.0,62.0 656.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M656.0,40.0 C656.0,40.0 656.0,62.0 656.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M656.0,128.0 C656.0,150.0 656.0,169.5 656.0,189.0 C656.0,208.5 656.0,228.0 656.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M656.0,128.0 C656.0,150.0 656.0,169.5 656.0,189.0 C656.0,208.5 656.0,228.0 656.0,250.0"/>
+<rect class="fa-lbg" x="604.0" y="172.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="656.0" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="656.0" y="200.0" text-anchor="middle">/ level = -1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M688.0,294.0 C730.0,316.0 730.0,327.0 730.0,335.3 C730.0,343.7 730.0,349.3 730.0,355.0 C730.0,360.7 730.0,366.3 730.0,374.7 C730.0,383.0 730.0,394.0 679.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M688.0,294.0 C730.0,316.0 730.0,327.0 730.0,335.3 C730.0,343.7 730.0,349.3 730.0,355.0 C730.0,360.7 730.0,366.3 730.0,374.7 C730.0,383.0 730.0,394.0 679.0,416.0"/>
+<rect class="fa-lbg" x="646.0" y="338.0" width="168" height="34" rx="4"/>
+<text class="fa-gd" x="730.0" y="352.0" text-anchor="middle">[job_found]</text>
+<text class="fa-ac" x="730.0" y="366.0" text-anchor="middle">/ level = spec_level + 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M623.0,294.0 C623.0,316.0 623.0,335.5 623.0,355.0 C623.0,374.5 623.0,394.0 623.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M623.0,294.0 C623.0,316.0 623.0,335.5 623.0,355.0 C623.0,374.5 623.0,394.0 623.0,416.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M651.0,460.0 C651.0,460.0 651.0,482.0 651.0,506.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,460.0 C651.0,460.0 651.0,482.0 651.0,506.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M583.0,525.6 C573.0,525.6 570.0,526.8 570.0,528.0 C570.0,529.2 573.0,530.4 583.0,530.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M583.0,525.6 C573.0,525.6 570.0,526.8 570.0,528.0 C570.0,529.2 573.0,530.4 583.0,530.4"/>
+<rect class="fa-lbg" x="392.0" y="504.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="479.5" y="518.0" text-anchor="middle">press-next</text>
+<text class="fa-gd" x="479.5" y="532.0" text-anchor="middle">[level &gt; -1 &amp;&amp; level &lt; 4]</text>
+<text class="fa-ac" x="479.5" y="546.0" text-anchor="middle">/ done = 1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M583.0,520.7 C378.0,520.7 375.0,524.3 375.0,528.0 C375.0,531.7 378.0,535.3 583.0,535.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M583.0,520.7 C378.0,520.7 375.0,524.3 375.0,528.0 C375.0,531.7 378.0,535.3 583.0,535.3"/>
+<rect class="fa-lbg" x="242.0" y="511.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="307.0" y="525.0" text-anchor="middle">press-back</text>
+<text class="fa-ac" x="307.0" y="539.0" text-anchor="middle">/ sysmsg_x10 = 0 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M583.0,515.8 C228.0,515.8 225.0,521.9 225.0,528.0 C225.0,534.1 228.0,540.2 583.0,540.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M583.0,515.8 C228.0,515.8 225.0,521.9 225.0,528.0 C225.0,534.1 228.0,540.2 583.0,540.2"/>
+<rect class="fa-lbg" x="92.0" y="511.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="157.0" y="525.0" text-anchor="middle">press-quit</text>
+<text class="fa-ac" x="157.0" y="539.0" text-anchor="middle">/ sysmsg_x10 = 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M651.0,550.0 C651.0,574.0 651.0,593.5 651.0,613.0 C651.0,632.5 651.0,652.0 651.0,674.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,550.0 C651.0,574.0 651.0,593.5 651.0,613.0 C651.0,632.5 651.0,652.0 651.0,674.0"/>
+<rect class="fa-lbg" x="589.0" y="596.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="650.5" y="610.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="650.5" y="624.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M583.0,510.9 C78.0,510.9 75.0,519.4 75.0,528.0 C75.0,536.6 78.0,545.1 583.0,545.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M583.0,510.9 C78.0,510.9 75.0,519.4 75.0,528.0 C75.0,536.6 78.0,545.1 583.0,545.1"/>
+<rect class="fa-lbg" x="24.0" y="518.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="48.0" y="532.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M651.0,718.0 C651.0,740.0 651.0,759.5 651.0,779.0 C651.0,798.5 651.0,818.0 651.0,840.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M651.0,718.0 C651.0,740.0 651.0,759.5 651.0,779.0 C651.0,798.5 651.0,818.0 651.0,840.0"/>
+<rect class="fa-lbg" x="586.0" y="762.0" width="130" height="34" rx="4"/>
+<text class="fa-gd" x="651.0" y="776.0" text-anchor="middle">[done]</text>
+<text class="fa-ac" x="651.0" y="790.0" text-anchor="middle">/ sysmsg_x10 = 0 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M682.0,718.0 C779.0,740.0 779.0,751.0 779.0,759.3 C779.0,767.7 779.0,773.3 779.0,779.0 C779.0,784.7 779.0,790.3 779.0,798.7 C779.0,807.0 779.0,818.0 874.0,840.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M682.0,718.0 C779.0,740.0 779.0,751.0 779.0,759.3 C779.0,767.7 779.0,773.3 779.0,779.0 C779.0,784.7 779.0,790.3 779.0,798.7 C779.0,807.0 779.0,818.0 874.0,840.0"/>
+<rect class="fa-lbg" x="730.0" y="762.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="779.0" y="776.0" text-anchor="middle">[cancel]</text>
+<text class="fa-ac" x="779.0" y="790.0" text-anchor="middle">/ outcome = 3</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M619.0,718.0 C523.0,740.0 523.0,751.0 523.0,759.3 C523.0,767.7 523.0,773.3 523.0,779.0 C523.0,784.7 523.0,790.3 523.0,798.7 C523.0,807.0 523.0,818.0 466.0,840.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M619.0,718.0 C523.0,740.0 523.0,751.0 523.0,759.3 C523.0,767.7 523.0,773.3 523.0,779.0 C523.0,784.7 523.0,790.3 523.0,798.7 C523.0,807.0 523.0,818.0 466.0,840.0"/>
+<rect class="fa-lbg" x="474.0" y="769.0" width="98" height="20" rx="4"/>
+<text class="fa-ac" x="523.0" y="783.0" text-anchor="middle">/ outcome = 1</text>
+</g>
+<circle class="fa-dot" cx="656" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="588" y="84" width="135" height="44" rx="22"/>
+<text x="655.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="job-scan">
+<rect x="557" y="250" width="197" height="44" rx="22"/>
+<text x="655.5" y="277" text-anchor="middle">Scan gm_MissionJobs</text>
+</g>
+<g class="fa-state fa-choice" data-id="briefing">
+<rect x="568" y="416" width="166" height="44" rx="22"/>
+<text x="651" y="443" text-anchor="middle">Briefing replay</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="583" y="506" width="135" height="44" rx="22"/>
+<text x="650.5" y="533" text-anchor="middle">Dialog loop</text>
+</g>
+<g class="fa-state fa-choice" data-id="after">
+<rect x="587" y="674" width="127" height="44" rx="22"/>
+<text x="650.5" y="701" text-anchor="middle">After loop</text>
+</g>
+<g class="fa-state fa-final" data-id="next-mission">
+<rect x="548" y="840" width="205" height="44" rx="22"/>
+<rect class="fa-inner" x="551.5" y="843.5" width="198" height="37" rx="18.5"/>
+<text x="650.5" y="867" text-anchor="middle">Next mission started</text>
+</g>
+<g class="fa-state fa-final" data-id="exit-game">
+<rect x="783" y="840" width="182" height="44" rx="22"/>
+<rect class="fa-inner" x="786.5" y="843.5" width="175" height="37" rx="18.5"/>
+<text x="874" y="867" text-anchor="middle">Exit to game loop</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="414" y="840" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="417.5" y="843.5" width="97" height="37" rx="18.5"/>
+<text x="466" y="867" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

@@ -1,0 +1,466 @@
+{
+  "id": "gebaeude-room-menus-high",
+  "title": "Room menus, room types 0x100 and above",
+  "level": 4,
+  "parent": "gebaeude-visit-room-dispatch",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Half of the room type switch in gm_RunGebaeudeVisit: which interior menu opens for room types from 0x100 (town hall, guild hall, customs, tavern host, brewery, alchemist, tailor, residence extras).",
+  "stateVar": "*(u16*) room_object",
+  "sources": [
+    {
+      "function": "gm_RunGebaeudeVisit",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunGebaeudeVisit.c",
+      "module": "GOLDTL",
+      "va": "0x005a76b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "room",
+      "role": "input",
+      "type": "int",
+      "init": 270,
+      "min": 0,
+      "max": 767,
+      "doc": "Type id of the room object the player is in."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter-room",
+      "label": "Room scene ready",
+      "doc": "gm_RunGebaeudeVisit reaches its switch."
+    },
+    {
+      "id": "leave-room",
+      "label": "Room HUD returns",
+      "doc": "The player picked another room or the exit."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No room menu of this range is open."
+    },
+    {
+      "id": "route",
+      "label": "Switch on room type",
+      "kind": "choice",
+      "doc": "The room object type decides which menu the player gets."
+    },
+    {
+      "id": "r-118",
+      "label": "0x118 ParfumerieProductionMenu",
+      "value": "0x118",
+      "doc": "The player is in the perfumery production room; d2_RunParfumerieProductionMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-120",
+      "label": "0x120 WirtshausContactMenu",
+      "value": "0x120",
+      "doc": "The player is in the tavern host; d2_RunWirtshausContactMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-12e",
+      "label": "0x12e BrauenMenu",
+      "value": "0x12e",
+      "doc": "The player is in the brewing room; d2_RunBrauenMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-10e",
+      "label": "0x10e RathausMenu",
+      "value": "0x10e",
+      "doc": "The player is in the Rathaus (town hall) hall; d2_RunRathausMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-110",
+      "label": "0x110 RathausCouncilMenu",
+      "value": "0x110",
+      "doc": "The player is in the town hall council chamber; d2_RunRathausCouncilMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-114",
+      "label": "0x114 StadtkasseMenu",
+      "value": "0x114",
+      "doc": "The player is in the Stadtkasse (town treasury); d2_RunStadtkasseMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-137",
+      "label": "0x137 ZunftLevel2Menu",
+      "value": "0x137",
+      "doc": "The player is in the Zunft (guild) hall, second level; d2_RunZunftLevel2Menu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-138",
+      "label": "0x138 ZunftPreismanipMenu",
+      "value": "0x138",
+      "doc": "The player is in guild price manipulation; d2_RunZunftPreismanipMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-139",
+      "label": "0x139 ZunftMenu",
+      "value": "0x139",
+      "doc": "The player is in the guild hall; d2_RunZunftMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-145",
+      "label": "0x145 WachhofRegenMenu",
+      "value": "0x145",
+      "doc": "The player is in the Wachhof (guard yard) recovery spot; d2_RunWachhofRegenMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-146",
+      "label": "0x146 ZollamtMenu",
+      "value": "0x146",
+      "doc": "The player is in the Zollamt (customs office); d2_RunZollamtMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-14c",
+      "label": "0x14c RazziaWacheMenu",
+      "value": "0x14c",
+      "doc": "The player is in the Razzia (raid) guard; d2_RunRazziaWacheMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-24b",
+      "label": "0x24b AlchemistMenu",
+      "value": "0x24b",
+      "doc": "The player is in the alchemist; d2_RunAlchemistMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-29e",
+      "label": "0x29e SchneiderMenu",
+      "value": "0x29e",
+      "doc": "The player is in the Schneider (tailor); d2_RunSchneiderMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-266",
+      "label": "0x266 DomizilKabinettMenu",
+      "value": "0x266",
+      "doc": "The player is in the Domizil (residence) cabinet; d2_RunDomizilKabinettMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "r-256",
+      "label": "0x256 DomizilKanoneMenu",
+      "value": "0x256",
+      "doc": "The player is in the residence cannon; d2_RunDomizilKanoneMenu runs its HUD until the player moves on."
+    },
+    {
+      "id": "outside-range",
+      "label": "Not in this range",
+      "kind": "choice",
+      "doc": "The room type belongs to the other half of the switch or to the default case."
+    },
+    {
+      "id": "closed",
+      "label": "Menu returned",
+      "doc": "Control is back in the visit loop, which cleans up the room scene."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "route",
+      "event": "enter-room",
+      "doc": "The visit loop reaches a room of this range.",
+      "src": "gm_RunGebaeudeVisit.c:218"
+    },
+    {
+      "from": "closed",
+      "to": "route",
+      "event": "enter-room",
+      "doc": "The visit loop reaches the next room of this range.",
+      "src": "gm_RunGebaeudeVisit.c:218"
+    },
+    {
+      "from": "route",
+      "to": "r-118",
+      "guard": "room == 0x118",
+      "calls": [
+        "d2_RunParfumerieProductionMenu"
+      ],
+      "doc": "Room type 0x118 is the perfumery production room.",
+      "src": "gm_RunGebaeudeVisit.c:295"
+    },
+    {
+      "from": "r-118",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the perfumery production room for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:296"
+    },
+    {
+      "from": "route",
+      "to": "r-120",
+      "guard": "room == 0x120",
+      "calls": [
+        "d2_RunWirtshausContactMenu"
+      ],
+      "doc": "Room type 0x120 is the tavern host.",
+      "src": "gm_RunGebaeudeVisit.c:298"
+    },
+    {
+      "from": "r-120",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the tavern host for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:299"
+    },
+    {
+      "from": "route",
+      "to": "r-12e",
+      "guard": "room == 0x12e",
+      "calls": [
+        "d2_RunBrauenMenu"
+      ],
+      "doc": "Room type 0x12e is the brewing room.",
+      "src": "gm_RunGebaeudeVisit.c:301"
+    },
+    {
+      "from": "r-12e",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the brewing room for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:302"
+    },
+    {
+      "from": "route",
+      "to": "r-10e",
+      "guard": "room == 0x10e",
+      "calls": [
+        "d2_RunRathausMenu"
+      ],
+      "doc": "Room type 0x10e is the Rathaus (town hall) hall.",
+      "src": "gm_RunGebaeudeVisit.c:304"
+    },
+    {
+      "from": "r-10e",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Rathaus (town hall) hall for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:305"
+    },
+    {
+      "from": "route",
+      "to": "r-110",
+      "guard": "room == 0x110",
+      "calls": [
+        "d2_RunRathausCouncilMenu"
+      ],
+      "doc": "Room type 0x110 is the town hall council chamber.",
+      "src": "gm_RunGebaeudeVisit.c:307"
+    },
+    {
+      "from": "r-110",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the town hall council chamber for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:308"
+    },
+    {
+      "from": "route",
+      "to": "r-114",
+      "guard": "room == 0x114",
+      "calls": [
+        "d2_RunStadtkasseMenu"
+      ],
+      "doc": "Room type 0x114 is the Stadtkasse (town treasury).",
+      "src": "gm_RunGebaeudeVisit.c:310"
+    },
+    {
+      "from": "r-114",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Stadtkasse (town treasury) for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:311"
+    },
+    {
+      "from": "route",
+      "to": "r-137",
+      "guard": "room == 0x137",
+      "calls": [
+        "d2_RunZunftLevel2Menu"
+      ],
+      "doc": "Room type 0x137 is the Zunft (guild) hall, second level.",
+      "src": "gm_RunGebaeudeVisit.c:313"
+    },
+    {
+      "from": "r-137",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Zunft (guild) hall, second level for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:314"
+    },
+    {
+      "from": "route",
+      "to": "r-138",
+      "guard": "room == 0x138",
+      "calls": [
+        "d2_RunZunftPreismanipMenu"
+      ],
+      "doc": "Room type 0x138 is guild price manipulation.",
+      "src": "gm_RunGebaeudeVisit.c:319"
+    },
+    {
+      "from": "r-138",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves guild price manipulation for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:320"
+    },
+    {
+      "from": "route",
+      "to": "r-139",
+      "guard": "room == 0x139",
+      "calls": [
+        "d2_RunZunftMenu"
+      ],
+      "doc": "Room type 0x139 is the guild hall.",
+      "src": "gm_RunGebaeudeVisit.c:322"
+    },
+    {
+      "from": "r-139",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the guild hall for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:323"
+    },
+    {
+      "from": "route",
+      "to": "r-145",
+      "guard": "room == 0x145",
+      "calls": [
+        "d2_RunWachhofRegenMenu"
+      ],
+      "doc": "Room type 0x145 is the Wachhof (guard yard) recovery spot.",
+      "src": "gm_RunGebaeudeVisit.c:325"
+    },
+    {
+      "from": "r-145",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Wachhof (guard yard) recovery spot for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:326"
+    },
+    {
+      "from": "route",
+      "to": "r-146",
+      "guard": "room == 0x146",
+      "calls": [
+        "d2_RunZollamtMenu"
+      ],
+      "doc": "Room type 0x146 is the Zollamt (customs office).",
+      "src": "gm_RunGebaeudeVisit.c:328"
+    },
+    {
+      "from": "r-146",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Zollamt (customs office) for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:329"
+    },
+    {
+      "from": "route",
+      "to": "r-14c",
+      "guard": "room == 0x14c",
+      "calls": [
+        "d2_RunRazziaWacheMenu"
+      ],
+      "doc": "Room type 0x14c is the Razzia (raid) guard.",
+      "src": "gm_RunGebaeudeVisit.c:331"
+    },
+    {
+      "from": "r-14c",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Razzia (raid) guard for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:332"
+    },
+    {
+      "from": "route",
+      "to": "r-24b",
+      "guard": "room == 0x24b",
+      "calls": [
+        "d2_RunAlchemistMenu"
+      ],
+      "doc": "Room type 0x24b is the alchemist.",
+      "src": "gm_RunGebaeudeVisit.c:334"
+    },
+    {
+      "from": "r-24b",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the alchemist for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:335"
+    },
+    {
+      "from": "route",
+      "to": "r-29e",
+      "guard": "room == 0x29e",
+      "calls": [
+        "d2_RunSchneiderMenu"
+      ],
+      "doc": "Room type 0x29e is the Schneider (tailor).",
+      "src": "gm_RunGebaeudeVisit.c:337"
+    },
+    {
+      "from": "r-29e",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Schneider (tailor) for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:338"
+    },
+    {
+      "from": "route",
+      "to": "r-266",
+      "guard": "room == 0x266",
+      "calls": [
+        "d2_RunDomizilKabinettMenu"
+      ],
+      "doc": "Room type 0x266 is the Domizil (residence) cabinet.",
+      "src": "gm_RunGebaeudeVisit.c:340"
+    },
+    {
+      "from": "r-266",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the Domizil (residence) cabinet for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:341"
+    },
+    {
+      "from": "route",
+      "to": "r-256",
+      "guard": "room == 0x256",
+      "calls": [
+        "d2_RunDomizilKanoneMenu"
+      ],
+      "doc": "Room type 0x256 is the residence cannon.",
+      "src": "gm_RunGebaeudeVisit.c:343"
+    },
+    {
+      "from": "r-256",
+      "to": "closed",
+      "event": "leave-room",
+      "doc": "The player leaves the residence cannon for another room or the exit.",
+      "src": "gm_RunGebaeudeVisit.c:344"
+    },
+    {
+      "from": "route",
+      "to": "outside-range",
+      "doc": "No case of this range matches the room type.",
+      "src": "gm_RunGebaeudeVisit.c:346"
+    },
+    {
+      "from": "outside-range",
+      "to": "closed",
+      "doc": "The room is handled by the sibling machine or by the default interior.",
+      "src": "gm_RunGebaeudeVisit.c:346"
+    }
+  ],
+  "notes": [
+    "The glosses of the room menus come from the callee names; the menus themselves belong to the UI slice."
+  ]
+}

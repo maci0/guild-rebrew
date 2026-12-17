@@ -1,0 +1,370 @@
+{
+  "id": "ai-method-zunft-level3",
+  "title": "AI method 0x38 Zunft Level 3",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x38: use a high guild office (Zunft level 3). The pick callback routes on the office code at entity+0x169 to one of three target pickers. The run callback forwards to amt_HandleOfficeAction.",
+  "sources": [
+    {
+      "function": "ai_StartZunftLevel3",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftLevel3.c",
+      "module": "GOLDTL",
+      "va": "0x004a02d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunZunftLevel3",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftLevel3.c",
+      "module": "GOLDTL",
+      "va": "0x004a0380",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_CheckHighOfficeEligibility(entity) == 1."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "values": {
+        "30": "0x1e",
+        "31": "0x1f",
+        "32": "0x20",
+        "33": "0x21"
+      },
+      "doc": "Byte at entity+0x169."
+    },
+    {
+      "name": "picker_ret",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Result of the picker for this office (rival record or target id). 0 means none."
+    },
+    {
+      "name": "rec_type",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "First byte of the stored argument record at run time."
+    },
+    {
+      "name": "out_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "7": "rival entity",
+        "22": "0x16 privilege target"
+      },
+      "doc": "Record type written to out[0]."
+    },
+    {
+      "name": "out_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to out+0x10."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartZunftLevel3. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunZunftLevel3. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartZunftLevel3()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunZunftLevel3()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-elig",
+      "label": "High office eligible?",
+      "kind": "choice",
+      "doc": "Only holders of a high guild office may use these actions."
+    },
+    {
+      "id": "c-office",
+      "label": "Office code at +0x169",
+      "kind": "choice",
+      "doc": "The office code at +0x169 decides which action is available: 0x1e acts against an office rival, 0x20 and 0x1f/0x21 use guild privileges. The office names are not established."
+    },
+    {
+      "id": "c-result",
+      "label": "Picker returned a target?",
+      "kind": "choice",
+      "doc": "The privilege pickers return the id of the entity to act on, or 0."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x38)",
+      "value": "0x38",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-type",
+      "label": "Record type 7 or 0x16?",
+      "kind": "choice",
+      "doc": "The stored request must be one of the two record types the pick callback writes: a rival entity (7) or a privilege target (0x16)."
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftLevel3.c:11",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftLevel3.c:11",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftLevel3.c:11",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftLevel3.c:11",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftLevel3.c:11",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-type",
+      "event": "run",
+      "src": "ai_RunZunftLevel3.c:6",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || a1 != 0",
+      "returns": "0",
+      "src": "ai_StartZunftLevel3.c:17",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-elig",
+      "src": "ai_StartZunftLevel3.c:17",
+      "doc": "The call is top-level, so eligibility is checked."
+    },
+    {
+      "from": "c-elig",
+      "to": "rejected",
+      "guard": "!eligible",
+      "calls": [
+        "amt_CheckHighOfficeEligibility"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftLevel3.c:23",
+      "doc": "The actor holds no high guild office."
+    },
+    {
+      "from": "c-elig",
+      "to": "c-office",
+      "src": "ai_StartZunftLevel3.c:26",
+      "doc": "The actor is eligible. Its office decides the action."
+    },
+    {
+      "from": "c-office",
+      "to": "rejected",
+      "guard": "office == 0x1e && picker_ret == 0",
+      "calls": [
+        "ai_PickOfficeRival"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftLevel3.c:30",
+      "doc": "Office 0x1e has no rival to act against."
+    },
+    {
+      "from": "c-office",
+      "to": "selected",
+      "guard": "office == 0x1e",
+      "actions": [
+        "out_type = 7",
+        "out_mode = 1",
+        "ret = 0x38"
+      ],
+      "calls": [
+        "ai_PickOfficeRival"
+      ],
+      "returns": "0x38",
+      "src": "ai_StartZunftLevel3.c:32",
+      "doc": "Office 0x1e found a rival: the action targets that entity with mode 1."
+    },
+    {
+      "from": "c-office",
+      "to": "c-result",
+      "guard": "office == 0x20",
+      "calls": [
+        "ai_SelectZunftPrivilege0x20Target"
+      ],
+      "src": "ai_StartZunftLevel3.c:38",
+      "doc": "Office 0x20 uses its own privilege picker."
+    },
+    {
+      "from": "c-office",
+      "to": "c-result",
+      "guard": "office == 0x1f || office == 0x21",
+      "calls": [
+        "ai_SelectZunftPrivilegeGroup"
+      ],
+      "src": "ai_StartZunftLevel3.c:41",
+      "doc": "Offices 0x1f and 0x21 share the group privilege picker."
+    },
+    {
+      "from": "c-office",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartZunftLevel3.c:44",
+      "doc": "The office code has no high guild action."
+    },
+    {
+      "from": "c-result",
+      "to": "rejected",
+      "guard": "picker_ret == 0",
+      "returns": "0",
+      "src": "ai_StartZunftLevel3.c:47",
+      "doc": "The picker found nobody to act on."
+    },
+    {
+      "from": "c-result",
+      "to": "selected",
+      "actions": [
+        "out_type = 0x16",
+        "out_mode = 4",
+        "ret = 0x38"
+      ],
+      "returns": "0x38",
+      "src": "ai_StartZunftLevel3.c:49",
+      "doc": "The picker found a target: the action is stored with mode 4."
+    },
+    {
+      "from": "r-type",
+      "to": "run-failed",
+      "guard": "rec_type != 7 && rec_type != 0x16",
+      "returns": "0",
+      "src": "ai_RunZunftLevel3.c:11",
+      "doc": "The stored request is not a guild office action, so nothing is done."
+    },
+    {
+      "from": "r-type",
+      "to": "run-ok",
+      "actions": [
+        "run_ret = 0x38"
+      ],
+      "calls": [
+        "amt_HandleOfficeAction"
+      ],
+      "returns": "0x38",
+      "doc": "Message {out+0x10, out+4, 0}.",
+      "src": "ai_RunZunftLevel3.c:13"
+    }
+  ]
+}

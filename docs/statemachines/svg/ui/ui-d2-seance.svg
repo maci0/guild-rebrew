@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1158 660" width="1158" height="660" role="img" aria-labelledby="t d" data-machine="ui-d2-seance" data-body="0 74 1158 586">
+<title id="t">Seance formula playback</title><desc id="d">Shows the seance incantation before a result dialog. Eight formula lines are rolled, the crypt script is started, and the lines appear one by one. With sound ready each line follows its voice clip. Without sound a tick timer paces the lines and then closes the form.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1158" height="660" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 4 · ui · 6 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Seance formula playback</text>
+<line class="fa-rule" x1="24" y1="66" x2="563" y2="66"/><line class="fa-rule" x1="595" y1="66" x2="1134" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="579.0" cy="66.0" r="7"/><circle cx="579.0" cy="66.0" r="2.4"/><line x1="586.0" y1="66.0" x2="589.0" y2="66.0"/><line x1="583.9" y1="70.9" x2="586.1" y2="73.1"/><line x1="579.0" y1="73.0" x2="579.0" y2="76.0"/><line x1="574.1" y1="70.9" x2="571.9" y2="73.1"/><line x1="572.0" y1="66.0" x2="569.0" y2="66.0"/><line x1="574.1" y1="61.1" x2="571.9" y2="58.9"/><line x1="579.0" y1="59.0" x2="579.0" y2="56.0"/><line x1="583.9" y1="61.1" x2="586.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M739.0,40.0 C739.0,40.0 739.0,62.0 739.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M739.0,40.0 C739.0,40.0 739.0,62.0 739.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M739.0,128.0 C739.0,150.0 739.0,169.5 739.0,189.0 C739.0,208.5 739.0,228.0 739.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M739.0,128.0 C739.0,150.0 739.0,169.5 739.0,189.0 C739.0,208.5 739.0,228.0 739.0,250.0"/>
+<rect class="fa-lbg" x="693.0" y="172.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="738.5" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="738.5" y="200.0" text-anchor="middle">/ line = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M756.0,294.0 C756.0,316.0 756.0,333.5 756.0,348.1 C756.0,362.7 756.0,374.3 756.0,385.7 C756.0,397.0 756.0,408.0 792.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M756.0,294.0 C756.0,316.0 756.0,333.5 756.0,348.1 C756.0,362.7 756.0,374.3 756.0,385.7 C756.0,397.0 756.0,408.0 792.0,430.0"/>
+<rect class="fa-lbg" x="707.0" y="352.0" width="98" height="20" rx="4"/>
+<text class="fa-gd" x="756.0" y="366.0" text-anchor="middle">[sound_ready]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M722.0,294.0 C722.0,294.0 702.6,316.0 528.0,340.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M722.0,294.0 C722.0,294.0 702.6,316.0 528.0,340.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M933.0,430.0 C977.0,408.0 977.0,397.0 977.0,385.7 C977.0,374.3 977.0,362.7 977.0,348.1 C977.0,333.5 977.0,316.0 977.0,294.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M933.0,430.0 C977.0,408.0 977.0,397.0 977.0,385.7 C977.0,374.3 977.0,362.7 977.0,348.1 C977.0,333.5 977.0,316.0 977.0,294.0"/>
+<rect class="fa-lbg" x="921.0" y="345.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="976.5" y="359.0" text-anchor="middle">voice-started</text>
+<text class="fa-ac" x="976.5" y="373.0" text-anchor="middle">/ lines_shown++</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M902.0,294.0 C863.0,316.0 863.0,327.0 863.0,338.3 C863.0,349.7 863.0,361.3 863.0,375.9 C863.0,390.5 863.0,408.0 863.0,430.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M902.0,294.0 C863.0,316.0 863.0,327.0 863.0,338.3 C863.0,349.7 863.0,361.3 863.0,375.9 C863.0,390.5 863.0,408.0 863.0,430.0"/>
+<rect class="fa-lbg" x="819.0" y="338.0" width="88" height="48" rx="4"/>
+<text class="fa-ev" x="863.0" y="352.0" text-anchor="middle">voice-ended</text>
+<text class="fa-gd" x="863.0" y="366.0" text-anchor="middle">[line &lt; 7]</text>
+<text class="fa-ac" x="863.0" y="380.0" text-anchor="middle">/ line++</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1051.0,294.0 C1090.0,316.0 1090.0,327.0 1090.0,338.3 C1090.0,349.7 1090.0,361.3 1090.0,373.0 C1090.0,384.7 1090.0,396.3 1090.0,413.2 C1090.0,430.0 1090.0,452.0 1090.0,468.5 C1090.0,485.0 1090.0,496.0 664.0,518.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1051.0,294.0 C1090.0,316.0 1090.0,327.0 1090.0,338.3 C1090.0,349.7 1090.0,361.3 1090.0,373.0 C1090.0,384.7 1090.0,396.3 1090.0,413.2 C1090.0,430.0 1090.0,452.0 1090.0,468.5 C1090.0,485.0 1090.0,496.0 664.0,518.0"/>
+<rect class="fa-lbg" x="1046.0" y="345.0" width="88" height="34" rx="4"/>
+<text class="fa-ev" x="1090.0" y="359.0" text-anchor="middle">voice-ended</text>
+<text class="fa-ac" x="1090.0" y="373.0" text-anchor="middle">/ line++</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M378.0,358.9 C368.0,358.9 365.0,360.4 365.0,362.0 C365.0,363.6 368.0,365.1 378.0,365.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,358.9 C368.0,358.9 365.0,360.4 365.0,362.0 C365.0,363.6 368.0,365.1 378.0,365.1"/>
+<rect class="fa-lbg" x="261.0" y="338.0" width="101" height="48" rx="4"/>
+<text class="fa-ev" x="311.5" y="352.0" text-anchor="middle">timer-elapsed</text>
+<text class="fa-gd" x="311.5" y="366.0" text-anchor="middle">[line &lt; 8]</text>
+<text class="fa-ac" x="311.5" y="380.0" text-anchor="middle">/ line++ …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M378.0,352.6 C247.0,352.6 244.0,357.3 244.0,362.0 C244.0,366.7 247.0,371.4 378.0,371.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,352.6 C247.0,352.6 244.0,357.3 244.0,362.0 C244.0,366.7 247.0,371.4 378.0,371.4"/>
+<rect class="fa-lbg" x="92.0" y="345.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="166.5" y="359.0" text-anchor="middle">timer-elapsed</text>
+<text class="fa-ac" x="166.5" y="373.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M528.0,384.0 C630.0,408.0 630.0,419.0 630.0,430.0 C630.0,441.0 630.0,452.0 630.0,465.7 C630.0,479.5 630.0,496.0 630.0,518.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M528.0,384.0 C630.0,408.0 630.0,419.0 630.0,430.0 C630.0,441.0 630.0,452.0 630.0,465.7 C630.0,479.5 630.0,496.0 630.0,518.0"/>
+<rect class="fa-lbg" x="568.0" y="435.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="629.5" y="449.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="629.5" y="463.0" text-anchor="middle">[close_requested]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M378.0,346.3 C78.0,346.3 75.0,354.1 75.0,362.0 C75.0,369.9 78.0,377.7 378.0,377.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M378.0,346.3 C78.0,346.3 75.0,354.1 75.0,362.0 C75.0,369.9 78.0,377.7 378.0,377.7"/>
+<rect class="fa-lbg" x="24.0" y="352.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="48.0" y="366.0" text-anchor="middle">frame</text>
+</g>
+<circle class="fa-dot" cx="739" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="671" y="84" width="135" height="44" rx="22"/>
+<text x="738.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="setup">
+<rect x="687" y="250" width="104" height="44" rx="22"/>
+<text x="739" y="277" text-anchor="middle">Setup</text>
+</g>
+<g class="fa-state" data-id="voice-wait">
+<rect x="721" y="430" width="283" height="44" rx="22"/>
+<text x="862.5" y="457" text-anchor="middle">Voiced: waiting for clip start</text>
+</g>
+<g class="fa-state" data-id="voice-play">
+<rect x="827" y="250" width="299" height="44" rx="22"/>
+<text x="976.5" y="277" text-anchor="middle">Voiced: line shown, clip playing</text>
+</g>
+<g class="fa-state" data-id="timed">
+<rect x="378" y="340" width="299" height="44" rx="22"/>
+<text x="527.5" y="367" text-anchor="middle">Timed: waiting for the next line</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="595" y="518" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="598.5" y="521.5" width="97" height="37" rx="18.5"/>
+<text x="647" y="545" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

@@ -1,0 +1,130 @@
+{
+  "id": "d3-mine-explosion",
+  "title": "Mine slot fuse and explosion",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "d3_UpdateMineExplosions watches the placed mines of a battle. Each slot holds a mine object whose fuse is an object animation. When the animation reports finished, the mine blows up: smoke, earth debris and an explosion effect appear, the floor cell is cleared and rebuilt, the sound Explosion_s plays, characters within 100 units are hurt and the mine object is destroyed.",
+  "sources": [
+    {
+      "function": "d3_UpdateMineExplosions",
+      "file": "src/Develop/Units/d3/d3_UpdateMineExplosions.c",
+      "module": "GOLDTL",
+      "va": "0x004cf6b0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fuse_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of the animation byte at +0x2d of the mine's animation record: the fuse animation has ended."
+    },
+    {
+      "name": "victims",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Characters within 100 units of the mine."
+    },
+    {
+      "name": "live",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: mines still waiting."
+    },
+    {
+      "name": "blasts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Mines that exploded."
+    }
+  ],
+  "events": [
+    {
+      "id": "place",
+      "label": "Mine placed",
+      "doc": "Battle code not covered by this machine stores a mine object in a free slot and starts its fuse animation."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateMineExplosions()",
+      "doc": "Per frame check of every slot."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty slot",
+      "value": "o = 0",
+      "doc": "No mine in this slot."
+    },
+    {
+      "id": "armed",
+      "label": "Fuse burning",
+      "value": "o != 0",
+      "doc": "The mine lies on the map and its fuse animation is playing. It is counted in the return value."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "armed",
+      "event": "place",
+      "actions": [
+        "live++"
+      ],
+      "doc": "A mine is laid. The setter is not covered by this machine; the address is where the update loop reads the slot and the fuse flag.",
+      "src": "0x004cf6f9"
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "update",
+      "guard": "!fuse_done",
+      "doc": "The fuse is still burning; the mine stays where it is.",
+      "src": "0x004cf6f9"
+    },
+    {
+      "from": "armed",
+      "to": "empty",
+      "event": "update",
+      "actions": [
+        "blasts++",
+        "live--"
+      ],
+      "calls": [
+        "d3_CreateSmokeEmitter",
+        "d3_SpawnRockDebrisEffect",
+        "d3_CreateExplosionEmitter",
+        "d3_BuildFloorGeometry",
+        "d3_UpdateFloorLighting",
+        "sb_PlayVoice",
+        "cut_HandleUnitDefeat",
+        "d3_DestroyObject"
+      ],
+      "doc": "The fuse ran out. The player sees and hears the explosion, the ground under the mine changes, nearby fighters take damage or are defeated, and the mine is removed from the map.",
+      "src": "0x004cf79b"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "update",
+      "doc": "No mine lies in this slot, so it is skipped.",
+      "src": "0x004cf6f9"
+    }
+  ],
+  "notes": [
+    "C status NEAR_MATCHING in all editions (GOLD 0x004ce830, GOLDDETL 0x004bcb90). Read from GOLDTL bytes: the weapon spec lookup at 0x004cf6d1, the fuse test at 0x004cf6f9, the three effect calls at 0x004cf79b, 0x004cf7d4 and 0x004cf7fa, the floor rebuild and relight at 0x004cf842 and 0x004cf84e, the sound at 0x004cf86a, the victim loop with cut_RandMod, d3_ScheduleActionTimer, cut_HandleUnitDefeat and ch_QueuePlayAnimation from 0x004cf917 to 0x004cf9a8, and d3_DestroyObject at 0x004cf9c3.",
+    "Unverified remainder: how the damage amount is computed from the weapon spec and the random draw (0x004cf8c0 to 0x004cf970) was not worked out, and the number of slots was not confirmed from the loop bound.",
+    "The rock debris effect it spawns is the creation path of d3-particle-effect-lifecycle."
+  ]
+}

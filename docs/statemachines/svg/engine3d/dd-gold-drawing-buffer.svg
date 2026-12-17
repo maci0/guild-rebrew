@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 548" width="542" height="548" role="img" aria-labelledby="t d" data-machine="dd-gold-drawing-buffer" data-body="0 74 542 474">
+<title id="t">Drawing buffer lock (GOLD)</title><desc id="d">The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="542" height="548" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · engine3d · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Drawing buffer lock (GOLD)</text>
+<line class="fa-rule" x1="24" y1="66" x2="255" y2="66"/><line class="fa-rule" x1="287" y1="66" x2="518" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="271.0" cy="66.0" r="7"/><circle cx="271.0" cy="66.0" r="2.4"/><line x1="278.0" y1="66.0" x2="281.0" y2="66.0"/><line x1="275.9" y1="70.9" x2="278.1" y2="73.1"/><line x1="271.0" y1="73.0" x2="271.0" y2="76.0"/><line x1="266.1" y1="70.9" x2="263.9" y2="73.1"/><line x1="264.0" y1="66.0" x2="261.0" y2="66.0"/><line x1="266.1" y1="61.1" x2="263.9" y2="58.9"/><line x1="271.0" y1="59.0" x2="271.0" y2="56.0"/><line x1="275.9" y1="61.1" x2="278.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M103.0,164.0 C103.0,164.0 116.0,186.0 233.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M103.0,164.0 C103.0,164.0 116.0,186.0 233.0,210.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M233.0,254.0 C179.0,278.0 179.0,289.0 179.0,298.5 C179.0,308.0 179.0,316.0 179.0,324.0 C179.0,332.0 179.0,340.0 179.0,351.3 C179.0,362.5 179.0,377.0 290.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M233.0,254.0 C179.0,278.0 179.0,289.0 179.0,298.5 C179.0,308.0 179.0,316.0 179.0,324.0 C179.0,332.0 179.0,340.0 179.0,351.3 C179.0,362.5 179.0,377.0 290.0,406.0"/>
+<rect class="fa-lbg" x="95.0" y="300.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="179.0" y="314.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="179.0" y="328.0" text-anchor="middle">[mode == 2 || mode == 4]</text>
+<text class="fa-ac" x="179.0" y="342.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M278.0,254.0 C320.0,278.0 320.0,289.0 320.0,300.9 C320.0,312.8 320.0,325.7 320.0,341.7 C320.0,357.7 320.0,377.0 320.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,254.0 C320.0,278.0 320.0,289.0 320.0,300.9 C320.0,312.8 320.0,325.7 320.0,341.7 C320.0,357.7 320.0,377.0 320.0,406.0"/>
+<rect class="fa-lbg" x="277.0" y="300.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="319.5" y="314.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="319.5" y="328.0" text-anchor="middle">[mode == 0]</text>
+<text class="fa-ac" x="319.5" y="342.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M278.0,210.0 C225.0,186.0 225.0,175.0 225.0,166.7 C225.0,158.3 225.0,152.7 225.0,147.0 C225.0,141.3 225.0,135.7 225.0,127.3 C225.0,119.0 225.0,108.0 306.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,210.0 C225.0,186.0 225.0,175.0 225.0,166.7 C225.0,158.3 225.0,152.7 225.0,147.0 C225.0,141.3 225.0,135.7 225.0,127.3 C225.0,119.0 225.0,108.0 306.0,86.0"/>
+<rect class="fa-lbg" x="141.0" y="130.0" width="168" height="34" rx="4"/>
+<text class="fa-ev" x="225.0" y="144.0" text-anchor="middle">lock</text>
+<text class="fa-gd" x="225.0" y="158.0" text-anchor="middle">[mode == 1 || mode == 3]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M187.0,227.6 C177.0,227.6 174.0,229.8 174.0,232.0 C174.0,234.2 177.0,236.4 187.0,236.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M187.0,227.6 C177.0,227.6 174.0,229.8 174.0,232.0 C174.0,234.2 177.0,236.4 187.0,236.4"/>
+<rect class="fa-lbg" x="99.0" y="215.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="135.0" y="229.0" text-anchor="middle">lock</text>
+<text class="fa-ac" x="135.0" y="243.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M447.0,86.0 C453.0,108.0 453.0,119.0 453.0,129.2 C453.0,139.3 453.0,148.7 453.0,158.0 C453.0,167.3 453.0,176.7 453.0,196.7 C453.0,216.7 453.0,247.3 453.0,268.5 C453.0,289.7 453.0,301.3 453.0,313.0 C453.0,324.7 453.0,336.3 453.0,349.4 C453.0,362.5 453.0,377.0 380.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M447.0,86.0 C453.0,108.0 453.0,119.0 453.0,129.2 C453.0,139.3 453.0,148.7 453.0,158.0 C453.0,167.3 453.0,176.7 453.0,196.7 C453.0,216.7 453.0,247.3 453.0,268.5 C453.0,289.7 453.0,301.3 453.0,313.0 C453.0,324.7 453.0,336.3 453.0,349.4 C453.0,362.5 453.0,377.0 380.0,406.0"/>
+<rect class="fa-lbg" x="399.0" y="208.0" width="108" height="48" rx="4"/>
+<text class="fa-ev" x="453.0" y="222.0" text-anchor="middle">surface-result</text>
+<text class="fa-gd" x="453.0" y="236.0" text-anchor="middle">[lock_ok]</text>
+<text class="fa-ac" x="453.0" y="250.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M377.0,86.0 C377.0,108.0 377.0,122.0 377.0,133.7 C377.0,145.3 377.0,154.7 377.0,164.8 C377.0,175.0 377.0,186.0 324.0,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M377.0,86.0 C377.0,108.0 377.0,122.0 377.0,133.7 C377.0,145.3 377.0,154.7 377.0,164.8 C377.0,175.0 377.0,186.0 324.0,210.0"/>
+<rect class="fa-lbg" x="323.0" y="130.0" width="108" height="34" rx="4"/>
+<text class="fa-ev" x="377.0" y="144.0" text-anchor="middle">surface-result</text>
+<text class="fa-ac" x="377.0" y="158.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M350.0,406.0 C404.0,377.0 404.0,362.5 404.0,351.3 C404.0,340.0 404.0,332.0 404.0,324.0 C404.0,316.0 404.0,308.0 404.0,298.5 C404.0,289.0 404.0,278.0 324.0,254.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M350.0,406.0 C404.0,377.0 404.0,362.5 404.0,351.3 C404.0,340.0 404.0,332.0 404.0,324.0 C404.0,316.0 404.0,308.0 404.0,298.5 C404.0,289.0 404.0,278.0 324.0,254.0"/>
+<rect class="fa-lbg" x="376.0" y="314.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="403.5" y="328.0" text-anchor="middle">unlock</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M187.0,218.8 C85.0,218.8 82.0,225.4 82.0,232.0 C82.0,238.6 85.0,245.2 187.0,245.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M187.0,218.8 C85.0,218.8 82.0,225.4 82.0,232.0 C82.0,238.6 85.0,245.2 187.0,245.2"/>
+<rect class="fa-lbg" x="24.0" y="222.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="51.5" y="236.0" text-anchor="middle">unlock</text>
+</g>
+<circle class="fa-dot" cx="103" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="unlocked">
+<rect x="187" y="210" width="182" height="44" rx="22"/>
+<text x="278" y="237" text-anchor="middle">Buffer not locked</text>
+</g>
+<g class="fa-state fa-sub" data-id="locking" data-child="dd-gold-surface-lock-retry">
+<rect x="235" y="24" width="283" height="62" rx="31"/>
+<text x="376.5" y="51" text-anchor="middle">Locking the DirectDraw surface</text>
+<text class="fa-child" x="376.5" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="locked">
+<rect x="260" y="406" width="150" height="44" rx="22"/>
+<text x="335" y="433" text-anchor="middle">Buffer locked</text>
+</g>
+</g></svg>

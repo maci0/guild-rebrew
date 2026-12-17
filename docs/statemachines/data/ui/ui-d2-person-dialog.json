@@ -1,0 +1,194 @@
+{
+  "id": "ui-d2-person-dialog",
+  "title": "Person tooltip dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal read only person sheet (form ToolTip\\ToolTip_Personen). It is skipped for entity_state 10 or above. All text, the status tile and five skill bars are built once, then the loop only waits for a right click.",
+  "sources": [
+    {
+      "function": "d2_RunPersonDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPersonDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005918f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity_state",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 20,
+      "doc": "State code of the inspected person. 10 or above means no sheet is shown; 0x14 hides the age line. The meaning of the individual codes is not established in this file."
+    },
+    {
+      "name": "spouse_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person has a spouse record whose health is above 0, so the sheet names the spouse (text 0x30)."
+    },
+    {
+      "name": "engaged",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A running action of type 0x41 names this person and its partner record exists, so the sheet names that partner (text 0x31). Type 0x41 is presumably courtship or engagement; not verified."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The sheet was asked to close (d2_DialogCloseRequested)."
+    },
+    {
+      "name": "partner_text",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "48": "0x30 spouse",
+        "49": "0x31 partner from action 0x41",
+        "50": "0x32 none"
+      },
+      "doc": "Which partner line the sheet shows."
+    },
+    {
+      "name": "age_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The age line (text 0x2b) is part of the sheet."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPersonDialog(w)",
+      "doc": "The player asks for the info sheet of a person."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player dismisses the sheet."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame has passed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "No person sheet is on screen."
+    },
+    {
+      "id": "precheck",
+      "label": "State check",
+      "kind": "choice",
+      "doc": "Decides whether this person may be inspected at all, based on the person's state code."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The sheet is on screen: name, status tile, age, profession, titles, wealth, partner, faction, up to five related persons and five skill bars. Nothing can be edited. Frame mask 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The sheet was dismissed and its form destroyed."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "No sheet was shown because the person's state code is 10 or above."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "partner_text = 0",
+        "age_shown = 0"
+      ],
+      "src": "d2_RunPersonDialog.c:41",
+      "doc": "The request for a person sheet arrives."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "entity_state >= 10",
+      "src": "d2_RunPersonDialog.c:41",
+      "doc": "Persons in state 10 or above get no sheet. Which conditions those states stand for (for example dead or removed) is not established here."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "actions": [
+        "age_shown = entity_state != 0x14",
+        "partner_text = spouse_alive ? 0x30 : (engaged ? 0x31 : 0x32)"
+      ],
+      "src": "d2_RunPersonDialog.c:44",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonTile",
+        "gm_GetEntityAge",
+        "gm_CalcPersonWealth",
+        "gm_LookupEntityRecordById",
+        "he_StartHandlungSearch",
+        "d2_ShowTxt",
+        "d2_DrawSkillBar"
+      ],
+      "doc": "The sheet is built once from the person's record. The partner line names a living spouse, else the partner from a running type 0x41 action, else says there is none."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPersonDialog.c:115",
+      "doc": "The player dismisses the sheet with the right mouse button."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunPersonDialog.c:119",
+      "calls": [
+        "d2_ResetUiInputAndBounds",
+        "d2_DestroyForm"
+      ],
+      "doc": "The sheet disappears and input bounds are reset for the screen underneath."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunPersonDialog.c:118",
+      "doc": "An idle frame: the sheet stays on screen unchanged."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC for GOLDDETL and GOLDTL."
+  ]
+}

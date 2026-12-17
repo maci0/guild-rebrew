@@ -1,0 +1,122 @@
+{
+  "id": "events-overview",
+  "title": "Event scripts overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "The script engine that plays scripted scenes such as shop greetings, and the scripts the game starts through it.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
+      "function": "evt_AllocScriptEngineBuffers",
+      "module": "GOLDTL",
+      "va": "0x00429920",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c",
+      "function": "evt_StartShopIntroScript",
+      "module": "GOLDTL",
+      "va": "0x00515c60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c",
+      "function": "hst_LoadHistoryText",
+      "module": "GOLDTL",
+      "va": "0x004b1e60",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-script-slot-lifecycle",
+      "label": "Event script slot lifecycle",
+      "doc": "The game starts, steps or ends a script: Event script slot lifecycle."
+    },
+    {
+      "id": "to-shop-intro-script-start",
+      "label": "Shop greeting script start",
+      "doc": "A visitor walks into a shop: Shop greeting script start."
+    },
+    {
+      "id": "to-history-text-reader",
+      "label": "Town chronicle reader",
+      "doc": "The date moves on and the game looks for the next entry in the history file of the town: Town chronicle reader."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No script running",
+      "doc": "No script slot is in use."
+    },
+    {
+      "id": "script-slot-lifecycle",
+      "label": "Event script slot lifecycle",
+      "doc": "The event script engine runs the .esc scripts that drive cutscenes, shop greetings and scripted building scenes. It owns 128 script slots of 0xc98 bytes.",
+      "machine": "script-slot-lifecycle"
+    },
+    {
+      "id": "shop-intro-script-start",
+      "label": "Shop greeting script start",
+      "doc": "evt_StartShopIntroScript starts the Einkauf (purchase) script of a shop when a visitor walks in: the scene in which the shopkeeper greets the customer.",
+      "machine": "shop-intro-script-start"
+    },
+    {
+      "id": "history-text-reader",
+      "label": "Town chronicle reader",
+      "doc": "Each town has a history text file (historie\\text_H_<town>) with dated entries.",
+      "machine": "history-text-reader"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "script-slot-lifecycle",
+      "event": "to-script-slot-lifecycle",
+      "doc": "The game starts, steps or ends a script."
+    },
+    {
+      "from": "script-slot-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Event script slot lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "shop-intro-script-start",
+      "event": "to-shop-intro-script-start",
+      "doc": "A visitor walks into a shop."
+    },
+    {
+      "from": "shop-intro-script-start",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shop greeting script start has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "history-text-reader",
+      "event": "to-history-text-reader",
+      "doc": "The date moves on and the game looks for the next entry in the history file of the town."
+    },
+    {
+      "from": "history-text-reader",
+      "to": "idle",
+      "event": "done",
+      "doc": "Town chronicle reader has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

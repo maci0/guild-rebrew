@@ -1,0 +1,266 @@
+{
+  "id": "d3snd-positional-source-voice",
+  "title": "Positional sound source voice",
+  "level": 2,
+  "parent": "map-engine3d-sound",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Each positional sound source (a sound attached to a 3D object, such as a workshop or an animal) owns at most one mixer voice. On every update a source in the active scene gets its volume from the distance to the camera and its pan from the direction. A voice is created when the source becomes audible (volume above 5), stopped when it becomes inaudible or its object is in another scene, and given back unless the source asks to keep it.",
+  "stateVar": "source->voice",
+  "sources": [
+    {
+      "function": "d3snd_UpdateSoundSources",
+      "file": "src/Develop/Units/d3/d3snd_UpdateSoundSources.c",
+      "module": "GOLDTL",
+      "va": "0x00418e00",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSoundSourceVolume",
+      "file": "src/Develop/Units/d3/d3_UpdateSoundSourceVolume.c",
+      "module": "GOLDDETL",
+      "va": "0x00416e10",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSoundSourcePan",
+      "file": "src/Develop/Units/d3/d3_UpdateSoundSourcePan.c",
+      "module": "GOLDTL",
+      "va": "0x00418fb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The source's object belongs to d3_ActiveScene."
+    },
+    {
+      "name": "audible",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Computed volume is above 5."
+    },
+    {
+      "name": "playing",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_CheckVoicePlaying reports the voice as playing."
+    },
+    {
+      "name": "keep",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "source->keepVoice: the voice is never given back."
+    },
+    {
+      "name": "looping",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "source->playbackControl is nonzero."
+    },
+    {
+      "name": "prep_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sb_PrepareVoice returned a voice."
+    },
+    {
+      "name": "idle",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "source->idleCounter: updates in a row with a voice that is not playing."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3snd_UpdateSoundSources() pass",
+      "doc": "One pass of the game loop over all sources."
+    }
+  ],
+  "initial": "no-voice",
+  "states": [
+    {
+      "id": "no-voice",
+      "label": "No voice",
+      "doc": "The source is silent and holds no mixer voice."
+    },
+    {
+      "id": "sounding",
+      "label": "Voice active",
+      "doc": "The source has a voice that is being steered by distance and direction."
+    },
+    {
+      "id": "parked",
+      "label": "Voice stopped, kept",
+      "doc": "The source is out of earshot or in another scene, but it keeps its voice because it asked to."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-voice",
+      "to": "sounding",
+      "event": "update",
+      "guard": "in_scene && audible && prep_ok",
+      "actions": [
+        "idle = 0"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_SetVoiceFlag0x10",
+        "sb_SetVoiceVolume",
+        "sb_SetVoiceLoopCount",
+        "d3snd_PlaySource",
+        "d3_UpdateSoundSourcePan"
+      ],
+      "doc": "The camera came close enough: a voice is prepared, reserved and started with the source's loop settings.",
+      "src": "d3_UpdateSoundSourceVolume.c:56"
+    },
+    {
+      "from": "sounding",
+      "to": "no-voice",
+      "event": "update",
+      "guard": "!in_scene && !keep",
+      "calls": [
+        "sb_StopVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "The player is in another scene (for example went indoors), so the sound is cut and its voice given back.",
+      "src": "d3snd_UpdateSoundSources.c:41"
+    },
+    {
+      "from": "sounding",
+      "to": "parked",
+      "event": "update",
+      "guard": "!in_scene",
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The player is in another scene. The sound is cut but the voice stays with the source.",
+      "src": "d3snd_UpdateSoundSources.c:41"
+    },
+    {
+      "from": "sounding",
+      "to": "no-voice",
+      "event": "update",
+      "guard": "!audible && !keep",
+      "calls": [
+        "sb_SetVoiceVolume",
+        "sb_StopVoice",
+        "d3snd_SetVoiceFlag0x10"
+      ],
+      "doc": "The camera moved out of earshot, so the sound is stopped and its voice given back.",
+      "src": "d3_UpdateSoundSourceVolume.c:67"
+    },
+    {
+      "from": "sounding",
+      "to": "parked",
+      "event": "update",
+      "guard": "!audible",
+      "calls": [
+        "sb_SetVoiceVolume",
+        "sb_StopVoice"
+      ],
+      "doc": "The camera moved out of earshot. The sound is stopped but the voice is kept.",
+      "src": "d3_UpdateSoundSourceVolume.c:67"
+    },
+    {
+      "from": "sounding",
+      "to": "sounding",
+      "event": "update",
+      "guard": "playing",
+      "actions": [
+        "idle = 0"
+      ],
+      "calls": [
+        "sb_SetVoiceVolume",
+        "d3_UpdateSoundSourcePan"
+      ],
+      "doc": "The sound keeps playing and follows the camera: louder when near, panned to its side.",
+      "src": "d3_UpdateSoundSourceVolume.c:44"
+    },
+    {
+      "from": "sounding",
+      "to": "sounding",
+      "event": "update",
+      "guard": "!looping",
+      "actions": [
+        "idle = 1"
+      ],
+      "calls": [
+        "sb_SetVoiceVolume",
+        "d3snd_PlaySource",
+        "d3_UpdateSoundSourcePan"
+      ],
+      "doc": "A one-shot sample has ended while the source is audible, so it is started again. With the replay field set, only the voice's hold flag 8 is cleared instead.",
+      "src": "d3_UpdateSoundSourceVolume.c:45"
+    },
+    {
+      "from": "sounding",
+      "to": "no-voice",
+      "event": "update",
+      "guard": "idle + 1 > 500",
+      "calls": [
+        "d3snd_StopSourceVoice"
+      ],
+      "doc": "A looping source has been silent for more than 500 updates, so its voice is closed. This path is not taken when the source keeps its voice.",
+      "src": "d3snd_UpdateSoundSources.c:55"
+    },
+    {
+      "from": "sounding",
+      "to": "sounding",
+      "event": "update",
+      "actions": [
+        "idle++"
+      ],
+      "doc": "A looping source is audible but its voice is not playing. The silence is counted.",
+      "src": "d3snd_UpdateSoundSources.c:54"
+    },
+    {
+      "from": "parked",
+      "to": "sounding",
+      "event": "update",
+      "guard": "in_scene && audible && !playing && !looping",
+      "actions": [
+        "idle = 0"
+      ],
+      "calls": [
+        "sb_SetVoiceVolume",
+        "d3snd_PlaySource"
+      ],
+      "doc": "The source is audible again and its kept voice is restarted.",
+      "src": "d3_UpdateSoundSourceVolume.c:45"
+    },
+    {
+      "from": "parked",
+      "to": "sounding",
+      "event": "update",
+      "guard": "in_scene && audible",
+      "calls": [
+        "sb_SetVoiceVolume"
+      ],
+      "doc": "The source is audible again. The kept voice gets its volume back.",
+      "src": "d3_UpdateSoundSourceVolume.c:44"
+    }
+  ],
+  "notes": [
+    "Volume: distance is scaled by 0.0254. Inside the range the result is the mean of a linear and a quadratic falloff of source->volume, otherwise 0.",
+    "Pan = sin(angle between camera forward and direction to the object) * 63.5 + 63.",
+    "Leaving the scene also sets bit 8 in the voice field +0x14 (line 42). The replay path clears the same bit.",
+    "The keep flag blocks the idle release in line 55. In the transition list the guard is simplified: a kept voice stays in the sounding state.",
+    "The else branch at line 59 (idle above 500 with playbackControl 0) can only be reached if the idle counter survives the reset in d3_UpdateSoundSourceVolume line 46. That was not shown to happen.",
+    "d3_UpdateSoundSourceVolume carries only a GOLDDETL address annotation in its file. functions.tsv lists it as RELOC for all three client builds.",
+    "The object scene pointer is read at object+0x20c (Gold: +0x208)."
+  ]
+}

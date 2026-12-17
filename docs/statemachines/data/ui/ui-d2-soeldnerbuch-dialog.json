@@ -1,0 +1,558 @@
+{
+  "id": "ui-d2-soeldnerbuch-dialog",
+  "title": "Soeldnerbuch dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal journal book for the Soeldner (mercenary) staff of a building. Up to twelve staff rows sit on book pages 2 to 4, four per page, each with a radio button. Selecting a row shows the buttons for that row: hire for an empty row, dismiss (and for some kinds of staff promote, text 0x1a25) for an occupied one. A bonus button on page 1 pays all staff. Every frame the rows are refilled from the building's object slots.",
+  "stateVar": "selected row (esp+0x1c) and the three button handles",
+  "sources": [
+    {
+      "function": "d2_RunSoeldnerbuchDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b7880",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "row_occupied",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked or selected row has an entity record this frame."
+    },
+    {
+      "name": "special_kind",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x165 of the row's entity equals byte +0x230 of the building prototype. Adds the promote button (text 0x1a25)."
+    },
+    {
+      "name": "level_174",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Dword +0x174 of the selected entity. Promotion needs at least 4; which property this is, is unknown."
+    },
+    {
+      "name": "staff_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 12,
+      "doc": "gm_CollectBuildingObjectSlots result, used as the divisor of the bonus."
+    },
+    {
+      "name": "bonus_amount",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "Result of d2_PromptSoeldnerAmountDialog, 0 when cancelled."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(local slot, converted bonus, town) is nonzero."
+    },
+    {
+      "name": "hire_action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 6, 3, building id) found a running type 6 action for this building."
+    },
+    {
+      "name": "dismiss_yes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ShowModalMessageBox(text at 0x14abbf8, 1) returned nonzero."
+    },
+    {
+      "name": "page_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x270 of the book object is nonzero. Blocks the bonus button."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "sel",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 11,
+      "doc": "Selected row index or -1."
+    },
+    {
+      "name": "clicked_row",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 11,
+      "doc": "Row whose radio button was clicked."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "6": "packet type 6, sub type 0x13: hire for the row",
+        "49": "packet type 0x31, HE_ENTLASSEN: dismiss",
+        "50": "packet type 0x32, HE_BEFOERDERN: promote",
+        "1": "hire flag set in the existing type 6 action",
+        "2": "bonus payments"
+      },
+      "doc": "Last command sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message text 0x1a27 (needs 4) was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSoeldnerbuchDialog(building, buildingId)",
+      "doc": "The player opens the staff book of a building that employs Soeldner (mercenaries)."
+    },
+    {
+      "id": "click-row",
+      "label": "Row radio button pressed",
+      "doc": "d2_CurrentElementId equals a row's selection element."
+    },
+    {
+      "id": "click-hire",
+      "label": "Hire button pressed",
+      "doc": "Button created with text 0x1a22 and the wage from gm_GetHireWage."
+    },
+    {
+      "id": "click-dismiss",
+      "label": "Dismiss button pressed",
+      "doc": "Button created with text 0x1a21."
+    },
+    {
+      "id": "click-special",
+      "label": "Promote button (text 0x1a25) pressed",
+      "doc": "The player presses the third button of a staff row to promote the person. The wording of text 0x1a25 was not read."
+    },
+    {
+      "id": "click-bonus",
+      "label": "Bonus button pressed",
+      "doc": "Button created with text 0x1a20 on page 1."
+    },
+    {
+      "id": "row-vacated",
+      "label": "Selected staff member left the row",
+      "doc": "The per frame refill no longer finds an entity for the selected row."
+    },
+    {
+      "id": "key-right",
+      "label": "Key scancode 0xcd",
+      "doc": "The player presses the right arrow key to turn the page forward."
+    },
+    {
+      "id": "key-left",
+      "label": "Key scancode 0xcb",
+      "doc": "The player presses the left arrow key to turn the page back."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "none",
+      "label": "No row selected",
+      "machine": "ui-d2-soeldnerbuch-dialog-row",
+      "doc": "The book is open and no staff row is chosen; no row buttons are shown. Frame mask 0x677c7. Book pages Buch\\Soeldnerbuch_1 and Buch\\Personalbuch_2 to _4."
+    },
+    {
+      "id": "picked",
+      "label": "Row clicked",
+      "kind": "choice",
+      "doc": "The player clicked a row; the game decides which buttons that row gets. Part 2 of pages 1 to 3 is cleared, the three button handles are reset to -1 and the row becomes the selection."
+    },
+    {
+      "id": "sel-empty",
+      "label": "Empty row selected",
+      "doc": "A free position is chosen; the player sees the wage and can hire. Shows text 0x1a22 with the hire wage and the hire button."
+    },
+    {
+      "id": "sel-staff",
+      "label": "Staff row selected",
+      "doc": "An employed mercenary is chosen; the player can dismiss him or, for a fitting kind, promote him. Shows text 0x1a21 with the dismiss button, plus the promote button (text 0x1a25) when special_kind holds."
+    },
+    {
+      "id": "dismiss-confirm",
+      "label": "Dismiss question",
+      "kind": "choice",
+      "doc": "The player is asked whether the mercenary should really be dismissed."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The book is closed. d2_ClearRadioGroup when a group exists, d3_CloseBookPagerDialog, tail jump to d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "none",
+      "event": "enter",
+      "actions": [
+        "sel = -1",
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005b78f3",
+      "calls": [
+        "d2_OpenJournalBook",
+        "d2_UpdatePagedPanel",
+        "gm_FormatEntityTitleAndName",
+        "gm_FindBuildingOwner",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_AddElementToWindow",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_ShowTxt",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The book opens with the names of the persons tied to the building and one row per staff position. Row count is min(12, prototype byte +0x231 + byte +0x232). Rows are placed two per line, two lines per page, starting on the second page (0x005b7aa5 to 0x005b7c61)."
+    },
+    {
+      "from": "none",
+      "to": "picked",
+      "event": "click-row",
+      "actions": [
+        "sel = clicked_row"
+      ],
+      "src": "0x005b82dd",
+      "doc": "The player chooses a staff row."
+    },
+    {
+      "from": "sel-empty",
+      "to": "picked",
+      "event": "click-row",
+      "actions": [
+        "sel = clicked_row"
+      ],
+      "src": "0x005b82dd",
+      "doc": "The player chooses another staff row."
+    },
+    {
+      "from": "sel-staff",
+      "to": "picked",
+      "event": "click-row",
+      "actions": [
+        "sel = clicked_row"
+      ],
+      "src": "0x005b82dd",
+      "doc": "The player chooses another staff row."
+    },
+    {
+      "from": "picked",
+      "to": "sel-empty",
+      "guard": "!row_occupied",
+      "src": "0x005b832c",
+      "calls": [
+        "gm_GetHireWage",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The chosen position is vacant, so the hire offer is shown."
+    },
+    {
+      "from": "picked",
+      "to": "sel-staff",
+      "src": "0x005b838e",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The chosen position is filled, so the dismiss offer is shown. Needs row state 1. The promote button (text 0x1a25) is added after the compare at 0x005b83d3."
+    },
+    {
+      "from": "sel-empty",
+      "to": "none",
+      "event": "click-hire",
+      "guard": "hire_action_exists",
+      "actions": [
+        "sent = 1",
+        "sel = -1"
+      ],
+      "src": "0x005b844b",
+      "calls": [
+        "he_StartHandlungSearch",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "A hiring process already runs for this building; the position is added to it. Writes 1 to dword +0xb0 + 4 * row of the found action record. No packet is sent on this path."
+    },
+    {
+      "from": "sel-empty",
+      "to": "none",
+      "event": "click-hire",
+      "actions": [
+        "sent = 6",
+        "sel = -1"
+      ],
+      "src": "0x005b850a",
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_CheckEntityType",
+        "cm_SendCopyEntityData",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The player starts hiring for this position; the order goes to the server. Packet type 6, mode byte +0x36 = 1, +8 local entity id, +0xc building id, time = gm_GameTime, dword +0x5c + 4 * row = 1, byte +0x58 = 0x13, byte +0x59 = 0, dword +0x8c = -1 when gm_CheckEntityType(building) is nonzero, else the dword at +2 of the object at 0x7746cc."
+    },
+    {
+      "from": "sel-staff",
+      "to": "dismiss-confirm",
+      "event": "click-dismiss",
+      "src": "0x005b8562",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player wants to dismiss the mercenary and is asked to confirm."
+    },
+    {
+      "from": "dismiss-confirm",
+      "to": "none",
+      "guard": "dismiss_yes",
+      "actions": [
+        "sent = 49",
+        "sel = -1"
+      ],
+      "src": "0x005b8701",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player confirmed; the dismissal is sent to the server. Packet type 0x31, mode 1, +8 local entity id, +0xc building id, +0x58 id of the row's entity, time = gm_GameTime."
+    },
+    {
+      "from": "dismiss-confirm",
+      "to": "sel-staff",
+      "src": "0x005b856c",
+      "doc": "The player declined; the mercenary stays."
+    },
+    {
+      "from": "sel-staff",
+      "to": "none",
+      "event": "click-special",
+      "guard": "special_kind && level_174 >= 4",
+      "actions": [
+        "sent = 50",
+        "sel = -1"
+      ],
+      "src": "0x005b8685",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The mercenary is promoted. Packet type 0x32, HE_BEFOERDERN (promote), mode 2, +8 local entity id, +0xc building id, +0x58 id of the row's entity. The page texts are not cleared on this path."
+    },
+    {
+      "from": "sel-staff",
+      "to": "sel-staff",
+      "event": "click-special",
+      "guard": "special_kind",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x005b8658",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The mercenary does not meet the requirement of 4 for a promotion and the player is told so. Which property is meant is unknown. Text 0x1a27 with the value 4."
+    },
+    {
+      "from": "sel-staff",
+      "to": "none",
+      "event": "row-vacated",
+      "actions": [
+        "sel = -1"
+      ],
+      "src": "0x005b8276",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The chosen mercenary is no longer employed here, so the choice is dropped. Runs only while a dismiss button exists. Handles are reset and part 2 of pages 1 to 3 is cleared."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-bonus",
+      "guard": "!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay",
+      "actions": [
+        "sent = 2"
+      ],
+      "src": "0x005b7d10",
+      "calls": [
+        "d2_PromptSoeldnerAmountDialog",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays a bonus that is split evenly among all staff; each share goes to a mercenary and the total leaves the player's money. share = amount / staff_count. For every row with an entity: cm_RequestMoveCredits(entity id, -1, town, converted share) and cm_RequestCopyEntityData(local id, entity id, share / 3, 0) inside a pay_worker log bracket. Then cm_RequestMoveCredits(-1, local id, town, converted amount) at 0x005b7e35."
+    },
+    {
+      "from": "sel-empty",
+      "to": "sel-empty",
+      "event": "click-bonus",
+      "guard": "!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay",
+      "actions": [
+        "sent = 2"
+      ],
+      "src": "0x005b7d10",
+      "doc": "The bonus is paid while a free position is chosen."
+    },
+    {
+      "from": "sel-staff",
+      "to": "sel-staff",
+      "event": "click-bonus",
+      "guard": "!page_busy && staff_count > 0 && bonus_amount > 0 && can_pay",
+      "actions": [
+        "sent = 2"
+      ],
+      "src": "0x005b7d10",
+      "doc": "The bonus is paid while a mercenary is chosen."
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005b8727",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d3_CloseBookPagerDialog",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The book closes after a right click."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "key-right",
+      "src": "0x005b7cb9",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The book turns one page forward."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "key-left",
+      "src": "0x005b7cc6",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The book turns one page back."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b7c97",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "sel-empty",
+      "to": "sel-empty",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b7c97",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "sel-staff",
+      "to": "sel-staff",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b7c97",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "src": "0x005b8717",
+      "calls": [
+        "d2_UpdatePagedPanel",
+        "d2_HandleBookPageButton",
+        "gm_CollectBuildingObjectSlots"
+      ],
+      "doc": "The book stays open; pages and staff rows are refreshed."
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005b7880 and GOLDDETL 0x0059a080 are SIZE_MISMATCH, so this machine was read from the GOLDTL listing. The C body was used for names only.",
+    "The arrow keys and the page buttons work in every state. They are modeled on the state none only, because the page number lives inside the book helpers (d2_HandleBookPageButton, d2_TurnBookPagesForward, d2_TurnBookPagesBack), which were not read here.",
+    "Verified instruction by instruction: 0x005b7c74 to 0x005b7e7f and 0x005b8252 to 0x005b8752. Read from the decompile and the call and branch list only: the setup 0x005b7880 to 0x005b7c74 and the row refill and repaint 0x005b7e7f to 0x005b8252.",
+    "Action 0x32 is HE_BEFOERDERN (promote) in he_ActionNames. The meaning of entity field +0x174 and of byte +0x165 is not named in the source, so the labels use the offsets.",
+    "A hire click on a row that already shows the pending label sets the same flag again or sends another type 6 packet when the action no longer exists."
+  ],
+  "findings": [
+    "Native differs from the C body in the bonus path: when gm_CheckEntityStock fails, the jump at 0x005b7d6a goes to 0x005b7e3d and skips the final cm_RequestMoveCredits too. The C body runs that final call in both cases."
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "ui-d2-combat-unit-select-toggle",
+  "title": "Combat unit card selection toggle",
+  "level": 4,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "One bit per combat unit card: whether the unit is part of the selected group. A click on the card icon copies the icon control's toggle value into the unit; every frame the bit drives the icon state and the selected unit count.",
+  "stateVar": "*(char*) (g_9b4840[i].unit + 0x188)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
+      "function": "d2_UpdateCombatUnitHud",
+      "module": "GOLDTL",
+      "va": "0x004d0a20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ctl_checked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x38 of the card's icon control after the click (the control's own toggle value)."
+    },
+    {
+      "name": "hidden",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Chain unit+0x184, +0x34, +0x218 equals 1. The card window and frame are hidden and the unit is skipped."
+    },
+    {
+      "name": "counted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "This card added 1 to cut_CombatSelectedUnitCount this frame."
+    },
+    {
+      "name": "icon_value",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Value written to the icon element with d2_SetElementValue."
+    }
+  ],
+  "events": [
+    {
+      "id": "click",
+      "label": "Click on the card icon",
+      "doc": "d2_DialogButtonAction != -1, the card window exists and d2_CurrentElementId is the card icon."
+    },
+    {
+      "id": "frame",
+      "label": "d2_UpdateCombatUnitHud()",
+      "doc": "One HUD refresh. The counter is reset to 0 first and rebuilt from all six cards."
+    }
+  ],
+  "initial": "off",
+  "states": [
+    {
+      "id": "off",
+      "label": "0 Not selected",
+      "value": "0",
+      "doc": "The unit is not part of the selected group. Its icon value is 0."
+    },
+    {
+      "id": "on",
+      "label": "1 Selected",
+      "value": "1",
+      "doc": "The unit's portrait id (unit+0x18c) is added to the display counters and the unit counts as selected."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "off",
+      "to": "on",
+      "event": "click",
+      "guard": "ctl_checked",
+      "doc": "The click left the icon control toggled on, so byte +0x188 of the unit is set to 1.",
+      "src": "d2_UpdateCombatUnitHud.c:218"
+    },
+    {
+      "from": "on",
+      "to": "off",
+      "event": "click",
+      "guard": "!ctl_checked",
+      "doc": "The click left the icon control toggled off, so byte +0x188 is cleared.",
+      "src": "d2_UpdateCombatUnitHud.c:221"
+    },
+    {
+      "from": "on",
+      "to": "on",
+      "event": "frame",
+      "guard": "hidden",
+      "actions": [
+        "counted = 0"
+      ],
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "Hidden card of a selected unit: both card elements are hidden and the unit is not counted.",
+      "src": "d2_UpdateCombatUnitHud.c:232"
+    },
+    {
+      "from": "on",
+      "to": "on",
+      "event": "frame",
+      "actions": [
+        "counted = 1",
+        "icon_value = 1"
+      ],
+      "calls": [
+        "d2_AddDisplayCounter",
+        "d2_SetElementValue"
+      ],
+      "doc": "The unit stays in the selected group and its card is shown as marked. Its portrait is added to the display counters, the icon value is set to 1 and the unit is counted.",
+      "src": "d2_UpdateCombatUnitHud.c:237"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "frame",
+      "guard": "hidden",
+      "actions": [
+        "counted = 0"
+      ],
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "Hidden card: both card elements are hidden and nothing else is drawn.",
+      "src": "d2_UpdateCombatUnitHud.c:232"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "frame",
+      "actions": [
+        "counted = 0",
+        "icon_value = 0"
+      ],
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "doc": "The unit stays out of the selected group and its card is shown unmarked. The icon value is 0 and the unit is not counted.",
+      "src": "d2_UpdateCombatUnitHud.c:242"
+    }
+  ],
+  "notes": [
+    "Six cards in g_9b4840 (GOLDTL name, d2_CombatUnitCards in the GOLD body), 0x20 bytes each. Line numbers refer to the GOLDTL and GOLDDETL body in the second half of the file.",
+    "GOLD keeps the same logic with other control offsets (selection at +0x28) and window stride 0x3c4. The GOLD twin is NEAR_MATCHING, the GOLDTL and GOLDDETL bodies are RELOC.",
+    "The cards are built by d2_InitCombatUnitCards and closed by d2_ClearCombatHudSlots. Those functions were not modelled here."
+  ]
+}

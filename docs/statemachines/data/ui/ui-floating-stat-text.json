@@ -1,0 +1,290 @@
+{
+  "id": "ui-floating-stat-text",
+  "title": "Floating stat text over a character",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Sixteen slots hold numbers that float up over a character during fights and cutscenes. A slot is filled by d3_ScheduleActionTimer, gets a text element on the first update while the character is on screen, rises by half a pixel per update, and is released after 128 updates.",
+  "stateVar": "d3_ActionTimers[i].ticks, d3_ActionTimers[i].handle, d3_ActionTimers[i].speed",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+      "function": "d2_UpdateFloatingStatTexts",
+      "module": "GOLDTL",
+      "va": "0x004cfca0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ScheduleActionTimer.c",
+      "function": "d3_ScheduleActionTimer",
+      "module": "GOLDTL",
+      "va": "0x004cfc40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearActionTimers.c",
+      "function": "d3_ClearActionTimers",
+      "module": "GOLDTL",
+      "va": "0x004cfe20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c",
+      "function": "d2_UpdateFloatingDamagePopups",
+      "module": "GOLD",
+      "va": "0x004cee20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "onScreen",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_GetObjectScreenRect succeeded for the owner's 3D object."
+    },
+    {
+      "name": "style",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "plain number",
+        "1": "1: minus number in chars 0x5c and 0x5d",
+        "2": "2: minus number in chars 0x5e and 0x5f"
+      },
+      "doc": "Slot field arg (+0x10), the third argument of d3_ScheduleActionTimer."
+    },
+    {
+      "name": "riseHalf",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 128,
+      "doc": "Slot field speed (+0x00, float) times 2. Starts at 64.0 and drops by 0.5 per update. It is added to the text Y position."
+    },
+    {
+      "name": "format",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "%i",
+        "2": "%c-%i%c with 0x5c, 0x5d",
+        "3": "%c-%i%c with 0x5e, 0x5f"
+      },
+      "doc": "Format used for the text element."
+    },
+    {
+      "name": "visible",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Visibility of the text element."
+    }
+  ],
+  "events": [
+    {
+      "id": "schedule",
+      "label": "d3_ScheduleActionTimer(owner, duration, arg)",
+      "doc": "A character loses or gains something and a number shall float up above it."
+    },
+    {
+      "id": "update",
+      "label": "d2_UpdateFloatingStatTexts()",
+      "doc": "Called from the cutscene wait loops and the duel prompt loop."
+    },
+    {
+      "id": "clear-all",
+      "label": "d3_ClearActionTimers()",
+      "doc": "The scene ends and all floating numbers are removed at once."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 Slot free",
+      "value": "0",
+      "doc": "Slot field ticks is 0. The slot can be scheduled."
+    },
+    {
+      "id": "pending",
+      "label": "Scheduled, no element",
+      "doc": "ticks is nonzero and handle is -1."
+    },
+    {
+      "id": "shown",
+      "label": "Text element exists",
+      "doc": "handle is an element id."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "pending",
+      "event": "schedule",
+      "actions": [
+        "riseHalf = 128",
+        "format = 0",
+        "visible = 0"
+      ],
+      "doc": "The first free slot gets ticks = duration / (owner float +0x1c * 0.01), the owner, speed 64.0 and arg. The ticks value is the number shown.",
+      "src": "d3_ScheduleActionTimer.c:21"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "update",
+      "guard": "!onScreen",
+      "doc": "Owner not on screen: the function returns at once and later slots are not updated in this call.",
+      "src": "d2_UpdateFloatingStatTexts.c:38"
+    },
+    {
+      "from": "pending",
+      "to": "shown",
+      "event": "update",
+      "guard": "style == 1",
+      "actions": [
+        "format = 2",
+        "visible = 1",
+        "riseHalf--"
+      ],
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "sprintf",
+        "d2_CreateShowTxtElement",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The element is created at (rect left + 0x10, rect top - 0x30 + speed).",
+      "src": "d2_UpdateFloatingStatTexts.c:48"
+    },
+    {
+      "from": "pending",
+      "to": "shown",
+      "event": "update",
+      "guard": "style == 2",
+      "actions": [
+        "format = 3",
+        "visible = 1",
+        "riseHalf--"
+      ],
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "sprintf",
+        "d2_CreateShowTxtElement",
+        "d2_SetSlotVisibility"
+      ],
+      "src": "d2_UpdateFloatingStatTexts.c:51",
+      "doc": "Style 2: the text is a minus sign and the number between chars 0x5e and 0x5f."
+    },
+    {
+      "from": "pending",
+      "to": "shown",
+      "event": "update",
+      "actions": [
+        "format = 1",
+        "visible = 1",
+        "riseHalf--"
+      ],
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "sprintf",
+        "d2_CreateShowTxtElement",
+        "d2_SetSlotVisibility"
+      ],
+      "src": "d2_UpdateFloatingStatTexts.c:54",
+      "doc": "Any other style: the plain number."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "update",
+      "guard": "!onScreen",
+      "actions": [
+        "visible = 0"
+      ],
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "Owner left the screen: the element is hidden and the function returns without advancing this or any later slot.",
+      "src": "d2_UpdateFloatingStatTexts.c:40"
+    },
+    {
+      "from": "shown",
+      "to": "free",
+      "event": "update",
+      "guard": "riseHalf <= 1",
+      "actions": [
+        "riseHalf = 0",
+        "visible = 0"
+      ],
+      "calls": [
+        "d2_PositionControl",
+        "d2_DestroyElement"
+      ],
+      "doc": "The number has finished rising and disappears. Its speed reached 0: the element is destroyed, ticks = 0, handle = -1, owner = 0.",
+      "src": "d2_UpdateFloatingStatTexts.c:65"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "update",
+      "actions": [
+        "visible = 1",
+        "riseHalf--"
+      ],
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "d2_PositionControl",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The element follows the owner and the offset shrinks by 0.5.",
+      "src": "d2_UpdateFloatingStatTexts.c:59"
+    },
+    {
+      "from": "pending",
+      "to": "free",
+      "event": "clear-all",
+      "actions": [
+        "riseHalf = 0",
+        "visible = 0"
+      ],
+      "src": "d3_ClearActionTimers.c:26",
+      "doc": "Slot without element: ticks and owner are reset."
+    },
+    {
+      "from": "shown",
+      "to": "free",
+      "event": "clear-all",
+      "actions": [
+        "riseHalf = 0",
+        "visible = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement"
+      ],
+      "doc": "All floating numbers are removed from the screen at once. For each of the 16 slots the element is destroyed if there is one, handle = -1, ticks = 0, owner = 0.",
+      "src": "d3_ClearActionTimers.c:23"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "clear-all",
+      "src": "d3_ClearActionTimers.c:26",
+      "doc": "A free slot is rewritten with the same free values."
+    }
+  ],
+  "notes": [
+    "The machine shows one slot. The speed field is a float. The model keeps it as an integer count of half units.",
+    "If d2_CreateShowTxtElement returns -1 the slot stays without an element, still loses 0.5 per update and a new create is tried on the next update. The model does not show that failure.",
+    "d3_ScheduleActionTimer does nothing when all 16 slots are in use.",
+    "The ADDRESS comments in the two d3 files name GOLDDETL only. The GOLDTL addresses come from functions.tsv (both RELOC). GOLDDETL: d2_UpdateFloatingStatTexts 0x004bd180.",
+    "d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is \"-%i\" where the other editions show the plain number.",
+    "d2_UpdateFloatingDamagePopups (GOLD 0x004cee20) is the GOLD version on the same slots. Its unstyled text is \"-%i\" where the other editions show the plain number."
+  ]
+}

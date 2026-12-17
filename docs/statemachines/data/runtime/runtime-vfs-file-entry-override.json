@@ -1,0 +1,336 @@
+{
+  "id": "runtime-vfs-file-entry-override",
+  "title": "File entry source override",
+  "level": 4,
+  "parent": "runtime-vfs-dir-node-lifecycle",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "When the same file name is offered more than once, vfs_AddFile decides which copy the game will read: the loose file on disk or a member of one of the archives. The newer date wins, an archive listed earlier in the extension table wins over a later one, a loose file wins a tie, and a file the game has written always wins.",
+  "stateVar": "entry.source",
+  "sources": [
+    {
+      "function": "vfs_AddFile",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042e740",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "vfs_Tfopen",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042ff50",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "vfs_RemoveFile",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x0042fe60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "new_packed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The offered copy is an archive member (source != 0)."
+    },
+    {
+      "name": "new_date",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "doc": "DOS date and time of the offered copy, passed in the argument named offset. Compared unsigned."
+    },
+    {
+      "name": "new_archive",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Archive number of the offered copy: 0 for .BIN5 up to 6 for .BIN. Loose files pass 0."
+    },
+    {
+      "name": "date",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Date stored in the entry."
+    },
+    {
+      "name": "archive",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Archive number stored in the entry."
+    },
+    {
+      "name": "replaced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The last offer took over the entry."
+    }
+  ],
+  "events": [
+    {
+      "id": "add",
+      "label": "vfs_AddFile(name, dir, source, pos, num, archive, date)",
+      "doc": "The scan offers one more copy of this file name."
+    },
+    {
+      "id": "open-write",
+      "label": "vfs_Tfopen(path, \"w\")",
+      "doc": "The game opens this file for writing."
+    },
+    {
+      "id": "remove",
+      "label": "vfs_RemoveFile(path)",
+      "doc": "The game deletes this file."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "Name unknown",
+      "doc": "No copy of this file name has been seen in the directory."
+    },
+    {
+      "id": "loose",
+      "label": "Loose file on disk",
+      "value": "source == 0",
+      "doc": "Reads of this name open the file in the data folder."
+    },
+    {
+      "id": "packed",
+      "label": "Archive member",
+      "value": "source != 0",
+      "doc": "Reads of this name open the member inside the recorded archive."
+    },
+    {
+      "id": "written",
+      "label": "Written by the game",
+      "value": "offset == 0xffffffff",
+      "doc": "The game created or overwrote this file. The stored date is the highest possible value, so no scan result can take the name back."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "loose",
+      "event": "add",
+      "guard": "!new_packed",
+      "actions": [
+        "date = new_date",
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "doc": "First copy seen is a file on disk.",
+      "src": "0x0042eca0"
+    },
+    {
+      "from": "absent",
+      "to": "packed",
+      "event": "add",
+      "actions": [
+        "date = new_date",
+        "archive = new_archive",
+        "replaced = 1"
+      ],
+      "doc": "First copy seen is an archive member.",
+      "src": "0x0042eca0"
+    },
+    {
+      "from": "loose",
+      "to": "packed",
+      "event": "add",
+      "guard": "new_packed && new_date > date",
+      "actions": [
+        "date = new_date",
+        "archive = new_archive",
+        "replaced = 1"
+      ],
+      "doc": "An archive holds a newer version than the file on disk, so the archive member is used.",
+      "src": "0x0042ea0b"
+    },
+    {
+      "from": "loose",
+      "to": "loose",
+      "event": "add",
+      "guard": "!new_packed && new_date > date",
+      "actions": [
+        "date = new_date",
+        "replaced = 1"
+      ],
+      "doc": "The same loose file is offered again with a newer date and the entry is refreshed.",
+      "src": "0x0042ea0b"
+    },
+    {
+      "from": "loose",
+      "to": "loose",
+      "event": "add",
+      "actions": [
+        "replaced = 0"
+      ],
+      "doc": "The offered copy is not newer. The file on disk stays in use.",
+      "src": "0x0042ea19"
+    },
+    {
+      "from": "packed",
+      "to": "loose",
+      "event": "add",
+      "guard": "!new_packed && (new_date > date || archive > 0)",
+      "actions": [
+        "date = new_date",
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "doc": "A file on disk replaces the archive member when it is newer, and always when the member comes from any archive other than .BIN5, because a loose file counts as archive number 0.",
+      "src": "0x0042ea14"
+    },
+    {
+      "from": "packed",
+      "to": "loose",
+      "event": "add",
+      "guard": "!new_packed && new_date == date",
+      "actions": [
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "doc": "Same date in a .BIN5 archive and on disk: the entry is switched to the file on disk.",
+      "src": "0x0042ea19"
+    },
+    {
+      "from": "packed",
+      "to": "packed",
+      "event": "add",
+      "guard": "new_packed && (new_date > date || new_archive < archive)",
+      "actions": [
+        "date = new_date",
+        "archive = new_archive",
+        "replaced = 1"
+      ],
+      "doc": "Another archive offers a newer member, or the archive ranks earlier in the extension table (.BIN5 before .BIN4 and so on, .BIN last). Its member is used.",
+      "src": "0x0042ea14"
+    },
+    {
+      "from": "packed",
+      "to": "packed",
+      "event": "add",
+      "actions": [
+        "replaced = 0"
+      ],
+      "doc": "The offered copy loses. The recorded archive member stays in use.",
+      "src": "0x0042ea19"
+    },
+    {
+      "from": "absent",
+      "to": "written",
+      "event": "open-write",
+      "actions": [
+        "date = -1",
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "calls": [
+        "vfs_MakeDirs",
+        "vfs_AddFilePath"
+      ],
+      "doc": "The game writes a new file. Missing folders are created and the name is entered with the date 0xffffffff.",
+      "src": "0x00430438"
+    },
+    {
+      "from": "loose",
+      "to": "written",
+      "event": "open-write",
+      "actions": [
+        "date = -1",
+        "replaced = 1"
+      ],
+      "doc": "The game overwrites a file on disk.",
+      "src": "0x0043047b"
+    },
+    {
+      "from": "packed",
+      "to": "written",
+      "event": "open-write",
+      "actions": [
+        "date = -1",
+        "archive = 0",
+        "replaced = 1"
+      ],
+      "calls": [
+        "vfs_MakeDirs"
+      ],
+      "doc": "The game writes a file that so far only existed inside an archive. The entry is redirected to the new file on disk.",
+      "src": "0x0043047b"
+    },
+    {
+      "from": "written",
+      "to": "written",
+      "event": "open-write",
+      "doc": "The game writes the same file again.",
+      "src": "0x0043047b"
+    },
+    {
+      "from": "written",
+      "to": "written",
+      "event": "add",
+      "actions": [
+        "replaced = 0"
+      ],
+      "doc": "No scan result is newer than the highest date value and no archive number is below 0, so the written file stays.",
+      "src": "0x0042ea19"
+    },
+    {
+      "from": "loose",
+      "to": "absent",
+      "event": "remove",
+      "actions": [
+        "replaced = 0"
+      ],
+      "calls": [
+        "remove"
+      ],
+      "doc": "The file is deleted from disk and from the directory table.",
+      "src": "vfs.c:1466"
+    },
+    {
+      "from": "written",
+      "to": "absent",
+      "event": "remove",
+      "actions": [
+        "replaced = 0"
+      ],
+      "calls": [
+        "remove"
+      ],
+      "doc": "A file the game wrote, such as a save game, is deleted again.",
+      "src": "vfs.c:1466"
+    },
+    {
+      "from": "packed",
+      "to": "packed",
+      "event": "remove",
+      "actions": [
+        "replaced = 0"
+      ],
+      "doc": "Archive members cannot be deleted. The call reports failure.",
+      "src": "vfs.c:1461"
+    }
+  ],
+  "notes": [
+    "Native compare in the loaded branch: `cmp new_date, entry.date; ja replace` (0x0042ea0b), `cmp new_date, -1; je replace` (0x0042ea0f), `cmp new_archive, entry.archive; jb replace` (0x0042ea14), then equality and source == 0 (0x0042ea19 to 0x0042ea24). The pending list branch repeats the same test at 0x0042ec2f to 0x0042ec4d.",
+    "Both compares are unsigned, so the value 0xffffffff used for written files is the largest date.",
+    "In the tie case the code clears source, zip position, entry count and archive number (0x0042ea2a). The model shows this as the switch to the loose file.",
+    "The model treats an add with date 0xffffffff (the add call inside vfs_Tfopen) as the open-write event."
+  ]
+}

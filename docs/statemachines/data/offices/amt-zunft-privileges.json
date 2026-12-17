@@ -1,0 +1,369 @@
+{
+  "id": "amt-zunft-privileges",
+  "title": "Guild master privileges (three tiers)",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "dispatcher",
+  "summary": "A guild master (council offices 0x1e to 0x21) has three privileges of rising strength. Each has an eligibility check that the menus and the AI call first, and an execution function that marks the privilege as used. This machine routes a request to the tier and shows the check result.",
+  "sources": [
+    {
+      "function": "gm_CheckZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb220",
+      "status": "EXACT"
+    },
+    {
+      "function": "amt_CanUpgradeBuildingTier2",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb260",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_CheckHighOfficeEligibility",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb320",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 34,
+      "doc": "Council office byte +0x169 of the acting character."
+    },
+    {
+      "name": "used",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Used bits in the dword at +0x1c8: 0x4000000 tier 1, 0x8000000 tier 2, 0x10000000 tier 3."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 20,
+      "doc": "Action points of the character, dword at +0x194. The office swap spends from the same field."
+    },
+    {
+      "name": "house_level",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Level of the guild house prototype of the guild. 0 when no usable guild house exists."
+    },
+    {
+      "name": "check",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Check result: 1 allowed, 0 not a guild master or guild house too small, -1 already used, -2 not enough points."
+    }
+  ],
+  "events": [
+    {
+      "id": "request-tier1",
+      "label": "gm_CheckZunftPreismanipulation()",
+      "doc": "The price manipulation menu or the AI asks whether tier 1 is available."
+    },
+    {
+      "id": "request-tier2",
+      "label": "amt_CanUpgradeBuildingTier2()",
+      "doc": "The level 2 guild menu or the AI asks whether tier 2 is available."
+    },
+    {
+      "id": "request-tier3",
+      "label": "amt_CheckHighOfficeEligibility()",
+      "doc": "The guild menu, the high office privilege dialog or the AI asks whether tier 3 is available."
+    },
+    {
+      "id": "finished",
+      "label": "Privilege executed or dialog closed",
+      "doc": "The privilege ran, or the request was denied and the menu went back."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No guild privilege is being requested."
+    },
+    {
+      "id": "t1",
+      "label": "Tier 1 check",
+      "doc": "Tier 1 needs a guild master office, an unused tier 1 mark and 3 points.",
+      "kind": "choice"
+    },
+    {
+      "id": "t2",
+      "label": "Tier 2 check",
+      "doc": "Tier 2 also needs a guild house of level 2, an unused tier 2 mark and 5 points.",
+      "kind": "choice"
+    },
+    {
+      "id": "t3",
+      "label": "Tier 3 check",
+      "doc": "Tier 3 needs a guild house of level 3, an unused tier 3 mark and 8 points.",
+      "kind": "choice"
+    },
+    {
+      "id": "denied",
+      "label": "Denied",
+      "doc": "The menu shows the privilege as unavailable. The result code tells why."
+    },
+    {
+      "id": "tier1",
+      "label": "Tier 1: price manipulation",
+      "doc": "Preismanipulation: the guild master pushes the market price of his guild's goods up or down.",
+      "machine": "amt-zunft-preismanipulation"
+    },
+    {
+      "id": "tier2",
+      "label": "Tier 2: unrest",
+      "doc": "Aufruhr: the guild master pays to stir up the workers of a rival's business.",
+      "machine": "amt-zunft-aufruhr"
+    },
+    {
+      "id": "tier3",
+      "label": "Tier 3: office intrigue",
+      "doc": "The guild master attacks or courts the holders of a city office group. The effect depends on his guild.",
+      "machine": "amt-zunft-office-action"
+    },
+    {
+      "id": "marked",
+      "label": "Privilege marked as used",
+      "doc": "The used mark of the tier blocks the same privilege until the mark is cleared.",
+      "machine": "amt-zunft-privilege-used-flags"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "t1",
+      "event": "request-tier1",
+      "doc": "A guild master wants to manipulate prices.",
+      "src": "aemter.c:4312"
+    },
+    {
+      "from": "t1",
+      "to": "denied",
+      "guard": "office < 0x1e || office > 0x21",
+      "actions": [
+        "check = 0"
+      ],
+      "returns": "0",
+      "doc": "The character is not a guild master, so the privilege does not exist for him.",
+      "src": "aemter.c:4313"
+    },
+    {
+      "from": "t1",
+      "to": "denied",
+      "guard": "used & 0x4000000",
+      "actions": [
+        "check = -1"
+      ],
+      "returns": "-1",
+      "doc": "Price manipulation was already used and is still marked.",
+      "src": "aemter.c:4316"
+    },
+    {
+      "from": "t1",
+      "to": "denied",
+      "guard": "points < 3",
+      "actions": [
+        "check = -2"
+      ],
+      "returns": "-2",
+      "doc": "The character has fewer than 3 points left.",
+      "src": "aemter.c:4320"
+    },
+    {
+      "from": "t1",
+      "to": "tier1",
+      "actions": [
+        "check = 1"
+      ],
+      "returns": "1",
+      "doc": "Price manipulation is allowed and its dialog or AI action may run.",
+      "src": "aemter.c:4323"
+    },
+    {
+      "from": "idle",
+      "to": "t2",
+      "event": "request-tier2",
+      "doc": "A guild master wants to use the level 2 privilege.",
+      "src": "aemter.c:4376"
+    },
+    {
+      "from": "t2",
+      "to": "denied",
+      "guard": "office < 0x1e || office > 0x21",
+      "actions": [
+        "check = 0"
+      ],
+      "returns": "0",
+      "doc": "The character is not a guild master.",
+      "src": "aemter.c:4377"
+    },
+    {
+      "from": "t2",
+      "to": "denied",
+      "guard": "house_level < 2",
+      "actions": [
+        "check = 0"
+      ],
+      "returns": "0",
+      "doc": "The guild house is missing, flagged or below level 2. Guild house category by office: 0x1e 0x17, 0x1f 0x18, 0x20 0x19, 0x21 0x1a.",
+      "src": "aemter.c:4399"
+    },
+    {
+      "from": "t2",
+      "to": "denied",
+      "guard": "used & 0x8000000",
+      "actions": [
+        "check = -1"
+      ],
+      "returns": "-1",
+      "doc": "The level 2 privilege was already used and is still marked.",
+      "src": "aemter.c:4402"
+    },
+    {
+      "from": "t2",
+      "to": "denied",
+      "guard": "points < 5",
+      "actions": [
+        "check = -2"
+      ],
+      "returns": "-2",
+      "doc": "The character has fewer than 5 points left.",
+      "src": "aemter.c:4405"
+    },
+    {
+      "from": "t2",
+      "to": "tier2",
+      "actions": [
+        "check = 1"
+      ],
+      "returns": "1",
+      "doc": "The level 2 privilege is allowed.",
+      "src": "aemter.c:4405"
+    },
+    {
+      "from": "idle",
+      "to": "t3",
+      "event": "request-tier3",
+      "doc": "A guild master wants to use the level 3 privilege.",
+      "src": "aemter.c:4458"
+    },
+    {
+      "from": "t3",
+      "to": "denied",
+      "guard": "office < 0x1e || office > 0x21",
+      "actions": [
+        "check = 0"
+      ],
+      "returns": "0",
+      "doc": "The character is not a guild master.",
+      "src": "aemter.c:4459"
+    },
+    {
+      "from": "t3",
+      "to": "denied",
+      "guard": "house_level < 3",
+      "actions": [
+        "check = 0"
+      ],
+      "returns": "0",
+      "doc": "The guild house is missing, flagged or below level 3.",
+      "src": "aemter.c:4481"
+    },
+    {
+      "from": "t3",
+      "to": "denied",
+      "guard": "used & 0x10000000",
+      "actions": [
+        "check = -1"
+      ],
+      "returns": "-1",
+      "doc": "The level 3 privilege was already used and is still marked.",
+      "src": "aemter.c:4484"
+    },
+    {
+      "from": "t3",
+      "to": "denied",
+      "guard": "points < 8",
+      "actions": [
+        "check = -2"
+      ],
+      "returns": "-2",
+      "doc": "The character has fewer than 8 points left.",
+      "src": "aemter.c:4487"
+    },
+    {
+      "from": "t3",
+      "to": "tier3",
+      "actions": [
+        "check = 1"
+      ],
+      "returns": "1",
+      "doc": "The level 3 privilege is allowed.",
+      "src": "aemter.c:4487"
+    },
+    {
+      "from": "denied",
+      "to": "idle",
+      "event": "finished",
+      "doc": "The menu returns without running the privilege.",
+      "src": "aemter.c:4313"
+    },
+    {
+      "from": "tier1",
+      "to": "marked",
+      "event": "finished",
+      "doc": "Price manipulation ran and set its used mark.",
+      "src": "aemter.c:4605"
+    },
+    {
+      "from": "tier2",
+      "to": "marked",
+      "event": "finished",
+      "doc": "The unrest ran and set its used mark.",
+      "src": "aemter.c:4683"
+    },
+    {
+      "from": "tier3",
+      "to": "marked",
+      "event": "finished",
+      "doc": "The office intrigue ran and set its used mark.",
+      "src": "aemter.c:4764"
+    },
+    {
+      "from": "marked",
+      "to": "idle",
+      "doc": "Control returns to the caller. The mark stays on the character.",
+      "src": "aemter.c:4605"
+    }
+  ],
+  "notes": [
+    "The server has amt_CanUpgradeBuildingTier1, Tier2 and Tier3 with the same tests (aemter.c:4285, 4328, 4410). The client names differ: gm_CheckZunftPreismanipulation, amt_CanUpgradeBuildingTier2, amt_CheckHighOfficeEligibility. The server copies of tier 1 and tier 3 carry no address in the source and were not compared with the server binary. No transition here cites them.",
+    "Which execution function follows which check is taken from the used bit each one sets: gm_ExecZunftPreismanipulation sets 0x4000000, gm_ExecZunftAufruhr sets 0x8000000, amt_HandleOfficeAction sets 0x10000000. The checks themselves do not start the execution. The dialogs and AI methods of the ui and ai slices do.",
+    "The three checks only compare the action points at +0x194. The execution functions take them off with gm_ModifyHealth: 3 for price manipulation, 5 for the unrest and 8 for the office intrigue (aemter.c:4606, 4682, 4763).",
+    "Callers: d2_RunZunftPreismanipMenu, d2_RunZunftPreismanipulationDialog, ai_StartZunftPreismanipulation (tier 1). d2_StartZunftLevel2Action, d2_RunZunftLevel2Menu, ai_StartZunftAufruhr (tier 2). d2_RunZunftMenu, d2_RunHighOfficePrivilegeDialog, ai_StartZunftLevel3 (tier 3)."
+  ]
+}

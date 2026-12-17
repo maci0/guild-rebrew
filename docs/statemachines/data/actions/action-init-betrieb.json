@@ -1,0 +1,212 @@
+{
+  "id": "action-init-betrieb",
+  "title": "InitBetrieb (staff a business) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x6e, InitBetrieb (give a Betrieb, a business building, its first master). he_StartInitBetrieb requests a worker or a new character and stores the command id at +0xac. State 0 waits for that command, then makes the new character the building's owner or manager, moves credits and frees the record. Kind 0x6e is HE_INIT_BETRIEB (set up a business) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunInitBetrieb.c",
+      "function": "he_RunInitBetrieb",
+      "module": "GOLDTL",
+      "va": "0x0056df50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartInitBetrieb.c",
+      "function": "he_StartInitBetrieb",
+      "module": "GOLDTL",
+      "va": "0x0056de60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(+0xac) != 0."
+    },
+    {
+      "name": "result_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult(+0xac) returned a record and gm_SearchTable67(+0xb4) found the building."
+    },
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "building->owner_slot_index is not 0xffff."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "f_bc (+0xbc): amount credited to the previous owner slot. 0 ends the action right after the first ownership change.",
+      "min": 0
+    },
+    {
+      "name": "owner_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner slot has entity_state 6 or 7. Gates message 0x5ec with text 0x17e6."
+    },
+    {
+      "name": "has_return_target",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_GetEntityReturnTarget(character, &site, &target) != 0."
+    },
+    {
+      "name": "ownership_sets",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cm_SendSetGebBesitzer calls."
+    },
+    {
+      "name": "message_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Quickjump message 0x5ec was shown to the owner slot."
+    },
+    {
+      "name": "walks_home",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_StartMovement was issued for the new character."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunInitBetrieb(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Waiting for character",
+      "value": "0",
+      "doc": "The business waits until the game has created its new master. he_StartInitBetrieb sent cm_RequestAssignWorker (building prototype type not 2) or cm_RequestAllocSpieler (type 2) and stored the command id at +0xac."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "Staffing the business was called off. The value -1 or -2 is set from outside this function; the next call frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The business has its new master, or staffing it failed or was cancelled. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The request for the new master has not completed yet; keep waiting.",
+      "src": "he_RunInitBetrieb.c:32"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done && !result_ok",
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_SearchTable67",
+        "he_FreeAction"
+      ],
+      "doc": "No character was created or the building is gone, so the business stays unstaffed and the record is freed.",
+      "src": "he_RunInitBetrieb.c:38"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done && result_ok && price == 0",
+      "actions": [
+        "ownership_sets = 1"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "cm_RequestMoveCredits",
+        "gm_ConvertUnitsToAmount",
+        "he_FreeAction"
+      ],
+      "doc": "The business gets its new master and the master gets starting money. An existing owner stays owner with the new character as second id, otherwise the new character takes both places. gm_ConvertUnitsToAmount(0xbb8, town) credits go to the new character.",
+      "src": "he_RunInitBetrieb.c:57"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done && result_ok && price != 0",
+      "actions": [
+        "ownership_sets = 2",
+        "message_shown = owner_is_player",
+        "walks_home = has_return_target"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "cm_RequestMoveCredits",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_GetEntityReturnTarget",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "As above, then credit +0xbc to the owner slot entity, set the new character as owner in both ids and send it to its return target (movement tag from str_InitBetrieb). Falls through into the free.",
+      "src": "he_RunInitBetrieb.c:84"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The action was cancelled from outside; the record is freed without changing ownership.",
+      "src": "he_RunInitBetrieb.c:84"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "Staffing the business is called off while the new master is still being created. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "src": "he_RunInitBetrieb.c:81"
+    }
+  ],
+  "notes": [
+    "he_StartInitBetrieb frees the record at once when gm_SearchTable67(+0xb4) finds no building.",
+    "The owner slot pointer at he_RunInitBetrieb.c:59 is computed from owner_slot_index even when it is 0xffff; the null test on line 60 cannot fail. The machine does not model that out-of-range read.",
+    "he_RunInitBetrieb.c carries only the GOLDDETL annotation; functions.tsv lists GOLD 0x00565be0, GOLDDETL 0x00553f50, GOLDTL 0x0056df50, all RELOC."
+  ]
+}

@@ -1,0 +1,265 @@
+{
+  "id": "runtime-tb-callback-slots",
+  "title": "Time base callback slot",
+  "level": 4,
+  "parent": "runtime-tb-timer-tick",
+  "subsystem": "runtime",
+  "kind": "lifecycle",
+  "summary": "One of the 32 entries of tb_TimerCallbacks (funktion, periode, pausiert: function, period, paused). tb_OpenFunction fills the first empty entry, tb_CloseFunction clears it, tb_SetCallbackPaused toggles its pause flag and the timer tick calls it when the game tick is a multiple of its period.",
+  "stateVar": "tb_TimerCallbacks[i]",
+  "sources": [
+    {
+      "function": "tb_OpenFunction",
+      "file": "src/Develop/Units/m_alloc/tb_OpenFunction.c",
+      "module": "GOLDTL",
+      "va": "0x0042de90",
+      "basis": "source"
+    },
+    {
+      "function": "tb_CloseFunction",
+      "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
+      "module": "GOLDTL",
+      "va": "0x0042def0",
+      "basis": "source"
+    },
+    {
+      "function": "tb_SetCallbackPaused",
+      "file": "src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c",
+      "module": "GOLDTL",
+      "va": "0x0042df30",
+      "basis": "source"
+    },
+    {
+      "function": "tb_IsCallbackPaused",
+      "file": "src/Develop/Units/m_alloc/tb_IsCallbackPaused.c",
+      "module": "GOLDTL",
+      "va": "0x0042df70",
+      "basis": "source"
+    },
+    {
+      "function": "tb_TimerCallback",
+      "file": "src/Develop/Units/m_alloc/tb_TimerCallback.c",
+      "module": "GOLDTL",
+      "va": "0x0042dcd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "period",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "doc": "periode argument of tb_OpenFunction."
+    },
+    {
+      "name": "game_ticks",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "gm_GameTicks at the tick."
+    },
+    {
+      "name": "table_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "All 32 entries hold a function, and this entry is index 31."
+    },
+    {
+      "name": "called",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The tick called the function."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the last table call."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "tb_OpenFunction(fn, period)",
+      "doc": "Game code registers a routine to be called every `period` game ticks."
+    },
+    {
+      "id": "close",
+      "label": "tb_CloseFunction(fn)",
+      "doc": "Game code removes its routine from the table."
+    },
+    {
+      "id": "pause",
+      "label": "tb_SetCallbackPaused(fn, 1)",
+      "doc": "Game code suspends its routine."
+    },
+    {
+      "id": "resume",
+      "label": "tb_SetCallbackPaused(fn, 0)",
+      "doc": "Game code lets its suspended routine run again."
+    },
+    {
+      "id": "tick",
+      "label": "tb_TimerCallback()",
+      "doc": "A tick while the time base is not paused."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "value": "funktion == 0",
+      "doc": "The table entry is unused and can take a new timed routine."
+    },
+    {
+      "id": "active",
+      "label": "Registered",
+      "value": "funktion != 0, pausiert == 0",
+      "doc": "A game routine is registered and is called on every game tick that is a multiple of its period."
+    },
+    {
+      "id": "paused",
+      "label": "Registered, paused",
+      "value": "funktion != 0, pausiert != 0",
+      "doc": "The routine stays registered but is skipped until it is resumed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "active",
+      "event": "open",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "First entry whose function is 0. Period stored, pause flag cleared.",
+      "src": "tb_OpenFunction.c:18"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "open",
+      "guard": "table_full",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "With no empty entry the search index ends at 32, the error test i > 32 is false and entry 31 is overwritten.",
+      "src": "tb_OpenFunction.c:17"
+    },
+    {
+      "from": "paused",
+      "to": "active",
+      "event": "open",
+      "guard": "table_full",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_OpenFunction.c:20",
+      "doc": "Same overflow case for a paused entry: the new routine replaces it and runs unpaused."
+    },
+    {
+      "from": "active",
+      "to": "empty",
+      "event": "close",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Only the function pointer is cleared.",
+      "src": "tb_CloseFunction.c:13"
+    },
+    {
+      "from": "paused",
+      "to": "empty",
+      "event": "close",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_CloseFunction.c:13",
+      "doc": "A paused routine is removed from the table."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "close",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The routine to stop was not registered, so nothing changes.",
+      "src": "tb_CloseFunction.c:17"
+    },
+    {
+      "from": "active",
+      "to": "paused",
+      "event": "pause",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_SetCallbackPaused.c:12",
+      "doc": "The owner suspends its routine without giving up the table entry."
+    },
+    {
+      "from": "paused",
+      "to": "active",
+      "event": "resume",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "tb_SetCallbackPaused.c:12",
+      "doc": "The owner lets its routine run again."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "tick",
+      "guard": "(game_ticks % period) == 0",
+      "actions": [
+        "called = 1"
+      ],
+      "src": "tb_TimerCallback.c:50",
+      "doc": "The game tick is a multiple of the routine's period, so the routine runs now."
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "tick",
+      "actions": [
+        "called = 0"
+      ],
+      "src": "tb_TimerCallback.c:48",
+      "doc": "Not this routine's turn: the game tick is not a multiple of its period."
+    },
+    {
+      "from": "paused",
+      "to": "paused",
+      "event": "tick",
+      "actions": [
+        "called = 0"
+      ],
+      "src": "tb_TimerCallback.c:49",
+      "doc": "A paused routine is skipped on every tick."
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "tick",
+      "actions": [
+        "called = 0"
+      ],
+      "src": "tb_TimerCallback.c:48",
+      "doc": "An unused entry is skipped on every tick."
+    }
+  ],
+  "notes": [
+    "The message \"tb_OpenFunction: Too many TimeBaseProcs\" cannot be reached: the loop stops at i == 32 and the test is i > 32 (tb_OpenFunction.c:11 to tb_OpenFunction.c:13).",
+    "tb_CloseFunction leaves the pause flag as it is. tb_OpenFunction clears it when the entry is reused.",
+    "tb_OpenFunction.c carries only a GOLDDETL address annotation. functions.tsv lists the GOLDTL copy at 0x0042de90 with status RELOC.",
+    "tb_CloseFunction.c and tb_SetCallbackPaused.c live under DieGildeAddOn/game and are used here because they write the same table."
+  ]
+}

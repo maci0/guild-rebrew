@@ -1,0 +1,301 @@
+{
+  "id": "ui-d2-taufe-dialog",
+  "title": "Taufe (baptism, change of confession) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Church dialog that changes the confession byte (+0xc) of the local player. In the player's own church it flips the confession of the player and family for 15 percent of wealth; in another owner's church it adopts that owner's confession for 1 percent of wealth.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTaufeDialog.c",
+      "function": "d2_RunTaufeDialog",
+      "module": "GOLDTL",
+      "va": "0x005ab810",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Building argument is not null and its owner slot is not 0xffff."
+    },
+    {
+      "name": "own",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner slot equals gm_LocalPlayerSlot."
+    },
+    {
+      "name": "same",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Owner confession equals the player confession."
+    },
+    {
+      "name": "canPay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, price, town) != 0."
+    },
+    {
+      "name": "confession",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Confession byte of the local player (0 or 1)."
+    },
+    {
+      "name": "ownerConfession",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 1,
+      "doc": "Confession byte of the church owner."
+    },
+    {
+      "name": "pricePercent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Price as percent of gm_CalcPersonWealth."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Text id of the last message box."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick-yes",
+      "label": "First list entry clicked",
+      "doc": "The player clicks the first answer in the text list, the one that agrees."
+    },
+    {
+      "id": "pick-no",
+      "label": "Second list entry clicked",
+      "doc": "The player clicks the second answer in the text list, the one that declines."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry checks",
+      "doc": "The player visits a church to change confession and the game checks who owns the church."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned without a form",
+      "kind": "final",
+      "doc": "No conversion is possible here, so no dialog is shown."
+    },
+    {
+      "id": "msg-same",
+      "label": "Message 0x1970: same confession already",
+      "doc": "The player is told that they already share the confession of this church."
+    },
+    {
+      "id": "open-own",
+      "label": "Own church: offer to flip confession",
+      "doc": "Text 0x1976, entries 0x1977. Price is wealth * 0.01 * 15."
+    },
+    {
+      "id": "open-other",
+      "label": "Foreign church: offer to convert",
+      "doc": "Text 0x1971, entries 0x1972. Price is wealth * 0.01."
+    },
+    {
+      "id": "msg-done",
+      "label": "Confirmation message box",
+      "doc": "Text 0x1979 in the own church, 0x1973 in a foreign church."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The dialog for the Taufe (baptism, change of confession) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!valid",
+      "src": "d2_RunTaufeDialog.c:84",
+      "doc": "The church has no valid owner."
+    },
+    {
+      "from": "entry",
+      "to": "open-own",
+      "event": "call",
+      "guard": "own",
+      "actions": [
+        "pricePercent = 15"
+      ],
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "d2_RunTaufeDialog.c:90",
+      "doc": "It is the player's own church, so the offer is to switch the whole family to the other confession."
+    },
+    {
+      "from": "entry",
+      "to": "msg-same",
+      "event": "call",
+      "guard": "same",
+      "actions": [
+        "textId = 0x1970"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunTaufeDialog.c:156",
+      "doc": "The player already has the confession of this church."
+    },
+    {
+      "from": "entry",
+      "to": "open-other",
+      "event": "call",
+      "actions": [
+        "pricePercent = 1"
+      ],
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "d2_RunTaufeDialog.c:161",
+      "doc": "The church belongs to someone of the other confession, so the offer is to convert to it."
+    },
+    {
+      "from": "msg-same",
+      "to": "rejected",
+      "event": "ok",
+      "src": "d2_RunTaufeDialog.c:159",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "open-own",
+      "to": "msg-done",
+      "event": "pick-yes",
+      "guard": "canPay",
+      "actions": [
+        "confession = 1 - confession",
+        "textId = 0x1979"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Also writes the new confession to the entities in ref_table[3..7] and posts text 0x1978 to every other record of type 6 or 7.",
+      "src": "d2_RunTaufeDialog.c:115"
+    },
+    {
+      "from": "open-other",
+      "to": "msg-done",
+      "event": "pick-yes",
+      "guard": "canPay",
+      "actions": [
+        "confession = ownerConfession",
+        "textId = 0x1973"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestChangeAttribute",
+        "he_PostEntityMessage",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The price goes to the owner. An owner of type 6 or 7 gets message 0x1974.",
+      "src": "d2_RunTaufeDialog.c:184"
+    },
+    {
+      "from": "open-own",
+      "to": "closed",
+      "event": "pick-no",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunTaufeDialog.c:145",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open-other",
+      "to": "closed",
+      "event": "pick-no",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunTaufeDialog.c:202",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open-own",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunTaufeDialog.c:106",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open-other",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunTaufeDialog.c:175",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "msg-done",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunTaufeDialog.c:141",
+      "doc": "The player closes the confirmation and leaves the church dialog."
+    }
+  ],
+  "notes": [
+    "When the player cannot pay, the first entry does nothing and the form stays open.",
+    "The confession name text is 0x197a or 0x197c plus the confession value, chosen by whether the year value is at least 0x75.",
+    "d3_EndCameraAndUiMode is not reached on the two early returns or after message 0x1970."
+  ]
+}

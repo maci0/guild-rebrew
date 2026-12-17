@@ -1,0 +1,91 @@
+{
+  "id": "ui-d2-trade-route-map-marker",
+  "title": "Building marker in the trade route editor",
+  "level": 4,
+  "parent": "ui-d2-trade-route-editor",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Highlight of one building marker on the route map. A building is lit while it is the one the player just picked or while it is a stop of the route being edited.",
+  "stateVar": "d2_Controls[marker].value_03c",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateRouteMapControlStates.c",
+      "function": "d2_UpdateRouteMapControlStates",
+      "module": "GOLDTL",
+      "va": "0x004bfca0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player has clicked this building and may add it to the route."
+    },
+    {
+      "name": "on_route",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building is the target of one of the stops in the edited route."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateRouteMapControlStates(route, map)",
+      "doc": "One frame of the trade route editor."
+    }
+  ],
+  "initial": "plain",
+  "states": [
+    {
+      "id": "plain",
+      "label": "Plain marker",
+      "doc": "The building is not part of the route and not picked. Control flag 1 is set and the highlight field is 0."
+    },
+    {
+      "id": "lit",
+      "label": "Highlighted marker",
+      "doc": "The building is picked or is a route stop. Control flag 1 is clear and the highlight field is 1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "plain",
+      "to": "lit",
+      "event": "frame",
+      "guard": "picked || on_route",
+      "doc": "The building was picked or became a stop, so its marker lights up.",
+      "src": "d2_UpdateRouteMapControlStates.c:62"
+    },
+    {
+      "from": "lit",
+      "to": "plain",
+      "event": "frame",
+      "guard": "!picked && !on_route",
+      "doc": "The stop was removed or another building was picked, so the marker goes back to normal.",
+      "src": "d2_UpdateRouteMapControlStates.c:37"
+    },
+    {
+      "from": "lit",
+      "to": "lit",
+      "event": "frame",
+      "doc": "The building is still picked or a stop of the route, so its marker stays lit.",
+      "src": "d2_UpdateRouteMapControlStates.c:46"
+    },
+    {
+      "from": "plain",
+      "to": "plain",
+      "event": "frame",
+      "guard": "!picked && !on_route",
+      "doc": "The building is neither picked nor a stop of the route, so its marker stays plain.",
+      "src": "d2_UpdateRouteMapControlStates.c:37"
+    }
+  ],
+  "notes": [
+    "Both fields are rewritten every frame: first from the picked building, then from the route list."
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "he-start-entfuehren",
+  "title": "Entfuehren: create decision (kind 0x3c)",
+  "level": 4,
+  "parent": "action-entfuehren",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the Entfuehren (kidnapping) action. The record is marked cancelled when the victim or the holding building is already used by another kidnapping, when the building field +0x65 is occupied, or when the victim's byte +0x1b1 is set. Kind 0x3c is HE_ENTFUEHREN (kidnap) in he_ActionNames. Create step of the parent machine action-entfuehren.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartEntfuehren.c",
+      "function": "he_StartEntfuehren",
+      "module": "GOLDTL",
+      "va": "0x00568df0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x3c record with the same f_b4 (building) or the same f_ac (victim) exists."
+    },
+    {
+      "name": "building_occupied",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The f_b4 building exists and its field +0x65 is not -1."
+    },
+    {
+      "name": "victim_flag_1b1",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The f_ac entity exists and its byte +0x1b1 is nonzero."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 Written directly",
+      "kind": "final",
+      "doc": "The Entfuehren (kidnapping) cannot go ahead and is marked to cancel itself on its first step. he_RunEntfuehren sees -1 on its first call.",
+      "value": "-1"
+    },
+    {
+      "id": "armed",
+      "label": "0 Armed",
+      "kind": "final",
+      "value": "0",
+      "doc": "The kidnapping is accepted and its per-step handler starts almost immediately."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "cancelled",
+      "event": "create",
+      "guard": "duplicate || building_occupied",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_StartFilteredEntitySearch",
+        "gm_AddTime"
+      ],
+      "src": "he_StartEntfuehren.c:31",
+      "doc": "The victim or the hideout is already part of another kidnapping, or the hideout already holds someone."
+    },
+    {
+      "from": "created",
+      "to": "cancelled",
+      "event": "create",
+      "guard": "victim_flag_1b1",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_AddTime"
+      ],
+      "src": "he_StartEntfuehren.c:35",
+      "doc": "The victim carries a flag (entity byte +0x1b1, meaning unknown) that rules out kidnapping."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime"
+      ],
+      "src": "he_StartEntfuehren.c:38",
+      "doc": "Victim and hideout are free, so the kidnapping may proceed."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x3c; the per-step handler is he_RunEntfuehren, which owns the states after this decision.",
+    "The due time is now + 1 second on every path (lines 38 and 39). The meaning of entity byte +0x1b1 and building field +0x65 is not established in this file."
+  ]
+}

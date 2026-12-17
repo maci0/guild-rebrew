@@ -1,0 +1,110 @@
+{
+  "id": "ui-d2-stammbaum-dialog-clickable",
+  "title": "Stammbaum portrait click enable",
+  "level": 4,
+  "parent": "ui-d2-stammbaum-dialog",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Decides during each Stammbaum rebuild which portrait frames accept clicks. The value is written to control field +0x5c of the frame element and depends only on the mode byte and, for the bottom row in the choose mode, on the record's word +0xa.",
+  "sources": [
+    {
+      "function": "d2_RunStammbaumDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d0660",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 17,
+      "min": 0,
+      "max": 31,
+      "doc": "Mode flag byte of the dialog."
+    },
+    {
+      "name": "word_a",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "min": 0,
+      "max": 99,
+      "doc": "Word +0xa of the bottom row record's entity slot."
+    },
+    {
+      "name": "top_row",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Top row frames (records +0x60 and +0x64) are clickable."
+    },
+    {
+      "name": "middle_row",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Middle row list frames are clickable."
+    },
+    {
+      "name": "bottom_row",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A bottom row frame is clickable."
+    }
+  ],
+  "events": [
+    {
+      "id": "rebuild",
+      "label": "Tree rebuild",
+      "doc": "The tree is drawn again and every portrait frame gets its click permission."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Not built",
+      "doc": "The tree was not drawn yet, so no frame has a permission."
+    },
+    {
+      "id": "set",
+      "label": "Flags written",
+      "doc": "Each row of portraits knows whether the player may click it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "set",
+      "event": "rebuild",
+      "actions": [
+        "middle_row = ((mode & 1) && !(mode & 0xc)) || (mode & 0x10) != 0",
+        "top_row = !(mode & 0xc)",
+        "bottom_row = ((mode & 1) && !(mode & 0xc)) || ((mode & 2) && (mode & 8) && word_a > 10)"
+      ],
+      "src": "0x005d154b",
+      "doc": "First drawing: from the HUD every relative may be clicked, in the death cutscene only bottom row relatives above the threshold 10 (most likely an age limit, not confirmed). Middle row loop ends at the text call 0x005d1401, top row at 0x005d14c1, bottom row at 0x005d15ac."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "rebuild",
+      "actions": [
+        "middle_row = ((mode & 1) && !(mode & 0xc)) || (mode & 0x10) != 0",
+        "top_row = !(mode & 0xc)",
+        "bottom_row = ((mode & 1) && !(mode & 0xc)) || ((mode & 2) && (mode & 8) && word_a > 10)"
+      ],
+      "src": "0x005d154b",
+      "doc": "Every later drawing applies the same rule again."
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL decompile. With mode 0x11 every frame is clickable. With mode 0xa only bottom row records with word +0xa above 10 are clickable.",
+    "The frames of the person and the partner are created without a +0x5c write in the decompile, so their click state is the element default. This was not verified in the listing."
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "cannon-shot-solution",
+  "title": "Cannon shot solution cache",
+  "level": 3,
+  "parent": "map-game-rules-combat",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.",
+  "stateVar": "gm_CachedCannonActorId, gm_CachedCannonBuildingId",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
+      "function": "gm_ComputeCannonShot",
+      "module": "GOLDTL",
+      "va": "0x004a6210",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c",
+      "function": "ai_FireCannonVolley",
+      "module": "GOLDTL",
+      "va": "0x004a6550",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupSlot170ByKey(building id) returns the artillery record."
+    },
+    {
+      "name": "endpoints_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetCannonShotEndpoints returns 0."
+    },
+    {
+      "name": "ap_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The gunner has at least as many action points (+0x194) as the rolled cannon type costs."
+    },
+    {
+      "name": "trajectory_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SolveBallisticTrajectory returns 0."
+    },
+    {
+      "name": "ammo_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CalcArtilleryVolleyCost does not exceed the stock float of the rolled ammunition kind."
+    },
+    {
+      "name": "can_fire",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanFireCannonShot returns nonzero and yields damage and cost."
+    },
+    {
+      "name": "funds_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A quarter of gm_SumQueryEntryValues(gunner +0x178) covers the cost."
+    }
+  ],
+  "events": [
+    {
+      "id": "compute",
+      "label": "gm_ComputeCannonShot(actor, building, target)",
+      "doc": "The AI or a debug key asks for a shot at a target building."
+    },
+    {
+      "id": "fire",
+      "label": "ai_FireCannonVolley(actor, cannon)",
+      "doc": "The volley is fired with the stored solution."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No solution",
+      "value": "-1",
+      "doc": "No shot is prepared. gm_CachedCannonActorId and gm_CachedCannonBuildingId are -1."
+    },
+    {
+      "id": "ready",
+      "label": "Solution stored",
+      "doc": "A shot is prepared for one gunner and one cannon building and can be fired."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!slot_found",
+      "calls": [
+        "gm_LookupSlot170ByKey"
+      ],
+      "doc": "The building has no artillery record, so it cannot fire. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:106"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!endpoints_ok",
+      "calls": [
+        "gm_GetCannonShotEndpoints"
+      ],
+      "doc": "The muzzle position or the target position cannot be determined. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:109"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!ap_ok",
+      "calls": [
+        "gm_GetArtilleryLimits",
+        "gm_ComputeCannonShotStats"
+      ],
+      "doc": "The gunner has fewer action points (+0x194) than the randomly chosen cannon type needs. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:115"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!trajectory_ok",
+      "calls": [
+        "gm_GetCannonPowerScale",
+        "d3_CalcParticleSphereMass",
+        "d3_CalcSpeedRangeFromMass",
+        "gm_SolveBallisticTrajectory"
+      ],
+      "doc": "No ballistic arc between -15 and +45 degrees reaches the target within the cannon's muzzle speed range. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:142"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!ammo_ok",
+      "calls": [
+        "gm_CalcArtilleryVolleyCost"
+      ],
+      "doc": "The volley needs more ammunition of the chosen kind than the building has in stock. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:147"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!can_fire",
+      "calls": [
+        "gm_CanFireCannonShot"
+      ],
+      "doc": "The gunner cannot pay for the shot. gm_CanFireCannonShot needs 2 to 6 action points (+0x194), depending on the cannon type, and enough money for the calculated price. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:150"
+    },
+    {
+      "from": "*",
+      "to": "none",
+      "event": "compute",
+      "guard": "!funds_ok",
+      "calls": [
+        "gm_SumQueryEntryValues"
+      ],
+      "doc": "The shot costs more than a quarter of the gunner's available money. Any older solution is discarded.",
+      "src": "gm_ComputeCannonShot.c:154"
+    },
+    {
+      "from": "*",
+      "to": "ready",
+      "event": "compute",
+      "doc": "A valid shot is found. Origin, velocity, direction, spread axis, damage, cost, power, ammunition kind and effect index are stored together with the gunner and building ids.",
+      "src": "gm_ComputeCannonShot.c:168"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "fire",
+      "calls": [
+        "gm_CalcArtillerySpread",
+        "gm_GetCannonPowerScale"
+      ],
+      "doc": "The cannon fires at its target. ai_FireCannonVolley finds its gunner and cannon in the stored ids and uses the stored solution, which stays stored.",
+      "src": "0x004a657e"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "fire",
+      "doc": "The stored ids do not match the gunner and cannon, so ai_FireCannonVolley returns without firing.",
+      "src": "0x004a656b"
+    }
+  ],
+  "notes": [
+    "Lines 102 and 103 reset both ids before any check.",
+    "ai_FireCannonVolley is SIZE_MISMATCH in C. Only its entry test was read from GoldTL 0x004a6550: it compares 0x00772848 with the gunner id (0x004a6569) and 0x0077284c with the building id (0x004a657e) and jumps to the exit at 0x004a6ba0 on a mismatch. The remaining 1500 bytes (spread, projectile spawn, cost) were not read.",
+    "The cannon type and the ammunition kind are rolled with gm_RandomMod within the limits from gm_GetArtilleryLimits (lines 112 and 118).",
+    "The shot power is the solved speed as a percentage of the allowed speed range (line 144).",
+    "GoldDETL stores the results in separate globals, GoldTL and Gold in the struct at g_77284c (lines 169 to 187)."
+  ]
+}

@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 939 448" width="939" height="448" role="img" aria-labelledby="t d" data-machine="ui-d2-character-debug-dialog" data-body="0 74 939 374">
+<title id="t">Character debug dialog</title><desc id="d">Debug message box for one character with four text buttons: kill, show, marry and get child. Each button runs its action; only kill and a right click close the box.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="939" height="448" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · ui · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Character debug dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="453.5" y2="66"/><line class="fa-rule" x1="485.5" y1="66" x2="915" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="469.5" cy="66.0" r="7"/><circle cx="469.5" cy="66.0" r="2.4"/><line x1="476.5" y1="66.0" x2="479.5" y2="66.0"/><line x1="474.4" y1="70.9" x2="476.6" y2="73.1"/><line x1="469.5" y1="73.0" x2="469.5" y2="76.0"/><line x1="464.6" y1="70.9" x2="462.4" y2="73.1"/><line x1="462.5" y1="66.0" x2="459.5" y2="66.0"/><line x1="464.6" y1="61.1" x2="462.4" y2="58.9"/><line x1="469.5" y1="59.0" x2="469.5" y2="56.0"/><line x1="474.4" y1="61.1" x2="476.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,298.0 C40.0,298.0 62.0,298.0 84.0,298.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,298.0 C40.0,298.0 62.0,298.0 84.0,298.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M195.0,298.0 C217.0,298.0 258.8,298.0 300.5,298.0 C342.3,298.0 384.0,298.0 428.0,298.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M195.0,298.0 C217.0,298.0 258.8,298.0 300.5,298.0 C342.3,298.0 384.0,298.0 428.0,298.0"/>
+<rect class="fa-lbg" x="239.0" y="280.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="300.5" y="294.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="300.5" y="308.0" text-anchor="middle">/ last_action = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M578.0,305.0 C622.0,333.0 633.0,333.0 648.8,333.0 C664.5,333.0 685.0,333.0 705.5,333.0 C726.0,333.0 746.5,333.0 762.3,333.0 C778.0,333.0 789.0,333.0 811.0,305.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,305.0 C622.0,333.0 633.0,333.0 648.8,333.0 C664.5,333.0 685.0,333.0 705.5,333.0 C726.0,333.0 746.5,333.0 762.3,333.0 C778.0,333.0 789.0,333.0 811.0,305.0"/>
+<rect class="fa-lbg" x="644.0" y="315.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="705.5" y="329.0" text-anchor="middle">click-kill</text>
+<text class="fa-ac" x="705.5" y="343.0" text-anchor="middle">/ last_action = 1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M496.2,276.0 C496.2,266.0 499.6,263.0 503.0,263.0 C506.4,263.0 509.8,266.0 509.8,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M496.2,276.0 C496.2,266.0 499.6,263.0 503.0,263.0 C506.4,263.0 509.8,266.0 509.8,276.0"/>
+<rect class="fa-lbg" x="462.5" y="240.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="503.0" y="254.0" text-anchor="middle">click-show</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M482.5,276.0 C482.5,226.0 492.8,223.0 503.0,223.0 C513.2,223.0 523.5,226.0 523.5,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M482.5,276.0 C482.5,226.0 492.8,223.0 503.0,223.0 C513.2,223.0 523.5,226.0 523.5,276.0"/>
+<rect class="fa-lbg" x="409.5" y="172.0" width="187" height="48" rx="4"/>
+<text class="fa-ev" x="503.0" y="186.0" text-anchor="middle">click-marriage</text>
+<text class="fa-gd" x="503.0" y="200.0" text-anchor="middle">[!married &amp;&amp; target_picked]</text>
+<text class="fa-ac" x="503.0" y="214.0" text-anchor="middle">/ last_action = 2</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M468.9,276.0 C468.9,158.0 486.0,155.0 503.0,155.0 C520.0,155.0 537.1,158.0 537.1,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M468.9,276.0 C468.9,158.0 486.0,155.0 503.0,155.0 C520.0,155.0 537.1,158.0 537.1,276.0"/>
+<rect class="fa-lbg" x="449.0" y="132.0" width="108" height="20" rx="4"/>
+<text class="fa-ev" x="503.0" y="146.0" text-anchor="middle">click-marriage</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M455.3,276.0 C455.3,118.0 479.1,115.0 503.0,115.0 C526.9,115.0 550.7,118.0 550.7,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.3,276.0 C455.3,118.0 479.1,115.0 503.0,115.0 C526.9,115.0 550.7,118.0 550.7,276.0"/>
+<rect class="fa-lbg" x="406.0" y="64.0" width="194" height="48" rx="4"/>
+<text class="fa-ev" x="503.0" y="78.0" text-anchor="middle">click-child</text>
+<text class="fa-gd" x="503.0" y="92.0" text-anchor="middle">[married &amp;&amp; child_slot_free]</text>
+<text class="fa-ac" x="503.0" y="106.0" text-anchor="middle">/ last_action = 3</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M441.6,276.0 C441.6,50.0 472.3,47.0 503.0,47.0 C533.7,47.0 564.4,50.0 564.4,276.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M441.6,276.0 C441.6,50.0 472.3,47.0 503.0,47.0 C533.7,47.0 564.4,50.0 564.4,276.0"/>
+<rect class="fa-lbg" x="459.0" y="24.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="503.0" y="38.0" text-anchor="middle">click-child</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M578.0,291.0 C622.0,291.0 663.8,291.0 705.5,291.0 C747.3,291.0 789.0,291.0 811.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M578.0,291.0 C622.0,291.0 663.8,291.0 705.5,291.0 C747.3,291.0 789.0,291.0 811.0,291.0"/>
+<rect class="fa-lbg" x="661.5" y="280.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="705.5" y="294.0" text-anchor="middle">right-click</text>
+</g>
+<circle class="fa-dot" cx="32" cy="298" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="276" width="111" height="44" rx="22"/>
+<text x="139.5" y="303" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="428" y="276" width="150" height="44" rx="22"/>
+<text x="503" y="303" text-anchor="middle">Buttons shown</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="811" y="276" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="814.5" y="279.5" width="97" height="37" rx="18.5"/>
+<text x="863" y="303" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

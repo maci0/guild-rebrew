@@ -1,0 +1,306 @@
+{
+  "id": "d3-particle-emitter-lifecycle",
+  "title": "Particle emitter lifecycle",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Life of an emitter made by d3_CreateParticleEmitter. The first settings word picks the update callback (0 directed, 1 drift, 2 stepped). A finite emitter (bit 0x01 of the flag byte at +0xd5) is armed for one burst, spawns, and ends when its expired counter reaches the spawn limit: the callback then returns 0. An endless emitter keeps refilling dead particle slots on every update.",
+  "stateVar": "emitter+0xd4, emitter+0xd5",
+  "sources": [
+    {
+      "function": "d3_CreateParticleEmitter",
+      "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",
+      "module": "GOLDTL",
+      "va": "0x00454460",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateDirectedEmitter",
+      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+      "module": "GOLDTL",
+      "va": "0x00452c60",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateDriftEmitter",
+      "file": "src/Develop/Units/d3/d3_particle_emitters.c",
+      "module": "GOLDTL",
+      "va": "0x00453470",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "directed (d3_UpdateDirectedEmitter)",
+        "1": "drift (d3_UpdateDriftEmitter)",
+        "2": "stepped (d3_StepParticleEmitter)",
+        "3": "unknown"
+      },
+      "doc": "emitterSettings[0]."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CreateParticleSystem returned a system."
+    },
+    {
+      "name": "finite",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0x01 of +0xd5 in the copied settings."
+    },
+    {
+      "name": "gated",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of +0xd4: spawn only while the trigger bit is set, and limit = capacity * fraction (+0xb0)."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "doc": "Spawn limit of one update."
+    },
+    {
+      "name": "trigger",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x02 of +0xd5. Cleared at the end of every update."
+    },
+    {
+      "name": "prewarm",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x20 of +0xd4. Cleared at the end of the first update."
+    },
+    {
+      "name": "expired",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Expired particle counter at +0x20."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Callback return value. 0 tells the caller the emitter is done."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "d3_CreateParticleEmitter",
+      "doc": "Game code creates a particle effect from a settings block."
+    },
+    {
+      "id": "update",
+      "label": "update callback with a new tick",
+      "doc": "The effect's per-frame update, called with the current game tick."
+    },
+    {
+      "id": "particle-expired",
+      "label": "a particle passed its lifetime",
+      "doc": "See d3-emitter-particle-life."
+    },
+    {
+      "id": "retrigger",
+      "label": "trigger bit set again",
+      "doc": "Bit 0x02 of +0xd5 set by code not covered by this machine."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No emitter",
+      "doc": "No particle effect exists yet."
+    },
+    {
+      "id": "select",
+      "label": "Select update callback",
+      "kind": "choice",
+      "doc": "The effect description names one of three behaviours. Each has its own per-frame update routine."
+    },
+    {
+      "id": "endless",
+      "label": "Endless emission",
+      "machine": "d3-emitter-particle-life",
+      "doc": "A lasting effect such as chimney smoke or a fire: every particle that dies is replaced."
+    },
+    {
+      "id": "armed",
+      "label": "Burst armed",
+      "value": "+0xd5 & 0x03 == 0x03",
+      "doc": "A one-time effect such as an explosion or a puff is ready to release its particles on the next frame. Expired counter reset to 0 and trigger bit set at creation."
+    },
+    {
+      "id": "draining",
+      "label": "Burst draining",
+      "doc": "The burst is out. The effect lives until its particles have faded. Trigger consumed. Particles age and expire.",
+      "machine": "d3-emitter-particle-phase"
+    },
+    {
+      "id": "finished",
+      "label": "Finished",
+      "doc": "The one-time effect is over. The update callback returned 0.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "select",
+      "event": "create",
+      "src": "d3_CreateParticleEmitter.c:36",
+      "doc": "Game code asks for a new particle effect at a position."
+    },
+    {
+      "from": "select",
+      "to": "absent",
+      "guard": "mode > 2 || !alloc_ok",
+      "doc": "The behaviour number is unknown or memory ran out, so no effect appears. Returns 0.",
+      "src": "d3_CreateParticleEmitter.c:67"
+    },
+    {
+      "from": "select",
+      "to": "armed",
+      "guard": "finite",
+      "actions": [
+        "expired = 0",
+        "trigger = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_CreateParticleSystem",
+        "d3_SetEffectPosition",
+        "d3_SetEffectDirection"
+      ],
+      "doc": "A one-time effect is created and primed for a single burst. 0xa4 bytes of settings are copied to system+0x34 first.",
+      "src": "d3_CreateParticleEmitter.c:89"
+    },
+    {
+      "from": "select",
+      "to": "endless",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_CreateParticleSystem",
+        "d3_SetEffectPosition",
+        "d3_SetEffectDirection"
+      ],
+      "src": "d3_CreateParticleEmitter.c:68",
+      "doc": "A lasting effect starts and will run until something else removes it."
+    },
+    {
+      "from": "endless",
+      "to": "endless",
+      "event": "update",
+      "actions": [
+        "prewarm = 0",
+        "trigger = 0",
+        "ret = 1"
+      ],
+      "src": "d3_particle_emitters.c:299",
+      "doc": "A frame passes: dead particles are replaced and live ones move and fade."
+    },
+    {
+      "from": "endless",
+      "to": "endless",
+      "event": "particle-expired",
+      "actions": [
+        "expired++"
+      ],
+      "src": "d3_particle_emitters.c:295",
+      "doc": "A particle of a lasting effect ended. It only raises a counter that nothing checks in this mode."
+    },
+    {
+      "from": "armed",
+      "to": "draining",
+      "event": "update",
+      "actions": [
+        "prewarm = 0",
+        "trigger = 0",
+        "ret = expired >= limit ? 0 : 1"
+      ],
+      "doc": "The burst is released: the particles appear. Up to limit dead slots are spawned in this update.",
+      "src": "d3_particle_emitters.c:302"
+    },
+    {
+      "from": "draining",
+      "to": "draining",
+      "event": "particle-expired",
+      "actions": [
+        "expired++"
+      ],
+      "src": "d3_particle_emitters.c:295",
+      "doc": "One particle of the burst has faded away."
+    },
+    {
+      "from": "draining",
+      "to": "finished",
+      "event": "update",
+      "guard": "expired >= limit",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "d3_particle_emitters.c:306",
+      "doc": "All particles of the burst are gone. The effect reports that it is finished so its owner can remove it."
+    },
+    {
+      "from": "draining",
+      "to": "draining",
+      "event": "update",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A frame passes while particles of the burst are still visible. With the gate bit clear, dead slots are respawned here as well.",
+      "src": "d3_particle_emitters.c:306"
+    },
+    {
+      "from": "draining",
+      "to": "armed",
+      "event": "retrigger",
+      "actions": [
+        "trigger = 1"
+      ],
+      "src": "d3_particle_emitters.c:168",
+      "doc": "The effect is asked for another burst."
+    },
+    {
+      "from": "endless",
+      "to": "endless",
+      "event": "retrigger",
+      "actions": [
+        "trigger = 1"
+      ],
+      "src": "d3_particle_emitters.c:168",
+      "doc": "A trigger on a lasting effect lets a gated emitter spawn on the next frame."
+    }
+  ],
+  "notes": [
+    "Both callbacks return 1 without any work when the tick equals the stored last update tick (+0x24).",
+    "The expired counter is only reset at creation, so a retriggered finite emitter ends as soon as the old count still meets the limit.",
+    "d3_UpdateDriftEmitter (d3_particle_emitters.c:314) has the same flag handling as the directed variant (lines 331, 367, 586 to 596). It differs only in spawn geometry.",
+    "d3_StepParticleEmitter (mode 2) lives in another file and is not modeled here.",
+    "Not verified: who sets the trigger bit after creation and who destroys the system after a 0 return."
+  ]
+}

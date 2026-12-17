@@ -1,0 +1,280 @@
+{
+  "id": "cm-modify-entity-field-bits",
+  "title": "CHANGE_BITS check and apply",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Command 0x19 clears one mask and sets another in a field of 1, 2 or 4 bytes. Its group check refuses to set bit 0x800000 in a Spieler record's flag word at +0x1c8 when that bit is already set.",
+  "sources": [
+    {
+      "function": "cm_ExModifyEntityFieldBits",
+      "module": "GOLDTL",
+      "va": "0x004c8cb0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExModifyEntityFieldBits.c"
+    },
+    {
+      "function": "cm_ChkChangeBits",
+      "module": "GOLDTL",
+      "va": "0x004c7250",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExChangeBits",
+      "module": "SERVER",
+      "va": "0x1000eaa0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ChkChangeBits",
+      "module": "SERVER",
+      "va": "0x1000cf30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById succeeded."
+    },
+    {
+      "name": "width",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 8,
+      "doc": "Dword at +0x18."
+    },
+    {
+      "name": "lover_conflict",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Target is a Spieler record, the field is +0x1c8, the set mask has 0x800000 and the bit is already set."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "group check",
+      "doc": "cm_CheckCommandGroup tests the command as a member of a group, before any member runs."
+    },
+    {
+      "id": "exec",
+      "label": "handler",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "return to caller",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No flag command is being handled."
+    },
+    {
+      "id": "checking",
+      "label": "Check",
+      "kind": "choice",
+      "doc": "Tests in advance whether the flag change is allowed."
+    },
+    {
+      "id": "check-ok",
+      "label": "Check passed",
+      "doc": "The flag change is allowed."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1",
+      "doc": "The record is unknown or the change is not allowed. Nothing changes."
+    },
+    {
+      "id": "apply",
+      "label": "Apply",
+      "kind": "choice",
+      "doc": "Finds the record and picks the field size."
+    },
+    {
+      "id": "w1",
+      "label": "Width 1",
+      "value": "1",
+      "doc": "Flags in a one byte field change. byte &= ~clear mask (+0x20), then byte |= set mask (+0x1c)."
+    },
+    {
+      "id": "w2",
+      "label": "Width 2",
+      "value": "2",
+      "doc": "Flags in a two byte field change."
+    },
+    {
+      "id": "w4",
+      "label": "Width 4",
+      "value": "4",
+      "doc": "Flags in a four byte field change, for example a person's status flags."
+    },
+    {
+      "id": "none",
+      "label": "Other width: field untouched",
+      "doc": "A malformed command with an unknown field size. Still reports status 1."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "checking",
+      "event": "check",
+      "src": "command.c:2742",
+      "doc": "A flag change inside a group is tested in advance."
+    },
+    {
+      "from": "checking",
+      "to": "rejected",
+      "guard": "!found",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:2744",
+      "doc": "The person, building or object whose flags should change does not exist."
+    },
+    {
+      "from": "checking",
+      "to": "rejected",
+      "guard": "lover_conflict",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "A person can have only one lover. Setting the flag a second time is refused. Server log: 'Invalid action on player flags <<pef_GELIEBTE already set>>' (command.c:2722). Geliebte means lover.",
+      "src": "command.c:2749"
+    },
+    {
+      "from": "checking",
+      "to": "check-ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:2751",
+      "doc": "Nothing speaks against the change."
+    },
+    {
+      "from": "idle",
+      "to": "apply",
+      "event": "exec",
+      "src": "cm_ExModifyEntityFieldBits.c:18",
+      "doc": "A flag command arrives for execution."
+    },
+    {
+      "from": "apply",
+      "to": "rejected",
+      "guard": "!found",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ExModifyEntityFieldBits.c:20",
+      "doc": "The person, building or object whose flags should change does not exist."
+    },
+    {
+      "from": "apply",
+      "to": "w1",
+      "guard": "width == 1",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ExModifyEntityFieldBits.c:25",
+      "doc": "The flags sit in a one byte field."
+    },
+    {
+      "from": "apply",
+      "to": "w2",
+      "guard": "width == 2",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ExModifyEntityFieldBits.c:29",
+      "doc": "The field is two bytes wide."
+    },
+    {
+      "from": "apply",
+      "to": "w4",
+      "guard": "width == 4",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ExModifyEntityFieldBits.c:33",
+      "doc": "The field is four bytes wide."
+    },
+    {
+      "from": "apply",
+      "to": "none",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ExModifyEntityFieldBits.c:38",
+      "doc": "The size is none of 1, 2 or 4."
+    },
+    {
+      "from": "check-ok",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:2751",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "command.c:2749",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "w1",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "w2",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "w4",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "none",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ExModifyEntityFieldBits.c:41",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "Server twins: cm_ChkChangeBits at command.c:2696 and cm_ExChangeBits at command.c:5133."
+  ]
+}

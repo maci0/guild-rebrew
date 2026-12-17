@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 832" width="501" height="832" role="img" aria-labelledby="t d" data-machine="ui-d2-buergerrecht-dialog" data-body="0 74 501 758">
+<title id="t">Buergerrecht purchase dialog</title><desc id="d">Town hall dialog that sells the Buergerrecht (citizenship) for 0x3e80. Any button closes it; the accept button also pays and grants the right when the stock check passes.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="501" height="832" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 2 · ui · 7 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Buergerrecht purchase dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="234.5" y2="66"/><line class="fa-rule" x1="266.5" y1="66" x2="477" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="250.5" cy="66.0" r="7"/><circle cx="250.5" cy="66.0" r="2.4"/><line x1="257.5" y1="66.0" x2="260.5" y2="66.0"/><line x1="255.4" y1="70.9" x2="257.6" y2="73.1"/><line x1="250.5" y1="73.0" x2="250.5" y2="76.0"/><line x1="245.6" y1="70.9" x2="243.4" y2="73.1"/><line x1="243.5" y1="66.0" x2="240.5" y2="66.0"/><line x1="245.6" y1="61.1" x2="243.4" y2="58.9"/><line x1="250.5" y1="59.0" x2="250.5" y2="56.0"/><line x1="255.4" y1="61.1" x2="257.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M398.0,40.0 C398.0,40.0 398.0,62.0 398.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M398.0,40.0 C398.0,40.0 398.0,62.0 398.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M398.0,128.0 C398.0,150.0 398.0,169.5 398.0,189.0 C398.0,208.5 398.0,228.0 398.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M398.0,128.0 C398.0,150.0 398.0,169.5 398.0,189.0 C398.0,208.5 398.0,228.0 398.0,250.0"/>
+<rect class="fa-lbg" x="349.0" y="172.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="398.0" y="186.0" text-anchor="middle">open</text>
+<text class="fa-ac" x="398.0" y="200.0" text-anchor="middle">/ granted = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M422.0,294.0 C422.0,316.0 422.0,338.0 422.0,360.0 C422.0,382.0 422.0,404.0 422.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M422.0,294.0 C422.0,316.0 422.0,338.0 422.0,360.0 C422.0,382.0 422.0,404.0 422.0,426.0"/>
+<rect class="fa-lbg" x="376.0" y="350.0" width="91" height="20" rx="4"/>
+<text class="fa-gd" x="421.5" y="364.0" text-anchor="middle">[!wealth_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M374.0,294.0 C374.0,294.0 202.1,316.0 183.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M374.0,294.0 C374.0,294.0 202.1,316.0 183.0,338.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M216.0,382.0 C289.0,404.0 289.0,415.0 289.0,426.0 C289.0,437.0 289.0,448.0 289.0,461.8 C289.0,475.5 289.0,492.0 289.0,514.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M216.0,382.0 C289.0,404.0 289.0,415.0 289.0,426.0 C289.0,437.0 289.0,448.0 289.0,461.8 C289.0,475.5 289.0,492.0 289.0,514.0"/>
+<rect class="fa-lbg" x="241.0" y="438.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="288.5" y="452.0" text-anchor="middle">click-accept</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M315.0,558.0 C332.0,580.0 332.0,591.0 332.0,602.0 C332.0,613.0 332.0,624.0 332.0,637.7 C332.0,651.5 332.0,668.0 332.0,690.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,558.0 C332.0,580.0 332.0,591.0 332.0,602.0 C332.0,613.0 332.0,624.0 332.0,637.7 C332.0,651.5 332.0,668.0 332.0,690.0"/>
+<rect class="fa-lbg" x="283.0" y="607.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="332.0" y="621.0" text-anchor="middle">[can_pay]</text>
+<text class="fa-ac" x="332.0" y="635.0" text-anchor="middle">/ granted = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M263.0,558.0 C263.0,558.0 256.3,580.0 196.0,602.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M263.0,558.0 C263.0,558.0 256.3,580.0 196.0,602.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M183.0,382.0 C183.0,404.0 183.0,426.0 183.0,444.3 C183.0,462.7 183.0,477.3 183.0,495.7 C183.0,514.0 183.0,536.0 183.0,552.5 C183.0,569.0 183.0,580.0 139.0,602.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M183.0,382.0 C183.0,404.0 183.0,426.0 183.0,444.3 C183.0,462.7 183.0,477.3 183.0,495.7 C183.0,514.0 183.0,536.0 183.0,552.5 C183.0,569.0 183.0,580.0 139.0,602.0"/>
+<rect class="fa-lbg" x="139.0" y="438.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="183.0" y="452.0" text-anchor="middle">click-other</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M149.0,382.0 C81.0,404.0 81.0,415.0 81.0,426.0 C81.0,437.0 81.0,448.0 81.0,459.0 C81.0,470.0 81.0,481.0 81.0,508.5 C81.0,536.0 81.0,580.0 81.0,602.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M149.0,382.0 C81.0,404.0 81.0,415.0 81.0,426.0 C81.0,437.0 81.0,448.0 81.0,459.0 C81.0,470.0 81.0,481.0 81.0,508.5 C81.0,536.0 81.0,580.0 81.0,602.0"/>
+<rect class="fa-lbg" x="37.0" y="438.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="81.0" y="452.0" text-anchor="middle">right-click</text>
+</g>
+<circle class="fa-dot" cx="398" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="342" y="84" width="111" height="44" rx="22"/>
+<text x="397.5" y="111" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="327" y="250" width="142" height="44" rx="22"/>
+<text x="398" y="277" text-anchor="middle">Wealth check</text>
+</g>
+<g class="fa-state fa-final" data-id="refused">
+<rect x="366" y="426" width="111" height="44" rx="22"/>
+<rect class="fa-inner" x="369.5" y="429.5" width="104" height="37" rx="18.5"/>
+<text x="421.5" y="453" text-anchor="middle">Too poor</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="115" y="338" width="135" height="44" rx="22"/>
+<text x="182.5" y="365" text-anchor="middle">Offer shown</text>
+</g>
+<g class="fa-state fa-choice" data-id="pay">
+<rect x="210" y="514" width="158" height="44" rx="22"/>
+<text x="289" y="541" text-anchor="middle">Accept pressed</text>
+</g>
+<g class="fa-state fa-final" data-id="bought">
+<rect x="225" y="690" width="213" height="44" rx="22"/>
+<rect class="fa-inner" x="228.5" y="693.5" width="206" height="37" rx="18.5"/>
+<text x="331.5" y="717" text-anchor="middle">Closed, right granted</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="24" y="602" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="605.5" width="222" height="37" rx="18.5"/>
+<text x="138.5" y="629" text-anchor="middle">Closed without purchase</text>
+</g>
+</g></svg>

@@ -1,0 +1,216 @@
+{
+  "id": "map-engine3d-camera",
+  "title": "Camera and view",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Camera and view: the 6 machines of this part of the game and what activates them. The player or a script moves the camera, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/StartObjectTransformAnimation.c",
+      "function": "StartObjectTransformAnimation",
+      "module": "GOLDTL",
+      "va": "0x00412d30",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_AdjustCameraHeight.c",
+      "function": "d3_AdjustCameraHeight",
+      "module": "GOLDTL",
+      "va": "0x0052ad70",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
+      "function": "d3_HandleDebugCameraHotkeys",
+      "module": "GOLDTL",
+      "va": "0x00448b10",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateCameraController",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraController.c",
+      "module": "GOLDTL",
+      "va": "0x0052c9b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c",
+      "function": "d3_SelectSceneContext",
+      "module": "GOLDTL",
+      "va": "0x004432d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ResetWorldSceneState",
+      "file": "src/Develop/Units/d3/d3_ResetWorldSceneState.c",
+      "module": "GOLDTL",
+      "va": "0x00516f60",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-camera-control",
+      "label": "Camera animation ownership",
+      "doc": "The player or a script moves the camera: Camera animation ownership."
+    },
+    {
+      "id": "to-d3-camera-height-follow",
+      "label": "Camera height following the terrain",
+      "doc": "The player or a script moves the camera: Camera height following the terrain."
+    },
+    {
+      "id": "to-d3-debug-camera-hotkeys",
+      "label": "Debug render hotkeys",
+      "doc": "The player or a script moves the camera: Debug render hotkeys."
+    },
+    {
+      "id": "to-d3-camera-controller",
+      "label": "Player camera controller",
+      "doc": "The player or a script moves the camera: Player camera controller."
+    },
+    {
+      "id": "to-d3-scene-context",
+      "label": "Scene context slot lifecycle",
+      "doc": "The player or a script moves the camera: Scene context (universe) slot lifecycle."
+    },
+    {
+      "id": "to-d3-scene-view-context",
+      "label": "World and building view setup",
+      "doc": "The player or a script moves the camera: World and building view setup."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-camera-control",
+      "label": "Camera animation ownership",
+      "doc": "The world camera is either under player control or flying along a scripted transform animation. d3_ActiveCameraAnimation and d3_CameraAnimating mark the flight; edge scrolling and new flights are refused while it runs. d3_EndCameraAndUiMode ends a camera focus mode and sends the camera back to its stored place.",
+      "machine": "d3-camera-control"
+    },
+    {
+      "id": "d3-camera-height-follow",
+      "label": "Camera height following the terrain",
+      "doc": "d3_AdjustCameraHeight keeps the camera at its chosen height above the averaged terrain. Each call moves it 1/15 of the remaining difference, at most 10 units, and stops inside a 5 unit dead band.",
+      "machine": "d3-camera-height-follow"
+    },
+    {
+      "id": "d3-debug-camera-hotkeys",
+      "label": "Debug render hotkeys",
+      "doc": "d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
+      "machine": "d3-debug-camera-hotkeys"
+    },
+    {
+      "id": "d3-camera-controller",
+      "label": "Player camera controller",
+      "doc": "d3_UpdateCameraController is the per frame entry for player control of the town map camera.",
+      "machine": "d3-camera-controller"
+    },
+    {
+      "id": "d3-scene-context",
+      "label": "Scene context slot lifecycle",
+      "doc": "Tracks one of the 64 scene context slots in d3_Universes. A slot is created on first selection, becomes the current context, is parked when another slot is selected and is emptied again by d3_DisposeSceneContext.",
+      "machine": "d3-scene-context"
+    },
+    {
+      "id": "d3-scene-view-context",
+      "label": "World and building view setup",
+      "doc": "The 3D view is prepared either for the town map or for a building. d3_ResetWorldSceneState sets up the town: player camera pose, all free characters visible, season textures, exterior lighting, floor fog clamp on. d3_UpdateBuildingView sets up a building or one of its rooms: lighting defaults, season, fog clamp off, furniture slot visibility, and only the characters that belong to the building are shown.",
+      "machine": "d3-scene-view-context"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-camera-control",
+      "event": "to-d3-camera-control",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-camera-control",
+      "to": "idle",
+      "event": "done",
+      "doc": "Camera animation ownership has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-camera-height-follow",
+      "event": "to-d3-camera-height-follow",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-camera-height-follow",
+      "to": "idle",
+      "event": "done",
+      "doc": "Camera height following the terrain has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-debug-camera-hotkeys",
+      "event": "to-d3-debug-camera-hotkeys",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-debug-camera-hotkeys",
+      "to": "idle",
+      "event": "done",
+      "doc": "Debug render hotkeys has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-camera-controller",
+      "event": "to-d3-camera-controller",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-camera-controller",
+      "to": "idle",
+      "event": "done",
+      "doc": "Player camera controller has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-context",
+      "event": "to-d3-scene-context",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-scene-context",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene context slot lifecycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-view-context",
+      "event": "to-d3-scene-view-context",
+      "doc": "The player or a script moves the camera."
+    },
+    {
+      "from": "d3-scene-view-context",
+      "to": "idle",
+      "event": "done",
+      "doc": "World and building view setup has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 992 501" width="992" height="501" role="img" aria-labelledby="t d" data-machine="d3-display-adapter-enumeration" data-body="0 74 992 427">
+<title id="t">Display mode filter per adapter</title><desc id="d">At start the TL builds list every graphics adapter and its display modes through Direct3D 8. Each mode runs through a filter: duplicates, modes below the wanted size, modes the hardware device cannot use, and in windowed play modes that differ from the desktop format are dropped. For the rest a depth buffer format is chosen. An adapter that ends with no modes, or cannot render in a window when windowed play is wanted, is removed.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="992" height="501" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Display mode filter per adapter</text>
+<line class="fa-rule" x1="24" y1="66" x2="480" y2="66"/><line class="fa-rule" x1="512" y1="66" x2="968" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="496.0" cy="66.0" r="7"/><circle cx="496.0" cy="66.0" r="2.4"/><line x1="503.0" y1="66.0" x2="506.0" y2="66.0"/><line x1="500.9" y1="70.9" x2="503.1" y2="73.1"/><line x1="496.0" y1="73.0" x2="496.0" y2="76.0"/><line x1="491.1" y1="70.9" x2="488.9" y2="73.1"/><line x1="489.0" y1="66.0" x2="486.0" y2="66.0"/><line x1="491.1" y1="61.1" x2="488.9" y2="58.9"/><line x1="496.0" y1="59.0" x2="496.0" y2="56.0"/><line x1="500.9" y1="61.1" x2="503.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,364.0 C130.0,386.0 141.0,386.0 151.8,386.0 C162.5,386.0 173.0,386.0 183.5,386.0 C194.0,386.0 204.5,386.0 235.6,386.0 C266.7,386.0 318.3,386.0 369.4,386.0 C420.5,386.0 471.0,386.0 521.5,386.0 C572.0,386.0 622.5,386.0 669.9,386.0 C717.3,386.0 761.7,386.0 791.1,386.0 C820.5,386.0 835.0,386.0 864.0,365.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,364.0 C130.0,386.0 141.0,386.0 151.8,386.0 C162.5,386.0 173.0,386.0 183.5,386.0 C194.0,386.0 204.5,386.0 235.6,386.0 C266.7,386.0 318.3,386.0 369.4,386.0 C420.5,386.0 471.0,386.0 521.5,386.0 C572.0,386.0 622.5,386.0 669.9,386.0 C717.3,386.0 761.7,386.0 791.1,386.0 C820.5,386.0 835.0,386.0 864.0,365.0"/>
+<rect class="fa-lbg" x="246.5" y="368.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="289.0" y="382.0" text-anchor="middle">mode</text>
+<text class="fa-gd" x="289.0" y="396.0" text-anchor="middle">[duplicate]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,354.0 C130.0,354.0 145.8,354.0 158.9,354.0 C172.0,354.0 182.5,354.0 193.2,354.0 C204.0,354.0 215.0,354.0 237.0,316.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,354.0 C130.0,354.0 145.8,354.0 158.9,354.0 C172.0,354.0 182.5,354.0 193.2,354.0 C204.0,354.0 215.0,354.0 237.0,316.0"/>
+<rect class="fa-lbg" x="152.0" y="343.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="172.5" y="357.0" text-anchor="middle">mode</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M341.0,327.0 C370.0,354.0 384.5,354.0 414.6,354.0 C444.7,354.0 490.3,354.0 536.0,354.0 C581.7,354.0 627.3,354.0 690.7,354.0 C754.0,354.0 835.0,354.0 864.0,354.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,327.0 C370.0,354.0 384.5,354.0 414.6,354.0 C444.7,354.0 490.3,354.0 536.0,354.0 C581.7,354.0 627.3,354.0 690.7,354.0 C754.0,354.0 835.0,354.0 864.0,354.0"/>
+<rect class="fa-lbg" x="399.0" y="343.0" width="245" height="20" rx="4"/>
+<text class="fa-gd" x="521.5" y="357.0" text-anchor="middle">[!big_enough || !type_ok || (windo…]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M341.0,305.0 C370.0,106.0 384.5,106.0 414.6,106.0 C444.7,106.0 490.3,106.0 536.0,106.0 C581.7,106.0 627.3,106.0 672.3,106.0 C717.3,106.0 761.7,106.0 791.1,106.0 C820.5,106.0 835.0,106.0 864.0,181.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,305.0 C370.0,106.0 384.5,106.0 414.6,106.0 C444.7,106.0 490.3,106.0 536.0,106.0 C581.7,106.0 627.3,106.0 672.3,106.0 C717.3,106.0 761.7,106.0 791.1,106.0 C820.5,106.0 835.0,106.0 864.0,181.0"/>
+<rect class="fa-lbg" x="479.0" y="88.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="521.5" y="102.0" text-anchor="middle">[!checks]</text>
+<text class="fa-ac" x="521.5" y="116.0" text-anchor="middle">/ depth = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M341.0,316.0 C341.0,316.0 370.0,252.1 484.8,245.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,316.0 C341.0,316.0 370.0,252.1 484.8,245.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M626.8,230.0 C673.0,147.0 687.5,147.0 703.4,147.0 C719.3,147.0 736.7,147.0 754.0,147.0 C771.3,147.0 788.7,147.0 804.6,147.0 C820.5,147.0 835.0,147.0 864.0,189.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.8,230.0 C673.0,147.0 687.5,147.0 703.4,147.0 C719.3,147.0 736.7,147.0 754.0,147.0 C771.3,147.0 788.7,147.0 804.6,147.0 C820.5,147.0 835.0,147.0 864.0,189.0"/>
+<rect class="fa-lbg" x="702.0" y="129.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="754.0" y="143.0" text-anchor="middle">[d47]</text>
+<text class="fa-ac" x="754.0" y="157.0" text-anchor="middle">/ depth = 0x47</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M626.8,238.0 C673.0,196.0 687.5,196.0 705.8,196.0 C724.2,196.0 746.3,196.0 774.0,196.0 C801.7,196.0 835.0,196.0 864.0,196.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.8,238.0 C673.0,196.0 687.5,196.0 705.8,196.0 C724.2,196.0 746.3,196.0 774.0,196.0 C801.7,196.0 835.0,196.0 864.0,196.0"/>
+<rect class="fa-lbg" x="702.0" y="178.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="754.0" y="192.0" text-anchor="middle">[d4d]</text>
+<text class="fa-ac" x="754.0" y="206.0" text-anchor="middle">/ depth = 0x4d</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M626.8,245.0 C673.0,245.0 706.3,245.0 734.0,245.0 C761.7,245.0 783.8,245.0 802.2,245.0 C820.5,245.0 835.0,245.0 864.0,203.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.8,245.0 C673.0,245.0 706.3,245.0 734.0,245.0 C761.7,245.0 783.8,245.0 802.2,245.0 C820.5,245.0 835.0,245.0 864.0,203.0"/>
+<rect class="fa-lbg" x="702.0" y="227.0" width="104" height="34" rx="4"/>
+<text class="fa-gd" x="754.0" y="241.0" text-anchor="middle">[d50_fmt]</text>
+<text class="fa-ac" x="754.0" y="255.0" text-anchor="middle">/ depth = 0x50</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M626.8,260.0 C673.0,322.0 687.5,322.0 703.4,322.0 C719.3,322.0 736.7,322.0 754.0,322.0 C771.3,322.0 788.7,322.0 804.6,322.0 C820.5,322.0 835.0,322.0 864.0,343.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.8,260.0 C673.0,322.0 687.5,322.0 703.4,322.0 C719.3,322.0 736.7,322.0 754.0,322.0 C771.3,322.0 788.7,322.0 804.6,322.0 C820.5,322.0 835.0,322.0 864.0,343.0"/>
+<rect class="fa-lbg" x="711.5" y="311.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="754.0" y="325.0" text-anchor="middle">[d50_match]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M626.8,252.0 C673.0,287.0 687.5,287.0 703.4,287.0 C719.3,287.0 736.7,287.0 754.0,287.0 C771.3,287.0 788.7,287.0 804.6,287.0 C820.5,287.0 835.0,287.0 864.0,211.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.8,252.0 C673.0,287.0 687.5,287.0 703.4,287.0 C719.3,287.0 736.7,287.0 754.0,287.0 C771.3,287.0 788.7,287.0 804.6,287.0 C820.5,287.0 835.0,287.0 864.0,211.0"/>
+<rect class="fa-lbg" x="702.0" y="276.0" width="104" height="20" rx="4"/>
+<text class="fa-ac" x="754.0" y="290.0" text-anchor="middle">/ depth = 0x50</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="344" width="84" height="30" rx="15"/><text x="66" y="363" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="pending">
+<rect x="84" y="24" width="127" height="44" rx="22"/>
+<text x="147.5" y="51" text-anchor="middle">Unfiltered</text>
+</g>
+<g class="fa-state fa-choice" data-id="usable">
+<rect x="237" y="294" width="104" height="44" rx="22"/>
+<text x="289" y="321" text-anchor="middle">Usable?</text>
+</g>
+<g class="fa-state fa-choice" data-id="depth">
+<rect x="484.83333333333337" y="223" width="142" height="44" rx="22"/>
+<text x="555.8333333333334" y="250" text-anchor="middle">Depth format</text>
+</g>
+<g class="fa-state" data-id="kept">
+<rect x="864" y="174" width="104" height="44" rx="22"/>
+<text x="916" y="201" text-anchor="middle">Kept</text>
+</g>
+<g class="fa-state" data-id="dropped">
+<rect x="864" y="332" width="104" height="44" rx="22"/>
+<text x="916" y="359" text-anchor="middle">Dropped</text>
+</g>
+</g></svg>

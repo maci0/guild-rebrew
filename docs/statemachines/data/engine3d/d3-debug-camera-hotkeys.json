@@ -1,0 +1,189 @@
+{
+  "id": "d3-debug-camera-hotkeys",
+  "title": "Debug render hotkeys",
+  "level": 3,
+  "parent": "map-engine3d-camera",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3_HandleDebugCameraHotkeys reacts once per key press (the last scancode is remembered) and toggles developer render switches: textures, fog, shadows, a quality bit and a debug node selection.",
+  "stateVar": "d3_DebugHotkeyLastScancode",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c",
+      "function": "d3_HandleDebugCameraHotkeys",
+      "module": "GOLDTL",
+      "va": "0x00448b10",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scancode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no key",
+        "20": "0x14 (T)",
+        "21": "0x15 (Y on US layout)",
+        "31": "0x1f (S)",
+        "46": "0x2e (C)",
+        "48": "0x30 (B)"
+      },
+      "doc": "io_LastKeyScancode."
+    },
+    {
+      "name": "last",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "d3_DebugHotkeyLastScancode."
+    },
+    {
+      "name": "no_textures",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_NoTextures."
+    },
+    {
+      "name": "fog",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Fog enable flag at 0x6b7ff9."
+    },
+    {
+      "name": "quality_bit2",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x02 of the first render quality flag byte."
+    },
+    {
+      "name": "node_selected",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_DebugSelectedNode points at a model node instead of the camera."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_HandleDebugCameraHotkeys()",
+      "doc": "The debug key check runs with the last keyboard scancode."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "No key remembered",
+      "doc": "Start state: no scancode has been handled yet."
+    },
+    {
+      "id": "latched",
+      "label": "Scancode remembered",
+      "machine": "d3-debug-shadow-toggle",
+      "doc": "The current scancode was handled. Holding the key does nothing more; the next different scancode is handled again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == last",
+      "doc": "Same scancode as last frame: the key is still held, so no toggle repeats.",
+      "src": "0x00448b10"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == 0x14",
+      "actions": [
+        "last = scancode",
+        "no_textures = !no_textures"
+      ],
+      "doc": "T switches texturing off or on, which shows the scene with plain shaded polygons.",
+      "src": "0x00448c4f"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == 0x15",
+      "actions": [
+        "last = scancode",
+        "fog = !fog"
+      ],
+      "calls": [
+        "d3_SetFogEnabled"
+      ],
+      "doc": "The key with scancode 0x15 turns distance fog off or on.",
+      "src": "0x00448c66"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == 0x1f",
+      "actions": [
+        "last = scancode"
+      ],
+      "calls": [
+        "d3_TraverseSceneObjects",
+        "d3_InvalidateSceneRenderCache",
+        "d3_ResetRenderStates"
+      ],
+      "doc": "S steps the shadow switch one position (see the child machine), then every scene object is visited with mask 0x1ff, the render cache is invalidated and render states are reset.",
+      "src": "0x00448c04"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == 0x2e",
+      "actions": [
+        "last = scancode",
+        "node_selected = !node_selected"
+      ],
+      "doc": "C switches the debug node selection between the active camera and the first node of kind 4 (a model) in the scene.",
+      "src": "0x00448bb6"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "guard": "scancode == 0x30",
+      "actions": [
+        "last = scancode",
+        "quality_bit2 = !quality_bit2"
+      ],
+      "calls": [
+        "d3_InvalidateSceneRenderCache",
+        "d3_ResetRenderStates"
+      ],
+      "doc": "B flips bit 0x02 of the render quality flags and rebuilds render state. What that bit switches was not established.",
+      "src": "0x00448b87"
+    },
+    {
+      "from": "*",
+      "to": "latched",
+      "event": "frame",
+      "actions": [
+        "last = scancode"
+      ],
+      "doc": "Any other scancode, including key release, is only remembered.",
+      "src": "0x00448b10"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x00448b10 (SIZE_MISMATCH). Only GOLDTL has an address for this function.",
+    "The key letters are the standard PC set 1 scancodes; the game does not name them.",
+    "Who calls this function, and whether release builds reach it, was not checked."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "action-0x90-building-aura",
+  "title": "Action 0x90 building aura pulses",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "Runs kind 0x90, registered by he_RegisterFriedhofHandlers (Friedhof: cemetery). On creation it costs the owner action points, spawns a kind 0x91 companion action (necromancer fog) and then applies he_ApplyBuildingAura to the target building four times, 30 minutes apart. After the fourth pulse the record lingers 22 hours and ends, which blocks a second 0x90 on the same building for that time.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x90.c",
+      "function": "he_RunAction0x90",
+      "module": "GOLDTL",
+      "va": "0x0057ad50",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x90.c",
+      "function": "he_StartAction0x90",
+      "module": "GOLDTL",
+      "va": "0x0057a700",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "other_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x90 record with the same target (+0x10) exists at creation."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the building."
+    },
+    {
+      "name": "pulses",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "f_b8 (+0xb8): aura pulses applied.",
+      "min": 0,
+      "max": 4
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartAction0x90",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches the record or is empty: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "The request for this action was accepted and its create handler is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Pulsing",
+      "value": "0",
+      "doc": "One he_ApplyBuildingAura call per dispatch, next due in 30 minutes."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The aura has no effect any more. After the fourth pulse the record stays 22 hours and blocks a new aura on the same building. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The character who cast the aura no longer exists, so the pulses stop. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The building is free of the aura and can be hit by a new one. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "src": "he_StartAction0x90.c:41",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "other_active",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAction0x90.c:47",
+      "doc": "The building is already under such an aura. The new one is refused before it costs anything."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "pulses = 0"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "gm_ModifyHealth",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Levels +0xb0 and +0xb4 are clamped to 2. Cost in action points = (f_b4 + 2) * (f_b0 + 2). First pulse in 5 minutes.",
+      "src": "he_StartAction0x90.c:73"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAction0x90.c:22",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x90.c:29",
+      "doc": "The target building was torn down. The aura ends early."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "pulses < 4",
+      "actions": [
+        "pulses++"
+      ],
+      "calls": [
+        "he_ApplyBuildingAura",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x90.c:44",
+      "doc": "One pulse of the aura hits the building. The next one follows in half an hour."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Fourth pulse done: state -1 with due_time = now + 22 hours.",
+      "src": "he_RunAction0x90.c:49"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of this action no longer exists or its entity slot was reused. The framework marks the action as cancelled so the handler can clean up. Kind 0x90 is not checked for a dead owner."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x90.c:20",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x90.c:20",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "he_RunAction0x90.c:19-27 has no return after he_FreeAction: the handler goes on to read flags and, on the driving peer, writes due_time into the cleared record and may call cm_SendSetHE(-1) for a record whose kind is now 0. The model stops at freed."
+  ]
+}

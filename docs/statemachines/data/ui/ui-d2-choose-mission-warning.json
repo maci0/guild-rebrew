@@ -1,0 +1,193 @@
+{
+ "id": "ui-d2-choose-mission-warning",
+ "title": "Mission pick with multiplayer warning",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Seeds the random generator, picks a random mission entry for the selected mission index and, with more than one player, asks for confirmation. An accepted pick opens the mission description.",
+ "sources": [
+  {
+   "function": "d2_RunChooseMissionWarning",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionWarning.c",
+   "module": "GOLDTL",
+   "va": "0x0053cf30",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "players",
+   "role": "input",
+   "type": "int",
+   "init": 2,
+   "min": 1,
+   "max": 8,
+   "doc": "gm_PlayerCount."
+  },
+  {
+   "name": "picked",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "doc": "gm_PickRandomMissionEntry(gm_SelectedMissionIndex) result."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value, also stored in g_7e242c."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseMissionWarning()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Cancel (action 1)",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not called",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "c-players",
+   "label": "More than one player?",
+   "kind": "choice",
+   "doc": "A multiplayer game needs a confirmation first."
+  },
+  {
+   "id": "warning",
+   "label": "Warning shown",
+   "doc": "Form Menu\\GET_MISSION_WARNING with texts 0x1adc and 0x1add."
+  },
+  {
+   "id": "c-spec",
+   "label": "Mission picked?",
+   "kind": "choice",
+   "doc": "Checks whether a mission is still selected."
+  },
+  {
+   "id": "shown",
+   "label": "Mission description shown, returned entry",
+   "kind": "final",
+   "doc": "The mission description was shown to the player."
+  },
+  {
+   "id": "none",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "No mission is active."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "c-players",
+   "event": "open",
+   "actions": [
+    "ret = picked"
+   ],
+   "calls": [
+    "timeGetTime",
+    "gm_PickRandomMissionEntry"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseMissionWarning.c:26"
+  },
+  {
+   "from": "c-players",
+   "to": "warning",
+   "guard": "players > 1",
+   "calls": [
+    "d2_LoadForm",
+    "d2_CenterDialogWindows"
+   ],
+   "doc": "Several players take part, so the warning appears.",
+   "src": "d2_RunChooseMissionWarning.c:28"
+  },
+  {
+   "from": "c-players",
+   "to": "c-spec",
+   "doc": "A single player needs no warning.",
+   "src": "d2_RunChooseMissionWarning.c:51"
+  },
+  {
+   "from": "warning",
+   "to": "c-spec",
+   "event": "click-accept",
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "The player accepts the mission for all players.",
+   "src": "d2_RunChooseMissionWarning.c:35"
+  },
+  {
+   "from": "warning",
+   "to": "c-spec",
+   "event": "click-cancel",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "The player presses the cancel button.",
+   "src": "d2_RunChooseMissionWarning.c:38"
+  },
+  {
+   "from": "warning",
+   "to": "c-spec",
+   "event": "right-click",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChooseMissionWarning.c:42"
+  },
+  {
+   "from": "c-spec",
+   "to": "shown",
+   "guard": "ret != 0",
+   "calls": [
+    "d2_ShowMissionSpecDialog"
+   ],
+   "doc": "A mission was drawn, so its description is shown.",
+   "src": "d2_RunChooseMissionWarning.c:52"
+  },
+  {
+   "from": "c-spec",
+   "to": "none",
+   "doc": "No mission was drawn or the player declined.",
+   "src": "d2_RunChooseMissionWarning.c:54"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Only GoldTL has this function (0x0053cf30).",
+  "Loop flags 0xc6."
+ ]
+}

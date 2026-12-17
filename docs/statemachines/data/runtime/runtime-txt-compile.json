@@ -1,0 +1,331 @@
+{
+  "id": "runtime-txt-compile",
+  "title": "Game text compile at start",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "txt_OpenText reads the text definition file of the selected language, follows its #include lines to the text source files, parses every text entry and its label, packs all strings into one text bank, writes the bank as a .res file and, on request, a C header with the text ids. The engine start calls it once (main_OpenEngine.c:259). Every failure shows a message box and ends the function.",
+  "sources": [
+    {
+      "function": "txt_OpenText",
+      "file": "src/Develop/Units/vfs/txt_OpenText.c",
+      "module": "GOLDTL",
+      "va": "0x0042bf20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "txt_CompileTextResources",
+      "file": "src/Develop/Units/vfs/txt_CompileTextResources.c",
+      "module": "GOLD",
+      "va": "0x0042cbc0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fail_at",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "work buffer allocation",
+        "2": "definition file open",
+        "3": "too many #define lines",
+        "4": "text file open",
+        "5": "syntax error in a text file",
+        "6": "too many text entries",
+        "7": "text bank allocation",
+        "8": ".res file write",
+        "9": "header file write"
+      },
+      "doc": "Which step fails in this run."
+    },
+    {
+      "name": "write_header",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument. The engine start passes 0, so no header file is written."
+    },
+    {
+      "name": "loaded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The text bank is in memory and the text system is marked ready."
+    },
+    {
+      "name": "box",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "Konnte speicher nicht reservieren! (could not reserve memory)",
+        "2": "Could not open Textfiledefinition!",
+        "3": "To many defines!",
+        "4": "Could not open TextFile: '%s' !",
+        "5": "Syntax error in file %s in line %i (and variants)",
+        "6": "Zuviele Textenums! (too many text enums)",
+        "7": "Memory could not be allocated!",
+        "8": "Could not write ResourceFile!",
+        "9": "Could not write HeaderFile!"
+      },
+      "doc": "Message box shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "txt_OpenText(definitionPath, writeHeader)",
+      "doc": "The engine start loads the game texts for the configured language."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Texts not loaded",
+      "doc": "No text bank exists yet. Text lookups have nothing to return."
+    },
+    {
+      "id": "alloc",
+      "label": "Allocate the entry table",
+      "doc": "A work table for all text entries (tag \"txt_txt_t:TextArray\") is requested from the allocator.",
+      "kind": "choice"
+    },
+    {
+      "id": "definition",
+      "label": "Read the definition file",
+      "doc": "The definition file lists where the output goes (#outputpath), the header name (#headerfile), the text source files (#include) and constants (#define).",
+      "kind": "choice"
+    },
+    {
+      "id": "sources",
+      "label": "Parse the text source files",
+      "doc": "Each included file is read line by line. Strings in quotes become text entries, names starting with '_' become labels.",
+      "kind": "choice",
+      "machine": "runtime-txt-source-tokenizer"
+    },
+    {
+      "id": "bank",
+      "label": "Build the text bank",
+      "doc": "All parsed strings are packed into one memory block (tag \"txt_txt:txt_textbuffer\") that the game reads its texts from.",
+      "kind": "choice"
+    },
+    {
+      "id": "res-file",
+      "label": "Write the .res file",
+      "doc": "The packed bank is written next to the sources with the extension .res.",
+      "kind": "choice"
+    },
+    {
+      "id": "header",
+      "label": "Write the header file",
+      "doc": "Optional developer output: a C header with one \"#define \" line per label.",
+      "kind": "choice"
+    },
+    {
+      "id": "loaded",
+      "label": "Texts loaded",
+      "doc": "The game can show its texts. The label count and the ready flag are stored.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Compile failed",
+      "doc": "A message box told the user what went wrong and the function returned without a usable text bank.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "alloc",
+      "event": "open",
+      "actions": [
+        "loaded = 0",
+        "box = 0"
+      ],
+      "doc": "The engine start asks for the texts of the configured language (the string \"german\" is referenced at 0x0042c124 while the paths are built).",
+      "src": "0x0042bfb3"
+    },
+    {
+      "from": "alloc",
+      "to": "failed",
+      "guard": "fail_at == 1",
+      "actions": [
+        "box = 1"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The allocator has no memory for the entry table.",
+      "src": "0x0042bfd3"
+    },
+    {
+      "from": "alloc",
+      "to": "definition",
+      "doc": "The table exists and the definition file is opened.",
+      "src": "0x0042c0d8"
+    },
+    {
+      "from": "definition",
+      "to": "failed",
+      "guard": "fail_at == 2",
+      "actions": [
+        "box = 2"
+      ],
+      "calls": [
+        "MessageBoxA",
+        "m_FreeTracked"
+      ],
+      "doc": "The definition file is missing, for example after a broken install.",
+      "src": "0x0042c19c"
+    },
+    {
+      "from": "definition",
+      "to": "failed",
+      "guard": "fail_at == 3",
+      "actions": [
+        "box = 3"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The definition file holds more #define lines than the fixed table takes.",
+      "src": "0x0042c468"
+    },
+    {
+      "from": "definition",
+      "to": "sources",
+      "doc": "The directives #outputpath (0x0042c1fd), #headerfile (0x0042c24e), #include (0x0042c2a3, at most 0x80 files) and #define (0x0042c40d) were collected.",
+      "src": "0x0042c2a3"
+    },
+    {
+      "from": "sources",
+      "to": "failed",
+      "guard": "fail_at == 4",
+      "actions": [
+        "box = 4"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA",
+        "m_FreeTracked"
+      ],
+      "doc": "An included text file cannot be opened.",
+      "src": "0x0042d115"
+    },
+    {
+      "from": "sources",
+      "to": "failed",
+      "guard": "fail_at == 5",
+      "actions": [
+        "box = 5"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA"
+      ],
+      "doc": "A text file breaks the syntax: a plain syntax error, a line that is too long, an unbalanced comment, a missing ';', too many labels (\"Zuviele Label! Zeile:%i\") or a string that is too long. The box names file and line.",
+      "src": "0x0042d160"
+    },
+    {
+      "from": "sources",
+      "to": "failed",
+      "guard": "fail_at == 6",
+      "actions": [
+        "box = 6"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "More than 0x4800 text entries were found.",
+      "src": "0x0042d30f"
+    },
+    {
+      "from": "sources",
+      "to": "bank",
+      "doc": "All files were parsed without error.",
+      "src": "0x0042ccfa"
+    },
+    {
+      "from": "bank",
+      "to": "failed",
+      "guard": "fail_at == 7",
+      "actions": [
+        "box = 7"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The allocator has no memory for the text bank.",
+      "src": "0x0042d355"
+    },
+    {
+      "from": "bank",
+      "to": "res-file",
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The strings are copied into the bank. A consistency check can report \"txt_OpenText():Zugriffsverletzung!\" (access violation) through ReportClientMessage at 0x0042cddc.",
+      "src": "0x0042cd0a"
+    },
+    {
+      "from": "res-file",
+      "to": "failed",
+      "guard": "fail_at == 8",
+      "actions": [
+        "box = 8"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The .res file cannot be written, for example in a read only install folder.",
+      "src": "0x0042d38d"
+    },
+    {
+      "from": "res-file",
+      "to": "header",
+      "calls": [
+        "sprintf"
+      ],
+      "doc": "The file was written and the text \"txt_OpenText(): %s compiled!\" formatted.",
+      "src": "0x0042d039"
+    },
+    {
+      "from": "header",
+      "to": "failed",
+      "guard": "write_header && fail_at == 9",
+      "actions": [
+        "box = 9"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The header file was asked for and cannot be written.",
+      "src": "0x0042d0d6"
+    },
+    {
+      "from": "header",
+      "to": "loaded",
+      "actions": [
+        "loaded = 1"
+      ],
+      "doc": "The label count is stored (0x0042d53c) and the ready flag set to 1 (0x0042d548).",
+      "src": "0x0042d548"
+    }
+  ],
+  "notes": [
+    "txt_OpenText is SIZE_MISMATCH (8.9 KB of native code). Verified in the native code: the order of the steps, every message string with its address, the directive compares, the 0x80 include limit (0x0042c2fa), the 0x4800 entry limit (0x0042cc9b) and the success tail.",
+    "Unverified remainder: the label nesting and indent bookkeeping in the '_' handler (0x0042c615 to 0x0042c81c), the arithmetic that packs strings into the bank (0x0042cd0a to 0x0042cecb), the byte layout of the .res file and of the header lines (0x0042cecb to 0x0042d0d5), and whether the header step is skipped by the write_header argument alone or by further conditions.",
+    "The message boxes use MessageBoxA with style 0x30 and the caption \"Error\", \"Error in textfile\" or \"txt_OpenText\". The return value on failure was not traced for each path.",
+    "The output directory strings are \"%s\\resources\\textbin_%s\\\" and \"\\project\\DieGilde\\gfx\\textbin\\\" (0x0042c130, 0x0042c15a).",
+    "GOLD: the same compiler is txt_CompileTextResources at 0x0042cbc0 (SIZE_MISMATCH). It was not compared instruction by instruction with the GOLDTL function. GOLDDETL has txt_OpenText at 0x00425eb0."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "anm-queued-animal-models",
+  "title": "Queued animal models",
+  "level": 3,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Animal models (dog, cat, cow, horse, sheep, pig) are acquired into a queue when a scene is prepared and handed to gv_SpawnIfPending later. The queue count only grows.",
+  "stateVar": "gm_QueuedAnimalModelCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/anm_animal_queue.c",
+      "function": "anm_QueueAnimalModel",
+      "module": "GOLDTL",
+      "va": "0x004bcab0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/anm_animal_queue.c",
+      "function": "anm_SpawnQueuedAnimals",
+      "module": "GOLDTL",
+      "va": "0x004bcae0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/anm_animal_queue.c",
+      "function": "anm_QueueDefaultAnimalModels",
+      "module": "GOLDTL",
+      "va": "0x004bcb20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "gm_QueuedAnimalModelCount."
+    }
+  ],
+  "events": [
+    {
+      "id": "queue",
+      "label": "anm_QueueAnimalModel(name)",
+      "doc": "One animal model is requested by name."
+    },
+    {
+      "id": "spawn",
+      "label": "anm_SpawnQueuedAnimals()",
+      "doc": "The queued models are handed to the code that places pending animals."
+    },
+    {
+      "id": "queue-defaults",
+      "label": "anm_QueueDefaultAnimalModels()",
+      "doc": "The standard set of farm and pet animals is requested."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Nothing queued",
+      "doc": "No animal model was acquired yet."
+    },
+    {
+      "id": "queued",
+      "label": "Models waiting",
+      "doc": "The queue holds acquired models that were not handed over yet."
+    },
+    {
+      "id": "drained",
+      "label": "Handed over",
+      "doc": "All entries were passed on and zeroed, but the count still covers them."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "queued",
+      "event": "queue",
+      "actions": [
+        "count += 1"
+      ],
+      "calls": [
+        "d3_AcquireModel"
+      ],
+      "doc": "One model is acquired by name and appended at the current count.",
+      "src": "anm_animal_queue.c:20"
+    },
+    {
+      "from": "queued",
+      "to": "drained",
+      "event": "spawn",
+      "calls": [
+        "gv_SpawnIfPending"
+      ],
+      "doc": "Every non-null entry is passed to gv_SpawnIfPending and then set to 0.",
+      "src": "anm_animal_queue.c:31"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "spawn",
+      "doc": "With a count of 0 the loop does nothing.",
+      "src": "anm_animal_queue.c:29"
+    },
+    {
+      "from": "drained",
+      "to": "drained",
+      "event": "spawn",
+      "doc": "The loop walks the zeroed entries and passes nothing on.",
+      "src": "anm_animal_queue.c:29"
+    },
+    {
+      "from": "*",
+      "to": "queued",
+      "event": "queue-defaults",
+      "actions": [
+        "count += 7"
+      ],
+      "calls": [
+        "anm_SpawnQueuedAnimals",
+        "anm_QueueAnimalModel"
+      ],
+      "doc": "Earlier entries are handed over first when the count is not 0, then seven models are queued: dog (Hund), cat (Katze), cow (Kuh), horse (Pferd), sheep (Schaf), horse again and pig (Schwein).",
+      "src": "anm_animal_queue.c:43"
+    }
+  ],
+  "notes": [
+    "No C file resets gm_QueuedAnimalModelCount (grep), so each call of anm_QueueDefaultAnimalModels appends 7 more entries behind the zeroed ones. The size of gm_QueuedAnimalModels was not checked.",
+    "The three functions have GOLDTL addresses only."
+  ]
+}

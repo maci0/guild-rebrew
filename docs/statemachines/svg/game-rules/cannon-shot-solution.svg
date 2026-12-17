@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963 402" width="963" height="402" role="img" aria-labelledby="t d" data-machine="cannon-shot-solution" data-body="0 74 963 328">
+<title id="t">Cannon shot solution cache</title><desc id="d">gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="963" height="402" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 2 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Cannon shot solution cache</text>
+<line class="fa-rule" x1="24" y1="66" x2="465.5" y2="66"/><line class="fa-rule" x1="497.5" y1="66" x2="939" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="481.5" cy="66.0" r="7"/><circle cx="481.5" cy="66.0" r="2.4"/><line x1="488.5" y1="66.0" x2="491.5" y2="66.0"/><line x1="486.4" y1="70.9" x2="488.6" y2="73.1"/><line x1="481.5" y1="73.0" x2="481.5" y2="76.0"/><line x1="476.6" y1="70.9" x2="474.4" y2="73.1"/><line x1="474.5" y1="66.0" x2="471.5" y2="66.0"/><line x1="476.6" y1="61.1" x2="474.4" y2="58.9"/><line x1="481.5" y1="59.0" x2="481.5" y2="56.0"/><line x1="486.4" y1="61.1" x2="488.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M147.0,174.0 C147.0,174.0 173.3,217.0 410.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M147.0,174.0 C147.0,174.0 173.3,217.0 410.0,260.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M437.0,54.0 C234.0,97.0 234.0,118.5 234.0,132.1 C234.0,145.7 234.0,151.3 234.0,157.0 C234.0,162.7 234.0,168.3 234.0,181.9 C234.0,195.5 234.0,217.0 425.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M437.0,54.0 C234.0,97.0 234.0,118.5 234.0,132.1 C234.0,145.7 234.0,151.3 234.0,157.0 C234.0,162.7 234.0,168.3 234.0,181.9 C234.0,195.5 234.0,217.0 425.0,260.0"/>
+<rect class="fa-lbg" x="185.0" y="140.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="234.0" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="234.0" y="168.0" text-anchor="middle">[!slot_found]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M446.0,54.0 C353.0,97.0 353.0,118.5 353.0,132.1 C353.0,145.7 353.0,151.3 353.0,157.0 C353.0,162.7 353.0,168.3 353.0,181.9 C353.0,195.5 353.0,217.0 440.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M446.0,54.0 C353.0,97.0 353.0,118.5 353.0,132.1 C353.0,145.7 353.0,151.3 353.0,157.0 C353.0,162.7 353.0,168.3 353.0,181.9 C353.0,195.5 353.0,217.0 440.0,260.0"/>
+<rect class="fa-lbg" x="297.0" y="140.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="352.5" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="352.5" y="168.0" text-anchor="middle">[!endpoints_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M455.0,54.0 C455.0,97.0 455.0,127.0 455.0,157.0 C455.0,187.0 455.0,217.0 455.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,54.0 C455.0,97.0 455.0,127.0 455.0,157.0 C455.0,187.0 455.0,217.0 455.0,260.0"/>
+<rect class="fa-lbg" x="422.0" y="140.0" width="66" height="34" rx="4"/>
+<text class="fa-ev" x="455.0" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="455.0" y="168.0" text-anchor="middle">[!ap_ok]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M465.0,54.0 C561.0,97.0 561.0,118.5 561.0,132.1 C561.0,145.7 561.0,151.3 561.0,157.0 C561.0,162.7 561.0,168.3 561.0,181.9 C561.0,195.5 561.0,217.0 470.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M465.0,54.0 C561.0,97.0 561.0,118.5 561.0,132.1 C561.0,145.7 561.0,151.3 561.0,157.0 C561.0,162.7 561.0,168.3 561.0,181.9 C561.0,195.5 561.0,217.0 470.0,260.0"/>
+<rect class="fa-lbg" x="502.0" y="140.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="560.5" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="560.5" y="168.0" text-anchor="middle">[!trajectory_ok]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M474.0,54.0 C673.0,97.0 673.0,118.5 673.0,132.1 C673.0,145.7 673.0,151.3 673.0,157.0 C673.0,162.7 673.0,168.3 673.0,181.9 C673.0,195.5 673.0,217.0 485.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M474.0,54.0 C673.0,97.0 673.0,118.5 673.0,132.1 C673.0,145.7 673.0,151.3 673.0,157.0 C673.0,162.7 673.0,168.3 673.0,181.9 C673.0,195.5 673.0,217.0 485.0,260.0"/>
+<rect class="fa-lbg" x="633.0" y="140.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="672.5" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="672.5" y="168.0" text-anchor="middle">[!ammo_ok]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M483.0,54.0 C769.0,97.0 769.0,118.5 769.0,132.1 C769.0,145.7 769.0,151.3 769.0,157.0 C769.0,162.7 769.0,168.3 769.0,181.9 C769.0,195.5 769.0,217.0 500.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M483.0,54.0 C769.0,97.0 769.0,118.5 769.0,132.1 C769.0,145.7 769.0,151.3 769.0,157.0 C769.0,162.7 769.0,168.3 769.0,181.9 C769.0,195.5 769.0,217.0 500.0,260.0"/>
+<rect class="fa-lbg" x="726.0" y="140.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="768.5" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="768.5" y="168.0" text-anchor="middle">[!can_fire]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M427.0,54.0 C67.0,97.0 67.0,118.5 67.0,132.1 C67.0,145.7 67.0,151.3 67.0,157.0 C67.0,162.7 67.0,168.3 67.0,181.9 C67.0,195.5 67.0,217.0 395.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M427.0,54.0 C67.0,97.0 67.0,118.5 67.0,132.1 C67.0,145.7 67.0,151.3 67.0,157.0 C67.0,162.7 67.0,168.3 67.0,181.9 C67.0,195.5 67.0,217.0 395.0,260.0"/>
+<rect class="fa-lbg" x="24.0" y="140.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="66.5" y="154.0" text-anchor="middle">compute</text>
+<text class="fa-gd" x="66.5" y="168.0" text-anchor="middle">[!funds_ok]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M493.0,54.0 C856.0,97.0 856.0,118.5 856.0,135.7 C856.0,152.8 856.0,165.7 856.0,181.7 C856.0,197.8 856.0,217.0 856.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M493.0,54.0 C856.0,97.0 856.0,118.5 856.0,135.7 C856.0,152.8 856.0,165.7 856.0,181.7 C856.0,197.8 856.0,217.0 856.0,260.0"/>
+<rect class="fa-lbg" x="825.0" y="147.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="855.5" y="161.0" text-anchor="middle">compute</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M773.0,274.7 C763.0,274.7 760.0,278.3 760.0,282.0 C760.0,285.7 763.0,289.3 773.0,289.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M773.0,274.7 C763.0,274.7 760.0,278.3 760.0,282.0 C760.0,285.7 763.0,289.3 773.0,289.3"/>
+<rect class="fa-lbg" x="716.0" y="272.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="736.5" y="286.0" text-anchor="middle">fire</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M380.0,274.7 C370.0,274.7 367.0,278.3 367.0,282.0 C367.0,285.7 370.0,289.3 380.0,289.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M380.0,274.7 C370.0,274.7 367.0,278.3 367.0,282.0 C367.0,285.7 370.0,289.3 380.0,289.3"/>
+<rect class="fa-lbg" x="323.0" y="272.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="343.5" y="286.0" text-anchor="middle">fire</text>
+</g>
+<circle class="fa-dot" cx="147" cy="166" r="6"/>
+<g class="fa-any"><rect x="418" y="24" width="84" height="30" rx="15"/><text x="460" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="380" y="260" width="135" height="44" rx="22"/>
+<text x="447.5" y="287" text-anchor="middle">No solution</text>
+</g>
+<g class="fa-state" data-id="ready">
+<rect x="773" y="260" width="166" height="44" rx="22"/>
+<text x="856" y="287" text-anchor="middle">Solution stored</text>
+</g>
+</g></svg>

@@ -1,0 +1,176 @@
+{
+  "id": "ui-d2-office-discord-dialog",
+  "title": "Office discord dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal confirmation for sowing discord against an office (Amt). Accept sends office action 4 with the office kind and closes with code 2. Cancel, button 1 or a right click closes with code 1.",
+  "sources": [
+    {
+      "function": "d2_RunOfficeDiscordDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunOfficeDiscordDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aa9a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "accept_code",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "0": "GOLD",
+        "2": "GOLDTL, GOLDDETL"
+      },
+      "doc": "d2_DialogButtonAction value of the accept button. 2 in GOLDTL and GOLDDETL, 0 in GOLD."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "keep open",
+        "1": "cancelled",
+        "2": "accepted"
+      },
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The office action request with x0 = 4 was executed. "
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunOfficeDiscordDialog(officeKind)",
+      "doc": "The game calls the function and the screen or dialog opens."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "press-accept",
+      "label": "Accept button",
+      "doc": "The player confirms. The office action is executed at once on the local player's dynasty record. d2_DialogButtonAction equals the accept code."
+    },
+    {
+      "id": "press-cancel",
+      "label": "Button action 1",
+      "doc": "The player declines. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen and the function has not been called."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees a yes or no confirmation before acting against the holders of an office (Amt). On success the holders like each other less. Form s_6aaf90 (GOLD: string at 0x62be50), frame mask 0x677c7. Page 1 shows text 0x166a, page 2 text 0x166d with the local player's title (grade + 0x253 for gender 0, grade + 0x27b otherwise)."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The confirmation is gone. The caller can read d2_DialogCloseRequested to see whether the player accepted. d2_DestroyForm."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "sent = 0"
+      ],
+      "src": "d2_RunOfficeDiscordDialog.c:54",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetOverlayAnimation",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "io_AppendText"
+      ],
+      "doc": "The confirmation dialog opens and addresses the local player by title."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunOfficeDiscordDialog.c:70",
+      "doc": "The player dismisses the question with the right mouse button; nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-accept",
+      "actions": [
+        "sent = 1",
+        "close_requested = 2"
+      ],
+      "src": "d2_RunOfficeDiscordDialog.c:73",
+      "calls": [
+        "amt_HandleOfficeAction"
+      ],
+      "doc": "The player confirms and tries to set the holders of the chosen office group against each other. Office action 4 goes to amt_HandleOfficeAction (request x0 = 4 on the local player's entity slot), which rolls for success; if it works, the holders like each other less."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-cancel",
+      "guard": "accept_code != 1",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunOfficeDiscordDialog.c:79",
+      "doc": "The player presses the decline button; nothing is sent."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested != 0",
+      "src": "d2_RunOfficeDiscordDialog.c:82",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "An answer was given, so the dialog window is removed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunOfficeDiscordDialog.c:82",
+      "doc": "No answer yet; the dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLD differs through the REBREW_GOLD macros in the same file: accept code 0, form name at 0x62be50, g_slot_table, d2_UpdateWindowSpriteBounds and amt_ExecuteOfficeAction instead of amt_HandleOfficeAction.",
+    "A right click in the same frame as the accept button is overwritten by the accept value because the right click test runs first.",
+    "The C file lists GOLD and GOLDDETL addresses only. functions.tsv lists the GOLDTL function as RELOC."
+  ]
+}

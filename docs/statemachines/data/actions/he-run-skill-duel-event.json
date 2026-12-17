@@ -1,0 +1,395 @@
+{
+  "id": "he-run-skill-duel-event",
+  "title": "Anschwaerzen (denigration) verdict, kind 47",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "One character speaks ill of another in front of a third, and the third decides whether to believe it. Runs action kind 47 (0x2f), HE_ANSCHWAERZEN_MSG (message about denigrating someone) in he_ActionNames. f_b0 is the denigrator (called attacker here), f_ac the denigrated (defender), f_b4 the decider. A human decider gets a popup with a 24 hour deadline; otherwise or after a timeout the result is rolled from gm_CalcSkillDuelScore. The result is posted to the denigrator and applied as favor changes with cm_RequestCopyEntityData.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c",
+      "function": "he_RunSkillDuelEvent",
+      "module": "GOLDTL",
+      "va": "0x0054b450",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "parties_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The records of the denigrated, the denigrator and the decider all resolve."
+    },
+    {
+      "name": "decider_human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity_state of the decider is 6 or 7."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot filled the slot pointer at +0x74."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(now, due at +0x52) > 0."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the id of this popup."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction.",
+      "values": {
+        "-1": "none yet",
+        "1": "does not believe the denigrator",
+        "2": "believes the denigrator"
+      }
+    },
+    {
+      "name": "roll_wins",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() + gm_CalcSkillDuelScore(attacker, defender, 4) >= 1.0."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Whom the decider believed. 1: the denigrator, and the denigrated loses favor with the decider. 2: not the denigrator, and denigrator and decider lose favor with each other.",
+      "values": {
+        "0": "none",
+        "1": "text 0x1764, favor of decider toward the denigrated -20",
+        "2": "text 0x1765, favor between denigrator and decider -15 both ways"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunSkillDuelEvent()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1",
+      "doc": "Cancel request. It forces the automatic resolution in state 2."
+    },
+    {
+      "id": "abort",
+      "label": "action_state = -2",
+      "doc": "Abort request. Frees without a result."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "Someone has spoken ill of a character; the decider has not been asked yet. he_StartSkillDuelEvent sets the due time to the current game time."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for decision",
+      "value": "1",
+      "doc": "The deciding player sees the popup and has 24 hours to say whether he believes it."
+    },
+    {
+      "id": "s2",
+      "label": "2 Resolve by roll",
+      "value": "2",
+      "doc": "Nobody decides by hand, so the dice and the skills of denigrator and denigrated decide. Entered on timeout, on cancel (-1) or when the decider is not a human player."
+    },
+    {
+      "id": "ab",
+      "label": "-2 Abort requested",
+      "value": "-2",
+      "doc": "The event was aborted from outside; nobody gets a result."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "ab",
+      "event": "abort",
+      "src": "he_RunSkillDuelEvent.c:38",
+      "doc": "The game aborts the event, for example because a participant's actions were cleared."
+    },
+    {
+      "from": "ab",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction",
+        "d2_CloseActionPopup"
+      ],
+      "src": "he_RunSkillDuelEvent.c:40",
+      "doc": "Aborted: the record is released and an open popup is closed. No relation changes."
+    },
+    {
+      "from": "*",
+      "to": "s2",
+      "event": "cancel",
+      "doc": "The next call rewrites -1 to 2 before the switch.",
+      "src": "he_RunSkillDuelEvent.c:48"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!parties_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:40",
+      "doc": "One of the three characters no longer exists, so the matter is dropped before a popup opens."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!parties_ok",
+      "calls": [
+        "he_FreeAction",
+        "d2_CloseActionPopup"
+      ],
+      "src": "he_RunSkillDuelEvent.c:40",
+      "doc": "One of the three characters vanished while the popup was open: popup closed, no result."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "guard": "!parties_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:40",
+      "doc": "One of the three characters vanished before the roll: no result."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!decider_human && roll_wins",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "doc": "A computer decider does not get a popup and the dice favor the denigrator, so the denigrated loses 20 favor points with the decider. State is forced to 2 and resolved in the same call.",
+      "src": "he_RunSkillDuelEvent.c:136"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!decider_human",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:136",
+      "doc": "A computer decider does not get a popup. The dice went against the denigrator: denigrator and decider lose 15 favor points toward each other."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:54",
+      "doc": "The popup could not be opened, so the event ends without a decision."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_AddTime",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The deciding player is asked. Popup with text 0x1763, deadline 24 hours, sound _NACHRICHTEN_HS_20.",
+      "src": "he_RunSkillDuelEvent.c:63"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!decider_human && roll_wins",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:136",
+      "doc": "The decider stopped being a human player while the popup was open; the dice decide for the denigrator."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!decider_human",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:136",
+      "doc": "The decider stopped being a human player while the popup was open; the dice decide against the denigrator."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "deadline_passed",
+      "calls": [
+        "d2_CloseActionPopup"
+      ],
+      "src": "he_RunSkillDuelEvent.c:68",
+      "doc": "The player did not answer in time. The popup closes and the next call lets the dice decide."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!prompt_active || button == -1",
+      "src": "he_RunSkillDuelEvent.c:71",
+      "doc": "The popup is open but the player has not pressed a button yet."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "button == 2",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:72",
+      "doc": "The player believes the denigrator: the denigrator is told (text 0x1764) and the decider's favor toward the denigrated drops by 20."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "button == 1",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:89",
+      "doc": "The player does not believe the denigrator: the denigrator is told (text 0x1765) and denigrator and decider lose 15 favor points toward each other."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "Other button values close without a result.",
+      "src": "he_RunSkillDuelEvent.c:107"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "guard": "roll_wins",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:114",
+      "doc": "The roll plus the skill score reaches 1.0: decided for the denigrator, same effects as the player's button 2."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "he_PostEntityMessage",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSkillDuelEvent.c:125",
+      "doc": "The roll falls short: decided against the denigrator, same effects as the player's button 1."
+    }
+  ],
+  "notes": [
+    "When the decider stops being a human player while the popup of state 1 is open, the forced jump to state 2 at line 48 does not close the popup; he_FreeAction runs with the slot still set.",
+    "The abort path frees the record first and reads the slot pointer at +0x74 afterwards (lines 40 to 42)."
+  ]
+}

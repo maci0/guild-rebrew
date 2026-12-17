@@ -1,0 +1,324 @@
+{
+  "id": "action-slot-assignment",
+  "title": "Character to action assignment (he_AssignActionSlot)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Tracks which action record a character (entity slot) is currently working on. he_AssignActionSlot detaches the character from the old action, lets the old action react (recount workers, cancel, or free), attaches the character to the new action and syncs the new action kind to all peers.",
+  "stateVar": "gm_EntitySlotTable[index].assigned_action",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c",
+      "function": "he_AssignActionSlot",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x00529160"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExChangePlayerHe.c",
+      "function": "cm_ExChangePlayerHe",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004cc4c0"
+    }
+  ],
+  "variables": [
+    {
+      "name": "old_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Group of the old action's kind, as routed by the native jump table at 0x0052951c.",
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "any other kind",
+        "1": "kinds 3, 4, 8, 9 (Abbau, Produktion, Suchen, ResourceSuchen)",
+        "2": "kinds 20, 21, 140 (Kraeuter, Getier, 140)",
+        "3": "kinds 22, 136, 137, 141, 143",
+        "4": "kind 40 (Ernten)",
+        "5": "kinds 72, 73, 117, 161"
+      }
+    },
+    {
+      "name": "actors_left",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_CountActionActors(old) is above 0 after this character was removed."
+    },
+    {
+      "name": "old_state_lt3",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The old action's action_state is below 3."
+    },
+    {
+      "name": "new_kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Kind byte of the new action record. 0 means the record passed in is already freed.",
+      "min": 0,
+      "max": 166
+    },
+    {
+      "name": "keep",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot will point at an action after this call."
+    },
+    {
+      "name": "old_result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "What happened to the old action.",
+      "values": {
+        "0": "left alone or only recounted",
+        "1": "action_state set to -1",
+        "2": "cm_SendSetHE(-1) sent",
+        "3": "freed"
+      }
+    },
+    {
+      "name": "synced_kind",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte sent to all peers as entity attribute 0x180. 0 means idle.",
+      "min": 0,
+      "max": 166
+    }
+  ],
+  "events": [
+    {
+      "id": "assign",
+      "label": "he_AssignActionSlot(.., action)",
+      "doc": "A start or run handler puts the character on a different action record. Passing the record the slot already holds is a no-op (0x00529193)."
+    },
+    {
+      "id": "clear",
+      "label": "he_AssignActionSlot(.., 0)",
+      "doc": "The character is released: by a finished action, by cm_ExChangePlayerHe when the player sends the character elsewhere, or by the worker training dialog."
+    }
+  ],
+  "initial": "unassigned",
+  "states": [
+    {
+      "id": "unassigned",
+      "label": "No action",
+      "doc": "The character is not listed as participant of any action record."
+    },
+    {
+      "id": "assigned",
+      "label": "Working on an action",
+      "doc": "The entity slot points at an action record and the character is in that record's actor list."
+    },
+    {
+      "id": "release-old",
+      "label": "Old action reacts",
+      "doc": "The character has been removed from the old action's actor list. What the old action does next depends on its kind.",
+      "kind": "choice"
+    },
+    {
+      "id": "settle",
+      "label": "Attach and sync",
+      "doc": "The character is added to the new action, if any, and the new kind is sent to all peers.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unassigned",
+      "to": "unassigned",
+      "event": "assign",
+      "guard": "new_kind == 0",
+      "calls": [
+        "he_AddActionActor"
+      ],
+      "doc": "The record handed in has kind 0 (already freed). The character is added to its actor list but the slot is not changed and nothing is synced.",
+      "src": "0x005294e7"
+    },
+    {
+      "from": "unassigned",
+      "to": "assigned",
+      "event": "assign",
+      "actions": [
+        "synced_kind = new_kind",
+        "old_result = 0"
+      ],
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit",
+        "he_AddActionActor",
+        "gm_CountBuildingWorkers",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute"
+      ],
+      "doc": "An idle character starts an action. If the character is running an idle scene script (script name contains one of the two strings at s_6a2e70 and s_6a2e68), that script is asked to exit first. Worker kinds get their building's worker count refreshed.",
+      "src": "0x0052949f"
+    },
+    {
+      "from": "assigned",
+      "to": "release-old",
+      "event": "assign",
+      "actions": [
+        "keep = 1",
+        "old_result = 0"
+      ],
+      "calls": [
+        "he_RemoveActionActor"
+      ],
+      "doc": "The character switches to another action. It is first removed from the old one.",
+      "src": "0x00529348"
+    },
+    {
+      "from": "assigned",
+      "to": "release-old",
+      "event": "clear",
+      "actions": [
+        "keep = 0",
+        "old_result = 0"
+      ],
+      "calls": [
+        "he_RemoveActionActor"
+      ],
+      "doc": "The character stops working. It is removed from the old action's actor list.",
+      "src": "0x00529348"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 1",
+      "calls": [
+        "gm_CountBuildingWorkers"
+      ],
+      "doc": "Production style jobs (mining, production, searching) only lose a worker: the building's worker count is recomputed and the job goes on.",
+      "src": "0x00529372"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 2 && old_state_lt3",
+      "actions": [
+        "old_result = 1"
+      ],
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Herb or animal gathering in an early phase cannot go on without its gatherer: the character's scene script is stopped and the action is cancelled with -1, due now.",
+      "src": "0x005293ca"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 2",
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Gathering already in a late phase (state 3 or more): only the scene script is stopped, the action finishes by itself.",
+      "src": "0x0052939d"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 3 && !actors_left",
+      "actions": [
+        "old_result = 2"
+      ],
+      "calls": [
+        "gm_CountBuildingWorkers",
+        "he_CountActionActors",
+        "cm_SendSetHE"
+      ],
+      "doc": "A shared building action (kinds 22 training, 136, 137, 141, 143) lost its last participant: the worker count is refreshed and the action is cancelled for all peers.",
+      "src": "0x0052941a"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 3",
+      "calls": [
+        "gm_CountBuildingWorkers",
+        "he_CountActionActors"
+      ],
+      "doc": "A shared building action still has other participants. Only the worker count is refreshed.",
+      "src": "0x005293db"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 4 && !actors_left",
+      "actions": [
+        "old_result = 2"
+      ],
+      "calls": [
+        "he_CountActionActors",
+        "cm_SendSetHE"
+      ],
+      "doc": "Harvesting (kind 40) lost its last worker and is cancelled for all peers. Unlike group 3 the due time is not reset.",
+      "src": "0x00529434"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "guard": "old_class == 5",
+      "actions": [
+        "old_result = 3"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "A raid style action (kinds 72 Ueberfall, 73 Angriff, 117 Raubzug, 161) is freed as soon as one character leaves it.",
+      "src": "0x0052943f"
+    },
+    {
+      "from": "release-old",
+      "to": "settle",
+      "doc": "Other kinds do not react when a participant leaves.",
+      "src": "0x00529494"
+    },
+    {
+      "from": "settle",
+      "to": "assigned",
+      "guard": "keep",
+      "actions": [
+        "synced_kind = new_kind != 0 ? new_kind : synced_kind"
+      ],
+      "calls": [
+        "he_AddActionActor",
+        "gm_CountBuildingWorkers",
+        "cm_SendSetAttribute"
+      ],
+      "doc": "The character joins the new action and its kind is broadcast as the character's current activity. If the new record has kind 0 the slot keeps pointing at the old record and nothing is sent (0x005294e3).",
+      "src": "0x0052949f"
+    },
+    {
+      "from": "settle",
+      "to": "unassigned",
+      "actions": [
+        "synced_kind = 0"
+      ],
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute"
+      ],
+      "doc": "The character is idle again. Kind 0 is broadcast and the slot pointer is cleared.",
+      "src": "0x00529509"
+    }
+  ],
+  "notes": [
+    "he_AssignActionSlot is SIZE_MISMATCH in all three client editions. The machine was read from GOLDTL 0x00529160 (1296 bytes): call order, both jump tables (0x0052951c with index bytes at 0x00529534, and 0x005295d4) and the direct write of -1 to +0x70 agree with the C body. The GOLD and GOLDDETL copies were not disassembled.",
+    "Not modelled: when a scene object is passed (walking into a building), 0x005291c0 to 0x00529330 resolve the scene context, test the building's opening hours for the season (types 4, 0x13 and 0x1d are always open) and queue two character actions (0x33 and 0x39, tagged sv_ChangePlayerHE) that move the character into that scene, then stop the character's current script.",
+    "Index 0x300 or above returns at once (0x00529167).",
+    "Kind names for groups 3 and for kinds 140 and 161 were not all traced; they are listed by number."
+  ]
+}

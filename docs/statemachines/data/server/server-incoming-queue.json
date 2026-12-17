@@ -1,0 +1,149 @@
+{
+  "id": "server-incoming-queue",
+  "title": "Server incoming command queue of a slot",
+  "level": 4,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Each slot owns 0x2000 incoming command nodes. srv_QueueCommandForProcessing appends a received command. cm_ProcessCommandQueue unlinks a node before it calls the handler and puts it back on the free list.",
+  "stateVar": "queue head at slot + 0x2641f0, free list head at slot + 0x2641f8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_QueueCommandForProcessing",
+      "module": "SERVER",
+      "va": "0x1000a8f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "free_nodes",
+      "role": "internal",
+      "type": "int",
+      "init": 8192,
+      "doc": "Nodes on the free list."
+    },
+    {
+      "name": "queued",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Nodes in the queue."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "queued",
+        "-1": "Commandbuffer full!"
+      },
+      "doc": "Result of the last srv_QueueCommandForProcessing."
+    }
+  ],
+  "events": [
+    {
+      "id": "queue",
+      "label": "srv_QueueCommandForProcessing(slot, cmd)",
+      "doc": "A command received from this client is stored for execution."
+    },
+    {
+      "id": "process",
+      "label": "cm_ProcessCommandQueue removes a node",
+      "doc": "The command pass takes a command out to execute it."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Queue empty",
+      "value": "0",
+      "doc": "No command from this client waits to be executed."
+    },
+    {
+      "id": "pending",
+      "label": "Commands queued",
+      "doc": "Commands from this client wait for the next command pass."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "pending",
+      "event": "queue",
+      "actions": [
+        "free_nodes--",
+        "queued = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_GetCommandPayloadSize"
+      ],
+      "src": "server.c:1545",
+      "doc": "The first received command is stored for execution."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "queue",
+      "guard": "free_nodes > 0",
+      "actions": [
+        "free_nodes--",
+        "queued++",
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_GetCommandPayloadSize"
+      ],
+      "src": "server.c:1536",
+      "doc": "Another received command is appended behind the waiting ones."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "queue",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "Log \"Commandbuffer full!\". srv_LoadBuf returns -1.",
+      "src": "server.c:1528"
+    },
+    {
+      "from": "pending",
+      "to": "empty",
+      "event": "process",
+      "guard": "queued == 1",
+      "actions": [
+        "queued = 0",
+        "free_nodes++"
+      ],
+      "src": "server.c:1673",
+      "doc": "The last waiting command is executed and the queue is empty again."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "process",
+      "actions": [
+        "queued--",
+        "free_nodes++"
+      ],
+      "src": "server.c:1673",
+      "doc": "One waiting command is executed and its node is reused."
+    }
+  ],
+  "notes": [
+    "srv_LoadBuf writes the slot index into byte 3 of the command before it queues it (server.c:1416, server.c:1423). The handlers and the reply routing use that byte as the sender.",
+    "Nodes that belong to an open command group stay queued (see cm-server-process-command-queue)."
+  ]
+}

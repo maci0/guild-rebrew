@@ -1,0 +1,249 @@
+{
+  "id": "amt-office-table-lifecycle",
+  "title": "Office table lifecycle (reset, populate, save, load)",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "lifecycle",
+  "summary": "Lifecycle of the 42 entry office table (Aemter). It is reset to empty slots, filled once at game start or from a savegame, and written back on save. Each slot is 0x18 bytes: id, holder id, office role, applicant count, status, setter id.",
+  "stateVar": "amt_OfficeSlots[42] (client), g_office_slots (server)",
+  "sources": [
+    {
+      "function": "amt_fio_LoadAemter",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ec520",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_fio_SaveAemter",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ec410",
+      "status": "RELOC"
+    },
+    {
+      "function": "srv_InitBuildingTypeTable",
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e7810",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_fio_LoadAemter",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000baf0",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "version",
+      "role": "input",
+      "type": "int",
+      "init": 65617,
+      "doc": "Savegame version passed to amt_fio_LoadAemter. From 0x10051 on the file holds 42 slots, before that 37."
+    },
+    {
+      "name": "file_count",
+      "role": "input",
+      "type": "int",
+      "init": 42,
+      "doc": "Slot count read from the savegame."
+    },
+    {
+      "name": "read_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "0 when a read from the file fails."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the last load or save call."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset-table",
+      "label": "srv_InitBuildingTypeTable()",
+      "doc": "Called from gm_LoadCityMap, main_RunGameLoop and the server start."
+    },
+    {
+      "id": "populate",
+      "label": "amt_InitOfficeHolders()",
+      "doc": "New game only, from gm_InitStartingEntitiesAndRelations."
+    },
+    {
+      "id": "load",
+      "label": "amt_fio_LoadAemter(file, version)",
+      "doc": "A savegame is being loaded and its office section is read."
+    },
+    {
+      "id": "save",
+      "label": "amt_fio_SaveAemter(file)",
+      "doc": "The game is being saved and the office table is written to the savegame."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Table not initialised",
+      "doc": "BSS memory before the first reset."
+    },
+    {
+      "id": "reset",
+      "label": "Reset: 42 empty slots",
+      "doc": "All bytes zero, then per slot id = index, holder = -1, setter = -1. Status and applicant count stay 0. Role bytes: slots 0 and 1 hold role 1, slot 2 role 2, slot 3 role 3, slots 4 and 5 role 4, slot 6 role 5, slot 7 role 6, slots 8 and 9 role 7, then slot n holds role n - 2 up to slot 41 with role 0x27."
+    },
+    {
+      "id": "populating",
+      "label": "Filling the 30 city offices",
+      "doc": "A new game fills the 30 city offices with people. amt_InitOfficeHolders creates or reuses 30 characters and assigns one to each of slots 0 to 29.",
+      "machine": "amt-office-holders-init"
+    },
+    {
+      "id": "populated",
+      "label": "Populated (new game)",
+      "doc": "A new game has its 30 city offices filled with starting office holders."
+    },
+    {
+      "id": "loading",
+      "label": "Checking savegame slot count",
+      "kind": "choice",
+      "doc": "The loader compares the slot count in the file with the count expected for the savegame version."
+    },
+    {
+      "id": "loaded",
+      "label": "Loaded from savegame",
+      "doc": "The office table holds the holders, applicants and statuses of the saved game."
+    },
+    {
+      "id": "load-failed",
+      "label": "Load failed",
+      "doc": "The offices could not be read from the savegame. amt_fio_LoadAemter returned 0. The table keeps the reset contents plus any slots read before the failure."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "reset",
+      "event": "reset-table",
+      "calls": [
+        "srv_InitBuildingTypeTable"
+      ],
+      "doc": "Town setup or savegame loading wipes the office table so that every office is empty and unassigned.",
+      "src": "server.c:2245"
+    },
+    {
+      "from": "reset",
+      "to": "populating",
+      "event": "populate",
+      "calls": [
+        "amt_InitOfficeHolders"
+      ],
+      "doc": "A new game starts: the town gets its first generation of office holders.",
+      "src": "amt_InitOfficeHolders.c:35"
+    },
+    {
+      "from": "populating",
+      "to": "populated",
+      "doc": "All 30 city offices have a holder. amt_InitOfficeHolders returns 1.",
+      "src": "amt_InitOfficeHolders.c:379"
+    },
+    {
+      "from": "*",
+      "to": "loading",
+      "event": "load",
+      "calls": [
+        "srv_InitBuildingTypeTable",
+        "ls_ReadVfsDataChecked"
+      ],
+      "doc": "The loader resets the table first, then reads the count.",
+      "src": "aemter.c:5136"
+    },
+    {
+      "from": "loading",
+      "to": "load-failed",
+      "guard": "file_count != (version >= 0x10051 ? 42 : 37)",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Count mismatch. The message text always names 42 as the expected count.",
+      "src": "aemter.c:5143"
+    },
+    {
+      "from": "loading",
+      "to": "load-failed",
+      "guard": "!read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The savegame ends early or is damaged, so the offices cannot be restored.",
+      "src": "aemter.c:5148"
+    },
+    {
+      "from": "loading",
+      "to": "loaded",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Per slot the fields are read in the order id (1 byte), holder (4), role (1), applicant count (4), status (1), setter (4).",
+      "src": "aemter.c:5167"
+    },
+    {
+      "from": "populated",
+      "to": "populated",
+      "event": "save",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "vfs_fwrite"
+      ],
+      "doc": "The offices are stored in the savegame: the count 42, then the six fields of every slot.",
+      "src": "aemter.c:5010"
+    },
+    {
+      "from": "loaded",
+      "to": "loaded",
+      "event": "save",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "vfs_fwrite"
+      ],
+      "doc": "Saving a loaded game writes all 42 offices with holder, applicants, status and challenger.",
+      "src": "aemter.c:5010"
+    },
+    {
+      "from": "reset",
+      "to": "reset",
+      "event": "save",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "vfs_fwrite"
+      ],
+      "doc": "Saving before any holder was appointed writes 42 empty offices.",
+      "src": "aemter.c:5010"
+    }
+  ],
+  "notes": [
+    "srv_InitBuildingTypeTable is the recovered name of the office table reset. The name is misleading, the body only touches the office table.",
+    "The server loader (SERVER 0x1000baf0) has the same checks and logs a message per failed field through LogMessageInternal. The client loader fails silently.",
+    "amt_fio_SaveAemter formats the text 'amt_fio_SaveAemter(): count is %i' into a local buffer and never uses it.",
+    "A savegame older than 0x10051 fills 37 slots. Slots 37 to 41 (roles 0x23 to 0x27) then keep their reset values."
+  ]
+}

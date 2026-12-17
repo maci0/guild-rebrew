@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1545 464" width="1545" height="464" role="img" aria-labelledby="t d" data-machine="ui-d2-zollamt-menu" data-body="0 74 1545 390">
+<title id="t">Zollamt (customs office) menu</title><desc id="d">Frame loop of the customs office. All hotspots and the click test need UI flag 0x200. The customs cash box hotspot exists only when the building has upgrade 0x147 or 0x148.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1545" height="464" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 7 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Zollamt (customs office) menu</text>
+<line class="fa-rule" x1="24" y1="66" x2="756.5" y2="66"/><line class="fa-rule" x1="788.5" y1="66" x2="1521" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="772.5" cy="66.0" r="7"/><circle cx="772.5" cy="66.0" r="2.4"/><line x1="779.5" y1="66.0" x2="782.5" y2="66.0"/><line x1="777.4" y1="70.9" x2="779.6" y2="73.1"/><line x1="772.5" y1="73.0" x2="772.5" y2="76.0"/><line x1="767.6" y1="70.9" x2="765.4" y2="73.1"/><line x1="765.5" y1="66.0" x2="762.5" y2="66.0"/><line x1="767.6" y1="61.1" x2="765.4" y2="58.9"/><line x1="772.5" y1="59.0" x2="772.5" y2="56.0"/><line x1="777.4" y1="61.1" x2="779.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M612.0,146.0 C612.0,146.0 648.0,150.4 684.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M612.0,146.0 C612.0,146.0 648.0,150.4 684.0,190.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M684.0,179.0 C648.0,49.0 630.0,49.0 600.6,49.0 C571.2,49.0 530.3,49.0 489.5,49.0 C448.7,49.0 407.8,49.0 381.9,49.0 C356.0,49.0 345.0,49.0 323.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M684.0,179.0 C648.0,49.0 630.0,49.0 600.6,49.0 C571.2,49.0 530.3,49.0 489.5,49.0 C448.7,49.0 407.8,49.0 381.9,49.0 C356.0,49.0 345.0,49.0 323.0,84.0"/>
+<rect class="fa-lbg" x="405.5" y="24.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="489.5" y="38.0" text-anchor="middle">click-personal</text>
+<text class="fa-gd" x="489.5" y="52.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="489.5" y="66.0" text-anchor="middle">/ opened = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M323.0,98.0 C345.0,98.0 411.8,98.0 467.4,98.0 C523.0,98.0 567.5,98.0 598.7,98.0 C630.0,98.0 648.0,98.0 684.0,184.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,98.0 C345.0,98.0 411.8,98.0 467.4,98.0 C523.0,98.0 567.5,98.0 598.7,98.0 C630.0,98.0 648.0,98.0 684.0,184.0"/>
+<rect class="fa-lbg" x="455.5" y="87.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="489.5" y="101.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M975.0,188.0 C1004.0,146.0 1018.5,146.0 1039.8,146.0 C1061.0,146.0 1089.0,146.0 1117.0,146.0 C1145.0,146.0 1173.0,146.0 1192.5,146.0 C1212.0,146.0 1223.0,146.0 1245.0,135.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M975.0,188.0 C1004.0,146.0 1018.5,146.0 1039.8,146.0 C1061.0,146.0 1089.0,146.0 1117.0,146.0 C1145.0,146.0 1173.0,146.0 1192.5,146.0 C1212.0,146.0 1223.0,146.0 1245.0,135.0"/>
+<rect class="fa-lbg" x="1033.0" y="121.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1117.0" y="135.0" text-anchor="middle">click-a</text>
+<text class="fa-gd" x="1117.0" y="149.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="1117.0" y="163.0" text-anchor="middle">/ opened = 2</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1245.0,121.0 C1223.0,97.0 1212.0,97.0 1192.5,97.0 C1173.0,97.0 1145.0,97.0 1117.0,97.0 C1089.0,97.0 1061.0,97.0 1039.8,97.0 C1018.5,97.0 1004.0,97.0 975.0,180.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1245.0,121.0 C1223.0,97.0 1212.0,97.0 1192.5,97.0 C1173.0,97.0 1145.0,97.0 1117.0,97.0 C1089.0,97.0 1061.0,97.0 1039.8,97.0 C1018.5,97.0 1004.0,97.0 975.0,180.0"/>
+<rect class="fa-lbg" x="1083.0" y="86.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="1117.0" y="100.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M684.0,206.0 C648.0,307.0 630.0,307.0 598.7,307.0 C567.5,307.0 523.0,307.0 467.4,307.0 C411.8,307.0 345.0,307.0 323.0,307.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M684.0,206.0 C648.0,307.0 630.0,307.0 598.7,307.0 C567.5,307.0 523.0,307.0 467.4,307.0 C411.8,307.0 345.0,307.0 323.0,307.0"/>
+<rect class="fa-lbg" x="405.5" y="282.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="489.5" y="296.0" text-anchor="middle">click-b</text>
+<text class="fa-gd" x="489.5" y="310.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="489.5" y="324.0" text-anchor="middle">/ opened = 3</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M323.0,321.0 C345.0,356.0 356.0,356.0 381.9,356.0 C407.8,356.0 448.7,356.0 489.5,356.0 C530.3,356.0 571.2,356.0 600.6,356.0 C630.0,356.0 648.0,356.0 684.0,212.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,321.0 C345.0,356.0 356.0,356.0 381.9,356.0 C407.8,356.0 448.7,356.0 489.5,356.0 C530.3,356.0 571.2,356.0 600.6,356.0 C630.0,356.0 648.0,356.0 684.0,212.0"/>
+<rect class="fa-lbg" x="455.5" y="345.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="489.5" y="359.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M684.0,201.0 C648.0,244.0 630.0,244.0 600.6,244.0 C571.2,244.0 530.3,244.0 489.5,244.0 C448.7,244.0 407.8,244.0 381.9,244.0 C356.0,244.0 345.0,244.0 323.0,209.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M684.0,201.0 C648.0,244.0 630.0,244.0 600.6,244.0 C571.2,244.0 530.3,244.0 489.5,244.0 C448.7,244.0 407.8,244.0 381.9,244.0 C356.0,244.0 345.0,244.0 323.0,209.0"/>
+<rect class="fa-lbg" x="367.0" y="219.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="489.5" y="233.0" text-anchor="middle">click-kasse</text>
+<text class="fa-gd" x="489.5" y="247.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0 &amp;&amp; hasKasse]</text>
+<text class="fa-ac" x="489.5" y="261.0" text-anchor="middle">/ opened = 4</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M323.0,195.0 C345.0,195.0 420.8,195.0 496.5,195.0 C572.3,195.0 648.0,195.0 684.0,195.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,195.0 C345.0,195.0 420.8,195.0 496.5,195.0 C572.3,195.0 648.0,195.0 684.0,195.0"/>
+<rect class="fa-lbg" x="455.5" y="184.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="489.5" y="198.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M975.0,202.0 C1004.0,244.0 1018.5,244.0 1039.8,244.0 C1061.0,244.0 1089.0,244.0 1117.0,244.0 C1145.0,244.0 1173.0,244.0 1192.5,244.0 C1212.0,244.0 1223.0,244.0 1245.0,209.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M975.0,202.0 C1004.0,244.0 1018.5,244.0 1039.8,244.0 C1061.0,244.0 1089.0,244.0 1117.0,244.0 C1145.0,244.0 1173.0,244.0 1192.5,244.0 C1212.0,244.0 1223.0,244.0 1245.0,209.0"/>
+<rect class="fa-lbg" x="1033.0" y="219.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1117.0" y="233.0" text-anchor="middle">click-meister</text>
+<text class="fa-gd" x="1117.0" y="247.0" text-anchor="middle">[(uiFlags &amp; 0x200) != 0]</text>
+<text class="fa-ac" x="1117.0" y="261.0" text-anchor="middle">/ opened = 5</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1245.0,195.0 C1223.0,195.0 1168.3,195.0 1113.5,195.0 C1058.8,195.0 1004.0,195.0 975.0,195.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1245.0,195.0 C1223.0,195.0 1168.3,195.0 1113.5,195.0 C1058.8,195.0 1004.0,195.0 975.0,195.0"/>
+<rect class="fa-lbg" x="1083.0" y="184.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="1117.0" y="198.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M975.0,210.0 C1004.0,293.0 1018.5,293.0 1041.6,293.0 C1064.7,293.0 1096.3,293.0 1135.9,293.0 C1175.5,293.0 1223.0,293.0 1245.0,293.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M975.0,210.0 C1004.0,293.0 1018.5,293.0 1041.6,293.0 C1064.7,293.0 1096.3,293.0 1135.9,293.0 C1175.5,293.0 1223.0,293.0 1245.0,293.0"/>
+<rect class="fa-lbg" x="1096.5" y="282.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="1117.0" y="296.0" text-anchor="middle">exit</text>
+</g>
+<circle class="fa-dot" cx="604" cy="146" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="684" y="173" width="291" height="44" rx="22"/>
+<text x="829.5" y="200" text-anchor="middle">Frame loop: hotspots registered</text>
+</g>
+<g class="fa-state" data-id="in-personal">
+<rect x="102" y="69" width="221" height="44" rx="22"/>
+<text x="212.5" y="96" text-anchor="middle">In d2_ShowPersonalbuch</text>
+</g>
+<g class="fa-state" data-id="in-a">
+<rect x="1245" y="106" width="276" height="44" rx="22"/>
+<text x="1383" y="133" text-anchor="middle">In d2_ShowProductionSelection</text>
+</g>
+<g class="fa-state" data-id="in-b">
+<rect x="87" y="292" width="236" height="44" rx="22"/>
+<text x="205" y="319" text-anchor="middle">In d2_SelectPatrolTarget</text>
+</g>
+<g class="fa-state" data-id="in-kasse">
+<rect x="24" y="180" width="299" height="44" rx="22"/>
+<text x="173.5" y="207" text-anchor="middle">In d2_StartZollkasseTargetSelect</text>
+</g>
+<g class="fa-state" data-id="in-meister">
+<rect x="1245" y="180" width="268" height="44" rx="22"/>
+<text x="1379" y="207" text-anchor="middle">In d2_OpenMeisterbriefDialog</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1245" y="271" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="1248.5" y="274.5" width="151" height="37" rx="18.5"/>
+<text x="1324" y="298" text-anchor="middle">HUD loop ended</text>
+</g>
+</g></svg>

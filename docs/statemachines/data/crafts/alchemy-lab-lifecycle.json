@@ -1,0 +1,236 @@
+{
+  "id": "alchemy-lab-lifecycle",
+  "title": "Alchemist laboratory lifecycle",
+  "level": 2,
+  "parent": "crafts-overview",
+  "subsystem": "crafts",
+  "kind": "lifecycle",
+  "summary": "An alchemist laboratory (building category 0x1e) owns a 0x3c byte record at building+0x65: the id of its alchemist, a skill factor, four essence bytes and six recipe slots. The record is filled when an alchemist is hired and wiped when the alchemist is fired. All alchemy functions first test ahm_CheckFlag, which is true only for a character with flag bit 4 whose home building is such a laboratory with a record.",
+  "stateVar": "building+0x65 (ALCHEMY info record), first dword = alchemist entity id",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_ExAllocAlchemist",
+      "module": "SERVER",
+      "va": "0x1000bdf0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+      "function": "ahm_HandleFireCommand",
+      "module": "GOLDTL",
+      "va": "0x004eec60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_CheckFlag",
+      "module": "GOLDTL",
+      "va": "0x004ec850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c",
+      "function": "ahm_DispatchCommand",
+      "module": "GOLDTL",
+      "va": "0x004cdb90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+      "function": "ahm_AllocAhmInfo",
+      "module": "GOLDTL",
+      "va": "0x004eee40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c",
+      "function": "ahm_DispatchAlchemistCommand",
+      "module": "GOLDTL",
+      "va": "0x004ee220",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lab_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target building exists and its prototype category is 0x1e (alchemist laboratory)."
+    },
+    {
+      "name": "slot_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character table (0x300 entries) has an unused entry or a dead one (kind 0xf) to reuse."
+    },
+    {
+      "name": "recipes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "How many of the six recipe places of the laboratory are in use."
+    },
+    {
+      "name": "alchemist",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The laboratory has a living alchemist working in it."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Last result: new character index, 1, 0, or 0xffff for a failed hire."
+    }
+  ],
+  "events": [
+    {
+      "id": "hire",
+      "label": "cmdt_ALLOC_ALCHEMIST (0x63) -> ahm_ExAllocAlchemist",
+      "doc": "The player picks one of the offered alchemists for the laboratory."
+    },
+    {
+      "id": "command",
+      "label": "ahm_DispatchCommand (recipe or essence command)",
+      "doc": "Any alchemy command other than firing. See alchemy-command-dispatch."
+    },
+    {
+      "id": "fire",
+      "label": "ahm_FIRE -> ahm_HandleFireCommand",
+      "doc": "The player dismisses the alchemist of the laboratory."
+    },
+    {
+      "id": "load",
+      "label": "ahm_AllocAhmInfo (savegame)",
+      "doc": "A saved game brings the laboratory record back."
+    }
+  ],
+  "initial": "vacant",
+  "states": [
+    {
+      "id": "vacant",
+      "label": "No alchemist",
+      "doc": "The laboratory has no alchemist. Its record is missing or all zero, so every alchemy request is refused."
+    },
+    {
+      "id": "staffed",
+      "label": "Alchemist at work",
+      "doc": "An alchemist lives in the laboratory. Recipes can be learned, researched and dropped, and essences set.",
+      "machine": "alchemy-command-dispatch"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "vacant",
+      "to": "vacant",
+      "event": "hire",
+      "guard": "!lab_ok || !slot_free",
+      "actions": [
+        "ret = 0xffff"
+      ],
+      "doc": "The hire fails: the building is not a laboratory or no character entry is free. Nothing changes and the caller gets 0xffff.",
+      "src": "alchemistry_logic.c:331"
+    },
+    {
+      "from": "vacant",
+      "to": "staffed",
+      "event": "hire",
+      "actions": [
+        "alchemist = 1",
+        "recipes = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "m_alloc",
+        "gm_AddObjekt",
+        "gm_ObjectsAvailble"
+      ],
+      "doc": "A new alchemist character is created and moves into the laboratory. The record is cleared, takes the four essence values from the command and gets the alchemist's first recipe in slot 0. See alchemy-alloc-alchemist.",
+      "src": "alchemistry_logic.c:568"
+    },
+    {
+      "from": "staffed",
+      "to": "staffed",
+      "event": "hire",
+      "guard": "lab_ok && slot_free",
+      "actions": [
+        "recipes = 1",
+        "ret = 1"
+      ],
+      "doc": "Hiring into a staffed laboratory overwrites the record with the new alchemist. The code does not dismiss the old character here.",
+      "src": "alchemistry_logic.c:560"
+    },
+    {
+      "from": "staffed",
+      "to": "staffed",
+      "event": "hire",
+      "actions": [
+        "ret = 0xffff"
+      ],
+      "doc": "The hire fails and the current alchemist stays.",
+      "src": "alchemistry_logic.c:331"
+    },
+    {
+      "from": "staffed",
+      "to": "staffed",
+      "event": "command",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "A recipe or essence command is routed to its handler. The reply byte tells the sender whether it took effect.",
+      "src": "ahm_DispatchCommand.c:32"
+    },
+    {
+      "from": "vacant",
+      "to": "vacant",
+      "event": "command",
+      "actions": [
+        "ret = -2"
+      ],
+      "doc": "Commands for a character that is not an alchemist in a staffed laboratory are refused with -2 (or -1 when the character does not exist).",
+      "src": "ahm_DispatchCommand.c:29"
+    },
+    {
+      "from": "staffed",
+      "to": "vacant",
+      "event": "fire",
+      "actions": [
+        "alchemist = 0",
+        "recipes = 0",
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_RemoveObjectByType",
+        "gm_KillSpieler"
+      ],
+      "doc": "The alchemist is dismissed. Every known recipe is removed from the laboratory's product list, the whole record is zeroed and the character is removed from the game.",
+      "src": "ahm_HandleFireCommand.c:8"
+    },
+    {
+      "from": "vacant",
+      "to": "staffed",
+      "event": "load",
+      "actions": [
+        "alchemist = 1"
+      ],
+      "calls": [
+        "ls_ReadVfsDataChecked",
+        "m_alloc"
+      ],
+      "doc": "Loading a saved game reads the 0x3c byte record field by field and attaches it to the building. A read error leaves the building without a record.",
+      "src": "alchemistry_logic.c:967"
+    }
+  ],
+  "notes": [
+    "ahm_ExAllocAlchemist is EXACT in the SERVER build (0x1000bdf0) and NEAR_MATCHING in GOLDTL (0x004ee290) and GOLDDETL (0x004da6d0). The model follows the shared C body verified by the SERVER match. The client only parts (copying first and last name from the name tables, spawning the 3D character, assigning the head icon) were not verified against client native code.",
+    "The simulator sets recipes to 1 after a load because the saved slot contents are not modelled.",
+    "ahm_HandleFireCommand returns 0 and changes nothing when the alchemist character named in the record no longer exists."
+  ]
+}

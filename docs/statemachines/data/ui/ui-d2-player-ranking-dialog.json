@@ -1,0 +1,188 @@
+{
+  "id": "ui-d2-player-ranking-dialog",
+  "title": "Player ranking dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal read only ranking of the players from gm_RankPlayers. It needs at least one ranked player and tutorial permission 4. The form and row spacing depend on the player count. A right click closes it. Tutorial input 10 is dispatched on open and on close.",
+  "sources": [
+    {
+      "function": "d2_RunPlayerRankingDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPlayerRankingDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d46d0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 8,
+      "doc": "How many players gm_RankPlayers ranked."
+    },
+    {
+      "name": "tutorial_allows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The tutorial script permits opening this screen (d2_TutorialAllowsFlag(4)). Always true outside the tutorial is assumed, not verified."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The ranking was asked to close (d2_DialogCloseRequested)."
+    },
+    {
+      "name": "big_form",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The larger form for more than 6 players is used."
+    },
+    {
+      "name": "row_step",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Vertical spacing of the rows in pixels: wide for up to 4 players, tight for more."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPlayerRankingDialog()",
+      "doc": "The player asks for the ranking of all dynasties."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player dismisses the ranking."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame has passed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The ranking is not on screen."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "Checks that there is someone to rank and that the tutorial allows the screen."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The ranking is on screen under heading text 0x1f35: one row per player with coat of arms, name, a score bar in the house color and a number. Frame mask 0x657c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The ranking was dismissed; the tutorial is told that screen 10 was closed."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "Nothing was shown: no ranked players or the tutorial forbids it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0"
+      ],
+      "src": "d2_RunPlayerRankingDialog.c:75",
+      "calls": [
+        "gm_RankPlayers"
+      ],
+      "doc": "The ranking is requested and the players are ranked."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "count == 0",
+      "src": "d2_RunPlayerRankingDialog.c:76",
+      "doc": "There is no player to rank, so the screen does not open."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!tutorial_allows",
+      "src": "d2_RunPlayerRankingDialog.c:79",
+      "doc": "The tutorial does not allow the ranking at this point."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "actions": [
+        "big_form = count > 6",
+        "row_step = count <= 4 ? 0x50 : 0x3a"
+      ],
+      "src": "d2_RunPlayerRankingDialog.c:82",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_AddElementToWindow",
+        "d2_ShowCenteredText",
+        "d2_AddWindowValueGauge",
+        "d2_SetElementValue"
+      ],
+      "doc": "The ranking opens. The tutorial is told that screen 10 opened, a form sized for the player count is loaded and one row per player is drawn."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPlayerRankingDialog.c:124",
+      "doc": "The player dismisses the ranking with the right mouse button."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunPlayerRankingDialog.c:128",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The ranking disappears and the tutorial is notified."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunPlayerRankingDialog.c:127",
+      "doc": "An idle frame: the ranking stays on screen unchanged."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC for GOLDDETL and GOLDTL.",
+    "What the bar value (entry field +0x1c times 100) and the number (entry field +0x20) measure is decided inside gm_RankPlayers, which was not read."
+  ]
+}

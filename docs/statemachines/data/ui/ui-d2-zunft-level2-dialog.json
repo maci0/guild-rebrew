@@ -1,0 +1,167 @@
+{
+  "id": "ui-d2-zunft-level2-dialog",
+  "title": "Zunft (guild) level 2 Aufruhr dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Guild action against a target building for a price of 1 percent of the player's wealth, at least the float constant flt_160_0. Returns 0 without a form when the player cannot pay, otherwise 1.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftLevel2Dialog.c",
+      "function": "d2_RunZunftLevel2Dialog",
+      "module": "GOLDTL",
+      "va": "0x005aa120",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "canPay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, cost, town) != 0."
+    },
+    {
+      "name": "executed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ExecZunftAufruhr ran."
+    },
+    {
+      "name": "closeCode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to d2_DialogCloseRequested."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick-yes",
+      "label": "First list entry clicked",
+      "doc": "The player clicks the first answer in the text list, the one that agrees."
+    },
+    {
+      "id": "pick-no",
+      "label": "Second list entry clicked",
+      "doc": "The player clicks the second answer in the text list, the one that declines."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Price check",
+      "doc": "The guild master wants to stir up unrest against a competitor and must be able to pay for it."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned 0: cannot pay",
+      "kind": "final",
+      "doc": "The player cannot afford the price, so the offer is not shown."
+    },
+    {
+      "id": "open",
+      "label": "Form LOCATIONS ZUNFTHAUS LEVEL2 open",
+      "doc": "Texts 0x165f and 0x1660. Loop flags 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Zunft (guild) dialog for causing an Aufruhr (unrest) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!canPay",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_RunZunftLevel2Dialog.c:63",
+      "doc": "The player lacks the money for this guild action."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "d2_RunZunftLevel2Dialog.c:70",
+      "doc": "The offer is shown with the price and the target building."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "actions": [
+        "closeCode = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunZunftLevel2Dialog.c:89",
+      "doc": "The player right clicks to decline."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-yes",
+      "guard": "canPay",
+      "actions": [
+        "executed = 1",
+        "closeCode = 2"
+      ],
+      "calls": [
+        "gm_ExecZunftAufruhr",
+        "d2_DestroyForm"
+      ],
+      "doc": "Request kind 2 with the target id and the cost.",
+      "src": "d2_RunZunftLevel2Dialog.c:93"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-no",
+      "actions": [
+        "closeCode = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunZunftLevel2Dialog.c:108",
+      "doc": "The player declines. The dialog closes without doing anything."
+    }
+  ],
+  "notes": [
+    "The stock check is repeated at the click; if it fails then, the first entry does nothing.",
+    "The function returns 1 whenever the form was shown, also after cancel."
+  ]
+}

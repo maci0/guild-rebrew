@@ -1,0 +1,549 @@
+{
+  "id": "app-game-session",
+  "title": "Game session lifecycle (main_RunGameLoop)",
+  "level": 3,
+  "parent": "app-winmain-program-flow",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "One game session from the mode chosen in the menu to the return to the menu: optional host DLL start and network connect, disc check, network lobby, loading screen, world setup by mode (new city, savegame, network), the round loop and the teardown. The mode bits of gm_ClientModeFlags select the path.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_ClientModeFlags (0x7747b0). Bits read here: 0x01 new game from a city file, 0x02 load a savegame, 0x04 network game, 0x08 tested with the game clock and the Markt supervisor restart (meaning not named in the code), 0x10 this client also hosts (loads the server DLL), 0x40 load a network savegame, 0x80 tutorial."
+    },
+    {
+      "name": "disc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CheckGameDisc() == 1."
+    },
+    {
+      "name": "retry",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_ShowModalMessageBox result of the disc prompt. Nonzero shows the prompt again after one second."
+    },
+    {
+      "name": "dll_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "LoadLibraryA(nt_ServerDllPath), GetProcAddress(\"Init\") and Init(nt_LocalSessionInfo) all succeeded."
+    },
+    {
+      "name": "lobby_cancel",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_RunNetLobbySetup() returned nonzero."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ls_LoadSavegame() result for the city file or the savegame."
+    },
+    {
+      "name": "socket_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ClientSocket (0x14cbca0) != -1."
+    },
+    {
+      "name": "quit_app",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_QuitAppFlag (0x774958). Nonzero makes WinMain run another session when this one returns. WinMain sets it to 1 before the call."
+    },
+    {
+      "name": "exit_loop",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitGameLoopFlag (0x774954)."
+    },
+    {
+      "name": "difficulty",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_DifficultyLevel (0x7747b4)."
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "label": "Phase done",
+      "doc": "The current phase of starting or ending the game session finished."
+    },
+    {
+      "id": "answer",
+      "label": "Disc prompt answered",
+      "doc": "The player answered the prompt that asks for the game disc."
+    },
+    {
+      "id": "round-loop-ends",
+      "label": "Round loop left",
+      "doc": "The round loop returned because the game was quit, lost or left for the menu."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "Mode check",
+      "doc": "The game looks at what the player chose in the menu: new city, savegame or network game. For mode bit 0x01 with argument 0, srv_InitBuildingTypeTable first resets the table of public offices. nt_ServerDllHandle is zeroed.",
+      "kind": "choice"
+    },
+    {
+      "id": "host-disc-check",
+      "label": "Host: disc check",
+      "kind": "choice",
+      "doc": "A hosting player must have the game disc in the drive before the server is started."
+    },
+    {
+      "id": "host-dll",
+      "label": "Host: start server DLL",
+      "machine": "app-server-dll",
+      "doc": "The host starts the game server inside its own process by loading the server DLL."
+    },
+    {
+      "id": "net-connect",
+      "label": "nt_ConnectTcp(host, port)",
+      "doc": "The client opens the TCP connection to the server named in game.INI or on the command line. A host connects to its own server."
+    },
+    {
+      "id": "local-connect",
+      "label": "nt_ConnectTcp(0, 0) and disc check",
+      "kind": "choice",
+      "doc": "A single player game uses a local loopback instead of a socket, then checks for the game disc."
+    },
+    {
+      "id": "disc-prompt",
+      "label": "Insert disc prompt",
+      "doc": "Text 0x79 in a modal message box with main_LoopFlags 0x24087."
+    },
+    {
+      "id": "lobby",
+      "label": "Network lobby",
+      "doc": "The players of a network game meet in the lobby before the start. cm_ResetCommandQueue runs first in every mode. The lobby runs only for mode bits 0x44."
+    },
+    {
+      "id": "loading",
+      "label": "Loading screen",
+      "doc": "d2_SuppressOverlay = 1, d2_ShowLoadingScreen, progress 5 and 10, gm_InitGameSession, gm_CreateSetupFamily when bit 0x01 and main_NetworkModeGateFlag."
+    },
+    {
+      "id": "setup",
+      "label": "World source",
+      "kind": "choice",
+      "doc": "Chooses where the world comes from: a fresh city file, a savegame, or data sent by the network server."
+    },
+    {
+      "id": "new-city",
+      "label": "New game from city file",
+      "doc": "Loads gamedata/cities/<town>.cty with ls_LoadSavegame(name, 2), creates the setup family, city and trade state, local data, market stock and optionally the bonus start buildings."
+    },
+    {
+      "id": "net-game",
+      "label": "Network game data",
+      "doc": "The world of the network game is loaded: a saved one with ls_LoadNetworkGame (bit 0x40), a new one with ls_StartNetworkGame. The difficulty is fixed, gm_DifficultyLevel becomes 2."
+    },
+    {
+      "id": "load-save",
+      "label": "Load savegame",
+      "doc": "A single player savegame is loaded with the difficulty from the options. gm_DifficultyLevel = io_OptDifficultyLevel, ls_LoadSavegame(ls_NetworkSavePath, 1), then the daylight schedule and the season are set from the loaded date."
+    },
+    {
+      "id": "world",
+      "label": "World and HUD setup",
+      "doc": "Scene slot, starting credits for dynasties of kind 6 and 7 in a new local game (750000 with MO_MONEY, else (5 - difficulty) * 250 units), history text, city map, fade, HUD panels, world scene rebuild for new non-network-load games, viewport. A loaded game re-enters the building it was saved in. The tutorial start (bit 0x80) sends entity copy command 0x87."
+    },
+    {
+      "id": "rounds",
+      "label": "Round loop",
+      "machine": "app-round-loop",
+      "doc": "The game is being played, one round after another."
+    },
+    {
+      "id": "teardown",
+      "label": "Teardown",
+      "doc": "In a network game a message box reports a left player or a network error. d2_ShutdownTutorial for bit 0x80, then gm_ShutdownGameRuntime."
+    },
+    {
+      "id": "ended",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The session is over and control returns to WinMain, which shows the menu again or quits."
+    },
+    {
+      "id": "aborted",
+      "label": "Returned before loading",
+      "doc": "The player is back in the menu before any world was loaded. main_QuitAppFlag = 0, so no new session starts, and main_ExitGameLoopFlag = 1.",
+      "kind": "final"
+    },
+    {
+      "id": "aborted-runtime",
+      "label": "Returned after runtime shutdown",
+      "doc": "The session broke off while the world was loading. The loaded data is released with gm_ShutdownGameRuntime, main_FadeOutToBlack darkens the screen, and the player returns to the menu.",
+      "kind": "final"
+    },
+    {
+      "id": "engine-shutdown",
+      "label": "main_ShutdownEngine",
+      "doc": "The city file could not be loaded. The function tail-jumps into main_ShutdownEngine.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "host-disc-check",
+      "guard": "(mode & 4) && (mode & 0x10)",
+      "calls": [
+        "hst_SetHistoryScrollModeFlag"
+      ],
+      "doc": "The player hosts a network game, so the disc check and the server start come first.",
+      "src": "0x00543914"
+    },
+    {
+      "from": "start",
+      "to": "net-connect",
+      "guard": "mode & 4",
+      "calls": [
+        "hst_SetHistoryScrollModeFlag"
+      ],
+      "doc": "The player joins a network game hosted elsewhere.",
+      "src": "0x00543a85"
+    },
+    {
+      "from": "start",
+      "to": "local-connect",
+      "calls": [
+        "nt_ConnectTcp"
+      ],
+      "doc": "Single player game: no network server is involved.",
+      "src": "0x00543af0"
+    },
+    {
+      "from": "host-disc-check",
+      "to": "host-dll",
+      "guard": "disc_ok",
+      "doc": "The disc is present; the server DLL can be loaded.",
+      "src": "0x0054396a"
+    },
+    {
+      "from": "host-disc-check",
+      "to": "disc-prompt",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No disc found; the player is asked to insert it.",
+      "src": "0x00543923"
+    },
+    {
+      "from": "local-connect",
+      "to": "lobby",
+      "guard": "disc_ok",
+      "calls": [
+        "CheckGameDisc",
+        "cm_ResetCommandQueue"
+      ],
+      "doc": "The disc is present; the session continues.",
+      "src": "0x00543aff"
+    },
+    {
+      "from": "local-connect",
+      "to": "disc-prompt",
+      "calls": [
+        "CheckGameDisc",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No disc found; the player is asked to insert it.",
+      "src": "0x00543b01"
+    },
+    {
+      "from": "disc-prompt",
+      "to": "disc-prompt",
+      "event": "answer",
+      "guard": "retry",
+      "calls": [
+        "d2_RenderAndPresentFrame",
+        "Sleep"
+      ],
+      "doc": "Sleep(1000) then the prompt is shown again. The disc is not checked again inside this loop.",
+      "src": "0x0054395c"
+    },
+    {
+      "from": "disc-prompt",
+      "to": "aborted",
+      "event": "answer",
+      "actions": [
+        "quit_app = 0",
+        "exit_loop = 1"
+      ],
+      "doc": "The player gave up on the disc prompt; the session is cancelled and the menu returns.",
+      "src": "0x00543a16"
+    },
+    {
+      "from": "host-dll",
+      "to": "aborted",
+      "event": "next",
+      "guard": "!dll_ok",
+      "actions": [
+        "quit_app = 0",
+        "exit_loop = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The server DLL could not be loaded or started; the player sees an error box and returns to the menu.",
+      "src": "0x0054397e"
+    },
+    {
+      "from": "host-dll",
+      "to": "net-connect",
+      "event": "next",
+      "calls": [
+        "nt_InitBroadcastSocket"
+      ],
+      "doc": "The host's server is running, so the host announces the game on the network and connects to it. It waits 2.5 seconds first (Sleep(0x9c4)), opens the broadcast socket on port 0x3039 and sets gm_GameSessionRunning = 1.",
+      "src": "0x00543a6b"
+    },
+    {
+      "from": "net-connect",
+      "to": "lobby",
+      "event": "next",
+      "calls": [
+        "nt_ConnectTcp",
+        "d2_DestroyForm",
+        "cm_ResetCommandQueue"
+      ],
+      "doc": "The connection attempt is made and the small wait box is removed.",
+      "src": "0x00543a91"
+    },
+    {
+      "from": "lobby",
+      "to": "aborted",
+      "event": "next",
+      "guard": "(mode & 0x44) && lobby_cancel",
+      "actions": [
+        "quit_app = 0",
+        "exit_loop = 1"
+      ],
+      "calls": [
+        "d2_RunNetLobbySetup",
+        "FreeLibrary"
+      ],
+      "doc": "A loaded server DLL is freed after Sleep(1000).",
+      "src": "0x00543ac4"
+    },
+    {
+      "from": "lobby",
+      "to": "loading",
+      "event": "next",
+      "calls": [
+        "d2_ShowLoadingScreen",
+        "d2_SetForm",
+        "d2_SetProgressPercent",
+        "main_PumpWindowMessages",
+        "gm_InitGameSession",
+        "gm_CreateSetupFamily"
+      ],
+      "doc": "No lobby is needed or the lobby finished; the loading screen appears and the session data is reset.",
+      "src": "0x00543b54"
+    },
+    {
+      "from": "loading",
+      "to": "setup",
+      "event": "next",
+      "doc": "Session data is initialised; next the world is loaded according to the mode.",
+      "src": "0x00543bc9"
+    },
+    {
+      "from": "setup",
+      "to": "new-city",
+      "guard": "(mode & 0x41) && !(mode & 4)",
+      "doc": "New single player game: the chosen town is loaded from its city file.",
+      "src": "0x00543be1"
+    },
+    {
+      "from": "setup",
+      "to": "aborted-runtime",
+      "guard": "(mode & 0x41) && !socket_ok",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "gm_ShutdownGameRuntime",
+        "main_FadeOutToBlack"
+      ],
+      "doc": "Message g_14ac5d0: no connection.",
+      "src": "0x00543cb6"
+    },
+    {
+      "from": "setup",
+      "to": "net-game",
+      "guard": "mode & 0x41",
+      "actions": [
+        "difficulty = 2"
+      ],
+      "doc": "Network game with a live connection: the world comes from the server.",
+      "src": "0x00543c7a"
+    },
+    {
+      "from": "setup",
+      "to": "load-save",
+      "guard": "mode & 2",
+      "doc": "The player chose a savegame in the menu.",
+      "src": "0x00543d0f"
+    },
+    {
+      "from": "setup",
+      "to": "world",
+      "doc": "No mode bit asks for world data, so setup continues with whatever is already in memory.",
+      "src": "0x00543d81"
+    },
+    {
+      "from": "new-city",
+      "to": "engine-shutdown",
+      "event": "next",
+      "guard": "!load_ok",
+      "calls": [
+        "ls_LoadSavegame",
+        "main_ShutdownEngine"
+      ],
+      "doc": "The city file is missing or broken; the whole engine is shut down.",
+      "src": "0x00543c1d"
+    },
+    {
+      "from": "new-city",
+      "to": "world",
+      "event": "next",
+      "calls": [
+        "ls_LoadSavegame",
+        "gm_CreateSetupFamily",
+        "gm_InitCityAndTradeState",
+        "init_LocalData",
+        "gm_RestockTownMarket",
+        "gm_InitStartingBuildingsAndWorkers"
+      ],
+      "doc": "The town is loaded and the player's family, market and starting buildings are created.",
+      "src": "0x00543c22"
+    },
+    {
+      "from": "net-game",
+      "to": "world",
+      "event": "next",
+      "calls": [
+        "ls_LoadNetworkGame",
+        "ls_StartNetworkGame"
+      ],
+      "doc": "The network world data arrived; setup continues like a local game.",
+      "src": "0x00543c83"
+    },
+    {
+      "from": "load-save",
+      "to": "aborted-runtime",
+      "event": "next",
+      "guard": "!load_ok",
+      "actions": [
+        "exit_loop = 1"
+      ],
+      "calls": [
+        "ls_LoadSavegame",
+        "d2_ShowModalMessageBox",
+        "gm_ShutdownGameRuntime",
+        "main_FadeOutToBlack"
+      ],
+      "doc": "The savegame could not be loaded. The player sees message g_14ac630 and returns to the menu. main_LoopFlags = 0x46086.",
+      "src": "0x00543d31"
+    },
+    {
+      "from": "load-save",
+      "to": "world",
+      "event": "next",
+      "calls": [
+        "ls_LoadSavegame",
+        "gm_UpdateDaylightSchedule",
+        "gm_QuerySeason"
+      ],
+      "doc": "The savegame loaded; time of day and season are restored from it.",
+      "src": "0x00543d65"
+    },
+    {
+      "from": "world",
+      "to": "rounds",
+      "event": "next",
+      "calls": [
+        "init_AllocateKind0bSceneSlot",
+        "cm_RequestSysMessage",
+        "cm_RequestMoveCredits",
+        "hst_LoadHistoryText",
+        "d2_LoadCityMapImage",
+        "main_FadeOutToBlack",
+        "d2_InitHudPanels",
+        "d3_RebuildWorldScene",
+        "d3_RebuildSceneQuadtree",
+        "d2_InitDefaultBookmarks",
+        "gm_ApplyGameSettings",
+        "d3_SetViewport",
+        "gm_UpdateWeatherAndSky",
+        "init_LoadObjektScene",
+        "init_LoadGebaeudeScene",
+        "d2_EnterBuildingObjekt",
+        "d2_StartTutorial",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The world is ready, the loading screen fades out and the first round starts.",
+      "src": "0x00543d81"
+    },
+    {
+      "from": "rounds",
+      "to": "teardown",
+      "event": "round-loop-ends",
+      "doc": "The round loop ended: the player quit, lost, was disconnected or the round limit was reached.",
+      "src": "0x005446e9"
+    },
+    {
+      "from": "teardown",
+      "to": "ended",
+      "event": "next",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "d2_ShutdownTutorial",
+        "gm_ShutdownGameRuntime"
+      ],
+      "doc": "Tutorial and game runtime are shut down and the function returns.",
+      "src": "0x00544747"
+    }
+  ],
+  "notes": [
+    "main_RunGameLoop is SIZE_MISMATCH in GoldTL and GoldDETL. All transitions were read from the GoldTL bytes at 0x5438c0.",
+    "The disc prompt loop only repeats the message box. CheckGameDisc is called once before the loop, so answering with retry never continues the session.",
+    "The test at 0x543bd1 uses mask 0x41, which already contains bit 0x40, so the separate bit 0x40 branch at 0x543cc0 cannot be reached.",
+    "Which menu choice sets mode bit 0x08 is outside this slice. WinMain sets it in the auto start mode (value 9).",
+    "gm_InitGameSession clears main_ExitGameLoopFlag and main_QuitAppFlag (gm_InitGameSession.c:43), which is why an ended session returns to the menu unless the pause menu sets main_QuitAppFlag again."
+  ],
+  "findings": [
+    "Native differs from the C source at the session end: the two termination message boxes (\"A player has left the game\" and \"A network error has occured\") are shown when mode bit 0x04 is set (test at 0x5446e9), not when it is clear."
+  ]
+}

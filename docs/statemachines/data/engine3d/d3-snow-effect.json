@@ -1,0 +1,172 @@
+{
+  "id": "d3-snow-effect",
+  "title": "Snow effect lifecycle",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "The screen space snow effect. d3_CreateSnowEffect allocates the 0x94 byte record and the flake list, seeds every flake with random coordinates in -1..1 and loads the Schneeflocke texture. d3_SetSnowEffectOptions changes count, wind and size targets. d3_UpdateSnowFlakes moves every flake by its drift, by the camera movement and rotation since the last update, wraps each coordinate back into -1..1 and projects it.",
+  "sources": [
+    {
+      "function": "d3_CreateSnowEffect",
+      "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+      "module": "GOLDTL",
+      "va": "0x00416060",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetSnowEffectOptions",
+      "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
+      "module": "GOLDTL",
+      "va": "0x00416300",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateSnowFlakes",
+      "file": "src/Develop/Units/d3/d3_UpdateSnowFlakes.c",
+      "module": "GOLDTL",
+      "va": "0x00416540",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "info_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc of the 0x94 byte d3t_SnowInfo record succeeded."
+    },
+    {
+      "name": "list_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc of the flake list succeeded."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "doc": "Requested flake count."
+    },
+    {
+      "name": "active",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Active flake count at +0x00."
+    },
+    {
+      "name": "cap",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "List capacity at +0x04."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "d3_CreateSnowEffect(count)",
+      "doc": "World setup creates the snowfall."
+    },
+    {
+      "id": "set-options",
+      "label": "d3_SetSnowEffectOptions",
+      "doc": "The weather code sends a list of changes."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateSnowFlakes(effect, dt)",
+      "doc": "One frame: flakes drift and follow the camera."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "No effect",
+      "doc": "No snowfall exists."
+    },
+    {
+      "id": "alloc",
+      "label": "Allocate",
+      "kind": "choice",
+      "doc": "Memory for the snowfall record and its flake list is requested."
+    },
+    {
+      "id": "alive",
+      "label": "Effect alive",
+      "machine": "d3-snow-effect-options",
+      "doc": "Snow can fall. How many flakes are drawn depends on the active count."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "alloc",
+      "event": "create",
+      "src": "d3_CreateSnowEffect.c:71",
+      "doc": "The game creates the snowfall with an initial number of flakes."
+    },
+    {
+      "from": "alloc",
+      "to": "absent",
+      "guard": "!info_ok",
+      "doc": "No memory for the snowfall record, so no snow is created. Returns 0.",
+      "src": "d3_CreateSnowEffect.c:73"
+    },
+    {
+      "from": "alloc",
+      "to": "absent",
+      "guard": "!list_ok",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "No memory for the flakes, so the half-built snowfall is discarded. The record is freed again. Returns 0.",
+      "src": "d3_CreateSnowEffect.c:115"
+    },
+    {
+      "from": "alloc",
+      "to": "alive",
+      "actions": [
+        "active = count",
+        "cap = count"
+      ],
+      "calls": [
+        "m_alloc",
+        "rand",
+        "d3_LoadOrReuseTexture",
+        "d3_LoadTextureSurfaceTl"
+      ],
+      "doc": "The snowfall exists: flakes are scattered at random around the camera and the flake picture is loaded. All four count fields get the request, field +0x10 is 5, the camera angles and position are stored, and a count below 1 still allocates one flake.",
+      "src": "d3_CreateSnowEffect.c:76"
+    },
+    {
+      "from": "alive",
+      "to": "alive",
+      "event": "set-options",
+      "src": "d3_SetSnowEffectOptions.c:66",
+      "doc": "The weather code changes how much snow falls and how the wind pushes it."
+    },
+    {
+      "from": "alive",
+      "to": "alive",
+      "event": "update",
+      "calls": [
+        "d3_BuildEulerRotationMatrix"
+      ],
+      "doc": "Flakes fall and drift. They are kept in a box around the camera, so snow that leaves on one side comes back on the other. Loop from 0x0041683b to 0x00416a0b over the active count: x and y wrap by steps of 2.0 into -1..1 (0x0041685c, 0x004168db), z likewise (0x00416956), then the screen position and the streak end point are written to flake +0x18..+0x24.",
+      "src": "0x00416585"
+    }
+  ],
+  "notes": [
+    "d3_UpdateSnowFlakes was read from GoldTL 0x00416540 (C status SIZE_MISMATCH). Loop bounds, the three wrap loops and the single call were checked. The float factors (0.0025 camera move scale, 1.9 rotation scale, 13.5 streak length) are taken from the C text and were not re-read from the constant pool.",
+    "The effect is destroyed not covered by this machine.",
+    "The record layout in d3_CreateSnowEffect.c (0x94 bytes) and the view in d3_SetSnowEffectOptions.c (0x70 bytes) name the same leading fields differently. Both keep the flake list pointer at +0x38."
+  ]
+}

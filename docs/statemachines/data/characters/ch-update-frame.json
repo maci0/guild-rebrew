@@ -1,0 +1,428 @@
+{
+  "id": "ch-update-frame",
+  "title": "Character update pass (ch_Update)",
+  "level": 2,
+  "parent": "characters-overview",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "One ch_Update call per game frame. It stamps the update time, refreshes the path grid backups when the active scene changed, then walks all 768 character slots and runs the animation, action, attachment, low poly and idle steps for each used slot. The pass ends with the global fade slots.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+      "function": "ch_Update",
+      "module": "GOLDTL",
+      "va": "0x00405e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "update_enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_SkipUpdateFlag. The pass only runs while it is nonzero, despite the name."
+    },
+    {
+      "name": "slot_used",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Slot pointer is not null."
+    },
+    {
+      "name": "paused",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x4 of the character flag word (+0x8c), set by ch_SetAnimationPaused."
+    },
+    {
+      "name": "has_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Head of the action queue (+0x128) is not null. Sampled before ch_CheckAniMorph."
+    },
+    {
+      "name": "noise_attached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x2000 (+0x8d bit 0x20): an idle noise animation is attached."
+    },
+    {
+      "name": "cur_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Current animation slot (+0x70) is not null."
+    },
+    {
+      "name": "in_active_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character scene (+0x88) equals d3_ActiveScene."
+    },
+    {
+      "name": "avoid_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Any of flags 0x2, 0x10, 0x20 or 0x8000 is set, or a model is attached (+0x124)."
+    },
+    {
+      "name": "nearby",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_FindNearbyCharacters found a character within 20 units."
+    },
+    {
+      "name": "cell_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_3D2SuperMap mapped the chosen nearby position to a grid cell."
+    },
+    {
+      "name": "has_attached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Attached model record (+0x124) is not null."
+    },
+    {
+      "name": "has_lowpoly",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Low poly model (+0x22c) is not null."
+    },
+    {
+      "name": "universe_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character scene (+0x88) equals the scene stored in its model."
+    },
+    {
+      "name": "more_slots",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot loop has not reached slot 768 yet."
+    },
+    {
+      "name": "avoid_walk_queued",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A walk action (kind 0x2d) was created to step away from a nearby character."
+    },
+    {
+      "name": "debug_flag8",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x8 of the flag word. Cleared when the idle branch does not apply."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ch_Update."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "ch_Update()",
+      "doc": "One call per frame."
+    },
+    {
+      "id": "next",
+      "label": "next step",
+      "doc": "Advance inside the running pass."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between passes",
+      "doc": "The game is between two character update passes."
+    },
+    {
+      "id": "slot-check",
+      "label": "Slot check",
+      "doc": "Skips empty slots and paused characters."
+    },
+    {
+      "id": "ani-morph",
+      "label": "Animation morph check",
+      "machine": "ch-ani-morph",
+      "doc": "The character's animation and morph state is advanced for this frame."
+    },
+    {
+      "id": "run-action",
+      "label": "Run head action",
+      "machine": "ch-action-queue",
+      "doc": "The character's head action runs, for example a walk step."
+    },
+    {
+      "id": "idle-avoid",
+      "label": "Idle avoidance",
+      "doc": "An idle character in the active scene looks for characters within 20 units."
+    },
+    {
+      "id": "attached-model",
+      "label": "Attached model follow",
+      "machine": "ch-attached-model-follow",
+      "doc": "An object the character carries or wears is moved to follow the character."
+    },
+    {
+      "id": "lowpoly",
+      "label": "Low poly switch",
+      "machine": "ch-lowpoly-switch",
+      "doc": "The game decides whether the character is drawn with its detailed or its simple model."
+    },
+    {
+      "id": "idle-noise",
+      "label": "Idle noise animation",
+      "machine": "ch-idle-noise-animation",
+      "doc": "A character with nothing to do may get its idle animation."
+    },
+    {
+      "id": "universe-check",
+      "label": "Universe consistency check",
+      "doc": "A debug check that the character is registered in the scene it claims to be in."
+    },
+    {
+      "id": "slot-next",
+      "label": "Next slot",
+      "doc": "The pass moves on to the next of the 768 character slots."
+    },
+    {
+      "id": "fades",
+      "label": "Global fade slots",
+      "machine": "ch-fade-slots",
+      "doc": "After all characters, the global fade in and fade out slots are advanced."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "update",
+      "guard": "!update_enabled",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "All persons stand still, because character updates are switched off. ch_UpdateTime is stamped and ch_FootstepVoicesThisFrame reset before the test.",
+      "src": "ch_Update.c:53"
+    },
+    {
+      "from": "idle",
+      "to": "slot-check",
+      "event": "update",
+      "calls": [
+        "ch_BackupGrid"
+      ],
+      "doc": "Backs up the path grid and the render context grid when their cached scene differs from d3_ActiveScene.",
+      "src": "ch_Update.c:56"
+    },
+    {
+      "from": "slot-check",
+      "to": "slot-next",
+      "event": "next",
+      "guard": "!slot_used || paused",
+      "src": "ch_Update.c:68",
+      "doc": "Empty slots and paused characters are skipped."
+    },
+    {
+      "from": "slot-check",
+      "to": "ani-morph",
+      "event": "next",
+      "calls": [
+        "ch_CheckAniMorph"
+      ],
+      "src": "ch_Update.c:72",
+      "doc": "A live character starts its frame with the animation and morph check."
+    },
+    {
+      "from": "ani-morph",
+      "to": "run-action",
+      "event": "next",
+      "guard": "has_action && noise_attached && cur_anim",
+      "actions": [
+        "noise_attached = 0",
+        "cur_anim = 0"
+      ],
+      "calls": [
+        "d3_RemoveObjectAnimation",
+        "ch_ExecuteAction"
+      ],
+      "doc": "The idle noise animation is removed before the action runs.",
+      "src": "ch_Update.c:74"
+    },
+    {
+      "from": "ani-morph",
+      "to": "run-action",
+      "event": "next",
+      "guard": "has_action",
+      "calls": [
+        "ch_ExecuteAction"
+      ],
+      "src": "ch_Update.c:82",
+      "doc": "The character has a queued action, so its handler runs."
+    },
+    {
+      "from": "ani-morph",
+      "to": "idle-avoid",
+      "event": "next",
+      "guard": "in_active_scene && !avoid_blocked",
+      "src": "ch_Update.c:85",
+      "doc": "An idle character in the visible scene is checked for standing too close to others."
+    },
+    {
+      "from": "ani-morph",
+      "to": "attached-model",
+      "event": "next",
+      "actions": [
+        "debug_flag8 = 0"
+      ],
+      "src": "ch_Update.c:97",
+      "doc": "An idle character outside the visible scene needs no crowd check."
+    },
+    {
+      "from": "run-action",
+      "to": "attached-model",
+      "event": "next",
+      "src": "ch_Update.c:99",
+      "doc": "The action handler returned and the pass goes on with the carried object."
+    },
+    {
+      "from": "idle-avoid",
+      "to": "attached-model",
+      "event": "next",
+      "guard": "nearby && cell_found",
+      "actions": [
+        "avoid_walk_queued = 1"
+      ],
+      "calls": [
+        "ch_FindNearbyCharacters",
+        "ch_SelectNearbyPosition",
+        "d3sm_3D2SuperMap",
+        "ch_CreateAction"
+      ],
+      "src": "ch_Update.c:92",
+      "doc": "Other characters stand too close, so the idle character gets a short walk to a free cell nearby."
+    },
+    {
+      "from": "idle-avoid",
+      "to": "attached-model",
+      "event": "next",
+      "src": "ch_Update.c:88",
+      "doc": "Nobody is too close or no free cell was found, so the character stays where it is."
+    },
+    {
+      "from": "attached-model",
+      "to": "lowpoly",
+      "event": "next",
+      "guard": "has_attached",
+      "calls": [
+        "ch_UpdateAttachedModelPosition"
+      ],
+      "src": "ch_Update.c:100",
+      "doc": "The character carries an object, which is moved along with it."
+    },
+    {
+      "from": "attached-model",
+      "to": "lowpoly",
+      "event": "next",
+      "src": "ch_Update.c:99",
+      "doc": "The character carries nothing."
+    },
+    {
+      "from": "lowpoly",
+      "to": "idle-noise",
+      "event": "next",
+      "guard": "has_lowpoly",
+      "calls": [
+        "ch_Updatelowpoly"
+      ],
+      "src": "ch_Update.c:103",
+      "doc": "The character has a simple model, so the detail switch is evaluated."
+    },
+    {
+      "from": "lowpoly",
+      "to": "idle-noise",
+      "event": "next",
+      "src": "ch_Update.c:102",
+      "doc": "The character has no simple model."
+    },
+    {
+      "from": "idle-noise",
+      "to": "universe-check",
+      "event": "next",
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:105",
+      "doc": "The idle animation step runs and the pass goes on to the debug check."
+    },
+    {
+      "from": "universe-check",
+      "to": "slot-next",
+      "event": "next",
+      "guard": "!universe_ok",
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Reports \"ch_Update(): invalid c->universe!\".",
+      "src": "ch_Update.c:135"
+    },
+    {
+      "from": "universe-check",
+      "to": "slot-next",
+      "event": "next",
+      "src": "ch_Update.c:134",
+      "doc": "The debug check is done and the pass leaves this character."
+    },
+    {
+      "from": "slot-next",
+      "to": "slot-check",
+      "event": "next",
+      "guard": "more_slots",
+      "src": "ch_Update.c:67",
+      "doc": "More character slots remain in this pass."
+    },
+    {
+      "from": "slot-next",
+      "to": "fades",
+      "event": "next",
+      "calls": [
+        "ch_UpdateFades"
+      ],
+      "src": "ch_Update.c:138",
+      "doc": "All slots were visited, so the pass ends with the global fades."
+    },
+    {
+      "from": "fades",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Every person has been moved for this frame. ch_LastUpdateTime is stamped and the function returns 1.",
+      "src": "ch_Update.c:140"
+    }
+  ],
+  "notes": [
+    "GOLD reads the model flag byte at +0x96d and the model scene at +0x208; GOLDTL and GOLDDETL use +0x163d and +0x20c.",
+    "The idle avoidance walk uses action kind 0x2d (45, ch_WalkOnPath) with the current context index."
+  ]
+}

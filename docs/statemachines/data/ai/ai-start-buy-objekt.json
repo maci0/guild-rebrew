@@ -1,0 +1,360 @@
+{
+  "id": "ai-start-buy-objekt",
+  "title": "AI method 0xb Objekt kaufen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0xb: buy an object for a room, a building or a person. It only answers a nested purchase request (request code 1), checks that the object fits the target and that its prerequisites are in place, and accepts when the payer's budget covers the season price.",
+  "sources": [
+    {
+      "function": "ai_StartBuyObjekt",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c",
+      "module": "GOLDTL",
+      "va": "0x00497030",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "arg",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Third argument (request code). Must be 1."
+    },
+    {
+      "name": "item_type",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Type byte of the item request. Must be 2."
+    },
+    {
+      "name": "proto_flag",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Byte +0x40 of the object prototype. Must be 0."
+    },
+    {
+      "name": "proto_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Kind byte of the object prototype. Kind 2 (rooms) is refused here."
+    },
+    {
+      "name": "target_type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "values": {
+        "1": "container object",
+        "4": "building",
+        "7": "entity"
+      },
+      "doc": "Type byte of the target request."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The record named in the target request exists."
+    },
+    {
+      "name": "container_kind",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Target type 1: prototype kind of the container object."
+    },
+    {
+      "name": "already_there",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The target already holds the object."
+    },
+    {
+      "name": "listed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building type's component list contains the object (for a container: after the container's own entry)."
+    },
+    {
+      "name": "prereq_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both prerequisite objects of the component entry (words at +0xa3 and +0xa5), when set, are present."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). 0x39 means the guild fund pays."
+    },
+    {
+      "name": "payer_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A paying entity resolves: owner of the container, owner slot of the building (not 0xffff), or the named entity."
+    },
+    {
+      "name": "budget",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "doc": "Payer treasury, or the amount in target+0x10 for parent 0x39, multiplied by the request fraction f when 0 < f < 1."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "gm_GetSeasonPrice(object id, active town)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBuyObjekt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBuyObjekt()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-req",
+      "label": "Purchase request?",
+      "doc": "The method only answers a request to buy a named object (record type 2, request code 1).",
+      "kind": "choice"
+    },
+    {
+      "id": "c-proto",
+      "label": "Object can be bought this way?",
+      "doc": "Objects flagged at prototype +0x40 and rooms (kind 2, handled by Raum kaufen) are excluded.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-target",
+      "label": "switch (target type)",
+      "doc": "The second record says where the object goes: into a container object, into a building, or to a person.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-fit",
+      "label": "Object fits the building?",
+      "doc": "The building prototype lists which components it may hold and which two other objects each one requires.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-pay",
+      "label": "Who pays, and is it enough?",
+      "doc": "A guild house purchase (parent 0x39) is paid from the amount named by the caller. Otherwise the owner of the target pays from its treasury.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0xb)",
+      "value": "0xb",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00497030",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00497030",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x00497030",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "guard": "arg != 1 || item_type != 2",
+      "returns": "0",
+      "src": "0x00497030",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-req",
+      "to": "c-proto",
+      "src": "0x00497030",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-proto",
+      "to": "rejected",
+      "guard": "proto_flag != 0 || proto_kind == 2",
+      "returns": "0",
+      "src": "0x00497030",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-proto",
+      "to": "c-target",
+      "src": "0x00497030",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "target_type != 1 && target_type != 4 && target_type != 7",
+      "returns": "0",
+      "doc": "The purchase is refused, because the request does not say whether the object is for a room, a building or a person (types 1, 4 and 7).",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "gm_FindRecordById",
+        "gm_SearchTable67",
+        "gm_LookupEntityRecordById"
+      ],
+      "returns": "0",
+      "doc": "The target no longer exists.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-target",
+      "to": "c-pay",
+      "guard": "target_type == 7",
+      "doc": "A person receives the object and pays for it.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-target",
+      "to": "c-pay",
+      "guard": "target_type == 1 && container_kind != 2 && container_kind != 6",
+      "doc": "The container is neither a room nor kind 6, so no component rules apply.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-target",
+      "to": "c-fit",
+      "doc": "A room or building is the target, so the building type's component list decides.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-fit",
+      "to": "rejected",
+      "guard": "already_there",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "doc": "The object is already installed.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-fit",
+      "to": "rejected",
+      "guard": "!listed",
+      "returns": "0",
+      "doc": "This building type cannot hold the object.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-fit",
+      "to": "rejected",
+      "guard": "!prereq_ok",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "doc": "An object this one builds on is still missing.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-fit",
+      "to": "c-pay",
+      "doc": "The object fits and its prerequisites are present.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-pay",
+      "to": "rejected",
+      "guard": "action != 0x39 && !payer_ok",
+      "calls": [
+        "gm_ResolveEntityOwnerBuilding"
+      ],
+      "returns": "0",
+      "doc": "Nobody can be charged for the object.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-pay",
+      "to": "rejected",
+      "guard": "budget < price",
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "gm_GetSeasonPrice"
+      ],
+      "returns": "0",
+      "doc": "The budget does not cover the current price.",
+      "src": "0x00497030"
+    },
+    {
+      "from": "c-pay",
+      "to": "selected",
+      "actions": [
+        "ret = 0xb"
+      ],
+      "returns": "0xb",
+      "doc": "The purchase is offered. item+0x10 is set to 0x39 for a guild purchase and 0 otherwise.",
+      "src": "0x00497030"
+    }
+  ],
+  "notes": [
+    "Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167."
+  ]
+}

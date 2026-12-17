@@ -1,0 +1,372 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/command/cm_ParseChurchDebugArgument.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/PlayAnimation.c",
+    "verdict": "part-of",
+    "machine": "script-step-mode"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ProcessActiveContexts.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_ExitScript.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptInt.c",
+    "verdict": "part-of",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_RunScriptWithArgument.c",
+    "verdict": "part-of",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_Sleep.c",
+    "verdict": "part-of",
+    "machine": "script-command-call"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c",
+    "verdict": "machine",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_BindScriptCallArguments.c",
+    "verdict": "part-of",
+    "machine": "script-call-frame-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c",
+    "verdict": "part-of",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ClearScriptFlowState.c",
+    "verdict": "part-of",
+    "machine": "script-step-mode"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_CloseAllScripts.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_EnterFunction.c",
+    "verdict": "machine",
+    "machine": "script-call-frame-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateExpression.c",
+    "verdict": "machine",
+    "machine": "script-expression-eval"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_EvaluateScriptExpression.c",
+    "verdict": "part-of",
+    "machine": "script-expression-eval"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteCommand.c",
+    "verdict": "machine",
+    "machine": "script-command-call"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ExecuteStatements.c",
+    "verdict": "machine",
+    "machine": "script-statement-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_InvokeExternalCommand.c",
+    "verdict": "machine",
+    "machine": "script-command-call"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_NormalizeScriptSource.c",
+    "verdict": "stateless",
+    "reason": "Copies a script text once and replaces tabs, line breaks and block comments by single spaces, with a table of line starts. The switch only classifies characters; nothing persists between calls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c",
+    "verdict": "machine",
+    "machine": "script-variable-assignment"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ParseWhile.c",
+    "verdict": "part-of",
+    "machine": "script-keyword-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_PopCallFrame.c",
+    "verdict": "part-of",
+    "machine": "script-call-frame-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ProcessString.c",
+    "verdict": "stateless",
+    "reason": "Copies one quoted string up to the closing quote or logs a missing quote. No state persists between calls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RequestScriptExit.c",
+    "verdict": "part-of",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_ReturnFromFunction.c",
+    "verdict": "part-of",
+    "machine": "script-call-frame-stack"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RunGfxScript.c",
+    "verdict": "machine",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RunScript.c",
+    "verdict": "machine",
+    "machine": "script-slot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptCommandLine.c",
+    "verdict": "part-of",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_RunScriptLine.c",
+    "verdict": "machine",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState1.c",
+    "verdict": "machine",
+    "machine": "script-step-mode"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetScriptFlowState2.c",
+    "verdict": "machine",
+    "machine": "script-step-mode"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_StartGfxScript.c",
+    "verdict": "part-of",
+    "machine": "script-run-line"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_StartShopIntroScript.c",
+    "verdict": "machine",
+    "machine": "shop-intro-script-start"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/evt_TrySkipIfFalseBlock.c",
+    "verdict": "part-of",
+    "machine": "script-keyword-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gm_SendPlayerMorningEvents.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
+    "verdict": "machine",
+    "machine": "history-demand-command"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdAmtstraegerInventarPlus.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdBrand.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdFernhandelRaubritter.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdInventarPlus.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdSoeldnerMarodieren.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_CmdStadtkasse.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleAnsehenBeiAmtstraegern.c",
+    "verdict": "machine",
+    "machine": "history-signed-person-command"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleAufruhr.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleAufstand.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleBelagerungStart.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleBestesWirtshaus.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleFest.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetz.c",
+    "verdict": "machine",
+    "machine": "history-law-command"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleGesetzRel.c",
+    "verdict": "machine",
+    "machine": "history-law-command"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleGildensitzeBrach.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleKillPlayer.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndHandelsherr.c",
+    "verdict": "machine",
+    "machine": "history-top-five-pick"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndNpcEinwohner.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleRndReich.c",
+    "verdict": "machine",
+    "machine": "history-top-five-pick"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleStadtkasse.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleStrafeKerker.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleVermoegen.c",
+    "verdict": "machine",
+    "machine": "history-signed-person-command"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleVermoegenSteuer.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_HandleWirbelsturm.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseContext.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseDate.c",
+    "verdict": "machine",
+    "machine": "history-date-parse"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ReadDueText.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_ReadNextChronicleEntry.c",
+    "verdict": "part-of",
+    "machine": "history-text-reader"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_SelectRichestPerson.c",
+    "verdict": "part-of",
+    "machine": "history-context-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_SendPlayerRoundNotice.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_SetHistoryScrollModeFlag.c",
+    "verdict": "machine",
+    "machine": "history-text-reader"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_TriggerDueEvent.c",
+    "verdict": "part-of",
+    "machine": "history-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+    "verdict": "machine",
+    "machine": "history-random-person"
+  }
+]

@@ -1,0 +1,178 @@
+{
+ "id": "ui-d2-choose-history-level-dialog",
+ "title": "Next mission level dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Shown by d2_FinishHistoryMissionDialog after a mission. Lists the free game, five mission levels and a back item; levels up to the reached one are disabled. Picking a level runs d2_ChooseMission.",
+ "sources": [
+  {
+   "function": "d2_RunChooseHistoryLevelDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c",
+   "module": "GOLDTL",
+   "va": "0x004b43f0",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "n",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 5,
+   "doc": "Argument: levels 1 to n are disabled (n > 4 disables all five)."
+  },
+  {
+   "name": "option",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "min": 0,
+   "max": 6,
+   "doc": "List item under d2_CurrentElementId: 0 free game, 1 to 5 levels, 6 back."
+  },
+  {
+   "name": "mission_ret",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "doc": "d2_ChooseMission result."
+  },
+  {
+   "name": "mission_index",
+   "role": "output",
+   "type": "int",
+   "init": -1,
+   "doc": "gm_SelectedMissionIndex."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value: 0xff for back."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseHistoryLevelDialog(n)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "open",
+   "label": "Levels shown",
+   "doc": "Text 0x1b9f. The radio group preselects the first enabled level, or the free game when n > 4."
+  },
+  {
+   "id": "c-pick",
+   "label": "Which item?",
+   "kind": "choice",
+   "doc": "Looks at which list entry was confirmed."
+  },
+  {
+   "id": "closed",
+   "label": "Returned",
+   "kind": "final",
+   "doc": "The caller learns which game follows the finished mission."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "open",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_CreateRadioGroup",
+    "d2_SetElementEnabled",
+    "d2_SelectRadioGroup"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:36"
+  },
+  {
+   "from": "open",
+   "to": "c-pick",
+   "event": "click-accept",
+   "doc": "The player confirms the highlighted entry.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:73"
+  },
+  {
+   "from": "c-pick",
+   "to": "closed",
+   "guard": "option == 6",
+   "actions": [
+    "mission_index = -1",
+    "ret = 0xff"
+   ],
+   "doc": "The player chose to go back.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:74"
+  },
+  {
+   "from": "c-pick",
+   "to": "closed",
+   "guard": "option == 0",
+   "actions": [
+    "mission_index = -1",
+    "ret = 0"
+   ],
+   "doc": "The player continues as a free game.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:79"
+  },
+  {
+   "from": "c-pick",
+   "to": "closed",
+   "guard": "mission_ret != 0 && mission_ret != 0xff",
+   "actions": [
+    "mission_index = option - 1",
+    "ret = mission_ret"
+   ],
+   "calls": [
+    "d2_SelectRadioGroup",
+    "d2_ChooseMission"
+   ],
+   "doc": "The player chose a mission level and confirmed it.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:101"
+  },
+  {
+   "from": "c-pick",
+   "to": "open",
+   "actions": [
+    "mission_index = option - 1",
+    "ret = mission_ret"
+   ],
+   "calls": [
+    "d2_ChooseMission"
+   ],
+   "doc": "The mission was not confirmed, so the list stays.",
+   "src": "d2_RunChooseHistoryLevelDialog.c:102"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "No right click, Esc or cancel handling exists in this loop.",
+  "The frame loop key is the address of d2_RunChooseMissionDialog, not of this function (lines 70 and 107).",
+  "The simulator does not block disabled items; the game disables their controls with d2_SetElementEnabled."
+ ]
+}

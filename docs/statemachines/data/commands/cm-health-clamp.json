@@ -1,0 +1,124 @@
+{
+  "id": "cm-health-clamp",
+  "title": "Action point change with clamp (command 0x5a)",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Command 0x5a adds a signed amount to a character's action points at +0x194 and clamps the result to 0..50. The names cmdt_MODIFY_HEALTH, cm_ExModifyHealth and cm_RequestModifyHealth say health, but the life of a character is a different value (gm_ApplyEntityHealthDelta). The server handlers for 0x5b and 0x5d do the same for a 0..0xff byte and for one of five stat bytes.",
+  "stateVar": "*(int*) (entity + 0x194)",
+  "sources": [
+    {
+      "function": "cm_ExModifyHealth",
+      "module": "SERVER",
+      "va": "0x1000ffc0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExModifyStamina",
+      "module": "SERVER",
+      "va": "0x10010010",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExModifyStat",
+      "module": "SERVER",
+      "va": "0x100100a0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "delta",
+      "role": "input",
+      "type": "int",
+      "init": -10,
+      "min": -100,
+      "max": 100,
+      "doc": "Dword at +0x14."
+    },
+    {
+      "name": "action_points",
+      "role": "internal",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 50,
+      "doc": "Record dword +0x194, the action points the character can spend on actions."
+    }
+  ],
+  "events": [
+    {
+      "id": "modify",
+      "label": "command 0x5a executes",
+      "doc": "Something heals or harms the character."
+    }
+  ],
+  "initial": "full",
+  "states": [
+    {
+      "id": "full",
+      "label": "At maximum 0x32",
+      "value": "0x32",
+      "doc": "The character has the most action points it can hold (50)."
+    },
+    {
+      "id": "eval",
+      "label": "Clamp",
+      "kind": "choice",
+      "doc": "The new value is limited to the allowed range."
+    },
+    {
+      "id": "mid",
+      "label": "Between 1 and 0x31",
+      "doc": "The character has some action points left."
+    },
+    {
+      "id": "zero",
+      "label": "At 0",
+      "value": "0",
+      "doc": "The character has no action points left and cannot pay for an action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "eval",
+      "event": "modify",
+      "actions": [
+        "action_points = min(max(action_points + delta, 0), 0x32)"
+      ],
+      "src": "command.c:7441",
+      "doc": "An action is paid for, or the character gains action points, for example at the start of a round."
+    },
+    {
+      "from": "eval",
+      "to": "full",
+      "guard": "action_points >= 0x32",
+      "src": "command.c:7444",
+      "doc": "The gain stops at 50 points."
+    },
+    {
+      "from": "eval",
+      "to": "zero",
+      "guard": "action_points <= 0",
+      "src": "command.c:7442",
+      "doc": "A cost cannot push the points below zero."
+    },
+    {
+      "from": "eval",
+      "to": "mid",
+      "src": "command.c:7446",
+      "doc": "The character ends up somewhere in between."
+    }
+  ],
+  "notes": [
+    "An unknown entity id returns 1 without a change (command.c:7439).",
+    "Server 0x5b (cm_ExModifyStamina, command.c:7455): byte +0x1b1 plus delta, clamped to 0..0xff, then amt_ReleaseEntityOffices. Server 0x5d (cm_ExModifyStat, command.c:7515): stat index 0..4 at +0x80, clamped to 0..gm_CharacterStatScale.",
+    "The client handlers in those slots are cm_ExBlockCharacter (0x5b) and cm_ExModifyEntityLevel (0x5d). Their names differ from the server names; whether the server names are right was not checked.",
+    "Reading +0x194 as action points follows from main_RundenBeginn.c:144 to 146, which adds 4 plus a bonus plus the event values each round, and from d2_CheckActionBlocker, which compares the same field with the cost of an action."
+  ]
+}

@@ -1,0 +1,170 @@
+{
+  "id": "intimidation-action",
+  "title": "Intimidation action",
+  "level": 3,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_RunIntimidationAction starts an intimidation of another person. AI persons send action 0x4b, HE_FURCHT_EINFLOESSEN (instill fear), at once, human players pick a victim and continue in d2_ShowIntimidationDialog.",
+  "sources": [
+    {
+      "function": "gm_RunIntimidationAction",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunIntimidationAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d63e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "values": {
+        "6": "local player",
+        "7": "other human player"
+      },
+      "min": 0,
+      "max": 20,
+      "doc": "Entity state byte +2: who controls the acting person."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI: the victim named at request + 0x214 exists."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Player: the picker returned a person."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "player picked",
+        "16": "0x10 AI sent",
+        "96": "0x60 target missing"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "gm_RunIntimidationAction(entity, request)",
+      "doc": "The intimidation privilege is activated."
+    },
+    {
+      "id": "picker-closed",
+      "label": "d2_OpenTargetPicker returns",
+      "doc": "The player finished or left the victim picker and its dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No intimidation is being started."
+    },
+    {
+      "id": "entry",
+      "label": "AI or human?",
+      "kind": "choice",
+      "doc": "AI persons act directly; human players choose a victim on screen."
+    },
+    {
+      "id": "picker",
+      "label": "Victim picker open",
+      "doc": "The player picks a victim (title text 0x1d61); the picker then runs d2_ShowIntimidationDialog for the choice."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The action ended; the code tells the caller whether an intimidation was started."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "entry",
+      "event": "run",
+      "doc": "A person decides to intimidate someone.",
+      "src": "gm_RunIntimidationAction.c:48"
+    },
+    {
+      "from": "done",
+      "to": "entry",
+      "event": "run",
+      "doc": "The intimidation privilege is invoked again.",
+      "src": "gm_RunIntimidationAction.c:48"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7 && !target_found",
+      "actions": [
+        "ret = 0x60"
+      ],
+      "returns": "0x60",
+      "doc": "The AI victim no longer exists; 0x60 reports a bad target.",
+      "src": "gm_RunIntimidationAction.c:59"
+    },
+    {
+      "from": "entry",
+      "to": "done",
+      "guard": "kind != 6 && kind != 7",
+      "actions": [
+        "ret = 0x10"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x10",
+      "doc": "The AI person pays 2 action points and the intimidation action 0x4b against the victim is sent.",
+      "src": "gm_RunIntimidationAction.c:74"
+    },
+    {
+      "from": "entry",
+      "to": "picker",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "A human player is shown the victim picker.",
+      "src": "gm_RunIntimidationAction.c:82"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-closed",
+      "guard": "picked",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "A victim was chosen and the intimidation dialog ran.",
+      "src": "gm_RunIntimidationAction.c:83"
+    },
+    {
+      "from": "picker",
+      "to": "done",
+      "event": "picker-closed",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The player left without choosing anyone.",
+      "src": "gm_RunIntimidationAction.c:85"
+    }
+  ]
+}

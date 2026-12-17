@@ -1,0 +1,269 @@
+{
+  "id": "cut-prozess-punishment",
+  "title": "Carrying out a sentence",
+  "level": 3,
+  "parent": "cut-prozess-trial",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Turns the sentence of the judge into consequences for the convicted person. The hosting machine sends the needed commands.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteProzessPunishment.c",
+      "function": "cut_ExecuteProzessPunishment",
+      "module": "GOLDTL",
+      "va": "0x004f6850",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_FormatProzessPunishment.c",
+      "function": "cut_FormatProzessPunishment",
+      "module": "GOLDTL",
+      "va": "0x004f6ce0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sentence",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 9,
+      "doc": "Sentence from 0 (mild) to 9 (death)."
+    },
+    {
+      "name": "has_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The convicted person holds an office (Amt)."
+    },
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The convicted person is a human player. The execution then gets flag 128, so the player has to watch it."
+    },
+    {
+      "name": "wealth",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Wealth of the convicted person."
+    },
+    {
+      "name": "fine",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Money taken per payment: three percent of the wealth."
+    },
+    {
+      "name": "payments",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of payments."
+    },
+    {
+      "name": "block_term",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "0": "not blocked",
+        "1": "short",
+        "2": "middle",
+        "3": "long",
+        "255": "for good"
+      },
+      "doc": "Length code of the block."
+    }
+  ],
+  "events": [
+    {
+      "id": "sentence-given",
+      "label": "Sentence announced",
+      "doc": "The judge has spoken."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Awaiting the sentence",
+      "doc": "The convicted person stands before the judge."
+    },
+    {
+      "id": "route",
+      "label": "Which sentence?",
+      "kind": "choice",
+      "doc": "The number decides what happens."
+    },
+    {
+      "id": "public",
+      "label": "Pillory",
+      "kind": "final",
+      "doc": "The person stands in the Pranger (pillory) through action 0x5c, HE_PRANGER, and loses 3 action points a day for one or three days. The packet carries a time one hour ahead, but the start handler books the first loss 5 minutes after creation."
+    },
+    {
+      "id": "fined",
+      "label": "Fine",
+      "kind": "final",
+      "doc": "The person pays three percent of his wealth, once or four times, through action 0x5b, HE_GELDSTRAFE (fine). The packet time is one hour ahead."
+    },
+    {
+      "id": "blocked",
+      "label": "Locked up",
+      "kind": "final",
+      "doc": "The person cannot act for some time."
+    },
+    {
+      "id": "dismissed",
+      "label": "Office lost",
+      "kind": "final",
+      "doc": "The person loses the office."
+    },
+    {
+      "id": "demoted",
+      "label": "Lower title",
+      "kind": "final",
+      "doc": "The citizen title drops to level 2, or to level 1 if it was low already."
+    },
+    {
+      "id": "condemned",
+      "label": "Condemned to death",
+      "kind": "final",
+      "machine": "cut-hinrichtung",
+      "doc": "The person is locked up for good and the execution is planned with up to 16 spectators."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "route",
+      "event": "sentence-given",
+      "src": "cut_ExecuteProzessPunishment.c:43",
+      "doc": "The host carries out what the judge decided."
+    },
+    {
+      "from": "route",
+      "to": "public",
+      "guard": "sentence == 0 || sentence == 2",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:45",
+      "doc": "The mildest or the third level: the pillory, for one day (sentence 0) or three days (sentence 2)."
+    },
+    {
+      "from": "route",
+      "to": "fined",
+      "guard": "sentence == 1",
+      "actions": [
+        "fine = wealth * 3 / 100",
+        "payments = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:59",
+      "doc": "One payment."
+    },
+    {
+      "from": "route",
+      "to": "fined",
+      "guard": "sentence == 3",
+      "actions": [
+        "fine = wealth * 3 / 100",
+        "payments = 4"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:87",
+      "doc": "Four payments."
+    },
+    {
+      "from": "route",
+      "to": "blocked",
+      "guard": "sentence == 4 || sentence == 6 || sentence == 8",
+      "actions": [
+        "block_term = sentence / 2 - 1"
+      ],
+      "calls": [
+        "cm_SendBlockCharacter"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:101",
+      "doc": "Locked up for a short, middle or long term."
+    },
+    {
+      "from": "route",
+      "to": "dismissed",
+      "guard": "sentence == 5",
+      "calls": [
+        "amt_SendOfficeCommand"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:104",
+      "doc": "The office is taken away."
+    },
+    {
+      "from": "route",
+      "to": "demoted",
+      "guard": "sentence == 7",
+      "calls": [
+        "cm_RequestChangeAttribute"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:110",
+      "doc": "The title is lowered."
+    },
+    {
+      "from": "route",
+      "to": "condemned",
+      "guard": "sentence == 9 && has_office",
+      "actions": [
+        "block_term = 255"
+      ],
+      "calls": [
+        "cm_SendBlockCharacter",
+        "cm_EnqueueStagedPacket",
+        "amt_SendOfficeCommand"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:155",
+      "doc": "The office falls vacant and the execution is put on the calendar."
+    },
+    {
+      "from": "route",
+      "to": "condemned",
+      "guard": "sentence == 9",
+      "actions": [
+        "block_term = 255"
+      ],
+      "calls": [
+        "cm_SendBlockCharacter",
+        "cm_EnqueueStagedPacket"
+      ],
+      "src": "cut_ExecuteProzessPunishment.c:151",
+      "doc": "The execution is put on the calendar."
+    },
+    {
+      "from": "route",
+      "to": "waiting",
+      "src": "cut_ExecuteProzessPunishment.c:157",
+      "doc": "An unknown sentence has no effect."
+    }
+  ],
+  "notes": [
+    "The execution time is set near line 140 (one day later, at 10:00). The method is random among five (line 145)."
+  ]
+}

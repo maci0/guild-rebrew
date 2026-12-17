@@ -1,0 +1,304 @@
+{
+  "id": "ui-d2-building-menu",
+  "title": "Building menu (construct a new building)",
+  "level": 3,
+  "parent": "ui-d2-world-hud-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Build menu of the town view. The left window holds category buttons, the right window the buildable types of the selected category with their price. Clicking an affordable type hides the form and starts placement; a placed building sends command 0x0d and closes the menu.",
+  "stateVar": "d2_BuildMenuSelectedCategory",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c",
+      "function": "d2_ShowBuildingMenu",
+      "module": "GOLDTL",
+      "va": "0x00599350",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutFlag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x40) != 0."
+    },
+    {
+      "name": "category",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 9,
+      "doc": "d2_BuildMenuSelectedCategory, a global that survives between openings."
+    },
+    {
+      "name": "shownCategory",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Category whose type list is currently built (local)."
+    },
+    {
+      "name": "clickedCategory",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "max": 9,
+      "doc": "Category of the clicked button, action code minus 0x6d4."
+    },
+    {
+      "name": "fundsOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Category 3 (public buildings): d2_CheckFundsAndNotify on the public treasury. Other categories: gm_CheckEntityStock on the player."
+    },
+    {
+      "name": "placed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "lc_GebaeudeAusrichten returned a placement object."
+    },
+    {
+      "name": "treasuryMode",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_HudTreasuryCitySlot: the HUD shows the city treasury."
+    },
+    {
+      "name": "built",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Command 0x0d was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "frame",
+      "label": "Frame",
+      "doc": "One pass of the menu frame loop."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "cat-btn",
+      "label": "Category button clicked",
+      "doc": "d2_DialogButtonAction in 0x6d4 to 0x6dd."
+    },
+    {
+      "id": "type-btn",
+      "label": "Building type clicked",
+      "doc": "d2_DialogButtonAction in 0x427 to 0x47f; the type is the action minus 0x427."
+    },
+    {
+      "id": "returned",
+      "label": "Placement returns",
+      "doc": "The 3D placement step has ended, with or without a chosen spot."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Tutorial gate",
+      "doc": "The player pressed the build button; the tutorial may still forbid building at this point."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned: build menu not allowed",
+      "kind": "final",
+      "doc": "The tutorial has not unlocked building yet, so the menu does not appear."
+    },
+    {
+      "id": "rebuild",
+      "label": "Type list out of date",
+      "doc": "category differs from shownCategory. The same frame clears window 3 and adds one element per type of the category."
+    },
+    {
+      "id": "open",
+      "label": "Menu open",
+      "doc": "Loop flags 0x657c7. Text 0x17eb."
+    },
+    {
+      "id": "placing",
+      "label": "In lc_GebaeudeAusrichten (form hidden)",
+      "doc": "The player positions and rotates the building in the 3D view."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "d2_HudTreasuryCitySlot = 0 and tutorial input 0xe is dispatched again.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!tutFlag",
+      "calls": [
+        "d2_TutorialAllowsFlag"
+      ],
+      "src": "0x0059936a",
+      "doc": "The tutorial script has not reached the step that allows building, so the click on the build button is ignored."
+    },
+    {
+      "from": "entry",
+      "to": "rebuild",
+      "event": "call",
+      "actions": [
+        "shownCategory = -1"
+      ],
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_LoadForm",
+        "d2_CreateWindowScrollbar",
+        "d2_AddElementToWindow"
+      ],
+      "doc": "Category buttons 1, 3, 4, 6, 7, 8 and 9 are created (2 and 5 are skipped). Button 3 is disabled unless the player type byte is 0x0f or 0x0a; button 7 is disabled unless the occupation code is 0x34 to 0x39.",
+      "src": "0x0059938e"
+    },
+    {
+      "from": "rebuild",
+      "to": "open",
+      "event": "frame",
+      "actions": [
+        "shownCategory = category",
+        "treasuryMode = category == 3"
+      ],
+      "calls": [
+        "d2_ClearWindowChildren",
+        "gm_FindPublicTreasury",
+        "gm_GetBuildingTypeCategory",
+        "gm_CanBuildBuildingType",
+        "gm_CalcBuildingCost",
+        "d2_FormatCurrencyString"
+      ],
+      "doc": "The right window is filled with the buildings of the chosen category. gm_CanBuildBuildingType 1 adds a clickable type with price unless its prototype category is 0x0f or 6; result 2 adds a locked placeholder (image 0x4fb).",
+      "src": "0x00599603"
+    },
+    {
+      "from": "open",
+      "to": "rebuild",
+      "event": "cat-btn",
+      "guard": "clickedCategory != category",
+      "actions": [
+        "category = clickedCategory"
+      ],
+      "src": "0x00599603",
+      "doc": "The player picks another building category; its list of building types has to be drawn."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cat-btn",
+      "src": "0x00599603",
+      "doc": "The player clicked the category that is already shown; nothing changes."
+    },
+    {
+      "from": "open",
+      "to": "placing",
+      "event": "type-btn",
+      "guard": "fundsOk",
+      "calls": [
+        "gm_CalcBuildingCost",
+        "d2_CheckFundsAndNotify",
+        "gm_CheckEntityStock",
+        "d2_SetFormVisibility",
+        "lc_GebaeudeAusrichten"
+      ],
+      "src": "0x00599983",
+      "doc": "The player chose a building type and can afford it. The menu hides so the building outline can be placed in the town."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "type-btn",
+      "calls": [
+        "gm_CalcBuildingCost",
+        "d2_CheckFundsAndNotify",
+        "gm_CheckEntityStock"
+      ],
+      "doc": "Not enough money: only the highlight moves to the clicked element.",
+      "src": "0x00599963"
+    },
+    {
+      "from": "placing",
+      "to": "closed",
+      "event": "returned",
+      "guard": "placed",
+      "actions": [
+        "built = 1",
+        "treasuryMode = 0"
+      ],
+      "calls": [
+        "d3_TransformPoint",
+        "d3_ComputeObjectYawToTarget",
+        "cm_SendCopyEntityData",
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "Command 0x0d carries type, cost, position, yaw and the placement path name. The context entity is the city for category 3, else the player.",
+      "src": "0x00599a78"
+    },
+    {
+      "from": "placing",
+      "to": "open",
+      "event": "returned",
+      "guard": "!placed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "src": "0x00599a8f",
+      "doc": "The player aborted the placement, so the menu comes back."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "actions": [
+        "treasuryMode = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "src": "0x00599aa7",
+      "doc": "The player right clicks to leave the build menu without building."
+    },
+    {
+      "from": "rebuild",
+      "to": "closed",
+      "event": "rmb",
+      "actions": [
+        "treasuryMode = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "src": "0x00599aa7",
+      "doc": "The player right clicks to leave the build menu without building."
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "GOLD (0x00590a80) is 1988 bytes, GOLDTL and GOLDDETL 1955; the GOLD difference was not analysed.",
+    "The decompiler dropped most call arguments for this function; constants such as the category skip list and the control layout were taken from the C body, the branch structure from the native code."
+  ]
+}

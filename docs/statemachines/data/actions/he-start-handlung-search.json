@@ -1,0 +1,190 @@
+{
+  "id": "he-start-handlung-search",
+  "title": "Handlung search: filtered iterator over the action slots",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Global iterator that action handlers use to find other action records (Handlungen) by kind, serial, house or target. he_StartHandlungSearch sets the filters and the cursor, each he_fn_Handlung call advances the cursor to the next match, and the cursor is cleared when the last used slot has been passed.",
+  "stateVar": "he_HandlungSearchCursor, he_HandlungSearchInitFlag",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartHandlungSearch.c",
+      "function": "he_StartHandlungSearch",
+      "module": "GOLDTL",
+      "va": "0x005463a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_fn_Handlung.c",
+      "function": "he_fn_Handlung",
+      "module": "GOLDTL",
+      "va": "0x005462a0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "any_used_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one of the 0x400 slots has a nonzero kind byte."
+    },
+    {
+      "name": "match_ahead",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A record matching the filters lies between the cursor and slot he_LastEventSlot (inclusive of the slot reached by stepping)."
+    },
+    {
+      "name": "filter_given",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one filter is not its wildcard value (kind 0xff, serial -1, house 0xffff, target -1)."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the call returned a record, 0 when it returned null."
+    },
+    {
+      "name": "init_flag",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HandlungSearchInitFlag (GOLDTL 0x7749dc). Set by start, cleared by the first he_fn_Handlung call so that call tests the cursor slot itself."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartHandlungSearch(n, ...)",
+      "doc": "Resets the filters, reads n (selector, value) pairs, puts the cursor on the first used slot and returns the first he_fn_Handlung() result."
+    },
+    {
+      "id": "next",
+      "label": "he_fn_Handlung()",
+      "doc": "Returns the next matching action record or 0."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No search started",
+      "doc": "No caller is currently walking the list of running actions. Globals hold whatever the previous search left."
+    },
+    {
+      "id": "at-match",
+      "label": "Cursor on a returned record",
+      "doc": "The caller is looking at one running action that fits its filter, for example another action of the same kind on the same building. he_HandlungSearchCursor (GOLDTL 0x7dc420) points at the record just returned."
+    },
+    {
+      "id": "exhausted",
+      "label": "Cursor null",
+      "doc": "The walk is over: there are no more running actions that fit the filter. he_HandlungSearchCursor = 0. Further he_fn_Handlung calls return 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "exhausted",
+      "event": "start",
+      "guard": "!any_used_slot",
+      "actions": [
+        "init_flag = 0",
+        "result = 0"
+      ],
+      "calls": [
+        "he_fn_Handlung"
+      ],
+      "doc": "A caller starts a search while no action is running at all, so it gets nothing. All 0x400 slots are empty: the cursor is set to 0 and he_fn_Handlung returns 0 at once.",
+      "src": "he_StartHandlungSearch.c:56"
+    },
+    {
+      "from": "*",
+      "to": "at-match",
+      "event": "start",
+      "guard": "match_ahead && filter_given",
+      "actions": [
+        "init_flag = 0",
+        "result = 1"
+      ],
+      "calls": [
+        "he_fn_Handlung"
+      ],
+      "doc": "A caller starts a search and gets the first running action that fits. Filters are reset to wildcards and then set from the argument pairs: selector 0 kind byte, 1 serial (+4), 2 house (+8), 3 target (+0x10). init_flag = 1 makes the first he_fn_Handlung call test the cursor slot before stepping.",
+      "src": "0x0054638d"
+    },
+    {
+      "from": "*",
+      "to": "exhausted",
+      "event": "start",
+      "actions": [
+        "init_flag = 0",
+        "result = 0"
+      ],
+      "calls": [
+        "he_fn_Handlung"
+      ],
+      "src": "0x00546385",
+      "doc": "A caller starts a search but no running action fits the filter, so it gets nothing."
+    },
+    {
+      "from": "at-match",
+      "to": "at-match",
+      "event": "next",
+      "guard": "match_ahead && filter_given",
+      "actions": [
+        "result = 1"
+      ],
+      "doc": "The caller asks for the next fitting action and there is one. Cursor steps by one record (0x14c bytes) per slot tested.",
+      "src": "0x0054638d"
+    },
+    {
+      "from": "at-match",
+      "to": "exhausted",
+      "event": "next",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "The caller asks for the next fitting action and the list ends without one. The slot at he_LastEventSlot was tested without a match; the cursor is cleared.",
+      "src": "0x00546385"
+    },
+    {
+      "from": "exhausted",
+      "to": "exhausted",
+      "event": "next",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "Asking again after the end keeps returning nothing. Null cursor: returns 0 without touching the globals.",
+      "src": "0x00546395"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "next",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "Asking for the next action without starting a search has no defined meaning. Behavior depends on the stale cursor of the previous search; callers always start first.",
+      "src": "0x005462e1"
+    }
+  ],
+  "notes": [
+    "he_fn_Handlung is SIZE_MISMATCH in all three clients; its transitions were read from GOLDTL 0x005462a0 (252 bytes, fully read). he_StartHandlungSearch is RELOC and read from C.",
+    "Native match rule per slot (0x00546334 to 0x0054636f): an empty slot never matches. A kind, serial or house filter that is set must equal the record field and marks the slot as matched. If the target filter is set, the slot matches exactly when +0x10 equals it. If the target filter is the wildcard, the slot matches only when at least one other filter marked it, so a search with no filter at all returns nothing.",
+    "he_fn_Handlung returns 0 immediately when the cursor is null, equals the address of slot he_LastEventSlot, or lies above it (0x005462e7 to 0x005462f7), and in that case does not clear the cursor. A cursor that returned the record in the last used slot therefore ends the search on the next call without the state change to a null cursor; the model folds this into exhausted.",
+    "When he_LastEventSlot is outside 0..0x3ff the function reports \"he_fn_Handlung(): invalid Handlungen_LAST\" and uses a null base, which makes every call return 0.",
+    "There is one global cursor and one filter set. A search started inside the loop of another search (for example from a callee) restarts the iterator for both.",
+    "Callers in this slice use it for duplicate checks in create handlers: selector pairs (0, kind) and (3, target building)."
+  ]
+}

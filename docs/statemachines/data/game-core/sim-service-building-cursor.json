@@ -1,0 +1,165 @@
+{
+  "id": "sim-service-building-cursor",
+  "title": "Fallback public building cursor",
+  "level": 4,
+  "parent": "gm-gebaeude-lifecycle",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "Picks a building for a character to visit. A character with a home building gets that building. Otherwise a global cursor walks the 0x100 building records round robin and returns the next building of prototype category 3, 0x16 or 0xf.",
+  "stateVar": "gm_HeadIconAllocCursor",
+  "sources": [
+    {
+      "function": "gm_FindFallbackPublicBuilding",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500480",
+      "basis": "source"
+    },
+    {
+      "function": "sim_NextServiceBuilding",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character field +0x170 is set."
+    },
+    {
+      "name": "hit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The record at the cursor is used and has category 3, 0x16 or 0xf."
+    },
+    {
+      "name": "cursor",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 256,
+      "doc": "Stored cursor (gm_HeadIconAllocCursor on the clients)."
+    },
+    {
+      "name": "idx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Building record the scan is looking at."
+    },
+    {
+      "name": "tries",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Remaining probes."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when a building is returned."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "gm_FindFallbackPublicBuilding(entity, &id, &sub)",
+      "doc": "A character needs a place to go, for example to spend free time."
+    },
+    {
+      "id": "probe",
+      "label": "test one record",
+      "doc": "The scan looks at one building record."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between calls",
+      "doc": "No scan is running. The cursor remembers where the last scan stopped so visitors spread over the town's public buildings."
+    },
+    {
+      "id": "scanning",
+      "label": "Scanning records",
+      "doc": "The game looks through the buildings for the next public one."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "request",
+      "guard": "has_home",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "sim_StartEntityQueryByType"
+      ],
+      "doc": "The character has a home and is sent there. Returns the home building. *sub is the id of the building's main object from sim_StartEntityQueryByType, or -1.",
+      "src": "sim.c:696"
+    },
+    {
+      "from": "idle",
+      "to": "scanning",
+      "event": "request",
+      "actions": [
+        "idx = cursor & 0xff",
+        "tries = 0xff"
+      ],
+      "doc": "A homeless character is sent to a public building, so the scan starts after the last one handed out.",
+      "src": "sim.c:707"
+    },
+    {
+      "from": "scanning",
+      "to": "idle",
+      "event": "probe",
+      "guard": "hit",
+      "actions": [
+        "cursor = idx + 1",
+        "ret = 1"
+      ],
+      "doc": "A public building is found and the character is sent there. *sub = -1, *id = building id.",
+      "src": "sim.c:713"
+    },
+    {
+      "from": "scanning",
+      "to": "idle",
+      "event": "probe",
+      "guard": "tries <= 1",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "255 probes without a hit. The stored cursor is unchanged.",
+      "src": "sim.c:720"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "probe",
+      "actions": [
+        "idx = (idx + 1) % 256",
+        "tries--"
+      ],
+      "doc": "This record is empty or not a public building, try the next one.",
+      "src": "sim.c:719"
+    }
+  ],
+  "notes": [
+    "The stored cursor is idx + 1 without a wrap, so it can be 0x100. The next call then reads record 0x100, one past the table, before the index wraps. The model masks the start index instead.",
+    "The symbol gm_HeadIconAllocCursor is a shared name for this cursor on the clients. The server side twin sim_NextServiceBuilding (sim.c:653) keeps it in the last dword of the unnamed block g_gap_10035410 and has no row in functions.tsv.",
+    "sim_StartEntityQueryByType maps the building category to the main object: 1 to 0x12, 2 to 0x13, 0x1d to 0xfd, 0x16 to 0x120 (sim.c:635)."
+  ]
+}

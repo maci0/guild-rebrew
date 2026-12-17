@@ -1,0 +1,322 @@
+{
+  "id": "ui-d2-talente-dialog",
+  "title": "Talente (talent training) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows one of the five talents of the local player and offers to train it for action points. The cost comes from the talent value band, minus 1 when the matching privilege is held. Button 2 starts training only in the affordable state.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTalenteDialog.c",
+      "function": "d2_RunTalenteDialog",
+      "module": "GOLDTL",
+      "va": "0x005bebe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "talent",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Third argument, talent index 0 to 4."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Talent byte at player +0x80 + talent."
+    },
+    {
+      "name": "privilege",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckPrivilege(id, player, buf) has bit 2 set. Privilege ids by talent: 0x3a, 0x1a, 0x17, 0x18, 0x19."
+    },
+    {
+      "name": "training",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x60) found a running training action."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 12,
+      "min": 0,
+      "max": 30,
+      "doc": "Action points at player +0x194."
+    },
+    {
+      "name": "cost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action point cost shown and charged."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Text id written into window 3."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Command 0x60 was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn2",
+      "label": "Button action 2 (train)",
+      "doc": "The player presses the confirm button (dialog button action 2)."
+    },
+    {
+      "id": "btn1",
+      "label": "Button action 1 (close)",
+      "doc": "The player presses the cancel button (dialog button action 1)."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry check",
+      "doc": "The player clicked one of the five talents in the character sheet."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned: talent index >= 5",
+      "kind": "final",
+      "doc": "The talent number is not one of the five talents, so nothing is shown."
+    },
+    {
+      "id": "cost",
+      "label": "Cost computed",
+      "doc": "Bands of the talent value: below 0x2a cost 1, below 0x54 cost 2, below 0x7e cost 4, below 0xa8 cost 6, below 0xd2 cost 9, else 12. The privilege subtracts 1.",
+      "kind": "choice"
+    },
+    {
+      "id": "running",
+      "label": "Open: training in progress",
+      "doc": "Text 0x16b3. Each frame the progress control shows elapsed minutes divided by the action duration."
+    },
+    {
+      "id": "maxed",
+      "label": "Open: talent at maximum",
+      "doc": "Text 0x16b2, talent value >= 0xfc."
+    },
+    {
+      "id": "offer",
+      "label": "Open: training affordable",
+      "doc": "Text 0x16b1 without privilege, 0x16b0 with privilege."
+    },
+    {
+      "id": "poor",
+      "label": "Open: not enough action points",
+      "doc": "Text 0x16b4."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Talente (talents) sheet is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "talent >= 5",
+      "src": "d2_RunTalenteDialog.c:93",
+      "doc": "An invalid talent index was passed."
+    },
+    {
+      "from": "entry",
+      "to": "cost",
+      "event": "call",
+      "actions": [
+        "cost = (value < 0x2a ? 1 : value < 0x54 ? 2 : value < 0x7e ? 4 : value < 0xa8 ? 6 : value < 0xd2 ? 9 : 12) - (privilege ? 1 : 0)"
+      ],
+      "calls": [
+        "gm_CheckPrivilege",
+        "d2_LoadForm",
+        "d2_DrawSegmentedBar"
+      ],
+      "src": "d2_RunTalenteDialog.c:106",
+      "doc": "The talent sheet opens and the training price in action points is worked out from the current talent level."
+    },
+    {
+      "from": "cost",
+      "to": "running",
+      "guard": "training",
+      "actions": [
+        "textId = 0x16b3"
+      ],
+      "src": "d2_RunTalenteDialog.c:149",
+      "doc": "The character is already training a talent, so the sheet only shows the progress."
+    },
+    {
+      "from": "cost",
+      "to": "maxed",
+      "guard": "value >= 0xfc",
+      "actions": [
+        "textId = 0x16b2"
+      ],
+      "src": "d2_RunTalenteDialog.c:152",
+      "doc": "The talent is at its maximum and cannot be trained further."
+    },
+    {
+      "from": "cost",
+      "to": "offer",
+      "guard": "points >= cost",
+      "actions": [
+        "textId = privilege ? 0x16b0 : 0x16b1"
+      ],
+      "src": "d2_RunTalenteDialog.c:158",
+      "doc": "The player has enough action points, so training is offered."
+    },
+    {
+      "from": "cost",
+      "to": "poor",
+      "actions": [
+        "textId = 0x16b4"
+      ],
+      "src": "d2_RunTalenteDialog.c:200",
+      "doc": "The player lacks the action points for this training."
+    },
+    {
+      "from": "offer",
+      "to": "closed",
+      "event": "btn2",
+      "actions": [
+        "started = 1"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData",
+        "d2_DispatchTutorialInput",
+        "d2_DestroyForm"
+      ],
+      "doc": "Charges the cost, sends command 0x60 with the talent index and reports tutorial input 0x2c.",
+      "src": "d2_RunTalenteDialog.c:216"
+    },
+    {
+      "from": "running",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTalenteDialog.c:232",
+      "doc": "The player closes the sheet."
+    },
+    {
+      "from": "maxed",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTalenteDialog.c:232",
+      "doc": "The player closes the sheet."
+    },
+    {
+      "from": "offer",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTalenteDialog.c:232",
+      "doc": "The player closes the sheet without training."
+    },
+    {
+      "from": "poor",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTalenteDialog.c:232",
+      "doc": "The player closes the sheet."
+    },
+    {
+      "from": "running",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "src": "d2_RunTalenteDialog.c:213"
+    },
+    {
+      "from": "maxed",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "src": "d2_RunTalenteDialog.c:213"
+    },
+    {
+      "from": "offer",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "src": "d2_RunTalenteDialog.c:213"
+    },
+    {
+      "from": "poor",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "Only when tp_d2_SelectedControl is 0.",
+      "src": "d2_RunTalenteDialog.c:213"
+    }
+  ],
+  "notes": [
+    "Button 2 does nothing in the running, maxed and poor states (flag stays 0).",
+    "The cost is stored in an unsigned char, so a privilege on the lowest band gives cost 0."
+  ]
+}

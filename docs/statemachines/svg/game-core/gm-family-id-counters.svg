@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 506" width="700" height="506" role="img" aria-labelledby="t d" data-machine="gm-family-id-counters" data-body="0 74 700 432">
+<title id="t">Family number counters</title><desc id="d">Two counters hand out family numbers. gm_CurrentHumanFamilyCount numbers the dynasties that own one of the 16 dynasty records (0xac bytes each, reached through gm_GetEntityTableEntry). gm_NextNonHumanFamilyId numbers all other families. gm_KillAllSpieler resets both.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="700" height="506" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · game-core · 2 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Family number counters</text>
+<line class="fa-rule" x1="24" y1="66" x2="334" y2="66"/><line class="fa-rule" x1="366" y1="66" x2="676" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="350.0" cy="66.0" r="7"/><circle cx="350.0" cy="66.0" r="2.4"/><line x1="357.0" y1="66.0" x2="360.0" y2="66.0"/><line x1="354.9" y1="70.9" x2="357.1" y2="73.1"/><line x1="350.0" y1="73.0" x2="350.0" y2="76.0"/><line x1="345.1" y1="70.9" x2="342.9" y2="73.1"/><line x1="343.0" y1="66.0" x2="340.0" y2="66.0"/><line x1="345.1" y1="61.1" x2="342.9" y2="58.9"/><line x1="350.0" y1="59.0" x2="350.0" y2="56.0"/><line x1="354.9" y1="61.1" x2="357.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M618.0,132.0 C618.0,132.0 616.2,154.0 600.0,178.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M618.0,132.0 C618.0,132.0 616.2,154.0 600.0,178.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M566.0,222.0 C566.0,246.0 566.0,269.0 566.0,292.0 C566.0,315.0 566.0,338.0 566.0,362.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M566.0,222.0 C566.0,246.0 566.0,269.0 566.0,292.0 C566.0,315.0 566.0,338.0 566.0,362.0"/>
+<rect class="fa-lbg" x="472.0" y="268.0" width="187" height="48" rx="4"/>
+<text class="fa-ev" x="565.5" y="282.0" text-anchor="middle">assign</text>
+<text class="fa-gd" x="565.5" y="296.0" text-anchor="middle">[kind == 0 &amp;&amp; human == 0xf]</text>
+<text class="fa-ac" x="565.5" y="310.0" text-anchor="middle">/ fam = human | 0x8000 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M463.0,196.9 C453.0,196.9 450.0,198.4 450.0,200.0 C450.0,201.6 453.0,203.1 463.0,203.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M463.0,196.9 C453.0,196.9 450.0,198.4 450.0,200.0 C450.0,201.6 453.0,203.1 463.0,203.1"/>
+<rect class="fa-lbg" x="279.0" y="176.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="363.0" y="190.0" text-anchor="middle">assign</text>
+<text class="fa-gd" x="363.0" y="204.0" text-anchor="middle">[kind == 0]</text>
+<text class="fa-ac" x="363.0" y="218.0" text-anchor="middle">/ fam = human | 0x8000 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M463.0,190.6 C265.0,190.6 262.0,195.3 262.0,200.0 C262.0,204.7 265.0,209.4 463.0,209.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M463.0,190.6 C265.0,190.6 262.0,195.3 262.0,200.0 C262.0,204.7 265.0,209.4 463.0,209.4"/>
+<rect class="fa-lbg" x="148.0" y="176.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="203.5" y="190.0" text-anchor="middle">assign</text>
+<text class="fa-gd" x="203.5" y="204.0" text-anchor="middle">[kind == 1]</text>
+<text class="fa-ac" x="203.5" y="218.0" text-anchor="middle">/ fam = other …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M463.0,184.3 C134.0,184.3 131.0,192.1 131.0,200.0 C131.0,207.9 134.0,215.7 463.0,215.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M463.0,184.3 C134.0,184.3 131.0,192.1 131.0,200.0 C131.0,207.9 134.0,215.7 463.0,215.7"/>
+<rect class="fa-lbg" x="24.0" y="183.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="76.0" y="197.0" text-anchor="middle">assign</text>
+<text class="fa-ac" x="76.0" y="211.0" text-anchor="middle">/ fam = 0x7fff</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M455.0,380.9 C445.0,380.9 442.0,382.4 442.0,384.0 C442.0,385.6 445.0,387.1 455.0,387.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,380.9 C445.0,380.9 442.0,382.4 442.0,384.0 C442.0,385.6 445.0,387.1 455.0,387.1"/>
+<rect class="fa-lbg" x="335.0" y="360.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="387.0" y="374.0" text-anchor="middle">assign</text>
+<text class="fa-gd" x="387.0" y="388.0" text-anchor="middle">[kind == 0]</text>
+<text class="fa-ac" x="387.0" y="402.0" text-anchor="middle">/ fam = 0xffff</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M455.0,374.6 C321.0,374.6 318.0,379.3 318.0,384.0 C318.0,388.7 321.0,393.4 455.0,393.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,374.6 C321.0,374.6 318.0,379.3 318.0,384.0 C318.0,388.7 321.0,393.4 455.0,393.4"/>
+<rect class="fa-lbg" x="204.0" y="360.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="259.5" y="374.0" text-anchor="middle">assign</text>
+<text class="fa-gd" x="259.5" y="388.0" text-anchor="middle">[kind == 1]</text>
+<text class="fa-ac" x="259.5" y="402.0" text-anchor="middle">/ fam = other …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M455.0,368.3 C190.0,368.3 187.0,376.1 187.0,384.0 C187.0,391.9 190.0,399.7 455.0,399.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M455.0,368.3 C190.0,368.3 187.0,376.1 187.0,384.0 C187.0,391.9 190.0,399.7 455.0,399.7"/>
+<rect class="fa-lbg" x="80.0" y="367.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="132.0" y="381.0" text-anchor="middle">assign</text>
+<text class="fa-ac" x="132.0" y="395.0" text-anchor="middle">/ fam = 0x7fff</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M531.0,54.0 C531.0,76.0 531.0,95.5 531.0,115.0 C531.0,134.5 531.0,154.0 531.0,178.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M531.0,54.0 C531.0,76.0 531.0,95.5 531.0,115.0 C531.0,134.5 531.0,154.0 531.0,178.0"/>
+<rect class="fa-lbg" x="482.0" y="98.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="531.0" y="112.0" text-anchor="middle">reset</text>
+<text class="fa-ac" x="531.0" y="126.0" text-anchor="middle">/ human = 0 …</text>
+</g>
+<circle class="fa-dot" cx="618" cy="124" r="6"/>
+<g class="fa-any"><rect x="489" y="24" width="84" height="30" rx="15"/><text x="531" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="open">
+<rect x="463" y="178" width="205" height="44" rx="22"/>
+<text x="565.5" y="205" text-anchor="middle">Dynasty records left</text>
+</g>
+<g class="fa-state" data-id="full">
+<rect x="455" y="362" width="221" height="44" rx="22"/>
+<text x="565.5" y="389" text-anchor="middle">All 16 dynasties taken</text>
+</g>
+</g></svg>

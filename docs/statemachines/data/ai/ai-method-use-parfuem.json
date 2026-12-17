@@ -1,0 +1,312 @@
+{
+  "id": "ai-method-use-parfuem",
+  "title": "AI method 0x23 Use Parfuem",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x23: use a perfume (Parfuem). The pick callback only accepts a nested request of type 1 with request code 3. The run callback uses the item and stores four scaled effect values in g_10099d0.",
+  "sources": [
+    {
+      "function": "ai_StartUseParfuem",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseParfuem.c",
+      "module": "GOLDTL",
+      "va": "0x0049bba0",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseParfuem",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseParfuem.c",
+      "module": "GOLDTL",
+      "va": "0x0049bbc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "item_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities finds the item named in args[1] in the entity inventory (entity+0x178)."
+    },
+    {
+      "name": "def_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupSpecialObject returns a definition."
+    },
+    {
+      "name": "use_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_UseSpecialObject returns 1."
+    },
+    {
+      "name": "effect_direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "Req.effect_direction after gm_UseSpecialObject. The function does not initialise it."
+    },
+    {
+      "name": "effect_scale_x2",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Twice the factor applied to am_MethodEffectValues[ctx[4]*37 + 0,2,4,6] * def[3]: 2 for +1.0, -1 for -0.5, 0 when the globals stay unchanged."
+    },
+    {
+      "name": "req_type",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "First byte of the fourth argument (request record type)."
+    },
+    {
+      "name": "req_code",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Third argument (request code from ai_SelectBestMethod)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseParfuem. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunUseParfuem. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseParfuem()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunUseParfuem()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-req",
+      "label": "Request is type 1 with code 3?",
+      "kind": "choice",
+      "doc": "The perfume method never starts on its own. It only answers another method that asks for an owned object to be used (record type 1, request code 3)."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x23)",
+      "value": "0x23",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-item",
+      "label": "Item and definition present?",
+      "kind": "choice",
+      "doc": "The run step looks for the chosen object in the actor's inventory and for its special object definition."
+    },
+    {
+      "id": "r-use",
+      "label": "gm_UseSpecialObject",
+      "doc": "The character uses its perfume. callback_arg0 and callback_arg1 come from ctx[1] and ctx[2].",
+      "kind": "choice"
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseParfuem.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseParfuem.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseParfuem.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseParfuem.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-req",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseParfuem.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-item",
+      "event": "run",
+      "src": "ai_RunUseParfuem.c:20",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-req",
+      "to": "selected",
+      "guard": "req_type == 1 && req_code == 3",
+      "actions": [
+        "ret = 35"
+      ],
+      "returns": "35",
+      "src": "ai_StartUseParfuem.c:7",
+      "doc": "Another method asked for exactly this kind of use, so the perfume method offers itself."
+    },
+    {
+      "from": "c-req",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartUseParfuem.c:9",
+      "doc": "Any other call, including the top-level decision loop, is refused."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!item_found",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseParfuem.c:28",
+      "doc": "The object is no longer in the actor's inventory, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!def_found",
+      "calls": [
+        "gm_LookupSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseParfuem.c:52",
+      "doc": "The object has no special object definition, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "r-use",
+      "src": "ai_RunUseParfuem.c:32",
+      "doc": "Object and definition are present, so the actor uses the object."
+    },
+    {
+      "from": "r-use",
+      "to": "run-failed",
+      "guard": "!use_ok",
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseParfuem.c:52",
+      "doc": "The object could not be used, so the action fails."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == 1",
+      "actions": [
+        "run_ret = 0x23",
+        "effect_scale_x2 = 2"
+      ],
+      "returns": "0x23",
+      "src": "ai_RunUseParfuem.c:37",
+      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == -1",
+      "actions": [
+        "run_ret = 0x23",
+        "effect_scale_x2 = -1"
+      ],
+      "returns": "0x23",
+      "src": "ai_RunUseParfuem.c:44",
+      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "actions": [
+        "run_ret = 0x23",
+        "effect_scale_x2 = 0"
+      ],
+      "returns": "0x23",
+      "src": "ai_RunUseParfuem.c:49",
+      "doc": "The object was used without a reported direction. The action still counts as executed."
+    }
+  ],
+  "notes": [
+    "ai_StartUseParfuem never runs at top level with success: ai_SelectEntityMethod passes request code 0."
+  ]
+}

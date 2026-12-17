@@ -1,0 +1,353 @@
+{
+  "id": "ai-start-baumeister",
+  "title": "AI method 0x2f Baumeister (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x2f: the town master builder (Baumeister, office code 0xa at +0x166) spends town funds. It repairs a damaged category 3 town building through sub-method 0xf, or with a 1 in 8 chance upgrades a wall or tower or prepares a new build site.",
+  "sources": [
+    {
+      "function": "ai_StartBaumeister",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBaumeister.c",
+      "module": "GOLDTL",
+      "va": "0x0049e1e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "game_time",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "gm_GameTime.a."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "office",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "Entity byte +0x166. Must be 0xa."
+    },
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "hall_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetGuildHall(1) returns a building."
+    },
+    {
+      "name": "funds",
+      "role": "input",
+      "type": "int",
+      "init": 200000,
+      "doc": "gm_SumQueryEntryValues over object 0x115 of that building."
+    },
+    {
+      "name": "rnd3000",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2999,
+      "doc": "gm_RandomMod(3000)."
+    },
+    {
+      "name": "damaged",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A category 3 building without flag 4 at +0x5a has condition byte +0x5c below gm_RandomMod(0x40)+0x25."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 15,
+      "doc": "Return value of ai_SelectBestMethod(0xf, entity, 0, ...) for that building."
+    },
+    {
+      "name": "rnd8",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(8)."
+    },
+    {
+      "name": "free_other",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A category 3 building of a type other than 9 and 10 exists with flag bits 0x41 clear."
+    },
+    {
+      "name": "free_type9",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 9 building exists with flag bits 0x41 clear."
+    },
+    {
+      "name": "site_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_PrepareBuildSite(0, entity, 1, {a 8, b 1}, ..., 1) returns nonzero."
+    },
+    {
+      "name": "upgrade_to",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "9": "9",
+        "10": "10",
+        "8": "8 new site"
+      },
+      "doc": "Value written to out1.a on the 0x2f paths."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartBaumeister. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartBaumeister()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-pre",
+      "label": "Baumeister at top level, time >= 4?",
+      "kind": "choice",
+      "doc": "Only the town's master builder (office code 0xa) acts here, from time unit 4 on and only from the top-level loop."
+    },
+    {
+      "id": "c-hall",
+      "label": "Hall found?",
+      "kind": "choice",
+      "doc": "The town funds are kept in object 0x115 of the hall returned by gm_GetGuildHall(1)."
+    },
+    {
+      "id": "c-funds",
+      "label": "Funds >= (rnd + 1000) * 32?",
+      "kind": "choice",
+      "doc": "The Baumeister only spends when the town funds exceed a random reserve between 32000 and 128000."
+    },
+    {
+      "id": "c-scan",
+      "label": "Scan 0x100 buildings",
+      "doc": "For every damaged building the repair request is tried: b1 = {type 4, building id, 1, d 50, 30 or 10 by condition < 0x21, < 0x42, else}, b2 = {type 1, fund object id, funds, d 1}.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-roll",
+      "label": "1 in 8 roll",
+      "kind": "choice",
+      "doc": "Beyond repairs the Baumeister starts a building project only one time in eight."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x2f or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBaumeister.c:31",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBaumeister.c:31",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-pre",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartBaumeister.c:31",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "game_time < 4 || busy != 0 || office != 0xa || a1 != 0",
+      "returns": "0",
+      "src": "ai_StartBaumeister.c:45",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-hall",
+      "src": "ai_StartBaumeister.c:45",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-hall",
+      "to": "rejected",
+      "guard": "!hall_found",
+      "calls": [
+        "gm_GetGuildHall"
+      ],
+      "returns": "0",
+      "src": "ai_StartBaumeister.c:49",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-hall",
+      "to": "c-funds",
+      "src": "ai_StartBaumeister.c:49",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-funds",
+      "to": "rejected",
+      "guard": "funds < (rnd3000 + 1000) * 32",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_SumQueryEntryValues",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartBaumeister.c:54",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-funds",
+      "to": "c-scan",
+      "src": "ai_StartBaumeister.c:58",
+      "doc": "The funds are sufficient. The town buildings are inspected."
+    },
+    {
+      "from": "c-scan",
+      "to": "selected",
+      "guard": "damaged && sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "First building whose repair sub-method is accepted ends the scan.",
+      "src": "ai_StartBaumeister.c:78"
+    },
+    {
+      "from": "c-scan",
+      "to": "c-roll",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartBaumeister.c:102",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-roll",
+      "to": "rejected",
+      "guard": "rnd8 != 0",
+      "returns": "0",
+      "src": "ai_StartBaumeister.c:103",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "free_other",
+      "actions": [
+        "upgrade_to = 9",
+        "ret = 0x2f"
+      ],
+      "returns": "0x2f",
+      "doc": "The master builder will have a wall or tower of the town upgraded. out2 names the last such building found.",
+      "src": "ai_StartBaumeister.c:106"
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "free_type9",
+      "actions": [
+        "upgrade_to = 10",
+        "ret = 0x2f"
+      ],
+      "returns": "0x2f",
+      "src": "ai_StartBaumeister.c:115",
+      "doc": "No other building is free but a type 9 building is: it is upgraded to type 10."
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "guard": "site_ok",
+      "actions": [
+        "upgrade_to = 8",
+        "ret = 0x2f"
+      ],
+      "calls": [
+        "ai_PrepareBuildSite"
+      ],
+      "returns": "0x2f",
+      "src": "ai_StartBaumeister.c:132",
+      "doc": "Nothing can be upgraded, but a site for a new type 8 building was found."
+    },
+    {
+      "from": "c-roll",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartBaumeister.c:138",
+      "doc": "Nothing to upgrade and no site for a new building."
+    }
+  ],
+  "notes": [
+    "ai_StartBaumeister exists in GOLDTL and GOLDDETL only.",
+    "The build site request leaves b1.kind unwritten in the code (comment at ai_StartBaumeister.c:27).",
+    "The building type meanings (9, 10, 8) are not named in the code."
+  ]
+}

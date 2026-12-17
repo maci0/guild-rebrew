@@ -1,0 +1,321 @@
+{
+  "id": "ui-d2-geldleihe-wechsel-dialog",
+  "title": "Geldleihe Wechsel dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Wechsel (bill of exchange) desk of the Geldleihe (money lender). The player picks a money item from the lender's store and then a target town; the pair is confirmed in a nested dialog. While a transfer Handlung runs, no new one can be started.",
+  "stateVar": "running Handlung 0x27 and the two list selections",
+  "sources": [
+    {
+      "function": "d2_RunGeldleiheWechselDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGeldleiheWechselDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a6880",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "transfer_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A Handlung of type 0x27 exists for this building."
+    },
+    {
+      "name": "confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ConfirmExchangeGoods returned nonzero."
+    },
+    {
+      "name": "started",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Confirmed transfers."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunGeldleiheWechselDialog(obj)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "pick-item",
+      "label": "Tick an item in the store grid",
+      "doc": "d2_PopulateInventoryGrid reports a selected store row."
+    },
+    {
+      "id": "unpick-item",
+      "label": "Untick the item",
+      "doc": "No store row is selected any more."
+    },
+    {
+      "id": "pick-town",
+      "label": "Tick a town row",
+      "doc": "d2_FindSelectedListRow reports a selected town."
+    },
+    {
+      "id": "click-fees",
+      "label": "First row button",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-exchange",
+      "label": "Second row button",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-running",
+      "label": "Transfer running?",
+      "kind": "choice",
+      "doc": "The status line shows either the running transfer's target town (text 0x1901) or that none runs (0x1903)."
+    },
+    {
+      "id": "no-item",
+      "label": "No item picked",
+      "doc": "The town rows are disabled until a store item is ticked."
+    },
+    {
+      "id": "item",
+      "label": "Item picked",
+      "doc": "The town rows are enabled; ticking a town asks for confirmation."
+    },
+    {
+      "id": "busy",
+      "label": "Transfer under way",
+      "doc": "The store grid is not refreshed and a town tick has no effect."
+    },
+    {
+      "id": "in-confirm",
+      "label": "d2_ConfirmExchangeGoods",
+      "doc": "The nested confirmation for item and town is open."
+    },
+    {
+      "id": "in-fees",
+      "label": "d2_RunWechselGebuehrenDialog",
+      "doc": "The fee setting dialog is open."
+    },
+    {
+      "id": "in-exchange",
+      "label": "d2_ShowMoneyExchangeDialog",
+      "doc": "The money exchange dialog is open."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "Counters are reset, the form destroyed and the camera mode ended."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-running",
+      "event": "open",
+      "actions": [
+        "started = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "gm_SumContainerCredits",
+        "d2_PopulateGeldleiheRows"
+      ],
+      "doc": "The desk opens with up to four town rows. Text 0x190a appears when the lender holds no money.",
+      "src": "d2_RunGeldleiheWechselDialog.c:150"
+    },
+    {
+      "from": "c-running",
+      "to": "busy",
+      "guard": "transfer_running",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "A transfer from this lender is already on its way.",
+      "src": "d2_RunGeldleiheWechselDialog.c:198"
+    },
+    {
+      "from": "c-running",
+      "to": "no-item",
+      "doc": "No transfer runs, so a new one can be set up.",
+      "src": "d2_RunGeldleiheWechselDialog.c:220"
+    },
+    {
+      "from": "no-item",
+      "to": "item",
+      "event": "pick-item",
+      "calls": [
+        "d2_PopulateInventoryGrid",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The player ticks the money to send.",
+      "src": "d2_RunGeldleiheWechselDialog.c:221"
+    },
+    {
+      "from": "item",
+      "to": "no-item",
+      "event": "unpick-item",
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The player unticks the money.",
+      "src": "d2_RunGeldleiheWechselDialog.c:246"
+    },
+    {
+      "from": "item",
+      "to": "in-confirm",
+      "event": "pick-town",
+      "calls": [
+        "d2_FindSelectedListRow",
+        "ResetDisplayCounters",
+        "d2_ConfirmExchangeGoods"
+      ],
+      "doc": "The player ticks the target town.",
+      "src": "d2_RunGeldleiheWechselDialog.c:226"
+    },
+    {
+      "from": "in-confirm",
+      "to": "c-running",
+      "event": "sub-closed",
+      "guard": "confirmed",
+      "actions": [
+        "started++"
+      ],
+      "doc": "The transfer was confirmed; all ticks are cleared.",
+      "src": "d2_RunGeldleiheWechselDialog.c:232"
+    },
+    {
+      "from": "in-confirm",
+      "to": "item",
+      "event": "sub-closed",
+      "doc": "The player backed out; the ticks stay.",
+      "src": "d2_RunGeldleiheWechselDialog.c:226"
+    },
+    {
+      "from": "no-item",
+      "to": "in-fees",
+      "event": "click-fees",
+      "calls": [
+        "d2_RunWechselGebuehrenDialog"
+      ],
+      "doc": "The owner opens the fee settings.",
+      "src": "d2_RunGeldleiheWechselDialog.c:298"
+    },
+    {
+      "from": "item",
+      "to": "in-fees",
+      "event": "click-fees",
+      "calls": [
+        "d2_RunWechselGebuehrenDialog"
+      ],
+      "doc": "The owner opens the fee settings.",
+      "src": "d2_RunGeldleiheWechselDialog.c:298"
+    },
+    {
+      "from": "busy",
+      "to": "in-fees",
+      "event": "click-fees",
+      "calls": [
+        "d2_RunWechselGebuehrenDialog"
+      ],
+      "doc": "The owner opens the fee settings.",
+      "src": "d2_RunGeldleiheWechselDialog.c:298"
+    },
+    {
+      "from": "no-item",
+      "to": "in-exchange",
+      "event": "click-exchange",
+      "calls": [
+        "d2_ShowMoneyExchangeDialog"
+      ],
+      "doc": "The player opens the money exchange from the desk before picking any money to send.",
+      "src": "d2_RunGeldleiheWechselDialog.c:301"
+    },
+    {
+      "from": "item",
+      "to": "in-exchange",
+      "event": "click-exchange",
+      "calls": [
+        "d2_ShowMoneyExchangeDialog"
+      ],
+      "doc": "The player opens the money exchange while money to send is picked.",
+      "src": "d2_RunGeldleiheWechselDialog.c:301"
+    },
+    {
+      "from": "busy",
+      "to": "in-exchange",
+      "event": "click-exchange",
+      "calls": [
+        "d2_ShowMoneyExchangeDialog"
+      ],
+      "doc": "The player opens the money exchange while a transfer is still under way.",
+      "src": "d2_RunGeldleiheWechselDialog.c:301"
+    },
+    {
+      "from": "in-fees",
+      "to": "c-running",
+      "event": "sub-closed",
+      "doc": "Back at the desk; the running transfer is looked up again.",
+      "src": "d2_RunGeldleiheWechselDialog.c:197"
+    },
+    {
+      "from": "in-exchange",
+      "to": "c-running",
+      "event": "sub-closed",
+      "doc": "Back at the desk; the running transfer is looked up again.",
+      "src": "d2_RunGeldleiheWechselDialog.c:197"
+    },
+    {
+      "from": "no-item",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunGeldleiheWechselDialog.c:216"
+    },
+    {
+      "from": "item",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunGeldleiheWechselDialog.c:216"
+    },
+    {
+      "from": "busy",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunGeldleiheWechselDialog.c:216"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Scroll arrows (button actions 3 and 4) move the town and store lists by 0x4c pixels; they appear only with more than four rows (lines 252 to 294).",
+    "GOLD has a larger body (2339 bytes, status SIZE_MISMATCH) behind the WECHSEL_ macros; this machine follows the GoldTL and GoldDETL body (RELOC) and the GOLD differences were not read.",
+    "Loop flags 0x677c7."
+  ]
+}

@@ -1,0 +1,151 @@
+{
+  "id": "he-update-event0a0",
+  "title": "Zigeuner event 0xa0: circus theatre performance",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Run handler of action kind 0xa0. State 0 announces the performance at the Zirkuszelt (circus tent) and starts its gfx script, state 1 awards the bonus and asks for the end of the action.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_UpdateEvent0a0.c",
+      "function": "he_UpdateEvent0a0",
+      "module": "GOLDTL",
+      "va": "0x0057cbc0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus reports it done."
+    },
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78."
+    },
+    {
+      "name": "stage_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building (gm_SearchTable67 of +0x10) and its object 0x27f exist."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    },
+    {
+      "id": "cancel",
+      "label": "cancel (-1 / -2)",
+      "doc": "action_state is set to -1 or -2 from outside (cm_ExSetHE or a cancel request)."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Announce and start show",
+      "value": "0",
+      "doc": "A theatre performance at the Zirkuszelt (circus tent) is due. The owner gets a quick-jump message and the stage show script starts."
+    },
+    {
+      "id": "s1",
+      "label": "1 Award bonus",
+      "value": "1",
+      "doc": "The show is running. When its time is up the owner receives the bonus for the performance."
+    },
+    {
+      "id": "end",
+      "label": "-1 / -2 End requested",
+      "value": "-1, -2",
+      "doc": "End or cancel was requested. The next handler call cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The performance is over. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!cmd_done",
+      "src": "he_UpdateEvent0a0.c:42",
+      "doc": "The previous state change has not been confirmed by the server yet, so the show does not start."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "he_MessageBoxQuickjump",
+        "evt_LoadGfxScript",
+        "evt_CallScriptFunction",
+        "gm_AddTime"
+      ],
+      "doc": "The theatre performance starts, the owner is told, and the show runs for two hours. gm_AddTime(+0x52, 2, 0, 0). The message 0x4205 and the script locations/zirkuszelt/theaterauffuehrung.esc are only used when stage_found.",
+      "src": "he_UpdateEvent0a0.c:82"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!cmd_done || hold",
+      "src": "he_UpdateEvent0a0.c:42",
+      "doc": "The state change is still unconfirmed or the record is on hold: the bonus waits."
+    },
+    {
+      "from": "s1",
+      "to": "end",
+      "event": "step",
+      "calls": [
+        "he_AwardEvent0a0Bonus",
+        "cm_SendSetHE"
+      ],
+      "doc": "The show is over and the owner gets the money it brought in. he_AwardEvent0a0Bonus pays, then cm_SendSetHE(-1).",
+      "src": "he_UpdateEvent0a0.c:87"
+    },
+    {
+      "from": "end",
+      "to": "end",
+      "event": "step",
+      "guard": "!cmd_done",
+      "src": "he_UpdateEvent0a0.c:42",
+      "doc": "The end request has not been confirmed yet."
+    },
+    {
+      "from": "end",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_UpdateEvent0a0.c:45",
+      "doc": "The performance is over and its record is removed."
+    },
+    {
+      "from": "*",
+      "to": "end",
+      "event": "cancel",
+      "src": "he_UpdateEvent0a0.c:44",
+      "doc": "Another part of the game cancels the action (the record owner no longer exists, the building is gone or the player aborted). The handler sees -1 or -2 on its next call."
+    }
+  ],
+  "notes": [
+    "Start handler he_InitEvent0a0 (he_RegisterZigeunerHandlers.c:22) belongs to another part."
+  ]
+}

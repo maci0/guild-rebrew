@@ -1,0 +1,382 @@
+{
+  "id": "ai-start-use-dynasty-object",
+  "title": "AI method 0x20 UseObject (Dynastie) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Pick callback of computer player method 0x20: use an object that serves the family (Dynastie). Parents of a young child use objects 0x162..0x164 on the child, an unmarried actor uses 0x167 on the person it is courting or 0x170 to find a partner. Missing objects are bought through a sub-method.",
+  "sources": [
+    {
+      "function": "ai_StartUseDynastyObject",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseDynastyObject.c",
+      "module": "GOLDTL",
+      "va": "0x0049adb0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "young_child",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "One of the five child records has profession_type below 0x28."
+    },
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Partner id at +0x5c is -1."
+    },
+    {
+      "name": "courting",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An active action 0x41 names the actor (+0xac)."
+    },
+    {
+      "name": "partner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The other party of that action resolves."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Counts.blocked."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Counts.free: owned usable objects."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod."
+    },
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of candidate objects."
+    },
+    {
+      "name": "object",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "354": "0x162..0x164 child objects",
+        "359": "0x167 courting object",
+        "368": "0x170 partner search object"
+      },
+      "doc": "First candidate object id."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseDynastyObject. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseDynastyObject()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-family",
+      "label": "Family situation",
+      "doc": "The actor's family decides which objects make sense: a young child, a running courtship, or no partner at all.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "doc": "The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-buy",
+      "label": "Delegate: buy a candidate object",
+      "doc": "a = {type 2, object id, 1, f 0.05}, b = {type 7, actor id, 1}, request code 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-use",
+      "label": "switch (object id)",
+      "doc": "The owned object decides the target: none for 0x170, the courted person for 0x167, the child for 0x162..0x164.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-search",
+      "label": "Delegate: partner search",
+      "doc": "The use of object 0x170 is offered to the method table (the perfume method answers request code 3).",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x20 or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseDynastyObject.c:40",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseDynastyObject.c:40",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseDynastyObject.c:40",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || kind != 0",
+      "returns": "0",
+      "src": "ai_StartUseDynastyObject.c:61",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-top",
+      "to": "c-family",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "ai_StartUseDynastyObject.c:77",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-family",
+      "to": "c-slots",
+      "guard": "young_child",
+      "actions": [
+        "n = 3",
+        "object = 0x162"
+      ],
+      "doc": "There is a young child, so the three child objects are candidates.",
+      "src": "ai_StartUseDynastyObject.c:86"
+    },
+    {
+      "from": "c-family",
+      "to": "rejected",
+      "guard": "!single",
+      "returns": "0",
+      "doc": "A married actor without a young child has no use for family objects.",
+      "src": "ai_StartUseDynastyObject.c:113"
+    },
+    {
+      "from": "c-family",
+      "to": "rejected",
+      "guard": "courting && !partner_ok",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "returns": "0",
+      "doc": "The courted person no longer exists.",
+      "src": "ai_StartUseDynastyObject.c:97"
+    },
+    {
+      "from": "c-family",
+      "to": "c-slots",
+      "guard": "courting",
+      "actions": [
+        "n = 1",
+        "object = 0x167"
+      ],
+      "doc": "The actor is courting someone (action 0x41), so the courting object is the candidate.",
+      "src": "ai_StartUseDynastyObject.c:99"
+    },
+    {
+      "from": "c-family",
+      "to": "c-slots",
+      "actions": [
+        "n = 1",
+        "object = 0x170"
+      ],
+      "doc": "The actor is single and not courting, so the partner search object is the candidate.",
+      "src": "ai_StartUseDynastyObject.c:107"
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == n",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "doc": "No room for the object, or all candidates are blocked.",
+      "src": "ai_StartUseDynastyObject.c:118"
+    },
+    {
+      "from": "c-slots",
+      "to": "c-buy",
+      "guard": "cnt_total < 6 && cnt_free == 0",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The actor owns none of the candidates and has a free slot.",
+      "src": "ai_StartUseDynastyObject.c:128"
+    },
+    {
+      "from": "c-slots",
+      "to": "c-use",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The actor owns a candidate and picks one at random.",
+      "src": "ai_StartUseDynastyObject.c:155"
+    },
+    {
+      "from": "c-buy",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A purchase method takes the request and is returned in place of 0x20.",
+      "src": "ai_StartUseDynastyObject.c:139"
+    },
+    {
+      "from": "c-buy",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method can buy the object now.",
+      "src": "ai_StartUseDynastyObject.c:142"
+    },
+    {
+      "from": "c-use",
+      "to": "c-search",
+      "guard": "object == 0x170",
+      "doc": "The partner search object has no target and is handed to a sub-method with request code 3.",
+      "src": "ai_StartUseDynastyObject.c:187"
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "object == 0x167 || object == 0x162",
+      "actions": [
+        "ret = 0x20"
+      ],
+      "returns": "0x20",
+      "doc": "The object is used on the courted person or on the child (record type 7).",
+      "src": "ai_StartUseDynastyObject.c:196"
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Default case for an unexpected object id.",
+      "src": "ai_StartUseDynastyObject.c:182"
+    },
+    {
+      "from": "c-search",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A method takes the use request.",
+      "src": "ai_StartUseDynastyObject.c:188"
+    },
+    {
+      "from": "c-search",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "No method takes the use request.",
+      "src": "ai_StartUseDynastyObject.c:190"
+    }
+  ],
+  "notes": [
+    "The first loop at lines 71..76 tests the age word +0xa and its result is overwritten by the second loop.",
+    "Object names are not in the code. The roles given here follow from the targets the code assigns."
+  ]
+}

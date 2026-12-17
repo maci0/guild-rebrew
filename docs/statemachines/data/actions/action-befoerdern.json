@@ -1,0 +1,462 @@
+{
+  "id": "action-befoerdern",
+  "title": "Befoerdern (promote worker) action (kind 0x32)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs Befoerdern (promote an employee), kind 0x32. It applies the role change, waits for that command, stops the character's running script, then destroys and respawns the character model at the same place with the promotion effect and clears the entity's busy bit 0x1000000 at +0x1cc. Kind 0x32 is HE_BEFOERDERN (promote) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunBefoerdern.c",
+      "function": "he_RunBefoerdern",
+      "module": "GOLDTL",
+      "va": "0x00566360",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartBefoerdern.c",
+      "function": "he_StartBefoerdern",
+      "module": "GOLDTL",
+      "va": "0x005662a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (action+0x78): this peer holds a copy of the record and does not drive it."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (action+0x78) is set on this peer."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x32 record targets the same entity (+0xac)."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the entity."
+    },
+    {
+      "name": "other_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entity has a character instance whose +0x2c differs from the table 67 entry of +0x10. The handler returns without work."
+    },
+    {
+      "name": "role_cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0xb0 is -1 or cm_GetCommandStatus(+0xb0) != 0."
+    },
+    {
+      "name": "has_character",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "entity->character_instance != 0."
+    },
+    {
+      "name": "script_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "character+0x28 == -1: no script is attached to the character."
+    },
+    {
+      "name": "busy_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x1000000 at entity+0x1cc as requested by this action."
+    },
+    {
+      "name": "respawned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The character was destroyed and spawned again with Effekte befoerdern."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest",
+      "doc": "The create handler runs once when the record is allocated, with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler. he_RunDueActions calls it when the record's due time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "Before a dispatch the framework sets action_state = -2 and due time = now when the owner entity slot no longer matches, is type 0xf, or (for listed kinds) has health <= 0."
+    },
+    {
+      "id": "abort",
+      "label": "cm_SendSetHE(-1) from another function",
+      "doc": "Another function sets action_state = -1 through cm_SendSetHE(-1, rec) or a direct write (he_AssignActionSlot)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The request was accepted and a record slot filled; the create handler of this action kind is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Apply role change",
+      "value": "0",
+      "doc": "The promotion was ordered. The employee's new role has not been applied yet."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for role command",
+      "value": "1",
+      "doc": "The role change was sent. The action waits until the game has confirmed it."
+    },
+    {
+      "id": "s2",
+      "label": "2 Stop character script",
+      "value": "2",
+      "doc": "The role is changed. The employee's visible character must now stop what it is doing."
+    },
+    {
+      "id": "s3",
+      "label": "3 Respawn character",
+      "value": "3",
+      "doc": "The character's script is ending. When it is gone the model is swapped for the one of the new rank."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action was cancelled or has finished and asked for its own removal. The next dispatch cleans up."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The framework found the owner entity gone or replaced and marked the action for removal."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The record slot is zeroed and free for a new action. Nothing of this action remains."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "duplicate",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_FreeAction"
+      ],
+      "src": "he_StartBefoerdern.c:26",
+      "doc": "This employee is already being promoted, so the second order is dropped."
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "!target_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_StartBefoerdern.c:35",
+      "doc": "The employee does not exist, so the order is dropped."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "busy_bit = host"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The promotion starts and the employee is marked as busy. +0xb0 = -1, due time = now + 1 second. With flags & 2 it sets bit 0x1000000 at entity+0x1cc.",
+      "src": "he_StartBefoerdern.c:39"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner entity of the action no longer exists or was replaced. The framework marks the record so the handler removes it on this dispatch. Kind 0x32 is not checked for a dead owner."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "abort",
+      "src": "command.c:5568",
+      "doc": "Another part of the game cancels this action. The handler sees the cancel value on its next dispatch."
+    },
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "cmd_done && !target_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "Target entity gone: free without clearing the bit.",
+      "src": "he_RunBefoerdern.c:155"
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes."
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character belongs to another scene than the one of this action. The handler does nothing until that changes."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "busy_bit = host ? 0 : busy_bit"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunBefoerdern.c:148",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "busy_bit = host ? 0 : busy_bit"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunBefoerdern.c:148",
+      "doc": "The cancelled action is removed and its record slot released."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character is in another scene. The promotion waits."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "gm_ApplyPromotionRoleChange"
+      ],
+      "doc": "With flags & 2: +0xb0 = gm_ApplyPromotionRoleChange(entity). action_state++ written directly.",
+      "src": "he_RunBefoerdern.c:65"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character is in another scene. The promotion waits."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunBefoerdern.c:69",
+      "doc": "This peer only mirrors the action. The driving peer does the work, so nothing happens here."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!role_cmd_done",
+      "src": "he_RunBefoerdern.c:73",
+      "doc": "The role change command is still on its way through the network. The promotion waits for it."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "The employee holds the new role; now the visible character has to change too. +0xb0 = -1, pending_command_id = cm_SendSetHE(2).",
+      "src": "he_RunBefoerdern.c:76"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character is in another scene. The promotion waits."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!has_character",
+      "actions": [
+        "busy_bit = host ? 0 : busy_bit"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "No character model to replace.",
+      "src": "he_RunBefoerdern.c:83"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "calls": [
+        "evt_FindScriptById",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "Requests exit of the character's script (character+0x28) when one is attached. action_state++ written directly.",
+      "src": "he_RunBefoerdern.c:89"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "src": "he_RunBefoerdern.c:48",
+      "doc": "The last network command sent by this action is not confirmed yet, so the handler waits for it."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "other_scene",
+      "src": "he_RunBefoerdern.c:56",
+      "doc": "The employee's character is in another scene. The promotion waits."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!script_done",
+      "doc": "Script still attached: return.",
+      "src": "he_RunBefoerdern.c:94"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "respawned = 1",
+        "busy_bit = host ? 0 : busy_bit"
+      ],
+      "calls": [
+        "d3_GetContextIndex",
+        "d3_SelectSceneContext",
+        "ch_DestroyCharacter",
+        "ch_SpawnEntityCharacter",
+        "ch_SetBodyAttachment",
+        "evt_LoadGfxScript",
+        "evt_CallScriptFunction",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "Saves position, rotation, link ids and attachment name, destroys the character, spawns the new one, restores the links and starts the befoerdern effect script.",
+      "src": "he_RunBefoerdern.c:144"
+    }
+  ],
+  "notes": [
+    "State 3 reads character_instance+0x28 before the null check at he_RunBefoerdern.c:96. A missing character in state 3 is not handled separately by the code.",
+    "States 0 to 1 and 2 to 3 are local writes; only state 2 is sent with cm_SendSetHE.",
+    "Any other state value returns without freeing (default case, he_RunBefoerdern.c:152)."
+  ]
+}

@@ -1,0 +1,228 @@
+{
+  "id": "ui-d2-beweise-faelschen-dialog",
+  "title": "Beweise faelschen (forge evidence) dialog",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Domizil cabinet order: pick a target person, choose one of three quality levels on a gauge and confirm. Price is 1, 1.5 or 2 percent of the combined wealth, action points are n, 1.5n or 2n with n = role level / 3 + 2. Confirm sends packet type 0x99.",
+  "sources": [
+    {
+      "function": "d2_RunBeweiseFaelschenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x00589d00",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a person."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Quality level of the forgery chosen on the gauge. Higher levels cost more money and action points."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, price[level], town) returned nonzero."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, points[level]) returned 1."
+    },
+    {
+      "name": "no_assassin",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAssassinAction(building) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The forgery order (packet 0x99) was sent to the server."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunBeweiseFaelschenDialog(building)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "confirm",
+      "label": "First button pressed",
+      "doc": "First list item made from text 0x4014."
+    },
+    {
+      "id": "cancel",
+      "label": "Second button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus returns nonzero",
+      "doc": "The server acknowledged the command that was sent."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "pick",
+      "label": "Target picker",
+      "kind": "choice",
+      "machine": "ui-d2-target-picker",
+      "doc": "The player first chooses the person to be framed, using the office overview target picker."
+    },
+    {
+      "id": "open",
+      "label": "Level dialog open",
+      "doc": "Form Locations\\Domizil\\kabinett_spy."
+    },
+    {
+      "id": "waiting",
+      "label": "Wait for the command",
+      "doc": "The order to forge evidence was sent and the dialog waits for the game's answer. main_RunFrameLoop(0, 0x20007) keeps the screen running until the status is nonzero."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "enter",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player orders forged evidence in the Domizil cabinet. The prices are worked out from wealth and the target picker opens.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:140"
+    },
+    {
+      "from": "pick",
+      "to": "closed",
+      "guard": "!picked",
+      "doc": "The player left the picker without a target. Nothing is ordered.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:141"
+    },
+    {
+      "from": "pick",
+      "to": "open",
+      "calls": [
+        "amt_GetRoleLevel",
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "A target was picked. The dialog appears with a three step quality gauge showing price and action point cost.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:152"
+    },
+    {
+      "from": "open",
+      "to": "waiting",
+      "event": "confirm",
+      "guard": "stock_ok && blocker_ok && no_assassin",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_ModifyHealth",
+        "ai_FindEntityInFavorRange",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player confirms, can pay money and action points, and no assassin order blocks the cabinet. The price is paid, the action points are taken and the order is sent.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:195"
+    },
+    {
+      "from": "waiting",
+      "to": "open",
+      "event": "command-done",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The server processed the order. A sound confirms it and the dialog closes.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:262"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:266"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:187"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog is removed and the camera returns to the cabinet room.",
+      "src": "d2_RunBeweiseFaelschenDialog.c:270"
+    }
+  ],
+  "notes": [
+    "The early return without a target does not call d3_EndCameraAndUiMode (line 142).",
+    "A failed check leaves the dialog open without a message from this function.",
+    "The target picker state links to ui-d2-target-picker, which keeps its own parent."
+  ]
+}

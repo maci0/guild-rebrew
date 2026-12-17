@@ -1,0 +1,234 @@
+{
+  "id": "lb-player-has-joined",
+  "title": "Join request handling",
+  "level": 3,
+  "parent": "lb-server-lobby-command-dispatch",
+  "subsystem": "lobby",
+  "kind": "sequence",
+  "summary": "Server handler of lobby request 2. A connection that is in lobby mode but not yet joined sends its player record. The server refuses it when the lobby is full, moves it to a free colour slot when the wanted one is taken, stores the record and announces the new player.",
+  "sources": [
+    {
+      "function": "lb_ExPlayerHasJoined",
+      "module": "SERVER",
+      "va": "0x100147b0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Sender flag 0x4000: the game already runs."
+    },
+    {
+      "name": "already_joined",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Sender flag 0x2000 is clear: this player joined before."
+    },
+    {
+      "name": "joined_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Players already joined in the lobby."
+    },
+    {
+      "name": "max_players",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "max": 8,
+      "doc": "srv_MaxPlayers, the number of seats of this session."
+    },
+    {
+      "name": "slot_taken",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another joined player already uses the colour slot index the newcomer asks for."
+    },
+    {
+      "name": "reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nothing sent",
+        "1": "update sent to the lobby",
+        "2": "refusal sent to the sender"
+      },
+      "doc": "What the server sent in answer."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "lobby request 2",
+      "doc": "A new player sends its record."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "Back to the dispatcher."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No join request is being handled."
+    },
+    {
+      "id": "validate",
+      "label": "Validate",
+      "doc": "The server checks whether this connection may join now.",
+      "kind": "choice"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "value": "2",
+      "doc": "The join is refused and only the sender is told."
+    },
+    {
+      "id": "full",
+      "label": "Game is full",
+      "doc": "All seats are taken. The newcomer is refused and its connection is closed."
+    },
+    {
+      "id": "slot",
+      "label": "Pick colour slot",
+      "doc": "Each player has a slot index from 0 to 7 that selects its colour and position in the list. Two players cannot share one.",
+      "kind": "choice"
+    },
+    {
+      "id": "reassigned",
+      "label": "Moved to first free slot",
+      "doc": "The wanted slot was taken, so the server gives the newcomer the lowest free one."
+    },
+    {
+      "id": "joined",
+      "label": "Joined and announced",
+      "value": "1",
+      "doc": "The record is stored, the 'not yet joined' flag is cleared and every lobby member receives the new player's entry."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "request",
+      "doc": "A newly connected player wants to join the lobby.",
+      "src": "lobbycommands.c:124"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "in_game",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "The game is already running. Nobody can join a running game through the lobby.",
+      "src": "lobbycommands.c:126"
+    },
+    {
+      "from": "validate",
+      "to": "refused",
+      "guard": "already_joined",
+      "actions": [
+        "reply = 2"
+      ],
+      "doc": "This connection has joined before. A second join is refused.",
+      "src": "lobbycommands.c:131"
+    },
+    {
+      "from": "validate",
+      "to": "full",
+      "guard": "joined_count >= max_players",
+      "actions": [
+        "reply = 2"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "The lobby has no free seat. The server logs 'Game is full' and drops the connection.",
+      "src": "lobbycommands.c:147"
+    },
+    {
+      "from": "validate",
+      "to": "slot",
+      "doc": "The newcomer may join. Its slot index is checked next.",
+      "src": "lobbycommands.c:157"
+    },
+    {
+      "from": "slot",
+      "to": "reassigned",
+      "guard": "slot_taken",
+      "doc": "Somebody already has this colour slot. The server searches slots 0 to 7 for a free one (lobbycommands.c:157-235).",
+      "src": "lobbycommands.c:165"
+    },
+    {
+      "from": "slot",
+      "to": "joined",
+      "actions": [
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The wanted slot is free. The record is stored as sent.",
+      "src": "lobbycommands.c:239"
+    },
+    {
+      "from": "reassigned",
+      "to": "joined",
+      "event": "return",
+      "actions": [
+        "reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "doc": "The record is stored with the new slot index and announced.",
+      "src": "lobbycommands.c:239"
+    },
+    {
+      "from": "joined",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:255"
+    },
+    {
+      "from": "refused",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:128"
+    },
+    {
+      "from": "full",
+      "to": "idle",
+      "event": "return",
+      "doc": "The server is done with this lobby request and returns to reading the player's socket.",
+      "src": "lobbycommands.c:154"
+    }
+  ],
+  "notes": [
+    "The record is 0x57 bytes at connection offset 0x26420c. The ready field inside it is at +0x264210 and the slot index at +0x264218.",
+    "The ready field of the incoming record is cleared before it is stored (lobbycommands.c:160), so a new player always starts as not ready.",
+    "The free slot search is written out as eight separate loops over all connections (lobbycommands.c:157-235). The case that no slot is free cannot occur while joined_count < 8.",
+    "The 'reassigned' step is modelled with the return event only to give the simulator a visible stop. In the code it falls through."
+  ]
+}

@@ -1,0 +1,886 @@
+{
+  "id": "ui-d2-personalbuch-dialog",
+  "title": "Personalbuch dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Book dialog Personalbuch (staff book) of a workshop. It shows a manager gauge and up to twelve worker rows on book pages and refreshes them every frame from the building's object slots. The action button in window 2 depends on what was clicked last: hire a manager, fire the manager, or dismiss a worker. A bonus button pays all workers. Right click closes the book.",
+  "stateVar": "window 2 action button (stack handles at esp+0x20, esp+0x38, esp+0x44) and sel",
+  "sources": [
+    {
+      "function": "d2_RunPersonalbuchDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b88b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "page_turning",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A page turn animation of the book is running (byte win+0x270 is nonzero). Most clicks are ignored meanwhile."
+    },
+    {
+      "name": "workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 12,
+      "doc": "Number of staff slots the building reported in the previous frame (nSlots from gm_CollectBuildingObjectSlots). The bonus is divided by this number."
+    },
+    {
+      "name": "bonus_amount",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "The bonus sum the player entered in the amount dialog (d2_RunBonusAmountDialog); 0 means the player cancelled."
+    },
+    {
+      "name": "can_afford",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player has enough money for the bonus (gm_CheckEntityStock)."
+    },
+    {
+      "name": "owner_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building currently has the person that gm_FindBuildingOwner looks up (read here as its manager; see notes)."
+    },
+    {
+      "name": "manager_shown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A manager is displayed in the gauge on page 1. The manager gauge holds a record: the record from gm_FindBuildingOwner is not the local player's slot and its byte +8 is nonzero."
+    },
+    {
+      "name": "manager_row_state",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Display state of the manager place: 0 empty, 1 employed, 2 presumably hire pending (same coding as the worker rows). Byte +0x20 of the gauge row, maintained by d2_UpdateGauge and d2_ClearGauge (not read here)."
+    },
+    {
+      "name": "hire_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A manager hire for this building is already in progress: he_StartHandlungSearch(2, 0, 7, 3, building id) found an action whose byte +0xac is 0."
+    },
+    {
+      "name": "row_occupied",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked or selected worker place holds an employed worker (record present and row state 1)."
+    },
+    {
+      "name": "confirm",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player answered yes in the confirmation box."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The book was asked to close (d2_DialogCloseRequested)."
+    },
+    {
+      "name": "bonus_paid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Total bonus taken from the local player."
+    },
+    {
+      "name": "hire_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A manager hire was requested from the server (packet type 7)."
+    },
+    {
+      "name": "fire_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The manager's dismissal was requested from the server (packet type 0x31)."
+    },
+    {
+      "name": "worker_removed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A worker was dismissed through gm_ApplyEntityHealthDelta(worker, -1000), which takes all health and removes the worker through the death action 0x72."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPersonalbuchDialog(building, winCtx)",
+      "doc": "The player opens the Personalbuch (staff book) in a workshop."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player closes the book."
+    },
+    {
+      "id": "key-right",
+      "label": "Scancode 0xcd",
+      "doc": "Right arrow key: next pages."
+    },
+    {
+      "id": "key-left",
+      "label": "Scancode 0xcb",
+      "doc": "Left arrow key: previous pages."
+    },
+    {
+      "id": "click-bonus",
+      "label": "Bonus button",
+      "doc": "The player clicks the line of text 0x413e on page 1, which starts a bonus payment to all workers."
+    },
+    {
+      "id": "click-manager-row",
+      "label": "Manager gauge element",
+      "doc": "The player clicks the manager place on page 1 (the gauge's selection element)."
+    },
+    {
+      "id": "click-hire",
+      "label": "Hire button (text 0x1a22)",
+      "doc": "The player clicks the offer to hire a manager at the shown wage."
+    },
+    {
+      "id": "click-fire",
+      "label": "Fire button (text 0x1a21)",
+      "doc": "The player clicks the offer to fire the named manager."
+    },
+    {
+      "id": "click-worker-row",
+      "label": "Worker row element",
+      "doc": "The player clicks one of the up to twelve worker places (selection elements, resource 0x5db)."
+    },
+    {
+      "id": "click-dismiss",
+      "label": "Dismiss button (text 0x413f)",
+      "doc": "The player clicks the offer to dismiss the selected worker."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame has passed (mask 0x677c7)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The staff book is not open."
+    },
+    {
+      "id": "none",
+      "label": "No action offered",
+      "doc": "The book is open and nothing is offered: the action area (window 2 on pages 1 to 3) is empty until the player clicks a manager or worker place.",
+      "machine": "ui-d2-personalbuch-dialog-row-state"
+    },
+    {
+      "id": "hire-offer",
+      "label": "Hire manager offered",
+      "doc": "The building has no manager and the book offers to hire one, showing the wage and profession (text 0x1a22)."
+    },
+    {
+      "id": "fire-offer",
+      "label": "Fire manager offered",
+      "doc": "The book offers to fire the employed manager by name (text 0x1a21)."
+    },
+    {
+      "id": "worker-selected",
+      "label": "Worker selected",
+      "doc": "A worker is selected and the book offers to dismiss that worker by name (text 0x413f)."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The staff book is closed. Radio group cleared, book closed with d3_CloseBookPagerDialog, tail jump to d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "none",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "bonus_paid = 0",
+        "hire_sent = 0",
+        "fire_sent = 0",
+        "worker_removed = 0"
+      ],
+      "src": "0x005b88b0",
+      "calls": [
+        "d2_OpenJournalBook",
+        "d2_UpdatePagedPanel",
+        "gm_FormatEntityTitleAndName",
+        "gm_FindBuildingOwner",
+        "d2_AddElementToWindow",
+        "d2_CreateRadioGroup",
+        "d2_AddToRadioGroup",
+        "d2_ShowTxt",
+        "d2_CreateGauge",
+        "d2_InitWorkerOverlaySlots",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The player opens the staff book of a workshop. Builds up to 12 worker rows (prototype bytes +0x231 plus +0x232), four per page on pages 2 to 4 of the book, and the manager gauge on page 1."
+    },
+    {
+      "from": "*",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005b9948",
+      "calls": [
+        "d2_ClearRadioGroup",
+        "d3_CloseBookPagerDialog",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The book closes and the camera and UI return to the normal building view."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b8d50",
+      "doc": "The player closes the staff book with the right mouse button; nothing is sent."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "key-right",
+      "src": "0x005b8d85",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The player leafs forward through the book with the right arrow key."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "key-left",
+      "src": "0x005b8d97",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The player leafs back through the book with the left arrow key."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-bonus",
+      "guard": "!page_turning && workers > 0 && bonus_amount > 0 && can_afford",
+      "actions": [
+        "bonus_paid = bonus_amount"
+      ],
+      "src": "0x005b8dda",
+      "calls": [
+        "d2_RunBonusAmountDialog",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays a bonus to the staff. Each occupied row gets amount / workers through cm_RequestMoveCredits(worker, -1) and cm_RequestCopyEntityData(local id, worker id, share / 3, 0), logged as pay_worker. Then the whole amount is taken from the local player."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-bonus",
+      "src": "0x005b8dd4",
+      "doc": "No bonus is paid: there are no workers, a page is turning, the player cancelled the amount dialog, or the player cannot afford the amount."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame",
+      "src": "0x005b993e",
+      "calls": [
+        "d2_UpdatePagedPanel",
+        "d2_HandleBookPageButton",
+        "d2_UpdateWorkerOverlaySlots",
+        "gm_CollectBuildingObjectSlots",
+        "d2_UpdateGauge",
+        "d2_ClearGauge"
+      ],
+      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+    },
+    {
+      "from": "none",
+      "to": "hire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && !manager_shown && manager_row_state != 2",
+      "src": "0x005b8feb",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_GetHireWage",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the empty manager place and is offered to hire one. Window 2 of pages 1 to 3 is cleared, then text 0x1a22 with the wage from gm_GetHireWage and the profession name (prototype byte +0x223 plus 0x130) creates the hire button."
+    },
+    {
+      "from": "none",
+      "to": "fire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && manager_row_state == 1",
+      "src": "0x005b9064",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the employed manager and is offered to fire that person: text 0x1a21 with the manager's name creates the fire button."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-manager-row",
+      "guard": "!page_turning",
+      "src": "0x005b8fdf",
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-manager-row",
+      "src": "0x005b8da7",
+      "doc": "A click on the manager place is ignored while a page turn animation is running (byte win+0x270)."
+    },
+    {
+      "from": "none",
+      "to": "worker-selected",
+      "event": "click-worker-row",
+      "guard": "row_occupied",
+      "src": "0x005b9845",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "click-worker-row",
+      "src": "0x005b9801",
+      "doc": "The player selects a worker place that is empty or still being filled. The row becomes the selection but no action is offered."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b8d50",
+      "doc": "The player closes the staff book with the right mouse button; nothing is sent."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "key-right",
+      "src": "0x005b8d85",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The player leafs forward through the book with the right arrow key."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "key-left",
+      "src": "0x005b8d97",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The player leafs back through the book with the left arrow key."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-bonus",
+      "guard": "!page_turning && workers > 0 && bonus_amount > 0 && can_afford",
+      "actions": [
+        "bonus_paid = bonus_amount"
+      ],
+      "src": "0x005b8dda",
+      "calls": [
+        "d2_RunBonusAmountDialog",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays a bonus to the staff. Each occupied row gets amount / workers through cm_RequestMoveCredits(worker, -1) and cm_RequestCopyEntityData(local id, worker id, share / 3, 0), logged as pay_worker. Then the whole amount is taken from the local player."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-bonus",
+      "src": "0x005b8dd4",
+      "doc": "No bonus is paid: there are no workers, a page is turning, the player cancelled the amount dialog, or the player cannot afford the amount."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "frame",
+      "src": "0x005b993e",
+      "calls": [
+        "d2_UpdatePagedPanel",
+        "d2_HandleBookPageButton",
+        "d2_UpdateWorkerOverlaySlots",
+        "gm_CollectBuildingObjectSlots",
+        "d2_UpdateGauge",
+        "d2_ClearGauge"
+      ],
+      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && !manager_shown && manager_row_state != 2",
+      "src": "0x005b8feb",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_GetHireWage",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the empty manager place and is offered to hire one. Window 2 of pages 1 to 3 is cleared, then text 0x1a22 with the wage from gm_GetHireWage and the profession name (prototype byte +0x223 plus 0x130) creates the hire button."
+    },
+    {
+      "from": "hire-offer",
+      "to": "fire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && manager_row_state == 1",
+      "src": "0x005b9064",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the employed manager and is offered to fire that person: text 0x1a21 with the manager's name creates the fire button."
+    },
+    {
+      "from": "hire-offer",
+      "to": "none",
+      "event": "click-manager-row",
+      "guard": "!page_turning",
+      "src": "0x005b8fdf",
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-manager-row",
+      "src": "0x005b8da7",
+      "doc": "A click on the manager place is ignored while a page turn animation is running (byte win+0x270)."
+    },
+    {
+      "from": "hire-offer",
+      "to": "worker-selected",
+      "event": "click-worker-row",
+      "guard": "row_occupied",
+      "src": "0x005b9845",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+    },
+    {
+      "from": "hire-offer",
+      "to": "none",
+      "event": "click-worker-row",
+      "src": "0x005b9801",
+      "doc": "The player selects a worker place that is empty or still being filled. The row becomes the selection but no action is offered."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b8d50",
+      "doc": "The player closes the staff book with the right mouse button; nothing is sent."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "key-right",
+      "src": "0x005b8d85",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The player leafs forward through the book with the right arrow key."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "key-left",
+      "src": "0x005b8d97",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The player leafs back through the book with the left arrow key."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "click-bonus",
+      "guard": "!page_turning && workers > 0 && bonus_amount > 0 && can_afford",
+      "actions": [
+        "bonus_paid = bonus_amount"
+      ],
+      "src": "0x005b8dda",
+      "calls": [
+        "d2_RunBonusAmountDialog",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays a bonus to the staff. Each occupied row gets amount / workers through cm_RequestMoveCredits(worker, -1) and cm_RequestCopyEntityData(local id, worker id, share / 3, 0), logged as pay_worker. Then the whole amount is taken from the local player."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "click-bonus",
+      "src": "0x005b8dd4",
+      "doc": "No bonus is paid: there are no workers, a page is turning, the player cancelled the amount dialog, or the player cannot afford the amount."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "frame",
+      "src": "0x005b993e",
+      "calls": [
+        "d2_UpdatePagedPanel",
+        "d2_HandleBookPageButton",
+        "d2_UpdateWorkerOverlaySlots",
+        "gm_CollectBuildingObjectSlots",
+        "d2_UpdateGauge",
+        "d2_ClearGauge"
+      ],
+      "doc": "An idle frame: the book stays open, page buttons are served and the manager gauge and worker rows are refreshed from the building's current staff."
+    },
+    {
+      "from": "fire-offer",
+      "to": "hire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && !manager_shown && manager_row_state != 2",
+      "src": "0x005b8feb",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_GetHireWage",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the empty manager place and is offered to hire one. Window 2 of pages 1 to 3 is cleared, then text 0x1a22 with the wage from gm_GetHireWage and the profession name (prototype byte +0x223 plus 0x130) creates the hire button."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && manager_row_state == 1",
+      "src": "0x005b9064",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the employed manager and is offered to fire that person: text 0x1a21 with the manager's name creates the fire button."
+    },
+    {
+      "from": "fire-offer",
+      "to": "none",
+      "event": "click-manager-row",
+      "guard": "!page_turning",
+      "src": "0x005b8fdf",
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "click-manager-row",
+      "src": "0x005b8da7",
+      "doc": "A click on the manager place is ignored while a page turn animation is running (byte win+0x270)."
+    },
+    {
+      "from": "fire-offer",
+      "to": "worker-selected",
+      "event": "click-worker-row",
+      "guard": "row_occupied",
+      "src": "0x005b9845",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+    },
+    {
+      "from": "fire-offer",
+      "to": "none",
+      "event": "click-worker-row",
+      "src": "0x005b9801",
+      "doc": "The player selects a worker place that is empty or still being filled. The row becomes the selection but no action is offered."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005b8d50",
+      "doc": "The player closes the staff book with the right mouse button; nothing is sent."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "key-right",
+      "src": "0x005b8d85",
+      "calls": [
+        "d2_TurnBookPagesForward"
+      ],
+      "doc": "The player leafs forward through the book with the right arrow key."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "key-left",
+      "src": "0x005b8d97",
+      "calls": [
+        "d2_TurnBookPagesBack"
+      ],
+      "doc": "The player leafs back through the book with the left arrow key."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "click-bonus",
+      "guard": "!page_turning && workers > 0 && bonus_amount > 0 && can_afford",
+      "actions": [
+        "bonus_paid = bonus_amount"
+      ],
+      "src": "0x005b8dda",
+      "calls": [
+        "d2_RunBonusAmountDialog",
+        "gm_ConvertUnitsToAmount",
+        "gm_CheckEntityStock",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "The player pays a bonus to the staff. Each occupied row gets amount / workers through cm_RequestMoveCredits(worker, -1) and cm_RequestCopyEntityData(local id, worker id, share / 3, 0), logged as pay_worker. Then the whole amount is taken from the local player."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "click-bonus",
+      "src": "0x005b8dd4",
+      "doc": "No bonus is paid: there are no workers, a page is turning, the player cancelled the amount dialog, or the player cannot afford the amount."
+    },
+    {
+      "from": "worker-selected",
+      "to": "hire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && !manager_shown && manager_row_state != 2",
+      "src": "0x005b8feb",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_GetHireWage",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the empty manager place and is offered to hire one. Window 2 of pages 1 to 3 is cleared, then text 0x1a22 with the wage from gm_GetHireWage and the profession name (prototype byte +0x223 plus 0x130) creates the hire button."
+    },
+    {
+      "from": "worker-selected",
+      "to": "fire-offer",
+      "event": "click-manager-row",
+      "guard": "!page_turning && manager_row_state == 1",
+      "src": "0x005b9064",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player clicks the employed manager and is offered to fire that person: text 0x1a21 with the manager's name creates the fire button."
+    },
+    {
+      "from": "worker-selected",
+      "to": "none",
+      "event": "click-manager-row",
+      "guard": "!page_turning",
+      "src": "0x005b8fdf",
+      "doc": "The player clicks the manager place while neither hiring nor firing applies (for example a hire is already pending, gauge row state 2). The action area is cleared and nothing is offered."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "click-manager-row",
+      "src": "0x005b8da7",
+      "doc": "A click on the manager place is ignored while a page turn animation is running (byte win+0x270)."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "click-worker-row",
+      "guard": "row_occupied",
+      "src": "0x005b9845",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The player selects an employed worker and is offered to dismiss that worker. sel = row index. Text 0x413f with the worker's name creates the dismiss button in window 2 of the row's page. Needs a record and row state 1."
+    },
+    {
+      "from": "worker-selected",
+      "to": "none",
+      "event": "click-worker-row",
+      "src": "0x005b9801",
+      "doc": "The player selects a worker place that is empty or still being filled. The row becomes the selection but no action is offered."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-hire",
+      "guard": "!page_turning && !owner_exists && !hire_pending",
+      "actions": [
+        "hire_sent = 1"
+      ],
+      "src": "0x005b91be",
+      "calls": [
+        "gm_FindBuildingOwner",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_CheckEntityType",
+        "cm_SendCopyEntityData",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player orders the search for a manager. The server is asked to start a hire action (packet type 7) and a message box (text 0x1939) names the profession being sought. Packet type 7, byte +0x36 = 1, building id at +0xc, local entity id at +8, field +0x5c = -1 if gm_CheckEntityType(building) else sv_SelectedBuilding+2. Then message box text 0x1939 with the profession name."
+    },
+    {
+      "from": "hire-offer",
+      "to": "hire-offer",
+      "event": "click-hire",
+      "src": "0x005b90ce",
+      "doc": "The hire click does nothing because a manager already exists or a hire is already under way. Ignored if gm_FindBuildingOwner returns a record, if an action of type 7 for this building has byte +0xac == 0, or during a page turn."
+    },
+    {
+      "from": "fire-offer",
+      "to": "none",
+      "event": "click-fire",
+      "guard": "manager_shown && confirm",
+      "actions": [
+        "fire_sent = 1"
+      ],
+      "src": "0x005b931b",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player fires the manager after confirming the question. Confirmation text from 0x14abbf8. Packet type 0x31, byte +0x36 = 1, field +0x5c = entity id of the manager record. Window 2 is cleared, the fire handle, hA and sel are reset to -1. This check also runs during a page turn."
+    },
+    {
+      "from": "fire-offer",
+      "to": "fire-offer",
+      "event": "click-fire",
+      "src": "0x005b923e",
+      "doc": "The fire click has no effect: the manager is no longer shown or the player answered no to the confirmation."
+    },
+    {
+      "from": "worker-selected",
+      "to": "none",
+      "event": "click-dismiss",
+      "guard": "confirm",
+      "actions": [
+        "worker_removed = 1"
+      ],
+      "src": "0x005b9922",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox",
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "The player dismisses the selected worker after confirming. Confirmation text 0x4140 with the worker's name, then gm_ApplyEntityHealthDelta(worker, -1000), window 2 cleared, sel = -1."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "click-dismiss",
+      "src": "0x005b98eb",
+      "doc": "The player answered no to the dismissal question; the worker stays and remains selected."
+    },
+    {
+      "from": "worker-selected",
+      "to": "none",
+      "event": "frame",
+      "guard": "!row_occupied",
+      "src": "0x005b97a3",
+      "doc": "The selected worker left the building in the meantime, so the dismiss offer is withdrawn. The selected row lost its record: hA = -1, sel = -1, window 2 cleared."
+    },
+    {
+      "from": "worker-selected",
+      "to": "worker-selected",
+      "event": "frame",
+      "src": "0x005b993e",
+      "doc": "An idle frame with a worker selected: the rows are refreshed and the dismiss offer stays."
+    }
+  ],
+  "notes": [
+    "GOLDTL status is SIZE_MISMATCH. All transitions were read from the GOLDTL listing 0x005b88b0 to 0x005b9979; the setup part 0x005b88b0 to 0x005b8d37 was only checked against the C body at the level of calls and loop bounds.",
+    "Button handles are not invalidated when window 2 is cleared by another selection (only the fire handle is reset after firing). The states model the button that is currently displayed.",
+    "During a page turn (byte win+0x270) the bonus, manager row and hire handling is skipped (0x005b8da7); the fire check, the row refresh and the worker row handling still run.",
+    "What gm_FindBuildingOwner returns for a workshop and the meaning of its byte +8 were not traced. The term manager is taken from the hire and fire texts and the separate gauge, it is an interpretation.",
+    "gm_ApplyEntityHealthDelta(worker, -1000) brings the real health to zero or below, and that creates action 0x72 (HE_KILL_PLAYER). A dismissed worker is therefore removed by the same path as a dead character.",
+    "GOLDDETL (0x0059b0b0) uses different addresses for the two label strings according to the C macros; its native code was not read."
+  ],
+  "findings": [
+    "The C body reuses one variable for the bonus button and the fire button and another for the radio group and the fire button. Native keeps three separate stack slots: bonus button at esp+0x48, fire button at esp+0x38, radio group at esp+0x34. The machine follows native."
+  ]
+}

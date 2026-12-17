@@ -1,0 +1,72 @@
+# Floor tile texture build (GOLD)
+
+Generated from [`data/engine3d/d3-gold-floor-tile-texture-build.json`](../../data/engine3d/d3-gold-floor-tile-texture-build.json). Do not edit.
+
+[Atlas](../../README.md) / [engine3d](README.md) / [All systems of the game](../app/game-systems.md) / [3D engine overview](engine3d-overview.md) / [Terrain, sky and light](map-engine3d-terrain.md)
+
+GOLD d3_BuildFloorTileTextures prepares the ground textures of the terrain tiles. A texture is drawn into its surface once (built flag at description +0x40) and handed to the texture cache once (bit 0x80 of resource +0x68).
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/d3-gold-floor-tile-texture-build)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| lifecycle | 3 (Component) | 3 | 5 | `description +0x40 (built), resource +0x68 bit 0x80 (cached)` |
+
+![Floor tile texture build (GOLD)](../../svg/engine3d/d3-gold-floor-tile-texture-build.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Surface not drawn" as s0
+    state "Surface drawn" as s1
+    state "Drawn and cached" as s2
+    [*] --> s0
+    s0 --> s0: build-pass [!gate]
+    s0 --> s1: build-pass
+    s1 --> s2: [!cached_bit]
+    s1 --> s2
+    s2 --> s2: build-pass
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Surface not drawn | `0` | initial | The tile texture has no pixels yet; the ground would show an empty texture. |  |
+| Surface drawn |  | choice | The tile picture is in the surface; the cache bit decides whether the texture still has to be handed to the cache. |  |
+| Drawn and cached |  | normal | The texture can be used for drawing the ground. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Surface not drawn | build-pass | `!gate` | Surface not drawn | Without floor textures or without a camera the pass does nothing. |  |  | `0x00446190` |
+| 1 | Surface not drawn | build-pass |  | Surface drawn | A surface is created if missing, locked (0x004462d9), the tile picture is blitted in at the detail step of the tile, the surface is unlocked (0x004462f3) and, with floor mipmapping on, the mip chain is built (0x0044630a). |  | `d3_LockSurface` `d3_BuildTextureMipMaps` | `0x00446316` |
+| 2 | Surface drawn | automatic | `!cached_bit` | Drawn and cached | First use: the texture is precached and bit 0x80 marks it so this happens once. | `cached_bit = 1` |  | `0x0044632a` |
+| 3 | Surface drawn | automatic |  | Drawn and cached | The texture was precached earlier. |  |  | `0x00446337` |
+| 4 | Drawn and cached | build-pass |  | Drawn and cached | Later passes skip a texture that is drawn and cached. |  |  | `0x00446180` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `build-pass` | d3_BuildFloorTileTextures(floor) | The floor code walks the tile textures of a floor to make them drawable. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `gate` | input | bool | 1 |  | The floor texture global at 0x00633450 and an active camera both exist. |
+| `mipmaps` | input | bool | 0 |  | Floor texture mode byte at 0x0063373c (see d3-floor-texture-mode). |
+| `cached_bit` | internal | bool | 0 |  | Bit 0x80 of resource +0x68. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d3_BuildFloorTileTextures` | native disassembly | STUB | GOLD `0x00446180` | [`d3_BuildFloorTileTextures.c`](../../../../src/Develop/Units/d3/d3_BuildFloorTileTextures.c) |
+
+## Notes
+
+- Read from Europa1400Gold.exe 0x00446180; the C body is a STUB. The detail step comes from tile +0x5e, or when that is 0 from bits 0x1c of the floor render flags (shifted right by 2), else 1.
+- What clears the built flag again (for example a floor texture reload) is outside this function.
+- The blit loop itself and the surface creation arguments were not read in detail.

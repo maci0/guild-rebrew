@@ -1,0 +1,132 @@
+{
+  "id": "ui-d2-city-map-scroll-input",
+  "title": "City map scrolling and person lookup",
+  "level": 3,
+  "parent": "ui-d2-city-scroll-map-dialog",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Lets the player move around the city map by dragging, at the window edge or with the arrow keys, and open a person sheet by holding the right button on a building marker.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCityScrollMap.c",
+      "function": "d2_UpdateCityScrollMap",
+      "module": "GOLDTL",
+      "va": "0x005b11f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "drag_enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owning dialog allows dragging. The trade route editor turns it off while an input field is active."
+    },
+    {
+      "name": "rested",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "More than 0x4b game ticks passed since the last drag, so a hold is not the end of a drag."
+    },
+    {
+      "name": "owner_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The marker under the cursor is a building with an owner whose kind is below 10, and no tooltip form is open."
+    }
+  ],
+  "events": [
+    {
+      "id": "drag",
+      "label": "mouse drag or edge scroll",
+      "doc": "The player drags the map or pushes the cursor to its edge."
+    },
+    {
+      "id": "hold-right",
+      "label": "right button held on a marker",
+      "doc": "The player holds the right button on a building marker."
+    },
+    {
+      "id": "arrow-key",
+      "label": "arrow key down",
+      "doc": "The player presses an arrow key."
+    },
+    {
+      "id": "sheet-closed",
+      "label": "person dialog returns",
+      "doc": "The player closes the person sheet."
+    }
+  ],
+  "initial": "map",
+  "states": [
+    {
+      "id": "map",
+      "label": "Map shown",
+      "doc": "The player looks at the city map."
+    },
+    {
+      "id": "person",
+      "label": "Person sheet open",
+      "doc": "The sheet of the building's owner is open over the map."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "map",
+      "to": "map",
+      "event": "drag",
+      "guard": "drag_enabled",
+      "actions": [
+        "rested = 0"
+      ],
+      "calls": [
+        "d2_UpdateWindowDrag",
+        "d2_ScrollMapViewport"
+      ],
+      "doc": "The map moves with the mouse and the time of the movement is remembered.",
+      "src": "d2_UpdateCityScrollMap.c:137"
+    },
+    {
+      "from": "map",
+      "to": "person",
+      "event": "hold-right",
+      "guard": "rested && owner_ok",
+      "calls": [
+        "d2_RunPersonDialog"
+      ],
+      "doc": "The player asks who owns the building, and the owner's sheet opens.",
+      "src": "d2_UpdateCityScrollMap.c:145"
+    },
+    {
+      "from": "map",
+      "to": "map",
+      "event": "hold-right",
+      "doc": "The map was just moved or the building has no owner to show.",
+      "src": "d2_UpdateCityScrollMap.c:145"
+    },
+    {
+      "from": "map",
+      "to": "map",
+      "event": "arrow-key",
+      "calls": [
+        "d2_ScrollWindow"
+      ],
+      "doc": "The map scrolls 4 pixels in the key's direction. Only one direction counts per frame, in the order up, down, left, right.",
+      "src": "d2_UpdateCityScrollMap.c:274"
+    },
+    {
+      "from": "person",
+      "to": "map",
+      "event": "sheet-closed",
+      "doc": "The player is back on the map.",
+      "src": "d2_UpdateCityScrollMap.c:155"
+    }
+  ],
+  "notes": [
+    "io_MiddleButtonHeld is misnamed: io_UpdateMouseClickState sets this flag (input state index 10) when the right button (index 9) stays down for more than 0xf ticks or moves more than 3 pixels.",
+    "GOLD opens ShowPersonTooltip instead of d2_RunPersonDialog and scrolls with d2_ScrollMinimapViewport."
+  ]
+}

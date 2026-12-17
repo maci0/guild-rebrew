@@ -1,0 +1,356 @@
+{
+ "id": "ui-d2-worker-training-dialog",
+ "title": "Worker training and regeneration dialog",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "dispatcher",
+ "summary": "Guard building dialog with three rows: two training kinds (action 0x16 with kind 2 and 3) and regeneration (action 0x6c). With workers selected, a row click assigns them, at most 3 trainees in total. Without a selection, a row click selects the workers already in that activity.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c",
+   "function": "d2_RunWorkerTrainingDialog",
+   "module": "GOLDTL",
+   "va": "0x005c79a0",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "selected",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "min": 0,
+   "max": 10,
+   "doc": "CountDisplayCounters(): number of selected workers."
+  },
+  {
+   "name": "busy",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 3,
+   "doc": "Running trainings of kind 2 plus kind 3 in this building."
+  },
+  {
+   "name": "row0",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Upgrade 0x35 (straw dummy) present: row 0 enabled."
+  },
+  {
+   "name": "row1",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Upgrade 0x34 (target) present: row 1 enabled."
+  },
+  {
+   "name": "row2",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Row 2 enabled: building category 4 needs upgrade 0x5d, category 0x10 needs 0x5e, other categories always."
+  },
+  {
+   "name": "workersSel",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "At least one entity record has its selected byte +0x188 set."
+  },
+  {
+   "name": "sent",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Commands sent by the last row click."
+  },
+  {
+   "name": "textId",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Last message box text id."
+  }
+ ],
+ "events": [
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "io_RightButtonReleased is nonzero in a frame."
+  },
+  {
+   "id": "row0",
+   "label": "Row 0 clicked (training kind 2, text 0x16b9)",
+   "doc": "The player clicks the first training row."
+  },
+  {
+   "id": "row1",
+   "label": "Row 1 clicked (training kind 3, text 0x16ba)",
+   "doc": "The player clicks the second training row."
+  },
+  {
+   "id": "row2",
+   "label": "Row 2 clicked (regeneration)",
+   "doc": "The player clicks the regeneration row."
+  },
+  {
+   "id": "ok",
+   "label": "Message box dismissed",
+   "doc": "The player acknowledges the message box."
+  }
+ ],
+ "initial": "open",
+ "states": [
+  {
+   "id": "open",
+   "label": "Form open",
+   "doc": "Each frame recounts the running actions 0x16 (per kind) and 0x6c of the building and prints the three counters. The background alpha fades in to 0.4. Loop flags 0x677c7."
+  },
+  {
+   "id": "msg-none",
+   "label": "Message g_14abc44: nobody could be assigned",
+   "doc": "The player is told that nobody suitable is selected."
+  },
+  {
+   "id": "msg-max",
+   "label": "Message 0x1a4a: limit of 3",
+   "doc": "The player is told that only three people can train at once."
+  },
+  {
+   "id": "closed",
+   "label": "Form destroyed",
+   "doc": "d2_RestoreHudAfterDialog, d2_DestroyForm, d3_EndCameraAndUiMode, then the selection is cleared.",
+   "kind": "final"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "open",
+   "to": "open",
+   "event": "rmb",
+   "guard": "selected != 0",
+   "actions": [
+    "selected = 0"
+   ],
+   "calls": [
+    "CountDisplayCounters",
+    "sv_ClearObjectSelection"
+   ],
+   "doc": "With workers selected the right click only clears the selection.",
+   "src": "0x005c7bfc"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_RestoreHudAfterDialog",
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "src": "0x005c7bf0",
+   "doc": "With nobody selected, the right click closes the training dialog."
+  },
+  {
+   "from": "open",
+   "to": "msg-none",
+   "event": "row0",
+   "guard": "row0 && selected != 0 && !workersSel && busy == 0",
+   "actions": [
+    "sent = 0",
+    "textId = 0"
+   ],
+   "calls": [
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The counter is 0 after the loop: nothing was running and no entity record had its selected byte set.",
+   "src": "0x005c7f1c"
+  },
+  {
+   "from": "open",
+   "to": "msg-max",
+   "event": "row0",
+   "guard": "row0 && selected != 0 && workersSel && busy + selected > 3",
+   "actions": [
+    "sent = max(0, 3 - busy)",
+    "textId = 0x1a4a",
+    "selected = 0"
+   ],
+   "calls": [
+    "he_AssignActionSlot",
+    "cm_SendCopyEntityData",
+    "d3snd_PlayWorkerOrderVoice",
+    "sv_ClearObjectSelection",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned.",
+   "src": "0x005c7eeb"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row0",
+   "guard": "row0 && selected != 0",
+   "actions": [
+    "sent = workersSel ? selected : 0",
+    "selected = 0"
+   ],
+   "calls": [
+    "he_AssignActionSlot",
+    "cm_SendCopyEntityData",
+    "d3snd_PlayWorkerOrderVoice",
+    "sv_ClearObjectSelection"
+   ],
+   "doc": "Command 0x16 with kind byte 2 for each selected worker.",
+   "src": "0x005c7eeb"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row0",
+   "guard": "row0",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_LookupEntityRecordById"
+   ],
+   "doc": "No selection: every worker in training kind 2 gets its selected byte +0x188 set.",
+   "src": "0x005c7fd4"
+  },
+  {
+   "from": "open",
+   "to": "msg-none",
+   "event": "row1",
+   "guard": "row1 && selected != 0 && !workersSel && busy == 0",
+   "actions": [
+    "sent = 0",
+    "textId = 0"
+   ],
+   "calls": [
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The counter is 0 after the loop: nothing was running and no entity record had its selected byte set.",
+   "src": "0x005c7f1c"
+  },
+  {
+   "from": "open",
+   "to": "msg-max",
+   "event": "row1",
+   "guard": "row1 && selected != 0 && workersSel && busy + selected > 3",
+   "actions": [
+    "sent = max(0, 3 - busy)",
+    "textId = 0x1a4a",
+    "selected = 0"
+   ],
+   "calls": [
+    "he_AssignActionSlot",
+    "cm_SendCopyEntityData",
+    "d3snd_PlayWorkerOrderVoice",
+    "sv_ClearObjectSelection",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The loop stops with the counter forced to 4 when the limit of 3 is reached before all selected workers are assigned.",
+   "src": "0x005c7eeb"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row1",
+   "guard": "row1 && selected != 0",
+   "actions": [
+    "sent = workersSel ? selected : 0",
+    "selected = 0"
+   ],
+   "calls": [
+    "he_AssignActionSlot",
+    "cm_SendCopyEntityData",
+    "d3snd_PlayWorkerOrderVoice",
+    "sv_ClearObjectSelection"
+   ],
+   "doc": "Command 0x16 with kind byte 3 for each selected worker.",
+   "src": "0x005c7eeb"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row1",
+   "guard": "row1",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_LookupEntityRecordById"
+   ],
+   "doc": "No selection: every worker in training kind 3 gets its selected byte +0x188 set.",
+   "src": "0x005c7fd4"
+  },
+  {
+   "from": "open",
+   "to": "msg-none",
+   "event": "row2",
+   "guard": "row2 && selected != 0 && !workersSel && busy == 0",
+   "actions": [
+    "sent = 0",
+    "textId = 0"
+   ],
+   "calls": [
+    "d2_ShowModalMessageBox"
+   ],
+   "src": "0x005c7f1c",
+   "doc": "The regeneration row was clicked but no worker is actually selected."
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row2",
+   "guard": "row2 && selected != 0",
+   "actions": [
+    "sent = workersSel ? min(selected, max(0, 3 - busy)) : 0",
+    "selected = 0"
+   ],
+   "calls": [
+    "he_AssignActionSlot",
+    "cm_SendCopyEntityData",
+    "d3snd_PlayWorkerOrderVoice",
+    "sv_ClearObjectSelection"
+   ],
+   "doc": "Command 0x6c per selected worker until the counter reaches 3, carrying the selected building id unless its first word is 0xfd. No limit message on this row unless the counter was already above 3.",
+   "src": "0x005c7de1"
+  },
+  {
+   "from": "open",
+   "to": "open",
+   "event": "row2",
+   "guard": "row2",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_LookupEntityRecordById"
+   ],
+   "doc": "No selection: every worker in action 0x6c gets selected.",
+   "src": "0x005c801d"
+  },
+  {
+   "from": "msg-none",
+   "to": "open",
+   "event": "ok",
+   "src": "0x005c7f1c",
+   "doc": "The player acknowledges the message and the flow moves on."
+  },
+  {
+   "from": "msg-max",
+   "to": "open",
+   "event": "ok",
+   "src": "0x005c7f6d",
+   "doc": "The player acknowledges the message and the flow moves on."
+  }
+ ],
+ "notes": [
+  "Transitions were read from the GOLDTL native code (function status NEAR_MATCHING); the C body in the repository agrees with the native control flow where it was compared.",
+  "The limit counter starts as kind 2 plus kind 3 trainings. For rows 0 and 1 a selected worker who is already in action 0x16 lowers the counter by one before the limit test; the guards here ignore that correction.",
+  "The message g_14abc44 is shown only when the counter is 0 after the assignment loop.",
+  "A disabled row has its control disabled by d2_SetElementEnabled; the click guards model that.",
+  "GOLDDETL address is 0x005a9840; GOLD has no entry in functions.tsv."
+ ]
+}

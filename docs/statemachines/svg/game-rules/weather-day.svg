@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 774 512" width="774" height="512" role="img" aria-labelledby="t d" data-machine="weather-day" data-body="0 74 774 438">
+<title id="t">Daily weather roll</title><desc id="d">Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="774" height="512" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 2 · game-rules · 4 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Daily weather roll</text>
+<line class="fa-rule" x1="24" y1="66" x2="371" y2="66"/><line class="fa-rule" x1="403" y1="66" x2="750" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="387.0" cy="66.0" r="7"/><circle cx="387.0" cy="66.0" r="2.4"/><line x1="394.0" y1="66.0" x2="397.0" y2="66.0"/><line x1="391.9" y1="70.9" x2="394.1" y2="73.1"/><line x1="387.0" y1="73.0" x2="387.0" y2="76.0"/><line x1="382.1" y1="70.9" x2="379.9" y2="73.1"/><line x1="380.0" y1="66.0" x2="377.0" y2="66.0"/><line x1="382.1" y1="61.1" x2="379.9" y2="58.9"/><line x1="387.0" y1="59.0" x2="387.0" y2="56.0"/><line x1="391.9" y1="61.1" x2="394.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M255.0,326.0 C255.0,326.0 255.0,348.0 255.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M255.0,326.0 C255.0,326.0 255.0,348.0 255.0,370.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M216.0,370.0 C187.0,348.0 187.0,337.0 187.0,328.7 C187.0,320.3 187.0,314.7 187.0,309.0 C187.0,303.3 187.0,297.7 187.0,287.6 C187.0,277.5 187.0,263.0 332.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M216.0,370.0 C187.0,348.0 187.0,337.0 187.0,328.7 C187.0,320.3 187.0,314.7 187.0,309.0 C187.0,303.3 187.0,297.7 187.0,287.6 C187.0,277.5 187.0,263.0 332.0,234.0"/>
+<rect class="fa-lbg" x="156.0" y="299.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="186.5" y="313.0" text-anchor="middle">new-day</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M351.0,68.0 C351.0,90.0 351.0,109.5 351.0,129.0 C351.0,148.5 351.0,168.0 351.0,190.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M351.0,68.0 C351.0,90.0 351.0,109.5 351.0,129.0 C351.0,148.5 351.0,168.0 351.0,190.0"/>
+<rect class="fa-lbg" x="320.0" y="119.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="350.5" y="133.0" text-anchor="middle">new-day</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M574.0,370.0 C474.0,348.0 474.0,337.0 474.0,328.7 C474.0,320.3 474.0,314.7 474.0,309.0 C474.0,303.3 474.0,297.7 474.0,287.6 C474.0,277.5 474.0,263.0 389.0,234.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M574.0,370.0 C474.0,348.0 474.0,337.0 474.0,328.7 C474.0,320.3 474.0,314.7 474.0,309.0 C474.0,303.3 474.0,297.7 474.0,287.6 C474.0,277.5 474.0,263.0 389.0,234.0"/>
+<rect class="fa-lbg" x="443.0" y="299.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="473.5" y="313.0" text-anchor="middle">new-day</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M418.0,234.0 C634.0,263.0 634.0,277.5 634.0,287.6 C634.0,297.7 634.0,303.3 634.0,309.0 C634.0,314.7 634.0,320.3 634.0,328.7 C634.0,337.0 634.0,348.0 632.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M418.0,234.0 C634.0,263.0 634.0,277.5 634.0,287.6 C634.0,297.7 634.0,303.3 634.0,309.0 C634.0,314.7 634.0,320.3 634.0,328.7 C634.0,337.0 634.0,348.0 632.0,370.0"/>
+<rect class="fa-lbg" x="518.0" y="292.0" width="232" height="34" rx="4"/>
+<text class="fa-gd" x="634.0" y="306.0" text-anchor="middle">[season == 3 &amp;&amp; roll &lt; chance / 2]</text>
+<text class="fa-ac" x="634.0" y="320.0" text-anchor="middle">/ rain_effect = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M399.0,190.0 C463.0,168.0 463.0,157.0 463.0,148.7 C463.0,140.3 463.0,134.7 463.0,129.0 C463.0,123.3 463.0,117.7 463.0,109.3 C463.0,101.0 463.0,90.0 385.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M399.0,190.0 C463.0,168.0 463.0,157.0 463.0,148.7 C463.0,140.3 463.0,134.7 463.0,129.0 C463.0,123.3 463.0,117.7 463.0,109.3 C463.0,101.0 463.0,90.0 385.0,68.0"/>
+<rect class="fa-lbg" x="395.0" y="112.0" width="136" height="34" rx="4"/>
+<text class="fa-gd" x="463.0" y="126.0" text-anchor="middle">[season == 3]</text>
+<text class="fa-ac" x="463.0" y="140.0" text-anchor="middle">/ rain_effect = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M361.0,234.0 C361.0,263.0 361.0,278.8 361.0,291.9 C361.0,305.0 361.0,315.5 361.0,326.2 C361.0,337.0 361.0,348.0 295.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M361.0,234.0 C361.0,263.0 361.0,278.8 361.0,291.9 C361.0,305.0 361.0,315.5 361.0,326.2 C361.0,337.0 361.0,348.0 295.0,370.0"/>
+<rect class="fa-lbg" x="293.0" y="299.0" width="136" height="20" rx="4"/>
+<text class="fa-ac" x="361.0" y="313.0" text-anchor="middle">/ rain_effect = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M176.0,384.7 C166.0,384.7 163.0,388.3 163.0,392.0 C163.0,395.7 166.0,399.3 176.0,399.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M176.0,384.7 C166.0,384.7 163.0,388.3 163.0,392.0 C163.0,395.7 166.0,399.3 176.0,399.3"/>
+<rect class="fa-lbg" x="24.0" y="375.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="92.0" y="389.0" text-anchor="middle">reapply</text>
+<text class="fa-ac" x="92.0" y="403.0" text-anchor="middle">/ rain_effect = 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M316.0,38.7 C306.0,38.7 303.0,42.3 303.0,46.0 C303.0,49.7 306.0,53.3 316.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M316.0,38.7 C306.0,38.7 303.0,42.3 303.0,46.0 C303.0,49.7 306.0,53.3 316.0,53.3"/>
+<rect class="fa-lbg" x="164.0" y="29.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="232.0" y="43.0" text-anchor="middle">reapply</text>
+<text class="fa-ac" x="232.0" y="57.0" text-anchor="middle">/ rain_effect = 0 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M516.0,384.7 C506.0,384.7 503.0,388.3 503.0,392.0 C503.0,395.7 506.0,399.3 516.0,399.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M516.0,384.7 C506.0,384.7 503.0,388.3 503.0,392.0 C503.0,395.7 506.0,399.3 516.0,399.3"/>
+<rect class="fa-lbg" x="364.0" y="375.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="432.0" y="389.0" text-anchor="middle">reapply</text>
+<text class="fa-ac" x="432.0" y="403.0" text-anchor="middle">/ rain_effect = 1 …</text>
+</g>
+<circle class="fa-dot" cx="255" cy="318" r="6"/>
+<g class="fa-state fa-initial" data-id="rain-weather">
+<rect x="176" y="370" width="158" height="44" rx="22"/>
+<text x="255" y="397" text-anchor="middle">0 Rain weather</text>
+</g>
+<g class="fa-state" data-id="snow">
+<rect x="316" y="24" width="104" height="44" rx="22"/>
+<text x="368" y="51" text-anchor="middle">1 Snow</text>
+</g>
+<g class="fa-state" data-id="snow-rain">
+<rect x="516" y="370" width="174" height="44" rx="22"/>
+<text x="603" y="397" text-anchor="middle">2 Snow with rain</text>
+</g>
+<g class="fa-state fa-choice" data-id="roll">
+<rect x="304" y="190" width="142" height="44" rx="22"/>
+<text x="375" y="217" text-anchor="middle">Roll the day</text>
+</g>
+</g></svg>

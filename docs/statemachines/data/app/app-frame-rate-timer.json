@@ -1,0 +1,144 @@
+{
+  "id": "app-frame-rate-timer",
+  "title": "Frame rate sampling timer",
+  "level": 4,
+  "parent": "app-engine-open",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "A timer callback, main_SampleFrameCounter, copies the number of frames counted by main_RunFrameLoop into main_FrameRate and resets the counter. The callback is registered when the engine opens and removed at shutdown.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_InitFrameProfile.c",
+      "function": "main_InitFrameProfile",
+      "module": "GOLDTL",
+      "va": "0x00525eb0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_CloseFrameRateTimer.c",
+      "function": "main_CloseFrameRateTimer",
+      "module": "GOLDTL",
+      "va": "0x00525ee0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_SampleFrameCounter.c",
+      "function": "main_SampleFrameCounter",
+      "module": "GOLDTL",
+      "va": "0x00525e90",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_InitFrameRateTimer.c",
+      "function": "main_InitFrameRateTimer",
+      "module": "GOLD",
+      "va": "0x00520f10",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "frames",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "main_FrameCounter."
+    },
+    {
+      "name": "rate",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "main_FrameRate (stored as float)."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "main_InitFrameProfile()",
+      "doc": "The engine start-up registers the frame rate sampler with the timer module."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop counts a frame",
+      "doc": "The frame loop finished drawing one frame and counts it."
+    },
+    {
+      "id": "sample",
+      "label": "Timer fires",
+      "doc": "The timer module calls the sampler after its fixed interval."
+    },
+    {
+      "id": "close",
+      "label": "main_CloseFrameRateTimer()",
+      "doc": "Shutdown removes the sampler from the timer module."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Not registered",
+      "doc": "No frame rate is measured."
+    },
+    {
+      "id": "sampling",
+      "label": "Sampling",
+      "doc": "Frames are counted and the timer turns the count into the frame rate value at a fixed interval."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "sampling",
+      "event": "open",
+      "actions": [
+        "frames = 0"
+      ],
+      "calls": [
+        "tb_OpenFunction"
+      ],
+      "doc": "The engine registers the callback with period argument 0x47. The same function also clears the per-entity tint flags and the active bomb table.",
+      "src": "main_InitFrameProfile.c:13"
+    },
+    {
+      "from": "sampling",
+      "to": "sampling",
+      "event": "frame",
+      "actions": [
+        "frames++"
+      ],
+      "doc": "One more frame was drawn and counts towards the frame rate.",
+      "src": "main_RunFrameLoop.c:571"
+    },
+    {
+      "from": "sampling",
+      "to": "sampling",
+      "event": "sample",
+      "actions": [
+        "rate = frames",
+        "frames = 0"
+      ],
+      "doc": "The count since the last sample becomes the current frame rate.",
+      "src": "main_SampleFrameCounter.c:11"
+    },
+    {
+      "from": "sampling",
+      "to": "closed",
+      "event": "close",
+      "calls": [
+        "tb_CloseFunction"
+      ],
+      "doc": "The callback is removed during shutdown (called from main_ShutdownGameModules).",
+      "src": "main_CloseFrameRateTimer.c:15"
+    }
+  ],
+  "notes": [
+    "Gold calls the open function main_InitFrameRateTimer (0x520f10); it clears the same two tables at Gold addresses 0x75e920 and 0x935c00.",
+    "The unit of the 0x47 argument of tb_OpenFunction is defined in the timer module, outside this slice."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "app-round-end-request",
+  "title": "Round end request flag",
+  "level": 4,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "main_RoundEndRequested (0x774960) latches the end of the playable part of a round. The frame loop sets it when the clock reaches 23:00 offline, when the server announced the round end, or when the player ends the round with the End key or the HUD clock. While set, the world HUD loop is told to close. main_RunGameLoop clears it before the next world HUD loop.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suppress",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag bit 0x10000 of the frame call."
+    },
+    {
+      "name": "close_req",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested != 0."
+    },
+    {
+      "name": "inside_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InsideBuildingActive."
+    },
+    {
+      "name": "server_round_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_SysMessageRoundFlag (0xfb5744)."
+    },
+    {
+      "name": "offline",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "nt_ClientSocket == -1."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour."
+    },
+    {
+      "name": "tutorial",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Mode bit 0x80."
+    },
+    {
+      "name": "network",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Mode bit 0x04."
+    },
+    {
+      "name": "advance_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_AdvanceDialogActive."
+    },
+    {
+      "name": "all_controllable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable."
+    },
+    {
+      "name": "hud_on_top",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The top frame handler is d2_RunWorldHudLoop."
+    },
+    {
+      "name": "clock_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AdvanceGameClock timer callback paused."
+    },
+    {
+      "name": "close_world_hud",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested was set to 1 for the world HUD loop."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "Frame loop check",
+      "doc": "The frame loop checks once per frame whether the round should end."
+    },
+    {
+      "id": "end-key",
+      "label": "End key (0xcf) or click on the HUD clock",
+      "doc": "The player presses the End key (scan code 0xcf) or clicks the HUD clock to end the round early."
+    },
+    {
+      "id": "world-hud-start",
+      "label": "main_RunGameLoop starts the world HUD",
+      "doc": "The session code starts the world HUD for a new round and clears an old request."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not requested",
+      "value": "0",
+      "doc": "The round is being played and nobody has asked to end it."
+    },
+    {
+      "id": "requested",
+      "label": "Requested",
+      "value": "1",
+      "doc": "The round is ending. The world HUD is closed so that main_RunGameLoop can show the summary."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "requested",
+      "event": "frame",
+      "guard": "!suppress && !tutorial && ((!close_req && !inside_building && server_round_end) || (offline && hour >= 0x17))",
+      "actions": [
+        "clock_paused = 1"
+      ],
+      "calls": [
+        "tb_SetCallbackPaused",
+        "d2_RunMessageBox",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The day is over: the player sees message box g_14a5524 (flags 0xc4) and all windows close so that the round can end. Sets main_LoopFlags |= 0x100000 and unwinds to main_RunGameLoop.",
+      "src": "main_RunFrameLoop.c:576"
+    },
+    {
+      "from": "idle",
+      "to": "requested",
+      "event": "end-key",
+      "guard": "!suppress && !advance_open && !network && all_controllable",
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The player ends the round by hand while controlling all characters; no message box is shown.",
+      "src": "main_RunFrameLoop.c:510"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "end-key",
+      "guard": "!suppress && !advance_open && !network",
+      "calls": [
+        "main_RunAdvanceGameDialog"
+      ],
+      "doc": "Without gm_AllEntitiesControllable the key opens the fast-forward dialog instead.",
+      "src": "main_RunFrameLoop.c:507"
+    },
+    {
+      "from": "requested",
+      "to": "requested",
+      "event": "frame",
+      "guard": "!close_req && hud_on_top",
+      "actions": [
+        "close_world_hud = 1"
+      ],
+      "doc": "The world HUD loop is told to close so the round can end.",
+      "src": "main_RunFrameLoop.c:588"
+    },
+    {
+      "from": "requested",
+      "to": "idle",
+      "event": "world-hud-start",
+      "actions": [
+        "clock_paused = 0",
+        "close_world_hud = 0"
+      ],
+      "doc": "A new round of play begins, so the old end request is forgotten. ai_SysMessageRoundFlag and main_RoundEndRequested are zeroed just before d2_RunWorldHudLoop.",
+      "src": "0x00544403"
+    }
+  ],
+  "notes": [
+    "The reset is read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH). The setters are in main_RunFrameLoop, which is RELOC.",
+    "Other writers of main_RoundEndRequested outside this slice were not searched.",
+    "The clock is resumed by main_RunGameLoop in its round end (tb_SetCallbackPaused(gm_AdvanceGameClock, 0) at 0x5445b1), only on the offline path."
+  ]
+}

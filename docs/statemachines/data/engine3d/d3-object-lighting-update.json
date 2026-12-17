@@ -1,0 +1,206 @@
+{
+  "id": "d3-object-lighting-update",
+  "title": "GOLD per object vertex relighting",
+  "level": 3,
+  "parent": "d3-render-scene-frame",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "GOLD d3_UpdateObjectLighting recomputes the vertex colours of one object: select the LOD page, refresh the view transform, fill ambient light, collect and accumulate the lights that reach the object, convert to vertex colours and update child lights.",
+  "sources": [
+    {
+      "function": "d3_UpdateObjectLighting",
+      "file": "src/Develop/Units/d3/d3_UpdateObjectLighting.c",
+      "module": "GOLD",
+      "va": "0x00453270",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateObjectLodAndLighting",
+      "file": "src/Develop/Units/d3/d3_UpdateObjectLodAndLighting.c",
+      "module": "GOLD",
+      "va": "0x00452ee0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateChildObjectLightCallback",
+      "file": "src/Develop/Units/d3/d3_UpdateChildObjectLightCallback.c",
+      "module": "GOLD",
+      "va": "0x00452d80",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateObjectHierarchyLighting",
+      "file": "src/Develop/Units/d3/d3_UpdateObjectHierarchyLighting.c",
+      "module": "GOLD",
+      "va": "0x00453570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_page",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A LOD page is set at +0x1cc or d3_SelectObjectLod returns one."
+    },
+    {
+      "name": "no_light_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 of the byte at +0x212: the object is excluded from relighting."
+    },
+    {
+      "name": "light_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Lights found by d3_CollectAffectingLights."
+    },
+    {
+      "name": "hardware",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte 0x00633450: hardware rendering."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    },
+    {
+      "name": "lit",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the byte at +0x210 was set by a finished update."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateObjectLighting(o)",
+      "doc": "Visited through d3_UpdateObjectHierarchyLighting with mask 0x240."
+    },
+    {
+      "id": "step",
+      "label": "Next stage",
+      "doc": "Advance to the next stage inside the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The object is not being relit. Its vertex colours from the last update stay in use."
+    },
+    {
+      "id": "prepare",
+      "label": "LOD and view",
+      "doc": "Render lock incremented, d3_UpdateObjectLodAndLighting: view position, bounding radius squared, d3_UpdateObjectLodMesh when bit 2 of +0x210 is set, mesh callback +0x1ec when bit 5 is set. Ambient colour written to every vertex."
+    },
+    {
+      "id": "collect",
+      "label": "Collect lights",
+      "doc": "First pass counts lights with d3_CollectAffectingLights (visit mask 10)."
+    },
+    {
+      "id": "accumulate",
+      "label": "Accumulate lights",
+      "doc": "List allocated, second collect pass, d3_AccumulateObjectLights, list freed."
+    },
+    {
+      "id": "colours",
+      "label": "Vertex colours",
+      "doc": "Hardware: RGB scaled so the largest channel is at most 255. Software: luminance 0.3 R + 0.59 G + 0.11 B clamped to 255."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "update",
+      "guard": "!has_page || no_light_flag",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x0045329b",
+      "doc": "The object has no mesh to light or is marked as unlit (for example self-lit effects), so it keeps its colours."
+    },
+    {
+      "from": "idle",
+      "to": "prepare",
+      "event": "update",
+      "calls": [
+        "d3_SelectObjectLod",
+        "d3_UpdateObjectLodAndLighting"
+      ],
+      "src": "0x004532c5",
+      "doc": "The object needs new vertex colours, for example after it moved or the daylight changed. Scene drawing is locked meanwhile."
+    },
+    {
+      "from": "prepare",
+      "to": "collect",
+      "event": "step",
+      "calls": [
+        "d3_VisitSceneObjectsUntilStopped",
+        "d3_CollectAffectingLights"
+      ],
+      "src": "0x00453339",
+      "doc": "Mesh detail level and view position are current and every vertex holds the ambient colour; now find the lamps and fires near the object."
+    },
+    {
+      "from": "collect",
+      "to": "accumulate",
+      "event": "step",
+      "guard": "light_count > 0",
+      "calls": [
+        "m_alloc",
+        "d3_AccumulateObjectLights",
+        "m_FreeTracked"
+      ],
+      "src": "0x0045337e",
+      "doc": "At least one light reaches the object: add each light's contribution to the vertices."
+    },
+    {
+      "from": "collect",
+      "to": "colours",
+      "event": "step",
+      "src": "0x00453347",
+      "doc": "No light reaches the object: it keeps the plain ambient colour."
+    },
+    {
+      "from": "accumulate",
+      "to": "colours",
+      "event": "step",
+      "src": "0x00453394",
+      "doc": "All light contributions are summed; convert the sums into displayable vertex colours."
+    },
+    {
+      "from": "colours",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "lit = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_ApplyMaterialVertexColors",
+        "d3_UpdateChildObjectLightCallback"
+      ],
+      "doc": "Child lights (visit mask 4): light nodes of the pair are freed and, when the light radius at +0x94 is not 0, its view position and squared range are refreshed and d3_CollectObjectPointLighting runs. The object stores gm_GameTicks at +0x44 and LightingUpdateCount in its model. Render lock decremented.",
+      "src": "0x0045352c"
+    }
+  ],
+  "notes": [
+    "GOLD only (Europa1400Gold.exe). The C body has status STUB in functions.tsv, so the stage order and guards were read from the bytes at 0x00453270; they agree with the C text.",
+    "The hardware and software colour loops were identified by their branch at 0x004533a3 and not checked instruction by instruction."
+  ]
+}

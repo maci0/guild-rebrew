@@ -1,0 +1,243 @@
+{
+  "id": "server-save-upload",
+  "title": "Savegame upload from the host",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "protocol",
+  "summary": "The host slot (flag 8) sends the savegame to the server. Command 8 announces the size, each command 9 carries 0x80 bytes. When the received count reaches the size, flag 8 is cleared and the receive loop of ServerMainThread ends.",
+  "stateVar": "srv_DownloadState.total_size, srv_DownloadState.received, slot flag 0x8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c",
+      "function": "ls_SendGame",
+      "module": "GOLDTL",
+      "va": "0x005259f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 255,
+      "doc": "Type byte of the packet from the host."
+    },
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 384,
+      "doc": "Dword at packet offset 0x10 of command 8."
+    },
+    {
+      "name": "total",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "srv_DownloadState.total_size."
+    },
+    {
+      "name": "received",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "srv_DownloadState.received."
+    },
+    {
+      "name": "flag8",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x8 of the host slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "packet",
+      "label": "Packet from the host slot",
+      "doc": "The host sent one upload packet."
+    },
+    {
+      "id": "io-fail",
+      "label": "srv_LoadBuf or ProcessSendData returned -1",
+      "doc": "A client connection failed during the receive loop."
+    },
+    {
+      "id": "shutdown",
+      "label": "srv_ShutdownRequested is set",
+      "doc": "The host game asked the server to stop."
+    }
+  ],
+  "initial": "await-size",
+  "states": [
+    {
+      "id": "await-size",
+      "label": "Waiting for command 8",
+      "doc": "The server waits for the host to say how large the savegame is. total_size and received are 0."
+    },
+    {
+      "id": "receiving",
+      "label": "Receiving chunks",
+      "doc": "The server collects the savegame chunks from the host."
+    },
+    {
+      "id": "complete",
+      "label": "Upload complete",
+      "doc": "Flag 8 cleared. The receive loop ends on its next pass.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Datatransfer failed",
+      "kind": "final",
+      "doc": "A connection failure ended the server thread."
+    },
+    {
+      "id": "aborted",
+      "label": "Loop left by shutdown",
+      "doc": "The server was told to stop during the upload. srv_RecvGame still runs on whatever was received.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "await-size",
+      "to": "complete",
+      "event": "packet",
+      "guard": "cmd == 8 && size <= 0",
+      "actions": [
+        "total = size",
+        "received = 0",
+        "flag8 = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "src": "server.c:1395",
+      "doc": "The host announced an empty savegame, so the upload is complete at once."
+    },
+    {
+      "from": "await-size",
+      "to": "receiving",
+      "event": "packet",
+      "guard": "cmd == 8",
+      "actions": [
+        "total = size",
+        "received = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "The 8 per slot relay offsets are set to 0xffffffff and a buffer of total bytes is allocated with the tag \"srv_LoadBuf\".",
+      "src": "server.c:1367"
+    },
+    {
+      "from": "await-size",
+      "to": "complete",
+      "event": "packet",
+      "actions": [
+        "received = cmd == 9 ? 0x80 : 0",
+        "flag8 = 0"
+      ],
+      "doc": "The host sent something before it announced the size, and the server wrongly takes the upload as finished. total_size is still 0, so the test received >= total_size holds for any packet. A command 9 first copies 0x80 bytes to buffer + received with the buffer pointer still 0 (server.c:1392).",
+      "src": "server.c:1395"
+    },
+    {
+      "from": "receiving",
+      "to": "complete",
+      "event": "packet",
+      "guard": "cmd == 9 && received + 0x80 >= total",
+      "actions": [
+        "received += 0x80",
+        "flag8 = 0"
+      ],
+      "src": "server.c:1395",
+      "doc": "The last chunk arrived and the savegame is complete."
+    },
+    {
+      "from": "receiving",
+      "to": "receiving",
+      "event": "packet",
+      "guard": "cmd == 9",
+      "actions": [
+        "received += 0x80"
+      ],
+      "src": "server.c:1392",
+      "doc": "One more chunk of the savegame arrived."
+    },
+    {
+      "from": "receiving",
+      "to": "receiving",
+      "event": "packet",
+      "guard": "cmd == 8",
+      "actions": [
+        "total = size",
+        "received = 0"
+      ],
+      "calls": [
+        "m_alloc"
+      ],
+      "doc": "A second command 8 restarts the download with a new buffer. The old buffer is not freed here.",
+      "src": "server.c:1367"
+    },
+    {
+      "from": "receiving",
+      "to": "receiving",
+      "event": "packet",
+      "doc": "Other types are ignored while received is below total_size.",
+      "src": "server.c:1395"
+    },
+    {
+      "from": "await-size",
+      "to": "failed",
+      "event": "io-fail",
+      "src": "server.c:462",
+      "doc": "A connection failed during the upload."
+    },
+    {
+      "from": "receiving",
+      "to": "failed",
+      "event": "io-fail",
+      "src": "server.c:462",
+      "doc": "A connection failed during the upload."
+    },
+    {
+      "from": "await-size",
+      "to": "aborted",
+      "event": "shutdown",
+      "src": "server.c:440",
+      "doc": "The host game asked the server to stop during the upload."
+    },
+    {
+      "from": "receiving",
+      "to": "aborted",
+      "event": "shutdown",
+      "src": "server.c:440",
+      "doc": "The host game asked the server to stop during the upload."
+    }
+  ],
+  "notes": [
+    "The chunk is copied without a bound check against total_size (server.c:1392). The client rounds the size up to a multiple of 0x80 (ls_SendGame.c:41), so its last chunk ends exactly at total_size.",
+    "The comparison received >= total_size is unsigned in the code.",
+    "The client side of this exchange is ls-send-game in the loadsave slice.",
+    "SERVERDE sleeps 15 ms on every 16th pass of the receive loop."
+  ]
+}

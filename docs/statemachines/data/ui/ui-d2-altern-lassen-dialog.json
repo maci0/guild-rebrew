@@ -1,0 +1,251 @@
+{
+  "id": "ui-d2-altern-lassen-dialog",
+  "title": "Altern lassen (age a person) dialog",
+  "level": 3,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Graveyard order: pick a target person, then confirm in a two button dialog. Confirm needs 4 action points and one selected worker, sends packet type 0x89 and waits for the command before closing.",
+  "sources": [
+    {
+      "function": "d2_RunAlternLassenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058f6a0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker returned a person."
+    },
+    {
+      "name": "blocker_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(player, 4) returned nonzero."
+    },
+    {
+      "name": "worker_selected",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An entity slot has byte +0x188 set."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The aging order (packet 0x89) was sent to the server."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "dword 0x14b556c, no worker selected",
+        "2": "text 0x40a7, confirmation"
+      },
+      "doc": "Which message box the player was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAlternLassenDialog(building)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "ok",
+      "label": "OK button pressed",
+      "doc": "The player presses the button that confirms the choice."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the button that backs out without ordering anything."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus returns nonzero",
+      "doc": "The server acknowledged the command that was sent."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "pick",
+      "label": "Target picker",
+      "doc": "The player first chooses the person who is to be aged, using the office overview target picker.",
+      "kind": "choice",
+      "machine": "ui-d2-target-picker"
+    },
+    {
+      "id": "open",
+      "label": "Confirm dialog open",
+      "doc": "The player sees a two button scroll asking to confirm the Altern lassen (age a person) order against the picked target."
+    },
+    {
+      "id": "waiting",
+      "label": "Wait for the command",
+      "doc": "The order was sent. The game keeps drawing frames until the server reports that the command was processed."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "enter",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The player chose the aging action in the Friedhof (graveyard). The target picker opens.",
+      "src": "0x0058f6eb"
+    },
+    {
+      "from": "pick",
+      "to": "closed",
+      "guard": "!picked",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player left the picker without a target. The camera returns to normal and nothing is ordered.",
+      "src": "0x0058f6f7"
+    },
+    {
+      "from": "pick",
+      "to": "open",
+      "calls": [
+        "d2_InitPlayerBar",
+        "d2_LoadForm",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "A target was picked. The HUD switches to the player bar so a worker can be selected, and the confirm scroll appears.",
+      "src": "0x0058f706"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "!blocker_ok",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "doc": "The player presses OK without the 4 action points the order costs. The blocker check shows its own message and the dialog stays open.",
+      "src": "0x0058f836"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "ok",
+      "guard": "!worker_selected",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player presses OK without a selected worker. A message box says nobody is selected and the dialog stays open.",
+      "src": "0x0058f83e"
+    },
+    {
+      "from": "open",
+      "to": "waiting",
+      "event": "ok",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player presses OK with enough action points and a worker selected. The order is sent with a third person linked to the target.",
+      "src": "0x0058f96a"
+    },
+    {
+      "from": "waiting",
+      "to": "open",
+      "event": "command-done",
+      "actions": [
+        "msgbox = 2",
+        "close_requested = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The server processed the order. A message box confirms it to the player and the dialog closes.",
+      "src": "0x0058f996"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player presses the cancel button. Nothing is ordered and the dialog closes at the end of this frame.",
+      "src": "0x0058f9d6"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the dialog. It closes at the end of this frame.",
+      "src": "0x0058f7b5"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_RestoreHudAfterDialog",
+        "sv_ClearObjectSelection",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog is removed, the worker selection is cleared and the normal HUD and camera come back.",
+      "src": "0x0058f9f6"
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL native code (status NEAR_MATCHING). The whole function was read and matches the C control flow.",
+    "The target picker state links to ui-d2-target-picker, which is shared by several callers and keeps its own parent.",
+    "When cm_SendCopyEntityData returns -1 the wait is skipped (0x0058f974)."
+  ]
+}

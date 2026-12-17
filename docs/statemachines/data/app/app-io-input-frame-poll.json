@@ -1,0 +1,292 @@
+{
+  "id": "app-io-input-frame-poll",
+  "title": "Per-frame input polling order",
+  "level": 2,
+  "parent": "app-overview",
+  "subsystem": "app",
+  "kind": "sequence",
+  "summary": "Order in which one frame reads input. At the start of the frame the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained. Near the end of the frame the DirectInput mouse buffer is drained event by event; each button or wheel event updates the click detectors, and changed states are queued as snapshots for later frames. So game code always sees one consistent mouse state per frame and no click is lost when several happen within one frame.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "function": "io_PopQueuedInputState",
+      "module": "GOLDTL",
+      "va": "0x00412630",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c",
+      "function": "io_PollKeyboardInput",
+      "module": "GOLDTL",
+      "va": "0x004124b0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_PollMouseInput.c",
+      "function": "io_PollMouseInput",
+      "module": "GOLDTL",
+      "va": "0x00411fe0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
+      "function": "io_UpdateMouseClickState",
+      "module": "GOLDTL",
+      "va": "0x00411b80",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "function": "io_ResetInputToCursor",
+      "module": "GOLDTL",
+      "va": "0x00412610",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "function": "io_SetMouseCursorPos",
+      "module": "GOLDTL",
+      "va": "0x004125c0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_PollDirectInputMouse.c",
+      "function": "io_PollDirectInputMouse",
+      "module": "GOLDTL",
+      "va": "0x004123a0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "os_cursor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "CursorOsBypass. Nonzero means the Windows cursor position is used as the game cursor."
+    },
+    {
+      "name": "acquire_flags4",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_MouseAcquireFlags bit 4: follow the Windows cursor."
+    },
+    {
+      "name": "more_events",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "GetDeviceData returned another buffered mouse event."
+    },
+    {
+      "name": "frames",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Completed polling cycles."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame-start",
+      "label": "main_RunFrameLoop begins",
+      "doc": "A new frame begins and the frame loop starts reading the input devices."
+    },
+    {
+      "id": "step",
+      "label": "Next step",
+      "doc": "The current polling step is complete and the next one runs."
+    },
+    {
+      "id": "reset",
+      "label": "io_ResetInputToCursor()",
+      "doc": "A caller wants input to start clean and calls io_ResetInputToCursor."
+    },
+    {
+      "id": "immediate-poll",
+      "label": "io_PollDirectInputMouse()",
+      "doc": "The alternative poll io_PollDirectInputMouse runs, which reads the momentary mouse state instead of buffered events."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between polls",
+      "doc": "Game code of the current frame reads the published mouse state (io_ActiveCursorX block at 0x14ce8c0) and io_LastKeyScancode."
+    },
+    {
+      "id": "pop-snapshot",
+      "label": "Take queued mouse snapshot",
+      "doc": "The one-frame button edges of the last frame are cleared and the oldest queued snapshot, if any, becomes this frame's mouse state.",
+      "machine": "app-io-input-snapshot-queue"
+    },
+    {
+      "id": "keyboard",
+      "label": "Drain keyboard buffer",
+      "doc": "All buffered key events update the key-down table; the last pressed key becomes the key of this frame.",
+      "machine": "app-io-keyboard-repeat"
+    },
+    {
+      "id": "frame-body",
+      "label": "Frame runs",
+      "doc": "Simulation, picking and drawing of the frame use the state fixed above."
+    },
+    {
+      "id": "mouse-events",
+      "label": "Drain mouse buffer",
+      "doc": "Movement, wheel and button events since the last frame are applied to the device-side mouse state at 0x14ce920.",
+      "machine": "app-io-mouse-event-dispatch"
+    },
+    {
+      "id": "clamp",
+      "label": "Clamp and follow the Windows cursor",
+      "doc": "The cursor is kept inside the allowed screen rectangle. Depending on the cursor mode the game either takes the Windows cursor position or adds the Windows cursor movement and puts the Windows cursor back."
+    },
+    {
+      "id": "click-state",
+      "label": "Update click detectors",
+      "doc": "Clicks, double clicks and drags are derived from the raw button state and a changed state is queued.",
+      "machine": "app-io-mouse-left-click"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pop-snapshot",
+      "event": "frame-start",
+      "calls": [
+        "main_PumpWindowMessages",
+        "io_PopQueuedInputState"
+      ],
+      "doc": "A new frame begins and fixes the mouse state it will work with.",
+      "src": "main_RunFrameLoop.c:227"
+    },
+    {
+      "from": "pop-snapshot",
+      "to": "keyboard",
+      "event": "step",
+      "calls": [
+        "io_PollKeyboardInput"
+      ],
+      "doc": "The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found.",
+      "src": "client_state.c:99"
+    },
+    {
+      "from": "keyboard",
+      "to": "frame-body",
+      "event": "step",
+      "doc": "Input for this frame is complete.",
+      "src": "main_RunFrameLoop.c:228"
+    },
+    {
+      "from": "frame-body",
+      "to": "mouse-events",
+      "event": "step",
+      "calls": [
+        "io_PollMouseInput"
+      ],
+      "doc": "After drawing, the mouse device is read so the next frame has fresh data.",
+      "src": "main_RunFrameLoop.c:477"
+    },
+    {
+      "from": "mouse-events",
+      "to": "mouse-events",
+      "event": "step",
+      "guard": "more_events",
+      "calls": [
+        "io_SwapMouseButtons",
+        "io_UpdateMouseClickState"
+      ],
+      "doc": "Another buffered event is applied. Button and wheel events run the click detectors at once, so each event can produce its own snapshot.",
+      "src": "io_PollMouseInput.c:262"
+    },
+    {
+      "from": "mouse-events",
+      "to": "clamp",
+      "event": "step",
+      "doc": "All mouse events since the last frame have been applied; the device buffer is empty.",
+      "src": "io_PollMouseInput.c:344"
+    },
+    {
+      "from": "clamp",
+      "to": "click-state",
+      "event": "step",
+      "guard": "acquire_flags4 && !os_cursor",
+      "calls": [
+        "GetCursorPos",
+        "ScreenToClient",
+        "ClientToScreen",
+        "SetCursorPos",
+        "io_UpdateMouseClickState"
+      ],
+      "doc": "Relative mode: the movement of the Windows cursor is added to the game cursor and the Windows cursor is put back where the game cursor was.",
+      "src": "io_PollMouseInput.c:360"
+    },
+    {
+      "from": "clamp",
+      "to": "click-state",
+      "event": "step",
+      "calls": [
+        "GetCursorPos",
+        "ScreenToClient",
+        "io_UpdateMouseClickState"
+      ],
+      "doc": "Absolute mode: the game cursor takes the clamped Windows cursor position.",
+      "src": "io_PollMouseInput.c:370"
+    },
+    {
+      "from": "click-state",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "frames++"
+      ],
+      "doc": "The poll is finished. In main_RunFrameLoop the menu mouse position d2_MouseX/Y is then copied from the polled state when the Windows cursor is used.",
+      "src": "main_RunFrameLoop.c:478"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "reset",
+      "calls": [
+        "io_PollMouseInput",
+        "io_PollKeyboardInput"
+      ],
+      "doc": "A caller wants input to start clean: mouse and keyboard are polled once and the published cursor is overwritten with the polled one, skipping the queue.",
+      "src": "client_state.c:40"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "immediate-poll",
+      "calls": [
+        "io_FormatInputError"
+      ],
+      "doc": "Alternative poll that reads the instantaneous mouse state (GetDeviceState) instead of buffered events and writes cursor position and the left button held flag straight into the published state. No caller of it exists in the reconstructed sources.",
+      "src": "io_PollDirectInputMouse.c:49"
+    }
+  ],
+  "notes": [
+    "io_UpdateMouseClickState is SIZE_MISMATCH; its part was read from the GoldTL bytes at 0x411b80. The other functions are RELOC in GoldTL.",
+    "Gold names the pop function io_PollInputSnapshots (0x411440, io_PollInputSnapshots.c). It does the same work on Gold addresses.",
+    "io_SetMouseCursorPos writes one position into the polled state, the device state and the published state and, unless CursorOsBypass is set, moves the Windows cursor too.",
+    "io_PollDirectInputMouse exists only in GoldTL (0x4123a0). It reports DirectInput errors as text (\"Access to Input Device Lost\", \"Device not aquired\" and others) and sets g_6772c4 (CursorOsBypass) to 1."
+  ]
+}

@@ -1,0 +1,155 @@
+{
+  "id": "ui-d2-studium-offer-dialog",
+  "title": "Studium (university study) offer dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows three study offers from gm_CalcStudiumOffers, one per town entry 1 to 3, and a close entry. Picking an offer sends command 0x5f for the student and sets bit 0x10000 in field 0x1c8.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunStudiumOfferDialog.c",
+      "function": "d2_RunStudiumOfferDialog",
+      "module": "GOLDTL",
+      "va": "0x005dbb60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunStudiumDialog.c",
+      "function": "d2_RunStudiumDialog",
+      "module": "GOLD",
+      "va": "0x005cf640",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "picked",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Index of the chosen offer, -1 for none."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick0",
+      "label": "Offer 0 clicked",
+      "doc": "The player clicks the first study offer."
+    },
+    {
+      "id": "pick1",
+      "label": "Offer 1 clicked",
+      "doc": "The player clicks the second study offer."
+    },
+    {
+      "id": "pick2",
+      "label": "Offer 2 clicked",
+      "doc": "The player clicks the third study offer."
+    },
+    {
+      "id": "pick-close",
+      "label": "Close entry (text 0x1ba8) clicked",
+      "doc": "The player clicks the closing line under the offers."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open with three offers",
+      "doc": "Loop flags come from main_LoopFlags."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The university offers for the child are gone from the screen and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStudiumOfferDialog.c:110",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-close",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStudiumOfferDialog.c:114",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick0",
+      "actions": [
+        "picked = 0",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestChangeBits",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStudiumOfferDialog.c:119",
+      "doc": "The player sends the child to the first offered university course."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick1",
+      "actions": [
+        "picked = 1",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestChangeBits",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStudiumOfferDialog.c:119",
+      "doc": "The player sends the child to the second offered university course."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick2",
+      "actions": [
+        "picked = 2",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_RequestChangeBits",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStudiumOfferDialog.c:119",
+      "doc": "The player sends the child to the third offered university course."
+    }
+  ],
+  "notes": [
+    "d2_RunStudiumDialog is the GOLD build of the same function (0x005cf640); its loop is identical."
+  ]
+}

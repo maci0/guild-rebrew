@@ -1,0 +1,106 @@
+{
+  "id": "d3-camera-debug-drag",
+  "title": "Middle button drag latch of d3_UpdateMouseDragCamera",
+  "level": 4,
+  "parent": "d3-camera-controller",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the middle button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.",
+  "sources": [
+    {
+      "function": "d3_UpdateMouseDragCamera",
+      "file": "src/Develop/Units/d3/d3_UpdateMouseDragCamera.c",
+      "module": "GOLDTL",
+      "va": "0x0052b230",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "middle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_MiddleButtonHeld."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when the camera was moved in this call."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateMouseDragCamera()",
+      "doc": "Per frame call. No caller was found in the reconstructed sources."
+    }
+  ],
+  "initial": "released",
+  "states": [
+    {
+      "id": "released",
+      "label": "Not dragging",
+      "value": "0",
+      "doc": "The middle button is up. The camera is not touched."
+    },
+    {
+      "id": "dragging",
+      "label": "Dragging",
+      "value": "1",
+      "doc": "The middle button is held. Mouse movement moves the camera; with the left button it uses the second motion."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "released",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "middle",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The middle button was pressed: the latch is set so the start position is taken only once.",
+      "src": "0x0052b262"
+    },
+    {
+      "from": "dragging",
+      "to": "released",
+      "event": "frame",
+      "guard": "!middle",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The button was released: the drag ends and the call reports no movement.",
+      "src": "0x0052b3ee"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "frame",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The drag continues and the camera follows the mouse.",
+      "src": "0x0052b230"
+    },
+    {
+      "from": "released",
+      "to": "released",
+      "event": "frame",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The middle button is up, so the camera stays where it is.",
+      "src": "0x0052b230"
+    }
+  ],
+  "notes": [
+    "C status SIZE_MISMATCH; only a GOLDTL address is listed. Read from bytes: the latch 0x00774740 set at 0x0052b262 and cleared at 0x0052b3ee.",
+    "Unverified remainder: the two motion branches (left held with Tab, and middle only, C lines 44 to 150) including the save of the pose to the player entity were read from the C text only.",
+    "Its relation to d3-camera-mouse-drag is open: both read the middle button, and no call site of this function was found, so it may be an older variant kept in the binary."
+  ]
+}

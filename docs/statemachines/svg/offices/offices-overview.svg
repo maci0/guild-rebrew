@@ -1,0 +1,266 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1841 1288" width="1841" height="1288" role="img" aria-labelledby="t d" data-machine="offices-overview" data-body="0 74 1841 1214">
+<title id="t">Offices and court overview</title><desc id="d">City offices, council offices and title offices: applying, electing, dismissing and using the privileges of an office, and the crime records and trials that belong to the court.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1841" height="1288" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · offices · 16 states · 30 transitions</text>
+<text class="fa-title" x="24" y="53">Offices and court overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="904.5" y2="66"/><line class="fa-rule" x1="936.5" y1="66" x2="1817" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="920.5" cy="66.0" r="7"/><circle cx="920.5" cy="66.0" r="2.4"/><line x1="927.5" y1="66.0" x2="930.5" y2="66.0"/><line x1="925.4" y1="70.9" x2="927.6" y2="73.1"/><line x1="920.5" y1="73.0" x2="920.5" y2="76.0"/><line x1="915.6" y1="70.9" x2="913.4" y2="73.1"/><line x1="913.5" y1="66.0" x2="910.5" y2="66.0"/><line x1="915.6" y1="61.1" x2="913.4" y2="58.9"/><line x1="920.5" y1="59.0" x2="920.5" y2="56.0"/><line x1="925.4" y1="61.1" x2="927.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M771.0,323.0 C771.0,323.0 877.0,347.8 983.0,571.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M771.0,323.0 C771.0,323.0 877.0,347.8 983.0,571.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M983.0,562.0 C877.0,67.0 824.0,67.0 779.6,67.0 C735.2,67.0 699.3,67.0 663.5,67.0 C627.7,67.0 591.8,67.0 552.7,67.0 C513.5,67.0 471.0,67.0 386.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,562.0 C877.0,67.0 824.0,67.0 779.6,67.0 C735.2,67.0 699.3,67.0 663.5,67.0 C627.7,67.0 591.8,67.0 552.7,67.0 C513.5,67.0 471.0,67.0 386.0,45.0"/>
+<rect class="fa-lbg" x="566.0" y="56.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="70.0" text-anchor="middle">to-gs-straftat-record-state</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M386.0,65.0 C471.0,102.0 513.5,102.0 552.7,102.0 C591.8,102.0 627.7,102.0 663.5,102.0 C699.3,102.0 735.2,102.0 779.6,102.0 C824.0,102.0 877.0,102.0 983.0,563.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,65.0 C471.0,102.0 513.5,102.0 552.7,102.0 C591.8,102.0 627.7,102.0 663.5,102.0 C699.3,102.0 735.2,102.0 779.6,102.0 C824.0,102.0 877.0,102.0 983.0,563.0"/>
+<rect class="fa-lbg" x="643.0" y="91.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="105.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M983.0,566.0 C877.0,194.0 824.0,194.0 779.6,194.0 C735.2,194.0 699.3,194.0 663.5,194.0 C627.7,194.0 591.8,194.0 552.7,194.0 C513.5,194.0 471.0,194.0 386.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,566.0 C877.0,194.0 824.0,194.0 779.6,194.0 C735.2,194.0 699.3,194.0 663.5,194.0 C627.7,194.0 591.8,194.0 552.7,194.0 C513.5,194.0 471.0,194.0 386.0,157.0"/>
+<rect class="fa-lbg" x="563.0" y="183.0" width="201" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="197.0" text-anchor="middle">to-amt-office-election-round</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M386.0,137.0 C471.0,137.0 546.0,137.0 608.5,137.0 C671.0,137.0 721.0,137.0 772.5,137.0 C824.0,137.0 877.0,137.0 983.0,565.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,137.0 C471.0,137.0 546.0,137.0 608.5,137.0 C671.0,137.0 721.0,137.0 772.5,137.0 C824.0,137.0 877.0,137.0 983.0,565.0"/>
+<rect class="fa-lbg" x="643.0" y="126.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="140.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M983.0,568.0 C877.0,229.0 824.0,229.0 772.5,229.0 C721.0,229.0 671.0,229.0 608.5,229.0 C546.0,229.0 471.0,229.0 386.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,568.0 C877.0,229.0 824.0,229.0 772.5,229.0 C721.0,229.0 671.0,229.0 608.5,229.0 C546.0,229.0 471.0,229.0 386.0,229.0"/>
+<rect class="fa-lbg" x="579.5" y="218.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="232.0" text-anchor="middle">to-amt-zunft-privileges</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M386.0,249.0 C471.0,275.0 513.5,275.0 552.7,275.0 C591.8,275.0 627.7,275.0 663.5,275.0 C699.3,275.0 735.2,275.0 779.6,275.0 C824.0,275.0 877.0,275.0 983.0,569.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,249.0 C471.0,275.0 513.5,275.0 552.7,275.0 C591.8,275.0 627.7,275.0 663.5,275.0 C699.3,275.0 735.2,275.0 779.6,275.0 C824.0,275.0 877.0,275.0 983.0,569.0"/>
+<rect class="fa-lbg" x="643.0" y="264.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="278.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M983.0,573.0 C877.0,372.0 824.0,372.0 779.6,372.0 C735.2,372.0 699.3,372.0 663.5,372.0 C627.7,372.0 591.8,372.0 552.7,372.0 C513.5,372.0 471.0,372.0 386.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,573.0 C877.0,372.0 824.0,372.0 779.6,372.0 C735.2,372.0 699.3,372.0 663.5,372.0 C627.7,372.0 591.8,372.0 552.7,372.0 C513.5,372.0 471.0,372.0 386.0,321.0"/>
+<rect class="fa-lbg" x="556.0" y="361.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="375.0" text-anchor="middle">to-amt-historical-ruler-lifec…</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M386.0,341.0 C471.0,407.0 513.5,407.0 552.7,407.0 C591.8,407.0 627.7,407.0 663.5,407.0 C699.3,407.0 735.2,407.0 779.6,407.0 C824.0,407.0 877.0,407.0 983.0,574.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,341.0 C471.0,407.0 513.5,407.0 552.7,407.0 C591.8,407.0 627.7,407.0 663.5,407.0 C699.3,407.0 735.2,407.0 779.6,407.0 C824.0,407.0 877.0,407.0 983.0,574.0"/>
+<rect class="fa-lbg" x="643.0" y="396.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="410.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M983.0,577.0 C877.0,477.0 824.0,477.0 779.6,477.0 C735.2,477.0 699.3,477.0 663.5,477.0 C627.7,477.0 591.8,477.0 552.7,477.0 C513.5,477.0 471.0,477.0 386.0,433.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,577.0 C877.0,477.0 824.0,477.0 779.6,477.0 C735.2,477.0 699.3,477.0 663.5,477.0 C627.7,477.0 591.8,477.0 552.7,477.0 C513.5,477.0 471.0,477.0 386.0,433.0"/>
+<rect class="fa-lbg" x="573.0" y="466.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="480.0" text-anchor="middle">to-amt-office-application</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M386.0,413.0 C471.0,442.0 513.5,442.0 552.7,442.0 C591.8,442.0 627.7,442.0 663.5,442.0 C699.3,442.0 735.2,442.0 779.6,442.0 C824.0,442.0 877.0,442.0 983.0,576.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,413.0 C471.0,442.0 513.5,442.0 552.7,442.0 C591.8,442.0 627.7,442.0 663.5,442.0 C699.3,442.0 735.2,442.0 779.6,442.0 C824.0,442.0 877.0,442.0 983.0,576.0"/>
+<rect class="fa-lbg" x="643.0" y="431.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="445.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1165.0,578.0 C1194.0,578.0 1248.3,578.0 1293.5,578.0 C1338.7,578.0 1374.8,578.0 1398.4,578.0 C1422.0,578.0 1433.0,578.0 1455.0,563.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1165.0,578.0 C1194.0,578.0 1248.3,578.0 1293.5,578.0 C1338.7,578.0 1374.8,578.0 1398.4,578.0 C1422.0,578.0 1433.0,578.0 1455.0,563.0"/>
+<rect class="fa-lbg" x="1223.0" y="567.0" width="188" height="20" rx="4"/>
+<text class="fa-ev" x="1317.0" y="581.0" text-anchor="middle">to-amt-office-holder-flags</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1455.0,543.0 C1433.0,543.0 1380.5,543.0 1336.7,543.0 C1293.0,543.0 1258.0,543.0 1233.3,543.0 C1208.5,543.0 1194.0,543.0 1165.0,569.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1455.0,543.0 C1433.0,543.0 1380.5,543.0 1336.7,543.0 C1293.0,543.0 1258.0,543.0 1233.3,543.0 C1208.5,543.0 1194.0,543.0 1165.0,569.0"/>
+<rect class="fa-lbg" x="1296.5" y="532.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="1317.0" y="546.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M983.0,579.0 C877.0,512.0 824.0,512.0 779.6,512.0 C735.2,512.0 699.3,512.0 663.5,512.0 C627.7,512.0 591.8,512.0 552.7,512.0 C513.5,512.0 471.0,512.0 386.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,579.0 C877.0,512.0 824.0,512.0 779.6,512.0 C735.2,512.0 699.3,512.0 663.5,512.0 C627.7,512.0 591.8,512.0 552.7,512.0 C513.5,512.0 471.0,512.0 386.0,505.0"/>
+<rect class="fa-lbg" x="586.0" y="501.0" width="155" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="515.0" text-anchor="middle">to-amt-office-command</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M386.0,525.0 C471.0,547.0 513.5,547.0 552.7,547.0 C591.8,547.0 627.7,547.0 663.5,547.0 C699.3,547.0 735.2,547.0 779.6,547.0 C824.0,547.0 877.0,547.0 983.0,580.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,525.0 C471.0,547.0 513.5,547.0 552.7,547.0 C591.8,547.0 627.7,547.0 663.5,547.0 C699.3,547.0 735.2,547.0 779.6,547.0 C824.0,547.0 877.0,547.0 983.0,580.0"/>
+<rect class="fa-lbg" x="643.0" y="536.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="550.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M1165.0,595.0 C1194.0,648.0 1208.5,648.0 1231.4,648.0 C1254.3,648.0 1285.7,648.0 1317.0,648.0 C1348.3,648.0 1379.7,648.0 1400.8,648.0 C1422.0,648.0 1433.0,648.0 1455.0,655.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1165.0,595.0 C1194.0,648.0 1208.5,648.0 1231.4,648.0 C1254.3,648.0 1285.7,648.0 1317.0,648.0 C1348.3,648.0 1379.7,648.0 1400.8,648.0 C1422.0,648.0 1433.0,648.0 1455.0,655.0"/>
+<rect class="fa-lbg" x="1226.5" y="637.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="1317.0" y="651.0" text-anchor="middle">to-amt-office-slot-status</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M1455.0,635.0 C1433.0,613.0 1422.0,613.0 1400.8,613.0 C1379.7,613.0 1348.3,613.0 1317.0,613.0 C1285.7,613.0 1254.3,613.0 1231.4,613.0 C1208.5,613.0 1194.0,613.0 1165.0,586.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1455.0,635.0 C1433.0,613.0 1422.0,613.0 1400.8,613.0 C1379.7,613.0 1348.3,613.0 1317.0,613.0 C1285.7,613.0 1254.3,613.0 1231.4,613.0 C1208.5,613.0 1194.0,613.0 1165.0,586.0"/>
+<rect class="fa-lbg" x="1296.5" y="602.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="1317.0" y="616.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M983.0,585.0 C877.0,652.0 824.0,652.0 779.6,652.0 C735.2,652.0 699.3,652.0 663.5,652.0 C627.7,652.0 591.8,652.0 552.7,652.0 C513.5,652.0 471.0,652.0 386.0,689.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,585.0 C877.0,652.0 824.0,652.0 779.6,652.0 C735.2,652.0 699.3,652.0 663.5,652.0 C627.7,652.0 591.8,652.0 552.7,652.0 C513.5,652.0 471.0,652.0 386.0,689.0"/>
+<rect class="fa-lbg" x="556.0" y="641.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="655.0" text-anchor="middle">to-amt-office-support-privile…</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M386.0,709.0 C471.0,687.0 513.5,687.0 552.7,687.0 C591.8,687.0 627.7,687.0 663.5,687.0 C699.3,687.0 735.2,687.0 779.6,687.0 C824.0,687.0 877.0,687.0 983.0,587.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,709.0 C471.0,687.0 513.5,687.0 552.7,687.0 C591.8,687.0 627.7,687.0 663.5,687.0 C699.3,687.0 735.2,687.0 779.6,687.0 C824.0,687.0 877.0,687.0 983.0,587.0"/>
+<rect class="fa-lbg" x="643.0" y="676.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="690.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M983.0,588.0 C877.0,722.0 824.0,722.0 779.6,722.0 C735.2,722.0 699.3,722.0 663.5,722.0 C627.7,722.0 591.8,722.0 552.7,722.0 C513.5,722.0 471.0,722.0 386.0,781.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,588.0 C877.0,722.0 824.0,722.0 779.6,722.0 C735.2,722.0 699.3,722.0 663.5,722.0 C627.7,722.0 591.8,722.0 552.7,722.0 C513.5,722.0 471.0,722.0 386.0,781.0"/>
+<rect class="fa-lbg" x="596.0" y="711.0" width="135" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="725.0" text-anchor="middle">to-amt-office-swap</text>
+</g>
+<g class="fa-edge" data-i="19">
+<path class="fa-line" d="M386.0,801.0 C471.0,757.0 513.5,757.0 552.7,757.0 C591.8,757.0 627.7,757.0 663.5,757.0 C699.3,757.0 735.2,757.0 779.6,757.0 C824.0,757.0 877.0,757.0 983.0,590.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,801.0 C471.0,757.0 513.5,757.0 552.7,757.0 C591.8,757.0 627.7,757.0 663.5,757.0 C699.3,757.0 735.2,757.0 779.6,757.0 C824.0,757.0 877.0,757.0 983.0,590.0"/>
+<rect class="fa-lbg" x="643.0" y="746.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="760.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="20">
+<path class="fa-line" d="M983.0,591.0 C877.0,792.0 824.0,792.0 779.6,792.0 C735.2,792.0 699.3,792.0 663.5,792.0 C627.7,792.0 591.8,792.0 552.7,792.0 C513.5,792.0 471.0,792.0 386.0,873.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,591.0 C877.0,792.0 824.0,792.0 779.6,792.0 C735.2,792.0 699.3,792.0 663.5,792.0 C627.7,792.0 591.8,792.0 552.7,792.0 C513.5,792.0 471.0,792.0 386.0,873.0"/>
+<rect class="fa-lbg" x="559.5" y="781.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="795.0" text-anchor="middle">to-amt-office-table-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="21">
+<path class="fa-line" d="M386.0,893.0 C471.0,827.0 513.5,827.0 552.7,827.0 C591.8,827.0 627.7,827.0 663.5,827.0 C699.3,827.0 735.2,827.0 779.6,827.0 C824.0,827.0 877.0,827.0 983.0,593.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,893.0 C471.0,827.0 513.5,827.0 552.7,827.0 C591.8,827.0 627.7,827.0 663.5,827.0 C699.3,827.0 735.2,827.0 779.6,827.0 C824.0,827.0 877.0,827.0 983.0,593.0"/>
+<rect class="fa-lbg" x="643.0" y="816.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="830.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="22">
+<path class="fa-line" d="M983.0,595.0 C877.0,862.0 824.0,862.0 779.6,862.0 C735.2,862.0 699.3,862.0 663.5,862.0 C627.7,862.0 591.8,862.0 552.7,862.0 C513.5,862.0 471.0,862.0 386.0,965.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,595.0 C877.0,862.0 824.0,862.0 779.6,862.0 C735.2,862.0 699.3,862.0 663.5,862.0 C627.7,862.0 591.8,862.0 552.7,862.0 C513.5,862.0 471.0,862.0 386.0,965.0"/>
+<rect class="fa-lbg" x="566.0" y="851.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="865.0" text-anchor="middle">to-amt-office-npc-candidate</text>
+</g>
+<g class="fa-edge" data-i="23">
+<path class="fa-line" d="M386.0,985.0 C471.0,897.0 513.5,897.0 552.7,897.0 C591.8,897.0 627.7,897.0 663.5,897.0 C699.3,897.0 735.2,897.0 779.6,897.0 C824.0,897.0 877.0,897.0 983.0,596.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,985.0 C471.0,897.0 513.5,897.0 552.7,897.0 C591.8,897.0 627.7,897.0 663.5,897.0 C699.3,897.0 735.2,897.0 779.6,897.0 C824.0,897.0 877.0,897.0 983.0,596.0"/>
+<rect class="fa-lbg" x="643.0" y="886.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="900.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="24">
+<path class="fa-line" d="M983.0,598.0 C877.0,932.0 824.0,932.0 779.6,932.0 C735.2,932.0 699.3,932.0 663.5,932.0 C627.7,932.0 591.8,932.0 552.7,932.0 C513.5,932.0 471.0,932.0 386.0,1057.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,598.0 C877.0,932.0 824.0,932.0 779.6,932.0 C735.2,932.0 699.3,932.0 663.5,932.0 C627.7,932.0 591.8,932.0 552.7,932.0 C513.5,932.0 471.0,932.0 386.0,1057.0"/>
+<rect class="fa-lbg" x="556.0" y="921.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="935.0" text-anchor="middle">to-amt-council-office-reconci…</text>
+</g>
+<g class="fa-edge" data-i="25">
+<path class="fa-line" d="M386.0,1077.0 C471.0,967.0 513.5,967.0 552.7,967.0 C591.8,967.0 627.7,967.0 663.5,967.0 C699.3,967.0 735.2,967.0 779.6,967.0 C824.0,967.0 877.0,967.0 983.0,599.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,1077.0 C471.0,967.0 513.5,967.0 552.7,967.0 C591.8,967.0 627.7,967.0 663.5,967.0 C699.3,967.0 735.2,967.0 779.6,967.0 C824.0,967.0 877.0,967.0 983.0,599.0"/>
+<rect class="fa-lbg" x="643.0" y="956.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="970.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="26">
+<path class="fa-line" d="M983.0,602.0 C877.0,1037.0 824.0,1037.0 779.6,1037.0 C735.2,1037.0 699.3,1037.0 663.5,1037.0 C627.7,1037.0 591.8,1037.0 552.7,1037.0 C513.5,1037.0 471.0,1037.0 386.0,1169.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,602.0 C877.0,1037.0 824.0,1037.0 779.6,1037.0 C735.2,1037.0 699.3,1037.0 663.5,1037.0 C627.7,1037.0 591.8,1037.0 552.7,1037.0 C513.5,1037.0 471.0,1037.0 386.0,1169.0"/>
+<rect class="fa-lbg" x="579.5" y="1026.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="1040.0" text-anchor="middle">to-gs-court-trial-start</text>
+</g>
+<g class="fa-edge" data-i="27">
+<path class="fa-line" d="M386.0,1149.0 C471.0,1002.0 513.5,1002.0 552.7,1002.0 C591.8,1002.0 627.7,1002.0 663.5,1002.0 C699.3,1002.0 735.2,1002.0 779.6,1002.0 C824.0,1002.0 877.0,1002.0 983.0,601.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,1149.0 C471.0,1002.0 513.5,1002.0 552.7,1002.0 C591.8,1002.0 627.7,1002.0 663.5,1002.0 C699.3,1002.0 735.2,1002.0 779.6,1002.0 C824.0,1002.0 877.0,1002.0 983.0,601.0"/>
+<rect class="fa-lbg" x="643.0" y="991.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="1005.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="28">
+<path class="fa-line" d="M983.0,584.0 C877.0,617.0 824.0,617.0 772.5,617.0 C721.0,617.0 671.0,617.0 608.5,617.0 C546.0,617.0 471.0,617.0 386.0,617.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,584.0 C877.0,617.0 824.0,617.0 772.5,617.0 C721.0,617.0 671.0,617.0 608.5,617.0 C546.0,617.0 471.0,617.0 386.0,617.0"/>
+<rect class="fa-lbg" x="573.0" y="606.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="620.0" text-anchor="middle">to-amt-title-office-cycle</text>
+</g>
+<g class="fa-edge" data-i="29">
+<path class="fa-line" d="M386.0,597.0 C471.0,582.0 513.5,582.0 561.5,582.0 C609.5,582.0 663.0,582.0 729.9,582.0 C796.8,582.0 877.0,582.0 983.0,582.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M386.0,597.0 C471.0,582.0 513.5,582.0 561.5,582.0 C609.5,582.0 663.0,582.0 729.9,582.0 C796.8,582.0 877.0,582.0 983.0,582.0"/>
+<rect class="fa-lbg" x="643.0" y="571.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="663.5" y="585.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="763" cy="323" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="983" y="560" width="182" height="44" rx="22"/>
+<text x="1074" y="587" text-anchor="middle">Offices unchanged</text>
+</g>
+<g class="fa-state fa-sub" data-id="gs-straftat-record-state" data-child="gs-straftat-record-state">
+<rect x="197" y="24" width="189" height="62" rx="31"/>
+<text x="291.5" y="51" text-anchor="middle">Crime record state</text>
+<text class="fa-child" x="291.5" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-election-round" data-child="amt-office-election-round">
+<rect x="126" y="116" width="260" height="62" rx="31"/>
+<text x="256" y="143" text-anchor="middle">Daily office election round</text>
+<text class="fa-child" x="256" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-zunft-privileges" data-child="amt-zunft-privileges">
+<rect x="157" y="208" width="229" height="62" rx="31"/>
+<text x="271.5" y="235" text-anchor="middle">Guild master privileges</text>
+<text class="fa-child" x="271.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-historical-ruler-lifecycle" data-child="amt-historical-ruler-lifecycle">
+<rect x="24" y="300" width="362" height="62" rx="31"/>
+<text x="205" y="327" text-anchor="middle">Historical rulers of slots 0x26 and 0x27</text>
+<text class="fa-child" x="205" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-application" data-child="amt-office-application">
+<rect x="197" y="392" width="189" height="62" rx="31"/>
+<text x="291.5" y="419" text-anchor="middle">Office application</text>
+<text class="fa-child" x="291.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-holder-flags" data-child="amt-office-holder-flags">
+<rect x="1455" y="522" width="362" height="62" rx="31"/>
+<text x="1636" y="549" text-anchor="middle">Office bytes and title bits of a charac…</text>
+<text class="fa-child" x="1636" y="567" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-command" data-child="amt-office-command">
+<rect x="142" y="484" width="244" height="62" rx="31"/>
+<text x="264" y="511" text-anchor="middle">Office command round trip</text>
+<text class="fa-child" x="264" y="529" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-slot-status" data-child="amt-office-slot-status">
+<rect x="1455" y="614" width="189" height="62" rx="31"/>
+<text x="1549.5" y="641" text-anchor="middle">Office slot status</text>
+<text class="fa-child" x="1549.5" y="659" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-support-privilege" data-child="amt-office-support-privilege">
+<rect x="150" y="668" width="236" height="62" rx="31"/>
+<text x="268" y="695" text-anchor="middle">Office support privilege</text>
+<text class="fa-child" x="268" y="713" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-swap" data-child="amt-office-swap">
+<rect x="95" y="760" width="291" height="62" rx="31"/>
+<text x="240.5" y="787" text-anchor="middle">Office swap between two holders</text>
+<text class="fa-child" x="240.5" y="805" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-table-lifecycle" data-child="amt-office-table-lifecycle">
+<rect x="165" y="852" width="221" height="62" rx="31"/>
+<text x="275.5" y="879" text-anchor="middle">Office table lifecycle</text>
+<text class="fa-child" x="275.5" y="897" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-office-npc-candidate" data-child="amt-office-npc-candidate">
+<rect x="32" y="944" width="354" height="62" rx="31"/>
+<text x="209" y="971" text-anchor="middle">Outside candidates for unwanted offices</text>
+<text class="fa-child" x="209" y="989" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-council-office-reconcile" data-child="amt-council-office-reconcile">
+<rect x="63" y="1036" width="323" height="62" rx="31"/>
+<text x="224.5" y="1063" text-anchor="middle">Round update of the council offices</text>
+<text class="fa-child" x="224.5" y="1081" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="gs-court-trial-start" data-child="gs-court-trial-start">
+<rect x="165" y="1128" width="221" height="62" rx="31"/>
+<text x="275.5" y="1155" text-anchor="middle">Start of a court trial</text>
+<text class="fa-child" x="275.5" y="1173" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="amt-title-office-cycle" data-child="amt-title-office-cycle">
+<rect x="48" y="576" width="338" height="62" rx="31"/>
+<text x="217" y="603" text-anchor="middle">Title offices 0x23 to 0x25: nominate,</text>
+<text class="fa-child" x="217" y="621" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

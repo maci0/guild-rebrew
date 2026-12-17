@@ -1,0 +1,412 @@
+{
+  "id": "runtime-ls-net-save-load",
+  "title": "Network save game load",
+  "level": 2,
+  "parent": "runtime-overview",
+  "subsystem": "runtime",
+  "kind": "sequence",
+  "summary": "ls_WaitAndLoadNetSave is the client side of joining a multiplayer game. It waits until the save game sent by the host has arrived completely in cm_LoadBuf, opens that buffer as a memory stream and reads the game state block by block in a fixed order. Any block that fails ends the load. The file sits under Units/vfs by address, it is save game code.",
+  "sources": [
+    {
+      "function": "ls_WaitAndLoadNetSave",
+      "file": "src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c",
+      "module": "GOLDTL",
+      "va": "0x00525b40",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "buffer_complete",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_LoadBuf is set and cm_LoadBufOffset has reached cm_LoadBufSize."
+    },
+    {
+      "name": "fail_at",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "stream open",
+        "2": "header flag",
+        "3": "global counters",
+        "4": "existing entities",
+        "5": "building state",
+        "6": "dynamic entities",
+        "7": "entity records",
+        "8": "town data",
+        "9": "offices",
+        "10": "scene and terrain",
+        "11": "reference rebuild"
+      },
+      "doc": "Which step fails in this run."
+    },
+    {
+      "name": "version",
+      "role": "input",
+      "type": "int",
+      "init": 65626,
+      "doc": "Save version from the header (hdr[0], also ls_SaveVersion)."
+    },
+    {
+      "name": "has_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Header bit 4 is clear, so the save contains scene and terrain."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the game state was loaded."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "ls_WaitAndLoadNetSave()",
+      "doc": "The client starts to take over the host's game state."
+    },
+    {
+      "id": "pump",
+      "label": "Wait loop turn",
+      "doc": "One turn of the wait loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No load requested",
+      "doc": "The client is not loading a network save."
+    },
+    {
+      "id": "waiting",
+      "label": "Waiting for the save data",
+      "doc": "The host sends the save in pieces. The client keeps its window responsive and steps the command queue until the whole buffer has arrived."
+    },
+    {
+      "id": "open",
+      "label": "Open the buffer as a stream",
+      "doc": "The received buffer is wrapped as a memory stream in \"rb\" mode, which also unpacks gzip data.",
+      "kind": "choice"
+    },
+    {
+      "id": "header",
+      "label": "Check the save header",
+      "doc": "The header carries the save version and option bits.",
+      "kind": "choice"
+    },
+    {
+      "id": "globals",
+      "label": "Read global counters",
+      "doc": "The next entity id, the event serial, the game time, the active town, the city entity, the dynasty counter, the human family count and the entity count are read.",
+      "kind": "choice"
+    },
+    {
+      "id": "existing",
+      "label": "Load existing entities",
+      "doc": "Entity slots that already exist on this client are matched with the save (ls_LoadExistingEntities).",
+      "kind": "choice"
+    },
+    {
+      "id": "buildings",
+      "label": "Load building state",
+      "doc": "The state of the Gebaeude (buildings) is read (ls_LoadClientBuildingEntityState).",
+      "kind": "choice"
+    },
+    {
+      "id": "dynamic",
+      "label": "Load dynamic entities",
+      "doc": "Entities that are created at run time are read (ls_LoadDynamicEntities).",
+      "kind": "choice"
+    },
+    {
+      "id": "entities",
+      "label": "Load entity records",
+      "doc": "The entity records themselves are read (ls_LoadEntities). Afterwards every used slot in state 6 is set back to state 5.",
+      "kind": "choice"
+    },
+    {
+      "id": "town",
+      "label": "Load town data",
+      "doc": "The data of the town is read (ls_LoadTownData).",
+      "kind": "choice"
+    },
+    {
+      "id": "offices",
+      "label": "Load offices",
+      "doc": "The Aemter (public offices) are read for saves of version 0x10045 or later (amt_fio_LoadAemter).",
+      "kind": "choice"
+    },
+    {
+      "id": "scene",
+      "label": "Load scene and terrain",
+      "doc": "The 3D scene and terrain are read unless header bit 4 says the save has none (d3_LoadSceneAndTerrain).",
+      "kind": "choice"
+    },
+    {
+      "id": "references",
+      "label": "Rebuild references",
+      "doc": "Pointers between the loaded objects are rebuilt from their ids (gm_RebuildLoadedReferences).",
+      "kind": "choice"
+    },
+    {
+      "id": "loaded",
+      "label": "Save loaded",
+      "doc": "The client holds the same game state as the host. Stream and buffer are released and the function returns 1.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Load failed",
+      "doc": "The stream is closed, the buffer freed and the function returns 0. The client cannot join the game.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "waiting",
+      "event": "load",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The client was told to load the game state from the host.",
+      "src": "ls_WaitAndLoadNetSave.c:53"
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "pump",
+      "guard": "!buffer_complete",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Not all bytes are there yet. Window messages and network commands are processed and the loop continues.",
+      "src": "ls_WaitAndLoadNetSave.c:54"
+    },
+    {
+      "from": "waiting",
+      "to": "open",
+      "event": "pump",
+      "doc": "The buffer exists and its fill offset has reached its size.",
+      "src": "ls_WaitAndLoadNetSave.c:57"
+    },
+    {
+      "from": "open",
+      "to": "failed",
+      "guard": "fail_at == 1",
+      "calls": [
+        "vfs_OpenStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The buffer cannot be opened as a stream, for example when its gzip header is damaged.",
+      "src": "ls_WaitAndLoadNetSave.c:59"
+    },
+    {
+      "from": "open",
+      "to": "header",
+      "calls": [
+        "vfs_OpenStream",
+        "ls_LoadSavegameHeader"
+      ],
+      "doc": "The stream is open and the header is read.",
+      "src": "ls_WaitAndLoadNetSave.c:64"
+    },
+    {
+      "from": "header",
+      "to": "failed",
+      "guard": "fail_at == 2 || version > 0x1005a",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "Header bit 2 is missing or the save was written by a newer game version than 0x1005a. The save is refused.",
+      "src": "ls_WaitAndLoadNetSave.c:66"
+    },
+    {
+      "from": "header",
+      "to": "globals",
+      "doc": "The save sent by the host is the short kind and not from a newer version, so its content is read.",
+      "src": "ls_WaitAndLoadNetSave.c:71"
+    },
+    {
+      "from": "globals",
+      "to": "failed",
+      "guard": "fail_at == 3",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The save data ends inside the global counters.",
+      "src": "ls_WaitAndLoadNetSave.c:79"
+    },
+    {
+      "from": "globals",
+      "to": "existing",
+      "doc": "The counters are in place. The sync time is set to the loaded game time; saves from version 0x10030 also carry the next cutscene id and from 0x1003d the last crime id (older saves start it at 1000000).",
+      "src": "ls_WaitAndLoadNetSave.c:96"
+    },
+    {
+      "from": "existing",
+      "to": "failed",
+      "guard": "fail_at == 4",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The existing entity block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:97"
+    },
+    {
+      "from": "existing",
+      "to": "buildings",
+      "doc": "Existing entities are matched.",
+      "src": "ls_WaitAndLoadNetSave.c:102"
+    },
+    {
+      "from": "buildings",
+      "to": "failed",
+      "guard": "fail_at == 5",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The building block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:103"
+    },
+    {
+      "from": "buildings",
+      "to": "dynamic",
+      "doc": "The buildings are known. Next come the records created while playing.",
+      "src": "ls_WaitAndLoadNetSave.c:108"
+    },
+    {
+      "from": "dynamic",
+      "to": "failed",
+      "guard": "fail_at == 6",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The dynamic entity block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:109"
+    },
+    {
+      "from": "dynamic",
+      "to": "entities",
+      "doc": "Dynamic entities are loaded.",
+      "src": "ls_WaitAndLoadNetSave.c:114"
+    },
+    {
+      "from": "entities",
+      "to": "failed",
+      "guard": "fail_at == 7",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The entity records cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:115"
+    },
+    {
+      "from": "entities",
+      "to": "town",
+      "doc": "Entity records are loaded and state 6 slots were reset to state 5.",
+      "src": "ls_WaitAndLoadNetSave.c:126"
+    },
+    {
+      "from": "town",
+      "to": "failed",
+      "guard": "fail_at == 8",
+      "calls": [
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The town block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:127"
+    },
+    {
+      "from": "town",
+      "to": "offices",
+      "doc": "The town is known. Next come the Aemter (public offices).",
+      "src": "ls_WaitAndLoadNetSave.c:132"
+    },
+    {
+      "from": "offices",
+      "to": "failed",
+      "guard": "version >= 0x10045 && fail_at == 9",
+      "calls": [
+        "amt_fio_LoadAemter",
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The office block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:133"
+    },
+    {
+      "from": "offices",
+      "to": "scene",
+      "doc": "Offices are loaded, or the save is older than version 0x10045 and has none.",
+      "src": "ls_WaitAndLoadNetSave.c:138"
+    },
+    {
+      "from": "scene",
+      "to": "failed",
+      "guard": "has_scene && fail_at == 10",
+      "calls": [
+        "d3_LoadSceneAndTerrain",
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "The scene block cannot be read.",
+      "src": "ls_WaitAndLoadNetSave.c:139"
+    },
+    {
+      "from": "scene",
+      "to": "references",
+      "doc": "Scene and terrain are loaded, or the save carries none.",
+      "src": "ls_WaitAndLoadNetSave.c:144"
+    },
+    {
+      "from": "references",
+      "to": "failed",
+      "guard": "fail_at == 11",
+      "calls": [
+        "gm_RebuildLoadedReferences",
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "An id in the save points at an object that does not exist.",
+      "src": "ls_WaitAndLoadNetSave.c:145"
+    },
+    {
+      "from": "references",
+      "to": "loaded",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "gm_RebuildLoadedReferences",
+        "CloseVfsStream",
+        "m_FreeTracked"
+      ],
+      "doc": "Everything is linked. The multiplayer game can start on this client.",
+      "src": "ls_WaitAndLoadNetSave.c:150"
+    }
+  ],
+  "notes": [
+    "Every failure path runs the same three steps: CloseVfsStream, m_FreeTracked(cm_LoadBuf), cm_LoadBuf = 0, return 0. The stream open failure skips the close.",
+    "The wait loop has no timeout. If the host never completes the transfer the client stays in it.",
+    "The reads at ls_WaitAndLoadNetSave.c:85 to ls_WaitAndLoadNetSave.c:91 (an unnamed dword, 0x18 bytes of AI turn state, cutscene id, crime id) are not checked for failure.",
+    "The meaning of entity states 5 and 6 belongs to the entity lifecycle in another slice.",
+    "GOLD 0x00520bb0 and GOLDDETL 0x0050ee10 are built from the same source text (status RELOC in all three targets)."
+  ]
+}

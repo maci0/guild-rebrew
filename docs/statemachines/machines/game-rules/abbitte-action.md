@@ -1,0 +1,88 @@
+# Abbitte action
+
+Generated from [`data/game-rules/abbitte-action.json`](../../data/game-rules/abbitte-action.json). Do not edit.
+
+[Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Crimes, privileges and laws](map-game-rules-law.md) / [Privileg handler dispatch](privilege-dispatch.md) / [Privileg request protocol](privilege-request.md)
+
+Abbitte (apology) clears recorded Straftaten (crimes) against the actor for a chosen number of points. NPCs apply it at once from the request. The local player picks 1 to 9 on a slider in a modal dialog.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/abbitte-action)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| sequence | 4 (Micro) | 5 | 8 |  |
+
+![Abbitte action](../../svg/game-rules/abbitte-action.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Idle" as s0
+    state "NPC or player" as s1
+    state "Modal dialog open" as s2
+    state "Dialog closing" as s3
+    state "Returned" as s4
+    [*] --> s0
+    s0 --> s1: start
+    s1 --> s4: [!is_local && (amount ＜ 1 || amount ＞ 9 || amoun…]
+    s1 --> s4: [!is_local]
+    s1 --> s2
+    s2 --> s3: ok [blocker_ok]
+    s2 --> s3: cancel
+    s2 --> s3: right-click
+    s3 --> s4
+    s4 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Idle |  | initial | The action has not been started. |  |
+| NPC or player |  | choice | AI persons act at once from the request data. The human player is asked through the interface. |  |
+| Modal dialog open |  | normal | The player sees the confirmation form. main_RunFrameLoop runs until d2_DialogCloseRequested is set. |  |
+| Dialog closing |  | choice | The player closed the form. The result is passed on. |  |
+| Returned |  | final | The action function has returned to the privilege handler. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Idle | start |  | NPC or player | An office holder starts an Abbitte (apology). | `result = 0` |  | `gm_HandleAbbitte.c:25` |
+| 1 | NPC or player | automatic | `!is_local && (amount < 1 \|\| amount > 9 \|\| amount > ap)` | Returned | The AI asked for fewer than 1, more than 9, or more action points than the person has. The AI sent a request the action cannot carry out. Code 0x60 reports the rejection to the AI caller; the meaning of its two bits was not established. | `ret = 0x60` |  | `gm_HandleAbbitte.c:39` |
+| 2 | NPC or player | automatic | `!is_local` | Returned | The AI person apologises: crimes recorded against the person are cleared according to the points spent. | `ap -= amount`<br>`ret = 0` | `gs_ClearTargetStraftaten` `cm_RequestModifyHealth` | `gm_HandleAbbitte.c:42` |
+| 3 | NPC or player | automatic |  | Modal dialog open | The player sees the Abbitte form (privillegien\abbitte) with a slider from 1 to 9 action points. |  | `d2_LoadForm` `d2_SetElementValue` | `gm_HandleAbbitte.c:47` |
+| 4 | Modal dialog open | ok | `blocker_ok` | Dialog closing | The player confirms: the chosen points are spent, crimes recorded against the player are cleared and a message box reports the result. | `ap -= amount`<br>`result = 1` | `cm_RequestModifyHealth` `gs_ClearTargetStraftaten` `d2_ShowModalMessageBox` | `gm_HandleAbbitte.c:59` |
+| 5 | Modal dialog open | cancel |  | Dialog closing | The player backs out with the cancel button. Nothing is spent. |  |  | `gm_HandleAbbitte.c:69` |
+| 6 | Modal dialog open | right-click |  | Dialog closing | A right click closes the dialog like cancel. Nothing is spent. |  |  | `gm_HandleAbbitte.c:73` |
+| 7 | Dialog closing | automatic |  | Returned | The form is removed and the privilege handler learns whether the action was carried out. | `ret = result` | `d2_DestroyForm` | `gm_HandleAbbitte.c:77` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `start` | gm_HandleAbbitte(entity, request) | The Abbitte privilege handler runs the action. |
+| `ok` | OK button | The player confirms the dialog. |
+| `cancel` | Cancel button | The player presses cancel. |
+| `right-click` | right mouse button released | The game treats a right click as closing the dialog. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `is_local` | input | bool | 1 |  | Entity kind byte +2 equals 6 (local player). |
+| `ap` | input | int | 9 | 0..20 | Entity field +0x194, the action points the action spends. cm_RequestModifyHealth takes them off. |
+| `blocker_ok` | input | bool | 1 |  | d2_CheckActionBlocker(entity, cost) is nonzero: the player has enough action points and nothing blocks the action. |
+| `result` | internal | int | 0 |  | Local result variable. |
+| `ret` | output | int | 0 |  | Return value. |
+| `amount` | input | int | 1 | 0..12 | Action points to spend: request field +4 for NPCs, slider value for the player. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `gm_HandleAbbitte` | C source | RELOC | GOLDTL `0x005d8e30` | [`gm_HandleAbbitte.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleAbbitte.c) |
+
+## Notes
+
+- OK with a failing d2_CheckActionBlocker leaves the dialog open (gm_HandleAbbitte.c:61).
+- How many Straftaten one point clears is decided inside gs_ClearTargetStraftaten, which was not read.

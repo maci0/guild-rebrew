@@ -1,0 +1,215 @@
+{
+  "id": "ui-d2-building-worker-row",
+  "title": "Building panel worker row",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "One of 32 rows in the worker list of a building panel. A row binds to an employee of the building, shows portrait, name, health and up to two gear icons, and has a toggle that marks the worker as selected. The assign button sends all selected workers to the building's action.",
+  "stateVar": "d2_PlayerBarWorkerSlots[i].entity",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateBuildingWorkerSlots.c",
+      "function": "d2_UpdateBuildingWorkerSlots",
+      "module": "GOLDTL",
+      "va": "0x00529890",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "worker_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The bound entity still has a character object and is alive (entity +0x184 and +8 nonzero)."
+    },
+    {
+      "name": "new_worker",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An entity employed by this building passes the list filter and has no row yet."
+    },
+    {
+      "name": "at_work",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The worker is in this building, not flagged 8 at +0x1ca and not doing action 0x14."
+    },
+    {
+      "name": "selected",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity byte +0x188: the worker is selected."
+    },
+    {
+      "name": "enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The row's toggle can be clicked."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateBuildingWorkerSlots(building)",
+      "doc": "Per frame update while the panel is open."
+    },
+    {
+      "id": "toggle-click",
+      "label": "click on the row's portrait toggle",
+      "doc": "The player clicks the worker's toggle."
+    },
+    {
+      "id": "assign-click",
+      "label": "button action 0x51d",
+      "doc": "The player presses the assign button of the panel."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Row free",
+      "doc": "The row's entity slot is 0xffff and it has no elements."
+    },
+    {
+      "id": "listed",
+      "label": "Worker listed",
+      "doc": "The row shows the worker. The toggle is off."
+    },
+    {
+      "id": "picked",
+      "label": "Worker selected",
+      "doc": "The toggle is on and the worker counts for the next assignment. A click sound was played."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "listed",
+      "event": "update",
+      "guard": "new_worker",
+      "actions": [
+        "enabled = at_work",
+        "selected = 0"
+      ],
+      "calls": [
+        "gm_FormatEntityTitleAndName",
+        "d2_AddElementToWindow",
+        "d2_ShowTxt",
+        "d2_DrawSkillBar"
+      ],
+      "doc": "A new employee gets a row: frame 0x5dc, portrait toggle, name label, and for building kinds 0x10, 0x13 and 4 a small window with two skill bars.",
+      "src": "0x00529a68"
+    },
+    {
+      "from": "listed",
+      "to": "free",
+      "event": "update",
+      "guard": "!worker_exists",
+      "actions": [
+        "enabled = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement",
+        "d2_CloseWindow"
+      ],
+      "doc": "The worker died or was removed. All elements of the row are destroyed.",
+      "src": "0x0052991c"
+    },
+    {
+      "from": "picked",
+      "to": "free",
+      "event": "update",
+      "guard": "!worker_exists",
+      "actions": [
+        "enabled = 0",
+        "selected = 0"
+      ],
+      "calls": [
+        "d2_DestroyElement",
+        "d2_CloseWindow"
+      ],
+      "doc": "The worker died or was removed. All elements of the row are destroyed.",
+      "src": "0x0052991c"
+    },
+    {
+      "from": "listed",
+      "to": "picked",
+      "event": "toggle-click",
+      "guard": "enabled",
+      "actions": [
+        "selected = 1"
+      ],
+      "calls": [
+        "d3snd_PlayObjectClickSound"
+      ],
+      "doc": "The player marks the worker. The worker's click sound plays.",
+      "src": "0x00529cdb"
+    },
+    {
+      "from": "picked",
+      "to": "listed",
+      "event": "toggle-click",
+      "actions": [
+        "selected = 0"
+      ],
+      "doc": "The player unmarks the worker.",
+      "src": "0x00529cc0"
+    },
+    {
+      "from": "listed",
+      "to": "listed",
+      "event": "update",
+      "actions": [
+        "enabled = at_work"
+      ],
+      "calls": [
+        "d2_SetElementEnabled",
+        "gm_GetEntityHealthRatio",
+        "d2_GetEntityGearIcons"
+      ],
+      "doc": "Health text, gear icons and the toggle's enabled state are refreshed. Workers who are away or busy cannot be toggled.",
+      "src": "0x00529d36"
+    },
+    {
+      "from": "picked",
+      "to": "picked",
+      "event": "update",
+      "actions": [
+        "enabled = at_work"
+      ],
+      "calls": [
+        "d2_AddDisplayCounter",
+        "d2_SetElementValue"
+      ],
+      "doc": "The row is refreshed and the worker's portrait is counted in the display counter.",
+      "src": "0x00529d92"
+    },
+    {
+      "from": "picked",
+      "to": "listed",
+      "event": "assign-click",
+      "actions": [
+        "selected = 0"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "Every selected worker is assigned to the building's action slot, then the whole selection is cleared.",
+      "src": "0x0052a080"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x00529890 (2095 bytes) is SIZE_MISMATCH in all editions. Verified from the native body: the row table bounds (0x7e35d0 with stride 0x28, 32 rows), the 0xffff free marker, the filter mode test and category slots 0xa, 0xb, 0xc, building kinds 0x10, 0x13 and 4, the toggle read at control +0x38, the selected byte at entity +0x188, the row spacing 0x4e, the 0x51d action and the call order.",
+    "Not verified instruction by instruction: the gear icon reuse logic between 0x00529e81 and 0x00529fa5 (an icon element is kept when its picture id is unchanged, otherwise destroyed and recreated; ids 0xdf to 0x3bb use the image element).",
+    "List filter: mode 0 shows workers whose job byte matches the building prototype's two job ids and who are not apprentices of another kind (byte -0x20 zero); mode 1 shows category slots 0xa, 0xb and 0xc. The job names were not looked up.",
+    "d2_SelectedPerson is cleared at the end when the selected person is no longer marked (0x0052a0ad)."
+  ]
+}

@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 392" width="420" height="392" role="img" aria-labelledby="t d" data-machine="ui-d2-combat-turn-frame" data-body="0 74 420 318">
+<title id="t">Combat turn frame update</title><desc id="d">Runs once per frame while the player controls a combat turn. It shows the turn timer, updates unit HUD, hover, selection box, effects, bombs and mines, and ends the turn screen when the clock runs out or the fight is called off.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="392" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · ui · 2 states · 3 transitions</text>
+<text class="fa-title" x="24" y="53">Combat turn frame update</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(9.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M280.0,40.0 C280.0,40.0 280.0,62.0 280.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M280.0,40.0 C280.0,40.0 280.0,62.0 280.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M280.0,128.0 C280.0,150.0 280.0,169.5 280.0,189.0 C280.0,208.5 280.0,228.0 280.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M280.0,128.0 C280.0,150.0 280.0,169.5 280.0,189.0 C280.0,208.5 280.0,228.0 280.0,250.0"/>
+<rect class="fa-lbg" x="183.0" y="172.0" width="194" height="34" rx="4"/>
+<text class="fa-ev" x="280.0" y="186.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="280.0" y="200.0" text-anchor="middle">[clock_expired || cancelled]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M209.0,101.6 C199.0,101.6 196.0,103.8 196.0,106.0 C196.0,108.2 199.0,110.4 209.0,110.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M209.0,101.6 C199.0,101.6 196.0,103.8 196.0,106.0 C196.0,108.2 199.0,110.4 209.0,110.4"/>
+<rect class="fa-lbg" x="145.0" y="96.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="169.0" y="110.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M209.0,92.8 C131.0,92.8 128.0,99.4 128.0,106.0 C128.0,112.6 131.0,119.2 209.0,119.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M209.0,92.8 C131.0,92.8 128.0,99.4 128.0,106.0 C128.0,112.6 131.0,119.2 209.0,119.2"/>
+<rect class="fa-lbg" x="24.0" y="96.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="74.5" y="110.0" text-anchor="middle">special-click</text>
+</g>
+<circle class="fa-dot" cx="280" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="running">
+<rect x="209" y="84" width="142" height="44" rx="22"/>
+<text x="280" y="111" text-anchor="middle">Turn running</text>
+</g>
+<g class="fa-state fa-final" data-id="closing">
+<rect x="181" y="250" width="197" height="44" rx="22"/>
+<rect class="fa-inner" x="184.5" y="253.5" width="190" height="37" rx="18.5"/>
+<text x="279.5" y="277" text-anchor="middle">Turn screen closing</text>
+</g>
+</g></svg>

@@ -1,0 +1,191 @@
+{
+  "id": "ui-d2-rhetoric-actions-hud",
+  "title": "Rhetoric actions menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu for the rhetoric actions of a character. Each frame it registers contact_DROHBRIEF, contact_PAMPHLET and contact_RHETORIK and routes a click to a target picker or the Talente (talents) dialog. Two debug keys work while gm_AllEntitiesControllable is set.",
+  "sources": [
+    {
+      "function": "d2_RunRhetoricActionsHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunRhetoricActionsHud.c",
+      "module": "GOLDTL",
+      "va": "0x0059f8b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cheat",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable is nonzero."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_OpenStraftatAccusePicker",
+        "2": "d2_OpenDuelTargetPicker",
+        "3": "d2_RunTalenteDialog(entity, mode, 4)"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRhetoricActionsHud(entity, mode)",
+      "doc": "The player opened the rhetoric actions of a character."
+    },
+    {
+      "id": "click-drohbrief",
+      "label": "Click contact_DROHBRIEF",
+      "doc": "The player clicks the Drohbrief (threat letter) entry."
+    },
+    {
+      "id": "click-pamphlet",
+      "label": "Click contact_PAMPHLET",
+      "doc": "The player clicks the Pamphlet entry."
+    },
+    {
+      "id": "click-rhetorik",
+      "label": "Click contact_RHETORIK",
+      "doc": "The player clicks the Rhetorik entry to see the rhetoric talents."
+    },
+    {
+      "id": "key-19",
+      "label": "Key scancode 0x19",
+      "doc": "A debug shortcut key (scancode 0x19, the P key) is pressed."
+    },
+    {
+      "id": "key-20",
+      "label": "Key scancode 0x20",
+      "doc": "A debug shortcut key (scancode 0x20, the D key) is pressed."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that the menu should end, for example after a right click or a scene change."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The rhetoric action menu is not shown."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player sees three clickable action texts: Drohbrief (threat letter), Pamphlet and Rhetorik, and can click one. Frame mask 0x67fff. Status texts use slot 0xc."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The action menu is gone, because the player left it or the frame loop was told to end."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:28",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "Old status texts are cleared so the three action texts can be registered."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-drohbrief",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:42",
+      "calls": [
+        "d2_OpenStraftatAccusePicker",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player wants to send a threat letter and is taken to the picker that the code names accuse picker. The camera and UI mode are ended afterwards."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-pamphlet",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:46",
+      "calls": [
+        "d2_OpenDuelTargetPicker"
+      ],
+      "doc": "The player wants to publish a pamphlet and is taken to the picker that the code names duel target picker."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-rhetorik",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:49",
+      "calls": [
+        "d2_RunTalenteDialog"
+      ],
+      "doc": "The talents dialog opens on page 4, which this menu uses for rhetoric."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "key-19",
+      "guard": "cheat",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:34",
+      "calls": [
+        "d2_OpenDuelTargetPicker"
+      ],
+      "doc": "With the debug switch that makes all entities controllable, the key opens the same picker as the Pamphlet entry."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "key-20",
+      "guard": "cheat",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunRhetoricActionsHud.c:37",
+      "calls": [
+        "d2_OpenStraftatAccusePicker"
+      ],
+      "doc": "With the debug switch that makes all entities controllable, the key opens the same picker as the Drohbrief entry."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunRhetoricActionsHud.c:29",
+      "doc": "The menu ends and the caller continues."
+    }
+  ],
+  "notes": [
+    "The callee names come from the reconstruction: DROHBRIEF (threat letter) calls d2_OpenStraftatAccusePicker and PAMPHLET calls d2_OpenDuelTargetPicker. The pairing is as written in the matched code.",
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL."
+  ]
+}

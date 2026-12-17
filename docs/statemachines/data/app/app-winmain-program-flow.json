@@ -1,0 +1,529 @@
+{
+  "id": "app-winmain-program-flow",
+  "title": "Client program flow (WinMain)",
+  "level": 2,
+  "parent": "app-overview",
+  "subsystem": "app",
+  "kind": "sequence",
+  "summary": "Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested. Each call that returns advances the flow.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+      "function": "WinMain",
+      "module": "GOLDTL",
+      "va": "0x00544c50",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_InitComMovieState.c",
+      "function": "main_InitComMovieState",
+      "module": "GOLDTL",
+      "va": "0x0041e620",
+      "basis": "source",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "already_running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_CheckExistingInstance() returned nonzero."
+    },
+    {
+      "name": "window_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_CreateWindow() result."
+    },
+    {
+      "name": "runtime_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_InitRuntime() result."
+    },
+    {
+      "name": "show_intro",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ShowIntroFlag (0x77492c), from game.INI [General] show_intro."
+    },
+    {
+      "name": "device_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_CreateGameWindowAndDevice() result."
+    },
+    {
+      "name": "engine_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_OpenEngine() result."
+    },
+    {
+      "name": "auto_start",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Global 0x7747ec. When set the menu is skipped and a fixed test dynasty is filled in."
+    },
+    {
+      "name": "ip_arg",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Command line contained IP=\"...\" (local variable server)."
+    },
+    {
+      "name": "gfx_apply",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_PendingGfxApply (0x77495c), set by the graphics options during the menu."
+    },
+    {
+      "name": "menu_mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Mode flags the menu leaves in gm_ClientModeFlags. 0 means no game was started."
+    },
+    {
+      "name": "menu_quit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_QuitRequested (0x77496c) set while the menu ran."
+    },
+    {
+      "name": "quit_app",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_QuitAppFlag (0x774958) when main_RunGameLoop returns. Despite its name it does not quit: nonzero runs another session, for a game loaded from the pause menu."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_ClientModeFlags (0x7747b0). Bits read here: 0x01 new game from a city file, 0x02 load a savegame, 0x04 network game, 0x08 tested with the game clock and the Markt supervisor restart (meaning not named in the code), 0x10 this client also hosts (loads the server DLL), 0x40 load a network savegame, 0x80 tutorial."
+    },
+    {
+      "name": "quit_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_QuitRequested (0x77496c)."
+    },
+    {
+      "name": "exit_code",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "WinMain return value, or 1 passed to exit() for a second instance."
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "label": "Current call returns",
+      "doc": "The call that the current state stands for has returned."
+    }
+  ],
+  "initial": "config",
+  "states": [
+    {
+      "id": "config",
+      "label": "Read game.INI and command line",
+      "doc": "Stores the instance handle, detects Windows NT, builds the game.INI path, reads [Network] Server, [Gfx] TextureDivider and cur_res, [Sound] msx, ambient, sfx and weather, [General] Bildmodus (display mode), GfxPath, GamePath, MoviePath, Language, show_intro and Stadt (town), [Network] Host and Port. Command line tokens DIRECTWINDOW, FULLSCREEN, MO_MONEY, STADT=\", BERUF=\" (profession), IP=\" and PORT=\" override them."
+    },
+    {
+      "id": "instance-check",
+      "label": "Single instance check",
+      "kind": "choice",
+      "doc": "The game refuses to run twice. A named mutex tells whether another copy is already running."
+    },
+    {
+      "id": "create-window",
+      "label": "main_CreateWindow",
+      "doc": "Creates the main window, windowed or fullscreen as chosen by Bildmodus or the command line. Nothing is drawn yet."
+    },
+    {
+      "id": "init-runtime",
+      "label": "main_InitRuntime",
+      "doc": "Starts the low-level runtime the rest of the client needs before any graphics exist."
+    },
+    {
+      "id": "intro",
+      "label": "Intro movies",
+      "doc": "The intro movies play before the menu. main_PlayIntroMovies runs only when show_intro is set. It calls main_InitComMovieState, which runs CoInitialize and resets the movie state word to 0x29a."
+    },
+    {
+      "id": "create-device",
+      "label": "main_CreateGameWindowAndDevice",
+      "doc": "Creates the Direct3D device in the configured resolution. From here on the game can draw."
+    },
+    {
+      "id": "open-engine",
+      "label": "main_OpenEngine",
+      "machine": "app-engine-open",
+      "doc": "Loads texts, game tables, sound and scripts behind the first loading picture."
+    },
+    {
+      "id": "loop-top",
+      "label": "Session loop top",
+      "kind": "choice",
+      "doc": "Start of one menu and game cycle. Decides whether the player sees the main menu or a session starts directly."
+    },
+    {
+      "id": "menu",
+      "label": "Main menu (main_Menue)",
+      "doc": "The menu sets gm_ClientModeFlags for the chosen game or sets main_QuitRequested."
+    },
+    {
+      "id": "gfx-restart",
+      "label": "Recreate device after graphics change",
+      "doc": "The player changed the graphics settings, so the window and the 3D device are built anew. Calls main_ShutdownSubsystems, main_PumpWindowMessages and main_CreateGameWindowAndDevice, then clears main_PendingGfxApply."
+    },
+    {
+      "id": "session-gate",
+      "label": "Start session?",
+      "kind": "choice",
+      "entry": [
+        "quit_app = 1"
+      ],
+      "doc": "The menu is done. A game starts only if a mode was chosen and quitting was not requested."
+    },
+    {
+      "id": "game-session",
+      "label": "Game session (main_RunGameLoop)",
+      "machine": "app-game-session",
+      "doc": "The player is in a game. The state lasts until main_RunGameLoop returns to WinMain."
+    },
+    {
+      "id": "after-session",
+      "label": "After session",
+      "kind": "choice",
+      "doc": "A session ended or none was started. Decides between going back to the menu and leaving the program."
+    },
+    {
+      "id": "shutdown",
+      "label": "main_ShutdownEngine",
+      "doc": "After shutdown the screensaver is switched back on if main_ScreensaverWasActive (0x774974) is set."
+    },
+    {
+      "id": "exit-ok",
+      "label": "Return 1",
+      "kind": "final",
+      "doc": "Normal end of the program after the player chose to quit."
+    },
+    {
+      "id": "exit-fail",
+      "label": "Return 0 after main_ShutdownEngine",
+      "kind": "final",
+      "doc": "The program ends early because the window, runtime, device or engine could not be set up."
+    },
+    {
+      "id": "exit-duplicate",
+      "label": "exit(1), second instance",
+      "kind": "final",
+      "doc": "A second copy of the game ends at once and leaves the first one running."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "config",
+      "to": "instance-check",
+      "event": "next",
+      "calls": [
+        "main_LoadMessageFilterMask",
+        "main_SetLanguageByName",
+        "main_CheckExistingInstance"
+      ],
+      "doc": "Configuration is complete; the client now checks whether it is the only running copy.",
+      "src": "0x005450d2"
+    },
+    {
+      "from": "instance-check",
+      "to": "exit-duplicate",
+      "guard": "already_running",
+      "actions": [
+        "exit_code = 1"
+      ],
+      "doc": "Another copy already runs, so this process ends with exit code 1.",
+      "src": "0x005450de"
+    },
+    {
+      "from": "instance-check",
+      "to": "create-window",
+      "doc": "This is the only copy, so the window can be created.",
+      "src": "0x005450fa"
+    },
+    {
+      "from": "create-window",
+      "to": "exit-fail",
+      "event": "next",
+      "guard": "!window_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "The window could not be created; the engine is shut down and the program ends.",
+      "src": "0x00545106"
+    },
+    {
+      "from": "create-window",
+      "to": "init-runtime",
+      "event": "next",
+      "doc": "The window exists; the runtime is started next.",
+      "src": "0x0054511a"
+    },
+    {
+      "from": "init-runtime",
+      "to": "exit-fail",
+      "event": "next",
+      "guard": "!runtime_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "The runtime did not start; the program ends.",
+      "src": "0x00545123"
+    },
+    {
+      "from": "init-runtime",
+      "to": "intro",
+      "event": "next",
+      "guard": "show_intro",
+      "calls": [
+        "main_PlayIntroMovies",
+        "main_InitComMovieState"
+      ],
+      "doc": "The intro movies are enabled in game.INI, so they play before the 3D device is created.",
+      "src": "0x00545140"
+    },
+    {
+      "from": "init-runtime",
+      "to": "create-device",
+      "event": "next",
+      "doc": "Intro movies are switched off; the client goes straight to creating the 3D device.",
+      "src": "0x00545146"
+    },
+    {
+      "from": "intro",
+      "to": "create-device",
+      "event": "next",
+      "doc": "The intro movies finished or were skipped by the player.",
+      "src": "0x00545146"
+    },
+    {
+      "from": "create-device",
+      "to": "exit-fail",
+      "event": "next",
+      "guard": "!device_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "No usable 3D device; the program ends.",
+      "src": "0x00545152"
+    },
+    {
+      "from": "create-device",
+      "to": "open-engine",
+      "event": "next",
+      "doc": "The device is ready; the engine subsystems are opened.",
+      "src": "0x00545166"
+    },
+    {
+      "from": "open-engine",
+      "to": "exit-fail",
+      "event": "next",
+      "guard": "!engine_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "Engine open reported failure; the program ends. The current body of main_OpenEngine never returns 0.",
+      "src": "0x0054516f"
+    },
+    {
+      "from": "open-engine",
+      "to": "loop-top",
+      "event": "next",
+      "doc": "Everything is loaded; the menu and session cycle begins.",
+      "src": "0x00545183"
+    },
+    {
+      "from": "loop-top",
+      "to": "session-gate",
+      "guard": "auto_start",
+      "actions": [
+        "mode = 9"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_FindHeadIconIndex",
+        "gm_GetStatRecord",
+        "hst_SetHistoryScrollModeFlag"
+      ],
+      "doc": "Fills the setup record at 0x7e23e0 with a dynasty named Tobias Severin, 0x59a starting money and the profession from BERUF= (default index 0x38).",
+      "src": "0x005451d7"
+    },
+    {
+      "from": "loop-top",
+      "to": "session-gate",
+      "guard": "ip_arg",
+      "actions": [
+        "mode = 5"
+      ],
+      "doc": "IP= on the command line joins that host directly: new game plus network.",
+      "src": "0x005452f0"
+    },
+    {
+      "from": "loop-top",
+      "to": "menu",
+      "doc": "Normal start: the player gets the main menu.",
+      "src": "0x0054519e"
+    },
+    {
+      "from": "menu",
+      "to": "gfx-restart",
+      "event": "next",
+      "guard": "gfx_apply",
+      "actions": [
+        "mode = menu_mode",
+        "quit_requested = menu_quit"
+      ],
+      "calls": [
+        "main_ShutdownSubsystems",
+        "main_PumpWindowMessages",
+        "main_CreateGameWindowAndDevice"
+      ],
+      "doc": "The player changed graphics options in the menu, so the device must be rebuilt before anything else.",
+      "src": "0x005451b0"
+    },
+    {
+      "from": "menu",
+      "to": "session-gate",
+      "event": "next",
+      "actions": [
+        "mode = menu_mode",
+        "quit_requested = menu_quit"
+      ],
+      "doc": "The menu returned with the player's choice: a game mode or quit.",
+      "src": "0x005451aa"
+    },
+    {
+      "from": "gfx-restart",
+      "to": "exit-fail",
+      "event": "next",
+      "guard": "!device_ok",
+      "actions": [
+        "exit_code = 0"
+      ],
+      "calls": [
+        "main_ShutdownEngine"
+      ],
+      "doc": "The device could not be recreated with the new graphics settings; the program ends.",
+      "src": "0x005451c5"
+    },
+    {
+      "from": "gfx-restart",
+      "to": "session-gate",
+      "event": "next",
+      "calls": [
+        "main_PumpWindowMessages"
+      ],
+      "doc": "The device was recreated with the new settings and the pending flag is cleared.",
+      "src": "0x005451c7"
+    },
+    {
+      "from": "session-gate",
+      "to": "game-session",
+      "guard": "mode != 0 && !quit_requested",
+      "calls": [
+        "main_RunGameLoop"
+      ],
+      "doc": "A game mode was chosen, so the session starts.",
+      "src": "0x00545316"
+    },
+    {
+      "from": "session-gate",
+      "to": "after-session",
+      "doc": "No game was chosen or quit was requested; the session is skipped.",
+      "src": "0x0054530b"
+    },
+    {
+      "from": "game-session",
+      "to": "game-session",
+      "event": "next",
+      "guard": "quit_app",
+      "calls": [
+        "main_RunGameLoop"
+      ],
+      "doc": "The player loaded another game from the pause menu, so the next session starts without a stop in the main menu. main_RunGameLoop(0) is called again while main_QuitAppFlag is nonzero.",
+      "src": "0x00545327"
+    },
+    {
+      "from": "game-session",
+      "to": "after-session",
+      "event": "next",
+      "doc": "The session ended and no other game was loaded (main_QuitAppFlag is 0), so the player returns to the menu cycle.",
+      "src": "0x00545329"
+    },
+    {
+      "from": "after-session",
+      "to": "shutdown",
+      "guard": "auto_start || ip_arg || quit_requested",
+      "actions": [
+        "quit_requested = 1"
+      ],
+      "doc": "Auto start and IP= sessions end the program after one session. d2_DialogCloseRequested (0x774654) and main_FrameLoopDepth (0x774650) are zeroed.",
+      "src": "0x00545339"
+    },
+    {
+      "from": "after-session",
+      "to": "loop-top",
+      "doc": "d2_DialogCloseRequested and main_FrameLoopDepth are zeroed, then back to the menu.",
+      "src": "0x00545355"
+    },
+    {
+      "from": "shutdown",
+      "to": "exit-ok",
+      "event": "next",
+      "actions": [
+        "exit_code = 1"
+      ],
+      "calls": [
+        "main_ShutdownEngine",
+        "main_SetScreensaverActive"
+      ],
+      "doc": "All subsystems are shut down and the screensaver setting is restored before the process returns 1.",
+      "src": "0x0054535b"
+    }
+  ],
+  "notes": [
+    "WinMain is SIZE_MISMATCH in GoldTL and GoldDETL and a stub in Gold, so every transition was read from the GoldTL bytes at 0x544c50.",
+    "The C source sets main_QuitAppFlag to 1 only inside the session condition. The native code stores 1 at 0x5452ff before testing gm_ClientModeFlags, which is what the session-gate entry models.",
+    "GoldDETL (0x52b320) uses different addresses for two setup record bytes (0x64e85c and 0x78a76e), as recorded in WinMain.c.",
+    "The meaning of global 0x7747ec has no name in the code. Its effect, skipping the menu with a fixed dynasty and mode 9, is verified.",
+    "main_InitComMovieState is reached through main_PlayIntroMovies and main_PlayOutroMovie. No reader of the 0x29a movie state word was found in the reconstructed sources."
+  ]
+}

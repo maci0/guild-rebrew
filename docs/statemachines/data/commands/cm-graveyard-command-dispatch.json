@@ -1,0 +1,380 @@
+{
+  "id": "cm-graveyard-command-dispatch",
+  "title": "Graveyard sub command dispatch (command 0x60)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Command 0x60 carries a sub command number at +0x10 that selects one of seven graveyard operations. The client reports status 1 when the callee returns 0. The server stamps a fresh object id and a random seed into the packet before it dispatches.",
+  "sources": [
+    {
+      "function": "cm_DispatchGraveyardCommand",
+      "module": "GOLDTL",
+      "va": "0x004cd990",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_graveyard_war_commands.c"
+    },
+    {
+      "function": "cm_DispatchProduction",
+      "module": "SERVER",
+      "va": "0x10010260",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sub",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Dword at +0x10."
+    },
+    {
+      "name": "r",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the callee."
+    },
+    {
+      "name": "status",
+      "role": "output",
+      "type": "int",
+      "init": 2,
+      "doc": "Client status byte."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec-client",
+      "label": "client handler",
+      "doc": "A client's queue walker (cm_ExecCommand) runs the command after the server relayed it, or at once in single player."
+    },
+    {
+      "id": "exec-server",
+      "label": "server handler",
+      "doc": "The server's queue walker (cm_ProcessCommandQueue) runs the command when a player sent it."
+    },
+    {
+      "id": "return",
+      "label": "callee returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No graveyard command is being handled."
+    },
+    {
+      "id": "g0",
+      "label": "0 gv_BuryInGrave",
+      "value": "0",
+      "doc": "Client callee gv_BuryInGrave. Server callee AssignProductionSlot."
+    },
+    {
+      "id": "g1",
+      "label": "1 gv_RentGravePlot",
+      "value": "1",
+      "doc": "Client callee gv_RentGravePlot. Server callee gv_HireProductionWorker."
+    },
+    {
+      "id": "g2",
+      "label": "2 gv_ExtendProductionTime",
+      "value": "2",
+      "doc": "Client callee gv_ExtendProductionTime. Server callee gv_ExtendProductionTime."
+    },
+    {
+      "id": "g3",
+      "label": "3 gv_SetGraveHolder",
+      "value": "3",
+      "doc": "Client callee gv_SetGraveHolder. Server callee gv_SetGraveHolder."
+    },
+    {
+      "id": "g4",
+      "label": "4 gv_ActivateSection",
+      "value": "4",
+      "doc": "Client callee gv_ActivateSection. Server callee gv_ActivateSection."
+    },
+    {
+      "id": "g5",
+      "label": "5 gv_UpdateGraveCondition",
+      "value": "5",
+      "doc": "Client callee gv_UpdateGraveCondition. Server callee gv_UpdateGraveCondition."
+    },
+    {
+      "id": "g6",
+      "label": "6 gv_ValidateEntityAction",
+      "value": "6",
+      "doc": "Client callee gv_ValidateEntityAction. Server callee gv_ValidateEntityAction."
+    },
+    {
+      "id": "invalid",
+      "label": "Unknown sub command, returns -1",
+      "doc": "The sub command number is not one of the seven known ones. The command fails."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "g0",
+      "event": "exec-client",
+      "guard": "sub == 0",
+      "calls": [
+        "gv_BuryInGrave"
+      ],
+      "src": "cm_graveyard_war_commands.c:93",
+      "doc": "Client: A dead character is buried in a grave. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g0",
+      "event": "exec-server",
+      "guard": "sub == 0",
+      "calls": [
+        "AssignProductionSlot"
+      ],
+      "src": "command.c:7652",
+      "doc": "Server: the same slot of the server's switch. A dead character is buried in a grave. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g0",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g1",
+      "event": "exec-client",
+      "guard": "sub == 1",
+      "calls": [
+        "gv_RentGravePlot"
+      ],
+      "src": "cm_graveyard_war_commands.c:96",
+      "doc": "Client: A grave plot is rented. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g1",
+      "event": "exec-server",
+      "guard": "sub == 1",
+      "calls": [
+        "gv_HireProductionWorker"
+      ],
+      "src": "command.c:7655",
+      "doc": "Server: the same slot of the server's switch. A grave plot is rented. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g1",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g2",
+      "event": "exec-client",
+      "guard": "sub == 2",
+      "calls": [
+        "gv_ExtendProductionTime"
+      ],
+      "src": "cm_graveyard_war_commands.c:99",
+      "doc": "Client: A rental or production period is extended. The exact object is not established. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g2",
+      "event": "exec-server",
+      "guard": "sub == 2",
+      "calls": [
+        "gv_ExtendProductionTime"
+      ],
+      "src": "command.c:7658",
+      "doc": "Server: the same slot of the server's switch. A rental or production period is extended. The exact object is not established. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g2",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g3",
+      "event": "exec-client",
+      "guard": "sub == 3",
+      "calls": [
+        "gv_SetGraveHolder"
+      ],
+      "src": "cm_graveyard_war_commands.c:102",
+      "doc": "Client: The holder of a grave is set. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g3",
+      "event": "exec-server",
+      "guard": "sub == 3",
+      "calls": [
+        "gv_SetGraveHolder"
+      ],
+      "src": "command.c:7661",
+      "doc": "Server: the same slot of the server's switch. The holder of a grave is set. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g3",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g4",
+      "event": "exec-client",
+      "guard": "sub == 4",
+      "calls": [
+        "gv_ActivateSection"
+      ],
+      "src": "cm_graveyard_war_commands.c:105",
+      "doc": "Client: A section of the graveyard is opened for use. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g4",
+      "event": "exec-server",
+      "guard": "sub == 4",
+      "calls": [
+        "gv_ActivateSection"
+      ],
+      "src": "command.c:7664",
+      "doc": "Server: the same slot of the server's switch. A section of the graveyard is opened for use. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g4",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g5",
+      "event": "exec-client",
+      "guard": "sub == 5",
+      "calls": [
+        "gv_UpdateGraveCondition"
+      ],
+      "src": "cm_graveyard_war_commands.c:108",
+      "doc": "Client: The condition of a grave is updated (upkeep or decay). Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g5",
+      "event": "exec-server",
+      "guard": "sub == 5",
+      "calls": [
+        "gv_UpdateGraveCondition"
+      ],
+      "src": "command.c:7667",
+      "doc": "Server: the same slot of the server's switch. The condition of a grave is updated (upkeep or decay). The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g5",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "g6",
+      "event": "exec-client",
+      "guard": "sub == 6",
+      "calls": [
+        "gv_ValidateEntityAction"
+      ],
+      "src": "cm_graveyard_war_commands.c:111",
+      "doc": "Client: An action on a graveyard entity is validated. Its purpose beyond the name is unknown. Meaning taken from the callee name."
+    },
+    {
+      "from": "idle",
+      "to": "g6",
+      "event": "exec-server",
+      "guard": "sub == 6",
+      "calls": [
+        "gv_ValidateEntityAction"
+      ],
+      "src": "command.c:7670",
+      "doc": "Server: the same slot of the server's switch. An action on a graveyard entity is validated. Its purpose beyond the name is unknown. The server's callee names differ for slots 0 and 1."
+    },
+    {
+      "from": "g6",
+      "to": "idle",
+      "event": "return",
+      "actions": [
+        "status = r == 0 ? 1 : 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:117",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    },
+    {
+      "from": "idle",
+      "to": "invalid",
+      "event": "exec-client",
+      "guard": "sub > 6",
+      "actions": [
+        "status = 2"
+      ],
+      "src": "cm_graveyard_war_commands.c:115",
+      "doc": "The client does not know this sub command."
+    },
+    {
+      "from": "idle",
+      "to": "invalid",
+      "event": "exec-server",
+      "guard": "sub > 6",
+      "src": "command.c:7674",
+      "doc": "The server does not know this sub command."
+    },
+    {
+      "from": "invalid",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_graveyard_war_commands.c:115",
+      "doc": "The callee's result decides success: 0 means done, anything else means refused."
+    }
+  ],
+  "notes": [
+    "The server names for sub commands 0 and 1 (AssignProductionSlot, gv_HireProductionWorker) and the function name cm_DispatchProduction are inherited labels for the same slots.",
+    "Client: online it copies the id at +0x27 into gm_NextEntityId, offline it writes rand() to +0x2b (cm_graveyard_war_commands.c:85-90). Server: writes gm_NextObjectId to +0x27 and rand() to +0x2b (command.c:7647-7649).",
+    "cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:72). GOLD slot 0x60 points at a function without an inventory name.",
+    "The graveyard callees themselves belong to another slice."
+  ]
+}

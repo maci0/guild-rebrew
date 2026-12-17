@@ -1,0 +1,203 @@
+{
+  "id": "cut-auction-ai-bid",
+  "title": "Bid of a computer character",
+  "level": 3,
+  "parent": "cut-auction",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Decides whether a computer character bids in an auction round and how much. He spends at most a third to nearly half of his wealth.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_HandleAuctionEvent.c",
+      "function": "cut_HandleAuctionEvent",
+      "module": "GOLDTL",
+      "va": "0x004e3ff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "listed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character is on the list of bidders."
+    },
+    {
+      "name": "dropped_out",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "He did not bid in the last round and is out for good."
+    },
+    {
+      "name": "wealth",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Wealth of the character."
+    },
+    {
+      "name": "share",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "min": 30,
+      "max": 46,
+      "doc": "Random share of the wealth he would spend, in percent."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 1,
+      "max": 10000000,
+      "doc": "Minimum bid."
+    },
+    {
+      "name": "counter",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 6,
+      "max": 10,
+      "doc": "Round counter of the auction. It makes late bids smaller."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 60,
+      "min": 0,
+      "max": 99,
+      "doc": "Random percentage for the wish to bid."
+    },
+    {
+      "name": "spread",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "Random percentage for the size of the raise."
+    },
+    {
+      "name": "budget",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10000000,
+      "doc": "The most he would pay now."
+    },
+    {
+      "name": "bid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 10000000,
+      "doc": "His bid. 0 means no bid."
+    }
+  ],
+  "events": [
+    {
+      "id": "ask",
+      "label": "Bids please",
+      "doc": "The auctioneer asks for bids."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Listening",
+      "doc": "The character waits for the next round."
+    },
+    {
+      "id": "may-bid",
+      "label": "Still in the race?",
+      "kind": "choice",
+      "doc": "Only listed bidders who have not dropped out may bid."
+    },
+    {
+      "id": "budget-check",
+      "label": "Can he afford it?",
+      "kind": "choice",
+      "doc": "The price is compared with his limit."
+    },
+    {
+      "id": "bids",
+      "label": "Bid made",
+      "kind": "final",
+      "doc": "He has named a price."
+    },
+    {
+      "id": "passes",
+      "label": "No bid",
+      "kind": "final",
+      "doc": "He stays silent and is out of the auction."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "may-bid",
+      "event": "ask",
+      "actions": [
+        "bid = 0"
+      ],
+      "src": "cut_HandleAuctionEvent.c:18",
+      "doc": "A new round begins."
+    },
+    {
+      "from": "may-bid",
+      "to": "passes",
+      "guard": "listed == 0 || dropped_out",
+      "src": "cut_HandleAuctionEvent.c:23",
+      "doc": "He is not a bidder, or has already given up."
+    },
+    {
+      "from": "may-bid",
+      "to": "budget-check",
+      "actions": [
+        "budget = min(wealth / 100 * share, price + counter * 32000)"
+      ],
+      "calls": [
+        "gm_AccumulateTyped2"
+      ],
+      "src": "cut_HandleAuctionEvent.c:36",
+      "doc": "He works out his limit."
+    },
+    {
+      "from": "budget-check",
+      "to": "passes",
+      "guard": "budget < price",
+      "src": "cut_HandleAuctionEvent.c:41",
+      "doc": "The price is above his limit."
+    },
+    {
+      "from": "budget-check",
+      "to": "passes",
+      "guard": "roll <= price / max(1, budget / 100)",
+      "src": "cut_HandleAuctionEvent.c:44",
+      "doc": "The price is close to his limit and he loses interest."
+    },
+    {
+      "from": "budget-check",
+      "to": "bids",
+      "actions": [
+        "bid = price + (min(budget, price * 2) - price) / 100 * spread * counter / 10"
+      ],
+      "src": "cut_HandleAuctionEvent.c:52",
+      "doc": "He raises the price, but never to more than about double."
+    }
+  ],
+  "notes": [
+    "The result is raised by its remainder modulo 32 (line 53); the model leaves this out.",
+    "The wealth share is rolled twice (lines 38 and 39), once for the comparison and once for the value, so the final limit can differ a little from the compared one."
+  ]
+}

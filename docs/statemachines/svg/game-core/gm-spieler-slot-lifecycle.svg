@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 675 986" width="675" height="986" role="img" aria-labelledby="t d" data-machine="gm-spieler-slot-lifecycle" data-body="0 74 675 912">
+<title id="t">Spieler (character) slot lifecycle</title><desc id="d">Life of one of the 0x300 character slots of 0x21c bytes. Spieler here means every person in the game, not only human players. The id word at +0 is 0xffff while the slot is free. The state byte at +2 is the character's role and becomes 0xf when the character is dead but its data is kept for family trees.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="675" height="986" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · game-core · 5 states · 14 transitions</text>
+<text class="fa-title" x="24" y="53">Spieler (character) slot lifecycle</text>
+<line class="fa-rule" x1="24" y1="66" x2="321.5" y2="66"/><line class="fa-rule" x1="353.5" y1="66" x2="651" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="337.5" cy="66.0" r="7"/><circle cx="337.5" cy="66.0" r="2.4"/><line x1="344.5" y1="66.0" x2="347.5" y2="66.0"/><line x1="342.4" y1="70.9" x2="344.6" y2="73.1"/><line x1="337.5" y1="73.0" x2="337.5" y2="76.0"/><line x1="332.6" y1="70.9" x2="330.4" y2="73.1"/><line x1="330.5" y1="66.0" x2="327.5" y2="66.0"/><line x1="332.6" y1="61.1" x2="330.4" y2="58.9"/><line x1="337.5" y1="59.0" x2="337.5" y2="56.0"/><line x1="342.4" y1="61.1" x2="344.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M184.0,574.0 C184.0,574.0 193.6,610.0 280.0,646.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M184.0,574.0 C184.0,574.0 193.6,610.0 280.0,646.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M297.0,690.0 C297.0,712.0 297.0,733.3 297.0,754.5 C297.0,775.8 297.0,797.0 297.0,826.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M297.0,690.0 C297.0,712.0 297.0,733.3 297.0,754.5 C297.0,775.8 297.0,797.0 297.0,826.0"/>
+<rect class="fa-lbg" x="254.0" y="734.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="296.5" y="748.0" text-anchor="middle">alloc</text>
+<text class="fa-ac" x="296.5" y="762.0" text-anchor="middle">/ count++ …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M406.0,482.0 C428.0,504.0 428.0,515.0 428.0,527.5 C428.0,540.0 428.0,554.0 428.0,568.0 C428.0,582.0 428.0,596.0 428.0,620.0 C428.0,644.0 428.0,678.0 428.0,699.7 C428.0,721.3 428.0,730.7 428.0,740.0 C428.0,749.3 428.0,758.7 428.0,770.6 C428.0,782.5 428.0,797.0 327.0,826.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M406.0,482.0 C428.0,504.0 428.0,515.0 428.0,527.5 C428.0,540.0 428.0,554.0 428.0,568.0 C428.0,582.0 428.0,596.0 428.0,620.0 C428.0,644.0 428.0,678.0 428.0,699.7 C428.0,721.3 428.0,730.7 428.0,740.0 C428.0,749.3 428.0,758.7 428.0,770.6 C428.0,782.5 428.0,797.0 327.0,826.0"/>
+<rect class="fa-lbg" x="379.0" y="651.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="428.0" y="665.0" text-anchor="middle">alloc</text>
+<text class="fa-ac" x="428.0" y="679.0" text-anchor="middle">/ alive = 100</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M357.0,826.0 C590.0,797.0 590.0,782.5 590.0,770.6 C590.0,758.7 590.0,749.3 590.0,740.0 C590.0,730.7 590.0,721.3 590.0,699.7 C590.0,678.0 590.0,644.0 590.0,618.2 C590.0,592.3 590.0,574.7 590.0,557.0 C590.0,539.3 590.0,521.7 590.0,495.2 C590.0,468.7 590.0,433.3 590.0,408.0 C590.0,382.7 590.0,367.3 590.0,352.0 C590.0,336.7 590.0,321.3 590.0,296.0 C590.0,270.7 590.0,235.3 590.0,214.2 C590.0,193.0 590.0,186.0 590.0,179.0 C590.0,172.0 590.0,165.0 590.0,152.5 C590.0,140.0 590.0,122.0 413.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M357.0,826.0 C590.0,797.0 590.0,782.5 590.0,770.6 C590.0,758.7 590.0,749.3 590.0,740.0 C590.0,730.7 590.0,721.3 590.0,699.7 C590.0,678.0 590.0,644.0 590.0,618.2 C590.0,592.3 590.0,574.7 590.0,557.0 C590.0,539.3 590.0,521.7 590.0,495.2 C590.0,468.7 590.0,433.3 590.0,408.0 C590.0,382.7 590.0,367.3 590.0,352.0 C590.0,336.7 590.0,321.3 590.0,296.0 C590.0,270.7 590.0,235.3 590.0,214.2 C590.0,193.0 590.0,186.0 590.0,179.0 C590.0,172.0 590.0,165.0 590.0,152.5 C590.0,140.0 590.0,122.0 413.0,86.0"/>
+<rect class="fa-lbg" x="528.0" y="434.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="589.5" y="448.0" text-anchor="middle">[family_overflow]</text>
+<text class="fa-ac" x="589.5" y="462.0" text-anchor="middle">/ ret = 0xffff</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M267.0,826.0 C60.0,797.0 60.0,782.5 60.0,770.6 C60.0,758.7 60.0,749.3 60.0,740.0 C60.0,730.7 60.0,721.3 60.0,699.7 C60.0,678.0 60.0,644.0 60.0,618.2 C60.0,592.3 60.0,574.7 60.0,557.0 C60.0,539.3 60.0,521.7 60.0,495.2 C60.0,468.7 60.0,433.3 60.0,408.0 C60.0,382.7 60.0,367.3 60.0,352.0 C60.0,336.7 60.0,321.3 60.0,296.0 C60.0,270.7 60.0,235.3 60.0,214.2 C60.0,193.0 60.0,186.0 60.0,179.0 C60.0,172.0 60.0,165.0 60.0,152.5 C60.0,140.0 60.0,122.0 339.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M267.0,826.0 C60.0,797.0 60.0,782.5 60.0,770.6 C60.0,758.7 60.0,749.3 60.0,740.0 C60.0,730.7 60.0,721.3 60.0,699.7 C60.0,678.0 60.0,644.0 60.0,618.2 C60.0,592.3 60.0,574.7 60.0,557.0 C60.0,539.3 60.0,521.7 60.0,495.2 C60.0,468.7 60.0,433.3 60.0,408.0 C60.0,382.7 60.0,367.3 60.0,352.0 C60.0,336.7 60.0,321.3 60.0,296.0 C60.0,270.7 60.0,235.3 60.0,214.2 C60.0,193.0 60.0,186.0 60.0,179.0 C60.0,172.0 60.0,165.0 60.0,152.5 C60.0,140.0 60.0,122.0 339.0,86.0"/>
+<rect class="fa-lbg" x="24.0" y="441.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="60.0" y="455.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M383.0,86.0 C441.0,122.0 441.0,140.0 441.0,152.5 C441.0,165.0 441.0,172.0 441.0,179.0 C441.0,186.0 441.0,193.0 441.0,210.5 C441.0,228.0 441.0,256.0 441.0,273.7 C441.0,291.3 441.0,298.7 439.7,302.3 C438.3,306.0 435.7,306.0 434.3,309.7 C433.0,313.3 433.0,320.7 433.0,328.3 C433.0,336.0 433.0,344.0 433.0,352.0 C433.0,360.0 433.0,368.0 433.0,377.5 C433.0,387.0 433.0,398.0 392.0,420.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M383.0,86.0 C441.0,122.0 441.0,140.0 441.0,152.5 C441.0,165.0 441.0,172.0 441.0,179.0 C441.0,186.0 441.0,193.0 441.0,210.5 C441.0,228.0 441.0,256.0 441.0,273.7 C441.0,291.3 441.0,298.7 439.7,302.3 C438.3,306.0 435.7,306.0 434.3,309.7 C433.0,313.3 433.0,320.7 433.0,328.3 C433.0,336.0 433.0,344.0 433.0,352.0 C433.0,360.0 433.0,368.0 433.0,377.5 C433.0,387.0 433.0,398.0 392.0,420.0"/>
+<rect class="fa-lbg" x="398.0" y="229.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="440.5" y="243.0" text-anchor="middle">kill</text>
+<text class="fa-gd" x="440.5" y="257.0" text-anchor="middle">[mode == 0]</text>
+<text class="fa-ac" x="440.5" y="271.0" text-anchor="middle">/ alive = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M354.0,86.0 C132.0,122.0 132.0,140.0 132.0,152.5 C132.0,165.0 132.0,172.0 132.0,179.0 C132.0,186.0 132.0,193.0 132.0,214.2 C132.0,235.3 132.0,270.7 132.0,296.0 C132.0,321.3 132.0,336.7 132.0,352.0 C132.0,367.3 132.0,382.7 132.0,408.0 C132.0,433.3 132.0,468.7 132.0,492.2 C132.0,515.7 132.0,527.3 132.0,539.0 C132.0,550.7 132.0,562.3 132.0,577.2 C132.0,592.0 132.0,610.0 262.0,646.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M354.0,86.0 C132.0,122.0 132.0,140.0 132.0,152.5 C132.0,165.0 132.0,172.0 132.0,179.0 C132.0,186.0 132.0,193.0 132.0,214.2 C132.0,235.3 132.0,270.7 132.0,296.0 C132.0,321.3 132.0,336.7 132.0,352.0 C132.0,367.3 132.0,382.7 132.0,408.0 C132.0,433.3 132.0,468.7 132.0,492.2 C132.0,515.7 132.0,527.3 132.0,539.0 C132.0,550.7 132.0,562.3 132.0,577.2 C132.0,592.0 132.0,610.0 262.0,646.0"/>
+<rect class="fa-lbg" x="83.0" y="328.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="132.0" y="342.0" text-anchor="middle">kill</text>
+<text class="fa-gd" x="132.0" y="356.0" text-anchor="middle">[mode != 0]</text>
+<text class="fa-ac" x="132.0" y="370.0" text-anchor="middle">/ alive = 0 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M364.0,482.0 C364.0,504.0 364.0,521.5 364.0,536.1 C364.0,550.7 364.0,562.3 364.0,577.2 C364.0,592.0 364.0,610.0 314.0,646.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M364.0,482.0 C364.0,504.0 364.0,521.5 364.0,536.1 C364.0,550.7 364.0,562.3 364.0,577.2 C364.0,592.0 364.0,610.0 314.0,646.0"/>
+<rect class="fa-lbg" x="321.0" y="526.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="363.5" y="540.0" text-anchor="middle">kill</text>
+<text class="fa-gd" x="363.5" y="554.0" text-anchor="middle">[mode != 0]</text>
+<text class="fa-ac" x="363.5" y="568.0" text-anchor="middle">/ count--</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M281.0,440.7 C271.0,440.7 268.0,445.8 268.0,451.0 C268.0,456.2 271.0,461.3 281.0,461.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M281.0,440.7 C271.0,440.7 268.0,445.8 268.0,451.0 C268.0,456.2 271.0,461.3 281.0,461.3"/>
+<rect class="fa-lbg" x="224.0" y="441.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="244.5" y="455.0" text-anchor="middle">kill</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M245.0,663.6 C235.0,663.6 232.0,665.8 232.0,668.0 C232.0,670.2 235.0,672.4 245.0,672.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M245.0,663.6 C235.0,663.6 232.0,665.8 232.0,668.0 C232.0,670.2 235.0,672.4 245.0,672.4"/>
+<rect class="fa-lbg" x="188.0" y="658.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="208.5" y="672.0" text-anchor="middle">kill</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M369.0,86.0 C369.0,122.0 369.0,136.0 369.0,147.7 C369.0,159.3 369.0,168.7 369.0,178.8 C369.0,189.0 369.0,200.0 262.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M369.0,86.0 C369.0,122.0 369.0,136.0 369.0,147.7 C369.0,159.3 369.0,168.7 369.0,178.8 C369.0,189.0 369.0,200.0 262.0,222.0"/>
+<rect class="fa-lbg" x="318.0" y="158.0" width="101" height="20" rx="4"/>
+<text class="fa-ev" x="368.5" y="172.0" text-anchor="middle">swap-identity</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M262.0,284.0 C336.0,306.0 336.0,317.0 336.0,328.3 C336.0,339.7 336.0,351.3 336.0,365.9 C336.0,380.5 336.0,398.0 336.0,420.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M262.0,284.0 C336.0,306.0 336.0,317.0 336.0,328.3 C336.0,339.7 336.0,351.3 336.0,365.9 C336.0,380.5 336.0,398.0 336.0,420.0"/>
+<rect class="fa-lbg" x="293.0" y="342.0" width="85" height="20" rx="4"/>
+<text class="fa-ac" x="335.5" y="356.0" text-anchor="middle">/ alive = 0</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M398.0,86.0 C505.0,122.0 505.0,140.0 505.0,152.5 C505.0,165.0 505.0,172.0 505.0,179.0 C505.0,186.0 505.0,193.0 505.0,214.2 C505.0,235.3 505.0,270.7 505.0,296.0 C505.0,321.3 505.0,336.7 505.0,352.0 C505.0,367.3 505.0,382.7 505.0,408.0 C505.0,433.3 505.0,468.7 505.0,492.2 C505.0,515.7 505.0,527.3 505.0,539.0 C505.0,550.7 505.0,562.3 505.0,577.2 C505.0,592.0 505.0,610.0 332.0,646.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M398.0,86.0 C505.0,122.0 505.0,140.0 505.0,152.5 C505.0,165.0 505.0,172.0 505.0,179.0 C505.0,186.0 505.0,193.0 505.0,214.2 C505.0,235.3 505.0,270.7 505.0,296.0 C505.0,321.3 505.0,336.7 505.0,352.0 C505.0,367.3 505.0,382.7 505.0,408.0 C505.0,433.3 505.0,468.7 505.0,492.2 C505.0,515.7 505.0,527.3 505.0,539.0 C505.0,550.7 505.0,562.3 505.0,577.2 C505.0,592.0 505.0,610.0 332.0,646.0"/>
+<rect class="fa-lbg" x="456.0" y="335.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="505.0" y="349.0" text-anchor="middle">kill-all</text>
+<text class="fa-ac" x="505.0" y="363.0" text-anchor="middle">/ alive = 0 …</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M323.0,482.0 C265.0,504.0 265.0,515.0 265.0,524.5 C265.0,534.0 265.0,542.0 265.0,550.0 C265.0,558.0 265.0,566.0 265.0,579.0 C265.0,592.0 265.0,610.0 297.0,646.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,482.0 C265.0,504.0 265.0,515.0 265.0,524.5 C265.0,534.0 265.0,542.0 265.0,550.0 C265.0,558.0 265.0,566.0 265.0,579.0 C265.0,592.0 265.0,610.0 297.0,646.0"/>
+<rect class="fa-lbg" x="222.0" y="533.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="264.5" y="547.0" text-anchor="middle">kill-all</text>
+<text class="fa-ac" x="264.5" y="561.0" text-anchor="middle">/ count = 0</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M245.0,654.8 C174.0,654.8 171.0,661.4 171.0,668.0 C171.0,674.6 174.0,681.2 245.0,681.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M245.0,654.8 C174.0,654.8 171.0,661.4 171.0,668.0 C171.0,674.6 174.0,681.2 245.0,681.2"/>
+<rect class="fa-lbg" x="83.0" y="651.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="125.5" y="665.0" text-anchor="middle">kill-all</text>
+<text class="fa-ac" x="125.5" y="679.0" text-anchor="middle">/ count = 0</text>
+</g>
+<circle class="fa-dot" cx="184" cy="566" r="6"/>
+<g class="fa-state fa-initial" data-id="free">
+<rect x="245" y="646" width="104" height="44" rx="22"/>
+<text x="297" y="673" text-anchor="middle">Free</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="allocating" data-child="gm-alloc-spieler-sequence">
+<rect x="237" y="826" width="150" height="62" rx="31"/>
+<text x="312" y="853" text-anchor="middle">Being created</text>
+<text class="fa-child" x="312" y="871" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="alive" data-child="gm-spieler-residence-link">
+<rect x="324" y="24" width="104" height="62" rx="31"/>
+<text x="376" y="51" text-anchor="middle">Alive</text>
+<text class="fa-child" x="376" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="swapped" data-child="gm-change-player-identity">
+<rect x="155" y="222" width="213" height="62" rx="31"/>
+<text x="261.5" y="249" text-anchor="middle">Handing over identity</text>
+<text class="fa-child" x="261.5" y="267" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="dead-held" data-child="gm-kill-spieler">
+<rect x="281" y="420" width="166" height="62" rx="31"/>
+<text x="364" y="447" text-anchor="middle">Dead, data kept</text>
+<text class="fa-child" x="364" y="465" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

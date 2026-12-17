@@ -1,0 +1,263 @@
+{
+  "id": "ui-d2-theatre-cutscene-picker",
+  "title": "Theatre cutscene picker (test menu)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "List form misc\\theatre with ten entries that each trigger one cutscene or city event for testing. Only the duel entry closes the form; every other entry leaves it open for another pick.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTheatreCutscenePicker.c",
+      "function": "d2_RunTheatreCutscenePicker",
+      "module": "GOLDTL",
+      "va": "0x005b3b60",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lastType",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Record or command type of the last triggered entry."
+    },
+    {
+      "name": "fired",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of entries triggered."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick-hochzeit",
+      "label": "Entry [Hochzeit (wedding)]",
+      "doc": "Cutscene record type 6 with 2 actors: the player and the id at player +0x658, at the first building from gm_StartFilteredEntitySearch(1, 5, 7)."
+    },
+    {
+      "id": "pick-tod",
+      "label": "Entry [Tod (death)]",
+      "doc": "Cutscene record type 8, 1 actor. Clears main_ExitGameLoopFlag afterwards."
+    },
+    {
+      "id": "pick-pleite",
+      "label": "Entry [Pleite (bankruptcy)]",
+      "doc": "Cutscene record type 9, 1 actor."
+    },
+    {
+      "id": "pick-hinrichtung",
+      "label": "Entry [Hinrichtung (execution)]",
+      "doc": "Staged record type 5 with entity slot 5 and the first slots of type 0xd, 0xf and 0xe, due 30 minutes from now."
+    },
+    {
+      "id": "pick-pacht",
+      "label": "Entry [Pacht (lease auction)]",
+      "doc": "Collects up to 8 entities of type 4 to 7 and, if a building of random type 0xb, 0xd or 0xc exists, stages record type 0xa with price 0x3e80. Clears main_ExitGameLoopFlag."
+    },
+    {
+      "id": "pick-geburt",
+      "label": "Entry [Geburt (birth)]",
+      "doc": "Cutscene record type 7, 2 actors (both the player). Clears main_ExitGameLoopFlag."
+    },
+    {
+      "id": "pick-pest",
+      "label": "Entry [Pest (plague)]",
+      "doc": "Command 0x59 on the city with a random value 0, 3 or 6 and a random start time."
+    },
+    {
+      "id": "pick-brand",
+      "label": "Entry [Brand (fire)]",
+      "doc": "Command 0x4e on the city, field +0x9c = 0x7d0, random start time."
+    },
+    {
+      "id": "pick-sturm",
+      "label": "Entry [Sturm (storm)]",
+      "doc": "Command 0x50 on the city, field +0x9c = 0x3e8, random start time."
+    },
+    {
+      "id": "pick-duell",
+      "label": "Entry [Duell] (duel)",
+      "doc": "Stages record type 4 with the player and the first other entity whose byte +0x166 is nonzero, due in 30 minutes, then requests close code 2."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open with ten entries",
+      "doc": "Loop flags 0x657c7."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The test menu for cutscenes and city events is gone. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:57",
+      "doc": "The tester right clicks to close the list."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-hochzeit",
+      "actions": [
+        "lastType = 6",
+        "fired++"
+      ],
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:106",
+      "doc": "Plays the wedding cutscene with the player."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-tod",
+      "actions": [
+        "lastType = 8",
+        "fired++"
+      ],
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:127",
+      "doc": "Plays the death cutscene of the player character."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-pleite",
+      "actions": [
+        "lastType = 9",
+        "fired++"
+      ],
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:118",
+      "doc": "Plays the bankruptcy cutscene."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-hinrichtung",
+      "actions": [
+        "lastType = 5",
+        "fired++"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:63",
+      "doc": "Schedules a public execution scene half an hour ahead."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-pacht",
+      "actions": [
+        "lastType = 10",
+        "fired++"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:150",
+      "doc": "Schedules a lease auction for a random free business half an hour ahead."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-geburt",
+      "actions": [
+        "lastType = 7",
+        "fired++"
+      ],
+      "calls": [
+        "cut_ExecuteCutscene"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:137",
+      "doc": "Plays the birth cutscene."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-pest",
+      "actions": [
+        "lastType = 89",
+        "fired++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:178",
+      "doc": "Orders a plague outbreak in the town."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-brand",
+      "actions": [
+        "lastType = 78",
+        "fired++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:195",
+      "doc": "Orders a fire in the town."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "pick-sturm",
+      "actions": [
+        "lastType = 80",
+        "fired++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:212",
+      "doc": "Orders a storm over the town."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-duell",
+      "actions": [
+        "lastType = 4",
+        "fired++"
+      ],
+      "calls": [
+        "cm_EnqueueStagedPacket",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTheatreCutscenePicker.c:228",
+      "doc": "Schedules a duel between the player and another character and closes the list."
+    }
+  ],
+  "notes": [
+    "The random start time of plague, fire and storm adds 7 to 10 hours when the hour field is at least 0x17, else 0 to 3 hours, plus 0 or 30 minutes.",
+    "The source file has no ADDRESS annotation; functions.tsv lists the function only for GOLDTL at 0x005b3b60. The loop registers itself with that literal address.",
+    "The source scans the entity table through literal addresses (0x7f4e06, 0x7f4ca2, 0x7f4ca0)."
+  ]
+}

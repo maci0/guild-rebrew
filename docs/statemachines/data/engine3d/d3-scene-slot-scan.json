@@ -1,0 +1,183 @@
+{
+  "id": "d3-scene-slot-scan",
+  "title": "Scene scan for an active light slot",
+  "level": 4,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the active scene has a live entry in slot n of its seven slot table. It clears a global found flag, walks the scene with a callback and stops at the first hit. The slot counts as live when it has a size or direction and a positive strength.",
+  "stateVar": "d3_ObjectHasActiveSlotFound",
+  "sources": [
+    {
+      "function": "d3_HasAnySceneObjectSlot",
+      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
+      "module": "GOLDTL",
+      "va": "0x004463b0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_CheckObjectHasActiveSlot",
+      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
+      "module": "GOLDTL",
+      "va": "0x004462b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Slot index asked for."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 8,
+      "doc": "Kind of the visited object."
+    },
+    {
+      "name": "shaped",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot field a is above 0, or b or c is not 0."
+    },
+    {
+      "name": "d_pos",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot field d is above 0."
+    },
+    {
+      "name": "e_pos",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot field e is above 0."
+    },
+    {
+      "name": "found",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ObjectHasActiveSlotFound, the return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "scan",
+      "label": "d3_HasAnySceneObjectSlot(n)",
+      "doc": "A caller asks about slot n."
+    },
+    {
+      "id": "visit",
+      "label": "callback for one object",
+      "doc": "d3_VisitSceneObjects calls d3_CheckObjectHasActiveSlot for one object (mask 0x1e)."
+    },
+    {
+      "id": "end",
+      "label": "walk finished",
+      "doc": "The walk has no more objects."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No scan",
+      "doc": "No scan is running. found holds the last answer."
+    },
+    {
+      "id": "scanning",
+      "label": "Scanning",
+      "doc": "Objects are being visited and none had a live slot so far."
+    },
+    {
+      "id": "hit",
+      "label": "Found",
+      "doc": "One object has a live slot n. The callback returned 0, which stops the walk."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "scanning",
+      "event": "scan",
+      "guard": "n < 7",
+      "actions": [
+        "found = 0"
+      ],
+      "calls": [
+        "d3_VisitSceneObjects"
+      ],
+      "doc": "The answer is reset and the scene walk starts.",
+      "src": "d3_scene_slot_scan.c:60"
+    },
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "scan",
+      "actions": [
+        "found = 0"
+      ],
+      "doc": "There are only seven slots, so a higher index is answered with no at once.",
+      "src": "d3_scene_slot_scan.c:63"
+    },
+    {
+      "from": "scanning",
+      "to": "hit",
+      "event": "visit",
+      "guard": "(kind == 5 || kind == 6) && shaped && (d_pos || e_pos)",
+      "actions": [
+        "found = 1"
+      ],
+      "doc": "For kinds 5 and 6 either of the two strength fields makes the slot live.",
+      "src": "d3_scene_slot_scan.c:35"
+    },
+    {
+      "from": "scanning",
+      "to": "hit",
+      "event": "visit",
+      "guard": "kind == 7 && shaped && d_pos",
+      "actions": [
+        "found = 1"
+      ],
+      "doc": "For kind 7 only the first strength field counts.",
+      "src": "d3_scene_slot_scan.c:44"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "visit",
+      "doc": "This object has no live slot n, or is of kind 8 or another kind. The walk goes on.",
+      "src": "d3_scene_slot_scan.c:52"
+    },
+    {
+      "from": "scanning",
+      "to": "idle",
+      "event": "end",
+      "doc": "No object had a live slot. The answer is no.",
+      "src": "d3_scene_slot_scan.c:61"
+    },
+    {
+      "from": "hit",
+      "to": "idle",
+      "event": "end",
+      "doc": "The scene has a live light in this slot, so the answer is yes.",
+      "src": "d3_scene_slot_scan.c:61"
+    }
+  ],
+  "notes": [
+    "Slot record: 0x38 bytes with floats a to e at +0x18 to +0x28. The table pointer is at object +0x1e8 and the kind at +0x218.",
+    "What the slots are (they match the seven sub records that d3_WriteSceneNodeTree writes for kinds 5 to 8) and who asks this question was not traced. The names shaped and strength in the docs describe the tests, not known field names.",
+    "No Gold or GOLDDETL address is annotated for these functions."
+  ]
+}

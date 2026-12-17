@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1172 762" width="1172" height="762" role="img" aria-labelledby="t d" data-machine="d3-terrain-season-textures" data-body="0 74 1172 688">
+<title id="t">Terrain textures by season</title><desc id="d">The eight terrain texture slots of the floor carry a season suffix in their file names: _FRUEHLING (spring), none (summer), _HERBST (autumn), _SNOW (winter). When the season from gm_GetSeason does not match the loaded set, every used slot is reloaded with the new suffix. If no file with the suffix exists, the plain name is loaded instead.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1172" height="762" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 2 · engine3d · 4 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Terrain textures by season</text>
+<line class="fa-rule" x1="24" y1="66" x2="570" y2="66"/><line class="fa-rule" x1="602" y1="66" x2="1148" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="586.0" cy="66.0" r="7"/><circle cx="586.0" cy="66.0" r="2.4"/><line x1="593.0" y1="66.0" x2="596.0" y2="66.0"/><line x1="590.9" y1="70.9" x2="593.1" y2="73.1"/><line x1="586.0" y1="73.0" x2="586.0" y2="76.0"/><line x1="581.1" y1="70.9" x2="578.9" y2="73.1"/><line x1="579.0" y1="66.0" x2="576.0" y2="66.0"/><line x1="581.1" y1="61.1" x2="578.9" y2="58.9"/><line x1="586.0" y1="59.0" x2="586.0" y2="56.0"/><line x1="590.9" y1="61.1" x2="593.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M805.0,354.0 C805.0,354.0 795.0,390.0 705.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M805.0,354.0 C805.0,354.0 795.0,390.0 705.0,426.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M613.0,68.0 C442.0,104.0 442.0,122.0 442.0,135.7 C442.0,149.3 442.0,158.7 442.0,170.3 C442.0,182.0 442.0,196.0 442.0,218.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M613.0,68.0 C442.0,104.0 442.0,122.0 442.0,135.7 C442.0,149.3 442.0,158.7 442.0,170.3 C442.0,182.0 442.0,196.0 442.0,218.0"/>
+<rect class="fa-lbg" x="351.0" y="140.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="441.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="441.5" y="168.0" text-anchor="middle">[has_floor &amp;&amp; season == 3]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M650.0,426.0 C482.0,390.0 482.0,372.0 482.0,357.7 C482.0,343.5 482.0,333.0 482.0,319.9 C482.0,306.8 482.0,291.0 482.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M650.0,426.0 C482.0,390.0 482.0,372.0 482.0,357.7 C482.0,343.5 482.0,333.0 482.0,319.9 C482.0,306.8 482.0,291.0 482.0,262.0"/>
+<rect class="fa-lbg" x="391.0" y="320.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="481.5" y="334.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="481.5" y="348.0" text-anchor="middle">[has_floor &amp;&amp; season == 3]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M400.0,620.0 C229.0,584.0 229.0,566.0 229.0,552.3 C229.0,538.7 229.0,529.3 229.0,520.0 C229.0,510.7 229.0,501.3 229.0,479.7 C229.0,458.0 229.0,424.0 229.0,401.2 C229.0,378.3 229.0,366.7 229.0,355.0 C229.0,343.3 229.0,331.7 229.0,318.6 C229.0,305.5 229.0,291.0 422.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M400.0,620.0 C229.0,584.0 229.0,566.0 229.0,552.3 C229.0,538.7 229.0,529.3 229.0,520.0 C229.0,510.7 229.0,501.3 229.0,479.7 C229.0,458.0 229.0,424.0 229.0,401.2 C229.0,378.3 229.0,366.7 229.0,355.0 C229.0,343.3 229.0,331.7 229.0,318.6 C229.0,305.5 229.0,291.0 422.0,262.0"/>
+<rect class="fa-lbg" x="138.0" y="431.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="228.5" y="445.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="228.5" y="459.0" text-anchor="middle">[has_floor &amp;&amp; season == 3]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M590.0,68.0 C115.0,104.0 115.0,122.0 115.0,135.7 C115.0,149.3 115.0,158.7 115.0,168.0 C115.0,177.3 115.0,186.7 115.0,207.2 C115.0,227.7 115.0,259.3 115.0,283.4 C115.0,307.5 115.0,324.0 115.0,340.5 C115.0,357.0 115.0,373.5 115.0,398.8 C115.0,424.0 115.0,458.0 115.0,479.7 C115.0,501.3 115.0,510.7 115.0,520.0 C115.0,529.3 115.0,538.7 115.0,552.3 C115.0,566.0 115.0,584.0 377.0,620.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M590.0,68.0 C115.0,104.0 115.0,122.0 115.0,135.7 C115.0,149.3 115.0,158.7 115.0,168.0 C115.0,177.3 115.0,186.7 115.0,207.2 C115.0,227.7 115.0,259.3 115.0,283.4 C115.0,307.5 115.0,324.0 115.0,340.5 C115.0,357.0 115.0,373.5 115.0,398.8 C115.0,424.0 115.0,458.0 115.0,479.7 C115.0,501.3 115.0,510.7 115.0,520.0 C115.0,529.3 115.0,538.7 115.0,552.3 C115.0,566.0 115.0,584.0 377.0,620.0"/>
+<rect class="fa-lbg" x="24.0" y="320.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="114.5" y="334.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="114.5" y="348.0" text-anchor="middle">[has_floor &amp;&amp; season == 2]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M677.0,470.0 C538.0,492.0 538.0,503.0 538.0,511.3 C538.0,519.7 538.0,525.3 538.0,531.0 C538.0,536.7 538.0,542.3 538.0,554.2 C538.0,566.0 538.0,584.0 448.0,620.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M677.0,470.0 C538.0,492.0 538.0,503.0 538.0,511.3 C538.0,519.7 538.0,525.3 538.0,531.0 C538.0,536.7 538.0,542.3 538.0,554.2 C538.0,566.0 538.0,584.0 448.0,620.0"/>
+<rect class="fa-lbg" x="447.0" y="514.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="537.5" y="528.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="537.5" y="542.0" text-anchor="middle">[has_floor &amp;&amp; season == 2]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M452.0,262.0 C368.0,291.0 368.0,305.5 368.0,315.6 C368.0,325.7 368.0,331.3 368.0,337.0 C368.0,342.7 368.0,348.3 368.0,354.8 C368.0,361.3 368.0,368.7 377.3,372.3 C386.7,376.0 405.3,376.0 414.7,384.3 C424.0,392.7 424.0,409.3 424.0,428.7 C424.0,448.0 424.0,470.0 424.0,488.7 C424.0,507.3 424.0,522.7 424.0,541.8 C424.0,561.0 424.0,584.0 424.0,620.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M452.0,262.0 C368.0,291.0 368.0,305.5 368.0,315.6 C368.0,325.7 368.0,331.3 368.0,337.0 C368.0,342.7 368.0,348.3 368.0,354.8 C368.0,361.3 368.0,368.7 377.3,372.3 C386.7,376.0 405.3,376.0 414.7,384.3 C424.0,392.7 424.0,409.3 424.0,428.7 C424.0,448.0 424.0,470.0 424.0,488.7 C424.0,507.3 424.0,522.7 424.0,541.8 C424.0,561.0 424.0,584.0 424.0,620.0"/>
+<rect class="fa-lbg" x="333.0" y="431.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="423.5" y="445.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="423.5" y="459.0" text-anchor="middle">[has_floor &amp;&amp; season == 2]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M733.0,426.0 C835.0,390.0 835.0,372.0 835.0,360.2 C835.0,348.3 835.0,342.7 835.0,337.0 C835.0,331.3 835.0,325.7 835.0,316.8 C835.0,308.0 835.0,296.0 820.7,290.0 C806.3,284.0 777.7,284.0 763.3,280.3 C749.0,276.7 749.0,269.3 749.0,254.7 C749.0,240.0 749.0,218.0 749.0,202.3 C749.0,186.7 749.0,177.3 749.0,168.0 C749.0,158.7 749.0,149.3 749.0,135.7 C749.0,122.0 749.0,104.0 661.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M733.0,426.0 C835.0,390.0 835.0,372.0 835.0,360.2 C835.0,348.3 835.0,342.7 835.0,337.0 C835.0,331.3 835.0,325.7 835.0,316.8 C835.0,308.0 835.0,296.0 820.7,290.0 C806.3,284.0 777.7,284.0 763.3,280.3 C749.0,276.7 749.0,269.3 749.0,254.7 C749.0,240.0 749.0,218.0 749.0,202.3 C749.0,186.7 749.0,177.3 749.0,168.0 C749.0,158.7 749.0,149.3 749.0,135.7 C749.0,122.0 749.0,104.0 661.0,68.0"/>
+<rect class="fa-lbg" x="658.0" y="223.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="748.5" y="237.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="748.5" y="251.0" text-anchor="middle">[has_floor &amp;&amp; season == 0]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M495.0,620.0 C1058.0,584.0 1058.0,566.0 1058.0,552.3 C1058.0,538.7 1058.0,529.3 1058.0,520.0 C1058.0,510.7 1058.0,501.3 1058.0,479.7 C1058.0,458.0 1058.0,424.0 1058.0,398.8 C1058.0,373.5 1058.0,357.0 1058.0,340.5 C1058.0,324.0 1058.0,307.5 1058.0,283.4 C1058.0,259.3 1058.0,227.7 1058.0,207.2 C1058.0,186.7 1058.0,177.3 1058.0,168.0 C1058.0,158.7 1058.0,149.3 1058.0,135.7 C1058.0,122.0 1058.0,104.0 708.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M495.0,620.0 C1058.0,584.0 1058.0,566.0 1058.0,552.3 C1058.0,538.7 1058.0,529.3 1058.0,520.0 C1058.0,510.7 1058.0,501.3 1058.0,479.7 C1058.0,458.0 1058.0,424.0 1058.0,398.8 C1058.0,373.5 1058.0,357.0 1058.0,340.5 C1058.0,324.0 1058.0,307.5 1058.0,283.4 C1058.0,259.3 1058.0,227.7 1058.0,207.2 C1058.0,186.7 1058.0,177.3 1058.0,168.0 C1058.0,158.7 1058.0,149.3 1058.0,135.7 C1058.0,122.0 1058.0,104.0 708.0,68.0"/>
+<rect class="fa-lbg" x="967.0" y="320.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="1057.5" y="334.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="1057.5" y="348.0" text-anchor="middle">[has_floor &amp;&amp; season == 0]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M492.0,218.0 C637.0,196.0 637.0,185.0 637.0,173.7 C637.0,162.3 637.0,150.7 637.0,136.1 C637.0,121.5 637.0,104.0 637.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M492.0,218.0 C637.0,196.0 637.0,185.0 637.0,173.7 C637.0,162.3 637.0,150.7 637.0,136.1 C637.0,121.5 637.0,104.0 637.0,68.0"/>
+<rect class="fa-lbg" x="546.0" y="140.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="636.5" y="154.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="636.5" y="168.0" text-anchor="middle">[has_floor &amp;&amp; season == 0]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M685.0,68.0 C944.0,104.0 944.0,122.0 944.0,135.7 C944.0,149.3 944.0,158.7 944.0,168.0 C944.0,177.3 944.0,186.7 944.0,207.2 C944.0,227.7 944.0,259.3 944.0,280.4 C944.0,301.5 944.0,312.0 944.0,322.5 C944.0,333.0 944.0,343.5 944.0,357.7 C944.0,372.0 944.0,390.0 760.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M685.0,68.0 C944.0,104.0 944.0,122.0 944.0,135.7 C944.0,149.3 944.0,158.7 944.0,168.0 C944.0,177.3 944.0,186.7 944.0,207.2 C944.0,227.7 944.0,259.3 944.0,280.4 C944.0,301.5 944.0,312.0 944.0,322.5 C944.0,333.0 944.0,343.5 944.0,357.7 C944.0,372.0 944.0,390.0 760.0,426.0"/>
+<rect class="fa-lbg" x="853.0" y="223.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="943.5" y="237.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="943.5" y="251.0" text-anchor="middle">[has_floor &amp;&amp; season == 1]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M472.0,620.0 C733.0,584.0 733.0,566.0 733.0,552.3 C733.0,538.7 733.0,529.3 733.0,517.7 C733.0,506.0 733.0,492.0 733.0,470.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M472.0,620.0 C733.0,584.0 733.0,566.0 733.0,552.3 C733.0,538.7 733.0,529.3 733.0,517.7 C733.0,506.0 733.0,492.0 733.0,470.0"/>
+<rect class="fa-lbg" x="642.0" y="514.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="732.5" y="528.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="732.5" y="542.0" text-anchor="middle">[has_floor &amp;&amp; season == 1]</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M512.0,262.0 C677.0,291.0 677.0,305.5 677.0,318.6 C677.0,331.7 677.0,343.3 677.0,357.9 C677.0,372.5 677.0,390.0 677.0,426.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M512.0,262.0 C677.0,291.0 677.0,305.5 677.0,318.6 C677.0,331.7 677.0,343.3 677.0,357.9 C677.0,372.5 677.0,390.0 677.0,426.0"/>
+<rect class="fa-lbg" x="586.0" y="320.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="676.5" y="334.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="676.5" y="348.0" text-anchor="middle">[has_floor &amp;&amp; season == 1]</text>
+</g>
+<circle class="fa-dot" cx="805" cy="346" r="6"/>
+<g class="fa-state" data-id="spring">
+<rect x="566" y="24" width="166" height="44" rx="22"/>
+<text x="649" y="51" text-anchor="middle">Spring textures</text>
+</g>
+<g class="fa-state fa-initial" data-id="summer">
+<rect x="622" y="426" width="166" height="44" rx="22"/>
+<text x="705" y="453" text-anchor="middle">Summer textures</text>
+</g>
+<g class="fa-state" data-id="autumn">
+<rect x="353" y="620" width="166" height="44" rx="22"/>
+<text x="436" y="647" text-anchor="middle">Autumn textures</text>
+</g>
+<g class="fa-state" data-id="winter">
+<rect x="392" y="218" width="150" height="44" rx="22"/>
+<text x="467" y="245" text-anchor="middle">Snow textures</text>
+</g>
+</g></svg>

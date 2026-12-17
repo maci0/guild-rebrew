@@ -1,0 +1,175 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1059 918" width="1059" height="918" role="img" aria-labelledby="t d" data-machine="ui-d2-trade-route-editor" data-body="0 74 1059 844">
+<title id="t">Trade route editor (cart route map)</title><desc id="d">Map dialog that edits the route of a cart. It works on a clone of the route list, lets the player pick a town on the scroll map and add it as a route point, edit the selected point or open the routing settings, and on exit sends the route or clears it.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1059" height="918" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · ui · 8 states · 18 transitions</text>
+<text class="fa-title" x="24" y="53">Trade route editor (cart route map)</text>
+<line class="fa-rule" x1="24" y1="66" x2="513.5" y2="66"/><line class="fa-rule" x1="545.5" y1="66" x2="1035" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="529.5" cy="66.0" r="7"/><circle cx="529.5" cy="66.0" r="2.4"/><line x1="536.5" y1="66.0" x2="539.5" y2="66.0"/><line x1="534.4" y1="70.9" x2="536.6" y2="73.1"/><line x1="529.5" y1="73.0" x2="529.5" y2="76.0"/><line x1="524.6" y1="70.9" x2="522.4" y2="73.1"/><line x1="522.5" y1="66.0" x2="519.5" y2="66.0"/><line x1="524.6" y1="61.1" x2="522.4" y2="58.9"/><line x1="529.5" y1="59.0" x2="529.5" y2="56.0"/><line x1="534.4" y1="61.1" x2="536.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M772.0,174.0 C772.0,174.0 772.0,196.0 772.0,221.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M772.0,174.0 C772.0,174.0 772.0,196.0 772.0,221.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M798.0,265.0 C827.0,295.0 827.0,309.5 827.0,319.6 C827.0,329.7 827.0,335.3 827.0,341.0 C827.0,346.7 827.0,352.3 827.0,365.9 C827.0,379.5 827.0,401.0 785.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M798.0,265.0 C827.0,295.0 827.0,309.5 827.0,319.6 C827.0,329.7 827.0,335.3 827.0,341.0 C827.0,346.7 827.0,352.3 827.0,365.9 C827.0,379.5 827.0,401.0 785.0,444.0"/>
+<rect class="fa-lbg" x="787.0" y="324.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="826.5" y="338.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="826.5" y="352.0" text-anchor="middle">[!haveObj]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M746.0,265.0 C616.0,295.0 616.0,309.5 616.0,319.6 C616.0,329.7 616.0,335.3 616.0,341.0 C616.0,346.7 616.0,352.3 616.0,365.9 C616.0,379.5 616.0,401.0 549.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M746.0,265.0 C616.0,295.0 616.0,309.5 616.0,319.6 C616.0,329.7 616.0,335.3 616.0,341.0 C616.0,346.7 616.0,352.3 616.0,365.9 C616.0,379.5 616.0,401.0 549.0,444.0"/>
+<rect class="fa-lbg" x="576.0" y="324.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="615.5" y="338.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="615.5" y="352.0" text-anchor="middle">[hadRoute]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M772.0,265.0 C721.0,295.0 721.0,309.5 721.0,319.6 C721.0,329.7 721.0,335.3 721.0,341.0 C721.0,346.7 721.0,352.3 721.0,365.9 C721.0,379.5 721.0,401.0 586.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M772.0,265.0 C721.0,295.0 721.0,309.5 721.0,319.6 C721.0,329.7 721.0,335.3 721.0,341.0 C721.0,346.7 721.0,352.3 721.0,365.9 C721.0,379.5 721.0,401.0 586.0,444.0"/>
+<rect class="fa-lbg" x="669.0" y="324.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="721.0" y="338.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="721.0" y="352.0" text-anchor="middle">/ points = 1 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M367.0,444.0 C83.0,401.0 83.0,379.5 83.0,363.5 C83.0,347.5 83.0,337.0 83.0,326.5 C83.0,316.0 83.0,305.5 83.0,283.8 C83.0,262.0 83.0,229.0 83.0,207.8 C83.0,186.7 83.0,177.3 83.0,168.0 C83.0,158.7 83.0,149.3 83.0,135.7 C83.0,122.0 83.0,104.0 255.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M367.0,444.0 C83.0,401.0 83.0,379.5 83.0,363.5 C83.0,347.5 83.0,337.0 83.0,326.5 C83.0,316.0 83.0,305.5 83.0,283.8 C83.0,262.0 83.0,229.0 83.0,207.8 C83.0,186.7 83.0,177.3 83.0,168.0 C83.0,158.7 83.0,149.3 83.0,135.7 C83.0,122.0 83.0,104.0 255.0,68.0"/>
+<rect class="fa-lbg" x="24.0" y="218.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="82.5" y="232.0" text-anchor="middle">map-click</text>
+<text class="fa-gd" x="82.5" y="246.0" text-anchor="middle">[!townOnRoute]</text>
+<text class="fa-ac" x="82.5" y="260.0" text-anchor="middle">/ townPicked = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M217.0,38.7 C207.0,38.7 204.0,42.3 204.0,46.0 C204.0,49.7 207.0,53.3 217.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,38.7 C207.0,38.7 204.0,42.3 204.0,46.0 C204.0,49.7 207.0,53.3 217.0,53.3"/>
+<rect class="fa-lbg" x="97.0" y="29.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="149.0" y="43.0" text-anchor="middle">map-click</text>
+<text class="fa-gd" x="149.0" y="57.0" text-anchor="middle">[!townOnRoute]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M331.0,458.7 C321.0,458.7 318.0,462.3 318.0,466.0 C318.0,469.7 321.0,473.3 331.0,473.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M331.0,458.7 C321.0,458.7 318.0,462.3 318.0,466.0 C318.0,469.7 321.0,473.3 331.0,473.3"/>
+<rect class="fa-lbg" x="217.0" y="449.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="266.0" y="463.0" text-anchor="middle">map-click</text>
+<text class="fa-gd" x="266.0" y="477.0" text-anchor="middle">[townOnRoute]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M294.0,68.0 C214.0,104.0 214.0,122.0 214.0,135.7 C214.0,149.3 214.0,158.7 214.0,168.0 C214.0,177.3 214.0,186.7 214.0,207.8 C214.0,229.0 214.0,262.0 214.0,283.8 C214.0,305.5 214.0,316.0 214.0,326.5 C214.0,337.0 214.0,347.5 214.0,363.5 C214.0,379.5 214.0,401.0 404.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M294.0,68.0 C214.0,104.0 214.0,122.0 214.0,135.7 C214.0,149.3 214.0,158.7 214.0,168.0 C214.0,177.3 214.0,186.7 214.0,207.8 C214.0,229.0 214.0,262.0 214.0,283.8 C214.0,305.5 214.0,316.0 214.0,326.5 C214.0,337.0 214.0,347.5 214.0,363.5 C214.0,379.5 214.0,401.0 404.0,444.0"/>
+<rect class="fa-lbg" x="155.0" y="218.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="213.5" y="232.0" text-anchor="middle">map-click</text>
+<text class="fa-gd" x="213.5" y="246.0" text-anchor="middle">[townOnRoute]</text>
+<text class="fa-ac" x="213.5" y="260.0" text-anchor="middle">/ townPicked = 0</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M332.0,68.0 C332.0,104.0 332.0,127.0 332.0,146.2 C332.0,165.3 332.0,180.7 332.0,204.8 C332.0,229.0 332.0,262.0 332.0,283.8 C332.0,305.5 332.0,316.0 332.0,326.5 C332.0,337.0 332.0,347.5 332.0,363.5 C332.0,379.5 332.0,401.0 440.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M332.0,68.0 C332.0,104.0 332.0,127.0 332.0,146.2 C332.0,165.3 332.0,180.7 332.0,204.8 C332.0,229.0 332.0,262.0 332.0,283.8 C332.0,305.5 332.0,316.0 332.0,326.5 C332.0,337.0 332.0,347.5 332.0,363.5 C332.0,379.5 332.0,401.0 440.0,444.0"/>
+<rect class="fa-lbg" x="286.0" y="225.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="331.5" y="239.0" text-anchor="middle">btn-add</text>
+<text class="fa-ac" x="331.5" y="253.0" text-anchor="middle">/ points++ …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M404.0,488.0 C404.0,510.0 404.0,524.0 404.0,535.7 C404.0,547.3 404.0,556.7 404.0,566.8 C404.0,577.0 404.0,588.0 407.0,610.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M404.0,488.0 C404.0,510.0 404.0,524.0 404.0,535.7 C404.0,547.3 404.0,556.7 404.0,566.8 C404.0,577.0 404.0,588.0 407.0,610.0"/>
+<rect class="fa-lbg" x="364.0" y="532.0" width="79" height="34" rx="4"/>
+<text class="fa-ev" x="403.5" y="546.0" text-anchor="middle">btn-edit</text>
+<text class="fa-gd" x="403.5" y="560.0" text-anchor="middle">[radioSel]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M491.0,610.0 C491.0,588.0 491.0,574.0 491.0,562.3 C491.0,550.7 491.0,541.3 491.0,531.2 C491.0,521.0 491.0,510.0 477.0,488.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M491.0,610.0 C491.0,588.0 491.0,574.0 491.0,562.3 C491.0,550.7 491.0,541.3 491.0,531.2 C491.0,521.0 491.0,510.0 477.0,488.0"/>
+<rect class="fa-lbg" x="457.0" y="539.0" width="68" height="20" rx="4"/>
+<text class="fa-ev" x="491.0" y="553.0" text-anchor="middle">returned</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M477.0,444.0 C403.0,401.0 403.0,379.5 403.0,365.9 C403.0,352.3 403.0,346.7 403.0,341.0 C403.0,335.3 403.0,329.7 403.0,319.6 C403.0,309.5 403.0,295.0 501.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M477.0,444.0 C403.0,401.0 403.0,379.5 403.0,365.9 C403.0,352.3 403.0,346.7 403.0,341.0 C403.0,335.3 403.0,329.7 403.0,319.6 C403.0,309.5 403.0,295.0 501.0,264.0"/>
+<rect class="fa-lbg" x="355.0" y="331.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="402.5" y="345.0" text-anchor="middle">btn-settings</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M370.0,68.0 C489.0,104.0 489.0,122.0 489.0,133.8 C489.0,145.7 489.0,151.3 489.0,157.0 C489.0,162.7 489.0,168.3 489.0,176.7 C489.0,185.0 489.0,196.0 501.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M370.0,68.0 C489.0,104.0 489.0,122.0 489.0,133.8 C489.0,145.7 489.0,151.3 489.0,157.0 C489.0,162.7 489.0,168.3 489.0,176.7 C489.0,185.0 489.0,196.0 501.0,220.0"/>
+<rect class="fa-lbg" x="441.0" y="147.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="488.5" y="161.0" text-anchor="middle">btn-settings</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M596.0,264.0 C513.0,295.0 513.0,309.5 513.0,323.2 C513.0,336.8 513.0,349.7 513.0,365.7 C513.0,381.7 513.0,401.0 513.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M596.0,264.0 C513.0,295.0 513.0,309.5 513.0,323.2 C513.0,336.8 513.0,349.7 513.0,365.7 C513.0,381.7 513.0,401.0 513.0,444.0"/>
+<rect class="fa-lbg" x="464.0" y="324.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="513.0" y="338.0" text-anchor="middle">returned</text>
+<text class="fa-gd" x="513.0" y="352.0" text-anchor="middle">[!townPicked]</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M596.0,220.0 C596.0,196.0 596.0,182.0 596.0,170.3 C596.0,158.7 596.0,149.3 596.0,135.7 C596.0,122.0 596.0,104.0 408.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M596.0,220.0 C596.0,196.0 596.0,182.0 596.0,170.3 C596.0,158.7 596.0,149.3 596.0,135.7 C596.0,122.0 596.0,104.0 408.0,68.0"/>
+<rect class="fa-lbg" x="550.0" y="140.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="595.5" y="154.0" text-anchor="middle">returned</text>
+<text class="fa-gd" x="595.5" y="168.0" text-anchor="middle">[townPicked]</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M549.0,488.0 C855.0,510.0 855.0,521.0 855.0,531.2 C855.0,541.3 855.0,550.7 855.0,562.3 C855.0,574.0 855.0,588.0 855.0,610.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M549.0,488.0 C855.0,510.0 855.0,521.0 855.0,531.2 C855.0,541.3 855.0,550.7 855.0,562.3 C855.0,574.0 855.0,588.0 855.0,610.0"/>
+<rect class="fa-lbg" x="837.0" y="539.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="854.5" y="553.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M447.0,68.0 C898.0,104.0 898.0,122.0 898.0,135.7 C898.0,149.3 898.0,158.7 898.0,168.0 C898.0,177.3 898.0,186.7 898.0,207.8 C898.0,229.0 898.0,262.0 898.0,287.3 C898.0,312.7 898.0,330.3 898.0,348.0 C898.0,365.7 898.0,383.3 898.0,410.3 C898.0,437.3 898.0,473.7 898.0,498.3 C898.0,523.0 898.0,536.0 898.0,552.2 C898.0,568.5 898.0,588.0 898.0,610.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M447.0,68.0 C898.0,104.0 898.0,122.0 898.0,135.7 C898.0,149.3 898.0,158.7 898.0,168.0 C898.0,177.3 898.0,186.7 898.0,207.8 C898.0,229.0 898.0,262.0 898.0,287.3 C898.0,312.7 898.0,330.3 898.0,348.0 C898.0,365.7 898.0,383.3 898.0,410.3 C898.0,437.3 898.0,473.7 898.0,498.3 C898.0,523.0 898.0,536.0 898.0,552.2 C898.0,568.5 898.0,588.0 898.0,610.0"/>
+<rect class="fa-lbg" x="880.0" y="331.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="897.5" y="345.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M855.0,654.0 C855.0,676.0 855.0,695.5 855.0,715.0 C855.0,734.5 855.0,754.0 855.0,776.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M855.0,654.0 C855.0,676.0 855.0,695.5 855.0,715.0 C855.0,734.5 855.0,754.0 855.0,776.0"/>
+<rect class="fa-lbg" x="799.0" y="698.0" width="111" height="34" rx="4"/>
+<text class="fa-gd" x="854.5" y="712.0" text-anchor="middle">[points &gt; 1]</text>
+<text class="fa-ac" x="854.5" y="726.0" text-anchor="middle">/ sentRoute = 1</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M898.0,654.0 C980.0,676.0 980.0,687.0 980.0,695.3 C980.0,703.7 980.0,709.3 980.0,715.0 C980.0,720.7 980.0,726.3 980.0,734.7 C980.0,743.0 980.0,754.0 924.0,776.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M898.0,654.0 C980.0,676.0 980.0,687.0 980.0,695.3 C980.0,703.7 980.0,709.3 980.0,715.0 C980.0,720.7 980.0,726.3 980.0,734.7 C980.0,743.0 980.0,754.0 924.0,776.0"/>
+<rect class="fa-lbg" x="924.0" y="705.0" width="111" height="20" rx="4"/>
+<text class="fa-ac" x="979.5" y="719.0" text-anchor="middle">/ routeFlag = 0</text>
+</g>
+<circle class="fa-dot" cx="772" cy="166" r="6"/>
+<g class="fa-state fa-initial" data-id="entry">
+<rect x="720" y="221" width="104" height="44" rx="22"/>
+<text x="772" y="248" text-anchor="middle">Entry</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="694" y="444" width="182" height="44" rx="22"/>
+<rect class="fa-inner" x="697.5" y="447.5" width="175" height="37" rx="18.5"/>
+<text x="785" y="471" text-anchor="middle">Returned: no cart</text>
+</g>
+<g class="fa-state" data-id="idle">
+<rect x="331" y="444" width="291" height="44" rx="22"/>
+<text x="476.5" y="471" text-anchor="middle">Map open: no free town selected</text>
+</g>
+<g class="fa-state" data-id="picked">
+<rect x="217" y="24" width="268" height="44" rx="22"/>
+<text x="351" y="51" text-anchor="middle">Map open: free town selected</text>
+</g>
+<g class="fa-state" data-id="settings">
+<rect x="407" y="220" width="283" height="44" rx="22"/>
+<text x="548.5" y="247" text-anchor="middle">In d2_RunRoutingSettingsDialog</text>
+</g>
+<g class="fa-state" data-id="edit">
+<rect x="323" y="610" width="252" height="44" rx="22"/>
+<text x="449" y="637" text-anchor="middle">In d2_EditRoutePointDialog</text>
+</g>
+<g class="fa-state fa-choice" data-id="commit">
+<rect x="813" y="610" width="127" height="44" rx="22"/>
+<text x="876.5" y="637" text-anchor="middle">Loop ended</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="787" y="776" width="205" height="44" rx="22"/>
+<rect class="fa-inner" x="790.5" y="779.5" width="198" height="37" rx="18.5"/>
+<text x="889.5" y="803" text-anchor="middle">Map dialog destroyed</text>
+</g>
+</g></svg>

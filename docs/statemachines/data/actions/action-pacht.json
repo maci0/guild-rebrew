@@ -1,0 +1,220 @@
+{
+  "id": "action-pacht",
+  "title": "Pacht (lease auction) announcement action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 103 (0x67). One day after creation it announces a building for Pacht (lease) to all player houses (text 0x11be with the minimum in f_b0), then at 13:30 of the next day collects up to eight candidate houses that can afford it and stages one packet (kind 0xa, code 0x22) that starts the bidding, and ends. Kind 0x67 is HE_PACHT (lease) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunPacht.c",
+      "function": "he_RunPacht",
+      "module": "GOLDTL",
+      "va": "0x00554b90",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x67.c",
+      "function": "he_StartPacht",
+      "module": "GOLDTL",
+      "va": "0x00554b20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suspended",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, f_ac) found the building."
+    },
+    {
+      "name": "bidders",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Houses collected in state 1: player houses (kind 6 or 7, level > 0, not busy) whose gm_AccumulateTyped2 value reaches f_b0, then the richest AI houses (kind 3, 4 or 5), 8 at most."
+    },
+    {
+      "name": "announced",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x11be (icon 0x601) was posted to every player house with level > 0."
+    },
+    {
+      "name": "auction_staged",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_EnqueueStagedPacket sent the bidder list, f_b0, f_ac and a due time 30 minutes ahead."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartPacht(action)",
+      "doc": "The start handler registered for this action kind runs once when the record is created."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunPacht(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "The city has decided to put a building up for lease; the action has not been scheduled yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Announce",
+      "value": "0",
+      "doc": "Due one day after creation at hour 9."
+    },
+    {
+      "id": "s1",
+      "label": "1 Collect bidders",
+      "value": "1",
+      "doc": "Due the next day at 13:30 (f_52 + 1, f_56 = 0xd, f_58 = 0x1e)."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 Ended",
+      "value": "-1",
+      "doc": "Only -1 is tested (0x00554ba3). State -2 matches no branch and the function returns."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The bidding was started or the lease was dropped. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "!suspended",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due time = now + 0x18 hours, hour 9, minute 0, cm_SendSetHE(0).",
+      "src": "he_StartAction0x67.c:18"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "suspended",
+      "src": "0x00554bbb",
+      "doc": "The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "suspended",
+      "src": "0x00554bbb",
+      "doc": "The action is on hold (hold flag set), so nothing happens this tick. What sets the flag was not traced."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_SendSetHE"
+      ],
+      "doc": "The building to be leased no longer exists, so there is no auction. cm_SendSetHE(-1).",
+      "src": "0x00554e28"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "building_found",
+      "actions": [
+        "announced = 1"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_SendSetHE"
+      ],
+      "doc": "All player houses learn that the building is up for lease and can bid the next day. cm_SendSetHE(1); the returned command id goes to +0x84.",
+      "src": "0x00554ea0"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "tick",
+      "actions": [
+        "auction_staged = bidders > 0"
+      ],
+      "calls": [
+        "gm_AccumulateTyped2",
+        "gm_AddTime",
+        "cm_EnqueueStagedPacket",
+        "cm_SendSetHE"
+      ],
+      "doc": "Packet only when at least one bidder was found (0x00554d0e). Due time = now + 0x18 hours, cm_SendSetHE(-1).",
+      "src": "0x00554df5"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00554ba9",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The lease is called off before it is announced. Code outside this function writes -1; the writer was not traced.",
+      "src": "0x00554ba3"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The lease is called off after the announcement but before the bidding. Code outside this function writes -1; the writer was not traced.",
+      "src": "0x00554ba3"
+    }
+  ],
+  "notes": [
+    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
+    "he_RunPacht is SIZE_MISMATCH in all three editions (826 bytes each); states, guards and state writes were read from GOLDTL 0x00554b90. The C body agrees with the native control flow.",
+    "The function does not test pending_command_id, although it stores the command id of cm_SendSetHE there.",
+    "The function writes -1 itself; the cancel event stands for an outside writer of -1. -2 is not handled.",
+    "The staged packet's receiver (the lease bidding itself) is outside this file."
+  ]
+}

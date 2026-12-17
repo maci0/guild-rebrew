@@ -1,0 +1,187 @@
+{
+  "id": "net-packet-stats",
+  "title": "Client packet statistics counters",
+  "level": 4,
+  "parent": "net-client-connection",
+  "subsystem": "network",
+  "kind": "fsm",
+  "summary": "Per command type counters of received and sent packets and bytes. They are cleared when a connection attempt starts and updated for each complete command. nt_FormatPacketStats turns them into text.",
+  "stateVar": "nt_PacketStats[0x6a][4], nt_ReceivedBytes, nt_SentBytes, nt_ReceivedPacketCount, nt_SentPacketCount",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_packet_stats.c",
+      "function": "nt_ResetPacketStats",
+      "module": "GOLDTL",
+      "va": "0x00420b70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_packet_stats.c",
+      "function": "nt_RecordPacketStats",
+      "module": "GOLDTL",
+      "va": "0x00420ba0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/nt_FormatPacketStats.c",
+      "function": "nt_FormatPacketStats",
+      "module": "GOLDTL",
+      "va": "0x00420bf0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "min": 0,
+      "max": 255,
+      "doc": "First byte of the command."
+    },
+    {
+      "name": "length",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": 0,
+      "max": 153,
+      "doc": "Length passed by the caller."
+    },
+    {
+      "name": "recv_packets",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Column 0 of the row for the last recorded type."
+    },
+    {
+      "name": "recv_bytes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Column 1 of that row."
+    },
+    {
+      "name": "sent_packets",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Column 2 of that row."
+    },
+    {
+      "name": "sent_bytes",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Column 3 of that row."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "nt_ResetPacketStats()",
+      "doc": "First call in nt_ConnectTcp."
+    },
+    {
+      "id": "record-recv",
+      "label": "nt_RecordPacketStats(cmd, len, 1)",
+      "doc": "nt_Recv completed a command."
+    },
+    {
+      "id": "record-send",
+      "label": "nt_RecordPacketStats(cmd, len, 0)",
+      "doc": "nt_FlushSend completed a command."
+    }
+  ],
+  "initial": "cleared",
+  "states": [
+    {
+      "id": "cleared",
+      "label": "Cleared",
+      "doc": "A new session starts with empty statistics."
+    },
+    {
+      "id": "counting",
+      "label": "Counting",
+      "doc": "At least one command of the session was counted."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "cleared",
+      "to": "counting",
+      "event": "record-recv",
+      "guard": "length > type && type < 0x6a",
+      "actions": [
+        "recv_packets++",
+        "recv_bytes += length"
+      ],
+      "doc": "A command from the server is added to its type's receive columns.",
+      "src": "nt_packet_stats.c:22"
+    },
+    {
+      "from": "cleared",
+      "to": "counting",
+      "event": "record-send",
+      "guard": "length > type && type < 0x6a",
+      "actions": [
+        "sent_packets++",
+        "sent_bytes += length"
+      ],
+      "doc": "A command to the server is added to its type's send columns.",
+      "src": "nt_packet_stats.c:22"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "record-recv",
+      "guard": "length > type && type < 0x6a",
+      "actions": [
+        "recv_packets++",
+        "recv_bytes += length"
+      ],
+      "doc": "A command from the server is added to its type's receive columns.",
+      "src": "nt_packet_stats.c:22"
+    },
+    {
+      "from": "counting",
+      "to": "counting",
+      "event": "record-send",
+      "guard": "length > type && type < 0x6a",
+      "actions": [
+        "sent_packets++",
+        "sent_bytes += length"
+      ],
+      "doc": "A command to the server is added to its type's send columns.",
+      "src": "nt_packet_stats.c:22"
+    },
+    {
+      "from": "counting",
+      "to": "cleared",
+      "event": "reset",
+      "actions": [
+        "recv_packets = 0",
+        "recv_bytes = 0",
+        "sent_packets = 0",
+        "sent_bytes = 0"
+      ],
+      "doc": "A new connection attempt wipes the table and the four totals.",
+      "src": "nt_packet_stats.c:10"
+    },
+    {
+      "from": "cleared",
+      "to": "cleared",
+      "event": "reset",
+      "doc": "The statistics are already empty, so nothing changes.",
+      "src": "nt_packet_stats.c:10"
+    }
+  ],
+  "notes": [
+    "The guard compares the length with the type byte (packetLength > *packetData). Commands that fail it are not counted. Why the length is compared with the type is unknown.",
+    "The model shows one row. The real table has 106 rows, one per command type.",
+    "nt_ReceivedPacketCount and nt_SentPacketCount are cleared and printed but no reviewed function increments them, so nt_FormatPacketStats divides by them as they are (nt_FormatPacketStats.c:31).",
+    "nt_FormatPacketStats builds its lines with sprintf into a local buffer and does not pass them on in the client."
+  ]
+}

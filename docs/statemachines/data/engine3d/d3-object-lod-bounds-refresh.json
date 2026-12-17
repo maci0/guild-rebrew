@@ -1,0 +1,175 @@
+{
+  "id": "d3-object-lod-bounds-refresh",
+  "title": "Object LOD and bounds refresh",
+  "level": 3,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "flags",
+  "summary": "Per object bookkeeping done by d3_UpdateSceneObjectLodAndBounds when an object is visited for drawing. It selects the LOD draw part, moves the transform dirty bit (0x04 of object+0x214) into bit 0x08, and recomputes the camera transform, the frustum result and the bounds centre only when the object was dirty or has bit 0x10 set. An object already handled in the current tick only gets bit 0x40 added to its visibility byte.",
+  "stateVar": "object+0x214 bits 0x04, 0x08",
+  "sources": [
+    {
+      "function": "d3_UpdateSceneObjectLodAndBounds",
+      "file": "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c",
+      "module": "GOLDTL",
+      "va": "0x00438450",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_lod",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_SelectObjectLod returned a draw part."
+    },
+    {
+      "name": "same_tick",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Draw data field +0xb0 equals d3_CurrentTick."
+    },
+    {
+      "name": "always",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of object+0x214."
+    },
+    {
+      "name": "recomputed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Camera transform and frustum test were redone."
+    },
+    {
+      "name": "vis40",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x40 was ORed into the visibility byte at draw data +0x163d."
+    }
+  ],
+  "events": [
+    {
+      "id": "invalidate",
+      "label": "transform changed",
+      "doc": "Sets bit 0x04 of object+0x214. The writers are not covered by this machine."
+    },
+    {
+      "id": "visit",
+      "label": "d3_UpdateSceneObjectLodAndBounds(object)",
+      "doc": "The renderer reaches this object while collecting what to draw."
+    }
+  ],
+  "initial": "clean",
+  "states": [
+    {
+      "id": "clean",
+      "label": "Clean",
+      "doc": "The object has not moved since it was last prepared for drawing. Bit 0x04 of object+0x214 clear."
+    },
+    {
+      "id": "dirty",
+      "label": "Dirty",
+      "value": "0x04",
+      "doc": "The object moved or turned since it was last prepared for drawing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clean",
+      "to": "dirty",
+      "event": "invalidate",
+      "src": "0x004384ad",
+      "doc": "Something moved the object, so its screen placement must be worked out again."
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "visit",
+      "guard": "!has_lod",
+      "actions": [
+        "recomputed = 0",
+        "vis40 = 0"
+      ],
+      "doc": "The object has no model to draw at this distance, so it is skipped. Returns object byte 0 ORed with 0x40. Nothing is written.",
+      "src": "0x00438478"
+    },
+    {
+      "from": "dirty",
+      "to": "clean",
+      "event": "visit",
+      "guard": "same_tick",
+      "actions": [
+        "recomputed = 0",
+        "vis40 = 1"
+      ],
+      "src": "0x004384e5",
+      "doc": "The object was already prepared in this game tick (for example for another camera), so it is only marked and not recomputed."
+    },
+    {
+      "from": "dirty",
+      "to": "clean",
+      "event": "visit",
+      "actions": [
+        "recomputed = 1",
+        "vis40 = 0"
+      ],
+      "calls": [
+        "d3_SelectObjectLod",
+        "d3_UpdateObjectCameraTransform",
+        "d3_TestObjectFrustum"
+      ],
+      "doc": "The moved object is placed in front of the camera again and tested against the view. Averages the eight transformed box corners into the draw part centre at +0x300.",
+      "src": "0x0043850e"
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "visit",
+      "guard": "has_lod && same_tick",
+      "actions": [
+        "recomputed = 0",
+        "vis40 = 1"
+      ],
+      "src": "0x004384e5",
+      "doc": "An unmoved object that was already prepared in this tick is only marked again."
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "visit",
+      "guard": "has_lod && always",
+      "actions": [
+        "recomputed = 1",
+        "vis40 = 0"
+      ],
+      "calls": [
+        "d3_UpdateObjectCameraTransform",
+        "d3_TestObjectFrustum"
+      ],
+      "src": "0x004384fc",
+      "doc": "This object is flagged to be re-placed on every visit even when it did not move."
+    },
+    {
+      "from": "clean",
+      "to": "clean",
+      "event": "visit",
+      "actions": [
+        "recomputed = 0",
+        "vis40 = 0"
+      ],
+      "doc": "Nothing changed, so the last visibility result is reused. Returns the stored visibility byte.",
+      "src": "0x004385c6"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00438450 (C status SIZE_MISMATCH). The branch structure matches the C text.",
+    "Each visit with a draw part also adds its face and vertex counts to d3_FrameFaceCount and d3_FrameVertexCount and increments d3_FrameUpdatedObjectCount."
+  ]
+}

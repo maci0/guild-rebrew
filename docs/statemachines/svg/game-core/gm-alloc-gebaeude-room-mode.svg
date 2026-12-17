@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 555 580" width="555" height="580" role="img" aria-labelledby="t d" data-machine="gm-alloc-gebaeude-room-mode" data-body="0 74 555 506">
+<title id="t">Component walk room flag</title><desc id="d">While gm_AllocGebaeude walks the up to 0x40 component words of the building prototype, one local flag records that a room component (object kind 2 or 6) has been seen. Before that, components marked 0x8000 are created directly in the building. After that only rooms are created here, and gm_AllocRaum creates the components that follow each room inside it.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="555" height="580" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 4 · game-core · 3 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Component walk room flag</text>
+<line class="fa-rule" x1="24" y1="66" x2="261.5" y2="66"/><line class="fa-rule" x1="293.5" y1="66" x2="531" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="277.5" cy="66.0" r="7"/><circle cx="277.5" cy="66.0" r="2.4"/><line x1="284.5" y1="66.0" x2="287.5" y2="66.0"/><line x1="282.4" y1="70.9" x2="284.6" y2="73.1"/><line x1="277.5" y1="73.0" x2="277.5" y2="76.0"/><line x1="272.6" y1="70.9" x2="270.4" y2="73.1"/><line x1="270.5" y1="66.0" x2="267.5" y2="66.0"/><line x1="272.6" y1="61.1" x2="270.4" y2="58.9"/><line x1="277.5" y1="59.0" x2="277.5" y2="56.0"/><line x1="282.4" y1="61.1" x2="284.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M415.0,40.0 C415.0,40.0 415.0,62.0 415.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M415.0,40.0 C415.0,40.0 415.0,62.0 415.0,86.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M439.0,130.0 C450.0,154.0 450.0,165.0 450.0,176.3 C450.0,187.7 450.0,199.3 450.0,211.0 C450.0,222.7 450.0,234.3 450.0,255.5 C450.0,276.7 450.0,307.3 450.0,327.3 C450.0,347.3 450.0,356.7 450.0,366.0 C450.0,375.3 450.0,384.7 450.0,394.8 C450.0,405.0 450.0,416.0 390.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M439.0,130.0 C450.0,154.0 450.0,165.0 450.0,176.3 C450.0,187.7 450.0,199.3 450.0,211.0 C450.0,222.7 450.0,234.3 450.0,255.5 C450.0,276.7 450.0,307.3 450.0,327.3 C450.0,347.3 450.0,356.7 450.0,366.0 C450.0,375.3 450.0,384.7 450.0,394.8 C450.0,405.0 450.0,416.0 390.0,438.0"/>
+<rect class="fa-lbg" x="369.0" y="275.0" width="162" height="34" rx="4"/>
+<text class="fa-ev" x="450.0" y="289.0" text-anchor="middle">component</text>
+<text class="fa-gd" x="450.0" y="303.0" text-anchor="middle">[comp_end || i &gt;= 0x40]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M344.0,103.6 C334.0,103.6 331.0,105.8 331.0,108.0 C331.0,110.2 334.0,112.4 344.0,112.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M344.0,103.6 C334.0,103.6 331.0,105.8 331.0,108.0 C331.0,110.2 334.0,112.4 344.0,112.4"/>
+<rect class="fa-lbg" x="243.0" y="84.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="285.5" y="98.0" text-anchor="middle">component</text>
+<text class="fa-gd" x="285.5" y="112.0" text-anchor="middle">[comp_skip]</text>
+<text class="fa-ac" x="285.5" y="126.0" text-anchor="middle">/ i++</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M391.0,130.0 C391.0,154.0 391.0,171.5 391.0,186.1 C391.0,200.7 391.0,212.3 391.0,223.7 C391.0,235.0 391.0,246.0 280.0,270.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M391.0,130.0 C391.0,154.0 391.0,171.5 391.0,186.1 C391.0,200.7 391.0,212.3 391.0,223.7 C391.0,235.0 391.0,246.0 280.0,270.0"/>
+<rect class="fa-lbg" x="353.0" y="176.0" width="75" height="48" rx="4"/>
+<text class="fa-ev" x="390.5" y="190.0" text-anchor="middle">component</text>
+<text class="fa-gd" x="390.5" y="204.0" text-anchor="middle">[is_room]</text>
+<text class="fa-ac" x="390.5" y="218.0" text-anchor="middle">/ i++ …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M344.0,94.8 C229.0,94.8 226.0,101.4 226.0,108.0 C226.0,114.6 229.0,121.2 344.0,121.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M344.0,94.8 C229.0,94.8 226.0,101.4 226.0,108.0 C226.0,114.6 229.0,121.2 344.0,121.2"/>
+<rect class="fa-lbg" x="148.0" y="91.0" width="75" height="34" rx="4"/>
+<text class="fa-ev" x="185.5" y="105.0" text-anchor="middle">component</text>
+<text class="fa-ac" x="185.5" y="119.0" text-anchor="middle">/ i++ …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M280.0,314.0 C347.0,338.0 347.0,349.0 347.0,359.2 C347.0,369.3 347.0,378.7 347.0,390.3 C347.0,402.0 347.0,416.0 347.0,438.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M280.0,314.0 C347.0,338.0 347.0,349.0 347.0,359.2 C347.0,369.3 347.0,378.7 347.0,390.3 C347.0,402.0 347.0,416.0 347.0,438.0"/>
+<rect class="fa-lbg" x="266.0" y="360.0" width="162" height="34" rx="4"/>
+<text class="fa-ev" x="347.0" y="374.0" text-anchor="middle">component</text>
+<text class="fa-gd" x="347.0" y="388.0" text-anchor="middle">[comp_end || i &gt;= 0x40]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M220.0,287.6 C210.0,287.6 207.0,289.8 207.0,292.0 C207.0,294.2 210.0,296.4 220.0,296.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M220.0,287.6 C210.0,287.6 207.0,289.8 207.0,292.0 C207.0,294.2 210.0,296.4 220.0,296.4"/>
+<rect class="fa-lbg" x="119.0" y="268.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="161.5" y="282.0" text-anchor="middle">component</text>
+<text class="fa-gd" x="161.5" y="296.0" text-anchor="middle">[comp_skip]</text>
+<text class="fa-ac" x="161.5" y="310.0" text-anchor="middle">/ i++</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M220.0,278.8 C105.0,278.8 102.0,285.4 102.0,292.0 C102.0,298.6 105.0,305.2 220.0,305.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M220.0,278.8 C105.0,278.8 102.0,285.4 102.0,292.0 C102.0,298.6 105.0,305.2 220.0,305.2"/>
+<rect class="fa-lbg" x="24.0" y="275.0" width="75" height="34" rx="4"/>
+<text class="fa-ev" x="61.5" y="289.0" text-anchor="middle">component</text>
+<text class="fa-ac" x="61.5" y="303.0" text-anchor="middle">/ i++ …</text>
+</g>
+<circle class="fa-dot" cx="415" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="no-room">
+<rect x="344" y="86" width="142" height="44" rx="22"/>
+<text x="415" y="113" text-anchor="middle">No room seen</text>
+</g>
+<g class="fa-state" data-id="room-seen">
+<rect x="220" y="270" width="119" height="44" rx="22"/>
+<text x="279.5" y="297" text-anchor="middle">Room seen</text>
+</g>
+<g class="fa-state fa-final" data-id="finished">
+<rect x="305" y="438" width="127" height="44" rx="22"/>
+<rect class="fa-inner" x="308.5" y="441.5" width="120" height="37" rx="18.5"/>
+<text x="368.5" y="465" text-anchor="middle">Walk ended</text>
+</g>
+</g></svg>

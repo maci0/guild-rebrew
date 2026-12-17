@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 638 558" width="638" height="558" role="img" aria-labelledby="t d" data-machine="ui-d2-building-worker-row" data-body="0 74 638 484">
+<title id="t">Building panel worker row</title><desc id="d">One of 32 rows in the worker list of a building panel. A row binds to an employee of the building, shows portrait, name, health and up to two gear icons, and has a toggle that marks the worker as selected. The assign button sends all selected workers to the building's action.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="638" height="558" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 3 · ui · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Building panel worker row</text>
+<line class="fa-rule" x1="24" y1="66" x2="303" y2="66"/><line class="fa-rule" x1="335" y1="66" x2="614" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="319.0" cy="66.0" r="7"/><circle cx="319.0" cy="66.0" r="2.4"/><line x1="326.0" y1="66.0" x2="329.0" y2="66.0"/><line x1="323.9" y1="70.9" x2="326.1" y2="73.1"/><line x1="319.0" y1="73.0" x2="319.0" y2="76.0"/><line x1="314.1" y1="70.9" x2="311.9" y2="73.1"/><line x1="312.0" y1="66.0" x2="309.0" y2="66.0"/><line x1="314.1" y1="61.1" x2="311.9" y2="58.9"/><line x1="319.0" y1="59.0" x2="319.0" y2="56.0"/><line x1="323.9" y1="61.1" x2="326.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M266.0,174.0 C266.0,174.0 260.1,196.0 207.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M266.0,174.0 C266.0,174.0 260.1,196.0 207.0,220.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M170.0,264.0 C99.0,288.0 99.0,299.0 99.0,308.5 C99.0,318.0 99.0,326.0 99.0,334.0 C99.0,342.0 99.0,350.0 99.0,361.3 C99.0,372.5 99.0,387.0 276.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M170.0,264.0 C99.0,288.0 99.0,299.0 99.0,308.5 C99.0,318.0 99.0,326.0 99.0,334.0 C99.0,342.0 99.0,350.0 99.0,361.3 C99.0,372.5 99.0,387.0 276.0,416.0"/>
+<rect class="fa-lbg" x="24.0" y="310.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="98.5" y="324.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="98.5" y="338.0" text-anchor="middle">[new_worker]</text>
+<text class="fa-ac" x="98.5" y="352.0" text-anchor="middle">/ enabled = at_work …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M301.0,416.0 C246.0,387.0 246.0,372.5 246.0,361.3 C246.0,350.0 246.0,342.0 246.0,334.0 C246.0,326.0 246.0,318.0 246.0,308.5 C246.0,299.0 246.0,288.0 207.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M301.0,416.0 C246.0,387.0 246.0,372.5 246.0,361.3 C246.0,350.0 246.0,342.0 246.0,334.0 C246.0,326.0 246.0,318.0 246.0,308.5 C246.0,299.0 246.0,288.0 207.0,264.0"/>
+<rect class="fa-lbg" x="187.0" y="310.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="245.5" y="324.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="245.5" y="338.0" text-anchor="middle">[!worker_exists]</text>
+<text class="fa-ac" x="245.5" y="352.0" text-anchor="middle">/ enabled = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M377.0,68.0 C170.0,97.0 170.0,111.5 170.0,124.6 C170.0,137.7 170.0,149.3 170.0,163.9 C170.0,178.5 170.0,196.0 170.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M377.0,68.0 C170.0,97.0 170.0,111.5 170.0,124.6 C170.0,137.7 170.0,149.3 170.0,163.9 C170.0,178.5 170.0,196.0 170.0,220.0"/>
+<rect class="fa-lbg" x="111.0" y="126.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="169.5" y="140.0" text-anchor="middle">update</text>
+<text class="fa-gd" x="169.5" y="154.0" text-anchor="middle">[!worker_exists]</text>
+<text class="fa-ac" x="169.5" y="168.0" text-anchor="middle">/ enabled = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M326.0,416.0 C326.0,387.0 326.0,362.3 326.0,341.6 C326.0,321.0 326.0,304.5 326.0,280.9 C326.0,257.3 326.0,226.7 326.0,205.5 C326.0,184.3 326.0,172.7 326.0,161.0 C326.0,149.3 326.0,137.7 326.0,124.6 C326.0,111.5 326.0,97.0 410.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M326.0,416.0 C326.0,387.0 326.0,362.3 326.0,341.6 C326.0,321.0 326.0,304.5 326.0,280.9 C326.0,257.3 326.0,226.7 326.0,205.5 C326.0,184.3 326.0,172.7 326.0,161.0 C326.0,149.3 326.0,137.7 326.0,124.6 C326.0,111.5 326.0,97.0 410.0,68.0"/>
+<rect class="fa-lbg" x="274.0" y="218.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="326.0" y="232.0" text-anchor="middle">toggle-click</text>
+<text class="fa-gd" x="326.0" y="246.0" text-anchor="middle">[enabled]</text>
+<text class="fa-ac" x="326.0" y="260.0" text-anchor="middle">/ selected = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M444.0,68.0 C444.0,97.0 444.0,121.7 444.0,142.4 C444.0,163.0 444.0,179.5 444.0,203.1 C444.0,226.7 444.0,257.3 444.0,278.5 C444.0,299.7 444.0,311.3 444.0,323.0 C444.0,334.7 444.0,346.3 444.0,359.4 C444.0,372.5 444.0,387.0 351.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M444.0,68.0 C444.0,97.0 444.0,121.7 444.0,142.4 C444.0,163.0 444.0,179.5 444.0,203.1 C444.0,226.7 444.0,257.3 444.0,278.5 C444.0,299.7 444.0,311.3 444.0,323.0 C444.0,334.7 444.0,346.3 444.0,359.4 C444.0,372.5 444.0,387.0 351.0,416.0"/>
+<rect class="fa-lbg" x="392.0" y="225.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="444.0" y="239.0" text-anchor="middle">toggle-click</text>
+<text class="fa-ac" x="444.0" y="253.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M251.0,430.7 C241.0,430.7 238.0,434.3 238.0,438.0 C238.0,441.7 241.0,445.3 251.0,445.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M251.0,430.7 C241.0,430.7 238.0,434.3 238.0,438.0 C238.0,441.7 241.0,445.3 251.0,445.3"/>
+<rect class="fa-lbg" x="99.0" y="421.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="167.0" y="435.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="167.0" y="449.0" text-anchor="middle">/ enabled = at_work</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M344.0,38.7 C334.0,38.7 331.0,42.3 331.0,46.0 C331.0,49.7 334.0,53.3 344.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M344.0,38.7 C334.0,38.7 331.0,42.3 331.0,46.0 C331.0,49.7 334.0,53.3 344.0,53.3"/>
+<rect class="fa-lbg" x="192.0" y="29.0" width="136" height="34" rx="4"/>
+<text class="fa-ev" x="260.0" y="43.0" text-anchor="middle">update</text>
+<text class="fa-ac" x="260.0" y="57.0" text-anchor="middle">/ enabled = at_work</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M477.0,68.0 C562.0,97.0 562.0,111.5 562.0,124.6 C562.0,137.7 562.0,149.3 562.0,161.0 C562.0,172.7 562.0,184.3 562.0,205.5 C562.0,226.7 562.0,257.3 562.0,278.5 C562.0,299.7 562.0,311.3 562.0,323.0 C562.0,334.7 562.0,346.3 562.0,359.4 C562.0,372.5 562.0,387.0 376.0,416.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M477.0,68.0 C562.0,97.0 562.0,111.5 562.0,124.6 C562.0,137.7 562.0,149.3 562.0,161.0 C562.0,172.7 562.0,184.3 562.0,205.5 C562.0,226.7 562.0,257.3 562.0,278.5 C562.0,299.7 562.0,311.3 562.0,323.0 C562.0,334.7 562.0,346.3 562.0,359.4 C562.0,372.5 562.0,387.0 376.0,416.0"/>
+<rect class="fa-lbg" x="510.0" y="225.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="562.0" y="239.0" text-anchor="middle">assign-click</text>
+<text class="fa-ac" x="562.0" y="253.0" text-anchor="middle">/ selected = 0</text>
+</g>
+<circle class="fa-dot" cx="266" cy="166" r="6"/>
+<g class="fa-state fa-initial" data-id="free">
+<rect x="133" y="220" width="111" height="44" rx="22"/>
+<text x="188.5" y="247" text-anchor="middle">Row free</text>
+</g>
+<g class="fa-state" data-id="listed">
+<rect x="251" y="416" width="150" height="44" rx="22"/>
+<text x="326" y="443" text-anchor="middle">Worker listed</text>
+</g>
+<g class="fa-state" data-id="picked">
+<rect x="344" y="24" width="166" height="44" rx="22"/>
+<text x="427" y="51" text-anchor="middle">Worker selected</text>
+</g>
+</g></svg>

@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 548" width="1600" height="548" role="img" aria-labelledby="t d" data-machine="ui-selected-control" data-body="0 74 1600 474">
+<title id="t">Selected field control (text input, spin value, cycle field)</title><desc id="d">Tracks which field control (control kind 0x41) owns the input. A left button press on a field selects it, a right button release deselects it. While a field is selected the function runs text input, the spin drag, hold-to-repeat value stepping and click-to-cycle. Called once per frame from d2_ProcessMouseInput.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1600" height="548" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · ui · 3 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">Selected field control (text input, spin value, cycle field)</text>
+<line class="fa-rule" x1="24" y1="66" x2="784" y2="66"/><line class="fa-rule" x1="816" y1="66" x2="1576" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="800.0" cy="66.0" r="7"/><circle cx="800.0" cy="66.0" r="2.4"/><line x1="807.0" y1="66.0" x2="810.0" y2="66.0"/><line x1="804.9" y1="70.9" x2="807.1" y2="73.1"/><line x1="800.0" y1="73.0" x2="800.0" y2="76.0"/><line x1="795.1" y1="70.9" x2="792.9" y2="73.1"/><line x1="793.0" y1="66.0" x2="790.0" y2="66.0"/><line x1="795.1" y1="61.1" x2="792.9" y2="58.9"/><line x1="800.0" y1="59.0" x2="800.0" y2="56.0"/><line x1="804.9" y1="61.1" x2="807.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1088.0,362.0 C1088.0,362.0 1088.0,384.0 1088.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1088.0,362.0 C1088.0,362.0 1088.0,384.0 1088.0,406.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1124.0,406.0 C1124.0,384.0 1124.0,361.0 1124.0,341.8 C1124.0,322.7 1124.0,307.3 1124.0,284.3 C1124.0,261.3 1124.0,230.7 1124.0,207.7 C1124.0,184.7 1124.0,169.3 1124.0,150.2 C1124.0,131.0 1124.0,108.0 1124.0,86.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1124.0,406.0 C1124.0,384.0 1124.0,361.0 1124.0,341.8 C1124.0,322.7 1124.0,307.3 1124.0,284.3 C1124.0,261.3 1124.0,230.7 1124.0,207.7 C1124.0,184.7 1124.0,169.3 1124.0,150.2 C1124.0,131.0 1124.0,108.0 1124.0,86.0"/>
+<rect class="fa-lbg" x="1004.0" y="222.0" width="239" height="48" rx="4"/>
+<text class="fa-ev" x="1123.5" y="236.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1123.5" y="250.0" text-anchor="middle">[held &amp;&amp; hoverField == 2 &amp;&amp; !latch]</text>
+<text class="fa-ac" x="1123.5" y="264.0" text-anchor="middle">/ latch = 1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1015.0,420.7 C1005.0,420.7 1002.0,424.3 1002.0,428.0 C1002.0,431.7 1005.0,435.3 1015.0,435.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1015.0,420.7 C1005.0,420.7 1002.0,424.3 1002.0,428.0 C1002.0,431.7 1005.0,435.3 1015.0,435.3"/>
+<rect class="fa-lbg" x="805.0" y="411.0" width="194" height="34" rx="4"/>
+<text class="fa-ev" x="902.0" y="425.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="902.0" y="439.0" text-anchor="middle">/ latch = held ? latch : 0 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M1517.0,268.0 C1260.0,292.0 1260.0,303.0 1260.0,312.5 C1260.0,322.0 1260.0,330.0 1260.0,338.0 C1260.0,346.0 1260.0,354.0 1260.0,363.5 C1260.0,373.0 1260.0,384.0 1161.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1517.0,268.0 C1260.0,292.0 1260.0,303.0 1260.0,312.5 C1260.0,322.0 1260.0,330.0 1260.0,338.0 C1260.0,346.0 1260.0,354.0 1260.0,363.5 C1260.0,373.0 1260.0,384.0 1161.0,406.0"/>
+<rect class="fa-lbg" x="1147.0" y="314.0" width="226" height="48" rx="4"/>
+<text class="fa-ev" x="1260.0" y="328.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1260.0" y="342.0" text-anchor="middle">[!dragLock &amp;&amp; (!held || !isSpin)]</text>
+<text class="fa-ac" x="1260.0" y="356.0" text-anchor="middle">/ dragging = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1457.0,238.7 C1447.0,238.7 1444.0,242.3 1444.0,246.0 C1444.0,249.7 1447.0,253.3 1457.0,253.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1457.0,238.7 C1447.0,238.7 1444.0,242.3 1444.0,246.0 C1444.0,249.7 1447.0,253.3 1457.0,253.3"/>
+<rect class="fa-lbg" x="1273.0" y="229.0" width="168" height="34" rx="4"/>
+<text class="fa-ev" x="1357.0" y="243.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="1357.0" y="257.0" text-anchor="middle">/ latch = held ? 1 : 0 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M1085.0,86.0 C935.0,108.0 935.0,119.0 935.0,130.3 C935.0,141.7 935.0,153.3 935.0,165.0 C935.0,176.7 935.0,188.3 935.0,209.5 C935.0,230.7 935.0,261.3 935.0,282.5 C935.0,303.7 935.0,315.3 935.0,327.0 C935.0,338.7 935.0,350.3 935.0,361.7 C935.0,373.0 935.0,384.0 1051.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1085.0,86.0 C935.0,108.0 935.0,119.0 935.0,130.3 C935.0,141.7 935.0,153.3 935.0,165.0 C935.0,176.7 935.0,188.3 935.0,209.5 C935.0,230.7 935.0,261.3 935.0,282.5 C935.0,303.7 935.0,315.3 935.0,327.0 C935.0,338.7 935.0,350.3 935.0,361.7 C935.0,373.0 935.0,384.0 1051.0,406.0"/>
+<rect class="fa-lbg" x="879.0" y="222.0" width="111" height="48" rx="4"/>
+<text class="fa-ev" x="934.5" y="236.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="934.5" y="250.0" text-anchor="middle">[rightReleased]</text>
+<text class="fa-ac" x="934.5" y="264.0" text-anchor="middle">/ latch = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1045.0,52.2 C1035.0,52.2 1032.0,53.6 1032.0,55.0 C1032.0,56.4 1035.0,57.8 1045.0,57.8" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1045.0,52.2 C1035.0,52.2 1032.0,53.6 1032.0,55.0 C1032.0,56.4 1035.0,57.8 1045.0,57.8"/>
+<rect class="fa-lbg" x="790.0" y="31.0" width="239" height="48" rx="4"/>
+<text class="fa-ev" x="909.5" y="45.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="909.5" y="59.0" text-anchor="middle">[held &amp;&amp; hoverField == 2 &amp;&amp; !latch]</text>
+<text class="fa-ac" x="909.5" y="73.0" text-anchor="middle">/ latch = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M1164.0,86.0 C1206.0,108.0 1206.0,119.0 1206.0,128.5 C1206.0,138.0 1206.0,146.0 1206.0,154.0 C1206.0,162.0 1206.0,170.0 1206.0,179.5 C1206.0,189.0 1206.0,200.0 1517.0,224.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1164.0,86.0 C1206.0,108.0 1206.0,119.0 1206.0,128.5 C1206.0,138.0 1206.0,146.0 1206.0,154.0 C1206.0,162.0 1206.0,170.0 1206.0,179.5 C1206.0,189.0 1206.0,200.0 1517.0,224.0"/>
+<rect class="fa-lbg" x="1147.0" y="130.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="1205.5" y="144.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1205.5" y="158.0" text-anchor="middle">[held &amp;&amp; isSpin]</text>
+<text class="fa-ac" x="1205.5" y="172.0" text-anchor="middle">/ latch = 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1045.0,46.5 C776.0,46.5 773.0,50.8 773.0,55.0 C773.0,59.2 776.0,63.5 1045.0,63.5" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1045.0,46.5 C776.0,46.5 773.0,50.8 773.0,55.0 C773.0,59.2 776.0,63.5 1045.0,63.5"/>
+<rect class="fa-lbg" x="525.0" y="31.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="647.5" y="45.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="647.5" y="59.0" text-anchor="middle">[!held &amp;&amp; pressed &amp;&amp; hoverField ==…]</text>
+<text class="fa-ac" x="647.5" y="73.0" text-anchor="middle">/ latch = 0 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1045.0,40.9 C511.0,40.9 508.0,48.0 508.0,55.0 C508.0,62.0 511.0,69.1 1045.0,69.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1045.0,40.9 C511.0,40.9 508.0,48.0 508.0,55.0 C508.0,62.0 511.0,69.1 1045.0,69.1"/>
+<rect class="fa-lbg" x="260.0" y="31.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="382.5" y="45.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="382.5" y="59.0" text-anchor="middle">[held &amp;&amp; pressed &amp;&amp; hoverField == …]</text>
+<text class="fa-ac" x="382.5" y="73.0" text-anchor="middle">/ latch = 1 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1045.0,35.3 C246.0,35.3 243.0,45.1 243.0,55.0 C243.0,64.9 246.0,74.7 1045.0,74.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1045.0,35.3 C246.0,35.3 243.0,45.1 243.0,55.0 C243.0,64.9 246.0,74.7 1045.0,74.7"/>
+<rect class="fa-lbg" x="142.0" y="31.0" width="98" height="48" rx="4"/>
+<text class="fa-ev" x="191.0" y="45.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="191.0" y="59.0" text-anchor="middle">[held]</text>
+<text class="fa-ac" x="191.0" y="73.0" text-anchor="middle">/ latch = 1 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1045.0,29.6 C128.0,29.6 125.0,42.3 125.0,55.0 C125.0,67.7 128.0,80.4 1045.0,80.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1045.0,29.6 C128.0,29.6 125.0,42.3 125.0,55.0 C125.0,67.7 128.0,80.4 1045.0,80.4"/>
+<rect class="fa-lbg" x="24.0" y="38.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="73.0" y="52.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="73.0" y="66.0" text-anchor="middle">/ latch = 0 …</text>
+</g>
+<circle class="fa-dot" cx="1088" cy="354" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="1015" y="406" width="182" height="44" rx="22"/>
+<text x="1106" y="433" text-anchor="middle">No field selected</text>
+</g>
+<g class="fa-state fa-sub" data-id="selected" data-child="ui-text-caret-element">
+<rect x="1045" y="24" width="158" height="62" rx="31"/>
+<text x="1124" y="51" text-anchor="middle">Field selected</text>
+<text class="fa-child" x="1124" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="dragging">
+<rect x="1457" y="224" width="119" height="44" rx="22"/>
+<text x="1516.5" y="251" text-anchor="middle">Spin drag</text>
+</g>
+</g></svg>

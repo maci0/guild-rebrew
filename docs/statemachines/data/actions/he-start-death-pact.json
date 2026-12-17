@@ -1,0 +1,131 @@
+{
+  "id": "he-start-death-pact",
+  "title": "Death pact: create decision (kind 0x8a)",
+  "level": 4,
+  "parent": "action-death-pact",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the death pact action. It collects up to five buildings of the acting house into the record and frees the record when none is found. Create step of the parent machine action-death-pact.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
+      "function": "he_StartDeathPact",
+      "module": "GOLDTL",
+      "va": "0x00578e10",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "n_buildings",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 5,
+      "doc": "Return value of ai_CollectMatchingBuildings(house record, 5, 4, 0, 0, 0, 5, rec + 0xb4)."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the handler called he_FreeAction on the record."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "freed",
+      "label": "Freed: no building",
+      "kind": "final",
+      "doc": "The house owns no building the pact could use, so the action is discarded at once without any message."
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested: pact running",
+      "kind": "final",
+      "doc": "The death pact is active on up to five buildings of the house; the per-step handler starts a minute later. The list at +0xb4 is zero-terminated when shorter than 5, f_b0 = 0, due time now + 1 minute, pending_command_id = command id.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "0x00578e1a",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "create",
+      "guard": "n_buildings == 0",
+      "actions": [
+        "freed = 1"
+      ],
+      "calls": [
+        "ai_CollectMatchingBuildings",
+        "he_FreeAction"
+      ],
+      "src": "0x00578e55",
+      "doc": "No matching building of the acting house was found, so there is nothing for the pact to work on."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "ai_CollectMatchingBuildings",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x00578e62",
+      "doc": "The buildings the pact applies to are written into the record and the action is started."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x8a; the per-step handler is he_RunDeathPact, which owns the states after this decision.",
+    "The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL, so the transitions were read from GOLDTL 0x00578e10 (181 bytes, fully read). The C body shows the same control flow."
+  ]
+}

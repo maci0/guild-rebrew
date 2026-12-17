@@ -1,0 +1,405 @@
+{
+  "id": "ai-method-verfluchen",
+  "title": "AI method 0x45 Verfluchen",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x45: curse a rival (Verfluchen). The pick callback needs an owned building of category 0x1f that holds object 0x28a, picks a disliked rival and a curse strength the actor can pay. The run callback sets the cursed-this-turn flag, pays and sends action 0x9d.",
+  "stateVar": "entity+0x1cc bit 0x10",
+  "sources": [
+    {
+      "function": "ai_StartVerfluchen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartVerfluchen.c",
+      "module": "GOLDTL",
+      "va": "0x004ab910",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunVerfluchen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c",
+      "module": "GOLDTL",
+      "va": "0x004abb10",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag_0x10",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x10 of the byte at entity+0x1cc: the entity has already cursed. Set by the run callback."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0 or 0x45."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "stat_level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_CheckStatLevel(entity, 0xe)."
+    },
+    {
+      "name": "kind3",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "entity+2 == 3."
+    },
+    {
+      "name": "capacity",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "doc": "Largest gm_GetBuildingSlotCapacity over the entity's category 0x1f buildings that contain object 0x28a. 0 when there is no such building.",
+      "max": 40
+    },
+    {
+      "name": "rival_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectRankedCandidates(mask 0xf00500, threshold gm_RandomMod(0x20)+25) finds a target."
+    },
+    {
+      "name": "money",
+      "role": "input",
+      "type": "int",
+      "init": 100000,
+      "doc": "0.25 * gm_SumQueryEntryValues(entity+0x178, active town)."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "gm_RandomMod(n + 1) for the final strength."
+    },
+    {
+      "name": "n",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Curse strength tier."
+    },
+    {
+      "name": "cost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to out+0x10: max(n,1) * 32."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartVerfluchen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunVerfluchen. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartVerfluchen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunVerfluchen()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-flag",
+      "label": "Already cursed?",
+      "kind": "choice",
+      "doc": "An entity may hold only one curse at a time. Bit 0x10 marks that it has already cursed someone."
+    },
+    {
+      "id": "c-action",
+      "label": "action is 0 or 0x45?",
+      "kind": "choice",
+      "doc": "The curse method serves only itself: the caller must be the decision loop or method 0x45."
+    },
+    {
+      "id": "c-pre",
+      "label": "Top-level, has stat 0xe, not kind 3?",
+      "kind": "choice",
+      "doc": "The actor needs stat 0xe (the skill that also gates Blutrache, Theater and Ehrerbietung) and must not be entity kind 3 (meaning of kind 3 not established)."
+    },
+    {
+      "id": "c-building",
+      "label": "Building with object 0x28a?",
+      "doc": "Scans all 0x100 building instances for the best capacity.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-rival",
+      "label": "Rival found?",
+      "kind": "choice",
+      "doc": "The actor picks whom to curse from the entities it dislikes most."
+    },
+    {
+      "id": "c-tier",
+      "label": "Lower tier until affordable",
+      "doc": "Loop: stop at the first n with money > max(n,1) * 32000.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-roll",
+      "label": "Roll final strength",
+      "kind": "choice",
+      "doc": "The final curse strength is rolled between 0 and the affordable tier."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x45)",
+      "value": "0x45",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-exec",
+      "label": "Execute curse",
+      "kind": "choice",
+      "doc": "The curse is cast: the actor is flagged, pays the price and the curse action is sent to the game."
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartVerfluchen.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartVerfluchen.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartVerfluchen.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-flag",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartVerfluchen.c:25",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-exec",
+      "event": "run",
+      "src": "ai_RunVerfluchen.c:14",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-flag",
+      "to": "rejected",
+      "guard": "flag_0x10",
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:43",
+      "doc": "The actor already has a curse running, so it cannot curse again."
+    },
+    {
+      "from": "c-flag",
+      "to": "c-action",
+      "src": "ai_StartVerfluchen.c:43",
+      "doc": "No curse is running, so the actor may consider one."
+    },
+    {
+      "from": "c-action",
+      "to": "rejected",
+      "guard": "action != 0x45 && action != 0",
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:46",
+      "doc": "Another method asked, and cursing serves no other method."
+    },
+    {
+      "from": "c-action",
+      "to": "c-pre",
+      "src": "ai_StartVerfluchen.c:46",
+      "doc": "The character thinks of cursing someone on its own account, not for another method, so its own abilities are checked next."
+    },
+    {
+      "from": "c-pre",
+      "to": "rejected",
+      "guard": "busy != 0 || stat_level == 0 || kind3",
+      "calls": [
+        "gm_CheckStatLevel"
+      ],
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:49",
+      "doc": "The actor lacks the skill, is the wrong kind of entity or was asked on behalf of another method."
+    },
+    {
+      "from": "c-pre",
+      "to": "c-building",
+      "src": "ai_StartVerfluchen.c:49",
+      "doc": "The actor is able to curse. It now needs a place to do it."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "capacity == 0",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetBuildingSlotCapacity"
+      ],
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:70",
+      "doc": "The actor owns no building with the curse object 0x28a, so it cannot curse."
+    },
+    {
+      "from": "c-building",
+      "to": "c-rival",
+      "src": "ai_StartVerfluchen.c:70",
+      "doc": "A suitable building exists. Its slot capacity limits the curse strength."
+    },
+    {
+      "from": "c-rival",
+      "to": "rejected",
+      "guard": "!rival_found",
+      "calls": [
+        "ai_SelectRankedCandidates",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:74",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-rival",
+      "to": "c-tier",
+      "actions": [
+        "n = capacity - 1"
+      ],
+      "src": "ai_StartVerfluchen.c:80",
+      "doc": "A victim is chosen. The strength is now lowered until the actor can pay for it."
+    },
+    {
+      "from": "c-tier",
+      "to": "rejected",
+      "guard": "n <= 0",
+      "returns": "0",
+      "src": "ai_StartVerfluchen.c:86",
+      "doc": "Even the weakest curse is too expensive, so the plan is dropped."
+    },
+    {
+      "from": "c-tier",
+      "to": "c-roll",
+      "guard": "money > max(n, 1) * 32000",
+      "src": "ai_StartVerfluchen.c:81",
+      "doc": "A quarter of the actor's stock value covers this strength (32000 per tier)."
+    },
+    {
+      "from": "c-tier",
+      "to": "c-tier",
+      "actions": [
+        "n--"
+      ],
+      "src": "ai_StartVerfluchen.c:80",
+      "doc": "Too expensive at this strength, so the actor tries one tier lower."
+    },
+    {
+      "from": "c-roll",
+      "to": "selected",
+      "actions": [
+        "n = min(rnd, n)",
+        "cost = max(n, 1) * 32",
+        "ret = 0x45"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0x45",
+      "doc": "Victim, strength and price of the curse are fixed, so the curse can be cast. out = {type 7, +4 target entity id, +0xc n, +0x10 cost}.",
+      "src": "ai_StartVerfluchen.c:88"
+    },
+    {
+      "from": "r-exec",
+      "to": "run-ok",
+      "actions": [
+        "flag_0x10 = 1",
+        "run_ret = 0x45"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x45",
+      "doc": "Requests bit 0x10 at +0x1cc, transfers -action[0x10] currency and sends message 0x9d with subtype 2.",
+      "src": "ai_RunVerfluchen.c:18"
+    }
+  ],
+  "notes": [
+    "The run callback has no failure path: it always returns 0x45.",
+    "GOLD.ai_RunVerfluchen.c is the GOLD edition variant of the run callback.",
+    "The bit is requested through cm_RequestChangeBits, so the local flag changes when the server applies the request. Where the bit is cleared was not traced in this slice part."
+  ]
+}

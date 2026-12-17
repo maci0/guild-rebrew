@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 985 674" width="985" height="674" role="img" aria-labelledby="t d" data-machine="amt-council-richest-fill" data-body="0 74 985 600">
+<title id="t">Council offices 0x1c and 0x1d by wealth</title><desc id="d">Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one of the two offices is held at a time. A richer candidate replaces the holder, and the office switches when the candidate belongs to the other class.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="985" height="674" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · offices · 4 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Council offices 0x1c and 0x1d by wealth</text>
+<line class="fa-rule" x1="24" y1="66" x2="476.5" y2="66"/><line class="fa-rule" x1="508.5" y1="66" x2="961" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="492.5" cy="66.0" r="7"/><circle cx="492.5" cy="66.0" r="2.4"/><line x1="499.5" y1="66.0" x2="502.5" y2="66.0"/><line x1="497.4" y1="70.9" x2="499.6" y2="73.1"/><line x1="492.5" y1="73.0" x2="492.5" y2="76.0"/><line x1="487.6" y1="70.9" x2="485.4" y2="73.1"/><line x1="485.5" y1="66.0" x2="482.5" y2="66.0"/><line x1="487.6" y1="61.1" x2="485.4" y2="58.9"/><line x1="492.5" y1="59.0" x2="492.5" y2="56.0"/><line x1="497.4" y1="61.1" x2="499.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M157.0,40.0 C157.0,40.0 157.0,62.0 157.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M157.0,40.0 C157.0,40.0 157.0,62.0 157.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M157.0,128.0 C157.0,150.0 157.0,169.5 157.0,189.0 C157.0,208.5 157.0,228.0 157.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M157.0,128.0 C157.0,150.0 157.0,169.5 157.0,189.0 C157.0,208.5 157.0,228.0 157.0,250.0"/>
+<rect class="fa-lbg" x="105.0" y="172.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="157.0" y="186.0" text-anchor="middle">run</text>
+<text class="fa-ac" x="157.0" y="200.0" text-anchor="middle">/ office = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M128.0,294.0 C128.0,316.0 128.0,339.8 128.0,359.5 C128.0,379.3 128.0,395.2 128.0,413.6 C128.0,432.0 128.0,453.0 128.0,470.8 C128.0,488.5 128.0,503.0 398.0,532.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M128.0,294.0 C128.0,316.0 128.0,339.8 128.0,359.5 C128.0,379.3 128.0,395.2 128.0,413.6 C128.0,432.0 128.0,453.0 128.0,470.8 C128.0,488.5 128.0,503.0 398.0,532.0"/>
+<rect class="fa-lbg" x="24.0" y="350.0" width="207" height="20" rx="4"/>
+<text class="fa-gd" x="127.5" y="364.0" text-anchor="middle">[found &lt; 3 || candidates == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M186.0,294.0 C186.0,294.0 422.7,316.0 449.0,338.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M186.0,294.0 C186.0,294.0 422.7,316.0 449.0,338.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M433.0,382.0 C433.0,411.0 433.0,434.0 433.0,457.0 C433.0,480.0 433.0,503.0 433.0,532.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M433.0,382.0 C433.0,411.0 433.0,434.0 433.0,457.0 C433.0,480.0 433.0,503.0 433.0,532.0"/>
+<rect class="fa-lbg" x="397.0" y="447.0" width="72" height="20" rx="4"/>
+<text class="fa-gd" x="433.0" y="461.0" text-anchor="middle">[!richer]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M465.0,382.0 C599.0,411.0 599.0,425.5 599.0,435.6 C599.0,445.7 599.0,451.3 599.0,457.0 C599.0,462.7 599.0,468.3 599.0,478.4 C599.0,488.5 599.0,503.0 450.0,532.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M465.0,382.0 C599.0,411.0 599.0,425.5 599.0,435.6 C599.0,445.7 599.0,451.3 599.0,457.0 C599.0,462.7 599.0,468.3 599.0,478.4 C599.0,488.5 599.0,503.0 450.0,532.0"/>
+<rect class="fa-lbg" x="483.0" y="440.0" width="232" height="34" rx="4"/>
+<text class="fa-gd" x="599.0" y="454.0" text-anchor="middle">[has_holder &amp;&amp; same_class]</text>
+<text class="fa-ac" x="599.0" y="468.0" text-anchor="middle">/ office = best_low_class ? 0x1c …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M496.0,382.0 C845.0,411.0 845.0,425.5 845.0,435.6 C845.0,445.7 845.0,451.3 845.0,457.0 C845.0,462.7 845.0,468.3 845.0,478.4 C845.0,488.5 845.0,503.0 468.0,532.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M496.0,382.0 C845.0,411.0 845.0,425.5 845.0,435.6 C845.0,445.7 845.0,451.3 845.0,457.0 C845.0,462.7 845.0,468.3 845.0,478.4 C845.0,488.5 845.0,503.0 468.0,532.0"/>
+<rect class="fa-lbg" x="729.0" y="440.0" width="232" height="34" rx="4"/>
+<text class="fa-gd" x="845.0" y="454.0" text-anchor="middle">[has_holder]</text>
+<text class="fa-ac" x="845.0" y="468.0" text-anchor="middle">/ office = best_low_class ? 0x1… …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M402.0,382.0 C267.0,411.0 267.0,425.5 267.0,435.6 C267.0,445.7 267.0,451.3 267.0,457.0 C267.0,462.7 267.0,468.3 267.0,478.4 C267.0,488.5 267.0,503.0 416.0,532.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M402.0,382.0 C267.0,411.0 267.0,425.5 267.0,435.6 C267.0,445.7 267.0,451.3 267.0,457.0 C267.0,462.7 267.0,468.3 267.0,478.4 C267.0,488.5 267.0,503.0 416.0,532.0"/>
+<rect class="fa-lbg" x="151.0" y="447.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="267.0" y="461.0" text-anchor="middle">/ office = best_low_class ? 0x1c …</text>
+</g>
+<circle class="fa-dot" cx="157" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="105" y="84" width="104" height="44" rx="22"/>
+<text x="157" y="111" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice" data-id="gate">
+<rect x="70" y="250" width="174" height="44" rx="22"/>
+<text x="157" y="277" text-anchor="middle">Enough buildings</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick">
+<rect x="370" y="338" width="158" height="44" rx="22"/>
+<text x="449" y="365" text-anchor="middle">Pick by wealth</text>
+</g>
+<g class="fa-state fa-final" data-id="done">
+<rect x="381" y="532" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="384.5" y="535.5" width="97" height="37" rx="18.5"/>
+<text x="433" y="559" text-anchor="middle">Done</text>
+</g>
+</g></svg>

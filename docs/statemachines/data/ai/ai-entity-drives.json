@@ -1,0 +1,177 @@
+{
+  "id": "ai-entity-drives",
+  "title": "AI entity drive selection",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Each entity has 13 drives (desires) with a score that grows by its increment and decays by its damping every tick, limited to 0..1000. The current drive keeps the focus until another drive scores at least as high as the current one weighted by a factor that falls from 2.0 towards 0 while the focus lasts.",
+  "stateVar": "entity.current_drive_id (+0x130)",
+  "sources": [
+    {
+      "function": "ai_UpdateEntityDrives",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityDrives.c",
+      "module": "GOLDTL",
+      "va": "0x0047cf60",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_UpdateAllEntityDrives",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateAllEntityDrives.c",
+      "module": "GOLDTL",
+      "va": "0x0047cf30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "challenger",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 12,
+      "doc": "Index of the highest scoring other drive after the update (later index wins ties)."
+    },
+    {
+      "name": "challenger_score",
+      "role": "input",
+      "type": "int",
+      "init": 400,
+      "min": 0,
+      "max": 1000,
+      "doc": "Its score, 0..1000."
+    },
+    {
+      "name": "current_score",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "max": 1000,
+      "doc": "Score of the current drive, 0..1000. The current drive's own score is not updated by this routine."
+    },
+    {
+      "name": "focus_inc",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "drive_focus_decay_increment (+0x124)."
+    },
+    {
+      "name": "focus_damp_pct",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "drive_focus_decay_damping (+0x128) in percent."
+    },
+    {
+      "name": "drive",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 12,
+      "doc": "entity.current_drive_id."
+    },
+    {
+      "name": "focus",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "drive_focus_decay (+0x12c), 0..1000. Grows while the same drive stays current."
+    },
+    {
+      "name": "switched",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the call changed the current drive."
+    },
+    {
+      "name": "penalty",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "50 when the abandoned drive was at the cap of 1000 and lost 50 points."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "ai_UpdateEntityDrives()",
+      "doc": "Called for every used entity slot by ai_UpdateAllEntityDrives, once per game tick while ai_TickEnabled is set."
+    }
+  ],
+  "initial": "focused",
+  "states": [
+    {
+      "id": "focused",
+      "label": "Following the current drive",
+      "doc": "The entity pursues one drive. Method scores are weighted by drive, so this decides what kind of action it prefers."
+    },
+    {
+      "id": "grow",
+      "label": "Update scores",
+      "doc": "The focus value and every drive except the current one are advanced: score = clamp(increment + score - damping * score, 0, 1000).",
+      "kind": "choice"
+    },
+    {
+      "id": "compare",
+      "label": "Does another drive win?",
+      "doc": "The current drive counts with weight 2.0 - focus * 0.002, so a fresh focus is hard to break and an old one is easy to break.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "focused",
+      "to": "grow",
+      "event": "update",
+      "actions": [
+        "switched = 0",
+        "penalty = 0",
+        "focus = min(max(focus_inc + focus - focus_damp_pct * focus / 100, 0), 1000)"
+      ],
+      "doc": "A game tick updates the entity's drives.",
+      "src": "ai_UpdateEntityDrives.c:271"
+    },
+    {
+      "from": "grow",
+      "to": "compare",
+      "doc": "Special cases: drive 1 is always reset to 0, drive 0 is reset while the entity has more than 6 action points (+0x194), drive 2 is reset for entities with a residence or of kind 3, and drive 3 scales its increment by the float at +0x1e4.",
+      "src": "ai_UpdateEntityDrives.c:288"
+    },
+    {
+      "from": "compare",
+      "to": "focused",
+      "guard": "challenger != drive && challenger_score * 1000 > (2000 - focus * 2) * current_score || (challenger > drive && challenger_score * 1000 == (2000 - focus * 2) * current_score)",
+      "actions": [
+        "penalty = current_score >= 1000 ? 50 : 0",
+        "drive = challenger",
+        "focus = 0",
+        "switched = 1"
+      ],
+      "doc": "Another drive takes over. The abandoned drive loses 50 points when it sat at the cap, and the focus value restarts at 0.",
+      "src": "ai_UpdateEntityDrives.c:341"
+    },
+    {
+      "from": "compare",
+      "to": "focused",
+      "doc": "The current drive keeps the focus.",
+      "src": "ai_UpdateEntityDrives.c:341"
+    }
+  ],
+  "notes": [
+    "Drive names are not in this file. The method ids 2, 3 and 8 are named DummyBeruf, DummyVergnuegen and DummyFortpflanzung, and the Buergermeister callbacks test drives 6, 7 and 9, but a full list of the 13 drives was not established here.",
+    "The scan picks the last maximum because the comparison is >= while walking indices upward (lines 331 and 336). The guard models a tie as won by the challenger only when its index is above the current drive.",
+    "ai_UpdateAllEntityDrives walks all 768 slots (0x65400 bytes of 0x21c) and skips slots whose id word is 0xffff. The GOLD build reads g_slot_table, GOLDTL and GOLDDETL read gm_EntitySlotTable.",
+    "Scores are floats in the game. The machine uses integers and percent for the damping."
+  ]
+}

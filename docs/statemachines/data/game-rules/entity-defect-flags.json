@@ -1,0 +1,177 @@
+{
+  "id": "entity-defect-flags",
+  "title": "Entity defect levels",
+  "level": 4,
+  "parent": "map-game-rules-people",
+  "subsystem": "game-rules",
+  "kind": "flags",
+  "summary": "Four bit fields in the dword at +0x2c of a person hold the levels of four lasting defects (modes 2 to 5). gm_ApplyRandomEntityDefect picks one that is still zero, gives it a random level and takes health off. gm_GetEntitySkill reads the levels as skill penalties.",
+  "stateVar": "ENTITY_RECORD dword +0x2c: bits 4..7 mode 2, bits 8..11 mode 3, bits 12..13 mode 4, bits 14..16 mode 5",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ApplyRandomEntityDefect.c",
+      "function": "gm_ApplyRandomEntityDefect",
+      "module": "GOLDTL",
+      "va": "0x00508540",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_GetEntitySkill.c",
+      "function": "gm_GetEntitySkill",
+      "module": "GOLDTL",
+      "va": "0x00507f10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "defects",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "How many of the four fields are nonzero."
+    },
+    {
+      "name": "kind_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetKindRecord(mode) returns the record with the maximum level and the health factor."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(max level * 0.5), the level rolled for the new defect."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "The mode (2 to 5) that was set, or 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "afflict",
+      "label": "gm_ApplyRandomEntityDefect(entity)",
+      "doc": "Something in the game inflicts a lasting defect on a person. The callers were not found in the C sources."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No defect",
+      "doc": "All four fields are zero. The person is unimpaired."
+    },
+    {
+      "id": "some",
+      "label": "Some defects",
+      "doc": "One to three of the fields hold a level. The person's skills are reduced accordingly."
+    },
+    {
+      "id": "all",
+      "label": "All four defects",
+      "doc": "Every field holds a level. No further defect can be added."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "all",
+      "to": "all",
+      "event": "afflict",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The person already has all four defects. Nothing is added.",
+      "src": "gm_ApplyRandomEntityDefect.c:67"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "afflict",
+      "guard": "!kind_ok || level == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The defect table has no record for the chosen kind or the level roll came up 0. The person is spared.",
+      "src": "gm_ApplyRandomEntityDefect.c:75"
+    },
+    {
+      "from": "some",
+      "to": "some",
+      "event": "afflict",
+      "guard": "!kind_ok || level == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The level roll came up 0 or no record exists. The person is spared this time.",
+      "src": "gm_ApplyRandomEntityDefect.c:79"
+    },
+    {
+      "from": "none",
+      "to": "some",
+      "event": "afflict",
+      "actions": [
+        "defects = 1",
+        "ret = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_GetKindRecord",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "A first defect is set to the rolled level and the person loses level times the record's factor in health. ret stands for the chosen mode 2 to 5.",
+      "src": "gm_ApplyRandomEntityDefect.c:98"
+    },
+    {
+      "from": "some",
+      "to": "some",
+      "event": "afflict",
+      "guard": "defects < 3",
+      "actions": [
+        "defects++",
+        "ret = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_GetKindRecord",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "A further defect of a kind the person does not have yet is added, again with a health loss.",
+      "src": "gm_ApplyRandomEntityDefect.c:98"
+    },
+    {
+      "from": "some",
+      "to": "all",
+      "event": "afflict",
+      "actions": [
+        "defects = 4",
+        "ret = 2"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "gm_GetKindRecord",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyEntityHealthDelta"
+      ],
+      "doc": "The fourth and last kind of defect is added.",
+      "src": "gm_ApplyRandomEntityDefect.c:98"
+    }
+  ],
+  "notes": [
+    "The kind is chosen with gm_RandomMod(4) and then the next free one in the order 2, 3, 4, 5 with wrap around (lines 58 to 69).",
+    "The game names of the four defects were not established. gm_GetEntitySkill uses bits 4..7 and 8..11 with factor 1/30 per level, bits 12..13 with factor 1/6 and bits 20..22 with factor 0.0555 (lines 72 to 88). The last range is not one written by this function.",
+    "Nothing in this file clears a field. Healing was not looked for.",
+    "The file lists only GoldTL and GoldDETL addresses; functions.tsv also has Gold 0x005054f0."
+  ]
+}

@@ -1,0 +1,133 @@
+{
+  "id": "ui-d2-city-map-order-launcher",
+  "title": "City map order launchers (Razzia, Ueberfall, Friedhof Gehilfen)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Three building orders start the same way: if the owner is not blocked, the HUD switches to the player bar so workers can be selected, a picker runs with the order's own dialog as callback, and afterwards the HUD and selection are restored.",
+  "sources": [
+    {
+      "function": "d2_OpenRazziaDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenRazziaDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005af770",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenUeberfallDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0059d020",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenFriedhofGehilfenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_OpenFriedhofGehilfenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058fba0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) returned nonzero. The owner cannot give orders here right now."
+    },
+    {
+      "name": "has_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building argument is not null (only tested by d2_OpenRazziaDialog)."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenRazziaDialog(building)",
+      "doc": "The player chooses Razzia (raid by the town guard), Ueberfall (ambush) or the graveyard helper order in a building."
+    },
+    {
+      "id": "picker-closed",
+      "label": "The picker dialog returns",
+      "doc": "The player picked a target and finished the order dialog, or left the picker."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not started",
+      "doc": "The player is in the building's room menu."
+    },
+    {
+      "id": "check",
+      "label": "May the owner give orders?",
+      "doc": "Orders are refused while the owner is blocked, for example while imprisoned (the exact conditions are in d2_CheckOwnerBlocked).",
+      "kind": "choice"
+    },
+    {
+      "id": "picking",
+      "label": "Picker running",
+      "doc": "The player sees the city map (Razzia, Ueberfall) or the graveyard picker and chooses a target. The order's own dialog runs as callback for the picked target."
+    },
+    {
+      "id": "closed",
+      "label": "Back in the room",
+      "doc": "The normal HUD is back and no worker is selected.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "calls": [
+        "d2_CheckOwnerBlocked"
+      ],
+      "doc": "The player chose the order. The game first checks that the owner may act.",
+      "src": "d2_OpenRazziaDialog.c:29"
+    },
+    {
+      "from": "check",
+      "to": "closed",
+      "guard": "owner_blocked || !has_building",
+      "doc": "The owner is blocked or no building was given. Nothing opens.",
+      "src": "d2_OpenRazziaDialog.c:42"
+    },
+    {
+      "from": "check",
+      "to": "picking",
+      "calls": [
+        "d2_InitPlayerBar",
+        "d2_RunCityScrollMapDialog"
+      ],
+      "doc": "The player bar replaces the info panel and the picker opens. For the Razzia the map query asks for buildings (size 0x400, kind 7, mask 0x90010, title id 0x727).",
+      "src": "d2_OpenRazziaDialog.c:37"
+    },
+    {
+      "from": "picking",
+      "to": "closed",
+      "event": "picker-closed",
+      "calls": [
+        "d2_RestoreHudAfterDialog",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The picker ended. The player bar is removed, the normal HUD returns and the worker selection is cleared.",
+      "src": "d2_OpenRazziaDialog.c:38"
+    }
+  ],
+  "notes": [
+    "d2_OpenRazziaDialog (lines 29-41): map mode 1 with callback d2_RunStadtwacheDispatchDialog.",
+    "d2_OpenUeberfallDialog (d2_OpenUeberfallDialog.c:16-21): map mode 4 without a query, callback d2_ConfirmUeberfall.",
+    "d2_OpenFriedhofGehilfenDialog (d2_OpenFriedhofGehilfenDialog.c:21-24): runs d2_RunGraveyardPickerDialog with callback d2_ShowFriedhofGehilfenDialog, does not open the player bar and ends with d3_EndCameraAndUiMode instead of restoring the HUD."
+  ]
+}

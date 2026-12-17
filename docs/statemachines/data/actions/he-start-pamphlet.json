@@ -1,0 +1,186 @@
+{
+  "id": "he-start-pamphlet",
+  "title": "Pamphlet: create decision (kind 0x35)",
+  "level": 4,
+  "parent": "action-0x35-pamphlet",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the pamphlet (smear) action. It rejects a missing target, a fifth concurrent pamphlet and a protected target; otherwise it charges the actor, records the crime and arms the record. Kind 0x35 is HE_PAMPHLET (pamphlet) in he_ActionNames. Create step of the parent machine action-0x35-pamphlet.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+      "function": "he_StartPamphlet",
+      "module": "GOLDTL",
+      "va": "0x0054c240",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xbc) returned a record."
+    },
+    {
+      "name": "active_count",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of kind 0x35 records found by he_StartHandlungSearch, the new record included."
+    },
+    {
+      "name": "target_protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_HasActiveSpecialObject(target, 0x15c) != 0."
+    },
+    {
+      "name": "charged",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when gm_ModifyHealth(actor, -1) and crime type 3 were applied."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "rejected",
+      "label": "-1 Cancel requested",
+      "kind": "final",
+      "doc": "The pamphlet campaign does not run. Depending on the branch the actor is told about the limit or about the target's protection. Due time now.",
+      "value": "-1"
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested: pamphlet running",
+      "kind": "final",
+      "doc": "The pamphlet is in circulation for one day; the per-step handler will walk through the town's characters and lower their opinion of the target. Due time now + 1 minute; stamp +0xac = now + 24 hours; +0xc4 = random slot index below 0x300, +0xc8 = random entry of ai_SlotSearchStepTable, +0xd0 = actor skill 4, +0xcc = 0x300.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartPamphlet.c:32",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "!target_found",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartPamphlet.c:37",
+      "doc": "The character to be smeared no longer exists, so the campaign is cancelled."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "active_count > 4",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "cm_SendSetHE",
+        "he_NotifyObjektMessage"
+      ],
+      "src": "he_StartPamphlet.c:48",
+      "doc": "Too many pamphlet campaigns are active at once; this one is cancelled and the actor is notified."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "target_protected",
+      "actions": [
+        "charged = 1",
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime",
+        "gm_HasActiveSpecialObject",
+        "cm_SendSetHE",
+        "he_NotifyAction0x35Blocked"
+      ],
+      "doc": "The target owns an item that protects against pamphlets. The actor has already paid and committed the crime, but the campaign is cancelled and both sides are notified. The actor has already paid and the crime is on record when the protection check fails.",
+      "src": "he_StartPamphlet.c:90"
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "charged = 1",
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime",
+        "gm_RandomMod",
+        "gm_GetEntitySkill",
+        "he_NotifyAction0x35Success",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartPamphlet.c:97",
+      "doc": "The actor pays 1 action point, the smear is logged as a crime and the campaign starts with a random starting point for its walk through the characters."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x35; the per-step handler is he_RunAction53, which owns the states after this decision.",
+    "What special object 0x15c is has not been checked in this slice."
+  ]
+}

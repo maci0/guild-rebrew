@@ -1,0 +1,183 @@
+{
+  "id": "cm-command-dispatch",
+  "title": "Command id dispatch (client and server tables)",
+  "level": 2,
+  "parent": "commands-overview",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Routes one queued command packet to its handler by packet byte 0. The client indexes its own 106-entry table in cm_ExecCommand, the server indexes cm_CommandDispatchTable in cm_ProcessCommandQueue. Ids 0x6a and above are never dispatched.",
+  "stateVar": "*(unsigned char*) node",
+  "sources": [
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "client command table (data, 106 handler pointers)",
+      "module": "GOLDTL",
+      "va": "0x0068a9e0",
+      "basis": "native"
+    },
+    {
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    },
+    {
+      "function": "cm_CommandDispatchTable",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "SERVER",
+      "va": "0x1002c3f8",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Packet byte 0, the command id."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "dispatch one packet",
+      "doc": "The queue walker reached a packet that may run."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No packet is being dispatched. The queue walker is between packets."
+    },
+    {
+      "id": "r00",
+      "label": "0x00 to 0x1f",
+      "doc": "Ids 0x00 to 0x1f: control, allocation, economy and attribute commands.",
+      "machine": "cm-command-dispatch-00-1f"
+    },
+    {
+      "id": "r20",
+      "label": "0x20 to 0x3f",
+      "doc": "Ids 0x20 to 0x3f: system, crime, cutscene, movement and building commands.",
+      "machine": "cm-command-dispatch-20-3f"
+    },
+    {
+      "id": "r40",
+      "label": "0x40 to 0x5f",
+      "doc": "Ids 0x40 to 0x5f: market, office, election, cutscene and character commands.",
+      "machine": "cm-command-dispatch-40-5f"
+    },
+    {
+      "id": "r60",
+      "label": "0x60 to 0x69",
+      "doc": "Ids 0x60 to 0x69: graveyard, alchemist, slot and route commands.",
+      "machine": "cm-command-dispatch-60-69"
+    },
+    {
+      "id": "out-of-range",
+      "label": "Id 0x6a or above",
+      "doc": "The client drops the packet without a handler call. The server logs 'Command-Type out of Range!'. In both cases the node is already back on the free list."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "r00",
+      "event": "exec",
+      "guard": "cmd >= 0x00 && cmd <= 0x1f",
+      "doc": "The packet's id falls in the group of control, allocation, economy and attribute commands. The matching handler is picked on the linked page.",
+      "src": "cm_IsQueuedCommandComplete.c:186"
+    },
+    {
+      "from": "idle",
+      "to": "r20",
+      "event": "exec",
+      "guard": "cmd >= 0x20 && cmd <= 0x3f",
+      "doc": "The packet's id falls in the group of system, crime, cutscene, movement and building commands. The matching handler is picked on the linked page.",
+      "src": "cm_IsQueuedCommandComplete.c:186"
+    },
+    {
+      "from": "idle",
+      "to": "r40",
+      "event": "exec",
+      "guard": "cmd >= 0x40 && cmd <= 0x5f",
+      "doc": "The packet's id falls in the group of market, office, election, cutscene and character commands. The matching handler is picked on the linked page.",
+      "src": "cm_IsQueuedCommandComplete.c:186"
+    },
+    {
+      "from": "idle",
+      "to": "r60",
+      "event": "exec",
+      "guard": "cmd >= 0x60 && cmd <= 0x69",
+      "doc": "The packet's id falls in the group of graveyard, alchemist, slot and route commands. The matching handler is picked on the linked page.",
+      "src": "cm_IsQueuedCommandComplete.c:186"
+    },
+    {
+      "from": "idle",
+      "to": "out-of-range",
+      "event": "exec",
+      "guard": "cmd >= 0x6a",
+      "doc": "The id is not a known command, which only happens with a corrupt or foreign packet. It is thrown away. Server twin: server.c:1685 and server.c:1741.",
+      "src": "cm_IsQueuedCommandComplete.c:145"
+    },
+    {
+      "from": "r00",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "r20",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "r40",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "r60",
+      "to": "idle",
+      "event": "return",
+      "doc": "The handler is done with this packet. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    },
+    {
+      "from": "out-of-range",
+      "to": "idle",
+      "event": "return",
+      "doc": "Nothing ran. The queue walker continues with the next queued command.",
+      "src": "cm_IsQueuedCommandComplete.c:192"
+    }
+  ],
+  "notes": [
+    "Client table addresses: GOLDTL 0x0068a9e0, GOLD 0x0060bd78, GOLDDETL 0x00635030 (cm_IsQueuedCommandComplete.c:57-66). The GOLDTL table was read from the binary; every slot resolves to a named function.",
+    "The GOLD and GOLDDETL tables were also read. Every slot that resolves to a named function has the same name as GOLDTL except: GOLD 0x1f cm_ExExitToFrameLoop, GOLD 0x3a cm_ExUpgradeBuilding, GOLD 0x3e cm_ExReplaceCharacterModel, and slot 0x02, which resolves to a 'return 1' stub listed under another name in each edition. 13 GOLD slots point at functions without an inventory name.",
+    "The server table in command.c matches the SERVER binary table at 0x1002c3f8 slot for slot.",
+    "command.c:2083 selects cm_ExKillSpieler for slot 0x21 in SERVER and GOLD builds and cm_ExRemoveSpieler otherwise.",
+    "Handlers take (packet, result). The client passes the status slot of the request (or 0 when the packet carries handle -1). The server always passes 0."
+  ]
+}

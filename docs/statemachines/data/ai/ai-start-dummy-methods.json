@@ -1,0 +1,173 @@
+{
+  "id": "ai-start-dummy-methods",
+  "title": "AI dummy methods 2, 3 and 8 (pick)",
+  "level": 4,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callbacks of the placeholder methods DummyBeruf (2), DummyVergnuegen (3) and DummyFortpflanzung (8). Each returns its own method id for a top-level call with request code 0 and 0 otherwise.",
+  "sources": [
+    {
+      "function": "ai_StartDummyBeruf",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyBeruf.c",
+      "module": "GOLDTL",
+      "va": "0x00495a20",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StartDummyVergnuegen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyVergnuegen.c",
+      "module": "GOLDTL",
+      "va": "0x00495a50",
+      "status": "EXACT",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StartDummyFortpflanzung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartDummyFortpflanzung.c",
+      "module": "GOLDTL",
+      "va": "0x004959c0",
+      "status": "EXACT",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "method",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "2": "DummyBeruf",
+        "3": "DummyVergnuegen",
+        "8": "DummyFortpflanzung"
+      },
+      "doc": "Which callback is called."
+    },
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id)."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartDummy<name>. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartDummy<name>()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns own id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDummyBeruf.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDummyBeruf.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartDummyBeruf.c:4",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "action != 0 || busy != 0",
+      "returns": "0",
+      "doc": "Same test at ai_StartDummyVergnuegen.c:6 and ai_StartDummyFortpflanzung.c:6.",
+      "src": "ai_StartDummyBeruf.c:7"
+    },
+    {
+      "from": "c-top",
+      "to": "selected",
+      "guard": "method == 2",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "src": "ai_StartDummyBeruf.c:9",
+      "doc": "DummyBeruf offers itself. Its drive keeps the actor busy with its profession."
+    },
+    {
+      "from": "c-top",
+      "to": "selected",
+      "guard": "method == 3",
+      "actions": [
+        "ret = 3"
+      ],
+      "returns": "3",
+      "src": "ai_StartDummyVergnuegen.c:9",
+      "doc": "DummyVergnuegen offers itself. Its drive is amusement."
+    },
+    {
+      "from": "c-top",
+      "to": "selected",
+      "actions": [
+        "ret = 8"
+      ],
+      "returns": "8",
+      "src": "ai_StartDummyFortpflanzung.c:9",
+      "doc": "DummyFortpflanzung offers itself. Its drive is having children."
+    }
+  ]
+}

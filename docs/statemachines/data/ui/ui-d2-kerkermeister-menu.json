@@ -1,0 +1,115 @@
+{
+  "id": "ui-d2-kerkermeister-menu",
+  "title": "Kerkermeister menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu at the Kerkermeister (jailer). While the local player's slot field +0x1b1 is above 0 it offers contact_BESTECHEN and opens the bribe dialog on a click. It ends when main_RunFrameLoop returns 0.",
+  "sources": [
+    {
+      "function": "d2_RunKerkermeisterMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunKerkermeisterMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005ad260",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flag_1b1",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x1b1 of the local player's entity slot is above 0. Also selects the frame loop mask 0x677ff instead of 0x67fff."
+    },
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Word obj+0x27 is not 0xffff."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_RunKerkermeisterBribeDialog was started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKerkermeisterMenu(obj)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "click-bribe",
+      "label": "Click contact_BESTECHEN",
+      "doc": "The player clicks the contact_BESTECHEN (bribe) hotspot at the jailer."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The player is not in this room view. The menu function has not been called."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "machine": "ui-d2-kerkermeister-bribe-dialog",
+      "doc": "The player faces the Kerkermeister (jailer). If the player has someone in the dungeon the bribe hotspot is offered. The first main_RunFrameLoop call happens before any text is registered."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player has walked away from the jailer."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunKerkermeisterMenu.c:18",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player walks up to the jailer and the hotspot list is cleared."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-bribe",
+      "guard": "flag_1b1 && has_owner",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunKerkermeisterMenu.c:29",
+      "calls": [
+        "d2_RunKerkermeisterBribeDialog"
+      ],
+      "doc": "The player clicks the bribe hotspot. It only works when the local player's field +0x1b1 is above 0 (read as: is imprisoned or has prison time, exact meaning unknown) and the dungeon has an owner."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunKerkermeisterMenu.c:32",
+      "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
+    }
+  ]
+}

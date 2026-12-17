@@ -1,0 +1,101 @@
+{
+  "id": "ui-d2-wachhof-regen-menu",
+  "title": "Wachhof (guard yard) regeneration menu",
+  "level": 3,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Frame loop of the guard yard. Three hotspots (target, night, regeneration) all open the worker training dialog. Registration and the click test both need UI flag 0x200.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWachhofRegenMenu.c",
+      "function": "d2_RunWachhofRegenMenu",
+      "module": "GOLDTL",
+      "va": "0x005b0010",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "uiFlags",
+      "role": "input",
+      "type": "int",
+      "init": 1536,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 and bit 0x400 gate which contact hotspots are registered each frame."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index (1-based, in click test order) of the last handler started from a click; 0 before the first click."
+    }
+  ],
+  "events": [
+    {
+      "id": "exit",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends (the player leaves the room or a close was requested)."
+    },
+    {
+      "id": "click-any",
+      "label": "Click ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION",
+      "doc": "The player clicks the room object or contact point ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION."
+    },
+    {
+      "id": "returned",
+      "label": "Nested handler returns",
+      "doc": "The dialog opened from a hotspot has closed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Frame loop: hotspots registered",
+      "doc": "The player is in the room and can click the labelled objects and contact points. Each frame registers the status text hotspots and compares sv_ClickedObjekt with the returned handles. Loop flags 0x67fff."
+    },
+    {
+      "id": "in-any",
+      "label": "In d2_RunWorkerTrainingDialog",
+      "doc": "The player is inside the screen opened by d2_RunWorkerTrainingDialog. The room HUD is suspended until that screen ends."
+    },
+    {
+      "id": "closed",
+      "label": "HUD loop ended",
+      "doc": "The player has left this room view; the hotspots no longer exist.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "in-any",
+      "event": "click-any",
+      "guard": "(uiFlags & 0x200) != 0",
+      "actions": [
+        "opened = 1"
+      ],
+      "calls": [
+        "d2_RunWorkerTrainingDialog"
+      ],
+      "doc": "The player clicked ob_ZIELSCHEIBE, contact_NACHT or contact_REGENERATION while it is offered, so the game opens d2_RunWorkerTrainingDialog on top of the room view.",
+      "src": "d2_RunWachhofRegenMenu.c:37"
+    },
+    {
+      "from": "in-any",
+      "to": "idle",
+      "event": "returned",
+      "doc": "That screen has closed and the room hotspots react to clicks again.",
+      "src": "d2_RunWachhofRegenMenu.c:37"
+    },
+    {
+      "from": "idle",
+      "to": "closed",
+      "event": "exit",
+      "doc": "The frame loop reports that the room view is finished, for example because the player walked out or another screen took over.",
+      "src": "d2_RunWachhofRegenMenu.c:29"
+    }
+  ]
+}

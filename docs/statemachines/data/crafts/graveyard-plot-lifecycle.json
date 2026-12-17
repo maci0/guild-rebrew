@@ -1,0 +1,230 @@
+{
+  "id": "graveyard-plot-lifecycle",
+  "title": "Grave plot tenancy and condition",
+  "level": 3,
+  "parent": "graveyard-round-update",
+  "subsystem": "crafts",
+  "kind": "lifecycle",
+  "summary": "A grave plot entry of a graveyard (Friedhof, building category 0x1d) has a holder id (+4, -1 for none), a paid-until time (+0xa) and a condition byte (+0xc, 0 to 255). The three slot command handlers in friedhof_logic.c change them: set holder, extend time and update condition.",
+  "stateVar": "plot entry +4 (holder id)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_SetGraveHolder",
+      "module": "GOLDTL",
+      "va": "0x004f2a80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_ExtendProductionTime",
+      "module": "GOLDTL",
+      "va": "0x004f2880",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_UpdateGraveCondition",
+      "module": "GOLDTL",
+      "va": "0x004f2d90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_CheckSlotActive",
+      "module": "GOLDTL",
+      "va": "0x004f15d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+      "function": "gv_UpdateGraveyardPlots",
+      "module": "GOLDTL",
+      "va": "0x004f3ef0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The command passes the handler checks: graveyard with a private owner, category 0x1d, record present, section of the plot active, plot found."
+    },
+    {
+      "name": "duration",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 1000,
+      "doc": "Time by which the tenancy is prolonged. The unit was not established."
+    },
+    {
+      "name": "cost",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Price the tenant pays for the extension."
+    },
+    {
+      "name": "delta",
+      "role": "input",
+      "type": "int",
+      "init": -5,
+      "min": -255,
+      "max": 255,
+      "doc": "Signed condition change of the update command."
+    },
+    {
+      "name": "paid_until",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Date up to which the rent of the plot is paid (plot word +0xa)."
+    },
+    {
+      "name": "condition",
+      "role": "output",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "doc": "How well kept the plot is, 0 to 255 (plot byte +0xc)."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Money taken from the holder by the last extend."
+    }
+  ],
+  "events": [
+    {
+      "id": "set-holder",
+      "label": "gv_SetGraveHolder (holder id given)",
+      "doc": "Somebody rents the grave plot."
+    },
+    {
+      "id": "clear-holder",
+      "label": "gv_SetGraveHolder (holder -1)",
+      "doc": "The grave plot is given back and can be rented again."
+    },
+    {
+      "id": "extend",
+      "label": "gv_ExtendProductionTime",
+      "doc": "The tenancy of the plot is prolonged."
+    },
+    {
+      "id": "condition",
+      "label": "gv_UpdateGraveCondition",
+      "doc": "Decay or care changes the plot's condition."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "-1 No holder",
+      "value": "-1",
+      "doc": "The plot can be rented."
+    },
+    {
+      "id": "held",
+      "label": "Held",
+      "doc": "A character or dynasty holds the plot. The upkeep pass checks its rent and condition."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "held",
+      "event": "set-holder",
+      "guard": "valid",
+      "doc": "The plot gets a holder. The holder's id and a word copied from the holder's record (+0x50) are stored in the plot.",
+      "src": "friedhof_logic.c:1363"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "set-holder",
+      "guard": "valid",
+      "doc": "The plot passes to another holder.",
+      "src": "friedhof_logic.c:1363"
+    },
+    {
+      "from": "held",
+      "to": "free",
+      "event": "clear-holder",
+      "guard": "valid",
+      "doc": "The plot is released: holder id -1 and holder word 0xffff. The upkeep pass does this for abandoned empty plots and for holders who cannot pay.",
+      "src": "friedhof_logic.c:1363"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "clear-holder",
+      "guard": "valid",
+      "doc": "Releasing a free plot changes nothing.",
+      "src": "friedhof_logic.c:1363"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "extend",
+      "guard": "valid",
+      "actions": [
+        "paid_until += duration",
+        "paid = cost"
+      ],
+      "calls": [
+        "gm_SubObjectNoKill",
+        "gm_AddObjekt"
+      ],
+      "doc": "The paid-until time moves forward. When the command carries a price the holder pays it in the town's currency and the graveyard owner receives the share gv_GraveOwnerShare[plot type] of it.",
+      "src": "friedhof_logic.c:1224"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "extend",
+      "guard": "valid",
+      "actions": [
+        "paid_until += duration",
+        "paid = cost"
+      ],
+      "doc": "The handler does not test for a holder; it needs the paying entity named in the command to exist.",
+      "src": "friedhof_logic.c:1224"
+    },
+    {
+      "from": "held",
+      "to": "held",
+      "event": "condition",
+      "guard": "valid",
+      "actions": [
+        "condition = min(255, max(0, condition + delta))"
+      ],
+      "doc": "The condition changes by the signed amount and is kept within 0 and 255. Negative amounts are the decay from the upkeep pass.",
+      "src": "friedhof_logic.c:1545"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "condition",
+      "guard": "valid",
+      "actions": [
+        "condition = min(255, max(0, condition + delta))"
+      ],
+      "doc": "An unrented plot also decays or is cared for.",
+      "src": "friedhof_logic.c:1545"
+    }
+  ],
+  "notes": [
+    "Failed checks return -1 (no graveyard or city owned), -2 (not category 0x1d), -3 (no record), -4 (section inactive), -6 (entity in the command not found) or -7 (no such plot) and change nothing. The simulator ignores commands with valid == 0.",
+    "friedhof_logic.c holds a SERVER and a client copy of gv_SetGraveHolder. The line references point to the client copy (GOLDTL 0x004f2a80).",
+    "How a plot is first rented (gv_RentGravePlot in spiel_client_004f.c) and how bodies are placed (gv_BuryInGrave, SIZE_MISMATCH) were not read."
+  ]
+}

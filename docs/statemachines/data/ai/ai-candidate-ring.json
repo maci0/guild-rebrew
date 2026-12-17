@@ -1,0 +1,140 @@
+{
+  "id": "ai-candidate-ring",
+  "title": "Candidate ring start and step",
+  "level": 4,
+  "parent": "ai-action-candidates",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "After the candidate table is built, ai_CandidateRingPtr gets a start entry and a step so that later pickers visit the candidates in a pseudo random but complete order. With more than 3 candidates the start is random and the step is a small prime that must not divide the count.",
+  "stateVar": "ai_CandidateRingPtr->step",
+  "sources": [
+    {
+      "function": "ai_BuildActionCandidates",
+      "file": "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c",
+      "module": "GOLDTL",
+      "va": "0x004a3530",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Number of candidates.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "prime",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "Step drawn from ai_SmallPrimeSteps, limited to primes below the count.",
+      "min": 1,
+      "max": 31
+    },
+    {
+      "name": "coin",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomMod(2) != 0."
+    },
+    {
+      "name": "start",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(count).",
+      "min": 0,
+      "max": 31
+    },
+    {
+      "name": "cur",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Index of the entry stored in ring->cur."
+    },
+    {
+      "name": "step",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "ring->step: how many entries the pickers advance each time."
+    }
+  ],
+  "events": [
+    {
+      "id": "seed",
+      "label": "seed ring",
+      "doc": "End of ai_BuildActionCandidates."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Not seeded",
+      "doc": "The ring still holds the values of the previous character."
+    },
+    {
+      "id": "linear",
+      "label": "Linear walk",
+      "doc": "Three or fewer candidates are simply visited in table order."
+    },
+    {
+      "id": "stepped",
+      "label": "Random start, prime step",
+      "doc": "The pickers start at a random entry and advance by the step."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "linear",
+      "event": "seed",
+      "guard": "count <= 3",
+      "actions": [
+        "cur = 0",
+        "step = 1"
+      ],
+      "doc": "Too few candidates for shuffling to matter.",
+      "src": "0x004a40a5"
+    },
+    {
+      "from": "*",
+      "to": "stepped",
+      "event": "seed",
+      "guard": "prime > 1 && count % prime == 0",
+      "actions": [
+        "cur = start",
+        "step = prime + (coin ? 1 : -1)"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The drawn step divides the count, which would visit only some entries. It is moved up or down by one at random.",
+      "src": "0x004a4071"
+    },
+    {
+      "from": "*",
+      "to": "stepped",
+      "event": "seed",
+      "actions": [
+        "cur = start",
+        "step = prime"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "The drawn step is usable as it is.",
+      "src": "0x004a4036"
+    }
+  ],
+  "notes": [
+    "The three gm_RandomMod calls and the two exits were confirmed natively (0x004a4019, 0x004a4036, 0x004a4071, 0x004a40a5). The search for the largest usable table index (g_664440, 11 entries) and the divisibility test come from the C body (ai_BuildActionCandidates.c:358 to 372)."
+  ]
+}

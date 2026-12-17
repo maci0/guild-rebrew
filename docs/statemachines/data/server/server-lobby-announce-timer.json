@@ -1,0 +1,145 @@
+{
+  "id": "server-lobby-announce-timer",
+  "title": "Lobby announce timer",
+  "level": 4,
+  "parent": "server-lobby-loop",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Decides when the lobby loop broadcasts the session record. A broadcast goes out when more than 3000 ms passed since the last one, and once more in the pass that completes the lobby.",
+  "stateVar": "last_announce_tick (local of ServerMainThread)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/net/broadcast.c",
+      "function": "SendBroadcastPacket",
+      "module": "SERVER",
+      "va": "0x10001130",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "timeGetTime() in ms."
+    },
+    {
+      "name": "phase_complete",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The lobby is complete in this pass."
+    },
+    {
+      "name": "connected",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Connected slot count written to byte 0x27 of the record."
+    },
+    {
+      "name": "last",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "last_announce_tick."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Broadcasts sent."
+    },
+    {
+      "name": "record_players",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Byte 0x27 of the last record sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "pass",
+      "label": "Lobby loop pass",
+      "doc": "One poll of the lobby loop."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting",
+      "doc": "Less than 3000 ms since the last broadcast."
+    },
+    {
+      "id": "sent",
+      "label": "Broadcast sent",
+      "doc": "SendBroadcastPacket(0x3039, record) sent 0x6a bytes to 255.255.255.255 port 0x3039 and last_announce_tick was refreshed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "waiting",
+      "to": "sent",
+      "event": "pass",
+      "guard": "now - last > 3000 || phase_complete",
+      "actions": [
+        "record_players = connected",
+        "sent++",
+        "last = now"
+      ],
+      "calls": [
+        "SendBroadcastPacket"
+      ],
+      "src": "server.c:341",
+      "doc": "The server shouts its session record on the local network so that searching clients can list the game."
+    },
+    {
+      "from": "waiting",
+      "to": "waiting",
+      "event": "pass",
+      "src": "server.c:341",
+      "doc": "The last broadcast is recent enough."
+    },
+    {
+      "from": "sent",
+      "to": "sent",
+      "event": "pass",
+      "guard": "now - last > 3000 || phase_complete",
+      "actions": [
+        "record_players = connected",
+        "sent++",
+        "last = now"
+      ],
+      "calls": [
+        "SendBroadcastPacket"
+      ],
+      "src": "server.c:341",
+      "doc": "Another broadcast is due right away."
+    },
+    {
+      "from": "sent",
+      "to": "waiting",
+      "event": "pass",
+      "src": "server.c:341",
+      "doc": "The server waits for the next three second mark."
+    }
+  ],
+  "notes": [
+    "last_announce_tick starts at 0, so the first pass broadcasts when timeGetTime() is above 3000.",
+    "The subtraction is unsigned in the code. The simulator uses signed 32 bit arithmetic.",
+    "SendBroadcastPacket opens a UDP socket, sends and closes it on every call (broadcast.c:13)."
+  ]
+}

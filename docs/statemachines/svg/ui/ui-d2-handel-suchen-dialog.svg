@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1309 320" width="1309" height="320" role="img" aria-labelledby="t d" data-machine="ui-d2-handel-suchen-dialog" data-body="0 74 1309 246">
+<title id="t">Handel suchen (search for trade) dialog</title><desc id="d">Dialog HANDEL\HANDEL_SUCHEN of a trading building with three buttons, one per good (object ids 0x1c1, 0x1c2, 0x1c3). Each button shows how many search actions (Handlung type 0x15) already run for that good. A click sends the marked people of the entity table, at most six, on a new search.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1309" height="320" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · ui · 6 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Handel suchen (search for trade) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="638.5" y2="66"/><line class="fa-rule" x1="670.5" y1="66" x2="1285" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="654.5" cy="66.0" r="7"/><circle cx="654.5" cy="66.0" r="2.4"/><line x1="661.5" y1="66.0" x2="664.5" y2="66.0"/><line x1="659.4" y1="70.9" x2="661.6" y2="73.1"/><line x1="654.5" y1="73.0" x2="654.5" y2="76.0"/><line x1="649.6" y1="70.9" x2="647.4" y2="73.1"/><line x1="647.5" y1="66.0" x2="644.5" y2="66.0"/><line x1="649.6" y1="61.1" x2="647.4" y2="58.9"/><line x1="654.5" y1="59.0" x2="654.5" y2="56.0"/><line x1="659.4" y1="61.1" x2="661.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,200.0 C40.0,200.0 62.0,200.0 111.5,200.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,200.0 C40.0,200.0 62.0,200.0 111.5,200.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M222.5,200.0 C272.0,200.0 305.8,200.0 339.5,200.0 C373.3,200.0 407.0,200.0 455.0,200.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M222.5,200.0 C272.0,200.0 305.8,200.0 339.5,200.0 C373.3,200.0 407.0,200.0 455.0,200.0"/>
+<rect class="fa-lbg" x="319.0" y="189.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="339.5" y="203.0" text-anchor="middle">open</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M613.0,207.0 C648.0,207.0 684.5,207.0 714.9,207.0 C745.3,207.0 769.7,207.0 820.7,207.0 C871.7,207.0 949.3,207.0 997.3,207.0 C1045.3,207.0 1063.7,207.0 1082.0,207.0 C1100.3,207.0 1118.7,207.0 1133.3,207.0 C1148.0,207.0 1159.0,207.0 1181.0,189.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M613.0,207.0 C648.0,207.0 684.5,207.0 714.9,207.0 C745.3,207.0 769.7,207.0 820.7,207.0 C871.7,207.0 949.3,207.0 997.3,207.0 C1045.3,207.0 1063.7,207.0 1082.0,207.0 C1100.3,207.0 1118.7,207.0 1133.3,207.0 C1148.0,207.0 1159.0,207.0 1181.0,189.0"/>
+<rect class="fa-lbg" x="858.5" y="196.0" width="111" height="20" rx="4"/>
+<text class="fa-gd" x="914.0" y="210.0" text-anchor="middle">[owner_blocked]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M613.0,193.0 C648.0,175.0 659.0,175.0 672.4,175.0 C685.8,175.0 701.7,175.0 717.5,175.0 C733.3,175.0 749.2,175.0 764.3,175.0 C779.5,175.0 794.0,175.0 823.0,150.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M613.0,193.0 C648.0,175.0 659.0,175.0 672.4,175.0 C685.8,175.0 701.7,175.0 717.5,175.0 C733.3,175.0 749.2,175.0 764.3,175.0 C779.5,175.0 794.0,175.0 823.0,150.0"/>
+<rect class="fa-lbg" x="678.0" y="164.0" width="79" height="20" rx="4"/>
+<text class="fa-ac" x="717.5" y="178.0" text-anchor="middle">/ sent = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M823.0,133.0 C794.0,109.0 779.5,109.0 762.5,109.0 C745.5,109.0 726.0,109.0 706.5,109.0 C687.0,109.0 667.5,109.0 617.6,109.0 C567.7,109.0 487.3,109.0 435.9,109.0 C384.5,109.0 362.0,109.0 333.9,109.0 C305.8,109.0 272.0,109.0 250.0,109.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M823.0,133.0 C794.0,109.0 779.5,109.0 762.5,109.0 C745.5,109.0 726.0,109.0 706.5,109.0 C687.0,109.0 667.5,109.0 617.6,109.0 C567.7,109.0 487.3,109.0 435.9,109.0 C384.5,109.0 362.0,109.0 333.9,109.0 C305.8,109.0 272.0,109.0 250.0,109.0"/>
+<rect class="fa-lbg" x="487.0" y="98.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="527.5" y="112.0" text-anchor="middle">click-good</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M250.0,98.0 C272.0,70.0 283.0,70.0 296.1,70.0 C309.2,70.0 324.3,70.0 339.5,70.0 C354.7,70.0 369.8,70.0 382.9,70.0 C396.0,70.0 407.0,70.0 429.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M250.0,98.0 C272.0,70.0 283.0,70.0 296.1,70.0 C309.2,70.0 324.3,70.0 339.5,70.0 C354.7,70.0 369.8,70.0 382.9,70.0 C396.0,70.0 407.0,70.0 429.0,46.0"/>
+<rect class="fa-lbg" x="294.0" y="52.0" width="91" height="34" rx="4"/>
+<text class="fa-gd" x="339.5" y="66.0" text-anchor="middle">[marked &gt; 0]</text>
+<text class="fa-ac" x="339.5" y="80.0" text-anchor="middle">/ sent++</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M250.0,120.0 C272.0,141.0 283.0,141.0 297.9,141.0 C312.8,141.0 331.7,141.0 350.5,141.0 C369.3,141.0 388.2,141.0 437.8,141.0 C487.3,141.0 567.7,141.0 620.0,141.0 C672.3,141.0 696.7,141.0 727.1,141.0 C757.5,141.0 794.0,141.0 823.0,141.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M250.0,120.0 C272.0,141.0 283.0,141.0 297.9,141.0 C312.8,141.0 331.7,141.0 350.5,141.0 C369.3,141.0 388.2,141.0 437.8,141.0 C487.3,141.0 567.7,141.0 620.0,141.0 C672.3,141.0 696.7,141.0 727.1,141.0 C757.5,141.0 794.0,141.0 823.0,141.0"/>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M626.0,46.0 C648.0,77.0 659.0,77.0 672.4,77.0 C685.8,77.0 701.7,77.0 717.5,77.0 C733.3,77.0 749.2,77.0 764.3,77.0 C779.5,77.0 794.0,77.0 823.0,124.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M626.0,46.0 C648.0,77.0 659.0,77.0 672.4,77.0 C685.8,77.0 701.7,77.0 717.5,77.0 C733.3,77.0 749.2,77.0 764.3,77.0 C779.5,77.0 794.0,77.0 823.0,124.0"/>
+<rect class="fa-lbg" x="670.0" y="66.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="717.5" y="80.0" text-anchor="middle">command-done</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1005.0,137.0 C1027.0,175.0 1038.0,175.0 1052.7,175.0 C1067.3,175.0 1085.7,175.0 1108.6,175.0 C1131.5,175.0 1159.0,175.0 1181.0,175.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1005.0,137.0 C1027.0,175.0 1038.0,175.0 1052.7,175.0 C1067.3,175.0 1085.7,175.0 1108.6,175.0 C1131.5,175.0 1159.0,175.0 1181.0,175.0"/>
+<rect class="fa-lbg" x="1049.0" y="164.0" width="88" height="20" rx="4"/>
+<text class="fa-ev" x="1093.0" y="178.0" text-anchor="middle">right-click</text>
+</g>
+<circle class="fa-dot" cx="32" cy="200" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="111.5" y="178" width="111" height="44" rx="22"/>
+<text x="167" y="205" text-anchor="middle">Not open</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-owner">
+<rect x="455" y="178" width="158" height="44" rx="22"/>
+<text x="534" y="205" text-anchor="middle">Owner blocked?</text>
+</g>
+<g class="fa-state" data-id="shown">
+<rect x="823" y="115" width="182" height="44" rx="22"/>
+<text x="914" y="142" text-anchor="middle">Three goods shown</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-marked">
+<rect x="84" y="87" width="166" height="44" rx="22"/>
+<text x="167" y="114" text-anchor="middle">Anyone to send?</text>
+</g>
+<g class="fa-state" data-id="sending">
+<rect x="429" y="24" width="197" height="44" rx="22"/>
+<text x="527.5" y="51" text-anchor="middle">Waiting for command</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="1181" y="160" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="1184.5" y="163.5" width="97" height="37" rx="18.5"/>
+<text x="1233" y="187" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

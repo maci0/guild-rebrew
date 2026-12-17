@@ -1,0 +1,136 @@
+{
+ "id": "ui-d2-borrower-kredite-dialog",
+ "title": "Borrower loan list dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Read-only list of the active Kredite (loans) of one borrower at the Geldleihe (money lender). The rows are built once in the first frame; a right click closes the dialog.",
+ "sources": [
+  {
+   "function": "d2_RunBorrowerKrediteDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005a4960",
+   "status": "NEAR_MATCHING",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "loans",
+   "role": "input",
+   "type": "int",
+   "init": 2,
+   "min": 0,
+   "max": 9,
+   "doc": "he_GetActiveKrediteByBorrower result, at most 9 rows."
+  },
+  {
+   "name": "rows",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Child windows created, one per loan."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunBorrowerKrediteDialog(owner, id)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "frame",
+   "label": "First loop frame",
+   "doc": "One more pass of the frame loop without player input."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "dirty",
+   "label": "Rows pending",
+   "doc": "The refresh flag (esi) starts at 1. Form locations\\geldleihe\\geldleihe_kreditaufnehmen is loaded."
+  },
+  {
+   "id": "listed",
+   "label": "Rows shown",
+   "doc": "Refresh flag is 0. Each row shows texts 0x18e0, 0x18e1 and 0x18e2 of one loan."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "d2_DestroyForm, then d3_EndCameraAndUiMode."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "dirty",
+   "event": "open",
+   "calls": [
+    "d2_LoadForm",
+    "d2_CenterDialogWindows",
+    "d2_SetOverlayAnimation"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "0x005a4993"
+  },
+  {
+   "from": "dirty",
+   "to": "listed",
+   "event": "frame",
+   "actions": [
+    "rows = loans"
+   ],
+   "calls": [
+    "d2_CloseWindow",
+    "d2_DestroyElement",
+    "he_GetActiveKrediteByBorrower",
+    "d2_AddElementToWindow",
+    "d2_CreateChildWindow"
+   ],
+   "doc": "The first frame fills the list with the borrower's running loans.",
+   "src": "0x005a4a19"
+  },
+  {
+   "from": "listed",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "0x005a4b65"
+  },
+  {
+   "from": "dirty",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "0x005a4b65"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Status NEAR_MATCHING in GoldTL and GoldDETL. The transitions were read from GoldTL 0x005a4960 and agree with the C body.",
+  "Nothing sets the refresh flag again after the first frame, so the list is never rebuilt while the dialog is open."
+ ]
+}

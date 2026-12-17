@@ -1,0 +1,155 @@
+{
+  "id": "ai-start-use-amt",
+  "title": "AI method 0x27 UseAmt (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x27: use the powers of an office (Amt). It lets ai_SelectPrivilegeAction choose one of the office privilege actions the actor may use and its target.",
+  "sources": [
+    {
+      "function": "ai_StartUseAmt",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseAmt.c",
+      "module": "GOLDTL",
+      "va": "0x0049c760",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "c",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "action_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectPrivilegeAction returns nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseAmt. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseAmt()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-action",
+      "label": "Choose a privilege action",
+      "doc": "The privilege selector draws an office action the actor may use right now and validates it.",
+      "kind": "choice",
+      "machine": "ai-select-privilege-action"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x27)",
+      "value": "0x27",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseAmt.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseAmt.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseAmt.c:18",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "a != 0 || c != 0",
+      "returns": "0",
+      "src": "ai_StartUseAmt.c:23",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-top",
+      "to": "c-action",
+      "src": "ai_StartUseAmt.c:29",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-action",
+      "to": "rejected",
+      "guard": "!action_ok",
+      "calls": [
+        "ai_SelectPrivilegeAction"
+      ],
+      "returns": "0",
+      "doc": "The actor holds no office action it can use now.",
+      "src": "ai_StartUseAmt.c:33"
+    },
+    {
+      "from": "c-action",
+      "to": "selected",
+      "actions": [
+        "ret = 0x27"
+      ],
+      "returns": "0x27",
+      "doc": "An office action and its target are stored for the run callback.",
+      "src": "ai_StartUseAmt.c:35"
+    }
+  ]
+}

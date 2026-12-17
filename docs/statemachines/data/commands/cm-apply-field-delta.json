@@ -1,0 +1,272 @@
+{
+  "id": "cm-apply-field-delta",
+  "title": "Apply attribute descriptors",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Handler loop of commands 0x16 and 0x17. Resolves the target record, then walks the descriptor list and switches on the element width. Command 0x16 adds each value to the field, command 0x17 overwrites the field.",
+  "sources": [
+    {
+      "function": "cm_ApplyFieldDeltaPacket",
+      "module": "GOLDTL",
+      "va": "0x004c8a30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ApplyFieldDeltaPacket.c"
+    },
+    {
+      "function": "cm_ExSetAttribute",
+      "module": "GOLDTL",
+      "va": "0x004c8b10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExChangeAttribute",
+      "module": "SERVER",
+      "va": "0x1000e7d0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExSetAttribute",
+      "module": "SERVER",
+      "va": "0x1000e8d0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById succeeded."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 29,
+      "doc": "Descriptor count at +0x14."
+    },
+    {
+      "name": "width",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -128,
+      "max": 127,
+      "doc": "Width byte of the current descriptor."
+    },
+    {
+      "name": "i",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Descriptor index."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Handler return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "next",
+      "label": "descriptor applied",
+      "doc": "The current step is finished and the loop moves on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No attribute command is being applied."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve target",
+      "doc": "Finds the person, building or object the command is about. Base record: the Gebaeude if the id is a building, else the Objekt, else the Spieler record.",
+      "kind": "choice"
+    },
+    {
+      "id": "rejected",
+      "label": "Unknown id, returns 1",
+      "doc": "The record does not exist (any more). Nothing changes."
+    },
+    {
+      "id": "walk",
+      "label": "Next descriptor",
+      "kind": "choice",
+      "doc": "Takes the next field from the list."
+    },
+    {
+      "id": "w1",
+      "label": "Width 1: bytes",
+      "value": "1",
+      "doc": "A one byte field changes, for example a skill value."
+    },
+    {
+      "id": "w2",
+      "label": "Width 2: 16 bit values",
+      "value": "2",
+      "doc": "A two byte field changes."
+    },
+    {
+      "id": "w4",
+      "label": "Width 4: 32 bit values",
+      "value": "4",
+      "doc": "A four byte field changes, for example an id link or a money amount."
+    },
+    {
+      "id": "other",
+      "label": "Other width: nothing applied",
+      "doc": "A malformed entry. No case matches. The cursor is not advanced past the values, so later descriptors are misread."
+    },
+    {
+      "id": "done",
+      "label": "Done, status 1",
+      "doc": "All listed fields have their new values."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "exec",
+      "actions": [
+        "i = 0"
+      ],
+      "calls": [
+        "cm_ResolveSpecialEntityId",
+        "gm_ResolveEntityById"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:21",
+      "doc": "An attribute command arrives."
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "!found",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:31",
+      "doc": "The person, building or object to change does not exist, so nothing is changed."
+    },
+    {
+      "from": "resolve",
+      "to": "walk",
+      "src": "cm_ApplyFieldDeltaPacket.c:44",
+      "doc": "The target exists. Start with the first field."
+    },
+    {
+      "from": "walk",
+      "to": "done",
+      "guard": "i >= count",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:75",
+      "doc": "Every listed field has its new value."
+    },
+    {
+      "from": "walk",
+      "to": "w1",
+      "guard": "width == 1",
+      "src": "cm_ApplyFieldDeltaPacket.c:52",
+      "doc": "The entry describes byte values."
+    },
+    {
+      "from": "walk",
+      "to": "w2",
+      "guard": "width == 2",
+      "src": "cm_ApplyFieldDeltaPacket.c:59",
+      "doc": "The entry describes 16 bit values."
+    },
+    {
+      "from": "walk",
+      "to": "w4",
+      "guard": "width == 4",
+      "src": "cm_ApplyFieldDeltaPacket.c:66",
+      "doc": "The entry describes 32 bit values."
+    },
+    {
+      "from": "walk",
+      "to": "other",
+      "src": "cm_ApplyFieldDeltaPacket.c:51",
+      "doc": "The entry has a size the handler does not know."
+    },
+    {
+      "from": "w1",
+      "to": "walk",
+      "event": "next",
+      "actions": [
+        "i++"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "doc": "The byte values are applied. On to the next field."
+    },
+    {
+      "from": "w2",
+      "to": "walk",
+      "event": "next",
+      "actions": [
+        "i++"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "doc": "The 16 bit values are applied. On to the next field."
+    },
+    {
+      "from": "w4",
+      "to": "walk",
+      "event": "next",
+      "actions": [
+        "i++"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "doc": "The 32 bit values are applied. On to the next field."
+    },
+    {
+      "from": "other",
+      "to": "walk",
+      "event": "next",
+      "actions": [
+        "i++"
+      ],
+      "src": "cm_ApplyFieldDeltaPacket.c:45",
+      "doc": "The entry is skipped. Later entries are read from the wrong place."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "next",
+      "src": "cm_ApplyFieldDeltaPacket.c:31",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "done",
+      "to": "idle",
+      "event": "next",
+      "src": "cm_ApplyFieldDeltaPacket.c:78",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "Line references follow the client handler of command 0x16. The other three functions have the same structure: cm_ExSetAttribute client at command.c:4927, server cm_ExChangeAttribute at command.c:4745 and server cm_ExSetAttribute at command.c:4840.",
+    "The id is first passed through cm_ResolveSpecialEntityId (client) or gm_GetFieldByType (server), so -2, -3 and -4 refer to the record created earlier in the same batch."
+  ]
+}

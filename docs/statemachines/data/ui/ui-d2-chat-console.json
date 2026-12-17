@@ -1,0 +1,138 @@
+{
+ "id": "ui-d2-chat-console",
+ "title": "Chat console",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Multiplayer chat input. Shows one receiver checkbox per player house, an edit field and a send button. Sending or cancelling closes the console and stores the checkbox states.",
+ "sources": [
+  {
+   "function": "d2_RunChatConsole",
+   "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
+   "module": "GOLDTL",
+   "va": "0x00536810",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "sent",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "cm_RequestSendChat was called."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChatConsole()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-send",
+   "label": "Send button",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "key-enter",
+   "label": "Enter (scancode 0x1c)",
+   "doc": "The player presses Enter."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc (scancode 1)",
+   "doc": "The player presses Esc."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "editing",
+   "label": "Typing",
+   "doc": "Form misc\\chatconsole. Each frame redraws lb_QuickChatBuffer and selects the edit control."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "d2_ChatFilterChannelFlags[i] takes each checkbox value, the form is destroyed and io_LastKeyScancode is cleared."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "editing",
+   "event": "open",
+   "actions": [
+    "sent = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_AddElementToWindow",
+    "d2_AddWindowTextButton"
+   ],
+   "doc": "d2_QuickChatLastTick is reset. A checkbox is added for every entity slot of kind 7, preset from d2_ChatFilterChannelFlags.",
+   "src": "d2_RunChatConsole.c:72"
+  },
+  {
+   "from": "editing",
+   "to": "closed",
+   "event": "click-send",
+   "actions": [
+    "sent = 1"
+   ],
+   "calls": [
+    "d2_GetControlValue",
+    "cm_RequestSendChat"
+   ],
+   "doc": "The player sends the typed line to the ticked receivers.",
+   "src": "d2_RunChatConsole.c:99"
+  },
+  {
+   "from": "editing",
+   "to": "closed",
+   "event": "key-enter",
+   "actions": [
+    "sent = 1"
+   ],
+   "calls": [
+    "d2_GetControlValue",
+    "cm_RequestSendChat"
+   ],
+   "doc": "The player sends the typed line with Enter.",
+   "src": "d2_RunChatConsole.c:99"
+  },
+  {
+   "from": "editing",
+   "to": "closed",
+   "event": "key-esc",
+   "doc": "The player presses Esc to leave the dialog.",
+   "src": "d2_RunChatConsole.c:95"
+  },
+  {
+   "from": "editing",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunChatConsole.c:95"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The text is prefixed with a colour code built from the sender's field +0x54 minus 0x59a (line 106).",
+  "Loop flags 0x657c7."
+ ]
+}

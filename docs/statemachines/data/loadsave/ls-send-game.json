@@ -1,0 +1,302 @@
+{
+  "id": "ls-send-game",
+  "title": "ls_SendGame: host uploads the savegame",
+  "level": 3,
+  "parent": "ls-start-network-game",
+  "subsystem": "loadsave",
+  "kind": "protocol",
+  "summary": "The host client reads a savegame file into memory, announces its size rounded up to the next multiple of 128 and queues it in 128 byte chunks for the server, pumping the command queue between chunks. It returns when the client packet queue is empty.",
+  "stateVar": "bytes_queued (local), cm_ClientPacketQueueHead",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_SendGame.c",
+      "function": "ls_SendGame",
+      "module": "GOLDTL",
+      "va": "0x005259f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_Tfopen returned a stream."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc returned a buffer."
+    },
+    {
+      "name": "read_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "vfs_ReadData did not return -1."
+    },
+    {
+      "name": "size",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "max": 4096,
+      "doc": "File size in bytes."
+    },
+    {
+      "name": "chunk_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_SendLoadChunk did not return -1."
+    },
+    {
+      "name": "queue_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_ClientPacketQueueHead is 0."
+    },
+    {
+      "name": "transfer",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "transfer_size = (size / 128 + 1) * 128."
+    },
+    {
+      "name": "queued",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "bytes_queued."
+    },
+    {
+      "name": "chunks",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "chunks_queued."
+    },
+    {
+      "name": "sleeps",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sleep(15) calls."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "failed",
+        "1": "sent"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "ls_SendGame(path)",
+      "doc": "Called by ls_StartNetworkGame and ls_LoadNetworkGame on the host."
+    },
+    {
+      "id": "pass",
+      "label": "Loop pass",
+      "doc": "One pass of the chunk loop or the drain loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not sending",
+      "doc": "No upload is running."
+    },
+    {
+      "id": "read",
+      "label": "Read file",
+      "doc": "The whole file is read into a buffer of the rounded size.",
+      "kind": "choice"
+    },
+    {
+      "id": "chunking",
+      "label": "Queue chunks",
+      "doc": "The size announcement is queued (cm_RequestSendGameHeader) and the file follows in 128 byte chunks."
+    },
+    {
+      "id": "drain",
+      "label": "Wait for queue",
+      "doc": "All chunks are queued. The host keeps pumping until every packet has left."
+    },
+    {
+      "id": "sent",
+      "label": "Upload queued",
+      "doc": "Buffer and file are released and 1 is returned.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Upload failed",
+      "doc": "The file could not be opened, held in memory or read.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "failed",
+      "event": "call",
+      "guard": "!open_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "vfs_Tfopen"
+      ],
+      "doc": "The savegame file does not exist.",
+      "src": "ls_SendGame.c:36"
+    },
+    {
+      "from": "idle",
+      "to": "read",
+      "event": "call",
+      "actions": [
+        "transfer = (size / 128 + 1) * 128",
+        "queued = 0",
+        "chunks = 0"
+      ],
+      "calls": [
+        "vfs_fseek",
+        "vfs_TellStream"
+      ],
+      "doc": "The file size is measured and rounded up so that it divides into whole chunks. An exact multiple of 128 still gets one extra chunk.",
+      "src": "ls_SendGame.c:41"
+    },
+    {
+      "from": "read",
+      "to": "failed",
+      "guard": "!alloc_ok || !read_ok",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "vfs_ReadData",
+        "CloseVfsStream"
+      ],
+      "doc": "There is not enough memory or the file cannot be read.",
+      "src": "ls_SendGame.c:44"
+    },
+    {
+      "from": "read",
+      "to": "chunking",
+      "calls": [
+        "cm_RequestSendGameHeader"
+      ],
+      "doc": "The server is told how many bytes will come (command 8 on the server side).",
+      "src": "ls_SendGame.c:53"
+    },
+    {
+      "from": "chunking",
+      "to": "chunking",
+      "event": "pass",
+      "guard": "chunk_ok && queued + 128 < transfer && chunks % 16 == 0",
+      "actions": [
+        "queued += 128",
+        "chunks++",
+        "sleeps++"
+      ],
+      "calls": [
+        "cm_SendLoadChunk",
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "A chunk is queued. Every sixteenth chunk the host pauses 15 ms to let the network catch up.",
+      "src": "ls_SendGame.c:60"
+    },
+    {
+      "from": "chunking",
+      "to": "chunking",
+      "event": "pass",
+      "guard": "chunk_ok && queued + 128 < transfer",
+      "actions": [
+        "queued += 128",
+        "chunks++"
+      ],
+      "calls": [
+        "cm_SendLoadChunk",
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "A chunk is queued for the server.",
+      "src": "ls_SendGame.c:57"
+    },
+    {
+      "from": "chunking",
+      "to": "drain",
+      "event": "pass",
+      "guard": "chunk_ok",
+      "actions": [
+        "queued += 128",
+        "chunks++"
+      ],
+      "calls": [
+        "cm_SendLoadChunk",
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The whole savegame is queued and only has to leave the host's computer.",
+      "src": "ls_SendGame.c:57"
+    },
+    {
+      "from": "chunking",
+      "to": "chunking",
+      "event": "pass",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The client's packet queue is full. The same chunk is tried again after the queue was pumped.",
+      "src": "ls_SendGame.c:64"
+    },
+    {
+      "from": "drain",
+      "to": "drain",
+      "event": "pass",
+      "guard": "!queue_empty",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Packets are still waiting to be sent.",
+      "src": "ls_SendGame.c:67"
+    },
+    {
+      "from": "drain",
+      "to": "sent",
+      "event": "pass",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "m_FreeTracked",
+        "CloseVfsStream"
+      ],
+      "doc": "The whole savegame has left the host's computer.",
+      "src": "ls_SendGame.c:71"
+    }
+  ],
+  "notes": [
+    "The last pass that queues chunk 16, 32 and so on also sleeps. The model leaves that sleep out on the final chunk for brevity (ls_SendGame.c:60).",
+    "The bytes between the file size and the rounded size are whatever m_alloc returned. They are sent as part of the last chunk.",
+    "The server stores the chunks in server-save-upload (server slice). GOLD 0x00520a60 and GOLDDETL 0x0050ecc0 build the same body, status RELOC."
+  ]
+}

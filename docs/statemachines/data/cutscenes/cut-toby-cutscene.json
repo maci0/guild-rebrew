@@ -1,0 +1,127 @@
+{
+  "id": "cut-toby-cutscene",
+  "title": "Toby test cutscene",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Cutscene type 0. Loads the scene cutscene_toby.ed3, runs two turn rounds with a per-player step that does nothing, waits 5 ticks and cleans up. It looks like a developer test scene.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c",
+      "function": "cut_RunTobyCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e1920",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_NoopTobyCutsceneStep.c",
+      "function": "cut_NoopTobyCutsceneStep",
+      "module": "GOLDTL",
+      "va": "0x004e1950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "rounds_done",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of turn rounds finished (0 to 2).",
+      "min": 0,
+      "max": 2
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "next phase",
+      "doc": "The blocking call of the current phase returns."
+    }
+  ],
+  "initial": "load",
+  "states": [
+    {
+      "id": "load",
+      "label": "Load scene",
+      "doc": "The 3D scene cutscene_toby.ed3 is loaded as the active cutscene scene."
+    },
+    {
+      "id": "round1",
+      "label": "Turn round 1",
+      "doc": "Every participant gets one turn; the registered step does nothing.",
+      "machine": "cut-combat-turn-round"
+    },
+    {
+      "id": "round2",
+      "label": "Turn round 2",
+      "doc": "A second identical turn round.",
+      "machine": "cut-combat-turn-round"
+    },
+    {
+      "id": "wait",
+      "label": "Wait 5 ticks",
+      "doc": "A short pause before the scene closes."
+    },
+    {
+      "id": "done",
+      "label": "Cleaned up",
+      "doc": "The cutscene scene is released.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "load",
+      "to": "round1",
+      "event": "advance",
+      "calls": [
+        "cut_StartSceneCutscene",
+        "cut_RunTurnRound"
+      ],
+      "src": "cut_RunTobyCutscene.c:9",
+      "doc": "Scene is ready, the first round starts."
+    },
+    {
+      "from": "round1",
+      "to": "round2",
+      "event": "advance",
+      "actions": [
+        "rounds_done = 1"
+      ],
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "cut_RunTobyCutscene.c:10",
+      "doc": "First round finished."
+    },
+    {
+      "from": "round2",
+      "to": "wait",
+      "event": "advance",
+      "actions": [
+        "rounds_done = 2"
+      ],
+      "calls": [
+        "cut_WaitTicks"
+      ],
+      "src": "cut_RunTobyCutscene.c:11",
+      "doc": "Second round finished."
+    },
+    {
+      "from": "wait",
+      "to": "done",
+      "event": "advance",
+      "calls": [
+        "cut_CleanupCutscene"
+      ],
+      "src": "cut_RunTobyCutscene.c:13",
+      "doc": "Pause is over, the scene is released."
+    }
+  ],
+  "notes": [
+    "The registration in he_consolidated.c:58 passes cut_NoopTobyCutsceneStep (a single ret) as the human step and no AI step, no event handler and no check callback.",
+    "Who Toby is and whether the scene is reachable in a normal game is unknown."
+  ]
+}

@@ -1,0 +1,331 @@
+{
+  "id": "amt-office-assignment-apply",
+  "title": "Apply office assignment",
+  "level": 3,
+  "parent": "amt-office-command",
+  "subsystem": "offices",
+  "kind": "dispatcher",
+  "summary": "Executes one office command. It first strips the office from the previous holder of the slot, then updates the new holder according to the class of the office (city office, council office, title), and finally writes holder, setter and status into the slot.",
+  "sources": [
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8360",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_ApplyOfficeAssignment",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000b4d0",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ids_exist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both ids in the request are -1 or resolve to a record."
+    },
+    {
+      "name": "slot_known",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The office id in the request exists among the 42 offices."
+    },
+    {
+      "name": "has_entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The request names a new holder."
+    },
+    {
+      "name": "has_setter",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The request names a second character."
+    },
+    {
+      "name": "old_holder_other",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The slot has a holder record whose id differs from the new holder."
+    },
+    {
+      "name": "role",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 39,
+      "doc": "Office role of the slot (mamt, +0x08)."
+    },
+    {
+      "name": "prev_office",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 27,
+      "doc": "City office the new holder held before (+0x166)."
+    },
+    {
+      "name": "rank_not_lower",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Rank of the new role is greater than or equal to the rank of the previous office."
+    },
+    {
+      "name": "twin_role",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Template field +0x10 of the role is nonzero: the role has two seats (roles 1, 4 and 7)."
+    },
+    {
+      "name": "status_byte",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 4,
+      "doc": "Request byte 5."
+    },
+    {
+      "name": "local_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The new holder is the local player character."
+    },
+    {
+      "name": "set_bits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Bits set in the holder flags at +0x1cc."
+    },
+    {
+      "name": "nomination_cleared",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Nomination bit cleared on all 768 characters."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 when the office was changed, 0 when the request was dropped."
+    }
+  ],
+  "events": [
+    {
+      "id": "execute",
+      "label": "amt_ApplyOfficeAssignment(request)",
+      "doc": "An accepted office command is carried out."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No office command is being executed."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve ids and slot",
+      "kind": "choice",
+      "doc": "The characters and the office named in the request are looked up."
+    },
+    {
+      "id": "failed",
+      "label": "Failed",
+      "doc": "Returns 0, nothing changed.",
+      "kind": "final"
+    },
+    {
+      "id": "old-holder",
+      "label": "Previous holder",
+      "kind": "choice",
+      "doc": "The character who held the office so far loses its marks before the new holder is entered."
+    },
+    {
+      "id": "route",
+      "label": "Class of the office",
+      "kind": "choice",
+      "doc": "The office class decides which fields of the new holder are updated."
+    },
+    {
+      "id": "city",
+      "label": "City office (roles 1 to 0x1b)",
+      "doc": "Slots 0 to 29. Six groups: groups 1 to 3 have three ranks, groups 4 to 6 have three ranks of higher level."
+    },
+    {
+      "id": "council",
+      "label": "Council office (roles 0x1c to 0x22)",
+      "doc": "Slots 30 to 36, office group 7. Held in the separate byte +0x169."
+    },
+    {
+      "id": "title",
+      "label": "Title or ruler slot (roles 0x23 to 0x27)",
+      "doc": "Slots 37 to 41, office group 8. Stored as bits in +0x1cc."
+    },
+    {
+      "id": "write",
+      "label": "Write slot",
+      "kind": "choice",
+      "doc": "Holder, challenger and status are written into the office and the player is told if needed."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "The office shows the new holder and status on this machine."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "execute",
+      "doc": "Execution of the office command starts by resolving its ids.",
+      "src": "aemter.c:1020"
+    },
+    {
+      "from": "resolve",
+      "to": "failed",
+      "guard": "!ids_exist",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A named character does not exist any more, so the command does nothing.",
+      "src": "aemter.c:1023"
+    },
+    {
+      "from": "resolve",
+      "to": "failed",
+      "guard": "!slot_known",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The office id does not exist, so the command does nothing.",
+      "src": "aemter.c:1040"
+    },
+    {
+      "from": "resolve",
+      "to": "old-holder",
+      "doc": "All ids are valid. The previous holder of the office is handled next.",
+      "src": "aemter.c:1042"
+    },
+    {
+      "from": "old-holder",
+      "to": "route",
+      "guard": "old_holder_other",
+      "doc": "Previous holder: if his city office byte equals the role it is set to 0, else if his council byte equals the role it is set to 0, else for roles 0x23, 0x24, 0x25 the title bit 0x200, 0x400 or 0x800 is cleared.",
+      "src": "aemter.c:1043"
+    },
+    {
+      "from": "old-holder",
+      "to": "route",
+      "doc": "The office was empty or the same character keeps it, so nobody loses the office.",
+      "src": "aemter.c:1061"
+    },
+    {
+      "from": "route",
+      "to": "write",
+      "guard": "!has_entity",
+      "doc": "No new holder: only the slot is written.",
+      "src": "aemter.c:1061"
+    },
+    {
+      "from": "route",
+      "to": "city",
+      "guard": "role <= 0x1b",
+      "doc": "The office is one of the 30 elected city offices.",
+      "src": "aemter.c:1062"
+    },
+    {
+      "from": "route",
+      "to": "council",
+      "guard": "role <= 0x22",
+      "doc": "The office is one of the 7 council seats given by wealth or guild rank.",
+      "src": "aemter.c:1119"
+    },
+    {
+      "from": "route",
+      "to": "title",
+      "doc": "The office is a title granted by a ruler or a ruler slot.",
+      "src": "aemter.c:1134"
+    },
+    {
+      "from": "city",
+      "to": "write",
+      "actions": [
+        "set_bits = role == 0xf ? 0x40 : (role == 0x15 ? 0x80 : (role == 0x1b ? 0x100 : 0))"
+      ],
+      "doc": "If the character already holds a city office, his old slot is emptied (holder -1, setter -1, status 4, count 0). The highest office byte +0x167 takes the role when its rank is not lower than the old one. +0x166 takes the role. +0x168 is cleared when it equals the role. Roles 0xf, 0x15 and 0x1b set bits 0x40, 0x80 and 0x100. For a role with two seats the other seat loses one applicant and closes (status 4) when its count reaches 0.",
+      "src": "aemter.c:1084"
+    },
+    {
+      "from": "council",
+      "to": "write",
+      "doc": "If the character holds a council office, every council slot with that role and his id loses its holder. +0x169 takes the new role.",
+      "src": "aemter.c:1132"
+    },
+    {
+      "from": "title",
+      "to": "write",
+      "actions": [
+        "set_bits = role == 0x23 ? 0x200 : (role == 0x24 ? 0x400 : (role == 0x25 ? 0x800 : 0))",
+        "nomination_cleared = role == 0x23 ? 0x4000 : (role == 0x24 ? 0x8000 : (role == 0x25 ? 0x10000 : 0))"
+      ],
+      "doc": "Bits 0xe00 are cleared, then the bit of the new title is set. The matching nomination bit is cleared on every character. Roles 0x26 and 0x27 set no bit here.",
+      "src": "aemter.c:1135"
+    },
+    {
+      "from": "write",
+      "to": "done",
+      "guard": "has_setter && has_entity && local_player",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "he_NotifyOfficeAction"
+      ],
+      "returns": "1",
+      "doc": "Slot holder, setter and status are written. Status 3 also zeroes the applicant count. The local player is told when the request named a second character.",
+      "src": "aemter.c:1166"
+    },
+    {
+      "from": "write",
+      "to": "done",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The office is updated without a notification, for example when it is vacated or filled by the system.",
+      "src": "aemter.c:1160"
+    }
+  ],
+  "notes": [
+    "The server body (SERVER 0x1000b4d0, aemter.c:755) performs the same updates and never calls he_NotifyOfficeAction.",
+    "The old holder is found through the slot before the new holder is written. If the old holder's id equals the first id of the request, nothing is stripped.",
+    "The emptied old city slot gets status 4, not 3, so it does not accept applications until the next daily synchronisation.",
+    "Ruler flags 0x1000 and 0x2000 are set by amt_InitRulerEntity, not here."
+  ]
+}

@@ -1,0 +1,140 @@
+{
+ "id": "ui-d2-dunkle-ecke-owner-dialog",
+ "title": "Dunkle Ecke evidence offers",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Dialog of the Dunkle Ecke (dark corner) in the Wirtshaus (tavern). Shows up to three offers of evidence against persons and one button that orders new offers when none is being gathered and the waiting time has passed.",
+ "sources": [
+  {
+   "function": "d2_RunDunkleEckeOwnerDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunDunkleEckeOwnerDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005a2580",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "searching",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "A Handlung of type 0x74 exists for this building."
+  },
+  {
+   "name": "cooled_down",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "The time stored at entry + 0x28 lies before the game time."
+  },
+  {
+   "name": "ordered",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Message 0x74 was sent."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunDunkleEckeOwnerDialog(building, context, entry)",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "offers-changed",
+   "label": "An offer slot changed",
+   "doc": "gm_GetStraftatEvidenceOffer reports another offer for one of the three slots, or an offer vanished."
+  },
+  {
+   "id": "click-order",
+   "label": "List item with text 0x18a7",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "shown",
+   "label": "Offers shown",
+   "doc": "Three person cards with the crime name and price (text 0x18a5) or an empty slot text (0x18a6). Below it either the order button or text 0x18a8 while a search runs."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "The form is destroyed."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "shown",
+   "event": "open",
+   "actions": [
+    "ordered = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "gm_GetStraftatEvidenceOffer",
+    "d2_BuildPersonStatusDesc",
+    "d2_DrawPersonCard",
+    "he_StartHandlungSearch"
+   ],
+   "doc": "The tavern owner looks at the offers.",
+   "src": "d2_RunDunkleEckeOwnerDialog.c:100"
+  },
+  {
+   "from": "shown",
+   "to": "shown",
+   "event": "offers-changed",
+   "calls": [
+    "d2_ClearWindowChildren",
+    "d2_DrawPersonCard",
+    "d2_ShowWrappedText"
+   ],
+   "doc": "The cards and the button line are redrawn.",
+   "src": "d2_RunDunkleEckeOwnerDialog.c:133"
+  },
+  {
+   "from": "shown",
+   "to": "closed",
+   "event": "click-order",
+   "guard": "!searching && cooled_down",
+   "actions": [
+    "ordered = 1"
+   ],
+   "calls": [
+    "cm_SendCopyEntityData"
+   ],
+   "doc": "The owner orders a new search for evidence.",
+   "src": "d2_RunDunkleEckeOwnerDialog.c:193"
+  },
+  {
+   "from": "shown",
+   "to": "closed",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunDunkleEckeOwnerDialog.c:206"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "The order button exists only when the guard holds (lines 164 to 170); otherwise its id stays -1.",
+  "The slots are polled every frame, so the list follows changes made elsewhere. GoldTL and GoldDETL only. Loop flags 0x677c7."
+ ]
+}

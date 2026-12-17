@@ -1,0 +1,140 @@
+{
+  "id": "d3-cannon-projectile-slots",
+  "title": "Cannon tower volley slots",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "gm_CannonTowers holds eight slots, one per firing cannon position, each with up to three cannonballs. d3_UpdateCannonProjectiles advances every ball of a slot whose volley bit is set, shows a kugel (ball) model for it, hands impacts to the game rules and ends the volley when all three balls are at rest.",
+  "sources": [
+    {
+      "function": "d3_UpdateCannonProjectiles",
+      "file": "src/Develop/Units/d3/d3_UpdateCannonProjectiles.c",
+      "module": "GOLDTL",
+      "va": "0x004efde0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "at_rest",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Balls of the slot that are idle or hit the ground in this update."
+    },
+    {
+      "name": "light_bit",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the slot flags: the slot owns a light slot (muzzle flash) that is to be released."
+    },
+    {
+      "name": "as_attacker",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0 of the slot flags. It is passed to gm_ApplyCannonImpact as the first argument and cleared with the volley bit; its exact meaning is set by the caller that fires."
+    },
+    {
+      "name": "volleys",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Finished volleys."
+    }
+  ],
+  "events": [
+    {
+      "id": "fire",
+      "label": "Volley started",
+      "doc": "Game code not covered by this machine sets bit 1 of the slot flags and puts the ball entries into state 1."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateCannonProjectiles()",
+      "doc": "Runs from the game loop. Elapsed game minutes also refill three per slot values toward 1.0, most likely reload progress."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "No volley",
+      "value": "flags bit 1 = 0",
+      "doc": "The cannon position is assigned (id is not -1) but nothing is in the air. Only the reload values advance."
+    },
+    {
+      "id": "volley",
+      "label": "Volley in flight",
+      "value": "flags bit 1 = 1",
+      "doc": "At least one cannonball of this slot may be flying. Each ball is stepped and drawn until it lands or leaves the map.",
+      "machine": "d3-projectile-flight"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "volley",
+      "event": "fire",
+      "actions": [
+        "as_attacker = 1"
+      ],
+      "doc": "A cannon fires. The setter is not covered by this machine; line 91 is where the update loop reads the bit.",
+      "src": "d3_UpdateCannonProjectiles.c:91"
+    },
+    {
+      "from": "volley",
+      "to": "ready",
+      "event": "update",
+      "guard": "at_rest >= 3",
+      "actions": [
+        "as_attacker = 0",
+        "volleys++"
+      ],
+      "calls": [
+        "d3_ReleaseLightSlot"
+      ],
+      "doc": "All three balls have landed or were never fired, so the volley is over. The flash light of the slot is released when it had one.",
+      "src": "d3_UpdateCannonProjectiles.c:175"
+    },
+    {
+      "from": "volley",
+      "to": "volley",
+      "event": "update",
+      "calls": [
+        "d3_StepBallisticProjectile",
+        "d3_StepProjectileHeun",
+        "gm_ApplyCannonImpact"
+      ],
+      "doc": "Balls are still in the air: each one is advanced and its model moved. The slot mode picks the simple ballistic stepper (0) or the Heun integrator.",
+      "src": "d3_UpdateCannonProjectiles.c:97"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "update",
+      "guard": "light_bit",
+      "calls": [
+        "d3_ReleaseLightSlot"
+      ],
+      "doc": "No volley is running but the slot still holds a flash light, which is released.",
+      "src": "d3_UpdateCannonProjectiles.c:93"
+    },
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "update",
+      "doc": "Nothing to do for this slot besides the reload values.",
+      "src": "d3_UpdateCannonProjectiles.c:91"
+    }
+  ],
+  "notes": [
+    "Slots with id -1 are unused and skipped (line 83). The function switches to scene context 0 (the town map) for the update and restores the previous context after.",
+    "The three floats x, y, z of a slot rise by elapsed minutes / 60 * 0.1 per call and are capped at 1.0 (lines 85 to 90). Their reader is not covered by this machine, so the reload reading is an inference.",
+    "GOLD 0x004edf80 and GOLDDETL 0x004dc150 are RELOC twins. GOLD sets different object flag bytes on the ball model (lines 123 to 131)."
+  ]
+}

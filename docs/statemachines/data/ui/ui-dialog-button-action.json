@@ -1,0 +1,143 @@
+{
+  "id": "ui-dialog-button-action",
+  "title": "Dialog button action latch",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "d2_DialogButtonAction holds the action code of the control clicked in the current frame. d2_ProcessMouseInput rewrites it once per frame: -1 when the left button was not pressed, the hit test code when a clickable control was pressed. Dialog bodies compare it with -1, 0, 1 or 2.",
+  "stateVar": "d2_DialogButtonAction",
+  "sources": [
+    {
+      "function": "d2_ProcessMouseInput",
+      "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
+      "module": "GOLDTL",
+      "va": "0x00474e80",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hit_action",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "d2_HitTestGui result (d2_HoveredControlId). -1 means nothing hit."
+    },
+    {
+      "name": "clickable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Control field +0x58 or +0x5c is set and the kind is not 0x45."
+    },
+    {
+      "name": "is_toggle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Control field +0x58 is set: the click flips the control value."
+    },
+    {
+      "name": "action",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction."
+    },
+    {
+      "name": "toggled",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of value flips applied to the control (+0x38 ^= 1)."
+    },
+    {
+      "name": "sound",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sample played by sb_PlayVoice.",
+      "values": {
+        "0": "none",
+        "1": "MausclickLinks_s_01",
+        "2": "alternate sample"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "frame-no-click",
+      "label": "Frame without left button press",
+      "doc": "A frame in which the player did not press the left mouse button."
+    },
+    {
+      "id": "frame-click",
+      "label": "Frame with left button press",
+      "doc": "A frame in which the player pressed the left mouse button somewhere on screen."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "-1 No action",
+      "value": "-1",
+      "doc": "No button was clicked in this frame. Dialog bodies that test for -1 do nothing."
+    },
+    {
+      "id": "pressed",
+      "label": "Action code latched",
+      "doc": "Holds for this frame. Radio group members are updated and d2_MousePressedChildId is set."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "none",
+      "event": "frame-no-click",
+      "actions": [
+        "action = -1",
+        "sound = 0"
+      ],
+      "doc": "Also clears tp_d2_HoveredControl and sets d2_MousePressedChildId to -1.",
+      "src": "0x004750fc"
+    },
+    {
+      "from": "*",
+      "to": "pressed",
+      "event": "frame-click",
+      "guard": "hit_action != -1 && clickable",
+      "actions": [
+        "action = hit_action",
+        "toggled += is_toggle",
+        "sound = is_toggle ? 1 : (hit_action == 1 ? 2 : 1)"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player clicked a button or other control, and the open dialog can react to it in this frame. io_MessageBoxClickPending is set to 1. If the control is in one of the 8 radio groups, every member is set to 0 except the clicked one.",
+      "src": "0x00474f78"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "frame-click",
+      "doc": "No control hit, or the control is not clickable. The value is left as it was.",
+      "src": "0x00474f3e"
+    },
+    {
+      "from": "pressed",
+      "to": "pressed",
+      "event": "frame-click",
+      "doc": "Not clickable: the previous code stays until a frame without a press.",
+      "src": "0x00474f6d"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in all three editions. States and transitions were read from the GOLDTL listing at 0x00474e80.",
+    "d2_UpdateRadioGroup also writes d2_DialogButtonAction when Enter presses the selected radio control. That path belongs to ui-radio-group-update.",
+    "GOLD stores the action in the same global but reads control fields at different offsets (+0x48, +0x4c, kind at +0x18) per the C macros. The GOLD listing at 0x004784b0 was not read."
+  ]
+}

@@ -1,0 +1,159 @@
+{
+  "id": "ui-d2-host-network-game",
+  "title": "Host a network game (GOLD)",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "GOLD main menu path for hosting a network game. The player first picks the number of players, then the city and character. If both dialogs are confirmed the local session record is filled and published, otherwise the menu backdrop is restored.",
+  "sources": [
+    {
+      "function": "d2_HostNetworkGame",
+      "file": "src/Develop/Units/d2.v1/d2_HostNetworkGame.c",
+      "module": "GOLD",
+      "va": "0x00532960",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_ChoosePlayerCount returned nonzero."
+    },
+    {
+      "name": "city_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunChooseCityDialog(1, 1) returned nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value.",
+      "values": {
+        "0": "0 cancelled",
+        "1": "1 session prepared"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "host",
+      "label": "d2_HostNetworkGame()",
+      "doc": "The player picked the host entry in the GOLD network menu."
+    },
+    {
+      "id": "closed",
+      "label": "Dialog returns",
+      "doc": "The dialog that was on screen has ended with accept or cancel."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Main menu",
+      "doc": "The player is in the main menu and has not asked to host yet."
+    },
+    {
+      "id": "count",
+      "label": "Choose player count",
+      "doc": "A small dialog asks how many players take part (2 to 8).",
+      "machine": "ui-d2-choose-player-count"
+    },
+    {
+      "id": "city",
+      "label": "Choose city and character",
+      "doc": "The city choice screen runs in its network variant. The menu backdrop is removed first.",
+      "machine": "ui-d2-choose-city-dialog"
+    },
+    {
+      "id": "prepared",
+      "label": "Session prepared",
+      "kind": "final",
+      "doc": "The session record names the host player, the player count and the server port, and is published with slot state 0x3f. The save path for the network game is set."
+    },
+    {
+      "id": "cancelled",
+      "label": "Back to the menu",
+      "kind": "final",
+      "doc": "The screen is cleared and the menu backdrop picture (resource 0x797) is put back."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "count",
+      "event": "host",
+      "calls": [
+        "d2_ChoosePlayerCount"
+      ],
+      "doc": "The player chose to host a network game.",
+      "src": "d2_HostNetworkGame.c:46"
+    },
+    {
+      "from": "count",
+      "to": "city",
+      "event": "closed",
+      "guard": "count_ok",
+      "calls": [
+        "d2_ClearBackdropResource",
+        "d2_RunChooseCityDialog"
+      ],
+      "doc": "The player count was confirmed.",
+      "src": "d2_HostNetworkGame.c:48"
+    },
+    {
+      "from": "count",
+      "to": "cancelled",
+      "event": "closed",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_SetBackdropResource"
+      ],
+      "doc": "The player count dialog was cancelled.",
+      "src": "d2_HostNetworkGame.c:74"
+    },
+    {
+      "from": "city",
+      "to": "prepared",
+      "event": "closed",
+      "guard": "city_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetViewport"
+      ],
+      "doc": "City and character were confirmed. The host address is set to 127.0.0.1, client mode flag 0x10 (hosting) is set and the 3D viewport is restored.",
+      "src": "d2_HostNetworkGame.c:49"
+    },
+    {
+      "from": "city",
+      "to": "cancelled",
+      "event": "closed",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ClearSurface",
+        "d2_SetBackdropResource"
+      ],
+      "doc": "The city choice was cancelled.",
+      "src": "d2_HostNetworkGame.c:74"
+    }
+  ],
+  "notes": [
+    "The function exists in GOLD only (RELOC, 370 bytes). The add-on editions host through d2_RunLoadNetworkGameDialog and related menu code.",
+    "Reading client mode flag 0x10 as hosting is inferred from this function only."
+  ]
+}

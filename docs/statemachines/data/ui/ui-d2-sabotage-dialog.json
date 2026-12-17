@@ -1,0 +1,348 @@
+{
+  "id": "ui-d2-sabotage-dialog",
+  "title": "Sabotage order dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal confirmation for sabotaging a building. It computes the price, runs seven prechecks that return 0 (five of them with a message box), then shows a scroll form with one order entry. Choosing the entry sends action 0x19 and closes with result 1.",
+  "sources": [
+    {
+      "function": "d2_RunSabotageDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSabotageDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005bf0d0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "record is not null and word record+0x27 is not 0xffff."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock accepts the price for the local player."
+    },
+    {
+      "name": "discount",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckPrivilege(0x1b, local slot) has bit 2. The price is halved."
+    },
+    {
+      "name": "already_ordered",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of type 0x19 by the local player already has field +0xac equal to the building id."
+    },
+    {
+      "name": "blocked_4b",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HasNoActiveEvent04b returns 0."
+    },
+    {
+      "name": "blocked_2e",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HasNoActiveAction0x2e returns 0."
+    },
+    {
+      "name": "blocked_62",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HasNoActiveAction0x62 returns 0."
+    },
+    {
+      "name": "blocked_88",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_HasNoActiveAction0x88 returns 0."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "5890": "0x1702 already ordered",
+        "5891": "0x1703",
+        "5892": "0x1704",
+        "5893": "0x1705",
+        "16543": "0x409f",
+        "5889": "0x1701 order confirmed"
+      },
+      "doc": "Text id of the message box shown, 0 for none."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value. 1 when the order was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSabotageDialog(obj, record)",
+      "doc": "The city map picker hands over the building the player chose for sabotage."
+    },
+    {
+      "id": "choose-order",
+      "label": "Order entry chosen",
+      "doc": "The player clicks the order line on the scroll. d2_DialogButtonAction equals 2 and d2_CurrentElementId is the list item of text 0x1700."
+    },
+    {
+      "id": "press-close",
+      "label": "Button action 1",
+      "doc": "The player presses the scroll's close control."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The sabotage order dialog is not shown. The player has just picked a target building on the city map."
+    },
+    {
+      "id": "precheck",
+      "label": "Prechecks",
+      "kind": "choice",
+      "doc": "The game checks whether the player may order this sabotage at all. Price = wealth of the local player's person * flt_0_02 + building value * flt_0_05, halved with the privilege."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player reads a scroll that names the target, its owner and the price, and can place the order or back out. Form misc_perga_rolle. Text 0x1700 carries the price, the owner and the building name. d2_DrawLawCandidateStatus draws the status block."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The scroll is gone. The caller learns whether the sabotage was ordered. d2_DestroyForm, returns result."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The sabotage is not possible. The player saw at most a message that explains why. Returns 0 without loading the form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "msgbox = 0",
+        "result = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSabotageDialog.c:51",
+      "doc": "The request starts with no message shown and no order placed."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!target_ok",
+      "src": "d2_RunSabotageDialog.c:52",
+      "doc": "There is no valid target or the building has no owner, so there is nobody to sabotage."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!can_pay",
+      "src": "d2_RunSabotageDialog.c:69",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_CalculateGebaeudeValue",
+        "gm_CheckPrivilege",
+        "gm_CheckEntityStock"
+      ],
+      "doc": "The player cannot afford the price. The dialog does not open and no message is shown here."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "already_ordered",
+      "actions": [
+        "msgbox = 0x1702"
+      ],
+      "src": "d2_RunSabotageDialog.c:78",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player already has a sabotage running against this building and is told so."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "blocked_4b",
+      "actions": [
+        "msgbox = 0x1703"
+      ],
+      "src": "d2_RunSabotageDialog.c:85",
+      "calls": [
+        "he_HasNoActiveEvent04b",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "A running event of type 0x4b blocks the sabotage and the player is told so. What that event is, is not named beyond its number."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "blocked_2e",
+      "actions": [
+        "msgbox = 0x1704"
+      ],
+      "src": "d2_RunSabotageDialog.c:93",
+      "calls": [
+        "he_HasNoActiveAction0x2e",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "A running action of type 0x2e blocks the sabotage and the player is told so. What that action is, is not named beyond its number."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "blocked_62",
+      "actions": [
+        "msgbox = 0x1705"
+      ],
+      "src": "d2_RunSabotageDialog.c:101",
+      "calls": [
+        "he_HasNoActiveAction0x62",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "A running action of type 0x62 on the building blocks the sabotage and the player is told so. What that action is, is not named beyond its number."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "blocked_88",
+      "actions": [
+        "msgbox = 0x409f"
+      ],
+      "src": "d2_RunSabotageDialog.c:106",
+      "calls": [
+        "he_HasNoActiveAction0x88",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "A running action of type 0x88 blocks the sabotage and the player is told so. What that action is, is not named beyond its number."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "d2_RunSabotageDialog.c:114",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_SetOverlayAnimation",
+        "io_AppendText",
+        "d2_GetWindowListItem",
+        "d2_DrawLawCandidateStatus"
+      ],
+      "doc": "All checks passed and the order scroll is shown."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSabotageDialog.c:134",
+      "doc": "The player backs out. No sabotage is ordered."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-close",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSabotageDialog.c:134",
+      "doc": "The player closes the scroll. No sabotage is ordered."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "choose-order",
+      "actions": [
+        "msgbox = 0x1701",
+        "result = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSabotageDialog.c:137",
+      "calls": [
+        "cm_SendLogAction",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd",
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player orders the sabotage. The order goes to the server and a confirmation message is shown. Packet: type 0x19, +8 local player entity id, +0xc id of d2_VisitedBuilding, +0x36 = 1, +0x58 building id, +0x7c price. Log tag sabotage."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSabotageDialog.c:133",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The scroll is destroyed and the result goes back to the caller."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunSabotageDialog.c:133",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    }
+  ],
+  "notes": [
+    "The loop is a while loop: main_RunFrameLoop runs before the first input check.",
+    "The packet buffer ev is also used for the 0x1705 message text, so the packet fields that the loop does not write keep whatever the stack held. The source comment records this as native behavior.",
+    "No credit move is sent here. The price travels in the packet at +0x7c.",
+    "GOLDTL and GOLDDETL are RELOC. functions.tsv has no GOLD entry for this function."
+  ]
+}

@@ -1,0 +1,225 @@
+{
+  "id": "ch-fade-action",
+  "title": "Fade action (kind 56)",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 56. It fades a character and its attached and low poly models in or out over 50 update ticks. A character that is not in the rendered scene and sector is switched at once. A fade in next to another character is postponed by a wait action.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateFade.c",
+      "function": "ch_UpdateFade",
+      "module": "GOLDTL",
+      "va": "0x0040ba30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_model",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character's node has model data (+0x1cc)."
+    },
+    {
+      "name": "rendered",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character scene id and sector (+0x2c, +0x30) equal ch_RenderSceneId and ch_RenderSectorId."
+    },
+    {
+      "name": "detached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Scene id (+0x2c) is -1."
+    },
+    {
+      "name": "fade_in",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entry parameter +0x30: 1 fades in, 0 fades out."
+    },
+    {
+      "name": "progress",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100,
+      "doc": "Elapsed part of the fade in percent: (ch_UpdateTime - start) * 2."
+    },
+    {
+      "name": "crowd_near",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Fading in inside the active scene with alpha below 0.1, flag 0x4000 clear and another character within 30 units."
+    },
+    {
+      "name": "visible",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Argument of the last ch_SetVisible call."
+    },
+    {
+      "name": "fading_flag",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character flag 0x40."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_UpdateFade()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    },
+    {
+      "id": "wait-done",
+      "label": "inserted wait removed",
+      "doc": "The short wait that postponed the fade has run out and was removed."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The fade action was queued and has not started."
+    },
+    {
+      "id": "fading",
+      "label": "Fading",
+      "value": "flag 0x40",
+      "doc": "The character and the models attached to it become more or less transparent each tick."
+    },
+    {
+      "id": "crowd-wait",
+      "label": "Postponed by a wait action",
+      "machine": "ch-wait-action",
+      "doc": "The fade in is postponed because another character stands at the same place."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The fade is complete or was skipped and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!has_model",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateFade.c:53",
+      "doc": "The character has no model to fade, so the action is dropped."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!rendered && !detached",
+      "actions": [
+        "visible = 0"
+      ],
+      "calls": [
+        "ch_SetVisible",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateFade.c:58",
+      "doc": "The character is not on screen and still belongs to the scene, so it is hidden at once without a fade."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!rendered",
+      "actions": [
+        "visible = fade_in"
+      ],
+      "calls": [
+        "ch_SetVisible",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateFade.c:61",
+      "doc": "The character is not on screen, so it is shown or hidden at once without a fade."
+    },
+    {
+      "from": "new",
+      "to": "fading",
+      "event": "tick",
+      "actions": [
+        "visible = 1",
+        "fading_flag = 1"
+      ],
+      "calls": [
+        "ch_SetVisible",
+        "d3_ChangeObjectTransparency"
+      ],
+      "doc": "Start time is ch_UpdateTime - 1. Flag 0x4000 is cleared. The first alpha step follows in the same call.",
+      "src": "ch_UpdateFade.c:66"
+    },
+    {
+      "from": "fading",
+      "to": "crowd-wait",
+      "event": "tick",
+      "guard": "crowd_near",
+      "calls": [
+        "ch_FindNearbyCharacters",
+        "ch_InsertAction"
+      ],
+      "doc": "The start time is reset, the found character gets flag 0x4000 and a wait action (kind 0x3b, 0x4b ticks) is inserted in front of this entry.",
+      "src": "ch_UpdateFade.c:91"
+    },
+    {
+      "from": "fading",
+      "to": "removed",
+      "event": "tick",
+      "guard": "progress >= 100",
+      "actions": [
+        "fading_flag = 0",
+        "visible = fade_in"
+      ],
+      "calls": [
+        "d3_ChangeObjectTransparency",
+        "ch_SetVisible",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "Alpha is reset to 0xff on all three models before the final visibility is set.",
+      "src": "ch_UpdateFade.c:107"
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "tick",
+      "calls": [
+        "d3_ChangeObjectTransparency"
+      ],
+      "src": "ch_UpdateFade.c:99",
+      "doc": "One fade step: the transparency moves toward the target."
+    },
+    {
+      "from": "crowd-wait",
+      "to": "fading",
+      "event": "wait-done",
+      "src": "ch_UpdateWait.c:15",
+      "doc": "The place is free again and the fade in starts."
+    }
+  ],
+  "notes": [
+    "Alpha is progress for a fade in and 1 - progress for a fade out, clamped to 0..1 and scaled to 255.",
+    "The end test is alpha == 0 or alpha == 255, so a fade in whose computed alpha is exactly 0 would also end and hide the character (ch_UpdateFade.c:118). The start offset of one tick avoids that on the first call."
+  ]
+}

@@ -1,0 +1,302 @@
+{
+  "id": "ui-d2-unterschlagung-dialog",
+  "title": "Unterschlagung (embezzlement) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Privilege action that embezzles a random share of the office income. An AI actor pays 4 action points and gets the money directly. A player actor (type byte 6) gets a confirmation form and, after accepting, waits for the command and sees the amount.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c",
+      "function": "d2_RunUnterschlagungDialog",
+      "module": "GOLDTL",
+      "va": "0x005d6c50",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "values": {
+        "3": "office of the actor",
+        "4": "office of another person"
+      },
+      "min": 0,
+      "max": 5,
+      "doc": "First int of the request record."
+    },
+    {
+      "name": "haveOther",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Request field +0x21c is not null (kind 4 only)."
+    },
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Actor type byte +2 equals 6."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 30,
+      "doc": "Actor action points (+0x194)."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(actor, 4) != 0."
+    },
+    {
+      "name": "acked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(handle) != 0."
+    },
+    {
+      "name": "taken",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Money transfer and bit 0x400000 in field 0x1c8 were requested."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn2",
+      "label": "Button action 2 (accept)",
+      "doc": "The player presses the confirm button (dialog button action 2)."
+    },
+    {
+      "id": "btn1",
+      "label": "Button action 1 (cancel)",
+      "doc": "The player presses the cancel button (dialog button action 1)."
+    },
+    {
+      "id": "step",
+      "label": "cm_StepCommandQueue pass",
+      "doc": "One pass of the client command queue while the dialog waits for the server."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry",
+      "doc": "An office holder uses the privilege to embezzle from the office income."
+    },
+    {
+      "id": "ret60",
+      "label": "Returned 0x60: bad request",
+      "kind": "final",
+      "doc": "The request does not describe a usable office action. Code 0x60 tells the privilege system the call was invalid."
+    },
+    {
+      "id": "ret20",
+      "label": "Returned 0x20: AI lacks action points",
+      "kind": "final",
+      "doc": "A computer controlled character tried this privilege without enough action points. Code 0x20 tells the privilege system the action failed for that reason."
+    },
+    {
+      "id": "ai-done",
+      "label": "AI path done",
+      "doc": "Returns the local result, which is still 0.",
+      "kind": "final"
+    },
+    {
+      "id": "open",
+      "label": "Form privillegien\\unterschlagung open",
+      "doc": "Text 0x1dc2. Loop flags 0x657c7."
+    },
+    {
+      "id": "wait",
+      "label": "Waiting for command status",
+      "doc": "The request went to the server and the game blocks here until the server reports a status for it."
+    },
+    {
+      "id": "msg",
+      "label": "Message 0x1dc3 with the amount",
+      "doc": "The player is told how much money was embezzled."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Unterschlagung (embezzlement) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "ret60",
+      "event": "call",
+      "guard": "(kind != 3 && kind != 4) || (kind == 4 && !haveOther)",
+      "actions": [
+        "result = 0x60"
+      ],
+      "src": "0x005d6e8f",
+      "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused."
+    },
+    {
+      "from": "entry",
+      "to": "ret20",
+      "event": "call",
+      "guard": "!human && points < 4",
+      "actions": [
+        "result = 0x20"
+      ],
+      "calls": [
+        "amt_ProcessPrivilegeIncome",
+        "gm_RandomMod"
+      ],
+      "src": "0x005d6cf1",
+      "doc": "A computer controlled office holder lacks the action points this privilege costs, so nothing happens."
+    },
+    {
+      "from": "entry",
+      "to": "ai-done",
+      "event": "call",
+      "guard": "!human",
+      "actions": [
+        "taken = 1",
+        "result = 0"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x005d6d12",
+      "doc": "A computer controlled office holder takes the money at once and pays 4 action points."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "calls": [
+        "amt_ProcessPrivilegeIncome",
+        "gm_RandomMod",
+        "d2_LoadForm"
+      ],
+      "src": "0x005d6d54",
+      "doc": "The player is asked whether to embezzle."
+    },
+    {
+      "from": "open",
+      "to": "wait",
+      "event": "btn2",
+      "guard": "blockerOk",
+      "actions": [
+        "taken = 1"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x005d6dad",
+      "doc": "The player agrees and has the 4 action points; the money moves and the privilege is marked as used."
+    },
+    {
+      "from": "wait",
+      "to": "wait",
+      "event": "step",
+      "guard": "!acked",
+      "calls": [
+        "cm_StepCommandQueue"
+      ],
+      "src": "0x005d6dfc",
+      "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
+    },
+    {
+      "from": "wait",
+      "to": "msg",
+      "event": "step",
+      "guard": "acked",
+      "actions": [
+        "result = 0x90"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "0x005d6e25",
+      "doc": "The server confirmed and the player sees the amount."
+    },
+    {
+      "from": "msg",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x005d6e40",
+      "doc": "The player closes the message; code 0x90 reports the privilege as carried out."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x005d6e3b",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x005d6e53",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "The amount is (gm_RandomMod(0xb0) + 0x19) * the float at 0x664138 * the income value filled by amt_ProcessPrivilegeIncome.",
+    "When the action blocker refuses, the accept button does nothing and the form stays open.",
+    "GOLD (0x005ca9b0) is 589 bytes, one byte shorter; not compared."
+  ],
+  "findings": [
+    "Native check for request kind 4 is a null test of field +0x21c (0x005d6ca1); the C body in the repository compares with 2 there, so the C is wrong at that point."
+  ]
+}

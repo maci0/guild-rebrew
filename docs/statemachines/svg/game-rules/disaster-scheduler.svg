@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1356 710" width="1356" height="710" role="img" aria-labelledby="t d" data-machine="disaster-scheduler" data-body="0 74 1356 636">
+<title id="t">Random disaster scheduler</title><desc id="d">Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1356" height="710" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · game-rules · 7 states · 16 transitions</text>
+<text class="fa-title" x="24" y="53">Random disaster scheduler</text>
+<line class="fa-rule" x1="24" y1="66" x2="662" y2="66"/><line class="fa-rule" x1="694" y1="66" x2="1332" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="678.0" cy="66.0" r="7"/><circle cx="678.0" cy="66.0" r="2.4"/><line x1="685.0" y1="66.0" x2="688.0" y2="66.0"/><line x1="682.9" y1="70.9" x2="685.1" y2="73.1"/><line x1="678.0" y1="73.0" x2="678.0" y2="76.0"/><line x1="673.1" y1="70.9" x2="670.9" y2="73.1"/><line x1="671.0" y1="66.0" x2="668.0" y2="66.0"/><line x1="673.1" y1="61.1" x2="670.9" y2="58.9"/><line x1="678.0" y1="59.0" x2="678.0" y2="56.0"/><line x1="682.9" y1="61.1" x2="685.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1269.0,160.0 C1269.0,160.0 1269.0,182.0 1269.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1269.0,160.0 C1269.0,160.0 1269.0,182.0 1269.0,206.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1269.0,250.0 C964.0,281.0 964.0,295.5 964.0,305.6 C964.0,315.7 964.0,321.3 964.0,327.0 C964.0,332.7 964.0,338.3 964.0,348.4 C964.0,358.5 964.0,373.0 811.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1269.0,250.0 C964.0,281.0 964.0,295.5 964.0,305.6 C964.0,315.7 964.0,321.3 964.0,327.0 C964.0,332.7 964.0,338.3 964.0,348.4 C964.0,358.5 964.0,373.0 811.0,402.0"/>
+<rect class="fa-lbg" x="908.0" y="310.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="963.5" y="324.0" text-anchor="middle">init</text>
+<text class="fa-ac" x="963.5" y="338.0" text-anchor="middle">/ enabled = 1 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M695.0,402.0 C115.0,373.0 115.0,358.5 115.0,346.0 C115.0,333.5 115.0,323.0 115.0,312.5 C115.0,302.0 115.0,291.5 115.0,269.8 C115.0,248.0 115.0,215.0 115.0,193.8 C115.0,172.7 115.0,163.3 115.0,154.0 C115.0,144.7 115.0,135.3 115.0,123.4 C115.0,111.5 115.0,97.0 578.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M695.0,402.0 C115.0,373.0 115.0,358.5 115.0,346.0 C115.0,333.5 115.0,323.0 115.0,312.5 C115.0,302.0 115.0,291.5 115.0,269.8 C115.0,248.0 115.0,215.0 115.0,193.8 C115.0,172.7 115.0,163.3 115.0,154.0 C115.0,144.7 115.0,135.3 115.0,123.4 C115.0,111.5 115.0,97.0 578.0,68.0"/>
+<rect class="fa-lbg" x="24.0" y="204.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="114.5" y="218.0" text-anchor="middle">round</text>
+<text class="fa-gd" x="114.5" y="232.0" text-anchor="middle">[meter + gain &gt; threshold]</text>
+<text class="fa-ac" x="114.5" y="246.0" text-anchor="middle">/ meter += gain …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M666.0,416.7 C656.0,416.7 653.0,420.3 653.0,424.0 C653.0,427.7 656.0,431.3 666.0,431.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M666.0,416.7 C656.0,416.7 653.0,420.3 653.0,424.0 C653.0,427.7 656.0,431.3 666.0,431.3"/>
+<rect class="fa-lbg" x="539.0" y="407.0" width="111" height="34" rx="4"/>
+<text class="fa-ev" x="594.5" y="421.0" text-anchor="middle">round</text>
+<text class="fa-ac" x="594.5" y="435.0" text-anchor="middle">/ meter += gain</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M643.0,68.0 C643.0,97.0 643.0,112.7 643.0,125.9 C643.0,139.0 643.0,149.5 643.0,160.2 C643.0,171.0 643.0,182.0 725.0,205.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M643.0,68.0 C643.0,97.0 643.0,112.7 643.0,125.9 C643.0,139.0 643.0,149.5 643.0,160.2 C643.0,171.0 643.0,182.0 725.0,205.3"/>
+<rect class="fa-lbg" x="559.0" y="126.0" width="168" height="34" rx="4"/>
+<text class="fa-gd" x="643.0" y="140.0" text-anchor="middle">[last == 0 || last &gt;= 4]</text>
+<text class="fa-ac" x="643.0" y="154.0" text-anchor="middle">/ last = 3</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M611.0,68.0 C438.0,97.0 438.0,111.5 438.0,123.4 C438.0,135.3 438.0,144.7 438.0,156.3 C438.0,168.0 438.0,182.0 438.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,68.0 C438.0,97.0 438.0,111.5 438.0,123.4 C438.0,135.3 438.0,144.7 438.0,156.3 C438.0,168.0 438.0,182.0 438.0,206.0"/>
+<rect class="fa-lbg" x="395.0" y="126.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="437.5" y="140.0" text-anchor="middle">[pick == 1]</text>
+<text class="fa-ac" x="437.5" y="154.0" text-anchor="middle">/ last = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M709.0,68.0 C1065.0,97.0 1065.0,111.5 1065.0,123.4 C1065.0,135.3 1065.0,144.7 1065.0,156.3 C1065.0,168.0 1065.0,182.0 1065.0,206.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M709.0,68.0 C1065.0,97.0 1065.0,111.5 1065.0,123.4 C1065.0,135.3 1065.0,144.7 1065.0,156.3 C1065.0,168.0 1065.0,182.0 1065.0,206.0"/>
+<rect class="fa-lbg" x="1022.0" y="126.0" width="85" height="34" rx="4"/>
+<text class="fa-gd" x="1064.5" y="140.0" text-anchor="middle">[pick == 2]</text>
+<text class="fa-ac" x="1064.5" y="154.0" text-anchor="middle">/ last = 2</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M676.0,68.0 C781.0,97.0 781.0,111.5 781.0,123.4 C781.0,135.3 781.0,144.7 781.0,156.3 C781.0,168.0 781.0,182.0 781.0,205.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M676.0,68.0 C781.0,97.0 781.0,111.5 781.0,123.4 C781.0,135.3 781.0,144.7 781.0,156.3 C781.0,168.0 781.0,182.0 781.0,205.3"/>
+<rect class="fa-lbg" x="741.0" y="133.0" width="79" height="20" rx="4"/>
+<text class="fa-ac" x="780.5" y="147.0" text-anchor="middle">/ last = 3</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M323.0,220.7 C313.0,220.7 310.0,224.3 310.0,228.0 C310.0,231.7 313.0,235.3 323.0,235.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M323.0,220.7 C313.0,220.7 310.0,224.3 310.0,228.0 C310.0,231.7 313.0,235.3 323.0,235.3"/>
+<rect class="fa-lbg" x="235.0" y="211.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="271.0" y="225.0" text-anchor="middle">round</text>
+<text class="fa-gd" x="271.0" y="239.0" text-anchor="middle">[running]</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M438.0,250.0 C654.0,281.0 654.0,295.5 654.0,305.6 C654.0,315.7 654.0,321.3 654.0,327.0 C654.0,332.7 654.0,338.3 654.0,348.4 C654.0,358.5 654.0,373.0 724.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M438.0,250.0 C654.0,281.0 654.0,295.5 654.0,305.6 C654.0,315.7 654.0,321.3 654.0,327.0 C654.0,332.7 654.0,338.3 654.0,348.4 C654.0,358.5 654.0,373.0 724.0,402.0"/>
+<rect class="fa-lbg" x="611.0" y="310.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="653.5" y="324.0" text-anchor="middle">round</text>
+<text class="fa-ac" x="653.5" y="338.0" text-anchor="middle">/ meter = 0</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M954.0,220.7 C944.0,220.7 941.0,224.3 941.0,228.0 C941.0,231.7 944.0,235.3 954.0,235.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M954.0,220.7 C944.0,220.7 941.0,224.3 941.0,228.0 C941.0,231.7 944.0,235.3 954.0,235.3"/>
+<rect class="fa-lbg" x="866.0" y="211.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="902.0" y="225.0" text-anchor="middle">round</text>
+<text class="fa-gd" x="902.0" y="239.0" text-anchor="middle">[running]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1065.0,250.0 C852.0,281.0 852.0,295.5 852.0,305.6 C852.0,315.7 852.0,321.3 852.0,327.0 C852.0,332.7 852.0,338.3 852.0,348.4 C852.0,358.5 852.0,373.0 782.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1065.0,250.0 C852.0,281.0 852.0,295.5 852.0,305.6 C852.0,315.7 852.0,321.3 852.0,327.0 C852.0,332.7 852.0,338.3 852.0,348.4 C852.0,358.5 852.0,373.0 782.0,402.0"/>
+<rect class="fa-lbg" x="809.0" y="310.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="851.5" y="324.0" text-anchor="middle">round</text>
+<text class="fa-ac" x="851.5" y="338.0" text-anchor="middle">/ meter = 0</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M670.0,220.0 C660.0,220.0 657.0,223.7 657.0,227.3 C657.0,231.0 660.0,234.7 670.0,234.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M670.0,220.0 C660.0,220.0 657.0,223.7 657.0,227.3 C657.0,231.0 660.0,234.7 670.0,234.7"/>
+<rect class="fa-lbg" x="582.0" y="210.3" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="618.0" y="224.3" text-anchor="middle">round</text>
+<text class="fa-gd" x="618.0" y="238.3" text-anchor="middle">[running]</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M753.0,249.3 C753.0,281.0 753.0,304.0 753.0,327.0 C753.0,350.0 753.0,373.0 753.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M753.0,249.3 C753.0,281.0 753.0,304.0 753.0,327.0 C753.0,350.0 753.0,373.0 753.0,402.0"/>
+<rect class="fa-lbg" x="710.0" y="310.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="752.5" y="324.0" text-anchor="middle">round</text>
+<text class="fa-ac" x="752.5" y="338.0" text-anchor="middle">/ meter = 0</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M724.0,446.0 C724.0,468.0 724.0,487.5 724.0,507.0 C724.0,526.5 724.0,546.0 724.0,568.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M724.0,446.0 C724.0,468.0 724.0,487.5 724.0,507.0 C724.0,526.5 724.0,546.0 724.0,568.0"/>
+<rect class="fa-lbg" x="675.0" y="490.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="724.0" y="504.0" text-anchor="middle">disable</text>
+<text class="fa-ac" x="724.0" y="518.0" text-anchor="middle">/ enabled = 0</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M761.0,568.0 C836.0,546.0 836.0,535.0 836.0,526.7 C836.0,518.3 836.0,512.7 836.0,507.0 C836.0,501.3 836.0,495.7 836.0,487.3 C836.0,479.0 836.0,468.0 782.0,446.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M761.0,568.0 C836.0,546.0 836.0,535.0 836.0,526.7 C836.0,518.3 836.0,512.7 836.0,507.0 C836.0,501.3 836.0,495.7 836.0,487.3 C836.0,479.0 836.0,468.0 782.0,446.0"/>
+<rect class="fa-lbg" x="787.0" y="490.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="836.0" y="504.0" text-anchor="middle">enable</text>
+<text class="fa-ac" x="836.0" y="518.0" text-anchor="middle">/ enabled = 1</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M687.0,582.7 C677.0,582.7 674.0,586.3 674.0,590.0 C674.0,593.7 677.0,597.3 687.0,597.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,582.7 C677.0,582.7 674.0,586.3 674.0,590.0 C674.0,593.7 677.0,597.3 687.0,597.3"/>
+<rect class="fa-lbg" x="623.0" y="580.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="647.0" y="594.0" text-anchor="middle">round</text>
+</g>
+<circle class="fa-dot" cx="1269" cy="152" r="6"/>
+<g class="fa-state fa-initial" data-id="unset">
+<rect x="1205" y="206" width="127" height="44" rx="22"/>
+<text x="1268.5" y="233" text-anchor="middle">Not set up</text>
+</g>
+<g class="fa-state" data-id="charging">
+<rect x="666" y="402" width="174" height="44" rx="22"/>
+<text x="753" y="429" text-anchor="middle">0 Meter charging</text>
+</g>
+<g class="fa-state fa-choice" data-id="pick">
+<rect x="545" y="24" width="197" height="44" rx="22"/>
+<text x="643.5" y="51" text-anchor="middle">Choose the disaster</text>
+</g>
+<g class="fa-state" data-id="plague">
+<rect x="323" y="206" width="229" height="44" rx="22"/>
+<text x="437.5" y="233" text-anchor="middle">1 Pest (plague) running</text>
+</g>
+<g class="fa-state" data-id="fire">
+<rect x="954" y="206" width="221" height="44" rx="22"/>
+<text x="1064.5" y="233" text-anchor="middle">2 Brand (fire) running</text>
+</g>
+<g class="fa-state" data-id="storm">
+<rect x="670" y="205.33333333333334" width="166" height="44" rx="22"/>
+<text x="753" y="232.33333333333334" text-anchor="middle">3 Storm running</text>
+</g>
+<g class="fa-state" data-id="off">
+<rect x="687" y="568" width="111" height="44" rx="22"/>
+<text x="742.5" y="595" text-anchor="middle">Disabled</text>
+</g>
+</g></svg>

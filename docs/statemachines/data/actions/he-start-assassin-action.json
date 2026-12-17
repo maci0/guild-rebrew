@@ -1,0 +1,133 @@
+{
+  "id": "he-start-assassin-action",
+  "title": "Assassin: create decision (kind 0x99)",
+  "level": 4,
+  "parent": "action-assassin",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the assassin action. A house may run one assassin at a time; the survivor requests an ASSASSIN character and is armed. Create step of the parent machine action-assassin.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAssassinAction.c",
+      "function": "he_StartAssassinAction",
+      "module": "GOLDTL",
+      "va": "0x00576b40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "house_has_assassin",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x99 record of the same house exists."
+    },
+    {
+      "name": "freed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the handler called he_FreeAction on the record."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "freed-duplicate",
+      "label": "Cancel sent and freed",
+      "kind": "final",
+      "doc": "The house already has an assassin under way, so the new order is discarded and the player is told. Text 0x3ff7 goes to the acting house; cm_SendSetHE(-1) and he_FreeAction run in the same call.",
+      "value": "-1"
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested: assassin ordered",
+      "kind": "final",
+      "doc": "The assassin has been ordered: a new ASSASSIN character is being spawned and the per-step handler takes over a minute later. Stamps +0x44 and +0x52 = now, due + 1 minute, f_cc = command id of cm_SendAllocCharacter(0xd, f_b0, -1, 0x2d, 0, 0, \"ASSASSIN\").",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartAssassinAction.c:24",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "freed-duplicate",
+      "event": "create",
+      "guard": "house_has_assassin",
+      "actions": [
+        "requested_state = -1",
+        "freed = 1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "he_PostEntityMessage",
+        "cm_SendSetHE",
+        "he_FreeAction"
+      ],
+      "src": "he_StartAssassinAction.c:28",
+      "doc": "Each house may have only one assassin contract at a time; the extra one is refused with a message."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendAllocCharacter",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAssassinAction.c:43",
+      "doc": "The contract is accepted and the game asks for the assassin character to be created."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x99; the per-step handler is he_RunAssassinAction, which owns the states after this decision."
+  ]
+}

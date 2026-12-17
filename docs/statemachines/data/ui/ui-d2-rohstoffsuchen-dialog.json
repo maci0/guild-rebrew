@@ -1,0 +1,350 @@
+{
+  "id": "ui-d2-rohstoffsuchen-dialog",
+  "title": "Rohstoffsuchen dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog HANDEL_SUCHEN that sends workers out to search for a raw material (Rohstoff). It offers two or three goods buttons, relabels them every frame with the number of running searches, and on a click sends action 0x8c and waits for the command status before the loop continues.",
+  "sources": [
+    {
+      "function": "d2_RunRohstoffsuchenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058d5f0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+    },
+    {
+      "name": "category_1f",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building prototype category byte equals 0x1f. Goods are then 0x293, 0x294, 0x295 instead of 0x225, 0x226, 0x227, and the texts 0x421e to 0x4220 replace 0x4128 to 0x412a."
+    },
+    {
+      "name": "level_ge_2",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Prototype byte +0x247 is 2 or more. Adds the third goods button."
+    },
+    {
+      "name": "has_workers",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one entity slot has a nonzero byte at id field +0x184. Up to four of their ids go into the packet."
+    },
+    {
+      "name": "send_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_SendCopyEntityData returned a command handle other than -1."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(handle) is nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "good",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "doc": "Index of the goods button that was sent last."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of search orders sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The message box with text g_14b556c (no worker available) was shown."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRohstoffsuchenDialog(gebaeude)",
+      "doc": "The player chose Rohstoffe suchen (search for raw materials) in a building."
+    },
+    {
+      "id": "press-good-0",
+      "label": "First goods button pressed",
+      "doc": "The player picks the first raw material."
+    },
+    {
+      "id": "press-good-1",
+      "label": "Second goods button pressed",
+      "doc": "The player picks the second raw material."
+    },
+    {
+      "id": "press-good-2",
+      "label": "Third goods button pressed",
+      "doc": "The player picks the third raw material, which only higher level buildings offer."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI. Only tested in a frame without a button action."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x677c7 in the dialog loop, 0x20007 while waiting for the command."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The raw material search dialog is not shown."
+    },
+    {
+      "id": "precheck",
+      "label": "Owner check",
+      "kind": "choice",
+      "doc": "The game checks whether the player may give orders in this building."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the building's stock and one button per raw material that workers can be sent to look for. Each button tells how many search parties are already out. Each frame: d2_SyncWareProduktionSlotGrid, d2_RefreshWorkshopInventoryGrids, recount of action 0x8c records per good, button labels from the counts (one, several, none)."
+    },
+    {
+      "id": "order",
+      "label": "Build order",
+      "kind": "choice",
+      "doc": "The player picked a raw material and the game looks for workers to send. Packet: type 0x8c, flag 1, owner entity id, building id, game time, good id, four worker ids padded with -1."
+    },
+    {
+      "id": "wait-command",
+      "label": "Wait for command status",
+      "doc": "The order is on its way to the server. The dialog is frozen until the server acknowledges it. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and the normal building view and HUD are back. sv_ClearObjectSelection, d2_RestoreHudAfterDialog, d2_DestroyForm, then a tail jump to d3_EndCameraAndUiMode."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The player is not allowed to give orders here, so the dialog never opened. Returns before a form is loaded."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "good = -1",
+        "sent = 0",
+        "msgbox = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x0058d5f0",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The dialog starts and looks up the building's storage."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "owner_blocked",
+      "src": "0x0058d69d",
+      "calls": [
+        "d2_CheckOwnerBlocked"
+      ],
+      "doc": "The owner check failed, for example because the building is not under the player's control."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "src": "0x0058d713",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_DrawPanelFrame",
+        "io_AppendText",
+        "d2_InitPlayerBar",
+        "d2_ResetBuildingUiSlots",
+        "d2_AddElementToWindow",
+        "d2_SetControlText",
+        "d2_SetElementEnabled",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The dialog opens with two or three raw material buttons, depending on the building level."
+    },
+    {
+      "from": "open",
+      "to": "order",
+      "event": "press-good-0",
+      "actions": [
+        "good = 0"
+      ],
+      "src": "0x0058da56",
+      "doc": "The player orders a search for the first raw material."
+    },
+    {
+      "from": "open",
+      "to": "order",
+      "event": "press-good-1",
+      "actions": [
+        "good = 1"
+      ],
+      "src": "0x0058da56",
+      "doc": "The player orders a search for the second raw material."
+    },
+    {
+      "from": "open",
+      "to": "order",
+      "event": "press-good-2",
+      "guard": "level_ge_2",
+      "actions": [
+        "good = 2"
+      ],
+      "src": "0x0058da56",
+      "doc": "The player orders a search for the third raw material."
+    },
+    {
+      "from": "order",
+      "to": "open",
+      "guard": "!has_workers",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x0058db1d",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "No worker is free to go, so the player gets a message and nothing is sent."
+    },
+    {
+      "from": "order",
+      "to": "open",
+      "guard": "!send_ok",
+      "actions": [
+        "sent++"
+      ],
+      "src": "0x0058db30",
+      "calls": [
+        "cm_SendCopyEntityData",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The order was handed over but no acknowledgement can be awaited, so the dialog continues at once. Handle -1 skips the wait. main_LoopFlags is still set to 0x677c7."
+    },
+    {
+      "from": "order",
+      "to": "wait-command",
+      "actions": [
+        "sent++"
+      ],
+      "src": "0x0058db24",
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The search order with up to four workers is sent to the server."
+    },
+    {
+      "from": "wait-command",
+      "to": "open",
+      "event": "frame",
+      "guard": "cmd_done",
+      "src": "0x0058db3d",
+      "calls": [
+        "cm_GetCommandStatus",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "The server acknowledged the order and the player can use the dialog again. main_LoopFlags is set back to 0x677c7."
+    },
+    {
+      "from": "wait-command",
+      "to": "wait-command",
+      "event": "frame",
+      "src": "0x0058db45",
+      "calls": [
+        "cm_GetCommandStatus",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The acknowledgement is still missing, so the game keeps running frames without dialog input."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x0058db7f",
+      "doc": "The player dismisses the dialog."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x0058dba3",
+      "calls": [
+        "sv_ClearObjectSelection",
+        "d2_RestoreHudAfterDialog",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog is destroyed, the HUD is restored and the camera mode ends."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x0058dba3",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing of 0x0058d5f0 (0x0058d5f0 to 0x0058dbcb). The C body was used for names only.",
+    "The status poll is tested before the first inner frame, so a command that is already done costs no frame. The model needs one frame event for it.",
+    "The per frame label refresh (0x0058d92a to 0x0058da2d) changes no control flow. A button stays enabled while searches for its good are running.",
+    "functions.tsv has no GOLD entry for this function. GOLDDETL 0x005732b0 was not read."
+  ],
+  "findings": [
+    "Native differences from the C body: the first he_StartHandlungSearch call passes 2 as its first argument (the C passes the button count), and the third good for a building that is not category 0x1f is the constant 0x227."
+  ]
+}

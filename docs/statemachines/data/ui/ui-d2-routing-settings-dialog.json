@@ -1,0 +1,250 @@
+{
+  "id": "ui-d2-routing-settings-dialog",
+  "title": "Route settings dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal settings dialog of a trade route. A five step gauge edits byte p+0x31, one button toggles byte p+0x33 through a set attribute command, one button clears all route points and one closes. On exit a changed gauge value is sent to the server.",
+  "sources": [
+    {
+      "function": "d2_RunRoutingSettingsDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunRoutingSettingsDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004bf8e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode33",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte p+0x33. Selects the mode text 0x42ec + value and the toggle button label g_14b5ed8[value]. The dialog only sends the inverted value. The record changes when the command is applied."
+    },
+    {
+      "name": "gauge_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_GetControlValue(list) differs from byte p+0x31 when the loop ends."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "d2_DialogCloseRequested. The clear button writes 2."
+    },
+    {
+      "name": "route_cleared",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The route point list was freed and rebuilt with one point."
+    },
+    {
+      "name": "toggle_sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of set attribute commands sent for p+0x33."
+    },
+    {
+      "name": "gauge_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A set attribute command for p+0x31 was sent on exit."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunRoutingSettingsDialog(p, arg)",
+      "doc": "The player opened the settings of a trade route."
+    },
+    {
+      "id": "press-ok",
+      "label": "Button ids[0] pressed",
+      "doc": "The player confirms with the first button."
+    },
+    {
+      "id": "press-clear",
+      "label": "Button ids[1] pressed",
+      "doc": "The player presses the button that deletes the planned route points."
+    },
+    {
+      "id": "press-toggle",
+      "label": "Button ids[2] pressed",
+      "doc": "The player presses the mode switch button."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the general cancel gesture of the 2D UI."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the game ran (input, rendering, network) and control came back to the dialog. Frame mask 0x657c7."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The route settings dialog is not shown."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player edits a trade route: a five step slider, a two way mode switch, a button that clears the route and a button that closes. Form s_681730. Window 1 shows text 0x42e2, window 2 holds the gauge (range 0 to 4, flags 0x82, five step labels), window 3 the three buttons, window 4 the mode text, redrawn every frame."
+    },
+    {
+      "id": "commit",
+      "label": "Commit gauge",
+      "kind": "choice",
+      "doc": "The dialog is closing and checks whether the player moved the slider."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone. Changed settings are on their way to the server. d2_DestroyForm and io_ClearInputState."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "route_cleared = 0",
+        "toggle_sent = 0",
+        "gauge_sent = 0"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:60",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_CreateButtonRow",
+        "d2_SetElementValue",
+        "d2_SetValueGaugeFlags",
+        "d2_SetValueGaugeStepLabels"
+      ],
+      "doc": "The form is built with the current slider step and the current mode text of the route."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-ok",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:77",
+      "doc": "The player is done with the settings."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:77",
+      "doc": "The player leaves the dialog. Slider changes are still committed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-clear",
+      "actions": [
+        "route_cleared = 1",
+        "close_requested = 2"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:83",
+      "calls": [
+        "rt_FreeRoutePoints",
+        "d2_ClearRoutePointSlot",
+        "d2_ResetRouteRadioGroup",
+        "rt_AllocRoutePoint",
+        "d2_AddRoutePointMarker",
+        "d2_SelectRadioGroup"
+      ],
+      "doc": "All planned stops of the route are thrown away and the route starts again from its first point. The dialog closes with the special close code 2 so the caller can react. Frees d2_ActiveRouteListHead, clears the eight radio slots, sets d2_RouteRadioSlotCount to 0 and allocates a new first point from p+0x1c and p+2."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press-toggle",
+      "actions": [
+        "mode33 = !mode33",
+        "toggle_sent++"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:101",
+      "calls": [
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute"
+      ],
+      "doc": "The route mode flips between its two values. The change is sent to the server at once. What the two modes mean is not named in the code."
+    },
+    {
+      "from": "open",
+      "to": "commit",
+      "event": "frame",
+      "guard": "close_requested != 0",
+      "src": "d2_RunRoutingSettingsDialog.c:76",
+      "doc": "The dialog was asked to close and goes on to commit the slider."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunRoutingSettingsDialog.c:76",
+      "doc": "Nothing asked for a close, so the dialog stays on screen for another frame."
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "guard": "gauge_changed",
+      "actions": [
+        "gauge_sent = 1"
+      ],
+      "src": "d2_RunRoutingSettingsDialog.c:110",
+      "calls": [
+        "d2_GetControlValue",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendCommandSyncField",
+        "cm_SendSetAttribute",
+        "d2_DestroyForm",
+        "io_ClearInputState"
+      ],
+      "doc": "The player moved the slider, so the new step is sent to the server before the form is destroyed."
+    },
+    {
+      "from": "commit",
+      "to": "closed",
+      "src": "d2_RunRoutingSettingsDialog.c:118",
+      "calls": [
+        "d2_DestroyForm",
+        "io_ClearInputState"
+      ],
+      "doc": "The slider is unchanged, so nothing is sent and the form is destroyed."
+    }
+  ],
+  "notes": [
+    "The loop is a while loop: main_RunFrameLoop runs before the first input check.",
+    "GOLD includes d2_gold_gauge_calls.h for the gauge helpers. The control flow in the source is the same for GOLD, GOLDDETL and GOLDTL, all RELOC.",
+    "The meaning of the gauge steps and of byte p+0x33 is not named in this file. The labels come from g_14b5eb4 to g_14b5ec4 and g_14b5ed8."
+  ]
+}

@@ -1,0 +1,358 @@
+{
+ "id": "ui-d2-fest-invitation",
+ "title": "Fest (feast at the residence) invitation",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Plans a feast at the player's residence in three steps: pick the first feast option, pick the second option if the residence has object 0x18, then choose up to four guests and send the invitations. If a feast (action 0x37) is already planned for the residence, only its summary is shown.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c",
+   "function": "d2_ShowFestInvitation",
+   "module": "GOLDTL",
+   "va": "0x005c18e0",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "planned",
+   "role": "input",
+   "type": "bool",
+   "init": 0,
+   "doc": "An action 0x37 already exists for this residence."
+  },
+  {
+   "name": "hasExtra",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_QueryEntities(residence, 1, 0, 0x18) found the object that unlocks the second option list."
+  },
+  {
+   "name": "guests",
+   "role": "internal",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 4,
+   "doc": "Number of chosen guests."
+  },
+  {
+   "name": "pickOk",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_OpenTargetPicker returned a person."
+  },
+  {
+   "name": "opt1",
+   "role": "output",
+   "type": "int",
+   "init": 6,
+   "doc": "First option, stored in invitation field 0x2c. Option names are texts 0x1773 to 0x1778."
+  },
+  {
+   "name": "opt2",
+   "role": "output",
+   "type": "int",
+   "init": 5,
+   "doc": "Second option, stored in field 0x2d. Option names are texts 0x177a to 0x177f."
+  },
+  {
+   "name": "choice",
+   "role": "input",
+   "type": "int",
+   "init": 0,
+   "min": 0,
+   "max": 5,
+   "doc": "Index of the clicked option line."
+  },
+  {
+   "name": "invited",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "The feast action and the invitations were sent."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "Game code opens this dialog."
+  },
+  {
+   "id": "pick-option",
+   "label": "Option line clicked",
+   "doc": "The player clicks one of the six lines of the current option list."
+  },
+  {
+   "id": "rmb",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to back out of a dialog."
+  },
+  {
+   "id": "add-guest",
+   "label": "Guest summary line clicked",
+   "doc": "The player clicks the party summary line to add a guest; it is disabled once four guests are chosen."
+  },
+  {
+   "id": "remove-guest",
+   "label": "Guest name clicked",
+   "doc": "The player clicks the name of a chosen guest to remove that guest."
+  },
+  {
+   "id": "returned",
+   "label": "Person picker returns",
+   "doc": "The person picker (title \"Zum Fest einladen\") has closed."
+  },
+  {
+   "id": "btn-invite",
+   "label": "First button (text 0x176c)",
+   "doc": "The player sends the invitations; disabled while no guest is chosen."
+  },
+  {
+   "id": "btn-cancel",
+   "label": "Second button (text 0x176d)",
+   "doc": "The player abandons the guest list."
+  }
+ ],
+ "initial": "entry",
+ "states": [
+  {
+   "id": "entry",
+   "label": "Look for a planned feast",
+   "doc": "The player opens the feast table in the residence; the game checks whether a feast is already scheduled."
+  },
+  {
+   "id": "option1",
+   "label": "Choose first feast option",
+   "doc": "Form locations\\wohnsitz\\fest2 with header 0x1772 and six choices (texts 0x1773 to 0x1778). What the choices stand for (probably the food) was not read from the text file."
+  },
+  {
+   "id": "option2",
+   "label": "Choose second feast option",
+   "doc": "Header 0x1779 and six choices (texts 0x177a to 0x177f). Only offered when the residence has object 0x18; the meaning of the choices was not read."
+  },
+  {
+   "id": "guests",
+   "label": "Guest list",
+   "doc": "Form locations\\wohnsitz\\fest. Shows the date (the next day at hour 0x14), the chosen guests and a party summary computed by gm_ResolveDinnerParty."
+  },
+  {
+   "id": "picker",
+   "label": "In d2_OpenTargetPicker",
+   "doc": "The player picks a person to invite; already chosen guests are excluded."
+  },
+  {
+   "id": "summary",
+   "label": "Feast summary",
+   "doc": "Form fest2 with text 0x1780: date, guests, the chosen options and the expected result of the party. Only a right click closes it."
+  },
+  {
+   "id": "closed",
+   "label": "Dialog closed",
+   "doc": "The form is destroyed and the camera returns to normal play.",
+   "kind": "final"
+  }
+ ],
+ "transitions": [
+  {
+   "from": "entry",
+   "to": "summary",
+   "event": "call",
+   "guard": "planned",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_LookupEntityRecordById",
+    "gm_ResolveDinnerParty"
+   ],
+   "doc": "A feast is already planned, so the player only sees who is invited and what was ordered.",
+   "src": "0x005c2264"
+  },
+  {
+   "from": "entry",
+   "to": "option1",
+   "event": "call",
+   "calls": [
+    "he_StartHandlungSearch",
+    "gm_QueryEntities",
+    "d2_LoadForm"
+   ],
+   "doc": "No feast is planned yet, so planning starts with the first choice.",
+   "src": "0x005c19eb"
+  },
+  {
+   "from": "option1",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks and gives up planning the feast.",
+   "src": "0x005c1adc"
+  },
+  {
+   "from": "option1",
+   "to": "option2",
+   "event": "pick-option",
+   "guard": "hasExtra",
+   "actions": [
+    "opt1 = choice"
+   ],
+   "calls": [
+    "cm_RequestChangeAttribute"
+   ],
+   "doc": "The first choice is stored on the invitation record and the second list is offered.",
+   "src": "0x005c1b31"
+  },
+  {
+   "from": "option1",
+   "to": "guests",
+   "event": "pick-option",
+   "actions": [
+    "opt1 = choice",
+    "opt2 = 5"
+   ],
+   "calls": [
+    "cm_RequestChangeAttribute",
+    "d2_DestroyForm",
+    "d2_LoadForm"
+   ],
+   "doc": "The first choice is stored. The residence lacks the object for the second list, so the second option is fixed to its last value (5) and the guest list opens.",
+   "src": "0x005c1cff"
+  },
+  {
+   "from": "option2",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks and gives up planning the feast.",
+   "src": "0x005c1c48"
+  },
+  {
+   "from": "option2",
+   "to": "guests",
+   "event": "pick-option",
+   "actions": [
+    "opt2 = choice"
+   ],
+   "calls": [
+    "cm_RequestChangeAttribute",
+    "d2_DestroyForm",
+    "d2_LoadForm"
+   ],
+   "doc": "The second choice is stored and the guest list opens.",
+   "src": "0x005c1c9d"
+  },
+  {
+   "from": "guests",
+   "to": "picker",
+   "event": "add-guest",
+   "guard": "guests < 4",
+   "calls": [
+    "d2_OpenTargetPicker"
+   ],
+   "doc": "The player wants to add a guest and picks a person.",
+   "src": "0x005c1fac"
+  },
+  {
+   "from": "picker",
+   "to": "guests",
+   "event": "returned",
+   "guard": "pickOk",
+   "actions": [
+    "guests++"
+   ],
+   "calls": [
+    "gm_ResolveDinnerParty"
+   ],
+   "doc": "The person is put on the guest list and the party forecast is recalculated.",
+   "src": "0x005c1e53"
+  },
+  {
+   "from": "picker",
+   "to": "guests",
+   "event": "returned",
+   "guard": "!pickOk",
+   "doc": "Nobody was picked; the guest list is unchanged.",
+   "src": "0x005c1fac"
+  },
+  {
+   "from": "guests",
+   "to": "guests",
+   "event": "remove-guest",
+   "guard": "guests > 0",
+   "actions": [
+    "guests--"
+   ],
+   "calls": [
+    "gm_ResolveDinnerParty"
+   ],
+   "doc": "The clicked guest is taken off the list and the forecast is recalculated.",
+   "src": "0x005c1e53"
+  },
+  {
+   "from": "guests",
+   "to": "summary",
+   "event": "btn-invite",
+   "guard": "guests > 0",
+   "actions": [
+    "invited = 1"
+   ],
+   "calls": [
+    "cm_SendCopyEntityData",
+    "cm_RequestChangeAttribute",
+    "d2_DestroyForm",
+    "d2_LoadForm"
+   ],
+   "doc": "The feast is scheduled (action 0x37 on the residence) and every guest gets an invitation (action 0x36 with the feast time). Guests that are player families (type 6 or 7) get the invitation as a decision (flag 9), others accept by rule (flag 1). Unused guest slots are cleared, then the summary is shown.",
+   "src": "0x005c2041"
+  },
+  {
+   "from": "guests",
+   "to": "closed",
+   "event": "btn-cancel",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player drops the guest list; no feast is scheduled, although the option choices were already stored.",
+   "src": "0x005c2174"
+  },
+  {
+   "from": "guests",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "A right click closes the guest list without scheduling a feast.",
+   "src": "0x005c1f49"
+  },
+  {
+   "from": "summary",
+   "to": "closed",
+   "event": "rmb",
+   "calls": [
+    "d2_DestroyForm",
+    "d3_EndCameraAndUiMode"
+   ],
+   "doc": "The player right clicks to put the feast summary away.",
+   "src": "0x005c2369"
+  }
+ ],
+ "notes": [
+  "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+  "In the guest list loop the right button test sits inside the branch that runs only when a dialog button action is pending (0x005c1f2c to 0x005c1f49), so a right click alone may not close that form; this reading follows the C body and the jump at 0x005c1f2e and was not confirmed by running the game.",
+  "All frame loops use flags 0x677c7.",
+  "GOLD (0x005b5fd0) and GOLDDETL (0x005a3d20) have the same size, 2753 bytes; not compared."
+ ]
+}

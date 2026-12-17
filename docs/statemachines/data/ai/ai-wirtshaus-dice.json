@@ -1,0 +1,240 @@
+{
+  "id": "ai-wirtshaus-dice",
+  "title": "AI dice roll in the Wirtshaus dice game",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "ai_RollWirtshausDice produces the dice of a computer player in the tavern dice game. The opening call rolls three dice from a table chosen by the player's skill 2 (five tiers) and may improve them by a bonus of 1 to 3 points. Each later call adds one die and nudges it up or down by one, depending on the sum so far and the player's skill 0.",
+  "stateVar": "dice count byte of the seat (game +0x10 / +0x34)",
+  "sources": [
+    {
+      "function": "ai_RollWirtshausDice",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
+      "module": "GOLDTL",
+      "va": "0x004929e0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "initial",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Third argument: 1 for the opening roll."
+    },
+    {
+      "name": "bonus",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Bonus points drawn for the opening roll (0..3). Skill above 0.8888 gives 2 or rarely 3, above 0.5555 gives 1 or rarely 2, otherwise 0 or sometimes 1.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "triple",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The three opening dice are equal."
+    },
+    {
+      "name": "style",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_RandomMod(3) drawn at the start of the opening roll.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "0 spread over dice",
+        "1": "1 raise lowest die",
+        "2": "2 raise a random die"
+      }
+    },
+    {
+      "name": "sum_band",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Later rolls: -1 when the sum is above the skill dependent upper bound (12, 13 or 14), 1 when below the lower bound (6, 5 or 4), 0 in between.",
+      "min": -1,
+      "max": 1
+    },
+    {
+      "name": "rnd3",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_RandomMod(3) for the in between case.",
+      "min": 0,
+      "max": 2
+    },
+    {
+      "name": "dice",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of dice the player holds (byte +0x10 or +0x34 of the game).",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "adjust",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Offset applied to the extra die, or bonus points applied to the opening roll."
+    }
+  ],
+  "events": [
+    {
+      "id": "roll",
+      "label": "ai_RollWirtshausDice(game, player, initial)",
+      "doc": "gm_ExecuteDiceStage asks the AI player to roll."
+    }
+  ],
+  "initial": "no-dice",
+  "states": [
+    {
+      "id": "no-dice",
+      "label": "No dice yet",
+      "doc": "The player has not rolled in this game."
+    },
+    {
+      "id": "opened",
+      "label": "Three dice on the table",
+      "doc": "The opening roll is done. The player may ask for more dice."
+    },
+    {
+      "id": "extended",
+      "label": "Extra dice taken",
+      "doc": "The player holds more than three dice."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "opened",
+      "event": "roll",
+      "guard": "initial && (triple || bonus == 0)",
+      "actions": [
+        "dice = 3",
+        "adjust = 0"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomMod",
+        "gm_RandomFloat01"
+      ],
+      "doc": "A triple cannot be improved, and without bonus nothing is changed.",
+      "src": "0x00492b93"
+    },
+    {
+      "from": "*",
+      "to": "opened",
+      "event": "roll",
+      "guard": "initial && style == 0",
+      "actions": [
+        "dice = 3",
+        "adjust = bonus"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01"
+      ],
+      "doc": "Style 0: the bonus is spread, one point per die from the left, each die capped at 6.",
+      "src": "0x00492ba7"
+    },
+    {
+      "from": "*",
+      "to": "opened",
+      "event": "roll",
+      "guard": "initial && style == 1",
+      "actions": [
+        "dice = 3",
+        "adjust = bonus"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01"
+      ],
+      "doc": "Style 1: the whole bonus goes on the lowest die, capped at 6.",
+      "src": "0x00492bcf"
+    },
+    {
+      "from": "*",
+      "to": "opened",
+      "event": "roll",
+      "guard": "initial",
+      "actions": [
+        "dice = 3",
+        "adjust = bonus"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomMod",
+        "gm_RandomFloat01"
+      ],
+      "doc": "Style 2: the whole bonus goes on a random die, capped at 6.",
+      "src": "0x00492c15"
+    },
+    {
+      "from": "*",
+      "to": "extended",
+      "event": "roll",
+      "guard": "sum_band < 0",
+      "actions": [
+        "dice++",
+        "adjust = -1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01"
+      ],
+      "doc": "The sum is already high: the extra die is pushed one lower (minimum 1).",
+      "src": "0x00492c80"
+    },
+    {
+      "from": "*",
+      "to": "extended",
+      "event": "roll",
+      "guard": "sum_band > 0",
+      "actions": [
+        "dice++",
+        "adjust = 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomFloat01"
+      ],
+      "doc": "The sum is low: the extra die is pushed one higher (maximum 6).",
+      "src": "0x00492cbe"
+    },
+    {
+      "from": "*",
+      "to": "extended",
+      "event": "roll",
+      "actions": [
+        "dice++",
+        "adjust = rnd3 - 1"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "gm_RandomMod",
+        "gm_RandomFloat01"
+      ],
+      "doc": "In between the nudge is random: one down, none, or one up.",
+      "src": "0x00492cc9"
+    }
+  ],
+  "notes": [
+    "SIZE_MISMATCH in all editions (GOLD 0x00493410, GOLDTL 0x004929e0, GOLDDETL 0x00481890). The GOLDTL disassembly confirms the two seat tests, the skill tier cap at 4, the three table lookups of the opening roll, the triple test, the three bonus styles and the sum bounds 12/6, 13/5, 14/4.",
+    "The skill thresholds (0.8888, 0.5555, 0.3333 and 0.66, 0.44) and the rare bonus odds (1 in 16, 1 in 4, 1 in 8) come from the C body; the native float compares were not decoded.",
+    "Each die is drawn from a cumulative probability row of the table at 0x6641e8 (6 floats per skill tier). The table contents were not read.",
+    "Which sum the dice game rewards (high or target value) is defined by game-rules/dice-game-state; the nudges aim at the middle range.",
+    "If the player is neither seat of the game the function writes through the player pointer itself (ai_RollWirtshausDice.c:35)."
+  ]
+}

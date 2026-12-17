@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 645 473" width="645" height="473" role="img" aria-labelledby="t d" data-machine="ai-run-dunkle-ecke" data-body="0 74 645 399">
+<title id="t">Run: Dunkle Ecke (shady corner dealings)</title><desc id="d">Executes method 0x32. In the dark corner of the tavern the character either sends an informant out from its own tavern to hunt for evidence of crimes (action kind 0x74, costs 1 action point), buys the evidence of a crime offered in another owner's tavern, or just marks that it has been there. The visit flag is bit 0x2000000 of flags_1cc.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="645" height="473" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 5 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Run: Dunkle Ecke (shady corner dealings)</text>
+<line class="fa-rule" x1="24" y1="66" x2="306.5" y2="66"/><line class="fa-rule" x1="338.5" y1="66" x2="621" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="322.5" cy="66.0" r="7"/><circle cx="322.5" cy="66.0" r="2.4"/><line x1="329.5" y1="66.0" x2="332.5" y2="66.0"/><line x1="327.4" y1="70.9" x2="329.6" y2="73.1"/><line x1="322.5" y1="73.0" x2="322.5" y2="76.0"/><line x1="317.6" y1="70.9" x2="315.4" y2="73.1"/><line x1="315.5" y1="66.0" x2="312.5" y2="66.0"/><line x1="317.6" y1="61.1" x2="315.4" y2="58.9"/><line x1="322.5" y1="59.0" x2="322.5" y2="56.0"/><line x1="327.4" y1="61.1" x2="329.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,229.0 C137.0,113.0 151.5,113.0 181.0,113.0 C210.5,113.0 255.0,113.0 310.6,113.0 C366.2,113.0 433.0,113.0 455.0,113.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,229.0 C137.0,113.0 151.5,113.0 181.0,113.0 C210.5,113.0 255.0,113.0 310.6,113.0 C366.2,113.0 433.0,113.0 455.0,113.0"/>
+<rect class="fa-lbg" x="185.0" y="88.0" width="207" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="102.0" text-anchor="middle">run</text>
+<text class="fa-gd" x="288.5" y="116.0" text-anchor="middle">[o1_kind == 4 &amp;&amp; o2_kind == 1]</text>
+<text class="fa-ac" x="288.5" y="130.0" text-anchor="middle">/ ret = 0x32 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,234.0 C137.0,176.0 151.5,176.0 179.2,176.0 C206.8,176.0 247.7,176.0 288.5,176.0 C329.3,176.0 370.2,176.0 396.1,176.0 C422.0,176.0 433.0,176.0 455.0,187.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,234.0 C137.0,176.0 151.5,176.0 179.2,176.0 C206.8,176.0 247.7,176.0 288.5,176.0 C329.3,176.0 370.2,176.0 396.1,176.0 C422.0,176.0 433.0,176.0 455.0,187.0"/>
+<rect class="fa-lbg" x="166.0" y="151.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="165.0" text-anchor="middle">run</text>
+<text class="fa-gd" x="288.5" y="179.0" text-anchor="middle">[o1_kind == 0x13 &amp;&amp; o2_kind == 4 &amp;…]</text>
+<text class="fa-ac" x="288.5" y="193.0" text-anchor="middle">/ ret = 0x32 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M108.0,239.0 C137.0,239.0 205.5,239.0 262.6,239.0 C319.7,239.0 365.3,239.0 393.7,239.0 C422.0,239.0 433.0,239.0 455.0,270.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,239.0 C137.0,239.0 205.5,239.0 262.6,239.0 C319.7,239.0 365.3,239.0 393.7,239.0 C422.0,239.0 433.0,239.0 455.0,270.0"/>
+<rect class="fa-lbg" x="175.5" y="214.0" width="226" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="228.0" text-anchor="middle">run</text>
+<text class="fa-gd" x="288.5" y="242.0" text-anchor="middle">[o1_kind == 0x13 &amp;&amp; o2_kind == 4]</text>
+<text class="fa-ac" x="288.5" y="256.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M108.0,249.0 C137.0,351.0 151.5,351.0 181.0,351.0 C210.5,351.0 255.0,351.0 310.6,351.0 C366.2,351.0 433.0,351.0 455.0,351.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,249.0 C137.0,351.0 151.5,351.0 181.0,351.0 C210.5,351.0 255.0,351.0 310.6,351.0 C366.2,351.0 433.0,351.0 455.0,351.0"/>
+<rect class="fa-lbg" x="236.5" y="326.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="340.0" text-anchor="middle">run</text>
+<text class="fa-gd" x="288.5" y="354.0" text-anchor="middle">[o1_kind == 0]</text>
+<text class="fa-ac" x="288.5" y="368.0" text-anchor="middle">/ ret = 0x32 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M108.0,244.0 C137.0,295.0 151.5,295.0 179.2,295.0 C206.8,295.0 247.7,295.0 288.5,295.0 C329.3,295.0 370.2,295.0 396.1,295.0 C422.0,295.0 433.0,295.0 455.0,284.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,244.0 C137.0,295.0 151.5,295.0 179.2,295.0 C206.8,295.0 247.7,295.0 288.5,295.0 C329.3,295.0 370.2,295.0 396.1,295.0 C422.0,295.0 433.0,295.0 455.0,284.0"/>
+<rect class="fa-lbg" x="246.0" y="277.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="288.5" y="291.0" text-anchor="middle">run</text>
+<text class="fa-ac" x="288.5" y="305.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="224" width="84" height="30" rx="15"/><text x="66" y="243" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="24" width="252" height="44" rx="22"/>
+<text x="210" y="51" text-anchor="middle">Order stored, not executed</text>
+</g>
+<g class="fa-state" data-id="service-hired">
+<rect x="455" y="91" width="166" height="44" rx="22"/>
+<text x="538" y="118" text-anchor="middle">Informant hired</text>
+</g>
+<g class="fa-state" data-id="goods-bought">
+<rect x="455" y="165" width="166" height="44" rx="22"/>
+<text x="538" y="192" text-anchor="middle">Evidence bought</text>
+</g>
+<g class="fa-state" data-id="rejected">
+<rect x="455" y="255" width="111" height="44" rx="22"/>
+<text x="510.5" y="282" text-anchor="middle">Rejected</text>
+</g>
+<g class="fa-state" data-id="visited-only">
+<rect x="455" y="329" width="135" height="44" rx="22"/>
+<text x="522.5" y="356" text-anchor="middle">Visit noted</text>
+</g>
+</g></svg>

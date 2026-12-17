@@ -1,0 +1,177 @@
+{
+  "id": "he-run-upgrade-dummy",
+  "title": "Upgrade dummy action (kind 2): finish a building item upgrade",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "kind": "sequence",
+  "summary": "Waits for the due time, then sells the placeholder item of a Gebaeude upgrade through cm_SendSellObjekt, waits for that command and applies the result: a section of the building is activated or an entity data copy is sent, and the owner gets a message. Kind 0x02 is HE_UPGRADE_DUMMY (upgrade placeholder) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c",
+      "function": "he_RunUpgradeDummy",
+      "module": "GOLDTL",
+      "va": "0x0055c270",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(+0x52, gm_GameTime) < 0."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The Gebaeude at +0x10 resolves."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(+0xb4) is nonzero."
+    },
+    {
+      "name": "cmd_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult(+0xb4) is not null."
+    },
+    {
+      "name": "item",
+      "role": "input",
+      "type": "int",
+      "init": 505,
+      "doc": "Item type word of the command result.",
+      "values": {
+        "505": "0x1f9, section 1",
+        "509": "0x1fd, section 2",
+        "513": "0x201, section 3",
+        "301": "0x12d, entity data copy packet 0x2a"
+      }
+    },
+    {
+      "name": "section",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Section passed to gv_RequestActivateSection, 0 if none."
+    },
+    {
+      "name": "done",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The upgrade result was applied."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Run handler call",
+      "doc": "One call of the Run function for this action record, made when the due time at +0x52 is reached."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Start",
+      "value": "0",
+      "doc": "A building extension has been ordered and its placeholder item sits in the building."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for due time",
+      "value": "1",
+      "doc": "The extension is under construction until its completion time."
+    },
+    {
+      "id": "s2",
+      "label": "2 Wait for sell command",
+      "value": "2",
+      "doc": "Construction time is over and the game is swapping the placeholder for the finished item."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action record is released and the action no longer exists."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "src": "he_RunUpgradeDummy.c:75",
+      "doc": "The order is taken up; from now on the action only watches the completion time."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "due && !building_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunUpgradeDummy.c:80",
+      "doc": "The building disappeared during construction, so the order is dropped."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "guard": "due",
+      "calls": [
+        "gm_QueryEntities",
+        "cm_SendSellObjekt"
+      ],
+      "doc": "Construction time is over: the placeholder item is removed from the building. cm_SendSellObjekt(+0xb0, -1, word +0xac, 1, active town, 0); the command id goes to +0xb4.",
+      "src": "he_RunUpgradeDummy.c:85"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "guard": "cmd_done && (!building_found || !cmd_result)",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunUpgradeDummy.c:102",
+      "doc": "The building or the placeholder is gone, so nothing is completed."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "guard": "cmd_done",
+      "actions": [
+        "section = item == 0x1f9 ? 1 : item == 0x1fd ? 2 : item == 0x201 ? 3 : 0",
+        "done = 1"
+      ],
+      "calls": [
+        "gv_RequestActivateSection",
+        "cm_SendCopyEntityData",
+        "he_MessageBoxQuickjump",
+        "cm_RequestSysMessage",
+        "he_FreeAction"
+      ],
+      "doc": "The extension is complete: a new section of the building becomes usable where the item calls for one, and the owner is told. When the owner slot type is 6 a message box is posted (text 0x1c2b or 0x1c2d, code 0x606, or 0x60b when a type 1 owner with bit 1 of +0x1b4 exists and +0xb8 is nonzero) and bits 0xa0 are set in result +0x13. System message 4 for the Gebaeude follows in every case.",
+      "src": "he_RunUpgradeDummy.c:106"
+    }
+  ],
+  "notes": [
+    "The function has no case for -1 or -2; a cancelled record is not freed here.",
+    "Registered with he_StartUpgradeDummy (he_InitAction0x02.c) for kind 2 in he_RegisterActionHandlers.c:107. The starter is not covered by this machine.",
+    "RELOC in GOLD 0x005540e0, GOLDTL 0x0055c270 and GOLDDETL 0x005424c0."
+  ],
+  "subsystem": "actions"
+}

@@ -1,0 +1,556 @@
+{
+  "id": "action-dunkle-ecke",
+  "title": "Dunkle Ecke (dark corner informant) action 0x74",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Evidence hunt bought at a Dunkle Ecke (dark corner of a tavern). An informant character is spawned, walks to several buildings, returns to the home building and hands up to three crime records to the building owner as evidence. If the informant cannot be spawned the result is rolled directly one day later.",
+  "stateVar": "((HE_ACTION_RECORD*) dlg)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDunkleEcke.c",
+      "function": "he_RunDunkleEcke",
+      "module": "GOLDTL",
+      "va": "0x00557460",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitDunkleEcke.c",
+      "function": "he_InitDunkleEcke",
+      "module": "GOLDTL",
+      "va": "0x00557270",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): the record is a replica on a peer that does not drive the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "creator",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78). The cleanup path only removes the informant when it is set."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Create only: another action of kind 0x74 with the same home building (+0xb0) exists."
+    },
+    {
+      "name": "corner_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Create only: the home building resolves and gm_QueryEntities(list, 2, 6, 0, 0x12c) finds its Dunkle Ecke object."
+    },
+    {
+      "name": "spawn_status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus of the cm_SendAllocCharacter command stored at +0xac."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 1: the scan of 0x100 building slots (start +0xc4, stride +0xc8) found a building whose prototype category is in mask 0xa7fcc3a6 or is 0x20, other than the home building."
+    },
+    {
+      "name": "informant_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) finds the informant."
+    },
+    {
+      "name": "target_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: the target building id at +0xb8 still resolves."
+    },
+    {
+      "name": "arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_IsEntityAtBuilding(informant, building) is nonzero."
+    },
+    {
+      "name": "home_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The home building (+0xb0) resolves and its owner slot index (+0x27) is not 0xffff."
+    },
+    {
+      "name": "skill_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 2: gm_RandomFloat01() * 0.5 < gm_GetEntitySkill(owner of the visited building, 2)."
+    },
+    {
+      "name": "skill_hits",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "State 4: number of successes in three rolls gm_RandomFloat01() * 0.66 < gm_GetEntitySkill(home owner, 2)."
+    },
+    {
+      "name": "records_available",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Matching entries the cm_CrimeRecords scan (0x200 slots) can deliver: used, field +0x25 == 1, not committed by the home owner, not newer than the action's start time (+0x44)."
+    },
+    {
+      "name": "visits_init",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 5,
+      "max": 8,
+      "doc": "Create only: gm_RandomMod(4) + 5."
+    },
+    {
+      "name": "visits_left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0xbc: building visits remaining."
+    },
+    {
+      "name": "evidence",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0xc0: evidence count gathered so far, then the number of crime records linked."
+    },
+    {
+      "name": "message",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "6313": "0x18a9 evidence found",
+        "6314": "0x18aa nothing found"
+      },
+      "doc": "Text id of the result message box sent to the home building owner."
+    },
+    {
+      "name": "informant_removed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cleanup cancelled the informant's actions and requested its removal (cm_RequestKillSpieler)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_InitDunkleEcke()",
+      "doc": "Create handler called from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Wait for informant spawn",
+      "value": "0",
+      "doc": "The informant character has been requested at the home building. The action waits for the spawn result."
+    },
+    {
+      "id": "s1",
+      "label": "1 Pick next building",
+      "value": "1",
+      "doc": "The informant needs a destination. The handler picks the next building to eavesdrop at."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walk to building and listen",
+      "value": "2",
+      "machine": "action-dunkle-ecke-evidence",
+      "doc": "The informant walks to the chosen building and, once there, may pick up a piece of evidence."
+    },
+    {
+      "id": "s3",
+      "label": "3 Walk home and report",
+      "value": "3",
+      "doc": "The tour is over. The informant walks back to the home building and the result is reported to its owner."
+    },
+    {
+      "id": "s4",
+      "label": "4 Report without informant",
+      "value": "4",
+      "doc": "Reached one day after a failed spawn."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "Also the normal end: every path ends with cm_SendSetHE(-1)."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The framework cancelled the action because its owner entity is gone. The next dispatch cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action record slot is empty again and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "This peer only holds a copy of the hunt, so it hires no informant. The create handler returns at once.",
+      "src": "he_InitDunkleEcke.c:32"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "duplicate || !corner_object",
+      "actions": [
+        "visits_left = visits_init",
+        "evidence = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_QueryEntities",
+        "cm_SendSetHE"
+      ],
+      "src": "he_InitDunkleEcke.c:69",
+      "doc": "This building already has a running evidence hunt, or its Dunkle Ecke object is missing, so the new action ends at once."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "visits_left = visits_init",
+        "evidence = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "cm_SendAllocCharacter",
+        "cm_SendSetHE"
+      ],
+      "doc": "The owner of the Dunkle Ecke (dark corner) hires an informant, who appears at the home building. +0xc4 = random start slot, +0xc8 = random stride, +0xb8 = -1, start time +0x44 = now, due in 1 minute. Stamps the current day into the corner object (+0x28) and requests a character of type 0xe; the command id goes to +0xac.",
+      "src": "he_InitDunkleEcke.c:63"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "informant_removed = creator && informant_alive"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "cm_RequestKillSpieler",
+        "he_FreeAction"
+      ],
+      "doc": "The hunt is over and the informant disappears from the town. The cleanup at 0x00557de9 removes the informant if still alive (only with flags & 2), then frees the record.",
+      "src": "0x00557e1c"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "informant_removed = creator && informant_alive"
+      ],
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "cm_RequestKillSpieler",
+        "he_FreeAction"
+      ],
+      "src": "0x00557e1c",
+      "doc": "The framework cancelled the hunt. The informant character is removed from the world and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && spawn_status == 1",
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The informant is there and sets out to look for evidence. +0xac becomes the informant's entity id. Due + 1 minute.",
+      "src": "0x005574fa"
+    },
+    {
+      "from": "s0",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!replica && cmd_done && spawn_status != 1",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "No informant could be found, so the result will be rolled without one a day later. Due + 24 hours.",
+      "src": "0x00557525"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && (!target_found || !informant_alive)",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due + 1 minute. The scan position +0xc4 is advanced in both cases.",
+      "src": "0x00557619"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Sends the informant to the building, +0xb8 = building id. Due + 5 minutes.",
+      "src": "0x0055769b"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !target_exists",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "src": "0x005576f5",
+      "doc": "The building the informant was sent to no longer exists, so the hunt is abandoned."
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !informant_alive",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "0x00557619",
+      "doc": "The informant character no longer exists, so the hunt is abandoned."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The informant is still walking to the building. Writes action_state = 2 directly, adds 5 more minutes and sends mode 2.",
+      "src": "0x00557744"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !home_valid",
+      "actions": [
+        "visits_left--",
+        "evidence += evidence < 1 ? 1 : skill_roll",
+        "visits_left = evidence > 2 ? 0 : visits_left"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_SendSetHE"
+      ],
+      "src": "0x00557b38",
+      "doc": "The informant arrived, but the home building is gone or has no owner to report to. The hunt ends without a result."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!replica && cmd_done && (evidence + (evidence < 1 ? 1 : skill_roll) > 2 || visits_left - 1 <= 0)",
+      "actions": [
+        "visits_left--",
+        "evidence += evidence < 1 ? 1 : skill_roll",
+        "visits_left = evidence > 2 ? 0 : visits_left"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "cm_SendSetHE"
+      ],
+      "doc": "Last visit done or three pieces gathered: the informant walks back to the home building.",
+      "src": "0x00557841"
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "actions": [
+        "visits_left--",
+        "evidence += evidence < 1 ? 1 : skill_roll"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_SendSetHE"
+      ],
+      "src": "0x0055785d",
+      "doc": "The informant finished this visit and still has visits left, so a new destination is picked."
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !home_valid",
+      "calls": [
+        "gm_AddTime",
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "src": "0x00557b38",
+      "doc": "The home building is gone or has no owner, so there is nobody to report to and the hunt ends."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!replica && cmd_done && informant_alive && !arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The informant is still walking home with the results. Writes action_state = 3 directly and checks again 5 minutes later.",
+      "src": "0x005578df"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "actions": [
+        "evidence = min(max(evidence, 0), 3)",
+        "evidence = min(evidence, records_available)",
+        "message = evidence ? 0x18a9 : 0x18aa"
+      ],
+      "calls": [
+        "cm_RequestLinkEvidence",
+        "gm_QueryEntities",
+        "cm_RequestChangeAttribute",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetHE"
+      ],
+      "doc": "Links each found crime record to the home owner, writes the three record ids into the corner object (+0x1c), posts the result box.",
+      "src": "0x00557b38"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !home_valid",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "src": "0x00557b38",
+      "doc": "One day after the failed spawn the home building is gone or has no owner, so the hunt ends without a result."
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "actions": [
+        "evidence = min(skill_hits, records_available)",
+        "message = evidence ? 0x18a9 : 0x18aa"
+      ],
+      "calls": [
+        "gm_GetEntitySkill",
+        "cm_RequestLinkEvidence",
+        "gm_QueryEntities",
+        "cm_RequestChangeAttribute",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetHE"
+      ],
+      "doc": "Three skill rolls replace the walk. Due time = now before the cancel is sent (jump from 0x00557de4).",
+      "src": "0x00557b38"
+    }
+  ],
+  "notes": [
+    "he_RunDunkleEcke is SIZE_MISMATCH in GOLDTL and GOLDDETL. The entry checks, the jump table at 0x00557e30, every cm_SendSetHE mode and the writes to +0x70, +0xbc and +0xc0 were checked against the GOLDTL disassembly at 0x00557460 and agree with he_RunDunkleEcke.c. The inner record scan loops were compared by their calls and constants only.",
+    "Unlike most handlers this one does not reset pending_command_id to -1 after the command completed.",
+    "State 0 treats a still pending spawn command (status 0) like a failed one and goes to state 4.",
+    "he_ClearDunkleEcke (daily maintenance, he_ClearDunkleEcke.c) removes a corner object whose day stamp (+0x28, written by he_InitDunkleEcke) is more than one day old. It does not touch the action record.",
+    "The third argument of ch_StartMovement on the way home and the quickjump target come from +0xb4, which the create request fills; its meaning was not traced."
+  ]
+}

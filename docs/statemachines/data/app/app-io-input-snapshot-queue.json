@@ -1,0 +1,249 @@
+{
+  "id": "app-io-input-snapshot-queue",
+  "title": "Queued mouse snapshots",
+  "level": 3,
+  "parent": "app-io-input-frame-poll",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "A table of 32 mouse state records (0x4c bytes each, base 0x14ce980, pending flag at +0x48). io_UpdateMouseClickState appends a copy of the device-side state whenever a button, click, drag or wheel field differs from the last published copy. io_PopQueuedInputState hands the oldest record to the game once per frame. New records go behind the highest pending slot and slot 0 is never written, so at most 31 records wait.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
+      "function": "io_UpdateMouseClickState",
+      "module": "GOLDTL",
+      "va": "0x00411b80",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "function": "io_PopQueuedInputState",
+      "module": "GOLDTL",
+      "va": "0x00412630",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_PollInputSnapshots.c",
+      "function": "io_PollInputSnapshots",
+      "module": "GOLD",
+      "va": "0x00411440",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "changed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "One of the twelve compared fields differs from the last published state at 0x14cf900."
+    },
+    {
+      "name": "lo",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "Lowest pending slot, 0 when empty."
+    },
+    {
+      "name": "hi",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "Highest pending slot, 0 when empty."
+    },
+    {
+      "name": "dropped",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "State changes that found slot 31 pending and were not queued."
+    },
+    {
+      "name": "delivered",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Snapshots handed to a frame."
+    }
+  ],
+  "events": [
+    {
+      "id": "publish",
+      "label": "io_UpdateMouseClickState ends",
+      "doc": "The click detector finished an update and offers the resulting mouse state to the queue."
+    },
+    {
+      "id": "pop",
+      "label": "io_PopQueuedInputState",
+      "doc": "The frame loop takes the oldest queued mouse state and makes it the one the game reads."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Empty",
+      "doc": "No snapshot waits. A frame that pops now keeps the previous button levels with the one-frame edges cleared."
+    },
+    {
+      "id": "queued",
+      "label": "Snapshots waiting",
+      "doc": "One or more mouse states wait to be shown to the game, one per frame."
+    },
+    {
+      "id": "full",
+      "label": "Slot 31 pending",
+      "doc": "The last slot is in use. Further changes are not queued until the queue has drained completely."
+    },
+    {
+      "id": "after-pop",
+      "label": "After pop",
+      "doc": "Checks whether the popped record was the last pending one.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "publish",
+      "guard": "!changed",
+      "doc": "Nothing the game cares about changed, so nothing is queued. The last published copy is still refreshed.",
+      "src": "0x00411f16"
+    },
+    {
+      "from": "empty",
+      "to": "queued",
+      "event": "publish",
+      "actions": [
+        "lo = 1",
+        "hi = 1"
+      ],
+      "doc": "First change: with no pending slot the code stores into slot 1.",
+      "src": "0x00411f7e"
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "publish",
+      "guard": "!changed",
+      "doc": "Nothing changed, so nothing is queued.",
+      "src": "0x00411f16"
+    },
+    {
+      "from": "queued",
+      "to": "full",
+      "event": "publish",
+      "guard": "hi == 30",
+      "actions": [
+        "hi = 31"
+      ],
+      "doc": "The change takes the last slot.",
+      "src": "0x00411f42"
+    },
+    {
+      "from": "queued",
+      "to": "queued",
+      "event": "publish",
+      "actions": [
+        "hi++"
+      ],
+      "doc": "The change is stored behind the newest waiting record.",
+      "src": "0x00411f42"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "publish",
+      "guard": "changed",
+      "actions": [
+        "dropped++"
+      ],
+      "doc": "The queue is full; this mouse state is lost to the game.",
+      "src": "0x00411f25"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "publish",
+      "doc": "Nothing changed, so nothing is queued.",
+      "src": "0x00411f16"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "pop",
+      "calls": [
+        "io_PollKeyboardInput"
+      ],
+      "doc": "No snapshot: the frame only gets its click, press and release edges cleared.",
+      "src": "client_state.c:103"
+    },
+    {
+      "from": "queued",
+      "to": "after-pop",
+      "event": "pop",
+      "actions": [
+        "delivered++",
+        "lo++"
+      ],
+      "calls": [
+        "io_PollKeyboardInput"
+      ],
+      "doc": "The oldest record is copied into the published mouse state and its pending flag is cleared.",
+      "src": "client_state.c:78"
+    },
+    {
+      "from": "full",
+      "to": "after-pop",
+      "event": "pop",
+      "actions": [
+        "delivered++",
+        "lo++"
+      ],
+      "calls": [
+        "io_PollKeyboardInput"
+      ],
+      "doc": "The oldest record is delivered. Slot 31 stays pending, so the queue still refuses new records.",
+      "src": "client_state.c:78"
+    },
+    {
+      "from": "after-pop",
+      "to": "empty",
+      "guard": "lo > hi",
+      "actions": [
+        "lo = 0",
+        "hi = 0"
+      ],
+      "doc": "The game has seen every waiting mouse state; that was the last record.",
+      "src": "client_state.c:98"
+    },
+    {
+      "from": "after-pop",
+      "to": "full",
+      "guard": "hi == 31",
+      "doc": "Slot 31 still waits, so the queue counts as full and new mouse changes are not recorded yet.",
+      "src": "client_state.c:98"
+    },
+    {
+      "from": "after-pop",
+      "to": "queued",
+      "doc": "More records wait for later frames.",
+      "src": "client_state.c:98"
+    }
+  ],
+  "notes": [
+    "The append logic was read from the GoldTL bytes of io_UpdateMouseClickState (SIZE_MISMATCH), 0x411e7e to 0x411f80. It scans pending flags from slot 31 down, stores into the slot after the first pending one found, and into slot 1 when none is pending.",
+    "The compared fields are state indices 3, 4, 5, 7, 8, 9, 10, 12, 13, 14, 16 and 17 (left released, held, drag, double click; right released, held, drag; middle released, held, drag; wheel up and down). Cursor movement alone queues nothing.",
+    "io_PopQueuedInputState copies indices 3 to 17 and the three shorts at +6, +8 and +10 (movement deltas). The cursor position is taken from the polled state only when CursorOsBypass is set.",
+    "Gold's io_PollInputSnapshots (0x411440) is the same pop on Gold addresses (table at 0x1467440).",
+    "If io_InputSuspended (0x6b5c90) is nonzero io_UpdateMouseClickState returns at once and nothing is queued or published."
+  ]
+}

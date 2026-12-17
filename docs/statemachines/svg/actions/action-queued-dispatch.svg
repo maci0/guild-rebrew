@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 353" width="690" height="353" role="img" aria-labelledby="t d" data-machine="action-queued-dispatch" data-body="0 74 690 279">
+<title id="t">Active action list dispatch (he_RunQueuedActions)</title><desc id="d">Called once per frame from main_RunFrameLoop. Walks the he_ActiveActions pointer list (at most 0x100 entries, up to he_MaxActiveEventIndex) and, for each record whose kind is below 0xa7, first lets he_CancelInvalidBuildingAction cancel it and then calls the run handler registered for its kind in he_EventDispatchHandlers. Unlike he_RunDueActions it does not test the record's due time.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="690" height="353" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · actions · 3 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Active action list dispatch (he_RunQueuedActions)</text>
+<line class="fa-rule" x1="24" y1="66" x2="329" y2="66"/><line class="fa-rule" x1="361" y1="66" x2="666" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="345.0" cy="66.0" r="7"/><circle cx="345.0" cy="66.0" r="2.4"/><line x1="352.0" y1="66.0" x2="355.0" y2="66.0"/><line x1="349.9" y1="70.9" x2="352.1" y2="73.1"/><line x1="345.0" y1="73.0" x2="345.0" y2="76.0"/><line x1="340.1" y1="70.9" x2="337.9" y2="73.1"/><line x1="338.0" y1="66.0" x2="335.0" y2="66.0"/><line x1="340.1" y1="61.1" x2="337.9" y2="58.9"/><line x1="345.0" y1="59.0" x2="345.0" y2="56.0"/><line x1="349.9" y1="61.1" x2="352.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,210.0 C40.0,210.0 62.0,210.0 109.3,210.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,210.0 C40.0,210.0 62.0,210.0 109.3,210.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M213.3,203.0 C248.0,203.0 308.3,203.0 358.5,203.0 C408.7,203.0 448.8,203.0 476.2,203.0 C503.5,203.0 518.0,203.0 547.0,154.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M213.3,203.0 C248.0,203.0 308.3,203.0 358.5,203.0 C408.7,203.0 448.8,203.0 476.2,203.0 C503.5,203.0 518.0,203.0 547.0,154.0"/>
+<rect class="fa-lbg" x="343.5" y="185.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="379.5" y="199.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="379.5" y="213.0" text-anchor="middle">/ i = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M547.0,132.0 C518.0,35.0 503.5,35.0 478.0,35.0 C452.5,35.0 416.0,35.0 379.5,35.0 C343.0,35.0 306.5,35.0 282.8,35.0 C259.0,35.0 248.0,35.0 226.0,73.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M547.0,132.0 C518.0,35.0 503.5,35.0 478.0,35.0 C452.5,35.0 416.0,35.0 379.5,35.0 C343.0,35.0 306.5,35.0 282.8,35.0 C259.0,35.0 248.0,35.0 226.0,73.0"/>
+<rect class="fa-lbg" x="279.5" y="24.0" width="200" height="20" rx="4"/>
+<text class="fa-gd" x="379.5" y="38.0" text-anchor="middle">[i &lt;= max_index &amp;&amp; i &lt; 0x100]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M547.0,162.0 C518.0,245.0 503.5,245.0 478.0,245.0 C452.5,245.0 416.0,245.0 379.5,245.0 C343.0,245.0 306.5,245.0 282.8,245.0 C259.0,245.0 248.0,245.0 213.3,217.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M547.0,162.0 C518.0,245.0 503.5,245.0 478.0,245.0 C452.5,245.0 416.0,245.0 379.5,245.0 C343.0,245.0 306.5,245.0 282.8,245.0 C259.0,245.0 248.0,245.0 213.3,217.0"/>
+<rect class="fa-lbg" x="270.0" y="234.0" width="219" height="20" rx="4"/>
+<text class="fa-gd" x="379.5" y="248.0" text-anchor="middle">[!(i &lt;= max_index &amp;&amp; i &lt; 0x100)]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M226.0,84.0 C248.0,84.0 308.3,84.0 358.5,84.0 C408.7,84.0 448.8,84.0 476.2,84.0 C503.5,84.0 518.0,84.0 547.0,140.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M226.0,84.0 C248.0,84.0 308.3,84.0 358.5,84.0 C408.7,84.0 448.8,84.0 476.2,84.0 C503.5,84.0 518.0,84.0 547.0,140.0"/>
+<rect class="fa-lbg" x="289.0" y="59.0" width="181" height="48" rx="4"/>
+<text class="fa-ev" x="379.5" y="73.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="379.5" y="87.0" text-anchor="middle">[slot_used &amp;&amp; kind &lt; 0xa7]</text>
+<text class="fa-ac" x="379.5" y="101.0" text-anchor="middle">/ dispatched++ …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M226.0,95.0 C248.0,147.0 259.0,147.0 285.2,147.0 C311.3,147.0 352.7,147.0 404.3,147.0 C456.0,147.0 518.0,147.0 547.0,147.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M226.0,95.0 C248.0,147.0 259.0,147.0 285.2,147.0 C311.3,147.0 352.7,147.0 404.3,147.0 C456.0,147.0 518.0,147.0 547.0,147.0"/>
+<rect class="fa-lbg" x="279.5" y="122.0" width="200" height="48" rx="4"/>
+<text class="fa-ev" x="379.5" y="136.0" text-anchor="middle">next</text>
+<text class="fa-gd" x="379.5" y="150.0" text-anchor="middle">[!(slot_used &amp;&amp; kind &lt; 0xa7)]</text>
+<text class="fa-ac" x="379.5" y="164.0" text-anchor="middle">/ i++</text>
+</g>
+<circle class="fa-dot" cx="32" cy="210" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="109.33333333333333" y="188" width="104" height="44" rx="22"/>
+<text x="161.33333333333331" y="215" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state" data-id="scan">
+<rect x="84" y="62" width="142" height="44" rx="22"/>
+<text x="155" y="89" text-anchor="middle">Scan entry i</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="547" y="125" width="119" height="44" rx="22"/>
+<text x="606.5" y="152" text-anchor="middle">Loop test</text>
+</g>
+</g></svg>

@@ -1,0 +1,236 @@
+{
+  "id": "d3snd-rain-sound-tier",
+  "title": "Rain sound intensity tiers",
+  "level": 2,
+  "parent": "map-engine3d-sound",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Picks the rain loop sounds from the number of drops in the rain effect. There are three strengths (Leicht, Mittel, Stark: light, medium, heavy), each with a near and a far loop whose volumes are mixed by camera height above the terrain, plus a drip sound (Tropfen) with a repeat interval. Between thresholds two neighbouring strengths are crossfaded. A season change, a missing floor or disabled ambience silences everything.",
+  "stateVar": "d3snd_Rain*Voice handles",
+  "sources": [
+    {
+      "function": "d3snd_UpdateRainSoundTier",
+      "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+      "module": "GOLDTL",
+      "va": "0x004c0cd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A floor is loaded (d3_CurrentFloor) and ambient sound is enabled (d3snd_AmbientEnabled)."
+    },
+    {
+      "name": "season_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetSeason differs from the season remembered in d3snd_RainLastSeason."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Active drop count of the rain effect (first int of d3_RainEffect), 0 without an effect."
+    },
+    {
+      "name": "light",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "LeichtNah and LeichtFern loops are playing."
+    },
+    {
+      "name": "medium",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "MittelNah and MittelFern loops are playing."
+    },
+    {
+      "name": "heavy",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "StarkNah and StarkFern loops are playing."
+    },
+    {
+      "name": "drip_ms",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Repeat interval given to the Tropfen drip sound, 0 when it is off."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3snd_UpdateRainSoundTier()",
+      "doc": "Called regularly by the game loop."
+    }
+  ],
+  "initial": "silent",
+  "states": [
+    {
+      "id": "silent",
+      "label": "No rain sound",
+      "doc": "It is not raining, or rain sound is switched off. All seven rain voices are stopped."
+    },
+    {
+      "id": "classify",
+      "label": "Classify drop count",
+      "doc": "The number of rain drops decides how hard the rain sounds.",
+      "kind": "choice"
+    },
+    {
+      "id": "light",
+      "label": "Light rain",
+      "value": "1..148",
+      "doc": "Drizzle: only the light loops play, louder the more drops there are. Drips are sparse."
+    },
+    {
+      "id": "light-medium",
+      "label": "Light to medium",
+      "value": "149..498",
+      "doc": "The light loops fade down while the medium loops fade up as the rain thickens."
+    },
+    {
+      "id": "medium-heavy",
+      "label": "Medium to heavy",
+      "value": "499..998",
+      "doc": "The medium loops fade down while the heavy loops fade up."
+    },
+    {
+      "id": "heavy",
+      "label": "Heavy rain",
+      "value": ">=999",
+      "doc": "A downpour: only the heavy loops play at full strength and drips are frequent."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "classify",
+      "event": "update",
+      "doc": "The rain sound is re-evaluated for the current weather and camera height.",
+      "src": "d3snd_UpdateRainSoundTier.c:67"
+    },
+    {
+      "from": "classify",
+      "to": "silent",
+      "guard": "!enabled || season_changed",
+      "actions": [
+        "light = 0",
+        "medium = 0",
+        "heavy = 0",
+        "drip_ms = 0"
+      ],
+      "calls": [
+        "gm_GetSeason",
+        "sb_StopVoice"
+      ],
+      "doc": "No outdoor map, ambience off, or the season just changed: every rain voice is stopped and the new season is remembered. The wind gust check is skipped too.",
+      "src": "d3snd_UpdateRainSoundTier.c:420"
+    },
+    {
+      "from": "classify",
+      "to": "silent",
+      "guard": "count == 0",
+      "actions": [
+        "light = 0",
+        "medium = 0",
+        "heavy = 0",
+        "drip_ms = 0"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "It stopped raining, so all rain voices are stopped.",
+      "src": "d3snd_UpdateRainSoundTier.c:365"
+    },
+    {
+      "from": "classify",
+      "to": "heavy",
+      "guard": "count >= 999",
+      "actions": [
+        "light = 0",
+        "medium = 0",
+        "heavy = 1",
+        "drip_ms = drip_ms ? drip_ms : 0x3e8"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "sb_SetVoiceVolume",
+        "sb_StopVoice"
+      ],
+      "doc": "Downpour. Near volume = (2600 - height) * 88.9 / 2600, far volume = height * 88.9 / 2600, so the far loop takes over as the camera rises. A drip voice started here repeats every 1000 ms. An already running one keeps its interval.",
+      "src": "d3snd_UpdateRainSoundTier.c:77"
+    },
+    {
+      "from": "classify",
+      "to": "medium-heavy",
+      "guard": "count >= 499",
+      "actions": [
+        "light = 0",
+        "medium = 1",
+        "heavy = 1",
+        "drip_ms = drip_ms ? 0x7d0 : 0xa28"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "sb_SetVoiceVolume",
+        "sb_StopVoice"
+      ],
+      "doc": "Strong rain: the medium rain sounds give way to the heavy ones as more drops fall. Heavy share = count - 499, medium share = 500 minus that, both divided by 1300000 with the height factor. A new drip voice repeats every 2600 ms, a running one is set to 2000 ms.",
+      "src": "d3snd_UpdateRainSoundTier.c:128"
+    },
+    {
+      "from": "classify",
+      "to": "light-medium",
+      "guard": "count >= 0x95",
+      "actions": [
+        "light = 1",
+        "medium = 1",
+        "heavy = 0",
+        "drip_ms = 0xbb8"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "sb_SetVoiceVolume",
+        "sb_StopVoice"
+      ],
+      "doc": "Moderate rain: the light rain sounds give way to the medium ones as more drops fall. Medium share = count - 149, light share = 350 minus that, divided by 910000 with the height factor. Drips repeat every 3000 ms.",
+      "src": "d3snd_UpdateRainSoundTier.c:214"
+    },
+    {
+      "from": "classify",
+      "to": "light",
+      "actions": [
+        "light = 1",
+        "medium = 0",
+        "heavy = 0",
+        "drip_ms = 0xfa0"
+      ],
+      "calls": [
+        "sb_PlayVoice",
+        "sb_SetVoiceVolume",
+        "sb_StopVoice"
+      ],
+      "doc": "Drizzle. Volume grows with the drop count (divided by 387400 with the height factor). Drips repeat every 4000 ms.",
+      "src": "d3snd_UpdateRainSoundTier.c:307"
+    }
+  ],
+  "notes": [
+    "Sample names: LeichtNah_l_01, LeichtFern_l_01, MittelNah_l_01, MittelFern_l_01, StarkNah_l_01, StarkFern_l_01, Tropfen_s. Nah means near, Fern means far.",
+    "In the light to medium tier a new drip voice is created with loop argument 1, in all other tiers with 0 (line 287). The meaning of that argument of sb_PlayVoice was not checked.",
+    "In the light to medium tier the volume variable used for an existing drip voice is the medium near volume, in the other tiers it is the dominant near volume.",
+    "After the tier work the same call runs the wind gust check, see d3snd-wind-gust-timer.",
+    "The function also copies the current game time into four d3snd_RainLastUpdate fields on every enabled call (lines 71 to 74). No reader was looked up."
+  ]
+}

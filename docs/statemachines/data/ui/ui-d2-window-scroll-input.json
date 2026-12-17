@@ -1,0 +1,178 @@
+{
+  "id": "ui-d2-window-scroll-input",
+  "title": "Scroll arrows and mouse wheel",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Turns the two scroll arrow buttons of a list window and the mouse wheel into scroll steps of one line.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateMouseHoverAndScroll.c",
+      "function": "d2_UpdateMouseHoverAndScroll",
+      "module": "GOLDTL",
+      "va": "0x00473b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "field_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An input field owns the mouse (tp_d2_SelectedControl is set), which blocks scrolling."
+    },
+    {
+      "name": "settled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target window has no scroll running, or the running distance equals one full step."
+    },
+    {
+      "name": "wheel_window",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The cursor is over a window that can be scrolled with the wheel and has a step size."
+    },
+    {
+      "name": "queued",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Direction of the last scroll step given to the window.",
+      "values": {
+        "-1": "toward the start",
+        "0": "none",
+        "1": "toward the end"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "hold-up",
+      "label": "left button held on child button +0x3bc",
+      "doc": "The player holds the arrow button the code calls up_btn; it scrolls by plus one step."
+    },
+    {
+      "id": "hold-down",
+      "label": "left button held on child button +0x3b8",
+      "doc": "The player holds the arrow button the code calls down_btn; it scrolls by minus one step."
+    },
+    {
+      "id": "wheel-up",
+      "label": "io_MouseWheelUp",
+      "doc": "The wheel flag named up is set; it scrolls by plus one step."
+    },
+    {
+      "id": "wheel-down",
+      "label": "io_MouseWheelDown",
+      "doc": "The wheel flag named down is set; it scrolls by minus one step."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "Waiting for scroll input",
+      "doc": "The window shows its current part of the list."
+    },
+    {
+      "id": "arrow",
+      "label": "Arrow held",
+      "doc": "The held arrow may only queue a step when the previous one is through.",
+      "kind": "choice"
+    },
+    {
+      "id": "wheel",
+      "label": "Wheel turned",
+      "doc": "The wheel needs a scrollable window under the cursor.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "arrow",
+      "event": "hold-up",
+      "actions": [
+        "queued = 1"
+      ],
+      "doc": "The player holds the first scroll arrow.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:323"
+    },
+    {
+      "from": "ready",
+      "to": "arrow",
+      "event": "hold-down",
+      "actions": [
+        "queued = -1"
+      ],
+      "doc": "The player holds the second scroll arrow.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:330"
+    },
+    {
+      "from": "ready",
+      "to": "wheel",
+      "event": "wheel-up",
+      "actions": [
+        "queued = 1"
+      ],
+      "doc": "The player turns the wheel one way.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:343"
+    },
+    {
+      "from": "ready",
+      "to": "wheel",
+      "event": "wheel-down",
+      "actions": [
+        "queued = -1"
+      ],
+      "doc": "The player turns the wheel the other way.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:340"
+    },
+    {
+      "from": "arrow",
+      "to": "ready",
+      "guard": "!field_active && settled",
+      "calls": [
+        "d2_ScrollWindow"
+      ],
+      "doc": "The list moves by one step. Holding the button repeats this, which scrolls at a steady pace.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:325"
+    },
+    {
+      "from": "arrow",
+      "to": "ready",
+      "actions": [
+        "queued = 0"
+      ],
+      "doc": "The last step is still moving or an input field has the mouse, so nothing is added.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:325"
+    },
+    {
+      "from": "wheel",
+      "to": "ready",
+      "guard": "!field_active && wheel_window",
+      "calls": [
+        "d2_ScrollWindow"
+      ],
+      "doc": "The list under the cursor moves by one step.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:338"
+    },
+    {
+      "from": "wheel",
+      "to": "ready",
+      "actions": [
+        "queued = 0"
+      ],
+      "doc": "No scrollable window is under the cursor or an input field has the mouse.",
+      "src": "d2_UpdateMouseHoverAndScroll.c:338"
+    }
+  ],
+  "notes": [
+    "How the step is animated is in ui-window-scroll. Which screen direction plus and minus are was not checked."
+  ]
+}

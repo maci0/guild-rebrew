@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 406" width="680" height="406" role="img" aria-labelledby="t d" data-machine="he-start-action0x88" data-body="0 74 680 332">
+<title id="t">Heimsuchung: create decision (kind 0x88)</title><desc id="d">Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; the survivor pays action points and is armed. Create step of the parent machine action-heimsuchung.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="680" height="406" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 4 · actions · 4 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Heimsuchung: create decision (kind 0x88)</text>
+<line class="fa-rule" x1="24" y1="66" x2="324" y2="66"/><line class="fa-rule" x1="356" y1="66" x2="656" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="340.0" cy="66.0" r="7"/><circle cx="340.0" cy="66.0" r="2.4"/><line x1="347.0" y1="66.0" x2="350.0" y2="66.0"/><line x1="344.9" y1="70.9" x2="347.1" y2="73.1"/><line x1="340.0" y1="73.0" x2="340.0" y2="76.0"/><line x1="335.1" y1="70.9" x2="332.9" y2="73.1"/><line x1="333.0" y1="66.0" x2="330.0" y2="66.0"/><line x1="335.1" y1="61.1" x2="332.9" y2="58.9"/><line x1="340.0" y1="59.0" x2="340.0" y2="56.0"/><line x1="344.9" y1="61.1" x2="347.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M319.0,40.0 C319.0,40.0 319.0,62.0 319.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M291.0,128.0 C291.0,150.0 291.0,167.5 291.0,182.1 C291.0,196.7 291.0,208.3 291.0,219.7 C291.0,231.0 291.0,242.0 304.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M291.0,128.0 C291.0,150.0 291.0,167.5 291.0,182.1 C291.0,196.7 291.0,208.3 291.0,219.7 C291.0,231.0 291.0,242.0 304.0,264.0"/>
+<rect class="fa-lbg" x="263.0" y="179.0" width="55" height="34" rx="4"/>
+<text class="fa-ev" x="290.5" y="193.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="290.5" y="207.0" text-anchor="middle">[hold]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M402.0,128.0 C579.0,150.0 579.0,161.0 579.0,172.3 C579.0,183.7 579.0,195.3 579.0,209.9 C579.0,224.5 579.0,242.0 579.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M402.0,128.0 C579.0,150.0 579.0,161.0 579.0,172.3 C579.0,183.7 579.0,195.3 579.0,209.9 C579.0,224.5 579.0,242.0 579.0,264.0"/>
+<rect class="fa-lbg" x="501.0" y="172.0" width="155" height="48" rx="4"/>
+<text class="fa-ev" x="578.5" y="186.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="578.5" y="200.0" text-anchor="middle">[duplicate]</text>
+<text class="fa-ac" x="578.5" y="214.0" text-anchor="middle">/ requested_state = -1</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M347.0,128.0 C410.0,150.0 410.0,161.0 410.0,170.5 C410.0,180.0 410.0,188.0 410.0,196.0 C410.0,204.0 410.0,212.0 410.0,221.5 C410.0,231.0 410.0,242.0 514.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M347.0,128.0 C410.0,150.0 410.0,161.0 410.0,170.5 C410.0,180.0 410.0,188.0 410.0,196.0 C410.0,204.0 410.0,212.0 410.0,221.5 C410.0,231.0 410.0,242.0 514.0,264.0"/>
+<rect class="fa-lbg" x="332.0" y="172.0" width="155" height="48" rx="4"/>
+<text class="fa-ev" x="409.5" y="186.0" text-anchor="middle">create</text>
+<text class="fa-gd" x="409.5" y="200.0" text-anchor="middle">[f_b4_missing]</text>
+<text class="fa-ac" x="409.5" y="214.0" text-anchor="middle">/ requested_state = -1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M236.0,128.0 C175.0,150.0 175.0,161.0 175.0,170.5 C175.0,180.0 175.0,188.0 175.0,196.0 C175.0,204.0 175.0,212.0 175.0,221.5 C175.0,231.0 175.0,242.0 92.0,264.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M236.0,128.0 C175.0,150.0 175.0,161.0 175.0,170.5 C175.0,180.0 175.0,188.0 175.0,196.0 C175.0,204.0 175.0,212.0 175.0,221.5 C175.0,231.0 175.0,242.0 92.0,264.0"/>
+<rect class="fa-lbg" x="100.0" y="179.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="174.5" y="193.0" text-anchor="middle">create</text>
+<text class="fa-ac" x="174.5" y="207.0" text-anchor="middle">/ requested_state = 0</text>
+</g>
+<circle class="fa-dot" cx="319" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="created">
+<rect x="181" y="84" width="276" height="44" rx="22"/>
+<text x="319" y="111" text-anchor="middle">Record filled, action_state 0</text>
+</g>
+<g class="fa-state fa-final" data-id="untouched">
+<rect x="189" y="264" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="192.5" y="267.5" width="222" height="37" rx="18.5"/>
+<text x="303.5" y="291" text-anchor="middle">0 Untouched (hold flag)</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="448" y="264" width="197" height="44" rx="22"/>
+<rect class="fa-inner" x="451.5" y="267.5" width="190" height="37" rx="18.5"/>
+<text x="546.5" y="291" text-anchor="middle">-1 Cancel requested</text>
+</g>
+<g class="fa-state fa-final" data-id="armed">
+<rect x="24" y="264" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="267.5" width="128" height="37" rx="18.5"/>
+<text x="91.5" y="291" text-anchor="middle">0 Requested</text>
+</g>
+</g></svg>

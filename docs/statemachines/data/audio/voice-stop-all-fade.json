@@ -1,0 +1,177 @@
+{
+  "id": "voice-stop-all-fade",
+  "title": "Stop all voices with fade",
+  "level": 3,
+  "parent": "voice-playback",
+  "subsystem": "audio",
+  "kind": "fsm",
+  "summary": "sb_StopAllVoices(duration) with a nonzero duration switches sb_UpdateVoices into a global mode. In that mode the normal per voice handling is skipped. Every playing voice is stopped once the duration has passed, and the mode ends on the first update that finds no playing voice.",
+  "stateVar": "sb_VoicesFadingOut",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/sb_StopAllVoices.c",
+      "function": "sb_StopAllVoices",
+      "module": "GOLDTL",
+      "va": "0x00423010",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/sb_UpdateVoices.c",
+      "function": "sb_UpdateVoices",
+      "module": "GOLDTL",
+      "va": "0x00422150",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "duration",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "min": 0,
+      "doc": "Length of the fade for all sounds, in milliseconds, as asked for by the caller."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Time since the voice began to fade, in milliseconds."
+    },
+    {
+      "name": "playing",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 64,
+      "doc": "Number of voices with a sample and AIL status 4."
+    },
+    {
+      "name": "fade_dur",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Length of the running fade for all sounds, in milliseconds (sb_StopAllFadeDuration)."
+    },
+    {
+      "name": "stopped",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Voices stopped by sb_StopVoice(voice, 0) in the last step."
+    }
+  ],
+  "events": [
+    {
+      "id": "stop-all",
+      "label": "sb_StopAllVoices(duration)",
+      "doc": "The game silences all sound effects, at once or after a delay."
+    },
+    {
+      "id": "tick",
+      "label": "sb_UpdateVoices()",
+      "doc": "The regular sound update lowers the fading voices a little more."
+    }
+  ],
+  "initial": "normal",
+  "states": [
+    {
+      "id": "normal",
+      "label": "0 Normal",
+      "value": "0",
+      "doc": "Sound effects are handled one by one: own fades, repeats and end callbacks."
+    },
+    {
+      "id": "fading",
+      "label": "1 All voices fading out",
+      "value": "1",
+      "doc": "A global stop is in progress. Every playing sound is ended after the given time and nothing else is processed for voices."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "normal",
+      "to": "normal",
+      "event": "stop-all",
+      "guard": "duration == 0",
+      "actions": [
+        "stopped = playing"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "Every playing voice is ended at once.",
+      "src": "sb_StopAllVoices.c:24"
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "stop-all",
+      "guard": "duration == 0",
+      "actions": [
+        "stopped = playing"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The fading flag is not cleared here.",
+      "src": "sb_StopAllVoices.c:24"
+    },
+    {
+      "from": "*",
+      "to": "fading",
+      "event": "stop-all",
+      "actions": [
+        "fade_dur = duration",
+        "stopped = 0"
+      ],
+      "doc": "The game wants silence, so all sounds begin to fade together. fade_start_tick of every playing voice is set to now.",
+      "src": "sb_StopAllVoices.c:31"
+    },
+    {
+      "from": "fading",
+      "to": "normal",
+      "event": "tick",
+      "guard": "playing == 0",
+      "actions": [
+        "stopped = 0"
+      ],
+      "src": "sb_UpdateVoices.c:127",
+      "doc": "No sound is playing any more. Normal per voice handling resumes."
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "tick",
+      "guard": "elapsed < fade_dur",
+      "actions": [
+        "stopped = 0"
+      ],
+      "calls": [
+        "msx_SetSampleVolume"
+      ],
+      "src": "sb_UpdateVoices.c:117",
+      "doc": "The stop time is not over. Each playing sound keeps playing with its loudness recomputed from the elapsed time."
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "tick",
+      "actions": [
+        "stopped = playing"
+      ],
+      "calls": [
+        "sb_StopVoice"
+      ],
+      "doc": "The flag stays 1 for this update because a voice was still playing when the loop saw it.",
+      "src": "sb_UpdateVoices.c:121"
+    }
+  ],
+  "notes": [
+    "During the fade the code sets the volume to elapsed / sb_StopAllFadeDuration * vol, which rises from 0 to vol. The body is RELOC matched, so this is what the game does.",
+    "sb_UpdateVoices checks sb_VoicesFadingOut before sb_SampleFadeDuration, so this mode also runs when the normal fade duration is 0."
+  ]
+}

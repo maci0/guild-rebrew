@@ -1,0 +1,200 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1481 951" width="1481" height="951" role="img" aria-labelledby="t d" data-machine="ui-d2-market-square-objects" data-body="0 74 1481 877">
+<title id="t">Market square object clicks</title><desc id="d">Per frame handler of the market square (Marktplatz) scene. It registers the hover names of the clickable objects and opens the screen that belongs to the clicked one: seven market stall panels, the notice board, the bard poem, and in Nuernberg three contact stalls.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1481" height="951" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ui · 12 states · 23 transitions</text>
+<text class="fa-title" x="24" y="53">Market square object clicks</text>
+<line class="fa-rule" x1="24" y1="66" x2="724.5" y2="66"/><line class="fa-rule" x1="756.5" y1="66" x2="1457" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="740.5" cy="66.0" r="7"/><circle cx="740.5" cy="66.0" r="2.4"/><line x1="747.5" y1="66.0" x2="750.5" y2="66.0"/><line x1="745.4" y1="70.9" x2="747.6" y2="73.1"/><line x1="740.5" y1="73.0" x2="740.5" y2="76.0"/><line x1="735.6" y1="70.9" x2="733.4" y2="73.1"/><line x1="733.5" y1="66.0" x2="730.5" y2="66.0"/><line x1="735.6" y1="61.1" x2="733.4" y2="58.9"/><line x1="740.5" y1="59.0" x2="740.5" y2="56.0"/><line x1="745.4" y1="61.1" x2="747.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M1146.0,55.0 C1146.0,55.0 1203.0,84.8 1260.0,353.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1146.0,55.0 C1146.0,55.0 1203.0,84.8 1260.0,353.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1325.7,347.0 C1325.7,337.0 1342.1,334.0 1358.5,334.0 C1374.9,334.0 1391.3,337.0 1391.3,347.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1325.7,347.0 C1325.7,337.0 1342.1,334.0 1358.5,334.0 C1374.9,334.0 1391.3,337.0 1391.3,347.0"/>
+<rect class="fa-lbg" x="1306.5" y="297.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="1358.5" y="311.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="1358.5" y="325.0" text-anchor="middle">[clicked == 0]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M1260.0,356.0 C1203.0,85.0 1174.5,85.0 1151.5,85.0 C1128.5,85.0 1111.0,85.0 1093.5,85.0 C1076.0,85.0 1058.5,85.0 985.9,85.0 C913.3,85.0 785.7,85.0 698.8,85.0 C612.0,85.0 566.0,85.0 520.0,85.0 C474.0,85.0 428.0,85.0 390.8,85.0 C353.5,85.0 325.0,85.0 268.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1260.0,356.0 C1203.0,85.0 1174.5,85.0 1151.5,85.0 C1128.5,85.0 1111.0,85.0 1093.5,85.0 C1076.0,85.0 1058.5,85.0 985.9,85.0 C913.3,85.0 785.7,85.0 698.8,85.0 C612.0,85.0 566.0,85.0 520.0,85.0 C474.0,85.0 428.0,85.0 390.8,85.0 C353.5,85.0 325.0,85.0 268.0,356.0"/>
+<rect class="fa-lbg" x="829.0" y="74.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="849.5" y="88.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M268.0,359.0 C325.0,147.0 353.5,147.0 390.8,147.0 C428.0,147.0 474.0,147.0 531.5,147.0 C589.0,147.0 658.0,147.0 743.0,147.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,359.0 C325.0,147.0 353.5,147.0 390.8,147.0 C428.0,147.0 474.0,147.0 531.5,147.0 C589.0,147.0 658.0,147.0 743.0,147.0"/>
+<rect class="fa-lbg" x="443.0" y="136.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="150.0" text-anchor="middle">[clicked == 1]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M956.0,147.0 C1041.0,147.0 1067.3,147.0 1089.1,147.0 C1111.0,147.0 1128.5,147.0 1151.5,147.0 C1174.5,147.0 1203.0,147.0 1260.0,360.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,147.0 C1041.0,147.0 1067.3,147.0 1089.1,147.0 C1111.0,147.0 1128.5,147.0 1151.5,147.0 C1174.5,147.0 1203.0,147.0 1260.0,360.0"/>
+<rect class="fa-lbg" x="1091.0" y="136.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="150.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M268.0,363.0 C325.0,221.0 353.5,221.0 390.8,221.0 C428.0,221.0 474.0,221.0 531.5,221.0 C589.0,221.0 658.0,221.0 743.0,221.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,363.0 C325.0,221.0 353.5,221.0 390.8,221.0 C428.0,221.0 474.0,221.0 531.5,221.0 C589.0,221.0 658.0,221.0 743.0,221.0"/>
+<rect class="fa-lbg" x="443.0" y="210.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="224.0" text-anchor="middle">[clicked == 2]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M956.0,221.0 C1041.0,221.0 1067.3,221.0 1089.1,221.0 C1111.0,221.0 1128.5,221.0 1151.5,221.0 C1174.5,221.0 1203.0,221.0 1260.0,363.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,221.0 C1041.0,221.0 1067.3,221.0 1089.1,221.0 C1111.0,221.0 1128.5,221.0 1151.5,221.0 C1174.5,221.0 1203.0,221.0 1260.0,363.0"/>
+<rect class="fa-lbg" x="1091.0" y="210.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="224.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M268.0,366.0 C325.0,295.0 353.5,295.0 390.8,295.0 C428.0,295.0 474.0,295.0 531.5,295.0 C589.0,295.0 658.0,295.0 743.0,295.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,366.0 C325.0,295.0 353.5,295.0 390.8,295.0 C428.0,295.0 474.0,295.0 531.5,295.0 C589.0,295.0 658.0,295.0 743.0,295.0"/>
+<rect class="fa-lbg" x="443.0" y="284.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="298.0" text-anchor="middle">[clicked == 3]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M956.0,295.0 C1041.0,295.0 1067.3,295.0 1089.1,295.0 C1111.0,295.0 1128.5,295.0 1151.5,295.0 C1174.5,295.0 1203.0,295.0 1260.0,366.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,295.0 C1041.0,295.0 1067.3,295.0 1089.1,295.0 C1111.0,295.0 1128.5,295.0 1151.5,295.0 C1174.5,295.0 1203.0,295.0 1260.0,366.0"/>
+<rect class="fa-lbg" x="1091.0" y="284.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="298.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M268.0,369.0 C325.0,369.0 408.3,369.0 491.5,369.0 C574.8,369.0 658.0,369.0 743.0,369.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,369.0 C325.0,369.0 408.3,369.0 491.5,369.0 C574.8,369.0 658.0,369.0 743.0,369.0"/>
+<rect class="fa-lbg" x="443.0" y="358.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="372.0" text-anchor="middle">[clicked == 4]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M956.0,369.0 C1041.0,369.0 1081.5,369.0 1122.0,369.0 C1162.5,369.0 1203.0,369.0 1260.0,369.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,369.0 C1041.0,369.0 1081.5,369.0 1122.0,369.0 C1162.5,369.0 1203.0,369.0 1260.0,369.0"/>
+<rect class="fa-lbg" x="1091.0" y="358.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="372.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M268.0,373.0 C325.0,404.0 353.5,404.0 386.6,404.0 C419.7,404.0 457.3,404.0 495.0,404.0 C532.7,404.0 570.3,404.0 601.7,404.0 C633.0,404.0 658.0,404.0 743.0,443.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,373.0 C325.0,404.0 353.5,404.0 386.6,404.0 C419.7,404.0 457.3,404.0 495.0,404.0 C532.7,404.0 570.3,404.0 601.7,404.0 C633.0,404.0 658.0,404.0 743.0,443.0"/>
+<rect class="fa-lbg" x="443.0" y="393.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="407.0" text-anchor="middle">[clicked == 5]</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M956.0,443.0 C1041.0,404.0 1066.0,404.0 1083.1,404.0 C1100.2,404.0 1109.3,404.0 1118.5,404.0 C1127.7,404.0 1136.8,404.0 1155.7,404.0 C1174.5,404.0 1203.0,404.0 1260.0,372.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,443.0 C1041.0,404.0 1066.0,404.0 1083.1,404.0 C1100.2,404.0 1109.3,404.0 1118.5,404.0 C1127.7,404.0 1136.8,404.0 1155.7,404.0 C1174.5,404.0 1203.0,404.0 1260.0,372.0"/>
+<rect class="fa-lbg" x="1091.0" y="393.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="407.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M268.0,376.0 C325.0,439.0 353.5,439.0 386.6,439.0 C419.7,439.0 457.3,439.0 495.0,439.0 C532.7,439.0 570.3,439.0 601.7,439.0 C633.0,439.0 658.0,439.0 743.0,517.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,376.0 C325.0,439.0 353.5,439.0 386.6,439.0 C419.7,439.0 457.3,439.0 495.0,439.0 C532.7,439.0 570.3,439.0 601.7,439.0 C633.0,439.0 658.0,439.0 743.0,517.0"/>
+<rect class="fa-lbg" x="443.0" y="428.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="442.0" text-anchor="middle">[clicked == 6]</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M956.0,517.0 C1041.0,439.0 1066.0,439.0 1083.1,439.0 C1100.2,439.0 1109.3,439.0 1118.5,439.0 C1127.7,439.0 1136.8,439.0 1155.7,439.0 C1174.5,439.0 1203.0,439.0 1260.0,375.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M956.0,517.0 C1041.0,439.0 1066.0,439.0 1083.1,439.0 C1100.2,439.0 1109.3,439.0 1118.5,439.0 C1127.7,439.0 1136.8,439.0 1155.7,439.0 C1174.5,439.0 1203.0,439.0 1260.0,375.0"/>
+<rect class="fa-lbg" x="1091.0" y="428.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="442.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M268.0,379.0 C325.0,474.0 353.5,474.0 386.6,474.0 C419.7,474.0 457.3,474.0 495.0,474.0 C532.7,474.0 570.3,474.0 601.7,474.0 C633.0,474.0 658.0,474.0 739.0,591.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,379.0 C325.0,474.0 353.5,474.0 386.6,474.0 C419.7,474.0 457.3,474.0 495.0,474.0 C532.7,474.0 570.3,474.0 601.7,474.0 C633.0,474.0 658.0,474.0 739.0,591.0"/>
+<rect class="fa-lbg" x="443.0" y="463.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="477.0" text-anchor="middle">[clicked == 7]</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M960.0,591.0 C1041.0,474.0 1066.0,474.0 1083.1,474.0 C1100.2,474.0 1109.3,474.0 1118.5,474.0 C1127.7,474.0 1136.8,474.0 1155.7,474.0 C1174.5,474.0 1203.0,474.0 1260.0,378.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M960.0,591.0 C1041.0,474.0 1066.0,474.0 1083.1,474.0 C1100.2,474.0 1109.3,474.0 1118.5,474.0 C1127.7,474.0 1136.8,474.0 1155.7,474.0 C1174.5,474.0 1203.0,474.0 1260.0,378.0"/>
+<rect class="fa-lbg" x="1091.0" y="463.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="477.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M268.0,383.0 C325.0,509.0 353.5,509.0 386.6,509.0 C419.7,509.0 457.3,509.0 495.0,509.0 C532.7,509.0 570.3,509.0 601.7,509.0 C633.0,509.0 658.0,509.0 708.0,674.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,383.0 C325.0,509.0 353.5,509.0 386.6,509.0 C419.7,509.0 457.3,509.0 495.0,509.0 C532.7,509.0 570.3,509.0 601.7,509.0 C633.0,509.0 658.0,509.0 708.0,674.0"/>
+<rect class="fa-lbg" x="443.0" y="498.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="512.0" text-anchor="middle">[clicked == 8]</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M991.0,674.0 C1041.0,509.0 1066.0,509.0 1083.1,509.0 C1100.2,509.0 1109.3,509.0 1118.5,509.0 C1127.7,509.0 1136.8,509.0 1155.7,509.0 C1174.5,509.0 1203.0,509.0 1260.0,382.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M991.0,674.0 C1041.0,509.0 1066.0,509.0 1083.1,509.0 C1100.2,509.0 1109.3,509.0 1118.5,509.0 C1127.7,509.0 1136.8,509.0 1155.7,509.0 C1174.5,509.0 1203.0,509.0 1260.0,382.0"/>
+<rect class="fa-lbg" x="1091.0" y="498.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="512.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="18">
+<path class="fa-line" d="M268.0,386.0 C325.0,544.0 353.5,544.0 386.6,544.0 C419.7,544.0 457.3,544.0 495.0,544.0 C532.7,544.0 570.3,544.0 597.5,544.0 C624.7,544.0 641.3,544.0 649.7,579.5 C658.0,615.0 658.0,686.0 670.5,721.5 C683.0,757.0 708.0,757.0 790.0,757.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,386.0 C325.0,544.0 353.5,544.0 386.6,544.0 C419.7,544.0 457.3,544.0 495.0,544.0 C532.7,544.0 570.3,544.0 597.5,544.0 C624.7,544.0 641.3,544.0 649.7,579.5 C658.0,615.0 658.0,686.0 670.5,721.5 C683.0,757.0 708.0,757.0 790.0,757.0"/>
+<rect class="fa-lbg" x="443.0" y="533.0" width="104" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="547.0" text-anchor="middle">[clicked == 9]</text>
+</g>
+<g class="fa-edge" data-i="19">
+<path class="fa-line" d="M909.0,757.0 C1041.0,544.0 1066.0,544.0 1083.1,544.0 C1100.2,544.0 1109.3,544.0 1118.5,544.0 C1127.7,544.0 1136.8,544.0 1155.7,544.0 C1174.5,544.0 1203.0,544.0 1260.0,385.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M909.0,757.0 C1041.0,544.0 1066.0,544.0 1083.1,544.0 C1100.2,544.0 1109.3,544.0 1118.5,544.0 C1127.7,544.0 1136.8,544.0 1155.7,544.0 C1174.5,544.0 1203.0,544.0 1260.0,385.0"/>
+<rect class="fa-lbg" x="1091.0" y="533.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="547.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="20">
+<path class="fa-line" d="M268.0,390.0 C325.0,579.0 353.5,579.0 386.6,579.0 C419.7,579.0 457.3,579.0 495.0,579.0 C532.7,579.0 570.3,579.0 601.7,579.0 C633.0,579.0 658.0,579.0 735.0,831.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,390.0 C325.0,579.0 353.5,579.0 386.6,579.0 C419.7,579.0 457.3,579.0 495.0,579.0 C532.7,579.0 570.3,579.0 601.7,579.0 C633.0,579.0 658.0,579.0 735.0,831.0"/>
+<rect class="fa-lbg" x="382.0" y="568.0" width="226" height="20" rx="4"/>
+<text class="fa-gd" x="495.0" y="582.0" text-anchor="middle">[clicked == 10 &amp;&amp; contact_entity]</text>
+</g>
+<g class="fa-edge" data-i="21">
+<path class="fa-line" d="M964.0,831.0 C1041.0,579.0 1066.0,579.0 1083.1,579.0 C1100.2,579.0 1109.3,579.0 1118.5,579.0 C1127.7,579.0 1136.8,579.0 1155.7,579.0 C1174.5,579.0 1203.0,579.0 1260.0,388.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M964.0,831.0 C1041.0,579.0 1066.0,579.0 1083.1,579.0 C1100.2,579.0 1109.3,579.0 1118.5,579.0 C1127.7,579.0 1136.8,579.0 1155.7,579.0 C1174.5,579.0 1203.0,579.0 1260.0,388.0"/>
+<rect class="fa-lbg" x="1091.0" y="568.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="1118.5" y="582.0" text-anchor="middle">closed</text>
+</g>
+<g class="fa-edge" data-i="22">
+<path class="fa-line" d="M268.0,352.0 C325.0,24.0 353.5,24.0 390.8,24.0 C428.0,24.0 474.0,24.0 520.0,24.0 C566.0,24.0 612.0,24.0 698.8,24.0 C785.7,24.0 913.3,24.0 985.9,24.0 C1058.5,24.0 1076.0,24.0 1093.5,24.0 C1111.0,24.0 1128.5,24.0 1151.5,24.0 C1174.5,24.0 1203.0,24.0 1260.0,350.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M268.0,352.0 C325.0,24.0 353.5,24.0 390.8,24.0 C428.0,24.0 474.0,24.0 520.0,24.0 C566.0,24.0 612.0,24.0 698.8,24.0 C785.7,24.0 913.3,24.0 985.9,24.0 C1058.5,24.0 1076.0,24.0 1093.5,24.0 C1111.0,24.0 1128.5,24.0 1151.5,24.0 C1174.5,24.0 1203.0,24.0 1260.0,350.0"/>
+</g>
+<circle class="fa-dot" cx="1138" cy="55" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="1260" y="347" width="197" height="44" rx="22"/>
+<text x="1358.5" y="374" text-anchor="middle">Market square shown</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="24" y="349" width="244" height="44" rx="22"/>
+<text x="146" y="376" text-anchor="middle">Which object was clicked?</text>
+</g>
+<g class="fa-state" data-id="s92">
+<rect x="743" y="125" width="213" height="44" rx="22"/>
+<text x="849.5" y="152" text-anchor="middle">Marktstand panel 0x92</text>
+</g>
+<g class="fa-state" data-id="s93">
+<rect x="743" y="199" width="213" height="44" rx="22"/>
+<text x="849.5" y="226" text-anchor="middle">Marktstand panel 0x93</text>
+</g>
+<g class="fa-state" data-id="s94">
+<rect x="743" y="273" width="213" height="44" rx="22"/>
+<text x="849.5" y="300" text-anchor="middle">Marktstand panel 0x94</text>
+</g>
+<g class="fa-state" data-id="s95">
+<rect x="743" y="347" width="213" height="44" rx="22"/>
+<text x="849.5" y="374" text-anchor="middle">Marktstand panel 0x95</text>
+</g>
+<g class="fa-state" data-id="s96">
+<rect x="743" y="421" width="213" height="44" rx="22"/>
+<text x="849.5" y="448" text-anchor="middle">Marktstand panel 0x96</text>
+</g>
+<g class="fa-state" data-id="s97">
+<rect x="743" y="495" width="213" height="44" rx="22"/>
+<text x="849.5" y="522" text-anchor="middle">Marktstand panel 0x97</text>
+</g>
+<g class="fa-state" data-id="s2db">
+<rect x="739" y="569" width="221" height="44" rx="22"/>
+<text x="849.5" y="596" text-anchor="middle">Marktstand panel 0x2db</text>
+</g>
+<g class="fa-state fa-sub" data-id="brett" data-child="ui-d2-schwarzes-brett-dialog">
+<rect x="708" y="643" width="283" height="62" rx="31"/>
+<text x="849.5" y="670" text-anchor="middle">Schwarzes Brett (notice board)</text>
+<text class="fa-child" x="849.5" y="688" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="poem">
+<rect x="790" y="735" width="119" height="44" rx="22"/>
+<text x="849.5" y="762" text-anchor="middle">Bard poem</text>
+</g>
+<g class="fa-state" data-id="contact">
+<rect x="735" y="809" width="229" height="44" rx="22"/>
+<text x="849.5" y="836" text-anchor="middle">Nuernberg contact stall</text>
+</g>
+</g></svg>

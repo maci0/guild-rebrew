@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 662 696" width="662" height="696" role="img" aria-labelledby="t d" data-machine="runtime-tb-timer-tick" data-body="0 74 662 622">
+<title id="t">Time base tick</title><desc id="d">One run of the multimedia timer callback. A busy flag drops overlapping ticks. A tick always counts the raw timer ticks. Unless the time base is paused it runs the registered callbacks, advances the animation and half rate counters and advances the game tick, which in slow motion happens only on every 20th tick.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="662" height="696" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · runtime · 4 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Time base tick</text>
+<line class="fa-rule" x1="24" y1="66" x2="315" y2="66"/><line class="fa-rule" x1="347" y1="66" x2="638" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="331.0" cy="66.0" r="7"/><circle cx="331.0" cy="66.0" r="2.4"/><line x1="338.0" y1="66.0" x2="341.0" y2="66.0"/><line x1="335.9" y1="70.9" x2="338.1" y2="73.1"/><line x1="331.0" y1="73.0" x2="331.0" y2="76.0"/><line x1="326.1" y1="70.9" x2="323.9" y2="73.1"/><line x1="324.0" y1="66.0" x2="321.0" y2="66.0"/><line x1="326.1" y1="61.1" x2="323.9" y2="58.9"/><line x1="331.0" y1="59.0" x2="331.0" y2="56.0"/><line x1="335.9" y1="61.1" x2="338.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M375.0,326.0 C375.0,326.0 381.1,348.0 436.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M375.0,326.0 C375.0,326.0 381.1,348.0 436.0,370.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M410.0,384.7 C400.0,384.7 397.0,388.3 397.0,392.0 C397.0,395.7 400.0,399.3 410.0,399.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M410.0,384.7 C400.0,384.7 397.0,388.3 397.0,392.0 C397.0,395.7 400.0,399.3 410.0,399.3"/>
+<rect class="fa-lbg" x="341.0" y="375.0" width="53" height="34" rx="4"/>
+<text class="fa-ev" x="367.5" y="389.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="367.5" y="403.0" text-anchor="middle">[busy]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M462.0,414.0 C363.0,436.0 363.0,447.0 363.0,455.3 C363.0,463.7 363.0,469.3 363.0,475.0 C363.0,480.7 363.0,486.3 363.0,494.7 C363.0,503.0 363.0,514.0 311.0,536.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M462.0,414.0 C363.0,436.0 363.0,447.0 363.0,455.3 C363.0,463.7 363.0,469.3 363.0,475.0 C363.0,480.7 363.0,486.3 363.0,494.7 C363.0,503.0 363.0,514.0 311.0,536.0"/>
+<rect class="fa-lbg" x="301.0" y="458.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="362.5" y="472.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="362.5" y="486.0" text-anchor="middle">/ timer_ticks++ …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M278.0,536.0 C278.0,514.0 278.0,494.5 278.0,478.2 C278.0,462.0 278.0,449.0 278.0,427.8 C278.0,406.7 278.0,377.3 278.0,358.0 C278.0,338.7 278.0,329.3 278.0,320.0 C278.0,310.7 278.0,301.3 278.0,291.2 C278.0,281.0 278.0,270.0 436.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M278.0,536.0 C278.0,514.0 278.0,494.5 278.0,478.2 C278.0,462.0 278.0,449.0 278.0,427.8 C278.0,406.7 278.0,377.3 278.0,358.0 C278.0,338.7 278.0,329.3 278.0,320.0 C278.0,310.7 278.0,301.3 278.0,291.2 C278.0,281.0 278.0,270.0 436.0,248.0"/>
+<rect class="fa-lbg" x="245.0" y="382.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="278.0" y="396.0" text-anchor="middle">[paused]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M244.0,536.0 C140.0,514.0 140.0,503.0 140.0,492.8 C140.0,482.7 140.0,473.3 140.0,464.0 C140.0,454.7 140.0,445.3 140.0,426.0 C140.0,406.7 140.0,377.3 140.0,356.2 C140.0,335.0 140.0,322.0 140.0,309.0 C140.0,296.0 140.0,283.0 140.0,261.8 C140.0,240.7 140.0,211.3 140.0,192.0 C140.0,172.7 140.0,163.3 140.0,154.0 C140.0,144.7 140.0,135.3 140.0,123.4 C140.0,111.5 140.0,97.0 249.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M244.0,536.0 C140.0,514.0 140.0,503.0 140.0,492.8 C140.0,482.7 140.0,473.3 140.0,464.0 C140.0,454.7 140.0,445.3 140.0,426.0 C140.0,406.7 140.0,377.3 140.0,356.2 C140.0,335.0 140.0,322.0 140.0,309.0 C140.0,296.0 140.0,283.0 140.0,261.8 C140.0,240.7 140.0,211.3 140.0,192.0 C140.0,172.7 140.0,163.3 140.0,154.0 C140.0,144.7 140.0,135.3 140.0,123.4 C140.0,111.5 140.0,97.0 249.0,68.0"/>
+<rect class="fa-lbg" x="24.0" y="299.0" width="232" height="20" rx="4"/>
+<text class="fa-ac" x="140.0" y="313.0" text-anchor="middle">/ anim_ticks += (game_ticks % 3… …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M286.0,68.0 C286.0,97.0 286.0,112.7 286.0,125.9 C286.0,139.0 286.0,149.5 286.0,160.2 C286.0,171.0 286.0,182.0 436.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M286.0,68.0 C286.0,97.0 286.0,112.7 286.0,125.9 C286.0,139.0 286.0,149.5 286.0,160.2 C286.0,171.0 286.0,182.0 436.0,204.0"/>
+<rect class="fa-lbg" x="163.0" y="126.0" width="245" height="34" rx="4"/>
+<text class="fa-gd" x="285.5" y="140.0" text-anchor="middle">[slow_motion &amp;&amp; ((sub_ticks + 1) %…]</text>
+<text class="fa-ac" x="285.5" y="154.0" text-anchor="middle">/ sub_ticks++ …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M322.0,68.0 C471.0,97.0 471.0,111.5 471.0,121.6 C471.0,131.7 471.0,137.3 471.0,143.0 C471.0,148.7 471.0,154.3 471.0,162.7 C471.0,171.0 471.0,182.0 462.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M322.0,68.0 C471.0,97.0 471.0,111.5 471.0,121.6 C471.0,131.7 471.0,137.3 471.0,143.0 C471.0,148.7 471.0,154.3 471.0,162.7 C471.0,171.0 471.0,182.0 462.0,204.0"/>
+<rect class="fa-lbg" x="422.0" y="126.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="471.0" y="140.0" text-anchor="middle">[slow_motion]</text>
+<text class="fa-ac" x="471.0" y="154.0" text-anchor="middle">/ sub_ticks++</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M359.0,68.0 C586.0,97.0 586.0,111.5 586.0,121.6 C586.0,131.7 586.0,137.3 586.0,143.0 C586.0,148.7 586.0,154.3 586.0,162.7 C586.0,171.0 586.0,182.0 488.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M359.0,68.0 C586.0,97.0 586.0,111.5 586.0,121.6 C586.0,131.7 586.0,137.3 586.0,143.0 C586.0,148.7 586.0,154.3 586.0,162.7 C586.0,171.0 586.0,182.0 488.0,204.0"/>
+<rect class="fa-lbg" x="534.0" y="133.0" width="104" height="20" rx="4"/>
+<text class="fa-ac" x="586.0" y="147.0" text-anchor="middle">/ game_ticks++</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M462.0,248.0 C462.0,270.0 462.0,289.5 462.0,309.0 C462.0,328.5 462.0,348.0 462.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M462.0,248.0 C462.0,270.0 462.0,289.5 462.0,309.0 C462.0,328.5 462.0,348.0 462.0,370.0"/>
+<rect class="fa-lbg" x="413.0" y="292.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="462.0" y="306.0" text-anchor="middle">[oneshot]</text>
+<text class="fa-ac" x="462.0" y="320.0" text-anchor="middle">/ rearmed = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M488.0,248.0 C533.0,270.0 533.0,281.0 533.0,289.3 C533.0,297.7 533.0,303.3 533.0,309.0 C533.0,314.7 533.0,320.3 533.0,328.7 C533.0,337.0 533.0,348.0 488.0,370.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M488.0,248.0 C533.0,270.0 533.0,281.0 533.0,289.3 C533.0,297.7 533.0,303.3 533.0,309.0 C533.0,314.7 533.0,320.3 533.0,328.7 C533.0,337.0 533.0,348.0 488.0,370.0"/>
+</g>
+<circle class="fa-dot" cx="375" cy="318" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="410" y="370" width="104" height="44" rx="22"/>
+<text x="462" y="397" text-anchor="middle">Idle</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="in-callback" data-child="runtime-tb-callback-slots">
+<rect x="210" y="536" width="135" height="62" rx="31"/>
+<text x="277.5" y="563" text-anchor="middle">In callback</text>
+<text class="fa-child" x="277.5" y="581" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-choice" data-id="advance">
+<rect x="213" y="24" width="182" height="44" rx="22"/>
+<text x="304" y="51" text-anchor="middle">Advance game tick</text>
+</g>
+<g class="fa-state fa-choice" data-id="rearm">
+<rect x="410" y="204" width="104" height="44" rx="22"/>
+<text x="462" y="231" text-anchor="middle">Rearm</text>
+</g>
+</g></svg>

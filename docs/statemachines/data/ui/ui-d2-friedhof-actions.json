@@ -1,0 +1,472 @@
+{
+  "id": "ui-d2-friedhof-actions",
+  "title": "Friedhof action menu",
+  "level": 2,
+  "parent": "map-ui-workshops",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop of the Friedhof (graveyard). The owner gets eight contacts for the dark arts and the business side; visitors with bit 0x80 can rent a grave. In debug control mode seven keys open the dialogs directly.",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunFriedhofActions",
+      "file": "src/Develop/Units/d2.v1/d2_RunFriedhofActions.c",
+      "module": "GOLDTL",
+      "va": "0x0058f0a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ui_flags",
+      "role": "input",
+      "type": "int",
+      "init": 640,
+      "doc": "d2_SelectedEntityUiFlags. Bit 0x200 registers the owner contacts, bit 0x80 allows renting a grave."
+    },
+    {
+      "name": "cheat",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable: debug mode in which every entity can be controlled."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunFriedhofActions()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-altern",
+      "label": "Click contact_ALTERN_LASSEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-heimsuchung",
+      "label": "Click contact_HEIMSUCHUNG",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-zutaten",
+      "label": "Click contact_ZUTATEN_SUCHEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-graeber",
+      "label": "Click contact_GRAEBER_PFLEGEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-gehilfen",
+      "label": "Click contact_GEHILFEN_ERSCHAFFEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-versicherung",
+      "label": "Click contact_VERSICHERUNG",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-liegeplan",
+      "label": "Click contact_LIEGEPLAN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-transport",
+      "label": "Click contact_TRANSPORT",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "click-grab-mieten",
+      "label": "Click contact_GRAB_MIETEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "key-a",
+      "label": "Key scancode 0x1e",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-v",
+      "label": "Key scancode 0x2f",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-g",
+      "label": "Key scancode 0x22",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-h",
+      "label": "Key scancode 0x23",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-p",
+      "label": "Key scancode 0x19",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-u",
+      "label": "Key scancode 0x16",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "key-w",
+      "label": "Key scancode 0x11",
+      "doc": "Debug shortcut, read only in a frame without a clicked object."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-altern",
+      "label": "d2_RunAlternLassenDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-heimsuchung",
+      "label": "d2_ShowHauntingDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-zutaten",
+      "label": "d2_RunRohstoffsuchenDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-graeber",
+      "label": "d2_StartGrabpflege",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-gehilfen",
+      "label": "d2_OpenFriedhofGehilfenDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-versicherung",
+      "label": "d2_RunDeathPactDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-liegeplan",
+      "label": "d2_RunLiegeplanDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-transport",
+      "label": "d2_OpenTransportPanel",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-grab-mieten",
+      "label": "d2_RunGraveyardDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "in-fog",
+      "label": "d2_OpenFriedhofFogDialog",
+      "doc": "The fog of horror dialog is open; from this menu only the debug key reaches it."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The player has left the Friedhof (graveyard) and its menu. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "menu",
+      "to": "in-altern",
+      "event": "click-altern",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunAlternLassenDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:65"
+    },
+    {
+      "from": "menu",
+      "to": "in-heimsuchung",
+      "event": "click-heimsuchung",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_ShowHauntingDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:68"
+    },
+    {
+      "from": "menu",
+      "to": "in-zutaten",
+      "event": "click-zutaten",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunRohstoffsuchenDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:71"
+    },
+    {
+      "from": "menu",
+      "to": "in-graeber",
+      "event": "click-graeber",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_StartGrabpflege"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:74"
+    },
+    {
+      "from": "menu",
+      "to": "in-gehilfen",
+      "event": "click-gehilfen",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_OpenFriedhofGehilfenDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:77"
+    },
+    {
+      "from": "menu",
+      "to": "in-versicherung",
+      "event": "click-versicherung",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunDeathPactDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:80"
+    },
+    {
+      "from": "menu",
+      "to": "in-liegeplan",
+      "event": "click-liegeplan",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_RunLiegeplanDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:83"
+    },
+    {
+      "from": "menu",
+      "to": "in-transport",
+      "event": "click-transport",
+      "guard": "ui_flags & 0x200",
+      "calls": [
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:86"
+    },
+    {
+      "from": "menu",
+      "to": "in-grab-mieten",
+      "event": "click-grab-mieten",
+      "guard": "ui_flags & 0x80",
+      "calls": [
+        "d2_RunGraveyardDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFriedhofActions.c:90"
+    },
+    {
+      "from": "menu",
+      "to": "in-altern",
+      "event": "key-a",
+      "guard": "cheat",
+      "calls": [
+        "d2_RunAlternLassenDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:95"
+    },
+    {
+      "from": "menu",
+      "to": "in-versicherung",
+      "event": "key-v",
+      "guard": "cheat",
+      "calls": [
+        "d2_RunDeathPactDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:98"
+    },
+    {
+      "from": "menu",
+      "to": "in-fog",
+      "event": "key-g",
+      "guard": "cheat",
+      "calls": [
+        "d2_OpenFriedhofFogDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:101"
+    },
+    {
+      "from": "menu",
+      "to": "in-heimsuchung",
+      "event": "key-h",
+      "guard": "cheat",
+      "calls": [
+        "d2_ShowHauntingDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:104"
+    },
+    {
+      "from": "menu",
+      "to": "in-graeber",
+      "event": "key-p",
+      "guard": "cheat",
+      "calls": [
+        "d2_StartGrabpflege"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:107"
+    },
+    {
+      "from": "menu",
+      "to": "in-grab-mieten",
+      "event": "key-u",
+      "guard": "cheat",
+      "calls": [
+        "d2_RunGraveyardDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:110"
+    },
+    {
+      "from": "menu",
+      "to": "in-gehilfen",
+      "event": "key-w",
+      "guard": "cheat",
+      "calls": [
+        "d2_OpenFriedhofGehilfenDialog"
+      ],
+      "doc": "In debug control mode this key opens the dialog without a click.",
+      "src": "d2_RunFriedhofActions.c:113"
+    },
+    {
+      "from": "in-altern",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-heimsuchung",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-zutaten",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-graeber",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-gehilfen",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-versicherung",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-liegeplan",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-transport",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-grab-mieten",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "in-fog",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFriedhofActions.c:48"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunFriedhofActions.c:48"
+    }
+  ],
+  "notes": [
+    "d3_TriggerFriedhofChatScript and d3_UpdateBuildingInteriorState run every frame. he_DispatchEntityInteractReturn runs before an owner contact is dispatched (line 63).",
+    "The VERSICHERUNG (insurance) contact opens the death pact dialog.",
+    "Loop flags 0x67fff."
+  ]
+}

@@ -1,0 +1,120 @@
+{
+  "id": "d3-engine-init",
+  "title": "3D engine initialized flag",
+  "level": 3,
+  "parent": "map-engine3d-device",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "d3_Init brings the 3D engine up once the device exists and sets d3_Initialized; d3_Shutdown clears it. Rendering and scene update entry points test the flag before doing any work.",
+  "stateVar": "d3_Initialized",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_Init.c",
+      "function": "d3_Init",
+      "module": "GOLDTL",
+      "va": "0x00439020",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_Shutdown.c",
+      "function": "d3_Shutdown",
+      "module": "GOLDTL",
+      "va": "0x00439490",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of d3_Init."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3_Init(cfg)",
+      "doc": "Program start: the device exists and the 3D engine is brought up with the window configuration."
+    },
+    {
+      "id": "shutdown",
+      "label": "d3_Shutdown()",
+      "doc": "Program end or a device change: the 3D engine is taken down."
+    }
+  ],
+  "initial": "down",
+  "states": [
+    {
+      "id": "down",
+      "label": "Engine not initialized",
+      "value": "0",
+      "doc": "No scene can be drawn or updated; render entry points return early."
+    },
+    {
+      "id": "up",
+      "label": "Engine initialized",
+      "value": "1",
+      "doc": "Lists, lights, textures, render states and the viewport are set up and scene context 0 is current and empty."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "down",
+      "to": "up",
+      "event": "init",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_InitSceneObject",
+        "d3_InitLightBuffers",
+        "d3_InitTextures",
+        "d3_ResetRenderStates",
+        "d3_SetFogEnabled",
+        "d3_SetFloorRenderFlags",
+        "d3_SelectShadowTextureFormat",
+        "InitColorTable",
+        "d3_SetViewport",
+        "d3_InitRenderVertexBuffer"
+      ],
+      "doc": "The 0x58 byte config is copied and the window rectangle clamped to the screen, the object, model and animation lists are reset to their sentinels, light buffers for 0x200 lights (at most 8 active) and textures are created, default render states applied and fog switched on. After the flag is set the viewport and field of view are computed and all 64 scene context slots are zeroed.",
+      "src": "d3_Init.c:130"
+    },
+    {
+      "from": "up",
+      "to": "up",
+      "event": "init",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The function has no guard against a second call; it would reset every list and context again.",
+      "src": "d3_Init.c:67"
+    },
+    {
+      "from": "up",
+      "to": "down",
+      "event": "shutdown",
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_DisposeObject"
+      ],
+      "doc": "The flag is cleared first, then every used scene context is selected in turn and its objects are disposed.",
+      "src": "d3_Shutdown.c:183"
+    },
+    {
+      "from": "down",
+      "to": "down",
+      "event": "shutdown",
+      "doc": "Shutting down an engine that is not up does nothing.",
+      "src": "d3_Shutdown.c:179"
+    }
+  ],
+  "notes": [
+    "Only the head of d3_Shutdown (lines 170-190) was read for this machine; the rest of its teardown is not described here.",
+    "GOLD reads the flag under the name d3_GoldInitialized (d3_RenderDefaultFrame.c:15). No GOLD address is recorded for d3_Init."
+  ]
+}

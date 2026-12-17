@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 511 880" width="511" height="880" role="img" aria-labelledby="t d" data-machine="ui-d2-finish-history-mission-dialog" data-body="0 74 511 806">
+<title id="t">History mission wrap up</title><desc id="d">Runs when the local player's history mission job ends. It shows the mission debriefing and the outro movie, then lets the player choose how to go on: play on without a mission, quit to the main loop, or take the next mission level. The choice is reported to the game with system message 10.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="511" height="880" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 6 states · 6 transitions</text>
+<text class="fa-title" x="24" y="53">History mission wrap up</text>
+<line class="fa-rule" x1="24" y1="66" x2="239.5" y2="66"/><line class="fa-rule" x1="271.5" y1="66" x2="487" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="255.5" cy="66.0" r="7"/><circle cx="255.5" cy="66.0" r="2.4"/><line x1="262.5" y1="66.0" x2="265.5" y2="66.0"/><line x1="260.4" y1="70.9" x2="262.6" y2="73.1"/><line x1="255.5" y1="73.0" x2="255.5" y2="76.0"/><line x1="250.6" y1="70.9" x2="248.4" y2="73.1"/><line x1="248.5" y1="66.0" x2="245.5" y2="66.0"/><line x1="250.6" y1="61.1" x2="248.4" y2="58.9"/><line x1="255.5" y1="59.0" x2="255.5" y2="56.0"/><line x1="260.4" y1="61.1" x2="262.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M217.0,40.0 C217.0,40.0 217.0,62.0 217.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,40.0 C217.0,40.0 217.0,62.0 217.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M217.0,128.0 C217.0,150.0 217.0,169.5 217.0,189.0 C217.0,208.5 217.0,228.0 217.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,128.0 C217.0,150.0 217.0,169.5 217.0,189.0 C217.0,208.5 217.0,228.0 217.0,250.0"/>
+<rect class="fa-lbg" x="171.0" y="172.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="216.5" y="186.0" text-anchor="middle">finish</text>
+<text class="fa-ac" x="216.5" y="200.0" text-anchor="middle">/ quit = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M217.0,294.0 C217.0,316.0 217.0,332.0 217.0,348.0 C217.0,364.0 217.0,380.0 217.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,294.0 C217.0,316.0 217.0,332.0 217.0,348.0 C217.0,364.0 217.0,380.0 217.0,402.0"/>
+<rect class="fa-lbg" x="196.0" y="338.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="216.5" y="352.0" text-anchor="middle">next</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M217.0,464.0 C217.0,486.0 217.0,502.0 217.0,518.0 C217.0,534.0 217.0,550.0 217.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,464.0 C217.0,486.0 217.0,502.0 217.0,518.0 C217.0,534.0 217.0,550.0 217.0,572.0"/>
+<rect class="fa-lbg" x="196.0" y="508.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="216.5" y="522.0" text-anchor="middle">next</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M217.0,616.0 C217.0,638.0 217.0,657.5 217.0,677.0 C217.0,696.5 217.0,716.0 217.0,738.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M217.0,616.0 C217.0,638.0 217.0,657.5 217.0,677.0 C217.0,696.5 217.0,716.0 217.0,738.0"/>
+<rect class="fa-lbg" x="136.0" y="660.0" width="162" height="34" rx="4"/>
+<text class="fa-gd" x="217.0" y="674.0" text-anchor="middle">[choice == 0]</text>
+<text class="fa-ac" x="217.0" y="688.0" text-anchor="middle">/ selected_mission = -1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M263.0,616.0 C400.0,638.0 400.0,649.0 400.0,659.2 C400.0,669.3 400.0,678.7 400.0,690.3 C400.0,702.0 400.0,716.0 400.0,738.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M263.0,616.0 C400.0,638.0 400.0,649.0 400.0,659.2 C400.0,669.3 400.0,678.7 400.0,690.3 C400.0,702.0 400.0,716.0 400.0,738.0"/>
+<rect class="fa-lbg" x="312.0" y="660.0" width="175" height="34" rx="4"/>
+<text class="fa-gd" x="399.5" y="674.0" text-anchor="middle">[choice == 0xff]</text>
+<text class="fa-ac" x="399.5" y="688.0" text-anchor="middle">/ selected_mission = -1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M172.0,616.0 C73.0,638.0 73.0,649.0 73.0,657.3 C73.0,665.7 73.0,671.3 73.0,677.0 C73.0,682.7 73.0,688.3 73.0,696.7 C73.0,705.0 73.0,716.0 165.0,738.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M172.0,616.0 C73.0,638.0 73.0,649.0 73.0,657.3 C73.0,665.7 73.0,671.3 73.0,677.0 C73.0,682.7 73.0,688.3 73.0,696.7 C73.0,705.0 73.0,716.0 165.0,738.0"/>
+<rect class="fa-lbg" x="24.0" y="667.0" width="98" height="20" rx="4"/>
+<text class="fa-ac" x="73.0" y="681.0" text-anchor="middle">/ new_job = 1</text>
+</g>
+<circle class="fa-dot" cx="217" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="134" y="84" width="166" height="44" rx="22"/>
+<text x="217" y="111" text-anchor="middle">Mission running</text>
+</g>
+<g class="fa-state" data-id="debrief">
+<rect x="114" y="250" width="205" height="44" rx="22"/>
+<text x="216.5" y="277" text-anchor="middle">Debriefing and outro</text>
+</g>
+<g class="fa-state fa-sub" data-id="choose" data-child="ui-d2-choose-history-level-dialog">
+<rect x="106" y="402" width="221" height="62" rx="31"/>
+<text x="216.5" y="429" text-anchor="middle">Choose how to continue</text>
+<text class="fa-child" x="216.5" y="447" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="126" y="572" width="182" height="44" rx="22"/>
+<text x="217" y="599" text-anchor="middle">Act on the choice</text>
+</g>
+<g class="fa-state fa-final" data-id="continued">
+<rect x="112" y="738" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="115.5" y="741.5" width="151" height="37" rx="18.5"/>
+<text x="191" y="765" text-anchor="middle">Game continues</text>
+</g>
+<g class="fa-state fa-final" data-id="left">
+<rect x="340" y="738" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="343.5" y="741.5" width="112" height="37" rx="18.5"/>
+<text x="399.5" y="765" text-anchor="middle">Game left</text>
+</g>
+</g></svg>

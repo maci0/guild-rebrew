@@ -1,0 +1,490 @@
+{
+  "id": "ai-method-use-object-unversehrtheit",
+  "title": "AI method 0x1f UseObject (Unversehrtheit)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x1f: use a health object (Unversehrtheit, physical integrity). The pick callback chooses object 0x17e or 0x175, then either delegates to a buy sub-method or selects the owned object. The run callback uses the object and records the effect value.",
+  "sources": [
+    {
+      "function": "ai_StartUseObjectUnversehrtheit",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectUnversehrtheit.c",
+      "module": "GOLDTL",
+      "va": "0x0049ab50",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunUseObjectUnversehrtheit",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunUseObjectUnversehrtheit.c",
+      "module": "GOLDTL",
+      "va": "0x0049ace0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Parent method id passed by the caller. 0 at top level and then replaced by 0x1f."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument: request code of a parent method. Nonzero rejects."
+    },
+    {
+      "name": "x2c",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "entity+0x2c. Nonzero selects object 0x17e."
+    },
+    {
+      "name": "rnd3",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "gm_RandomMod(3), only read when entity+0x2c is 0."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total from gm_CheckEntityObjectSlots."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Counts.blocked from gm_CheckEntityObjectSlots."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Counts.free from gm_CheckEntityObjectSlots: the object is owned and usable."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod (method id of the chosen sub-method, 0 for none)."
+    },
+    {
+      "name": "item_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities finds the item named in args[1] in the entity inventory."
+    },
+    {
+      "name": "def_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupSpecialObject returns a definition."
+    },
+    {
+      "name": "use_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_UseSpecialObject returns 1."
+    },
+    {
+      "name": "effect_direction",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "Req.effect_direction written by gm_UseSpecialObject."
+    },
+    {
+      "name": "object_id",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "382": "0x17e",
+        "373": "0x175"
+      },
+      "doc": "Chosen special object id."
+    },
+    {
+      "name": "effect_sign",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sign of the value stored in g_1009780 (g_1009760 * objDef[3]). 0 means the global is left unchanged."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseObjectUnversehrtheit. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunUseObjectUnversehrtheit. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseObjectUnversehrtheit()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunUseObjectUnversehrtheit()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-busy",
+      "label": "busy == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-object",
+      "label": "Pick object id",
+      "kind": "choice",
+      "doc": "The actor decides which health object to go for. An actor with a nonzero value at +0x2c wants object 0x17e; others try object 0x175 one time in three."
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory slot check",
+      "doc": "The inventory is checked for the chosen object: how many of the six slots are used, whether the object is blocked and whether a usable copy is owned.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-buy",
+      "label": "Delegate: buy the object",
+      "doc": "Request a={type 2, object id, count 1, f 0.05}, b={type 7, entity id, 1} with request code 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-use",
+      "label": "Delegate: use the owned object",
+      "doc": "Request b={type 1, object entity id, 1}, a={type 0, -1, -1, d 0x1f} with request code 4.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-item",
+      "label": "Item and definition present?",
+      "kind": "choice",
+      "doc": "The run step looks for the chosen object in the actor's inventory and for its special object definition."
+    },
+    {
+      "id": "r-use",
+      "label": "gm_UseSpecialObject",
+      "kind": "choice",
+      "doc": "The actor uses the object through the shared special object routine, which reports whether it worked and in which direction."
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-busy",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:36",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-item",
+      "event": "run",
+      "src": "ai_RunUseObjectUnversehrtheit.c:20",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-busy",
+      "to": "rejected",
+      "guard": "busy != 0",
+      "returns": "0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:92",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-busy",
+      "to": "c-object",
+      "src": "ai_StartUseObjectUnversehrtheit.c:47",
+      "doc": "The call comes from the top-level decision loop, so the actor goes on to choose an object."
+    },
+    {
+      "from": "c-object",
+      "to": "c-slots",
+      "guard": "x2c != 0",
+      "actions": [
+        "object_id = 0x17e"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:50",
+      "doc": "The actor's field +0x2c is set (its meaning is not established), which makes object 0x17e the one to use."
+    },
+    {
+      "from": "c-object",
+      "to": "c-slots",
+      "guard": "rnd3 == 0",
+      "actions": [
+        "object_id = 0x175"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartUseObjectUnversehrtheit.c:53",
+      "doc": "A one in three roll lets an actor without that field go for object 0x175."
+    },
+    {
+      "from": "c-object",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:56",
+      "doc": "The roll failed, so the actor does not think about health objects this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 1",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "doc": "Inventory full without the object, or the object is blocked.",
+      "src": "ai_StartUseObjectUnversehrtheit.c:59"
+    },
+    {
+      "from": "c-slots",
+      "to": "c-buy",
+      "guard": "cnt_total < 6 && cnt_free == 0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:60",
+      "doc": "The actor does not own the object but has a free slot, so it plans to buy one."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-use",
+      "guard": "cnt_free != 0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:75",
+      "doc": "The actor owns a usable copy, so it plans to use it."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:92",
+      "doc": "No free slot and nothing usable: the method is dropped."
+    },
+    {
+      "from": "c-buy",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "out1 = a, out2 = b. The returned sub-method runs instead of 0x1f.",
+      "src": "ai_StartUseObjectUnversehrtheit.c:68"
+    },
+    {
+      "from": "c-buy",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:73",
+      "doc": "No method can obtain the missing object right now, so the plan is dropped for this turn."
+    },
+    {
+      "from": "c-use",
+      "to": "selected",
+      "guard": "sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "The character will use the health object it owns, through the method that answered the request. The order records are out1 = b and out2 = a.",
+      "src": "ai_StartUseObjectUnversehrtheit.c:83"
+    },
+    {
+      "from": "c-use",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartUseObjectUnversehrtheit.c:88",
+      "doc": "No method takes the use request, so the plan is dropped for this turn."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!item_found",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseObjectUnversehrtheit.c:28",
+      "doc": "The object is no longer in the actor's inventory, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "run-failed",
+      "guard": "!def_found",
+      "calls": [
+        "gm_LookupSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseObjectUnversehrtheit.c:48",
+      "doc": "The object has no special object definition, so nothing is used."
+    },
+    {
+      "from": "r-item",
+      "to": "r-use",
+      "src": "ai_RunUseObjectUnversehrtheit.c:31",
+      "doc": "Object and definition are present, so the actor uses the object."
+    },
+    {
+      "from": "r-use",
+      "to": "run-failed",
+      "guard": "!use_ok",
+      "calls": [
+        "gm_UseSpecialObject"
+      ],
+      "returns": "0",
+      "src": "ai_RunUseObjectUnversehrtheit.c:48",
+      "doc": "The object could not be used, so the action fails."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == 1",
+      "actions": [
+        "run_ret = 0x1f",
+        "effect_sign = 1"
+      ],
+      "returns": "0x1f",
+      "src": "ai_RunUseObjectUnversehrtheit.c:39",
+      "doc": "The object worked in the actor's favor and the full effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "guard": "effect_direction == -1",
+      "actions": [
+        "run_ret = 0x1f",
+        "effect_sign = -1"
+      ],
+      "returns": "0x1f",
+      "src": "ai_RunUseObjectUnversehrtheit.c:43",
+      "doc": "The object backfired and a negative effect value is recorded for the desire update."
+    },
+    {
+      "from": "r-use",
+      "to": "run-ok",
+      "actions": [
+        "run_ret = 0x1f",
+        "effect_sign = 0"
+      ],
+      "returns": "0x1f",
+      "src": "ai_RunUseObjectUnversehrtheit.c:45",
+      "doc": "The object was used without a reported direction. The action still counts as executed."
+    }
+  ],
+  "notes": [
+    "The run callback only executes when the stored method id is 0x1f, which this pick callback never returns itself: it returns the id of the sub-method chosen by ai_SelectBestMethod. Method 0x1f reaches saved_method only when a nested pick callback returns 0x1f for the request built at ai_StartUseObjectUnversehrtheit.c:83."
+  ]
+}

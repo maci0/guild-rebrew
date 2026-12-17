@@ -1,0 +1,143 @@
+{
+  "id": "he-run-set-geb-upgrade",
+  "title": "Building upgrade (Gebaeude = building), kind 0x1e",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "A building grows to its next stage when its building time is over. Runs action kind 0x1e, HE_GEB_UPGRADEN (upgrade a building) in he_ActionNames. he_StartAction0x1e sets the due time: (value at prototype +0x243 of the next stage minus that of the current one) * 24 hours, at least 24 hours, or 30 minutes when gm_AllEntitiesControllable is set. Then cm_SendSetGebUpgrade applies the upgrade, the owner and the other human players are told, the building's upgrade bit 0x40 is cleared and the record is freed. A cancel only clears the bit.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSetGebUpgrade.c",
+      "function": "he_RunSetGebUpgrade",
+      "module": "GOLDTL",
+      "va": "0x00563cc0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, f_ac) finds the building."
+    },
+    {
+      "name": "owner_state",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "entity_state of the acting house slot.",
+      "values": {
+        "5": "5",
+        "6": "6 human player",
+        "7": "7"
+      }
+    },
+    {
+      "name": "upgraded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_SendSetGebUpgrade was issued."
+    },
+    {
+      "name": "upgrade_bit",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0x40 of the building word at +0x5a, set while the upgrade is pending."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunSetGebUpgrade()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Upgrade pending",
+      "value": "0",
+      "doc": "A building upgrade was ordered and its build time is running, at least 24 hours. Waits for the due time set by the create handler he_StartAction0x1e."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Clears bit 0x40 and frees."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "he_RunSetGebUpgrade.c:93",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "upgrade_bit = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSetGebUpgrade.c:98",
+      "doc": "Upgrade cancelled: the building's upgrade-pending mark is removed and nothing is upgraded."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "building_ok",
+      "actions": [
+        "upgraded = 1",
+        "upgrade_bit = 0"
+      ],
+      "calls": [
+        "gm_FindBuildingOwner",
+        "he_MessageBoxQuickjump",
+        "cm_SendSetGebUpgrade",
+        "cm_RequestChangeBits",
+        "he_FreeAction"
+      ],
+      "doc": "Owner in state 6 gets message 0x17e7 (icon 0x5f6, or 0x60b when the building owner has bit 1 at +0x1b4). If the owner is in state 5 or 6 every other slot in state 6 or 7 gets message 0x1c32 with icon 0x607.",
+      "src": "he_RunSetGebUpgrade.c:88"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The building no longer exists, so there is nothing to upgrade and nobody is told.",
+      "src": "he_RunSetGebUpgrade.c:91"
+    }
+  ],
+  "notes": [
+    "States below -2 and above 0 return without doing anything (lines 27 to 33).",
+    "owner_state is shown for documentation; it only selects which messages are posted."
+  ]
+}

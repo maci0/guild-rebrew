@@ -1,0 +1,342 @@
+{
+  "id": "app-overview",
+  "title": "Client program overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "The client process outside the game rules: start and end of the program, one frame, window messages, input, text formatting and interior scene loading.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+      "function": "WinMain",
+      "module": "GOLDTL",
+      "va": "0x00544c50",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_AppendText.c",
+      "function": "io_AppendText",
+      "module": "GOLDTL",
+      "va": "0x00519190",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/init_LoadGebaeudeScene.c",
+      "function": "init_LoadGebaeudeScene",
+      "module": "GOLDTL",
+      "va": "0x005110d0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
+      "function": "main_WindowProc",
+      "module": "GOLDTL",
+      "va": "0x00538250",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/client_state.c",
+      "function": "io_PopQueuedInputState",
+      "module": "GOLDTL",
+      "va": "0x00412630",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_FormatEntityNameMarkup.c",
+      "function": "io_FormatEntityNameMarkup",
+      "module": "GOLDTL",
+      "va": "0x005186c0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_OpenRegistryKey.c",
+      "function": "io_OpenRegistryKey",
+      "module": "GOLDTL",
+      "va": "0x004112b0",
+      "basis": "source",
+      "status": "RELOC"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c",
+      "function": "io_FormatTextBuffer",
+      "module": "GOLDTL",
+      "va": "0x0051af00",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunRainierProtectionCheck.c",
+      "function": "main_RunRainierProtectionCheck",
+      "module": "GOLDTL",
+      "va": "0x00544a90",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-app-winmain-program-flow",
+      "label": "Client program flow",
+      "doc": "Windows starts the program: Client program flow (WinMain)."
+    },
+    {
+      "id": "to-app-io-append-text-directives",
+      "label": "Dialog text directives",
+      "doc": "A dialog adds a game text to its window: Dialog text directives (io_AppendText)."
+    },
+    {
+      "id": "to-app-frame-loop",
+      "label": "Frame loop body",
+      "doc": "A modal loop asks for the next frame: Frame loop body (main_RunFrameLoop)."
+    },
+    {
+      "id": "to-app-init-scene-context",
+      "label": "Interior scene loading per building and",
+      "doc": "An interior scene is needed for the first time: Interior scene loading per building and Objekt type."
+    },
+    {
+      "id": "to-app-window-messages",
+      "label": "Main window message dispatch",
+      "doc": "Windows sends a message to the game window: Main window message dispatch (main_WindowProc)."
+    },
+    {
+      "id": "to-app-io-input-frame-poll",
+      "label": "Per-frame input polling order",
+      "doc": "A frame reads the mouse and the keyboard: Per-frame input polling order."
+    },
+    {
+      "id": "to-app-io-entity-name-format",
+      "label": "Person name layouts",
+      "doc": "A text needs the name of a person: Person name layouts (io_FormatEntityNameMarkup)."
+    },
+    {
+      "id": "to-app-io-registry-key",
+      "label": "Registry key handle for display settings",
+      "doc": "The display settings are read or written: Registry key handle for display settings."
+    },
+    {
+      "id": "to-app-io-format-text-directives",
+      "label": "Text formatting directives",
+      "doc": "The game fills names and numbers into a text: Text formatting directives (io_FormatTextBuffer)."
+    },
+    {
+      "id": "to-app-rainier-protection-check",
+      "label": "math64.dll copy protection probe",
+      "doc": "The game checks the copy protection library: math64.dll copy protection probe."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Windows calls the program",
+      "doc": "The program waits for a message or for the current call to return."
+    },
+    {
+      "id": "app-winmain-program-flow",
+      "label": "Client program flow",
+      "doc": "Top-level flow of the game client from process start to exit: read game.INI and the command line, create the window, start the runtime, play the intro, create the 3D device, open the engine, then alternate between the main menu and a game session until quit is requested.",
+      "machine": "app-winmain-program-flow"
+    },
+    {
+      "id": "app-io-append-text-directives",
+      "label": "Dialog text directives",
+      "doc": "io_AppendText(text, ...) expands a game text like io_FormatTextBuffer and appends it to the text of the current dialog window (d2 window index at 0x772514), then redraws the window.",
+      "machine": "app-io-append-text-directives"
+    },
+    {
+      "id": "app-frame-loop",
+      "label": "Frame loop body",
+      "doc": "One call of main_RunFrameLoop(handler, flags) is one frame of the client. Every modal loop in the game (world HUD, dialogs, fades, loading) calls it with its own flag word.",
+      "machine": "app-frame-loop"
+    },
+    {
+      "id": "app-init-scene-context",
+      "label": "Interior scene loading per building and",
+      "doc": "Interior scenes are loaded on demand into scene contexts (universes). A table entry per Gebaeude category (d3_BuildingCategorySceneIndices) and per Objekt type (init_SceneContextIndices) remembers the context.",
+      "machine": "app-init-scene-context"
+    },
+    {
+      "id": "app-window-messages",
+      "label": "Main window message dispatch",
+      "doc": "The window procedure of the game window. It handles close, paint, background erase, application activation, the mouse wheel message, power requests and a private audio message itself and passes everything else to DefWindowProcA.",
+      "machine": "app-window-messages"
+    },
+    {
+      "id": "app-io-input-frame-poll",
+      "label": "Per-frame input polling order",
+      "doc": "Order in which one frame reads input. At the start of the frame the oldest queued mouse snapshot becomes the frame's mouse state and the keyboard buffer is drained.",
+      "machine": "app-io-input-frame-poll"
+    },
+    {
+      "id": "app-io-entity-name-format",
+      "label": "Person name layouts",
+      "doc": "Builds the display name of a character in one of nine layouts selected by the format argument, from the first name, family name, sex, titles and offices stored in the entity slot. name_variant 2 produces the possessive form.",
+      "machine": "app-io-entity-name-format"
+    },
+    {
+      "id": "app-io-registry-key",
+      "label": "Registry key handle for display settings",
+      "doc": "io_OpenRegistryKey(sub, mode) opens Software\\Ahead Entertainment\\<sub> under HKEY_CURRENT_USER for reading (mode 1) or creates it for writing (mode 2); io_CloseRegistryKey closes the handle.",
+      "machine": "app-io-registry-key"
+    },
+    {
+      "id": "app-io-format-text-directives",
+      "label": "Text formatting directives",
+      "doc": "io_FormatTextBuffer(output, text, ...) expands a game text into a buffer. The text is a text number below 0x4800 or a string.",
+      "machine": "app-io-format-text-directives"
+    },
+    {
+      "id": "app-rainier-protection-check",
+      "label": "math64.dll copy protection probe",
+      "doc": "main_RunRainierProtectionCheck loads math64.dll, calls its export _Rainier@0 and checks the returned number with a small fixed calculation. main_VerifyMath64Protection ends the process with exit(-1) when the check fails.",
+      "machine": "app-rainier-protection-check"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "app-winmain-program-flow",
+      "event": "to-app-winmain-program-flow",
+      "doc": "Windows starts the program."
+    },
+    {
+      "from": "app-winmain-program-flow",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client program flow has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-io-append-text-directives",
+      "event": "to-app-io-append-text-directives",
+      "doc": "A dialog adds a game text to its window."
+    },
+    {
+      "from": "app-io-append-text-directives",
+      "to": "idle",
+      "event": "done",
+      "doc": "Dialog text directives has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-frame-loop",
+      "event": "to-app-frame-loop",
+      "doc": "A modal loop asks for the next frame."
+    },
+    {
+      "from": "app-frame-loop",
+      "to": "idle",
+      "event": "done",
+      "doc": "Frame loop body has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-init-scene-context",
+      "event": "to-app-init-scene-context",
+      "doc": "An interior scene is needed for the first time."
+    },
+    {
+      "from": "app-init-scene-context",
+      "to": "idle",
+      "event": "done",
+      "doc": "Interior scene loading per building and has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-window-messages",
+      "event": "to-app-window-messages",
+      "doc": "Windows sends a message to the game window."
+    },
+    {
+      "from": "app-window-messages",
+      "to": "idle",
+      "event": "done",
+      "doc": "Main window message dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-io-input-frame-poll",
+      "event": "to-app-io-input-frame-poll",
+      "doc": "A frame reads the mouse and the keyboard."
+    },
+    {
+      "from": "app-io-input-frame-poll",
+      "to": "idle",
+      "event": "done",
+      "doc": "Per-frame input polling order has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-io-entity-name-format",
+      "event": "to-app-io-entity-name-format",
+      "doc": "A text needs the name of a person."
+    },
+    {
+      "from": "app-io-entity-name-format",
+      "to": "idle",
+      "event": "done",
+      "doc": "Person name layouts has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-io-registry-key",
+      "event": "to-app-io-registry-key",
+      "doc": "The display settings are read or written."
+    },
+    {
+      "from": "app-io-registry-key",
+      "to": "idle",
+      "event": "done",
+      "doc": "Registry key handle for display settings has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-io-format-text-directives",
+      "event": "to-app-io-format-text-directives",
+      "doc": "The game fills names and numbers into a text."
+    },
+    {
+      "from": "app-io-format-text-directives",
+      "to": "idle",
+      "event": "done",
+      "doc": "Text formatting directives has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "app-rainier-protection-check",
+      "event": "to-app-rainier-protection-check",
+      "doc": "The game checks the copy protection library."
+    },
+    {
+      "from": "app-rainier-protection-check",
+      "to": "idle",
+      "event": "done",
+      "doc": "math64.dll copy protection probe has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

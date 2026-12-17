@@ -1,0 +1,389 @@
+{
+  "id": "ui-d2-production-trade-dialog",
+  "title": "Production trade dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Modal dialog (form Handel\\Handel_PRODUKTION) that assigns workers of a building to type 3 actions, one per ware row. Its state is the worker selection: with no worker selected a row button selects the workers already on that ware, with workers selected a row button assigns them to that ware. A right click first clears the selection and only closes the dialog when nothing is selected.",
+  "stateVar": "worker table 0x7e30d0, selected field +0x10",
+  "sources": [
+    {
+      "function": "d2_RunProductionTradeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunProductionTradeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0059ba40",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "owner_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_CheckOwnerBlocked(building) is nonzero."
+    },
+    {
+      "name": "rooms_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "All three gm_QueryEntities lookups on building+0x5d succeed each frame: (2, 6, 0, 0xff), (1, 0, 0xfe) and (2, 6, 0, 0x2a)."
+    },
+    {
+      "name": "workers_on_ware",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one listed worker has an assigned action of type 3 in this building whose ware id (+0xac) equals the row's ware."
+    },
+    {
+      "name": "action_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 0, 3, 3, building id) finds a type 3 action for the row's ware."
+    },
+    {
+      "name": "rows",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "panel_count, the number of ware rows in d2_ProductionPanels (0x58 bytes each)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "request_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 3 request was sent with cm_SendCopyEntityData."
+    },
+    {
+      "name": "assigned",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of assignments made through he_AssignActionSlot rounds."
+    },
+    {
+      "name": "form_destroyed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DestroyForm and d2_RestoreHudAfterDialog ran."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunProductionTradeDialog(building)",
+      "doc": "The game opens this screen for the player. The call blocks until the screen is closed."
+    },
+    {
+      "id": "select-worker",
+      "label": "A worker gets selected",
+      "doc": "Set outside this function. The loop only reads the selected field of the worker table, which the per frame grid refresh keeps in step with the entity records."
+    },
+    {
+      "id": "press-ware",
+      "label": "Ware row button pressed",
+      "doc": "d2_DialogButtonAction is not -1, he_ActivePromptActorId equals the form id and d2_CurrentElementId equals field +0x34 of a row."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's usual way to back out of a dialog."
+    },
+    {
+      "id": "new-ware",
+      "label": "Query finds a ware not yet listed",
+      "doc": "gm_QueryEntities(room+0x14, 1, 4, 0x17) returns an item with quantity above 1 whose type is not in the row list."
+    },
+    {
+      "id": "command-done",
+      "label": "cm_GetCommandStatus returns nonzero",
+      "doc": "The game answers the request that was sent, so its result can be read."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One frame of the modal loop has been drawn and its input collected. Returns 0 once d2_DialogCloseRequested is set."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not on display. Nothing runs until the game calls the function."
+    },
+    {
+      "id": "precheck",
+      "label": "Owner check",
+      "kind": "choice",
+      "doc": "A building whose owner is blocked from acting cannot be managed, so the dialog may refuse to open."
+    },
+    {
+      "id": "room-check",
+      "label": "Room lookups",
+      "kind": "choice",
+      "doc": "The dialog makes sure the building still has the rooms it works with. Repeated at the top of every frame."
+    },
+    {
+      "id": "none-selected",
+      "label": "Open, no worker selected",
+      "doc": "The dialog is on screen and no worker is picked. Clicking a ware picks the workers on it. Frame mask 0x677c7. Each frame refreshes stock and capacity per row, the row count label, the stock rows and the worker grids."
+    },
+    {
+      "id": "selected",
+      "label": "Open, workers selected",
+      "doc": "One or more workers are picked. The next ware the player clicks becomes their job."
+    },
+    {
+      "id": "wait-command",
+      "label": "Waiting for the request result",
+      "doc": "The game has been asked to create the job. The dialog idles until the answer arrives. Inner loop main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero, then cm_GetCommandResult gives the action record."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and the normal HUD is back. Returns 0."
+    },
+    {
+      "id": "aborted",
+      "label": "Aborted",
+      "kind": "final",
+      "doc": "The dialog broke off in the middle of a frame because the building is no longer complete. Returns 0 from inside the loop. The form is not destroyed on this path."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The dialog never appeared because a precondition failed. Owner blocked. No form was loaded."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "rows = 0",
+        "close_requested = 0",
+        "request_sent = 0",
+        "assigned = 0",
+        "form_destroyed = 0"
+      ],
+      "src": "0x0059ba52",
+      "calls": [
+        "d2_CheckOwnerBlocked"
+      ],
+      "doc": "The player opens the dialog that puts workers of a building on trade jobs, one job per ware."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "owner_blocked",
+      "src": "0x0059ba5c",
+      "doc": "The owner may not act right now, so the dialog does not open."
+    },
+    {
+      "from": "precheck",
+      "to": "room-check",
+      "src": "0x0059ba6b",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_InitPlayerBar",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_ResetBuildingUiSlots",
+        "d2_DrawPanelFrame",
+        "d2_CreateWindowScrollbar"
+      ],
+      "doc": "The dialog appears with the player bar, the ware list and its scrollbar. Header text 0xca, panel frame 0x70b to 0x742, scrollbar at 0x270, 0x15e."
+    },
+    {
+      "from": "room-check",
+      "to": "aborted",
+      "guard": "!rooms_ok",
+      "src": "0x0059bb5f",
+      "doc": "The building lost one of the rooms the dialog needs, for example because it was destroyed. The function gives up at once. Exits at 0x0059bb5f, 0x0059bb7f or 0x0059bb9e."
+    },
+    {
+      "from": "room-check",
+      "to": "none-selected",
+      "src": "0x0059bba4",
+      "doc": "The building still has its rooms, so the frame goes on to handle input."
+    },
+    {
+      "from": "none-selected",
+      "to": "selected",
+      "event": "select-worker",
+      "src": "0x0059bbdf",
+      "doc": "The player picked a worker portrait. From now on a ware click means an order."
+    },
+    {
+      "from": "none-selected",
+      "to": "selected",
+      "event": "press-ware",
+      "guard": "rows > 0 && workers_on_ware",
+      "src": "0x0059bc70",
+      "doc": "With nobody picked, clicking a ware picks every worker who already works on it, a shortcut to move a whole team. Sets byte +0x188 of each matching entity record to 1."
+    },
+    {
+      "from": "none-selected",
+      "to": "none-selected",
+      "event": "press-ware",
+      "src": "0x0059bc1f",
+      "doc": "The player clicked a ware nobody works on. Nothing is picked."
+    },
+    {
+      "from": "selected",
+      "to": "none-selected",
+      "event": "press-ware",
+      "guard": "rows > 0 && action_exists",
+      "actions": [
+        "assigned++"
+      ],
+      "src": "0x0059bcbd",
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "he_AssignActionSlot"
+      ],
+      "doc": "A job for this ware already runs, so the picked workers join it. A worker voice acknowledges the order. Every selected worker is assigned to the found action and deselected. Field +0x70 of the action is set to 1 if it was 0."
+    },
+    {
+      "from": "selected",
+      "to": "wait-command",
+      "event": "press-ware",
+      "guard": "rows > 0",
+      "actions": [
+        "request_sent = 1"
+      ],
+      "src": "0x0059bd74",
+      "calls": [
+        "d3snd_PlayWorkerOrderVoice",
+        "he_StartHandlungSearch",
+        "cm_SendCopyEntityData",
+        "cm_GetCommandStatus"
+      ],
+      "doc": "No job for this ware runs yet, so the game is asked to create one before the workers can join it. Request: type byte 3, owner entity id, building id, game time, byte +0x36 = 1, ware id at +0x58, building id at +0x64, ids of the 0xfe and 0x2a objects at +0x68 and +0x6c."
+    },
+    {
+      "from": "wait-command",
+      "to": "none-selected",
+      "event": "command-done",
+      "actions": [
+        "assigned++"
+      ],
+      "src": "0x0059bda1",
+      "calls": [
+        "cm_GetCommandResult",
+        "he_AssignActionSlot"
+      ],
+      "doc": "The new job exists. The picked workers join it and the selection is cleared."
+    },
+    {
+      "from": "selected",
+      "to": "none-selected",
+      "event": "right-click",
+      "src": "0x0059be67",
+      "doc": "The first right click only drops the worker selection. The dialog stays open. Clears byte +0x188 of every listed worker."
+    },
+    {
+      "from": "none-selected",
+      "to": "none-selected",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x0059be72",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "With nobody picked, the right click closes the dialog and ends the camera and UI mode."
+    },
+    {
+      "from": "none-selected",
+      "to": "none-selected",
+      "event": "new-ware",
+      "guard": "rows < 16",
+      "actions": [
+        "rows++"
+      ],
+      "src": "0x0059beee",
+      "doc": "A ware the building can deal in shows up for the first time and gets its own row."
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "new-ware",
+      "guard": "rows < 16",
+      "actions": [
+        "rows++"
+      ],
+      "src": "0x0059beee",
+      "doc": "A ware the building can deal in shows up for the first time and gets its own row."
+    },
+    {
+      "from": "none-selected",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "form_destroyed = 1"
+      ],
+      "src": "0x0059bfd4",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_RestoreHudAfterDialog"
+      ],
+      "doc": "The player closed the dialog. The form is removed and the HUD restored."
+    },
+    {
+      "from": "none-selected",
+      "to": "room-check",
+      "event": "frame",
+      "src": "0x0059bfd6",
+      "doc": "The dialog stays open and the next frame starts with the room check."
+    },
+    {
+      "from": "selected",
+      "to": "room-check",
+      "event": "frame",
+      "guard": "!rooms_ok",
+      "src": "0x0059bfd6",
+      "doc": "The dialog stays open, but the building is about to fail its room check."
+    },
+    {
+      "from": "selected",
+      "to": "selected",
+      "event": "frame",
+      "src": "0x0059bfd6",
+      "doc": "The dialog stays open with the workers still picked."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are SIZE_MISMATCH. All transitions were read from the GOLDTL listing 0x0059ba40 to 0x0059bff5. The control flow of the C body agrees with it.",
+    "The whole listing was read. No part is unverified.",
+    "The selection test reads the worker table field +0x10, the selection writes go to byte +0x188 of the entity record (0x7f4e28 + slot * 0x21c). The model treats both as one selection state.",
+    "The row limit is the address compare against 0x7796e0 at 0x0059bedd, which is 16 rows of 0x58 bytes from 0x779160.",
+    "The press-ware handler loops over all rows, so it acts once per row whose button id matches. In the wait-command path the result of cm_GetCommandResult is used without a null check (0x0059bdf4).",
+    "GOLDDETL uses other absolute addresses for the entity table and the window margins according to the C source. Its native code was not read."
+  ]
+}

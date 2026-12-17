@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1286 736" width="1286" height="736" role="img" aria-labelledby="t d" data-machine="engine3d-overview" data-body="0 74 1286 662">
+<title id="t">3D engine overview</title><desc id="d">The 3D engine as the game uses it: frame rendering, scene objects, terrain and sky, effects, camera, sound positions, loading and the display device.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1286" height="736" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · engine3d · 9 states · 16 transitions</text>
+<text class="fa-title" x="24" y="53">3D engine overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="627" y2="66"/><line class="fa-rule" x1="659" y1="66" x2="1262" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="643.0" cy="66.0" r="7"/><circle cx="643.0" cy="66.0" r="2.4"/><line x1="650.0" y1="66.0" x2="653.0" y2="66.0"/><line x1="647.9" y1="70.9" x2="650.1" y2="73.1"/><line x1="643.0" y1="73.0" x2="643.0" y2="76.0"/><line x1="638.1" y1="70.9" x2="635.9" y2="73.1"/><line x1="636.0" y1="66.0" x2="633.0" y2="66.0"/><line x1="638.1" y1="61.1" x2="635.9" y2="58.9"/><line x1="643.0" y1="59.0" x2="643.0" y2="56.0"/><line x1="647.9" y1="61.1" x2="650.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M395.0,258.0 C395.0,258.0 417.0,261.8 439.0,296.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M395.0,258.0 C395.0,258.0 417.0,261.8 439.0,296.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M597.0,288.0 C661.0,67.0 693.0,67.0 723.0,67.0 C753.0,67.0 781.0,67.0 809.0,67.0 C837.0,67.0 865.0,67.0 889.8,67.0 C914.5,67.0 936.0,67.0 979.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,288.0 C661.0,67.0 693.0,67.0 723.0,67.0 C753.0,67.0 781.0,67.0 809.0,67.0 C837.0,67.0 865.0,67.0 889.8,67.0 C914.5,67.0 936.0,67.0 979.0,45.0"/>
+<rect class="fa-lbg" x="731.5" y="56.0" width="155" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="70.0" text-anchor="middle">to-map-engine3d-frame</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M979.0,65.0 C936.0,102.0 914.5,102.0 889.8,102.0 C865.0,102.0 837.0,102.0 809.0,102.0 C781.0,102.0 753.0,102.0 723.0,102.0 C693.0,102.0 661.0,102.0 597.0,291.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,65.0 C936.0,102.0 914.5,102.0 889.8,102.0 C865.0,102.0 837.0,102.0 809.0,102.0 C781.0,102.0 753.0,102.0 723.0,102.0 C693.0,102.0 661.0,102.0 597.0,291.0"/>
+<rect class="fa-lbg" x="788.5" y="91.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="105.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M597.0,294.0 C661.0,137.0 693.0,137.0 726.6,137.0 C760.2,137.0 795.3,137.0 839.3,137.0 C883.2,137.0 936.0,137.0 979.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,294.0 C661.0,137.0 693.0,137.0 726.6,137.0 C760.2,137.0 795.3,137.0 839.3,137.0 C883.2,137.0 936.0,137.0 979.0,137.0"/>
+<rect class="fa-lbg" x="725.0" y="126.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="140.0" text-anchor="middle">to-map-engine3d-objects</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M979.0,157.0 C936.0,172.0 914.5,172.0 889.8,172.0 C865.0,172.0 837.0,172.0 809.0,172.0 C781.0,172.0 753.0,172.0 723.0,172.0 C693.0,172.0 661.0,172.0 597.0,297.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,157.0 C936.0,172.0 914.5,172.0 889.8,172.0 C865.0,172.0 837.0,172.0 809.0,172.0 C781.0,172.0 753.0,172.0 723.0,172.0 C693.0,172.0 661.0,172.0 597.0,297.0"/>
+<rect class="fa-lbg" x="788.5" y="161.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="175.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M597.0,300.0 C661.0,229.0 693.0,229.0 726.6,229.0 C760.2,229.0 795.3,229.0 839.3,229.0 C883.2,229.0 936.0,229.0 979.0,229.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,300.0 C661.0,229.0 693.0,229.0 726.6,229.0 C760.2,229.0 795.3,229.0 839.3,229.0 C883.2,229.0 936.0,229.0 979.0,229.0"/>
+<rect class="fa-lbg" x="725.0" y="218.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="232.0" text-anchor="middle">to-map-engine3d-terrain</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M979.0,249.0 C936.0,264.0 914.5,264.0 889.8,264.0 C865.0,264.0 837.0,264.0 809.0,264.0 C781.0,264.0 753.0,264.0 723.0,264.0 C693.0,264.0 661.0,264.0 597.0,303.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,249.0 C936.0,264.0 914.5,264.0 889.8,264.0 C865.0,264.0 837.0,264.0 809.0,264.0 C781.0,264.0 753.0,264.0 723.0,264.0 C693.0,264.0 661.0,264.0 597.0,303.0"/>
+<rect class="fa-lbg" x="788.5" y="253.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="267.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M597.0,306.0 C661.0,306.0 719.0,306.0 767.3,306.0 C815.7,306.0 854.3,306.0 884.4,306.0 C914.5,306.0 936.0,306.0 979.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,306.0 C661.0,306.0 719.0,306.0 767.3,306.0 C815.7,306.0 854.3,306.0 884.4,306.0 C914.5,306.0 936.0,306.0 979.0,321.0"/>
+<rect class="fa-lbg" x="725.0" y="295.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="309.0" text-anchor="middle">to-map-engine3d-effects</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M979.0,341.0 C936.0,341.0 883.2,341.0 839.3,341.0 C795.3,341.0 760.2,341.0 726.6,341.0 C693.0,341.0 661.0,341.0 597.0,308.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,341.0 C936.0,341.0 883.2,341.0 839.3,341.0 C795.3,341.0 760.2,341.0 726.6,341.0 C693.0,341.0 661.0,341.0 597.0,308.0"/>
+<rect class="fa-lbg" x="788.5" y="330.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="344.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M597.0,311.0 C661.0,376.0 693.0,376.0 723.0,376.0 C753.0,376.0 781.0,376.0 809.0,376.0 C837.0,376.0 865.0,376.0 889.8,376.0 C914.5,376.0 936.0,376.0 979.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,311.0 C661.0,376.0 693.0,376.0 723.0,376.0 C753.0,376.0 781.0,376.0 809.0,376.0 C837.0,376.0 865.0,376.0 889.8,376.0 C914.5,376.0 936.0,376.0 979.0,413.0"/>
+<rect class="fa-lbg" x="731.5" y="365.0" width="155" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="379.0" text-anchor="middle">to-map-engine3d-sound</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M979.0,433.0 C936.0,411.0 914.5,411.0 889.8,411.0 C865.0,411.0 837.0,411.0 809.0,411.0 C781.0,411.0 753.0,411.0 723.0,411.0 C693.0,411.0 661.0,411.0 597.0,314.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,433.0 C936.0,411.0 914.5,411.0 889.8,411.0 C865.0,411.0 837.0,411.0 809.0,411.0 C781.0,411.0 753.0,411.0 723.0,411.0 C693.0,411.0 661.0,411.0 597.0,314.0"/>
+<rect class="fa-lbg" x="788.5" y="400.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="414.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M439.0,307.0 C417.0,307.0 365.8,307.0 314.5,307.0 C263.3,307.0 212.0,307.0 190.0,307.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M439.0,307.0 C417.0,307.0 365.8,307.0 314.5,307.0 C263.3,307.0 212.0,307.0 190.0,307.0"/>
+<rect class="fa-lbg" x="234.0" y="296.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="314.5" y="310.0" text-anchor="middle">to-map-engine3d-camera</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M190.0,327.0 C212.0,342.0 223.0,342.0 241.9,342.0 C260.8,342.0 287.7,342.0 314.5,342.0 C341.3,342.0 368.2,342.0 387.1,342.0 C406.0,342.0 417.0,342.0 439.0,318.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M190.0,327.0 C212.0,342.0 223.0,342.0 241.9,342.0 C260.8,342.0 287.7,342.0 314.5,342.0 C341.3,342.0 368.2,342.0 387.1,342.0 C406.0,342.0 417.0,342.0 439.0,318.0"/>
+<rect class="fa-lbg" x="294.0" y="331.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="314.5" y="345.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M597.0,317.0 C661.0,446.0 693.0,446.0 723.0,446.0 C753.0,446.0 781.0,446.0 809.0,446.0 C837.0,446.0 865.0,446.0 889.8,446.0 C914.5,446.0 936.0,446.0 979.0,505.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,317.0 C661.0,446.0 693.0,446.0 723.0,446.0 C753.0,446.0 781.0,446.0 809.0,446.0 C837.0,446.0 865.0,446.0 889.8,446.0 C914.5,446.0 936.0,446.0 979.0,505.0"/>
+<rect class="fa-lbg" x="725.0" y="435.0" width="168" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="449.0" text-anchor="middle">to-map-engine3d-loading</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M979.0,525.0 C936.0,481.0 914.5,481.0 889.8,481.0 C865.0,481.0 837.0,481.0 809.0,481.0 C781.0,481.0 753.0,481.0 723.0,481.0 C693.0,481.0 661.0,481.0 597.0,320.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,525.0 C936.0,481.0 914.5,481.0 889.8,481.0 C865.0,481.0 837.0,481.0 809.0,481.0 C781.0,481.0 753.0,481.0 723.0,481.0 C693.0,481.0 661.0,481.0 597.0,320.0"/>
+<rect class="fa-lbg" x="788.5" y="470.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="484.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M597.0,323.0 C661.0,516.0 693.0,516.0 723.0,516.0 C753.0,516.0 781.0,516.0 809.0,516.0 C837.0,516.0 865.0,516.0 889.8,516.0 C914.5,516.0 936.0,516.0 979.0,597.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M597.0,323.0 C661.0,516.0 693.0,516.0 723.0,516.0 C753.0,516.0 781.0,516.0 809.0,516.0 C837.0,516.0 865.0,516.0 889.8,516.0 C914.5,516.0 936.0,516.0 979.0,597.0"/>
+<rect class="fa-lbg" x="728.5" y="505.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="519.0" text-anchor="middle">to-map-engine3d-device</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M979.0,617.0 C936.0,551.0 914.5,551.0 889.8,551.0 C865.0,551.0 837.0,551.0 809.0,551.0 C781.0,551.0 753.0,551.0 723.0,551.0 C693.0,551.0 661.0,551.0 597.0,326.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M979.0,617.0 C936.0,551.0 914.5,551.0 889.8,551.0 C865.0,551.0 837.0,551.0 809.0,551.0 C781.0,551.0 753.0,551.0 723.0,551.0 C693.0,551.0 661.0,551.0 597.0,326.0"/>
+<rect class="fa-lbg" x="788.5" y="540.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="809.0" y="554.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="387" cy="258" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="439" y="285" width="158" height="44" rx="22"/>
+<text x="518" y="312" text-anchor="middle">Between frames</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-frame" data-child="map-engine3d-frame">
+<rect x="979" y="24" width="244" height="62" rx="31"/>
+<text x="1101" y="51" text-anchor="middle">Frame and scene rendering</text>
+<text class="fa-child" x="1101" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-objects" data-child="map-engine3d-objects">
+<rect x="979" y="116" width="150" height="62" rx="31"/>
+<text x="1054" y="143" text-anchor="middle">Scene objects</text>
+<text class="fa-child" x="1054" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-terrain" data-child="map-engine3d-terrain">
+<rect x="979" y="208" width="221" height="62" rx="31"/>
+<text x="1089.5" y="235" text-anchor="middle">Terrain, sky and light</text>
+<text class="fa-child" x="1089.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-effects" data-child="map-engine3d-effects">
+<rect x="979" y="300" width="252" height="62" rx="31"/>
+<text x="1105" y="327" text-anchor="middle">Effects and battle objects</text>
+<text class="fa-child" x="1105" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-sound" data-child="map-engine3d-sound">
+<rect x="979" y="392" width="221" height="62" rx="31"/>
+<text x="1089.5" y="419" text-anchor="middle">Sounds in the 3D world</text>
+<text class="fa-child" x="1089.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-camera" data-child="map-engine3d-camera">
+<rect x="24" y="286" width="166" height="62" rx="31"/>
+<text x="107" y="313" text-anchor="middle">Camera and view</text>
+<text class="fa-child" x="107" y="331" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-loading" data-child="map-engine3d-loading">
+<rect x="979" y="484" width="283" height="62" rx="31"/>
+<text x="1120.5" y="511" text-anchor="middle">Model, scene and texture files</text>
+<text class="fa-child" x="1120.5" y="529" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="map-engine3d-device" data-child="map-engine3d-device">
+<rect x="979" y="576" width="252" height="62" rx="31"/>
+<text x="1105" y="603" text-anchor="middle">Display device and options</text>
+<text class="fa-child" x="1105" y="621" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

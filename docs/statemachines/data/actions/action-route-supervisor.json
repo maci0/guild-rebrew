@@ -1,0 +1,165 @@
+{
+  "id": "action-route-supervisor",
+  "title": "Trade cart route supervisor (action 0xa6)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0xa6, the supervisor of player trade cart routes. It stays in state 0 for the whole game: each dispatch visits every cart that has a route and hands it to he_ProcessTradeCartRoute, then reschedules itself. A cancel value frees it.",
+  "stateVar": "((HE_ACTION_RECORD*) h)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartTradeCartRoutes.c",
+      "function": "he_StartTradeCartRoutes",
+      "module": "GOLDTL",
+      "va": "0x00570550",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c",
+      "function": "he_RunRouteSupervisor",
+      "module": "GOLDTL",
+      "va": "0x00570870",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_world",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud is nonzero."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "sweeps",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of cart sweeps run."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest()",
+      "doc": "The create handler runs once with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions()",
+      "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework finds the owner entity gone and writes action_state = -2 with due_time = now."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "Not created",
+      "doc": "The action does not exist yet. A request for this kind has not been turned into a record."
+    },
+    {
+      "id": "s0",
+      "label": "0 Supervising",
+      "value": "0",
+      "doc": "Each dispatch sweeps the carts.",
+      "machine": "action-trade-cart-route-step"
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "Also covers -1: the handler frees the record for any state from -2 to -1."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is cleared and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "doc": "The supervisor is set up once at game start with no command pending and its first sweep time.",
+      "src": "he_StartTradeCartRoutes.c:9"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owning character no longer exists, so the framework calls the action off before the handler runs. Kind 0xa6 is not checked for a dead owner."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!in_world",
+      "doc": "Nothing happens outside the world view.",
+      "src": "he_ProcessTradeCartRoute.c:168"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "A cart step stored a cm_SendSetAttribute id in +0x84; the supervisor waits for it.",
+      "src": "he_ProcessTradeCartRoute.c:171"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "sweeps++"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "he_ProcessTradeCartRoute",
+        "gm_NextEntityQueryMatch",
+        "gm_AddTime"
+      ],
+      "doc": "Every 15 minutes the supervisor moves each cart on a trade route one step along. he_TradeCartSearchList = gm_StartFilteredEntitySearch(1, 0, 0x44). he_ProcessTradeCartRoute is called for every entity from gm_QueryEntities(0, 2, 7, 4, 0x1d) with route_points != 0, (+0x20 & 1) == 0, (+0x13 & 0x20) == 0 and +0x33 != 0. Then due_time = now + 15 minutes.",
+      "src": "he_ProcessTradeCartRoute.c:180"
+    },
+    {
+      "from": "sm2",
+      "to": "sm2",
+      "event": "tick",
+      "guard": "!in_world || !cmd_done",
+      "src": "he_ProcessTradeCartRoute.c:168",
+      "doc": "A command sent earlier has not been confirmed yet, so the handler waits and changes nothing."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_ProcessTradeCartRoute.c:196",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    }
+  ],
+  "notes": [
+    "he_RunRouteSupervisor lives in he_ProcessTradeCartRoute.c and is RELOC in GOLDTL and GOLDDETL. functions.tsv has no GOLD row for it or for he_StartTradeCartRoutes.",
+    "States below -2 and above 0 are ignored: the handler returns without freeing or sweeping.",
+    "The create handler stores 6 in the word at +0x56 and 0 at +0x58, which are parts of the 14-byte due_time, so the first due time is not simply 'now'. The exact field meaning inside the timestamp is not established here."
+  ]
+}

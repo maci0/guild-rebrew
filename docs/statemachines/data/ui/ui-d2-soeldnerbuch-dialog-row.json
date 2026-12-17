@@ -1,0 +1,157 @@
+{
+  "id": "ui-d2-soeldnerbuch-dialog-row",
+  "title": "Soeldnerbuch row state",
+  "level": 4,
+  "parent": "ui-d2-soeldnerbuch-dialog",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "State byte +0x20 of each of the twelve row records in the Soeldnerbuch dialog. The per frame refill assigns building staff to rows, and the repaint pass creates or destroys the row's portrait, name label and relation gauge to match.",
+  "stateVar": "rows[i].row_state (row record +0x20)",
+  "sources": [
+    {
+      "function": "d2_RunSoeldnerbuchDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005b7880",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_entity",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The refill put an entity record into the row: an object slot id that is not 0xffff and whose entity byte +0x164 is 0."
+    },
+    {
+      "name": "hire_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 6 action for the building has byte +0xac equal to 0x13 and a nonzero dword at +0xb0 + 4 * row."
+    },
+    {
+      "name": "widgets",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Portrait element and relation gauge exist for the row."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "Per frame row refresh",
+      "doc": "Once per frame the book compares its rows with the building's current staff."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "0 Empty",
+      "value": "0",
+      "doc": "The position is vacant. Name label shows the text at 0x14abc28, value label is blank."
+    },
+    {
+      "id": "staffed",
+      "label": "1 Staffed",
+      "value": "1",
+      "doc": "A mercenary holds the position; the row shows him and how he stands towards the employer. Portrait, name from gm_FormatEntityTitleAndName and a gauge fed by gm_GetEntityRelation."
+    },
+    {
+      "id": "pending",
+      "label": "2 Hire pending",
+      "value": "2",
+      "doc": "A hiring for this position is under way. Name label shows the text at 0x14abbb0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "staffed",
+      "event": "refresh",
+      "guard": "has_entity",
+      "actions": [
+        "widgets = 1"
+      ],
+      "src": "0x005b7fee",
+      "calls": [
+        "d2_SetForm",
+        "d2_AddElementToWindow",
+        "gm_FormatEntityTitleAndName",
+        "d2_SetLabelText",
+        "d2_AddWindowValueGauge",
+        "gm_GetEntityRelation",
+        "d2_SetElementValue"
+      ],
+      "doc": "A mercenary took the vacant position and appears in the row."
+    },
+    {
+      "from": "empty",
+      "to": "pending",
+      "event": "refresh",
+      "guard": "hire_pending",
+      "src": "0x005b8116",
+      "calls": [
+        "d2_SetLabelText"
+      ],
+      "doc": "The player ordered a hiring for this position; the row says so."
+    },
+    {
+      "from": "pending",
+      "to": "staffed",
+      "event": "refresh",
+      "guard": "has_entity",
+      "actions": [
+        "widgets = 1"
+      ],
+      "src": "0x005b7fee",
+      "doc": "The hiring succeeded and the new mercenary appears."
+    },
+    {
+      "from": "pending",
+      "to": "empty",
+      "event": "refresh",
+      "guard": "!hire_pending",
+      "src": "0x005b8182",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_SetLabelText"
+      ],
+      "doc": "The hiring ended without a new mercenary; the row is vacant again."
+    },
+    {
+      "from": "staffed",
+      "to": "pending",
+      "event": "refresh",
+      "guard": "!has_entity && hire_pending",
+      "actions": [
+        "widgets = 0"
+      ],
+      "src": "0x005b8116",
+      "doc": "The mercenary left and a new hiring is already under way. The widgets of a row whose entity changed are destroyed in the diff pass at 0x005b7f29."
+    },
+    {
+      "from": "staffed",
+      "to": "empty",
+      "event": "refresh",
+      "guard": "!has_entity",
+      "actions": [
+        "widgets = 0"
+      ],
+      "src": "0x005b8182",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_SetLabelText"
+      ],
+      "doc": "The mercenary left or was dismissed; the row is vacant again."
+    }
+  ],
+  "notes": [
+    "Read from the GOLDTL decompile of 0x005b7880 plus the call and branch addresses of 0x005b7e7f to 0x005b8252. The state byte writes are at row offset +0x20: 1 after the gauge is created, 2 on the pending path, 0 on the empty path.",
+    "The refill keeps an entity in the row it already had and puts a new entity into the first free row."
+  ]
+}

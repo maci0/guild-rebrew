@@ -1,0 +1,149 @@
+{
+  "id": "d3-particle-effect-lifecycle",
+  "title": "Particle effect object lifecycle",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "A particle effect (smoke, blood, sparks, debris) is a mesh object with an update callback at +0x310. d3_UpdateAndRenderEffect calls the callback every frame, draws the live particles batched by texture, and frees the whole effect as soon as the callback reports that it is finished.",
+  "sources": [
+    {
+      "function": "d3_UpdateAndRenderEffect",
+      "file": "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c",
+      "module": "GOLDTL",
+      "va": "0x00452740",
+      "basis": "native"
+    },
+    {
+      "function": "d3_SpawnRockDebrisEffect",
+      "file": "src/Develop/Units/d3/d3_SpawnRockDebrisEffect.c",
+      "module": "GOLDTL",
+      "va": "0x004185a0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateRain",
+      "file": "src/Develop/Units/d3/d3_UpdateRain.c",
+      "module": "GOLDTL",
+      "va": "0x00415710",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_callback",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The effect has an update callback at +0x310. Each effect type installs its own, for example d3_UpdateRockDebrisParticles."
+    },
+    {
+      "name": "cb_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The callback returned nonzero: the effect still has something to show."
+    },
+    {
+      "name": "live",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 64,
+      "doc": "Particles with the alive bit (+0x51 bit 0) and an alpha above 0."
+    },
+    {
+      "name": "draws",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Frames in which at least one particle batch was drawn."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "d3_CreateParticleSystem()",
+      "doc": "Game code spawns an effect, for example d3_SpawnRockDebrisEffect when a mine goes off."
+    },
+    {
+      "id": "frame",
+      "label": "d3_UpdateAndRenderEffect(effect)",
+      "doc": "The scene pass visits the effect once per frame."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No effect",
+      "doc": "The effect does not exist yet. Nothing is drawn."
+    },
+    {
+      "id": "running",
+      "label": "Running",
+      "doc": "The effect is in the scene. Its callback moves, fades and respawns particles each frame; the visible ones are drawn as camera facing quads.",
+      "machine": "d3-emitter-particle-slot"
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The callback reported the end of the effect, so the object and its particle buffers were released. The player no longer sees it.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "running",
+      "event": "create",
+      "calls": [
+        "d3_CreateParticleSystem"
+      ],
+      "doc": "An effect object is created with its texture, particle capacity and update callback. The rock debris effect is the creation path described here.",
+      "src": "d3_SpawnRockDebrisEffect.c:38"
+    },
+    {
+      "from": "running",
+      "to": "freed",
+      "event": "frame",
+      "guard": "!has_callback || !cb_alive",
+      "calls": [
+        "d3_FreeMeshObject"
+      ],
+      "doc": "The update callback returned 0 (all particles burned out) or the effect never had one. The effect removes itself; no owner has to clean it up.",
+      "src": "0x00452ba5"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame",
+      "guard": "live > 0",
+      "actions": [
+        "draws++"
+      ],
+      "calls": [
+        "d3_FindTextureVariant",
+        "d3_ComposeObserverMatrix",
+        "d3_SetRenderMaterialState"
+      ],
+      "doc": "Live particles are grouped by texture variant and drawn with the blend mode of the effect, so the player sees the puff, spray or sparks for this frame.",
+      "src": "0x004527b5"
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "frame",
+      "doc": "The effect is still running but no particle is visible right now, for example between two bursts. Nothing is drawn.",
+      "src": "0x00452761"
+    }
+  ],
+  "notes": [
+    "C status SIZE_MISMATCH in GOLDTL and GOLDDETL (0x00447ff0), STUB in GOLD (0x00455a80, 2239 bytes). Read from GOLDTL bytes: the callback load at 0x0045274b and call at 0x00452761, the alive and alpha tests at 0x004527b5 and 0x004527bb, the material state call at 0x004528a4 and the free call at 0x00452ba5.",
+    "Unverified remainder: the vertex fill loops between 0x004528b0 and 0x00452b10 (quad corners, colour packing) were not checked instruction by instruction, and the GOLD body was not read at all.",
+    "Callbacks documented as child machines: d3-emitter-particle-slot, d3-blood-spray-particles, d3-bounce-particle-system, d3-lens-flare-particles, d3-explosion-particles, d3-spark-particle-respawn. d3_UpdateRockDebrisParticles is not covered by this machine (see d3-rock-debris-particles).",
+    "d3_SpawnRockDebrisEffect creates the system named Erdbrocken_an0 (earth clods) and sets effectState[8] = 1, the burst request that its callback consumes.",
+    "d3_UpdateRain (SIZE_MISMATCH, 1627 bytes) is a callback of the same family. Its C text recycles every drop that falls below the ground to the top of the rain volume around the camera and keeps no per call state; its bytes were not read."
+  ]
+}

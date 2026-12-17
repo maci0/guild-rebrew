@@ -1,0 +1,307 @@
+{
+  "id": "cm-employ-worker",
+  "title": "Employ worker (command 0x3d)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "Command 0x3d attaches a worker to a building. An existing unemployed character is reused, otherwise a citizen is created. The worker gets its role and occupation, a tool object for certain roles, and the building as its workplace.",
+  "sources": [
+    {
+      "function": "cm_ClientExEmployWorker",
+      "module": "GOLDTL",
+      "va": "0x004cbde0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ClientExEmployWorker.c"
+    },
+    {
+      "function": "cm_ExEmployWorker",
+      "module": "SERVER",
+      "va": "0x1000f730",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_RequestAssignWorker",
+      "module": "GOLDTL",
+      "va": "0x004c6090",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_EnqueueClientPacket.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "geb_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Employer building id resolves."
+    },
+    {
+      "name": "has_home_id",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Residence id in the packet is not -1."
+    },
+    {
+      "name": "home_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Residence id resolves."
+    },
+    {
+      "name": "reusable",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The worker id resolves to a character whose workplace pointer +0x16c is 0."
+    },
+    {
+      "name": "create_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "sim_CreateCitizen succeeded."
+    },
+    {
+      "name": "tool_role",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Role is 1, 2, 0xf, 0x10, 0x13 or 0x14."
+    },
+    {
+      "name": "has_tool",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ahm_QueryEntityBuildingType reports a held tool object."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No hiring is being handled."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve building and residence",
+      "kind": "choice",
+      "doc": "Finds the employer's building and the worker's home."
+    },
+    {
+      "id": "citizen",
+      "label": "Pick or create the worker",
+      "kind": "choice",
+      "doc": "Decides who the worker is."
+    },
+    {
+      "id": "tool",
+      "label": "Adjust tool object",
+      "kind": "choice",
+      "doc": "Decides whether the worker carries a tool for its job."
+    },
+    {
+      "id": "give-tool",
+      "label": "Tool object 0x154 allocated",
+      "doc": "The job needs a tool the worker does not have. It gets one and is shown holding it."
+    },
+    {
+      "id": "take-tool",
+      "label": "Held tool object removed",
+      "doc": "The job needs no tool but the worker still holds one from an earlier job. It is taken away."
+    },
+    {
+      "id": "keep",
+      "label": "Tool unchanged",
+      "doc": "The worker's tool situation already fits the job."
+    },
+    {
+      "id": "attached",
+      "label": "Worker attached, status 1",
+      "doc": "The character now works for the building. Workplace pointer set, pending field +0x174 cleared, flag 0x2000 cleared in +0x1c8, 16 bytes of building data copied to +0x1b4."
+    },
+    {
+      "id": "failed-create",
+      "label": "No citizen, returns 2",
+      "doc": "No townsman could be created for the job. Hiring fails. Status 2 with result kind 1."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected, returns 1",
+      "doc": "The employer building or the home does not exist. Nobody is hired."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "exec",
+      "calls": [
+        "srv_SeedRandom"
+      ],
+      "src": "cm_ClientExEmployWorker.c:39",
+      "doc": "A player or the AI hires a worker. All machines use the same random seed so the same person appears."
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "!geb_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ClientExEmployWorker.c:42",
+      "doc": "The workplace does not exist."
+    },
+    {
+      "from": "resolve",
+      "to": "rejected",
+      "guard": "has_home_id && !home_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_ClientExEmployWorker.c:48",
+      "doc": "A home was named and does not exist."
+    },
+    {
+      "from": "resolve",
+      "to": "citizen",
+      "src": "cm_ClientExEmployWorker.c:57",
+      "doc": "The workplace exists, and so does the home if one was named. Next the worker is chosen."
+    },
+    {
+      "from": "citizen",
+      "to": "tool",
+      "guard": "reusable",
+      "src": "cm_ClientExEmployWorker.c:76",
+      "doc": "An existing unemployed townsman takes the job."
+    },
+    {
+      "from": "citizen",
+      "to": "failed-create",
+      "guard": "!create_ok",
+      "actions": [
+        "ret = 2"
+      ],
+      "src": "cm_ClientExEmployWorker.c:74",
+      "doc": "A new townsman was needed and could not be created."
+    },
+    {
+      "from": "citizen",
+      "to": "tool",
+      "calls": [
+        "sim_CreateCitizen"
+      ],
+      "src": "cm_ClientExEmployWorker.c:58",
+      "doc": "A new townsman is created for the job."
+    },
+    {
+      "from": "tool",
+      "to": "give-tool",
+      "guard": "tool_role && !has_tool",
+      "calls": [
+        "gm_AllocObjekt",
+        "ch_UpdateHeldObjectAttachment"
+      ],
+      "src": "cm_ClientExEmployWorker.c:117",
+      "doc": "The role is one of the six that carry a tool."
+    },
+    {
+      "from": "tool",
+      "to": "take-tool",
+      "guard": "!tool_role && has_tool",
+      "calls": [
+        "gm_SubObjekt",
+        "ch_UpdateHeldObjectAttachment"
+      ],
+      "src": "cm_ClientExEmployWorker.c:124",
+      "doc": "The job needs no tool, so the tool from the earlier job is taken from the worker."
+    },
+    {
+      "from": "tool",
+      "to": "keep",
+      "src": "cm_ClientExEmployWorker.c:128",
+      "doc": "The worker already has the right tool, or needs none and has none."
+    },
+    {
+      "from": "give-tool",
+      "to": "attached",
+      "event": "return",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ClientExEmployWorker.c:128",
+      "doc": "The worker is bound to the workplace."
+    },
+    {
+      "from": "take-tool",
+      "to": "attached",
+      "event": "return",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ClientExEmployWorker.c:128",
+      "doc": "The worker is bound to the workplace."
+    },
+    {
+      "from": "keep",
+      "to": "attached",
+      "event": "return",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_ClientExEmployWorker.c:128",
+      "doc": "The worker is bound to the workplace."
+    },
+    {
+      "from": "attached",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ClientExEmployWorker.c:144",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "failed-create",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ClientExEmployWorker.c:74",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "cm_ClientExEmployWorker.c:42",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "Server twin cm_ExEmployWorker: command.c:6642-6748. It writes gm_NextObjectId and rand() into the packet first and has no scene work.",
+    "Client only: when the worker has no character instance yet, one is spawned at the residence or at the employer building (cm_ClientExEmployWorker.c:86-110).",
+    "The packet field names in cm_employ_worker_cmd.h are partly misleading: 'player_id' is the employer building id and 'residence_id' the worker's home building.",
+    "Without a residence id the worker's current building is used as its home (cm_ClientExEmployWorker.c:52)."
+  ]
+}

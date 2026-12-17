@@ -1,0 +1,416 @@
+{
+  "id": "ui-d2-enter-gebaeude-interior",
+  "title": "Building interior visit",
+  "level": 2,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Takes the player from the town view into a building (Gebaeude) and back. It checks that entry is allowed, loads or reuses the interior scene, runs the interior screen that fits the building type and restores the town scene and camera when that screen returns.",
+  "sources": [
+    {
+      "function": "d2_EnterGebaeudeInterior",
+      "file": "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c",
+      "module": "GOLDTL",
+      "va": "0x005a80d0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "can_enter",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanEnterGebaeude(building) is nonzero."
+    },
+    {
+      "name": "context",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Scene context index from init_AllocateGebaeudeSceneSlot. 0 none, -1 not loaded."
+    },
+    {
+      "name": "slot_dirty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The context's reload flag is set."
+    },
+    {
+      "name": "building_type",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "doc": "First byte of the building record."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_EnterGebaeudeInterior(building)",
+      "doc": "The world HUD loop carries out a pending building entry."
+    },
+    {
+      "id": "loaded",
+      "label": "Scene load finished",
+      "doc": "The interior scene file has been read from disk."
+    },
+    {
+      "id": "ready",
+      "label": "Setup or teardown step finished",
+      "doc": "The blocking setup or teardown calls of this phase have returned."
+    },
+    {
+      "id": "leave",
+      "label": "Interior loop returns",
+      "doc": "The interior screen ended because the player left the building or a close was requested from outside."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Outside",
+      "doc": "The player is in the town view. No building interior is loaded for viewing."
+    },
+    {
+      "id": "check",
+      "label": "May the building be entered?",
+      "kind": "choice",
+      "doc": "The player wants to go inside and the game decides whether that is allowed. gm_CanEnterGebaeude decides, for example by ownership, opening state or legal status."
+    },
+    {
+      "id": "refused",
+      "label": "Entry refused",
+      "kind": "final",
+      "doc": "The building cannot be entered. The pending entry flag is cleared and nothing changes on screen."
+    },
+    {
+      "id": "prepare",
+      "label": "Save view and claim a scene slot",
+      "kind": "choice",
+      "doc": "The town camera is remembered, selections are cleared, footstep sounds switch to the indoor set and a scene context is assigned to the building."
+    },
+    {
+      "id": "loading",
+      "label": "Load the interior scene",
+      "doc": "The scene is not in memory. Two frames are drawn with overlays suppressed (mask 0x603c7), then the scene file is loaded."
+    },
+    {
+      "id": "scene-setup",
+      "label": "Switch to the interior",
+      "doc": "The interior becomes the active scene: main room found, floor detail applied, furniture set up, the scene's enter script called and the camera placed."
+    },
+    {
+      "id": "dispatch",
+      "label": "Pick the interior loop",
+      "kind": "choice",
+      "doc": "Some building types have their own interior screen. All others use the standard interior loop."
+    },
+    {
+      "id": "holz",
+      "label": "Holzfaeller (lumberjack) HUD",
+      "value": "0x1e",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunHolzfaellerInteriorHud.",
+      "machine": "ui-d2-holzfaeller-interior-hud"
+    },
+    {
+      "id": "stein",
+      "label": "Steinbruch (quarry) HUD",
+      "value": "0x1f",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunSteinbruchInteriorHud.",
+      "machine": "ui-d2-steinbruch-interior-hud"
+    },
+    {
+      "id": "schmiede",
+      "label": "Schmiede (smithy) HUD",
+      "value": "0x20",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunSchmiedeInteriorHud.",
+      "machine": "ui-d2-schmiede-interior-hud"
+    },
+    {
+      "id": "raeuber",
+      "label": "Raeuber (robber camp) HUD",
+      "value": "0x27",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunRaeuberInteriorHud.",
+      "machine": "ui-d2-raeuber-interior-hud"
+    },
+    {
+      "id": "kontor",
+      "label": "Kontor (trading post) HUD",
+      "value": "0x47",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunKontorTradeHud.",
+      "machine": "ui-d2-kontor-trade-hud"
+    },
+    {
+      "id": "friedhof",
+      "label": "Friedhof (graveyard) actions",
+      "value": "0x48",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunFriedhofActions.",
+      "machine": "ui-d2-friedhof-actions"
+    },
+    {
+      "id": "zigeuner",
+      "label": "Zigeuner (gypsy camp) HUD",
+      "value": "0x4e",
+      "doc": "The player is inside and this screen's own loop runs until the player leaves. Function d2_RunZigeunerInteriorHud.",
+      "machine": "ui-d2-zigeuner-interior-hud"
+    },
+    {
+      "id": "default",
+      "label": "Standard interior loop",
+      "doc": "The common walk around interior with clickable room objects (d2_RunDefaultBuildingInterior)."
+    },
+    {
+      "id": "teardown",
+      "label": "Leave the interior",
+      "doc": "Selections are cleared, the scene's graphics script is asked to exit and awaited, the scene's leave script runs, sounds are freed and the town scene and camera are restored."
+    },
+    {
+      "id": "done",
+      "label": "Back outside",
+      "kind": "final",
+      "doc": "d2_InteriorBuilding is 0 again and the player sees the town."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "enter",
+      "calls": [
+        "gm_CanEnterGebaeude"
+      ],
+      "doc": "The HUD loop asks to go inside a building.",
+      "src": "0x005a80e1"
+    },
+    {
+      "from": "check",
+      "to": "refused",
+      "guard": "!can_enter",
+      "doc": "Entry is not allowed for this player right now.",
+      "src": "0x005a80e1"
+    },
+    {
+      "from": "check",
+      "to": "prepare",
+      "calls": [
+        "sv_ResetSelectionState",
+        "sv_ClearObjectSelection",
+        "init_AllocateGebaeudeSceneSlot"
+      ],
+      "doc": "Entry is allowed. The base frame depth is raised so that dialogs opened inside count from here.",
+      "src": "0x005a8118"
+    },
+    {
+      "from": "prepare",
+      "to": "dispatch",
+      "guard": "context == 0",
+      "doc": "Scene slot 0 means the building has no interior scene of its own. The interior loop runs over the current scene.",
+      "src": "0x005a819e"
+    },
+    {
+      "from": "prepare",
+      "to": "loading",
+      "guard": "context == -1 || slot_dirty",
+      "calls": [
+        "sb_LoadBuildingVoiceBanks",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The building's voices are loaded and the scene must be read from disk first.",
+      "src": "0x005a81b5"
+    },
+    {
+      "from": "prepare",
+      "to": "scene-setup",
+      "calls": [
+        "sb_LoadBuildingVoiceBanks"
+      ],
+      "doc": "The scene is still in memory from an earlier visit.",
+      "src": "0x005a81ad"
+    },
+    {
+      "from": "loading",
+      "to": "scene-setup",
+      "event": "loaded",
+      "calls": [
+        "init_LoadGebaeudeScene"
+      ],
+      "doc": "The interior scene has been loaded.",
+      "src": "0x005a81e9"
+    },
+    {
+      "from": "scene-setup",
+      "to": "dispatch",
+      "event": "ready",
+      "calls": [
+        "gm_QueryEntities",
+        "d3_SelectSceneContext",
+        "d3_InitUniverse",
+        "d3_UpdateBuildingView",
+        "d3_SetupInteriorScene",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The camera goes to the owner's saved position in own buildings and to the visitor position otherwise (class 0x1c buildings always use the default).",
+      "src": "0x005a824d"
+    },
+    {
+      "from": "dispatch",
+      "to": "holz",
+      "guard": "building_type == 0x1e",
+      "calls": [
+        "d2_RunHolzfaellerInteriorHud"
+      ],
+      "doc": "Building type 0x1e has a dedicated interior screen.",
+      "src": "0x005a84b8"
+    },
+    {
+      "from": "holz",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "stein",
+      "guard": "building_type == 0x1f",
+      "calls": [
+        "d2_RunSteinbruchInteriorHud"
+      ],
+      "doc": "Building type 0x1f has a dedicated interior screen.",
+      "src": "0x005a84d1"
+    },
+    {
+      "from": "stein",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "schmiede",
+      "guard": "building_type == 0x20",
+      "calls": [
+        "d2_RunSchmiedeInteriorHud"
+      ],
+      "doc": "Building type 0x20 has a dedicated interior screen.",
+      "src": "0x005a84aa"
+    },
+    {
+      "from": "schmiede",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "raeuber",
+      "guard": "building_type == 0x27",
+      "calls": [
+        "d2_RunRaeuberInteriorHud"
+      ],
+      "doc": "Building type 0x27 has a dedicated interior screen.",
+      "src": "0x005a84df"
+    },
+    {
+      "from": "raeuber",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "kontor",
+      "guard": "building_type == 0x47",
+      "calls": [
+        "d2_RunKontorTradeHud"
+      ],
+      "doc": "Building type 0x47 has a dedicated interior screen.",
+      "src": "0x005a84ec"
+    },
+    {
+      "from": "kontor",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "friedhof",
+      "guard": "building_type >= 0x48 && building_type <= 0x4a",
+      "calls": [
+        "d2_RunFriedhofActions"
+      ],
+      "doc": "Building type 0x48 to 0x4a has a dedicated interior screen.",
+      "src": "0x005a84fa"
+    },
+    {
+      "from": "friedhof",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "zigeuner",
+      "guard": "building_type >= 0x4e && building_type <= 0x50",
+      "calls": [
+        "d2_RunZigeunerInteriorHud"
+      ],
+      "doc": "Building type 0x4e to 0x50 has a dedicated interior screen.",
+      "src": "0x005a8508"
+    },
+    {
+      "from": "zigeuner",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the interior screen.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "dispatch",
+      "to": "default",
+      "calls": [
+        "d2_RunDefaultBuildingInterior"
+      ],
+      "doc": "Every other building type uses the standard interior loop.",
+      "src": "0x005a8516"
+    },
+    {
+      "from": "default",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the building.",
+      "src": "0x005a852f"
+    },
+    {
+      "from": "teardown",
+      "to": "done",
+      "event": "ready",
+      "calls": [
+        "evt_RequestScriptExit",
+        "evt_WaitForScriptExit",
+        "d3snd_FreeObjectSoundBanks",
+        "d3_CleanupBuildingScene",
+        "d3_DeinitUniverse",
+        "d3_SelectSceneContext",
+        "d3_ResetWorldSceneState"
+      ],
+      "doc": "The town scene is active again and the saved camera position and rotation are put back.",
+      "src": "0x005a85f8"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in GOLDTL (1488 bytes) and GOLD, NEAR_MATCHING in GOLDDETL. Call order and the type switch were read from the GOLDTL listing. The switch covers types 0x1e to 0x50 through the jump table at 0x005a8640: 0x1e Holzfaeller, 0x1f Steinbruch, 0x20 Schmiede, 0x27 Raeuber, 0x47 Kontor, 0x48 to 0x4a Friedhof, 0x4e to 0x50 Zigeuner, everything else default.",
+    "Camera placement details (the two vector comparisons with tolerance 0.1 and building category 2) were taken from the C body and not checked instruction by instruction.",
+    "Rooms inside a building are entered by d2_EnterObjektInterior (machine ui-d2-enter-objekt-interior) from within the interior loops."
+  ]
+}

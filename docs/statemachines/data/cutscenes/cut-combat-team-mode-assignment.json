@@ -1,0 +1,196 @@
+{
+  "id": "cut-combat-team-mode-assignment",
+  "title": "Task mix of a computer-led party",
+  "level": 3,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Hands out battle tasks to the men of a computer-led party. It draws as many tasks as there are men, using the weights of the party, and gives each task to the man who suits it best. Afterwards every man gets the matching order.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_AssignCombatTeamOrders.c",
+      "function": "cut_AssignCombatTeamOrders",
+      "module": "GOLDTL",
+      "va": "0x004d3fe0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ScoreCombatUnitMode.c",
+      "function": "cut_ScoreCombatUnitMode",
+      "module": "GOLDTL",
+      "va": "0x004d3e90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "men",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 16,
+      "doc": "Men on the list of the party."
+    },
+    {
+      "name": "drawn",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "attack",
+        "1": "loot goods",
+        "2": "conquer a point",
+        "3": "give up the order",
+        "4": "guard",
+        "5": "escape"
+      },
+      "doc": "The task drawn by a random number against six cumulative weights of the party."
+    },
+    {
+      "name": "was_attacking",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The most suitable man already has the task attack, so he takes the new task for sure."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "Random percentage. Above 25 a man with another task accepts the new one."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Tasks still to be drawn."
+    },
+    {
+      "name": "assigned",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "Men who received a new task in this pass."
+    }
+  ],
+  "events": [
+    {
+      "id": "plan",
+      "label": "Reconsider",
+      "doc": "It is time for the party to think again."
+    },
+    {
+      "id": "next",
+      "label": "Next draw",
+      "doc": "The next task is drawn and the best man for it is found."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting",
+      "doc": "The men carry out their current tasks."
+    },
+    {
+      "id": "draw",
+      "label": "Drawing tasks",
+      "doc": "A task is drawn and the party looks for the man who suits it best."
+    },
+    {
+      "id": "orders",
+      "label": "Giving orders",
+      "machine": "cut-combat-unit-order",
+      "doc": "Each man turns his task into a concrete order."
+    },
+    {
+      "id": "done",
+      "label": "Orders given",
+      "kind": "final",
+      "doc": "The party has finished planning."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "draw",
+      "event": "plan",
+      "guard": "men > 0",
+      "actions": [
+        "left = men"
+      ],
+      "calls": [
+        "cut_GetCombatActionWeights"
+      ],
+      "src": "cut_AssignCombatTeamOrders.c:55",
+      "doc": "The party gathers its men."
+    },
+    {
+      "from": "idle",
+      "to": "done",
+      "event": "plan",
+      "src": "cut_AssignCombatTeamOrders.c:55",
+      "doc": "There is nobody left to command."
+    },
+    {
+      "from": "draw",
+      "to": "draw",
+      "event": "next",
+      "guard": "left > 0 && (was_attacking || roll > 25)",
+      "actions": [
+        "left = left - 1",
+        "assigned++"
+      ],
+      "calls": [
+        "cut_ScoreCombatUnitMode"
+      ],
+      "src": "cut_AssignCombatTeamOrders.c:76",
+      "doc": "The best man takes the task and is out of the choice for the next one."
+    },
+    {
+      "from": "draw",
+      "to": "draw",
+      "event": "next",
+      "guard": "left > 0",
+      "actions": [
+        "left = left - 1"
+      ],
+      "calls": [
+        "cut_ScoreCombatUnitMode"
+      ],
+      "src": "cut_AssignCombatTeamOrders.c:80",
+      "doc": "The best man keeps his old task, so this draw is wasted."
+    },
+    {
+      "from": "draw",
+      "to": "orders",
+      "guard": "left <= 0",
+      "src": "cut_AssignCombatTeamOrders.c:83",
+      "doc": "All draws are used up."
+    },
+    {
+      "from": "orders",
+      "to": "done",
+      "event": "next",
+      "calls": [
+        "cut_AssignCombatUnitOrder"
+      ],
+      "src": "cut_AssignCombatTeamOrders.c:85",
+      "doc": "Every man of the party has been told what to do."
+    }
+  ],
+  "notes": [
+    "Suitability (cut_ScoreCombatUnitMode.c): strong men attack, weak men and men without ammunition loot, men already conquering keep conquering, and wounded men guard or escape."
+  ]
+}

@@ -1,0 +1,350 @@
+{
+  "id": "cut-auction",
+  "title": "Auction of a lease (Auktion)",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Sells a Waldstueck (piece of forest), a Mine or a Steinbruch (quarry) to the highest bidder. Every bidder names one price per round, for at most five rounds. The machine that hosts the event moves the money and the property.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuction.c",
+      "function": "cut_RunAuction",
+      "module": "GOLDTL",
+      "va": "0x004e33a0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sellable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building exists and is a forest, a mine or a quarry."
+    },
+    {
+      "name": "bids",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 8,
+      "doc": "People who made a bid in this round."
+    },
+    {
+      "name": "best_bid",
+      "role": "input",
+      "type": "int",
+      "init": 1200,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Highest bid of this round."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the auction."
+    },
+    {
+      "name": "official",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "the office is vacant",
+        "1": "somebody else holds it",
+        "2": "the winner holds it"
+      },
+      "doc": "Holder of office 0xb, who earns from every sale. Which Amt this is was not looked up."
+    },
+    {
+      "name": "price",
+      "role": "internal",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 10000000,
+      "doc": "Current price. It starts with the value stored in the event."
+    },
+    {
+      "name": "counter",
+      "role": "internal",
+      "type": "int",
+      "init": 10,
+      "min": 5,
+      "max": 10,
+      "doc": "Round counter, from 10 down to 6."
+    },
+    {
+      "name": "has_leader",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Somebody has made a bid in this auction."
+    },
+    {
+      "name": "bid_count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Bids counted in the round that just ended."
+    },
+    {
+      "name": "owner",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "undecided",
+        "1": "the highest bidder",
+        "2": "the town keeps it"
+      },
+      "doc": "Who gets the building."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Auction opens",
+      "doc": "The planned time has come."
+    },
+    {
+      "id": "step",
+      "label": "Continue",
+      "doc": "The auctioneer has finished speaking."
+    },
+    {
+      "id": "round-done",
+      "label": "All bids in",
+      "doc": "Every bidder has decided for this round."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Announced",
+      "doc": "The auction is planned."
+    },
+    {
+      "id": "intro",
+      "label": "Opening",
+      "doc": "The auctioneer, one of three figures, presents the building and the bidders take their seats."
+    },
+    {
+      "id": "bidding",
+      "label": "Bidding",
+      "machine": "cut-combat-turn-round",
+      "doc": "Everybody may name a price."
+    },
+    {
+      "id": "evaluate",
+      "label": "Comparing the bids",
+      "kind": "choice",
+      "doc": "The auctioneer looks for the highest bid."
+    },
+    {
+      "id": "next-round",
+      "label": "Going once, going twice",
+      "kind": "choice",
+      "doc": "The auctioneer names the price and calls for more. The minimum for the next bid rises by 32 money units."
+    },
+    {
+      "id": "hammer",
+      "label": "The hammer falls",
+      "kind": "choice",
+      "doc": "No more bids are taken."
+    },
+    {
+      "id": "outro",
+      "label": "Closing words",
+      "doc": "The auctioneer says goodbye and the guests leave."
+    },
+    {
+      "id": "done",
+      "label": "Over",
+      "kind": "final",
+      "doc": "The auction house is empty."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "done",
+      "event": "start",
+      "guard": "sellable == 0",
+      "src": "0x004e3402",
+      "doc": "There is nothing to sell."
+    },
+    {
+      "from": "idle",
+      "to": "intro",
+      "event": "start",
+      "actions": [
+        "counter = 10"
+      ],
+      "calls": [
+        "cut_StartSceneCutscene",
+        "evt_StartGfxScript"
+      ],
+      "src": "0x004e3544",
+      "doc": "The bidders enter the room. Places of missing bidders stay empty."
+    },
+    {
+      "from": "intro",
+      "to": "bidding",
+      "event": "step",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004e397a",
+      "doc": "The first round begins."
+    },
+    {
+      "from": "bidding",
+      "to": "evaluate",
+      "event": "round-done",
+      "actions": [
+        "bid_count = bids"
+      ],
+      "src": "0x004e39d7",
+      "doc": "All bids are on the table."
+    },
+    {
+      "from": "evaluate",
+      "to": "hammer",
+      "guard": "bid_count < 2",
+      "actions": [
+        "has_leader = has_leader || bid_count > 0",
+        "price = bid_count > 0 ? best_bid : price"
+      ],
+      "src": "0x004e3a2c",
+      "doc": "Fewer than two people are bidding, so there is no competition left."
+    },
+    {
+      "from": "evaluate",
+      "to": "next-round",
+      "actions": [
+        "has_leader = 1",
+        "price = best_bid",
+        "counter = counter - 1"
+      ],
+      "src": "0x004e3a3e",
+      "doc": "The highest bid leads."
+    },
+    {
+      "from": "next-round",
+      "to": "bidding",
+      "guard": "counter > 5",
+      "actions": [
+        "price = price + 32"
+      ],
+      "calls": [
+        "d3snd_QueueSoundIfAllowed",
+        "cut_RunTurnRound"
+      ],
+      "src": "0x004e3a92",
+      "doc": "The auctioneer asks for higher bids."
+    },
+    {
+      "from": "next-round",
+      "to": "hammer",
+      "src": "0x004e3af7",
+      "doc": "The last of five rounds is over."
+    },
+    {
+      "from": "hammer",
+      "to": "outro",
+      "guard": "has_leader && is_host && official == 0",
+      "actions": [
+        "owner = 1"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004e3ca3",
+      "doc": "The winner pays the full price to the town because the office is vacant."
+    },
+    {
+      "from": "hammer",
+      "to": "outro",
+      "guard": "has_leader && is_host && official == 2",
+      "actions": [
+        "owner = 1"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004e3c25",
+      "doc": "The winner holds the office himself and pays only the reduced price."
+    },
+    {
+      "from": "hammer",
+      "to": "outro",
+      "guard": "has_leader && is_host",
+      "actions": [
+        "owner = 1"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "src": "0x004e3c59",
+      "doc": "The winner pays the reduced price to the town and a tenth of the price to the office holder."
+    },
+    {
+      "from": "hammer",
+      "to": "outro",
+      "guard": "has_leader",
+      "actions": [
+        "owner = 1"
+      ],
+      "src": "0x004e3b84",
+      "doc": "The winner is announced. The host does the rest."
+    },
+    {
+      "from": "hammer",
+      "to": "outro",
+      "actions": [
+        "owner = 2"
+      ],
+      "calls": [
+        "cm_SendSetGebBesitzer"
+      ],
+      "src": "0x004e3cb2",
+      "doc": "Nobody wanted it. The building stays with the town."
+    },
+    {
+      "from": "outro",
+      "to": "done",
+      "event": "step",
+      "calls": [
+        "evt_StartGfxScript",
+        "cut_FadeToBlack",
+        "cut_CleanupCutscene"
+      ],
+      "src": "0x004e3d32",
+      "doc": "The room is cleared."
+    }
+  ],
+  "notes": [
+    "The reduced price is 90 percent of the full one (constant 0.9 at 0x00664090). The other tenth goes to the office holder.",
+    "If nobody bids in a later round, the stored bid of the former leader becomes -1 while he stays the winner (0x004e3a19, 0x004e3b24). He would then be charged -1. This follows from reading the code and was not tested in the game."
+  ],
+  "findings": [
+    "cut_RunAuction.c:276 and :279 delay the voice by 500, native 0x004e3a4d by 250.",
+    "cut_RunAuction.c:312 writes the end-of-auction flag into building field 0x69, native 0x004e3bc9 writes the winning bid.",
+    "cut_RunAuction.c:302 announces the stored bid of the winner, native 0x004e3b4e the running price, which is normally the same."
+  ]
+}

@@ -1,0 +1,114 @@
+{
+  "id": "ch-walk-to-random-dummy",
+  "title": "Walk to random dummy (kind 57)",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "sequence",
+  "summary": "Handler of action kind 57. Its single working call picks a random dummy object of the room, inserts a walk action (kind 0x2d) to it in front of itself and removes its own entry.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_RunWalkToRandomDummy.c",
+      "function": "ch_RunWalkToRandomDummy",
+      "module": "GOLDTL",
+      "va": "0x0040b7f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ctx_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Context index of the character's scene equals the entry parameter (+0x30)."
+    },
+    {
+      "name": "dummy_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_SelectRandomDummy returned an object and the character has a supermap."
+    },
+    {
+      "name": "cell_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3sm_3D2SuperMap mapped the dummy position."
+    },
+    {
+      "name": "walk_inserted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A walk action with flag 0x10 and the exact dummy position was inserted."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_RunWalkToRandomDummy()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The action was queued and no target marker is chosen yet."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The action replaced itself with a walk, or gave up, and left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "!ctx_match",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_RunWalkToRandomDummy.c:40",
+      "doc": "The character is not in the scene that is being updated, so the action is dropped."
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "guard": "dummy_found && cell_found",
+      "actions": [
+        "walk_inserted = 1"
+      ],
+      "calls": [
+        "ch_SelectRandomDummy",
+        "d3_TransformPoint",
+        "d3sm_3D2SuperMap",
+        "ch_InsertAction",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "The walk entry is labeled Walk2RndDummy at +0x70.",
+      "src": "ch_RunWalkToRandomDummy.c:48"
+    },
+    {
+      "from": "new",
+      "to": "removed",
+      "event": "tick",
+      "calls": [
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_RunWalkToRandomDummy.c:56",
+      "doc": "A random marker was chosen and a walk to it queued, so this action is done."
+    }
+  ],
+  "notes": [
+    "A call with a call counter other than 0 returns at once (ch_RunWalkToRandomDummy.c:33). Every path of the first call removes the entry, so that case was not reached in the traced code."
+  ]
+}

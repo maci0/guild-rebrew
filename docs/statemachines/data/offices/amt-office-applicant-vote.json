@@ -1,0 +1,184 @@
+{
+  "id": "amt-office-applicant-vote",
+  "title": "AI vote among applicants for a vacant seat",
+  "level": 4,
+  "parent": "amt-office-application-resolve",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Fills one vacant seat that has applicants. A single applicant is appointed directly. With several applicants the holders of the group who rank next to the seat vote through ai_SelectOfficeCandidate. A unique leader wins, a tie is broken by a random pick among the tied leaders.",
+  "sources": [
+    {
+      "function": "amt_ResolveOfficeApplications",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "native",
+      "module": "GOLDTL",
+      "va": "0x004e99e0",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "function": "amt_IsNextOfficeStep",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e9180",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pcount",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Applicant count of the slot."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Characters found with the role in +0x168, at most min(pcount, 4)."
+    },
+    {
+      "name": "tie",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the highest vote count is shared, including the case of no votes."
+    },
+    {
+      "name": "how",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "sole applicant",
+        "2": "vote winner",
+        "3": "random among tied"
+      },
+      "doc": "How the winner was found: sole applicant, clear vote winner, or random pick among tied applicants."
+    }
+  ],
+  "events": [
+    {
+      "id": "resolve",
+      "label": "Handle one status 3 slot",
+      "doc": "The AI election for one vacant seat is held."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No vacant seat is being filled."
+    },
+    {
+      "id": "collect",
+      "label": "Collect applicants",
+      "kind": "choice",
+      "doc": "The applicants of the seat are gathered from the character table."
+    },
+    {
+      "id": "skipped",
+      "label": "Skipped",
+      "kind": "final",
+      "doc": "Nobody can be appointed and the seat stays vacant."
+    },
+    {
+      "id": "vote",
+      "label": "Vote",
+      "doc": "Voters are holders in the group snapshot for whom amt_IsNextOfficeStep(voter, role) is true and byte +0x1b1 is zero. Each returns the id of one applicant.",
+      "kind": "choice"
+    },
+    {
+      "id": "appointed",
+      "label": "Applicant appointed",
+      "doc": "Status 1 system command with the applicant, then wait for the command.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "collect",
+      "event": "resolve",
+      "doc": "The election for one vacant seat begins.",
+      "src": "0x004e9c6e"
+    },
+    {
+      "from": "collect",
+      "to": "skipped",
+      "guard": "pcount == 0",
+      "doc": "The seat has no applicants and is left vacant.",
+      "src": "0x004e9ca7"
+    },
+    {
+      "from": "collect",
+      "to": "skipped",
+      "guard": "found == 0",
+      "doc": "The count was nonzero but no character carries the role in +0x168.",
+      "src": "0x004e9ce7"
+    },
+    {
+      "from": "collect",
+      "to": "appointed",
+      "guard": "found == 1",
+      "actions": [
+        "how = 1"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "A single applicant gets the office without a vote.",
+      "src": "0x004e9cef"
+    },
+    {
+      "from": "collect",
+      "to": "vote",
+      "calls": [
+        "amt_IsNextOfficeStep",
+        "ai_SelectOfficeCandidate"
+      ],
+      "doc": "Several applicants compete, so the superior office holders vote.",
+      "src": "0x004e9d62"
+    },
+    {
+      "from": "vote",
+      "to": "appointed",
+      "guard": "!tie",
+      "actions": [
+        "how = 2"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "One applicant has more votes than any other and gets the office.",
+      "src": "0x004e9e1b"
+    },
+    {
+      "from": "vote",
+      "to": "appointed",
+      "actions": [
+        "how = 3"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "Start index gm_RandomMod(found), then the first applicant in cyclic order whose votes equal the maximum.",
+      "src": "0x004e9e56"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x004e9c64 to 0x004e9eb3.",
+    "amt_IsNextOfficeStep(voter, role) is true for a role 1 to 0x1b in the voter's own office group when, with level meaning template rank modulo 3: the seat is a top seat (0) and the voter is not, or the seat is a middle seat (2) and the voter holds the top seat, or the seat is a bottom seat (1) and the voter holds a middle seat.",
+    "With no qualified voter all counts are 0, the maximum is 0 and shared, and the pick is random.",
+    "Unused applicant entries are filled with id -1 and pointer 0 before ai_SelectOfficeCandidate is called (0x004e9d2d to 0x004e9d57)."
+  ]
+}

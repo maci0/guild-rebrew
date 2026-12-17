@@ -1,0 +1,194 @@
+{
+  "id": "gm-alloc-gebaeude-room-mode",
+  "title": "Component walk room flag",
+  "level": 4,
+  "parent": "gm-alloc-gebaeude-sequence",
+  "subsystem": "game-core",
+  "kind": "flags",
+  "summary": "While gm_AllocGebaeude walks the up to 0x40 component words of the building prototype, one local flag records that a room component (object kind 2 or 6) has been seen. Before that, components marked 0x8000 are created directly in the building. After that only rooms are created here, and gm_AllocRaum creates the components that follow each room inside it.",
+  "stateVar": "s.flag (server), room_mode (client)",
+  "sources": [
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x100174d0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_AllocGebaeude",
+      "file": "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c",
+      "module": "GOLDTL",
+      "va": "0x005043d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "comp_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The component word is 0."
+    },
+    {
+      "name": "comp_skip",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The component word is 0xffff."
+    },
+    {
+      "name": "is_room",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Object kind of the component is 2 or 6."
+    },
+    {
+      "name": "auto_create",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0x8000 of the component word."
+    },
+    {
+      "name": "i",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 64,
+      "doc": "Position in the 64-entry component list."
+    },
+    {
+      "name": "rooms",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_AllocRaum calls."
+    },
+    {
+      "name": "objects",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Direct gm_AllocObjekt calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "component",
+      "label": "next component word",
+      "doc": "The next entry of the building prototype's component list is examined."
+    }
+  ],
+  "initial": "no-room",
+  "states": [
+    {
+      "id": "no-room",
+      "label": "No room seen",
+      "value": "0",
+      "doc": "No room has been met yet, so the building is still a flat container: listed furnishings go straight into the building."
+    },
+    {
+      "id": "room-seen",
+      "label": "Room seen",
+      "value": "1",
+      "doc": "At least one room exists. From here on furnishings belong to rooms and are created by gm_AllocRaum, not by this walk."
+    },
+    {
+      "id": "finished",
+      "label": "Walk ended",
+      "kind": "final",
+      "doc": "The component list is used up. The building now has its rooms and loose objects."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-room",
+      "to": "finished",
+      "event": "component",
+      "guard": "comp_end || i >= 0x40",
+      "doc": "A zero entry or the 64th entry ends the prototype's component list.",
+      "src": "spiel.c:3169"
+    },
+    {
+      "from": "no-room",
+      "to": "no-room",
+      "event": "component",
+      "guard": "comp_skip",
+      "actions": [
+        "i++"
+      ],
+      "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
+      "src": "spiel.c:3172"
+    },
+    {
+      "from": "no-room",
+      "to": "room-seen",
+      "event": "component",
+      "guard": "is_room",
+      "actions": [
+        "i++",
+        "rooms += auto_create"
+      ],
+      "calls": [
+        "gm_AllocRaum"
+      ],
+      "doc": "The first room of the building. If it is flagged for automatic creation it is built now, and all later furnishings fall under rooms.",
+      "src": "spiel.c:3180"
+    },
+    {
+      "from": "no-room",
+      "to": "no-room",
+      "event": "component",
+      "actions": [
+        "i++",
+        "objects += auto_create"
+      ],
+      "calls": [
+        "gm_AllocObjekt"
+      ],
+      "doc": "A plain furnishing or good in a building without rooms so far. If flagged, it is created directly in the building.",
+      "src": "spiel.c:3190"
+    },
+    {
+      "from": "room-seen",
+      "to": "finished",
+      "event": "component",
+      "guard": "comp_end || i >= 0x40",
+      "doc": "A zero entry or the 64th entry ends the prototype's component list.",
+      "src": "spiel.c:3169"
+    },
+    {
+      "from": "room-seen",
+      "to": "room-seen",
+      "event": "component",
+      "guard": "comp_skip",
+      "actions": [
+        "i++"
+      ],
+      "doc": "A 0xffff entry is an unused slot in the prototype and is skipped.",
+      "src": "spiel.c:3172"
+    },
+    {
+      "from": "room-seen",
+      "to": "room-seen",
+      "event": "component",
+      "actions": [
+        "i++",
+        "rooms += is_room && auto_create"
+      ],
+      "calls": [
+        "gm_AllocRaum"
+      ],
+      "doc": "A further room is built when flagged. Plain components are passed over here because the room before them already created them.",
+      "src": "spiel.c:3184"
+    }
+  ],
+  "notes": [
+    "Client lines: spiel_c/gm_AllocGebaeude.c:190..211 (room_mode). Native GOLDTL: the loop is at 0x005046db..0x00504735."
+  ]
+}

@@ -15,6 +15,7 @@ editions. The targets are the English `server.dll`, `Europa1400Gold_TL.exe`
 - Build and compare the [English server.dll](docs/build.md#build-the-server) or [German v2.06 server.dll](docs/build.md#build-the-german-server) with your own copy of the game.
 - [Build the client comparison scaffolds](stubs/README.md).
 - [Choose a reconstruction task](docs/TODO.md) and read the [project rules](AGENTS.md).
+- Explore the game logic in the [state machine atlas](https://maci0.github.io/guild-rebrew/), with a simulator for every machine, or read its [Markdown edition](docs/statemachines/README.md).
 - [Find contributor guides, research and release notes](docs/README.md).
 
 ## Reconstruction status

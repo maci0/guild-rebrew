@@ -1,0 +1,168 @@
+{
+  "id": "ui-d2-kerkerplan-dialog",
+  "title": "Kerkerplan dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal read only list of the Kerkerplan (dungeon roster). It needs a query hit of type 0xba in the building, lists every active entity slot without thieves guild, and closes on a right click.",
+  "sources": [
+    {
+      "function": "d2_RunKerkerplanDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunKerkerplanDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005aceb0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "query_hit",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(building+0x5d, 1, 0, 0xba) is nonzero."
+    },
+    {
+      "name": "listed",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Number of slots that pass gm_IsActiveWithoutThievesGuild."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "empty_text",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Text 0x19af was appended because no slot was listed."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKerkerplanDialog(obj)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "precheck",
+      "label": "Query check",
+      "kind": "choice",
+      "doc": "The game checks that the dungeon has the object (type 0xba) that carries the roster."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player reads the Kerkerplan, a list of characters, and can only close it. Form locations\\kerker\\kerkerplan, frame mask 0x677c7. Text 0x19ad is the header, text 0x19ae one line per listed slot."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The roster is closed and the camera returns to normal play. d3_EndCameraAndUiMode then d2_DestroyForm."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The dungeon has no roster object, so nothing was shown."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "enter",
+      "actions": [
+        "empty_text = 0",
+        "close_requested = 0"
+      ],
+      "src": "0x005aceb0",
+      "doc": "The player asks to see the dungeon roster."
+    },
+    {
+      "from": "precheck",
+      "to": "rejected",
+      "guard": "!query_hit",
+      "src": "0x005aceb0",
+      "doc": "No roster object of type 0xba exists in this building. The function returns without a dialog."
+    },
+    {
+      "from": "precheck",
+      "to": "open",
+      "actions": [
+        "empty_text = listed == 0"
+      ],
+      "src": "0x005aceb0",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_IsActiveWithoutThievesGuild"
+      ],
+      "doc": "The roster opens. It lists every active dynasty slot that is not a thieves guild, or a placeholder line (text 0x19af) when there is none."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005aceb0",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005aceb0",
+      "calls": [
+        "d3_EndCameraAndUiMode",
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005aceb0",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL are NEAR_MATCHING, GOLD is SIZE_MISMATCH. The GOLDTL decompile of 0x005aceb0 shows the same control flow as the C body: slot walk from 0x7f4ca0 to 0x85a0a0 in steps of 0x21c.",
+    "GOLD passes the form name by address 0x62bffc and walks g_slot_table according to the C source. The GOLD native code was not read."
+  ]
+}

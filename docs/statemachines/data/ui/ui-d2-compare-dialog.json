@@ -1,0 +1,127 @@
+{
+ "id": "ui-d2-compare-dialog",
+ "title": "Player ranking dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Read-only ranking of the player houses with one gauge per house. Opens only when at least one house is ranked and the tutorial allows flag 4; a right click closes it.",
+ "sources": [
+  {
+   "function": "d2_RunCompareDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunCompareDialog.c",
+   "module": "GOLD",
+   "va": "0x005c8440",
+   "status": "RELOC",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "count",
+   "role": "input",
+   "type": "int",
+   "init": 4,
+   "min": 0,
+   "max": 8,
+   "doc": "Number of ranked players from gm_RankPlayers."
+  },
+  {
+   "name": "tutorial_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_TutorialAllowsFlag(4)."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunCompareDialog()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "c-open",
+   "label": "Anything to show?",
+   "kind": "choice",
+   "doc": "Checks whether there is a ranking and whether the tutorial allows it."
+  },
+  {
+   "id": "skipped",
+   "label": "Returned without dialog",
+   "kind": "final",
+   "doc": "Nothing was shown."
+  },
+  {
+   "id": "open",
+   "label": "Ranking shown",
+   "doc": "Header text 0x1f35. The small form is used for up to 6 houses. Gauge colour follows the coat of arms."
+  },
+  {
+   "id": "closed",
+   "label": "Closed",
+   "kind": "final",
+   "doc": "Tutorial input 10 is dispatched again with argument 1."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "c-open",
+   "event": "open",
+   "calls": [
+    "gm_RankPlayers"
+   ],
+   "doc": "The game calls the function, which starts this dialog.",
+   "src": "d2_RunCompareDialog.c:77"
+  },
+  {
+   "from": "c-open",
+   "to": "skipped",
+   "guard": "count == 0 || !tutorial_ok",
+   "doc": "No ranked houses or the tutorial blocks the view.",
+   "src": "d2_RunCompareDialog.c:78"
+  },
+  {
+   "from": "c-open",
+   "to": "open",
+   "calls": [
+    "d2_DispatchTutorialInput",
+    "d2_LoadForm",
+    "d2_AddElementToWindow",
+    "d2_AddWindowValueGauge"
+   ],
+   "doc": "The ranking list is built and shown.",
+   "src": "d2_RunCompareDialog.c:84"
+  },
+  {
+   "from": "open",
+   "to": "closed",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm",
+    "d2_DispatchTutorialInput"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "d2_RunCompareDialog.c:126"
+  }
+ ],
+ "notes": [
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Only the GOLD edition has this function (0x005c8440).",
+  "Loop flags 0x657c7. Buttons are ignored; d2_DialogButtonAction is only reset to -1."
+ ]
+}

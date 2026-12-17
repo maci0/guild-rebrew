@@ -1,0 +1,570 @@
+{
+  "id": "d3-render-scene-frame",
+  "title": "Scene frame render pass order",
+  "level": 2,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list. A call runs only when the engine is initialised, a camera is active and the scene render lock is free.",
+  "sources": [
+    {
+      "function": "d3_RenderScene",
+      "file": "src/Develop/Units/d3/d3_RenderScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043ad20",
+      "basis": "native"
+    },
+    {
+      "function": "d3_RenderScene",
+      "file": "src/Develop/Units/d3/d3_RenderScene.c",
+      "module": "GOLD",
+      "va": "0x0043e200",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RenderFloor",
+      "file": "src/Develop/Units/d3/d3_RenderFloor.c",
+      "module": "GOLD",
+      "va": "0x004439e0",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateFloorVisibility",
+      "file": "src/Develop/Units/d3/d3_UpdateFloorVisibility.c",
+      "module": "GOLDTL",
+      "va": "0x00441050",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateAnimatedFloorMaterials",
+      "file": "src/Develop/Units/d3/d3_UpdateAnimatedFloorMaterials.c",
+      "module": "GOLDTL",
+      "va": "0x00440670",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "initialized",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_Initialized."
+    },
+    {
+      "name": "has_camera",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveCamera is not null."
+    },
+    {
+      "name": "lock",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d3_SceneRenderLock. Detailed in d3-scene-render-lock."
+    },
+    {
+      "name": "has_floor",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_CurrentFloor is not null."
+    },
+    {
+      "name": "flickers",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "First argument update_light_flickers."
+    },
+    {
+      "name": "shadows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_RenderQualityFlags & 0x1c is nonzero."
+    },
+    {
+      "name": "fog_clamp",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_FogEnabled and d3_FloorFogClampEnabled are both set."
+    },
+    {
+      "name": "has_sky",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveSky is not null."
+    },
+    {
+      "name": "has_reflection",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_PlanarReflectionTarget was set while the root objects were drawn."
+    },
+    {
+      "name": "frames",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Completed frames."
+    }
+  ],
+  "events": [
+    {
+      "id": "render",
+      "label": "d3_RenderScene()",
+      "doc": "One call from d3_RenderSceneCameras or another frame driver."
+    },
+    {
+      "id": "step",
+      "label": "Next stage",
+      "doc": "Advance to the next stage inside the same call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No frame in progress. A negative lock is reset to 0 on entry to the call."
+    },
+    {
+      "id": "clear",
+      "label": "Clear viewport",
+      "doc": "lock = 1, IDirect3DDevice8::Clear on d3_ViewportRect, frame depth range reset."
+    },
+    {
+      "id": "c-floor-vis",
+      "label": "Floor present?",
+      "kind": "choice",
+      "doc": "Checks whether the scene has terrain. Interiors and menu scenes have no floor, so the cell visibility test is skipped for them."
+    },
+    {
+      "id": "floor-vis",
+      "label": "Floor cell visibility",
+      "doc": "d3_UpdateFloorVisibility tests the 8x8 floor cells against the frustum and stores the visible flag and view distance per cell."
+    },
+    {
+      "id": "lights",
+      "label": "Collect lights",
+      "doc": "Planar reflection target cleared, d3_CollectSceneLights. Light flickers are updated when the first argument is set."
+    },
+    {
+      "id": "c-shadows",
+      "label": "Shadows enabled?",
+      "kind": "choice",
+      "doc": "Checks the shadow bits of the graphics quality setting. With shadows switched off in the options no shadow textures are built this frame."
+    },
+    {
+      "id": "shadows",
+      "label": "Build shadows",
+      "doc": "d3_BuildSceneShadows."
+    },
+    {
+      "id": "c-fog",
+      "label": "Floor fog?",
+      "kind": "choice",
+      "doc": "Decides how the fog range is set for this frame. Only outdoor scenes with terrain get distance fog tied to the visible floor."
+    },
+    {
+      "id": "fog",
+      "label": "Floor fog range",
+      "doc": "With fog and the floor clamp on, the fog range follows d3_CalcFloorFogDistance. The fog start and end render states 0x24 and 0x25 are written for any floor."
+    },
+    {
+      "id": "begin",
+      "label": "Begin scene pass",
+      "doc": "Render state 0x8b = -1, d3_BeginScenePass."
+    },
+    {
+      "id": "c-sky",
+      "label": "Sky present?",
+      "kind": "choice",
+      "doc": "Checks whether a sky dome is attached. Interiors have none, so the sky stage is skipped."
+    },
+    {
+      "id": "sky",
+      "label": "Sky",
+      "machine": "d3-sky-dome-update",
+      "doc": "The sky dome and its cloud layers are drawn first so that everything else covers them. Details are in the sky dome machine."
+    },
+    {
+      "id": "c-terrain",
+      "label": "Floor present?",
+      "kind": "choice",
+      "doc": "Checks for terrain again before drawing the ground of the town map."
+    },
+    {
+      "id": "terrain",
+      "label": "Floor terrain",
+      "doc": "d3_RenderFloorTerrain."
+    },
+    {
+      "id": "objects",
+      "label": "Root objects",
+      "doc": "Render state 0x89 = 1, d3_RenderRootSceneObjects for every node of d3_VisibleObjectListHead."
+    },
+    {
+      "id": "c-reflect",
+      "label": "Reflection target?",
+      "kind": "choice",
+      "doc": "Checks whether an object drawn in this frame registered a mirror surface, such as a polished floor."
+    },
+    {
+      "id": "reflect",
+      "label": "Planar reflections",
+      "doc": "d3_RenderPlanarReflections."
+    },
+    {
+      "id": "alpha",
+      "label": "Alpha render list",
+      "doc": "Walks d3_AlphaRenderListHead, selects lights per group, sets texture, material state and cull mode per draw node and draws the subset.",
+      "machine": "d3-render-material-state"
+    },
+    {
+      "id": "c-patches",
+      "label": "Shadows enabled?",
+      "kind": "choice",
+      "doc": "Checks the shadow quality bits a second time before the shadow textures built earlier are laid over the ground."
+    },
+    {
+      "id": "patches",
+      "label": "Shadow patches",
+      "doc": "d3_RenderShadowPatches."
+    },
+    {
+      "id": "c-water",
+      "label": "Floor present?",
+      "kind": "choice",
+      "doc": "Checks for terrain before drawing the water cells, which must come after solid geometry because they are transparent."
+    },
+    {
+      "id": "water",
+      "label": "Water cells",
+      "doc": "d3_RenderWaterFloorCells. The second argument selects whether d3_UpdateAnimatedFloorMaterials advances texture frames, scroll and wave phases."
+    },
+    {
+      "id": "finish",
+      "label": "Scene list and end pass",
+      "doc": "Render node pool cleared, alpha list emptied, d3_RenderSceneList, d3_EndScenePass, frame statistics copied."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "clear",
+      "event": "render",
+      "guard": "initialized && has_camera && lock <= 0",
+      "actions": [
+        "lock = 1"
+      ],
+      "doc": "A negative lock is first set to 0 at 0x0043ad2f.",
+      "src": "0x0043ad71"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "render",
+      "doc": "Engine not initialised, lock held or no camera: return without drawing.",
+      "src": "0x0043ad44"
+    },
+    {
+      "from": "clear",
+      "to": "c-floor-vis",
+      "event": "step",
+      "src": "0x0043ad85",
+      "doc": "The cleared viewport is ready, so the frame goes on to work out which parts of the map the camera can see."
+    },
+    {
+      "from": "c-floor-vis",
+      "to": "floor-vis",
+      "guard": "has_floor",
+      "calls": [
+        "d3_UpdateFloorVisibility"
+      ],
+      "src": "0x0043ada9",
+      "doc": "An outdoor scene: mark which 8x8 floor chunks lie inside the camera view so later stages skip the rest."
+    },
+    {
+      "from": "c-floor-vis",
+      "to": "lights",
+      "calls": [
+        "d3_CollectSceneLights"
+      ],
+      "src": "0x0043adc9",
+      "doc": "No terrain in this scene: go straight to gathering the lights."
+    },
+    {
+      "from": "floor-vis",
+      "to": "lights",
+      "event": "step",
+      "calls": [
+        "d3_CollectSceneLights"
+      ],
+      "src": "0x0043adc9",
+      "doc": "Floor chunks are marked; next gather the lights that shine on the visible scene."
+    },
+    {
+      "from": "lights",
+      "to": "c-shadows",
+      "event": "step",
+      "guard": "flickers",
+      "calls": [
+        "d3_UpdateSceneLightFlickers"
+      ],
+      "src": "0x0043add9",
+      "doc": "The caller asked for animated lights, so torches and fires change brightness before shadows are built."
+    },
+    {
+      "from": "lights",
+      "to": "c-shadows",
+      "event": "step",
+      "src": "0x0043add7",
+      "doc": "The caller did not ask for flicker, for example in a paused or secondary view, so lights keep their brightness."
+    },
+    {
+      "from": "c-shadows",
+      "to": "shadows",
+      "guard": "shadows",
+      "calls": [
+        "d3_BuildSceneShadows"
+      ],
+      "src": "0x0043ade7",
+      "doc": "Shadows are enabled in the options: build the shadow textures for the visible objects."
+    },
+    {
+      "from": "c-shadows",
+      "to": "c-fog",
+      "src": "0x0043ade5",
+      "doc": "Shadows are disabled in the options: skip shadow building."
+    },
+    {
+      "from": "shadows",
+      "to": "c-fog",
+      "event": "step",
+      "src": "0x0043adec",
+      "doc": "Shadow textures are ready; next set the fog distance."
+    },
+    {
+      "from": "c-fog",
+      "to": "fog",
+      "guard": "has_floor && fog_clamp",
+      "calls": [
+        "d3_CalcFloorFogDistance",
+        "d3_SetFogRange"
+      ],
+      "src": "0x0043ae1d",
+      "doc": "Outdoor scene with fog and the floor clamp on: the fog end is pulled in to the distance of the farthest visible floor so the map edge fades out."
+    },
+    {
+      "from": "c-fog",
+      "to": "fog",
+      "guard": "has_floor",
+      "doc": "Only the fog start and end render states are written.",
+      "src": "0x0043ae84"
+    },
+    {
+      "from": "c-fog",
+      "to": "begin",
+      "calls": [
+        "d3_BeginScenePass"
+      ],
+      "src": "0x0043aec5",
+      "doc": "No terrain: the fog settings stay as the scene set them and drawing starts."
+    },
+    {
+      "from": "fog",
+      "to": "begin",
+      "event": "step",
+      "calls": [
+        "d3_BeginScenePass"
+      ],
+      "src": "0x0043aec5",
+      "doc": "Fog range is set; open the Direct3D scene pass."
+    },
+    {
+      "from": "begin",
+      "to": "c-sky",
+      "event": "step",
+      "src": "0x0043aeca",
+      "doc": "The device is ready to draw; the first thing to consider is the sky."
+    },
+    {
+      "from": "c-sky",
+      "to": "sky",
+      "guard": "has_sky",
+      "calls": [
+        "d3_UpdateAndRenderSky"
+      ],
+      "src": "0x0043aed7",
+      "doc": "A sky dome exists: update and draw it behind everything else."
+    },
+    {
+      "from": "c-sky",
+      "to": "c-terrain",
+      "src": "0x0043aed4",
+      "doc": "No sky in this scene (interior): continue with the ground."
+    },
+    {
+      "from": "sky",
+      "to": "c-terrain",
+      "event": "step",
+      "src": "0x0043aedf",
+      "doc": "Sky is drawn; continue with the ground."
+    },
+    {
+      "from": "c-terrain",
+      "to": "terrain",
+      "guard": "has_floor",
+      "calls": [
+        "d3_RenderFloorTerrain"
+      ],
+      "src": "0x0043aee9",
+      "doc": "Draw the terrain mesh of the town map."
+    },
+    {
+      "from": "c-terrain",
+      "to": "objects",
+      "calls": [
+        "d3_RenderRootSceneObjects"
+      ],
+      "src": "0x0043af1e",
+      "doc": "No terrain: draw the scene objects directly (interior rooms are objects)."
+    },
+    {
+      "from": "terrain",
+      "to": "objects",
+      "event": "step",
+      "calls": [
+        "d3_RenderRootSceneObjects"
+      ],
+      "src": "0x0043af1e",
+      "doc": "Terrain is drawn; next come buildings, characters and props."
+    },
+    {
+      "from": "objects",
+      "to": "c-reflect",
+      "event": "step",
+      "src": "0x0043af35",
+      "doc": "All opaque root objects are queued or drawn; check whether one of them asked for a mirror image."
+    },
+    {
+      "from": "c-reflect",
+      "to": "reflect",
+      "guard": "has_reflection",
+      "calls": [
+        "d3_RenderPlanarReflections"
+      ],
+      "src": "0x0043af3a",
+      "doc": "A mirror surface was registered: draw the scene again mirrored into it."
+    },
+    {
+      "from": "c-reflect",
+      "to": "alpha",
+      "calls": [
+        "d3_SelectActiveObjectLights",
+        "d3_SetRenderMaterialState"
+      ],
+      "src": "0x0043af50",
+      "doc": "No mirror surface: go on to the transparent geometry collected while drawing objects."
+    },
+    {
+      "from": "reflect",
+      "to": "alpha",
+      "event": "step",
+      "calls": [
+        "d3_SelectActiveObjectLights",
+        "d3_SetRenderMaterialState"
+      ],
+      "src": "0x0043af50",
+      "doc": "Reflections are done; draw the transparent geometry collected while drawing objects."
+    },
+    {
+      "from": "alpha",
+      "to": "c-patches",
+      "event": "step",
+      "doc": "All transparent objects are drawn and the drawing settings go back to normal. The cull mode is restored from d3_CullDisabled and render state 0x89 is set to 0.",
+      "src": "0x0043b084"
+    },
+    {
+      "from": "c-patches",
+      "to": "patches",
+      "guard": "shadows",
+      "calls": [
+        "d3_RenderShadowPatches"
+      ],
+      "src": "0x0043b0b0",
+      "doc": "Lay the projected shadow textures over the ground and objects."
+    },
+    {
+      "from": "c-patches",
+      "to": "c-water",
+      "src": "0x0043b0a8",
+      "doc": "Shadows are off: nothing to overlay."
+    },
+    {
+      "from": "patches",
+      "to": "c-water",
+      "event": "step",
+      "src": "0x0043b0b8",
+      "doc": "Shadow patches are drawn; water is next."
+    },
+    {
+      "from": "c-water",
+      "to": "water",
+      "guard": "has_floor",
+      "calls": [
+        "d3_RenderWaterFloorCells",
+        "d3_UpdateAnimatedFloorMaterials"
+      ],
+      "src": "0x0043b0c7",
+      "doc": "Draw rivers and the sea. The second call argument decides whether waves and scrolling textures advance this frame."
+    },
+    {
+      "from": "c-water",
+      "to": "finish",
+      "calls": [
+        "m_pool_clear",
+        "d3_RenderSceneList",
+        "d3_EndScenePass"
+      ],
+      "src": "0x0043b0e2",
+      "doc": "No terrain, so no water: finish the frame."
+    },
+    {
+      "from": "water",
+      "to": "finish",
+      "event": "step",
+      "calls": [
+        "m_pool_clear",
+        "d3_RenderSceneList",
+        "d3_EndScenePass"
+      ],
+      "src": "0x0043b0e2",
+      "doc": "Water is drawn: flush the remaining queued geometry and close the pass."
+    },
+    {
+      "from": "finish",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "lock = lock - 1",
+        "frames++"
+      ],
+      "src": "0x0043b159",
+      "doc": "The frame is complete. The render lock is given back so the next frame, or a nested viewport, may draw."
+    }
+  ],
+  "notes": [
+    "GOLDTL and GOLDDETL share this order (GOLDDETL 0x00433ae0). The C body is SIZE_MISMATCH, so the order was read from the GOLDTL bytes; the call sequence matches the C.",
+    "GOLD (software and Direct3D 7 path, 0x0043e200, RELOC) uses a different order read from its C body: clear, floor fog and d3_RenderFloor, d3_CollectFlaggedObjects, scene objects through d3_VisitSceneObjectsUntilStopped, the effect list through d3_UpdateAndRenderEffect, d3_RenderSky, overlay objects, mirrored objects when bit 0x40 of the quality flags and a mirror target are set, then d3_FlushRenderQueues. Its lock is the same counter (0x633b04).",
+    "GOLD d3_RenderFloor (0x004439e0, 10143 bytes) is a STUB in C and was not reversed here. Verified from the C prefix only: it returns 0 without hardware rendering or without a camera and picks full bright or scene ambient colours from bit 1 of the floor render flags. The rasteriser body after the camera transform setup is unverified.",
+    "d3_UpdateFloorVisibility (NEAR_MATCHING): checked in the GOLDTL bytes are the two per cell writes, the frustum test byte at +0x11 and the visible byte at +0xe (0 when bit 0x40 is set, otherwise 1). The centre and distance arithmetic of the body was not read."
+  ]
+}

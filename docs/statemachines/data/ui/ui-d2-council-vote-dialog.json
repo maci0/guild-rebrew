@@ -1,0 +1,143 @@
+{
+  "id": "ui-d2-council-vote-dialog",
+  "title": "Council vote dialog",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Vote prompt during a council session cutscene. Three list items and a countdown gauge; when the gauge runs out the AI comparison of the two candidates is used as the vote.",
+  "sources": [
+    {
+      "function": "d2_RunCouncilVoteDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunCouncilVoteDialog.c",
+      "module": "GOLDTL",
+      "va": "0x004dc230",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ai_vote",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "ai_CompareOfficeCandidates(a1, a2, a3) result, computed before the loop."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: the vote."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunCouncilVoteDialog(a1, a2, a3, out)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-first",
+      "label": "First list item",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-second",
+      "label": "Second list item",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-third",
+      "label": "Third list item",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "timeout",
+      "label": "d2_UpdateProgressBar returns 0",
+      "doc": "The countdown gauge has run out before the player voted."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "voting",
+      "label": "Countdown running",
+      "doc": "Form str_cutscenes_sitzungen, text 0x12c6 with both candidate names. The gauge is started with 0x5dc."
+    },
+    {
+      "id": "closed",
+      "label": "Vote returned",
+      "kind": "final",
+      "doc": "The player's vote is known to the session."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "voting",
+      "event": "open",
+      "actions": [
+        "ret = ai_vote"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_AddWindowValueGauge",
+        "d2_UpdateProgressBar",
+        "ai_CompareOfficeCandidates"
+      ],
+      "doc": "The player is asked to vote between two candidates and the time starts to run. The computer's comparison of the two is stored as the vote in case the time runs out. *out is cleared.",
+      "src": "d2_RunCouncilVoteDialog.c:36"
+    },
+    {
+      "from": "voting",
+      "to": "closed",
+      "event": "timeout",
+      "doc": "The time ran out, so the computed preference is used as the vote.",
+      "src": "d2_RunCouncilVoteDialog.c:48"
+    },
+    {
+      "from": "voting",
+      "to": "closed",
+      "event": "click-first",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The player votes with the first answer.",
+      "src": "d2_RunCouncilVoteDialog.c:52"
+    },
+    {
+      "from": "voting",
+      "to": "closed",
+      "event": "click-second",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player votes with the second answer.",
+      "src": "d2_RunCouncilVoteDialog.c:55"
+    },
+    {
+      "from": "voting",
+      "to": "closed",
+      "event": "click-third",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The player votes with the third answer.",
+      "src": "d2_RunCouncilVoteDialog.c:55"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The loop flags are cut_EventLoopFlags. There is no right click handling.",
+    "The meaning of the values 0, 1 and 2 is decided by the caller; this function only maps the items."
+  ]
+}

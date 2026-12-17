@@ -1,0 +1,134 @@
+{
+  "id": "d3-blood-spray-particles",
+  "title": "Blood spray burst",
+  "level": 3,
+  "parent": "d3-particle-effect-lifecycle",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Callback of the blood spray effect shown when a character is hit. Bit 0 of the emitter field f_20 is a burst request and the remaining bits hold half the particle capacity. Drops fall under gravity and die below the ground; a requested burst reseeds up to half the slots; the effect ends when no burst is pending and every drop is dead.",
+  "sources": [
+    {
+      "function": "d3_UpdateBloodSprayParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateBloodSprayParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00417870",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0 of f_20: a new burst of drops is wanted."
+    },
+    {
+      "name": "all_dead",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "No slot has its alive bit after this update."
+    },
+    {
+      "name": "many_free",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "More free slots than half the capacity (f_20 >> 1)."
+    },
+    {
+      "name": "bursts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Bursts seeded."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value; 0 frees the effect."
+    }
+  ],
+  "events": [
+    {
+      "id": "hit",
+      "label": "Burst requested",
+      "doc": "Combat code sets bit 0 of f_20 when the character is wounded again."
+    },
+    {
+      "id": "update",
+      "label": "d3_UpdateBloodSprayParticles(emitter)",
+      "doc": "Per frame callback from d3_UpdateAndRenderEffect."
+    }
+  ],
+  "initial": "spraying",
+  "states": [
+    {
+      "id": "spraying",
+      "label": "Spraying",
+      "doc": "Drops are in the air or a burst is pending. Each drop moves along its velocity, is pulled down and disappears once it is more than 10 units below its origin."
+    },
+    {
+      "id": "finished",
+      "label": "Finished",
+      "doc": "All drops are gone and no new burst was asked for. The return value 0 makes the effect free itself.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "spraying",
+      "to": "spraying",
+      "event": "hit",
+      "actions": [
+        "request = 1"
+      ],
+      "doc": "A new wound asks for another burst while the effect is still alive, so the same effect object is reused.",
+      "src": "d3_UpdateBloodSprayParticles.c:82"
+    },
+    {
+      "from": "spraying",
+      "to": "finished",
+      "event": "update",
+      "guard": "!request && all_dead",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The last drop fell out of view and nobody asked for more: the spray is over.",
+      "src": "d3_UpdateBloodSprayParticles.c:80"
+    },
+    {
+      "from": "spraying",
+      "to": "spraying",
+      "event": "update",
+      "guard": "request && many_free",
+      "actions": [
+        "request = 0",
+        "bursts++",
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Enough slots are free, so up to half the capacity is launched as new drops with random directions and the request is cleared.",
+      "src": "d3_UpdateBloodSprayParticles.c:84"
+    },
+    {
+      "from": "spraying",
+      "to": "spraying",
+      "event": "update",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Drops are still flying, or a burst is requested but too few slots are free yet. The request stays pending.",
+      "src": "d3_UpdateBloodSprayParticles.c:114"
+    }
+  ],
+  "notes": [
+    "GOLDDETL twin at 0x00415670. No GOLD address is listed.",
+    "A drop is killed when its next y is below -10.0 (line 62)."
+  ]
+}

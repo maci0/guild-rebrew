@@ -1,0 +1,159 @@
+{
+  "id": "ui-d2-sound-options-dialog",
+  "title": "Sound options dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Options page with four volume sliders (master, music, effects, voice) and a five step music frequency slider. Dragging a volume slider is heard at once. OK stores the values in the ini file, everything else discards them.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowSoundOptions.c",
+      "function": "d2_ShowSoundOptions",
+      "module": "GOLDTL",
+      "va": "0x005e3150",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "preview_playing",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A test sample was started for the music slider during this dialog."
+    },
+    {
+      "name": "saved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 when the slider values were written to the settings and applied."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowSoundOptions()",
+      "doc": "The player opens the sound page from the options menu."
+    },
+    {
+      "id": "drag-volume",
+      "label": "left button held on a volume slider",
+      "doc": "The player drags the master, music, effects or voice slider."
+    },
+    {
+      "id": "drag-music",
+      "label": "left button held on the music slider",
+      "doc": "The player drags the music volume slider."
+    },
+    {
+      "id": "ok",
+      "label": "OK button",
+      "doc": "The player clicks the button labelled with text 0x1ca2."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button, right click or Escape",
+      "doc": "The player clicks text 0x1ca3, releases the right mouse button or presses Escape (scancode 1)."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog closed",
+      "doc": "The sound page is not on screen."
+    },
+    {
+      "id": "open",
+      "label": "Sliders shown",
+      "doc": "The five sliders show the stored settings. The game runs frames under this dialog with the 0x2000 loop flag cleared."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "saved = 0",
+        "preview_playing = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetElementValue",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "The form is loaded, the sliders are filled from msx_AudioVolumeSettings and the OK and Cancel buttons are added.",
+      "src": "d2_ShowSoundOptions.c:69"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "drag-music",
+      "guard": "!preview_playing",
+      "actions": [
+        "preview_playing = 1"
+      ],
+      "calls": [
+        "sb_SetMasterVolume",
+        "SetMasterVolume",
+        "sb_PlayVoice"
+      ],
+      "doc": "The mixer volumes follow the sliders and, the first time, a test sample is played so the player hears the music level.",
+      "src": "d2_ShowSoundOptions.c:139"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "drag-music",
+      "calls": [
+        "sb_SetMasterVolume",
+        "SetMasterVolume"
+      ],
+      "doc": "The mixer volumes follow the sliders. The test sample is not started again.",
+      "src": "d2_ShowSoundOptions.c:134"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "drag-volume",
+      "calls": [
+        "sb_SetMasterVolume",
+        "SetMasterVolume"
+      ],
+      "doc": "Music and effect volume are recomputed as slider value times master share and applied live.",
+      "src": "d2_ShowSoundOptions.c:134"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "ok",
+      "actions": [
+        "saved = 1"
+      ],
+      "calls": [
+        "io_SaveIniSettings",
+        "msx_ApplyAudioSettings",
+        "d2_DestroyForm"
+      ],
+      "doc": "The five slider values are stored, the ini file is saved and the audio settings are applied.",
+      "src": "d2_ShowSoundOptions.c:144"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes and the stored settings stay as they were. Volumes changed by dragging are not restored here.",
+      "src": "d2_ShowSoundOptions.c:120"
+    }
+  ],
+  "notes": [
+    "GOLD uses gauge helpers from d2_gold_gauge_calls.h for the labels; the flow is the same.",
+    "Whether the live volume is restored after Cancel depends on code outside this function."
+  ]
+}

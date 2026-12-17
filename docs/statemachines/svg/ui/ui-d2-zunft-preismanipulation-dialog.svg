@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 590" width="1080" height="590" role="img" aria-labelledby="t d" data-machine="ui-d2-zunft-preismanipulation-dialog" data-body="0 74 1080 516">
+<title id="t">Zunft Preismanipulation (guild price manipulation) dialog</title><desc id="d">Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1080" height="590" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 6 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Zunft Preismanipulation (guild price manipulation) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="524" y2="66"/><line class="fa-rule" x1="556" y1="66" x2="1056" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="540.0" cy="66.0" r="7"/><circle cx="540.0" cy="66.0" r="2.4"/><line x1="547.0" y1="66.0" x2="550.0" y2="66.0"/><line x1="544.9" y1="70.9" x2="547.1" y2="73.1"/><line x1="540.0" y1="73.0" x2="540.0" y2="76.0"/><line x1="535.1" y1="70.9" x2="532.9" y2="73.1"/><line x1="533.0" y1="66.0" x2="530.0" y2="66.0"/><line x1="535.1" y1="61.1" x2="532.9" y2="58.9"/><line x1="540.0" y1="59.0" x2="540.0" y2="56.0"/><line x1="544.9" y1="61.1" x2="547.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M510.0,40.0 C510.0,40.0 510.0,62.0 510.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M510.0,40.0 C510.0,40.0 510.0,62.0 510.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M465.0,128.0 C401.0,150.0 401.0,161.0 401.0,169.3 C401.0,177.7 401.0,183.3 401.0,189.0 C401.0,194.7 401.0,200.3 401.0,208.7 C401.0,217.0 401.0,228.0 166.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M465.0,128.0 C401.0,150.0 401.0,161.0 401.0,169.3 C401.0,177.7 401.0,183.3 401.0,189.0 C401.0,194.7 401.0,200.3 401.0,208.7 C401.0,217.0 401.0,228.0 166.0,252.0"/>
+<rect class="fa-lbg" x="352.0" y="172.0" width="98" height="34" rx="4"/>
+<text class="fa-ev" x="401.0" y="186.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="401.0" y="200.0" text-anchor="middle">[check == -1]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M166.0,296.0 C166.0,327.0 166.0,350.0 166.0,373.0 C166.0,396.0 166.0,419.0 166.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M166.0,296.0 C166.0,327.0 166.0,350.0 166.0,373.0 C166.0,396.0 166.0,419.0 166.0,448.0"/>
+<rect class="fa-lbg" x="152.0" y="363.0" width="28" height="20" rx="4"/>
+<text class="fa-ev" x="166.0" y="377.0" text-anchor="middle">ok</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M510.0,128.0 C510.0,150.0 510.0,169.5 510.0,189.0 C510.0,208.5 510.0,228.0 510.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M510.0,128.0 C510.0,150.0 510.0,169.5 510.0,189.0 C510.0,208.5 510.0,228.0 510.0,252.0"/>
+<rect class="fa-lbg" x="464.0" y="172.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="509.5" y="186.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="509.5" y="200.0" text-anchor="middle">[check != 1]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M556.0,128.0 C605.0,150.0 605.0,161.0 605.0,169.3 C605.0,177.7 605.0,183.3 605.0,189.0 C605.0,194.7 605.0,200.3 605.0,208.7 C605.0,217.0 605.0,228.0 906.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M556.0,128.0 C605.0,150.0 605.0,161.0 605.0,169.3 C605.0,177.7 605.0,183.3 605.0,189.0 C605.0,194.7 605.0,200.3 605.0,208.7 C605.0,217.0 605.0,228.0 906.0,252.0"/>
+<rect class="fa-lbg" x="569.0" y="172.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="605.0" y="186.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="605.0" y="200.0" text-anchor="middle">/ cur = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M894.0,296.0 C845.0,327.0 845.0,341.5 845.0,351.6 C845.0,361.7 845.0,367.3 845.0,373.0 C845.0,378.7 845.0,384.3 845.0,394.4 C845.0,404.5 845.0,419.0 885.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M894.0,296.0 C845.0,327.0 845.0,341.5 845.0,351.6 C845.0,361.7 845.0,367.3 845.0,373.0 C845.0,378.7 845.0,384.3 845.0,394.4 C845.0,404.5 845.0,419.0 885.0,448.0"/>
+<rect class="fa-lbg" x="827.0" y="363.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="844.5" y="377.0" text-anchor="middle">rmb</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M917.0,296.0 C917.0,327.0 917.0,350.0 917.0,373.0 C917.0,396.0 917.0,419.0 917.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M917.0,296.0 C917.0,327.0 917.0,350.0 917.0,373.0 C917.0,396.0 917.0,419.0 917.0,448.0"/>
+<rect class="fa-lbg" x="876.0" y="363.0" width="81" height="20" rx="4"/>
+<text class="fa-ev" x="916.5" y="377.0" text-anchor="middle">btn-cancel</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M941.0,296.0 C1014.0,327.0 1014.0,341.5 1014.0,351.6 C1014.0,361.7 1014.0,367.3 1014.0,373.0 C1014.0,378.7 1014.0,384.3 1014.0,394.4 C1014.0,404.5 1014.0,419.0 948.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M941.0,296.0 C1014.0,327.0 1014.0,341.5 1014.0,351.6 C1014.0,361.7 1014.0,367.3 1014.0,373.0 C1014.0,378.7 1014.0,384.3 1014.0,394.4 C1014.0,404.5 1014.0,419.0 948.0,448.0"/>
+<rect class="fa-lbg" x="971.0" y="356.0" width="85" height="34" rx="4"/>
+<text class="fa-ev" x="1013.5" y="370.0" text-anchor="middle">btn-up</text>
+<text class="fa-ac" x="1013.5" y="384.0" text-anchor="middle">/ dir = 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M870.0,296.0 C768.0,327.0 768.0,341.5 768.0,351.6 C768.0,361.7 768.0,367.3 768.0,373.0 C768.0,378.7 768.0,384.3 768.0,394.4 C768.0,404.5 768.0,419.0 854.0,448.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M870.0,296.0 C768.0,327.0 768.0,341.5 768.0,351.6 C768.0,361.7 768.0,367.3 768.0,373.0 C768.0,378.7 768.0,384.3 768.0,394.4 C768.0,404.5 768.0,419.0 854.0,448.0"/>
+<rect class="fa-lbg" x="722.0" y="356.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="767.5" y="370.0" text-anchor="middle">btn-down</text>
+<text class="fa-ac" x="767.5" y="384.0" text-anchor="middle">/ dir = -1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M846.0,266.7 C836.0,266.7 833.0,270.3 833.0,274.0 C833.0,277.7 836.0,281.3 846.0,281.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M846.0,266.7 C836.0,266.7 833.0,270.3 833.0,274.0 C833.0,277.7 836.0,281.3 846.0,281.3"/>
+<rect class="fa-lbg" x="713.0" y="250.0" width="117" height="48" rx="4"/>
+<text class="fa-ev" x="771.5" y="264.0" text-anchor="middle">icon</text>
+<text class="fa-gd" x="771.5" y="278.0" text-anchor="middle">[clicked != cur]</text>
+<text class="fa-ac" x="771.5" y="292.0" text-anchor="middle">/ cur = clicked</text>
+</g>
+<circle class="fa-dot" cx="510" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="entry">
+<rect x="419" y="84" width="182" height="44" rx="22"/>
+<text x="510" y="111" text-anchor="middle">Eligibility check</text>
+</g>
+<g class="fa-state" data-id="msg-err">
+<rect x="24" y="252" width="283" height="44" rx="22"/>
+<text x="165.5" y="279" text-anchor="middle">Message box: check returned -1</text>
+</g>
+<g class="fa-state fa-final" data-id="blocked">
+<rect x="337" y="252" width="346" height="44" rx="22"/>
+<rect class="fa-inner" x="340.5" y="255.5" width="339" height="37" rx="18.5"/>
+<text x="510" y="279" text-anchor="middle">d2_CheckActionBlocker(player, 3) shown</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="51" y="448" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="54.5" y="451.5" width="222" height="37" rx="18.5"/>
+<text x="165.5" y="475" text-anchor="middle">Returned without a form</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="846" y="252" width="119" height="44" rx="22"/>
+<text x="905.5" y="279" text-anchor="middle">Form open</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="822" y="448" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="825.5" y="451.5" width="151" height="37" rx="18.5"/>
+<text x="901" y="475" text-anchor="middle">Form destroyed</text>
+</g>
+</g></svg>

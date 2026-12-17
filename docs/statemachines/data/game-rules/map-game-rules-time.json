@@ -1,0 +1,325 @@
+{
+  "id": "map-game-rules-time",
+  "title": "Rounds, time and weather",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "gm_UpdateAmbientAnimals",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
+      "module": "GOLDTL",
+      "va": "0x004bbd70",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWeatherAndSky",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c",
+      "module": "GOLDTL",
+      "va": "0x0052a3a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_AdvanceGameClock.c",
+      "function": "gm_AdvanceGameClock",
+      "module": "GOLDTL",
+      "va": "0x00538060",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateAmbientAudio",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAudio.c",
+      "module": "GOLDTL",
+      "va": "0x004c16c0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+      "function": "gm_BeginPlayerTurn",
+      "module": "GOLDTL",
+      "va": "0x00540020",
+      "basis": "native"
+    },
+    {
+      "function": "gm_DispatchEntityMessage",
+      "file": "src/Develop/DieGildeAddOn/game/gm_entity_turn_events.c",
+      "module": "GOLDTL",
+      "va": "0x004bbbd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateWorkerArrival",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateWorkerArrival.c",
+      "module": "GOLDTL",
+      "va": "0x004833a0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_TickStampedItems",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TickStampedItems.c",
+      "module": "GOLDTL",
+      "va": "0x005c6310",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-ambient-animal-slot",
+      "label": "Ambient animal slot",
+      "doc": "A game minute, day or round passes: Ambient animal slot."
+    },
+    {
+      "id": "to-weather-day",
+      "label": "Daily weather roll",
+      "doc": "A game minute, day or round passes: Daily weather roll."
+    },
+    {
+      "id": "to-game-clock-advance",
+      "label": "Game clock advance",
+      "doc": "A game minute, day or round passes: Game clock advance."
+    },
+    {
+      "id": "to-interior-ambient-track",
+      "label": "Interior ambience track",
+      "doc": "A game minute, day or round passes: Interior ambience track."
+    },
+    {
+      "id": "to-ambient-audio",
+      "label": "Outdoor ambient sound",
+      "doc": "A game minute, day or round passes: Outdoor ambient sound."
+    },
+    {
+      "id": "to-player-turn-begin",
+      "label": "Player turn begin sequence",
+      "doc": "A game minute, day or round passes: Player turn begin sequence."
+    },
+    {
+      "id": "to-entity-turn-event-dispatch",
+      "label": "Random turn event dispatcher",
+      "doc": "A game minute, day or round passes: Random turn event dispatcher."
+    },
+    {
+      "id": "to-round-update",
+      "label": "Round change update",
+      "doc": "A game minute, day or round passes: Round change update."
+    },
+    {
+      "id": "to-worker-hour-latch",
+      "label": "Shift hour latch",
+      "doc": "A game minute, day or round passes: Shift hour latch."
+    },
+    {
+      "id": "to-timed-object-expiry",
+      "label": "Timed special object expiry",
+      "doc": "A game minute, day or round passes: Timed special object expiry."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "ambient-animal-slot",
+      "label": "Ambient animal slot",
+      "doc": "Life of one of the 32 decorative animals in the city view (dogs, cats, cows, sheep, other livestock, birds). gm_UpdateAmbientAnimals spawns at most one animal every 350 ticks, updates one slot per call in rotation, and retires animals that are old, when winter comes or when the detail setting is lowered.",
+      "machine": "ambient-animal-slot"
+    },
+    {
+      "id": "weather-day",
+      "label": "Daily weather roll",
+      "doc": "Once per game day gm_UpdateWeatherAndSky rolls the weather for the active town: the season decides between rain weather and snow, 24 hourly strengths are drawn from the weather chance of the town, and the rain, snow and sky effects are rebuilt to match.",
+      "machine": "weather-day"
+    },
+    {
+      "id": "game-clock-advance",
+      "label": "Game clock advance",
+      "doc": "gm_AdvanceGameClock is the timer callback that moves the game time forward during a round. It stops adding time once the clock reaches hour 23, which holds the day at its end until the round update starts a new one.",
+      "machine": "game-clock-advance"
+    },
+    {
+      "id": "interior-ambient-track",
+      "label": "Interior ambience track",
+      "doc": "While the player is inside a building gm_UpdateAmbientAudio keeps one looping ambience track: tavern noise in the Wirtshaus guest room, a scriptorium track in room 0xf7, workshop noise in production buildings.",
+      "machine": "interior-ambient-track"
+    },
+    {
+      "id": "ambient-audio",
+      "label": "Outdoor ambient sound",
+      "doc": "gm_UpdateAmbientAudio runs every frame. In the city view it plays season dependent one shot sounds (birds, dog barks, horses, chickens) on random timers and keeps a cricket loop running, quieter the higher the camera is.",
+      "machine": "ambient-audio"
+    },
+    {
+      "id": "player-turn-begin",
+      "label": "Player turn begin sequence",
+      "doc": "gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.",
+      "machine": "player-turn-begin"
+    },
+    {
+      "id": "entity-turn-event-dispatch",
+      "label": "Random turn event dispatcher",
+      "doc": "Routes one random turn event (Zufallsereignis) for an entity to one of 69 handlers. gm_SendRandomTurnEvents queues the events as action 0x42 packets and gm_DispatchEntityMessage runs the handler when the action fires.",
+      "machine": "entity-turn-event-dispatch"
+    },
+    {
+      "id": "round-update",
+      "label": "Round change update",
+      "doc": "gm_RunRoundUpdate runs once when a round (game year turn) ends: it clears the per round flags of all 768 characters, shows the round start form, and on the host runs the yearly passes (buildings, ageing, taxes, offices, titles, economy, disasters, immigrants) before the next round begins.",
+      "machine": "round-update"
+    },
+    {
+      "id": "worker-hour-latch",
+      "label": "Shift hour latch",
+      "doc": "gm_UpdateWorkerArrival acts once per character at 7:00, 12:00 and 18:00. Bit 0x1000 of the character flags at +0x1b4 remembers that the hour was handled; any other hour clears it.",
+      "machine": "worker-hour-latch"
+    },
+    {
+      "id": "timed-object-expiry",
+      "label": "Timed special object expiry",
+      "doc": "Special objects with a duration (potions, scents, protective items in use) carry a minute counter. gm_TickStampedItems visits 32 character slots per call, subtracts the elapsed game minutes and, when the time is up, switches the object off, tells the player and removes it.",
+      "machine": "timed-object-expiry"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ambient-animal-slot",
+      "event": "to-ambient-animal-slot",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "ambient-animal-slot",
+      "to": "idle",
+      "event": "done",
+      "doc": "Ambient animal slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "weather-day",
+      "event": "to-weather-day",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "weather-day",
+      "to": "idle",
+      "event": "done",
+      "doc": "Daily weather roll has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "game-clock-advance",
+      "event": "to-game-clock-advance",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "game-clock-advance",
+      "to": "idle",
+      "event": "done",
+      "doc": "Game clock advance has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "interior-ambient-track",
+      "event": "to-interior-ambient-track",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "interior-ambient-track",
+      "to": "idle",
+      "event": "done",
+      "doc": "Interior ambience track has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "ambient-audio",
+      "event": "to-ambient-audio",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "ambient-audio",
+      "to": "idle",
+      "event": "done",
+      "doc": "Outdoor ambient sound has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "player-turn-begin",
+      "event": "to-player-turn-begin",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "player-turn-begin",
+      "to": "idle",
+      "event": "done",
+      "doc": "Player turn begin sequence has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "entity-turn-event-dispatch",
+      "event": "to-entity-turn-event-dispatch",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "entity-turn-event-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Random turn event dispatcher has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "round-update",
+      "event": "to-round-update",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "round-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Round change update has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "worker-hour-latch",
+      "event": "to-worker-hour-latch",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "worker-hour-latch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shift hour latch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "timed-object-expiry",
+      "event": "to-timed-object-expiry",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "timed-object-expiry",
+      "to": "idle",
+      "event": "done",
+      "doc": "Timed special object expiry has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

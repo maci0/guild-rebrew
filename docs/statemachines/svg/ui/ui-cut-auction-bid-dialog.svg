@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 956 770" width="956" height="770" role="img" aria-labelledby="t d" data-machine="ui-cut-auction-bid-dialog" data-body="0 74 956 696">
+<title id="t">Auction bid prompt</title><desc id="d">Timed bid prompt of the lease auction cutscene (form cutscenes\pacht). The bidder must be listed in the auction record and able to pay the minimum bid. A number control starts at the minimum bid, a gauge counts down, and the accept button stores the chosen amount in the bidder record.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="956" height="770" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Auction bid prompt</text>
+<line class="fa-rule" x1="24" y1="66" x2="462" y2="66"/><line class="fa-rule" x1="494" y1="66" x2="932" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="478.0" cy="66.0" r="7"/><circle cx="478.0" cy="66.0" r="2.4"/><line x1="485.0" y1="66.0" x2="488.0" y2="66.0"/><line x1="482.9" y1="70.9" x2="485.1" y2="73.1"/><line x1="478.0" y1="73.0" x2="478.0" y2="76.0"/><line x1="473.1" y1="70.9" x2="470.9" y2="73.1"/><line x1="471.0" y1="66.0" x2="468.0" y2="66.0"/><line x1="473.1" y1="61.1" x2="470.9" y2="58.9"/><line x1="478.0" y1="59.0" x2="478.0" y2="56.0"/><line x1="482.9" y1="61.1" x2="485.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M341.0,40.0 C341.0,40.0 341.0,62.0 341.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,40.0 C341.0,40.0 341.0,62.0 341.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M341.0,128.0 C341.0,150.0 341.0,169.5 341.0,189.0 C341.0,208.5 341.0,228.0 341.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,128.0 C341.0,150.0 341.0,169.5 341.0,189.0 C341.0,208.5 341.0,228.0 341.0,250.0"/>
+<rect class="fa-lbg" x="276.0" y="172.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="341.0" y="186.0" text-anchor="middle">enter</text>
+<text class="fa-ac" x="341.0" y="200.0" text-anchor="middle">/ bid_placed = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M321.0,294.0 C220.0,323.0 220.0,337.5 220.0,350.0 C220.0,362.5 220.0,373.0 220.0,386.1 C220.0,399.2 220.0,415.0 220.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,294.0 C220.0,323.0 220.0,337.5 220.0,350.0 C220.0,362.5 220.0,373.0 220.0,386.1 C220.0,399.2 220.0,415.0 220.0,444.0"/>
+<rect class="fa-lbg" x="161.0" y="359.0" width="117" height="20" rx="4"/>
+<text class="fa-gd" x="219.5" y="373.0" text-anchor="middle">[!bidder_listed]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M341.0,294.0 C341.0,323.0 341.0,338.8 341.0,351.9 C341.0,365.0 341.0,375.5 341.0,388.0 C341.0,400.5 341.0,415.0 243.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M341.0,294.0 C341.0,323.0 341.0,338.8 341.0,351.9 C341.0,365.0 341.0,375.5 341.0,388.0 C341.0,400.5 341.0,415.0 243.0,444.0"/>
+<rect class="fa-lbg" x="292.0" y="359.0" width="98" height="20" rx="4"/>
+<text class="fa-gd" x="341.0" y="373.0" text-anchor="middle">[!slot_valid]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M360.0,294.0 C460.0,323.0 460.0,337.5 460.0,347.6 C460.0,357.7 460.0,363.3 460.0,369.0 C460.0,374.7 460.0,380.3 460.0,390.4 C460.0,400.5 460.0,415.0 267.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M360.0,294.0 C460.0,323.0 460.0,337.5 460.0,347.6 C460.0,357.7 460.0,363.3 460.0,369.0 C460.0,374.7 460.0,380.3 460.0,390.4 C460.0,400.5 460.0,415.0 267.0,444.0"/>
+<rect class="fa-lbg" x="404.0" y="352.0" width="111" height="34" rx="4"/>
+<text class="fa-gd" x="459.5" y="366.0" text-anchor="middle">[!entity_found]</text>
+<text class="fa-ac" x="459.5" y="380.0" text-anchor="middle">/ bid = min_bid</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M301.0,294.0 C86.0,323.0 86.0,337.5 86.0,347.6 C86.0,357.7 86.0,363.3 86.0,369.0 C86.0,374.7 86.0,380.3 86.0,390.4 C86.0,400.5 86.0,415.0 196.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M301.0,294.0 C86.0,323.0 86.0,337.5 86.0,347.6 C86.0,357.7 86.0,363.3 86.0,369.0 C86.0,374.7 86.0,380.3 86.0,390.4 C86.0,400.5 86.0,415.0 196.0,444.0"/>
+<rect class="fa-lbg" x="24.0" y="352.0" width="123" height="34" rx="4"/>
+<text class="fa-gd" x="85.5" y="366.0" text-anchor="middle">[funds &lt; min_bid]</text>
+<text class="fa-ac" x="85.5" y="380.0" text-anchor="middle">/ bid = min_bid</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M380.0,294.0 C585.0,323.0 585.0,337.5 585.0,347.6 C585.0,357.7 585.0,363.3 585.0,369.0 C585.0,374.7 585.0,380.3 585.0,390.4 C585.0,400.5 585.0,415.0 869.0,444.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M380.0,294.0 C585.0,323.0 585.0,337.5 585.0,347.6 C585.0,357.7 585.0,363.3 585.0,369.0 C585.0,374.7 585.0,380.3 585.0,390.4 C585.0,400.5 585.0,415.0 869.0,444.0"/>
+<rect class="fa-lbg" x="529.0" y="359.0" width="111" height="20" rx="4"/>
+<text class="fa-ac" x="584.5" y="373.0" text-anchor="middle">/ bid = min_bid</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M805.0,470.6 C795.0,470.6 792.0,472.8 792.0,475.0 C792.0,477.2 795.0,479.4 805.0,479.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M805.0,470.6 C795.0,470.6 792.0,472.8 792.0,475.0 C792.0,477.2 795.0,479.4 805.0,479.4"/>
+<rect class="fa-lbg" x="640.0" y="458.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="714.5" y="472.0" text-anchor="middle">timeout</text>
+<text class="fa-ac" x="714.5" y="486.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M805.0,461.7 C626.0,461.7 623.0,468.4 623.0,475.0 C623.0,481.6 626.0,488.3 805.0,488.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M805.0,461.7 C626.0,461.7 623.0,468.4 623.0,475.0 C623.0,481.6 626.0,488.3 805.0,488.3"/>
+<rect class="fa-lbg" x="490.0" y="458.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="555.0" y="472.0" text-anchor="middle">accept</text>
+<text class="fa-ac" x="555.0" y="486.0" text-anchor="middle">/ bid_placed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M805.0,452.9 C476.0,452.9 473.0,463.9 473.0,475.0 C473.0,486.1 476.0,497.1 805.0,497.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M805.0,452.9 C476.0,452.9 473.0,463.9 473.0,475.0 C473.0,486.1 476.0,497.1 805.0,497.1"/>
+<rect class="fa-lbg" x="321.0" y="458.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="395.5" y="472.0" text-anchor="middle">other-button</text>
+<text class="fa-ac" x="395.5" y="486.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M869.0,506.0 C869.0,528.0 869.0,547.5 869.0,567.0 C869.0,586.5 869.0,606.0 869.0,628.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M869.0,506.0 C869.0,528.0 869.0,547.5 869.0,567.0 C869.0,586.5 869.0,606.0 869.0,628.0"/>
+<rect class="fa-lbg" x="807.0" y="550.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="868.5" y="564.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="868.5" y="578.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="341" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="273" y="84" width="135" height="44" rx="22"/>
+<text x="340.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="precheck">
+<rect x="281" y="250" width="119" height="44" rx="22"/>
+<text x="340.5" y="277" text-anchor="middle">Prechecks</text>
+</g>
+<g class="fa-state fa-sub" data-id="bidding" data-child="ui-progress-bar-countdown">
+<rect x="805" y="444" width="127" height="62" rx="31"/>
+<text x="868.5" y="471" text-anchor="middle">Bid prompt</text>
+<text class="fa-child" x="868.5" y="489" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="817" y="628" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="820.5" y="631.5" width="97" height="37" rx="18.5"/>
+<text x="869" y="655" text-anchor="middle">Closed</text>
+</g>
+<g class="fa-state fa-final" data-id="skipped">
+<rect x="172" y="444" width="119" height="44" rx="22"/>
+<rect class="fa-inner" x="175.5" y="447.5" width="112" height="37" rx="18.5"/>
+<text x="231.5" y="471" text-anchor="middle">No prompt</text>
+</g>
+</g></svg>

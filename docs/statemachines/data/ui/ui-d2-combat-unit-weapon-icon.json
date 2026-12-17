@@ -1,0 +1,139 @@
+{
+  "id": "ui-d2-combat-unit-weapon-icon",
+  "title": "Combat unit card weapon icon",
+  "level": 4,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Lifetime of the weapon icon element on a combat unit card. The refresh compares the icon's resource id with the unit's current weapon and replaces the element when the weapon changed.",
+  "stateVar": "g_9b4840[i].name",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCombatUnitHud.c",
+      "function": "d2_UpdateCombatUnitHud",
+      "module": "GOLDTL",
+      "va": "0x004d0a20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "active",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The card window exists and the card is not hidden."
+    },
+    {
+      "name": "weapon",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "First field of the record from gm_GetUnitWeaponSpec, 0 when the unit has no weapon record."
+    },
+    {
+      "name": "ammo_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Field r[0x16] of the weapon record. Values 1 and 2 show a count from the unit's active item."
+    },
+    {
+      "name": "has_item",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_FindEntityActiveItem returned an item."
+    },
+    {
+      "name": "shown_weapon",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Weapon whose icon (resource weapon + 0xdf) is on the card."
+    },
+    {
+      "name": "ammo_text",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The card's count label shows item+0x20 instead of an empty string."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateCombatUnitHud()",
+      "doc": "One HUD refresh for this card."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "-1 No icon",
+      "value": "-1",
+      "doc": "g_9b4840[i].name is -1: no weapon icon element is on the card."
+    },
+    {
+      "id": "shown",
+      "label": "Icon element exists",
+      "doc": "Element at (0x54, 0xf) with resource weapon + 0xdf and scale -2."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "frame",
+      "guard": "active && weapon != 0",
+      "actions": [
+        "shown_weapon = weapon",
+        "ammo_text = (ammo_class == 1 || ammo_class == 2) && has_item"
+      ],
+      "calls": [
+        "d2_AddElementToWindow",
+        "d2_SetElementScale"
+      ],
+      "doc": "First weapon record seen: add the icon element for weapon + 0xdf.",
+      "src": "d2_UpdateCombatUnitHud.c:266"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "frame",
+      "guard": "active && weapon != 0 && weapon != shown_weapon",
+      "actions": [
+        "shown_weapon = weapon",
+        "ammo_text = (ammo_class == 1 || ammo_class == 2) && has_item"
+      ],
+      "calls": [
+        "d2_DestroyElement",
+        "d2_AddElementToWindow",
+        "d2_SetElementScale"
+      ],
+      "doc": "Weapon changed: destroy the old element and add a new one.",
+      "src": "d2_UpdateCombatUnitHud.c:258"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "frame",
+      "guard": "active && weapon != 0",
+      "actions": [
+        "ammo_text = (ammo_class == 1 || ammo_class == 2) && has_item"
+      ],
+      "doc": "The icon already shows this weapon. Only the count label is refreshed.",
+      "src": "d2_UpdateCombatUnitHud.c:262"
+    }
+  ],
+  "notes": [
+    "This function never removes the icon when the unit loses its weapon record. With weapon == 0 the icon and the count label keep their last content.",
+    "The count label (field label of the card) is only written when it exists (not -1).",
+    "d2_InitCombatUnitCards sets name to -1 and may create the first icon while building the card. That path was not modelled here."
+  ]
+}

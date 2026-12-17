@@ -1,0 +1,268 @@
+{
+  "id": "music-driver-lifecycle",
+  "title": "Music drivers and update thread",
+  "level": 2,
+  "parent": "audio-overview",
+  "subsystem": "audio",
+  "kind": "lifecycle",
+  "summary": "msx_InitDrivers opens the track driver and the ambient driver and starts msx_RunTrackThread. The thread wakes every 23 ms and calls msx_UpdateTracks when more than 1/20 s has passed. msx_ShutdownDrivers sets the stop flag and releases both drivers.",
+  "stateVar": "msx_ThreadStopFlag, msx_TrackDriver, msx_AmbientDriver",
+  "sources": [
+    {
+      "file": "src/Develop/Units/Msx/msx_thread.c",
+      "function": "msx_InitDrivers",
+      "module": "GOLDTL",
+      "va": "0x0041fad0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_thread.c",
+      "function": "msx_RunTrackThread",
+      "module": "GOLDTL",
+      "va": "0x0041fa10",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/Msx/msx_ShutdownDrivers.c",
+      "function": "msx_ShutdownDrivers",
+      "module": "GOLDTL",
+      "va": "0x0041fb80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both msx_OpenDigOutput calls returned 0."
+    },
+    {
+      "name": "timer_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "QueryPerformanceFrequency and CreateThread succeeded."
+    },
+    {
+      "name": "qpc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "QueryPerformanceCounter succeeds inside the thread."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "counter - msx_LastThreadUpdateTick > msx_PerfCounterFreq / 20."
+    },
+    {
+      "name": "stop",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The music update thread has been told to end (msx_ThreadStopFlag)."
+    },
+    {
+      "name": "track_driver",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The output device for background music is open (msx_TrackDriver)."
+    },
+    {
+      "name": "ambient_driver",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The output device for ambient tracks is open (msx_AmbientDriver)."
+    },
+    {
+      "name": "updates",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How often the music channels were updated (calls of msx_UpdateTracks)."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "msx_InitDrivers(channels, bits, rate)",
+      "doc": "Game start: open the two output drivers with the wanted channel count, sample size and rate."
+    },
+    {
+      "id": "wake",
+      "label": "thread loop pass",
+      "doc": "One pass of the while loop, followed by Sleep(0x17)."
+    },
+    {
+      "id": "shutdown",
+      "label": "msx_ShutdownDrivers()",
+      "doc": "Game exit or a fatal timer error: stop the music system."
+    }
+  ],
+  "initial": "down",
+  "states": [
+    {
+      "id": "down",
+      "label": "Not initialised",
+      "doc": "The music system has not been started. No music can play."
+    },
+    {
+      "id": "failed",
+      "label": "Init failed",
+      "doc": "The music system could not be started (return value -1). The game has no music."
+    },
+    {
+      "id": "running",
+      "label": "Thread running",
+      "machine": "music-track-channel",
+      "doc": "Both sound drivers are open and the background thread keeps the music tracks updated about 20 times per second."
+    },
+    {
+      "id": "stopping",
+      "label": "Stop flag set",
+      "doc": "Drivers are released. The thread has not yet seen the flag."
+    },
+    {
+      "id": "stopped",
+      "label": "Thread ended",
+      "doc": "The thread deleted msx_TrackLock and returned.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "down",
+      "to": "failed",
+      "event": "init",
+      "guard": "!open_ok",
+      "calls": [
+        "msx_OpenDigOutput"
+      ],
+      "doc": "A driver that did open is left open.",
+      "src": "msx_thread.c:42"
+    },
+    {
+      "from": "down",
+      "to": "failed",
+      "event": "init",
+      "guard": "!timer_ok",
+      "actions": [
+        "ambient_driver = 1"
+      ],
+      "calls": [
+        "msx_ReleaseWaveDriver"
+      ],
+      "doc": "Only the track driver is released. The ambient driver stays open.",
+      "src": "msx_thread.c:46"
+    },
+    {
+      "from": "down",
+      "to": "running",
+      "event": "init",
+      "actions": [
+        "track_driver = 1",
+        "ambient_driver = 1"
+      ],
+      "calls": [
+        "InitializeCriticalSection",
+        "msx_OpenDigOutput",
+        "QueryPerformanceFrequency",
+        "CreateThread"
+      ],
+      "src": "msx_thread.c:49",
+      "doc": "Both drivers opened and the high resolution timer works. The music thread is started."
+    },
+    {
+      "from": "running",
+      "to": "stopping",
+      "event": "wake",
+      "guard": "!qpc_ok",
+      "actions": [
+        "stop = 1",
+        "track_driver = 0",
+        "ambient_driver = 0"
+      ],
+      "calls": [
+        "msx_ShutdownDrivers"
+      ],
+      "src": "msx_thread.c:18",
+      "doc": "The high resolution timer failed inside the thread. The thread shuts the music system down itself."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "wake",
+      "guard": "due",
+      "actions": [
+        "updates++"
+      ],
+      "calls": [
+        "EnterCriticalSection",
+        "msx_UpdateTracks",
+        "LeaveCriticalSection"
+      ],
+      "src": "msx_thread.c:23",
+      "doc": "More than 50 ms have passed since the last update, so all music tracks are advanced once (fades, queue, end of piece)."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "wake",
+      "src": "msx_thread.c:26",
+      "doc": "Less than 50 ms have passed. The thread only sleeps 23 ms."
+    },
+    {
+      "from": "running",
+      "to": "stopping",
+      "event": "shutdown",
+      "actions": [
+        "stop = 1",
+        "track_driver = 0",
+        "ambient_driver = 0"
+      ],
+      "calls": [
+        "msx_CloseAllStreams",
+        "msx_ReleaseWaveDriver"
+      ],
+      "src": "msx_ShutdownDrivers.c:10",
+      "doc": "The game closes the music system: all streams are closed and both drivers released."
+    },
+    {
+      "from": "failed",
+      "to": "stopping",
+      "event": "shutdown",
+      "actions": [
+        "stop = 1",
+        "track_driver = 0",
+        "ambient_driver = 0"
+      ],
+      "calls": [
+        "msx_CloseAllStreams",
+        "msx_ReleaseWaveDriver"
+      ],
+      "src": "msx_ShutdownDrivers.c:10",
+      "doc": "Shutdown after a failed start releases whatever driver is still open."
+    },
+    {
+      "from": "stopping",
+      "to": "stopped",
+      "event": "wake",
+      "calls": [
+        "DeleteCriticalSection"
+      ],
+      "src": "msx_thread.c:28",
+      "doc": "The thread notices the stop flag, removes the track lock and ends."
+    }
+  ],
+  "notes": [
+    "msx_ShutdownDrivers calls msx_CloseAllStreams only when the track driver is open.",
+    "msx_ShutdownDrivers does not wait for the thread. The thread may still be inside msx_UpdateTracks while the drivers are released; msx_UpdateTracks returns at once when msx_TrackDriver is 0.",
+    "After a failed init no thread exists, so nothing deletes the critical section."
+  ]
+}

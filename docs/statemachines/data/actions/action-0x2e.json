@@ -1,0 +1,263 @@
+{
+  "id": "action-0x2e",
+  "title": "Drohen (threaten), kind 0x2e (HE_DROHEN)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "One character (+0xb0) threatens another (+0xac). Kind 0x2e, HE_DROHEN (to threaten) in he_ActionNames. The create handler lowers the victim's favor toward the threatener by 20, tells a player victim (text 0x175a), records crime 0x13 by the threatener against the victim and sets the due time 48 hours ahead. The dispatch handler then posts message 0x175d to the threatener and cancels the record, which is freed on the following dispatch.",
+  "stateVar": "((HE_ACTION_RECORD*) u)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x2e.c",
+      "function": "he_StartAction0x2e",
+      "module": "GOLDTL",
+      "va": "0x0054b150",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HandleAction0x2e.c",
+      "function": "he_HandleAction0x2e",
+      "module": "GOLDTL",
+      "va": "0x0054b2b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a copy of the record and does not drive it."
+    },
+    {
+      "name": "flag2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 (+0x78). The handlers post messages and send state changes only when it is set."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "a_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the threatened character."
+    },
+    {
+      "name": "b_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) found the character who threatens."
+    },
+    {
+      "name": "relation_delta",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Change of the victim's favor toward the threatener, requested through cm_RequestCopyEntityData."
+    },
+    {
+      "name": "crime_recorded",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_TryRecordCrime(0x13, ...) was called: the threat is on record as a crime."
+    },
+    {
+      "name": "notice_posted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x175d was posted to the character who threatens."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_CreateEventFromRequest()",
+      "doc": "The create handler runs once with action_state = 0."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions()",
+      "doc": "One call of the dispatch handler after due_time (+0x52) has passed."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework finds the owner entity gone or dead and writes action_state = -2 with due_time = now."
+    }
+  ],
+  "initial": "unborn",
+  "states": [
+    {
+      "id": "unborn",
+      "label": "Not created",
+      "doc": "Slot not yet filled by he_CreateEventFromRequest."
+    },
+    {
+      "id": "s0",
+      "label": "0 Waiting for notice time",
+      "value": "0",
+      "doc": "The threat has been made and its after-effect runs for 48 hours after creation (gm_AddTime(+0x52, 0x30, 0, 0))."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The notice has been given, or one of the two characters was missing. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "Written by he_CancelInvalidBuildingAction (kind 0x2e is in its list for a dead owner)."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The threat is closed. The lowered relation and the crime record stay; only the action is removed. he_FreeAction cleared the slot.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "guard": "!flag2",
+      "doc": "This peer did not create the threat (kind 0x2e is HE_DROHEN, to threaten, in he_ActionNames), so it applies no penalty and records no crime. Without flags & 2 the create handler only sets pending_command_id = -1. The record stays in state 0 with the due time from the request.",
+      "src": "he_StartAction0x2e.c:41"
+    },
+    {
+      "from": "unborn",
+      "to": "s0",
+      "event": "create",
+      "guard": "a_found && b_found",
+      "actions": [
+        "relation_delta = -20",
+        "crime_recorded = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "cm_RequestCopyEntityData",
+        "he_PostEntityMessage",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "The threat takes effect at creation: the victim (+0xac) likes the threatener (+0xb0) 20 points less, crime 0x13 is put on record and the follow-up notice is scheduled 48 hours ahead. Posts message 0x175a to the victim when its entity_state is 6 or 7.",
+      "src": "he_StartAction0x2e.c:48"
+    },
+    {
+      "from": "unborn",
+      "to": "sm1",
+      "event": "create",
+      "guard": "!(a_found && b_found)",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "One of the two characters no longer exists, so the action is called off at once (due_time = now, cm_SendSetHE(-1)). The code does not return here and continues into the normal path with a null entity pointer; see notes.",
+      "src": "he_StartAction0x2e.c:44"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owner of the threat is gone or dead, so the threatener gets no notice.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x2e.c:49",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_HandleAction0x2e.c:49",
+      "doc": "The ended action is removed: its data is released and the slot is cleared."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "doc": "This peer only holds a copy of the threat. It posts no notice and waits for the driving peer to end it.",
+      "src": "he_HandleAction0x2e.c:22"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "doc": "Waits for the pending command.",
+      "src": "he_HandleAction0x2e.c:25"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!(a_found && b_found)",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "One of the two characters has vanished since creation, so the action is called off without the notice.",
+      "src": "he_HandleAction0x2e.c:32"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "flag2",
+      "actions": [
+        "notice_posted = 1"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The waiting time is over. The threatener gets the notice, text 0x175d (icon 0x5fa), and the action ends; due_time = now + 1 minute, cm_SendSetHE(-1).",
+      "src": "he_HandleAction0x2e.c:40"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The waiting time is over and the action ends. This peer does not post the notice because flags & 2 is clear.",
+      "src": "he_HandleAction0x2e.c:44"
+    }
+  ],
+  "notes": [
+    "The name comes from he_ActionNames (client_tables.c:1145), index 46. he_CancelInvalidBuildingAction lists 0x2e among the kinds cancelled when the owner's health is 0 or less.",
+    "he_StartAction0x2e.c:44-47 sends cm_SendSetHE(-1) when an entity is missing but has no return, so it also sends cm_SendSetHE(0) and reads the missing entity. The machine models the -1 as the result; the real outcome with a null entity is not defined by the source.",
+    "cm_SendSetHE changes action_state on every peer through cm_ExSetHE after the command round trip. The machine applies it at once.",
+    "Create handler registered for action kind 0x2e; the per-step handler is he_HandleAction0x2e, which owns the states after this decision.",
+    "Lines 44 to 51: after cm_SendSetHE(-1) for a missing entity there is no return, so cm_SendSetHE(0) is sent as well and the entity pointers are read while one is null. The function status is RELOC in all three clients, so this is the shipped behavior.",
+    "The meaning of flags & 2 is not established in this file."
+  ]
+}

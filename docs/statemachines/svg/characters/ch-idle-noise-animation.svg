@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1316 604" width="1316" height="604" role="img" aria-labelledby="t d" data-machine="ch-idle-noise-animation" data-body="0 74 1316 530">
+<title id="t">Idle noise animation</title><desc id="d">ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1316" height="604" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · characters · 3 states · 8 transitions</text>
+<text class="fa-title" x="24" y="53">Idle noise animation</text>
+<line class="fa-rule" x1="24" y1="66" x2="642" y2="66"/><line class="fa-rule" x1="674" y1="66" x2="1292" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="658.0" cy="66.0" r="7"/><circle cx="658.0" cy="66.0" r="2.4"/><line x1="665.0" y1="66.0" x2="668.0" y2="66.0"/><line x1="662.9" y1="70.9" x2="665.1" y2="73.1"/><line x1="658.0" y1="73.0" x2="658.0" y2="76.0"/><line x1="653.1" y1="70.9" x2="650.9" y2="73.1"/><line x1="651.0" y1="66.0" x2="648.0" y2="66.0"/><line x1="653.1" y1="61.1" x2="650.9" y2="58.9"/><line x1="658.0" y1="59.0" x2="658.0" y2="56.0"/><line x1="662.9" y1="61.1" x2="665.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M874.0,40.0 C874.0,40.0 874.0,62.0 874.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M874.0,40.0 C874.0,40.0 874.0,62.0 874.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M935.0,280.0 C1064.0,256.0 1064.0,245.0 1064.0,235.5 C1064.0,226.0 1064.0,218.0 1064.0,210.0 C1064.0,202.0 1064.0,194.0 1064.0,182.8 C1064.0,171.5 1064.0,157.0 903.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M935.0,280.0 C1064.0,256.0 1064.0,245.0 1064.0,235.5 C1064.0,226.0 1064.0,218.0 1064.0,210.0 C1064.0,202.0 1064.0,194.0 1064.0,182.8 C1064.0,171.5 1064.0,157.0 903.0,128.0"/>
+<rect class="fa-lbg" x="980.0" y="186.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1064.0" y="200.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1064.0" y="214.0" text-anchor="middle">[has_action &amp;&amp; cur_anim]</text>
+<text class="fa-ac" x="1064.0" y="228.0" text-anchor="middle">/ cur_anim = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M963.0,128.0 C1170.0,157.0 1170.0,171.5 1170.0,184.6 C1170.0,197.7 1170.0,209.3 1170.0,221.0 C1170.0,232.7 1170.0,244.3 1170.0,265.5 C1170.0,286.7 1170.0,317.3 1170.0,338.5 C1170.0,359.7 1170.0,371.3 1170.0,383.0 C1170.0,394.7 1170.0,406.3 1170.0,417.7 C1170.0,429.0 1170.0,440.0 1103.0,462.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M963.0,128.0 C1170.0,157.0 1170.0,171.5 1170.0,184.6 C1170.0,197.7 1170.0,209.3 1170.0,221.0 C1170.0,232.7 1170.0,244.3 1170.0,265.5 C1170.0,286.7 1170.0,317.3 1170.0,338.5 C1170.0,359.7 1170.0,371.3 1170.0,383.0 C1170.0,394.7 1170.0,406.3 1170.0,417.7 C1170.0,429.0 1170.0,440.0 1103.0,462.0"/>
+<rect class="fa-lbg" x="1047.0" y="278.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1169.5" y="292.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1169.5" y="306.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="1169.5" y="320.0" text-anchor="middle">/ anim = 0</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M852.0,324.0 C1026.0,348.0 1026.0,359.0 1026.0,370.3 C1026.0,381.7 1026.0,393.3 1026.0,407.9 C1026.0,422.5 1026.0,440.0 1026.0,462.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M852.0,324.0 C1026.0,348.0 1026.0,359.0 1026.0,370.3 C1026.0,381.7 1026.0,393.3 1026.0,407.9 C1026.0,422.5 1026.0,440.0 1026.0,462.0"/>
+<rect class="fa-lbg" x="903.0" y="370.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1025.5" y="384.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="1025.5" y="398.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="1025.5" y="412.0" text-anchor="middle">/ anim = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M844.0,128.0 C844.0,157.0 844.0,176.3 844.0,192.3 C844.0,208.3 844.0,221.2 844.0,233.1 C844.0,245.0 844.0,256.0 852.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M844.0,128.0 C844.0,157.0 844.0,176.3 844.0,192.3 C844.0,208.3 844.0,221.2 844.0,233.1 C844.0,245.0 844.0,256.0 852.0,280.0"/>
+<rect class="fa-lbg" x="721.0" y="186.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="843.5" y="200.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="843.5" y="214.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="843.5" y="228.0" text-anchor="middle">/ anim = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M784.0,128.0 C585.0,157.0 585.0,171.5 585.0,182.8 C585.0,194.0 585.0,202.0 585.0,210.0 C585.0,218.0 585.0,226.0 585.0,235.5 C585.0,245.0 585.0,256.0 770.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M784.0,128.0 C585.0,157.0 585.0,171.5 585.0,182.8 C585.0,194.0 585.0,202.0 585.0,210.0 C585.0,218.0 585.0,226.0 585.0,235.5 C585.0,245.0 585.0,256.0 770.0,280.0"/>
+<rect class="fa-lbg" x="462.0" y="186.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="584.5" y="200.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="584.5" y="214.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="584.5" y="228.0" text-anchor="middle">/ anim = 2 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M687.0,298.9 C677.0,298.9 674.0,300.4 674.0,302.0 C674.0,303.6 677.0,305.1 687.0,305.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,298.9 C677.0,298.9 674.0,300.4 674.0,302.0 C674.0,303.6 677.0,305.1 687.0,305.1"/>
+<rect class="fa-lbg" x="426.0" y="278.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="548.5" y="292.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="548.5" y="306.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="548.5" y="320.0" text-anchor="middle">/ anim = 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M687.0,292.6 C412.0,292.6 409.0,297.3 409.0,302.0 C409.0,306.7 412.0,311.4 687.0,311.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,292.6 C412.0,292.6 409.0,297.3 409.0,302.0 C409.0,306.7 412.0,311.4 687.0,311.4"/>
+<rect class="fa-lbg" x="161.0" y="278.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="283.5" y="292.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="283.5" y="306.0" text-anchor="middle">[!has_action &amp;&amp; in_scene &amp;&amp; !cur_a…]</text>
+<text class="fa-ac" x="283.5" y="320.0" text-anchor="middle">/ anim = 2 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M687.0,286.3 C147.0,286.3 144.0,294.1 144.0,302.0 C144.0,309.9 147.0,317.7 687.0,317.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M687.0,286.3 C147.0,286.3 144.0,294.1 144.0,302.0 C144.0,309.9 147.0,317.7 687.0,317.7"/>
+<rect class="fa-lbg" x="24.0" y="285.0" width="117" height="34" rx="4"/>
+<text class="fa-ev" x="82.5" y="299.0" text-anchor="middle">anim-ended</text>
+<text class="fa-ac" x="82.5" y="313.0" text-anchor="middle">/ cur_anim = 0 …</text>
+</g>
+<circle class="fa-dot" cx="874" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="armed">
+<rect x="724" y="84" width="299" height="44" rx="22"/>
+<text x="873.5" y="111" text-anchor="middle">Armed (0x1000 set, 0x2000 clear)</text>
+</g>
+<g class="fa-state" data-id="attached">
+<rect x="687" y="280" width="330" height="44" rx="22"/>
+<text x="852" y="307" text-anchor="middle">Idle animation attached (0x2000 set)</text>
+</g>
+<g class="fa-state" data-id="disabled">
+<rect x="950" y="462" width="229" height="44" rx="22"/>
+<text x="1064.5" y="489" text-anchor="middle">Disabled (0x1000 clear)</text>
+</g>
+</g></svg>

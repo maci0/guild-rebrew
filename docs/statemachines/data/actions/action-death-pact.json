@@ -1,0 +1,604 @@
+{
+  "id": "action-death-pact",
+  "title": "Pakt mit dem Tod (death pact) collector walk, action 0x8a",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs the Pakt mit dem Tod (pact with death) action of a graveyard character. The create handler collects up to five target buildings. The actor then walks to each building in turn, picks one person there and demands a payment: a human player gets a prompt action 0x8b, an AI character accepts or declines by a coin flip. After the last building the actor walks home and the record is freed.",
+  "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDeathPact.c",
+      "function": "he_RunDeathPact",
+      "module": "GOLDTL",
+      "va": "0x00578ed0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c",
+      "function": "he_StartDeathPact",
+      "module": "GOLDTL",
+      "va": "0x00578e10",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c",
+      "function": "he_AcceptDeathPactPayment",
+      "module": "GOLDTL",
+      "va": "0x00579390",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c",
+      "function": "he_DeclineDeathPactPayment",
+      "module": "GOLDTL",
+      "va": "0x00579410",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4: this peer does not drive the action. The create handler does nothing on a replica."
+    },
+    {
+      "name": "buildings_found",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "doc": "Count returned by ai_CollectMatchingBuildings into the id list at +0xb4. With fewer than 5 the list is zero terminated."
+    },
+    {
+      "name": "actor_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xac) found the acting character."
+    },
+    {
+      "name": "actor_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +8 of the actor record is nonzero."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, list[idx]) found the current target building."
+    },
+    {
+      "name": "moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x128 of the actor's character object (+0x184) is nonzero: a movement is still running."
+    },
+    {
+      "name": "victim_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindFilteredEntity found a person near the actor that is not yet in the list at +0xc8."
+    },
+    {
+      "name": "victim_can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_AmountToUnits(gm_CalcPersonWealth(victim)) > gm_CalcScaledWealthValue(victim) and bit 1 of the victim's field +0x1cc is clear (no pact paid yet)."
+    },
+    {
+      "name": "victim_is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The victim's slot kind byte (+2) is 6 or 7 (human player)."
+    },
+    {
+      "name": "ai_accepts",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomMod(2) != 0 for an AI victim."
+    },
+    {
+      "name": "has_home",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x16c of the actor record (home building) is nonzero."
+    },
+    {
+      "name": "idx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "+0xb0: index of the current target building."
+    },
+    {
+      "name": "prompts_sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of 0x8b prompt actions created for human players through cm_SendCopyEntityData."
+    },
+    {
+      "name": "ai_paid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "AI victims that paid (he_AcceptDeathPactPayment)."
+    },
+    {
+      "name": "ai_declined",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "AI victims that declined (he_DeclineDeathPactPayment)."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartDeathPact()",
+      "doc": "Create handler called once from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDeathPact()",
+      "doc": "One dispatch from he_RunDueActions."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction()",
+      "doc": "The framework writes action_state = -2 when the owner slot is no longer valid."
+    }
+  ],
+  "initial": "requested",
+  "states": [
+    {
+      "id": "requested",
+      "label": "Record allocated",
+      "doc": "The round for the pact with death has been ordered, but no buildings have been chosen yet. he_CreateEventFromRequest has filled the record, action_state is 0, the create handler has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Claim actor",
+      "value": "0",
+      "doc": "The graveyard character is about to be bound to this action so that no other job takes it."
+    },
+    {
+      "id": "s1",
+      "label": "1 Walk to next building",
+      "value": "1",
+      "doc": "The actor sets out for the next building on its list of targets."
+    },
+    {
+      "id": "s2",
+      "label": "2 Arrive and demand payment",
+      "value": "2",
+      "doc": "The actor walks to the building, and on arrival picks one person there and demands the pact payment."
+    },
+    {
+      "id": "next-target",
+      "label": "More buildings?",
+      "kind": "choice",
+      "doc": "One building is done and the actor either visits another or goes home. +0xb0 was incremented. Tests idx < 5 and list[idx] != 0."
+    },
+    {
+      "id": "s3",
+      "label": "3 Start walk home",
+      "value": "3",
+      "doc": "All buildings are done. The actor is about to be sent back to its home building."
+    },
+    {
+      "id": "s4",
+      "label": "4 Walking home",
+      "value": "4",
+      "doc": "The actor is walking home. The action ends when it arrives."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Ended",
+      "value": "-1",
+      "doc": "Written by the handler itself on every failure and when the walk home has finished."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "The action was cancelled, normally because its owner no longer exists. The next step only cleans up."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action is over. Its record slot is empty and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "doc": "On a peer that only mirrors the action nothing is prepared; the driving peer does the work. Replica: the handler returns at once.",
+      "src": "0x00578e1d"
+    },
+    {
+      "from": "requested",
+      "to": "freed",
+      "event": "create",
+      "guard": "buildings_found == 0",
+      "calls": [
+        "ai_CollectMatchingBuildings",
+        "he_FreeAction"
+      ],
+      "src": "0x00578e58",
+      "doc": "No suitable building was found for the pact, so the action is dropped at once."
+    },
+    {
+      "from": "requested",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "idx = 0"
+      ],
+      "calls": [
+        "ai_CollectMatchingBuildings",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The pact round is prepared: up to five buildings to visit are chosen and the first step is scheduled shortly after. List at +0xb4 filled, due time = now + 1 minute, cm_SendSetHE(0).",
+      "src": "0x00578eb5"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "If the actor still exists its assigned action is cleared with he_AssignActionSlot(0, 0, index, 0).",
+      "src": "0x005792e2"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x005792e2",
+      "doc": "Cleanup of a cancelled action: the record is released without further effect."
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
+    },
+    {
+      "from": "s1",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
+    },
+    {
+      "from": "s2",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
+    },
+    {
+      "from": "s3",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
+    },
+    {
+      "from": "s4",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The owner of the action no longer exists, so the framework marks the action as cancelled. Kind 0x8a is not checked for a dead owner."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00578f07",
+      "doc": "The actor no longer exists; the action is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_alive",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00578f12",
+      "doc": "The actor died; it is released and the action is dropped."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "he_AssignActionSlot"
+      ],
+      "doc": "The graveyard character is reserved for the pact round so no other job can claim it. Makes this record the actor's assigned action, pending_command_id = -1, action_state++.",
+      "src": "0x00578f45"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00578f07",
+      "doc": "The actor no longer exists; the action is dropped."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_alive",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00578f12",
+      "doc": "The actor died; it is released and the action is dropped."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "src": "0x00578f6f",
+      "doc": "The target building no longer exists, so the whole round is ended early."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "ch_StartMovement"
+      ],
+      "doc": "The actor starts walking to the current target building. ch_StartMovement(actor, building, -1, 0, 1, \"PAKT MIT DEM TOD\").",
+      "src": "0x00578f9c"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00578f07",
+      "doc": "The actor no longer exists; the action is dropped."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_alive",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00578f12",
+      "doc": "The actor died; it is released and the action is dropped."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The actor has not arrived yet; the action checks again a little later. Still walking: due time = now + 10 minutes.",
+      "src": "0x00579008"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!victim_found",
+      "calls": [
+        "gm_FindFilteredEntity"
+      ],
+      "src": "0x00579054",
+      "doc": "Nobody new could be found near the actor to ask, so the round is ended early."
+    },
+    {
+      "from": "s2",
+      "to": "next-target",
+      "event": "tick",
+      "guard": "!victim_can_pay",
+      "actions": [
+        "idx++"
+      ],
+      "doc": "The person found cannot afford the demand or has already paid a pact, so the actor moves on without asking. Victim stored at +0xc8[idx], no demand made.",
+      "src": "0x005790b0"
+    },
+    {
+      "from": "s2",
+      "to": "next-target",
+      "event": "tick",
+      "guard": "victim_is_player",
+      "actions": [
+        "prompts_sent++",
+        "idx++"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The person found is a human player, who gets a popup asking whether to pay (see action-death-pact-prompt). Creates action 0x8b for the player with owner, actor and amount.",
+      "src": "0x005791de"
+    },
+    {
+      "from": "s2",
+      "to": "next-target",
+      "event": "tick",
+      "guard": "ai_accepts",
+      "actions": [
+        "ai_paid++",
+        "idx++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_AcceptDeathPactPayment"
+      ],
+      "src": "0x00579139",
+      "doc": "A computer controlled victim decides by coin flip to pay: the money goes to the actor's owner, who gets a message."
+    },
+    {
+      "from": "s2",
+      "to": "next-target",
+      "event": "tick",
+      "actions": [
+        "ai_declined++",
+        "idx++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_DeclineDeathPactPayment"
+      ],
+      "src": "0x00579161",
+      "doc": "A computer controlled victim decides by coin flip to refuse; the actor's owner gets a message and nothing is paid."
+    },
+    {
+      "from": "next-target",
+      "to": "s1",
+      "guard": "idx < 5 && idx < buildings_found",
+      "doc": "Another building is left on the list, so the actor walks there next. action_state--.",
+      "src": "0x0057920a"
+    },
+    {
+      "from": "next-target",
+      "to": "s3",
+      "doc": "The list is finished; the actor can go home. action_state++.",
+      "src": "0x0057925c"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00578f07",
+      "doc": "The actor no longer exists; the action is dropped."
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_alive",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00578f12",
+      "doc": "The actor died; it is released and the action is dropped."
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!has_home",
+      "src": "0x00579234",
+      "doc": "The actor has no home building to return to, so the action ends here."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "calls": [
+        "ch_StartMovement"
+      ],
+      "doc": "The actor starts walking back to its home building. ch_StartMovement(actor, home, -1, 0, 0, \"PAKT MIT DEM TOD\").",
+      "src": "0x0057925c"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x00578f07",
+      "doc": "The actor no longer exists; the action is dropped."
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!actor_alive",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "0x00578f12",
+      "doc": "The actor died; it is released and the action is dropped."
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!has_home || !moving",
+      "doc": "The walk home has finished (or the home is gone). The next tick frees the record.",
+      "src": "0x0057929a"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The actor is still on its way home; the action checks again a little later. Still walking: due time = now + 4 minutes.",
+      "src": "0x005792d1"
+    }
+  ],
+  "notes": [
+    "he_RunDeathPact is NEAR_MATCHING and he_StartDeathPact is SIZE_MISMATCH in GoldTL. Both were read from the GoldTL disassembly; the control flow, every write to +0x70 and every call agree with the C bodies.",
+    "States 1 and 2 loop once per collected building: state 2 decrements action_state back to 1 while +0xb4[idx] is nonzero and idx < 5.",
+    "State 2 repeats the actor lookup and writes -1 if it fails. The function entry already frees the record in that case, so this path is not modelled.",
+    "The prompt for a human victim is a separate record of kind 0x8b, see action-death-pact-prompt. Accepting sets bit 1 of the victim's field +0x1cc through cm_RequestChangeBits, which is the bit tested in victim_can_pay.",
+    "GOLDDETL (0x0055eda0) uses the same code with different data addresses. No GOLD row for he_RunDeathPact exists in the function table.",
+    "Another slice part documents the create handler separately as he-start-death-pact."
+  ]
+}

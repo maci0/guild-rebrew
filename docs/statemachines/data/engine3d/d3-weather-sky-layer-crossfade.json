@@ -1,0 +1,142 @@
+{
+  "id": "d3-weather-sky-layer-crossfade",
+  "title": "Weather sky layer crossfade",
+  "level": 3,
+  "parent": "d3-weather-sky-blend",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The sky has a base cloud layer (d3_SkyLayers) and a weather layer on top (d3_WeatherSkyLayer). The weather layer's alpha byte decides which one receives the next texture. At alpha 0 the hidden weather layer gets a new texture and fades in to 0xff over 1500. At alpha 0xff the hidden base layer gets a new texture and the weather layer fades out to 0. While a fade is under way no texture is swapped.",
+  "stateVar": "d3_WeatherSkyLayer[0x2a]",
+  "sources": [
+    {
+      "function": "d3_UpdateWeatherAndSkyBlend",
+      "file": "src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c",
+      "module": "GOLD",
+      "va": "0x005301d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "lim",
+      "role": "input",
+      "type": "int",
+      "init": 120,
+      "min": 0,
+      "doc": "Weather intensity from d3-weather-sky-blend."
+    },
+    {
+      "name": "tex_class",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "lim < 0x32: 4 names",
+        "1": "lim < 0x96: 3 names",
+        "2": "else: 2 names"
+      },
+      "doc": "Texture table used for the swap."
+    },
+    {
+      "name": "target",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Alpha target given to d3_SetSkyLayerTransition."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateWeatherAndSkyBlend()",
+      "doc": "The hourly weather update asks for a cloud picture that fits the weather strength."
+    },
+    {
+      "id": "fade-done",
+      "label": "weather layer alpha reached its target",
+      "doc": "The alpha is stepped by the sky renderer, see d3-sky-layer-alpha-fade."
+    }
+  ],
+  "initial": "base-shown",
+  "states": [
+    {
+      "id": "base-shown",
+      "label": "Base layer shown",
+      "value": "0x00",
+      "doc": "Only the base cloud layer is visible. Weather layer alpha byte (layer+0x2a, Gold +0x26) is 0."
+    },
+    {
+      "id": "fading-in",
+      "label": "Weather layer fading in",
+      "machine": "d3-sky-layer-alpha-fade",
+      "doc": "The new cloud picture on the weather layer is becoming visible over the old one."
+    },
+    {
+      "id": "weather-shown",
+      "label": "Weather layer shown",
+      "value": "0xff",
+      "doc": "The weather layer fully covers the base layer."
+    },
+    {
+      "id": "fading-out",
+      "label": "Weather layer fading out",
+      "doc": "The weather layer is becoming transparent and reveals the new picture on the base layer."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "base-shown",
+      "to": "fading-in",
+      "event": "update",
+      "actions": [
+        "tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)",
+        "target = 0xff"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "strcmpi",
+        "d3_SetSkyLayerTexture",
+        "d3_SetSkyLayerTransition"
+      ],
+      "doc": "A cloud picture matching the weather strength is put on the hidden weather layer and faded in. The new texture goes to the weather layer. Three ints of the table entry (+0x40, +0x44, +0x48) are copied to layer fields 0, 6 and 5.",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:122"
+    },
+    {
+      "from": "fading-in",
+      "to": "weather-shown",
+      "event": "fade-done",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:150",
+      "doc": "The fade is complete. The weather layer hides the base layer, which is now free for the next picture."
+    },
+    {
+      "from": "weather-shown",
+      "to": "fading-out",
+      "event": "update",
+      "actions": [
+        "tex_class = lim < 0x32 ? 0 : (lim < 0x96 ? 1 : 2)",
+        "target = 0"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "strcmpi",
+        "d3_SetSkyLayerTexture",
+        "d3_SetSkyLayerTransition"
+      ],
+      "doc": "A cloud picture matching the weather strength is put on the hidden base layer and the weather layer is faded away. The new texture goes to the base layer d3_SkyLayers.",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:150"
+    },
+    {
+      "from": "fading-out",
+      "to": "base-shown",
+      "event": "fade-done",
+      "src": "d3_UpdateWeatherAndSkyBlend.c:122",
+      "doc": "The fade is complete. Only the base layer is visible and the weather layer is free for the next picture."
+    }
+  ],
+  "notes": [
+    "The table index is gm_RandomMod(n). If the picked name equals the layer's current texture name the index is incremented without a range check, so the last entry can step one record past its table.",
+    "Table bases (0x4c byte records): GoldTL 0x6a2600, 0x6a2730, 0x6a2818. Gold 0x6238b0, 0x6239e0, 0x623ac8. GOLDDETL 0x64cb38, 0x64cc68, 0x64cd50.",
+    "The alpha byte offset is 0x2a in GoldTL and GOLDDETL and 0x26 in Gold.",
+    "Same evidence limits as d3-weather-sky-blend: RELOC for Gold, NEAR_MATCHING for the add-on builds."
+  ]
+}

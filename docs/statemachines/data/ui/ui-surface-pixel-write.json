@@ -1,0 +1,164 @@
+{
+  "id": "ui-surface-pixel-write",
+  "title": "Surface pixel write by bit depth",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Writes one RGB pixel into a software surface. The call is rejected outside the surface clip rectangle, then the surface bit depth selects the storage format.",
+  "stateVar": "s->bpp (surface +0x14)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_WriteSurfacePixel.c",
+      "function": "d2_WriteSurfacePixel",
+      "module": "GOLDTL",
+      "va": "0x00476b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hasSurface",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The surface pointer is not null."
+    },
+    {
+      "name": "inClip",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "x0 <= x < x1 and y0 <= y < y1 with the clip rectangle at surface +0x2c..+0x38."
+    },
+    {
+      "name": "bpp",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "values": {
+        "8": "8",
+        "15": "15",
+        "16": "16",
+        "24": "24",
+        "32": "32"
+      },
+      "doc": "Byte at surface +0x14."
+    },
+    {
+      "name": "bytesWritten",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Bytes stored for the pixel."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0 rejected, 1 accepted."
+    }
+  ],
+  "events": [
+    {
+      "id": "write",
+      "label": "d2_WriteSurfacePixel(x, y, r, g, b, s)",
+      "doc": "The game sets one pixel of a picture in memory."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "Ready",
+      "doc": "No write is in progress."
+    },
+    {
+      "id": "by-depth",
+      "label": "switch (bpp)",
+      "kind": "choice",
+      "doc": "Switch on the surface bit depth."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "ready",
+      "event": "write",
+      "guard": "!hasSurface || !inClip",
+      "actions": [
+        "ret = 0",
+        "bytesWritten = 0"
+      ],
+      "doc": "Null surface or outside the clip rectangle.",
+      "src": "d2_WriteSurfacePixel.c:71"
+    },
+    {
+      "from": "ready",
+      "to": "by-depth",
+      "event": "write",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d2_PackColorForPixelFormat"
+      ],
+      "doc": "The 16 bit color is packed before the switch for every depth.",
+      "src": "d2_WriteSurfacePixel.c:74"
+    },
+    {
+      "from": "by-depth",
+      "to": "ready",
+      "guard": "bpp == 8",
+      "actions": [
+        "bytesWritten = 1"
+      ],
+      "doc": "Gray value (r + g + b) / 3 at bits[pitch * y + x].",
+      "src": "d2_WriteSurfacePixel.c:76"
+    },
+    {
+      "from": "by-depth",
+      "to": "ready",
+      "guard": "bpp == 15 || bpp == 16",
+      "actions": [
+        "bytesWritten = 2"
+      ],
+      "doc": "Packed 16 bit color at word index pitch * y + x.",
+      "src": "d2_WriteSurfacePixel.c:79"
+    },
+    {
+      "from": "by-depth",
+      "to": "ready",
+      "guard": "bpp == 24",
+      "actions": [
+        "bytesWritten = 3"
+      ],
+      "doc": "One pixel of a 24 bit picture gets its colour. The bytes r, g, b go to (pitch * y + x) * 3.",
+      "src": "d2_WriteSurfacePixel.c:83"
+    },
+    {
+      "from": "by-depth",
+      "to": "ready",
+      "guard": "bpp == 32",
+      "actions": [
+        "bytesWritten = 4"
+      ],
+      "doc": "One pixel of a 32 bit picture gets its colour and is opaque. The bytes b, g, r, 0xff go to (pitch * y + x) * 4.",
+      "src": "d2_WriteSurfacePixel.c:89"
+    },
+    {
+      "from": "by-depth",
+      "to": "ready",
+      "actions": [
+        "bytesWritten = 0"
+      ],
+      "doc": "Any other depth: nothing is written and the call still returns 1.",
+      "src": "d2_WriteSurfacePixel.c:97"
+    }
+  ],
+  "notes": [
+    "No state persists between calls. The machine documents the format dispatch only.",
+    "GOLD (0x004799d0): the clip rectangle is at +0x24..+0x30, the packer is d3_PackSurfaceRgb, the 24 bit case uses pitch * y + x * (bpp >> 3) as the byte offset, and the 32 bit case stores the packed color as one dword without forcing alpha to 0xff."
+  ]
+}

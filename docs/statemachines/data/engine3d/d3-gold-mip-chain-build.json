@@ -1,0 +1,156 @@
+{
+  "id": "d3-gold-mip-chain-build",
+  "title": "Texture mip chain build (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-loading",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",
+      "function": "d3_BuildTextureMipMaps",
+      "module": "GOLD",
+      "va": "0x004371d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_next",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GetAttachedSurface (vtable +0x30, caps 0x401000) returned a smaller level."
+    },
+    {
+      "name": "caller_locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The caller passed a surface description, so the base level is already locked."
+    },
+    {
+      "name": "own_lock",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "This call locked the base level itself."
+    }
+  ],
+  "events": [
+    {
+      "id": "build",
+      "label": "d3_BuildTextureMipMaps(surface, desc)",
+      "doc": "A texture was filled and its smaller mip levels are requested."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The same call continues with its next block; no outside stimulus is involved."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not building",
+      "doc": "No level is locked by this call."
+    },
+    {
+      "id": "base-ready",
+      "label": "Base level readable",
+      "doc": "The pixels of the current level can be read, locked either by this call or by its caller."
+    },
+    {
+      "id": "next-locked",
+      "label": "Next level locked",
+      "doc": "The half size level is locked for writing."
+    },
+    {
+      "id": "scaled",
+      "label": "Level scaled down",
+      "doc": "d3_ScaleSurface wrote the half size picture."
+    },
+    {
+      "id": "deeper",
+      "label": "Smaller levels built",
+      "doc": "The recursive call filled all levels below the next one."
+    },
+    {
+      "id": "next-unlocked",
+      "label": "Next level unlocked",
+      "doc": "The next level is released to DirectDraw."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "build",
+      "guard": "!has_next",
+      "doc": "The surface has no smaller level attached: the chain is complete and the call returns.",
+      "src": "0x004371d0"
+    },
+    {
+      "from": "idle",
+      "to": "base-ready",
+      "event": "build",
+      "actions": [
+        "own_lock = !caller_locked"
+      ],
+      "doc": "The outermost call locks the base level; nested calls reuse the description of the level their caller holds locked.",
+      "src": "0x00437258"
+    },
+    {
+      "from": "base-ready",
+      "to": "next-locked",
+      "event": "step",
+      "doc": "The attached smaller level is locked.",
+      "src": "0x004372d4"
+    },
+    {
+      "from": "next-locked",
+      "to": "scaled",
+      "event": "step",
+      "calls": [
+        "d3_ScaleSurface"
+      ],
+      "doc": "The base picture is scaled into the smaller level.",
+      "src": "0x00437304"
+    },
+    {
+      "from": "scaled",
+      "to": "deeper",
+      "event": "step",
+      "calls": [
+        "d3_BuildTextureMipMaps"
+      ],
+      "doc": "The function calls itself with the smaller level as the new base and its description.",
+      "src": "0x00437314"
+    },
+    {
+      "from": "deeper",
+      "to": "next-unlocked",
+      "event": "step",
+      "doc": "The smaller level is unlocked.",
+      "src": "0x00437324"
+    },
+    {
+      "from": "next-unlocked",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "own_lock = 0"
+      ],
+      "doc": "The base level is unlocked only if this call locked it.",
+      "src": "0x00437356"
+    }
+  ],
+  "notes": [
+    "Read from Europa1400Gold.exe 0x004371d0 (SIZE_MISMATCH). Lock and Unlock failures are only written to the log; the sequence continues.",
+    "Unverified remainder: the other functions in d3_BuildTextureMipMaps.c, d3d_LoadTextureResources (0x00437390), d3d_SetTexturePaletteAndColorKey (0x00438180) and d3d_CreateSquareTexture (0x004383d0), all SIZE_MISMATCH, were not read natively and are not modelled.",
+    "In the DirectDraw headers caps 0x401000 are DDSCAPS_TEXTURE with DDSCAPS_MIPMAP."
+  ]
+}

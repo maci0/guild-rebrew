@@ -1,0 +1,256 @@
+{
+  "id": "app-hud-button-dispatch",
+  "title": "World HUD button dispatch",
+  "level": 4,
+  "parent": "app-frame-loop",
+  "subsystem": "app",
+  "kind": "dispatcher",
+  "summary": "When a HUD control was activated (d2_DialogButtonAction != -1) the frame loop compares d2_CurrentElementId with the seven HUD button ids and opens the matching dialog. A player whose character is dead gets a status banner instead.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunFrameLoop.c",
+      "function": "main_RunFrameLoop",
+      "module": "GOLDTL",
+      "va": "0x005373e0",
+      "basis": "source",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 7,
+      "values": {
+        "0": "none",
+        "1": "d2_HudPlayerTitleButtonId",
+        "2": "d2_HudRankingButtonId",
+        "3": "d2_HudInventoryButtonId",
+        "4": "d2_HudPlayerStatsButtonId",
+        "5": "d2_HudMsgFilterBtnId",
+        "6": "d2_HudCityStatsButtonId",
+        "7": "d2_HudFamilyTreeButtonId"
+      },
+      "doc": "Which HUD button id equals d2_CurrentElementId."
+    },
+    {
+      "name": "alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The local player slot is valid and its byte +8 is greater than 0."
+    }
+  ],
+  "events": [
+    {
+      "id": "button-action",
+      "label": "HUD control activated",
+      "doc": "The player clicked a control of the world HUD; its action number selects what opens."
+    },
+    {
+      "id": "done",
+      "label": "Dialog returns",
+      "doc": "The dialog or action started by the button has returned to the HUD."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting",
+      "doc": "No HUD button is being handled."
+    },
+    {
+      "id": "privileges",
+      "label": "Privilegien (privileges)",
+      "doc": "d2_ShowPrivilegien"
+    },
+    {
+      "id": "ranking",
+      "label": "Player ranking",
+      "doc": "d2_RunPlayerRankingDialog"
+    },
+    {
+      "id": "inventory",
+      "label": "Inventory",
+      "doc": "d2_ShowInventoryDialog"
+    },
+    {
+      "id": "player-stats",
+      "label": "Player statistics",
+      "doc": "d2_OpenPlayerStats"
+    },
+    {
+      "id": "message-filter",
+      "label": "Message filter",
+      "doc": "d2_RunMessageFilterDialog"
+    },
+    {
+      "id": "city-stats",
+      "label": "Stadtstatistik (town statistics)",
+      "doc": "d2_RunStadtStatistikDialog"
+    },
+    {
+      "id": "family-tree",
+      "label": "Stammbaum (family tree)",
+      "doc": "d2_RunStammbaumDialog(player id, ..., 0, 0x657c7)"
+    },
+    {
+      "id": "banner",
+      "label": "Status banner g_14a5544",
+      "doc": "A short status line tells the player that this is not available. The text is g_14a5544; its wording is in the text file, not in the code."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "privileges",
+      "event": "button-action",
+      "guard": "alive && button == 1",
+      "calls": [
+        "d2_ShowPrivilegien"
+      ],
+      "doc": "The player clicked the title button and sees the privileges of the current title.",
+      "src": "main_RunFrameLoop.c:534"
+    },
+    {
+      "from": "idle",
+      "to": "ranking",
+      "event": "button-action",
+      "guard": "alive && button == 2",
+      "calls": [
+        "d2_RunPlayerRankingDialog"
+      ],
+      "doc": "The player clicked the ranking button and sees how the dynasties compare.",
+      "src": "main_RunFrameLoop.c:537"
+    },
+    {
+      "from": "idle",
+      "to": "inventory",
+      "event": "button-action",
+      "guard": "alive && button == 3",
+      "calls": [
+        "d2_ShowInventoryDialog"
+      ],
+      "doc": "The player clicked the inventory button and sees the carried items.",
+      "src": "main_RunFrameLoop.c:540"
+    },
+    {
+      "from": "idle",
+      "to": "player-stats",
+      "event": "button-action",
+      "guard": "alive && button == 4",
+      "calls": [
+        "d2_OpenPlayerStats"
+      ],
+      "doc": "The player clicked the statistics button and sees the own character's values.",
+      "src": "main_RunFrameLoop.c:543"
+    },
+    {
+      "from": "idle",
+      "to": "message-filter",
+      "event": "button-action",
+      "guard": "alive && button == 5",
+      "calls": [
+        "d2_RunMessageFilterDialog"
+      ],
+      "doc": "The player clicked the filter button and chooses which messages are shown.",
+      "src": "main_RunFrameLoop.c:546"
+    },
+    {
+      "from": "idle",
+      "to": "city-stats",
+      "event": "button-action",
+      "guard": "alive && button == 6",
+      "calls": [
+        "d2_RunStadtStatistikDialog"
+      ],
+      "doc": "The player clicked the town button and sees the town statistics.",
+      "src": "main_RunFrameLoop.c:549"
+    },
+    {
+      "from": "idle",
+      "to": "family-tree",
+      "event": "button-action",
+      "guard": "alive && button == 7",
+      "calls": [
+        "d2_RunStammbaumDialog"
+      ],
+      "doc": "The player clicked the family tree button and sees the dynasty's ancestors and children.",
+      "src": "main_RunFrameLoop.c:552"
+    },
+    {
+      "from": "idle",
+      "to": "banner",
+      "event": "button-action",
+      "guard": "!alive && button != 0 && button != 5",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The message filter button is not in the dead-player list, so it does nothing.",
+      "src": "main_RunFrameLoop.c:564"
+    },
+    {
+      "from": "privileges",
+      "to": "idle",
+      "event": "done",
+      "doc": "The privileges dialog was closed.",
+      "src": "main_RunFrameLoop.c:535"
+    },
+    {
+      "from": "ranking",
+      "to": "idle",
+      "event": "done",
+      "doc": "The ranking dialog was closed.",
+      "src": "main_RunFrameLoop.c:538"
+    },
+    {
+      "from": "inventory",
+      "to": "idle",
+      "event": "done",
+      "doc": "The inventory dialog was closed.",
+      "src": "main_RunFrameLoop.c:541"
+    },
+    {
+      "from": "player-stats",
+      "to": "idle",
+      "event": "done",
+      "doc": "The statistics dialog was closed.",
+      "src": "main_RunFrameLoop.c:544"
+    },
+    {
+      "from": "message-filter",
+      "to": "idle",
+      "event": "done",
+      "doc": "The message filter dialog was closed.",
+      "src": "main_RunFrameLoop.c:547"
+    },
+    {
+      "from": "city-stats",
+      "to": "idle",
+      "event": "done",
+      "doc": "The town statistics dialog was closed.",
+      "src": "main_RunFrameLoop.c:550"
+    },
+    {
+      "from": "family-tree",
+      "to": "idle",
+      "event": "done",
+      "doc": "The family tree dialog was closed.",
+      "src": "main_RunFrameLoop.c:553"
+    },
+    {
+      "from": "banner",
+      "to": "idle",
+      "event": "done",
+      "doc": "The banner was shown; the frame continues.",
+      "src": "main_RunFrameLoop.c:567"
+    }
+  ],
+  "notes": [
+    "The block runs only with flag 0x2000, without flag 0x100000, with a HUD theme loaded and at the base frame loop depth (line 526)."
+  ]
+}

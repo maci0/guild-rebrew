@@ -1,0 +1,103 @@
+{
+  "id": "ui-d2-quick-chat-overlay",
+  "title": "Quick chat line overlay",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Shows the most recent chat line in a small box for 0x23a ticks after it arrived, unless the full chat console is open.",
+  "stateVar": "d2_QuickChatFormId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c",
+      "function": "d2_UpdateQuickChatOverlay",
+      "module": "GOLDTL",
+      "va": "0x00536b10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "recent",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A chat line arrived less than 0x23a ticks ago (d2_QuickChatLastTick is set and recent)."
+    },
+    {
+      "name": "console_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The top frame handler is d2_RunChatConsole."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateQuickChatOverlay()",
+      "doc": "Per frame update."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No box",
+      "doc": "d2_QuickChatFormId is -1."
+    },
+    {
+      "id": "shown",
+      "label": "Chat line shown",
+      "doc": "The form misc\\quickchat shows the text of lb_QuickChatBuffer."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "shown",
+      "event": "update",
+      "guard": "recent && !console_open",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterForm",
+        "io_AppendText"
+      ],
+      "doc": "A fresh chat line exists: the box is loaded and filled.",
+      "src": "d2_UpdateQuickChatOverlay.c:45"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "update",
+      "guard": "recent && !console_open",
+      "calls": [
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The box is refilled with the current buffer.",
+      "src": "d2_UpdateQuickChatOverlay.c:51"
+    },
+    {
+      "from": "shown",
+      "to": "none",
+      "event": "update",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The line is old or the console was opened: the box is destroyed.",
+      "src": "d2_UpdateQuickChatOverlay.c:59"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "update",
+      "doc": "No chat line arrived in the last moments or the full chat console is open, so no box appears.",
+      "src": "d2_UpdateQuickChatOverlay.c:56"
+    }
+  ],
+  "notes": [
+    "GOLD frees the window slot with d2_FreeWindowSlot instead of d2_DestroyForm.",
+    "d2_QuickChatLastTick starts at -1 (never)."
+  ]
+}

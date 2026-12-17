@@ -1,0 +1,242 @@
+{
+  "id": "game-rules-overview",
+  "title": "Game rules overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "The rules that move the world: rounds and time, people and dynasties, buildings and the market, crimes and privileges, fights, tavern games and missions.",
+  "sources": [
+    {
+      "function": "gm_UpdateAmbientAnimals",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateAmbientAnimals.c",
+      "module": "GOLDTL",
+      "va": "0x004bbd70",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c",
+      "function": "gm_HandleAllianceCommand",
+      "module": "GOLDTL",
+      "va": "0x00549c50",
+      "basis": "source"
+    },
+    {
+      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
+      "module": "GOLDTL",
+      "va": "0x00487970",
+      "basis": "source"
+    },
+    {
+      "function": "gm_TryRecordCrime",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryRecordCrime.c",
+      "module": "GOLDTL",
+      "va": "0x004f4f60",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleCannonAimInput",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
+      "module": "GOLDTL",
+      "va": "0x00536740",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_StepCardGameRound.c",
+      "function": "gm_StepCardGameRound",
+      "module": "GOLDDETL",
+      "va": "0x00495950",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_DispatchDebugMode.c",
+      "function": "gm_DispatchDebugMode",
+      "module": "GOLDTL",
+      "va": "0x005365d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-map-game-rules-time",
+      "label": "Rounds, time and weather",
+      "doc": "A game minute, day or round passes: Rounds, time and weather."
+    },
+    {
+      "id": "to-map-game-rules-people",
+      "label": "People and dynasties",
+      "doc": "A fact about a person changes: People and dynasties."
+    },
+    {
+      "id": "to-map-game-rules-economy",
+      "label": "Buildings, goods and the market",
+      "doc": "A building, its stock or a price is updated: Buildings, goods and the market."
+    },
+    {
+      "id": "to-map-game-rules-law",
+      "label": "Crimes, privileges and laws",
+      "doc": "A deed, a privilege or a law is checked: Crimes, privileges and laws."
+    },
+    {
+      "id": "to-map-game-rules-combat",
+      "label": "Fights and movement",
+      "doc": "A fight or a movement order runs: Fights and movement."
+    },
+    {
+      "id": "to-map-game-rules-games",
+      "label": "Tavern games",
+      "doc": "The player sits down at a tavern game: Tavern games."
+    },
+    {
+      "id": "to-map-game-rules-missions",
+      "label": "Missions, scripts and debug keys",
+      "doc": "A mission, a script command or a debug key is checked: Missions, scripts and debug keys."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "map-game-rules-time",
+      "label": "Rounds, time and weather",
+      "doc": "Rounds, time and weather: the 10 machines of this part of the game and what activates them. A game minute, day or round passes, and the matching machine takes over.",
+      "machine": "map-game-rules-time"
+    },
+    {
+      "id": "map-game-rules-people",
+      "label": "People and dynasties",
+      "doc": "People and dynasties: the 9 machines of this part of the game and what activates them. A fact about a person changes, and the matching machine takes over.",
+      "machine": "map-game-rules-people"
+    },
+    {
+      "id": "map-game-rules-economy",
+      "label": "Buildings, goods and the market",
+      "doc": "Buildings, goods and the market: the 6 machines of this part of the game and what activates them. A building, its stock or a price is updated, and the matching machine takes over.",
+      "machine": "map-game-rules-economy"
+    },
+    {
+      "id": "map-game-rules-law",
+      "label": "Crimes, privileges and laws",
+      "doc": "Crimes, privileges and laws: the 3 machines of this part of the game and what activates them. A deed, a privilege or a law is checked, and the matching machine takes over.",
+      "machine": "map-game-rules-law"
+    },
+    {
+      "id": "map-game-rules-combat",
+      "label": "Fights and movement",
+      "doc": "Fights and movement: the 4 machines of this part of the game and what activates them. A fight or a movement order runs, and the matching machine takes over.",
+      "machine": "map-game-rules-combat"
+    },
+    {
+      "id": "map-game-rules-games",
+      "label": "Tavern games",
+      "doc": "Tavern games: the 3 machines of this part of the game and what activates them. The player sits down at a tavern game, and the matching machine takes over.",
+      "machine": "map-game-rules-games"
+    },
+    {
+      "id": "map-game-rules-missions",
+      "label": "Missions, scripts and debug keys",
+      "doc": "Missions, scripts and debug keys: the 4 machines of this part of the game and what activates them. A mission, a script command or a debug key is checked, and the matching machine takes over.",
+      "machine": "map-game-rules-missions"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "map-game-rules-time",
+      "event": "to-map-game-rules-time",
+      "doc": "A game minute, day or round passes."
+    },
+    {
+      "from": "map-game-rules-time",
+      "to": "idle",
+      "event": "done",
+      "doc": "Rounds, time and weather has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-people",
+      "event": "to-map-game-rules-people",
+      "doc": "A fact about a person changes."
+    },
+    {
+      "from": "map-game-rules-people",
+      "to": "idle",
+      "event": "done",
+      "doc": "People and dynasties has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-economy",
+      "event": "to-map-game-rules-economy",
+      "doc": "A building, its stock or a price is updated."
+    },
+    {
+      "from": "map-game-rules-economy",
+      "to": "idle",
+      "event": "done",
+      "doc": "Buildings, goods and the market has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-law",
+      "event": "to-map-game-rules-law",
+      "doc": "A deed, a privilege or a law is checked."
+    },
+    {
+      "from": "map-game-rules-law",
+      "to": "idle",
+      "event": "done",
+      "doc": "Crimes, privileges and laws has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-combat",
+      "event": "to-map-game-rules-combat",
+      "doc": "A fight or a movement order runs."
+    },
+    {
+      "from": "map-game-rules-combat",
+      "to": "idle",
+      "event": "done",
+      "doc": "Fights and movement has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-games",
+      "event": "to-map-game-rules-games",
+      "doc": "The player sits down at a tavern game."
+    },
+    {
+      "from": "map-game-rules-games",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tavern games has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-game-rules-missions",
+      "event": "to-map-game-rules-missions",
+      "doc": "A mission, a script command or a debug key is checked."
+    },
+    {
+      "from": "map-game-rules-missions",
+      "to": "idle",
+      "event": "done",
+      "doc": "Missions, scripts and debug keys has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

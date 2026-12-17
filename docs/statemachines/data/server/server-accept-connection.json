@@ -1,0 +1,231 @@
+{
+  "id": "server-accept-connection",
+  "title": "srv_AcceptConnections",
+  "level": 3,
+  "parent": "server-lobby-loop",
+  "subsystem": "server",
+  "kind": "sequence",
+  "summary": "Accepts at most one pending TCP connection per call and prepares a connection slot. The first slot with a zero flag word is used. When all 8 are taken the ninth (overflow) slot is used if it is free.",
+  "stateVar": "slot flag word (0 = free), srv_OverflowConnectionFlags",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "listen_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "srv_ListenSocket is not -1."
+    },
+    {
+      "name": "free_index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Index of the first slot whose flag word is 0. 8 means none."
+    },
+    {
+      "name": "overflow_busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "srv_OverflowConnectionFlags is not 0."
+    },
+    {
+      "name": "accept_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "accept() returned a socket. The listen socket is non blocking, so -1 is the normal result when nothing is pending."
+    },
+    {
+      "name": "slot",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 8,
+      "doc": "Slot index that was set up. 8 is the overflow slot."
+    },
+    {
+      "name": "flags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag word written to the slot."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-1": "nothing accepted",
+        "1": "accepted socket"
+      },
+      "doc": "Return value: 1 stands for the accepted socket."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "srv_AcceptConnections()",
+      "doc": "Called once per lobby loop pass."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The lobby loop has not asked for a new connection in this pass."
+    },
+    {
+      "id": "find-slot",
+      "label": "Find free slot",
+      "kind": "choice",
+      "doc": "The server looks for a player seat that nobody occupies."
+    },
+    {
+      "id": "overflow",
+      "label": "No more slots",
+      "doc": "Log \"No more Slots for new Connections!\".",
+      "kind": "choice"
+    },
+    {
+      "id": "accept",
+      "label": "accept()",
+      "kind": "choice",
+      "doc": "The server asks the listen socket for one waiting client."
+    },
+    {
+      "id": "init-slot",
+      "label": "Initialize slot",
+      "doc": "Option 0x1002 and 0x1001 = 0x10000. id = ++srv_ConnectionIdCounter at +4. 0x57 bytes at +0x26420c cleared, id copied there. Socket at +0x14, receive offset +0x14a = 0, send offset +0x14c = 0, word +0x14e = 0x19, deadline +0x150 = GetTickCount() + 0x493e0. Two free lists of 0x2000 nodes of 0x99 bytes are linked (+0x154 incoming, +0x132154 outgoing), list heads at +0x2641f8 and +0x2641fc, queue heads +0x2641f0 and +0x2641f4 = 0.",
+      "kind": "choice"
+    },
+    {
+      "id": "accepted",
+      "label": "Connection accepted",
+      "doc": "Log \"New Connection from a.b.c.d\".",
+      "kind": "final"
+    },
+    {
+      "id": "nothing",
+      "label": "Nothing accepted",
+      "kind": "final",
+      "doc": "No player was added in this pass, either because nobody was waiting or because the server cannot take more."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "nothing",
+      "event": "call",
+      "guard": "!listen_valid",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "server.c:1020",
+      "doc": "Without a listen socket the server cannot take players, so the call gives up at once."
+    },
+    {
+      "from": "idle",
+      "to": "find-slot",
+      "event": "call",
+      "src": "server.c:1024",
+      "doc": "The search for a free player seat starts."
+    },
+    {
+      "from": "find-slot",
+      "to": "accept",
+      "guard": "free_index < 8",
+      "actions": [
+        "slot = free_index"
+      ],
+      "src": "server.c:1036",
+      "doc": "A free seat exists and the new player will get it."
+    },
+    {
+      "from": "find-slot",
+      "to": "overflow",
+      "src": "server.c:1042",
+      "doc": "All eight seats are taken, so the server falls back to the spare slot used to turn clients away."
+    },
+    {
+      "from": "overflow",
+      "to": "nothing",
+      "guard": "overflow_busy",
+      "actions": [
+        "ret = -1"
+      ],
+      "src": "server.c:1043",
+      "doc": "The spare slot is still busy with an earlier refused client, so this client must wait."
+    },
+    {
+      "from": "overflow",
+      "to": "accept",
+      "actions": [
+        "slot = 8"
+      ],
+      "src": "server.c:1046",
+      "doc": "The spare slot is free and takes the client so that it can be answered and dropped."
+    },
+    {
+      "from": "accept",
+      "to": "nothing",
+      "guard": "!accept_ok",
+      "actions": [
+        "ret = -1",
+        "slot = -1"
+      ],
+      "src": "server.c:1051",
+      "doc": "No client was waiting to connect."
+    },
+    {
+      "from": "accept",
+      "to": "init-slot",
+      "calls": [
+        "accept",
+        "setsockopt"
+      ],
+      "src": "server.c:1055",
+      "doc": "A client connected and its socket buffers are sized."
+    },
+    {
+      "from": "init-slot",
+      "to": "accepted",
+      "guard": "slot == 0",
+      "actions": [
+        "flags = 0x2103 | 0x400",
+        "ret = 1"
+      ],
+      "doc": "Slot index 0 becomes the host.",
+      "src": "server.c:1072"
+    },
+    {
+      "from": "init-slot",
+      "to": "accepted",
+      "actions": [
+        "flags = 0x2103",
+        "ret = 1"
+      ],
+      "src": "server.c:1067",
+      "doc": "A normal player seat is prepared and waits for the client's hello."
+    }
+  ],
+  "notes": [
+    "0x2103 = used (0x1), hello expected (0x2), send idle (0x100), not yet joined (0x2000).",
+    "The host flag depends on the slot index only. If slot 0 is free again later, the next connection becomes host.",
+    "The log line \"No more Slots\" is written on every call while all 8 slots are used, also when no connection is pending."
+  ]
+}

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 346" width="420" height="346" role="img" aria-labelledby="t d" data-machine="d3-camera-debug-drag" data-body="0 74 420 272">
+<title id="t">Middle button drag latch of d3_UpdateMouseDragCamera</title><desc id="d">d3_UpdateMouseDragCamera is a second mouse camera routine that only exists in GOLDTL. A latch (d3_CameraDragActive) remembers that the middle button went down; while it is held the camera is moved from mouse deltas, with Tab selecting an alternate motion, and the latch drops when the button is released.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="420" height="346" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · engine3d · 2 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Middle button drag latch of d3_Upd…</text>
+<line class="fa-rule" x1="24" y1="66" x2="194" y2="66"/><line class="fa-rule" x1="226" y1="66" x2="396" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="210.0" cy="66.0" r="7"/><circle cx="210.0" cy="66.0" r="2.4"/><line x1="217.0" y1="66.0" x2="220.0" y2="66.0"/><line x1="214.9" y1="70.9" x2="217.1" y2="73.1"/><line x1="210.0" y1="73.0" x2="210.0" y2="76.0"/><line x1="205.1" y1="70.9" x2="202.9" y2="73.1"/><line x1="203.0" y1="66.0" x2="200.0" y2="66.0"/><line x1="205.1" y1="61.1" x2="202.9" y2="58.9"/><line x1="210.0" y1="59.0" x2="210.0" y2="56.0"/><line x1="214.9" y1="61.1" x2="217.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(36.5,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M315.0,160.0 C315.0,160.0 311.2,182.0 277.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,160.0 C315.0,160.0 311.2,182.0 277.0,204.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M241.0,204.0 C241.0,182.0 241.0,164.5 241.0,149.9 C241.0,135.3 241.0,123.7 241.0,112.3 C241.0,101.0 241.0,90.0 186.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M241.0,204.0 C241.0,182.0 241.0,164.5 241.0,149.9 C241.0,135.3 241.0,123.7 241.0,112.3 C241.0,101.0 241.0,90.0 186.0,68.0"/>
+<rect class="fa-lbg" x="205.0" y="112.0" width="72" height="48" rx="4"/>
+<text class="fa-ev" x="241.0" y="126.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="241.0" y="140.0" text-anchor="middle">[middle]</text>
+<text class="fa-ac" x="241.0" y="154.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M149.0,68.0 C149.0,90.0 149.0,107.5 149.0,122.1 C149.0,136.7 149.0,148.3 149.0,159.7 C149.0,171.0 149.0,182.0 206.0,204.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M149.0,68.0 C149.0,90.0 149.0,107.5 149.0,122.1 C149.0,136.7 149.0,148.3 149.0,159.7 C149.0,171.0 149.0,182.0 206.0,204.0"/>
+<rect class="fa-lbg" x="106.0" y="112.0" width="85" height="48" rx="4"/>
+<text class="fa-ev" x="148.5" y="126.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="148.5" y="140.0" text-anchor="middle">[!middle]</text>
+<text class="fa-ac" x="148.5" y="154.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M112.0,38.7 C102.0,38.7 99.0,42.3 99.0,46.0 C99.0,49.7 102.0,53.3 112.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M112.0,38.7 C102.0,38.7 99.0,42.3 99.0,46.0 C99.0,49.7 102.0,53.3 112.0,53.3"/>
+<rect class="fa-lbg" x="24.0" y="29.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="60.0" y="43.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="60.0" y="57.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M170.0,218.7 C160.0,218.7 157.0,222.3 157.0,226.0 C157.0,229.7 160.0,233.3 170.0,233.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M170.0,218.7 C160.0,218.7 157.0,222.3 157.0,226.0 C157.0,229.7 160.0,233.3 170.0,233.3"/>
+<rect class="fa-lbg" x="82.0" y="209.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="118.0" y="223.0" text-anchor="middle">frame</text>
+<text class="fa-ac" x="118.0" y="237.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<circle class="fa-dot" cx="315" cy="152" r="6"/>
+<g class="fa-state fa-initial" data-id="released">
+<rect x="170" y="204" width="142" height="44" rx="22"/>
+<text x="241" y="231" text-anchor="middle">Not dragging</text>
+</g>
+<g class="fa-state" data-id="dragging">
+<rect x="112" y="24" width="111" height="44" rx="22"/>
+<text x="167.5" y="51" text-anchor="middle">Dragging</text>
+</g>
+</g></svg>

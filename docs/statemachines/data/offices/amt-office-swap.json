@@ -1,0 +1,264 @@
+{
+  "id": "amt-office-swap",
+  "title": "Office swap between two holders",
+  "level": 2,
+  "parent": "offices-overview",
+  "subsystem": "offices",
+  "kind": "protocol",
+  "summary": "A third character makes two office holders of the same group and level exchange their seats. The request costs the initiator 6 of his action points. For the local player the caller waits for the command result.",
+  "sources": [
+    {
+      "function": "amt_SendSameOfficeCommand",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8760",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SwapOfficeOccupants",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004e8810",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SendAndWaitOfficeCommand",
+      "file": "src/Develop/DieGildeAddOn/game/amt_SendAndWaitOfficeCommand.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005d75d0",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_NotifyOfficeSwap",
+      "file": "src/Develop/DieGildeAddOn/game/amt_NotifyOfficeSwap.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x005b2900",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_SwapOfficeHolders",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "SERVER",
+      "va": "0x1000b880",
+      "status": "EXACT"
+    },
+    {
+      "function": "cm_ExSimCommand",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExSimCommand.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004cd750",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "args_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Initiator and both holders are given."
+    },
+    {
+      "name": "both_hold_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "srv_GetEntityOfficeSlot finds an office slot for each of the two."
+    },
+    {
+      "name": "same_group_level",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The role templates of the two offices have the same group (+4) and level (+8)."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 20,
+      "doc": "Action points of the initiator, dword at +0x194."
+    },
+    {
+      "name": "holders_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At execution both slots are found among slots 0 to 29 and their holders exist."
+    },
+    {
+      "name": "initiator_is_local_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Initiator type byte is 6."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of amt_SendAndWaitOfficeCommand: 1 sent or succeeded, 0 refused."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "amt_SendAndWaitOfficeCommand(initiator, a, b)",
+      "doc": "Called from d2_RunGegenspionageDialog for the player and for AI characters."
+    },
+    {
+      "id": "execute",
+      "label": "amt_SwapOfficeOccupants(request)",
+      "doc": "The swap command executes through cm_ExSimCommand."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No swap is requested."
+    },
+    {
+      "id": "precheck",
+      "label": "Client pre-check",
+      "doc": "The two holders must sit in the same office group at the same level.",
+      "kind": "choice"
+    },
+    {
+      "id": "sent",
+      "label": "Swap command sent",
+      "doc": "Request: initiator id, the two slot ids and the cost 6. The local player waits here while the command queue is stepped."
+    },
+    {
+      "id": "exec",
+      "label": "Execution check",
+      "doc": "The initiator must still afford the cost and both holders must still exist.",
+      "kind": "choice"
+    },
+    {
+      "id": "swapped",
+      "label": "Seats exchanged",
+      "doc": "Each holder now holds the other's seat and the initiator paid 6 action points.",
+      "kind": "final"
+    },
+    {
+      "id": "refused",
+      "label": "Refused",
+      "doc": "No seats change and no action points are spent.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "precheck",
+      "event": "request",
+      "doc": "The initiator asks for two holders to trade places.",
+      "src": "aemter.c:1252"
+    },
+    {
+      "from": "precheck",
+      "to": "refused",
+      "guard": "!args_ok || !both_hold_office",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A character is missing or one of the two holds no office.",
+      "src": "aemter.c:1253"
+    },
+    {
+      "from": "precheck",
+      "to": "refused",
+      "guard": "!same_group_level",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "Only seats of the same group and level may be exchanged.",
+      "src": "aemter.c:1261"
+    },
+    {
+      "from": "precheck",
+      "to": "sent",
+      "guard": "initiator_is_local_player",
+      "calls": [
+        "cm_SendSwapOfficeOccupants",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The command is sent and the player's dialog waits for its result.",
+      "src": "aemter.c:1268"
+    },
+    {
+      "from": "precheck",
+      "to": "sent",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "cm_SendSwapOfficeOccupants"
+      ],
+      "doc": "For an AI initiator the command is sent and the caller reports success without waiting.",
+      "src": "aemter.c:1268"
+    },
+    {
+      "from": "sent",
+      "to": "exec",
+      "event": "execute",
+      "doc": "The command runs on all machines.",
+      "src": "aemter.c:1355"
+    },
+    {
+      "from": "exec",
+      "to": "refused",
+      "guard": "points < 6",
+      "actions": [
+        "ret = initiator_is_local_player ? 0 : ret"
+      ],
+      "returns": "0",
+      "doc": "The initiator cannot pay the 6 action points.",
+      "src": "aemter.c:1359"
+    },
+    {
+      "from": "exec",
+      "to": "refused",
+      "guard": "!holders_alive",
+      "actions": [
+        "ret = initiator_is_local_player ? 0 : ret"
+      ],
+      "returns": "0",
+      "doc": "A seat or its holder vanished since the request.",
+      "src": "aemter.c:1369"
+    },
+    {
+      "from": "exec",
+      "to": "swapped",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "amt_NotifyOfficeSwap"
+      ],
+      "returns": "1",
+      "doc": "The two holders exchange office bytes and slots. A holder who is the local player gets text 0x1dcc naming the initiator and the other holder. If no local player is involved all get text 0x1dcd through the local player's message list.",
+      "src": "aemter.c:1390"
+    }
+  ],
+  "notes": [
+    "amt_SendAndWaitOfficeCommand returns cm_GetCommandStatus(handle) != 2 for the local player, so a command status of 2 means the swap was refused.",
+    "The swap changes only +0x166 of both holders and the two slot holder ids. Status, applicant count and the highest office byte +0x167 are not touched.",
+    "The server body amt_SwapOfficeHolders (aemter.c:1275) does the same without the notification.",
+    "The calling dialog is named d2_RunGegenspionageDialog in the sources. Why a counter espionage dialog swaps offices was not followed in the ui slice."
+  ]
+}

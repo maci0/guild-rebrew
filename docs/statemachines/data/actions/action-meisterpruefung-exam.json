@@ -1,0 +1,262 @@
+{
+  "id": "action-meisterpruefung-exam",
+  "title": "Beteiligung (share in a venture): offer, kind 0x55 (HE_EVT_BETEILIGUNG_MSG)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "The player is asked to put 5 percent of the house's wealth into a venture. Kind 0x55 (85), HE_EVT_BETEILIGUNG_MSG (message about taking a share) in he_ActionNames. The code calls the handler Meisterpruefung (master craftsman exam), but the exam runs in kinds 0x24 to 0x26. Once the start time at +0x44 is reached it shows the popup Berufe\\Messagebox_Meisterpruef with text 0x10b4. Accept moves the stake from the house to the city and creates the kind 0x56 action that later pays out twice or half the stake. Decline or the deadline at +0x52 (start + 3 hours) ends the action without payment.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungExam.c",
+      "function": "he_RunMeisterpruefungExam",
+      "module": "GOLDTL",
+      "va": "0x00550980",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitMeisterpruefDialog.c",
+      "function": "he_InitMeisterpruefDialog",
+      "module": "GOLDTL",
+      "va": "0x00550940",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+    },
+    {
+      "name": "slot_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The popup slot pointer at +0x74 is still nonzero in the wait state."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 pays the stake, 1 declines."
+    },
+    {
+      "name": "started",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(gm_GameTime, action+0x44) is not -1: the start time is reached."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) > 0. he_InitMeisterpruefDialog sets +0x52 to the start time plus 3 hours."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestTransferCurrencyNoKill sent f_b0 (the stake) from the house to the city."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefungExam(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "The offer is due or waits for its start time. Computes the stake (wealth * 0.05) into f_b0."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The popup is on screen and the action waits for the player to press a button. The offer lapses three hours after it started."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The offer was accepted, refused or lapsed. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!started",
+      "doc": "The offer is not shown yet because the start time at +0x44 has not come.",
+      "src": "he_RunMeisterpruefungExam.c:57"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!started",
+      "doc": "The popup is not serviced because the start time at +0x44 has not come.",
+      "src": "he_RunMeisterpruefungExam.c:57"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:69",
+      "doc": "No popup could be opened, so the message is dropped and the action ends without asking the player."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "popup_ok",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:75",
+      "doc": "The player is offered a share in a venture for 5 percent of the house's wealth."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "deadline_passed",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:78",
+      "doc": "The player did not answer within three hours. The offer is withdrawn and nothing is paid."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!slot_alive",
+      "doc": "The offer popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened.",
+      "src": "he_RunMeisterpruefungExam.c:84"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || button == -1",
+      "src": "he_RunMeisterpruefungExam.c:87",
+      "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "actions": [
+        "paid = 1"
+      ],
+      "calls": [
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_SendCopyEntityData",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:90",
+      "doc": "The player takes the share: the stake goes from the house to the city and a kind 0x56 action (HE_EVT_BETEILIGUNG, counter 4, code 0x11) is requested that pays out the result later."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:110",
+      "doc": "The player declines the offer. The popup closes and nothing else happens here."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "doc": "Other button values are ignored.",
+      "src": "he_RunMeisterpruefungExam.c:115"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungExam.c:50",
+      "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungExam.c:50",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungExam.c:50",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "In GOLD the accept value is 0 instead of 2 (compile time constant in the source). GOLD 0x005489a0 is 534 bytes, GOLDTL and GOLDDETL 537.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
+  ]
+}

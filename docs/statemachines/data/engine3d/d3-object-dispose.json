@@ -1,0 +1,225 @@
+{
+  "id": "d3-object-dispose",
+  "title": "Scene object dispose sequence",
+  "level": 3,
+  "parent": "map-engine3d-objects",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "d3_DisposeObject releases one scene object: it switches to the object's universe if needed, runs the object's own dispose callback, drops attached effects and animation, unlinks it, recurses into children and unflagged siblings and frees the memory. Each step event is the next phase of the one call.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_DisposeObject.c",
+      "function": "d3_DisposeObject",
+      "module": "GOLDTL",
+      "va": "0x004398d0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_object.c",
+      "function": "d3_CleanupObjectDrawData",
+      "module": "GOLDTL",
+      "va": "0x00439d80",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearObjectDrawRecord.c",
+      "function": "d3_ClearObjectDrawRecord",
+      "module": "GOLD",
+      "va": "0x0043cc90",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_null",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The object pointer is 0."
+    },
+    {
+      "name": "foreign_universe",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The object's universe pointer (+0x20c, GOLD +0x208) differs from d3_ActiveScene."
+    },
+    {
+      "name": "switched",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A context switch was done and must be undone."
+    },
+    {
+      "name": "has_track",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Track animation pointer at +0x1d0 is nonzero."
+    },
+    {
+      "name": "in_list",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 2 of the flag byte at +0x214 (GOLD +0x210)."
+    },
+    {
+      "name": "has_child",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "kinder pointer at +0x200 (GOLD +0x1fc) is nonzero."
+    },
+    {
+      "name": "has_free_sibling",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "naechstes pointer is nonzero and the sibling's flag bit 1 is clear."
+    }
+  ],
+  "events": [
+    {
+      "id": "dispose",
+      "label": "d3_DisposeObject(obj)",
+      "doc": "Game or engine code removes a scene object such as a character model, building part or effect."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The same call continues with its next block; no outside stimulus is involved."
+    }
+  ],
+  "initial": "alive",
+  "states": [
+    {
+      "id": "alive",
+      "label": "Object alive",
+      "doc": "The object exists in a scene and can be drawn, animated and picked."
+    },
+    {
+      "id": "in-universe",
+      "label": "Owning universe selected",
+      "doc": "The scene that owns the object is the current one, so list and resource helpers act on the right scene."
+    },
+    {
+      "id": "callbacks-run",
+      "label": "Own dispose callback run",
+      "doc": "The first pointer of the +0x1ec block is called if set, the +0x1d4 block is freed and a scene kind of 1 is replaced by the stored art value."
+    },
+    {
+      "id": "detached",
+      "label": "Effects and animation dropped",
+      "doc": "Particle or mesh effects attached to the object and its movement animation no longer exist."
+    },
+    {
+      "id": "unlinked",
+      "label": "Removed from lists and aux slots",
+      "doc": "No scene list, shadow slot or other object refers to the object any more."
+    },
+    {
+      "id": "subtree-freed",
+      "label": "Children and siblings disposed",
+      "doc": "The object's children and following siblings were disposed the same way."
+    },
+    {
+      "id": "freed",
+      "label": "Memory freed",
+      "kind": "final",
+      "doc": "The object's memory is returned; any pointer to it is now invalid."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "alive",
+      "to": "alive",
+      "event": "dispose",
+      "guard": "is_null",
+      "doc": "A null pointer is ignored, which lets callers dispose optional objects without checking.",
+      "src": "d3_DisposeObject.c:129"
+    },
+    {
+      "from": "alive",
+      "to": "in-universe",
+      "event": "dispose",
+      "actions": [
+        "switched = foreign_universe"
+      ],
+      "calls": [
+        "d3_SelectSceneContext"
+      ],
+      "doc": "A foreign universe formats 'd3_DisposeObject(): invalid universe by object %s', computes the slot index from the pointer and selects it quietly.",
+      "src": "d3_DisposeObject.c:135"
+    },
+    {
+      "from": "in-universe",
+      "to": "callbacks-run",
+      "event": "step",
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "The object's owner (for example a building binding) is told the object is going away, and its extension block is freed.",
+      "src": "d3_DisposeObject.c:140"
+    },
+    {
+      "from": "callbacks-run",
+      "to": "detached",
+      "event": "step",
+      "calls": [
+        "d3_FreeMeshObject",
+        "d3_FreeObjectAnimation"
+      ],
+      "doc": "Every mesh object in the universe render list whose owner (+0x2e4) is this object is freed. The track animation is freed when has_track is set.",
+      "src": "d3_DisposeObject.c:150"
+    },
+    {
+      "from": "detached",
+      "to": "unlinked",
+      "event": "step",
+      "calls": [
+        "d3_RemoveObjectFromList",
+        "d3_VisitSceneObjects",
+        "d3_CleanupObjectAuxSlots",
+        "m_FreeTracked"
+      ],
+      "doc": "List removal needs in_list. Scene kind 8 clears matching aux slots on all objects matching 0xc0. zusatz_flag bit 1 cleans the object's own aux slots. The +0x1e8 block is freed.",
+      "src": "d3_DisposeObject.c:159"
+    },
+    {
+      "from": "unlinked",
+      "to": "subtree-freed",
+      "event": "step",
+      "calls": [
+        "d3_DisposeObject"
+      ],
+      "doc": "Recursive calls for the child (has_child) and for the next sibling (has_free_sibling).",
+      "src": "d3_DisposeObject.c:172"
+    },
+    {
+      "from": "subtree-freed",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "switched = 0"
+      ],
+      "calls": [
+        "d3snd_StopSourceVoiceSafe",
+        "d3_CleanupObjectDrawData",
+        "m_FreeTracked",
+        "d3_SelectSceneContext"
+      ],
+      "doc": "The sound voice at +0x210 is stopped, draw data is released, the object is freed and the saved context is selected again after a foreign universe.",
+      "src": "d3_DisposeObject.c:178"
+    }
+  ],
+  "notes": [
+    "GOLD (0x0043c7a0) differs: slot stride 0x3e0, effects are freed with d3_DestroyEffect by owner at +0x2e0, the global slot at 0xfb9900 is cleared when it names the object, the +0x960 and +0x964 blocks of the +0x1ec extension are freed, and light nodes are freed (scene kind 6, or kind 5 whose name starts with 'r', plus a visit of mask 0x87) before the kind 8 visit.",
+    "d3_CleanupObjectDrawData releases every draw part and part 3: GOLD calls d3_ClearObjectDrawRecord, the other editions d3_ReleaseObjectResources (d3_object.c:214-224).",
+    "GOLD d3_ClearObjectDrawRecord resets transparency when alpha (+0x190) is below 0xff or bit 1 of +0x192 is set, frees the two tracked buffers, releases each material reference and the list, calls the model's release callback at +0x1e8 and releases up to three animations at +0x84 with stride 0x7c."
+  ]
+}

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 747 297" width="747" height="297" role="img" aria-labelledby="t d" data-machine="ui-d2-contact-einkauf-hotspot" data-body="0 74 747 223">
+<title id="t">Einkauf (purchase) hotspot of foreign buildings</title><desc id="d">Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="747" height="297" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · ui · 2 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Einkauf (purchase) hotspot of foreign buildings</text>
+<line class="fa-rule" x1="24" y1="66" x2="357.5" y2="66"/><line class="fa-rule" x1="389.5" y1="66" x2="723" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="373.5" cy="66.0" r="7"/><circle cx="373.5" cy="66.0" r="2.4"/><line x1="380.5" y1="66.0" x2="383.5" y2="66.0"/><line x1="378.4" y1="70.9" x2="380.6" y2="73.1"/><line x1="373.5" y1="73.0" x2="373.5" y2="76.0"/><line x1="368.6" y1="70.9" x2="366.4" y2="73.1"/><line x1="366.5" y1="66.0" x2="363.5" y2="66.0"/><line x1="368.6" y1="61.1" x2="366.4" y2="58.9"/><line x1="373.5" y1="59.0" x2="373.5" y2="56.0"/><line x1="378.4" y1="61.1" x2="380.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M505.0,191.0 C505.0,191.0 527.0,186.6 549.0,147.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M505.0,191.0 C505.0,191.0 527.0,186.6 549.0,147.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M618.6,114.0 C618.6,104.0 627.3,101.0 636.0,101.0 C644.7,101.0 653.4,104.0 653.4,114.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M618.6,114.0 C618.6,104.0 627.3,101.0 636.0,101.0 C644.7,101.0 653.4,104.0 653.4,114.0"/>
+<rect class="fa-lbg" x="584.0" y="64.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="636.0" y="78.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="636.0" y="92.0" text-anchor="middle">[own_building]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M549.0,136.0 C527.0,136.0 463.5,136.0 410.6,136.0 C357.7,136.0 315.3,136.0 288.7,136.0 C262.0,136.0 251.0,136.0 229.0,108.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M549.0,136.0 C527.0,136.0 463.5,136.0 410.6,136.0 C357.7,136.0 315.3,136.0 288.7,136.0 C262.0,136.0 251.0,136.0 229.0,108.0"/>
+<rect class="fa-lbg" x="273.0" y="118.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="389.0" y="132.0" text-anchor="middle">frame</text>
+<text class="fa-gd" x="389.0" y="146.0" text-anchor="middle">[counter_found &amp;&amp; clicked_counter]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M583.8,114.0 C583.8,50.0 609.9,47.0 636.0,47.0 C662.1,47.0 688.2,50.0 688.2,114.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M583.8,114.0 C583.8,50.0 609.9,47.0 636.0,47.0 C662.1,47.0 688.2,50.0 688.2,114.0"/>
+<rect class="fa-lbg" x="612.0" y="24.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="636.0" y="38.0" text-anchor="middle">frame</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M229.0,94.0 C251.0,94.0 314.5,94.0 367.4,94.0 C420.3,94.0 462.7,94.0 489.3,94.0 C516.0,94.0 527.0,94.0 549.0,125.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M229.0,94.0 C251.0,94.0 314.5,94.0 367.4,94.0 C420.3,94.0 462.7,94.0 489.3,94.0 C516.0,94.0 527.0,94.0 549.0,125.0"/>
+<rect class="fa-lbg" x="341.5" y="83.0" width="95" height="20" rx="4"/>
+<text class="fa-ev" x="389.0" y="97.0" text-anchor="middle">panel-closed</text>
+</g>
+<circle class="fa-dot" cx="497" cy="191" r="6"/>
+<g class="fa-state fa-initial" data-id="watching">
+<rect x="549" y="114" width="174" height="44" rx="22"/>
+<text x="636" y="141" text-anchor="middle">Counter labelled</text>
+</g>
+<g class="fa-state" data-id="panel">
+<rect x="24" y="79" width="205" height="44" rx="22"/>
+<text x="126.5" y="106" text-anchor="middle">Transport panel open</text>
+</g>
+</g></svg>

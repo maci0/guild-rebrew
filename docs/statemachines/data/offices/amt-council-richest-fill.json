@@ -1,0 +1,203 @@
+{
+  "id": "amt-council-richest-fill",
+  "title": "Council offices 0x1c and 0x1d by wealth",
+  "level": 3,
+  "parent": "amt-council-office-reconcile",
+  "subsystem": "offices",
+  "kind": "sequence",
+  "summary": "Gives one of the two council offices 0x1c and 0x1d to the richest owner among two building classes. Only one of the two offices is held at a time. A richer candidate replaces the holder, and the office switches when the candidate belongs to the other class.",
+  "sources": [
+    {
+      "function": "amt_FillOffice0x1c0x1dFromRichest",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004ea620",
+      "status": "RELOC"
+    }
+  ],
+  "variables": [
+    {
+      "name": "found",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 64,
+      "doc": "Buildings of category 4 or 0x10 with an owner other than the city and bit 1 of +0x5a clear."
+    },
+    {
+      "name": "candidates",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 16,
+      "doc": "Distinct owners with profession 1 to 6 (category 4) or 0x28 to 0x2d (category 0x10)."
+    },
+    {
+      "name": "has_holder",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Office 0x1c has a holder, or else office 0x1d has one."
+    },
+    {
+      "name": "richer",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A candidate other than the holder is richer than the holder."
+    },
+    {
+      "name": "same_class",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Profession bytes of holder and candidate differ by less than 6."
+    },
+    {
+      "name": "best_low_class",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The candidate has profession 1 to 6."
+    },
+    {
+      "name": "office",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Office given to the candidate."
+    },
+    {
+      "name": "other_emptied",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The other office got a status 1 command without a character."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "amt_FillOffice0x1c0x1dFromRichest()",
+      "doc": "The wealth based council seats 0x1c and 0x1d are reviewed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No review is running."
+    },
+    {
+      "id": "gate",
+      "label": "Enough buildings",
+      "kind": "choice",
+      "doc": "Checks that the town has enough businesses of the two classes."
+    },
+    {
+      "id": "pick",
+      "label": "Pick by wealth",
+      "kind": "choice",
+      "doc": "The richest candidate is compared with the current holder."
+    },
+    {
+      "id": "done",
+      "label": "Done",
+      "kind": "final",
+      "doc": "The review of seats 0x1c and 0x1d is finished."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "run",
+      "actions": [
+        "office = 0",
+        "other_emptied = 0"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The owners of the two building classes are collected as candidates.",
+      "src": "aemter.c:3664"
+    },
+    {
+      "from": "gate",
+      "to": "done",
+      "guard": "found < 3 || candidates == 0",
+      "doc": "Fewer than three such buildings or no fitting owner: the seats are left as they are.",
+      "src": "aemter.c:3718"
+    },
+    {
+      "from": "gate",
+      "to": "pick",
+      "calls": [
+        "gm_CalcPersonWealth"
+      ],
+      "doc": "Enough candidates exist. Their wealth is compared.",
+      "src": "aemter.c:3752"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "!richer",
+      "doc": "Nobody is richer than the current holder, so nothing changes.",
+      "src": "aemter.c:3760"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "has_holder && same_class",
+      "actions": [
+        "office = best_low_class ? 0x1c : 0x1d"
+      ],
+      "calls": [
+        "amt_NotifyOfficeLost",
+        "amt_NotifyOfficeAppointed",
+        "amt_SendOfficeCommand"
+      ],
+      "doc": "Same class: the candidate gets the office of his class. The messages name the old holder's office byte.",
+      "src": "aemter.c:3764"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "guard": "has_holder",
+      "actions": [
+        "office = best_low_class ? 0x1c : 0x1d",
+        "other_emptied = 1"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeLost",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "Other class: the candidate gets the office of his class and the other office is emptied.",
+      "src": "aemter.c:3776"
+    },
+    {
+      "from": "pick",
+      "to": "done",
+      "actions": [
+        "office = best_low_class ? 0x1c : 0x1d"
+      ],
+      "calls": [
+        "amt_SendOfficeCommand",
+        "amt_NotifyOfficeAppointed"
+      ],
+      "doc": "Both seats were empty. The richest candidate takes the seat of his class and players are told.",
+      "src": "aemter.c:3791"
+    }
+  ],
+  "notes": [
+    "The current holder is the holder of 0x1c when that slot is held, otherwise the holder of 0x1d (aemter.c:3742).",
+    "The commands are status 1 system commands and are not waited for.",
+    "In the same class branch the candidate's office slot is chosen by the candidate's profession, while the notification texts use the old holder's +0x169 byte."
+  ]
+}

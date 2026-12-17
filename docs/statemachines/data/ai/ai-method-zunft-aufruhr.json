@@ -1,0 +1,388 @@
+{
+  "id": "ai-method-zunft-aufruhr",
+  "title": "AI method 0x37 Zunft Aufruhr",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "lifecycle",
+  "summary": "Computer player method 0x37: incite a guild riot (Zunftaufruhr) at a building of a disliked owner. The pick callback checks guild rank and treasury and picks the target. The run callback forwards to gm_ExecZunftAufruhr.",
+  "sources": [
+    {
+      "function": "ai_StartZunftAufruhr",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartZunftAufruhr.c",
+      "module": "GOLDTL",
+      "va": "0x0049fad0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunZunftAufruhr",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunZunftAufruhr.c",
+      "module": "GOLDTL",
+      "va": "0x0049fc30",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "a1",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "tier2_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_CanUpgradeBuildingTier2(entity) == 1."
+    },
+    {
+      "name": "wealth",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "gm_CalcPersonWealth(entity)."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 6, filter 0x807d4190/1, range 0..gm_RandomMod(0x20)+0x20) finds an entity."
+    },
+    {
+      "name": "target_resolved",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById returns a record."
+    },
+    {
+      "name": "members",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Number of entity slots whose +0x16c pointer equals the target."
+    },
+    {
+      "name": "rec_type",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "First byte of the stored argument record at run time."
+    },
+    {
+      "name": "cost",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "max(wealth * 0.01, 160), written to out+0x10."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartZunftAufruhr. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    },
+    {
+      "name": "run_ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_RunZunftAufruhr. Nonzero makes ai_RunSelectedMethod apply the desire effects."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartZunftAufruhr()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    },
+    {
+      "id": "run",
+      "label": "ai_RunZunftAufruhr()",
+      "doc": "ai_RunSelectedMethod calls the run callback with the entity and the two stored 0x18 byte argument records (entity+0x134, entity+0x14c)."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-rank",
+      "label": "Guild rank allows it?",
+      "kind": "choice",
+      "doc": "Only a guild member of sufficient rank can stir up the guild. The rank test is shared with the tier 2 building upgrade."
+    },
+    {
+      "id": "c-cost",
+      "label": "Cost within 22% of treasury?",
+      "kind": "choice",
+      "doc": "Stirring up a riot costs 1% of the actor's wealth, at least 160. The actor spends at most 22% of its treasury on it."
+    },
+    {
+      "id": "c-target",
+      "label": "Target found?",
+      "kind": "choice",
+      "doc": "The actor looks for a building whose owner it dislikes as place for the riot. Ownership mode 6 of the building filter accepts only buildings that have an owner other than the actor."
+    },
+    {
+      "id": "c-resolve",
+      "label": "Target record resolved?",
+      "kind": "choice",
+      "doc": "The id found by the favor search must belong to a live building record."
+    },
+    {
+      "id": "c-members",
+      "label": "Any entity belongs to the target?",
+      "kind": "choice",
+      "doc": "A riot needs people: at least one entity must work in the building (workplace pointer +0x16c)."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x37)",
+      "value": "0x37",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    },
+    {
+      "id": "r-type",
+      "label": "Record type 4?",
+      "kind": "choice",
+      "doc": "The stored request must be the building target record (type 4) written by the pick callback."
+    },
+    {
+      "id": "run-ok",
+      "label": "Executed",
+      "doc": "The run callback reported success, so ai_RunSelectedMethod applies the desire effects of the method."
+    },
+    {
+      "id": "run-failed",
+      "label": "Run failed (returns 0)",
+      "doc": "The run callback returned 0, so no desire effects are applied this turn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftAufruhr.c:47",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftAufruhr.c:47",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftAufruhr.c:47",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-ok",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftAufruhr.c:47",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "run-failed",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0",
+        "run_ret = 0"
+      ],
+      "src": "ai_StartZunftAufruhr.c:47",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "r-type",
+      "event": "run",
+      "src": "ai_RunZunftAufruhr.c:6",
+      "doc": "The decision loop executes the stored method for the entity."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || a1 != 0",
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:56",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-rank",
+      "src": "ai_StartZunftAufruhr.c:56",
+      "doc": "The call is top-level, so the actor checks its guild rank."
+    },
+    {
+      "from": "c-rank",
+      "to": "rejected",
+      "guard": "!tier2_ok",
+      "calls": [
+        "amt_CanUpgradeBuildingTier2"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:62",
+      "doc": "The actor's guild rank is too low."
+    },
+    {
+      "from": "c-rank",
+      "to": "c-cost",
+      "src": "ai_StartZunftAufruhr.c:62",
+      "doc": "The rank is sufficient. Next is the price."
+    },
+    {
+      "from": "c-cost",
+      "to": "rejected",
+      "guard": "max(wealth / 100, 160) > treasury * 22 / 100",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:66",
+      "doc": "The riot would cost more than the actor is willing to spend."
+    },
+    {
+      "from": "c-cost",
+      "to": "c-target",
+      "src": "ai_StartZunftAufruhr.c:66",
+      "doc": "The actor can afford it and looks for a target."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "guard": "!target_found",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:72",
+      "doc": "No suitable target exists among the entities the actor knows, so the plan is dropped."
+    },
+    {
+      "from": "c-target",
+      "to": "c-resolve",
+      "src": "ai_StartZunftAufruhr.c:72",
+      "doc": "A target id was found and is now resolved to its record."
+    },
+    {
+      "from": "c-resolve",
+      "to": "rejected",
+      "guard": "!target_resolved",
+      "calls": [
+        "gm_ResolveEntityById"
+      ],
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:76",
+      "doc": "The target no longer exists."
+    },
+    {
+      "from": "c-resolve",
+      "to": "c-members",
+      "src": "ai_StartZunftAufruhr.c:76",
+      "doc": "The target exists. The actor checks that someone belongs to it."
+    },
+    {
+      "from": "c-members",
+      "to": "rejected",
+      "guard": "members == 0",
+      "returns": "0",
+      "src": "ai_StartZunftAufruhr.c:85",
+      "doc": "Nobody belongs to the target, so a riot would hit no one."
+    },
+    {
+      "from": "c-members",
+      "to": "selected",
+      "actions": [
+        "cost = max(wealth / 100, 160)",
+        "ret = 0x37"
+      ],
+      "doc": "The character will stir up a riot at the chosen building, where people work who can riot. out = {type 4, +4 target id, +0x10 cost}.",
+      "src": "ai_StartZunftAufruhr.c:88"
+    },
+    {
+      "from": "r-type",
+      "to": "run-ok",
+      "guard": "rec_type == 4",
+      "actions": [
+        "run_ret = 0x37"
+      ],
+      "calls": [
+        "gm_ExecZunftAufruhr"
+      ],
+      "returns": "0x37",
+      "doc": "Message {2, target id, cost}.",
+      "src": "ai_RunZunftAufruhr.c:11"
+    },
+    {
+      "from": "r-type",
+      "to": "run-failed",
+      "returns": "0",
+      "src": "ai_RunZunftAufruhr.c:17",
+      "doc": "The stored request is not a riot target, so nothing is done."
+    }
+  ],
+  "notes": [
+    "ai_StartZunftAufruhr.c also contains ai_RunZunftPreismanipulation, modelled in ai-start-zunft-preismanipulation.",
+    "The guards use integer arithmetic in place of the float products 0.01f and 0.22f."
+  ]
+}

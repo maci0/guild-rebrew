@@ -1,0 +1,122 @@
+{
+  "id": "ui-d2-kirche-altar-menu",
+  "title": "Kirche altar menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu at the Kirche (church) altar. Each frame it registers contact_TOP5 and contact_ABLASS and routes a click to the top 5 list or the Ablass (indulgence) dialog.",
+  "sources": [
+    {
+      "function": "d2_RunKircheAltarMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunKircheAltarMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005ace20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowKircheTop5",
+        "2": "d2_RunAblassDialog"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKircheAltarMenu(building, msg)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "click-top5",
+      "label": "Click contact_TOP5",
+      "doc": "The player clicks the contact_TOP5 hotspot at the altar."
+    },
+    {
+      "id": "click-ablass",
+      "label": "Click contact_ABLASS",
+      "doc": "The player clicks the contact_ABLASS (indulgence) hotspot at the altar."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The player is not in this room view. The menu function has not been called."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The player stands at the church altar and can click the top 5 list or the Ablass (indulgence) hotspot. Frame mask 0x67fff."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player has left the altar."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "opened = 0"
+      ],
+      "src": "d2_RunKircheAltarMenu.c:17",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The player walks up to the altar and the hotspot list is cleared."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-top5",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunKircheAltarMenu.c:23",
+      "calls": [
+        "d2_ShowKircheTop5"
+      ],
+      "doc": "The player clicks the top 5 hotspot and the church ranking list is shown."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ablass",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunKircheAltarMenu.c:26",
+      "calls": [
+        "d2_RunAblassDialog"
+      ],
+      "doc": "The player clicks the Ablass hotspot and the indulgence dialog opens."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "src": "d2_RunKircheAltarMenu.c:18",
+      "doc": "The player leaves the room or the frame loop is ended from outside. The menu function returns to its caller."
+    }
+  ]
+}

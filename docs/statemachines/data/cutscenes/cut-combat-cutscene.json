@@ -1,0 +1,373 @@
+{
+  "id": "cut-combat-cutscene",
+  "title": "Combat cutscene (Kampf) main sequence",
+  "level": 2,
+  "parent": "cutscenes-overview",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Runs one fight between two parties (cart raid, building attack or ambush), registered as cutscene type 3. It checks that both sides still exist, then either resolves the fight by a strength roll when cutscenes are skipped, or loads the arena, plays the intro flight, asks the players, runs two turn rounds (handshake and real-time battle) and shows the ending.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c",
+      "function": "cut_RunCombatCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d77e0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunCombatFlightOutro.c",
+      "function": "cut_RunCombatFlightOutro",
+      "module": "GOLDTL",
+      "va": "0x004d2f10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "participants_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "1 when the target building still exists, party one still has at least one living fighter in its list (+0xc0) and, for a cart raid, every listed cart still exists and carries goods."
+    },
+    {
+      "name": "skip_mode",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_SkipMode. Set when cutscenes are not shown (the fight does not involve the local view); the fight is then decided by a dice roll without loading the arena."
+    },
+    {
+      "name": "flags",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Fight type byte at cutscene +0x7c. Bits are tested one at a time.",
+      "min": 0,
+      "max": 15,
+      "values": {
+        "1": "cart raid (Ueberfall on a cart train)",
+        "2": "attack on a building",
+        "4": "ambush at the mountain pass",
+        "8": "cart raid happens inside the town"
+      }
+    },
+    {
+      "name": "night_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Word next to cut_CombatAttackerEntity (edition specific offset). When set the arena uses lighting preset 2 instead of the current daylight. Exact meaning (night fight) is inferred."
+    },
+    {
+      "name": "cancelled",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatCancelledEntity is nonzero: one party gave up or lost during the battle."
+    },
+    {
+      "name": "resolved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_CombatResolved: the fight ended before the battle, because the aggressor walked away or the victim bought itself free in the start dialog."
+    },
+    {
+      "name": "plundered",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cut_PlunderedAmount, the money value of the goods handed over in the start dialog. 0 nothing, negative when the hand-over produced no goods.",
+      "min": -1,
+      "max": 100000
+    },
+    {
+      "name": "raider_is_human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Party one's entity kind byte (+2) is 6, the kind used for a human player on this machine."
+    },
+    {
+      "name": "one_wins_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Skip mode only: summed strength of party one's fighters plus a 0..29 roll beats party two's sum plus its own roll."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "How the cutscene ended.",
+      "values": {
+        "0": "not finished",
+        "1": "rejected, nothing happened",
+        "2": "auto resolved without arena",
+        "3": "battle fought, end cutscene shown",
+        "4": "ended in the start dialog"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "advance",
+      "label": "next phase",
+      "doc": "The blocking call of the current phase returns."
+    }
+  ],
+  "initial": "validate",
+  "states": [
+    {
+      "id": "validate",
+      "label": "Validate participants",
+      "doc": "Dead fighters are removed from both team lists and the carts and target building are checked.",
+      "kind": "choice"
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The fight cannot take place any more; nothing is shown or changed.",
+      "kind": "final"
+    },
+    {
+      "id": "auto-resolve",
+      "label": "Auto resolve",
+      "doc": "Without a visible cutscene every living fighter loses 0 to 180 health and the side with the higher strength total plus dice wins. Both sides' gear wears."
+    },
+    {
+      "id": "auto-done",
+      "label": "Auto resolved",
+      "doc": "Spoils are applied: a winning aggressor takes over and sells the building's assets (building attack) or plunders the carts in full (cart raid). An ambush (flag 4) has no spoils.",
+      "kind": "final"
+    },
+    {
+      "id": "arena-setup",
+      "label": "Load arena",
+      "doc": "The battle scenario, sounds, fighters and carts are loaded.",
+      "machine": "cut-battle-arena-setup"
+    },
+    {
+      "id": "intro",
+      "label": "Intro flight",
+      "doc": "Battle music starts and the camera flies over the arena.",
+      "machine": "cut-gfx-combat-intro"
+    },
+    {
+      "id": "start-dialog",
+      "label": "Start dialog",
+      "doc": "The players are asked whether they really fight; a raided cart owner may offer goods instead.",
+      "machine": "cut-combat-start-dialog"
+    },
+    {
+      "id": "round1",
+      "label": "Turn round 1 (handshake)",
+      "doc": "First pass over all participants. With turn counter 0 the per-player handler only records whether the fight is still on.",
+      "machine": "cut-combat-turn-round"
+    },
+    {
+      "id": "round2",
+      "label": "Turn round 2 (battle)",
+      "doc": "Second pass. The per-player handler now runs the real-time tactical battle.",
+      "machine": "cut-combat-tactical-loop"
+    },
+    {
+      "id": "ending",
+      "label": "Pick ending",
+      "doc": "Decides which ending the players see.",
+      "kind": "choice"
+    },
+    {
+      "id": "end-cutscene",
+      "label": "End cutscene and outro",
+      "doc": "Floating damage texts are removed, the result screen is shown and the camera flies out."
+    },
+    {
+      "id": "plunder-msg",
+      "label": "Plunder message",
+      "doc": "A human aggressor reads how much the bought-off raid brought in."
+    },
+    {
+      "id": "cleanup",
+      "label": "Clean up",
+      "doc": "The arena, units and sound banks are released.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "validate",
+      "to": "rejected",
+      "guard": "!participants_ok",
+      "actions": [
+        "outcome = 1"
+      ],
+      "src": "cut_RunCombatCutscene.c:145",
+      "doc": "A cart is gone or empty, the building is gone or the aggressor has no fighter left."
+    },
+    {
+      "from": "validate",
+      "to": "auto-resolve",
+      "guard": "skip_mode",
+      "src": "cut_RunCombatCutscene.c:148",
+      "doc": "The cutscene is not shown, so the fight is rolled."
+    },
+    {
+      "from": "validate",
+      "to": "arena-setup",
+      "calls": [
+        "cut_SetupBattleArena",
+        "cut_RefreshCombatContextCharacters"
+      ],
+      "src": "cut_RunCombatCutscene.c:149",
+      "doc": "The fight is shown. The arena timer is set to 200 and the fight is marked active."
+    },
+    {
+      "from": "auto-resolve",
+      "to": "auto-done",
+      "event": "advance",
+      "actions": [
+        "outcome = 2"
+      ],
+      "calls": [
+        "gm_CalcCombatStrength",
+        "gm_ApplyEntityHealthDelta",
+        "gm_CheckCombatGearWear",
+        "gm_TransferAndSellAssets",
+        "cut_PlunderBuildingCarts"
+      ],
+      "src": "cut_RunCombatCutscene.c:229",
+      "doc": "Rolls the winner and hands out the spoils if party one won."
+    },
+    {
+      "from": "arena-setup",
+      "to": "intro",
+      "event": "advance",
+      "calls": [
+        "cut_PlaceCombatTeamAtDummies",
+        "cut_RunGfxCutscene"
+      ],
+      "src": "cut_RunCombatCutscene.c:153",
+      "doc": "Both teams are placed on their start markers and the intro begins."
+    },
+    {
+      "from": "intro",
+      "to": "start-dialog",
+      "event": "advance",
+      "calls": [
+        "d3_BlendSceneLightingPreset",
+        "d3_UpdateDaylightPhase",
+        "cut_RunCombatStartDialog"
+      ],
+      "src": "cut_RunCombatCutscene.c:156",
+      "doc": "Lighting is set (preset 2 when the night flag is set, else current daylight), the result flags are cleared and the start dialog opens."
+    },
+    {
+      "from": "start-dialog",
+      "to": "round1",
+      "event": "advance",
+      "calls": [
+        "cut_SetRandSeed",
+        "cut_RunTurnRound"
+      ],
+      "src": "cut_RunCombatCutscene.c:166",
+      "doc": "The random seed saved at entry is restored so all machines roll alike."
+    },
+    {
+      "from": "round1",
+      "to": "round2",
+      "event": "advance",
+      "guard": "!cancelled && !resolved",
+      "calls": [
+        "cut_RunTurnRound"
+      ],
+      "src": "cut_RunCombatCutscene.c:170",
+      "doc": "Nobody gave up and the dialog did not end the fight, so the battle round runs."
+    },
+    {
+      "from": "round1",
+      "to": "ending",
+      "event": "advance",
+      "src": "cut_RunCombatCutscene.c:170",
+      "doc": "The fight was already ended; the battle round is skipped."
+    },
+    {
+      "from": "round2",
+      "to": "ending",
+      "event": "advance",
+      "src": "cut_RunCombatCutscene.c:173",
+      "doc": "The battle is over."
+    },
+    {
+      "from": "ending",
+      "to": "end-cutscene",
+      "guard": "!resolved",
+      "calls": [
+        "d2_DestroyElement",
+        "d2_ShowCombatEndCutscene",
+        "cut_RunCombatFlightOutro"
+      ],
+      "src": "cut_RunCombatCutscene.c:173",
+      "doc": "A battle was fought to the end."
+    },
+    {
+      "from": "ending",
+      "to": "plunder-msg",
+      "guard": "plundered != 0 && raider_is_human",
+      "calls": [
+        "d2_ShowMessageBox"
+      ],
+      "src": "cut_RunCombatCutscene.c:185",
+      "doc": "The victim paid off a human aggressor. Text 0x1144 or 0x1145 names the amount (0x1145 when a query for object type 0x116 in the victim's building succeeds), 0x1146 is used when nothing was gained."
+    },
+    {
+      "from": "ending",
+      "to": "cleanup",
+      "actions": [
+        "outcome = 4"
+      ],
+      "calls": [
+        "cut_CleanupCombatScene"
+      ],
+      "src": "cut_RunCombatCutscene.c:204",
+      "doc": "Ended in the dialog with nothing to report."
+    },
+    {
+      "from": "end-cutscene",
+      "to": "cleanup",
+      "event": "advance",
+      "actions": [
+        "outcome = 3"
+      ],
+      "calls": [
+        "msx_StopAmbientTrack",
+        "evt_RunScript",
+        "cut_CleanupCombatScene"
+      ],
+      "src": "cut_RunCombatFlightOutro.c:18",
+      "doc": "The ambient battle track is stopped, the outro script cutscenes\\kampf\\Kampf_outro_flug.esc is played and the scene is torn down."
+    },
+    {
+      "from": "plunder-msg",
+      "to": "cleanup",
+      "event": "advance",
+      "actions": [
+        "outcome = 4"
+      ],
+      "calls": [
+        "cut_CleanupCombatScene"
+      ],
+      "src": "cut_RunCombatCutscene.c:204",
+      "doc": "The message box is closed."
+    }
+  ],
+  "notes": [
+    "Symbol names and roles disagree: cut_CombatDefenderEntity is the party at cutscene +0x34 whose team list is +0xc0, spawns at dummy_OFFENSE_ENTRY and receives the plunder, so it acts as the aggressor. cut_CombatAttackerEntity (+0x38, team list +0x80, dummy_DEFENSE_ENTRY) is the party under attack. The machines call them party one (aggressor) and party two (attacked).",
+    "GOLDTL is the documented edition. GOLD and GOLDDETL use other offsets for the arena timer, team dummy tables and the night flag (CUT_*_OFS macros) but the same sequence.",
+    "In skip mode the second gear wear loop looks up list_a[i] while testing list_b[i] (cut_RunCombatCutscene.c:243). The function is RELOC in GOLDTL, so this is the shipped behavior.",
+    "The outro script name and the exact text of ids 0x1144 to 0x1146 were not read from the string tables.",
+    "cut_NotifyCombatCutscene (the type 3 check callback that mails both parties, NEAR_MATCHING in GOLDTL) is not modelled here."
+  ]
+}

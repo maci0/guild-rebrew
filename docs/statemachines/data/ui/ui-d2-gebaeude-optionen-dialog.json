@@ -1,0 +1,682 @@
+{
+  "id": "ui-d2-gebaeude-optionen-dialog",
+  "title": "Gebaeude options panel",
+  "level": 2,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Options panel of a Gebaeude (building). The owner or user gets the management options, a stranger gets purchase options. Each option opens its own dialog; three options ask a yes or no question and act directly.",
+  "stateVar": "d2_CurrentElementId against the option handles",
+  "sources": [
+    {
+      "function": "d2_RunGebaeudeOptionenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunGebaeudeOptionenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c3f10",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_change",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building state flag 0x400."
+    },
+    {
+      "name": "tutorial_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag for the viewer's side."
+    },
+    {
+      "name": "owns",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x25 (owner slot) is the local player."
+    },
+    {
+      "name": "runs",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field +0x27 (user slot) is the local player."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "gm_GetBuildingTypeCategory(type)."
+    },
+    {
+      "name": "for_sale",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State flag 0x2: the building is on sale."
+    },
+    {
+      "name": "sale_offer",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A Handlung of type 0x1b exists for this building (stranger view of a building on sale)."
+    },
+    {
+      "name": "offer_blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State flag 0x200: the stranger's first item is disabled."
+    },
+    {
+      "name": "locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State flag 0x4: tech tree, sell, renovate and the 0x17a6 item are disabled."
+    },
+    {
+      "name": "upgrading",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "State flag 0x40: the upgrade item is disabled."
+    },
+    {
+      "name": "has_rooms",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Prototype byte +0x21 is above 1."
+    },
+    {
+      "name": "burning",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A fire Handlung (type 0x4f) exists for this building."
+    },
+    {
+      "name": "net_lock",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of the low byte of gm_ClientModeFlags. Blocks the options that change ownership or cost money."
+    },
+    {
+      "name": "can_build",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanBuildBuildingType(type, local player) == 1."
+    },
+    {
+      "name": "cash_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_AccumulateTyped2(local player) is above the asking price at +0xb0 of the sale Handlung."
+    },
+    {
+      "name": "confirm",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Answer to the yes or no message box."
+    },
+    {
+      "name": "cheat",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_AllEntitiesControllable."
+    },
+    {
+      "name": "renamed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The name edit field exists, so the name is written back on close."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunGebaeudeOptionenDialog(building)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-tech",
+      "label": "Tech tree item (text 0x17ac)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-sell",
+      "label": "Sell item (text 0x17a4)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-renovate",
+      "label": "Renovate item (text 0x17a5)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-offer",
+      "label": "Stranger's first item (text 0x17ad)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-sale",
+      "label": "Sale status item (text 0x17a7)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-rooms",
+      "label": "Rooms item (text 0x17a8)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-upgrade",
+      "label": "Upgrade item (text 0x17ab)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-fire",
+      "label": "Extinguish item (text 0x17b0)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-effects",
+      "label": "Button action with no current element",
+      "doc": "A button action arrives while d2_CurrentElementId is -1."
+    },
+    {
+      "id": "click-wohnsitz",
+      "label": "Residence item (text 0x17a9)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-demolish",
+      "label": "Item with text 0x17a6",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-buy",
+      "label": "Buy item (text 0x17aa)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-return",
+      "label": "Return item (text 0x17af)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "click-take",
+      "label": "Debug item (text 0x1ba7)",
+      "doc": "The player clicks this control of the dialog."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released with no control selected",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "building-gone",
+      "label": "Flag 0x400 set or gm_SearchTable67 fails",
+      "doc": "The building enters construction or demolition or leaves the building table while the panel is open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not open",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-pre",
+      "label": "May open?",
+      "kind": "choice",
+      "doc": "A building under construction or demolition (flag 0x400) has no panel, and the tutorial can block it."
+    },
+    {
+      "id": "refused",
+      "label": "Not opened",
+      "kind": "final",
+      "doc": "No panel appears."
+    },
+    {
+      "id": "panel",
+      "label": "Option list",
+      "doc": "Parchment panel with the owner, mood and value of the building and the options that fit the viewer. The list is rebuilt when the building flags or the fire state change."
+    },
+    {
+      "id": "in-tech",
+      "label": "d2_RunTechTreeDialog",
+      "doc": "The tech tree of the building is open. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-sell",
+      "label": "d2_ShowSellGebaeudeDialog",
+      "doc": "The owner is putting the building up for sale. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-renovate",
+      "label": "d2_ShowRenovationDialog",
+      "doc": "The renovation dialog is open. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-offer",
+      "label": "d2_RunSellGebaeudeDialog",
+      "doc": "A dialog about acquiring someone else's building is open. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-sale",
+      "label": "d2_ShowGebaeudeSaleDialog",
+      "doc": "The running sale of the building is shown. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-rooms",
+      "label": "d2_RunRoomUpgradeDialog",
+      "doc": "The room extension dialog is open. The panel is hidden meanwhile."
+    },
+    {
+      "id": "in-upgrade",
+      "label": "d2_RunBuildingUpgradeDialog",
+      "doc": "The upgrade check chain runs. The panel is hidden meanwhile.",
+      "machine": "ui-d2-building-upgrade-dialog"
+    },
+    {
+      "id": "in-fire",
+      "label": "d2_RunFireExtinguishDialog",
+      "doc": "The fire fighting dialog is open. The panel is hidden meanwhile.",
+      "machine": "ui-d2-fire-extinguish-dialog"
+    },
+    {
+      "id": "in-effects",
+      "label": "d2_ShowTechTreeEffects",
+      "doc": "The list of active tech effects is shown. The panel is hidden meanwhile."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The panel is gone. If the name field existed, its text was sent as the new building name."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-pre",
+      "event": "open",
+      "actions": [
+        "renamed = 0"
+      ],
+      "doc": "The player opens the options of a building.",
+      "src": "0x005c3f80"
+    },
+    {
+      "from": "c-pre",
+      "to": "refused",
+      "guard": "in_change || !tutorial_ok",
+      "calls": [
+        "d2_TutorialAllowsFlag"
+      ],
+      "doc": "The building cannot be handled now. The tutorial flag is 0x100 for own buildings and 0x4000 for others.",
+      "src": "0x005c3f9a"
+    },
+    {
+      "from": "c-pre",
+      "to": "panel",
+      "actions": [
+        "renamed = owns"
+      ],
+      "calls": [
+        "gm_GetBuildingTypeCategory",
+        "d2_LoadForm",
+        "gm_CalculateGebaeudeValue",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The panel opens. For a foreign building on sale the sale Handlung (type 0x1b) is looked up.",
+      "src": "0x005c3ffd"
+    },
+    {
+      "from": "panel",
+      "to": "in-tech",
+      "event": "click-tech",
+      "guard": "(owns || runs) && !locked",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunTechTreeDialog"
+      ],
+      "doc": "The owner opens the tech tree. Not offered for prototype kinds 3 and 0x21.",
+      "src": "0x005c454c"
+    },
+    {
+      "from": "panel",
+      "to": "in-sell",
+      "event": "click-sell",
+      "guard": "(owns || runs) && mode != 2 && !for_sale && !locked && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowSellGebaeudeDialog"
+      ],
+      "doc": "The owner wants to sell the building.",
+      "src": "0x005c457b"
+    },
+    {
+      "from": "panel",
+      "to": "in-renovate",
+      "event": "click-renovate",
+      "guard": "(owns || runs) && !locked && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowRenovationDialog"
+      ],
+      "doc": "The owner wants to repair the building.",
+      "src": "0x005c4598"
+    },
+    {
+      "from": "panel",
+      "to": "in-offer",
+      "event": "click-offer",
+      "guard": "!(owns || runs) && mode != 3 && mode != 5 && !sale_offer && !offer_blocked && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunSellGebaeudeDialog"
+      ],
+      "doc": "A stranger starts a purchase request for a building that is not on sale. Not offered for prototype kind 1.",
+      "src": "0x005c45b5"
+    },
+    {
+      "from": "panel",
+      "to": "in-sale",
+      "event": "click-sale",
+      "guard": "(owns || runs) && mode != 2 && for_sale && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowGebaeudeSaleDialog"
+      ],
+      "doc": "The owner looks at the running sale.",
+      "src": "0x005c45d2"
+    },
+    {
+      "from": "panel",
+      "to": "in-rooms",
+      "event": "click-rooms",
+      "guard": "(owns || runs) && has_rooms && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunRoomUpgradeDialog"
+      ],
+      "doc": "The owner wants to extend the rooms. Offered when the prototype has more than one room.",
+      "src": "0x005c45ef"
+    },
+    {
+      "from": "panel",
+      "to": "in-upgrade",
+      "event": "click-upgrade",
+      "guard": "(owns || runs) && mode != 2 && !upgrading && !net_lock",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunBuildingUpgradeDialog"
+      ],
+      "doc": "The owner wants to raise the building to its next level.",
+      "src": "0x005c464b"
+    },
+    {
+      "from": "panel",
+      "to": "in-fire",
+      "event": "click-fire",
+      "guard": "(owns || runs) && burning",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunFireExtinguishDialog"
+      ],
+      "doc": "The building burns and the owner tries to put the fire out.",
+      "src": "0x005c493f"
+    },
+    {
+      "from": "panel",
+      "to": "in-effects",
+      "event": "click-effects",
+      "calls": [
+        "d2_ShowTechTreeEffects"
+      ],
+      "doc": "The player opens the overview of the effects that the building's upgrades have.",
+      "src": "0x005c481b"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-wohnsitz",
+      "guard": "runs",
+      "calls": [
+        "cm_RequestSetWohnsitz"
+      ],
+      "doc": "The player makes this house the Wohnsitz (residence). Offered for prototype kind 2 when it is not the residence already.",
+      "src": "0x005c4624"
+    },
+    {
+      "from": "panel",
+      "to": "closed",
+      "event": "click-demolish",
+      "guard": "(owns || runs) && mode != 2 && !locked && !net_lock && confirm",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "After the question 0x17c7 is confirmed, message type 0x20 is sent for the building and the panel closes. The option is hidden while flags 0x18 are set; the text suggests giving the building up, the exact effect is not named in this function.",
+      "src": "0x005c4717"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-demolish",
+      "guard": "(owns || runs) && mode != 2 && !locked && !net_lock",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player answers no to the question.",
+      "src": "0x005c4695"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-buy",
+      "guard": "!(owns || runs) && sale_offer && !net_lock && !can_build",
+      "calls": [
+        "gm_CanBuildBuildingType",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player may not own this type of building; message g_14ab294.",
+      "src": "0x005c4759"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-buy",
+      "guard": "!(owns || runs) && sale_offer && !net_lock && cash_ok && confirm",
+      "calls": [
+        "gm_AccumulateTyped2",
+        "d2_ShowModalMessageBox",
+        "gm_BuyBuilding"
+      ],
+      "doc": "The player has more cash than the asking price and confirms question 0x17db, so the building is bought.",
+      "src": "0x005c47f6"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-buy",
+      "guard": "!(owns || runs) && sale_offer && !net_lock",
+      "doc": "Too little cash or the player declined; nothing is bought.",
+      "src": "0x005c4799"
+    },
+    {
+      "from": "panel",
+      "to": "closed",
+      "event": "click-return",
+      "guard": "(owns || runs) && mode == 2 && confirm",
+      "calls": [
+        "d2_ShowModalMessageBox",
+        "cm_RequestMoveCredits",
+        "cm_SendSetGebBesitzer",
+        "cm_RequestChangeAttribute"
+      ],
+      "doc": "The owner hands a category 2 building back to the town for half of the sum of fields +0x65 and +0x69 (question 0x17e3).",
+      "src": "0x005c48d9"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-return",
+      "guard": "(owns || runs) && mode == 2",
+      "doc": "The owner declined the question.",
+      "src": "0x005c48b3"
+    },
+    {
+      "from": "panel",
+      "to": "panel",
+      "event": "click-take",
+      "guard": "cheat",
+      "calls": [
+        "cm_SendSetGebBesitzer"
+      ],
+      "doc": "Debug: the local player becomes owner and user of the building.",
+      "src": "0x005c4849"
+    },
+    {
+      "from": "in-tech",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-sell",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-renovate",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-offer",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-sale",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-rooms",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-upgrade",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-fire",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "in-effects",
+      "to": "panel",
+      "event": "sub-closed",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The nested dialog ended; the panel is shown again and rebuilt.",
+      "src": "0x005c4950"
+    },
+    {
+      "from": "panel",
+      "to": "closed",
+      "event": "right-click",
+      "doc": "The player dismisses the panel. A right click while a control such as the name field is selected does not close.",
+      "src": "0x005c451e"
+    },
+    {
+      "from": "panel",
+      "to": "closed",
+      "event": "building-gone",
+      "calls": [
+        "gm_SearchTable67"
+      ],
+      "doc": "The building no longer exists, so its options panel closes itself.",
+      "src": "0x005c40a3"
+    }
+  ],
+  "notes": [
+    "The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x005c3f10; the dispatch agrees with the C body.",
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "Guards combine the conditions under which an option is added to the list (0x005c4160 to 0x005c4494) with the click test; the click handlers themselves only compare control ids.",
+    "The stranger view also needs prototype kind other than 1; the tech tree needs kinds other than 3 and 0x21; the 0x17a6 item needs kind other than 0x10. These prototype kinds are not modelled as variables.",
+    "The scan listed this file for a state write; no persistent dialog state exists besides the rebuilt handle set.",
+    "Loop flags 0x657c7. Tutorial input 0x10 is dispatched on open and close for an own building."
+  ],
+  "findings": [
+    "Difference to the C body: the C tests gm_ClientModeFlags >= 0, the native code tests the sign of its low byte (0x005c4566, 0x005c456e)."
+  ]
+}

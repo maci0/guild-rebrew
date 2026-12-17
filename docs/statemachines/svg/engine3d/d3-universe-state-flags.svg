@@ -1,0 +1,96 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1053 498" width="1053" height="498" role="img" aria-labelledby="t d" data-machine="d3-universe-state-flags" data-body="0 74 1053 424">
+<title id="t">Universe state flags (released scene buffers)</title><desc id="d">d3_UniverseStateFlags records which runtime buffers of the current context are released: bit 1 for inflated object banks, bit 2 for floor geometry. The deinit call stores its argument, the init call clears the bits it was given.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1053" height="498" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Flags · level 3 · engine3d · 5 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Universe state flags (released scene buffers)</text>
+<line class="fa-rule" x1="24" y1="66" x2="510.5" y2="66"/><line class="fa-rule" x1="542.5" y1="66" x2="1029" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="526.5" cy="66.0" r="7"/><circle cx="526.5" cy="66.0" r="2.4"/><line x1="533.5" y1="66.0" x2="536.5" y2="66.0"/><line x1="531.4" y1="70.9" x2="533.6" y2="73.1"/><line x1="526.5" y1="73.0" x2="526.5" y2="76.0"/><line x1="521.6" y1="70.9" x2="519.4" y2="73.1"/><line x1="519.5" y1="66.0" x2="516.5" y2="66.0"/><line x1="521.6" y1="61.1" x2="519.4" y2="58.9"/><line x1="526.5" y1="59.0" x2="526.5" y2="56.0"/><line x1="531.4" y1="61.1" x2="533.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M115.0,298.0 C115.0,298.0 115.0,327.0 115.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M115.0,298.0 C115.0,298.0 115.0,327.0 115.0,356.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M318.0,54.0 C399.0,76.0 399.0,87.0 399.0,97.2 C399.0,107.3 399.0,116.7 399.0,128.3 C399.0,140.0 399.0,154.0 399.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M318.0,54.0 C399.0,76.0 399.0,87.0 399.0,97.2 C399.0,107.3 399.0,116.7 399.0,128.3 C399.0,140.0 399.0,154.0 399.0,176.0"/>
+<rect class="fa-lbg" x="363.0" y="98.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="399.0" y="112.0" text-anchor="middle">deinit</text>
+<text class="fa-ac" x="399.0" y="126.0" text-anchor="middle">/ f = arg</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M297.0,54.0 C297.0,76.0 297.0,90.0 297.0,101.7 C297.0,113.3 297.0,122.7 297.0,132.8 C297.0,143.0 297.0,154.0 343.0,176.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M297.0,54.0 C297.0,76.0 297.0,90.0 297.0,101.7 C297.0,113.3 297.0,122.7 297.0,132.8 C297.0,143.0 297.0,154.0 343.0,176.0"/>
+<rect class="fa-lbg" x="245.0" y="98.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="297.0" y="112.0" text-anchor="middle">init</text>
+<text class="fa-ac" x="297.0" y="126.0" text-anchor="middle">/ f = ~arg &amp; 3</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M276.0,54.0 C70.0,76.0 70.0,87.0 70.0,97.2 C70.0,107.3 70.0,116.7 70.0,126.0 C70.0,135.3 70.0,144.7 70.0,165.2 C70.0,185.7 70.0,217.3 70.0,239.7 C70.0,262.0 70.0,275.0 70.0,291.3 C70.0,307.5 70.0,327.0 70.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M276.0,54.0 C70.0,76.0 70.0,87.0 70.0,97.2 C70.0,107.3 70.0,116.7 70.0,126.0 C70.0,135.3 70.0,144.7 70.0,165.2 C70.0,185.7 70.0,217.3 70.0,239.7 C70.0,262.0 70.0,275.0 70.0,291.3 C70.0,307.5 70.0,327.0 70.0,356.0"/>
+<rect class="fa-lbg" x="40.0" y="181.0" width="59" height="34" rx="4"/>
+<text class="fa-ev" x="69.5" y="195.0" text-anchor="middle">clear</text>
+<text class="fa-ac" x="69.5" y="209.0" text-anchor="middle">/ f = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M321.0,220.0 C274.0,249.0 274.0,263.5 274.0,272.4 C274.0,281.3 274.0,284.7 274.0,288.0 C274.0,291.3 274.0,294.7 274.0,303.6 C274.0,312.5 274.0,327.0 161.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M321.0,220.0 C274.0,249.0 274.0,263.5 274.0,272.4 C274.0,281.3 274.0,284.7 274.0,288.0 C274.0,291.3 274.0,294.7 274.0,303.6 C274.0,312.5 274.0,327.0 161.0,356.0"/>
+<rect class="fa-lbg" x="241.0" y="278.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="274.0" y="292.0" text-anchor="middle">[f == 0]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M421.0,220.0 C514.0,249.0 514.0,263.5 514.0,272.4 C514.0,281.3 514.0,284.7 514.0,288.0 C514.0,291.3 514.0,294.7 514.0,303.6 C514.0,312.5 514.0,327.0 915.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M421.0,220.0 C514.0,249.0 514.0,263.5 514.0,272.4 C514.0,281.3 514.0,284.7 514.0,288.0 C514.0,291.3 514.0,294.7 514.0,303.6 C514.0,312.5 514.0,327.0 915.0,356.0"/>
+<rect class="fa-lbg" x="481.0" y="278.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="514.0" y="292.0" text-anchor="middle">[f == 1]</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M354.0,220.0 C354.0,249.0 354.0,268.5 354.0,288.0 C354.0,307.5 354.0,327.0 354.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M354.0,220.0 C354.0,249.0 354.0,268.5 354.0,288.0 C354.0,307.5 354.0,327.0 354.0,356.0"/>
+<rect class="fa-lbg" x="321.0" y="278.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="354.0" y="292.0" text-anchor="middle">[f == 2]</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M388.0,220.0 C434.0,249.0 434.0,263.5 434.0,272.4 C434.0,281.3 434.0,284.7 434.0,288.0 C434.0,291.3 434.0,294.7 434.0,303.6 C434.0,312.5 434.0,327.0 636.0,356.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M388.0,220.0 C434.0,249.0 434.0,263.5 434.0,272.4 C434.0,281.3 434.0,284.7 434.0,288.0 C434.0,291.3 434.0,294.7 434.0,303.6 C434.0,312.5 434.0,327.0 636.0,356.0"/>
+<rect class="fa-lbg" x="401.0" y="278.0" width="66" height="20" rx="4"/>
+<text class="fa-gd" x="434.0" y="292.0" text-anchor="middle">[f == 3]</text>
+</g>
+<circle class="fa-dot" cx="115" cy="290" r="6"/>
+<g class="fa-any"><rect x="255" y="24" width="84" height="30" rx="15"/><text x="297" y="43" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="s0">
+<rect x="24" y="356" width="182" height="44" rx="22"/>
+<text x="115" y="383" text-anchor="middle">0 Everything live</text>
+</g>
+<g class="fa-state" data-id="s1">
+<rect x="800" y="356" width="229" height="44" rx="22"/>
+<text x="914.5" y="383" text-anchor="middle">1 Object banks released</text>
+</g>
+<g class="fa-state" data-id="s2">
+<rect x="236" y="356" width="236" height="44" rx="22"/>
+<text x="354" y="383" text-anchor="middle">2 Floor buffers released</text>
+</g>
+<g class="fa-state" data-id="s3">
+<rect x="502" y="356" width="268" height="44" rx="22"/>
+<text x="636" y="383" text-anchor="middle">3 Objects and floor released</text>
+</g>
+<g class="fa-state fa-choice" data-id="route">
+<rect x="288" y="176" width="166" height="44" rx="22"/>
+<text x="371" y="203" text-anchor="middle">Store new value</text>
+</g>
+</g></svg>

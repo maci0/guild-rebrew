@@ -1,0 +1,230 @@
+{
+  "id": "ui-d2-kredit-geber-dialog",
+  "title": "Kreditgeber dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal lender dialog of the Geldleihe (money lender). A dirty flag makes the loop rebuild the borrower list. The bottom button opens the Kreditfreigabe (credit release) dialog, a borrower row opens that borrower's loans and marks the list dirty again.",
+  "stateVar": "first",
+  "sources": [
+    {
+      "function": "d2_RunKreditGeberDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a4e00",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "borrowers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 16,
+      "doc": "Distinct borrowers found through he_GetActiveKrediteByLender."
+    },
+    {
+      "name": "rows",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Rows currently listed (count)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_RunKreditFreigabeDialog",
+        "2": "d2_RunBorrowerKrediteDialog"
+      },
+      "doc": "Last sub dialog started."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKreditGeberDialog(building)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "click-freigabe",
+      "label": "Bottom button pressed",
+      "doc": "d2_DialogButtonAction is 2 (0 in GOLD) and d2_CurrentElementId is the button row created with d2_KreditButtonText."
+    },
+    {
+      "id": "click-row",
+      "label": "Borrower row pressed",
+      "doc": "d2_CurrentElementId is one of the listed row items."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "dirty",
+      "label": "List dirty",
+      "value": "first = 1",
+      "doc": "The borrower list is out of date and will be rebuilt on the next frame. The next frame clears window 2, collects borrowers, sorts them by name and appends one row per borrower (text 0x18df) or text 0x48d when there are none."
+    },
+    {
+      "id": "listed",
+      "label": "List shown",
+      "value": "first = 0",
+      "machine": "ui-d2-kredit-freigabe-dialog",
+      "doc": "The lender sees one row per borrower with the number of loans and the sum lent."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The lender dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "dirty",
+      "event": "enter",
+      "actions": [
+        "rows = 0",
+        "opened = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:75",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_CreateWindowScrollbar",
+        "d2_CreateButtonRow"
+      ],
+      "doc": "The owner of a Geldleihe (money lender) opens the lender overview."
+    },
+    {
+      "from": "dirty",
+      "to": "dirty",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:100",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "dirty",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunKreditGeberDialog.c:99",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "dirty",
+      "to": "listed",
+      "event": "frame",
+      "actions": [
+        "rows = borrowers"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:103",
+      "calls": [
+        "he_GetActiveKrediteByLender",
+        "gm_LookupEntityRecordById",
+        "gm_SortEntitiesByName",
+        "io_AppendText"
+      ],
+      "doc": "The list is rebuilt: all loans given by this building are grouped by borrower and sorted by name. Text 0x48d is shown when nobody owes money."
+    },
+    {
+      "from": "listed",
+      "to": "listed",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:100",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "listed",
+      "to": "listed",
+      "event": "click-freigabe",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:156",
+      "calls": [
+        "d2_RunKreditFreigabeDialog"
+      ],
+      "doc": "The lender presses the bottom button to set interest and lending capital in the Kreditfreigabe dialog."
+    },
+    {
+      "from": "listed",
+      "to": "dirty",
+      "event": "click-row",
+      "guard": "rows > 0",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunKreditGeberDialog.c:161",
+      "calls": [
+        "d2_RunBorrowerKrediteDialog"
+      ],
+      "doc": "The lender clicks a borrower to see that borrower's loans. Loans may change there, so the list is marked out of date."
+    },
+    {
+      "from": "listed",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunKreditGeberDialog.c:99",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "listed",
+      "to": "listed",
+      "event": "frame",
+      "src": "d2_RunKreditGeberDialog.c:99",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "GOLD accepts button action 0 instead of 2 (KREDIT_ACCEPT) and uses d2_DrawWindowFrame, d2_GetWindowChildByIndex and d2_AddSpinControl. GOLD.d2_RunKreditGeberDialog.c holds the same body with the GOLD address.",
+    "The loop calls main_RunFrameLoop before the first rebuild, so the list appears after the first frame.",
+    "In the dirty state the rebuild and the button test run in the same frame. A button press in that frame is tested against the fresh rows."
+  ]
+}

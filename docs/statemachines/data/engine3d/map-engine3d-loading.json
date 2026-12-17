@@ -1,0 +1,185 @@
+{
+  "id": "map-engine3d-loading",
+  "title": "Model, scene and texture files",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Model, scene and texture files: the 5 machines of this part of the game and what activates them. A file is read or written, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_DispatchBinaryChunks.c",
+      "function": "d3_DispatchBinaryChunks",
+      "module": "GOLDTL",
+      "va": "0x0044d7e0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_WriteSceneNodeTree",
+      "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+      "module": "GOLDTL",
+      "va": "0x00446540",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ParseTextBlock.c",
+      "function": "d3_ParseTextBlock",
+      "module": "GOLDTL",
+      "va": "0x0044cdb0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_ReloadSceneTextureSurfaces",
+      "file": "src/Develop/Units/d3/d3_ReloadSceneTextureSurfaces.c",
+      "module": "GOLDTL",
+      "va": "0x0045cfa0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",
+      "function": "d3_BuildTextureMipMaps",
+      "module": "GOLD",
+      "va": "0x004371d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-binary-chunk-dispatch",
+      "label": "Binary model chunk dispatcher",
+      "doc": "A file is read or written: Binary model chunk dispatcher."
+    },
+    {
+      "id": "to-d3-scene-node-tree-writer",
+      "label": "Scene tree writer record types",
+      "doc": "A file is read or written: Scene tree writer record types."
+    },
+    {
+      "id": "to-d3-text-block-parser",
+      "label": "Text model block parser",
+      "doc": "A file is read or written: Text model block parser."
+    },
+    {
+      "id": "to-d3-texture-bank-reload",
+      "label": "Texture bank reload and shutdown",
+      "doc": "A file is read or written: Texture bank reload and shutdown."
+    },
+    {
+      "id": "to-d3-gold-mip-chain-build",
+      "label": "Texture mip chain build",
+      "doc": "A file is read or written: Texture mip chain build (GOLD)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-binary-chunk-dispatch",
+      "label": "Binary model chunk dispatcher",
+      "doc": "d3_DispatchBinaryChunks reads tokens from a binary model stream and calls the handler registered for each token in a table of (token, handler, sub count) triples. Entries without a leaf handler open a nested block that is read by a recursive call.",
+      "machine": "d3-binary-chunk-dispatch"
+    },
+    {
+      "id": "d3-scene-node-tree-writer",
+      "label": "Scene tree writer record types",
+      "doc": "Writes a scene tree to a stream, one record per node, recursing first into the first saved child and then into the next saved sibling. Only nodes with flag bit 0x80 are saved.",
+      "machine": "d3-scene-node-tree-writer"
+    },
+    {
+      "id": "d3-text-block-parser",
+      "label": "Text model block parser",
+      "doc": "d3_ParseTextBlock reads one brace block of a text model or material file line by line. The first word of a line selects a table entry: a leaf handler, or a nested block parsed recursively. Blocks with an unknown keyword are skipped by counting braces.",
+      "machine": "d3-text-block-parser"
+    },
+    {
+      "id": "d3-texture-bank-reload",
+      "label": "Texture bank reload and shutdown",
+      "doc": "The texture bank is an array of texture slots. Scene loading and graphics option changes reload the surface of every referenced slot and report progress; d3_ShutdownTextures releases every reference and clears the bank.",
+      "machine": "d3-texture-bank-reload"
+    },
+    {
+      "id": "d3-gold-mip-chain-build",
+      "label": "Texture mip chain build",
+      "doc": "GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
+      "machine": "d3-gold-mip-chain-build"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-binary-chunk-dispatch",
+      "event": "to-d3-binary-chunk-dispatch",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-binary-chunk-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Binary model chunk dispatcher has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-node-tree-writer",
+      "event": "to-d3-scene-node-tree-writer",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-scene-node-tree-writer",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene tree writer record types has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-text-block-parser",
+      "event": "to-d3-text-block-parser",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-text-block-parser",
+      "to": "idle",
+      "event": "done",
+      "doc": "Text model block parser has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-texture-bank-reload",
+      "event": "to-d3-texture-bank-reload",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-texture-bank-reload",
+      "to": "idle",
+      "event": "done",
+      "doc": "Texture bank reload and shutdown has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-gold-mip-chain-build",
+      "event": "to-d3-gold-mip-chain-build",
+      "doc": "A file is read or written."
+    },
+    {
+      "from": "d3-gold-mip-chain-build",
+      "to": "idle",
+      "event": "done",
+      "doc": "Texture mip chain build has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

@@ -1,0 +1,166 @@
+{
+  "id": "history-execution-command",
+  "title": "Chronicle execution",
+  "level": 4,
+  "parent": "history-command-dispatch",
+  "subsystem": "events",
+  "kind": "sequence",
+  "summary": "The command STRAFE_HINRICHTUNG sentences the person in the slot to death. The handler chooses the method, gathers the two judges, an official and all players as participants, and queues the execution for 10:00 on the date 0x18 time units ahead.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c",
+      "function": "hst_HandleStrafeHinrichtung",
+      "module": "GOLDTL",
+      "va": "0x004b0780",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "person_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The condemned person exists and is active."
+    },
+    {
+      "name": "method",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "values": {
+        "0": "SHAUFEN (stake)",
+        "1": "KOEPFEN (beheading)",
+        "2": "GALGEN (gallows)",
+        "3": "KANONE (cannon)",
+        "4": "unknown or no dash"
+      },
+      "doc": "Execution method named in the command."
+    },
+    {
+      "name": "official_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A computer character with an office exists besides the condemned."
+    },
+    {
+      "name": "players",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 12,
+      "doc": "Player characters in the game. A condemned player is counted again here, because the code only keeps him out of the search for the official."
+    },
+    {
+      "name": "code",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 4,
+      "values": {
+        "0": "beheading",
+        "2": "gallows",
+        "3": "stake",
+        "4": "cannon"
+      },
+      "doc": "Execution method as the number used by the execution scene; -1 means none chosen."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "How many people take part in the execution, the condemned included."
+    }
+  ],
+  "events": [],
+  "initial": "check",
+  "states": [
+    {
+      "id": "check",
+      "label": "Check the sentence",
+      "doc": "The person and the method word are checked.",
+      "kind": "choice"
+    },
+    {
+      "id": "cast",
+      "label": "Gather participants",
+      "doc": "Condemned, official, Catholic judge and Protestant judge take the first four places, the players follow.",
+      "kind": "choice"
+    },
+    {
+      "id": "ignored",
+      "label": "No execution",
+      "doc": "The person is gone or the method is unknown; nothing is scheduled.",
+      "kind": "final"
+    },
+    {
+      "id": "queued",
+      "label": "Execution scheduled",
+      "doc": "All players will see the execution at 10:00.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "check",
+      "to": "ignored",
+      "guard": "!person_ok || method > 3",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "returns": "0",
+      "doc": "The sentence cannot be carried out.",
+      "src": "hst_person_token_handlers.c:1043"
+    },
+    {
+      "from": "check",
+      "to": "cast",
+      "actions": [
+        "code = method == 0 ? 3 : (method == 1 ? 0 : (method == 2 ? 2 : 4))"
+      ],
+      "doc": "The method word is turned into the number the execution scene understands.",
+      "src": "hst_person_token_handlers.c:1063"
+    },
+    {
+      "from": "cast",
+      "to": "queued",
+      "guard": "official_found",
+      "actions": [
+        "count = min(4 + players, 16)"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_EnqueueStagedPacket"
+      ],
+      "returns": "1",
+      "doc": "The last office holder found in the list attends as the official and the execution is queued.",
+      "src": "hst_person_token_handlers.c:1091"
+    },
+    {
+      "from": "cast",
+      "to": "queued",
+      "actions": [
+        "count = min(4 + players, 16) - 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_EnqueueStagedPacket"
+      ],
+      "returns": "1",
+      "doc": "No computer character holds an office, so the last player in the list takes the official's place.",
+      "src": "hst_person_token_handlers.c:1082"
+    }
+  ],
+  "notes": [
+    "SHAUFEN is the spelling in the program (short for Scheiterhaufen).",
+    "The unit of the 0x18 passed to gm_AddTime was not established here."
+  ]
+}

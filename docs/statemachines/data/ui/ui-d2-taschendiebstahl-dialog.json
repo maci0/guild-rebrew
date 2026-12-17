@@ -1,0 +1,221 @@
+{
+  "id": "ui-d2-taschendiebstahl-dialog",
+  "title": "Angriff (attack) order dialog of the robber camp",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Asks whether the selected robbers should attack the target building. Confirming either joins an existing attack (action 0x49, HE_ANGRIFF) on that target or sends a new command 0x49 with up to 6 selected characters. The functions and the form file locations\\diebesgilde\\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTaschendiebstahlDialog.c",
+      "function": "d2_RunTaschendiebstahlDialog",
+      "module": "GOLDTL",
+      "va": "0x0059d060",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "existing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch found an action 0x49 of this building whose field +0xac is the target id."
+    },
+    {
+      "name": "selected",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 32,
+      "doc": "Entries of ch_ContextCharacters that are non null with field +0x188 set."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A new command 0x49 was sent."
+    },
+    {
+      "name": "joined",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Selected characters were assigned to the existing action."
+    },
+    {
+      "name": "closeCode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to d2_DialogCloseRequested."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick-yes",
+      "label": "First list entry clicked",
+      "doc": "The player clicks the first answer in the text list, the one that agrees."
+    },
+    {
+      "id": "pick-no",
+      "label": "Second list entry clicked",
+      "doc": "The player clicks the second answer in the text list, the one that declines."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open (text 0x19ee)",
+      "doc": "Loop flags 0x677c7."
+    },
+    {
+      "id": "msg-nobody",
+      "label": "Message: text entry 6729, nobody selected",
+      "doc": "The player is told that no men are selected to send out."
+    },
+    {
+      "id": "msg-six",
+      "label": "Message 0x19ef: only 6 are sent",
+      "doc": "The player is told that only six men can go on one attack; the rest stay behind."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The attack order dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "actions": [
+        "closeCode = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:86",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-yes",
+      "guard": "existing",
+      "actions": [
+        "joined = 1",
+        "result = 1",
+        "closeCode = 2"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:152",
+      "doc": "An attack on this target is already running, so the selected men join it."
+    },
+    {
+      "from": "open",
+      "to": "msg-nobody",
+      "event": "pick-yes",
+      "guard": "selected == 0",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:130",
+      "doc": "The player confirmed without having anyone selected."
+    },
+    {
+      "from": "open",
+      "to": "msg-six",
+      "event": "pick-yes",
+      "guard": "selected > 6",
+      "actions": [
+        "sent = 1",
+        "result = 1",
+        "closeCode = 2"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d3snd_PlayWorkerOrderVoice",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:145",
+      "doc": "More than six men were selected; the first six are sent and the player is told about the limit."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-yes",
+      "actions": [
+        "sent = 1",
+        "result = 1",
+        "closeCode = 2"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "d3snd_PlayWorkerOrderVoice",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:133",
+      "doc": "The selected men are sent to attack the target and acknowledge the order."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-no",
+      "actions": [
+        "closeCode = 1"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:163",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "msg-nobody",
+      "to": "open",
+      "event": "ok",
+      "doc": "The form stays open; no close is requested.",
+      "src": "d2_RunTaschendiebstahlDialog.c:130"
+    },
+    {
+      "from": "msg-six",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunTaschendiebstahlDialog.c:148",
+      "doc": "The player closes the notice and the order dialog disappears."
+    }
+  ],
+  "notes": [
+    "The command record carries the building owner id, the building id, the target id and eight id slots preset to -1; only the first six can be filled."
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "id": "d3-floor-render-mode",
+  "title": "GOLD floor render mode switch",
+  "level": 4,
+  "parent": "d3-floor-chunk-lod",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "The low nibble of the floor's chunkRenderModeFlags is the render mode. d3_SetFloorRenderMode rebuilds the floor geometry buffers only when the requested mode differs.",
+  "sources": [
+    {
+      "function": "d3_SetFloorRenderMode",
+      "file": "src/Develop/Units/d3/d3_SetFloorRenderMode.c",
+      "module": "GOLD",
+      "va": "0x00446dc0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tag",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 15,
+      "doc": "Requested mode."
+    },
+    {
+      "name": "relight",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Third argument: rebuild the light mask."
+    },
+    {
+      "name": "mode",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 15,
+      "doc": "Stored mode nibble."
+    },
+    {
+      "name": "rebuilds",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Buffer rebuilds."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d3_SetFloorRenderMode(floor, tag, flag)",
+      "doc": "The scene detail option was applied and passes the terrain mode it implies."
+    }
+  ],
+  "initial": "steady",
+  "states": [
+    {
+      "id": "steady",
+      "label": "Buffers match mode",
+      "doc": "The terrain vertex buffers were built for the stored detail mode. This is the normal state."
+    },
+    {
+      "id": "rebuild",
+      "label": "Rebuilding buffers",
+      "doc": "d3_ReleaseFloorGeometryBuffers, mode nibble replaced, d3_InitFloorGeometryBuffers, optionally d3_RebuildFloorLightMask."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "steady",
+      "to": "rebuild",
+      "event": "set",
+      "guard": "tag != mode",
+      "actions": [
+        "mode = tag",
+        "rebuilds++"
+      ],
+      "calls": [
+        "d3_ReleaseFloorGeometryBuffers",
+        "d3_InitFloorGeometryBuffers"
+      ],
+      "src": "d3_SetFloorRenderMode.c:16",
+      "doc": "The detail setting changed: the terrain buffers are thrown away and built again for the new mode."
+    },
+    {
+      "from": "steady",
+      "to": "steady",
+      "event": "set",
+      "src": "d3_SetFloorRenderMode.c:13",
+      "doc": "The same mode is requested again: nothing to rebuild."
+    },
+    {
+      "from": "rebuild",
+      "to": "steady",
+      "guard": "relight",
+      "calls": [
+        "d3_RebuildFloorLightMask"
+      ],
+      "src": "d3_SetFloorRenderMode.c:19",
+      "doc": "The caller wants terrain lighting recomputed for the new buffers."
+    },
+    {
+      "from": "rebuild",
+      "to": "steady",
+      "src": "d3_SetFloorRenderMode.c:21",
+      "doc": "The caller will relight the terrain itself later."
+    }
+  ],
+  "notes": [
+    "d3_UpdateSceneDetailLevel calls it with the detail setting shifted right by one. The mode also sets the minimum chunk LOD step (1 << mode) in d3-floor-chunk-lod-smoothing.",
+    "Only a GOLD address is listed."
+  ]
+}

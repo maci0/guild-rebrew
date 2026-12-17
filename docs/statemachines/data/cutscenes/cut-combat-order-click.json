@@ -1,0 +1,192 @@
+{
+  "id": "cut-combat-order-click",
+  "title": "Order by mouse click",
+  "level": 3,
+  "parent": "cut-combat-tactical-loop",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Gives an order to one selected fighter after a left click on the battle map. What was clicked decides about the order.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_DispatchTacticalOrder.c",
+      "function": "cut_DispatchTacticalOrder",
+      "module": "GOLDTL",
+      "va": "0x004d15c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "ground",
+        "1": "a person",
+        "2": "exit point (sp_ESCAPE)",
+        "3": "conquest point (sp_CONQUER)",
+        "4": "goods (WARE)",
+        "5": "something without function"
+      },
+      "doc": "What lies under the mouse pointer."
+    },
+    {
+      "name": "enemy",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The clicked person belongs to another party."
+    },
+    {
+      "name": "shift",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Right shift key held. The player then also attacks his own people."
+    },
+    {
+      "name": "possible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The order can be carried out: the target is valid, or the clicked ground lies on the walkable map."
+    },
+    {
+      "name": "order",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "none",
+        "1": "walk there",
+        "2": "attack",
+        "3": "escape",
+        "4": "conquer",
+        "6": "carry off goods"
+      },
+      "doc": "Order code sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "click",
+      "label": "Left click",
+      "doc": "The player clicks on the battle map."
+    }
+  ],
+  "initial": "ready",
+  "states": [
+    {
+      "id": "ready",
+      "label": "Waiting for a click",
+      "doc": "The fighter is selected and listens."
+    },
+    {
+      "id": "look",
+      "label": "Looking at the target",
+      "kind": "choice",
+      "doc": "The game finds out what was clicked."
+    },
+    {
+      "id": "given",
+      "label": "Order given",
+      "kind": "final",
+      "doc": "The fighter has a new order and will be deselected."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "ready",
+      "to": "look",
+      "event": "click",
+      "src": "cut_DispatchTacticalOrder.c:52",
+      "doc": "The player points at something."
+    },
+    {
+      "from": "look",
+      "to": "given",
+      "guard": "target == 1 && (enemy || shift) && possible",
+      "actions": [
+        "order = 2"
+      ],
+      "calls": [
+        "cut_AssignTargetOrder"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:58",
+      "doc": "The fighter attacks the clicked person."
+    },
+    {
+      "from": "look",
+      "to": "given",
+      "guard": "target == 2",
+      "actions": [
+        "order = 3"
+      ],
+      "calls": [
+        "gm_IssueEscapeOrder"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:66",
+      "doc": "The fighter runs to the exit."
+    },
+    {
+      "from": "look",
+      "to": "given",
+      "guard": "target == 3",
+      "actions": [
+        "order = 4"
+      ],
+      "calls": [
+        "cut_AssignConquerTarget"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:71",
+      "doc": "The fighter takes the conquest point."
+    },
+    {
+      "from": "look",
+      "to": "given",
+      "guard": "target == 4",
+      "actions": [
+        "order = 6"
+      ],
+      "calls": [
+        "he_QueueTradeWareCommand"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:76",
+      "doc": "The fighter carries off the goods."
+    },
+    {
+      "from": "look",
+      "to": "given",
+      "guard": "target == 0 && possible",
+      "actions": [
+        "order = 1"
+      ],
+      "calls": [
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:95",
+      "doc": "The fighter walks to the clicked spot."
+    },
+    {
+      "from": "look",
+      "to": "ready",
+      "guard": "target == 0",
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "src": "cut_DispatchTacticalOrder.c:102",
+      "doc": "The spot cannot be reached and a message says so."
+    },
+    {
+      "from": "look",
+      "to": "ready",
+      "src": "cut_DispatchTacticalOrder.c:106",
+      "doc": "A friend or an unimportant object was clicked. Nothing happens."
+    }
+  ]
+}

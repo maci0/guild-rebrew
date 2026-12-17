@@ -1,0 +1,315 @@
+{
+  "id": "runtime-vfs-seek-dispatch",
+  "title": "Stream seek dispatch",
+  "level": 4,
+  "parent": "runtime-vfs-stream-lifecycle",
+  "subsystem": "runtime",
+  "kind": "dispatcher",
+  "summary": "vfs_fseek moves the read position. Plain and gzip files use their library seek. A zip member cannot seek, so the function reads and discards bytes to move forward and reopens the member to move backward. Memory streams and write streams are not supported.",
+  "sources": [
+    {
+      "function": "vfs_fseek",
+      "file": "src/Develop/Units/vfs/vfs.c",
+      "module": "GOLDTL",
+      "va": "0x00430a80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Stream and handle are set and the stream is not a memory stream."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 19,
+      "values": {
+        "1": "read",
+        "8": "compressed",
+        "16": "zip member"
+      },
+      "doc": "Mode byte at stream + 0x13c."
+    },
+    {
+      "name": "whence",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "SEEK_SET",
+        "1": "SEEK_CUR",
+        "2": "SEEK_END"
+      },
+      "doc": "Origin of the seek."
+    },
+    {
+      "name": "off",
+      "role": "input",
+      "type": "int",
+      "init": 32,
+      "doc": "Offset in bytes."
+    },
+    {
+      "name": "pos",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Current position inside the zip member (unztell)."
+    },
+    {
+      "name": "reopen_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The member can be opened again after it was closed."
+    },
+    {
+      "name": "skip_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The discard read delivered all requested bytes."
+    },
+    {
+      "name": "method",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "nothing",
+        "1": "already there",
+        "2": "read and discard forward",
+        "3": "reopen member, then read and discard",
+        "4": "gzseek",
+        "5": "fseek",
+        "6": "unsupported, message reported"
+      },
+      "doc": "How the seek was done."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "0 on success, -1 on failure. Library seeks pass their own result through."
+    }
+  ],
+  "events": [
+    {
+      "id": "seek",
+      "label": "vfs_fseek(stream, off, whence)",
+      "doc": "Game code skips over data or jumps to a position in a file."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No seek is in progress."
+    },
+    {
+      "id": "zip-seek",
+      "label": "Seek inside a zip member",
+      "doc": "The member is a compressed sequential stream, so the position can only be moved by reading.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "seek",
+      "guard": "!valid",
+      "actions": [
+        "method = 0",
+        "ret = -1"
+      ],
+      "doc": "Null stream, missing handle or a memory stream: nothing happens and the call fails.",
+      "src": "vfs.c:2530"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "seek",
+      "guard": "(mode & 1) == 0",
+      "actions": [
+        "method = 6",
+        "ret = -1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "A file being written cannot jump to another position. The message \"Seeking only supported in read-only files\" is reported.",
+      "src": "vfs.c:2591"
+    },
+    {
+      "from": "idle",
+      "to": "zip-seek",
+      "event": "seek",
+      "guard": "mode & 0x10",
+      "doc": "Archive member. The first-read probe bit is cleared because the next read no longer starts at the file header.",
+      "src": "vfs.c:2533"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "seek",
+      "guard": "mode & 8",
+      "actions": [
+        "method = 4",
+        "ret = 0"
+      ],
+      "calls": [
+        "gzseek"
+      ],
+      "doc": "File behind the gzip layer: gzseek does the work.",
+      "src": "vfs.c:2582"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "seek",
+      "actions": [
+        "method = 5",
+        "ret = 0"
+      ],
+      "calls": [
+        "fseek"
+      ],
+      "doc": "Plain C file: fseek does the work.",
+      "src": "vfs.c:2586"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 0 && pos == off",
+      "actions": [
+        "method = 1",
+        "ret = 0"
+      ],
+      "doc": "The member is already at the wanted position.",
+      "src": "vfs.c:2537"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 0 && pos < off && skip_ok",
+      "actions": [
+        "method = 2",
+        "ret = 0"
+      ],
+      "calls": [
+        "unztell",
+        "m_alloc",
+        "unzReadCurrentFile",
+        "m_FreeTracked"
+      ],
+      "doc": "Target lies ahead: bytes are read into a scratch block and thrown away.",
+      "src": "vfs.c:2542"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 0 && pos > off && reopen_ok && skip_ok",
+      "actions": [
+        "method = 3",
+        "ret = 0"
+      ],
+      "calls": [
+        "unzCloseCurrentFile",
+        "unzOpenCurrentFile",
+        "m_alloc",
+        "unzReadCurrentFile"
+      ],
+      "doc": "Target lies behind: the member is closed and opened again, which rewinds it, then bytes up to the target are read and thrown away.",
+      "src": "vfs.c:2550"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 0",
+      "actions": [
+        "method = 0",
+        "ret = -1"
+      ],
+      "doc": "The reopen or the discard read failed.",
+      "src": "vfs.c:2553"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 1 && off == 0",
+      "actions": [
+        "method = 1",
+        "ret = 0"
+      ],
+      "doc": "A relative seek by 0 bytes succeeds at once.",
+      "src": "vfs.c:2562"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 1 && off > 0 && skip_ok",
+      "actions": [
+        "method = 2",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_alloc",
+        "unzReadCurrentFile",
+        "m_FreeTracked"
+      ],
+      "doc": "Relative seek forward: bytes are read and thrown away. The fast chunk scan skips chunks this way.",
+      "src": "vfs.c:2566"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 1 && off > 0",
+      "actions": [
+        "method = 0",
+        "ret = -1"
+      ],
+      "doc": "The discard read ended early, for example at the end of the member.",
+      "src": "vfs.c:2567"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "guard": "whence == 1",
+      "actions": [
+        "method = 6",
+        "ret = -1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Relative seek backward is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_CUR)\" is reported.",
+      "src": "vfs.c:2574"
+    },
+    {
+      "from": "zip-seek",
+      "to": "idle",
+      "actions": [
+        "method = 6",
+        "ret = -1"
+      ],
+      "calls": [
+        "ReportClientMessage"
+      ],
+      "doc": "Seeking from the end is not supported in a zip member. The message \"Unsupported vfs_fseek(inzip,SEEK_END)\" is reported.",
+      "src": "vfs.c:2578"
+    }
+  ],
+  "notes": [
+    "The absolute forward seek reads off minus pos bytes (vfs.c:2541). The backward seek reads off bytes from the reopened start (vfs.c:2552).",
+    "gzseek and fseek results are mapped to 0 or -1 (vfs.c:2583, vfs.c:2587). The model assumes they succeed."
+  ]
+}

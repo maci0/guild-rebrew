@@ -1,0 +1,358 @@
+{
+  "id": "history-text-reader",
+  "title": "Town chronicle reader",
+  "level": 2,
+  "parent": "events-overview",
+  "subsystem": "events",
+  "kind": "fsm",
+  "summary": "Each town has a history text file (historie\\text_H_<town>) with dated entries. An entry is three labels: the date, the text shown to the player and a command line with effects on the town. hst_HistoryTextActive says whether the chronicle can still be read; the cursor moves forward through the entries as the years pass.",
+  "stateVar": "hst_HistoryTextActive",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_LoadHistoryText.c",
+      "function": "hst_LoadHistoryText",
+      "module": "GOLDTL",
+      "va": "0x004b1e60",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_SetHistoryScrollModeFlag.c",
+      "function": "hst_SetHistoryScrollModeFlag",
+      "module": "GOLDTL",
+      "va": "0x004b20d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ReadNextChronicleEntry.c",
+      "function": "hst_ReadNextChronicleEntry",
+      "module": "GOLDTL",
+      "va": "0x004b3720",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ReadDueText.c",
+      "function": "hst_ReadDueText",
+      "module": "GOLDTL",
+      "va": "0x004b33c0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c",
+      "function": "hst_ParseTextPasses",
+      "module": "GOLDTL",
+      "va": "0x004b2dd0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/WinMain.c",
+      "function": "WinMain",
+      "module": "GOLDTL",
+      "va": "0x00544c50",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "file_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The history text file of the active town is loaded or could be loaded."
+    },
+    {
+      "name": "date_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The label at the cursor is a valid date (hst_ParseDate)."
+    },
+    {
+      "name": "age",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -50,
+      "max": 50,
+      "doc": "Current game year minus the year of the entry. 1 means last year, which is the entry that is due now."
+    },
+    {
+      "name": "pass_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The placeholders in the entry text could be filled in (hst_ParseTextPasses)."
+    },
+    {
+      "name": "text_empty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The entry has a date and perhaps commands, but no text to show."
+    },
+    {
+      "name": "at_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cursor has moved past the last label of the file."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "entry too old, skipped",
+        "1": "text delivered",
+        "2": "entry not due yet",
+        "3": "chronicle inactive",
+        "4": "bad date",
+        "5": "text could not be built",
+        "6": "empty text"
+      },
+      "doc": "What the reader tells the scroll window about the next entry."
+    },
+    {
+      "name": "entries_passed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Entries the cursor has moved past since the file was loaded."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "hst_LoadHistoryText()",
+      "doc": "The game loop prepares the chronicle of the active town for a game."
+    },
+    {
+      "id": "enable",
+      "label": "hst_SetHistoryScrollModeFlag(1)",
+      "doc": "WinMain switches the chronicle on in its start-up path."
+    },
+    {
+      "id": "disable",
+      "label": "hst_SetHistoryScrollModeFlag(0)",
+      "doc": "main_RunGameLoop switches the chronicle off when client mode flag 4 is set."
+    },
+    {
+      "id": "read",
+      "label": "hst_ReadNextChronicleEntry / hst_ReadDueText",
+      "doc": "A scroll window asks for the next entry that is due."
+    }
+  ],
+  "initial": "inactive",
+  "states": [
+    {
+      "id": "inactive",
+      "label": "Chronicle off",
+      "value": "0",
+      "doc": "No history text is available or it has been read to the end. Readers get code 3 and no scroll opens."
+    },
+    {
+      "id": "active",
+      "label": "Chronicle on",
+      "value": "1",
+      "doc": "Dated entries remain and the next one waits at the cursor."
+    },
+    {
+      "id": "examine",
+      "label": "Compare entry date",
+      "doc": "The entry's year is compared with the current game year.",
+      "kind": "choice"
+    },
+    {
+      "id": "advance",
+      "label": "Move to next entry",
+      "doc": "The cursor moves by three labels: date, text and command line.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "load",
+      "guard": "!file_ok",
+      "actions": [
+        "entries_passed = 0"
+      ],
+      "calls": [
+        "txt_FindTextBank",
+        "txt_ReloadTextFile"
+      ],
+      "doc": "The town has no history file, so there is no chronicle in this game.",
+      "src": "hst_LoadHistoryText.c:50"
+    },
+    {
+      "from": "active",
+      "to": "active",
+      "event": "load",
+      "actions": [
+        "entries_passed = 0"
+      ],
+      "calls": [
+        "txt_FindTextBank"
+      ],
+      "doc": "The cursor is set to the first entry of the town's file and the four person groups are emptied.",
+      "src": "hst_LoadHistoryText.c:57"
+    },
+    {
+      "from": "inactive",
+      "to": "inactive",
+      "event": "load",
+      "actions": [
+        "entries_passed = 0"
+      ],
+      "doc": "Loading sets the cursor but never switches the chronicle on by itself.",
+      "src": "hst_LoadHistoryText.c:57"
+    },
+    {
+      "from": "inactive",
+      "to": "active",
+      "event": "enable",
+      "calls": [
+        "hst_SetHistoryScrollModeFlag"
+      ],
+      "doc": "The chronicle is allowed to appear in this game.",
+      "src": "0x005452de"
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "disable",
+      "calls": [
+        "hst_SetHistoryScrollModeFlag"
+      ],
+      "doc": "The chronicle is suppressed for a session started with client mode flag 4. What this flag stands for is not decided here.",
+      "src": "0x00543905"
+    },
+    {
+      "from": "inactive",
+      "to": "inactive",
+      "event": "read",
+      "actions": [
+        "result = 3"
+      ],
+      "returns": "3",
+      "doc": "Nothing to read: the caller does not open a scroll.",
+      "src": "0x004b3740"
+    },
+    {
+      "from": "active",
+      "to": "inactive",
+      "event": "read",
+      "guard": "!date_ok",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "hst_ParseDate"
+      ],
+      "returns": "4",
+      "doc": "The label at the cursor is not a date. The file is considered broken or finished and the chronicle is switched off.",
+      "src": "0x004b37fe"
+    },
+    {
+      "from": "active",
+      "to": "examine",
+      "event": "read",
+      "calls": [
+        "hst_ParseDate"
+      ],
+      "doc": "A dated entry was found; its year decides what happens.",
+      "src": "0x004b3768"
+    },
+    {
+      "from": "examine",
+      "to": "advance",
+      "guard": "age == 1 && !pass_ok",
+      "actions": [
+        "result = 5"
+      ],
+      "calls": [
+        "hst_ParseTextPasses"
+      ],
+      "doc": "The entry is due, but a placeholder could not be filled (for example no person holds the named Amt, office). The entry is dropped silently.",
+      "src": "0x004b3784"
+    },
+    {
+      "from": "examine",
+      "to": "advance",
+      "guard": "age == 1 && text_empty",
+      "actions": [
+        "result = 6"
+      ],
+      "doc": "The entry is due but has no text, so it is not shown. Its command line has already run.",
+      "src": "0x004b3793"
+    },
+    {
+      "from": "examine",
+      "to": "advance",
+      "guard": "age == 1",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "hst_ParseTextPasses",
+        "hst_ParseCommandline_2nd_Pass"
+      ],
+      "doc": "An event of last year is due. Its text is built with real names of town people and, if the caller asks for it, its command line is executed.",
+      "src": "0x004b376a"
+    },
+    {
+      "from": "examine",
+      "to": "active",
+      "guard": "age < 1",
+      "actions": [
+        "result = 2"
+      ],
+      "returns": "2",
+      "doc": "The next entry lies in this year or the future. The cursor stays on it until its time comes.",
+      "src": "0x004b378d"
+    },
+    {
+      "from": "examine",
+      "to": "advance",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "The entry is two or more years old and was missed, so it is skipped.",
+      "src": "0x004b3791"
+    },
+    {
+      "from": "advance",
+      "to": "inactive",
+      "guard": "at_end",
+      "actions": [
+        "entries_passed = entries_passed + 1"
+      ],
+      "doc": "That was the last entry. The chronicle goes silent for the rest of the game.",
+      "src": "0x004b37b4"
+    },
+    {
+      "from": "advance",
+      "to": "active",
+      "actions": [
+        "entries_passed = entries_passed + 1"
+      ],
+      "doc": "More entries remain; the cursor points at the next date.",
+      "src": "0x004b37ab"
+    }
+  ],
+  "notes": [
+    "After results 0, 5 and 6 the native function loops and examines the next entry at once; in the simulator fire read again.",
+    "hst_ReadDueText (0x004b33c0) has the same flow but builds the text with hst_ParseText_Real, never runs command lines and has no result 5.",
+    "hst_ParseText_Fake_2nd_Pass (NEAR_MATCHING, 0x004b2a10) was not read in full.",
+    "GOLD compiles the flag setter as hst_SetHistoryScrollMode in hst_ParseCommandline_1st_Pass.c (0x004b1f90)."
+  ]
+}

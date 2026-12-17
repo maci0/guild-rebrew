@@ -1,0 +1,147 @@
+{
+  "id": "he-start-action0x88",
+  "title": "Heimsuchung: create decision (kind 0x88)",
+  "level": 4,
+  "parent": "action-heimsuchung",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the Heimsuchung (haunting) action. A house may haunt a given target only once at a time; the survivor pays action points and is armed. Create step of the parent machine action-heimsuchung.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x88.c",
+      "function": "he_StartAction0x88",
+      "module": "GOLDTL",
+      "va": "0x00578380",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hold",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 at +0x78 of the action record. The handler returns at once when it is set."
+    },
+    {
+      "name": "duplicate",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Another kind 0x88 record of the same house with the same f_b0 exists."
+    },
+    {
+      "name": "f_b4_missing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Whether the request lacks its +0xb4 reference (value -1). What that reference identifies is unknown; without it the haunting is refused."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "untouched",
+      "label": "0 Untouched (hold flag)",
+      "kind": "final",
+      "value": "0",
+      "doc": "The record is on hold (a copy that must not decide for itself), so the handler leaves it alone and nothing happens in the game."
+    },
+    {
+      "id": "rejected",
+      "label": "-1 Cancel requested",
+      "kind": "final",
+      "value": "-1",
+      "doc": "The Heimsuchung (haunting) does not start; the action cancels itself."
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested",
+      "kind": "final",
+      "doc": "The haunting is running against the target and the acting house has paid its cost in action points. Due time now + 1 minute; the acting house loses f_b8 action points.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "untouched",
+      "event": "create",
+      "guard": "hold",
+      "src": "he_StartAction0x88.c:22",
+      "doc": "The record is flagged as on hold, so this side skips the whole setup."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "duplicate",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "cm_SendSetHE",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The house is already haunting this target, so the second cast is refused and the house is told (text 0x4096). Text 0x4096 goes to the acting house.",
+      "src": "he_StartAction0x88.c:26"
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "f_b4_missing",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAction0x88.c:43",
+      "doc": "The request carries no f_b4 reference (what it identifies is unknown), so the cast is cancelled."
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE",
+        "gm_ModifyHealth"
+      ],
+      "src": "he_StartAction0x88.c:47",
+      "doc": "The haunting begins: the caster pays f_b8 action points and the first step is due in a minute."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x88; the per-step handler is he_RunHeimsuchung, which owns the states after this decision."
+  ]
+}

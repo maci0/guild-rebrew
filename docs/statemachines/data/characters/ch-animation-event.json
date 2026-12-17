@@ -1,0 +1,162 @@
+{
+  "id": "ch-animation-event",
+  "title": "Sit down animation event (kind 47)",
+  "level": 3,
+  "parent": "ch-action-queue",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Handler of action kind 47. The first call attaches the named clip and marks the character as owned by an animation event (flag 0x2). When the clip is finished the character gets the sitting flag (0x10) and the entry is removed.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_RunAnimationEvent.c",
+      "function": "ch_RunAnimationEvent",
+      "module": "GOLDTL",
+      "va": "0x00406410",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_name",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Clip name at +0xf0 of the entry is not empty."
+    },
+    {
+      "name": "model_anim",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The model's animation block field is not 0 (offset 0x390, GOLD 0x84)."
+    },
+    {
+      "name": "hold_last",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 1 at +0x18c of the entry: jump to the last frame at once."
+    },
+    {
+      "name": "finish_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-1": "finished",
+        "0": "running"
+      },
+      "doc": "Return value of ch_FinishAnimation."
+    },
+    {
+      "name": "anim_event",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character flag 0x2."
+    },
+    {
+      "name": "sitting",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character flag 0x10."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "ch_RunAnimationEvent()",
+      "doc": "The per frame run of this action while it is the head of the character's queue."
+    }
+  ],
+  "initial": "new",
+  "states": [
+    {
+      "id": "new",
+      "label": "New entry (call counter 0)",
+      "value": "zustand 0",
+      "doc": "The action was queued and its clip is not attached yet."
+    },
+    {
+      "id": "playing",
+      "label": "Clip running",
+      "machine": "ch-finish-animation",
+      "doc": "The character plays the clip of the animation event."
+    },
+    {
+      "id": "removed",
+      "label": "Entry removed",
+      "kind": "final",
+      "doc": "The clip ended and the action left the queue."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "new",
+      "to": "playing",
+      "event": "tick",
+      "guard": "has_name && !model_anim && hold_last",
+      "actions": [
+        "anim_event = 1"
+      ],
+      "calls": [
+        "ch_AttachAni",
+        "d3_SetAnimFrame"
+      ],
+      "doc": "The clip is stored in +0x70 and in the seat slot +0x74.",
+      "src": "ch_RunAnimationEvent.c:43"
+    },
+    {
+      "from": "new",
+      "to": "playing",
+      "event": "tick",
+      "guard": "has_name && !model_anim",
+      "actions": [
+        "anim_event = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_RunAnimationEvent.c:49",
+      "doc": "The named clip is attached and the character is marked as busy with an animation event."
+    },
+    {
+      "from": "new",
+      "to": "playing",
+      "event": "tick",
+      "doc": "The character keeps the animation it already has, because the action names no clip or the model has an animation block of its own. An existing clip in +0x70 gets started = 1 and its loop bit.",
+      "src": "ch_RunAnimationEvent.c:54"
+    },
+    {
+      "from": "playing",
+      "to": "removed",
+      "event": "tick",
+      "guard": "finish_ret == -1",
+      "actions": [
+        "sitting = 1",
+        "anim_event = 0"
+      ],
+      "calls": [
+        "ch_FinishAnimation",
+        "d3_SelectSceneContext",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_RunAnimationEvent.c:60",
+      "doc": "The clip ended. The character now counts as sitting and the action is removed."
+    },
+    {
+      "from": "playing",
+      "to": "playing",
+      "event": "tick",
+      "calls": [
+        "ch_FinishAnimation"
+      ],
+      "src": "ch_RunAnimationEvent.c:60",
+      "doc": "The character is still sitting down, because the clip has not ended."
+    }
+  ],
+  "notes": [
+    "The name sit down is inferred from the flag 0x10 written at the end and from ch_RunStandUpAnimation, which requires that flag."
+  ]
+}

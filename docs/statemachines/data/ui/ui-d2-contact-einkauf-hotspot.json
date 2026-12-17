@@ -1,0 +1,108 @@
+{
+  "id": "ui-d2-contact-einkauf-hotspot",
+  "title": "Einkauf (purchase) hotspot of foreign buildings",
+  "level": 4,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Called every frame inside a building. In a building of another dynasty it labels the purchase counter, whichever of five counter objects the room has, and opens the transport panel when the player clicks it. In the player's own building it does nothing.",
+  "sources": [
+    {
+      "function": "d2_OpenContactEinkaufPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
+      "module": "GOLDTL",
+      "va": "0x00597ec0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner slot is the local player."
+    },
+    {
+      "name": "counter_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The room has one of contact_EINKAUF, _METALL, _SKRIPTE, _HOLZ or _STEIN."
+    },
+    {
+      "name": "clicked_counter",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_ClickedObjekt is nonzero and equals the registered hotspot."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_OpenContactEinkaufPanel(building)",
+      "doc": "The room loop calls this once per frame."
+    },
+    {
+      "id": "panel-closed",
+      "label": "d2_OpenTransportPanel returns",
+      "doc": "The player left the transport panel."
+    }
+  ],
+  "initial": "watching",
+  "states": [
+    {
+      "id": "watching",
+      "label": "Counter labelled",
+      "doc": "The player sees the room. Hovering the purchase counter shows its status text (general, metal, scripts, wood or stone)."
+    },
+    {
+      "id": "panel",
+      "label": "Transport panel open",
+      "doc": "The player buys goods from the foreign building through the transport panel."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "watching",
+      "to": "watching",
+      "event": "frame",
+      "guard": "own_building",
+      "doc": "The player owns this building and cannot buy from themselves. No hotspot is registered.",
+      "src": "d2_OpenContactEinkaufPanel.c:20"
+    },
+    {
+      "from": "watching",
+      "to": "panel",
+      "event": "frame",
+      "guard": "counter_found && clicked_counter",
+      "calls": [
+        "d3_FindSceneObject",
+        "RegisterStatusText",
+        "d2_OpenTransportPanel"
+      ],
+      "doc": "The player clicked the purchase counter of a foreign building. The transport panel opens for buying.",
+      "src": "d2_OpenContactEinkaufPanel.c:38"
+    },
+    {
+      "from": "watching",
+      "to": "watching",
+      "event": "frame",
+      "calls": [
+        "d3_FindSceneObject",
+        "RegisterStatusText"
+      ],
+      "doc": "The first counter object found in the room gets its status text for this frame. Nothing was clicked.",
+      "src": "d2_OpenContactEinkaufPanel.c:22"
+    },
+    {
+      "from": "panel",
+      "to": "watching",
+      "event": "panel-closed",
+      "doc": "The transport panel closed and the room is clickable again.",
+      "src": "d2_OpenContactEinkaufPanel.c:38"
+    }
+  ]
+}

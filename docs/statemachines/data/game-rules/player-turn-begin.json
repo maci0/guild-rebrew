@@ -1,0 +1,437 @@
+{
+  "id": "player-turn-begin",
+  "title": "Player turn begin sequence",
+  "level": 2,
+  "parent": "map-game-rules-time",
+  "subsystem": "game-rules",
+  "kind": "sequence",
+  "summary": "gm_BeginPlayerTurn runs once when a new round starts for the local player. It fades out, syncs with the host, makes sure the standing round actions exist, shows the round scroll, settles event costs, queues random events and resets per round NPC data.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c",
+      "function": "gm_BeginPlayerTurn",
+      "module": "GOLDTL",
+      "va": "0x00540020",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cut_ready",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cut_PendingCutscenesReady (0x006a3420) is nonzero. Gates the fades and the round scroll."
+    },
+    {
+      "name": "summary_shown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RoundSummaryShown (0x00774978): the screen is already dark from the round summary."
+    },
+    {
+      "name": "net_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of gm_ClientModeFlags (0x007747b0): a network game."
+    },
+    {
+      "name": "flag80",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x80 of gm_ClientModeFlags. Suppresses three standing actions. Its meaning was not established."
+    },
+    {
+      "name": "flag8",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 8 of gm_ClientModeFlags. Its meaning was not established."
+    },
+    {
+      "name": "ev85",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_Event0x85Enabled (0x007747f0)."
+    },
+    {
+      "name": "hints",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "io_OptHints, the game option that enables hint messages."
+    },
+    {
+      "name": "mission",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 5,
+      "doc": "gm_SelectedMissionIndex (0x006a3440). -1 means no mission, 5 a mission without a mission action."
+    },
+    {
+      "name": "clock_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "tb_SetCallbackPaused(gm_AdvanceGameClock, 1) was called: the game clock stands still."
+    },
+    {
+      "name": "history_due",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "hst_DueHistoryScrollActive (0x01007cd0): a history scroll may be shown this round."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "gm_BeginPlayerTurn()",
+      "doc": "A new round begins for the local player."
+    },
+    {
+      "id": "fade-done",
+      "label": "fade sprite reports bit 4",
+      "doc": "The screen fade has finished."
+    },
+    {
+      "id": "sync-done",
+      "label": "sv_WaitForNetworkSync returns",
+      "doc": "All network players are in step."
+    },
+    {
+      "id": "command-done",
+      "label": "sys message 0 processed",
+      "doc": "The host processed the round start message."
+    },
+    {
+      "id": "accept",
+      "label": "scroll button or Enter",
+      "doc": "The player closes the round scroll. d2_DialogButtonAction is 2 (0 in Gold) or scancode 0x1c."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No round start has run yet."
+    },
+    {
+      "id": "prepare",
+      "label": "Season and prototypes",
+      "doc": "The new season is read and the player's auction and deal offers for the round are dealt.",
+      "kind": "choice"
+    },
+    {
+      "id": "fade-out",
+      "label": "Fade to black",
+      "doc": "The player sees the town view fade to black."
+    },
+    {
+      "id": "sync-a",
+      "label": "First network sync",
+      "doc": "In a network game the round start waits here for the other players.",
+      "kind": "choice"
+    },
+    {
+      "id": "sync-a-wait",
+      "label": "Waiting for network sync",
+      "doc": "The game waits until all network players reach the round start."
+    },
+    {
+      "id": "summary",
+      "label": "Round summary and sys message 0",
+      "doc": "The deal summary is built, the daylight schedule is set for the season and the host is told the round starts."
+    },
+    {
+      "id": "standing",
+      "label": "Ensure standing actions",
+      "doc": "The actions that run all round (seven fixed types) are created if they are missing.",
+      "kind": "choice"
+    },
+    {
+      "id": "scroll",
+      "label": "Round scroll open",
+      "doc": "The player reads the parchment scroll for the new round: opening hours, action points, pending events and deal results."
+    },
+    {
+      "id": "scroll-fade",
+      "label": "Fade after scroll",
+      "doc": "The scroll screen fades out after the player accepted it."
+    },
+    {
+      "id": "settle",
+      "label": "Settle costs and queue events",
+      "doc": "The costs of the player's pending events are charged and this round's random events are drawn.",
+      "kind": "choice"
+    },
+    {
+      "id": "sync-b-wait",
+      "label": "Waiting for second sync",
+      "doc": "The game waits again for the network players before the town is shown."
+    },
+    {
+      "id": "restore",
+      "label": "Restore HUD and world",
+      "doc": "The 3D town and the interface come back.",
+      "kind": "choice"
+    },
+    {
+      "id": "upkeep",
+      "label": "NPC upkeep and budgets",
+      "doc": "AI persons repair their buildings, get building budgets and are sent home for the new round.",
+      "kind": "choice"
+    },
+    {
+      "id": "done",
+      "label": "Turn running",
+      "doc": "The round is under way and the player can act."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "prepare",
+      "event": "call",
+      "doc": "The first round of the game begins for the player.",
+      "src": "0x00540020"
+    },
+    {
+      "from": "done",
+      "to": "prepare",
+      "event": "call",
+      "doc": "A new round begins for the player.",
+      "src": "0x00540020"
+    },
+    {
+      "from": "prepare",
+      "to": "fade-out",
+      "guard": "cut_ready && !summary_shown",
+      "calls": [
+        "gm_GetSeason",
+        "gm_QuerySeason",
+        "ahm_DealPlayerPrototypes",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The screen is still lit, so it fades to black first. In a network game after the first tick the clock copy is moved one step ahead.",
+      "src": "0x00540106"
+    },
+    {
+      "from": "prepare",
+      "to": "sync-a",
+      "calls": [
+        "gm_GetSeason",
+        "gm_QuerySeason",
+        "ahm_DealPlayerPrototypes"
+      ],
+      "doc": "No fade is needed: cutscenes are pending or the round summary already darkened the screen.",
+      "src": "0x005400c2"
+    },
+    {
+      "from": "fade-out",
+      "to": "sync-a",
+      "event": "fade-done",
+      "calls": [
+        "d2_SetBackdropResource",
+        "d2_ReleaseOverlaySprite",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The screen is black. The round backdrop picture (resource 0x79d) is put up and faded in.",
+      "src": "0x00540130"
+    },
+    {
+      "from": "sync-a",
+      "to": "sync-a-wait",
+      "guard": "net_game",
+      "calls": [
+        "sv_WaitForNetworkSync"
+      ],
+      "doc": "A network game waits for the other players.",
+      "src": "0x0054016a"
+    },
+    {
+      "from": "sync-a",
+      "to": "summary",
+      "calls": [
+        "gm_BuildDealSummary",
+        "gm_UpdateDaylightSchedule",
+        "gm_QuerySeason",
+        "gm_FindRichestEntity",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "A single player game goes straight on: deal summary, daylight for the season, richest person, and the round start message to the host.",
+      "src": "0x00540187"
+    },
+    {
+      "from": "sync-a-wait",
+      "to": "summary",
+      "event": "sync-done",
+      "calls": [
+        "gm_BuildDealSummary",
+        "gm_UpdateDaylightSchedule",
+        "gm_QuerySeason",
+        "gm_FindRichestEntity",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "All players are in step. The deal summary, daylight and richest person are computed and the round start message is sent.",
+      "src": "0x00540187"
+    },
+    {
+      "from": "summary",
+      "to": "standing",
+      "event": "command-done",
+      "actions": [
+        "clock_paused = 1"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "tb_SetCallbackPaused"
+      ],
+      "doc": "The host has stamped the round start time. The game clock is paused while the player reads the scroll.",
+      "src": "0x00540209"
+    },
+    {
+      "from": "standing",
+      "to": "scroll",
+      "guard": "cut_ready",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendCopyEntityData",
+        "d2_ToggleActionPopupBar",
+        "d2_CreateScrollPerga",
+        "io_AppendText"
+      ],
+      "doc": "The standing actions are in place and the round scroll is opened. It lists opening hours, the player's value at +0x190 and action points (+0x194), each pending event of the player and up to 9 deal summary lines.",
+      "src": "0x00540600"
+    },
+    {
+      "from": "standing",
+      "to": "settle",
+      "calls": [
+        "he_StartHandlungSearch",
+        "cm_SendCopyEntityData",
+        "d2_ToggleActionPopupBar"
+      ],
+      "doc": "Cutscenes are pending, so the round scroll is skipped.",
+      "src": "0x005405eb"
+    },
+    {
+      "from": "scroll",
+      "to": "scroll-fade",
+      "event": "accept",
+      "calls": [
+        "d2_StartScreenFade"
+      ],
+      "doc": "The player closes the scroll with its button or the Enter key.",
+      "src": "0x0054087c"
+    },
+    {
+      "from": "scroll-fade",
+      "to": "settle",
+      "event": "fade-done",
+      "calls": [
+        "d2_DestroyScrollPerga",
+        "d2_ClearBackdropResource"
+      ],
+      "doc": "The scroll and the backdrop picture are removed.",
+      "src": "0x005408a7"
+    },
+    {
+      "from": "settle",
+      "to": "sync-b-wait",
+      "guard": "net_game",
+      "calls": [
+        "he_SumEventCostsForSubject",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_SendRandomTurnEvents",
+        "cm_RequestSysMessage",
+        "sv_WaitForNetworkSync"
+      ],
+      "doc": "The player pays the summed costs of pending events, up to 3 random events are drawn, the host gets the second round message, and a network game waits for the others.",
+      "src": "0x0054092a"
+    },
+    {
+      "from": "settle",
+      "to": "restore",
+      "calls": [
+        "he_SumEventCostsForSubject",
+        "cm_RequestTransferCurrencyNoKill",
+        "gm_SendRandomTurnEvents",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "The player pays the summed costs of pending events, up to 3 random events are drawn and the host gets the second round message.",
+      "src": "0x00540914"
+    },
+    {
+      "from": "sync-b-wait",
+      "to": "restore",
+      "event": "sync-done",
+      "doc": "All network players are ready for the town view.",
+      "src": "0x00540960"
+    },
+    {
+      "from": "restore",
+      "to": "upkeep",
+      "guard": "mission != 5 && mission > -1",
+      "calls": [
+        "d3_ResetWorldSceneState",
+        "d2_UpdateHudVisibility",
+        "d2_RestoreHudPanels",
+        "d2_StartScreenFade",
+        "he_StartHandlungSearch",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The town view and interface return. A mission game also makes sure the mission watcher action (type 0x4c) exists for the player.",
+      "src": "0x005409eb"
+    },
+    {
+      "from": "restore",
+      "to": "upkeep",
+      "calls": [
+        "d3_ResetWorldSceneState",
+        "d2_UpdateHudVisibility",
+        "d2_RestoreHudPanels",
+        "d2_StartScreenFade"
+      ],
+      "doc": "The town view and interface return. A free game needs no mission action.",
+      "src": "0x00540960"
+    },
+    {
+      "from": "upkeep",
+      "to": "done",
+      "actions": [
+        "history_due = 1"
+      ],
+      "calls": [
+        "ch_SetVisible",
+        "gm_AccumulateTyped2",
+        "gm_CalculateGebaeudeValue",
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData",
+        "he_GetEntityHomeTarget",
+        "ch_CancelActionQueue",
+        "ch_CreateAction",
+        "cm_RequestKillSpieler",
+        "amt_NotifyLowRankEligibility",
+        "msx_FadeMasterVolumeIfTrackActive"
+      ],
+      "doc": "Each AI person may start a paid repair (action 0x1c) on a worn building, gets its building budgets refilled and has its per round flags cleared. Characters whose home changed walk home (character action kind 0x33 from ch_CreateAction). The player is told about low offices they may apply for, and the music fades.",
+      "src": "0x00541107"
+    }
+  ],
+  "notes": [
+    "Read from GoldTL 0x00540020 (4393 bytes, C status NEAR_MATCHING). The call order above follows the listing.",
+    "Standing actions: one action each of type 0x66 (HE_SIM_UNFALL), 0x70 (HE_SIM_KRANKHEITEN) and 0x68 (HE_SIM_WIRTSHAUS) unless flag80 is set, 0x85 when ev85 is set, 0x7c, 0x93, and 0x84 when hints is set. Each is created with cm_SendCopyEntityData only if he_StartHandlungSearch(1, 0, type) finds none (0x0054021e to 0x005405c9). The other types lie beyond the end of he_ActionNames and have no name there.",
+    "With flag8 set the turn also sets visibility of the characters in building category 0x44 (0x00540a6e) and kills kind 0x0d entities without field +0x17c (0x005410e6).",
+    "The upkeep loops (0x00540b2c to 0x005410e6) were read from the C reconstruction and checked against the native call order only. The numeric caps, the 0.005 and 0.75 factors, the level weights 2, 4, 8 of the budget split and the cleared flag bits 0x1800 of +0x1c8 were not checked against the listing.",
+    "Gold 0x00538740 (SIZE_MISMATCH) uses other d2 helper names and accepts button value 0; it was not read."
+  ]
+}

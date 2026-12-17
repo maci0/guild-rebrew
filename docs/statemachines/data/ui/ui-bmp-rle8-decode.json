@@ -1,0 +1,325 @@
+{
+  "id": "ui-bmp-rle8-decode",
+  "title": "BMP pixel loader with RLE8 decoder",
+  "level": 3,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Loads the pixel data of an 8 bit BMP file into a caller buffer. Uncompressed files are read in one block. RLE8 files are decoded pair by pair: a nonzero first byte is a run, a zero first byte is an escape whose second byte selects end of line, end of bitmap, a position delta or a literal run. The rows can be flipped afterwards.",
+  "stateVar": "rowIndex, rowOffset, rlePair",
+  "sources": [
+    {
+      "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+      "function": "d2_GetBMPData",
+      "module": "GOLDTL",
+      "va": "0x004754b0",
+      "basis": "source"
+    },
+    {
+      "function": "vfs_LoadBmpBuffer",
+      "file": "src/Develop/Units/vfs/vfs_low.c",
+      "module": "GOLDTL",
+      "va": "0x00401650",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fileOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "_wfopen(path, str_rb) returned a file."
+    },
+    {
+      "name": "compression",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "0 BI_RGB",
+        "1": "1 BI_RLE8"
+      },
+      "doc": "biCompression from the header read at file offset 0x0e."
+    },
+    {
+      "name": "height",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "biHeight. The decode loop runs while rowIndex < abs(biHeight)."
+    },
+    {
+      "name": "flipRows",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Third argument."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 255,
+      "doc": "First byte of the next pair."
+    },
+    {
+      "name": "code",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Second byte of the next pair: the color of a run, or the escape code when count is 0."
+    },
+    {
+      "name": "dx",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "First byte of the extra pair read by escape 2."
+    },
+    {
+      "name": "dy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Second byte of the extra pair read by escape 2."
+    },
+    {
+      "name": "row",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Picture row that is being filled, counted from 0 (rowIndex)."
+    },
+    {
+      "name": "col",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Position inside the current row in pixels (rowOffset)."
+    },
+    {
+      "name": "flipped",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The rows were swapped top to bottom."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 loaded, 0 file not found."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "d2_GetBMPData(path, buffer, flipRows)",
+      "doc": "The game needs the pixels of an 8 bit BMP picture from disk."
+    },
+    {
+      "id": "pair",
+      "label": "Read next 2 byte pair",
+      "doc": "Set count and code first, and dx and dy for escape 2."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No load is running."
+    },
+    {
+      "id": "decoding",
+      "label": "RLE8 decode loop",
+      "doc": "Reads one pair per pass while row < abs(height)."
+    },
+    {
+      "id": "row-check",
+      "label": "Loop test",
+      "kind": "choice",
+      "doc": "While test of the decode loop: row < abs(biHeight)."
+    },
+    {
+      "id": "post",
+      "label": "Close and flip",
+      "kind": "choice",
+      "doc": "After the pixel read: close the file and flip the rows if asked."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "load",
+      "guard": "!fileOk",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "d2_GetBMPData.c:101",
+      "doc": "The file could not be opened: return 0 without touching the buffer."
+    },
+    {
+      "from": "idle",
+      "to": "row-check",
+      "event": "load",
+      "guard": "compression == 1",
+      "actions": [
+        "row = 0",
+        "col = 0",
+        "flipped = 0"
+      ],
+      "calls": [
+        "_wfopen",
+        "fseek",
+        "fread"
+      ],
+      "doc": "Header: 0x28 bytes from offset 0x0e. biClrUsed 0 counts as 0x100. The pixel data starts at biClrUsed * 4 + 0x36.",
+      "src": "d2_GetBMPData.c:30"
+    },
+    {
+      "from": "idle",
+      "to": "post",
+      "event": "load",
+      "actions": [
+        "flipped = 0"
+      ],
+      "calls": [
+        "_wfopen",
+        "fseek",
+        "fread"
+      ],
+      "doc": "Not RLE8: one fread of biWidth items of biHeight bytes.",
+      "src": "d2_GetBMPData.c:77"
+    },
+    {
+      "from": "decoding",
+      "to": "row-check",
+      "event": "pair",
+      "guard": "count != 0",
+      "actions": [
+        "col += count"
+      ],
+      "calls": [
+        "memset"
+      ],
+      "doc": "Encoded run: count bytes of color code at buffer[width * row + col].",
+      "src": "d2_GetBMPData.c:71"
+    },
+    {
+      "from": "decoding",
+      "to": "row-check",
+      "event": "pair",
+      "guard": "code == 0",
+      "actions": [
+        "col = 0",
+        "row++"
+      ],
+      "doc": "The current row of the picture is complete and decoding goes on with the next row. This is escape 0, end of line.",
+      "src": "d2_GetBMPData.c:37"
+    },
+    {
+      "from": "decoding",
+      "to": "row-check",
+      "event": "pair",
+      "guard": "code == 1",
+      "actions": [
+        "row = height"
+      ],
+      "doc": "Escape 1, end of bitmap: rowIndex jumps to biHeight.",
+      "src": "d2_GetBMPData.c:41"
+    },
+    {
+      "from": "decoding",
+      "to": "row-check",
+      "event": "pair",
+      "guard": "code == 2",
+      "actions": [
+        "col += dx",
+        "row += dy"
+      ],
+      "calls": [
+        "fread"
+      ],
+      "doc": "Escape 2, delta: a second pair gives the column and row offsets.",
+      "src": "d2_GetBMPData.c:44"
+    },
+    {
+      "from": "decoding",
+      "to": "row-check",
+      "event": "pair",
+      "actions": [
+        "col += code"
+      ],
+      "calls": [
+        "fread"
+      ],
+      "doc": "Escape 3 to 255, literal run: code bytes are read into the buffer. An odd code reads code + 1 bytes to consume the pad byte.",
+      "src": "d2_GetBMPData.c:49"
+    },
+    {
+      "from": "row-check",
+      "to": "decoding",
+      "guard": "row < abs(height)",
+      "src": "d2_GetBMPData.c:33",
+      "doc": "More rows remain: read the next pair."
+    },
+    {
+      "from": "row-check",
+      "to": "post",
+      "src": "d2_GetBMPData.c:33",
+      "doc": "All rows are done or end of bitmap was read: leave the loop."
+    },
+    {
+      "from": "post",
+      "to": "idle",
+      "guard": "flipRows && height > 0",
+      "actions": [
+        "flipped = 1",
+        "ret = 1"
+      ],
+      "calls": [
+        "fclose",
+        "m_alloc",
+        "memcpy",
+        "m_FreeTracked"
+      ],
+      "doc": "Row i is swapped with row height - 1 - i for the first height / 2 rows through a temporary row allocated with tag str_gfx_tGetBMPData.",
+      "src": "d2_GetBMPData.c:80"
+    },
+    {
+      "from": "post",
+      "to": "idle",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "fclose"
+      ],
+      "src": "d2_GetBMPData.c:99",
+      "doc": "No flip requested or the height is not positive: close the file and return 1."
+    }
+  ],
+  "notes": [
+    "End of bitmap sets rowIndex to the signed biHeight while the loop compares against abs(biHeight). For a top-down file (negative height) the loop would not end on that escape.",
+    "The decoder does not bound col or row against the buffer size.",
+    "The file is opened with _wfopen although the mode string global is named str_rb. Whether the path and mode are wide strings was not checked.",
+    "The function has a GOLDTL address only.",
+    "vfs_LoadBmpBuffer is SIZE_MISMATCH. The code dispatch was checked in the native code at the addresses cited. The C source shows the same loop at vfs_low.c:409 to vfs_low.c:436.",
+    "The loop does not check the column against the bitmap width or the result of the read call. A damaged file can write outside the row.",
+    "Only biPlanes == 1 with 24 bit uncompressed or 8 bit (uncompressed or RLE8) bitmaps are accepted (vfs_low.c:341 to vfs_low.c:347). Header checks, palette conversion and the vertical flip around the loop were read in C only and are not modeled.",
+    "GOLD 0x004014d0 and GOLDDETL 0x004014d0 hold the same function."
+  ]
+}

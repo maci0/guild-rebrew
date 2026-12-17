@@ -1,0 +1,107 @@
+{
+  "id": "ui-d2-fortune-teller-hud",
+  "title": "Fortune teller menu",
+  "level": 2,
+  "parent": "map-ui-places",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Menu loop at the fortune teller with the single contact FLUCH_WIRKEN (cast a curse).",
+  "stateVar": "sv_ClickedObjekt",
+  "sources": [
+    {
+      "function": "d2_RunFortuneTellerHud",
+      "file": "src/Develop/Units/d2.v1/d2_RunFortuneTellerHud.c",
+      "module": "GOLDTL",
+      "va": "0x005e68e0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunFortuneTellerHud()",
+      "doc": "The menu function is called."
+    },
+    {
+      "id": "click-fluch",
+      "label": "Click contact_FLUCH_WIRKEN",
+      "doc": "The player clicks the room object registered under this contact name."
+    },
+    {
+      "id": "sub-closed",
+      "label": "Nested dialog returns",
+      "doc": "The dialog opened from the menu has returned."
+    },
+    {
+      "id": "leave",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop ends, for example when the player leaves the building or a close is requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "Each frame registers the contact texts, then tests sv_ClickedObjekt."
+    },
+    {
+      "id": "in-fluch",
+      "label": "d2_RunBlutracheDialog",
+      "doc": "Nested call. The menu loop resumes when it returns."
+    },
+    {
+      "id": "left",
+      "label": "Loop ended",
+      "kind": "final",
+      "doc": "The player is no longer at the fortune teller. main_RunFrameLoop returned 0."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "open",
+      "calls": [
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The game calls the function, which starts this dialog.",
+      "src": "d2_RunFortuneTellerHud.c:20"
+    },
+    {
+      "from": "menu",
+      "to": "in-fluch",
+      "event": "click-fluch",
+      "calls": [
+        "d2_RunBlutracheDialog"
+      ],
+      "doc": "The player clicks this contact in the room and its dialog opens.",
+      "src": "d2_RunFortuneTellerHud.c:23"
+    },
+    {
+      "from": "in-fluch",
+      "to": "menu",
+      "event": "sub-closed",
+      "doc": "The nested dialog has ended and the menu reacts to clicks again.",
+      "src": "d2_RunFortuneTellerHud.c:20"
+    },
+    {
+      "from": "menu",
+      "to": "left",
+      "event": "leave",
+      "doc": "The frame loop ends, for example because the player left the room.",
+      "src": "d2_RunFortuneTellerHud.c:20"
+    }
+  ],
+  "notes": [
+    "The contact name says curse while the callee is named d2_RunBlutracheDialog (blood feud) in the current source. The callee orders a curse (action 0x9d), so the contact name is right.",
+    "Loop flags 0x67fff."
+  ]
+}

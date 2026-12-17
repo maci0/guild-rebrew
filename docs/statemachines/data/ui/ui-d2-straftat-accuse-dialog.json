@@ -1,0 +1,277 @@
+{
+  "id": "ui-d2-straftat-accuse-dialog",
+  "title": "Straftat (crime) accusation dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Lets the local player accuse another person of a known crime. Five entry checks can reject the call. In the open form the first list entry spends 2 action points and rolls a skill duel; the second entry cancels.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunStraftatAccuseDialog.c",
+      "function": "d2_RunStraftatAccuseDialog",
+      "module": "GOLDTL",
+      "va": "0x005c06e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "targetOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Record pointer is not null, its slot is not 0xffff and it is not the local player."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local player, 2) != 0."
+    },
+    {
+      "name": "targetFree",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAction0x88(target, local player) != 0."
+    },
+    {
+      "name": "evidence",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 9,
+      "doc": "CountMatchingStraftatEntries(target id, local player slot)."
+    },
+    {
+      "name": "duelWon",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() + gm_CalcSkillDuelScore(me, target, 4) >= 1.0."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Text id of the last message box."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "pick-accuse",
+      "label": "First list entry clicked",
+      "doc": "d2_DialogButtonAction != -1 and d2_CurrentElementId is the first item of window 1."
+    },
+    {
+      "id": "pick-cancel",
+      "label": "Second list entry clicked",
+      "doc": "The player clicks the answer that declines."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry checks",
+      "doc": "The player wants to accuse someone of a crime and the game checks whether that is possible."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned 0 without a form",
+      "kind": "final",
+      "doc": "The accusation cannot be made and nothing is shown."
+    },
+    {
+      "id": "msg-busy",
+      "label": "Message 0x409f: target already has action 0x88",
+      "doc": "The player is told that this person is already being accused or tried."
+    },
+    {
+      "id": "msg-none",
+      "label": "Message 0x1756: no evidence",
+      "doc": "The player is told that there is no evidence against this person."
+    },
+    {
+      "id": "open",
+      "label": "Form misc_perga_rolle open",
+      "doc": "Text 0x1759 with the evidence count. d2_DrawLawCandidateStatus draws the target. Loop flags 0x677c7."
+    },
+    {
+      "id": "msg-result",
+      "label": "Result message box",
+      "doc": "Text 0x175b when the duel was won and command 0x2e was sent, else 0x175c."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The dialog for accusing someone of a Straftat (crime) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!targetOk || !blockerOk",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:54",
+      "doc": "There is no valid target, the target is the player, or the player lacks the 2 action points."
+    },
+    {
+      "from": "entry",
+      "to": "msg-busy",
+      "event": "call",
+      "guard": "!targetFree",
+      "actions": [
+        "textId = 0x409f"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:66",
+      "doc": "A court action against the target is already running."
+    },
+    {
+      "from": "entry",
+      "to": "msg-none",
+      "event": "call",
+      "guard": "evidence <= 0",
+      "actions": [
+        "textId = 0x1756"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:76",
+      "doc": "The player holds no evidence for any crime of this person."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "calls": [
+        "d2_LoadForm",
+        "d2_DrawLawCandidateStatus"
+      ],
+      "doc": "d2_CheckActionBlocker is tested a second time at line 81 and returns 0 on failure.",
+      "src": "d2_RunStraftatAccuseDialog.c:85"
+    },
+    {
+      "from": "msg-busy",
+      "to": "rejected",
+      "event": "ok",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:70",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "msg-none",
+      "to": "rejected",
+      "event": "ok",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:79",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:102",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "msg-result",
+      "event": "pick-accuse",
+      "guard": "duelWon",
+      "actions": [
+        "textId = 0x175b",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "Sends command type 0x2e with flag 2 against the target.",
+      "src": "d2_RunStraftatAccuseDialog.c:109"
+    },
+    {
+      "from": "open",
+      "to": "msg-result",
+      "event": "pick-accuse",
+      "guard": "!duelWon",
+      "actions": [
+        "textId = 0x175c",
+        "result = 1"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:120",
+      "doc": "The player accuses but loses the persuasion roll, so the accusation is rejected. The action points are spent anyway."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:127",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "msg-result",
+      "to": "closed",
+      "event": "ok",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunStraftatAccuseDialog.c:123",
+      "doc": "The player closes the result message and the scroll disappears."
+    }
+  ],
+  "notes": [
+    "cm_RequestModifyHealth(me, -2) runs before the roll, so the 2 action points are spent on both outcomes.",
+    "A right click wins over a list click in the same frame (else-if at line 105)."
+  ]
+}

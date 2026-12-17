@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 364" width="564" height="364" role="img" aria-labelledby="t d" data-machine="sim-service-building-cursor" data-body="0 74 564 290">
+<title id="t">Fallback public building cursor</title><desc id="d">Picks a building for a character to visit. A character with a home building gets that building. Otherwise a global cursor walks the 0x100 building records round robin and returns the next building of prototype category 3, 0x16 or 0xf.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="564" height="364" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 4 · game-core · 2 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Fallback public building cursor</text>
+<line class="fa-rule" x1="24" y1="66" x2="266" y2="66"/><line class="fa-rule" x1="298" y1="66" x2="540" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="282.0" cy="66.0" r="7"/><circle cx="282.0" cy="66.0" r="2.4"/><line x1="289.0" y1="66.0" x2="292.0" y2="66.0"/><line x1="286.9" y1="70.9" x2="289.1" y2="73.1"/><line x1="282.0" y1="73.0" x2="282.0" y2="76.0"/><line x1="277.1" y1="70.9" x2="274.9" y2="73.1"/><line x1="275.0" y1="66.0" x2="272.0" y2="66.0"/><line x1="277.1" y1="61.1" x2="274.9" y2="58.9"/><line x1="282.0" y1="59.0" x2="282.0" y2="56.0"/><line x1="286.9" y1="61.1" x2="289.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M183.0,160.0 C183.0,160.0 191.9,189.0 272.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M183.0,160.0 C183.0,160.0 191.9,189.0 272.0,220.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M212.0,234.7 C202.0,234.7 199.0,238.3 199.0,242.0 C199.0,245.7 202.0,249.3 212.0,249.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M212.0,234.7 C202.0,234.7 199.0,238.3 199.0,242.0 C199.0,245.7 202.0,249.3 212.0,249.3"/>
+<rect class="fa-lbg" x="117.0" y="218.0" width="79" height="48" rx="4"/>
+<text class="fa-ev" x="156.5" y="232.0" text-anchor="middle">request</text>
+<text class="fa-gd" x="156.5" y="246.0" text-anchor="middle">[has_home]</text>
+<text class="fa-ac" x="156.5" y="260.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M302.0,220.0 C302.0,189.0 302.0,164.3 302.0,139.5 C302.0,114.8 302.0,90.0 302.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M302.0,220.0 C302.0,189.0 302.0,164.3 302.0,139.5 C302.0,114.8 302.0,90.0 302.0,68.0"/>
+<rect class="fa-lbg" x="221.0" y="119.0" width="162" height="34" rx="4"/>
+<text class="fa-ev" x="302.0" y="133.0" text-anchor="middle">request</text>
+<text class="fa-ac" x="302.0" y="147.0" text-anchor="middle">/ idx = cursor &amp; 0xff …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M346.0,68.0 C469.0,90.0 469.0,101.0 469.0,110.5 C469.0,120.0 469.0,128.0 469.0,136.0 C469.0,144.0 469.0,152.0 469.0,163.3 C469.0,174.5 469.0,189.0 332.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M346.0,68.0 C469.0,90.0 469.0,101.0 469.0,110.5 C469.0,120.0 469.0,128.0 469.0,136.0 C469.0,144.0 469.0,152.0 469.0,163.3 C469.0,174.5 469.0,189.0 332.0,220.0"/>
+<rect class="fa-lbg" x="397.0" y="112.0" width="143" height="48" rx="4"/>
+<text class="fa-ev" x="468.5" y="126.0" text-anchor="middle">probe</text>
+<text class="fa-gd" x="468.5" y="140.0" text-anchor="middle">[hit]</text>
+<text class="fa-ac" x="468.5" y="154.0" text-anchor="middle">/ cursor = idx + 1 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M259.0,68.0 C100.0,90.0 100.0,101.0 100.0,110.5 C100.0,120.0 100.0,128.0 100.0,136.0 C100.0,144.0 100.0,152.0 100.0,163.3 C100.0,174.5 100.0,189.0 242.0,220.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M259.0,68.0 C100.0,90.0 100.0,101.0 100.0,110.5 C100.0,120.0 100.0,128.0 100.0,136.0 C100.0,144.0 100.0,152.0 100.0,163.3 C100.0,174.5 100.0,189.0 242.0,220.0"/>
+<rect class="fa-lbg" x="54.0" y="112.0" width="91" height="48" rx="4"/>
+<text class="fa-ev" x="99.5" y="126.0" text-anchor="middle">probe</text>
+<text class="fa-gd" x="99.5" y="140.0" text-anchor="middle">[tries &lt;= 1]</text>
+<text class="fa-ac" x="99.5" y="154.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M215.0,38.7 C205.0,38.7 202.0,42.3 202.0,46.0 C202.0,49.7 205.0,53.3 215.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M215.0,38.7 C205.0,38.7 202.0,42.3 202.0,46.0 C202.0,49.7 205.0,53.3 215.0,53.3"/>
+<rect class="fa-lbg" x="24.0" y="29.0" width="175" height="34" rx="4"/>
+<text class="fa-ev" x="111.5" y="43.0" text-anchor="middle">probe</text>
+<text class="fa-ac" x="111.5" y="57.0" text-anchor="middle">/ idx = (idx + 1) % 256 …</text>
+</g>
+<circle class="fa-dot" cx="183" cy="152" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="212" y="220" width="150" height="44" rx="22"/>
+<text x="287" y="247" text-anchor="middle">Between calls</text>
+</g>
+<g class="fa-state" data-id="scanning">
+<rect x="215" y="24" width="174" height="44" rx="22"/>
+<text x="302" y="51" text-anchor="middle">Scanning records</text>
+</g>
+</g></svg>

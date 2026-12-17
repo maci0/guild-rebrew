@@ -1,0 +1,212 @@
+{
+  "id": "d3-camera-mouse-drag",
+  "title": "Middle button camera drag",
+  "level": 3,
+  "parent": "d3-camera-controller",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "d3_UpdateCameraFromMouse turns mouse input into camera motion on the town map. Holding the middle button captures the cursor and drags the camera over the map; also holding the left button switches to turning the camera. The wheel changes the camera height. All of it is ignored while a scripted camera animation runs.",
+  "sources": [
+    {
+      "function": "d3_UpdateCameraFromMouse",
+      "file": "src/Develop/Units/d3/d3_UpdateCameraFromMouse.c",
+      "module": "GOLDTL",
+      "va": "0x0052c060",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "animating",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_CameraAnimating: a camera flight or preset move is playing."
+    },
+    {
+      "name": "middle",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_MiddleButtonHeld."
+    },
+    {
+      "name": "left",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld."
+    },
+    {
+      "name": "cursor_bypass",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "CursorOsBypass: 0 while the game holds the cursor for the drag."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: nonzero when the camera moved, the wheel turned or a turn drag is active."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d3_UpdateCameraFromMouse()",
+      "doc": "Called from d3_UpdateCameraController once per frame."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "No drag",
+      "value": "0/0",
+      "doc": "The cursor moves freely. Only the mouse wheel affects the camera, by raising or lowering it."
+    },
+    {
+      "id": "panning",
+      "label": "Dragging the map",
+      "value": "pan 1 / orbit 0",
+      "doc": "The middle button is held. The cursor is captured and its movement slides the camera over the map, kept inside the scene bounds."
+    },
+    {
+      "id": "orbiting",
+      "label": "Turning the camera",
+      "value": "pan 1 / orbit 1",
+      "doc": "Middle and left buttons are held. Mouse movement turns the view instead of sliding it; the wheel height change is disabled."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "*",
+      "event": "frame",
+      "guard": "animating",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "A camera flight is in charge of the camera, so the player's mouse input is dropped for this frame. The drag flags keep their values.",
+      "src": "0x0052c07f"
+    },
+    {
+      "from": "free",
+      "to": "orbiting",
+      "event": "frame",
+      "guard": "middle && left",
+      "actions": [
+        "cursor_bypass = 0"
+      ],
+      "doc": "Both buttons went down in the same frame: the cursor is captured and the turn drag starts at once.",
+      "src": "0x0052c154"
+    },
+    {
+      "from": "free",
+      "to": "panning",
+      "event": "frame",
+      "guard": "middle",
+      "actions": [
+        "cursor_bypass = 0"
+      ],
+      "doc": "The middle button was pressed. The cursor position is remembered and the cursor is taken away from the operating system so the drag has no screen limit.",
+      "src": "0x0052c0ec"
+    },
+    {
+      "from": "panning",
+      "to": "orbiting",
+      "event": "frame",
+      "guard": "middle && left",
+      "doc": "The left button joins the middle button: the drag now turns the camera.",
+      "src": "0x0052c154"
+    },
+    {
+      "from": "orbiting",
+      "to": "panning",
+      "event": "frame",
+      "guard": "middle && !left",
+      "doc": "The left button was released while the middle one is still held: back to sliding the map.",
+      "src": "0x0052c211"
+    },
+    {
+      "from": "panning",
+      "to": "free",
+      "event": "frame",
+      "guard": "!middle",
+      "actions": [
+        "cursor_bypass = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "io_SetMouseCursorPos"
+      ],
+      "returns": "0",
+      "doc": "The middle button was released. The mouse limits are restored and the cursor is put back where the drag began.",
+      "src": "0x0052c2bd"
+    },
+    {
+      "from": "orbiting",
+      "to": "free",
+      "event": "frame",
+      "guard": "!middle",
+      "actions": [
+        "cursor_bypass = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "io_SetMouseCursorPos"
+      ],
+      "returns": "0",
+      "doc": "Releasing the middle button ends the turn drag as well; the orbit flag is cleared at 0x0052c2de.",
+      "src": "0x0052c2bd"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "frame",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetCameraHeightFraction"
+      ],
+      "doc": "No button drag. A turned wheel changes the camera height fraction between 0 and 1 and the new height is saved for the player.",
+      "src": "0x0052c55f"
+    },
+    {
+      "from": "panning",
+      "to": "panning",
+      "event": "frame",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetNodePosition"
+      ],
+      "doc": "The drag continues: the camera position follows the mouse and the moved flag (0x00774760) is raised at 0x0052c976.",
+      "src": "0x0052c8b3"
+    },
+    {
+      "from": "orbiting",
+      "to": "orbiting",
+      "event": "frame",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SetObjectRotation",
+        "d3_WrapYawDelta"
+      ],
+      "doc": "The turn drag continues: the camera rotation follows the mouse.",
+      "src": "0x0052c44a"
+    }
+  ],
+  "notes": [
+    "C status SIZE_MISMATCH in all editions (GOLD 0x00526d30, GOLDDETL 0x00514d80). Read from GOLDTL bytes: the early return at 0x0052c07f, pan flag 0x00774774 set at 0x0052c0ec with CursorOsBypass cleared at 0x0052c0f6, orbit flag 0x0077475c set at 0x0052c154 and cleared at 0x0052c211, pan end at 0x0052c2b3 to 0x0052c2de, the height call at 0x0052c55f and the moved flag at 0x0052c976.",
+    "Unverified remainder: the motion arithmetic between 0x0052c308 and 0x0052c970 (drag scaling, yaw wrap, clamping against the scene bounds at +0xb0 of the scene) was read from the C text only. Which of the two drags slides and which turns is taken from the calls each branch makes (d3_SetNodePosition against d3_SetObjectRotation).",
+    "The return value is moved flag - wheel up + wheel down + orbit flag (C line 355)."
+  ]
+}

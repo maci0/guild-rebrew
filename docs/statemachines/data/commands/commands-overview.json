@@ -1,0 +1,122 @@
+{
+  "id": "commands-overview",
+  "title": "Command system overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Every change to the game world travels as a command packet. The map shows the client pipeline, the server queue and the table that routes a packet to its handler.",
+  "sources": [
+    {
+      "function": "cm_StepCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x00535960",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_StepCommandQueue.c"
+    },
+    {
+      "function": "cm_ExecCommand",
+      "module": "GOLDTL",
+      "va": "0x004c4b00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_IsQueuedCommandComplete.c"
+    },
+    {
+      "function": "cm_ProcessCommandQueue",
+      "module": "SERVER",
+      "va": "0x1000aac0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOnServer/server.c"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-cm-client-command-pipeline",
+      "label": "Client command pipeline",
+      "doc": "Game code on the client queues a command: Client command pipeline."
+    },
+    {
+      "id": "to-cm-command-dispatch",
+      "label": "Command id dispatch",
+      "doc": "A packet is due and its first byte selects the handler: Command id dispatch (client and server tables)."
+    },
+    {
+      "id": "to-cm-server-process-command-queue",
+      "label": "Server command queue processing",
+      "doc": "The server has received packets from its clients: Server command queue processing."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Queue empty",
+      "doc": "No command packet is waiting."
+    },
+    {
+      "id": "cm-client-command-pipeline",
+      "label": "Client command pipeline",
+      "doc": "The client side of the command system. Game code builds a 0x99 byte packet and queues it, then each call of cm_StepCommandQueue sends or loops back outgoing packets, receives incoming ones and executes what is ready.",
+      "machine": "cm-client-command-pipeline"
+    },
+    {
+      "id": "cm-command-dispatch",
+      "label": "Command id dispatch",
+      "doc": "Routes one queued command packet to its handler by packet byte 0. The client indexes its own 106-entry table in cm_ExecCommand, the server indexes cm_CommandDispatchTable in cm_ProcessCommandQueue. Ids 0x6a and above are never dispatched.",
+      "machine": "cm-command-dispatch"
+    },
+    {
+      "id": "cm-server-process-command-queue",
+      "label": "Server command queue processing",
+      "doc": "The server walks the incoming queue of each of its 8 connection slots. A packet that may run is moved to the slot's free list and dispatched. Success is relayed to every connected client, failure is reported to the sender only.",
+      "machine": "cm-server-process-command-queue"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "cm-client-command-pipeline",
+      "event": "to-cm-client-command-pipeline",
+      "doc": "Game code on the client queues a command."
+    },
+    {
+      "from": "cm-client-command-pipeline",
+      "to": "idle",
+      "event": "done",
+      "doc": "Client command pipeline has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cm-command-dispatch",
+      "event": "to-cm-command-dispatch",
+      "doc": "A packet is due and its first byte selects the handler."
+    },
+    {
+      "from": "cm-command-dispatch",
+      "to": "idle",
+      "event": "done",
+      "doc": "Command id dispatch has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cm-server-process-command-queue",
+      "event": "to-cm-server-process-command-queue",
+      "doc": "The server has received packets from its clients."
+    },
+    {
+      "from": "cm-server-process-command-queue",
+      "to": "idle",
+      "event": "done",
+      "doc": "Server command queue processing has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "id": "ch-walk-waypoint-advance",
+  "title": "Waypoint advance (ch_UpdateWalkOnPath)",
+  "level": 4,
+  "parent": "ch-walk-on-path",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "Advances the waypoint index (+0xf8) of a walk entry when the animation reached the current waypoint, replans around other walkers first, and decides how the walk ends when the index reaches the waypoint count (+0xf0).",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_UpdateWalkOnPath.c",
+      "function": "ch_UpdateWalkOnPath",
+      "module": "GOLDTL",
+      "va": "0x00409c90",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_walk_ground.c",
+      "function": "ch_DownsamplePath",
+      "module": "GOLDTL",
+      "va": "0x00407760",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Waypoint index (+0xf8)."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 1,
+      "doc": "Waypoint count (+0xf0)."
+    },
+    {
+      "name": "cooldown",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Replan cooldown byte (+0x8e) of the character. ch_ReplanBlockedPath sets 4."
+    },
+    {
+      "name": "walkers_near",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character is selectable (+4 bit 1), its animation has not arrived, it is in the active scene or the city, and ch_FindNearbyWalkers found other walkers."
+    },
+    {
+      "name": "replan",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "-2": "start cell equals goal",
+        "-1": "wait",
+        "0": "nothing to do",
+        "1": "new path (count)"
+      },
+      "doc": "Return value of ch_ReplanBlockedPath."
+    },
+    {
+      "name": "anim_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Bit 0x8 at +0x74 of the walk animation."
+    },
+    {
+      "name": "exact_end",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x10 of +0x160: end on the exact world position (+0x144)."
+    },
+    {
+      "name": "near_end",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character is within 5 units of the exact end position."
+    },
+    {
+      "name": "in_city",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Character scene is d3_Universes (the city map)."
+    },
+    {
+      "name": "retargets",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Retarget counter byte (+0x158)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value: 1 lets ch_WalkOnPath continue with rotation and speed, 0 ends the call."
+    },
+    {
+      "name": "blocked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The block time stamp (+0x154) was set."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "ch_UpdateWalkOnPath()",
+      "doc": "A walk frame checks whether the character reached its current waypoint."
+    }
+  ],
+  "initial": "en-route",
+  "states": [
+    {
+      "id": "en-route",
+      "label": "Waypoints left",
+      "value": "+0xf8 < +0xf0",
+      "doc": "The walk still has waypoints ahead."
+    },
+    {
+      "id": "final-approach",
+      "label": "Buffer freed, aiming at exact end",
+      "kind": "final",
+      "doc": "The waypoint list is used up and freed. The character aims at the exact end position."
+    },
+    {
+      "id": "finished",
+      "label": "Path finished, entry removed",
+      "kind": "final",
+      "doc": "The walk is complete and its action was removed."
+    },
+    {
+      "id": "dead-end",
+      "label": "Replan failed, entry removed",
+      "kind": "final",
+      "doc": "No way around a blocking character was found, so the walk was given up."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "en-route",
+      "to": "en-route",
+      "event": "step",
+      "guard": "cooldown == 0 && walkers_near && replan == -1",
+      "actions": [
+        "ret = 0",
+        "blocked = 1"
+      ],
+      "calls": [
+        "ch_FindNearbyWalkers",
+        "ch_ReplanBlockedPath"
+      ],
+      "doc": "Animation speed is set to 0.01 and +0x154 to ch_UpdateTime.",
+      "src": "ch_UpdateWalkOnPath.c:111"
+    },
+    {
+      "from": "en-route",
+      "to": "dead-end",
+      "event": "step",
+      "guard": "cooldown == 0 && walkers_near && replan == -2",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "ch_FinishAni",
+        "m_FreeTracked",
+        "ch_RemoveQueueEntry"
+      ],
+      "src": "ch_UpdateWalkOnPath.c:118",
+      "doc": "Other walkers block the way and the detour search found that the character already stands on the detour goal, so the walk ends here."
+    },
+    {
+      "from": "en-route",
+      "to": "en-route",
+      "event": "step",
+      "guard": "cooldown == 0 && walkers_near && replan > 0",
+      "actions": [
+        "count = replan",
+        "index = 1",
+        "cooldown = 3",
+        "ret = 1",
+        "blocked = 0"
+      ],
+      "calls": [
+        "ch_ReplanBlockedPath"
+      ],
+      "doc": "The replan stored a new buffer with index 0 and cooldown 4. The same call then advances to waypoint 1 and counts the cooldown down once.",
+      "src": "ch_UpdateWalkOnPath.c:69"
+    },
+    {
+      "from": "en-route",
+      "to": "en-route",
+      "event": "step",
+      "guard": "index != 0 && !anim_arrived",
+      "actions": [
+        "ret = 1",
+        "blocked = 0"
+      ],
+      "doc": "Still moving to the current waypoint.",
+      "src": "ch_UpdateWalkOnPath.c:131"
+    },
+    {
+      "from": "en-route",
+      "to": "final-approach",
+      "event": "step",
+      "guard": "index + 1 >= count && exact_end && !(in_city && retargets > 4) && !near_end",
+      "actions": [
+        "index++",
+        "retargets++",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_FreeTracked"
+      ],
+      "doc": "Yaw target (+0x108) is set to -1.0 and the animation speed to 5.0.",
+      "src": "ch_UpdateWalkOnPath.c:162"
+    },
+    {
+      "from": "en-route",
+      "to": "finished",
+      "event": "step",
+      "guard": "index + 1 >= count",
+      "actions": [
+        "index++",
+        "ret = 0"
+      ],
+      "calls": [
+        "m_FreeTracked",
+        "d3_SetNodePosition",
+        "ch_PlaceOnGround",
+        "ch_FinishAni",
+        "ch_RemoveQueueEntry"
+      ],
+      "doc": "With flag 0x10 and the character near the end position it is snapped there.",
+      "src": "ch_UpdateWalkOnPath.c:199"
+    },
+    {
+      "from": "en-route",
+      "to": "en-route",
+      "event": "step",
+      "actions": [
+        "index++",
+        "cooldown = max(cooldown - 1, 0)",
+        "ret = 1",
+        "blocked = 0"
+      ],
+      "calls": [
+        "d3_GridPointToWorld",
+        "d3_ComputeYawToTarget"
+      ],
+      "doc": "Loads the next waypoint into +0x124, the yaw into +0x108 and the segment length into +0x10c.",
+      "src": "ch_UpdateWalkOnPath.c:146"
+    }
+  ],
+  "notes": [
+    "With flag 0x8 of +0x160 (follow a named character) the path is rebuilt by ch_BuildWalkPathBuffer every fourth waypoint when the followed character moved more than 70 units (ch_UpdateWalkOnPath.c:135). ch_BuildWalkPathBuffer is SIZE_MISMATCH and was not traced.",
+    "When the cooldown byte reaches 0 the blocker cache (+0x90, 0x80 bytes) is cleared (ch_UpdateWalkOnPath.c:149).",
+    "In the city (scene d3_Universes) more than 4 retargets clear flag 0x10 (ch_UpdateWalkOnPath.c:159).",
+    "Target speed (+0x5c) per waypoint: 45 or 75 or 15 by walker class, and for the last waypoint 24 or 64 or g_662924; tripled when the scene has a floor object (+0xac).",
+    "ch_DownsamplePath keeps every n-th grid point, n = 2 for cart pullers (flag 0x10 at +4), otherwise 12 / cell size rounded, and always appends the last point."
+  ]
+}

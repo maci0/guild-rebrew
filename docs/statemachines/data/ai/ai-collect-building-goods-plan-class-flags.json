@@ -1,0 +1,209 @@
+{
+  "id": "ai-collect-building-goods-plan-class-flags",
+  "title": "Goods plan class flags",
+  "level": 4,
+  "parent": "ai-collect-building-goods-plan",
+  "subsystem": "ai",
+  "kind": "flags",
+  "summary": "Bits of ai_ProductionGoodsPlans[i].flags (+0x54) that describe what kind of good a plan row is, as opposed to the per pass marks 8 and 0x10. They are reset on every table build and set again by the build, by ai_RunResourceMaster and by ai_PlanGoodIngredients.",
+  "stateVar": "ai_ProductionGoodsPlans[i].flags & 0x666",
+  "sources": [
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_PlanGoodIngredients",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanGoodIngredients.c",
+      "module": "GOLDTL",
+      "va": "0x004868d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "good_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "ordinary good",
+        "1": "0x1c4 to 0x1c7, 0x2af, 0x2b0",
+        "2": "0x1c1 to 0x1c3",
+        "3": "0x225 to 0x227, 0x293 to 0x295"
+      },
+      "doc": "Which fixed goods id list the good is in."
+    },
+    {
+      "name": "building_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "other category",
+        "1": "category 0x0e, 0x08 or 0x20",
+        "2": "category 0x1d or 0x1f"
+      },
+      "doc": "Building category group of the Meister's home building."
+    },
+    {
+      "name": "is_ingredient",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The good is an ingredient of another good made in the same building."
+    },
+    {
+      "name": "bit2",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x02: a chosen product needs this good as an ingredient. No reader was found in the five functions covered here."
+    },
+    {
+      "name": "bit4",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x04: not a direct product. ai_RunResourceMaster skips such rows in its ranked scan (0x0047f9fe) and fallback scan (0x0047fc80)."
+    },
+    {
+      "name": "bit20",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x20: first special group. On requests ai_PlanResourceRestock skips them (ai_PlanResourceRestock.c:36)."
+    },
+    {
+      "name": "bit40",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x40: the good is both made here and used here as an ingredient. No reader was found in the five functions covered here."
+    },
+    {
+      "name": "bit200",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x200: second special group. ai_PlanResourceRestock skips such requests as well."
+    },
+    {
+      "name": "bit400",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "0x400: special goods of the graveyard group. ai_PlanMasterProduction never picks them (0x004838b4), strips flag 8 from them (0x00483bd9) and fetches them with action 0x8c (0x00483e1a)."
+    },
+    {
+      "name": "flags",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "The class bits as they appear in the flag word."
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "table build",
+      "doc": "ai_CollectBuildingGoodsPlan rebuilds the row."
+    },
+    {
+      "id": "mark-intermediate",
+      "label": "ai_RunResourceMaster ingredient scan",
+      "doc": "The resource pass walks every plan row's ingredients."
+    },
+    {
+      "id": "plan-ingredients",
+      "label": "ai_PlanGoodIngredients on a consumer",
+      "doc": "The ingredients of a chosen product are planned."
+    }
+  ],
+  "initial": "reset",
+  "states": [
+    {
+      "id": "reset",
+      "label": "Flags zero",
+      "value": "0",
+      "doc": "The row was just created with flags 0 and nothing is known about the good yet."
+    },
+    {
+      "id": "classified",
+      "label": "Class bits set",
+      "doc": "The row carries the class bits for this pass. They stay until the next table build."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "classified",
+      "event": "collect",
+      "actions": [
+        "bit2 = 0",
+        "bit20 = building_class == 1 && good_class == 1",
+        "bit200 = building_class == 1 && good_class == 2",
+        "bit400 = building_class == 2 && good_class == 3",
+        "bit4 = bit20 || bit200 || bit400",
+        "bit40 = is_ingredient",
+        "flags = (bit4 << 2) | (bit20 << 5) | (bit40 << 6) | (bit200 << 9) | (bit400 << 10)"
+      ],
+      "src": "ai_CollectBuildingGoodsPlan.c:86",
+      "doc": "The row is created with flags 0, then tagged from the goods id lists and, when the good is also an ingredient here, with 0x40."
+    },
+    {
+      "from": "classified",
+      "to": "classified",
+      "event": "mark-intermediate",
+      "guard": "is_ingredient",
+      "actions": [
+        "bit4 = 1",
+        "flags |= 4"
+      ],
+      "src": "0x0047f78e",
+      "doc": "The resource Meister marks goods that feed another local product, so they are made on demand and not picked as the product of the day."
+    },
+    {
+      "from": "classified",
+      "to": "classified",
+      "event": "plan-ingredients",
+      "guard": "is_ingredient",
+      "actions": [
+        "bit2 = 1",
+        "flags |= 2"
+      ],
+      "src": "0x00486a3a",
+      "doc": "A chosen product needs this locally made good, so the row is marked as wanted."
+    }
+  ],
+  "notes": [
+    "ai_ResourceRequests[i].flags (+0x3c) uses the same bit values for the same goods. The build sets them side by side (lines 132, 162, 196, 368).",
+    "ai_StartMeisterProduction.c:246 tests plan bits 0x20 and 0x200 and ai_RunWorkshopMaster.c tests 0x400. Those files are outside this assignment and were not verified.",
+    "ai_MeisterTrade.c:535 tests bit 2 of a record. Which table that record belongs to was not checked here."
+  ]
+}

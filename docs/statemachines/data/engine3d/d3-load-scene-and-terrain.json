@@ -1,0 +1,179 @@
+{
+  "id": "d3-load-scene-and-terrain",
+  "title": "World scene and terrain load sequence",
+  "level": 3,
+  "parent": "d3-scene-context",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "d3_LoadSceneAndTerrain replaces the world scene in context 0. It parks on context 1 so context 0 can be disposed, loads the stream, builds the path grid supermap and binds building objects. Each step event is the next statement group of the one call.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c",
+      "function": "d3_LoadSceneAndTerrain",
+      "module": "GOLDTL",
+      "va": "0x005222a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "floor_kind",
+      "role": "input",
+      "type": "int",
+      "init": 128,
+      "values": {
+        "64": "0x40",
+        "128": "0x80"
+      },
+      "doc": "First int of the loaded floor."
+    },
+    {
+      "name": "grid_res",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Resolution passed to d3sm_CreateMap for tp_ch_PathGrid."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "d3_LoadSceneAndTerrain(stream)",
+      "doc": "A map or building scene file is opened and its objects and terrain are read."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "The same call continues with its next block; no outside stimulus is involved."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not loading",
+      "doc": "No world load is running."
+    },
+    {
+      "id": "park",
+      "label": "Parked on context 1",
+      "doc": "The engine stands on scene context 1 so that the world context 0 is no longer current and can be torn down."
+    },
+    {
+      "id": "disposed",
+      "label": "Context 0 disposed",
+      "doc": "The old world scene in context 0 is gone: objects, terrain and sky are freed."
+    },
+    {
+      "id": "loaded",
+      "label": "Scene stream loaded into context 0",
+      "doc": "The new town scene was read from the save or map stream into context 0 while the load progress bar was updated."
+    },
+    {
+      "id": "reselected",
+      "label": "Context 1 then 0 selected again",
+      "doc": "Context 1 and then context 0 were selected again so that context 0's freshly loaded state is saved and reloaded cleanly."
+    },
+    {
+      "id": "pathgrid",
+      "label": "Path grid supermap built",
+      "doc": "The walk path grid for characters was built from the new terrain."
+    },
+    {
+      "id": "bound",
+      "label": "Floor detail set, scene objects bound",
+      "doc": "Terrain detail follows the options and every building model in the scene is tied to its game building."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "park",
+      "event": "load",
+      "calls": [
+        "d3_SelectSceneContext"
+      ],
+      "doc": "d3_SelectSceneContext(1, 0).",
+      "src": "d3_LoadSceneAndTerrain.c:77"
+    },
+    {
+      "from": "park",
+      "to": "disposed",
+      "event": "step",
+      "calls": [
+        "d3_DisposeSceneContext"
+      ],
+      "doc": "The previous world scene is destroyed before the new one is read.",
+      "src": "d3_LoadSceneAndTerrain.c:78"
+    },
+    {
+      "from": "disposed",
+      "to": "loaded",
+      "event": "step",
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_LoadScene"
+      ],
+      "doc": "d3_LoadScene(0, stream, d2_UpdateSceneLoadProgress).",
+      "src": "d3_LoadSceneAndTerrain.c:79"
+    },
+    {
+      "from": "loaded",
+      "to": "reselected",
+      "event": "step",
+      "calls": [
+        "d3_SelectSceneContext"
+      ],
+      "doc": "Selecting context 1 and back stores the new scene in its slot and reloads it, the same way any later switch will.",
+      "src": "d3_LoadSceneAndTerrain.c:81"
+    },
+    {
+      "from": "reselected",
+      "to": "pathgrid",
+      "event": "step",
+      "actions": [
+        "grid_res = floor_kind == 0x40 ? 0x80 : 0x100"
+      ],
+      "calls": [
+        "d3sm_CreateMap"
+      ],
+      "doc": "Floor kind 0x40 gives a 0x80 grid, every other kind 0x100. The third argument is 2.",
+      "src": "d3_LoadSceneAndTerrain.c:84"
+    },
+    {
+      "from": "pathgrid",
+      "to": "bound",
+      "event": "step",
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_TraverseSceneObjects"
+      ],
+      "doc": "The floor mode bits take d3_FloorDetailStep, objects matching 0x1c0 get d3_BindBuildingSceneObjects and objects matching 0xc0 get d3_ClearSceneObjectActiveFlag.",
+      "src": "d3_LoadSceneAndTerrain.c:94"
+    },
+    {
+      "from": "bound",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "d3_SelectSceneContext"
+      ],
+      "doc": "The context that was current before the bind phase is selected again.",
+      "src": "d3_LoadSceneAndTerrain.c:100"
+    }
+  ],
+  "notes": [
+    "GOLD (0x0051d300) has the same order with d3_LoadSceneStream and d3sm_Create, adds d3_SetFloorTextureResolution(0x80) and uses d3_ApplyMatchingSceneBindings plus the callback at 0x51d560 for the two visits."
+  ]
+}

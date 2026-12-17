@@ -1,0 +1,125 @@
+{
+ "id": "ui-d2-sell-objects-dialog",
+ "title": "Sell objects confirmation",
+ "level": 3,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Sums the price of up to 32 objects, offers 40 percent of it in a yes/no message box and on yes removes the objects and credits the local player.",
+ "sources": [
+  {
+   "file": "src/Develop/Units/d2.v1/d2_SellObjectsDialog.c",
+   "function": "d2_SellObjectsDialog",
+   "module": "GOLDTL",
+   "va": "0x005b9cb0",
+   "basis": "source"
+  }
+ ],
+ "variables": [
+  {
+   "name": "n",
+   "role": "input",
+   "type": "int",
+   "init": 1,
+   "min": 0,
+   "max": 40,
+   "doc": "Number of objects."
+  },
+  {
+   "name": "yes",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_ShowModalMessageBox(buf, 0x101) != 0."
+  },
+  {
+   "name": "sold",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "Objects were removed and the money requested."
+  }
+ ],
+ "events": [
+  {
+   "id": "call",
+   "label": "Dialog function called",
+   "doc": "The function is called."
+  },
+  {
+   "id": "answer",
+   "label": "Message box answered",
+   "doc": "The player answers the yes/no message box."
+  }
+ ],
+ "initial": "entry",
+ "states": [
+  {
+   "id": "entry",
+   "label": "Entry check",
+   "doc": "The player wants to sell one or more owned objects."
+  },
+  {
+   "id": "rejected",
+   "label": "Returned: count is 0 or above 0x20",
+   "kind": "final",
+   "doc": "There is nothing to sell or the list is longer than 32 objects, so no offer is made."
+  },
+  {
+   "id": "confirm",
+   "label": "Message box 0xdc with flags 0x101",
+   "doc": "One object shows its name text (id * 2 + 0x9a8), several show text 0xc10. Language 0 and 1 order the arguments differently."
+  },
+  {
+   "id": "done",
+   "label": "Returned",
+   "kind": "final",
+   "doc": "The sale question is settled, either way."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "entry",
+   "to": "rejected",
+   "event": "call",
+   "guard": "n > 0x20 || n == 0",
+   "src": "d2_SellObjectsDialog.c:22",
+   "doc": "The list is empty or too long, so the request is ignored."
+  },
+  {
+   "from": "entry",
+   "to": "confirm",
+   "event": "call",
+   "calls": [
+    "eval_ObjektPreis2Credits",
+    "io_FormatTextBuffer",
+    "d2_ShowModalMessageBox"
+   ],
+   "src": "d2_SellObjectsDialog.c:26",
+   "doc": "The game offers 40 percent of the combined object value and asks the player to confirm."
+  },
+  {
+   "from": "confirm",
+   "to": "done",
+   "event": "answer",
+   "guard": "yes",
+   "actions": [
+    "sold = 1"
+   ],
+   "calls": [
+    "gm_RemoveClientEntityLink",
+    "cm_RequestMoveCredits"
+   ],
+   "src": "d2_SellObjectsDialog.c:48",
+   "doc": "The player accepts: the objects are removed and the money is credited."
+  },
+  {
+   "from": "confirm",
+   "to": "done",
+   "event": "answer",
+   "guard": "!yes",
+   "src": "d2_SellObjectsDialog.c:48",
+   "doc": "The player declines and keeps the objects."
+  }
+ ]
+}

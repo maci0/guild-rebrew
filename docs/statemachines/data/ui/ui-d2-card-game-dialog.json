@@ -1,0 +1,345 @@
+{
+ "id": "ui-d2-card-game-dialog",
+ "title": "Tavern card game dialog",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "sequence",
+ "summary": "Entry point of the tavern card game. A random roll, the time of day and the player's wealth decide whether the host plays. If so, the poker form runs one round driven by gm_StepCardGameRound; otherwise a refusal box is shown.",
+ "sources": [
+  {
+   "function": "d2_RunCardGameDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c",
+   "module": "GOLDTL",
+   "va": "0x005e6e00",
+   "status": "SIZE_MISMATCH",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "entry_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_GetEntityTableEntry(local player) is not null."
+  },
+  {
+   "name": "roll_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "gm_RandomFloat01() < entry->f_60."
+  },
+  {
+   "name": "hour",
+   "role": "input",
+   "type": "int",
+   "init": 20,
+   "min": 0,
+   "max": 23,
+   "doc": "Word at gm_GameTime + 4 (0x7f4c04). Must be above 11."
+  },
+  {
+   "name": "money",
+   "role": "input",
+   "type": "int",
+   "init": 20000,
+   "doc": "gm_AmountToUnits(gm_CalcPersonWealth(player), town). Must be at least 10000."
+  },
+  {
+   "name": "form_ok",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "d2_OpenPokerDialog and gm_InitCardGame both succeed."
+  },
+  {
+   "name": "confirm_quit",
+   "role": "input",
+   "type": "bool",
+   "init": 1,
+   "doc": "Answer to the quit box (text 0x4263, style 0x101)."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value: 1 when a round was played."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunCardGameDialog()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-quit",
+   "label": "Quit button (control +0x8)",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-hands",
+   "label": "Hand ranking button (control +0x14)",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "hands-closed",
+   "label": "d2_ShowPokerHandsDialog returns",
+   "doc": "The nested dialog ends with this result and control comes back to this dialog."
+  },
+  {
+   "id": "round-ended",
+   "label": "Round view requests close",
+   "doc": "The per state handling asked for the dialog to close, see card-game-dialog-round."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  },
+  {
+   "id": "key-esc",
+   "label": "Esc held (refusal box only)",
+   "doc": "The player presses Esc."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "c-entry",
+   "label": "Player entry?",
+   "kind": "choice",
+   "doc": "Looks up the local player's table entry."
+  },
+  {
+   "id": "c-invite",
+   "label": "Host willing?",
+   "kind": "choice",
+   "doc": "Decides whether the host is in the mood for a game."
+  },
+  {
+   "id": "c-form",
+   "label": "Form and game set up?",
+   "kind": "choice",
+   "doc": "The card table is being set up."
+  },
+  {
+   "id": "refusal",
+   "label": "Refusal box",
+   "doc": "Form Misc\\Messagebox with texts 0x4239 and 0x4238."
+  },
+  {
+   "id": "playing",
+   "label": "Round in progress",
+   "doc": "Each frame enables the bet, quit and continue buttons from the flag word that gm_StepCardGameRound returned, then handles the current round state. See card-game-dialog-round and, for the rules side, card-game-round in game-rules.",
+   "machine": "ui-d2-card-game-dialog-round"
+  },
+  {
+   "id": "hands",
+   "label": "Hand ranking shown",
+   "doc": "The poker form is hidden while d2_ShowPokerHandsDialog runs."
+  },
+  {
+   "id": "c-quit",
+   "label": "Really quit?",
+   "kind": "choice",
+   "doc": "The player asked to leave the table and is asked to confirm."
+  },
+  {
+   "id": "played",
+   "label": "Returned 1",
+   "kind": "final",
+   "doc": "d2_DestroyCardGameForm."
+  },
+  {
+   "id": "not-played",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "No game took place."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "c-entry",
+   "event": "open",
+   "actions": [
+    "ret = 0"
+   ],
+   "calls": [
+    "gm_GetEntityTableEntry"
+   ],
+   "doc": "The player asks the tavern host for a game of cards.",
+   "src": "0x005e6e2a"
+  },
+  {
+   "from": "c-entry",
+   "to": "not-played",
+   "guard": "!entry_ok",
+   "doc": "The player has no table entry, so nothing happens.",
+   "src": "0x005e6e38"
+  },
+  {
+   "from": "c-entry",
+   "to": "c-invite",
+   "calls": [
+    "gm_CalcPersonWealth",
+    "gm_AmountToUnits",
+    "gm_RandomFloat01"
+   ],
+   "doc": "The player's wealth and the host's mood are looked up.",
+   "src": "0x005e6e4c"
+  },
+  {
+   "from": "c-invite",
+   "to": "c-form",
+   "guard": "roll_ok && hour > 11 && money >= 10000",
+   "calls": [
+    "d2_OpenPokerDialog",
+    "gm_InitCardGame"
+   ],
+   "doc": "entry->f_60 is scaled by the float at 0x664178 and reduced by 0.1 first.",
+   "src": "0x005e6e8f"
+  },
+  {
+   "from": "c-invite",
+   "to": "refusal",
+   "calls": [
+    "d2_LoadForm",
+    "d2_CenterDialogWindows"
+   ],
+   "doc": "The host refuses: wrong time of day, too poor a guest, or simply no luck.",
+   "src": "0x005e7aa4"
+  },
+  {
+   "from": "c-form",
+   "to": "not-played",
+   "guard": "!form_ok",
+   "calls": [
+    "d2_DestroyCardGameForm"
+   ],
+   "doc": "d2_DestroyCardGameForm runs only when gm_InitCardGame failed after the form was opened.",
+   "src": "0x005e6eab"
+  },
+  {
+   "from": "c-form",
+   "to": "playing",
+   "calls": [
+    "gm_StepCardGameRound"
+   ],
+   "doc": "The first step moves the round state from 0 to 1. d2_DialogButtonAction is reset to -1.",
+   "src": "0x005e6eed"
+  },
+  {
+   "from": "refusal",
+   "to": "not-played",
+   "event": "right-click",
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "0x005e7af9"
+  },
+  {
+   "from": "refusal",
+   "to": "not-played",
+   "event": "key-esc",
+   "calls": [
+    "d2_DestroyForm"
+   ],
+   "doc": "Tests the key state byte 0x14cf701, not the last scancode.",
+   "src": "0x005e7b01"
+  },
+  {
+   "from": "playing",
+   "to": "c-quit",
+   "event": "click-quit",
+   "calls": [
+    "io_FormatTextBuffer",
+    "d2_ShowModalMessageBox"
+   ],
+   "doc": "The player presses the quit button during the round.",
+   "src": "0x005e6f82"
+  },
+  {
+   "from": "c-quit",
+   "to": "played",
+   "guard": "confirm_quit",
+   "actions": [
+    "ret = 1"
+   ],
+   "calls": [
+    "d2_DestroyCardGameForm"
+   ],
+   "doc": "The player confirms leaving; the table is cleared.",
+   "src": "0x005e6fc1"
+  },
+  {
+   "from": "c-quit",
+   "to": "playing",
+   "doc": "In round states 3, 5, 6 and 9 the state handler closes on the same click anyway. See card-game-dialog-round.",
+   "src": "0x005e6fbf"
+  },
+  {
+   "from": "playing",
+   "to": "hands",
+   "event": "click-hands",
+   "calls": [
+    "d2_SetFormVisibility",
+    "d2_ShowPokerHandsDialog"
+   ],
+   "doc": "The player opens the hand ranking help.",
+   "src": "0x005e6fc7"
+  },
+  {
+   "from": "hands",
+   "to": "playing",
+   "event": "hands-closed",
+   "calls": [
+    "d2_SetFormVisibility"
+   ],
+   "doc": "The help is closed and the table returns.",
+   "src": "0x005e6fe9"
+  },
+  {
+   "from": "playing",
+   "to": "played",
+   "event": "round-ended",
+   "actions": [
+    "ret = 1"
+   ],
+   "calls": [
+    "d2_DestroyCardGameForm"
+   ],
+   "doc": "The round view asked to close, for example after the result was acknowledged.",
+   "src": "0x005e7a8f"
+  },
+  {
+   "from": "playing",
+   "to": "played",
+   "event": "right-click",
+   "actions": [
+    "ret = 1"
+   ],
+   "calls": [
+    "d2_DestroyCardGameForm"
+   ],
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "0x005e6f0b"
+  }
+ ],
+ "notes": [
+  "The C body has status SIZE_MISMATCH. The transitions were read from GoldTL 0x005e6e00 and agree with the C body.",
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Both loops pass 0x777c7 as loop flags to main_RunFrameLoop.",
+  "The return value is 1 for every exit from the round loop, including a quit before the round is settled."
+ ]
+}

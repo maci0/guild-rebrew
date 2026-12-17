@@ -1,0 +1,131 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1354 552" width="1354" height="552" role="img" aria-labelledby="t d" data-machine="audio-overview" data-body="0 74 1354 478">
+<title id="t">Sound and music overview</title><desc id="d">Music tracks, the music scheduler, the master fade, the sample voices and the start and stop of the Miles Sound System.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1354" height="552" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 1 · audio · 7 states · 12 transitions</text>
+<text class="fa-title" x="24" y="53">Sound and music overview</text>
+<line class="fa-rule" x1="24" y1="66" x2="661" y2="66"/><line class="fa-rule" x1="693" y1="66" x2="1330" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="677.0" cy="66.0" r="7"/><circle cx="677.0" cy="66.0" r="2.4"/><line x1="684.0" y1="66.0" x2="687.0" y2="66.0"/><line x1="681.9" y1="70.9" x2="684.1" y2="73.1"/><line x1="677.0" y1="73.0" x2="677.0" y2="76.0"/><line x1="672.1" y1="70.9" x2="669.9" y2="73.1"/><line x1="670.0" y1="66.0" x2="667.0" y2="66.0"/><line x1="672.1" y1="61.1" x2="669.9" y2="58.9"/><line x1="677.0" y1="59.0" x2="677.0" y2="56.0"/><line x1="681.9" y1="61.1" x2="684.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M520.0,163.0 C520.0,163.0 570.0,170.7 620.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M520.0,163.0 C520.0,163.0 570.0,170.7 620.0,240.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M620.0,229.0 C570.0,45.0 545.0,45.0 517.3,45.0 C489.5,45.0 459.0,45.0 420.9,45.0 C382.7,45.0 337.0,45.0 315.0,45.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M620.0,229.0 C570.0,45.0 545.0,45.0 517.3,45.0 C489.5,45.0 459.0,45.0 420.9,45.0 C382.7,45.0 337.0,45.0 315.0,45.0"/>
+<rect class="fa-lbg" x="372.0" y="34.0" width="135" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="48.0" text-anchor="middle">to-music-scheduler</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M315.0,65.0 C337.0,80.0 348.0,80.0 366.9,80.0 C385.8,80.0 412.7,80.0 439.5,80.0 C466.3,80.0 493.2,80.0 519.1,80.0 C545.0,80.0 570.0,80.0 620.0,232.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,65.0 C337.0,80.0 348.0,80.0 366.9,80.0 C385.8,80.0 412.7,80.0 439.5,80.0 C466.3,80.0 493.2,80.0 519.1,80.0 C545.0,80.0 570.0,80.0 620.0,232.0"/>
+<rect class="fa-lbg" x="419.0" y="69.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="83.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M620.0,236.0 C570.0,115.0 545.0,115.0 519.1,115.0 C493.2,115.0 466.3,115.0 439.5,115.0 C412.7,115.0 385.8,115.0 366.9,115.0 C348.0,115.0 337.0,115.0 315.0,137.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M620.0,236.0 C570.0,115.0 545.0,115.0 519.1,115.0 C493.2,115.0 466.3,115.0 439.5,115.0 C412.7,115.0 385.8,115.0 366.9,115.0 C348.0,115.0 337.0,115.0 315.0,137.0"/>
+<rect class="fa-lbg" x="365.5" y="104.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="118.0" text-anchor="middle">to-msx-ail-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M315.0,157.0 C337.0,212.0 348.0,212.0 366.9,212.0 C385.8,212.0 412.7,212.0 439.5,212.0 C466.3,212.0 493.2,212.0 519.1,212.0 C545.0,212.0 570.0,212.0 620.0,243.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,157.0 C337.0,212.0 348.0,212.0 366.9,212.0 C385.8,212.0 412.7,212.0 439.5,212.0 C466.3,212.0 493.2,212.0 519.1,212.0 C545.0,212.0 570.0,212.0 620.0,243.0"/>
+<rect class="fa-lbg" x="419.0" y="201.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="215.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M770.0,254.0 C792.0,275.0 803.0,275.0 823.6,275.0 C844.2,275.0 874.3,275.0 904.5,275.0 C934.7,275.0 964.8,275.0 985.4,275.0 C1006.0,275.0 1017.0,275.0 1039.0,260.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M770.0,254.0 C792.0,275.0 803.0,275.0 823.6,275.0 C844.2,275.0 874.3,275.0 904.5,275.0 C934.7,275.0 964.8,275.0 985.4,275.0 C1006.0,275.0 1017.0,275.0 1039.0,260.0"/>
+<rect class="fa-lbg" x="814.0" y="264.0" width="181" height="20" rx="4"/>
+<text class="fa-ev" x="904.5" y="278.0" text-anchor="middle">to-music-driver-lifecycle</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1039.0,240.0 C1017.0,240.0 960.8,240.0 904.5,240.0 C848.3,240.0 792.0,240.0 770.0,240.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1039.0,240.0 C1017.0,240.0 960.8,240.0 904.5,240.0 C848.3,240.0 792.0,240.0 770.0,240.0"/>
+<rect class="fa-lbg" x="884.0" y="229.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="904.5" y="243.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M620.0,254.0 C570.0,317.0 545.0,317.0 519.1,317.0 C493.2,317.0 466.3,317.0 439.5,317.0 C412.7,317.0 385.8,317.0 366.9,317.0 C348.0,317.0 337.0,317.0 315.0,321.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M620.0,254.0 C570.0,317.0 545.0,317.0 519.1,317.0 C493.2,317.0 466.3,317.0 439.5,317.0 C412.7,317.0 385.8,317.0 366.9,317.0 C348.0,317.0 337.0,317.0 315.0,321.0"/>
+<rect class="fa-lbg" x="365.5" y="306.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="320.0" text-anchor="middle">to-music-master-fade</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M315.0,341.0 C337.0,352.0 348.0,352.0 366.9,352.0 C385.8,352.0 412.7,352.0 439.5,352.0 C466.3,352.0 493.2,352.0 519.1,352.0 C545.0,352.0 570.0,352.0 620.0,258.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,341.0 C337.0,352.0 348.0,352.0 366.9,352.0 C385.8,352.0 412.7,352.0 439.5,352.0 C466.3,352.0 493.2,352.0 519.1,352.0 C545.0,352.0 570.0,352.0 620.0,258.0"/>
+<rect class="fa-lbg" x="419.0" y="341.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="355.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M620.0,262.0 C570.0,387.0 545.0,387.0 519.1,387.0 C493.2,387.0 466.3,387.0 439.5,387.0 C412.7,387.0 385.8,387.0 366.9,387.0 C348.0,387.0 337.0,387.0 315.0,413.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M620.0,262.0 C570.0,387.0 545.0,387.0 519.1,387.0 C493.2,387.0 466.3,387.0 439.5,387.0 C412.7,387.0 385.8,387.0 366.9,387.0 C348.0,387.0 337.0,387.0 315.0,413.0"/>
+<rect class="fa-lbg" x="359.0" y="376.0" width="161" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="390.0" text-anchor="middle">to-music-track-channel</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M315.0,433.0 C337.0,422.0 348.0,422.0 366.9,422.0 C385.8,422.0 412.7,422.0 439.5,422.0 C466.3,422.0 493.2,422.0 519.1,422.0 C545.0,422.0 570.0,422.0 620.0,265.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,433.0 C337.0,422.0 348.0,422.0 366.9,422.0 C385.8,422.0 412.7,422.0 439.5,422.0 C466.3,422.0 493.2,422.0 519.1,422.0 C545.0,422.0 570.0,422.0 620.0,265.0"/>
+<rect class="fa-lbg" x="419.0" y="411.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="425.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M620.0,251.0 C570.0,282.0 545.0,282.0 519.1,282.0 C493.2,282.0 466.3,282.0 439.5,282.0 C412.7,282.0 385.8,282.0 366.9,282.0 C348.0,282.0 337.0,282.0 315.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M620.0,251.0 C570.0,282.0 545.0,282.0 519.1,282.0 C493.2,282.0 466.3,282.0 439.5,282.0 C412.7,282.0 385.8,282.0 366.9,282.0 C348.0,282.0 337.0,282.0 315.0,249.0"/>
+<rect class="fa-lbg" x="375.5" y="271.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="285.0" text-anchor="middle">to-voice-playback</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M315.0,229.0 C337.0,247.0 348.0,247.0 371.1,247.0 C394.2,247.0 429.3,247.0 473.3,247.0 C517.3,247.0 570.0,247.0 620.0,247.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M315.0,229.0 C337.0,247.0 348.0,247.0 371.1,247.0 C394.2,247.0 429.3,247.0 473.3,247.0 C517.3,247.0 570.0,247.0 620.0,247.0"/>
+<rect class="fa-lbg" x="419.0" y="236.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="439.5" y="250.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="512" cy="163" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="620" y="225" width="150" height="44" rx="22"/>
+<text x="695" y="252" text-anchor="middle">Sound running</text>
+</g>
+<g class="fa-state fa-sub" data-id="music-scheduler" data-child="music-scheduler">
+<rect x="63" y="24" width="252" height="62" rx="31"/>
+<text x="189" y="51" text-anchor="middle">Background music scheduler</text>
+<text class="fa-child" x="189" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="msx-ail-lifecycle" data-child="msx-ail-lifecycle">
+<rect x="24" y="116" width="291" height="62" rx="31"/>
+<text x="169.5" y="143" text-anchor="middle">Miles Sound System startup flag</text>
+<text class="fa-child" x="169.5" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="music-driver-lifecycle" data-child="music-driver-lifecycle">
+<rect x="1039" y="219" width="291" height="62" rx="31"/>
+<text x="1184.5" y="246" text-anchor="middle">Music drivers and update thread</text>
+<text class="fa-child" x="1184.5" y="264" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="music-master-fade" data-child="music-master-fade">
+<rect x="79" y="300" width="236" height="62" rx="31"/>
+<text x="197" y="327" text-anchor="middle">Music master volume fade</text>
+<text class="fa-child" x="197" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="music-track-channel" data-child="music-track-channel">
+<rect x="118" y="392" width="197" height="62" rx="31"/>
+<text x="216.5" y="419" text-anchor="middle">Music track channel</text>
+<text class="fa-child" x="216.5" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="voice-playback" data-child="voice-playback">
+<rect x="102" y="208" width="213" height="62" rx="31"/>
+<text x="208.5" y="235" text-anchor="middle">Sample voice playback</text>
+<text class="fa-child" x="208.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

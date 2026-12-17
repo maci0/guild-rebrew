@@ -1,0 +1,244 @@
+{
+  "id": "ui-d2-amtsbewerbung-dialog",
+  "title": "Amtsbewerbung (office application) dialog",
+  "level": 3,
+  "parent": "map-ui-office",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows the applicants for one office as up to four person cards and polls them every frame. The form is created on the first frame with an office record and redrawn when the number of applicants changes. Three buttons: apply, show the office list, show office info.",
+  "sources": [
+    {
+      "function": "d2_RunAmtsbewerbungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a96a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "office_exists",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_FindOfficeSlotByType(id, info) returned nonzero."
+    },
+    {
+      "name": "applicants",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Entities whose role byte equals the office id, capped at 4."
+    },
+    {
+      "name": "already_applied",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x168 of the applying person is nonzero."
+    },
+    {
+      "name": "cmd_status",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "doc": "cm_GetCommandStatus of the application command."
+    },
+    {
+      "name": "prev",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Applicant count of the last redraw."
+    },
+    {
+      "name": "form_loaded",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The dialog form exists (handle not -1). It is created on the first frame with an office record."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "apply_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SetElementEnabled state of the apply button."
+    },
+    {
+      "name": "res",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when the player's application was accepted by the server."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunAmtsbewerbungDialog(who, id)",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "poll",
+      "label": "Frame poll",
+      "doc": "One pass of the frame loop while the dialog or menu is on screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "apply",
+      "label": "Apply button pressed",
+      "doc": "Player input: apply button pressed."
+    },
+    {
+      "id": "list",
+      "label": "Office list button pressed",
+      "doc": "Player input: office list button pressed."
+    },
+    {
+      "id": "info",
+      "label": "Office info button pressed",
+      "doc": "Player input: office info button pressed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "open",
+      "label": "Polling loop",
+      "doc": "The player sees the current applicants for one office as up to four cards, with buttons to apply, list the office holders or read about the office."
+    },
+    {
+      "id": "closed",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "doc": "The player asks to apply for an Amt (office). The dialog starts polling the office before it draws anything.",
+      "src": "d2_RunAmtsbewerbungDialog.c:96"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "poll",
+      "guard": "!office_exists",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The office no longer exists, for example the election already happened. The dialog closes on its own.",
+      "src": "d2_RunAmtsbewerbungDialog.c:104"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "poll",
+      "guard": "prev != applicants",
+      "actions": [
+        "prev = applicants",
+        "form_loaded = 1",
+        "apply_enabled = applicants < 4 && !already_applied"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_CreateButtonRow",
+        "d2_ClearWindowChildren",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard",
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The number of applicants changed. The cards are redrawn, and the apply button is greyed out when four have applied or the player already has.",
+      "src": "d2_RunAmtsbewerbungDialog.c:118"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "apply",
+      "guard": "form_loaded",
+      "actions": [
+        "res = cmd_status == 1 ? 1 : res"
+      ],
+      "calls": [
+        "amt_ApplyForOffice",
+        "cm_StepCommandQueue",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The player presses apply. The application is sent, the game waits for the server and the tutorial is told.",
+      "src": "d2_RunAmtsbewerbungDialog.c:163"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "list",
+      "guard": "form_loaded",
+      "calls": [
+        "amt_GetOfficeGroup",
+        "d2_RunOfficeListDialog"
+      ],
+      "doc": "The player presses the list button. The list of office holders of that office group opens on top.",
+      "src": "d2_RunAmtsbewerbungDialog.c:178"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "info",
+      "guard": "form_loaded",
+      "calls": [
+        "d2_ShowAmtInfo"
+      ],
+      "doc": "The player presses the info button. The description of the office opens on top.",
+      "src": "d2_RunAmtsbewerbungDialog.c:182"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "doc": "The player right-clicks to dismiss the application dialog.",
+      "src": "d2_RunAmtsbewerbungDialog.c:159"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The dialog is removed and the tutorial is told. After a successful application the caller's own dialog is asked to close as well.",
+      "src": "d2_RunAmtsbewerbungDialog.c:186"
+    }
+  ],
+  "notes": [
+    "Applying does not close the dialog. The card list changes on a later poll once the application took effect.",
+    "The apply button is not guarded by apply_enabled here. A disabled element produces no button action in d2_ProcessMouseInput."
+  ]
+}

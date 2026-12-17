@@ -1,0 +1,115 @@
+{
+  "id": "d3-shadow-system-lifecycle",
+  "title": "Shadow system start and stop (Gold)",
+  "level": 2,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.",
+  "stateVar": "0xfb9218 buffer pointer (Gold)",
+  "sources": [
+    {
+      "function": "d3_InitShadowSystem",
+      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+      "module": "GOLD",
+      "va": "0x0045ad70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3_ShutdownShadowSystem",
+      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+      "module": "GOLD",
+      "va": "0x0045aed0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "grid",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "doc": "gridSize argument: cells per side of the shadow grid."
+    },
+    {
+      "name": "cells",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "gridSize * gridSize, stored at 0x633dc4. 0 when the system is down."
+    },
+    {
+      "name": "has_mesh",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The software shadow mesh object at 0x633df8 exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d3_InitShadowSystem()",
+      "doc": "Engine start with the shadow parameters from the settings."
+    },
+    {
+      "id": "shutdown",
+      "label": "d3_ShutdownShadowSystem()",
+      "doc": "Engine shutdown (called from d3_Shutdown)."
+    }
+  ],
+  "initial": "down",
+  "states": [
+    {
+      "id": "down",
+      "label": "Not initialised",
+      "doc": "No shadow buffers exist. Size limits and grid counts are 0."
+    },
+    {
+      "id": "ready",
+      "label": "Ready",
+      "doc": "Buffers and texture cache exist. Shadows can be built and drawn."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "down",
+      "to": "ready",
+      "event": "init",
+      "actions": [
+        "cells = grid * grid"
+      ],
+      "calls": [
+        "m_alloc",
+        "d3s_CreateCache"
+      ],
+      "doc": "The maximum shadow texture size is capped by the device limit at 0xfe7998 and the minimum by the maximum. A buffer of 48 bytes per grid cell and one of 600 bytes per 16 cells are allocated, colour factors reset to 1 and the texture cache created.",
+      "src": "0x0045ad70"
+    },
+    {
+      "from": "ready",
+      "to": "down",
+      "event": "shutdown",
+      "actions": [
+        "cells = 0",
+        "has_mesh = 0"
+      ],
+      "calls": [
+        "m_FreeTracked",
+        "d3s_FreeCache",
+        "d3sm_Destroy"
+      ],
+      "doc": "Both buffers and the texture cache are freed, the limits zeroed, and the software shadow mesh destroyed if one exists.",
+      "src": "0x0045aed0"
+    }
+  ],
+  "notes": [
+    "Both functions were read from Europa1400Gold.exe and agree with the C text in d3_shadow_textures.c lines 134 and 189.",
+    "Not verified: the Gold functions d3_BuildShadowLodMesh, d3_BuildShadowGridMesh and d3_SubmitShadowDecal in the same file (C status SIZE_MISMATCH) were not read natively and are not modeled. They build geometry per call and no state variable was seen in their C text.",
+    "Who creates the mesh at 0x633df8 was not looked up.",
+    "The TL builds have no functions with these names in this file."
+  ]
+}

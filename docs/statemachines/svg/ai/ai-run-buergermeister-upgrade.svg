@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 401" width="708" height="401" role="img" aria-labelledby="t d" data-machine="ai-run-buergermeister-upgrade" data-body="0 74 708 327">
+<title id="t">Run: Buergermeister upgrades Kerker or Rathaus</title><desc id="d">Executes methods 0x3c (Kerker, dungeon) and 0x31 (Rathaus, town hall) for the holder of office 0x0f (Buergermeister, mayor). Both routines are the same code with a different log tag and return value: an upgrade action for the public building is sent and 30 percent of its type value is taken from the public treasury.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="708" height="401" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · ai · 4 states · 4 transitions</text>
+<text class="fa-title" x="24" y="53">Run: Buergermeister upgrades Kerker or Rathaus</text>
+<line class="fa-rule" x1="24" y1="66" x2="338" y2="66"/><line class="fa-rule" x1="370" y1="66" x2="684" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="354.0" cy="66.0" r="7"/><circle cx="354.0" cy="66.0" r="2.4"/><line x1="361.0" y1="66.0" x2="364.0" y2="66.0"/><line x1="358.9" y1="70.9" x2="361.1" y2="73.1"/><line x1="354.0" y1="73.0" x2="354.0" y2="76.0"/><line x1="349.1" y1="70.9" x2="346.9" y2="73.1"/><line x1="347.0" y1="66.0" x2="344.0" y2="66.0"/><line x1="349.1" y1="61.1" x2="346.9" y2="58.9"/><line x1="354.0" y1="59.0" x2="354.0" y2="56.0"/><line x1="358.9" y1="61.1" x2="361.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,46.0 C40.0,46.0 62.0,46.0 84.0,46.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M108.0,170.0 C137.0,113.0 151.5,113.0 179.2,113.0 C206.8,113.0 247.7,113.0 288.5,113.0 C329.3,113.0 370.2,113.0 396.1,113.0 C422.0,113.0 433.0,113.0 455.0,126.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,170.0 C137.0,113.0 151.5,113.0 179.2,113.0 C206.8,113.0 247.7,113.0 288.5,113.0 C329.3,113.0 370.2,113.0 396.1,113.0 C422.0,113.0 433.0,113.0 455.0,126.0"/>
+<rect class="fa-lbg" x="166.0" y="88.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="102.0" text-anchor="middle">run-kerker</text>
+<text class="fa-gd" x="288.5" y="116.0" text-anchor="middle">[!treasury || office != 0x0f || (o…]</text>
+<text class="fa-ac" x="288.5" y="130.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M108.0,182.0 C137.0,232.0 151.5,232.0 179.2,232.0 C206.8,232.0 247.7,232.0 288.5,232.0 C329.3,232.0 370.2,232.0 396.1,232.0 C422.0,232.0 433.0,232.0 455.0,207.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,182.0 C137.0,232.0 151.5,232.0 179.2,232.0 C206.8,232.0 247.7,232.0 288.5,232.0 C329.3,232.0 370.2,232.0 396.1,232.0 C422.0,232.0 433.0,232.0 455.0,207.0"/>
+<rect class="fa-lbg" x="236.5" y="214.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="288.5" y="228.0" text-anchor="middle">run-kerker</text>
+<text class="fa-ac" x="288.5" y="242.0" text-anchor="middle">/ ret = 0x3c …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M108.0,176.0 C137.0,176.0 205.5,176.0 262.6,176.0 C319.7,176.0 365.3,176.0 393.7,176.0 C422.0,176.0 433.0,176.0 455.0,140.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,176.0 C137.0,176.0 205.5,176.0 262.6,176.0 C319.7,176.0 365.3,176.0 393.7,176.0 C422.0,176.0 433.0,176.0 455.0,140.0"/>
+<rect class="fa-lbg" x="166.0" y="151.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="288.5" y="165.0" text-anchor="middle">run-rathaus</text>
+<text class="fa-gd" x="288.5" y="179.0" text-anchor="middle">[!treasury || office != 0x0f || (o…]</text>
+<text class="fa-ac" x="288.5" y="193.0" text-anchor="middle">/ ret = 0 …</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M108.0,188.0 C137.0,281.0 151.5,281.0 181.0,281.0 C210.5,281.0 255.0,281.0 310.6,281.0 C366.2,281.0 433.0,281.0 455.0,281.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M108.0,188.0 C137.0,281.0 151.5,281.0 181.0,281.0 C210.5,281.0 255.0,281.0 310.6,281.0 C366.2,281.0 433.0,281.0 455.0,281.0"/>
+<rect class="fa-lbg" x="236.5" y="263.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="288.5" y="277.0" text-anchor="middle">run-rathaus</text>
+<text class="fa-ac" x="288.5" y="291.0" text-anchor="middle">/ ret = 0x31 …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="46" r="6"/>
+<g class="fa-any"><rect x="24" y="164" width="84" height="30" rx="15"/><text x="66" y="183" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="84" y="24" width="252" height="44" rx="22"/>
+<text x="210" y="51" text-anchor="middle">Order stored, not executed</text>
+</g>
+<g class="fa-state" data-id="rejected">
+<rect x="455" y="111" width="111" height="44" rx="22"/>
+<text x="510.5" y="138" text-anchor="middle">Rejected</text>
+</g>
+<g class="fa-state" data-id="kerker-upgraded">
+<rect x="455" y="185" width="221" height="44" rx="22"/>
+<text x="565.5" y="212" text-anchor="middle">Kerker upgrade ordered</text>
+</g>
+<g class="fa-state" data-id="rathaus-upgraded">
+<rect x="455" y="259" width="229" height="44" rx="22"/>
+<text x="569.5" y="286" text-anchor="middle">Rathaus upgrade ordered</text>
+</g>
+</g></svg>

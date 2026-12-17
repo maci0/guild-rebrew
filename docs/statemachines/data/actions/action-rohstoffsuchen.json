@@ -1,0 +1,387 @@
+{
+  "id": "action-rohstoffsuchen",
+  "title": "Rohstoffsuchen (raw material search) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x8c, registered with the Friedhof (cemetery) handlers and also used by the Zigeuner (gypsy) building category 0x1f. Up to four workers search for the item named at +0xac. While the building is open, every call adds elapsed minutes times a tech factor per working actor to a float yield at +0xb0 and subtracts the elapsed minutes from a 360 minute budget at +0xb4. When the budget is used up, or the workers, building or store are gone, the same call pays out the yield, reports to the owner and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) event)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c",
+      "function": "he_RunRohstoffsuchen",
+      "module": "GOLDTL",
+      "va": "0x005797a0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartRohstoffsuchen.c",
+      "function": "he_StartRohstoffsuchen",
+      "module": "GOLDTL",
+      "va": "0x00579690",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "workers_at_start",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of the four actor ids at +0x8c that he_StartRohstoffsuchen can resolve."
+    },
+    {
+      "name": "closed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The current hour is at or after gm_BuildingCloseHours[season] or before gm_BuildingOpenHours[season] (float tables at 0x696550 and 0x696540)."
+    },
+    {
+      "name": "record_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "house (+0x08) is not 0xffff and owner (+0x0c) is not -1."
+    },
+    {
+      "name": "workers",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "Actor ids at +0x8c that still resolve during the run call."
+    },
+    {
+      "name": "idle_workers",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Resolved actors with role 0x1b or 0x1c whose +0x1b4 bit 0 is set. They do not add yield."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0x10) found the building."
+    },
+    {
+      "name": "store_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(building list, 2, 6, 0, 0x2a) found the store object."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 120,
+      "doc": "gm_GetElapsedMinutes since the last update time at +0xb8."
+    },
+    {
+      "name": "tech_pct",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -50,
+      "max": 200,
+      "doc": "gm_GetBuildingTechEffect in percent (tech 0x12 for building category 0x1d, tech 0x1e otherwise). In season 3 without building flag 0x2000 the other categories lose 50 points."
+    },
+    {
+      "name": "actors_left",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_CountActionActors(action) > 0. Only read when the state is -1."
+    },
+    {
+      "name": "store_room",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_eval_SlotVoll(store, item, yield) returned a nonzero amount."
+    },
+    {
+      "name": "time_left",
+      "role": "internal",
+      "type": "int",
+      "init": 360,
+      "doc": "f_b4 (+0xb4): remaining minutes, set to 0x168 by the start handler."
+    },
+    {
+      "name": "acc",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Yield at +0xb0 (a float in the game) scaled by 6000. Each call adds elapsed * (100 + tech_pct) per working actor; the game multiplies by the constant flt_0_01667 (1/60)."
+    },
+    {
+      "name": "delivered",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Units passed to cm_SendSellObjekt for the store."
+    },
+    {
+      "name": "message",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "found items (0x412c or 0x4222)",
+        "2": "found nothing or store full (0x412f or 0x4225)"
+      },
+      "doc": "Report text shown to the owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_StartRohstoffsuchen(action)",
+      "doc": "Start handler registered for action kind 0x8c."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunRohstoffsuchen(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -2",
+      "doc": "Code outside these functions writes -2 into action_state."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Searching",
+      "value": "0",
+      "doc": "Accumulates yield every call while the building is open."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finishing",
+      "value": "-1",
+      "kind": "choice",
+      "doc": "Written and handled inside the same run call: pays out, reports and frees."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Stopped from outside",
+      "value": "-2",
+      "doc": "The next run call skips the opening hours test and the yield update and goes to the payout."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The search is over. he_FreeAction released the record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "workers_at_start == 0",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_FreeAction"
+      ],
+      "doc": "None of the four actor ids resolves: the record is freed.",
+      "src": "he_StartRohstoffsuchen.c:38"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "guard": "workers_at_start > 0",
+      "actions": [
+        "time_left = 0x168",
+        "acc = 0"
+      ],
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_QueryEntities",
+        "he_AssignActionSlot",
+        "gm_AddTime"
+      ],
+      "doc": "Assigns each actor to the store's action slot, clears the yield, sets the budget to 0x168 minutes, stamps +0xb8 and schedules the first run 5 minutes later.",
+      "src": "he_StartRohstoffsuchen.c:45"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "closed",
+      "calls": [
+        "gm_GetSeason",
+        "gm_AddTime"
+      ],
+      "doc": "Outside opening hours: pushes the time at +0x52 on by 5 minutes and returns.",
+      "src": "0x0057993b"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!record_valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "House or owner is unset: frees the record without payout and without releasing the actor slots.",
+      "src": "0x00579812"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "workers == 0",
+      "doc": "None of the searching workers exists any more, so the search ends without a yield. The function writes -1.",
+      "src": "0x00579876"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!building_found || !store_found",
+      "doc": "Building or store object missing: writes -1.",
+      "src": "0x005798cd"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "time_left - elapsed < 0",
+      "actions": [
+        "acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)",
+        "time_left -= elapsed"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_GetBuildingTechEffect",
+        "gm_AddTime"
+      ],
+      "doc": "Last update: the budget at +0xb4 drops below 0 and the state becomes -1.",
+      "src": "0x00579a1f"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "acc += elapsed * (100 + tech_pct) * max(0, workers - idle_workers)",
+        "time_left -= elapsed"
+      ],
+      "calls": [
+        "gm_GetElapsedMinutes",
+        "gm_GetBuildingTechEffect",
+        "gm_AddTime"
+      ],
+      "doc": "The workers keep searching and their find grows with the time worked. The yield is added, the elapsed minutes are subtracted from the budget, +0xb8 and +0x52 are stamped with the game time and the next run is 5 minutes later.",
+      "src": "0x005799a5"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "guard": "actors_left && building_found && store_found",
+      "actions": [
+        "delivered = store_room ? max(1, acc / 6000) : 0",
+        "message = store_room ? 1 : 2"
+      ],
+      "calls": [
+        "he_CountActionActors",
+        "gm_FindBuildingOwner",
+        "gm_eval_SlotVoll",
+        "cm_SendSellObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Yield is the integer part of +0xb0, at least 1. Sells it into the store and builds the report (Zigeuner texts 0x4222 to 0x4225 for category 0x1f, Friedhof texts 0x412c to 0x412f otherwise). The message box is shown only when the house slot kind is 6 or 7 and the building owner is absent or has +0x1b4 bit 0 clear. Then releases the four actor slots and frees the record.",
+      "src": "0x00579a37"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "calls": [
+        "he_CountActionActors",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "No actors left (the yield is forced to -1), or building or store missing: no payout and no message. Releases the actor slots and frees the record.",
+      "src": "0x00579c9f"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!record_valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The search was stopped from outside and the record has no house or owner: it is freed without payout or report.",
+      "src": "0x00579812"
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "workers > 0 && building_found && store_found",
+      "actions": [
+        "delivered = store_room ? max(1, acc / 6000) : 0",
+        "message = store_room ? 1 : 2"
+      ],
+      "calls": [
+        "gm_FindBuildingOwner",
+        "gm_eval_SlotVoll",
+        "cm_SendSellObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The search was stopped from outside, but what the workers found so far is still delivered. The state stays -2, so he_CountActionActors is not asked. Payout, report and release are the same as in state -1.",
+      "src": "0x00579a2c"
+    },
+    {
+      "from": "sm2",
+      "to": "sm1",
+      "event": "tick",
+      "doc": "Workers, building or store missing: the state is overwritten with -1 and handled in the same call.",
+      "src": "0x00579876"
+    },
+    {
+      "from": "s0",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "External write of -2 to action_state (not in these files).",
+      "src": "0x0057992a"
+    }
+  ],
+  "notes": [
+    "he_RunRohstoffsuchen is SIZE_MISMATCH in GOLDTL and GOLDDETL (0x0055f600), so the run transitions were read from the GOLDTL disassembly. Its control flow agrees with the C body.",
+    "The yield is a float in the game. The simulator keeps it as an integer scaled by 6000 (minutes times percent).",
+    "The return value of gm_eval_SlotVoll is used as the delivered amount. The simulator assumes it equals the yield when the store has room; a partial amount was not checked.",
+    "The code that writes -2 into action_state is outside these functions; the cancel event stands for it. A -1 written from outside is handled like the internal -1.",
+    "The run handler has no ADDRESS annotation for GOLD and functions.tsv lists none."
+  ]
+}

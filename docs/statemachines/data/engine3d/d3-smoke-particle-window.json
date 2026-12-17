@@ -1,0 +1,100 @@
+{
+  "id": "d3-smoke-particle-window",
+  "title": "Smoke puff activity window",
+  "level": 2,
+  "parent": "map-engine3d-effects",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "One keyframe record of a smoke track updated by d3_UpdateSmokeParticles. A puff is active only while the tick lies inside its window (startTick to startTick + duration). Inside the window it moves along its direction by the progress fraction, and its level rises linearly until peakProgress and then decays.",
+  "stateVar": "keyframe+0x51 bit 0x01",
+  "sources": [
+    {
+      "function": "d3_UpdateSmokeParticles",
+      "file": "src/Develop/Units/d3/d3_UpdateSmokeParticles.c",
+      "module": "GOLDTL",
+      "va": "0x00417f00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_window",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "tick >= startTick and tick <= startTick + duration."
+    },
+    {
+      "name": "progress",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1000,
+      "doc": "(tick - startTick) / duration in thousandths."
+    },
+    {
+      "name": "peak",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "max": 1000,
+      "doc": "peakProgress in thousandths."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateSmokeParticles(track, tick)",
+      "doc": "One frame of the smoke track."
+    }
+  ],
+  "initial": "inactive",
+  "states": [
+    {
+      "id": "inactive",
+      "label": "Inactive",
+      "doc": "The puff is not shown. Active bit (byte +0x51 bit 0) clear: before the start tick or after the window."
+    },
+    {
+      "id": "rising",
+      "label": "Rising",
+      "doc": "The puff is growing denser. level = gain * scale * progress."
+    },
+    {
+      "id": "decaying",
+      "label": "Decaying",
+      "doc": "The puff is thinning out. level = (1 - (progress - peakProgress) * decay) * scale."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "inactive",
+      "event": "update",
+      "guard": "!in_window",
+      "src": "d3_UpdateSmokeParticles.c:61",
+      "doc": "The puff has not started yet or its time is over, so it is not drawn."
+    },
+    {
+      "from": "*",
+      "to": "rising",
+      "event": "update",
+      "guard": "progress < peak",
+      "src": "d3_UpdateSmokeParticles.c:53",
+      "doc": "Early in its time the puff thickens while it drifts away from the source."
+    },
+    {
+      "from": "*",
+      "to": "decaying",
+      "event": "update",
+      "src": "d3_UpdateSmokeParticles.c:56",
+      "doc": "Past its peak the puff thins out until its time ends."
+    }
+  ],
+  "notes": [
+    "The function returns 1 while at least one record is active and 0 when all are inactive (line 67).",
+    "Gold stores the keyframe count at track+0xd0, the add-ons at +0xd8."
+  ]
+}

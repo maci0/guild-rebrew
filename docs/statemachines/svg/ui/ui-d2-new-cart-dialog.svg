@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1088 548" width="1088" height="548" role="img" aria-labelledby="t d" data-machine="ui-d2-new-cart-dialog" data-body="0 74 1088 474">
+<title id="t">New cart purchase dialog</title><desc id="d">Offers three cart types (object types 0x134 to 0x136) as radio options. The confirm button shows name and price of the current choice; confirming checks the money, asks a yes/no question and then pays and requests the cart.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1088" height="548" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 6 states · 11 transitions</text>
+<text class="fa-title" x="24" y="53">New cart purchase dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="528" y2="66"/><line class="fa-rule" x1="560" y1="66" x2="1064" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="544.0" cy="66.0" r="7"/><circle cx="544.0" cy="66.0" r="2.4"/><line x1="551.0" y1="66.0" x2="554.0" y2="66.0"/><line x1="548.9" y1="70.9" x2="551.1" y2="73.1"/><line x1="544.0" y1="73.0" x2="544.0" y2="76.0"/><line x1="539.1" y1="70.9" x2="536.9" y2="73.1"/><line x1="537.0" y1="66.0" x2="534.0" y2="66.0"/><line x1="539.1" y1="61.1" x2="536.9" y2="58.9"/><line x1="544.0" y1="59.0" x2="544.0" y2="56.0"/><line x1="548.9" y1="61.1" x2="551.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M677.0,40.0 C677.0,40.0 677.0,62.0 677.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M677.0,40.0 C677.0,40.0 677.0,62.0 677.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M648.0,128.0 C608.0,150.0 608.0,161.0 608.0,169.3 C608.0,177.7 608.0,183.3 608.0,189.0 C608.0,194.7 608.0,200.3 608.0,208.7 C608.0,217.0 608.0,228.0 162.0,252.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M648.0,128.0 C608.0,150.0 608.0,161.0 608.0,169.3 C608.0,177.7 608.0,183.3 608.0,189.0 C608.0,194.7 608.0,200.3 608.0,208.7 C608.0,217.0 608.0,228.0 162.0,252.0"/>
+<rect class="fa-lbg" x="562.0" y="172.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="607.5" y="186.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="607.5" y="200.0" text-anchor="middle">[carts &gt;= 3]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M162.0,296.0 C162.0,320.0 162.0,336.0 162.0,352.0 C162.0,368.0 162.0,384.0 162.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M162.0,296.0 C162.0,320.0 162.0,336.0 162.0,352.0 C162.0,368.0 162.0,384.0 162.0,406.0"/>
+<rect class="fa-lbg" x="148.0" y="342.0" width="28" height="20" rx="4"/>
+<text class="fa-ev" x="162.0" y="356.0" text-anchor="middle">ok</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M706.0,128.0 C713.0,150.0 713.0,161.0 713.0,169.3 C713.0,177.7 713.0,183.3 713.0,189.0 C713.0,194.7 713.0,200.3 713.0,208.7 C713.0,217.0 713.0,228.0 770.0,251.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M706.0,128.0 C713.0,150.0 713.0,161.0 713.0,169.3 C713.0,177.7 713.0,183.3 713.0,189.0 C713.0,194.7 713.0,200.3 713.0,208.7 C713.0,217.0 713.0,228.0 770.0,251.0"/>
+<rect class="fa-lbg" x="667.0" y="172.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="712.5" y="186.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="712.5" y="200.0" text-anchor="middle">/ choice = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M740.0,270.6 C730.0,270.6 727.0,271.8 727.0,273.0 C727.0,274.2 730.0,275.4 740.0,275.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M740.0,270.6 C730.0,270.6 727.0,271.8 727.0,273.0 C727.0,274.2 730.0,275.4 740.0,275.4"/>
+<rect class="fa-lbg" x="633.0" y="256.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="678.5" y="270.0" text-anchor="middle">opt0</text>
+<text class="fa-ac" x="678.5" y="284.0" text-anchor="middle">/ choice = 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M740.0,265.7 C619.0,265.7 616.0,269.3 616.0,273.0 C616.0,276.7 619.0,280.3 740.0,280.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M740.0,265.7 C619.0,265.7 616.0,269.3 616.0,273.0 C616.0,276.7 619.0,280.3 740.0,280.3"/>
+<rect class="fa-lbg" x="522.0" y="256.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="567.5" y="270.0" text-anchor="middle">opt1</text>
+<text class="fa-ac" x="567.5" y="284.0" text-anchor="middle">/ choice = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M740.0,260.8 C508.0,260.8 505.0,266.9 505.0,273.0 C505.0,279.1 508.0,285.2 740.0,285.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M740.0,260.8 C508.0,260.8 505.0,266.9 505.0,273.0 C505.0,279.1 508.0,285.2 740.0,285.2"/>
+<rect class="fa-lbg" x="411.0" y="256.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="456.5" y="270.0" text-anchor="middle">opt2</text>
+<text class="fa-ac" x="456.5" y="284.0" text-anchor="middle">/ choice = 2</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M829.0,251.0 C877.0,228.0 877.0,217.0 877.0,206.8 C877.0,196.7 877.0,187.3 877.0,175.7 C877.0,164.0 877.0,150.0 877.0,128.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,251.0 C877.0,228.0 877.0,217.0 877.0,206.8 C877.0,196.7 877.0,187.3 877.0,175.7 C877.0,164.0 877.0,150.0 877.0,128.0"/>
+<rect class="fa-lbg" x="841.0" y="172.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="877.0" y="186.0" text-anchor="middle">btn-buy</text>
+<text class="fa-gd" x="877.0" y="200.0" text-anchor="middle">[fundsOk]</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M740.0,255.9 C397.0,255.9 394.0,264.4 394.0,273.0 C394.0,281.6 397.0,290.1 740.0,290.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M740.0,255.9 C397.0,255.9 394.0,264.4 394.0,273.0 C394.0,281.6 397.0,290.1 740.0,290.1"/>
+<rect class="fa-lbg" x="330.0" y="263.0" width="61" height="20" rx="4"/>
+<text class="fa-ev" x="360.5" y="277.0" text-anchor="middle">btn-buy</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M919.0,128.0 C977.0,150.0 977.0,161.0 977.0,171.2 C977.0,181.3 977.0,190.7 977.0,200.0 C977.0,209.3 977.0,218.7 977.0,238.7 C977.0,258.7 977.0,289.3 977.0,308.2 C977.0,327.0 977.0,334.0 977.0,341.0 C977.0,348.0 977.0,355.0 977.0,364.0 C977.0,373.0 977.0,384.0 852.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M919.0,128.0 C977.0,150.0 977.0,161.0 977.0,171.2 C977.0,181.3 977.0,190.7 977.0,200.0 C977.0,209.3 977.0,218.7 977.0,238.7 C977.0,258.7 977.0,289.3 977.0,308.2 C977.0,327.0 977.0,334.0 977.0,341.0 C977.0,348.0 977.0,355.0 977.0,364.0 C977.0,373.0 977.0,384.0 852.0,406.0"/>
+<rect class="fa-lbg" x="889.0" y="250.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="976.5" y="264.0" text-anchor="middle">answer</text>
+<text class="fa-gd" x="976.5" y="278.0" text-anchor="middle">[yes]</text>
+<text class="fa-ac" x="976.5" y="292.0" text-anchor="middle">/ bought = 0x134 + choice</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M836.0,128.0 C800.0,150.0 800.0,161.0 800.0,171.2 C800.0,181.3 800.0,190.7 800.0,202.3 C800.0,214.0 800.0,228.0 800.0,251.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M836.0,128.0 C800.0,150.0 800.0,161.0 800.0,171.2 C800.0,181.3 800.0,190.7 800.0,202.3 C800.0,214.0 800.0,228.0 800.0,251.0"/>
+<rect class="fa-lbg" x="772.0" y="172.0" width="55" height="34" rx="4"/>
+<text class="fa-ev" x="799.5" y="186.0" text-anchor="middle">answer</text>
+<text class="fa-gd" x="799.5" y="200.0" text-anchor="middle">[!yes]</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M800.0,295.0 C800.0,320.0 800.0,336.0 800.0,352.0 C800.0,368.0 800.0,384.0 800.0,406.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M800.0,295.0 C800.0,320.0 800.0,336.0 800.0,352.0 C800.0,368.0 800.0,384.0 800.0,406.0"/>
+<rect class="fa-lbg" x="782.0" y="342.0" width="35" height="20" rx="4"/>
+<text class="fa-ev" x="799.5" y="356.0" text-anchor="middle">rmb</text>
+</g>
+<circle class="fa-dot" cx="677" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="entry">
+<rect x="590" y="84" width="174" height="44" rx="22"/>
+<text x="677" y="111" text-anchor="middle">Cart count check</text>
+</g>
+<g class="fa-state" data-id="msg-max">
+<rect x="24" y="252" width="276" height="44" rx="22"/>
+<text x="162" y="279" text-anchor="middle">Message 0xf1: already 3 carts</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="47" y="406" width="229" height="44" rx="22"/>
+<rect class="fa-inner" x="50.5" y="409.5" width="222" height="37" rx="18.5"/>
+<text x="161.5" y="433" text-anchor="middle">Returned without a form</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="740" y="251" width="119" height="44" rx="22"/>
+<text x="799.5" y="278" text-anchor="middle">Form open</text>
+</g>
+<g class="fa-state" data-id="confirm">
+<rect x="794" y="84" width="166" height="44" rx="22"/>
+<text x="877" y="111" text-anchor="middle">Yes/no box 0xd9</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="747" y="406" width="158" height="44" rx="22"/>
+<rect class="fa-inner" x="750.5" y="409.5" width="151" height="37" rx="18.5"/>
+<text x="826" y="433" text-anchor="middle">Form destroyed</text>
+</g>
+</g></svg>

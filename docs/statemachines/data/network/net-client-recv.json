@@ -1,0 +1,411 @@
+{
+  "id": "net-client-recv",
+  "title": "Client command receive (nt_Recv)",
+  "level": 3,
+  "parent": "net-client-connection",
+  "subsystem": "network",
+  "kind": "fsm",
+  "summary": "Reads one command from the server into the buffer the command layer provides. The first 3 bytes give type and total length, then the rest is read. A complete command is checked against the expected sequence number, counted in the statistics and handed over by clearing nt_RecvBuffer.",
+  "stateVar": "nt_RecvBuffer, nt_RecvOffset, nt_LastRecvSequence",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_Recv.c",
+      "function": "nt_Recv",
+      "module": "GOLDTL",
+      "va": "0x004210a0",
+      "basis": "native",
+      "status": "NEAR_MATCHING"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_PollCommandQueue.c",
+      "function": "cm_PollCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c4940",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n1",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": -1,
+      "max": 3,
+      "doc": "Result of the header recv."
+    },
+    {
+      "name": "n2",
+      "role": "input",
+      "type": "int",
+      "init": 21,
+      "min": -1,
+      "max": 150,
+      "doc": "Result of the body recv."
+    },
+    {
+      "name": "len",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": 3,
+      "max": 153,
+      "doc": "Total length, the word at offset 1 of the command."
+    },
+    {
+      "name": "would_block",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "WSAGetLastError() is 0x2733 (WSAEWOULDBLOCK)."
+    },
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Dword at offset 4 of the command. -1 marks a command without a sequence check (the server writes -1 into broadcasts and its own commands)."
+    },
+    {
+      "name": "seq",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Dword at offset 8 of the command, its count."
+    },
+    {
+      "name": "sync_count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_LastSyncCount."
+    },
+    {
+      "name": "is_sync",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Type byte is 0x20 and byte 0x10 is 0x0e (a sync system message)."
+    },
+    {
+      "name": "rx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "nt_RecvOffset."
+    },
+    {
+      "name": "last_seq",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "nt_LastRecvSequence."
+    },
+    {
+      "name": "verdict",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "in order",
+        "2": "count equals cm_LastSyncCount",
+        "3": "sync message out of order",
+        "4": "lost a command",
+        "5": "no sequence check"
+      },
+      "doc": "Sequence check of the last complete command."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "connection alive",
+        "1": "connection gone"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "arm",
+      "label": "Buffer provided",
+      "doc": "cm_PollCommandQueue sets nt_RecvBuffer to its command slot (cm_PollCommandQueue.c:28)."
+    },
+    {
+      "id": "call",
+      "label": "nt_Recv()",
+      "doc": "Called from cm_PollCommandQueue."
+    }
+  ],
+  "initial": "no-buffer",
+  "states": [
+    {
+      "id": "no-buffer",
+      "label": "No buffer",
+      "value": "0",
+      "doc": "Nothing is being received. For the caller a cleared nt_RecvBuffer means its last command is complete."
+    },
+    {
+      "id": "header",
+      "label": "Reading header",
+      "doc": "The client waits for the 3 byte head of the next server command."
+    },
+    {
+      "id": "body",
+      "label": "Reading body",
+      "doc": "The length is known and the rest of the command is still arriving."
+    },
+    {
+      "id": "body-recv",
+      "label": "Body recv",
+      "doc": "The client tries to read the remaining bytes of the command.",
+      "kind": "choice"
+    },
+    {
+      "id": "sequence",
+      "label": "Sequence check",
+      "doc": "The command is complete and its count is compared with the last one seen.",
+      "kind": "choice"
+    },
+    {
+      "id": "closed",
+      "label": "Connection gone",
+      "doc": "The player has lost the connection to the server and no more commands arrive. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (0x004210b1).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-buffer",
+      "to": "no-buffer",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nobody asked for a command, so nothing is read.",
+      "src": "0x004210bf"
+    },
+    {
+      "from": "no-buffer",
+      "to": "header",
+      "event": "arm",
+      "actions": [
+        "rx = 0"
+      ],
+      "doc": "The command layer wants the next server command.",
+      "src": "cm_PollCommandQueue.c:28"
+    },
+    {
+      "from": "header",
+      "to": "closed",
+      "event": "call",
+      "guard": "n1 == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "nt_CloseClientConnection"
+      ],
+      "doc": "The server closed the connection.",
+      "src": "0x004210f1"
+    },
+    {
+      "from": "header",
+      "to": "header",
+      "event": "call",
+      "guard": "n1 == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "No data is waiting. The game loop tries again later.",
+      "src": "0x00421173"
+    },
+    {
+      "from": "header",
+      "to": "closed",
+      "event": "call",
+      "guard": "n1 == -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "nt_CloseClientConnection"
+      ],
+      "doc": "A network error is logged and the connection is shut.",
+      "src": "0x0042117a"
+    },
+    {
+      "from": "header",
+      "to": "header",
+      "event": "call",
+      "guard": "rx + n1 < 3",
+      "actions": [
+        "rx += n1",
+        "ret = 0"
+      ],
+      "doc": "Only part of the head arrived.",
+      "src": "0x0042111f"
+    },
+    {
+      "from": "header",
+      "to": "body-recv",
+      "event": "call",
+      "actions": [
+        "rx += n1"
+      ],
+      "doc": "The head is complete and the body is read in the same call.",
+      "src": "0x00421118"
+    },
+    {
+      "from": "body",
+      "to": "body-recv",
+      "event": "call",
+      "doc": "A later call continues with the body.",
+      "src": "0x004210d3"
+    },
+    {
+      "from": "body-recv",
+      "to": "closed",
+      "guard": "n2 == 0",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "nt_CloseClientConnection"
+      ],
+      "doc": "The server closed the connection in the middle of a command.",
+      "src": "0x00421150"
+    },
+    {
+      "from": "body-recv",
+      "to": "body",
+      "guard": "n2 == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The rest has not arrived yet.",
+      "src": "0x00421173"
+    },
+    {
+      "from": "body-recv",
+      "to": "closed",
+      "guard": "n2 == -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "nt_CloseClientConnection"
+      ],
+      "doc": "A network error is logged and the connection is shut.",
+      "src": "0x0042117a"
+    },
+    {
+      "from": "body-recv",
+      "to": "body",
+      "guard": "rx + n2 != len",
+      "actions": [
+        "rx += n2",
+        "ret = 0"
+      ],
+      "doc": "A piece of the command has arrived; the rest is read on a later call.",
+      "src": "0x004211bd"
+    },
+    {
+      "from": "body-recv",
+      "to": "sequence",
+      "actions": [
+        "rx += n2"
+      ],
+      "doc": "The whole command is in the buffer.",
+      "src": "0x004211b2"
+    },
+    {
+      "from": "sequence",
+      "to": "no-buffer",
+      "guard": "target == -1",
+      "actions": [
+        "verdict = 5",
+        "rx = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "Server originated commands and broadcasts carry -1 and are accepted without a count check.",
+      "src": "0x004211c7"
+    },
+    {
+      "from": "sequence",
+      "to": "no-buffer",
+      "guard": "seq == last_seq + 1",
+      "actions": [
+        "verdict = 1",
+        "last_seq = seq",
+        "rx = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "The answer to the client's next request arrived in order.",
+      "src": "0x004211db"
+    },
+    {
+      "from": "sequence",
+      "to": "no-buffer",
+      "guard": "seq == sync_count",
+      "actions": [
+        "verdict = 2",
+        "rx = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "The command is the returned sync request. A message is formatted and the expected count stays unchanged.",
+      "src": "0x004211e5"
+    },
+    {
+      "from": "sequence",
+      "to": "no-buffer",
+      "guard": "is_sync",
+      "actions": [
+        "verdict = 3",
+        "rx = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "A sync message with an unexpected count. A message is formatted and the expected count stays unchanged.",
+      "src": "0x00421204"
+    },
+    {
+      "from": "sequence",
+      "to": "no-buffer",
+      "actions": [
+        "verdict = 4",
+        "last_seq = seq",
+        "rx = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "A command was skipped. The text \"Lost a Command\" is formatted and the client continues from the new count.",
+      "src": "0x0042122d"
+    }
+  ],
+  "notes": [
+    "Read from the disassembly of Europa1400Gold_TL.exe at 0x004210a0 (488 bytes). The C body in nt_Recv.c is NEAR_MATCHING and shows the same control flow.",
+    "The three sequence messages are built with sprintf into a stack buffer and not passed to a logger in the client (0x004211f5, 0x0042121e, 0x0042123c).",
+    "Unlike the server, the client has no idle deadline. recv returning 0 closes the connection at once.",
+    "nt_ReceivedBytes grows by every recv result (0x00421112, 0x004211ac).",
+    "GOLDDETL nt_Recv (0x0041df70, NEAR_MATCHING) and GOLD nt_ReceivePacketFragments (0x00424c80, SIZE_MISMATCH) were not disassembled. Their C bodies show the same flow, with nt_ReportWinsockError as the logger in GOLD."
+  ]
+}

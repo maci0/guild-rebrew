@@ -1,0 +1,447 @@
+{
+  "id": "action-kraeuter",
+  "title": "Kraeuter (herb gathering) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x14, Kraeuter (workers gather herbs). During opening hours the workers listed at +0x8c walk to the nearest gathering site (1), the action waits until all have arrived (2), sends them back to their building (3), waits for their return and stores a random amount of the goods at +0xae (4). Then the record is freed. Kind 0x14 is HE_KRAEUTER_SAMMELN (gather herbs) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunKraeuter.c",
+      "function": "he_RunKraeuter",
+      "module": "GOLDTL",
+      "va": "0x00560290",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartKraeuter.c",
+      "function": "he_StartKraeuter",
+      "module": "GOLDTL",
+      "va": "0x005601e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hour is inside gm_BuildingOpenHours[season] .. gm_BuildingCloseHours[season]."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "house (+0x08) is not 0xffff and owner (+0x0c) is not -1."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0x10) finds the workers' building."
+    },
+    {
+      "name": "site_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "State 1: a filtered search (1, 5, 0xb) yields a nearest site. State 2: the site stored at +0xb4 still exists."
+    },
+    {
+      "name": "all_arrived",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_IsEntityAtBuilding holds for every listed worker that still exists."
+    },
+    {
+      "name": "any_worker",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "At least one listed worker still exists."
+    },
+    {
+      "name": "storage_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(object list, 2, 6, 0, 0x2a) finds the storage object."
+    },
+    {
+      "name": "amount",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "doc": "Result of gm_eval_SlotVoll for (gm_RandomMod(6) + 9) * worker count * (1 + tech effect / 90), halved in season 3 unless building byte +0x5b has bit 0x20. 0 means nothing fits.",
+      "min": 0
+    },
+    {
+      "name": "stored",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Quantity passed to cm_SendSellObjekt."
+    },
+    {
+      "name": "text_id",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Report text.",
+      "values": {
+        "0": "none",
+        "6146": "0x1802 goods delivered",
+        "6148": "0x1804 nothing stored"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunKraeuter(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "s1",
+  "states": [
+    {
+      "id": "s1",
+      "label": "1 Find site",
+      "value": "1",
+      "doc": "The workers are assigned to gather herbs and the game has yet to pick the place. he_StartKraeuter set action_state = 1 and the first call to 5 minutes from now."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walking to site",
+      "value": "2",
+      "doc": "The workers are walking to the gathering site."
+    },
+    {
+      "id": "s3",
+      "label": "3 Send back",
+      "value": "3",
+      "doc": "Entered with a wait of 10 minutes, the gathering time."
+    },
+    {
+      "id": "s4",
+      "label": "4 Walking back",
+      "value": "4",
+      "doc": "The workers are walking back to their building with the herbs."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "Written by states 1 to 3 on failure or from outside."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The gathering trip is over, with or without herbs. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_GetSeason",
+        "gm_AddTime"
+      ],
+      "doc": "Closed hours: push +0x52 by 5 and return.",
+      "src": "0x0056032b"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Closed hours: the workers pause and the action checks again in 5 minutes.",
+      "src": "0x0056032b"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Closed hours: the workers pause and the action checks again in 5 minutes.",
+      "src": "0x0056032b"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Closed hours: the workers pause and the action checks again in 5 minutes.",
+      "src": "0x0056032b"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The record has no house or no owner, so it is freed at once.",
+      "src": "0x005602e8"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The record has no house or no owner, so it is freed at once.",
+      "src": "0x005602e8"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The record has no house or no owner, so it is freed at once.",
+      "src": "0x005602e8"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The record has no house or no owner, so it is freed at once.",
+      "src": "0x005602e8"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "he_FreeAction"
+      ],
+      "doc": "The opening hours test is skipped. If the house is valid and the building exists every remaining worker is sent back to it (target object +0xb0, tag str_Kraeuter). Free.",
+      "src": "0x00560904"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!building_found || !site_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity"
+      ],
+      "doc": "The workers' building is gone or there is no place to gather herbs, so nobody sets out. action_state = -1.",
+      "src": "0x005603ef"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "building_found && site_found",
+      "calls": [
+        "d3_TransformPoint",
+        "gm_FindNextFilteredEntity",
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement"
+      ],
+      "doc": "Pick the site with the smallest distance to the building, store its id at +0xb4, send every worker there, action_state++.",
+      "src": "0x00560461"
+    },
+    {
+      "from": "s2",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!site_found",
+      "doc": "The gathering site vanished while the workers were walking to it, so the trip is broken off. action_state = -1.",
+      "src": "0x00560486"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "site_found && !all_arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "doc": "At least one worker has not reached the site, so the others wait. action_state stays 2, next check in 5 minutes.",
+      "src": "0x005604e3"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "guard": "site_found && all_arrived",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "All workers are at the site and start gathering herbs, which takes 10 minutes. action_state = 3, +0x52 += 10 minutes.",
+      "src": "0x005604d5"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "tick",
+      "guard": "!building_found",
+      "doc": "The workers' building is gone, so there is no home to bring the herbs to and the trip is broken off. action_state = -1.",
+      "src": "0x00560509"
+    },
+    {
+      "from": "s3",
+      "to": "freed",
+      "event": "tick",
+      "guard": "building_found && !any_worker",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "None of the workers exists any more, so nobody can bring herbs home and the record is freed.",
+      "src": "0x00560588"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "guard": "building_found && any_worker",
+      "calls": [
+        "cm_SendCancelCharacterActions",
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "The gathering time is over and the workers walk home with the herbs (target object +0xb0). action_state = 4, next check in 5 minutes.",
+      "src": "0x0056058e"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The home building is gone, so the herbs are lost and the record is freed.",
+      "src": "0x005605ae"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "building_found && !all_arrived",
+      "calls": [
+        "gm_IsEntityAtBuilding",
+        "gm_AddTime"
+      ],
+      "doc": "A worker is still on the way: retry in 5 minutes (shared block at 0x0056058e).",
+      "src": "0x005605e1"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "building_found && all_arrived && !storage_found",
+      "calls": [
+        "he_AssignActionSlot",
+        "gm_QueryEntities",
+        "he_FreeAction"
+      ],
+      "doc": "Workers are released from the action; no storage object, so nothing is stored.",
+      "src": "0x00560650"
+    },
+    {
+      "from": "s4",
+      "to": "freed",
+      "event": "tick",
+      "guard": "building_found && all_arrived && storage_found",
+      "actions": [
+        "stored = amount",
+        "text_id = amount ? 0x1802 : 0x1804"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "gm_GetSeason",
+        "gm_GetBuildingTechEffect",
+        "gm_RandomMod",
+        "gm_eval_SlotVoll",
+        "gm_FindBuildingOwner",
+        "cm_SendSellObjekt",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_FreeAction"
+      ],
+      "doc": "Release the workers, compute the amount, cm_SendSellObjekt when something fits, and show message 0x5ec to a player house whose building owner is absent or has bit 0 of +0x1b4 clear. Free.",
+      "src": "0x00560882"
+    },
+    {
+      "from": "s1",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The trip is called off before the workers leave. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
+      "src": "0x00560317"
+    },
+    {
+      "from": "s2",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The trip is called off while the workers walk to the site. Code outside this function writes -1 (he_AssignActionSlot, when a worker is taken off the action) or -2 (scheduler, when the acting house is gone).",
+      "src": "0x00560317"
+    },
+    {
+      "from": "s3",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The trip is called off while the workers gather. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "src": "0x00560317"
+    },
+    {
+      "from": "s4",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The trip is called off while the workers walk home, so no herbs are stored. Code outside this function writes -1 or -2; the scheduler writes -2 when the acting house is gone.",
+      "src": "0x00560317"
+    }
+  ],
+  "notes": [
+    "he_RunKraeuter is SIZE_MISMATCH in all editions; transitions were read from the GOLDTL disassembly at 0x00560290 (jump table at 0x00560918 indexed by action_state + 2). The C body in he_RunKraeuter.c shows the same states.",
+    "action_state 0 has no case: the table entry for 0 is the plain return at 0x0056090c. he_StartKraeuter starts the action in state 1.",
+    "In state 4, when the goods id at +0xae is 0 the record is freed after gm_eval_SlotVoll without storing or reporting (0x00560756).",
+    "The tech effect index is 0x1e when the building prototype category is 0x20 and 0xb otherwise (0x0056067e).",
+    "he_StartKraeuter frees the record when none of the listed workers exists.",
+    "GOLD 0x00558070 is 1712 bytes against 1700 in GOLDTL and GOLDDETL; the GOLD body was not disassembled."
+  ],
+  "findings": [
+    "The nearest site loop in the native code continues while gm_FindNextFilteredEntity returns an entity (0x005603e5); the C body tests a different variable at he_RunKraeuter.c:103."
+  ]
+}

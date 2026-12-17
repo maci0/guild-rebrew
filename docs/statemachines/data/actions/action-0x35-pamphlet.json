@@ -1,0 +1,303 @@
+{
+  "id": "action-0x35-pamphlet",
+  "title": "Action 0x35 (HE_PAMPHLET) smear campaign",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x35 (decimal 53), HE_PAMPHLET: a pamphlet against the target at +0xbc. For 24 hours it walks the entity table (768 slots, at most 16 per dispatch, one dispatch per hour after the first) and lowers each living person's favor toward the target by an amount that grows with the owner's advantage in skill 4. When the 24 hours are over it ends.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction53.c",
+      "function": "he_RunAction53",
+      "module": "GOLDTL",
+      "va": "0x0054c500",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartPamphlet.c",
+      "function": "he_StartPamphlet",
+      "module": "GOLDTL",
+      "va": "0x0054c240",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(pending_command_id) != 0, or no command pending."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xbc) != 0."
+    },
+    {
+      "name": "too_many",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "More than 4 kind 0x35 records exist at creation."
+    },
+    {
+      "name": "target_protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_HasActiveSpecialObject(target, 0x15c) != 0 at creation."
+    },
+    {
+      "name": "expired",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(+0xac, gm_GameTime) != 1: the end time (creation + 24 hours) has passed."
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 768,
+      "doc": "f_cc (+0xcc): entity slots still to visit, 0x300 at start.",
+      "min": 0,
+      "max": 768
+    },
+    {
+      "name": "batches",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Dispatches that visited slots."
+    },
+    {
+      "name": "blocked_msg",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "1 after he_NotifyAction0x35Blocked."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartPamphlet",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "The request for this action was accepted and its create handler is about to run once."
+    },
+    {
+      "id": "s0",
+      "label": "0 Spreading",
+      "value": "0",
+      "doc": "The pamphlet is going around town and reaches a group of people every hour. +0xc4 = current slot (random start), +0xc8 = step from ai_SlotSearchStepTable, +0xd0 = owner's skill 4."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The campaign has run its course or was refused. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The author of the pamphlet is gone or dead. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The campaign is over; the favor already lost is not given back. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "created",
+      "event": "create",
+      "guard": "replica",
+      "src": "he_StartPamphlet.c:32",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "!target_found",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartPamphlet.c:40",
+      "doc": "The person the pamphlet should attack no longer exists, so the campaign is cancelled at once."
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "too_many",
+      "calls": [
+        "cm_SendSetHE",
+        "he_NotifyObjektMessage"
+      ],
+      "src": "he_StartPamphlet.c:51",
+      "doc": "Five pamphlet campaigns are already running in the town. The new one is refused and its owner is told."
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "target_protected",
+      "actions": [
+        "blocked_msg = 1"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime",
+        "cm_SendSetHE",
+        "he_NotifyAction0x35Blocked"
+      ],
+      "doc": "The owner still pays 1 action point and crime 3 is recorded.",
+      "src": "he_StartPamphlet.c:92"
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "remaining = 768"
+      ],
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_TryRecordCrime",
+        "he_NotifyAction0x35Success",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartPamphlet.c:98",
+      "doc": "The pamphlets go out. The author loses 1 action point, the deed is recorded as a crime and the victim's side is told a campaign started."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica || !cmd_done",
+      "src": "he_RunAction53.c:45",
+      "doc": "Either this peer only mirrors the action, or the last state change is still on its way through the network. Nothing happens."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction53.c:55",
+      "doc": "The victim died or left during the campaign. The campaign ends."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "expired",
+      "actions": [
+        "remaining = max(remaining - 16, 0)"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction53.c:91",
+      "doc": "The 24 hours are over. A last group of townspeople is reached and the campaign ends."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "remaining > 0",
+      "actions": [
+        "remaining = max(remaining - 16, 0)",
+        "batches++"
+      ],
+      "calls": [
+        "gm_BlendWeights",
+        "gm_GetEntitySkill",
+        "cm_RequestCopyEntityData",
+        "gm_AddTime"
+      ],
+      "doc": "The pamphlet reaches up to 16 more townspeople, who now like the victim less. For each person the favor delta = (int)(-gm_BlendWeights(owner skill, person skill 4) * 10 + 1) * mult, with mult = 2 when the owner holds special object 0x2c5. The loop stops after 16 slots; due_time = now + 1 hour is written, see notes.",
+      "src": "he_RunAction53.c:87"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Everybody in town has been reached, but the 24 hours are not over. The campaign sleeps for 1 hour and checks again.",
+      "src": "he_RunAction53.c:87"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The author of the pamphlet is gone or dead, so the campaign stops. Kind 0x35 is in the list of kinds also cancelled when the owner's health is <= 0.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction53.c:42",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction53.c:42",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    }
+  ],
+  "notes": [
+    "The first dispatch comes 1 minute after creation. After each batch he_RunAction53.c:85-88 sets due_time = now + 1 hour while the end time has not passed, so about 25 * 16 = 400 of the 768 slots are reached before the 24 hours end. This reading is from the matched C (RELOC) and was not cross-checked in the binary.",
+    "On a replica the create handler initialises nothing; the state stays 0 from he_CreateEventFromRequest and the handler returns at line 45 until cm_ExSetHE delivers -1."
+  ]
+}

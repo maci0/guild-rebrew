@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1045 345" width="1045" height="345" role="img" aria-labelledby="t d" data-machine="script-run-line" data-body="0 74 1045 271">
+<title id="t">Script start line</title><desc id="d">evt_RunScriptLine starts a loaded script from a text line of arguments. The line is split on spaces into at most the tokens it finds; numbers become integers, other tokens stay text. With no argument the script starts through evt_RunScript, with one to seven through evt_CallScriptFunction, which checks the count against the parameters of main.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1045" height="345" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 3 · events · 6 states · 5 transitions</text>
+<text class="fa-title" x="24" y="53">Script start line</text>
+<line class="fa-rule" x1="24" y1="66" x2="506.5" y2="66"/><line class="fa-rule" x1="538.5" y1="66" x2="1021" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="522.5" cy="66.0" r="7"/><circle cx="522.5" cy="66.0" r="2.4"/><line x1="529.5" y1="66.0" x2="532.5" y2="66.0"/><line x1="527.4" y1="70.9" x2="529.6" y2="73.1"/><line x1="522.5" y1="73.0" x2="522.5" y2="76.0"/><line x1="517.6" y1="70.9" x2="515.4" y2="73.1"/><line x1="515.5" y1="66.0" x2="512.5" y2="66.0"/><line x1="517.6" y1="61.1" x2="515.4" y2="58.9"/><line x1="522.5" y1="59.0" x2="522.5" y2="56.0"/><line x1="527.4" y1="61.1" x2="529.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M40.0,53.0 C40.0,53.0 62.0,53.0 84.0,53.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M40.0,53.0 C40.0,53.0 62.0,53.0 84.0,53.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M250.0,46.0 C272.0,46.0 336.3,46.0 400.5,46.0 C464.8,46.0 529.0,46.0 551.0,46.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M250.0,46.0 C272.0,46.0 336.3,46.0 400.5,46.0 C464.8,46.0 529.0,46.0 551.0,46.0"/>
+<rect class="fa-lbg" x="361.0" y="35.0" width="79" height="20" rx="4"/>
+<text class="fa-gd" x="400.5" y="49.0" text-anchor="middle">[argc &gt; 7]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M250.0,60.0 C250.0,60.0 272.0,141.9 294.0,151.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M250.0,60.0 C250.0,60.0 272.0,141.9 294.0,151.0"/>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M507.0,151.0 C529.0,151.0 593.3,151.0 657.5,151.0 C721.8,151.0 786.0,151.0 808.0,151.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M507.0,151.0 C529.0,151.0 593.3,151.0 657.5,151.0 C721.8,151.0 786.0,151.0 808.0,151.0"/>
+<rect class="fa-lbg" x="573.5" y="133.0" width="168" height="34" rx="4"/>
+<text class="fa-gd" x="657.5" y="147.0" text-anchor="middle">[!parse_ok || !has_main]</text>
+<text class="fa-ac" x="657.5" y="161.0" text-anchor="middle">/ return 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M507.0,162.0 C529.0,200.0 540.0,200.0 563.3,200.0 C586.5,200.0 622.0,200.0 657.5,200.0 C693.0,200.0 728.5,200.0 751.8,200.0 C775.0,200.0 786.0,200.0 808.0,225.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M507.0,162.0 C529.0,200.0 540.0,200.0 563.3,200.0 C586.5,200.0 622.0,200.0 657.5,200.0 C693.0,200.0 728.5,200.0 751.8,200.0 C775.0,200.0 786.0,200.0 808.0,225.0"/>
+<rect class="fa-lbg" x="551.0" y="182.0" width="213" height="34" rx="4"/>
+<text class="fa-gd" x="657.5" y="196.0" text-anchor="middle">[argc &gt; 0 &amp;&amp; argc != main_argc]</text>
+<text class="fa-ac" x="657.5" y="210.0" text-anchor="middle">/ return 0</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M507.0,140.0 C529.0,109.0 540.0,109.0 563.3,109.0 C586.5,109.0 622.0,109.0 657.5,109.0 C693.0,109.0 728.5,109.0 751.8,109.0 C775.0,109.0 786.0,109.0 808.0,77.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M507.0,140.0 C529.0,109.0 540.0,109.0 563.3,109.0 C586.5,109.0 622.0,109.0 657.5,109.0 C693.0,109.0 728.5,109.0 751.8,109.0 C775.0,109.0 786.0,109.0 808.0,77.0"/>
+<rect class="fa-lbg" x="602.0" y="98.0" width="111" height="20" rx="4"/>
+<text class="fa-ac" x="657.5" y="112.0" text-anchor="middle">/ started = 1 …</text>
+</g>
+<circle class="fa-dot" cx="32" cy="53" r="6"/>
+<g class="fa-state fa-initial fa-choice" data-id="split">
+<rect x="84" y="31" width="166" height="44" rx="22"/>
+<text x="167" y="58" text-anchor="middle">Count arguments</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="294" y="129" width="213" height="44" rx="22"/>
+<text x="400.5" y="156" text-anchor="middle">Check script and main</text>
+</g>
+<g class="fa-state fa-final" data-id="ignored">
+<rect x="551" y="24" width="189" height="44" rx="22"/>
+<rect class="fa-inner" x="554.5" y="27.5" width="182" height="37" rx="18.5"/>
+<text x="645.5" y="51" text-anchor="middle">Too many arguments</text>
+</g>
+<g class="fa-state fa-final" data-id="failed">
+<rect x="808" y="129" width="135" height="44" rx="22"/>
+<rect class="fa-inner" x="811.5" y="132.5" width="128" height="37" rx="18.5"/>
+<text x="875.5" y="156" text-anchor="middle">Not started</text>
+</g>
+<g class="fa-state fa-final" data-id="rejected">
+<rect x="808" y="203" width="213" height="44" rx="22"/>
+<rect class="fa-inner" x="811.5" y="206.5" width="206" height="37" rx="18.5"/>
+<text x="914.5" y="230" text-anchor="middle">Wrong parameter count</text>
+</g>
+<g class="fa-state fa-final" data-id="started">
+<rect x="808" y="55" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="811.5" y="58.5" width="97" height="37" rx="18.5"/>
+<text x="860" y="82" text-anchor="middle">Started</text>
+</g>
+</g></svg>

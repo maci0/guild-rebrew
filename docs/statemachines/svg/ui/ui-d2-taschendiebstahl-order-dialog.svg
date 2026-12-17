@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 963 534" width="963" height="534" role="img" aria-labelledby="t d" data-machine="ui-d2-taschendiebstahl-order-dialog" data-body="0 74 963 460">
+<title id="t">Angriff (attack) order dialog from the city map</title><desc id="d">Two button dialog that sends the selected characters of the visited building to attack a target building, packet type 0x49 (HE_ANGRIFF). If such an attack on the same target already exists, the selected characters join it instead. The functions and the form file locations\diebesgilde\taschendiebstahl are named after Taschendiebstahl (pickpocketing), but the order sent is kind 0x49, HE_ANGRIFF; pickpocketing is kind 0x61.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="963" height="534" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 3 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Angriff (attack) order dialog from the city map</text>
+<line class="fa-rule" x1="24" y1="66" x2="465.5" y2="66"/><line class="fa-rule" x1="497.5" y1="66" x2="939" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="481.5" cy="66.0" r="7"/><circle cx="481.5" cy="66.0" r="2.4"/><line x1="488.5" y1="66.0" x2="491.5" y2="66.0"/><line x1="486.4" y1="70.9" x2="488.6" y2="73.1"/><line x1="481.5" y1="73.0" x2="481.5" y2="76.0"/><line x1="476.6" y1="70.9" x2="474.4" y2="73.1"/><line x1="474.5" y1="66.0" x2="471.5" y2="66.0"/><line x1="476.6" y1="61.1" x2="474.4" y2="58.9"/><line x1="481.5" y1="59.0" x2="481.5" y2="56.0"/><line x1="486.4" y1="61.1" x2="488.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M862.0,40.0 C862.0,40.0 862.0,62.0 862.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M862.0,40.0 C862.0,40.0 862.0,62.0 862.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M862.0,128.0 C862.0,150.0 862.0,166.0 862.0,182.0 C862.0,198.0 862.0,214.0 862.0,238.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M862.0,128.0 C862.0,150.0 862.0,166.0 862.0,182.0 C862.0,198.0 862.0,214.0 862.0,238.0"/>
+<rect class="fa-lbg" x="838.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="862.0" y="186.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M794.0,258.0 C784.0,258.0 781.0,259.0 781.0,260.0 C781.0,261.0 784.0,262.0 794.0,262.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M794.0,258.0 C784.0,258.0 781.0,259.0 781.0,260.0 C781.0,261.0 784.0,262.0 794.0,262.0"/>
+<rect class="fa-lbg" x="655.0" y="236.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="716.5" y="250.0" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="716.5" y="264.0" text-anchor="middle">[existing_action]</text>
+<text class="fa-ac" x="716.5" y="278.0" text-anchor="middle">/ result = 1 …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M794.0,254.0 C641.0,254.0 638.0,257.0 638.0,260.0 C638.0,263.0 641.0,266.0 794.0,266.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M794.0,254.0 C641.0,254.0 638.0,257.0 638.0,260.0 C638.0,263.0 641.0,266.0 794.0,266.0"/>
+<rect class="fa-lbg" x="486.0" y="236.0" width="149" height="48" rx="4"/>
+<text class="fa-ev" x="560.5" y="250.0" text-anchor="middle">confirm</text>
+<text class="fa-gd" x="560.5" y="264.0" text-anchor="middle">[selected_count == 0]</text>
+<text class="fa-ac" x="560.5" y="278.0" text-anchor="middle">/ msgbox = 1</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M794.0,250.0 C472.0,250.0 469.0,255.0 469.0,260.0 C469.0,265.0 472.0,270.0 794.0,270.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M794.0,250.0 C472.0,250.0 469.0,255.0 469.0,260.0 C469.0,265.0 472.0,270.0 794.0,270.0"/>
+<rect class="fa-lbg" x="362.0" y="243.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="414.0" y="257.0" text-anchor="middle">confirm</text>
+<text class="fa-ac" x="414.0" y="271.0" text-anchor="middle">/ result = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M794.0,246.0 C348.0,246.0 345.0,253.0 345.0,260.0 C345.0,267.0 348.0,274.0 794.0,274.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M794.0,246.0 C348.0,246.0 345.0,253.0 345.0,260.0 C345.0,267.0 348.0,274.0 794.0,274.0"/>
+<rect class="fa-lbg" x="193.0" y="243.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="267.5" y="257.0" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="267.5" y="271.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M794.0,242.0 C179.0,242.0 176.0,251.0 176.0,260.0 C176.0,269.0 179.0,278.0 794.0,278.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M794.0,242.0 C179.0,242.0 176.0,251.0 176.0,260.0 C176.0,269.0 179.0,278.0 794.0,278.0"/>
+<rect class="fa-lbg" x="24.0" y="243.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="257.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="271.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M862.0,282.0 C862.0,306.0 862.0,322.0 862.0,338.0 C862.0,354.0 862.0,370.0 862.0,392.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M862.0,282.0 C862.0,306.0 862.0,322.0 862.0,338.0 C862.0,354.0 862.0,370.0 862.0,392.0"/>
+<rect class="fa-lbg" x="784.0" y="328.0" width="155" height="20" rx="4"/>
+<text class="fa-gd" x="861.5" y="342.0" text-anchor="middle">[close_requested != 0]</text>
+</g>
+<circle class="fa-dot" cx="862" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="794" y="84" width="135" height="44" rx="22"/>
+<text x="861.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="794" y="238" width="135" height="44" rx="22"/>
+<text x="861.5" y="265" text-anchor="middle">Dialog open</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="810" y="392" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="813.5" y="395.5" width="97" height="37" rx="18.5"/>
+<text x="862" y="419" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

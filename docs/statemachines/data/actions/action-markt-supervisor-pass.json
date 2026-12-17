@@ -1,0 +1,208 @@
+{
+  "id": "action-markt-supervisor-pass",
+  "title": "Markt supervisor: phases of one market pass",
+  "level": 4,
+  "parent": "action-markt-supervisor",
+  "subsystem": "actions",
+  "kind": "sequence",
+  "summary": "The work he_RunMarktSupervisor does in one call while action_state is 0. The phases run in a fixed order inside that single call; the scale factor of every change is the number of game minutes since the last pass divided by 60. Kind 0x3b is HE_MARKT_SUPERVISOR (market supervisor) in he_ActionNames.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMarktSupervisor.c",
+      "function": "he_RunMarktSupervisor",
+      "module": "GOLDTL",
+      "va": "0x00568060",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "treasury_low",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GetSeasonTreasury(city, town) < 0x4e2000."
+    },
+    {
+      "name": "towns",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "Used entries in the foreign town table 0x868354..0x868c30 (stride 0x2f4, 3 at most). The loop stops at the first entry whose first byte is 0."
+    },
+    {
+      "name": "town",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "Index of the trade town being processed in phase 3."
+    },
+    {
+      "name": "topped_up",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestMoveCredits gave the city 0x4e2000 credits."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "Advances to the next phase of the same call."
+    }
+  ],
+  "initial": "treasury",
+  "states": [
+    {
+      "id": "treasury",
+      "label": "City treasury top-up",
+      "doc": "The city is given money when its treasury is low, so the market can keep buying (0x0056810d)."
+    },
+    {
+      "id": "pass1",
+      "label": "Pass 1: raw goods slots (object kind 0x25 or 0x17)",
+      "doc": "0x00568150..0x005684dd, 0x55 slots of the active town's stock table (0x80 bytes each)."
+    },
+    {
+      "id": "pass2",
+      "label": "Pass 2: all other goods slots",
+      "doc": "0x005684e9..0x00568840."
+    },
+    {
+      "id": "pass3-sell",
+      "label": "Pass 3a: trade town lager 0x1db",
+      "doc": "0x0056885e..0x00568aed, per trade town, 0x55 slots."
+    },
+    {
+      "id": "pass3-buy",
+      "label": "Pass 3b: trade town lager 0x1dc",
+      "doc": "0x00568af3..0x00568d2c."
+    },
+    {
+      "id": "reschedule",
+      "label": "Reschedule",
+      "doc": "All slots are done. The supervisor books its next pass one hour later (0x00568d61)."
+    },
+    {
+      "id": "done",
+      "label": "Pass finished",
+      "kind": "final",
+      "doc": "The market pass of this hour is complete and the call returns."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "treasury",
+      "to": "pass1",
+      "event": "step",
+      "actions": [
+        "topped_up = treasury_low"
+      ],
+      "calls": [
+        "gm_GetSeasonTreasury",
+        "cm_RequestMoveCredits"
+      ],
+      "src": "0x00568127",
+      "doc": "Before trading, the city treasury is checked and topped up when it holds less than 0x4e2000 credits."
+    },
+    {
+      "from": "pass1",
+      "to": "pass2",
+      "event": "step",
+      "calls": [
+        "gm_FindCityItemHolder",
+        "gm_QueryEntities",
+        "gm_GetMsgField",
+        "gm_RandomMod",
+        "cm_SendSellObjekt",
+        "gm_RandomFloat01",
+        "gm_CalcMarketSlotPrice",
+        "cm_SendMarktSlotDelta"
+      ],
+      "doc": "Per active slot: stock below half of the nominal amount is refilled (sale from -1 to the market), stock above three quarters is sold off; the pressure value (+0x24) moves and can flip between 0.4 and 1.5 times the base; the price (+0x38) is recalculated with chance 89 in 100 or at hour 12; the slot delta is sent.",
+      "src": "0x005684dd"
+    },
+    {
+      "from": "pass2",
+      "to": "pass3-sell",
+      "event": "step",
+      "actions": [
+        "town = 0"
+      ],
+      "calls": [
+        "gm_FindCityItemHolder",
+        "gm_QueryEntities",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt",
+        "gm_RandomFloat01",
+        "gm_CalcMarketSlotPrice",
+        "cm_SendMarktSlotDelta"
+      ],
+      "doc": "Per active slot: consumption accumulates in +0x2c and whole units are bought from the market holder; with no consumption there is a 1 in 4 chance of a delivery of 1 to 3 units.",
+      "src": "0x00568840"
+    },
+    {
+      "from": "pass3-sell",
+      "to": "reschedule",
+      "event": "step",
+      "guard": "town >= towns",
+      "doc": "Every trade town has been supplied, so the pass can finish. The town table entry is empty (0x00568862) or the table ends (0x00568d4a).",
+      "src": "0x00568865"
+    },
+    {
+      "from": "pass3-sell",
+      "to": "pass3-buy",
+      "event": "step",
+      "calls": [
+        "gm_FindKind47ByOwner",
+        "gm_QueryEntities",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt",
+        "gm_RandomFloat01",
+        "gm_CalcMarketSlotPrice",
+        "cm_SendMarktSlotDelta"
+      ],
+      "doc": "Town index = town + 1. Needs a kind 0x47 building of that town and its object 0x1db; otherwise both lager phases are skipped for the town (0x0056887e).",
+      "src": "0x00568aed"
+    },
+    {
+      "from": "pass3-buy",
+      "to": "pass3-sell",
+      "event": "step",
+      "actions": [
+        "town++"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_RandomMod",
+        "gm_eval_SlotVoll",
+        "gm_GetMsgField",
+        "cm_SendSellObjekt",
+        "gm_CalcMarketSlotPrice",
+        "cm_SendMarktSlotDelta"
+      ],
+      "doc": "Object 0x1dc of the same building. Next town.",
+      "src": "0x00568d2c"
+    },
+    {
+      "from": "reschedule",
+      "to": "done",
+      "event": "step",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The market is done for this hour and books its next pass, or closes for the day. From hour 0x16 on the action is freed (jump to 0x00568074); otherwise due time = now + 1 hour and action_state = 0.",
+      "src": "0x00568d61"
+    }
+  ],
+  "notes": [
+    "Verified in the GOLDTL disassembly: the phase order, loop bounds (0x2a80 bytes = 0x55 slots, town table 0x868354 to 0x868c30), the object ids 0x1db and 0x1dc and the call sequence.",
+    "Not verified against native code: the arithmetic inside the slot loops (0x00568150 to 0x005684d3, 0x005684e9 to 0x00568836, 0x005688af to 0x00568ae6, 0x00568b22 to 0x00568d25). The per-slot descriptions in the transition docs come from the C body, whose status is SIZE_MISMATCH, so thresholds and factors there are unconfirmed.",
+    "The phases are not stored anywhere; they are positions in one call."
+  ]
+}

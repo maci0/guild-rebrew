@@ -1,0 +1,229 @@
+{
+  "id": "ui-d2-divorce-action",
+  "title": "Divorce action",
+  "level": 2,
+  "parent": "map-ui-intrigue",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Divorce of a married character. Computer controlled characters decide by two thresholds and divorce without a dialog; a player gets a confirmation dialog that names the settlement of 8 percent of the wealth.",
+  "sources": [
+    {
+      "function": "d2_RunDivorceAction",
+      "file": "src/Develop/Units/d2.v1/d2_RunDivorceAction.c",
+      "module": "GOLDTL",
+      "va": "0x005d52d0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity state is 6 or 7 (player or remote player)."
+    },
+    {
+      "name": "ai_willing",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Non player path: the action points (+0x194) are at least 8 and cash is at least 12 percent of the wealth."
+    },
+    {
+      "name": "can_do",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(p, 8) passes and gm_CheckEntityStock covers the settlement."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "34": "0x22 refused",
+        "17": "0x11 done without dialog",
+        "129": "0x81 done by player",
+        "2": "cancelled"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_RunDivorceAction(p)",
+      "doc": "The game calls this function."
+    },
+    {
+      "id": "click-accept",
+      "label": "Accept (action 2)",
+      "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+    },
+    {
+      "id": "click-cancel",
+      "label": "Cancel (action 1)",
+      "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "The function has not been called yet, so nothing of it is on screen."
+    },
+    {
+      "id": "c-who",
+      "label": "Player or computer?",
+      "kind": "choice",
+      "doc": "Players are asked, computer characters decide by rule."
+    },
+    {
+      "id": "c-ai",
+      "label": "Computer decision",
+      "kind": "choice",
+      "doc": "A computer character checks whether it wants and can afford the divorce."
+    },
+    {
+      "id": "ask",
+      "label": "Confirmation shown",
+      "doc": "The player sees text 0x1d8f with the spouse's name, the cost of 8 action points and the settlement."
+    },
+    {
+      "id": "ai-refused",
+      "label": "Returned 0x22",
+      "kind": "final",
+      "doc": "The computer character does not divorce."
+    },
+    {
+      "id": "ai-done",
+      "label": "Returned 0x11",
+      "kind": "final",
+      "doc": "The computer character is divorced; the spouse received 8 percent of its wealth."
+    },
+    {
+      "id": "done",
+      "label": "Returned 0x81",
+      "kind": "final",
+      "doc": "The player is divorced and has paid the settlement. Text 0x1d90 was written before closing."
+    },
+    {
+      "id": "cancelled",
+      "label": "Returned 2",
+      "kind": "final",
+      "doc": "The player kept the marriage."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-who",
+      "event": "open",
+      "doc": "A married character asks for a divorce.",
+      "src": "d2_RunDivorceAction.c:61"
+    },
+    {
+      "from": "c-who",
+      "to": "c-ai",
+      "guard": "!is_player",
+      "doc": "The character is computer controlled.",
+      "src": "d2_RunDivorceAction.c:61"
+    },
+    {
+      "from": "c-who",
+      "to": "ask",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "gm_LookupEntityRecordById",
+        "d2_LoadForm"
+      ],
+      "doc": "The character is a player, so the confirmation dialog opens.",
+      "src": "d2_RunDivorceAction.c:86"
+    },
+    {
+      "from": "c-ai",
+      "to": "ai-refused",
+      "guard": "!ai_willing",
+      "actions": [
+        "ret = 0x22"
+      ],
+      "doc": "Too few action points (+0x194) or too little cash.",
+      "src": "d2_RunDivorceAction.c:62"
+    },
+    {
+      "from": "c-ai",
+      "to": "ai-done",
+      "actions": [
+        "ret = 0x11"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeAttribute",
+        "cm_RequestMoveCredits",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The spouse links of both partners are cleared, 8 points are deducted and the settlement is paid.",
+      "src": "d2_RunDivorceAction.c:71"
+    },
+    {
+      "from": "ask",
+      "to": "done",
+      "event": "click-accept",
+      "guard": "can_do",
+      "actions": [
+        "ret = 0x81"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "gm_CheckEntityStock",
+        "cm_RequestModifyHealth",
+        "cm_SendSetAttribute",
+        "cm_RequestMoveCredits"
+      ],
+      "doc": "The player confirms. Each of the three requests is awaited before the next one is sent.",
+      "src": "d2_RunDivorceAction.c:111"
+    },
+    {
+      "from": "ask",
+      "to": "ask",
+      "event": "click-accept",
+      "doc": "The player lacks the action points or the money, so nothing happens and the dialog stays.",
+      "src": "d2_RunDivorceAction.c:108"
+    },
+    {
+      "from": "ask",
+      "to": "cancelled",
+      "event": "click-cancel",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player presses the cancel button.",
+      "src": "d2_RunDivorceAction.c:139"
+    },
+    {
+      "from": "ask",
+      "to": "cancelled",
+      "event": "right-click",
+      "actions": [
+        "ret = 2"
+      ],
+      "doc": "The player right clicks, which dismisses the dialog.",
+      "src": "d2_RunDivorceAction.c:145"
+    }
+  ],
+  "notes": [
+    "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+    "The scan listed this file for a state write; the write is the local return mode (s.mode), not persistent state.",
+    "Field +0x194 holds the action points; d2_CheckActionBlocker compares the same field with the cost.",
+    "GOLD uses accept action 0 through DIVORCE_ACCEPT. Loop flags 0x657c7."
+  ]
+}

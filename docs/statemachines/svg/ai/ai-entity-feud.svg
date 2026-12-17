@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1538 766" width="1538" height="766" role="img" aria-labelledby="t d" data-machine="ai-entity-feud" data-body="0 74 1538 692">
+<title id="t">Computer character feud (Fehde) life cycle</title><desc id="d">Once per turn a computer character checks its feud (Fehde). Without one it may declare a feud on the character it likes least. A declared feud first builds up for a few turns, then is active (the routine returns the enemy so the turn can pick hostile methods), and ends after a cool-down or when either side stops qualifying.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1538" height="766" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · ai · 6 states · 17 transitions</text>
+<text class="fa-title" x="24" y="53">Computer character feud (Fehde) life cycle</text>
+<line class="fa-rule" x1="24" y1="66" x2="753" y2="66"/><line class="fa-rule" x1="785" y1="66" x2="1514" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="769.0" cy="66.0" r="7"/><circle cx="769.0" cy="66.0" r="2.4"/><line x1="776.0" y1="66.0" x2="779.0" y2="66.0"/><line x1="773.9" y1="70.9" x2="776.1" y2="73.1"/><line x1="769.0" y1="73.0" x2="769.0" y2="76.0"/><line x1="764.1" y1="70.9" x2="761.9" y2="73.1"/><line x1="762.0" y1="66.0" x2="759.0" y2="66.0"/><line x1="764.1" y1="61.1" x2="761.9" y2="58.9"/><line x1="769.0" y1="59.0" x2="769.0" y2="56.0"/><line x1="773.9" y1="61.1" x2="776.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M196.0,386.0 C196.0,386.0 202.7,419.9 263.0,455.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M196.0,386.0 C196.0,386.0 202.7,419.9 263.0,455.9"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M242.0,470.6 C232.0,470.6 229.0,474.2 229.0,477.9 C229.0,481.6 232.0,485.2 242.0,485.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M242.0,470.6 C232.0,470.6 229.0,474.2 229.0,477.9 C229.0,481.6 232.0,485.2 242.0,485.2"/>
+<rect class="fa-lbg" x="103.0" y="453.9" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="164.5" y="467.9" text-anchor="middle">turn</text>
+<text class="fa-gd" x="164.5" y="481.9" text-anchor="middle">[!self_qualifies]</text>
+<text class="fa-ac" x="164.5" y="495.9" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M277.0,499.9 C173.0,523.9 173.0,534.9 173.0,545.1 C173.0,555.2 173.0,564.6 173.0,576.2 C173.0,587.9 173.0,601.9 173.0,623.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M277.0,499.9 C173.0,523.9 173.0,534.9 173.0,545.1 C173.0,555.2 173.0,564.6 173.0,576.2 C173.0,587.9 173.0,601.9 173.0,623.9"/>
+<rect class="fa-lbg" x="152.0" y="552.9" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="172.5" y="566.9" text-anchor="middle">turn</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M215.0,623.9 C311.0,601.9 311.0,590.9 311.0,580.7 C311.0,570.6 311.0,561.2 311.0,549.6 C311.0,537.9 311.0,523.9 311.0,499.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M215.0,623.9 C311.0,601.9 311.0,590.9 311.0,580.7 C311.0,570.6 311.0,561.2 311.0,549.6 C311.0,537.9 311.0,523.9 311.0,499.9"/>
+<rect class="fa-lbg" x="207.0" y="545.9" width="207" height="34" rx="4"/>
+<text class="fa-gd" x="310.5" y="559.9" text-anchor="middle">[!enemy_found || !hate_enough]</text>
+<text class="fa-ac" x="310.5" y="573.9" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M132.0,623.9 C80.0,601.9 80.0,590.9 80.0,580.7 C80.0,570.6 80.0,561.2 80.0,551.9 C80.0,542.6 80.0,533.2 80.0,511.2 C80.0,489.2 80.0,454.6 80.0,428.6 C80.0,402.6 80.0,385.3 80.0,368.0 C80.0,350.6 80.0,333.3 80.0,308.2 C80.0,283.0 80.0,250.0 80.0,227.1 C80.0,204.2 80.0,191.3 80.0,178.5 C80.0,165.7 80.0,152.8 80.0,137.4 C80.0,122.0 80.0,104.0 372.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M132.0,623.9 C80.0,601.9 80.0,590.9 80.0,580.7 C80.0,570.6 80.0,561.2 80.0,551.9 C80.0,542.6 80.0,533.2 80.0,511.2 C80.0,489.2 80.0,454.6 80.0,428.6 C80.0,402.6 80.0,385.3 80.0,368.0 C80.0,350.6 80.0,333.3 80.0,308.2 C80.0,283.0 80.0,250.0 80.0,227.1 C80.0,204.2 80.0,191.3 80.0,178.5 C80.0,165.7 80.0,152.8 80.0,137.4 C80.0,122.0 80.0,104.0 372.0,68.0"/>
+<rect class="fa-lbg" x="24.0" y="352.0" width="111" height="20" rx="4"/>
+<text class="fa-ac" x="79.5" y="366.0" text-anchor="middle">/ counter = 0 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M408.0,68.0 C226.0,104.0 226.0,122.0 226.0,137.4 C226.0,152.8 226.0,165.7 226.0,178.5 C226.0,191.3 226.0,204.2 226.0,227.1 C226.0,250.0 226.0,283.0 226.0,305.3 C226.0,327.7 226.0,339.3 226.0,351.0 C226.0,362.7 226.0,374.3 226.0,388.7 C226.0,403.0 226.0,419.9 284.0,455.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M408.0,68.0 C226.0,104.0 226.0,122.0 226.0,137.4 C226.0,152.8 226.0,165.7 226.0,178.5 C226.0,191.3 226.0,204.2 226.0,227.1 C226.0,250.0 226.0,283.0 226.0,305.3 C226.0,327.7 226.0,339.3 226.0,351.0 C226.0,362.7 226.0,374.3 226.0,388.7 C226.0,403.0 226.0,419.9 284.0,455.9"/>
+<rect class="fa-lbg" x="103.0" y="246.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="225.5" y="260.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="225.5" y="274.0" text-anchor="middle">[!self_qualifies || !enemy_valid |…]</text>
+<text class="fa-ac" x="225.5" y="288.0" text-anchor="middle">/ counter = 0 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M516.0,68.0 C730.0,104.0 730.0,122.0 730.0,135.0 C730.0,148.0 730.0,156.0 730.0,164.0 C730.0,172.0 730.0,180.0 730.0,191.3 C730.0,202.5 730.0,217.0 1018.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M516.0,68.0 C730.0,104.0 730.0,122.0 730.0,135.0 C730.0,148.0 730.0,156.0 730.0,164.0 C730.0,172.0 730.0,180.0 730.0,191.3 C730.0,202.5 730.0,217.0 1018.0,248.0"/>
+<rect class="fa-lbg" x="642.0" y="140.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="729.5" y="154.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="729.5" y="168.0" text-anchor="middle">[counter &gt;= length]</text>
+<text class="fa-ac" x="729.5" y="182.0" text-anchor="middle">/ counter = counter + 1 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M552.0,68.0 C915.0,104.0 915.0,122.0 915.0,135.0 C915.0,148.0 915.0,156.0 915.0,164.0 C915.0,172.0 915.0,180.0 915.0,191.3 C915.0,202.5 915.0,217.0 1053.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M552.0,68.0 C915.0,104.0 915.0,122.0 915.0,135.0 C915.0,148.0 915.0,156.0 915.0,164.0 C915.0,172.0 915.0,180.0 915.0,191.3 C915.0,202.5 915.0,217.0 1053.0,248.0"/>
+<rect class="fa-lbg" x="831.0" y="140.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="915.0" y="154.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="915.0" y="168.0" text-anchor="middle">[reconciled]</text>
+<text class="fa-ac" x="915.0" y="182.0" text-anchor="middle">/ counter = length + 1 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M1155.0,68.0 C1392.0,104.0 1392.0,122.0 1392.0,137.4 C1392.0,152.8 1392.0,165.7 1392.0,178.5 C1392.0,191.3 1392.0,204.2 1392.0,227.1 C1392.0,250.0 1392.0,283.0 1392.0,305.3 C1392.0,327.7 1392.0,339.3 1392.0,351.0 C1392.0,362.7 1392.0,374.3 1392.0,388.7 C1392.0,403.0 1392.0,419.9 325.0,455.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1155.0,68.0 C1392.0,104.0 1392.0,122.0 1392.0,137.4 C1392.0,152.8 1392.0,165.7 1392.0,178.5 C1392.0,191.3 1392.0,204.2 1392.0,227.1 C1392.0,250.0 1392.0,283.0 1392.0,305.3 C1392.0,327.7 1392.0,339.3 1392.0,351.0 C1392.0,362.7 1392.0,374.3 1392.0,388.7 C1392.0,403.0 1392.0,419.9 325.0,455.9"/>
+<rect class="fa-lbg" x="1269.0" y="246.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1391.5" y="260.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="1391.5" y="274.0" text-anchor="middle">[!self_qualifies || !enemy_valid |…]</text>
+<text class="fa-ac" x="1391.5" y="288.0" text-anchor="middle">/ counter = 0 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1101.0,68.0 C1101.0,104.0 1101.0,125.0 1101.0,142.5 C1101.0,160.0 1101.0,174.0 1101.0,188.2 C1101.0,202.5 1101.0,217.0 1087.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1101.0,68.0 C1101.0,104.0 1101.0,125.0 1101.0,142.5 C1101.0,160.0 1101.0,174.0 1101.0,188.2 C1101.0,202.5 1101.0,217.0 1087.0,248.0"/>
+<rect class="fa-lbg" x="1013.0" y="140.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="1100.5" y="154.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="1100.5" y="168.0" text-anchor="middle">[counter &gt;= length]</text>
+<text class="fa-ac" x="1100.5" y="182.0" text-anchor="middle">/ counter = counter + 1 …</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M1128.0,68.0 C1286.0,104.0 1286.0,122.0 1286.0,135.0 C1286.0,148.0 1286.0,156.0 1286.0,164.0 C1286.0,172.0 1286.0,180.0 1286.0,191.3 C1286.0,202.5 1286.0,217.0 1122.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1128.0,68.0 C1286.0,104.0 1286.0,122.0 1286.0,135.0 C1286.0,148.0 1286.0,156.0 1286.0,164.0 C1286.0,172.0 1286.0,180.0 1286.0,191.3 C1286.0,202.5 1286.0,217.0 1122.0,248.0"/>
+<rect class="fa-lbg" x="1202.0" y="140.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="1286.0" y="154.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="1286.0" y="168.0" text-anchor="middle">[reconciled]</text>
+<text class="fa-ac" x="1286.0" y="182.0" text-anchor="middle">/ counter = length + 1 …</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M1070.0,292.0 C1070.0,316.0 1070.0,333.5 1070.0,348.1 C1070.0,362.7 1070.0,374.3 1070.0,388.7 C1070.0,403.0 1070.0,419.9 304.0,455.9" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1070.0,292.0 C1070.0,316.0 1070.0,333.5 1070.0,348.1 C1070.0,362.7 1070.0,374.3 1070.0,388.7 C1070.0,403.0 1070.0,419.9 304.0,455.9"/>
+<rect class="fa-lbg" x="947.0" y="338.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="1069.5" y="352.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="1069.5" y="366.0" text-anchor="middle">[!self_qualifies || !enemy_valid |…]</text>
+<text class="fa-ac" x="1069.5" y="380.0" text-anchor="middle">/ counter = 0 …</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M983.0,265.6 C973.0,265.6 970.0,267.8 970.0,270.0 C970.0,272.2 973.0,274.4 983.0,274.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,265.6 C973.0,265.6 970.0,267.8 970.0,270.0 C970.0,272.2 973.0,274.4 983.0,274.4"/>
+<rect class="fa-lbg" x="792.0" y="246.0" width="175" height="48" rx="4"/>
+<text class="fa-ev" x="879.5" y="260.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="879.5" y="274.0" text-anchor="middle">[counter &gt;= length]</text>
+<text class="fa-ac" x="879.5" y="288.0" text-anchor="middle">/ counter = counter + 1 …</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M983.0,256.8 C778.0,256.8 775.0,263.4 775.0,270.0 C775.0,276.6 778.0,283.2 983.0,283.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M983.0,256.8 C778.0,256.8 775.0,263.4 775.0,270.0 C775.0,276.6 778.0,283.2 983.0,283.2"/>
+<rect class="fa-lbg" x="604.0" y="246.0" width="168" height="48" rx="4"/>
+<text class="fa-ev" x="688.0" y="260.0" text-anchor="middle">turn</text>
+<text class="fa-gd" x="688.0" y="274.0" text-anchor="middle">[reconciled]</text>
+<text class="fa-ac" x="688.0" y="288.0" text-anchor="middle">/ counter = length + 1 …</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M1047.0,38.7 C1037.0,38.7 1034.0,42.3 1034.0,46.0 C1034.0,49.7 1037.0,53.3 1047.0,53.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1047.0,38.7 C1037.0,38.7 1034.0,42.3 1034.0,46.0 C1034.0,49.7 1037.0,53.3 1047.0,53.3"/>
+<rect class="fa-lbg" x="959.0" y="29.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="995.0" y="43.0" text-anchor="middle">turn</text>
+<text class="fa-ac" x="995.0" y="57.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M444.0,68.0 C340.0,104.0 340.0,122.0 340.0,135.0 C340.0,148.0 340.0,156.0 340.0,164.0 C340.0,172.0 340.0,180.0 340.0,191.3 C340.0,202.5 340.0,217.0 432.0,248.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M444.0,68.0 C340.0,104.0 340.0,122.0 340.0,135.0 C340.0,148.0 340.0,156.0 340.0,164.0 C340.0,172.0 340.0,180.0 340.0,191.3 C340.0,202.5 340.0,217.0 432.0,248.0"/>
+<rect class="fa-lbg" x="249.0" y="147.0" width="181" height="34" rx="4"/>
+<text class="fa-ev" x="339.5" y="161.0" text-anchor="middle">turn</text>
+<text class="fa-ac" x="339.5" y="175.0" text-anchor="middle">/ counter = counter + roll</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M527.0,248.0 C579.0,217.0 579.0,202.5 579.0,191.3 C579.0,180.0 579.0,172.0 579.0,164.0 C579.0,156.0 579.0,148.0 579.0,135.0 C579.0,122.0 579.0,104.0 1074.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M527.0,248.0 C579.0,217.0 579.0,202.5 579.0,191.3 C579.0,180.0 579.0,172.0 579.0,164.0 C579.0,156.0 579.0,148.0 579.0,135.0 C579.0,122.0 579.0,104.0 1074.0,68.0"/>
+<rect class="fa-lbg" x="530.0" y="147.0" width="98" height="34" rx="4"/>
+<text class="fa-gd" x="579.0" y="161.0" text-anchor="middle">[counter &gt; 3]</text>
+<text class="fa-ac" x="579.0" y="175.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M480.0,248.0 C480.0,217.0 480.0,188.8 480.0,160.5 C480.0,132.3 480.0,104.0 480.0,68.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M480.0,248.0 C480.0,217.0 480.0,188.8 480.0,160.5 C480.0,132.3 480.0,104.0 480.0,68.0"/>
+<rect class="fa-lbg" x="444.0" y="154.0" width="72" height="20" rx="4"/>
+<text class="fa-ac" x="480.0" y="168.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<circle class="fa-dot" cx="196" cy="378" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="242" y="455.9" width="104" height="44" rx="22"/>
+<text x="294" y="482.9" text-anchor="middle">No feud</text>
+</g>
+<g class="fa-state" data-id="brewing">
+<rect x="336" y="24" width="252" height="44" rx="22"/>
+<text x="462" y="51" text-anchor="middle">Feud declared, building up</text>
+</g>
+<g class="fa-state" data-id="active">
+<rect x="1047" y="24" width="135" height="44" rx="22"/>
+<text x="1114.5" y="51" text-anchor="middle">Feud active</text>
+</g>
+<g class="fa-state" data-id="cooling">
+<rect x="983" y="248" width="174" height="44" rx="22"/>
+<text x="1070" y="275" text-anchor="middle">Feud running out</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-declare">
+<rect x="90" y="623.9" width="166" height="44" rx="22"/>
+<text x="173" y="650.9" text-anchor="middle">Declare a feud?</text>
+</g>
+<g class="fa-state fa-choice" data-id="c-step">
+<rect x="385" y="248" width="189" height="44" rx="22"/>
+<text x="479.5" y="275" text-anchor="middle">Build-up finished?</text>
+</g>
+</g></svg>

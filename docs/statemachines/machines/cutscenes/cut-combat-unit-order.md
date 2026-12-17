@@ -1,0 +1,99 @@
+# Order of one fighter
+
+Generated from [`data/cutscenes/cut-combat-unit-order.json`](../../data/cutscenes/cut-combat-unit-order.json). Do not edit.
+
+[Atlas](../../README.md) / [cutscenes](README.md) / [All systems of the game](../app/game-systems.md) / [Cutscenes overview](cutscenes-overview.md) / [Combat cutscene (Kampf) main sequence](cut-combat-cutscene.md) / [Battle screen loop](cut-combat-tactical-loop.md) / [Task mix of a computer-led party](cut-combat-team-mode-assignment.md)
+
+Turns the battle task of one computer-led fighter into a concrete order with a target. Without a suitable target the fighter keeps his old order.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cut-combat-unit-order)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| dispatcher | 3 (Component) | 5 | 13 | `e[0x1c4]` |
+
+![Order of one fighter](../../svg/cutscenes/cut-combat-unit-order.svg)
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Waiting for an order" as s0
+    state "Understanding the task" as s1
+    state "Looking for a target" as s2
+    state "Order sent" as s3
+    state "No new order" as s4
+    [*] --> s0
+    s0 --> s1: order [fit]
+    s0 --> s4: order
+    s1 --> s2: [task == 0]
+    s1 --> s3: [task == 5 && found]
+    s1 --> s3: [task == 1 && found]
+    s1 --> s3: [task == 2 && found]
+    s1 --> s3: [task == 4]
+    s1 --> s3: [task == 3]
+    s1 --> s4
+    s2 --> s4: [weapon != 0 && ammo ≤ 0]
+    s2 --> s3: [weapon == 2 && found]
+    s2 --> s3: [weapon != 2 && found]
+    s2 --> s4
+    s3 --> [*]
+    s4 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Waiting for an order |  | initial | The fighter does what he was told before. |  |
+| Understanding the task |  | choice | The task is matched with the situation of the fighter. |  |
+| Looking for a target |  | choice | The fighter wants to attack and checks weapon and ammunition. |  |
+| Order sent |  | final | The fighter has a new order. |  |
+| No new order |  | final | The fighter goes on as before. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Waiting for an order | order | `fit` | Understanding the task | The fighter is able to act. |  |  | `cut_AssignCombatUnitOrder.c:31` |
+| 1 | Waiting for an order | order |  | No new order | The fighter is dead or lies on the ground. |  |  | `cut_AssignCombatUnitOrder.c:31` |
+| 2 | Understanding the task | automatic | `task == 0` | Looking for a target | Task: attack. |  | `gm_GetEquippedCombatGear` | `cut_AssignCombatUnitOrder.c:33` |
+| 3 | Understanding the task | automatic | `task == 5 && found` | Order sent | Task: run for the nearest exit. | `order = 3` | `d3_FindNearestEscapeNode` `gm_IssueEscapeOrder` | `cut_AssignCombatUnitOrder.c:74` |
+| 4 | Understanding the task | automatic | `task == 1 && found` | Order sent | Task: carry off the nearest goods of the enemy. | `order = 6` | `d3_FindNearestEnemyWare` `he_QueueTradeWareCommand` | `cut_AssignCombatUnitOrder.c:81` |
+| 5 | Understanding the task | automatic | `task == 2 && found` | Order sent | Task: take the nearest conquest point. | `order = 4` | `d3_FindNearestConquerNode` `cut_AssignConquerTarget` | `cut_AssignCombatUnitOrder.c:88` |
+| 6 | Understanding the task | automatic | `task == 4` | Order sent | Task: guard a good place near the current position. | `order = 7` | `cut_AssignGuardOrder` | `cut_AssignCombatUnitOrder.c:93` |
+| 7 | Understanding the task | automatic | `task == 3` | Order sent | Task: drop the current order. | `order = 8` | `cut_SendExitSlotCommand` | `cut_AssignCombatUnitOrder.c:96` |
+| 8 | Understanding the task | automatic |  | No new order | There is no exit, no goods or no conquest point within reach. |  |  | `cut_AssignCombatUnitOrder.c:77` |
+| 9 | Looking for a target | automatic | `weapon != 0 && ammo <= 0` | No new order | The weapon is empty. |  |  | `cut_AssignCombatUnitOrder.c:36` |
+| 10 | Looking for a target | automatic | `weapon == 2 && found` | Order sent | A thrown weapon is aimed at the place where it hits the most enemies. | `order = 2` | `gm_FindBestCombatCell` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:58` |
+| 11 | Looking for a target | automatic | `weapon != 2 && found` | Order sent | The fighter goes for a chosen enemy. | `order = 2` | `cut_FindCombatTarget` `cut_AssignTargetOrder` | `cut_AssignCombatUnitOrder.c:66` |
+| 12 | Looking for a target | automatic |  | No new order | No worthwhile target was found. |  |  | `cut_AssignCombatUnitOrder.c:70` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `order` | Give the order | The party leader has finished planning. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `task` | input | int | 0 | 0 = attack, 1 = loot goods, 2 = conquer a point, 3 = give up the order, 4 = guard, 5 = escape | Battle task, unit byte +0x1c4. |
+| `fit` | input | bool | 1 |  | The fighter is alive and standing. |
+| `weapon` | input | int | 0 | 0 = close combat or no ammunition needed, 1 = shoots at a person, 2 = thrown at a place | Weapon class from the weapon table. |
+| `ammo` | input | int | 3 | 0..100 | Shots left. Only classes 1 and 2 use it. |
+| `found` | input | bool | 1 |  | A target of the wanted kind (enemy, throwing place, goods, conquest point or exit) was found. |
+| `order` | output | int | 0 | 0 = unchanged, 2 = attack, 3 = escape, 4 = conquer, 6 = carry off goods, 7 = guard a place, 8 = leave the order | Order code sent to the battle. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `cut_AssignCombatUnitOrder` | C source | RELOC | GOLDTL `0x004d4250` | [`cut_AssignCombatUnitOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_AssignCombatUnitOrder.c) |
+| `cut_AssignGuardOrder` | C source | RELOC | GOLDTL `0x004d14b0` | [`cut_AssignGuardOrder.c`](../../../../src/Develop/DieGildeAddOn/game/cut_AssignGuardOrder.c) |
+
+## Notes
+
+- The meaning of task 3 and order 8 is not certain. The function name says that the fighter leaves his order slot.
+- That gm_FindBestCombatCell prefers places with many enemies is inferred from its name; the function was not read.
+- The test at line 30 is wide: a fighter without a character object also passes it and would be read through a null pointer at line 40.

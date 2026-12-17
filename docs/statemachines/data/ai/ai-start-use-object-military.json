@@ -1,0 +1,294 @@
+{
+  "id": "ai-start-use-object-military",
+  "title": "AI method 0x1b UseObject (Military) (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x1b: use military object 0x161 on one of the actor's own buildings. The building is chosen through the favor filter and the object is only used when the entities attached to it average a high value in their byte +0x59 (plus a random 0..3, at least 6).",
+  "sources": [
+    {
+      "function": "ai_StartUseObjectMilitary",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c",
+      "module": "GOLDTL",
+      "va": "0x00499dc0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_FindEntityInFavorRange(kind 4, filter 0x90010/0, 0..100) finds a building that resolves."
+    },
+    {
+      "name": "avg_x59",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "Mean of byte +0x59 over the entities whose first pointer field equals the building."
+    },
+    {
+      "name": "rnd4",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "gm_RandomMod(4)."
+    },
+    {
+      "name": "cnt_total",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Counts.total."
+    },
+    {
+      "name": "cnt_blocked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "Counts.blocked for object 0x161."
+    },
+    {
+      "name": "cnt_free",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Counts.free: the object is owned."
+    },
+    {
+      "name": "sub_ret",
+      "role": "input",
+      "type": "int",
+      "init": 11,
+      "doc": "Return value of ai_SelectBestMethod(kind, entity, 2, ...)."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartUseObjectMilitary. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartUseObjectMilitary()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-building",
+      "label": "Own building found?",
+      "doc": "The object is used on a building of the actor selected by the favor filter 0x90010 (the building categories behind the mask are not established).",
+      "kind": "choice"
+    },
+    {
+      "id": "c-need",
+      "label": "Need high enough?",
+      "doc": "The entities attached to the building are polled. Their byte +0x59 (meaning not established) must average high enough.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-slots",
+      "label": "Inventory usable?",
+      "doc": "The inventory has six slots. The method is pointless when it is full without one of these objects, or when every one of them is blocked.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-own",
+      "label": "Owns object 0x161?",
+      "doc": "An owned object is used on the building. Otherwise it is bought when a slot is free.",
+      "kind": "choice"
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x1b or sub-method id)",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectMilitary.c:51",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectMilitary.c:51",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartUseObjectMilitary.c:51",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || kind != 0",
+      "returns": "0",
+      "src": "ai_StartUseObjectMilitary.c:69",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-top",
+      "to": "c-building",
+      "src": "ai_StartUseObjectMilitary.c:69",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-building",
+      "to": "rejected",
+      "guard": "!building_found",
+      "calls": [
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById"
+      ],
+      "returns": "0",
+      "src": "ai_StartUseObjectMilitary.c:73",
+      "doc": "The actor does not own the building this action needs."
+    },
+    {
+      "from": "c-building",
+      "to": "c-need",
+      "src": "ai_StartUseObjectMilitary.c:73",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-need",
+      "to": "rejected",
+      "guard": "rnd4 + avg_x59 < 6",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "returns": "0",
+      "src": "ai_StartUseObjectMilitary.c:87",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-need",
+      "to": "c-slots",
+      "src": "ai_StartUseObjectMilitary.c:87",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slots",
+      "to": "rejected",
+      "guard": "(cnt_total == 6 && cnt_free == 0) || cnt_blocked == 1",
+      "calls": [
+        "gm_CheckEntityObjectSlots"
+      ],
+      "returns": "0",
+      "src": "ai_StartUseObjectMilitary.c:91",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slots",
+      "to": "c-own",
+      "src": "ai_StartUseObjectMilitary.c:92",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-own",
+      "to": "selected",
+      "guard": "cnt_total < 6 && cnt_free == 0 && sub_ret != 0",
+      "actions": [
+        "ret = sub_ret"
+      ],
+      "calls": [
+        "ai_SelectBestMethod"
+      ],
+      "doc": "A purchase method takes the request for object 0x161 (request code 2).",
+      "src": "ai_StartUseObjectMilitary.c:102"
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "guard": "cnt_total < 6 && cnt_free == 0",
+      "returns": "0",
+      "doc": "No method can buy the object now.",
+      "src": "ai_StartUseObjectMilitary.c:107"
+    },
+    {
+      "from": "c-own",
+      "to": "selected",
+      "guard": "cnt_free != 0",
+      "actions": [
+        "ret = 0x1b"
+      ],
+      "returns": "0x1b",
+      "doc": "The character will use its military object on the chosen building of its own. out1 = {type 1, object id}, out2 = {type 4, building id, d 0x1b}.",
+      "src": "ai_StartUseObjectMilitary.c:119"
+    },
+    {
+      "from": "c-own",
+      "to": "rejected",
+      "returns": "0",
+      "doc": "Neither the object nor a free slot.",
+      "src": "ai_StartUseObjectMilitary.c:128"
+    }
+  ],
+  "notes": [
+    "A top-level call replaces kind 0 by 0x1c (line 67), the id of UseObject (Ansehen), not 0x1b. The buy request therefore runs under parent id 0x1c. This is the matched code.",
+    "With no entity attached to the building the mean divides by zero in float; the comparison then decides the branch as the FPU reports it.",
+    "GOLD.ai_StartUseObjectMilitary.c is the GOLD edition variant (GOLD 0x0049a380)."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "id": "cm-game-speed",
+  "title": "Game speed index",
+  "level": 4,
+  "parent": "cm-ex-sysmessage",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "The game speed is an index from 0 to 4 that selects the simulation tick interval. Clients never change it locally: they send system message 0x12 and every side applies the clamped index when the message executes.",
+  "stateVar": "cm_GameSpeedIndex",
+  "sources": [
+    {
+      "function": "cm_ExSysMessage",
+      "module": "SERVER",
+      "va": "0x1000efb0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_RequestIncreaseGameSpeed",
+      "module": "GOLDTL",
+      "va": "0x004c4890",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RequestIncreaseGameSpeed.c"
+    },
+    {
+      "function": "cm_SendDecreaseGameSpeed",
+      "module": "GOLDTL",
+      "va": "0x004c48c0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendDecreaseGameSpeed.c"
+    },
+    {
+      "function": "cm_SetGameSpeedSetting",
+      "module": "GOLDTL",
+      "va": "0x004c4860",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 255,
+      "doc": "Index requested through cm_SetGameSpeedSetting."
+    }
+  ],
+  "events": [
+    {
+      "id": "increase",
+      "label": "cm_RequestIncreaseGameSpeed()",
+      "doc": "The player asks for a faster game."
+    },
+    {
+      "id": "decrease",
+      "label": "cm_SendDecreaseGameSpeed()",
+      "doc": "The player asks for a slower game."
+    },
+    {
+      "id": "set",
+      "label": "cm_SetGameSpeedSetting(target)",
+      "doc": "A specific speed is requested, for example from the options screen."
+    }
+  ],
+  "initial": "s2",
+  "states": [
+    {
+      "id": "s0",
+      "label": "Speed index 0",
+      "value": "0",
+      "doc": "Slowest game speed."
+    },
+    {
+      "id": "s1",
+      "label": "Speed index 1",
+      "value": "1",
+      "doc": "Slow game speed."
+    },
+    {
+      "id": "s2",
+      "label": "Speed index 2",
+      "value": "2",
+      "doc": "Normal game speed, the value at program start (770 ms per simulation tick)."
+    },
+    {
+      "id": "s3",
+      "label": "Speed index 3",
+      "value": "3",
+      "doc": "Fast game speed."
+    },
+    {
+      "id": "s4",
+      "label": "Speed index 4",
+      "value": "4",
+      "doc": "Fastest game speed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "increase",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_RequestIncreaseGameSpeed.c:12",
+      "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
+    },
+    {
+      "from": "*",
+      "to": "s0",
+      "event": "set",
+      "guard": "min(target, 4) == 0",
+      "src": "command.c:5597",
+      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "increase",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_RequestIncreaseGameSpeed.c:12",
+      "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "decrease",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_SendDecreaseGameSpeed.c:12",
+      "doc": "The player presses 'slower'. Every machine slows down together."
+    },
+    {
+      "from": "*",
+      "to": "s1",
+      "event": "set",
+      "guard": "min(target, 4) == 1",
+      "src": "command.c:5597",
+      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "increase",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_RequestIncreaseGameSpeed.c:12",
+      "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
+    },
+    {
+      "from": "s2",
+      "to": "s1",
+      "event": "decrease",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_SendDecreaseGameSpeed.c:12",
+      "doc": "The player presses 'slower'. Every machine slows down together."
+    },
+    {
+      "from": "*",
+      "to": "s2",
+      "event": "set",
+      "guard": "min(target, 4) == 2",
+      "src": "command.c:5597",
+      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "increase",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_RequestIncreaseGameSpeed.c:12",
+      "doc": "The player presses 'faster'. The request goes to the server and every machine speeds up together."
+    },
+    {
+      "from": "s3",
+      "to": "s2",
+      "event": "decrease",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_SendDecreaseGameSpeed.c:12",
+      "doc": "The player presses 'slower'. Every machine slows down together."
+    },
+    {
+      "from": "*",
+      "to": "s3",
+      "event": "set",
+      "guard": "min(target, 4) == 3",
+      "src": "command.c:5597",
+      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+    },
+    {
+      "from": "s4",
+      "to": "s3",
+      "event": "decrease",
+      "calls": [
+        "cm_RequestSysMessage"
+      ],
+      "src": "cm_SendDecreaseGameSpeed.c:12",
+      "doc": "The player presses 'slower'. Every machine slows down together."
+    },
+    {
+      "from": "*",
+      "to": "s4",
+      "event": "set",
+      "guard": "min(target, 4) == 4",
+      "src": "command.c:5597",
+      "doc": "A speed is chosen directly, for example from the options. Values above 4 count as 4."
+    }
+  ],
+  "notes": [
+    "Initial values: cm_GameSpeedIndex = 2 and cm_SimulationTickIntervalMs = 770 (command.c:1812-1814).",
+    "The interval comes from cm_GameSpeedTickMs[index]. The table contents were not read.",
+    "cm_SetGameSpeedSetting clamps to 4 and sends nothing when the index is unchanged (cm_client_request_packets.c:79-85). The index only changes when message 0x12 executes (command.c:5596-5602 on the server, GOLDTL 0x004c989a on the client).",
+    "The transitions show the request and its effect as one step."
+  ]
+}

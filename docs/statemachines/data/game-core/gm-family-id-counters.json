@@ -1,0 +1,193 @@
+{
+  "id": "gm-family-id-counters",
+  "title": "Family number counters",
+  "level": 4,
+  "parent": "gm-alloc-spieler-sequence",
+  "subsystem": "game-core",
+  "kind": "fsm",
+  "summary": "Two counters hand out family numbers. gm_CurrentHumanFamilyCount numbers the dynasties that own one of the 16 dynasty records (0xac bytes each, reached through gm_GetEntityTableEntry). gm_NextNonHumanFamilyId numbers all other families. gm_KillAllSpieler resets both.",
+  "stateVar": "gm_CurrentHumanFamilyCount, gm_NextNonHumanFamilyId",
+  "sources": [
+    {
+      "function": "gm_AllocSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018850",
+      "basis": "source"
+    },
+    {
+      "function": "gm_KillAllSpieler",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00506cd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_GetEntityTableEntry",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00509570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "role 5, 6 or 7 (dynasty)",
+        "1": "role below 0xa (common family)",
+        "2": "role 0xa or above (no family)"
+      },
+      "doc": "Which rule applies to the new person."
+    },
+    {
+      "name": "human",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 16,
+      "doc": "gm_CurrentHumanFamilyCount."
+    },
+    {
+      "name": "other",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_NextNonHumanFamilyId."
+    },
+    {
+      "name": "fam",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Family word written to the slot, 0xffff when refused."
+    }
+  ],
+  "events": [
+    {
+      "id": "assign",
+      "label": "new parentless person",
+      "doc": "gm_AllocSpieler needs a family number for a person created without a parent pair."
+    },
+    {
+      "id": "reset",
+      "label": "gm_KillAllSpieler()",
+      "doc": "The world is opened and all families are forgotten."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Dynasty records left",
+      "doc": "Fewer than 16 dynasties exist, so a new one can be founded."
+    },
+    {
+      "id": "full",
+      "label": "All 16 dynasties taken",
+      "value": "0x10",
+      "doc": "Every dynasty record is in use. Further dynasty founders are refused."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "full",
+      "event": "assign",
+      "guard": "kind == 0 && human == 0xf",
+      "actions": [
+        "fam = human | 0x8000",
+        "human++"
+      ],
+      "doc": "The sixteenth and last dynasty is founded.",
+      "src": "spiel.c:5808"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "assign",
+      "guard": "kind == 0",
+      "actions": [
+        "fam = human | 0x8000",
+        "human++"
+      ],
+      "doc": "A dynasty is founded. Its low four bits select its dynasty record.",
+      "src": "spiel.c:5808"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "assign",
+      "guard": "kind == 1",
+      "actions": [
+        "fam = other",
+        "other++"
+      ],
+      "doc": "A common family gets the next running number.",
+      "src": "spiel.c:5816"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "assign",
+      "actions": [
+        "fam = 0x7fff"
+      ],
+      "doc": "The person belongs to no family.",
+      "src": "spiel.c:5812"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "assign",
+      "guard": "kind == 0",
+      "actions": [
+        "fam = 0xffff"
+      ],
+      "doc": "The founder is refused and gm_AllocSpieler returns 0xffff.",
+      "src": "spiel.c:5799"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "assign",
+      "guard": "kind == 1",
+      "actions": [
+        "fam = other",
+        "other++"
+      ],
+      "doc": "Common families are not limited.",
+      "src": "spiel.c:5816"
+    },
+    {
+      "from": "full",
+      "to": "full",
+      "event": "assign",
+      "actions": [
+        "fam = 0x7fff"
+      ],
+      "doc": "The person belongs to no family.",
+      "src": "spiel.c:5812"
+    },
+    {
+      "from": "*",
+      "to": "open",
+      "event": "reset",
+      "actions": [
+        "human = 0",
+        "other = 0"
+      ],
+      "doc": "Both counters restart at 0 and the 16 dynasty records are blanked.",
+      "src": "spiel.c:4166"
+    }
+  ],
+  "notes": [
+    "Preset citizens (role 0x10) also draw from the common counter (spiel.c:5597). Children take the family word of a parent and do not touch the counters (spiel.c:5975)."
+  ]
+}

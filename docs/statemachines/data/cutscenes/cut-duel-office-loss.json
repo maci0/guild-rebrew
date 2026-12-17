@@ -1,0 +1,168 @@
+{
+  "id": "cut-duel-office-loss",
+  "title": "Duel nobody watches",
+  "level": 3,
+  "parent": "cut-duel",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Works out a duel without showing it. The one who is better with the pistol wins, and the loser gives up his office.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_HandleDuellOfficeLoss.c",
+      "function": "cut_HandleDuellOfficeLoss",
+      "module": "GOLDTL",
+      "va": "0x004e04f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "both_exist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both duellists are on record."
+    },
+    {
+      "name": "skill_a",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 100,
+      "doc": "Fighting skill (skill 3) of the first duellist."
+    },
+    {
+      "name": "skill_b",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 100,
+      "doc": "Fighting skill of the second duellist."
+    },
+    {
+      "name": "loser_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The loser holds an office."
+    },
+    {
+      "name": "is_host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "This machine hosts the duel."
+    },
+    {
+      "name": "loser",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "nobody",
+        "1": "first duellist",
+        "2": "second duellist"
+      },
+      "doc": "The duellist who lost the duel and whose office is at stake."
+    }
+  ],
+  "events": [
+    {
+      "id": "compute",
+      "label": "Work out the result",
+      "doc": "The planned time of the duel has come."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Before the duel",
+      "doc": "The date is set."
+    },
+    {
+      "id": "compare",
+      "label": "Comparing skills",
+      "kind": "choice",
+      "doc": "The better shot wins. At equal skill the first duellist loses."
+    },
+    {
+      "id": "consequence",
+      "label": "Consequences",
+      "kind": "choice",
+      "doc": "The office of the loser is at stake."
+    },
+    {
+      "id": "dismissed",
+      "label": "Office lost",
+      "kind": "final",
+      "doc": "The office is vacant and all human players read about it."
+    },
+    {
+      "id": "done",
+      "label": "No change",
+      "kind": "final",
+      "doc": "The duel has no lasting consequence."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "compare",
+      "event": "compute",
+      "guard": "both_exist",
+      "calls": [
+        "gm_GetEntitySkill"
+      ],
+      "src": "cut_HandleDuellOfficeLoss.c:107",
+      "doc": "Both are on record."
+    },
+    {
+      "from": "idle",
+      "to": "done",
+      "event": "compute",
+      "src": "cut_HandleDuellOfficeLoss.c:107",
+      "doc": "One of them is gone."
+    },
+    {
+      "from": "compare",
+      "to": "consequence",
+      "guard": "skill_a > skill_b",
+      "actions": [
+        "loser = 2"
+      ],
+      "src": "cut_HandleDuellOfficeLoss.c:108",
+      "doc": "The first duellist is better and the second one loses."
+    },
+    {
+      "from": "compare",
+      "to": "consequence",
+      "actions": [
+        "loser = 1"
+      ],
+      "src": "cut_HandleDuellOfficeLoss.c:110",
+      "doc": "The first duellist loses."
+    },
+    {
+      "from": "consequence",
+      "to": "dismissed",
+      "guard": "loser_office && is_host",
+      "calls": [
+        "amt_SendOfficeCommand",
+        "he_PostEntityMessage"
+      ],
+      "src": "cut_HandleDuellOfficeLoss.c:115",
+      "doc": "The loser has to give up his office."
+    },
+    {
+      "from": "consequence",
+      "to": "done",
+      "src": "cut_HandleDuellOfficeLoss.c:112",
+      "doc": "The loser has no office, or another machine takes care of it."
+    }
+  ]
+}

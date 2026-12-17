@@ -1,0 +1,297 @@
+{
+  "id": "ui-window-scroll",
+  "title": "Window smooth scroll step",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Each window has a pending scroll distance per axis. Every call moves the scroll offset by the window's step size toward the target, reduces the pending distance, clamps the vertical offset to 0..limit, and repositions the window's child controls by the offset change. Called from d2_DrawWindow and from list builders after they queue a scroll.",
+  "stateVar": "d2_Windows[win].vx (window +0x260), d2_Windows[win].vy (window +0x264)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c",
+      "function": "d2_UpdateWindowScroll",
+      "module": "GOLDTL",
+      "va": "0x0046c310",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "doc": "Signed distance a caller adds to the pending vertical scroll (window +0x260). The writers are outside this function."
+    },
+    {
+      "name": "requestH",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Signed distance a caller adds to the pending horizontal scroll (window +0x264)."
+    },
+    {
+      "name": "step",
+      "role": "input",
+      "type": "int",
+      "init": 16,
+      "min": 0,
+      "max": 255,
+      "doc": "Step size per call, unsigned byte at window +0x270."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 200,
+      "doc": "Largest vertical offset, window +0x254."
+    },
+    {
+      "name": "pending",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x260: vertical distance still to scroll."
+    },
+    {
+      "name": "pendingH",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x264: horizontal distance still to scroll."
+    },
+    {
+      "name": "prev",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x25c: vertical offset after the previous call."
+    },
+    {
+      "name": "prevH",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x26c: horizontal offset after the previous call."
+    },
+    {
+      "name": "off",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x258: vertical scroll offset. Child controls are drawn at y - off."
+    },
+    {
+      "name": "offH",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Window +0x268: horizontal scroll offset."
+    },
+    {
+      "name": "relayouts",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of calls that moved the child controls."
+    }
+  ],
+  "events": [
+    {
+      "id": "queue-scroll",
+      "label": "Caller queues a scroll",
+      "doc": "Code outside this function adds to the pending distances (wheel, scroll bar, list code)."
+    },
+    {
+      "id": "frame",
+      "label": "d2_UpdateWindowScroll(win)",
+      "doc": "The window is drawn or its list was rebuilt, so the scroll animation advances by one step."
+    }
+  ],
+  "initial": "rest",
+  "states": [
+    {
+      "id": "rest",
+      "label": "At rest",
+      "doc": "Both pending distances are 0."
+    },
+    {
+      "id": "scrolling",
+      "label": "Scrolling",
+      "doc": "At least one pending distance is nonzero."
+    },
+    {
+      "id": "axis-v",
+      "label": "Vertical axis",
+      "kind": "choice",
+      "doc": "Sign test of the vertical pending distance at 0x0046c330."
+    },
+    {
+      "id": "axis-h",
+      "label": "Horizontal axis",
+      "kind": "choice",
+      "doc": "Sign test of the horizontal pending distance at 0x0046c3c0."
+    },
+    {
+      "id": "relayout",
+      "label": "Move children",
+      "kind": "choice",
+      "doc": "Compare the offsets with the previous call at 0x0046c41c."
+    },
+    {
+      "id": "settle",
+      "label": "Return",
+      "kind": "choice",
+      "doc": "End of the call: pick the resting state from the pending distances."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "rest",
+      "to": "settle",
+      "event": "queue-scroll",
+      "actions": [
+        "pending += request",
+        "pendingH += requestH"
+      ],
+      "doc": "The player scrolls a list that stood still.",
+      "src": "0x0046c329"
+    },
+    {
+      "from": "scrolling",
+      "to": "settle",
+      "event": "queue-scroll",
+      "actions": [
+        "pending += request",
+        "pendingH += requestH"
+      ],
+      "src": "0x0046c329",
+      "doc": "The player scrolls on while the list is still moving, so the distance adds up."
+    },
+    {
+      "from": "rest",
+      "to": "axis-v",
+      "event": "frame",
+      "src": "0x0046c310",
+      "doc": "The window is updated while nothing scrolls."
+    },
+    {
+      "from": "scrolling",
+      "to": "axis-v",
+      "event": "frame",
+      "src": "0x0046c310",
+      "doc": "The window is updated while its content is on the move."
+    },
+    {
+      "from": "axis-v",
+      "to": "axis-h",
+      "guard": "pending < 0",
+      "actions": [
+        "off -= step",
+        "pending += step",
+        "off += max(pending, 0)",
+        "pending = min(pending, 0)",
+        "pending = off < 0 ? 0 : pending",
+        "off = max(off, 0)"
+      ],
+      "doc": "The content moves one step toward the start of the list and stops exactly at the target or at the first line.",
+      "src": "0x0046c334"
+    },
+    {
+      "from": "axis-v",
+      "to": "axis-h",
+      "guard": "pending > 0",
+      "actions": [
+        "off += step",
+        "pending -= step",
+        "off += min(pending, 0)",
+        "pending = max(pending, 0)",
+        "pending = off > limit ? 0 : pending",
+        "off = min(off, limit)"
+      ],
+      "doc": "The content moves one step toward the end of the list and stops exactly at the target or at the last line.",
+      "src": "0x0046c376"
+    },
+    {
+      "from": "axis-v",
+      "to": "axis-h",
+      "src": "0x0046c374",
+      "doc": "The content does not move up or down."
+    },
+    {
+      "from": "axis-h",
+      "to": "relayout",
+      "guard": "pendingH < 0",
+      "actions": [
+        "offH -= step",
+        "pendingH += step",
+        "offH += max(pendingH, 0)",
+        "pendingH = min(pendingH, 0)"
+      ],
+      "doc": "The content moves one step back sideways and stops at the target.",
+      "src": "0x0046c3ca"
+    },
+    {
+      "from": "axis-h",
+      "to": "relayout",
+      "guard": "pendingH > 0",
+      "actions": [
+        "offH += step",
+        "pendingH -= step"
+      ],
+      "doc": "The content moves one step forward sideways. It can overshoot the target by less than one step and come back on the next call.",
+      "src": "0x0046c3fe"
+    },
+    {
+      "from": "axis-h",
+      "to": "relayout",
+      "src": "0x0046c3fc",
+      "doc": "The content does not move sideways."
+    },
+    {
+      "from": "relayout",
+      "to": "settle",
+      "guard": "off != prev || offH != prevH",
+      "actions": [
+        "relayouts++",
+        "prev = off",
+        "prevH = offH"
+      ],
+      "calls": [
+        "d2_PositionControl"
+      ],
+      "doc": "The content moved, so every scrolling control of the window is shifted along. Frame and scroll buttons stay in place.",
+      "src": "0x0046c43c"
+    },
+    {
+      "from": "relayout",
+      "to": "settle",
+      "actions": [
+        "prev = off",
+        "prevH = offH"
+      ],
+      "src": "0x0046c4b8",
+      "doc": "The content did not move, so no control is touched."
+    },
+    {
+      "from": "settle",
+      "to": "scrolling",
+      "guard": "pending != 0 || pendingH != 0",
+      "src": "0x0046c4d3",
+      "doc": "The target is not reached yet and the animation goes on."
+    },
+    {
+      "from": "settle",
+      "to": "rest",
+      "src": "0x0046c4d3",
+      "doc": "The target is reached and the list stands still."
+    }
+  ],
+  "notes": [
+    "The C body is NEAR_MATCHING in GOLDTL and GOLDDETL and SIZE_MISMATCH in GOLD. The transitions were read from the GOLDTL bytes at 0x0046c310 and agree with the C text. The C names the +0x258 pair x and the +0x268 pair y. The model names them by use: d2_PositionControl receives +0x268 as the X delta and +0x258 as the Y delta.",
+    "With a positive horizontal distance that is not a multiple of the step, the pending value goes negative on the last step and the next call corrects it on the negative branch.",
+    "The writers of the pending distances (+0x260, +0x264) and of the limit (+0x254) are in other functions and were not traced here.",
+    "GOLD (0x0046f830) adds a scroll bar sync before the relayout: when window control slot 0 is not -1 it reads the bar value with d2_GetControlValue, sets the vertical offset to (limit - height) * (100 - value) / 100 when bit 0 of the bar's +0x88 byte is set, disables the bar when limit < height, and clamps the offset to 0. This part comes from the GOLD C text, whose status is SIZE_MISMATCH, and was not checked against GOLD bytes."
+  ]
+}

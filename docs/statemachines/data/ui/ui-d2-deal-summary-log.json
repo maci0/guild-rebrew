@@ -1,0 +1,119 @@
+{
+  "id": "ui-d2-deal-summary-log",
+  "title": "Hit result log box",
+  "level": 4,
+  "parent": "map-ui-combat",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "A text box owned by the Kanone (cannon) screen that reports the outcome of a shot. Three result rows wait in d2_KanoneHitTable; a row is pending while its state equals its own index. The box is refreshed every 0x15e ticks, prints the first pending row and marks it done.",
+  "stateVar": "d2_KanoneHitTable[i].state",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateDealSummaryLog.c",
+      "function": "d2_UpdateDealSummaryLog",
+      "module": "GOLDTL",
+      "va": "0x00588000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "0x15e game ticks passed since the last refresh."
+    },
+    {
+      "name": "pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Some row i has state == i."
+    },
+    {
+      "name": "has_targets",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The pending row's first entry resolves to an existing building."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateDealSummaryLog(screen)",
+      "doc": "Per frame call from the owning screen."
+    }
+  ],
+  "initial": "hidden",
+  "states": [
+    {
+      "id": "hidden",
+      "label": "Box hidden",
+      "doc": "No result is shown."
+    },
+    {
+      "id": "shown",
+      "label": "Result shown",
+      "doc": "The box lists up to three hit buildings with their owner and a damage wording, or says that nothing was hit."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "shown",
+      "event": "update",
+      "guard": "due && pending && has_targets",
+      "calls": [
+        "gm_ResolveEntityById",
+        "io_AppendText",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "A pending row with targets: each building is listed with text 0x406d (with owner) or 0x406c (city owned), and wording 0x4071, 0x4072 or 0x4073 by hit kind and strength. The row is marked done with -1.",
+      "src": "d2_UpdateDealSummaryLog.c:58"
+    },
+    {
+      "from": "*",
+      "to": "shown",
+      "event": "update",
+      "guard": "due && pending",
+      "calls": [
+        "io_AppendText",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "A pending row without any target: text 0x406e is shown and the row is marked done.",
+      "src": "d2_UpdateDealSummaryLog.c:91"
+    },
+    {
+      "from": "shown",
+      "to": "hidden",
+      "event": "update",
+      "guard": "due",
+      "calls": [
+        "d2_SetFormVisibility"
+      ],
+      "doc": "Nothing is pending at the next refresh, so the box is hidden.",
+      "src": "d2_UpdateDealSummaryLog.c:100"
+    },
+    {
+      "from": "hidden",
+      "to": "hidden",
+      "event": "update",
+      "doc": "No shot result is waiting, so the box stays hidden.",
+      "src": "d2_UpdateDealSummaryLog.c:48"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "update",
+      "doc": "The refresh interval has not passed, the text stays.",
+      "src": "d2_UpdateDealSummaryLog.c:48"
+    }
+  ],
+  "notes": [
+    "The table name d2_KanoneHitTable and the function name disagree on what is listed (hits or deals). Wording follows the table name and the text selection by a float threshold of 25.0, which fits damage. Treat the game meaning as likely, not proven.",
+    "Wording: entry kind 1 with value above 25.0 uses 0x4073, kind 1 otherwise 0x4072, other kinds 0x4071.",
+    "d2_DealSummaryDirty is set while a pending row is processed and cleared before every return."
+  ]
+}

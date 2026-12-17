@@ -1,0 +1,181 @@
+{
+  "id": "ui-d2-marktplatz-click-dispatch",
+  "title": "Market square object clicks",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Per frame handler of the Marktplatz (market square) scene. It registers hover texts for the stalls, the notice board and the stand, and opens the matching panel or dialog when the player clicks one of them.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c",
+      "function": "d2_UpdateMarktplatzInteractions",
+      "module": "GOLD",
+      "va": "0x0059a950",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Which object sv_ClickedObjekt names: 0 none, 1 to 7 the stalls in code order, 8 notice board, 9 stand, 10 a Nuernberg market spot, 11 something else.",
+      "min": 0,
+      "max": 11
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateMarktplatzInteractions(building)",
+      "doc": "One frame of the market square scene."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Market square shown",
+      "doc": "The player looks at the market square."
+    },
+    {
+      "id": "pick",
+      "label": "Clicked object",
+      "doc": "The clicked object's name is compared with the known market objects.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "update",
+      "guard": "clicked != 0",
+      "doc": "The hover texts of the market objects are registered, then a clicked object is examined.",
+      "src": "d2_UpdateMarktplatzInteractions.c:45"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "update",
+      "calls": [
+        "RegisterStatusText"
+      ],
+      "doc": "The hover texts are registered. Nothing was clicked this frame.",
+      "src": "d2_UpdateMarktplatzInteractions.c:31"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 1",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the carpenter and smith stall (ob_MARKTSTAND_TISCHLER_SCHMIEDE): its trade panel opens with stall type 0x92.",
+      "src": "d2_UpdateMarktplatzInteractions.c:48"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 2",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the stonemason and innkeeper stall (ob_MARKTSTAND_STEINMETZ_WIRT): its trade panel opens with stall type 0x93.",
+      "src": "d2_UpdateMarktplatzInteractions.c:51"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 3",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the perfume and herbs stall (ob_MARKTSTAND_PARFUM_KRAEUTER): its trade panel opens with stall type 0x94.",
+      "src": "d2_UpdateMarktplatzInteractions.c:54"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 4",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the raw materials stall (ob_MARKTSTAND_ROHSTOFFE): its trade panel opens with stall type 0x95.",
+      "src": "d2_UpdateMarktplatzInteractions.c:57"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 5",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the importer stall (ob_MARKTSTAND_IMPORTEUR): its trade panel opens with stall type 0x96.",
+      "src": "d2_UpdateMarktplatzInteractions.c:60"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 6",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the church goods stall (ob_MARKTSTAND_KIRCHE): its trade panel opens with stall type 0x97.",
+      "src": "d2_UpdateMarktplatzInteractions.c:63"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 7",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "The player clicked the occult goods stall (ob_MARKTSTAND_OKKULT): its trade panel opens with stall type 0x2db.",
+      "src": "d2_UpdateMarktplatzInteractions.c:66"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 8",
+      "calls": [
+        "d2_RunSchwarzesBrettDialog"
+      ],
+      "doc": "The player clicked the Schwarzes Brett (notice board): the notice board dialog opens.",
+      "src": "d2_UpdateMarktplatzInteractions.c:70"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 9",
+      "calls": [
+        "d2_ShowBardPoemDialog"
+      ],
+      "doc": "The player clicked the Tribuene (stand): the bard's poem dialog opens.",
+      "src": "d2_UpdateMarktplatzInteractions.c:75"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "clicked == 10",
+      "calls": [
+        "d2_OpenMarktstandPanel"
+      ],
+      "doc": "Nuernberg only: one of three market spot contacts was clicked. If the spot has a linked building, its raw materials panel (0x95) opens.",
+      "src": "d2_UpdateMarktplatzInteractions.c:78"
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "doc": "Any other object is ignored here.",
+      "src": "d2_UpdateMarktplatzInteractions.c:84"
+    }
+  ],
+  "notes": [
+    "functions.tsv lists this function for GOLD only; no GOLDTL or GOLDDETL row exists under this file.",
+    "The three contact_MARKTFLECKEN objects are registered only when the active town is named Nuernberg.",
+    "The clicked variable stands for the string compares against sv_ClickedObjekt."
+  ]
+}

@@ -1,0 +1,773 @@
+{
+  "id": "action-sabotage",
+  "title": "Sabotage action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x19. A hired saboteur character is created, walks to the target building and, unless a patrol catches him, a skill duel between the two houses decides whether the building is damaged. Each call first waits for the pending command at +0xc8 (character creation, movement, crime record), then runs the step for action_state. Kind 0x19 is HE_SABOTAGE (sabotage) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSabotage.c",
+      "function": "he_RunSabotage",
+      "module": "GOLDTL",
+      "va": "0x00561380",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSabotage.c",
+      "function": "he_ScheduleSabotage",
+      "module": "GOLDTL",
+      "va": "0x005612e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The command id at +0xc8 is -1 or cm_GetCommandStatus reports it finished."
+    },
+    {
+      "name": "spawn_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandResult returned the created saboteur."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, +0xac) found the target building."
+    },
+    {
+      "name": "target_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target's owner slot (+0x27) is not 0xffff."
+    },
+    {
+      "name": "saboteur_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xc4) found the saboteur."
+    },
+    {
+      "name": "saboteur_moving",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The saboteur's character instance has +0x128 nonzero."
+    },
+    {
+      "name": "patrol_near",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_DetectNearbyPatrolAction found a patrol within 4000.0 of the target."
+    },
+    {
+      "name": "patrol_action_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_StartHandlungSearch(1, 1, +0xcc) found the patrol's action."
+    },
+    {
+      "name": "patrol_holds",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The patrol action's +0xd4 equals this action's serial."
+    },
+    {
+      "name": "crime_cmd_valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "+0xc8 (result of gm_TryRecordCrime) is not -1."
+    },
+    {
+      "name": "due",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The time at +0x52 has passed. Only state 4 tests it itself."
+    },
+    {
+      "name": "duel_won",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomFloat01() + gm_CalcSkillDuelScore(house, owner, 2) >= 1.0."
+    },
+    {
+      "name": "protected",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_HasActiveSpecialObject(owner, 0x2c0) is nonzero."
+    },
+    {
+      "name": "scene_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target building has a scene object pointer at +0x61."
+    },
+    {
+      "name": "fx_count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Byte at +0xc2: effect passes played in state 5. Cleared by state 4."
+    },
+    {
+      "name": "cost_paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The cost at +0xd0 was transferred from the house."
+    },
+    {
+      "name": "damage_sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The kind 0x4f event record for the building was sent."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "sabotage succeeded",
+        "2": "saboteur failed and was reported",
+        "3": "owner protected by special object 0x2c0"
+      },
+      "doc": "Outcome of the duel in state 4."
+    }
+  ],
+  "events": [
+    {
+      "id": "schedule",
+      "label": "he_ScheduleSabotage(action)",
+      "doc": "Start handler registered for action kind 0x19."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunSabotage(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function ends the action."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "Record allocated, start handler not yet run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Wait for saboteur character",
+      "value": "0",
+      "doc": "The saboteur character has been requested. The action waits until the game has created him."
+    },
+    {
+      "id": "s1",
+      "label": "1 Send to target",
+      "value": "1",
+      "doc": "The saboteur exists and is about to be sent from the origin building to the target building."
+    },
+    {
+      "id": "s2",
+      "label": "2 Walking to target",
+      "value": "2",
+      "doc": "The saboteur is walking to the target building. The action polls every 4 minutes until he stops moving."
+    },
+    {
+      "id": "s3",
+      "label": "3 At target, patrol check",
+      "value": "3",
+      "doc": "The saboteur stands at the target. A nearby patrol catches him here, otherwise he plants the charge and turns back."
+    },
+    {
+      "id": "s4",
+      "label": "4 Skill duel",
+      "value": "4",
+      "doc": "Once the time at +0x52 is due, a skill duel between the saboteur's house and the building owner decides the outcome."
+    },
+    {
+      "id": "s5",
+      "label": "5 Explosion",
+      "value": "5",
+      "machine": "action-sabotage-effect-counter",
+      "doc": "The explosion is shown at the building and the damage record is sent, once."
+    },
+    {
+      "id": "s6",
+      "label": "6 Walking home",
+      "value": "6",
+      "doc": "The saboteur walks back to the origin building. When he arrives the action ends."
+    },
+    {
+      "id": "s7",
+      "label": "7 Caught, crime being recorded",
+      "value": "7",
+      "doc": "A patrol saw the saboteur. The action waits for the crime record so it can be linked to the patrol as evidence."
+    },
+    {
+      "id": "s8",
+      "label": "8 Held by patrol",
+      "value": "8",
+      "doc": "The patrol's action still holds the saboteur. He is let go when that action no longer names this sabotage."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 / -2 Cleanup",
+      "value": "-1",
+      "doc": "The sabotage is over or was aborted. The next call removes the saboteur character and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "kind": "final",
+      "doc": "The sabotage is over. he_FreeAction released the record."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "schedule",
+      "actions": [
+        "cmd_done = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "gm_StartFilteredEntitySearch",
+        "cm_SendAllocCharacter"
+      ],
+      "doc": "A house orders a sabotage and a saboteur is hired for it. +0x52 is set one minute ahead. If no origin building is given (+0x10 == -1) a building of class 5 and type 0x16 is picked, else type 0xf. The saboteur id is cleared (+0xc4 = -1) and cm_SendAllocCharacter(..., 0x174, \"SABOTAGE\") requests the character; the command id goes to +0xc8.",
+      "src": "he_ScheduleSabotage.c:25"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur has not been created yet, so the action waits. The command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur is not sent off while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 0 clears +0xc8, so this wait is not expected here.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur's order to walk to the target has not been carried out yet, so the action waits. The movement command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur does nothing at the target while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 2 clears +0xc8, so this wait is not expected here.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The outcome of the sabotage is not decided while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 2 clears +0xc8, so this wait is not expected here.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The explosion is held back while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 2 clears +0xc8, so this wait is not expected here.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur's way home is not checked while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s7",
+      "to": "s7",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur has been caught and his crime has not been recorded yet, so the action waits. The crime command id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s8",
+      "to": "s8",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The patrol's hold on the saboteur is not checked while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished. State 7 has already waited for the crime command, so this wait is not expected here.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "sm1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!cmd_done",
+      "calls": [
+        "cm_GetCommandStatus"
+      ],
+      "doc": "The saboteur is not removed while a command is still open. The id at +0xc8 is not -1 and cm_GetCommandStatus reports it unfinished.",
+      "src": "0x005613a9"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "spawn_ok",
+      "actions": [
+        "cost_paid = 1"
+      ],
+      "calls": [
+        "cm_GetCommandResult",
+        "gm_GetEntityTableEntry",
+        "he_AssignActionSlot",
+        "cm_RequestTransferCurrencyNoKill"
+      ],
+      "doc": "Reads the new character from cm_GetCommandResult, stores its id in +0xc4, adds the cost (+0xd0) to the house's table entry field +0x28, binds the character's slot to this action and transfers the cost from the house.",
+      "src": "0x0056147b"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "cm_GetCommandResult"
+      ],
+      "doc": "No saboteur could be created, so the sabotage is called off. There is no command result: saboteur id = -1, state = -1.",
+      "src": "0x0056148f"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "calls": [
+        "gm_StartFilteredEntitySearch"
+      ],
+      "doc": "Target building (+0xac) not found.",
+      "src": "0x005614b4"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "ch_StartMovement"
+      ],
+      "doc": "Walks the saboteur to the target; the movement command id goes to +0xc8.",
+      "src": "0x005614e9"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!saboteur_found",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "doc": "The saboteur character no longer exists while walking to the target, so the sabotage is aborted.",
+      "src": "0x00561510"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "saboteur_moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Character instance +0x128 nonzero: check again in 4 minutes.",
+      "src": "0x0056156b"
+    },
+    {
+      "from": "s2",
+      "to": "s3",
+      "event": "tick",
+      "doc": "The saboteur has stopped moving, which the code takes as having reached the target building.",
+      "src": "0x00561b52"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found || !target_owned",
+      "doc": "The target building is gone or has no owner any more, so there is nothing to sabotage and the action is aborted.",
+      "src": "0x005615a0"
+    },
+    {
+      "from": "s3",
+      "to": "s7",
+      "event": "tick",
+      "guard": "patrol_near",
+      "calls": [
+        "he_DetectNearbyPatrolAction",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "A patrol near the target catches the saboteur before he can act. he_DetectNearbyPatrolAction (radius 4000.0) found it. Crime 0x18 is recorded against the house (command id to +0xc8), the patrol's id stored in +0xcc, state 7 set and +0x52 stamped with the game time.",
+      "src": "0x00561624"
+    },
+    {
+      "from": "s3",
+      "to": "s4",
+      "event": "tick",
+      "calls": [
+        "cm_RequestPlayAnimation",
+        "ch_StartMovement"
+      ],
+      "doc": "Plays the pickup animation and sends the saboteur back to the origin building (+0x10).",
+      "src": "0x00561690"
+    },
+    {
+      "from": "s4",
+      "to": "s4",
+      "event": "tick",
+      "guard": "!due",
+      "calls": [
+        "gm_CompareGameTime"
+      ],
+      "doc": "The moment of the sabotage has not come yet. gm_CompareGameTime(+0x52, now) >= 0.",
+      "src": "0x0056182e"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found || !target_owned",
+      "actions": [
+        "fx_count = 0"
+      ],
+      "doc": "The target building is gone or ownerless when the duel is due, so the sabotage is aborted without a result.",
+      "src": "0x00561852"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "guard": "duel_won && !protected",
+      "actions": [
+        "fx_count = 0",
+        "result = 1"
+      ],
+      "calls": [
+        "gm_CalcSkillDuelScore",
+        "gm_RandomFloat01",
+        "gm_HasActiveSpecialObject",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "cm_RequestCopyEntityData",
+        "gm_TryRecordCrime",
+        "gm_AddTime"
+      ],
+      "doc": "The sabotage succeeds and the explosion follows. gm_RandomFloat01() + gm_CalcSkillDuelScore(house, owner, 2) >= 1.0 and the owner has no active special object 0x2c0. The house gets text 0x1735. A human owner gets text 0x1736 (voice _NACHRICHTEN_HS_18), a computer owner cm_RequestCopyEntityData(house, owner, -0x19, 1). Crime 0x18 is recorded and every other human player gets text 0x1737. Next run in 10 minutes.",
+      "src": "0x00561a38"
+    },
+    {
+      "from": "s4",
+      "to": "s5",
+      "event": "tick",
+      "guard": "protected",
+      "actions": [
+        "fx_count = 0",
+        "result = 3"
+      ],
+      "calls": [
+        "gm_HasActiveSpecialObject",
+        "gm_ModifyHealth",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage"
+      ],
+      "doc": "The owner has special object 0x2c0 (also taken when the duel was won). The saboteur's house loses 1 action point; human parties get texts 0x1013 and 0x1011 (voice _NACHRICHTEN_HS_17). The state still advances to 5.",
+      "src": "0x00561b52"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "fx_count = 0",
+        "result = 2"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "gm_TryRecordCrime"
+      ],
+      "doc": "The sabotage fails and the building is not damaged, but the deed is recorded. The duel is lost and the owner has no protection: texts 0x1738 (house) and 0x1739 (owner), crime 0x18 recorded, state = -1.",
+      "src": "0x00561c21"
+    },
+    {
+      "from": "s5",
+      "to": "s6",
+      "event": "tick",
+      "guard": "fx_count >= 1",
+      "doc": "The explosion has been shown, so only the saboteur's way home is left. The counter at +0xc2 is 1 or more.",
+      "src": "0x0056211d"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found",
+      "doc": "The target building vanished before the explosion could be shown, so the action is aborted.",
+      "src": "0x00561d51"
+    },
+    {
+      "from": "s5",
+      "to": "s5",
+      "event": "tick",
+      "actions": [
+        "damage_sent = scene_object",
+        "fx_count++"
+      ],
+      "calls": [
+        "sb_PrepareVoice",
+        "d3snd_PlayObjectSound",
+        "d3_SelectSceneContext",
+        "gm_RandomMod",
+        "cm_SendCopyEntityData",
+        "d3_TransformPoint",
+        "d3_CreateSmokeEmitter",
+        "d3_SpawnRockDebrisEffect",
+        "d3_CreateExplosionEmitter",
+        "gm_AddTime"
+      ],
+      "doc": "If the building has a scene object (+0x61): sends an event record of kind 0x4f for the building with value rand(16) + 20 - 3 * building prototype byte +0x247, and, when the caller's scene context is 0, plays the Explosion sound and spawns smoke, rock debris and an explosion emitter at it. Then stamps +0x52 with now + rand(2) minutes and increments the byte at +0xc2.",
+      "src": "0x00562096"
+    },
+    {
+      "from": "s6",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!saboteur_found",
+      "doc": "The saboteur character no longer exists on the way home, so the action goes straight to cleanup.",
+      "src": "0x005620c2"
+    },
+    {
+      "from": "s6",
+      "to": "s6",
+      "event": "tick",
+      "guard": "saboteur_moving",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "Still walking home: check again in 4 minutes.",
+      "src": "0x0056211d"
+    },
+    {
+      "from": "s6",
+      "to": "sm1",
+      "event": "tick",
+      "doc": "The saboteur is home again and his job is done. state = -1.",
+      "src": "0x005620de"
+    },
+    {
+      "from": "s7",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!target_found || !patrol_action_found || !patrol_holds || !crime_cmd_valid",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "Target gone, the patrol's action (+0xcc) gone, its +0xd4 no longer names this action's serial, or no crime command id.",
+      "src": "0x005616e0"
+    },
+    {
+      "from": "s7",
+      "to": "s8",
+      "event": "tick",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "cm_GetCommandResult",
+        "cm_RequestLinkEvidence",
+        "gm_AddTime"
+      ],
+      "doc": "Links the recorded crime to the patrol as evidence (cm_RequestLinkEvidence) when both results exist. Next run in 10 minutes.",
+      "src": "0x0056173f"
+    },
+    {
+      "from": "s8",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!patrol_action_found",
+      "calls": [
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The patrol's action no longer exists, so nobody holds the saboteur and the sabotage is ended.",
+      "src": "0x0056177a"
+    },
+    {
+      "from": "s8",
+      "to": "s8",
+      "event": "tick",
+      "guard": "patrol_holds",
+      "calls": [
+        "gm_AddTime"
+      ],
+      "doc": "The patrol action still names this action in +0xd4: wait 6 more minutes.",
+      "src": "0x0056179f"
+    },
+    {
+      "from": "s8",
+      "to": "s6",
+      "event": "tick",
+      "calls": [
+        "ch_StartMovement",
+        "gm_AddTime"
+      ],
+      "doc": "Released by the patrol: walks the saboteur home (+0x10), next check in 4 minutes.",
+      "src": "0x00561805"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "cm_RequestKillSpieler",
+        "he_FreeAction"
+      ],
+      "doc": "Removes the saboteur character (cm_RequestKillSpieler(id, 1)) if +0xc4 is not -1 and frees the record.",
+      "src": "0x00562145"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s4",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s5",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s6",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s7",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    },
+    {
+      "from": "s8",
+      "to": "sm1",
+      "event": "cancel",
+      "doc": "External write of -1 or -2 to action_state.",
+      "src": "0x00562158"
+    }
+  ],
+  "notes": [
+    "he_RunSabotage is NEAR_MATCHING in GOLDTL and GOLDDETL (0x00547550), so every transition was read from the GOLDTL disassembly (jump table at 0x00562158, index action_state + 2, range -2 to 8).",
+    "Difference from the C body: in state 4 the native code jumps to the failure block when gm_HasActiveSpecialObject(owner, 0x2c0) is nonzero (0x005618d1), also after a won duel. The C body falls through to the success tail in that case. The machine follows the native code.",
+    "In the protected case state 4 still advances to state 5, so the explosion step and the kind 0x4f event record follow. This is what the native code does (0x00561b4d); the effect of that record on a protected building was not traced.",
+    "State 5 has a second effect branch for +0xc2 != 0 (random dummy_TUER, dummy_FAHNE or dummy_RAUCH_0 anchor). It is unreachable because the state is left as soon as +0xc2 >= 1 (0x00561c33).",
+    "Only state 4 compares +0x52 with the game time. The other waits rely on the scheduler honoring +0x52, which is outside this function.",
+    "States 3 (to 4), 5 and 6 do not test the saboteur's arrival before acting; state 4 uses the time at +0x52 left by state 2.",
+    "The handler of the kind 0x4f event record (building damage) is outside this slice part.",
+    "he_ScheduleSabotage carries only a GOLDDETL ADDRESS annotation in its file; functions.tsv lists GOLD 0x005590c0, GOLDTL 0x005612e0 and GOLDDETL 0x005474b0, all RELOC. he_RunSabotage has no GOLD entry."
+  ]
+}

@@ -1,0 +1,102 @@
+# Straftat (crime) record state
+
+Generated from [`data/commands/cm-straftat-record-state.json`](../../data/commands/cm-straftat-record-state.json). Do not edit.
+
+[Atlas](../../README.md) / [commands](README.md) / [All systems of the game](../app/game-systems.md) / [Command system overview](commands-overview.md) / [Command id dispatch (client and server tables)](cm-command-dispatch.md)
+
+Each of the 512 crime records is free, open, or claimed by a court trial. Commands 0x22, 0x23 and 0x3c move a record between these states on every client. A claimed record stores the id of the trial Handlung (action) in its state field.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/cm-straftat-record-state)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 3 (Component) | 3 | 11 | `cm_CrimeRecords[i].state` |
+
+![Straftat (crime) record state](../../svg/commands/cm-straftat-record-state.svg)
+
+```mermaid
+stateDiagram-v2
+    state "0 Free slot" as s0
+    state "1 Open" as s1
+    state "Claimed by a trial" as s2
+    [*] --> s0
+    s0 --> s1: add
+    s1 --> s2: claim [linked]
+    s1 --> s1: claim
+    s2 --> s1: release
+    s1 --> s1: remove [count ＞ 1 && !force]
+    s1 --> s0: remove
+    s2 --> s2: remove [!force]
+    s2 --> s0: remove
+    s0 --> s0: remove
+    s1 --> s0: init
+    s2 --> s0: init
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| 0 Free slot | `0` | initial | id, owner_id and target_id are -1. |  |
+| 1 Open | `1` | normal | Recorded and not part of a trial. |  |
+| Claimed by a trial | `action id (> 1)` | normal | state holds the action id passed with the claim. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 0 Free slot | add |  | 1 Open | Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:24). | `count = 1` | `cm_FindFreeCrimeSlot` `gm_AddNeighborhoodLawEffect` `gs_AddBeweis` | `command.c:5947` |
+| 1 | 1 Open | claim | `linked` | Claimed by a trial | A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it. | `ret = 1` |  | `cm_UpdateStraftatState.c:33` |
+| 2 | 1 Open | claim |  | 1 Open | A trial starts but the accuser has no evidence for this crime. It stays open. | `ret = 0` |  | `cm_UpdateStraftatState.c:32` |
+| 3 | Claimed by a trial | release |  | 1 Open | The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1. | `ret = 1` |  | `cm_UpdateStraftatState.c:45` |
+| 4 | 1 Open | remove | `count > 1 && !force` | 1 Open | The same crime was recorded several times. One instance is forgiven and the record stays. | `count--`<br>`ret = 2` |  | `gs_RemoveStraftat.c:37` |
+| 5 | 1 Open | remove |  | 0 Free slot | The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` `he_NotifyStraftatExpired` | `gs_RemoveStraftat.c:59` |
+| 6 | Claimed by a trial | remove | `!force` | Claimed by a trial | A crime that is being tried cannot be removed in the normal way. | `ret = 1` |  | `gs_RemoveStraftat.c:40` |
+| 7 | Claimed by a trial | remove |  | 0 Free slot | The crime is removed by force although a trial claimed it, because the trial no longer exists. | `count = 0`<br>`ret = 0` | `cm_SubtractCrimeGrid` | `gs_RemoveStraftat.c:59` |
+| 8 | 0 Free slot | remove |  | 0 Free slot | A removal names a crime that is already gone. No record with that id. | `ret = 3` |  | `gs_RemoveStraftat.c:31` |
+| 9 | 1 Open | init |  | 0 Free slot | A new game starts with an empty crime list. | `count = 0` |  | `cm_InitCrimeRecords.c:20` |
+| 10 | Claimed by a trial | init |  | 0 Free slot | A new game starts with an empty crime list. | `count = 0` |  | `cm_InitCrimeRecords.c:20` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `add` | command 0x22 executes | A crime is committed and recorded. |
+| `claim` | command 0x3c with mode != 0 | A court trial starts and collects its charges. |
+| `release` | command 0x3c with mode 0 | A court trial ends or is cancelled. |
+| `remove` | command 0x23 executes | A crime is to be deleted (expired, pardoned or punished). |
+| `init` | cm_InitCrimeRecords() | A new game clears the crime list. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `force` | input | bool | 0 |  | Second argument of the remove command. |
+| `linked` | input | bool | 1 |  | An evidence link owned by the claiming actor names this record and the record's target matches. |
+| `count` | internal | int | 1 | 0.. | Record field 'count' at +0x1a. |
+| `ret` | output | int | 0 |  | Result of gs_RemoveStraftat, or the number of records changed. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `cm_ExAddStraftat` | C source | RELOC | GOLDTL `0x004c9a10` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+| `cm_UpdateStraftatState` | C source | RELOC | GOLDTL `0x004f5d00` | [`cm_UpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c) |
+| `cm_ExUpdateStraftatState` | C source | RELOC | GOLDTL `0x004cbda0` | [`cm_ExUpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExUpdateStraftatState.c) |
+| `cm_RequestUpdateStraftatState` | C source | RELOC | GOLDTL `0x004c6040` | [`cm_RequestUpdateStraftatState.c`](../../../../src/Develop/DieGildeAddOn/command/cm_RequestUpdateStraftatState.c) |
+| `cm_ExRemoveStraftat` | C source | RELOC | GOLDTL `0x004c9c30` | [`cm_ExRemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c) |
+| `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
+| `cm_InitCrimeRecords` | C source | RELOC | GOLDTL `0x004f6740` | [`cm_InitCrimeRecords.c`](../../../../src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c) |
+| `cm_FindFreeCrimeSlot` | C source | RELOC | GOLDTL `0x004f57e0` | [`cm_FindFreeCrimeSlot.c`](../../../../src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c) |
+| `cm_PruneCompletedStraftaten` | C source | RELOC | GOLDTL `0x004f5830` | [`cm_PruneCompletedStraftaten.c`](../../../../src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c) |
+| `cm_SendAddStraftat` | C source | RELOC | GOLDTL `0x004c5820` | [`cm_SendAddStraftat.c`](../../../../src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c) |
+
+## Notes
+
+- cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat.c:8-19).
+- cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:11-13).
+- gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count of a new record comes from the packet and was not traced; the simulator starts it at 1.
+- cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.
+- On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5934-5938).
+- Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:44-58).
+- Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices.

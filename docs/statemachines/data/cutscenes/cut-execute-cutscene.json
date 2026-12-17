@@ -1,0 +1,270 @@
+{
+  "id": "cut-execute-cutscene",
+  "title": "Playing one cutscene",
+  "level": 3,
+  "parent": "cut-cutscene-scheduler",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "Frame around every cutscene. It decides whether the local player sees the scene or only its result is computed, freezes the world, opens the text window, calls the handler of the event type, and puts the world back afterwards.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c",
+      "function": "cut_ExecuteCutscene",
+      "module": "GOLDTL",
+      "va": "0x004e5a00",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "type",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 11,
+      "values": {
+        "0": "test scene (Toby)",
+        "1": "office session (Aemtersitzung)",
+        "2": "court trial (Prozess)",
+        "3": "combat (Kampf)",
+        "4": "duel (Duell)",
+        "5": "execution (Hinrichtung)",
+        "6": "wedding (Hochzeit)",
+        "7": "birth (Geburt)",
+        "8": "death (Tod)",
+        "9": "bankruptcy (Pleite)",
+        "10": "auction (Auktion)",
+        "11": "salon event"
+      },
+      "doc": "Event type, byte +8 of the entry. It selects the handler."
+    },
+    {
+      "name": "single",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player game (bit 8 of gm_ClientModeFlags). Otherwise this is a network game."
+    },
+    {
+      "name": "human_here",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Single player: a human player is among the participants. Network: the local player is among them."
+    },
+    {
+      "name": "must_run",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 2 of the entry: the event has to be worked out even when nobody here watches."
+    },
+    {
+      "name": "widescreen",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 32 of the entry: the scene is shown with black bars and without the normal panels."
+    },
+    {
+      "name": "skip",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "cut_SkipMode. The handler runs without pictures, sounds or waiting times and only produces the result."
+    },
+    {
+      "name": "world_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The town stands still while the scene plays. Network games keep running."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "Start the cutscene",
+      "doc": "The scheduler or the round change starts this event."
+    },
+    {
+      "id": "faded",
+      "label": "Screen is black",
+      "doc": "The fade to black has finished."
+    },
+    {
+      "id": "handler-done",
+      "label": "Handler returned",
+      "doc": "The scene of this event type has played to its end."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting",
+      "doc": "The event is due but nothing has been prepared."
+    },
+    {
+      "id": "decide",
+      "label": "Watch or compute",
+      "kind": "choice",
+      "doc": "The game finds out whether a local human player is involved."
+    },
+    {
+      "id": "fade-out",
+      "label": "Fading to black",
+      "doc": "The town view disappears."
+    },
+    {
+      "id": "prepare",
+      "label": "Preparing the stage",
+      "doc": "View settings are saved, the clock of the turn timer starts, and for widescreen events the panels are hidden."
+    },
+    {
+      "id": "window",
+      "label": "Opening the text window",
+      "kind": "choice",
+      "doc": "The text window for the scene is loaded. Trials have a form of their own. The random numbers start from the seed of the event, so all machines see the same story."
+    },
+    {
+      "id": "handler",
+      "label": "Scene running",
+      "doc": "The handler of the event type runs the trial, the duel, the execution and so on."
+    },
+    {
+      "id": "restore",
+      "label": "Returning to the town",
+      "kind": "choice",
+      "doc": "Actors are removed, time runs again, the old camera and panels return and the screen fades in."
+    },
+    {
+      "id": "release",
+      "label": "Releasing the participants",
+      "kind": "choice",
+      "doc": "The participants are free for other events again."
+    },
+    {
+      "id": "done",
+      "label": "Finished",
+      "kind": "final",
+      "doc": "The event is over."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "decide",
+      "event": "start",
+      "calls": [
+        "d3_ResetActionTimers"
+      ],
+      "src": "0x004e5a84",
+      "doc": "The entry is marked as running and the turn counter starts at zero."
+    },
+    {
+      "from": "decide",
+      "to": "window",
+      "guard": "must_run && human_here == 0",
+      "actions": [
+        "skip = 1"
+      ],
+      "calls": [
+        "cut_ResetEventSlots"
+      ],
+      "src": "0x004e5e01",
+      "doc": "No local player is involved, but the result matters. The scene is only computed."
+    },
+    {
+      "from": "decide",
+      "to": "fade-out",
+      "calls": [
+        "d2_StartScreenFade"
+      ],
+      "src": "0x004e5c1f",
+      "doc": "The scene will be shown."
+    },
+    {
+      "from": "fade-out",
+      "to": "prepare",
+      "event": "faded",
+      "actions": [
+        "world_paused = single"
+      ],
+      "calls": [
+        "cut_PauseWorldAndCharacters",
+        "tb_OpenFunction"
+      ],
+      "src": "0x004e5c7e",
+      "doc": "The screen is dark, so the stage can be changed unseen."
+    },
+    {
+      "from": "prepare",
+      "to": "window",
+      "calls": [
+        "d3_SetViewport",
+        "d2_UpdateHudVisibility"
+      ],
+      "src": "0x004e5d2b",
+      "doc": "The stage is ready. In widescreen events the view is narrowed first."
+    },
+    {
+      "from": "window",
+      "to": "handler",
+      "calls": [
+        "d2_LoadForm",
+        "cut_SetRandSeed"
+      ],
+      "src": "0x004e5eb2",
+      "doc": "The handler of the event type takes over."
+    },
+    {
+      "from": "handler",
+      "to": "restore",
+      "event": "handler-done",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x004e5ebd",
+      "doc": "The story is told and its text window closes."
+    },
+    {
+      "from": "restore",
+      "to": "release",
+      "guard": "skip",
+      "src": "0x004e5ed5",
+      "doc": "Nothing was shown, so there is nothing to restore."
+    },
+    {
+      "from": "restore",
+      "to": "release",
+      "actions": [
+        "world_paused = 0"
+      ],
+      "calls": [
+        "cut_DestroyAllActiveCharacters",
+        "gm_ResumeGame",
+        "tb_CloseFunction",
+        "d2_StartScreenFade"
+      ],
+      "src": "0x004e5edb",
+      "doc": "The town comes back as it was before the scene."
+    },
+    {
+      "from": "release",
+      "to": "done",
+      "calls": [
+        "cut_ResetEventSlots",
+        "cm_SendSetAttribute"
+      ],
+      "src": "0x004e60ef",
+      "doc": "The host clears the cutscene id of every participant, so they can be invited again."
+    }
+  ],
+  "notes": [
+    "The shipped code at 0x004e5b86 (cut_ExecuteCutscene.c:269) tests (flags == 0) & 2, which is never true, so the early return for events without a human player cannot happen. Such an event without flag 2 is therefore shown.",
+    "The handler table is filled in src/Develop/DieGildeAddOn/game/he_consolidated.c:58 to 107.",
+    "cut_SkipMode and the turn counter are reset at 0x004e5a84 to 0x004e5abc, before the decision."
+  ]
+}

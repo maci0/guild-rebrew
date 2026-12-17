@@ -1,0 +1,192 @@
+{
+  "id": "ui-d2-kanone-dialog-controls",
+  "title": "Kanone dialog control gates",
+  "level": 4,
+  "parent": "ui-d2-kanone-ui",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Enable and check flags of the Kanone (cannon) dialog controls, recomputed on every refresh: the three ammunition radio buttons, the fire button and the second action button.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateKanoneDialog.c",
+      "function": "d2_UpdateKanoneDialog",
+      "module": "GOLDTL",
+      "va": "0x00588200",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ammo",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "panel->f_a0, the selected ammunition type. Written by d2_RunKanoneUI and d2_SwitchKanoneMode."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "panel->f_dc from gm_GetArtilleryLimits: highest ammunition type the cannon may use."
+    },
+    {
+      "name": "ramp_zero",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "panel->f_20 <= 0.01 (see ui-d2-kanone-shift-ramp)."
+    },
+    {
+      "name": "can_fire",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CanFireCannonShot for the local player, the slider level, the percent slider and ammo + 1 returned nonzero."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Float at res + 8 + ammo * 4 is at least gm_CalcArtilleryVolleyCost(level, percent, 1)."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 2 of the dword at res + 4."
+    },
+    {
+      "name": "ammo1_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second radio button (element f_cc) enabled."
+    },
+    {
+      "name": "ammo2_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Third radio button (element f_d0) enabled."
+    },
+    {
+      "name": "abort_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Element f_bc enabled."
+    },
+    {
+      "name": "checked",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Index of the radio button whose control fields +0x38 and +0x3c are 1."
+    }
+  ],
+  "events": [
+    {
+      "id": "refresh",
+      "label": "d2_UpdateKanoneDialog()",
+      "doc": "Called each frame by d2_RunKanoneUI and after an ammunition switch by d2_SwitchKanoneMode."
+    }
+  ],
+  "initial": "fire-disabled",
+  "states": [
+    {
+      "id": "fire-disabled",
+      "label": "Fire button disabled",
+      "value": "0",
+      "doc": "Element f_b8 is disabled: the shot is not allowed right now."
+    },
+    {
+      "id": "fire-enabled",
+      "label": "Fire button enabled",
+      "value": "1",
+      "doc": "Element f_b8 is enabled: ramp at rest, shot allowed and affordable, cannon not busy."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "fire-disabled",
+      "to": "fire-enabled",
+      "event": "refresh",
+      "guard": "ramp_zero && can_fire && stock_ok && !busy",
+      "actions": [
+        "ammo1_enabled = limit >= 1",
+        "ammo2_enabled = limit >= 2",
+        "abort_enabled = !busy",
+        "checked = ammo"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "All four fire conditions hold: enable the fire button.",
+      "src": "d2_UpdateKanoneDialog.c:216"
+    },
+    {
+      "from": "fire-disabled",
+      "to": "fire-disabled",
+      "event": "refresh",
+      "actions": [
+        "ammo1_enabled = limit >= 1",
+        "ammo2_enabled = limit >= 2",
+        "abort_enabled = !busy",
+        "checked = ammo"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "A fire condition fails: the button stays disabled. Radio and abort flags are refreshed.",
+      "src": "d2_UpdateKanoneDialog.c:218"
+    },
+    {
+      "from": "fire-enabled",
+      "to": "fire-disabled",
+      "event": "refresh",
+      "guard": "!(ramp_zero && can_fire && stock_ok && !busy)",
+      "actions": [
+        "ammo1_enabled = limit >= 1",
+        "ammo2_enabled = limit >= 2",
+        "abort_enabled = !busy",
+        "checked = ammo"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "A fire condition no longer holds: disable the fire button.",
+      "src": "d2_UpdateKanoneDialog.c:216"
+    },
+    {
+      "from": "fire-enabled",
+      "to": "fire-enabled",
+      "event": "refresh",
+      "actions": [
+        "ammo1_enabled = limit >= 1",
+        "ammo2_enabled = limit >= 2",
+        "abort_enabled = !busy",
+        "checked = ammo"
+      ],
+      "calls": [
+        "d2_SetElementEnabled"
+      ],
+      "doc": "The conditions still hold: the button stays enabled. Radio and abort flags are refreshed.",
+      "src": "d2_UpdateKanoneDialog.c:218"
+    }
+  ],
+  "notes": [
+    "Line numbers refer to the GOLDTL and GOLDDETL body (second half of the file). GOLD differs only in the window stride 0x3c4 and a 16 bit width read. All three editions are RELOC.",
+    "The level slider (element f_b0) is clamped to f_e0 from gm_GetArtilleryLimits (lines 195 to 199).",
+    "The refresh also fills three gauges (weather strength, d2_CalcKanoneProgress, ammunition stock) and saves the slider level, percent, ammunition type and the three fields +0x10, +0x14, +0x18 to the globals g_9a9214, g_9a9218, g_9a921c, g_9a9208, g_9a920c, g_9a9210 (lines 265 to 270).",
+    "The ammunition switch itself (f_a0 writes) is in d2_SwitchKanoneMode and d2_RunKanoneUI and is not modelled here."
+  ]
+}

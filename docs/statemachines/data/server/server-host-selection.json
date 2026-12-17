@@ -1,0 +1,200 @@
+{
+  "id": "server-host-selection",
+  "title": "Host selection",
+  "level": 3,
+  "parent": "server-main-thread-phases",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Which connection is the host. Flag 0x400 is given to the connection accepted into slot index 0. If the host asks to leave during the lobby the server ends. After the lobby the first slot with 0x400 gets flag 8 and uploads the savegame.",
+  "stateVar": "slot flag 0x400, then 0x8",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_AcceptConnections",
+      "module": "SERVER",
+      "va": "0x1000a080",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ServerMainThread",
+      "module": "SERVER",
+      "va": "0x100093a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Slot index of the accepted connection."
+    },
+    {
+      "name": "is_host_reply",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no reply yet",
+        "1": "host",
+        "2": "not host"
+      },
+      "doc": "Dword at +0x18 of the command 3 reply."
+    },
+    {
+      "name": "start_payload",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not sent",
+        "9": "uploader",
+        "2": "receiver"
+      },
+      "doc": "Byte 0x10 of command 4 sent to this slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "accept",
+      "label": "Connection accepted",
+      "doc": "A client connected and got a seat."
+    },
+    {
+      "id": "hello",
+      "label": "Client sends command 3",
+      "doc": "First packet while flag 0x2 is set."
+    },
+    {
+      "id": "leave",
+      "label": "Slot gets flag 0x1000",
+      "doc": "Lobby command 3."
+    },
+    {
+      "id": "lobby-end",
+      "label": "Lobby complete",
+      "doc": "All players are present and ready."
+    }
+  ],
+  "initial": "no-host",
+  "states": [
+    {
+      "id": "no-host",
+      "label": "No host slot",
+      "doc": "Nobody sits in the first seat, so the session has no host (no slot has flag 0x400)."
+    },
+    {
+      "id": "host",
+      "label": "Host in lobby",
+      "value": "0x400",
+      "doc": "The client in the first seat is the host of the session."
+    },
+    {
+      "id": "uploader",
+      "label": "Host uploads savegame",
+      "value": "0x400 | 0x8",
+      "doc": "The host is the client that sends the world savegame to the server."
+    },
+    {
+      "id": "session-ended",
+      "label": "Session ended by host",
+      "doc": "Log \"Terminating, serving host requested <<END OF SESSION>>\".",
+      "kind": "final"
+    },
+    {
+      "id": "no-host-start",
+      "label": "Started without host",
+      "doc": "No connected player is marked as host, so nobody can upload a world. srv_CleanupSockets ran at server.c:405, then the start commands are sent with payload 2 to every slot.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "no-host",
+      "to": "host",
+      "event": "accept",
+      "guard": "slot_index == 0",
+      "src": "server.c:1071",
+      "doc": "The first seat is taken, so this client becomes the host."
+    },
+    {
+      "from": "no-host",
+      "to": "no-host",
+      "event": "accept",
+      "src": "server.c:1071",
+      "doc": "A client in another seat joins as a normal player."
+    },
+    {
+      "from": "no-host",
+      "to": "no-host",
+      "event": "hello",
+      "actions": [
+        "is_host_reply = 2"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:1339",
+      "doc": "A normal player is told its connection id and that it is not the host."
+    },
+    {
+      "from": "host",
+      "to": "host",
+      "event": "hello",
+      "actions": [
+        "is_host_reply = 1"
+      ],
+      "calls": [
+        "srv_PutConnSCommand"
+      ],
+      "src": "server.c:1339",
+      "doc": "The host is told its connection id and that it is the host."
+    },
+    {
+      "from": "host",
+      "to": "session-ended",
+      "event": "leave",
+      "src": "server.c:370",
+      "doc": "The host left the lobby, so the server shuts the session down."
+    },
+    {
+      "from": "host",
+      "to": "uploader",
+      "event": "lobby-end",
+      "actions": [
+        "start_payload = 9"
+      ],
+      "src": "server.c:455",
+      "doc": "The lobby is over and the host is told to send the savegame."
+    },
+    {
+      "from": "no-host",
+      "to": "no-host-start",
+      "event": "lobby-end",
+      "actions": [
+        "start_payload = 2"
+      ],
+      "calls": [
+        "srv_CleanupSockets"
+      ],
+      "src": "server.c:405",
+      "doc": "No host exists when the lobby ends, so nobody is asked for a savegame."
+    }
+  ],
+  "notes": [
+    "A leave request from a non host slot only closes that slot (server.c:379).",
+    "The reply to command 3 carries the connection id at +0x14 and 1 for the host or 2 for other clients at +0x18 (server.c:1336).",
+    "SERVERDE writes the same two reply fields with an if and else instead of a conditional expression (server.c:1327)."
+  ]
+}

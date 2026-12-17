@@ -1,0 +1,271 @@
+{
+  "id": "ui-d2-spy-cabinet-dialog",
+  "title": "Spy cabinet dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog in the Domizil cabinet that sets a spy on a picked person (packet kind 0x99). A target picker runs first. In the loop a three step gauge selects the price tier, confirm checks the price and the assassin action lock, takes the price, sends the packet and waits for the command status.",
+  "sources": [
+    {
+      "function": "d2_RunSpyCabinetDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSpyCabinetDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058a250",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "target_picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenTargetPicker(filter, text 0x3ffc, 0, 0) returned a person. Filter words: [0]=1, [1]=0x400, [4]=6, [7..14]=-1."
+    },
+    {
+      "name": "role_third",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "doc": "amt_GetRoleLevel(target byte +0x166) / 3."
+    },
+    {
+      "name": "gauge",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "doc": "Gauge control value, selects the price tier."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(local slot, price) returned 1."
+    },
+    {
+      "name": "no_assassin",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_HasNoActiveAssassinAction(building) is nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "price",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Price of the current tier: role_third + 5, + 7 or + 10."
+    },
+    {
+      "name": "sent_level",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "doc": "Gauge value sent in packet field +0x6c, -1 when nothing was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSpyCabinetDialog(building)",
+      "doc": "The player uses the spy option of the cabinet in the Domizil (residence)."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "confirm",
+      "label": "Confirm button pressed",
+      "doc": "d2_DialogButtonAction is not -1 and d2_CurrentElementId is the first list item of form part 3."
+    },
+    {
+      "id": "cancel",
+      "label": "Cancel button pressed",
+      "doc": "The player presses the second button to abort."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "pick",
+      "label": "Target picker",
+      "kind": "choice",
+      "doc": "The player picks the person to spy on from a list. d2_OpenTargetPicker is modal and returns the picked entity or 0."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player chooses one of three intensities; the price depends on the office rank of the target. Form Locations\\Domizil\\kabinett_spy, frame mask 0x677c7. Each frame shows text 0x3ffd (with role_third + 2) and the tier price in text 0x3ffe."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The cabinet dialog is gone. d2_DestroyForm, then a tail jump to d3_EndCameraAndUiMode."
+    },
+    {
+      "id": "aborted",
+      "label": "No target",
+      "kind": "final",
+      "doc": "The player picked nobody, so nothing happens. Tail jump to d3_EndCameraAndUiMode, no form."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "enter",
+      "actions": [
+        "sent_level = -1",
+        "close_requested = 0",
+        "price = 0"
+      ],
+      "src": "0x0058a29c",
+      "calls": [
+        "d2_OpenTargetPicker"
+      ],
+      "doc": "The target list opens first."
+    },
+    {
+      "from": "pick",
+      "to": "aborted",
+      "guard": "!target_picked",
+      "src": "0x0058a2b3",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player left the list without a choice."
+    },
+    {
+      "from": "pick",
+      "to": "open",
+      "actions": [
+        "price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))"
+      ],
+      "src": "0x0058a2fb",
+      "calls": [
+        "amt_GetRoleLevel",
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "d2_ShowTxt",
+        "d2_AddWindowValueGauge",
+        "d2_SetValueGaugeStepLabels",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "A target was chosen; the dialog shows the intensity gauge and the price."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x0058a469",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "can_pay && no_assassin",
+      "actions": [
+        "price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))",
+        "sent_level = gauge",
+        "close_requested = 1"
+      ],
+      "src": "0x0058a4a7",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "he_HasNoActiveAssassinAction",
+        "gm_ModifyHealth",
+        "ai_FindEntityInFavorRange",
+        "cm_SendCopyEntityData",
+        "cm_GetCommandStatus",
+        "main_RunFrameLoop",
+        "d3snd_PlaySoundEffect"
+      ],
+      "doc": "The player pays the price and the spy order is sent; the game waits for the server's answer and plays a comment sound. gm_ModifyHealth(local entity id, -price) at 0x0058a4ec. Packet kind 0x99, code 2, owner = id of the building owner slot, target and +0x5c = building id, +0x60 = picked person id, +0x64 = -1, +0x68 = 1, +0x6c = gauge, +0x58 = id of the person's current building (+0x170), else home building (+0x16c), else the result of ai_FindEntityInFavorRange. After the send at 0x0058a620 it pumps main_RunFrameLoop(0, 0x20007) until cm_GetCommandStatus is nonzero, then plays sound -7 from KOMMENTARE."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "actions": [
+        "price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))"
+      ],
+      "src": "0x0058a4b2",
+      "doc": "The player cannot pay or the check he_HasNoActiveAssassinAction fails for this building; the order is refused without a message from this function. A failed check leaves the dialog open."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x0058a664",
+      "doc": "The player aborts without ordering a spy."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x0058a68f",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The dialog closes after the order or an abort."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "actions": [
+        "price = role_third + (gauge == 0 ? 5 : (gauge == 1 ? 7 : 10))"
+      ],
+      "src": "0x0058a67e",
+      "doc": "Nothing was decided; the price display follows the gauge."
+    }
+  ],
+  "notes": [
+    "GOLDTL (0x0058a250) and GOLDDETL are NEAR_MATCHING. The GOLDTL listing was read in full and agrees with the C body: the C prices n + 3, n + 5, n + 8 with n = level / 3 + 2 equal the native level / 3 + 5, + 7, + 10.",
+    "A right click in the same frame wins over the buttons: the button tests are skipped (jne at 0x0058a469).",
+    "The value passed to gm_ModifyHealth is a price in action points: the command lowers field +0x194.",
+    "GOLD 0x00581c10 is SIZE_MISMATCH with 2176 bytes against 1110 here. The GOLD body was not read."
+  ]
+}

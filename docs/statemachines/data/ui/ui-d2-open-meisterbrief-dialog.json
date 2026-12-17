@@ -1,0 +1,350 @@
+{
+  "id": "ui-d2-open-meisterbrief-dialog",
+  "title": "Meisterbrief dialog dispatch",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Entry point for the master craftsman certificate (Meisterbrief) of a workshop owned by the local player. It derives a mode from the building prototype, the building owner record and the player's skill level, overrides it when a type 7 action for this building is already queued, and opens the dialog for that mode.",
+  "sources": [
+    {
+      "function": "d2_OpenMeisterbriefDialog",
+      "file": "src/Develop/DieGildeAddOn/game/d2_OpenMeisterbriefDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005cf560",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The record exists and its owner slot (+0x27) is the local player."
+    },
+    {
+      "name": "proto_class",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First byte of the building prototype row. 5 and 9 select mode 0x40."
+    },
+    {
+      "name": "has_owner_record",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_FindBuildingOwner returned a record."
+    },
+    {
+      "name": "level_listed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckStatLevel is nonzero and equals one of the six prototype levels (+0x223)."
+    },
+    {
+      "name": "action_queued",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A type 7 action for this building with byte +0xac equal to 0 exists."
+    },
+    {
+      "name": "mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Dialog mode.",
+      "values": {
+        "0": "none",
+        "16": "0x10",
+        "32": "0x20",
+        "48": "0x30",
+        "64": "0x40",
+        "80": "0x50"
+      }
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_OpenMeisterbriefDialog(building)",
+      "doc": "The player clicks the Meisterbrief (master craftsman certificate) object in a workshop."
+    },
+    {
+      "id": "dialog-returns",
+      "label": "The opened dialog returns",
+      "doc": "The dialog that was opened for this workshop state has ended."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog function has not been called. Nothing of it is on screen."
+    },
+    {
+      "id": "classify",
+      "label": "Derive mode",
+      "kind": "choice",
+      "doc": "The game decides which Meisterbrief screen fits this workshop and this player."
+    },
+    {
+      "id": "queued-check",
+      "label": "Queued action override",
+      "kind": "choice",
+      "doc": "The game looks for a Meisterbrief request that is already under way for this building."
+    },
+    {
+      "id": "route",
+      "label": "Route by mode",
+      "kind": "choice",
+      "doc": "The derived mode selects the dialog function."
+    },
+    {
+      "id": "m10",
+      "label": "0x10 Confirm, level reached",
+      "value": "0x10",
+      "doc": "d2_ConfirmMeisterbrief(building, 0x10).",
+      "machine": "ui-d2-confirm-meisterbrief-dialog"
+    },
+    {
+      "id": "m20",
+      "label": "0x20 Confirm, level not listed",
+      "value": "0x20",
+      "doc": "d2_ConfirmMeisterbrief(building, 0x20).",
+      "machine": "ui-d2-confirm-meisterbrief-dialog"
+    },
+    {
+      "id": "m30",
+      "label": "0x30 Production settings",
+      "value": "0x30",
+      "doc": "d2_RunProdSettingsDialog(building, owner record).",
+      "machine": "ui-d2-prod-settings-dialog"
+    },
+    {
+      "id": "m40",
+      "label": "0x40 Meisterbrief info",
+      "value": "0x40",
+      "doc": "d2_ShowMeisterbriefDialog(building)."
+    },
+    {
+      "id": "m50",
+      "label": "0x50 Request pending",
+      "value": "0x50",
+      "doc": "d2_ShowMeisterbriefPendingDialog(building)."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "kind": "final",
+      "doc": "d3_EndCameraAndUiMode."
+    },
+    {
+      "id": "ignored",
+      "label": "Ignored",
+      "kind": "final",
+      "doc": "The building does not belong to the local player. Nothing opens."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ignored",
+      "event": "open",
+      "guard": "!own_building",
+      "doc": "Workshops of other players have no Meisterbrief screen for the local player.",
+      "src": "d2_OpenMeisterbriefDialog.c:41"
+    },
+    {
+      "from": "idle",
+      "to": "classify",
+      "event": "open",
+      "actions": [
+        "mode = 0"
+      ],
+      "calls": [
+        "gm_FindBuildingOwner"
+      ],
+      "doc": "The player opened the Meisterbrief option of an own workshop.",
+      "src": "d2_OpenMeisterbriefDialog.c:44"
+    },
+    {
+      "from": "classify",
+      "to": "queued-check",
+      "guard": "proto_class == 5 || proto_class == 9",
+      "actions": [
+        "mode = 0x40"
+      ],
+      "doc": "Building classes 5 and 9 always get the plain information screen. What these classes are in game terms is unknown.",
+      "src": "d2_OpenMeisterbriefDialog.c:47"
+    },
+    {
+      "from": "classify",
+      "to": "queued-check",
+      "guard": "has_owner_record",
+      "actions": [
+        "mode = 0x30"
+      ],
+      "doc": "The workshop already has an owner record, so the production settings open instead of a request.",
+      "src": "d2_OpenMeisterbriefDialog.c:50"
+    },
+    {
+      "from": "classify",
+      "to": "queued-check",
+      "guard": "level_listed",
+      "actions": [
+        "mode = 0x10"
+      ],
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_CheckStatLevel"
+      ],
+      "doc": "The player's skill level is one of the levels the workshop accepts. The request can be confirmed with a single button.",
+      "src": "d2_OpenMeisterbriefDialog.c:60"
+    },
+    {
+      "from": "classify",
+      "to": "queued-check",
+      "actions": [
+        "mode = 0x20"
+      ],
+      "calls": [
+        "gm_MapEntityStatRange",
+        "gm_CheckStatLevel"
+      ],
+      "doc": "The player's skill level is not listed for this workshop. The request dialog offers confirm and decline.",
+      "src": "d2_OpenMeisterbriefDialog.c:54"
+    },
+    {
+      "from": "queued-check",
+      "to": "route",
+      "guard": "action_queued",
+      "actions": [
+        "mode = 0x50"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "doc": "A request for this building is already queued, so the player only sees the pending notice.",
+      "src": "d2_OpenMeisterbriefDialog.c:67"
+    },
+    {
+      "from": "queued-check",
+      "to": "route",
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_fn_Handlung"
+      ],
+      "doc": "No request is queued. The mode from the previous step stands.",
+      "src": "d2_OpenMeisterbriefDialog.c:66"
+    },
+    {
+      "from": "route",
+      "to": "m10",
+      "guard": "mode == 0x10",
+      "calls": [
+        "d2_ConfirmMeisterbrief"
+      ],
+      "doc": "Opens the one button request dialog.",
+      "src": "d2_OpenMeisterbriefDialog.c:73"
+    },
+    {
+      "from": "route",
+      "to": "m20",
+      "guard": "mode == 0x20",
+      "calls": [
+        "d2_ConfirmMeisterbrief"
+      ],
+      "doc": "Opens the two button request dialog.",
+      "src": "d2_OpenMeisterbriefDialog.c:74"
+    },
+    {
+      "from": "route",
+      "to": "m30",
+      "guard": "mode == 0x30",
+      "calls": [
+        "d2_RunProdSettingsDialog"
+      ],
+      "doc": "Opens the production settings of the workshop.",
+      "src": "d2_OpenMeisterbriefDialog.c:77"
+    },
+    {
+      "from": "route",
+      "to": "m40",
+      "guard": "mode == 0x40",
+      "calls": [
+        "d2_ShowMeisterbriefDialog"
+      ],
+      "doc": "Opens the Meisterbrief information screen.",
+      "src": "d2_OpenMeisterbriefDialog.c:80"
+    },
+    {
+      "from": "route",
+      "to": "m50",
+      "calls": [
+        "d2_ShowMeisterbriefPendingDialog"
+      ],
+      "doc": "Opens the notice that the request is still pending.",
+      "src": "d2_OpenMeisterbriefDialog.c:83"
+    },
+    {
+      "from": "m10",
+      "to": "done",
+      "event": "dialog-returns",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The request dialog returned. The interior camera and UI mode end.",
+      "src": "d2_OpenMeisterbriefDialog.c:87"
+    },
+    {
+      "from": "m20",
+      "to": "done",
+      "event": "dialog-returns",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The request dialog returned. The interior camera and UI mode end.",
+      "src": "d2_OpenMeisterbriefDialog.c:87"
+    },
+    {
+      "from": "m30",
+      "to": "done",
+      "event": "dialog-returns",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The production settings returned. The interior camera and UI mode end.",
+      "src": "d2_OpenMeisterbriefDialog.c:87"
+    },
+    {
+      "from": "m40",
+      "to": "done",
+      "event": "dialog-returns",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The information screen returned. The interior camera and UI mode end.",
+      "src": "d2_OpenMeisterbriefDialog.c:87"
+    },
+    {
+      "from": "m50",
+      "to": "done",
+      "event": "dialog-returns",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The pending notice returned. The interior camera and UI mode end.",
+      "src": "d2_OpenMeisterbriefDialog.c:87"
+    }
+  ],
+  "notes": [
+    "Same code in GOLD 0x005c3350 and GOLDDETL 0x005b0f80 (all RELOC, 437 bytes).",
+    "Mode names 0x10 to 0x50 are the native constants. The labels describe the called dialog; which game situation prototype classes 5 and 9 stand for was not resolved."
+  ]
+}

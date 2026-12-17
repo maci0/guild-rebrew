@@ -1,0 +1,113 @@
+{
+  "id": "action-event-053",
+  "title": "Event 0x53 (HE_EVT_STADTFEST, town festival): money for the dynasties",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "One-shot town event, kind 0x53, HE_EVT_STADTFEST (town festival) in he_ActionNames. On its single call it formats text 0x10c2 with the town name and a random text 0x10c4..0x10c6, then walks all dynasty slots: each slot with state 5, 6 or 7 and level byte +8 of at least 2 that has an entity in favor range receives gm_CalcPersonWealth * 0.01 * (gm_RandomMod(4) + 2), 2 to 5 percent of its wealth. Player slots (6, 7) get messages. The record is freed in the same call.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
+      "function": "he_RunEvent053",
+      "module": "GOLDTL",
+      "va": "0x005505b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_InitEvent053.c",
+      "function": "he_InitEvent053",
+      "module": "GOLDTL",
+      "va": "0x00550560",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "paid_slots",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Simulator stand-in: 1 after the loop has credited the dynasties."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunEvent053(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Pending",
+      "value": "0",
+      "doc": "The town festival is announced for a later hour. Every action_state other than -2 runs the event."
+    },
+    {
+      "id": "cancelled",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "Only -2 is tested. The next call frees the record without running the event."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The town festival has taken place or was called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "paid_slots = 1"
+      ],
+      "doc": "The town festival takes place: every dynasty that qualifies receives 2 to 5 percent of its wealth and the players are told. Then the record is freed.",
+      "calls": [
+        "io_FormatTextBuffer",
+        "gm_RandomMod",
+        "ai_FindEntityInFavorRange",
+        "gm_ResolveEntityById",
+        "he_PostEntityMessage",
+        "gm_CalcPersonWealth",
+        "cm_RequestTransferCurrencyNoKill",
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent053.c:86"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent053.c:50",
+      "doc": "The cancelled event is released without paying anyone."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The town festival (kind 0x53 is HE_EVT_STADTFEST in he_ActionNames) is called off before any money moves. Other code writes -2.",
+      "src": "he_RunEvent053.c:49"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005505b0 and GOLDDETL 0x00536a10 are RELOC. There is no GOLD row in functions.tsv.",
+    "A state of -1 is not special here: it runs the event like state 0.",
+    "he_InitEvent053 sets +0xb0 = -1, copies the 14-byte time at +0x44 to +0x52, adds gm_RandomMod(4) + 2 to the short at +0x56 and writes action_state = 0 (he_InitEvent053.c:11).",
+    "cm_RequestTransferCurrencyNoKill takes the receiver first. The call passes (slot entity id, -1, town, amount), so the dynasties receive the money and nobody is charged."
+  ]
+}

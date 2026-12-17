@@ -1,0 +1,215 @@
+{
+  "id": "app-server-dll",
+  "title": "Host server DLL handle",
+  "level": 4,
+  "parent": "app-game-session",
+  "subsystem": "app",
+  "kind": "lifecycle",
+  "summary": "Lifetime of nt_ServerDllHandle (0x7e2500) inside main_RunGameLoop. A hosting client loads Server\\Server.dll (path from game.INI [Network] Server), calls its exported Init with the local session info, and frees it on any failure or when the network lobby is cancelled.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c",
+      "function": "main_RunGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005438c0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "LoadLibraryA returned a handle."
+    },
+    {
+      "name": "proc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GetProcAddress(handle, \"Init\") returned an address."
+    },
+    {
+      "name": "init_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Init(nt_LocalSessionInfo) returned nonzero."
+    },
+    {
+      "name": "handle_set",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "nt_ServerDllHandle != 0."
+    },
+    {
+      "name": "session_running",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_GameSessionRunning (0x77497c)."
+    }
+  ],
+  "events": [
+    {
+      "id": "load",
+      "label": "LoadLibraryA",
+      "doc": "A hosted game starts and the client loads the server library."
+    },
+    {
+      "id": "resolve",
+      "label": "GetProcAddress(\"Init\")",
+      "doc": "The client looks up the Init entry of the server library."
+    },
+    {
+      "id": "init",
+      "label": "Call Init",
+      "doc": "The client calls Init so the server starts inside the host process."
+    },
+    {
+      "id": "lobby-cancel",
+      "label": "Lobby cancelled",
+      "doc": "The host leaves the multiplayer lobby before the game starts."
+    }
+  ],
+  "initial": "unloaded",
+  "states": [
+    {
+      "id": "unloaded",
+      "label": "Not loaded",
+      "value": "0",
+      "doc": "No game server runs inside this program. main_RunGameLoop zeroes the handle on entry."
+    },
+    {
+      "id": "loaded",
+      "label": "Loaded",
+      "doc": "Form misc\\Messagebox_NONE_PERGA with text 0x3ff6 is shown and one frame is run."
+    },
+    {
+      "id": "resolved",
+      "label": "Init found",
+      "doc": "The DLL exports the Init function the client needs to start the server."
+    },
+    {
+      "id": "running",
+      "label": "Server running",
+      "doc": "Sleep(0x9c4), nt_InitBroadcastSocket(0x3039)."
+    },
+    {
+      "id": "failed",
+      "label": "Failed",
+      "doc": "The host's game server could not be started. The player sees message g_14ac5cc (flags 0x100) and the session ends. main_LoopFlags = 0x66087.",
+      "kind": "final"
+    },
+    {
+      "id": "freed",
+      "label": "Freed after lobby cancel",
+      "kind": "final",
+      "doc": "The host cancelled the lobby, so the server DLL was unloaded again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unloaded",
+      "to": "loaded",
+      "event": "load",
+      "guard": "load_ok",
+      "actions": [
+        "handle_set = 1"
+      ],
+      "calls": [
+        "LoadLibraryA",
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "io_AppendText",
+        "main_RunFrameLoop"
+      ],
+      "doc": "The server DLL was found and loaded; a small wait box is shown.",
+      "src": "0x0054396f"
+    },
+    {
+      "from": "unloaded",
+      "to": "failed",
+      "event": "load",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The server DLL is missing or cannot be loaded; the player sees an error and hosting is cancelled.",
+      "src": "0x0054397e"
+    },
+    {
+      "from": "loaded",
+      "to": "resolved",
+      "event": "resolve",
+      "guard": "proc_ok",
+      "doc": "The start function of the server was found.",
+      "src": "0x005439d5"
+    },
+    {
+      "from": "loaded",
+      "to": "failed",
+      "event": "resolve",
+      "actions": [
+        "handle_set = 0"
+      ],
+      "calls": [
+        "FreeLibrary",
+        "d2_DestroyForm",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The DLL has no Init export; it is unloaded and the player sees an error.",
+      "src": "0x005439df"
+    },
+    {
+      "from": "resolved",
+      "to": "running",
+      "event": "init",
+      "guard": "init_ok",
+      "actions": [
+        "session_running = 1"
+      ],
+      "calls": [
+        "Sleep",
+        "nt_InitBroadcastSocket"
+      ],
+      "doc": "The server started. After a pause of 2.5 seconds the host opens the broadcast socket on port 0x3039.",
+      "src": "0x00543a6b"
+    },
+    {
+      "from": "resolved",
+      "to": "failed",
+      "event": "init",
+      "actions": [
+        "handle_set = 0"
+      ],
+      "calls": [
+        "FreeLibrary",
+        "d2_DestroyForm",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The server refused to start; the DLL is unloaded and the player sees an error.",
+      "src": "0x00543a3b"
+    },
+    {
+      "from": "running",
+      "to": "freed",
+      "event": "lobby-cancel",
+      "actions": [
+        "handle_set = 0"
+      ],
+      "calls": [
+        "Sleep",
+        "FreeLibrary"
+      ],
+      "doc": "The host left the lobby; after one second the server DLL is unloaded.",
+      "src": "0x00543ad0"
+    }
+  ],
+  "notes": [
+    "Read from the GoldTL bytes of main_RunGameLoop (SIZE_MISMATCH).",
+    "No FreeLibrary call for a running server exists in main_RunGameLoop after the lobby. Where the handle is released at session end is outside this function."
+  ]
+}

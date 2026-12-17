@@ -1,0 +1,532 @@
+{
+  "id": "ui-d2-selection-info-panel",
+  "title": "Selection info panel",
+  "level": 2,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Which info panel form the in-world HUD shows for the current selection. Every frame eight selection values are compared with their snapshots. On a difference, or when the dirty flag is set, the panel is destroyed and the first matching opener builds the new one.",
+  "stateVar": "d2_InfoPanelFormId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c",
+      "function": "d2_UpdateSelectionPanels",
+      "module": "GOLDTL",
+      "va": "0x0052f7b0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hud_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_PlayerBarFormId == -1 and gm_InWorldHud != 0. Otherwise the function returns at once."
+    },
+    {
+      "name": "item",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "Transporter (prototype kind 0x1d)",
+        "2": "other Objekt"
+      },
+      "doc": "d2_SelectedItem."
+    },
+    {
+      "name": "person",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "doc": "d2_SelectedPerson, 0 for none."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "sv_SelectedPersonCount."
+    },
+    {
+      "name": "guard_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Low byte of sv_SelectionGuardFlag."
+    },
+    {
+      "name": "focused",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_FocusedEntityObject != 0."
+    },
+    {
+      "name": "sv_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedBuilding != 0 (an Objekt record picked inside a building)."
+    },
+    {
+      "name": "selected_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectedBuilding != 0."
+    },
+    {
+      "name": "interior",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "own building",
+        "2": "foreign building"
+      },
+      "doc": "d2_InteriorBuilding."
+    },
+    {
+      "name": "visited",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_VisitedBuilding != 0."
+    },
+    {
+      "name": "dirty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_SelectionPanelDirty. Set to 1 by d2_DestroyAllHudPanels, cleared by the rebuild."
+    },
+    {
+      "name": "form",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "standard",
+        "2": "Gebaeude",
+        "3": "item",
+        "4": "person",
+        "5": "group",
+        "6": "Transporter"
+      },
+      "doc": "Panel opened by this rebuild."
+    },
+    {
+      "name": "p_item",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Snapshot d2_LastSelectedItem."
+    },
+    {
+      "name": "p_person",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Snapshot d2_PrevSelectedPerson."
+    },
+    {
+      "name": "p_count",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Snapshot d2_PrevSelectedCount."
+    },
+    {
+      "name": "p_guard",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Snapshot at 0x774790."
+    },
+    {
+      "name": "p_sv",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Snapshot d2_PrevSelectedBuilding."
+    },
+    {
+      "name": "p_sel",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Snapshot d2_LastSelectedBuilding."
+    },
+    {
+      "name": "p_int",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Snapshot d2_PrevInteriorBuilding."
+    },
+    {
+      "name": "p_vis",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Snapshot d2_PrevVisitedBuilding."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateSelectionPanels()",
+      "doc": "One HUD frame (d2_UpdateBuildingCameraAndUi) or the call from d2_RestoreHudAfterDialog."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "-1 No panel",
+      "value": "-1",
+      "doc": "d2_InfoPanelFormId is -1: no info panel is shown."
+    },
+    {
+      "id": "standard",
+      "label": "Standard panel",
+      "doc": "Form panel_infopanel_standard with the build and target picker buttons. Nothing is selected and the player is outside.",
+      "machine": "ui-d2-selection-panel-buttons"
+    },
+    {
+      "id": "building",
+      "label": "Gebaeude (building) panel",
+      "doc": "Form panel_infopanel_gebaeude for the selected building or the building the player is inside.",
+      "machine": "ui-d2-selection-panel-refresh"
+    },
+    {
+      "id": "item",
+      "label": "Item panel",
+      "doc": "Form panel_infopanel_gebaeude filled by d2_ShowGebaeudeItemInfoPanel for the selected item or the sv_SelectedBuilding record."
+    },
+    {
+      "id": "person",
+      "label": "Person panel",
+      "doc": "Form panel_infopanel_personen for one person."
+    },
+    {
+      "id": "group",
+      "label": "Person group panel",
+      "doc": "d2_OpenPersonInfoPanel(0) for more than one selected person."
+    },
+    {
+      "id": "transporter",
+      "label": "Transporter (cart) panel",
+      "doc": "Form panel_infopanel_transporter."
+    },
+    {
+      "id": "rebuild",
+      "label": "Destroy and pick opener",
+      "doc": "d2_DestroySelectionPanel has run.",
+      "kind": "choice",
+      "entry": [
+        "form = 0"
+      ]
+    },
+    {
+      "id": "phase2",
+      "label": "Store snapshots, second opener",
+      "kind": "choice",
+      "entry": [
+        "p_item = item",
+        "p_person = person",
+        "p_count = count",
+        "p_guard = guard_flag",
+        "p_sv = sv_building",
+        "p_sel = selected_building",
+        "p_int = interior",
+        "p_vis = visited",
+        "dirty = 0"
+      ],
+      "doc": "Transient: all snapshots take the current values, then the item and building openers are tried."
+    },
+    {
+      "id": "settle",
+      "label": "Result",
+      "kind": "choice",
+      "doc": "Transient: enter the state of the panel this rebuild opened."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "standard",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "building",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "item",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "person",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "group",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "transporter",
+      "to": "rebuild",
+      "event": "frame",
+      "guard": "hud_ok && (dirty || item != p_item || person != p_person || count != p_count || guard_flag != p_guard || sv_building != p_sv || selected_building != p_sel || interior != p_int || visited != p_vis)",
+      "calls": [
+        "d2_UpdateSelectionPanel",
+        "d2_DestroySelectionPanel"
+      ],
+      "doc": "A snapshot differs or the dirty flag is set: clear the flag and destroy the panel.",
+      "src": "0x0052fbad"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "item == 1 && count == 0 && person == 0",
+      "actions": [
+        "form = 6"
+      ],
+      "calls": [
+        "d2_OpenTransporterInfoPanel"
+      ],
+      "doc": "A Transporter item alone is selected: open the cart panel.",
+      "src": "0x0052fbe9"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "!focused && !guard_flag && count == 0 && !sv_building && person == 0",
+      "actions": [
+        "form = interior == 0 ? (visited ? 0 : 1) : (interior == 1 ? 2 : 0)"
+      ],
+      "calls": [
+        "d2_OpenBuildingInfoPanel"
+      ],
+      "doc": "d2_OpenBuildingInfoPanel opens the standard panel outside, the Gebaeude panel inside an own building and nothing inside a foreign or visited building.",
+      "src": "0x0052fc15"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "!focused && !guard_flag && count == 0",
+      "doc": "A person or building record is set but the count is 0: nothing opens in the first phase.",
+      "src": "0x0052fc0f"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "count == 0",
+      "doc": "Guard flag or focus set and the count is 0: skip the first phase.",
+      "src": "0x0052fc1e"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "person == p_person && count == p_count",
+      "doc": "Same person and count as the snapshot: no person panel is opened.",
+      "src": "0x0052fc2e"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "guard": "count > 1",
+      "actions": [
+        "form = 5"
+      ],
+      "calls": [
+        "d2_OpenPersonInfoPanel"
+      ],
+      "doc": "Several persons selected: open the group panel.",
+      "src": "0x0052fc36"
+    },
+    {
+      "from": "rebuild",
+      "to": "phase2",
+      "actions": [
+        "form = 4"
+      ],
+      "calls": [
+        "d2_OpenPersonInfoPanel",
+        "d2_UpdateSelectionPanel"
+      ],
+      "doc": "One person selected: open its panel, store the person snapshot and refresh once.",
+      "src": "0x0052fc41"
+    },
+    {
+      "from": "phase2",
+      "to": "settle",
+      "guard": "!focused && interior == 0 && !visited",
+      "doc": "Outside any building and nothing focused: the snapshots are stored and the function returns.",
+      "src": "0x0052fca4"
+    },
+    {
+      "from": "phase2",
+      "to": "settle",
+      "guard": "(item != 0 || sv_building) && form == 0",
+      "actions": [
+        "form = 3"
+      ],
+      "calls": [
+        "d2_ShowGebaeudeItemInfoPanel",
+        "d2_UpdateSelectionPanel"
+      ],
+      "doc": "The item is used when set, otherwise the sv_SelectedBuilding record (0x0052fd64).",
+      "src": "0x0052fd41"
+    },
+    {
+      "from": "phase2",
+      "to": "settle",
+      "guard": "!selected_building && interior == 0",
+      "doc": "No selected or interior building: the function returns.",
+      "src": "0x0052fd82"
+    },
+    {
+      "from": "phase2",
+      "to": "settle",
+      "guard": "form == 0",
+      "actions": [
+        "form = 2"
+      ],
+      "calls": [
+        "d2_ShowBuildingInfoPanel",
+        "d2_UpdateSelectionPanel"
+      ],
+      "doc": "Argument is d2_SelectedBuilding when set, otherwise d2_InteriorBuilding.",
+      "src": "0x0052fdc2"
+    },
+    {
+      "from": "phase2",
+      "to": "settle",
+      "calls": [
+        "d2_ShowBuildingInfoPanel",
+        "d2_UpdateSelectionPanel"
+      ],
+      "doc": "A form already exists; the opener keeps it.",
+      "src": "0x0052fdc2"
+    },
+    {
+      "from": "settle",
+      "to": "none",
+      "guard": "form == 0",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fcd4"
+    },
+    {
+      "from": "settle",
+      "to": "standard",
+      "guard": "form == 1",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    },
+    {
+      "from": "settle",
+      "to": "building",
+      "guard": "form == 2",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    },
+    {
+      "from": "settle",
+      "to": "item",
+      "guard": "form == 3",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    },
+    {
+      "from": "settle",
+      "to": "person",
+      "guard": "form == 4",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    },
+    {
+      "from": "settle",
+      "to": "group",
+      "guard": "form == 5",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    },
+    {
+      "from": "settle",
+      "to": "transporter",
+      "doc": "Enter the state of the opened panel.",
+      "src": "0x0052fc58"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH on GOLDTL, GOLDDETL and GOLD. The compare chain (0x0052fb1d to 0x0052fba1), the opener choice (0x0052fbb2 to 0x0052fc53) and the snapshot stores (0x0052fc6a to 0x0052fdd1) were read from the GOLDTL bytes and agree with the C.",
+    "Every opener returns without action when d2_InfoPanelFormId is not -1, so only the first successful opener of a rebuild creates the form. The form values of the first phase follow d2_OpenBuildingInfoPanel.c:50 to 67.",
+    "Openers can decline for reasons not modelled here: d2_OpenTransporterInfoPanel needs gm_ResolveParentEntity to succeed, d2_ShowGebaeudeItemInfoPanel skips item types 0x92 to 0x97 and 0x2db. The panel then stays closed, or the second phase opens another one.",
+    "When the rebuild is caused by the dirty flag alone and a person is still selected, the person branch at 0x0052fc2e opens nothing because person and count equal their snapshots. Whether d2_DestroyAllHudPanels also resets those snapshots was not traced.",
+    "All snapshot stores write the current values. The path at 0x0052fca4 writes 0 to the interior and visited snapshots, which equals their current values on that path. d2_LastFocusedEntityObject (0x774648) is stored but never compared in this function.",
+    "The five openers are called only from this function. A selected building reaches d2_ShowBuildingInfoPanel only through the second phase, which needs d3_FocusedEntityObject, an interior building or a visited building; otherwise the first phase opens the standard panel.",
+    "The model applies the second phase test at 0x0052fd0d with the first phase result; natively it reads d2_InfoPanelFormId == -1."
+  ]
+}

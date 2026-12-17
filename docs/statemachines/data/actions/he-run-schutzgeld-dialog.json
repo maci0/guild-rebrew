@@ -1,0 +1,268 @@
+{
+  "id": "he-run-schutzgeld-dialog",
+  "title": "Schutzgeld (protection money) answer dialog",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 99, the message box that asks a human building owner to pay or refuse a Schutzgeld (protection money) demand. State 0 opens the popup and sets a three hour deadline, state 1 waits for the button and writes the answer into the demanding Schutzgeld action (kind 98). Kind 0x63 is HE_SCHUTZGELD_MSG (protection money message) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunSchutzgeldDialog.c",
+      "function": "he_RunSchutzgeldDialog",
+      "module": "GOLDTL",
+      "va": "0x00553110",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartSchutzgeldDialog.c",
+      "function": "he_StartSchutzgeldDialog",
+      "module": "GOLDTL",
+      "va": "0x005530d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "demand_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The demanding action (he_StartHandlungSearch on f_ac) and its target building (f_b0 of that action) both still exist."
+    },
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot filled the slot pointer at +0x74."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(now, due at +0x52) > 0."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the id of this popup."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction.",
+      "values": {
+        "-1": "none yet",
+        "1": "refuse",
+        "2": "pay"
+      }
+    },
+    {
+      "name": "answer",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "f_b8 written to the demanding action.",
+      "values": {
+        "-1": "no answer written",
+        "0": "refused",
+        "1": "paid"
+      }
+    },
+    {
+      "name": "demand_state_sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "State sent to the demanding action with cm_SendSetHE."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunSchutzgeldDialog()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "A collector demands protection money from a human owner; the message box has not been shown yet. Created by he_StartSchutzgeldDialog with a due time two minutes ahead."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The owner sees the demand and can pay or refuse. Popup Berufe\\Messagebox_SCHUTZGELD is open. The deadline is three hours after opening."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Handled at the top of the next call: close the popup if one is open, free the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "he_RunSchutzgeldDialog.c:49",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSchutzgeldDialog.c:49",
+      "doc": "The demand was withdrawn while the owner had not answered: the message box disappears and the dialog action ends."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!demand_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The demanding action or its building is gone.",
+      "src": "he_RunSchutzgeldDialog.c:49"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "doc": "No popup slot could be created.",
+      "src": "he_RunSchutzgeldDialog.c:113"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_AddTime",
+        "d3snd_QueueSound"
+      ],
+      "doc": "Text 0x1a8c names the collector's house, the amount (f_b4 of the demand) and the building. Sound _NACHRICHTEN_HS_34.",
+      "src": "he_RunSchutzgeldDialog.c:130"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!demand_ok",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunSchutzgeldDialog.c:49",
+      "doc": "The collector's demand or the building vanished while the player was reading: the message box is closed without an answer."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "deadline_passed",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "No answer within three hours. Nothing is written to the demand.",
+      "src": "he_RunSchutzgeldDialog.c:68"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!prompt_active || button == -1",
+      "doc": "The owner has not answered the demand yet, or another popup has the input.",
+      "src": "he_RunSchutzgeldDialog.c:73"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "button == 2",
+      "actions": [
+        "answer = 1",
+        "demand_state_sent = 3"
+      ],
+      "calls": [
+        "cm_SendSetHE",
+        "cm_RequestChangeBits",
+        "cm_RequestTransferCurrencyNoKill",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The owner pays and the building is protected. The demand gets f_b8 = 1 and state 3, the protection bit 0x100 is set and the amount goes from the building owner to the collector's house. If the demand names a second building (f_bc) its round activity value grows by the amount.",
+      "src": "he_RunSchutzgeldDialog.c:84"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "button == 1",
+      "actions": [
+        "answer = 0",
+        "demand_state_sent = 3"
+      ],
+      "calls": [
+        "cm_SendSetHE",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The owner refuses to pay and no money moves. The demand gets f_b8 = 0 and state 3.",
+      "src": "he_RunSchutzgeldDialog.c:101"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "Any other button value closes the popup without an answer.",
+      "src": "he_RunSchutzgeldDialog.c:107"
+    }
+  ],
+  "notes": [
+    "The cancel and missing-demand path at line 49 calls he_FreeAction and then falls into the switch without a return. With state -1 or -2 the switch default returns. With a missing demand and state 0 or 1 the code would continue on the freed record; the machine models the free only.",
+    "Line 85 and 102 write action_state = 3 on the dialog record itself just before it is freed. The value has no handler.",
+    "In single player (nt_ClientSocket == -1) the due time copied to the demand is the current game time with word +4 set to 6 and the dword at +6 cleared.",
+    "The demanding action is modeled in action-schutzgeld and action-schutzgeld-answer."
+  ]
+}

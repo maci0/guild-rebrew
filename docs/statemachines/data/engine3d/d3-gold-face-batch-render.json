@@ -1,0 +1,302 @@
+{
+  "id": "d3-gold-face-batch-render",
+  "title": "Textured face batches (GOLD)",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "sequence",
+  "summary": "GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.",
+  "stateVar": "local texture pointer [ebp-0x18] and vertex count [ebp-0x10]",
+  "sources": [
+    {
+      "function": "GOLD 0x0043a7d0 (hardware face batches, no source file)",
+      "module": "GOLD",
+      "va": "0x0043a7d0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_FlushRenderQueues.c",
+      "function": "d3_FlushRenderQueues",
+      "module": "GOLD",
+      "va": "0x0043b600",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "queued",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 64,
+      "doc": "Faces waiting in the sorted render list, 0x00fc2dcc."
+    },
+    {
+      "name": "same_texture",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The next face uses the same texture record as the one before. An untextured first face counts as the same."
+    },
+    {
+      "name": "has_texture",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The next face has a texture record."
+    },
+    {
+      "name": "new_surface",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The texture record holds another Direct3D texture than the one bound last."
+    },
+    {
+      "name": "textures_off",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte 0x0063345d: texture binding is switched off."
+    },
+    {
+      "name": "clipped",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A corner of the face lies outside the view or the object asks for clipping."
+    },
+    {
+      "name": "pieces",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 8,
+      "doc": "Triangles left after clipping. 0 when the face is fully outside."
+    },
+    {
+      "name": "limit",
+      "role": "input",
+      "type": "int",
+      "init": 384,
+      "min": 3,
+      "max": 1024,
+      "doc": "Vertex buffer size minus 128. The batch is drawn when it reaches this count."
+    },
+    {
+      "name": "faces",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Faces not yet handled in this frame."
+    },
+    {
+      "name": "verts",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Vertices collected in the open batch, three per triangle."
+    },
+    {
+      "name": "binds",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Texture changes in this frame, counter 0x00fe75b4."
+    },
+    {
+      "name": "draws",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Batches handed to d3d_DrawTriangleList. A batch with fewer than 3 vertices is dropped there."
+    }
+  ],
+  "events": [
+    {
+      "id": "flush",
+      "label": "d3_FlushRenderQueues() with hardware drawing",
+      "doc": "The scene is sorted and the frame must reach the graphics card."
+    },
+    {
+      "id": "face",
+      "label": "next face in the sorted list",
+      "doc": "The loop takes the next face, or finds that none is left."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "No scene open",
+      "doc": "Nothing is drawn. Objects of the next frame add their faces to the list."
+    },
+    {
+      "id": "collect",
+      "label": "Collect faces",
+      "doc": "A Direct3D scene is open and faces with one texture pile up in the vertex buffer."
+    },
+    {
+      "id": "switch",
+      "label": "Texture changes",
+      "kind": "choice",
+      "doc": "The old batch is out. The renderer prepares the look of the next group of faces."
+    },
+    {
+      "id": "emit",
+      "label": "Write the face",
+      "kind": "choice",
+      "doc": "The corners are written with colour, depth and scrolled texture position."
+    },
+    {
+      "id": "room",
+      "label": "Check buffer space",
+      "kind": "choice",
+      "doc": "The renderer looks if another face still fits."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "collect",
+      "event": "flush",
+      "actions": [
+        "faces = queued",
+        "verts = 0",
+        "binds = 0",
+        "draws = 0"
+      ],
+      "calls": [
+        "d3_RadixSortRenderEntries",
+        "d3d_BeginScene",
+        "d3d_GetVertexBufferStorage"
+      ],
+      "doc": "The frame is ready to be drawn. Depth scale and counters are set and the Direct3D scene is opened.",
+      "src": "0x0043a844"
+    },
+    {
+      "from": "collect",
+      "to": "emit",
+      "event": "face",
+      "guard": "faces > 0 && same_texture",
+      "actions": [
+        "faces--"
+      ],
+      "doc": "The face looks like the one before and joins the open batch.",
+      "src": "0x0043a8a8"
+    },
+    {
+      "from": "collect",
+      "to": "switch",
+      "event": "face",
+      "guard": "faces > 0",
+      "actions": [
+        "faces--",
+        "draws++",
+        "verts = 0"
+      ],
+      "calls": [
+        "d3d_DrawTriangleList",
+        "d3d_GetVertexBufferStorage"
+      ],
+      "doc": "The face needs another texture, so everything collected so far is drawn.",
+      "src": "0x0043a8b7"
+    },
+    {
+      "from": "collect",
+      "to": "idle",
+      "event": "face",
+      "actions": [
+        "draws++",
+        "verts = 0"
+      ],
+      "calls": [
+        "d3d_DrawTriangleList",
+        "d3d_EndScene"
+      ],
+      "doc": "The last face is done. The rest of the buffer is drawn and the scene is closed.",
+      "src": "0x0043b060"
+    },
+    {
+      "from": "switch",
+      "to": "emit",
+      "guard": "has_texture && new_surface && !textures_off",
+      "actions": [
+        "binds++"
+      ],
+      "calls": [
+        "SetTexture",
+        "d3d_SetBlendAndAlphaState"
+      ],
+      "doc": "A new picture is bound, its memory size is added to the frame total and transparency is set from the texture flags.",
+      "src": "0x0043a920"
+    },
+    {
+      "from": "switch",
+      "to": "emit",
+      "guard": "has_texture",
+      "calls": [
+        "d3d_SetBlendAndAlphaState"
+      ],
+      "doc": "The same picture stays bound and only transparency is set again.",
+      "src": "0x0043a9a4"
+    },
+    {
+      "from": "switch",
+      "to": "emit",
+      "doc": "The face has no texture. The texture position offsets become 0. The bound picture and the transparency stay as they were.",
+      "src": "0x0043aa06"
+    },
+    {
+      "from": "emit",
+      "to": "room",
+      "guard": "clipped",
+      "actions": [
+        "verts += 3 * pieces"
+      ],
+      "calls": [
+        "d3_ClipVertexList"
+      ],
+      "doc": "The face crosses the edge of the view. It is cut and written as a fan of triangles that all start at the first corner.",
+      "src": "0x0043acb4"
+    },
+    {
+      "from": "emit",
+      "to": "room",
+      "actions": [
+        "verts += 3"
+      ],
+      "doc": "The face is fully visible and its three corners are copied.",
+      "src": "0x0043aa51"
+    },
+    {
+      "from": "room",
+      "to": "collect",
+      "guard": "verts >= limit",
+      "actions": [
+        "draws++",
+        "verts = 0"
+      ],
+      "calls": [
+        "d3d_DrawTriangleList",
+        "d3d_GetVertexBufferStorage"
+      ],
+      "doc": "The buffer is nearly full. The batch is drawn and a fresh buffer opened with the same texture.",
+      "src": "0x0043b00a"
+    },
+    {
+      "from": "room",
+      "to": "collect",
+      "doc": "There is room for more faces.",
+      "src": "0x0043b03e"
+    }
+  ],
+  "notes": [
+    "Software drawing takes GOLD 0x0043b080 instead. It walks the same list from the end, calls a rasteriser per face through the table at 0x00fe75e0 and keeps no batch.",
+    "Single triangles of a clipped face are dropped again when they face away from the camera (0x0043afce).",
+    "Bit 0 of the texture flags at +0x68 makes the renderer take texture positions from the vertex (+0x20) instead of the face.",
+    "Texture scrolling adds table values from 0x00fb9120 and 0x00fb90a0, indexed by the texture bytes +0x69 and +0x6a, to the positions."
+  ]
+}

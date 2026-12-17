@@ -1,0 +1,460 @@
+{
+  "id": "map-engine3d-frame",
+  "title": "Frame and scene rendering",
+  "level": 2,
+  "parent": "engine3d-overview",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Frame and scene rendering: the 14 machines of this part of the game and what activates them. The frame loop draws the scene, and the matching machine takes over.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
+      "function": "d3_BeginScenePass",
+      "module": "GOLDTL",
+      "va": "0x00437160",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_BeginSelectionBox.c",
+      "function": "d3_BeginSelectionBox",
+      "module": "GOLDTL",
+      "va": "0x00534520",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_LockSurface.c",
+      "function": "dd_LockDrawingBuffer",
+      "module": "GOLD",
+      "va": "0x0041dec0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "function": "d3_ClearSoftwareViewport",
+      "module": "GOLD",
+      "va": "0x0041e100",
+      "status": "STUB",
+      "basis": "native"
+    },
+    {
+      "function": "d3d_BeginScene",
+      "file": "src/Develop/Units/d3/d3d_BeginScene.c",
+      "module": "GOLD",
+      "va": "0x004385a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_PrepareObjectMaterialClipPlane.c",
+      "function": "d3_PrepareObjectMaterialClipPlane",
+      "module": "GOLD",
+      "va": "0x004554a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_RenderScene",
+      "file": "src/Develop/Units/d3/d3_RenderScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043ad20",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Unassigned/GOLD.d3_UpdateSceneLighting.c",
+      "function": "d3_UpdateSceneLighting",
+      "module": "GOLD",
+      "va": "0x00453890",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d3_HasAnySceneObjectSlot",
+      "file": "src/Develop/Units/d3/d3_scene_slot_scan.c",
+      "module": "GOLDTL",
+      "va": "0x004463b0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_UpdateScene",
+      "file": "src/Develop/Units/d3/d3_UpdateScene.c",
+      "module": "GOLDTL",
+      "va": "0x0043b170",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "d3_UpdateSelectionBoxCharacters",
+      "file": "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c",
+      "module": "GOLDTL",
+      "va": "0x005348a0",
+      "basis": "source"
+    },
+    {
+      "function": "d3_InitShadowSystem",
+      "file": "src/Develop/Units/d3/d3_shadow_textures.c",
+      "module": "GOLD",
+      "va": "0x0045ad70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "d3sm_DrawMeshTriangles",
+      "file": "src/Develop/Units/d3/d3sm_DrawMeshTriangles.c",
+      "module": "GOLDTL",
+      "va": "0x0045a9d0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "GOLD 0x0043a7d0 (hardware face batches, no source file)",
+      "module": "GOLD",
+      "va": "0x0043a7d0",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-d3-scene-pass",
+      "label": "Direct3D scene pass bracket",
+      "doc": "The frame loop draws the scene: Direct3D scene pass bracket."
+    },
+    {
+      "id": "to-d3-selection-box",
+      "label": "Drag selection box",
+      "doc": "The frame loop draws the scene: Drag selection box."
+    },
+    {
+      "id": "to-dd-gold-drawing-buffer",
+      "label": "Drawing buffer lock",
+      "doc": "The frame loop draws the scene: Drawing buffer lock (GOLD)."
+    },
+    {
+      "id": "to-dd-gold-frame-present",
+      "label": "Frame clear and present cycle",
+      "doc": "The frame loop draws the scene: Frame clear and present cycle (GOLD)."
+    },
+    {
+      "id": "to-d3d-begin-scene-flags",
+      "label": "Frame start render switches",
+      "doc": "The frame loop draws the scene: Frame start render switches (Gold)."
+    },
+    {
+      "id": "to-d3-gold-material-clip-plane",
+      "label": "Per-frame clip plane object",
+      "doc": "The frame loop draws the scene: Per-frame clip plane object (GOLD)."
+    },
+    {
+      "id": "to-d3-render-scene-frame",
+      "label": "Scene frame render pass order",
+      "doc": "The frame loop draws the scene: Scene frame render pass order."
+    },
+    {
+      "id": "to-d3-gold-scene-lighting-update",
+      "label": "Scene relight request",
+      "doc": "The frame loop draws the scene: Scene relight request (GOLD)."
+    },
+    {
+      "id": "to-d3-scene-slot-scan",
+      "label": "Scene scan for an active light slot",
+      "doc": "The frame loop draws the scene: Scene scan for an active light slot."
+    },
+    {
+      "id": "to-d3-scene-update-cycle",
+      "label": "Scene update cycle",
+      "doc": "The frame loop draws the scene: Scene update cycle (d3_UpdateScene)."
+    },
+    {
+      "id": "to-d3-selection-box-character-flag",
+      "label": "Selection box character flag",
+      "doc": "The frame loop draws the scene: Selection box character flag."
+    },
+    {
+      "id": "to-d3-shadow-system-lifecycle",
+      "label": "Shadow system start and stop",
+      "doc": "The frame loop draws the scene: Shadow system start and stop (Gold)."
+    },
+    {
+      "id": "to-d3sm-mesh-draw-gate",
+      "label": "Software height viewport: mesh and",
+      "doc": "The frame loop draws the scene: Software height viewport: mesh and triangle gates."
+    },
+    {
+      "id": "to-d3-gold-face-batch-render",
+      "label": "Textured face batches",
+      "doc": "The frame loop draws the scene: Textured face batches (GOLD)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between frames",
+      "doc": "The engine has nothing to draw or load."
+    },
+    {
+      "id": "d3-scene-pass",
+      "label": "Direct3D scene pass bracket",
+      "doc": "d3_BeginScenePass opens a Direct3D scene and sets the fog and depth render states for it; d3_EndScenePass switches fog off, unbinds texture and streams and ends the scene.",
+      "machine": "d3-scene-pass"
+    },
+    {
+      "id": "d3-selection-box",
+      "label": "Drag selection box",
+      "doc": "The rubber band rectangle the player drags in the 3D view to select characters. d3_BeginSelectionBox anchors it at the cursor, the per-frame update moves the free corner, and clearing the flag ends the drag.",
+      "machine": "d3-selection-box"
+    },
+    {
+      "id": "dd-gold-drawing-buffer",
+      "label": "Drawing buffer lock",
+      "doc": "The GOLD drawing buffer is a DirectDraw surface, a memory buffer or a GDI DIB, chosen by the display mode at 0x014635ac. dd_LockDrawingBuffer and dd_LockDrawingBufferWithWait publish the pixel pointer, pitch and row step for the 2D and 3D drawing code; dd_UnlockDrawingBuffer releases a locked surface.",
+      "machine": "dd-gold-drawing-buffer"
+    },
+    {
+      "id": "dd-gold-frame-present",
+      "label": "Frame clear and present cycle",
+      "doc": "A per-frame flag at 0x00631222 makes d3_ClearSoftwareViewport clear the 3D viewport at most once per frame. dd_PresentDrawingBuffer shows the finished frame and resets the flag.",
+      "machine": "dd-gold-frame-present"
+    },
+    {
+      "id": "d3d-begin-scene-flags",
+      "label": "Frame start render switches",
+      "doc": "Gold only: d3d_BeginScene opens a Direct3D frame and sets the per frame switches from its arguments: fog on or off with its colour, and the depth buffer on or off. The two choices are remembered in g_633432 and g_5f9448 for later draw code.",
+      "machine": "d3d-begin-scene-flags"
+    },
+    {
+      "id": "d3-gold-material-clip-plane",
+      "label": "Per-frame clip plane object",
+      "doc": "GOLD keeps one object per frame whose material carries flag 0x20 at +0x68 as the clip plane object (global 0x0063344c). d3_PrepareObjectMaterialClipPlane is offered each drawn object; the first one that qualifies claims the slot until d3_RenderScene resets it.",
+      "machine": "d3-gold-material-clip-plane"
+    },
+    {
+      "id": "d3-render-scene-frame",
+      "label": "Scene frame render pass order",
+      "doc": "Orders the stages of one d3_RenderScene call in the Direct3D 8 editions: clear, floor visibility, lights, shadows, fog, sky, terrain, objects, reflections, alpha list, shadow patches, water and the scene list.",
+      "machine": "d3-render-scene-frame"
+    },
+    {
+      "id": "d3-gold-scene-lighting-update",
+      "label": "Scene relight request",
+      "doc": "GOLD d3_UpdateSceneLighting is called when lights change. Depending on its mode it relights every object at once, or drops the per-object light lists and sets d3_LightingUpdatePending so each object is relit when it is next drawn.",
+      "machine": "d3-gold-scene-lighting-update"
+    },
+    {
+      "id": "d3-scene-slot-scan",
+      "label": "Scene scan for an active light slot",
+      "doc": "d3_HasAnySceneObjectSlot(n) answers whether any object of kind 5 to 7 in the active scene has a live entry in slot n of its seven slot table. It clears a global found flag, walks the scene with a callback and stops at the first hit.",
+      "machine": "d3-scene-slot-scan"
+    },
+    {
+      "id": "d3-scene-update-cycle",
+      "label": "Scene update cycle",
+      "doc": "One call of d3_UpdateScene.",
+      "machine": "d3-scene-update-cycle"
+    },
+    {
+      "id": "d3-selection-box-character-flag",
+      "label": "Selection box character flag",
+      "doc": "While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle.",
+      "machine": "d3-selection-box-character-flag"
+    },
+    {
+      "id": "d3-shadow-system-lifecycle",
+      "label": "Shadow system start and stop",
+      "doc": "Gold only: d3_InitShadowSystem allocates the shadow working buffers and the texture cache, d3_ShutdownShadowSystem frees them. The texture size range is clamped to what the device supports.",
+      "machine": "d3-shadow-system-lifecycle"
+    },
+    {
+      "id": "d3sm-mesh-draw-gate",
+      "label": "Software height viewport: mesh and",
+      "doc": "d3sm_DrawMeshTriangles draws one mesh into a small software depth image (the d3sm viewport, used for shadow and height maps). A mesh is skipped when the viewport's pass flags hit the object's exclusion bits.",
+      "machine": "d3sm-mesh-draw-gate"
+    },
+    {
+      "id": "d3-gold-face-batch-render",
+      "label": "Textured face batches",
+      "doc": "GOLD draws the sorted faces of a frame in batches. Faces with the same texture are collected in one vertex buffer. A new texture or a full buffer sends the batch to Direct3D.",
+      "machine": "d3-gold-face-batch-render"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "d3-scene-pass",
+      "event": "to-d3-scene-pass",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-scene-pass",
+      "to": "idle",
+      "event": "done",
+      "doc": "Direct3D scene pass bracket has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-selection-box",
+      "event": "to-d3-selection-box",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-selection-box",
+      "to": "idle",
+      "event": "done",
+      "doc": "Drag selection box has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dd-gold-drawing-buffer",
+      "event": "to-dd-gold-drawing-buffer",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "dd-gold-drawing-buffer",
+      "to": "idle",
+      "event": "done",
+      "doc": "Drawing buffer lock has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "dd-gold-frame-present",
+      "event": "to-dd-gold-frame-present",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "dd-gold-frame-present",
+      "to": "idle",
+      "event": "done",
+      "doc": "Frame clear and present cycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3d-begin-scene-flags",
+      "event": "to-d3d-begin-scene-flags",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3d-begin-scene-flags",
+      "to": "idle",
+      "event": "done",
+      "doc": "Frame start render switches has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-gold-material-clip-plane",
+      "event": "to-d3-gold-material-clip-plane",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-gold-material-clip-plane",
+      "to": "idle",
+      "event": "done",
+      "doc": "Per-frame clip plane object has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-render-scene-frame",
+      "event": "to-d3-render-scene-frame",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-render-scene-frame",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene frame render pass order has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-gold-scene-lighting-update",
+      "event": "to-d3-gold-scene-lighting-update",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-gold-scene-lighting-update",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene relight request has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-slot-scan",
+      "event": "to-d3-scene-slot-scan",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-scene-slot-scan",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene scan for an active light slot has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-scene-update-cycle",
+      "event": "to-d3-scene-update-cycle",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-scene-update-cycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Scene update cycle has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-selection-box-character-flag",
+      "event": "to-d3-selection-box-character-flag",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-selection-box-character-flag",
+      "to": "idle",
+      "event": "done",
+      "doc": "Selection box character flag has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-shadow-system-lifecycle",
+      "event": "to-d3-shadow-system-lifecycle",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-shadow-system-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Shadow system start and stop has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3sm-mesh-draw-gate",
+      "event": "to-d3sm-mesh-draw-gate",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3sm-mesh-draw-gate",
+      "to": "idle",
+      "event": "done",
+      "doc": "Software height viewport: mesh and has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "d3-gold-face-batch-render",
+      "event": "to-d3-gold-face-batch-render",
+      "doc": "The frame loop draws the scene."
+    },
+    {
+      "from": "d3-gold-face-batch-render",
+      "to": "idle",
+      "event": "done",
+      "doc": "Textured face batches has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

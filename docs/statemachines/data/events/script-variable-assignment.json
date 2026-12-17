@@ -1,0 +1,134 @@
+{
+  "id": "script-variable-assignment",
+  "title": "Script variable statement",
+  "level": 4,
+  "parent": "script-statement-dispatch",
+  "subsystem": "events",
+  "kind": "dispatcher",
+  "summary": "evt_ParseVariableAssignment handles a statement that starts with a variable name. An optional index in square brackets selects an array element, then the delimiter decides: = assigns an expression, ++ adds one, -- subtracts one.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/evt_ParseVariableAssignment.c",
+      "function": "evt_ParseVariableAssignment",
+      "module": "GOLDTL",
+      "va": "0x00428d50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "delim",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 29,
+      "values": {
+        "2": "=",
+        "3": "++",
+        "5": "--"
+      },
+      "doc": "Delimiter after the variable (after the index, if one was given)."
+    },
+    {
+      "name": "is_delim",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The token after the variable name is a delimiter."
+    },
+    {
+      "name": "vtype",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "1": "int",
+        "2": "byte",
+        "6": "string",
+        "7": "float"
+      },
+      "doc": "Declared type of the script variable, which decides how the value is stored."
+    }
+  ],
+  "events": [],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "After the variable name",
+      "doc": "The variable name was read. If the next delimiter is the opening bracket (id 0x1b) the index expression is evaluated first and the following delimiter is read.",
+      "kind": "choice"
+    },
+    {
+      "id": "assign",
+      "label": "Assign",
+      "value": "2",
+      "doc": "The expression after = is evaluated and stored in the element. Integers and bytes store the value, floats store the integer converted to float, strings copy the text from evt_StringResult when the expression value is not 0.",
+      "kind": "final"
+    },
+    {
+      "id": "increment",
+      "label": "Increment",
+      "value": "3",
+      "doc": "The element is raised by one. Only int and byte variables react.",
+      "kind": "final"
+    },
+    {
+      "id": "decrement",
+      "label": "Decrement",
+      "value": "5",
+      "doc": "The element is lowered by one. Only int and byte variables react.",
+      "kind": "final"
+    },
+    {
+      "id": "nothing",
+      "label": "No effect",
+      "doc": "The statement does nothing to the variable.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "nothing",
+      "guard": "!is_delim",
+      "doc": "The variable name is not followed by a delimiter, so there is nothing to do here.",
+      "src": "evt_ParseVariableAssignment.c:41"
+    },
+    {
+      "from": "start",
+      "to": "assign",
+      "guard": "delim == 2",
+      "calls": [
+        "evt_EvaluateExpression"
+      ],
+      "doc": "An assignment: the right side is evaluated and written by variable type.",
+      "src": "evt_ParseVariableAssignment.c:48"
+    },
+    {
+      "from": "start",
+      "to": "increment",
+      "guard": "delim == 3 && (vtype == 1 || vtype == 2)",
+      "doc": "The ++ operator on a counting variable.",
+      "src": "evt_ParseVariableAssignment.c:64"
+    },
+    {
+      "from": "start",
+      "to": "decrement",
+      "guard": "delim == 5 && (vtype == 1 || vtype == 2)",
+      "doc": "The -- operator on a counting variable.",
+      "src": "evt_ParseVariableAssignment.c:72"
+    },
+    {
+      "from": "start",
+      "to": "nothing",
+      "doc": "Another delimiter, or ++ and -- on a string or float variable, is ignored without an error.",
+      "src": "evt_ParseVariableAssignment.c:47"
+    }
+  ],
+  "notes": [
+    "String elements are 0x60 bytes apart; the index is not range checked in this function.",
+    "The function always returns 0."
+  ]
+}

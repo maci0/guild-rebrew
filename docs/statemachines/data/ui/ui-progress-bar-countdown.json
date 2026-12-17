@@ -1,0 +1,161 @@
+{
+  "id": "ui-progress-bar-countdown",
+  "title": "Countdown progress bar",
+  "level": 4,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "One shared countdown used by timed prompts (court choices, council vote, duel turns, session dialog). A reset call stores the start tick and the duration and fills the bar. Every later call returns the remaining share in percent and callers close their prompt when it returns 0.",
+  "stateVar": "d2_ProgressBarStartTick, d2_ProgressBarTotalDuration",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_group.c",
+      "function": "d2_UpdateProgressBar",
+      "module": "GOLDTL",
+      "va": "0x004e6e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_GameTicks."
+    },
+    {
+      "name": "total",
+      "role": "input",
+      "type": "int",
+      "init": 1500,
+      "doc": "Duration argument of the reset call in ticks. Callers pass 1500 (0x5dc) or cut_TurnDurationTicks * 75."
+    },
+    {
+      "name": "startTick",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "d2_ProgressBarStartTick."
+    },
+    {
+      "name": "duration",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "doc": "d2_ProgressBarTotalDuration."
+    },
+    {
+      "name": "pct",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Return value, also written to the bar element with range 0..100."
+    }
+  ],
+  "events": [
+    {
+      "id": "reset",
+      "label": "d2_UpdateProgressBar(h, total, 1)",
+      "doc": "A timed prompt starts and gives the player a fixed time to decide."
+    },
+    {
+      "id": "poll",
+      "label": "d2_UpdateProgressBar(h, 0, 0)",
+      "doc": "The open prompt asks how much time is left."
+    }
+  ],
+  "initial": "unarmed",
+  "states": [
+    {
+      "id": "unarmed",
+      "label": "Not started",
+      "doc": "The globals hold the values of the previous countdown."
+    },
+    {
+      "id": "running",
+      "label": "Counting down",
+      "doc": "The last call returned a value above 0."
+    },
+    {
+      "id": "expired",
+      "label": "Expired",
+      "doc": "pct is 0. The caller treats this as timeout."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "running",
+      "event": "reset",
+      "actions": [
+        "startTick = now",
+        "duration = total",
+        "pct = 100"
+      ],
+      "calls": [
+        "d2_SetElementEnabled",
+        "d2_SetElementValue"
+      ],
+      "doc": "A timed prompt starts and the player sees a full time bar. Stores the tick and the duration, disables the bar element for input and shows 100.",
+      "src": "d2_group.c:52"
+    },
+    {
+      "from": "running",
+      "to": "expired",
+      "event": "poll",
+      "guard": "max(100 - (now - startTick) * 100 / duration, 0) == 0",
+      "actions": [
+        "pct = 0"
+      ],
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "src": "d2_group.c:62",
+      "doc": "The elapsed ticks reached the duration: the poll returns 0."
+    },
+    {
+      "from": "running",
+      "to": "running",
+      "event": "poll",
+      "actions": [
+        "pct = max(100 - (now - startTick) * 100 / duration, 0)"
+      ],
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "doc": "pct = (1 - elapsed / duration) * 100, truncated, not below 0.",
+      "src": "d2_group.c:58"
+    },
+    {
+      "from": "expired",
+      "to": "expired",
+      "event": "poll",
+      "actions": [
+        "pct = 0"
+      ],
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "src": "d2_group.c:62",
+      "doc": "Later polls keep returning 0."
+    },
+    {
+      "from": "unarmed",
+      "to": "unarmed",
+      "event": "poll",
+      "calls": [
+        "d2_SetElementValue"
+      ],
+      "doc": "A poll without a reset computes from the previous countdown's globals.",
+      "src": "d2_group.c:58"
+    }
+  ],
+  "notes": [
+    "The game computes the percentage in float and truncates. The model uses integer arithmetic, which can differ by one near a step.",
+    "There is one start tick and one duration for the whole client, so two timed prompts cannot count independently.",
+    "Same code in GOLD (0x004e53e0) and GOLDDETL (0x004d35c0)."
+  ]
+}

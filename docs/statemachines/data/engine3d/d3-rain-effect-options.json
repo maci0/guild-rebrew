@@ -1,0 +1,205 @@
+{
+  "id": "d3-rain-effect-options",
+  "title": "Rain effect option list",
+  "level": 3,
+  "parent": "d3-weather-sky-blend",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "d3_SetRainEffectOptions reads optionCount entries from its variable arguments. Opcode 0 sets the drop count at once, 1 starts a count transition, 2 starts a wind and size transition. Negative and larger opcodes are skipped without consuming operands. Opcodes 0 and 1 first grow the drop list when the requested count reaches the capacity.",
+  "sources": [
+    {
+      "function": "d3_SetRainEffectOptions",
+      "file": "src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c",
+      "module": "GOLDTL",
+      "va": "0x00415510",
+      "basis": "source"
+    },
+    {
+      "function": "d3_SetRainEffectOptions",
+      "file": "src/Develop/Units/m_alloc/GOLD.d3_SetRainEffectOptions.c",
+      "module": "GOLD",
+      "va": "0x00413d30",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "op",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 3,
+      "values": {
+        "-1": "negative (ignored)",
+        "0": "set count",
+        "1": "count transition",
+        "2": "wind and size",
+        "3": "other (ignored)"
+      },
+      "doc": "Option code read from the argument list. It says which property of the weather effect the caller wants to change."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 300,
+      "min": 0,
+      "doc": "First value after the option code, for the count options the wanted number of particles."
+    },
+    {
+      "name": "alloc_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "m_alloc for the grown list succeeded."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Number of particles currently simulated and drawn (effect +0x00)."
+    },
+    {
+      "name": "cap",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Allocated size of the particle list (effect +0x04). A request at or above it grows the list."
+    },
+    {
+      "name": "count_from",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Particle count at the start of a running count transition (effect +0x08)."
+    },
+    {
+      "name": "count_to",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Particle count the transition is heading for (effect +0x0c)."
+    }
+  ],
+  "events": [
+    {
+      "id": "option",
+      "label": "next option entry",
+      "doc": "One entry of the argument list."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between entries",
+      "doc": "Waiting for the next entry of the option list."
+    },
+    {
+      "id": "route",
+      "label": "Opcode",
+      "kind": "choice",
+      "doc": "The opcode of the entry selects what is changed."
+    },
+    {
+      "id": "grow",
+      "label": "Capacity check",
+      "kind": "choice",
+      "doc": "A count request is compared with the room in the drop list."
+    },
+    {
+      "id": "apply-count",
+      "label": "Apply count",
+      "kind": "choice",
+      "doc": "The list is large enough. The count is now set at once or as a transition."
+    },
+    {
+      "id": "aborted",
+      "label": "Aborted",
+      "doc": "The change could not be applied because memory ran out. Allocation failed. The function returns and the remaining entries are dropped."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "route",
+      "event": "option",
+      "src": "d3_SetRainEffectOptions.c:64",
+      "doc": "The next change to the rain is read from the option list."
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "op < 0 || op > 2",
+      "src": "d3_SetRainEffectOptions.c:65",
+      "doc": "Unknown opcodes are ignored."
+    },
+    {
+      "from": "route",
+      "to": "idle",
+      "guard": "op == 2",
+      "doc": "The entry sets new wind and drop size targets that are reached after the given time. Three operands: size_start = a / 1000, size_end = b / 1000, the wind end values become the wind start values, and the tick pair +0x38, +0x3c is set to +0x2c and +0x2c + c.",
+      "src": "d3_SetRainEffectOptions.c:67"
+    },
+    {
+      "from": "route",
+      "to": "grow",
+      "src": "d3_SetRainEffectOptions.c:77",
+      "doc": "The entry changes the number of rain drops."
+    },
+    {
+      "from": "grow",
+      "to": "aborted",
+      "guard": "value >= cap && !alloc_ok",
+      "src": "d3_SetRainEffectOptions.c:80",
+      "doc": "More drops are wanted than fit and no memory is available, so the whole call gives up."
+    },
+    {
+      "from": "grow",
+      "to": "apply-count",
+      "guard": "value >= cap",
+      "actions": [
+        "cap = value + 100"
+      ],
+      "calls": [
+        "m_alloc",
+        "m_FreeTracked",
+        "rand"
+      ],
+      "src": "d3_SetRainEffectOptions.c:78",
+      "doc": "More drops are wanted than fit, so the list is enlarged with 100 spare places and filled with new random drops."
+    },
+    {
+      "from": "grow",
+      "to": "apply-count",
+      "src": "d3_SetRainEffectOptions.c:102",
+      "doc": "The requested number fits into the existing list."
+    },
+    {
+      "from": "apply-count",
+      "to": "idle",
+      "guard": "op == 0",
+      "actions": [
+        "count = value"
+      ],
+      "src": "d3_SetRainEffectOptions.c:103",
+      "doc": "The rain switches to the new number of drops immediately."
+    },
+    {
+      "from": "apply-count",
+      "to": "idle",
+      "actions": [
+        "count_from = count",
+        "count_to = value"
+      ],
+      "doc": "The rain gets heavier or lighter gradually from the current number of drops to the requested one. Start tick +0x30 = +0x2c, end tick +0x34 = +0x2c + the second operand.",
+      "src": "d3_SetRainEffectOptions.c:106"
+    }
+  ],
+  "notes": [
+    "GOLD.d3_SetRainEffectOptions.c is the same body with an int* first parameter.",
+    "Field names in the Rain struct of the C file are inferred. Offsets are given where the names could mislead."
+  ]
+}

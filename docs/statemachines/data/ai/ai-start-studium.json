@@ -1,0 +1,271 @@
+{
+  "id": "ai-start-studium",
+  "title": "AI method 0x3b Studium (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x3b: send a child to university (Studium). It picks the living child with a profession and the highest profession type, rates three study offers and needs ten times the tuition in the treasury.",
+  "sources": [
+    {
+      "function": "ai_StartStudium",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartStudium.c",
+      "module": "GOLDTL",
+      "va": "0x004a0e20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "selection_mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "parent_method",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument. Must be 0."
+    },
+    {
+      "name": "partner_blocks",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Actor is not kind 5 and the record at +0x5c is in state 5, 6 or 7, or has gender byte 0 and gm_IsNpcEntityState != 0."
+    },
+    {
+      "name": "student_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A child at +0x68 is alive, has an occupation code and lacks flag 0x10000 at +0x1c8."
+    },
+    {
+      "name": "rnd2",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 1,
+      "doc": "gm_RandomMod(2): nonzero picks the offer with the highest ratio, zero the lowest."
+    },
+    {
+      "name": "tuition",
+      "role": "input",
+      "type": "int",
+      "init": 500,
+      "doc": "Tuition cost of the chosen offer."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 10000,
+      "doc": "gm_GetSeasonTreasury(actor, active town)."
+    },
+    {
+      "name": "pick_rule",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 = highest stat ratio, 2 = lowest stat ratio."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartStudium. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartStudium()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-partner",
+      "label": "Partner record allows it?",
+      "kind": "choice",
+      "doc": "For a person the partner record at +0x5c is checked: certain partner states block family decisions."
+    },
+    {
+      "id": "c-student",
+      "label": "Student found?",
+      "kind": "choice",
+      "doc": "Among the children the one with a profession and the highest profession type is sent to study."
+    },
+    {
+      "id": "c-offer",
+      "label": "Rate the three offers",
+      "doc": "Ratio per offer: student stat / max(profession stat, 1) for the stat and the goal stat, summed.",
+      "kind": "choice"
+    },
+    {
+      "id": "c-cost",
+      "label": "Treasury >= 10 * tuition?",
+      "kind": "choice",
+      "doc": "The family wants ten times the tuition in its treasury."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x3b)",
+      "value": "0x3b",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartStudium.c:41",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartStudium.c:41",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartStudium.c:41",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "selection_mode != 0 || parent_method != 0",
+      "returns": "0",
+      "src": "ai_StartStudium.c:58",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-partner",
+      "src": "ai_StartStudium.c:58",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-partner",
+      "to": "rejected",
+      "guard": "partner_blocks",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_IsNpcEntityState"
+      ],
+      "returns": "0",
+      "src": "ai_StartStudium.c:67",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-partner",
+      "to": "c-student",
+      "src": "ai_StartStudium.c:67",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-student",
+      "to": "rejected",
+      "guard": "!student_found",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "returns": "0",
+      "src": "ai_StartStudium.c:84",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-student",
+      "to": "c-offer",
+      "calls": [
+        "gm_CalcStudiumOffers",
+        "gm_GetStatRecord",
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartStudium.c:87",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-offer",
+      "to": "c-cost",
+      "guard": "rnd2 != 0",
+      "actions": [
+        "pick_rule = 1"
+      ],
+      "src": "ai_StartStudium.c:98",
+      "doc": "The coin flip selects the course that builds on the student's strongest stats."
+    },
+    {
+      "from": "c-offer",
+      "to": "c-cost",
+      "actions": [
+        "pick_rule = 2"
+      ],
+      "src": "ai_StartStudium.c:104",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-cost",
+      "to": "rejected",
+      "guard": "treasury < tuition * 10",
+      "calls": [
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartStudium.c:111",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-cost",
+      "to": "selected",
+      "actions": [
+        "ret = 0x3b"
+      ],
+      "returns": "0x3b",
+      "doc": "The family will send the child to university. request = {type 7, student id, tuition}, details = {type 0xe, stat id, goal stat id}.",
+      "src": "ai_StartStudium.c:115"
+    }
+  ],
+  "notes": [
+    "The C file annotates only GOLDDETL; functions.tsv lists GOLD 0x004a13e0 and GOLDTL 0x004a0e20 with status RELOC."
+  ]
+}

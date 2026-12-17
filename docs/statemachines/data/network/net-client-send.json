@@ -1,0 +1,190 @@
+{
+  "id": "net-client-send",
+  "title": "Client command send (nt_FlushSend)",
+  "level": 3,
+  "parent": "net-client-connection",
+  "subsystem": "network",
+  "kind": "fsm",
+  "summary": "Sends the command that nt_SendBuffer points to. A partial send keeps the buffer and the offset, a complete send counts the command and clears nt_SendBuffer so that the command layer can hand over the next one.",
+  "stateVar": "nt_SendBuffer, nt_SendOffset",
+  "sources": [
+    {
+      "file": "src/Develop/Units/net/nt_FlushSend.c",
+      "function": "nt_FlushSend",
+      "module": "GOLDTL",
+      "va": "0x00421290",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/command/cm_client_request_packets.c",
+      "function": "cm_FlushCommandQueue",
+      "module": "GOLDTL",
+      "va": "0x004c3ff0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": -1,
+      "max": 153,
+      "doc": "Result of send()."
+    },
+    {
+      "name": "len",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": 3,
+      "max": 153,
+      "doc": "Total length, the word at offset 1 of the command."
+    },
+    {
+      "name": "would_block",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "WSAGetLastError() is 10035 (WSAEWOULDBLOCK)."
+    },
+    {
+      "name": "tx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "nt_SendOffset."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Commands sent completely."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "connection alive",
+        "1": "connection gone"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "arm",
+      "label": "Command provided",
+      "doc": "cm_FlushCommandQueue points nt_SendBuffer at the head of its client packet queue (cm_client_request_packets.c:62)."
+    },
+    {
+      "id": "call",
+      "label": "nt_FlushSend()",
+      "doc": "Called from cm_FlushCommandQueue."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Nothing to send",
+      "value": "0",
+      "doc": "No command is on its way to the server."
+    },
+    {
+      "id": "sending",
+      "label": "Sending",
+      "doc": "A command is being written to the socket and may need several calls."
+    },
+    {
+      "id": "closed",
+      "label": "Connection gone",
+      "doc": "The player has lost the connection to the server and no command goes out any more. nt_CloseClientConnection ran. Later calls return 1 because nt_ClientSocket is -1 (nt_FlushSend.c:15).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "Nothing is queued for the server.",
+      "src": "nt_FlushSend.c:18"
+    },
+    {
+      "from": "idle",
+      "to": "sending",
+      "event": "arm",
+      "actions": [
+        "tx = 0"
+      ],
+      "doc": "The next request of the player's client is handed to the network unit.",
+      "src": "cm_client_request_packets.c:62"
+    },
+    {
+      "from": "sending",
+      "to": "sending",
+      "event": "call",
+      "guard": "n == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The socket is full right now. The same bytes are tried again later.",
+      "src": "nt_FlushSend.c:29"
+    },
+    {
+      "from": "sending",
+      "to": "closed",
+      "event": "call",
+      "guard": "n == -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "nt_LogWinsockError",
+        "nt_CloseClientConnection"
+      ],
+      "doc": "A network error is logged and the connection is shut.",
+      "src": "nt_FlushSend.c:32"
+    },
+    {
+      "from": "sending",
+      "to": "idle",
+      "event": "call",
+      "guard": "tx + n == len",
+      "actions": [
+        "tx = 0",
+        "sent++",
+        "ret = 0"
+      ],
+      "calls": [
+        "nt_RecordPacketStats"
+      ],
+      "doc": "The whole command went out and is counted in the statistics.",
+      "src": "nt_FlushSend.c:38"
+    },
+    {
+      "from": "sending",
+      "to": "sending",
+      "event": "call",
+      "actions": [
+        "tx += n",
+        "ret = 0"
+      ],
+      "doc": "Only part of the command went out.",
+      "src": "nt_FlushSend.c:36"
+    }
+  ],
+  "notes": [
+    "cm_FlushCommandQueue (cm_client_request_packets.c:37) first finishes a partly sent command, then hands over queued commands one by one until the queue is empty or a send stays incomplete.",
+    "nt_SentBytes grows by every send result (nt_FlushSend.c:37).",
+    "The server build's nt_Send (net.c:548) has the same flow and is discarded at link time."
+  ]
+}

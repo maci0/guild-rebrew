@@ -1,0 +1,84 @@
+# Round counters advance
+
+Generated from [`data/game-rules/round-counters-advance.json`](../../data/game-rules/round-counters-advance.json). Do not edit.
+
+[Atlas](../../README.md) / [game-rules](README.md) / [All systems of the game](../app/game-systems.md) / [Game rules overview](game-rules-overview.md) / [Rounds, time and weather](map-game-rules-time.md) / [Round change update](round-update.md)
+
+gm_AdvanceRoundCounters runs inside the yearly round update. It shifts five statistic histories by one year, recomputes the tax slots of all 768 persons, applies the faith law and clears the per round counters of all 256 buildings.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/round-counters-advance)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| sequence | 3 (Component) | 6 | 7 |  |
+
+![Round counters advance](../../svg/game-rules/round-counters-advance.svg)
+
+```mermaid
+stateDiagram-v2
+    state "Idle" as s0
+    state "Shift histories" as s1
+    state "Recompute tax slots" as s2
+    state "Faith law" as s3
+    state "Reset building counters" as s4
+    state "Done" as s5
+    [*] --> s0
+    s0 --> s1: call
+    s5 --> s1: call
+    s1 --> s2
+    s2 --> s3: [flag == 1 || flag == 3]
+    s2 --> s4
+    s3 --> s4
+    s4 --> s5
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Idle |  | initial | The step is not running. |  |
+| Shift histories |  | choice | Five 16 entry statistic histories move one place so the newest slot is free for the new year. |  |
+| Recompute tax slots |  | choice | Every person's tax figures for the round are recomputed and the two per round sums in the entity table are cleared. |  |
+| Faith law |  | choice | The law on religion is enforced on the townspeople. | [Faith law tick](faith-law-tick.md) |
+| Reset building counters |  | choice | The yearly counters of every building start again at zero. |  |
+| Done |  | normal | The counter step has finished. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Idle | call |  | Shift histories | The yearly counter step starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
+| 1 | Done | call |  | Shift histories | The counter step of the next round starts. | `batch = 0` |  | `gm_AdvanceRoundCounters.c:47` |
+| 2 | Shift histories | automatic |  | Recompute tax slots | The histories at 0x0091b580 to 0x0091b6d0 are shifted and their newest entry zeroed. Then the taxes of all 768 entity slots are computed; whenever more than 64 commands are queued the queue is flushed. |  | `memcpy` `gm_CalcEntityTaxSlots` `cm_StepCommandQueue` | `gm_AdvanceRoundCounters.c:61` |
+| 3 | Recompute tax slots | automatic | `flag == 1 \|\| flag == 3` | Faith law | With bit 1 of the flag set the faith law runs. The function also collects up to 8 owned buildings of category 7 with their prototype level, but nothing uses that list afterwards. |  | `gm_ApplyFaithLaw` `gm_StartFilteredEntitySearch` `gm_FindNextFilteredEntity` | `gm_AdvanceRoundCounters.c:74` |
+| 4 | Recompute tax slots | automatic |  | Reset building counters | Without bit 1 the faith law step is skipped. |  |  | `gm_AdvanceRoundCounters.c:96` |
+| 5 | Faith law | automatic |  | Reset building counters | The faith law pass is finished. |  |  | `gm_AdvanceRoundCounters.c:96` |
+| 6 | Reset building counters | automatic |  | Done | For all 256 buildings the counter at +0x4d is zeroed. Buildings of type 0x0b to 0x0d also get field +0x69 zeroed. |  |  | `gm_AdvanceRoundCounters.c:98` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `call` | gm_AdvanceRoundCounters(flag) | The round update reaches its counter step. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `flag` | input | int | 3 | 0..3 | Argument. gm_RunRoundUpdate passes 3 at line 216 and 2 at line 254. Bit 1 enables the faith law step. |
+| `batch` | internal | int | 0 | 0..80 | g_6f1b98, commands queued since the last flush of the command queue. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `gm_AdvanceRoundCounters` | C source | RELOC | GOLDTL `0x004fd280` | [`gm_AdvanceRoundCounters.c`](../../../../src/Develop/DieGildeAddOn/game/gm_AdvanceRoundCounters.c) |
+
+## Sub-machines
+
+- [Faith law tick](faith-law-tick.md): gm_ApplyFaithLaw enforces law 2, the law on religion, every fourth game year. With a state religion every adult townsman of the wrong faith is reported for a crime. With free choice of faith, townspeople of low piety switch faith at random.
+
+## Notes
+
+- The meaning of the five history arrays and of the building counter +0x4d was not established here.
+- The building scan at lines 77 to 93 fills two local arrays that are never read.

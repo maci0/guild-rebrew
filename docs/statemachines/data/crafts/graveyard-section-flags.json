@@ -1,0 +1,274 @@
+{
+  "id": "graveyard-section-flags",
+  "title": "Graveyard section activation",
+  "level": 4,
+  "parent": "graveyard-plot-lifecycle",
+  "subsystem": "crafts",
+  "kind": "flags",
+  "summary": "A graveyard record has four section active bytes (+0x18 to +0x1b) for plot types 0 to 3. gv_ActivateSection opens sections 1 to 3. A plot command is only accepted when gv_CheckSlotActive finds the section of its plot type allocated and active.",
+  "stateVar": "graveyard record +0x19, +0x1a, +0x1b",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_ActivateSection",
+      "module": "GOLDTL",
+      "va": "0x004f2c00",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_CheckSlotActive",
+      "module": "GOLDTL",
+      "va": "0x004f15d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Record dword +4, compared with the section number (the graveyard's upgrade level, inferred)."
+    },
+    {
+      "name": "f1",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field of section 1 is allocated (+0xc)."
+    },
+    {
+      "name": "f2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field of section 2 is allocated (+0x10)."
+    },
+    {
+      "name": "f3",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Field of section 3 is allocated (+0x14)."
+    },
+    {
+      "name": "s1",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first extra section of the graveyard (plot type 1) is open; byte +0x19."
+    },
+    {
+      "name": "s2",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The second extra section of the graveyard (plot type 2) is open; byte +0x1a."
+    },
+    {
+      "name": "s3",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The third extra section of the graveyard (plot type 3) is open; byte +0x1b."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of the command: 0 accepted, -7 refused."
+    }
+  ],
+  "events": [
+    {
+      "id": "activate-1",
+      "label": "gv_ActivateSection(type 1)",
+      "doc": "The first extra section of the graveyard (plot type 1) is opened."
+    },
+    {
+      "id": "activate-2",
+      "label": "gv_ActivateSection(type 2)",
+      "doc": "The second extra section of the graveyard (plot type 2) is opened."
+    },
+    {
+      "id": "activate-3",
+      "label": "gv_ActivateSection(type 3)",
+      "doc": "The third extra section of the graveyard (plot type 3) is opened."
+    }
+  ],
+  "initial": "base",
+  "states": [
+    {
+      "id": "base",
+      "label": "Only section 0",
+      "doc": "Only the basic plots can be used."
+    },
+    {
+      "id": "open1",
+      "label": "Section 1 open",
+      "doc": "Plots of type 1 accept commands."
+    },
+    {
+      "id": "open2",
+      "label": "Sections 1 and 2 open",
+      "doc": "Plots of types 1 and 2 accept commands."
+    },
+    {
+      "id": "open3",
+      "label": "Sections 1 to 3 open",
+      "doc": "All plot types accept commands."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "base",
+      "to": "open1",
+      "event": "activate-1",
+      "guard": "f1",
+      "actions": [
+        "s1 = 1",
+        "ret = 0"
+      ],
+      "doc": "The first extra section is opened. Its field must exist.",
+      "src": "friedhof_logic.c:1489"
+    },
+    {
+      "from": "base",
+      "to": "open2",
+      "event": "activate-2",
+      "guard": "f2 && level >= 2",
+      "actions": [
+        "s1 = 1",
+        "s2 = 1",
+        "ret = 0"
+      ],
+      "doc": "Opening section 2 also opens section 1. The graveyard must be at level 2 or higher.",
+      "src": "friedhof_logic.c:1478"
+    },
+    {
+      "from": "open1",
+      "to": "open2",
+      "event": "activate-2",
+      "guard": "f2 && level >= 2",
+      "actions": [
+        "s1 = 1",
+        "s2 = 1",
+        "ret = 0"
+      ],
+      "doc": "Section 2 is opened in addition to section 1.",
+      "src": "friedhof_logic.c:1478"
+    },
+    {
+      "from": "base",
+      "to": "open3",
+      "event": "activate-3",
+      "guard": "f3 && level >= 3",
+      "actions": [
+        "s1 = 1",
+        "s2 = 1",
+        "s3 = 1",
+        "ret = 0"
+      ],
+      "doc": "Opening section 3 opens all three extra sections. The graveyard must be at level 3.",
+      "src": "friedhof_logic.c:1468"
+    },
+    {
+      "from": "open1",
+      "to": "open3",
+      "event": "activate-3",
+      "guard": "f3 && level >= 3",
+      "actions": [
+        "s1 = 1",
+        "s2 = 1",
+        "s3 = 1",
+        "ret = 0"
+      ],
+      "doc": "Section 3 is opened and section 2 with it.",
+      "src": "friedhof_logic.c:1468"
+    },
+    {
+      "from": "open2",
+      "to": "open3",
+      "event": "activate-3",
+      "guard": "f3 && level >= 3",
+      "actions": [
+        "s1 = 1",
+        "s2 = 1",
+        "s3 = 1",
+        "ret = 0"
+      ],
+      "doc": "The last section of the graveyard opens, so plots of every type can be used.",
+      "src": "friedhof_logic.c:1468"
+    },
+    {
+      "from": "base",
+      "to": "base",
+      "event": "activate-1",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 1 has no field yet, so it cannot be opened.",
+      "src": "friedhof_logic.c:1487"
+    },
+    {
+      "from": "base",
+      "to": "base",
+      "event": "activate-2",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 2 has no field or the graveyard level is below 2.",
+      "src": "friedhof_logic.c:1483"
+    },
+    {
+      "from": "open1",
+      "to": "open1",
+      "event": "activate-2",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 2 has no field or the graveyard level is below 2.",
+      "src": "friedhof_logic.c:1483"
+    },
+    {
+      "from": "base",
+      "to": "base",
+      "event": "activate-3",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 3 has no field or the graveyard level is below 3.",
+      "src": "friedhof_logic.c:1473"
+    },
+    {
+      "from": "open1",
+      "to": "open1",
+      "event": "activate-3",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 3 has no field or the graveyard level is below 3.",
+      "src": "friedhof_logic.c:1473"
+    },
+    {
+      "from": "open2",
+      "to": "open2",
+      "event": "activate-3",
+      "actions": [
+        "ret = -7"
+      ],
+      "doc": "Section 3 has no field or the graveyard level is below 3.",
+      "src": "friedhof_logic.c:1473"
+    }
+  ],
+  "notes": [
+    "The handler never clears a flag. Repeated activation of an open section writes the same bytes again; those self loops are omitted.",
+    "A type other than 1, 2 or 3 returns -8. The other error codes are those of graveyard-plot-lifecycle.",
+    "Who sets the section 0 byte (+0x18) was not read (gv_AllocGraveyardField is the likely place).",
+    "Line references point to the client copy of gv_ActivateSection (GOLDTL 0x004f2c00); the SERVER copy precedes it in the file."
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "id": "cm-straftat-record-state",
+  "title": "Straftat (crime) record state",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Each of the 512 crime records is free, open, or claimed by a court trial. Commands 0x22, 0x23 and 0x3c move a record between these states on every client. A claimed record stores the id of the trial Handlung (action) in its state field.",
+  "stateVar": "cm_CrimeRecords[i].state",
+  "sources": [
+    {
+      "function": "cm_ExAddStraftat",
+      "module": "GOLDTL",
+      "va": "0x004c9a10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_UpdateStraftatState",
+      "module": "GOLDTL",
+      "va": "0x004f5d00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_UpdateStraftatState.c"
+    },
+    {
+      "function": "cm_ExUpdateStraftatState",
+      "module": "GOLDTL",
+      "va": "0x004cbda0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateStraftatState.c"
+    },
+    {
+      "function": "cm_RequestUpdateStraftatState",
+      "module": "GOLDTL",
+      "va": "0x004c6040",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_RequestUpdateStraftatState.c"
+    },
+    {
+      "function": "cm_ExRemoveStraftat",
+      "module": "GOLDTL",
+      "va": "0x004c9c30",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExRemoveStraftat.c"
+    },
+    {
+      "function": "gs_RemoveStraftat",
+      "module": "GOLDTL",
+      "va": "0x004f5940",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c"
+    },
+    {
+      "function": "cm_InitCrimeRecords",
+      "module": "GOLDTL",
+      "va": "0x004f6740",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_InitCrimeRecords.c"
+    },
+    {
+      "function": "cm_FindFreeCrimeSlot",
+      "module": "GOLDTL",
+      "va": "0x004f57e0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_FindFreeCrimeSlot.c"
+    },
+    {
+      "function": "cm_PruneCompletedStraftaten",
+      "module": "GOLDTL",
+      "va": "0x004f5830",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_PruneCompletedStraftaten.c"
+    },
+    {
+      "function": "cm_SendAddStraftat",
+      "module": "GOLDTL",
+      "va": "0x004c5820",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_SendAddStraftat.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "force",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument of the remove command."
+    },
+    {
+      "name": "linked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An evidence link owned by the claiming actor names this record and the record's target matches."
+    },
+    {
+      "name": "count",
+      "role": "internal",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Record field 'count' at +0x1a."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Result of gs_RemoveStraftat, or the number of records changed."
+    }
+  ],
+  "events": [
+    {
+      "id": "add",
+      "label": "command 0x22 executes",
+      "doc": "A crime is committed and recorded."
+    },
+    {
+      "id": "claim",
+      "label": "command 0x3c with mode != 0",
+      "doc": "A court trial starts and collects its charges."
+    },
+    {
+      "id": "release",
+      "label": "command 0x3c with mode 0",
+      "doc": "A court trial ends or is cancelled."
+    },
+    {
+      "id": "remove",
+      "label": "command 0x23 executes",
+      "doc": "A crime is to be deleted (expired, pardoned or punished)."
+    },
+    {
+      "id": "init",
+      "label": "cm_InitCrimeRecords()",
+      "doc": "A new game clears the crime list."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 Free slot",
+      "value": "0",
+      "doc": "id, owner_id and target_id are -1."
+    },
+    {
+      "id": "open",
+      "label": "1 Open",
+      "value": "1",
+      "doc": "Recorded and not part of a trial."
+    },
+    {
+      "id": "claimed",
+      "label": "Claimed by a trial",
+      "value": "action id (> 1)",
+      "doc": "state holds the action id passed with the claim."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "open",
+      "event": "add",
+      "actions": [
+        "count = 1"
+      ],
+      "calls": [
+        "cm_FindFreeCrimeSlot",
+        "gm_AddNeighborhoodLawEffect",
+        "gs_AddBeweis"
+      ],
+      "doc": "Somebody commits a crime and it is recorded with culprit and victim, so it can be brought to court. The 0x2d byte record is copied from the packet. cm_SendAddStraftat writes 1 into the state field before sending (cm_SendAddStraftat.c:24).",
+      "src": "command.c:5947"
+    },
+    {
+      "from": "open",
+      "to": "claimed",
+      "event": "claim",
+      "guard": "linked",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "cm_UpdateStraftatState.c:33",
+      "doc": "A trial starts and takes this crime as one of its charges, because the accuser holds evidence for it."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "claim",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "cm_UpdateStraftatState.c:32",
+      "doc": "A trial starts but the accuser has no evidence for this crime. It stays open."
+    },
+    {
+      "from": "claimed",
+      "to": "open",
+      "event": "release",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The trial is over or was cancelled. Its charges become ordinary open crimes again. Every record whose state equals the given action id returns to 1.",
+      "src": "cm_UpdateStraftatState.c:45"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "remove",
+      "guard": "count > 1 && !force",
+      "actions": [
+        "count--",
+        "ret = 2"
+      ],
+      "src": "gs_RemoveStraftat.c:37",
+      "doc": "The same crime was recorded several times. One instance is forgiven and the record stays."
+    },
+    {
+      "from": "open",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_SubtractCrimeGrid",
+        "he_NotifyStraftatExpired"
+      ],
+      "src": "gs_RemoveStraftat.c:59",
+      "doc": "The crime is forgotten: it expired, was pardoned or was dealt with. Its evidence becomes worthless."
+    },
+    {
+      "from": "claimed",
+      "to": "claimed",
+      "event": "remove",
+      "guard": "!force",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "gs_RemoveStraftat.c:40",
+      "doc": "A crime that is being tried cannot be removed in the normal way."
+    },
+    {
+      "from": "claimed",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "count = 0",
+        "ret = 0"
+      ],
+      "calls": [
+        "cm_SubtractCrimeGrid"
+      ],
+      "src": "gs_RemoveStraftat.c:59",
+      "doc": "The crime is removed by force although a trial claimed it, because the trial no longer exists."
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "remove",
+      "actions": [
+        "ret = 3"
+      ],
+      "doc": "A removal names a crime that is already gone. No record with that id.",
+      "src": "gs_RemoveStraftat.c:31"
+    },
+    {
+      "from": "open",
+      "to": "free",
+      "event": "init",
+      "actions": [
+        "count = 0"
+      ],
+      "src": "cm_InitCrimeRecords.c:20",
+      "doc": "A new game starts with an empty crime list."
+    },
+    {
+      "from": "claimed",
+      "to": "free",
+      "event": "init",
+      "actions": [
+        "count = 0"
+      ],
+      "src": "cm_InitCrimeRecords.c:20",
+      "doc": "A new game starts with an empty crime list."
+    }
+  ],
+  "notes": [
+    "cm_ExRemoveStraftat passes results 1, 2 and 3 of gs_RemoveStraftat through unchanged and writes status 1 only for result 0 (cm_ExRemoveStraftat.c:8-19).",
+    "cm_ExUpdateStraftatState reports status 1 when at least one record changed, else 2 (cm_ExUpdateStraftatState.c:11-13).",
+    "gs_RemoveStraftat decrements count first when it is positive, so the simulator's 'count > 1' guard stands for 'count is still nonzero after the decrement'. The initial count of a new record comes from the packet and was not traced; the simulator starts it at 1.",
+    "cm_PruneCompletedStraftaten requests removal of every open record without force and of every claimed record whose action no longer exists with force. After 0x20 requests it steps the command queue until the last one has a status.",
+    "On an offline client cm_ExAddStraftat numbers the record with its own counter. Online it takes the id the server wrote into the packet (command.c:5934-5938).",
+    "Removing a record also clears its evidence links in cm_CrimeEvidenceLinks (gs_RemoveStraftat.c:44-58).",
+    "Callers of the claim: he_StartCourtTrial passes its action id. cut_NotifyProzess and he_ClearEntityActions send the release. Those files belong to other slices."
+  ]
+}

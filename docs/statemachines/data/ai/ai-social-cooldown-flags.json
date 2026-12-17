@@ -1,0 +1,219 @@
+{
+  "id": "ai-social-cooldown-flags",
+  "title": "Social deed cooldown bits (+0x1e8)",
+  "level": 4,
+  "parent": "ai-run-social-methods",
+  "subsystem": "ai",
+  "kind": "flags",
+  "summary": "Three bits of the word at entity +0x1e8 remember that the character recently printed pamphlets (0x100), denounced someone (0x200) or paid a bribe (0x400). The start routines of the same methods read them: a marked character goes on with pamphlets in one of four attempts, and with another denunciation or bribe in one of eight.",
+  "stateVar": "entity +0x1e8",
+  "sources": [
+    {
+      "function": "ai_RunPamphlete",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunPamphlete.c",
+      "module": "GOLDTL",
+      "va": "0x0049ccb0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunAnschwaerzen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunAnschwaerzen.c",
+      "module": "GOLDTL",
+      "va": "0x0049ce90",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunBestechung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c",
+      "module": "GOLDTL",
+      "va": "0x00496ca0",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StartPamphlete",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartPamphlete.c",
+      "module": "GOLDTL",
+      "va": "0x0049cb20",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StartAnschwaerzen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectBestMethod.c",
+      "module": "GOLDTL",
+      "va": "0x0049cd00",
+      "basis": "source"
+    },
+    {
+      "function": "ai_StartBestechung",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartBestechung.c",
+      "module": "GOLDTL",
+      "va": "0x00496810",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bits",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "The three bits of +0x1e8.",
+      "min": 0,
+      "max": 1792
+    },
+    {
+      "name": "roll8",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_RandomMod(8) drawn by the start routine.",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "name": "roll4",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "gm_RandomMod(4) drawn by ai_StartPamphlete.",
+      "min": 0,
+      "max": 3
+    },
+    {
+      "name": "allowed",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The start routine did not stop at the cooldown test."
+    }
+  ],
+  "events": [
+    {
+      "id": "pamphlet-done",
+      "label": "ai_RunPamphlete succeeded",
+      "doc": "Pamphlets were printed."
+    },
+    {
+      "id": "denounce-done",
+      "label": "ai_RunAnschwaerzen succeeded",
+      "doc": "A denunciation was made."
+    },
+    {
+      "id": "bribe-done",
+      "label": "ai_RunBestechung ran",
+      "doc": "A bribe was paid."
+    },
+    {
+      "id": "plan-pamphlet",
+      "label": "ai_StartPamphlete()",
+      "doc": "The selector asks whether pamphlets can be planned."
+    },
+    {
+      "id": "plan-denounce",
+      "label": "ai_StartAnschwaerzen()",
+      "doc": "The selector asks whether a denunciation can be planned."
+    },
+    {
+      "id": "plan-bribe",
+      "label": "ai_StartBestechung()",
+      "doc": "The selector asks whether a bribe can be planned."
+    }
+  ],
+  "initial": "clean",
+  "states": [
+    {
+      "id": "clean",
+      "label": "No such deed yet",
+      "doc": "None of the three bits is set; nothing holds the character back."
+    },
+    {
+      "id": "marked",
+      "label": "Marked by an earlier deed",
+      "doc": "At least one bit is set. The character hesitates before repeating the deed whose bit is set."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "pamphlet-done",
+      "actions": [
+        "bits |= 0x100"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The character is remembered as a pamphleteer.",
+      "src": "ai_RunPamphlete.c:12"
+    },
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "denounce-done",
+      "actions": [
+        "bits |= 0x200"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The character is remembered as a denouncer.",
+      "src": "ai_RunAnschwaerzen.c:10"
+    },
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "bribe-done",
+      "actions": [
+        "bits |= 0x400"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The character is remembered as a briber.",
+      "src": "ai_RunBestechung.c:52"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "plan-pamphlet",
+      "actions": [
+        "allowed = (bits & 0x100) == 0 || roll4 == 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A recent pamphleteer goes on only when the roll is 0 (1 in 4).",
+      "src": "ai_StartPamphlete.c:35"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "plan-denounce",
+      "actions": [
+        "allowed = (bits & 0x200) == 0 || roll8 == 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A denouncer tries again only when the roll is 0 (1 in 8).",
+      "src": "ai_SelectBestMethod.c:290"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "plan-bribe",
+      "actions": [
+        "allowed = (bits & 0x400) == 0 || roll8 == 0"
+      ],
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "doc": "A briber tries again only when the roll is 0 (1 in 8).",
+      "src": "ai_StartBestechung.c:51"
+    }
+  ],
+  "notes": [
+    "No code that clears these bits was found. The round change (gm_RunRoundUpdate) resets the words at +0x1c8 and +0x1cc but not +0x1e8, and no cm_RequestChangeBits call clears bits there, so the bits appear to last for the rest of the character's life. A write through another view of the record was not ruled out.",
+    "ai_StartCannonTower sets bit 0x80000000 of the same word (ai_StartCannonTower.c:80)."
+  ]
+}

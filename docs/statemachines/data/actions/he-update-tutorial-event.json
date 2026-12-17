@@ -1,0 +1,201 @@
+{
+  "id": "he-update-tutorial-event",
+  "title": "Tutorial event action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 135. Opens the tutorial main dialog, runs the tutorial step machine of the UI until it reports the end, then cleans up and leaves the game loop. The handler only works while the world HUD is active.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_UpdateTutorialEvent.c",
+      "function": "he_UpdateTutorialEvent",
+      "module": "GOLDTL",
+      "va": "0x0055af40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartTutorialEvent.c",
+      "function": "he_StartTutorialEvent",
+      "module": "GOLDTL",
+      "va": "0x0055af10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bind_failed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_BindTutorialAction returns nonzero in the start handler."
+    },
+    {
+      "name": "in_hud",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud is nonzero."
+    },
+    {
+      "name": "open_ret",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_OpenTutorialMainDialog returns nonzero."
+    },
+    {
+      "name": "tutorial_done",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_StepTutorialStateMachine returns nonzero."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "start handler",
+      "doc": "The start handler runs once when the record is created."
+    },
+    {
+      "id": "step",
+      "label": "handler call",
+      "doc": "One call of the run handler, made when the due time at +0x52 is reached."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "The action record exists but its start handler has not run yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Open tutorial dialog",
+      "value": "0",
+      "doc": "The tutorial is about to begin. The next call in the world view opens the tutorial main dialog."
+    },
+    {
+      "id": "s1",
+      "label": "1 Run tutorial steps",
+      "value": "1",
+      "doc": "Each call runs d2_StepTutorialStateMachine once."
+    },
+    {
+      "id": "s2",
+      "label": "2 Clean up and exit",
+      "value": "2",
+      "doc": "The tutorial is finished or was declined. The game tears the tutorial down and leaves the running game."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The tutorial is over or could not be started. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "freed",
+      "event": "start",
+      "guard": "bind_failed",
+      "calls": [
+        "d2_BindTutorialAction",
+        "he_FreeAction"
+      ],
+      "src": "he_StartTutorialEvent.c:12",
+      "doc": "The tutorial UI is already bound to another action, so this second tutorial record is discarded."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "calls": [
+        "d2_BindTutorialAction"
+      ],
+      "src": "he_StartTutorialEvent.c:15",
+      "doc": "The tutorial UI is bound to this record and the tutorial can start."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!in_hud",
+      "src": "he_UpdateTutorialEvent.c:15",
+      "doc": "The player is not in the world view, so the tutorial dialog is not opened yet."
+    },
+    {
+      "from": "s0",
+      "to": "s2",
+      "event": "step",
+      "guard": "open_ret",
+      "calls": [
+        "d2_OpenTutorialMainDialog"
+      ],
+      "doc": "The tutorial dialog ended with a nonzero result, so no lessons are run and the tutorial is closed. action_state = (ret != 0) + 1, here 2. What the result stands for is not visible here.",
+      "src": "he_UpdateTutorialEvent.c:30"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "calls": [
+        "d2_OpenTutorialMainDialog"
+      ],
+      "src": "he_UpdateTutorialEvent.c:30",
+      "doc": "The main dialog reported 0, which the code treats as go on: the guided tutorial steps begin. The exact meaning of the dialog result is not visible here."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "step",
+      "guard": "!in_hud || !tutorial_done",
+      "calls": [
+        "d2_StepTutorialStateMachine"
+      ],
+      "src": "he_UpdateTutorialEvent.c:25",
+      "doc": "The tutorial lesson is still in progress (or the world view is not active)."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "step",
+      "calls": [
+        "d2_StepTutorialStateMachine"
+      ],
+      "src": "he_UpdateTutorialEvent.c:26",
+      "doc": "The tutorial step machine reports that the last lesson is done."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "step",
+      "guard": "!in_hud",
+      "src": "he_UpdateTutorialEvent.c:15",
+      "doc": "The player is not in the world view, so the exit waits."
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "d2_CleanupTutorialAction",
+        "d2_ResetTutorialStep",
+        "he_FreeAction",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The tutorial is closed and the player leaves the running game. main_ExitGameLoopFlag is set and the frame handler switched to main_RunGameLoop.",
+      "src": "he_UpdateTutorialEvent.c:20"
+    }
+  ],
+  "notes": [
+    "The handler has no case for -1 or -2; a cancelled tutorial record is not freed here.",
+    "d2_StepTutorialStateMachine is a UI state machine outside this slice.",
+    "The source file carries an ADDRESS annotation for GOLDDETL only; functions.tsv lists GOLDTL 0x0055af40 as RELOC.",
+    "Registered in he_RegisterEventHandlers.c:295."
+  ]
+}

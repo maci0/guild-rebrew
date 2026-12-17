@@ -1,0 +1,739 @@
+{
+  "id": "privilege-dispatch",
+  "title": "Privileg handler dispatch",
+  "level": 2,
+  "parent": "map-game-rules-law",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Routes a Privileg (privilege of rank, office or title) request to one of 58 handlers by index. gm_CheckPrivilege validates the index and the entity, then calls gm_PrivilegeHandlers[index] and returns its result code.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
+      "function": "gm_CheckPrivilege",
+      "module": "GOLDTL",
+      "va": "0x004fa5b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_CheckPrivilege.c",
+      "function": "gm_PrivilegeHandlers",
+      "module": "GOLDTL",
+      "va": "0x00690478",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "index",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 63,
+      "doc": "Privilege index, first argument."
+    },
+    {
+      "name": "entity_null",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Second argument (entity record) is null."
+    },
+    {
+      "name": "entity_kind",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 22,
+      "doc": "Entity kind byte at +2. 6 is the local player."
+    },
+    {
+      "name": "handler_ret",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "values": {
+        "1": "not available",
+        "2": "available",
+        "9": "already used",
+        "10": "available by proxy"
+      },
+      "doc": "Result code of the handler: 1 not available, 2 available, 9 blocked because the person is being blackmailed, 10 available through a blackmailed person, plus action bits."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned by gm_CheckPrivilege."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "gm_CheckPrivilege(index, entity, request)",
+      "doc": "A caller asks whether a person holds a privilege, or asks to use it."
+    },
+    {
+      "id": "handler-returns",
+      "label": "handler returns",
+      "doc": "The selected handler finished."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No privilege request is being processed."
+    },
+    {
+      "id": "validate",
+      "label": "Validate index and entity",
+      "doc": "Checks that the privilege number exists and that the entity is a person who can hold privileges.",
+      "kind": "choice"
+    },
+    {
+      "id": "handler",
+      "label": "Handler runs",
+      "doc": "One of the 58 table entries runs. Most follow the request protocol in privilege-request.",
+      "machine": "privilege-request"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "validate",
+      "event": "check",
+      "doc": "The privilege menu, an AI routine or an office screen asks about one privilege of one person.",
+      "src": "gm_CheckPrivilege.c:8"
+    },
+    {
+      "from": "validate",
+      "to": "idle",
+      "guard": "index >= 0x3a",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "doc": "The index is outside the 58 known privileges. Code 0x40 tells the caller the request itself was invalid.",
+      "src": "gm_CheckPrivilege.c:10"
+    },
+    {
+      "from": "validate",
+      "to": "idle",
+      "guard": "entity_null",
+      "actions": [
+        "ret = 0x40"
+      ],
+      "doc": "No person was passed. The request is rejected as invalid with code 0x40.",
+      "src": "gm_CheckPrivilege.c:13"
+    },
+    {
+      "from": "validate",
+      "to": "idle",
+      "guard": "entity_kind >= 0xa",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Entity kinds of 10 and above are not persons who can hold privileges, so the answer is 1, not available.",
+      "src": "gm_CheckPrivilege.c:16"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 0",
+      "calls": [
+        "gm_HandleCourtshipCommand"
+      ],
+      "doc": "Privilege 0 (table slot 0x00) is decided by gm_HandleCourtshipCommand. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690478"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 1",
+      "calls": [
+        "gm_HandleRankBelow3Privilege"
+      ],
+      "doc": "Privilege 1 (table slot 0x01) is decided by gm_HandleRankBelow3Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069047c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 2",
+      "calls": [
+        "he_HandleMedicusRequest"
+      ],
+      "doc": "Privilege 2 (table slot 0x02) is decided by he_HandleMedicusRequest. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690480"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 3",
+      "calls": [
+        "he_HandleBeweiseSichtenRequest"
+      ],
+      "doc": "Privilege 3 (table slot 0x03) is decided by he_HandleBeweiseSichtenRequest. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690484"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 4",
+      "calls": [
+        "he_HandleErpressungRequest"
+      ],
+      "doc": "Privilege 4 (table slot 0x04) is decided by he_HandleErpressungRequest. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690488"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 5",
+      "calls": [
+        "gm_CheckPrivRank3Building"
+      ],
+      "doc": "Privilege 5 (table slot 0x05) is decided by gm_CheckPrivRank3Building. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069048c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 6",
+      "calls": [
+        "gm_HandleChooseProfessionCommand"
+      ],
+      "doc": "Privilege 6 (table slot 0x06) is decided by gm_HandleChooseProfessionCommand. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690490"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 7",
+      "calls": [
+        "gm_HandleIntimidationPrivilege"
+      ],
+      "doc": "Privilege 7 (table slot 0x07) is decided by gm_HandleIntimidationPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690494"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 8",
+      "calls": [
+        "gm_HandleDuelChallengeCommand"
+      ],
+      "doc": "Privilege 8 (table slot 0x08) is decided by gm_HandleDuelChallengeCommand. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690498"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 9",
+      "calls": [
+        "gm_HandleResidence3Privilege"
+      ],
+      "doc": "Privilege 9 (table slot 0x09) is decided by gm_HandleResidence3Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069049c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 10",
+      "calls": [
+        "gm_HandleSkill3Rank4Privilege"
+      ],
+      "doc": "Privilege 10 (table slot 0x0a) is decided by gm_HandleSkill3Rank4Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904a0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 11",
+      "calls": [
+        "gm_CheckPrivRank4Credit"
+      ],
+      "doc": "Privilege 11 (table slot 0x0b) is decided by gm_CheckPrivRank4Credit. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904a4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 12",
+      "calls": [
+        "gm_HandleRank5DomizilPrivilege"
+      ],
+      "doc": "Privilege 12 (table slot 0x0c) is decided by gm_HandleRank5DomizilPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904a8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 13",
+      "calls": [
+        "gm_HandleSkill3Rank5Privilege"
+      ],
+      "doc": "Privilege 13 (table slot 0x0d) is decided by gm_HandleSkill3Rank5Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904ac"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 14",
+      "calls": [
+        "he_HandleDivorceRequest"
+      ],
+      "doc": "Privilege 14 (table slot 0x0e) is decided by he_HandleDivorceRequest. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904b0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 15",
+      "calls": [
+        "gm_HandleLoanCapRank6Privilege"
+      ],
+      "doc": "Privilege 15 (table slot 0x0f) is decided by gm_HandleLoanCapRank6Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904b4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 16",
+      "calls": [
+        "gm_CheckPrivRank6Courtship"
+      ],
+      "doc": "Privilege 16 (table slot 0x10) is decided by gm_CheckPrivRank6Courtship. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904b8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 17",
+      "calls": [
+        "gm_HandleOfficeIncomePrivilege"
+      ],
+      "doc": "Privilege 17 (table slot 0x11) is decided by gm_HandleOfficeIncomePrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904bc"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 18",
+      "calls": [
+        "gm_HandleAbsetzenPrivilege"
+      ],
+      "doc": "Privilege 18 (table slot 0x12) is decided by gm_HandleAbsetzenPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904c0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 19",
+      "calls": [
+        "gm_HandlePrimaryLawPrivilege"
+      ],
+      "doc": "Privilege 19 (table slot 0x13) is decided by gm_HandlePrimaryLawPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904c4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 20",
+      "calls": [
+        "gm_HandleSecondaryLawPrivilege"
+      ],
+      "doc": "Privilege 20 (table slot 0x14) is decided by gm_HandleSecondaryLawPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904c8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 21",
+      "calls": [
+        "gm_HandleOffice0x0bPrivilege"
+      ],
+      "doc": "Privilege 21 (table slot 0x15) is decided by gm_HandleOffice0x0bPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904cc"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 22",
+      "calls": [
+        "gm_HandleTrialImmunityPrivilege"
+      ],
+      "doc": "Privilege 22 (table slot 0x16) is decided by gm_HandleTrialImmunityPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904d0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 23",
+      "calls": [
+        "gm_HandlePrivilegeSlot23"
+      ],
+      "doc": "Privilege 23 (table slot 0x17) is decided by gm_HandlePrivilegeSlot23. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904d4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 24",
+      "calls": [
+        "gm_HandlePrivilege24"
+      ],
+      "doc": "Privilege 24 (table slot 0x18) is decided by gm_HandlePrivilege24. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904d8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 25",
+      "calls": [
+        "gm_HandlePrivilege25"
+      ],
+      "doc": "Privilege 25 (table slot 0x19) is decided by gm_HandlePrivilege25. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904dc"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 26",
+      "calls": [
+        "gm_HandleImperialRankPrivilege"
+      ],
+      "doc": "Privilege 26 (table slot 0x1a) is decided by gm_HandleImperialRankPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904e0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 27",
+      "calls": [
+        "gm_HandleOfficeAppealPrivilege"
+      ],
+      "doc": "Privilege 27 (table slot 0x1b) is decided by gm_HandleOfficeAppealPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904e4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 28",
+      "calls": [
+        "gm_HandleBecircenPrivilege"
+      ],
+      "doc": "Privilege 28 (table slot 0x1c) is decided by gm_HandleBecircenPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904e8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 29",
+      "calls": [
+        "gm_HandleGegenspionagePrivilege"
+      ],
+      "doc": "Privilege 29 (table slot 0x1d) is decided by gm_HandleGegenspionagePrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904ec"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 30",
+      "calls": [
+        "gm_HandleKerkermeisterPrivilege"
+      ],
+      "doc": "Privilege 30 (table slot 0x1e) is decided by gm_HandleKerkermeisterPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904f0"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 31",
+      "calls": [
+        "gm_HandleKerkermeisterSecondaryPrivilege"
+      ],
+      "doc": "Privilege 31 (table slot 0x1f) is decided by gm_HandleKerkermeisterSecondaryPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904f4"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 32",
+      "calls": [
+        "gm_HandlePrivilegeSlot32"
+      ],
+      "doc": "Privilege 32 (table slot 0x20) is decided by gm_HandlePrivilegeSlot32. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904f8"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 33",
+      "calls": [
+        "gm_HandleUnterschlagungPrivilege"
+      ],
+      "doc": "Privilege 33 (table slot 0x21) is decided by gm_HandleUnterschlagungPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x006904fc"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 34",
+      "calls": [
+        "gm_HandleBaumeisterPrivilege"
+      ],
+      "doc": "Privilege 34 (table slot 0x22) is decided by gm_HandleBaumeisterPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690500"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 35",
+      "calls": [
+        "gm_HandleBuergermeisterPrivilege"
+      ],
+      "doc": "Privilege 35 (table slot 0x23) is decided by gm_HandleBuergermeisterPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690504"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 36",
+      "calls": [
+        "gm_HandleSeniorGegenspionagePrivilege"
+      ],
+      "doc": "Privilege 36 (table slot 0x24) is decided by gm_HandleSeniorGegenspionagePrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690508"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 37",
+      "calls": [
+        "lb_ExPlayerRecordBroadcast"
+      ],
+      "doc": "Privilege 37 (table slot 0x25) is decided by lb_ExPlayerRecordBroadcast. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069050c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 38",
+      "calls": [
+        "gm_HandleSpionageDurationPrivilege"
+      ],
+      "doc": "Privilege 38 (table slot 0x26) is decided by gm_HandleSpionageDurationPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690510"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 39",
+      "calls": [
+        "gm_HandleDrainTargetApPrivilege"
+      ],
+      "doc": "Privilege 39 (table slot 0x27) is decided by gm_HandleDrainTargetApPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690514"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 40",
+      "calls": [
+        "gm_ObjExpelWorker"
+      ],
+      "doc": "Privilege 40 (table slot 0x28) is decided by gm_ObjExpelWorker. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690518"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 41",
+      "calls": [
+        "gm_DispatchBekehrenAction"
+      ],
+      "doc": "Privilege 41 (table slot 0x29) is decided by gm_DispatchBekehrenAction. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069051c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 42",
+      "calls": [
+        "gm_HandleFriedenStiftenPrivilege"
+      ],
+      "doc": "Privilege 42 (table slot 0x2a) is decided by gm_HandleFriedenStiftenPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690520"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 43",
+      "calls": [
+        "gm_HandleAbbittePrivilege"
+      ],
+      "doc": "Privilege 43 (table slot 0x2b) is decided by gm_HandleAbbittePrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690524"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 44",
+      "calls": [
+        "gm_DispatchCourtTrialAction"
+      ],
+      "doc": "Privilege 44 (table slot 0x2c) is decided by gm_DispatchCourtTrialAction. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690528"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 45",
+      "calls": [
+        "gm_HandleWunderPrivilege"
+      ],
+      "doc": "Privilege 45 (table slot 0x2d) is decided by gm_HandleWunderPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069052c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 46",
+      "calls": [
+        "gm_CheckPriv46Rank7"
+      ],
+      "doc": "Privilege 46 (table slot 0x2e) is decided by gm_CheckPriv46Rank7. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690530"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 47",
+      "calls": [
+        "gm_HandleRank8Privilege"
+      ],
+      "doc": "Privilege 47 (table slot 0x2f) is decided by gm_HandleRank8Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690534"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 48",
+      "calls": [
+        "gm_HandleRank9Privilege"
+      ],
+      "doc": "Privilege 48 (table slot 0x30) is decided by gm_HandleRank9Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690538"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 49",
+      "calls": [
+        "gm_HandleOfficeSupportPrivilege"
+      ],
+      "doc": "Privilege 49 (table slot 0x31) is decided by gm_HandleOfficeSupportPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069053c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 50",
+      "calls": [
+        "gm_DispatchVerhoerAction"
+      ],
+      "doc": "Privilege 50 (table slot 0x32) is decided by gm_DispatchVerhoerAction. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690540"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 51",
+      "calls": [
+        "gm_HandlePrivilege51"
+      ],
+      "doc": "Privilege 51 (table slot 0x33) is decided by gm_HandlePrivilege51. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690544"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 52",
+      "calls": [
+        "gm_HandlePrivilege52"
+      ],
+      "doc": "Privilege 52 (table slot 0x34) is decided by gm_HandlePrivilege52. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690548"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 53",
+      "calls": [
+        "gm_HandleVerhoerPrivilege"
+      ],
+      "doc": "Privilege 53 (table slot 0x35) is decided by gm_HandleVerhoerPrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069054c"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 54",
+      "calls": [
+        "gm_HandleHighRolePrivilege"
+      ],
+      "doc": "Privilege 54 (table slot 0x36) is decided by gm_HandleHighRolePrivilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690550"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 55",
+      "calls": [
+        "gm_HandleVerhoerMode2Privilege"
+      ],
+      "doc": "Privilege 55 (table slot 0x37) is decided by gm_HandleVerhoerMode2Privilege. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690554"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 56",
+      "calls": [
+        "gm_HandlePrivilegeSlot56"
+      ],
+      "doc": "Privilege 56 (table slot 0x38) is decided by gm_HandlePrivilegeSlot56. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x00690558"
+    },
+    {
+      "from": "validate",
+      "to": "handler",
+      "guard": "index == 57",
+      "calls": [
+        "he_HandleExpelWorkersRequest"
+      ],
+      "doc": "Privilege 57 (table slot 0x39) is decided by he_HandleExpelWorkersRequest. It tests whether this person may use the privilege and may start its action.",
+      "src": "0x0069055c"
+    },
+    {
+      "from": "handler",
+      "to": "idle",
+      "event": "handler-returns",
+      "actions": [
+        "ret = handler_ret"
+      ],
+      "doc": "The handler's answer goes back to the caller unchanged: available, not available, blocked, or available through a blackmailed person.",
+      "src": "gm_CheckPrivilege.c:19"
+    }
+  ],
+  "notes": [
+    "The handler table was read from the GoldTL image at 0x00690478 (58 dword entries). The C file only declares it as char[].",
+    "Slot 37 holds a function the repository names lb_ExPlayerRecordBroadcast (lobbycommands.c). The name looks wrong for a privilege handler; its body was not checked here.",
+    "The request argument starts with the mode: 1 query own privilege, 3 execute own privilege, 2 query through a blackmailed person, 4 execute through a blackmailed person.",
+    "The handler state links to privilege-request. Two more children of this machine by another author, privilege-action-handler and privilege-info-handler, describe the remaining handler families."
+  ]
+}

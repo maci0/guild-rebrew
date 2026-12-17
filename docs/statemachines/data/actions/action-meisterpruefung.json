@@ -1,0 +1,252 @@
+{
+  "id": "action-meisterpruefung",
+  "title": "Grave plot lease renewal, kind 0x92 (he_RunMeisterpruefung)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "The lease of a grave plot is ending and its holder is asked whether to renew it. Action kind 0x92, registered with the Friedhof (graveyard) handlers. The code calls it Meisterpruefung (master craftsman exam), but it has nothing to do with that exam; only the popup Berufe\\Messagebox_Meisterpruefung is shared. The popup shows text 0x411c and waits for a button or for the deadline at +0x52. Button 2 renews the lease through gv_SendExtendProductionTime. Button 1 or the deadline gives the plot back: gv_SendSetGraveOwner with no owner. The round update in graveyard-plot-round-update creates the request.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefung.c",
+      "function": "he_RunMeisterpruefung",
+      "module": "GOLDTL",
+      "va": "0x0057b1f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefung.c",
+      "function": "he_StartMeisterpruefung",
+      "module": "GOLDTL",
+      "va": "0x0057b000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "popup_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateActionPopupSlot left a popup slot at +0x74."
+    },
+    {
+      "name": "slot_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The popup slot pointer at +0x74 is still nonzero in the wait state."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 renews the lease, 1 gives the plot back."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CompareGameTime(gm_GameTime, action+0x52) > 0."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "renewed (he_ApplyAction0x92Favor)",
+        "2": "ended (he_RemoveAction0x92Favor)"
+      },
+      "doc": "What happened to the lease before the record was freed."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefung(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "The lease of a grave plot is up for renewal and its holder has not been asked yet. he_StartMeisterpruefung sets this state and the deadline: now + 6 hours, or the next day at 12 when the hour word is 0x17 or more."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The popup is on screen and the action waits for the player to press a button. The offer also ends by itself at the deadline."
+    },
+    {
+      "id": "cancelled",
+      "label": "-2 Cancelled",
+      "value": "-2",
+      "doc": "Only -2 is tested. State -1 matches no branch and the function does nothing."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The grave lease offer was accepted, declined, lapsed or was dropped. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The player cannot be asked about the grave lease, so the offer is dropped and the lease is neither renewed nor ended here. No popup slot is available.",
+      "src": "he_RunMeisterpruefung.c:65"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "popup_ok",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "Popup filled with text 0x411c and f_b8, sound _NACHRICHTEN_FRIEDHOF_07.",
+      "src": "he_RunMeisterpruefung.c:73"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "deadline_passed",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "he_RemoveAction0x92Favor",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefung.c:34",
+      "doc": "The player did not answer in time. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot and the graveyard owner is told."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!slot_alive",
+      "doc": "The grave lease popup disappeared without an answer, so the player is asked again. The slot pointer at +0x74 is 0 and the popup is reopened.",
+      "src": "he_RunMeisterpruefung.c:37"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || button == -1",
+      "doc": "Not the active prompt or no button yet.",
+      "src": "he_RunMeisterpruefung.c:40"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "he_ApplyAction0x92Favor",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefung.c:47",
+      "doc": "The player renews the lease: he_ApplyAction0x92Favor extends the time of the grave plot, and the graveyard owner, if he is another human player, is told his share of the payment."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "he_RemoveAction0x92Favor",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefung.c:56",
+      "doc": "The player does not renew. The lease ends: he_RemoveAction0x92Favor takes the owner off the grave plot."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "doc": "Any other button value is ignored.",
+      "src": "he_RunMeisterpruefung.c:52"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "doc": "The grave lease offer was called off, so it disappears from the screen and has no effect. The popup is closed if one exists and the record is freed.",
+      "src": "he_RunMeisterpruefung.c:24"
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The grave lease offer is called off before the player sees it. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
+      "src": "he_RunMeisterpruefung.c:24"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "doc": "The grave lease offer is called off while the player is still deciding. Code outside this function writes -2; the scheduler does so when the acting house is gone.",
+      "src": "he_RunMeisterpruefung.c:24"
+    }
+  ],
+  "notes": [
+    "Nothing in this function writes -2; the cancel event stands for an outside writer.",
+    "State -1 is not handled: the action would stay allocated and idle.",
+    "GOLDDETL 0x00561050, same size (308 bytes). No GOLD entry in the function table."
+  ]
+}

@@ -1,0 +1,152 @@
+{
+  "id": "he-start-courtship",
+  "title": "Courtship: create decision (kind 0x41)",
+  "level": 4,
+  "parent": "action-courtship",
+  "subsystem": "actions",
+  "kind": "lifecycle",
+  "summary": "Create handler of the courtship (Werbung) action. It checks the pair, clears existing spouse links, rejects a suitor who is already being courted and seeds the step counters. Kind 0x41 is HE_WERBUNG (courtship) in he_ActionNames. Create step of the parent machine action-courtship.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartCourtship.c",
+      "function": "he_StartCourtship",
+      "module": "GOLDTL",
+      "va": "0x0054c800",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "host",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "flags & 2 at +0x78 of the action record. Only records with this bit run the decision part of the handler; what sets the bit is outside these files."
+    },
+    {
+      "name": "valid_pair",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Both records found and their gender bytes differ."
+    },
+    {
+      "name": "suitor_is_courted",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A kind 0x41 record whose f_b0 equals the suitor's entity id exists."
+    },
+    {
+      "name": "requested_state",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "action_state value requested with cm_SendSetHE or written directly. 0 is also the value he_CreateEventFromRequest stores before the create handler runs."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "create handler call",
+      "doc": "he_CreateEventFromRequest calls the kind's create handler once, right after it fills the new record (he_CreateEventFromRequest.c:118)."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record filled, action_state 0",
+      "doc": "The game has just accepted the request and reserved an action slot; nothing specific to this action has happened yet. he_CreateEventFromRequest has copied the request into a free slot, set action_state 0 and pending_command_id -1."
+    },
+    {
+      "id": "seeded-0",
+      "label": "0 Seeded, no decision",
+      "kind": "final",
+      "doc": "This copy of the record is not the one that decides (flags & 2 clear), so it only gets its default timing and waits for the deciding side. flags & 2 clear: action_state 0 only.",
+      "value": "0"
+    },
+    {
+      "id": "rejected",
+      "label": "-1 Cancel requested",
+      "kind": "final",
+      "doc": "The Werbung (courtship) cannot start; the action cancels itself two minutes later. Due time now + 2 minutes.",
+      "value": "-1"
+    },
+    {
+      "id": "armed",
+      "label": "0 Requested: courtship running",
+      "kind": "final",
+      "doc": "The courtship is running: the number of courting steps and the random event scores are fixed, and the first step is due in one day. Due time now + 24 hours, f_56 = 8, f_58 = 0, byte +0xb8 = 0, byte +0xb9 = gm_CalcWerbungSteps(f_ac, f_b0), bytes +0xba and +0xbb = 0, pending_command_id = -1.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "seeded-0",
+      "event": "create",
+      "guard": "!host",
+      "src": "he_StartCourtship.c:25",
+      "doc": "This side does not own the decision for the action, so it only keeps the seeded defaults."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "!valid_pair",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartCourtship.c:30",
+      "doc": "A partner is missing or both have the same gender, so no courtship is possible."
+    },
+    {
+      "from": "created",
+      "to": "rejected",
+      "event": "create",
+      "guard": "suitor_is_courted",
+      "actions": [
+        "requested_state = -1"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "he_StartHandlungSearch",
+        "he_fn_Handlung",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The suitor is already being courted by someone else, so the new courtship is refused. The spouse fields were already cleared at lines 36 to 49.",
+      "src": "he_StartCourtship.c:52"
+    },
+    {
+      "from": "created",
+      "to": "armed",
+      "event": "create",
+      "actions": [
+        "requested_state = 0"
+      ],
+      "calls": [
+        "cm_RequestChangeAttribute",
+        "gm_AddTime",
+        "gm_CalcWerbungSteps",
+        "he_RollTripletEventScores",
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartCourtship.c:59",
+      "doc": "The pair is valid: old spouse links are cleared and the courtship begins."
+    }
+  ],
+  "notes": [
+    "Create handler registered for action kind 0x41; the per-step handler is he_RunCourtship, which owns the states after this decision.",
+    "Lines 36 to 49 write -1 to field 0x5c (spouse_entity_id) of each party that has a spouse before the duplicate scan, so the links are cleared even when the action is then rejected.",
+    "The duplicate scan includes the new record itself; it matches only when its f_b0 equals the suitor's own id.",
+    "The meaning of flags & 2 is not established in this file."
+  ]
+}

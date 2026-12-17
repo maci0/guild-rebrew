@@ -1,0 +1,94 @@
+{
+  "id": "ui-d2-hud-visible-flag",
+  "title": "HUD visibility switch",
+  "level": 4,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Shows or hides the whole world HUD at once: info panel, event bar, the row of HUD buttons, treasury label, top bar and the floor plan elements.",
+  "stateVar": "d2_HudVisibleFlag",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c",
+      "function": "d2_UpdateHudVisibility",
+      "module": "GOLDTL",
+      "va": "0x005270c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "show",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Argument: 1 show, 0 hide."
+    }
+  ],
+  "events": [
+    {
+      "id": "set",
+      "label": "d2_UpdateHudVisibility(show)",
+      "doc": "A screen that covers the HUD (loading overlay, cutscene and similar) hides it and restores it afterwards."
+    }
+  ],
+  "initial": "visible",
+  "states": [
+    {
+      "id": "visible",
+      "label": "HUD visible",
+      "doc": "d2_HudVisibleFlag is 1. All HUD parts that exist are shown."
+    },
+    {
+      "id": "hidden",
+      "label": "HUD hidden",
+      "doc": "d2_HudVisibleFlag is 0. The HUD parts are hidden; the 3D view fills the screen."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "visible",
+      "to": "hidden",
+      "event": "set",
+      "guard": "!show",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SetEventLeisteVisibility",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "Every existing HUD element is hidden, including the event bar toggle button.",
+      "src": "d2_UpdateHudVisibility.c:31"
+    },
+    {
+      "from": "hidden",
+      "to": "visible",
+      "event": "set",
+      "guard": "show",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_SetEventLeisteVisibility",
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "Every existing HUD element is shown again. The event bar toggle button is not touched on show.",
+      "src": "d2_UpdateHudVisibility.c:31"
+    },
+    {
+      "from": "visible",
+      "to": "visible",
+      "event": "set",
+      "guard": "show",
+      "doc": "The visibility is applied again to all parts.",
+      "src": "d2_UpdateHudVisibility.c:31"
+    },
+    {
+      "from": "hidden",
+      "to": "hidden",
+      "event": "set",
+      "doc": "The hidden state is applied again to all parts.",
+      "src": "d2_UpdateHudVisibility.c:31"
+    }
+  ],
+  "notes": [
+    "The buttons are family tree, ranking, city statistics, inventory, player statistics, message filter, one unused button, city map, compass and player title."
+  ]
+}

@@ -1,0 +1,333 @@
+{
+  "id": "app-io-mouse-left-click",
+  "title": "Left button click, double click and drag detector",
+  "level": 4,
+  "parent": "app-io-input-frame-poll",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "Turns the raw left button state into what the game reacts to. A release counts as a click only if the button was down for at most 15 ticks and the cursor stayed within 3 pixels of the press point; otherwise the press becomes a drag and its release is swallowed. A second click within 0x28 (40) ticks of the first becomes a double click.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c",
+      "function": "io_UpdateMouseClickState",
+      "module": "GOLDTL",
+      "va": "0x00411b80",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "tb_TimerTicks."
+    },
+    {
+      "name": "moved",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Cursor is more than 3 pixels from the press point in X or Y."
+    },
+    {
+      "name": "msgbox_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_MessageBoxClickPending (0x6b5c8c): a message box wants the next release swallowed."
+    },
+    {
+      "name": "press_t",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Press time (0x6b5c98), 0 when not timing."
+    },
+    {
+      "name": "arm_t",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "doc": "Time of the first click (0x6b5cac), -1 when no double click is possible."
+    },
+    {
+      "name": "clicked",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State index 3 after the update: a click is reported (symbol io_LeftButtonClicked)."
+    },
+    {
+      "name": "dragging",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State index 5: drag latch (symbol io_LeftButtonDoubleClicked)."
+    },
+    {
+      "name": "double_click",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "State index 7: double click (symbol io_LeftButtonDragLock)."
+    }
+  ],
+  "events": [
+    {
+      "id": "down",
+      "label": "Left button goes down",
+      "doc": "The player presses the left mouse button."
+    },
+    {
+      "id": "up",
+      "label": "Left button released",
+      "doc": "The player lets go of the left mouse button."
+    },
+    {
+      "id": "tick",
+      "label": "Update without button change",
+      "doc": "A click state update runs while the left button did not change; timers and the drag distance are checked."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Button up, nothing armed",
+      "doc": "The left button is up and no earlier click is waiting for a second one."
+    },
+    {
+      "id": "pressed",
+      "label": "Down, timing a click",
+      "doc": "The button is down. If it comes up soon and the mouse did not move, this is a click."
+    },
+    {
+      "id": "drag",
+      "label": "Dragging",
+      "doc": "The button has been down too long or the mouse moved: the player is dragging, for example to pull a selection box."
+    },
+    {
+      "id": "armed",
+      "label": "Clicked once, double click possible",
+      "doc": "One click was reported. A second click within 40 ticks turns into a double click."
+    },
+    {
+      "id": "pressed-again",
+      "label": "Down again while armed",
+      "doc": "The button went down a second time shortly after a click."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "idle",
+      "event": "up",
+      "guard": "msgbox_pending",
+      "actions": [
+        "clicked = 0",
+        "dragging = 0",
+        "press_t = 0",
+        "arm_t = -1"
+      ],
+      "doc": "A message box was just closed with the mouse; the release that follows must not act on what lies under the box.",
+      "src": "0x00411c15"
+    },
+    {
+      "from": "idle",
+      "to": "pressed",
+      "event": "down",
+      "actions": [
+        "press_t = now",
+        "clicked = 0",
+        "double_click = 0"
+      ],
+      "doc": "The press point and time are remembered.",
+      "src": "0x00411c40"
+    },
+    {
+      "from": "pressed",
+      "to": "drag",
+      "event": "tick",
+      "guard": "now - press_t > 0xf || moved",
+      "actions": [
+        "dragging = 1",
+        "press_t = now",
+        "arm_t = -1"
+      ],
+      "doc": "Held longer than 15 ticks or moved more than 3 pixels: no longer a click.",
+      "src": "0x00411beb"
+    },
+    {
+      "from": "pressed",
+      "to": "armed",
+      "event": "up",
+      "guard": "now - press_t <= 0xf && !moved",
+      "actions": [
+        "clicked = 1",
+        "arm_t = now",
+        "press_t = 0"
+      ],
+      "doc": "A clean click. It is reported and the double click window opens.",
+      "src": "0x00411ca9"
+    },
+    {
+      "from": "pressed",
+      "to": "idle",
+      "event": "up",
+      "actions": [
+        "clicked = 0",
+        "dragging = 0",
+        "press_t = 0",
+        "arm_t = -1"
+      ],
+      "doc": "The release came too late or too far away; the drag latch is set and cleared in the same update and no click is reported.",
+      "src": "0x00411cbe"
+    },
+    {
+      "from": "pressed",
+      "to": "pressed",
+      "event": "tick",
+      "doc": "Still within the click limits.",
+      "src": "0x00411c06"
+    },
+    {
+      "from": "drag",
+      "to": "idle",
+      "event": "up",
+      "actions": [
+        "clicked = 0",
+        "dragging = 0",
+        "press_t = 0",
+        "arm_t = -1"
+      ],
+      "doc": "The drag ends. Its release is not reported as a click.",
+      "src": "0x00411cbe"
+    },
+    {
+      "from": "drag",
+      "to": "drag",
+      "event": "tick",
+      "actions": [
+        "press_t = now"
+      ],
+      "doc": "The drag continues; the press timer keeps restarting and has no effect while the latch is set.",
+      "src": "0x00411c40"
+    },
+    {
+      "from": "armed",
+      "to": "idle",
+      "event": "tick",
+      "guard": "now - arm_t > 0x28",
+      "actions": [
+        "arm_t = -1"
+      ],
+      "doc": "Too much time passed; the next click is a single click again.",
+      "src": "0x00411c6d"
+    },
+    {
+      "from": "armed",
+      "to": "armed",
+      "event": "tick",
+      "actions": [
+        "clicked = 0"
+      ],
+      "doc": "Waiting for a possible second click. The click edge itself lasts one update.",
+      "src": "0x00411c60"
+    },
+    {
+      "from": "armed",
+      "to": "pressed-again",
+      "event": "down",
+      "actions": [
+        "press_t = now",
+        "clicked = 0"
+      ],
+      "doc": "The second press of a possible double click.",
+      "src": "0x00411c40"
+    },
+    {
+      "from": "pressed-again",
+      "to": "drag",
+      "event": "tick",
+      "guard": "now - press_t > 0xf || moved",
+      "actions": [
+        "dragging = 1",
+        "arm_t = -1",
+        "press_t = now"
+      ],
+      "doc": "The second press turned into a drag, which cancels the double click.",
+      "src": "0x00411beb"
+    },
+    {
+      "from": "pressed-again",
+      "to": "pressed",
+      "event": "tick",
+      "guard": "now - arm_t > 0x28",
+      "actions": [
+        "arm_t = -1",
+        "press_t = now"
+      ],
+      "doc": "The double click window ran out while the button was down; this press is treated as a first press.",
+      "src": "0x00411c6d"
+    },
+    {
+      "from": "pressed-again",
+      "to": "pressed-again",
+      "event": "tick",
+      "doc": "Still within both time limits.",
+      "src": "0x00411c06"
+    },
+    {
+      "from": "pressed-again",
+      "to": "idle",
+      "event": "up",
+      "guard": "now - arm_t < 0x28 && now - press_t <= 0xf && !moved",
+      "actions": [
+        "double_click = 1",
+        "clicked = 0",
+        "arm_t = -1",
+        "press_t = 0"
+      ],
+      "doc": "Second click in time: a double click is reported instead of a click.",
+      "src": "0x00411c8b"
+    },
+    {
+      "from": "pressed-again",
+      "to": "armed",
+      "event": "up",
+      "guard": "now - press_t <= 0xf && !moved",
+      "actions": [
+        "clicked = 1",
+        "arm_t = now",
+        "press_t = 0"
+      ],
+      "doc": "The second release came exactly at the limit of the window, so it counts as a new first click.",
+      "src": "0x00411ca9"
+    },
+    {
+      "from": "pressed-again",
+      "to": "idle",
+      "event": "up",
+      "actions": [
+        "clicked = 0",
+        "dragging = 0",
+        "press_t = 0",
+        "arm_t = -1"
+      ],
+      "doc": "The second press was too long or moved; nothing is reported.",
+      "src": "0x00411cbe"
+    }
+  ],
+  "notes": [
+    "Read from the GoldTL bytes at 0x411b80 (the function is SIZE_MISMATCH in all three client editions).",
+    "The repository symbol names for indices 5 and 7 are io_LeftButtonDoubleClicked and io_LeftButtonDragLock. By behaviour index 5 is the drag latch and index 7 the double click; sv_UpdateObjectSelection starts the selection box from index 5.",
+    "The press point (0x6b5ca4, 0x6b5ca8) is shared with the right and middle button detectors, so pressing another button moves the reference point.",
+    "The function does nothing while io_InputSuspended (0x6b5c90) is set.",
+    "A release of the right button after a right drag also clears the left held and left drag fields (0x411d97)."
+  ],
+  "findings": [
+    "The C source clears the press time (0x6b5c98) unconditionally after the left button block. The native code has no such store, so the press timer survives between calls as modelled here."
+  ]
+}

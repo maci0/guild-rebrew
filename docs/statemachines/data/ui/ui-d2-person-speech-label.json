@@ -1,0 +1,176 @@
+{
+  "id": "ui-d2-person-speech-label",
+  "title": "Speech label above a person",
+  "level": 4,
+  "parent": "ui-d2-person-speech-click",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "One of 64 labels that show a spoken line above a character for 0x12c game ticks.",
+  "stateVar": "d2_HoverTooltipEntries[i].o",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_SetHoverTooltip.c",
+      "function": "d2_SetHoverTooltip",
+      "module": "GOLDTL",
+      "va": "0x00531c40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c",
+      "function": "d2_RenderHoverTooltips",
+      "module": "GOLDTL",
+      "va": "0x00532650",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ClearHoverTooltipSlot.c",
+      "function": "d2_ClearHoverTooltipSlot",
+      "module": "GOLDTL",
+      "va": "0x00531c00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "in_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The speaker is in the scene that is shown now."
+    },
+    {
+      "name": "same_person",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "This label already belongs to the person who speaks."
+    },
+    {
+      "name": "on_screen",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The speaker, or what they ride or sit in, is visible in the shown scene."
+    },
+    {
+      "name": "expired",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The line has been up for more than 0x12c game ticks."
+    },
+    {
+      "name": "all_used",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "All 64 labels are taken and this one, set in an earlier tick, was picked for reuse."
+    }
+  ],
+  "events": [
+    {
+      "id": "say",
+      "label": "d2_SetHoverTooltip(person, text id, text)",
+      "doc": "A clicked person says something."
+    },
+    {
+      "id": "frame",
+      "label": "d2_RenderHoverTooltips()",
+      "doc": "One rendered frame."
+    },
+    {
+      "id": "person-gone",
+      "label": "callback at character +0x228",
+      "doc": "The character object is removed from the scene."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "Label free",
+      "doc": "Nobody is speaking through this label."
+    },
+    {
+      "id": "speaking",
+      "label": "Line shown",
+      "doc": "The line stands above the character and follows it."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "say",
+      "guard": "!in_scene",
+      "doc": "The person is not in the shown scene, so the line is dropped.",
+      "src": "d2_SetHoverTooltip.c:32"
+    },
+    {
+      "from": "free",
+      "to": "speaking",
+      "event": "say",
+      "guard": "!same_person",
+      "doc": "The person's line appears above their head.",
+      "src": "d2_SetHoverTooltip.c:59"
+    },
+    {
+      "from": "speaking",
+      "to": "speaking",
+      "event": "say",
+      "guard": "same_person",
+      "doc": "The person is still speaking. Further clicks do not change the line.",
+      "src": "d2_SetHoverTooltip.c:36"
+    },
+    {
+      "from": "speaking",
+      "to": "speaking",
+      "event": "say",
+      "guard": "all_used && in_scene",
+      "doc": "Every label is in use, so an older line makes room for the new one.",
+      "src": "d2_SetHoverTooltip.c:51"
+    },
+    {
+      "from": "speaking",
+      "to": "free",
+      "event": "frame",
+      "guard": "expired",
+      "doc": "The line has been up long enough and disappears.",
+      "src": "0x00532670"
+    },
+    {
+      "from": "speaking",
+      "to": "speaking",
+      "event": "frame",
+      "guard": "on_screen",
+      "calls": [
+        "d3_GetObjectScreenRect",
+        "d2_DrawWordWrappedText"
+      ],
+      "doc": "The line is drawn above the character.",
+      "src": "0x00532729"
+    },
+    {
+      "from": "speaking",
+      "to": "speaking",
+      "event": "frame",
+      "doc": "The character is out of view, so nothing is drawn while the time keeps running.",
+      "src": "0x005326b4"
+    },
+    {
+      "from": "speaking",
+      "to": "free",
+      "event": "person-gone",
+      "calls": [
+        "d2_ClearHoverTooltipSlot"
+      ],
+      "doc": "The character left the scene and takes the line along.",
+      "src": "d2_SetHoverTooltip.c:63"
+    }
+  ],
+  "notes": [
+    "When all labels are in use the last one whose time stamp lies before the current tick is reused, not the oldest.",
+    "d2_RenderHoverTooltips is SIZE_MISMATCH; all of GOLDTL 0x00532650 was read and agrees with the C.",
+    "If every label was set in the current tick, the new line is dropped (line 55)."
+  ]
+}

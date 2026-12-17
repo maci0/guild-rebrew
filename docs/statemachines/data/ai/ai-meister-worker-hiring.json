@@ -1,0 +1,249 @@
+{
+  "id": "ai-meister-worker-hiring",
+  "title": "Meister promotes and hires workers",
+  "level": 3,
+  "parent": "ai-meister-upkeep",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_ManageMeisterWorkers runs once at 07:00, 12:00 and 18:00 for each workshop master. It promotes (Befoerdern, action 0x32) employees of the workshop's worker role whose field +0x174 has reached 4, counts staff and open hiring actions, and posts a hiring action (kind 6) when the building has room, the budget covers the wage and a random test passes.",
+  "stateVar": "meister->f_1b4 & 0x40",
+  "sources": [
+    {
+      "function": "ai_ManageMeisterWorkers",
+      "file": "src/Develop/DieGildeAddOn/game/ai_ManageMeisterWorkers.c",
+      "module": "GOLDTL",
+      "va": "0x00487000",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 7,
+      "doc": "Current game hour (0..23).",
+      "min": 0,
+      "max": 23
+    },
+    {
+      "name": "latched",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1b4 bit 0x40: the check already ran in this hour."
+    },
+    {
+      "name": "owner_human",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building's owner is a human player (kind 6 or 7)."
+    },
+    {
+      "name": "auto_manage",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1b4 bit 2 of the master. For a human owner the master only hires when this bit is set (presumably the 'master manages staff' setting)."
+    },
+    {
+      "name": "veterans",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Employees of the worker role whose field +0x174 is 4 or more. They are due for promotion; the field's own meaning is not established.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "staff",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Employees plus workers already in an open hiring action.",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "name": "capacity",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "Sum of the two capacity fields of the building type.",
+      "min": 0,
+      "max": 20
+    },
+    {
+      "name": "hiring_open",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "An action of kind 6 for this building already exists."
+    },
+    {
+      "name": "frozen",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "f_1c8 bit 8 of the master (set by the capacity upgrade and the stall purchase in the same round)."
+    },
+    {
+      "name": "can_pay",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_spending_budget covers the wage from gm_GetHireWage."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "doc": "gm_RandomMod(0x48).",
+      "min": 0,
+      "max": 71
+    },
+    {
+      "name": "promoted",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Promotion requests (action kind 0x32, Befoerdern) sent."
+    },
+    {
+      "name": "hired",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A hiring message (kind 6) was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "ai_ManageMeisterWorkers(meister)",
+      "doc": "Called in every upkeep pass of the master."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Waiting for a staffing hour",
+      "doc": "Outside 07:00, 12:00 and 18:00 the latch is cleared and nothing happens."
+    },
+    {
+      "id": "checked",
+      "label": "Checked this hour",
+      "doc": "The staffing check ran; further calls in the same hour do nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "armed",
+      "event": "visit",
+      "guard": "hour != 7 && hour != 0xc && hour != 0x12",
+      "actions": [
+        "latched = 0",
+        "promoted = 0",
+        "hired = 0"
+      ],
+      "doc": "Not a staffing hour: the latch is released for the next one.",
+      "src": "ai_ManageMeisterWorkers.c:77"
+    },
+    {
+      "from": "checked",
+      "to": "checked",
+      "event": "visit",
+      "guard": "latched",
+      "actions": [
+        "promoted = 0",
+        "hired = 0"
+      ],
+      "doc": "Already handled in this hour.",
+      "src": "ai_ManageMeisterWorkers.c:82"
+    },
+    {
+      "from": "armed",
+      "to": "checked",
+      "event": "visit",
+      "guard": "owner_human && !auto_manage",
+      "actions": [
+        "latched = 1",
+        "promoted = 0",
+        "hired = 0"
+      ],
+      "doc": "A human owner who has not let the master manage the staff is left alone.",
+      "src": "ai_ManageMeisterWorkers.c:86"
+    },
+    {
+      "from": "armed",
+      "to": "checked",
+      "event": "visit",
+      "guard": "staff >= capacity",
+      "actions": [
+        "latched = 1",
+        "promoted = veterans",
+        "hired = 0"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Experienced workers are promoted. The house is full, so nobody is hired.",
+      "src": "ai_ManageMeisterWorkers.c:148"
+    },
+    {
+      "from": "armed",
+      "to": "checked",
+      "event": "visit",
+      "guard": "staff != 0 && (frozen || !can_pay || roll < (0x12 - staff) * 2)",
+      "actions": [
+        "latched = 1",
+        "promoted = veterans",
+        "hired = 0"
+      ],
+      "calls": [
+        "gm_GetHireWage",
+        "gm_RandomMod"
+      ],
+      "doc": "The workshop already has staff and the master holds back: the budget is frozen this round, the wage is not affordable, or the random test failed. The fewer workers there are, the more likely the test passes.",
+      "src": "ai_ManageMeisterWorkers.c:154"
+    },
+    {
+      "from": "armed",
+      "to": "checked",
+      "event": "visit",
+      "guard": "hiring_open",
+      "actions": [
+        "latched = 1",
+        "promoted = veterans",
+        "hired = 0"
+      ],
+      "doc": "A hiring action is already open; no second one is posted.",
+      "src": "ai_ManageMeisterWorkers.c:165"
+    },
+    {
+      "from": "armed",
+      "to": "checked",
+      "event": "visit",
+      "actions": [
+        "latched = 1",
+        "promoted = veterans",
+        "hired = 1"
+      ],
+      "calls": [
+        "gm_CheckEntityType",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The master posts a job offer for one worker of the workshop's role and books the wage against its budget.",
+      "src": "ai_ManageMeisterWorkers.c:168"
+    }
+  ],
+  "notes": [
+    "GOLD 0x00487b30 is NEAR_MATCHING; GOLDTL 0x00487000 and GOLDDETL 0x00475fb0 are RELOC, so the C is the evidence for the TL clients.",
+    "The random test 'roll < (0x12 - staff) * 2' returns early, so with few workers the master skips more often, not less. The transition doc states the test as coded; the direction looks inverted but is in the matched code.",
+    "An empty workshop (staff == 0) skips the budget and random tests and hires at once."
+  ]
+}

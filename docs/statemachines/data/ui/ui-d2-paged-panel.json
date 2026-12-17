@@ -1,0 +1,160 @@
+{
+  "id": "ui-d2-paged-panel",
+  "title": "Book style paged panel",
+  "level": 4,
+  "parent": "map-ui-books",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "A panel that shows two pages of a book at a time. Pages outside the open pair are hidden, clicks on the two corner elements turn pages, and to save time only one of the two visible pages is rendered to its texture per call, alternating.",
+  "stateVar": "d2_PagedPanelParityToggle",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c",
+      "function": "d2_UpdatePagedPanel",
+      "module": "GOLDTL",
+      "va": "0x005350d0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_TurnBookPages.c",
+      "function": "d2_TurnBookPages",
+      "module": "GOLDTL",
+      "va": "0x00535270",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "first",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Index of the left visible page."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "doc": "Number of pages.",
+      "min": 0,
+      "max": 16
+    },
+    {
+      "name": "turning",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A page turn animation is still playing on the book model."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdatePagedPanel(panel)",
+      "doc": "Per frame update of an open book."
+    },
+    {
+      "id": "click-back",
+      "label": "click on the back corner",
+      "doc": "The player clicks the element that turns pages back."
+    },
+    {
+      "id": "click-forward",
+      "label": "click on the forward corner",
+      "doc": "The player clicks the element that turns pages forward."
+    }
+  ],
+  "initial": "left-next",
+  "states": [
+    {
+      "id": "left-next",
+      "label": "0 Render left page next",
+      "value": "0",
+      "doc": "d2_PagedPanelParityToggle is 0: this call renders the left page of the pair."
+    },
+    {
+      "id": "right-next",
+      "label": "1 Render right page next",
+      "value": "1",
+      "doc": "d2_PagedPanelParityToggle is 1: this call renders the right page of the pair."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "left-next",
+      "to": "right-next",
+      "event": "update",
+      "calls": [
+        "d2_SetGroupVisibility",
+        "d2_RenderFormToTextures"
+      ],
+      "doc": "The left page is rendered to its texture and the toggle flips.",
+      "src": "d2_UpdatePagedPanel.c:41"
+    },
+    {
+      "from": "right-next",
+      "to": "left-next",
+      "event": "update",
+      "calls": [
+        "d2_SetGroupVisibility",
+        "d2_RenderFormToTextures"
+      ],
+      "doc": "The right page is rendered, if it exists, and the toggle flips.",
+      "src": "d2_UpdatePagedPanel.c:41"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-back",
+      "guard": "first - 2 >= 0 && !turning",
+      "actions": [
+        "first -= 2"
+      ],
+      "calls": [
+        "d2_SetFormTextures",
+        "d3_ApplyObjectAnimation",
+        "d2_HandleBookPageButton",
+        "sb_PlayVoice"
+      ],
+      "doc": "The player leafs back: the page turns with its sound and the previous pair is shown.",
+      "src": "d2_TurnBookPages.c:188"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-back",
+      "doc": "The book is at its first pair or a page is still turning, so the click does nothing.",
+      "src": "d2_TurnBookPages.c:143"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-forward",
+      "guard": "first + 2 < count && !turning",
+      "actions": [
+        "first += 2"
+      ],
+      "calls": [
+        "d2_SetFormTextures",
+        "d3_ApplyObjectAnimation",
+        "d2_HandleBookPageButton",
+        "sb_PlayVoice"
+      ],
+      "doc": "The player leafs forward: the page turns with its sound and the next pair is shown.",
+      "src": "d2_TurnBookPages.c:188"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "click-forward",
+      "doc": "The book is at its last pair or a page is still turning, so the click does nothing.",
+      "src": "d2_TurnBookPages.c:139"
+    }
+  ],
+  "notes": [
+    "The page turn clicks are handled inside the same update call and do not change the render toggle.",
+    "The toggle is one global byte shared by all paged panels.",
+    "An unfinished animation blocks any turn (d2_TurnBookPages.c:165). While turning, up to five neighbouring pages keep their textures bound."
+  ]
+}

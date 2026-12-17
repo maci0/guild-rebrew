@@ -1,0 +1,189 @@
+{
+  "id": "ui-d2-choose-player-count",
+  "title": "Player count dialog",
+  "level": 4,
+  "parent": "ui-d2-host-network-game",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Modal dialog Menu\\CHOOSE_PLAYERCOUNT with a spin control for the number of players in a network game. Accept stores the value in gm_PlayerCount, cancel or a right click leaves it unchanged apart from the minimum of 2.",
+  "stateVar": "d2_DialogCloseRequested",
+  "sources": [
+    {
+      "function": "d2_ChoosePlayerCount",
+      "file": "src/Develop/Units/d2.v1/d2_ChoosePlayerCount.c",
+      "module": "GOLDTL",
+      "va": "0x00539380",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "action",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "d2_DialogButtonAction.",
+      "values": {
+        "-1": "-1 none",
+        "1": "1 cancel",
+        "2": "2 accept (0 in GOLD)"
+      }
+    },
+    {
+      "name": "right_click",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_RightButtonReleased."
+    },
+    {
+      "name": "spin_value",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "doc": "Value of the spin control.",
+      "min": 2,
+      "max": 8
+    },
+    {
+      "name": "player_count",
+      "role": "output",
+      "type": "int",
+      "init": 2,
+      "doc": "gm_PlayerCount.",
+      "min": 1,
+      "max": 8
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Return value: 1 when accepted."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ChoosePlayerCount()",
+      "doc": "The host flow asks how many players the network game has."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns nonzero",
+      "doc": "One pass of the modal frame loop has drawn the screen and read the mouse and keyboard. The dialog now looks at the result."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop returned 0 because a close was requested. The dialog can now be removed."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog not shown",
+      "doc": "No player count dialog is open."
+    },
+    {
+      "id": "open",
+      "label": "Waiting for the player",
+      "doc": "The dialog shows a headline (text 0x1ab5), the spin control with range 2 to 8 and two buttons (texts 0x7d and 0x7e)."
+    },
+    {
+      "id": "closing",
+      "label": "Close requested",
+      "doc": "d2_DialogCloseRequested is 1. The frame loop ends on its next pass."
+    },
+    {
+      "id": "done",
+      "label": "Dialog destroyed",
+      "kind": "final",
+      "doc": "The form is destroyed and the result goes back to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "player_count = max(player_count, 2)",
+        "result = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_GetWindowListItem",
+        "d2_SetElementValue",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "doc": "The dialog opens. A stored count below 2 is raised to 2 and shown as the start value.",
+      "src": "d2_ChoosePlayerCount.c:51"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 2",
+      "actions": [
+        "player_count = spin_value",
+        "result = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player accepts. The chosen number is stored and the dialog is hidden.",
+      "src": "d2_ChoosePlayerCount.c:73"
+    },
+    {
+      "from": "open",
+      "to": "closing",
+      "event": "frame",
+      "guard": "action == 1 || right_click",
+      "doc": "The player cancels with the button or a right click.",
+      "src": "d2_ChoosePlayerCount.c:70"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "doc": "The player has not decided yet, so the dialog stays open.",
+      "src": "d2_ChoosePlayerCount.c:65"
+    },
+    {
+      "from": "closing",
+      "to": "closing",
+      "event": "frame",
+      "doc": "A late frame after the close request repeats the same checks. The model keeps the request.",
+      "src": "d2_ChoosePlayerCount.c:65"
+    },
+    {
+      "from": "closing",
+      "to": "done",
+      "event": "loop-end",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog disappears and the caller goes on with the number in gm_PlayerCount.",
+      "src": "d2_ChoosePlayerCount.c:79"
+    },
+    {
+      "from": "open",
+      "to": "done",
+      "event": "loop-end",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The loop was ended from outside, for example by a jump to an outer handler.",
+      "src": "d2_ChoosePlayerCount.c:79"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x00532850), GOLDDETL (0x00520b80) and GOLDTL.",
+    "GOLD uses accept code 0, centers with d2_CenterTopLevelWindows and frees the form with d2_FreeWindowSlot.",
+    "The frame mask is 0x24087. The cancel test comes before the accept test, and a right click sets the close request before either."
+  ]
+}

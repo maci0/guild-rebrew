@@ -1,0 +1,324 @@
+{
+  "id": "server-recv-framing",
+  "title": "Server packet receive framing",
+  "level": 3,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Reassembles one command packet per connection from a non blocking socket. The first 3 bytes (type byte and 16 bit total length) are read first, then the rest. A complete packet sets flag 0x80 and stops further reads until srv_LoadBuf has handled it.",
+  "stateVar": "*(unsigned short*)(conn + 0x14a) (bytes received), flag 0x80",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_ReceivePacketHeader",
+      "module": "SERVER",
+      "va": "0x1000a340",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_LoadBuf",
+      "module": "SERVER",
+      "va": "0x1000a570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "n1",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": -1,
+      "max": 3,
+      "doc": "Result of the header recv (3 - offset bytes requested)."
+    },
+    {
+      "name": "n2",
+      "role": "input",
+      "type": "int",
+      "init": 21,
+      "min": -1,
+      "max": 150,
+      "doc": "Result of the body recv (length - offset bytes requested)."
+    },
+    {
+      "name": "len",
+      "role": "input",
+      "type": "int",
+      "init": 24,
+      "min": 3,
+      "max": 153,
+      "doc": "Total packet length, the word at packet offset 1."
+    },
+    {
+      "name": "would_block",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "WSAGetLastError() is 0x2733 (WSAEWOULDBLOCK)."
+    },
+    {
+      "name": "deadline_passed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The deadline at conn + 0x150 is below GetTickCount()."
+    },
+    {
+      "name": "conn_low",
+      "role": "input",
+      "type": "int",
+      "init": 60160,
+      "doc": "Low 16 bits of the conn pointer argument. 0xeb00 for slot 0 at 0x101deb00."
+    },
+    {
+      "name": "rx",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Offset word at conn + 0x14a."
+    },
+    {
+      "name": "pending",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Slot flag 0x80: a complete command waits to be handled."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "continue",
+        "-1": "connection closed"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "srv_ReceivePacketHeader(conn)",
+      "doc": "srv_LoadBuf calls it in a loop for every used slot."
+    },
+    {
+      "id": "consume",
+      "label": "srv_LoadBuf handled the packet",
+      "doc": "The handler arm cleared flag 0x80."
+    }
+  ],
+  "initial": "header",
+  "states": [
+    {
+      "id": "header",
+      "label": "Reading header",
+      "doc": "The server waits for the first 3 bytes of the next command, which carry its type and length."
+    },
+    {
+      "id": "body",
+      "label": "Reading body",
+      "doc": "The length is known and the rest of the command is still on its way."
+    },
+    {
+      "id": "body-recv",
+      "label": "Body recv",
+      "kind": "choice",
+      "doc": "The server tries to read the rest of the packet."
+    },
+    {
+      "id": "complete",
+      "label": "Packet complete",
+      "value": "0x80",
+      "doc": "Offset reset to 0, flag 0x80 set."
+    },
+    {
+      "id": "closed",
+      "label": "Connection closed",
+      "doc": "The player is no longer connected. cm_ClosePlayerConnection ran and -1 was returned.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "header",
+      "to": "header",
+      "event": "call",
+      "guard": "n1 == 0 && !deadline_passed",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1165",
+      "doc": "Nothing arrived and the client still has time."
+    },
+    {
+      "from": "header",
+      "to": "closed",
+      "event": "call",
+      "guard": "n1 == 0",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "Log \"Connection timed out.\".",
+      "src": "server.c:1168"
+    },
+    {
+      "from": "header",
+      "to": "header",
+      "event": "call",
+      "guard": "n1 == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1174",
+      "doc": "No data is available right now."
+    },
+    {
+      "from": "header",
+      "to": "closed",
+      "event": "call",
+      "guard": "n1 == -1",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "srv_LogWinsockError",
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:1177",
+      "doc": "The socket reported a real error and the client is dropped."
+    },
+    {
+      "from": "header",
+      "to": "header",
+      "event": "call",
+      "guard": "rx + n1 < 3",
+      "actions": [
+        "rx += n1",
+        "ret = 0"
+      ],
+      "src": "server.c:1187",
+      "doc": "Only part of the three byte header arrived."
+    },
+    {
+      "from": "header",
+      "to": "body-recv",
+      "event": "call",
+      "actions": [
+        "rx += n1"
+      ],
+      "src": "server.c:1186",
+      "doc": "The header is complete, so the packet length is known and the body is read in the same call."
+    },
+    {
+      "from": "body",
+      "to": "body-recv",
+      "event": "call",
+      "actions": [
+        "rx = (rx + conn_low) & 0xffff"
+      ],
+      "doc": "When the offset is already 3 or more on entry, the native code loads the conn argument and adds its low word to the offset.",
+      "src": "0x1000a3be"
+    },
+    {
+      "from": "body-recv",
+      "to": "body",
+      "guard": "n2 == 0 && !deadline_passed",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1198",
+      "doc": "No body data arrived and the client still has time."
+    },
+    {
+      "from": "body-recv",
+      "to": "closed",
+      "guard": "n2 == 0",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "cm_ClosePlayerConnection"
+      ],
+      "doc": "Log \"Connection timed out.\".",
+      "src": "server.c:1201"
+    },
+    {
+      "from": "body-recv",
+      "to": "body",
+      "guard": "n2 == -1 && would_block",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1207",
+      "doc": "No body data is available right now."
+    },
+    {
+      "from": "body-recv",
+      "to": "closed",
+      "guard": "n2 == -1",
+      "actions": [
+        "ret = -1"
+      ],
+      "calls": [
+        "srv_LogWinsockError",
+        "cm_ClosePlayerConnection"
+      ],
+      "src": "server.c:1210",
+      "doc": "The socket reported a real error and the client is dropped."
+    },
+    {
+      "from": "body-recv",
+      "to": "complete",
+      "guard": "rx + n2 == len",
+      "actions": [
+        "rx = 0",
+        "pending = 1",
+        "ret = 0"
+      ],
+      "doc": "The deadline is refreshed to GetTickCount() + 0x493e0 first (server.c:1216).",
+      "src": "server.c:1217"
+    },
+    {
+      "from": "body-recv",
+      "to": "body",
+      "actions": [
+        "rx += n2",
+        "ret = 0"
+      ],
+      "src": "server.c:1215",
+      "doc": "Part of the body arrived and the rest is awaited."
+    },
+    {
+      "from": "complete",
+      "to": "complete",
+      "event": "call",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "server.c:1151",
+      "doc": "The packet waits to be handled, so nothing more is read."
+    },
+    {
+      "from": "complete",
+      "to": "header",
+      "event": "consume",
+      "actions": [
+        "pending = 0"
+      ],
+      "src": "server.c:1349",
+      "doc": "The packet was handled and the next one can be read."
+    }
+  ],
+  "notes": [
+    "The receive buffer is at conn + 0x18. The length word is read at conn + 0x19 before any bound check, so the function trusts the peer's length.",
+    "The body path on re-entry (0x1000a3be, C line server.c:1183) was checked in the disassembly of server.dll: mov eax,[esp+0xc] loads the conn pointer and add word [esi+0x14a],ax adds it to the offset. A packet whose body does not arrive in the same call as its header therefore continues with a changed offset. What follows on the wire was not traced.",
+    "recv returning 0 is treated as no data until the 300000 ms deadline passes.",
+    "The header recv does not refresh the deadline. Only a body recv that returned data does."
+  ]
+}

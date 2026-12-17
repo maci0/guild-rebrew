@@ -1,0 +1,154 @@
+{
+  "id": "round-entity-flag-reset",
+  "title": "Per round character flag reset",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "flags",
+  "summary": "At each round change gm_RunRoundUpdate masks two flag words of every character. The cleared bits are once per round latches: a privilege or action sets its bit when used and can be used again after the round change.",
+  "stateVar": "entity + 0x1c8, entity + 0x1cc",
+  "sources": [
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleVerhoer",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoer.c",
+      "module": "GOLDTL",
+      "va": "0x005dafd0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_TryAutoUpgradeBuildingSlots",
+      "file": "src/Develop/DieGildeAddOn/game/gm_TryAutoUpgradeBuildingSlots.c",
+      "module": "GOLDTL",
+      "va": "0x00487970",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "flags_1c8",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag word at character +0x1c8. The round mask keeps 0xe0874703."
+    },
+    {
+      "name": "flags_1cc",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag word at character +0x1cc (entity_flags). The round mask keeps 0x3d31ffc7."
+    }
+  ],
+  "events": [
+    {
+      "id": "use-verhoer",
+      "label": "Verhoer ordered",
+      "doc": "gm_HandleVerhoer requests bit 0x40000 of +0x1cc after an office holder ordered a Verhoer (interrogation)."
+    },
+    {
+      "id": "use-slot-upgrade",
+      "label": "AI slot upgrade bought",
+      "doc": "gm_TryAutoUpgradeBuildingSlots sets bit 8 of +0x1c8 after an AI dynasty paid for more building slots."
+    },
+    {
+      "id": "round-change",
+      "label": "gm_RunRoundUpdate reset loop",
+      "doc": "The round ends and the reset loop reaches this character."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "Latches clear",
+      "doc": "The character has not used any once per round action in this round."
+    },
+    {
+      "id": "latched",
+      "label": "Some latch set",
+      "doc": "At least one once per round bit is set, so the matching privilege or action refuses a second use this round."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "clear",
+      "to": "latched",
+      "event": "use-verhoer",
+      "actions": [
+        "flags_1cc |= 0x40000"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The interrogation privilege is marked as used for this round.",
+      "src": "gm_HandleVerhoer.c:87"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "use-verhoer",
+      "actions": [
+        "flags_1cc |= 0x40000"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "Another latch was already set; the Verhoer bit is added.",
+      "src": "gm_HandleVerhoer.c:87"
+    },
+    {
+      "from": "clear",
+      "to": "latched",
+      "event": "use-slot-upgrade",
+      "actions": [
+        "flags_1c8 |= 8"
+      ],
+      "doc": "An AI dynasty bought building slots and may not do so again this round.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+    },
+    {
+      "from": "latched",
+      "to": "latched",
+      "event": "use-slot-upgrade",
+      "actions": [
+        "flags_1c8 |= 8"
+      ],
+      "doc": "Another latch was already set; the slot upgrade bit is added.",
+      "src": "gm_TryAutoUpgradeBuildingSlots.c:138"
+    },
+    {
+      "from": "latched",
+      "to": "clear",
+      "event": "round-change",
+      "actions": [
+        "flags_1c8 &= 0xe0874703",
+        "flags_1cc &= 0x3d31ffc7"
+      ],
+      "doc": "The round change clears every per round bit and keeps the permanent ones.",
+      "src": "gm_RunRoundUpdate.c:110"
+    },
+    {
+      "from": "clear",
+      "to": "clear",
+      "event": "round-change",
+      "actions": [
+        "flags_1c8 &= 0xe0874703",
+        "flags_1cc &= 0x3d31ffc7"
+      ],
+      "doc": "Nothing was latched; the masks still run.",
+      "src": "gm_RunRoundUpdate.c:111"
+    }
+  ],
+  "notes": [
+    "Bits of +0x1c8 cleared by the mask: 0x1f78b8fc. Bits of +0x1cc cleared: 0xc2ce0038.",
+    "Cleared bits with a known reader or writer in this file set. +0x1c8: 0x8 AI slot upgrade done (gm_TryAutoUpgradeBuildingSlots), 0x80000 tested by gm_HandlePrimaryLawPrivilege, 0x100000 tested by gm_HandleSecondaryLawPrivilege, 0x400000 tested by gm_HandleUnterschlagungPrivilege. +0x1cc: 0x40000 Verhoer ordered (gm_HandleVerhoer), 0x80000 tested by gm_HandleOfficeSupportPrivilege. The writers of the four tested bits and the meaning of the other cleared bits are not established in this file set.",
+    "Bits 0x100 (blackmails somebody) and 0x200 (is being blackmailed) of +0x1c8, tested by the action privileges, and 0x40000 of +0x1c8 survive the mask."
+  ]
+}

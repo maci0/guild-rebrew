@@ -1,0 +1,224 @@
+{
+  "id": "d3-building-slot-visibility",
+  "title": "Building furniture slot visibility",
+  "level": 3,
+  "parent": "d3-scene-view-context",
+  "subsystem": "engine3d",
+  "kind": "dispatcher",
+  "summary": "Callback run for every node of a building scene. Nodes tagged with an Objekt (item) prototype id are furniture or equipment slots: they are shown when the building owns the matching item or room, hidden otherwise, and made clickable when the player may enter them. Nodes named no_... are placeholders shown only while the item is missing, and pfl_ / vg_ nodes (plants, vegetation) get the texture set of the season.",
+  "sources": [
+    {
+      "function": "d3_UpdateBuildingSlotVisibility",
+      "file": "src/Develop/Units/d3/d3_UpdateBuildingSlotVisibility.c",
+      "module": "GOLDTL",
+      "va": "0x005156a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tagged",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x4b of the node is 1: the low 24 bits of +0x48 are an Objekt prototype id."
+    },
+    {
+      "name": "proto_kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "ordinary item",
+        "1": "room or enterable object (kinds 2, 6, 0x21)",
+        "2": "kind 0x1d",
+        "3": "ordinary item, not owned"
+      },
+      "doc": "Kind of that prototype."
+    },
+    {
+      "name": "owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found the item or room in the viewed building."
+    },
+    {
+      "name": "may_enter",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The object is of kind 2 or 6, the player is inside a building and gm_GetEntityUiFlags reports bit 0x4000."
+    },
+    {
+      "name": "name_rule",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "none",
+        "1": "no_",
+        "2": "pfl_ or vg_"
+      },
+      "doc": "Prefix of the node name."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "untouched",
+        "1": "shown",
+        "2": "shown and clickable",
+        "3": "hidden",
+        "4": "placeholder shown",
+        "5": "season texture set"
+      },
+      "doc": "Outcome for the node."
+    }
+  ],
+  "events": [
+    {
+      "id": "visit",
+      "label": "d3_UpdateBuildingSlotVisibility(node)",
+      "doc": "d3_UpdateBuildingView traverses the scene with mask 0x1e0."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between nodes",
+      "doc": "No node is being judged. The last outcome is in result."
+    },
+    {
+      "id": "classify",
+      "label": "What is this node?",
+      "doc": "The node tag, the kind of its item prototype and the building's inventory decide whether the player sees the furniture.",
+      "kind": "choice"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "classify",
+      "event": "visit",
+      "actions": [
+        "result = 0"
+      ],
+      "doc": "The traversal hands over the next scene node of the building.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:41"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "tagged && proto_kind == 2",
+      "doc": "Kind 0x1d slots are left exactly as they are. What kind 0x1d stands for is not established here.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:54"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "tagged && proto_kind == 1 && owned && may_enter",
+      "actions": [
+        "result = 2"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_GetEntityUiFlags",
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "The building has this room or enterable object and the player is allowed in: it is shown and can be clicked to go inside.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:174"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "tagged && proto_kind == 1 && owned",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "The room or object exists but cannot be entered from here: it is shown without a click target.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:168"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "tagged && proto_kind == 0 && owned",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "The building owns the item, so its model appears in its slot. For raw goods stacked on a parent slot the code picks which stack to show (lines 66 to 143).",
+      "src": "d3_UpdateBuildingSlotVisibility.c:147"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "tagged",
+      "actions": [
+        "result = 3"
+      ],
+      "calls": [
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "The building does not have the item: the slot stays empty. Kind 0x21 slots and nodes whose byte +0x216 equals 1 are not hidden.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:191"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "name_rule == 1",
+      "actions": [
+        "result = 4"
+      ],
+      "calls": [
+        "gm_FindObjektPrototypeByName",
+        "gm_QueryEntities",
+        "d3_SetSubtreeVisible"
+      ],
+      "doc": "A no_ node is the stand-in for a missing item, for example bare floor where a machine could stand. It is shown only while the building lacks that item.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:221"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "guard": "name_rule == 2",
+      "actions": [
+        "result = 5"
+      ],
+      "calls": [
+        "SelectTextureSet"
+      ],
+      "doc": "Plants and vegetation inside the scene take the texture variant of the current season.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:242"
+    },
+    {
+      "from": "classify",
+      "to": "idle",
+      "doc": "Any other node is plain scenery and is not touched.",
+      "src": "d3_UpdateBuildingSlotVisibility.c:249"
+    }
+  ],
+  "notes": [
+    "After the slot decision, an item whose flag byte f_13 has bit 0x80 or 0x20 plays the effect script Effekte/upgrade2.esc around its bounding sphere once and the bits are cleared (lines 195 to 219). This is the sparkle the player sees on newly bought or upgraded equipment.",
+    "The name rules run for tagged nodes as well, after the slot rules; the simulator shows them only for untagged nodes.",
+    "The no_ rule hides or shows by the inverse of ownership: lines 224 to 239 hide the placeholder when the item is found.",
+    "Not modelled: the parent and child stacking rules for raw items in lines 66 to 143 (which of several goods stacks is visible, compared through recipe components).",
+    "GOLDDETL twin at 0x00500110. No GOLD address is listed."
+  ]
+}

@@ -1,0 +1,417 @@
+{
+  "id": "ui-d2-pause-options-menu",
+  "title": "Pause options menu",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "In game pause menu (form menu_options). It builds seven option buttons, pauses the timer in single player and mutes the ambient sound, then routes button clicks to the load, save, options and quit paths. Right click, Escape or the resume button close it. Load and confirmed quit leave the game loop through main_ExitToFrameHandler.",
+  "sources": [
+    {
+      "function": "d2_RunPauseOptionsMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005e43f0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "net_game",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The session is a network game (gm_ClientModeFlags & 4). Loading is disabled, the game clock keeps running and the save button opens the network save screen."
+    },
+    {
+      "name": "net_host",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_ClientModeFlags & 0x10, presumably the network host. In a network game only this player may save."
+    },
+    {
+      "name": "tutorial",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The tutorial is running (gm_ClientModeFlags & 0x80). Load and save are disabled and tutorial updates are paused while the menu is open."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player actually loaded a save in the load screen (d2_ShowLoadGameMenu returned nonzero)."
+    },
+    {
+      "name": "quit_confirmed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The player answered yes to the quit question (text 0x1ca4)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "The menu was asked to close (d2_DialogCloseRequested); the frame loop ends on its next call."
+    },
+    {
+      "name": "timer_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The game clock is stopped (tb_TimerPaused). Only done in single player."
+    },
+    {
+      "name": "pause_menu_open",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_PauseMenuOpen, tells the rest of the client that the pause menu is on screen."
+    },
+    {
+      "name": "load_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The load button can be clicked."
+    },
+    {
+      "name": "save_enabled",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "The save button can be clicked."
+    },
+    {
+      "name": "exit_game_loop",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitGameLoopFlag, the running game is being left."
+    },
+    {
+      "name": "quit_app",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_QuitAppFlag, set after a successful load. It makes WinMain start another session, the loaded game, once the current game loop has ended."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowLoadGameMenu",
+        "2": "d2_RunSaveGameDialog",
+        "3": "d2_ShowNetworkLoadGame",
+        "4": "d2_ShowGameOptions",
+        "5": "d2_ShowGraphicsOptions",
+        "6": "d2_ShowSoundOptions",
+        "7": "quit confirmation"
+      },
+      "doc": "Which sub screen the player opened last."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunPauseOptionsMenu()",
+      "doc": "The player opens the pause menu during a game."
+    },
+    {
+      "id": "right-click-or-esc",
+      "label": "Right button released or scancode 1",
+      "doc": "The player backs out of the menu with the right mouse button or Escape."
+    },
+    {
+      "id": "click-load",
+      "label": "Left click on button 0 (load)",
+      "doc": "The player clicks Load game. The code does not test the enabled state itself; a disabled button is assumed not to become the current element."
+    },
+    {
+      "id": "click-save",
+      "label": "Left click on button 1 (save)",
+      "doc": "The player clicks Save game."
+    },
+    {
+      "id": "click-game-options",
+      "label": "Left click on button 2",
+      "doc": "The player clicks Game options."
+    },
+    {
+      "id": "click-graphics-options",
+      "label": "Left click on button 3",
+      "doc": "The player clicks Graphics options."
+    },
+    {
+      "id": "click-sound-options",
+      "label": "Left click on button 4",
+      "doc": "The player clicks Sound options."
+    },
+    {
+      "id": "click-quit",
+      "label": "Left click on button 5 (quit)",
+      "doc": "The player clicks Quit game."
+    },
+    {
+      "id": "click-resume",
+      "label": "Left click on button 7 (resume)",
+      "doc": "The player clicks the button that returns to the game."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One rendered frame of the menu has passed. The call returns 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The game is running normally and the pause menu is not on screen."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "doc": "The pause menu is on screen and waits for a button. In single player the game clock is stopped and ambient sound is muted. The form is hidden while a sub screen runs. Frame mask 0x24087."
+    },
+    {
+      "id": "left-game",
+      "label": "Left the game loop",
+      "kind": "final",
+      "doc": "The player loaded another game or quit. main_ExitToFrameHandler(main_RunGameLoop) was called from inside the loop, so the normal menu cleanup is not reached on this path as written."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player is back in the game: HUD restored, clock resumed in single player, ambient sound back on, tutorial updates resumed if the tutorial is running."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "menu",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "opened = 0",
+        "pause_menu_open = 1",
+        "load_enabled = !net_game && !tutorial",
+        "save_enabled = (!net_game || net_host) && !tutorial",
+        "timer_paused = !net_game"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:8",
+      "calls": [
+        "ls_CaptureSavePreview",
+        "d2_EnterMenuScreen",
+        "d2_LoadForm",
+        "d2_AddMenuOptionButton",
+        "d2_SetElementEnabled",
+        "d2_PauseTutorialUpdates",
+        "d2_CreateRadioGroup",
+        "msx_SetAmbientVolume",
+        "snd_StopMarketAmbient"
+      ],
+      "doc": "The menu opens. A screenshot for the save preview is captured first, the seven buttons are built, load and save are greyed out where the game mode forbids them, the clock stops in single player and the market ambience goes silent."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "right-click-or-esc",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:57",
+      "doc": "The player dismisses the menu with the right mouse button or Escape and returns to the game."
+    },
+    {
+      "from": "menu",
+      "to": "left-game",
+      "event": "click-load",
+      "guard": "load_ok",
+      "actions": [
+        "opened = 1",
+        "quit_app = 1",
+        "exit_game_loop = 1"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:66",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowLoadGameMenu",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The player picked a save in the load screen. The current game is abandoned and control jumps back to the game loop entry to start the loaded game."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-load",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:71",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowLoadGameMenu"
+      ],
+      "doc": "The player opened the load screen and cancelled it. The pause menu is shown again."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-save",
+      "guard": "!net_game",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:77",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunSaveGameDialog"
+      ],
+      "doc": "Single player save: the save game dialog runs with the preview picture captured on entry, then the pause menu returns."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-save",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:80",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowNetworkLoadGame"
+      ],
+      "doc": "Network game save: the network save screen (d2_ShowNetworkLoadGame) runs instead of the normal save dialog, then the pause menu returns."
+    },
+    {
+      "from": "menu",
+      "to": "left-game",
+      "event": "click-quit",
+      "guard": "quit_confirmed",
+      "actions": [
+        "opened = 7",
+        "exit_game_loop = 1"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:88",
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ConfirmTextIdMessageBox",
+        "cm_SendQuitGameCommand",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "The player confirmed quitting. The quit command is sent and the client waits until it is processed (skipped when no command id was returned), then leaves the game."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-quit",
+      "actions": [
+        "opened = 7"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:99",
+      "calls": [
+        "d2_ConfirmTextIdMessageBox",
+        "d2_SetFormVisibility"
+      ],
+      "doc": "The player answered no to the quit question. The pause menu is shown again."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-game-options",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:104",
+      "calls": [
+        "d2_ShowGameOptions"
+      ],
+      "doc": "The game options screen runs on top of the hidden pause menu and returns to it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-graphics-options",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:109",
+      "calls": [
+        "d2_ShowGraphicsOptions"
+      ],
+      "doc": "The graphics options screen runs on top of the hidden pause menu and returns to it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-sound-options",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:114",
+      "calls": [
+        "d2_ShowSoundOptions"
+      ],
+      "doc": "The sound options screen runs on top of the hidden pause menu and returns to it."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-resume",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:118",
+      "doc": "The player chose to continue playing; the menu closes on the next frame."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "actions": [
+        "pause_menu_open = 0",
+        "timer_paused = net_game ? timer_paused : 0"
+      ],
+      "src": "d2_RunPauseOptionsMenu.c:123",
+      "calls": [
+        "d2_RestoreHudAfterPause",
+        "d2_ClearRadioGroup",
+        "d2_DestroyForm",
+        "msx_SetAmbientVolume",
+        "snd_PlayMarketAmbient",
+        "d2_ResumeTutorialUpdates"
+      ],
+      "doc": "The menu is torn down and the game continues: HUD back, clock running again in single player, ambient volume and market ambience restored."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "frame",
+      "src": "d2_RunPauseOptionsMenu.c:55",
+      "calls": [
+        "d2_UpdateRadioGroup"
+      ],
+      "doc": "An idle frame: the menu stays up and the button highlight follows the mouse."
+    }
+  ],
+  "notes": [
+    "Whether main_ExitToFrameHandler returns to this function was not checked. The final check of main_ExitGameLoopFlag at line 133 suggests the cleanup can also run with the flag set.",
+    "GOLDDETL uses the same code with different global addresses (see the ADDR_ macros). No GOLD entry exists in functions.tsv.",
+    "Button index 6 is not used: the buttons are created with indexes 0 to 5 and 7.",
+    "That bit 0x10 of gm_ClientModeFlags means network host is an assumption from its use here."
+  ]
+}

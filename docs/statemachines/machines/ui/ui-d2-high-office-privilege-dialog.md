@@ -1,0 +1,93 @@
+# High office privilege entry
+
+Generated from [`data/ui/ui-d2-high-office-privilege-dialog.json`](../../data/ui/ui-d2-high-office-privilege-dialog.json). Do not edit.
+
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [Office, title and council screens](map-ui-office.md)
+
+Entry for the special privilege of the four guild master titles (grade 0x1e to 0x21). After an eligibility check it routes to the dialog that belongs to the player's title.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-high-office-privilege-dialog)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| dispatcher | 2 (Feature) | 7 | 11 |  |
+
+![High office privilege entry](../../svg/ui/ui-d2-high-office-privilege-dialog.svg)
+
+```mermaid
+stateDiagram-v2
+    direction LR
+    state "Not called" as s0
+    state "Eligible?" as s1
+    state "Which title?" as s2
+    state "d2_OpenTargetPicker" as s3
+    state "d2_RunAmtChamberMenu (discord)" as s4
+    state "d2_RunAmtChamberMenu (feud)" as s5
+    state "Returned" as s6
+    [*] --> s0
+    s0 --> s1: open
+    s1 --> s6: [eligibility == -1]
+    s1 --> s6: [eligibility != 1]
+    s1 --> s2
+    s2 --> s3: [grade == 0x1e]
+    s2 --> s4: [grade == 0x1f || grade == 0x21]
+    s2 --> s5: [grade == 0x20]
+    s2 --> s6
+    s3 --> s6: sub-closed
+    s4 --> s6: sub-closed
+    s5 --> s6: sub-closed
+    s6 --> [*]
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| Not called |  | initial | The function has not been called yet, so nothing of it is on screen. |  |
+| Eligible? |  | choice | The privilege has preconditions checked by the office code. |  |
+| Which title? |  | choice | Each master title has its own privilege. |  |
+| d2_OpenTargetPicker |  | normal | Person picker whose pick is handled by d2_RunOfficeDismissalDialog. |  |
+| d2_RunAmtChamberMenu (discord) |  | normal | Office chamber menu with d2_RunOfficeDiscordDialog as handler. |  |
+| d2_RunAmtChamberMenu (feud) |  | normal | Office chamber menu with d2_RunOfficeFeudDialog as handler. |  |
+| Returned |  | final | Control goes back to the caller. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | Not called | open |  | Eligible? | The player uses the privilege action. |  | `amt_CheckHighOfficeEligibility` | `d2_RunHighOfficePrivilegeDialog.c:40` |
+| 1 | Eligible? | automatic | `eligibility == -1` | Returned | The standard 'action failed' message is shown. |  | `d2_ShowModalMessageBox` | `d2_RunHighOfficePrivilegeDialog.c:43` |
+| 2 | Eligible? | automatic | `eligibility != 1` | Returned | d2_CheckActionBlocker with cost 8 reports the lack of action points. |  | `d2_CheckActionBlocker` | `d2_RunHighOfficePrivilegeDialog.c:46` |
+| 3 | Eligible? | automatic |  | Which title? | The player may use the privilege. The guild master title now decides which dialog opens. |  |  | `d2_RunHighOfficePrivilegeDialog.c:49` |
+| 4 | Which title? | automatic | `grade == 0x1e` | d2_OpenTargetPicker | This master may dismiss an office holder. |  | `d2_OpenTargetPicker` | `d2_RunHighOfficePrivilegeDialog.c:55` |
+| 5 | Which title? | automatic | `grade == 0x1f \|\| grade == 0x21` | d2_RunAmtChamberMenu (discord) | These masters may sow discord in an office chamber. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog.c:58` |
+| 6 | Which title? | automatic | `grade == 0x20` | d2_RunAmtChamberMenu (feud) | This master may try to win the favour of an office group. The callee name d2_RunOfficeFeudDialog says feud, but the action raises relations. |  | `d2_RunAmtChamberMenu` | `d2_RunHighOfficePrivilegeDialog.c:61` |
+| 7 | Which title? | automatic |  | Returned | Any other grade has no privilege; only the camera mode is ended. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog.c:63` |
+| 8 | d2_OpenTargetPicker | sub-closed |  | Returned | The nested dialog has ended and the menu reacts to clicks again. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog.c:63` |
+| 9 | d2_RunAmtChamberMenu (discord) | sub-closed |  | Returned | The nested dialog has ended and the menu reacts to clicks again. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog.c:63` |
+| 10 | d2_RunAmtChamberMenu (feud) | sub-closed |  | Returned | The nested dialog has ended and the menu reacts to clicks again. |  | `d3_EndCameraAndUiMode` | `d2_RunHighOfficePrivilegeDialog.c:63` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `open` | d2_RunHighOfficePrivilegeDialog() | The game calls this function. |
+| `sub-closed` | Nested dialog returns | The dialog opened from the menu has returned. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `eligibility` | input | int | 1 | 0 = other refusal, 1 = may use the privilege, -1 = refused with a message | amt_CheckHighOfficeEligibility for the local player. |
+| `grade` | input | int | 30 | 30 = 0x1e dismissal, 31 = 0x1f discord, 32 = 0x20 feud, 33 = 0x21 discord | role_flags[4] of the local player. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d2_RunHighOfficePrivilegeDialog` | C source | RELOC | GOLDTL `0x005aac20` | [`d2_RunHighOfficePrivilegeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunHighOfficePrivilegeDialog.c) |
+
+## Notes
+
+- Which guild each grade 0x1e..0x21 belongs to is not named in this file; the Gildenkasse dialog pairs them with building categories 0x17..0x1a.
+- The English names dismissal, discord and feud come from the callee names. Dismissal and discord fit the effect; the feud dialog raises the relation to the office holders instead (see amt-zunft-office-action).

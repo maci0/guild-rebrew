@@ -1,0 +1,204 @@
+{
+  "id": "lb-client-hatred-reply-check",
+  "title": "Client function at the lb_ExPlayerRecordBroadcast address",
+  "level": 4,
+  "parent": "lobby-overview",
+  "subsystem": "lobby",
+  "kind": "dispatcher",
+  "summary": "The client builds contain a function that the source lists under the name lb_ExPlayerRecordBroadcast but that has nothing to do with the lobby. It looks at a mode from 1 to 4 and at two characters, may open the 'inciting hatred' dialog, and returns a result code. Its game role is not established.",
+  "sources": [
+    {
+      "function": "lb_ExPlayerRecordBroadcast",
+      "module": "GOLD",
+      "va": "0x004f6f10",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/lobbycommands.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 8,
+      "doc": "First dword of the second argument. Meaning of 1 to 4 unknown."
+    },
+    {
+      "name": "kind24",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Byte +0x166 of the examined character record equals 0x18."
+    },
+    {
+      "name": "flag200",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x200 in the first character's flag word +0x1c8."
+    },
+    {
+      "name": "flag100",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x100 in the first character's flag word +0x1c8."
+    },
+    {
+      "name": "has_other",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The second argument holds a character pointer at +0x21c."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 1,
+      "doc": "Return value: 1, 2, 9 or 0xa. What the caller does with it is unknown."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "function called",
+      "doc": "The caller is not known."
+    },
+    {
+      "id": "return",
+      "label": "function returns",
+      "doc": "The result code goes back to the unknown caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The function is not running."
+    },
+    {
+      "id": "r1",
+      "label": "Returns 1",
+      "value": "1",
+      "doc": "The default answer: the mode is unknown or a precondition is missing. Game meaning unknown."
+    },
+    {
+      "id": "r9",
+      "label": "Returns 9",
+      "value": "9",
+      "doc": "Modes 1 and 3 with flag 0x200 set on the character. Game meaning of the flag and the code unknown."
+    },
+    {
+      "id": "r2",
+      "label": "Returns 2",
+      "value": "2",
+      "doc": "Modes 1 and 3 pass. In mode 3 the player is shown the 'inciting hatred' dialog first, which by its name belongs to the action of stirring up hatred against somebody."
+    },
+    {
+      "id": "r10",
+      "label": "Returns 0xa",
+      "value": "0xa",
+      "doc": "Modes 2 and 4 pass. In mode 4 the 'inciting hatred' dialog is shown first."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "r1",
+      "event": "call",
+      "guard": "(mode == 1 || mode == 3) && !kind24",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The character's byte +0x166 is not 0x18. What that byte means is unknown.",
+      "src": "lobbycommands.c:391"
+    },
+    {
+      "from": "idle",
+      "to": "r9",
+      "event": "call",
+      "guard": "(mode == 1 || mode == 3) && flag200",
+      "actions": [
+        "ret = 9"
+      ],
+      "doc": "The character has flag 0x200. Meaning unknown.",
+      "src": "lobbycommands.c:394"
+    },
+    {
+      "from": "idle",
+      "to": "r2",
+      "event": "call",
+      "guard": "mode == 1 || mode == 3",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "d2_ShowIncitingHatredDialog"
+      ],
+      "doc": "The checks pass. Only mode 3 opens the dialog (lobbycommands.c:396-398).",
+      "src": "lobbycommands.c:399"
+    },
+    {
+      "from": "idle",
+      "to": "r10",
+      "event": "call",
+      "guard": "(mode == 2 || mode == 4) && flag100 && has_other && kind24",
+      "actions": [
+        "ret = 0xa"
+      ],
+      "calls": [
+        "d2_ShowIncitingHatredDialog"
+      ],
+      "doc": "The second character exists and passes the same byte test. Only mode 4 opens the dialog; mode 2 may format a text instead (lobbycommands.c:413-416).",
+      "src": "lobbycommands.c:411"
+    },
+    {
+      "from": "idle",
+      "to": "r1",
+      "event": "call",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "Any other case, including an unknown mode.",
+      "src": "lobbycommands.c:419"
+    },
+    {
+      "from": "r1",
+      "to": "idle",
+      "event": "return",
+      "doc": "The caller gets the default answer 1; its game meaning is unknown.",
+      "src": "lobbycommands.c:421"
+    },
+    {
+      "from": "r9",
+      "to": "idle",
+      "event": "return",
+      "doc": "The caller gets the answer 9 for a character with flag 0x200; its game meaning is unknown.",
+      "src": "lobbycommands.c:394"
+    },
+    {
+      "from": "r2",
+      "to": "idle",
+      "event": "return",
+      "doc": "The caller gets the answer 2: modes 1 and 3 passed the checks.",
+      "src": "lobbycommands.c:399"
+    },
+    {
+      "from": "r10",
+      "to": "idle",
+      "event": "return",
+      "doc": "The caller gets the answer 0xa: modes 2 and 4 passed the checks.",
+      "src": "lobbycommands.c:416"
+    }
+  ],
+  "notes": [
+    "Addresses: GOLD 0x004f6f10, GOLDTL 0x004f9300, GOLDDETL 0x004e50e0, all RELOC. The name comes from the server function compiled from the same source position (lobbycommands.c:377-422, the #else branch) and is misleading.",
+    "When the first character's byte +2 is 6, modes 1 and 3 and mode 2 also format the text at +0x14 of the second argument with text id 0x1dce (lobbycommands.c:387-389 and 413-415). The text was not looked up.",
+    "Unverified: the caller, the meaning of the modes, of byte +0x166 == 0x18, of flags 0x100 and 0x200 and of the return codes. The machine records the branch structure only.",
+    "The machine sits in the lobby slice because its source file is a lobby candidate. It likely belongs to the actions slice."
+  ]
+}

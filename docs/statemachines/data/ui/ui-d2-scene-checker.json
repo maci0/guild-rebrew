@@ -1,0 +1,292 @@
+{
+  "id": "ui-d2-scene-checker",
+  "title": "Scene checker debug dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Developer dialog misc\\scenechecker. Seven buttons open diagnostic views. Every 128th frame it redraws a map of the active scene's cell types. A right click closes it.",
+  "sources": [
+    {
+      "function": "d2_RunSceneChecker",
+      "file": "src/Develop/Units/d2.v1/d2_RunSceneChecker.c",
+      "module": "GOLDTL",
+      "va": "0x005b4f70",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_map",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d3_ActiveScene+0xb0 holds a map pointer."
+    },
+    {
+      "name": "frame_no",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Local frame counter, starts at 0 and counts loop passes."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_ShowSmapDiagnostics",
+        "2": "d2_ShowScriptMemory",
+        "3": "d2_ShowMemoryStats",
+        "4": "d2_ShowLagerInventoryDebug",
+        "5": "d2_RunTheatreCutscenePicker",
+        "6": "d2_ShowPlayerObjektCounts",
+        "7": "d2_ShowCharacterActionDebug"
+      },
+      "doc": "Last diagnostic view started."
+    },
+    {
+      "name": "redraws",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of map redraws."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSceneChecker()",
+      "doc": "A developer opens the scene checker tool."
+    },
+    {
+      "id": "btn-dummies",
+      "label": "Button ib_Dummies_checken",
+      "doc": "The developer presses the button that checks the scene's dummies (placement markers)."
+    },
+    {
+      "id": "btn-script",
+      "label": "Button ib_Script_Info",
+      "doc": "The developer asks for script memory information."
+    },
+    {
+      "id": "btn-memory",
+      "label": "Button ib_Memory_Info",
+      "doc": "The developer asks for memory statistics."
+    },
+    {
+      "id": "btn-market",
+      "label": "Button ib_Market_Info",
+      "doc": "The developer asks for market and storage inventory information."
+    },
+    {
+      "id": "btn-theatre",
+      "label": "Button ib_Theatre",
+      "doc": "The developer opens the cutscene (Theatre) picker."
+    },
+    {
+      "id": "btn-potions",
+      "label": "Button ib_Show_potions",
+      "doc": "The developer presses Show potions. The handler it starts is named d2_ShowPlayerObjektCounts, a per player object count view."
+    },
+    {
+      "id": "btn-player",
+      "label": "Button ib_Show_player",
+      "doc": "The developer presses Show player, which shows character action debug data."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The debug window is on screen with its seven buttons and a small map picture of the current scene. Frame mask is the saved main_LoopFlags. Cell types 0, 10 and 13 are drawn red (13 with blue 0xff), 11 and 12 green, others grey from the height byte."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The debug window is removed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "open",
+      "event": "enter",
+      "actions": [
+        "frame_no = 0",
+        "opened = 0",
+        "redraws = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSceneChecker.c:69",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The debug window is built with its seven buttons."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-dummies",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunSceneChecker.c:84",
+      "calls": [
+        "d2_ShowSmapDiagnostics"
+      ],
+      "doc": "Shows diagnostics for the scene's dummy and map data."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-script",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunSceneChecker.c:87",
+      "calls": [
+        "d2_ShowScriptMemory"
+      ],
+      "doc": "Shows how much memory the scripts use."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-memory",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunSceneChecker.c:90",
+      "calls": [
+        "d2_ShowMemoryStats"
+      ],
+      "doc": "Shows general memory statistics."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-market",
+      "actions": [
+        "opened = 4"
+      ],
+      "src": "d2_RunSceneChecker.c:93",
+      "calls": [
+        "d2_ShowLagerInventoryDebug"
+      ],
+      "doc": "Shows the storage (Lager) inventory debug view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-theatre",
+      "actions": [
+        "opened = 5"
+      ],
+      "src": "d2_RunSceneChecker.c:96",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_RunTheatreCutscenePicker"
+      ],
+      "doc": "Lets the developer pick and play a cutscene. The form is hidden while the sub view runs. The same holds for the potions and player buttons."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-potions",
+      "actions": [
+        "opened = 6"
+      ],
+      "src": "d2_RunSceneChecker.c:101",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowPlayerObjektCounts"
+      ],
+      "doc": "Shows object counts per player."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "btn-player",
+      "actions": [
+        "opened = 7"
+      ],
+      "src": "d2_RunSceneChecker.c:106",
+      "calls": [
+        "d2_SetFormVisibility",
+        "d2_ShowCharacterActionDebug"
+      ],
+      "doc": "Shows what the characters are currently doing."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSceneChecker.c:160",
+      "doc": "The developer dismisses the tool with the right mouse button."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSceneChecker.c:164",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "actions": [
+        "redraws += has_map && frame_no % 128 == 0",
+        "frame_no++"
+      ],
+      "src": "d2_RunSceneChecker.c:113",
+      "calls": [
+        "d2_Plot"
+      ],
+      "doc": "The tool stays open. Every 128th frame the scene map picture is redrawn, so walkable and blocked cell types show up as colours; what each cell type number stands for is not named in this function."
+    }
+  ],
+  "notes": [
+    "Only a GOLDTL address (0x005b4f70, RELOC) is recorded for this function.",
+    "The redraw and the frame counter increment run inside the loop body after the button dispatch. The model attaches them to the frame event."
+  ]
+}

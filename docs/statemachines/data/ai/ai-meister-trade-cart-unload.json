@@ -1,0 +1,294 @@
+{
+  "id": "ai-meister-trade-cart-unload",
+  "title": "Meister trade: unload one cart position",
+  "level": 3,
+  "parent": "ai-meister-trade",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Decides what happens to one goods position of a returned trade cart. Goods the building uses as a resource go into a store lane that already holds them, else into an empty lane, else into a lane freed by selling its content. Whatever is left on the cart is sold at the season price and credited to the Meister's spending budget.",
+  "sources": [
+    {
+      "function": "ai_MeisterTrade",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c",
+      "module": "GOLDTL",
+      "va": "0x00489a70",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_MeisterTradeAllgemein",
+      "file": "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c",
+      "module": "GOLDTL",
+      "va": "0x0048b220",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "goods_id",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 1000,
+      "doc": "Goods id of the cart position. 0 means the position is empty."
+    },
+    {
+      "name": "qty",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 999,
+      "doc": "Quantity on the cart position."
+    },
+    {
+      "name": "resource_flag2",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An ai_ResourceRequests record with this goods id exists and has flags bit 2 set."
+    },
+    {
+      "name": "store_has_goods",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A collected store lane already holds this goods id."
+    },
+    {
+      "name": "store_has_empty_lane",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A collected store lane has goods id 0."
+    },
+    {
+      "name": "swap_lane_found",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A store lane holds goods whose resource request record has bit 2 clear, or has field +0x30 greater than field +0x30 of this goods' record."
+    },
+    {
+      "name": "room",
+      "role": "input",
+      "type": "int",
+      "init": 20,
+      "min": 0,
+      "max": 999,
+      "doc": "Free room of the chosen lane: capacity minus stock for a lane that holds the goods, gm_GetStorageSlotCapacity otherwise."
+    },
+    {
+      "name": "left",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Quantity still on the cart position."
+    },
+    {
+      "name": "moved",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Quantity moved into the store with cm_SendSellObjekt(building, cart inventory, id, amount, town, 0)."
+    },
+    {
+      "name": "lane_sold",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A store lane was sold off to make room."
+    },
+    {
+      "name": "cart_sold",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Quantity sold straight from the cart with cm_SendSellObjekt(-1, building, id, amount, town, season price)."
+    }
+  ],
+  "events": [
+    {
+      "id": "position",
+      "label": "next cart position",
+      "doc": "The unload loop reaches the next of the cart's goods positions."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Between positions",
+      "doc": "The unload loop is between two goods positions of the cart."
+    },
+    {
+      "id": "pick",
+      "label": "Pick target",
+      "kind": "choice",
+      "doc": "One goods position of the cart is examined: does the workshop need the good, and where is room for it?"
+    },
+    {
+      "id": "to-existing-lane",
+      "label": "Add to lane with same goods",
+      "entry": [
+        "moved = min(left, room)",
+        "left -= moved"
+      ],
+      "doc": "Amount is min(quantity, lane capacity minus lane stock). No transfer is sent when the amount is 0."
+    },
+    {
+      "id": "to-empty-lane",
+      "label": "Fill an empty lane",
+      "entry": [
+        "moved = min(left, room)",
+        "left -= moved"
+      ],
+      "doc": "Amount is min(quantity, gm_GetStorageSlotCapacity). The lane takes the goods id."
+    },
+    {
+      "id": "free-a-lane",
+      "label": "Sell a lane, then fill it",
+      "entry": [
+        "lane_sold = 1",
+        "moved = min(left, room)",
+        "left -= moved"
+      ],
+      "doc": "The whole content of the found lane is sold with cm_SendSellObjekt(-1, building, lane goods, lane quantity, town, season price). The integer season price of one unit is added to ai_spending_budget. Then min(quantity, capacity) of the cart goods is moved into the lane."
+    },
+    {
+      "id": "leftover",
+      "label": "Anything left on the cart?",
+      "kind": "choice",
+      "doc": "Checks whether part of the good could not be stored."
+    },
+    {
+      "id": "fake-sale",
+      "label": "Sell the rest from the cart",
+      "entry": [
+        "cart_sold = left",
+        "left = 0"
+      ],
+      "doc": "Fake-Verkauf aus Auto (pretend sale from the cart). The integer season price of one unit is added to ai_spending_budget and the cart position is zeroed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "pick",
+      "event": "position",
+      "actions": [
+        "left = qty",
+        "moved = 0",
+        "lane_sold = 0",
+        "cart_sold = 0"
+      ],
+      "src": "0x0048a218",
+      "doc": "The next goods position of the returned cart is taken up."
+    },
+    {
+      "from": "pick",
+      "to": "idle",
+      "guard": "goods_id == 0",
+      "src": "0x0048a21e",
+      "doc": "Nothing lies in this position of the cart, so nothing is unloaded. The next position follows."
+    },
+    {
+      "from": "pick",
+      "to": "leftover",
+      "guard": "!resource_flag2",
+      "doc": "The workshop does not need this good (no resource request, or its bit 2 is clear); it will be sold.",
+      "src": "0x0048a299"
+    },
+    {
+      "from": "pick",
+      "to": "to-existing-lane",
+      "guard": "store_has_goods",
+      "src": "0x0048a2bf",
+      "doc": "The store already keeps this good; the delivery is added there."
+    },
+    {
+      "from": "pick",
+      "to": "to-empty-lane",
+      "guard": "store_has_empty_lane",
+      "src": "0x0048a3cc",
+      "doc": "The good is new to the store and an empty lane takes it."
+    },
+    {
+      "from": "pick",
+      "to": "free-a-lane",
+      "guard": "swap_lane_found",
+      "src": "0x0048a514",
+      "doc": "The store is full, but one lane holds something the workshop does not need."
+    },
+    {
+      "from": "pick",
+      "to": "leftover",
+      "src": "0x0048a4de",
+      "doc": "The good is needed but there is no room at all."
+    },
+    {
+      "from": "to-existing-lane",
+      "to": "leftover",
+      "calls": [
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048a36b",
+      "doc": "As much as fits was added to the lane."
+    },
+    {
+      "from": "to-empty-lane",
+      "to": "leftover",
+      "calls": [
+        "gm_GetStorageSlotCapacity",
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048a475",
+      "doc": "As much as fits was put into the empty lane."
+    },
+    {
+      "from": "free-a-lane",
+      "to": "leftover",
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt",
+        "gm_GetStorageSlotCapacity"
+      ],
+      "src": "0x0048a6be",
+      "doc": "The old content was sold and the delivery took its place."
+    },
+    {
+      "from": "leftover",
+      "to": "fake-sale",
+      "guard": "left != 0",
+      "src": "0x0048a71f",
+      "doc": "Part of the good is still on the cart and gets sold."
+    },
+    {
+      "from": "leftover",
+      "to": "idle",
+      "src": "0x0048a81a",
+      "doc": "The store took the whole delivery, so nothing has to be sold from the cart. The next position follows."
+    },
+    {
+      "from": "fake-sale",
+      "to": "idle",
+      "calls": [
+        "gm_GetSeasonPrice",
+        "cm_SendSellObjekt"
+      ],
+      "src": "0x0048a7e0",
+      "doc": "The rest is sold and the cart position is empty."
+    }
+  ],
+  "notes": [
+    "Read from GOLDTL 0x48a218 to 0x48a835 (ai_MeisterTrade). ai_MeisterTradeAllgemein holds the same block at 0x48b7e1 to 0x48be07 with the same branch layout; its lane search, capacity and sale calls were matched by the filtered skeleton, not instruction by instruction.",
+    "The budget credit is the season price of one unit, not price times quantity: the result of gm_GetSeasonPrice is added to +0x1b8 at 0x48a62e and 0x48a7f9.",
+    "The store lane arrays are the local copy filled by gm_CollectBuildingStock, so the choices follow the amounts already planned in this call, not the live store."
+  ],
+  "findings": [
+    "ai_MeisterTrade.c leaves the unload step after the first store path (goto next_auto). Natively all three store paths fall through to the leftover check at 0x48a71b.",
+    "The third store loop of ai_MeisterTrade.c tests other conditions than the native code at 0x48a4ec to 0x48a529."
+  ]
+}

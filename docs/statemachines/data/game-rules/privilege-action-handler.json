@@ -1,0 +1,418 @@
+{
+  "id": "privilege-action-handler",
+  "title": "Office privilege handler with per round use flag",
+  "level": 3,
+  "parent": "privilege-dispatch",
+  "subsystem": "game-rules",
+  "kind": "protocol",
+  "summary": "Flow of eight Privileg (privilege) handlers that start an office action: the two law proposals, Unterschlagung (embezzlement), Gegenspionage (counter espionage), Wunder (miracle), office support and two Verhoer (interrogation) variants. Modes 1 and 3 act for the office holder, modes 2 and 4 act through the proxy stored at request + 0x21c, a person the actor is blackmailing.",
+  "sources": [
+    {
+      "function": "gm_HandlePrimaryLawPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandlePrimaryLawPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f8140",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleSecondaryLawPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleSecondaryLawPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f82f0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleUnterschlagungPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleUnterschlagungPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f8f30",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleSeniorGegenspionagePrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleSeniorGegenspionagePrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f91f0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleWunderPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleWunderPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f9ad0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleOfficeSupportPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleOfficeSupportPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004f9e50",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleVerhoerPrivilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerPrivilege.c",
+      "module": "GOLDTL",
+      "va": "0x004fa230",
+      "basis": "source"
+    },
+    {
+      "function": "gm_HandleVerhoerMode2Privilege",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2Privilege.c",
+      "module": "GOLDTL",
+      "va": "0x004fa3b0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "values": {
+        "1": "query label",
+        "2": "query through proxy",
+        "3": "run",
+        "4": "run through proxy"
+      },
+      "min": 0,
+      "max": 5,
+      "doc": "request[0]: list or run, for oneself or through the proxy."
+    },
+    {
+      "name": "holds",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person holds the office class or flag that grants this privilege."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x200 of entity +0x1c8: the person is being blackmailed (action 0x45, HE_ERPRESSUNG)."
+    },
+    {
+      "name": "used",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The once per round flag of this particular privilege is set on the acting office holder."
+    },
+    {
+      "name": "proxy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x100 of entity +0x1c8 is set and request + 0x21c names the proxy, the person the actor is blackmailing."
+    },
+    {
+      "name": "target_holds",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The proxy holds the required office and has not used the privilege this round."
+    },
+    {
+      "name": "is_player",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Entity state byte +2 equals 6: the local player, who gets labels."
+    },
+    {
+      "name": "fixed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The handler ignores the action result (gm_HandleWunderPrivilege, gm_HandleSeniorGegenspionagePrivilege)."
+    },
+    {
+      "name": "run_ret",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "Result bits of the action or dialog function."
+    },
+    {
+      "name": "label",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The privilege name was written to request + 0x14 for the list."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "1": "not available",
+        "2": "available",
+        "9": "blocked",
+        "10": "available through proxy"
+      },
+      "doc": "Handler result code."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "handler(entity, request)",
+      "doc": "gm_CheckPrivilege calls the table entry for a privilege list entry or a click on it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "The privilege is not being queried."
+    },
+    {
+      "id": "mode-check",
+      "label": "Which mode?",
+      "kind": "choice",
+      "doc": "Separates acting on the own office from acting through the proxy."
+    },
+    {
+      "id": "self-check",
+      "label": "Own office: requirement and use flags",
+      "kind": "choice",
+      "doc": "Checks that the person holds the office, has not spent the general privilege use and has not used this privilege this round."
+    },
+    {
+      "id": "proxy-check",
+      "label": "Proxy: permission and requirement",
+      "kind": "choice",
+      "doc": "Checks that the person may act through the proxy and that the proxy holds the office."
+    },
+    {
+      "id": "run-or",
+      "label": "Action dialog, result merged",
+      "doc": "The action dialog runs (law proposal, embezzlement, office support or interrogation) and its result bits are merged into the answer."
+    },
+    {
+      "id": "run-fixed",
+      "label": "Action runs, fixed answer",
+      "machine": "wunder-action",
+      "doc": "The miracle or counter espionage action runs; the answer does not depend on its result. The child machine details gm_HandleWunder."
+    },
+    {
+      "id": "done",
+      "label": "Returned",
+      "doc": "The result code went back to the privilege list or the AI planner."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "mode-check",
+      "event": "call",
+      "actions": [
+        "label = 0"
+      ],
+      "doc": "The privilege list or an AI planner asks about this office privilege.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:11"
+    },
+    {
+      "from": "done",
+      "to": "mode-check",
+      "event": "call",
+      "actions": [
+        "label = 0"
+      ],
+      "doc": "The privilege is asked about again.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:11"
+    },
+    {
+      "from": "mode-check",
+      "to": "self-check",
+      "guard": "mode == 3 || mode == 1",
+      "actions": [
+        "label = is_player"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "The person asks for the own office; the local player gets the privilege name for the list.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:17"
+    },
+    {
+      "from": "mode-check",
+      "to": "proxy-check",
+      "guard": "mode == 4 || mode == 2",
+      "doc": "The person asks to use the office of the proxy.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:35"
+    },
+    {
+      "from": "mode-check",
+      "to": "done",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "Unknown request modes are answered with not available.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:53"
+    },
+    {
+      "from": "self-check",
+      "to": "done",
+      "guard": "!holds",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The person does not hold the office that grants the privilege.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:21"
+    },
+    {
+      "from": "self-check",
+      "to": "done",
+      "guard": "blocked",
+      "actions": [
+        "ret = 9"
+      ],
+      "returns": "9",
+      "doc": "The person is being blackmailed and cannot use the privilege; code 9 tells the list.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:25"
+    },
+    {
+      "from": "self-check",
+      "to": "done",
+      "guard": "used",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "This privilege was already used this round and is hidden until the round update clears the flag.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:27"
+    },
+    {
+      "from": "self-check",
+      "to": "run-fixed",
+      "guard": "mode == 3 && fixed",
+      "doc": "The player or AI triggers the miracle or counter espionage action.",
+      "src": "gm_HandleWunderPrivilege.c:24"
+    },
+    {
+      "from": "self-check",
+      "to": "run-or",
+      "guard": "mode == 3",
+      "doc": "The player or AI triggers the action; its dialog opens.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:31"
+    },
+    {
+      "from": "self-check",
+      "to": "done",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "A list query: the privilege is available.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:33"
+    },
+    {
+      "from": "proxy-check",
+      "to": "done",
+      "guard": "!proxy",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The person is blackmailing nobody, or no proxy is given.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:36"
+    },
+    {
+      "from": "proxy-check",
+      "to": "done",
+      "guard": "!target_holds",
+      "actions": [
+        "ret = 1"
+      ],
+      "returns": "1",
+      "doc": "The proxy does not hold the office, or the proxy already used the privilege this round.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:39"
+    },
+    {
+      "from": "proxy-check",
+      "to": "run-fixed",
+      "guard": "mode == 4 && fixed",
+      "doc": "The action is triggered in the name of the proxy office.",
+      "src": "gm_HandleWunderPrivilege.c:36"
+    },
+    {
+      "from": "proxy-check",
+      "to": "run-or",
+      "guard": "mode == 4",
+      "doc": "The action dialog opens in the name of the proxy office.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:46"
+    },
+    {
+      "from": "proxy-check",
+      "to": "done",
+      "actions": [
+        "label = is_player",
+        "ret = 10"
+      ],
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "returns": "10",
+      "doc": "A list query: the privilege is available through the proxy (code 10), and the local player gets its name.",
+      "src": "gm_HandleUnterschlagungPrivilege.c:51"
+    },
+    {
+      "from": "run-or",
+      "to": "done",
+      "guard": "mode == 3",
+      "actions": [
+        "ret = run_ret | 2"
+      ],
+      "doc": "The dialog closed; its result bits are added to available (2).",
+      "src": "gm_HandleUnterschlagungPrivilege.c:33"
+    },
+    {
+      "from": "run-or",
+      "to": "done",
+      "actions": [
+        "ret = run_ret | 10"
+      ],
+      "doc": "The dialog closed; its result bits are added to available through proxy (10).",
+      "src": "gm_HandleUnterschlagungPrivilege.c:51"
+    },
+    {
+      "from": "run-fixed",
+      "to": "done",
+      "guard": "mode == 3",
+      "actions": [
+        "ret = 2"
+      ],
+      "returns": "2",
+      "doc": "The action ran for the own office; the answer is always available (2).",
+      "src": "gm_HandleWunderPrivilege.c:26"
+    },
+    {
+      "from": "run-fixed",
+      "to": "done",
+      "actions": [
+        "ret = 10"
+      ],
+      "returns": "10",
+      "doc": "The action ran through the proxy; the answer is always 10.",
+      "src": "gm_HandleWunderPrivilege.c:37"
+    }
+  ],
+  "notes": [
+    "Transitions cite gm_HandleUnterschlagungPrivilege.c (merged result) and gm_HandleWunderPrivilege.c (fixed answer) as representative bodies.",
+    "Per handler: 19 gm_HandlePrimaryLawPrivilege needs office class +0x166 nonzero and gm_FindLawByKindAndSub(entity, 1); use flag 0x80000 of +0x1c8; stores the law id in request[1], sets request + 0x214 to 1 and runs d2_ShowGesetzDialog (Gesetz: law). 20 gm_HandleSecondaryLawPrivilege is the same with law kind 2, use flag 0x100000 and request + 0x214 set to 2. 33 gm_HandleUnterschlagungPrivilege needs +0x166 equal to 0x0e; use flag 0x400000 of +0x1c8; runs d2_RunUnterschlagungDialog. 36 gm_HandleSeniorGegenspionagePrivilege needs +0x166 in 0x0f, 0x15, 0x1b; no use flag; runs d2_RunGegenspionageDialog; fixed answers 2 and 10. 45 gm_HandleWunderPrivilege needs +0x166 equal to 0x1a; no use flag; runs gm_HandleWunder; fixed answers. 49 gm_HandleOfficeSupportPrivilege needs flag 0x800 of +0x1cc; use flag 0x80000 of +0x1cc; runs amt_HandleOfficeSupport.",
+    "53 gm_HandleVerhoerPrivilege and 55 gm_HandleVerhoerMode2Privilege accept only modes 1 and 3. They return 1 when flag 0x100 of +0x1c8 is set, need flag 0x200 (53) or 0x400 (55) of +0x1cc, use flag 0x40000 of +0x1c8, and run d2_OpenVerhoerDialog (53) or gm_HandleVerhoerMode2 (55).",
+    "The order of the label write and the requirement test differs: the law handlers write the label after the requirement, the others before it. The machine writes it on entry to the own office branch.",
+    "The use flags 0x80000, 0x100000 and 0x400000 of +0x1c8 and 0x80000 of +0x1cc are cleared for every entity by gm_RunRoundUpdate (see round-entity-flag-reset). Where they are set was not read here.",
+    "The generic flow of the other office privilege handlers is documented in privilege-request; the meaning of flag 0x200 and of the proxy is taken from there."
+  ]
+}

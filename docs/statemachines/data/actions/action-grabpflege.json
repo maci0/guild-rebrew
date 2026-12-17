@@ -1,0 +1,274 @@
+{
+  "id": "action-grabpflege",
+  "title": "Grabpflege (grave care) action",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x8d, Grabpflege (tend a grave on the Friedhof, the cemetery). While action_state is 0 and the cemetery is open, each call adds care progress for the elapsed minutes and reduces the time budget at +0xb8. When the budget is used up, the grave is full, or a participant is missing, the same call writes -1, books the progress, informs the house and frees the record.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunGrabpflege.c",
+      "function": "he_RunGrabpflege",
+      "module": "GOLDTL",
+      "va": "0x00579de0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartGrabpflege.c",
+      "function": "he_StartGrabpflege",
+      "module": "GOLDTL",
+      "va": "0x00579cf0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_HasActiveGrabpflege.c",
+      "function": "he_HasActiveGrabpflege",
+      "module": "GOLDTL",
+      "va": "0x0057b9d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The hour is inside gm_BuildingOpenHours[season] .. gm_BuildingCloseHours[season]."
+    },
+    {
+      "name": "valid",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "house (+0x08) is not 0xffff and owner (+0x0c) is not -1."
+    },
+    {
+      "name": "worker_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0x8c) finds the gravedigger."
+    },
+    {
+      "name": "grave_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building at +0x10 and its grave slot (gv_GetSlotEntry(building +0x65, +0xb0, +0xb4)) exist."
+    },
+    {
+      "name": "elapsed",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "gm_GetElapsedMinutes(+0xbc, gm_GameTime).",
+      "min": 0,
+      "max": 600
+    },
+    {
+      "name": "grave_level",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "slot->f_0 of the grave. Progress per minute is (4 - grave_level) * 0.1.",
+      "min": 0,
+      "max": 4
+    },
+    {
+      "name": "grave_progress",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "slot->f_c, the care value already stored in the grave.",
+      "min": 0,
+      "max": 255
+    },
+    {
+      "name": "time_left",
+      "role": "internal",
+      "type": "int",
+      "init": 510,
+      "doc": "f_b8 (+0xb8). he_StartGrabpflege sets 0x1fe."
+    },
+    {
+      "name": "care",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "+0xac as float: progress collected by this action. he_StartGrabpflege sets 0. The 0.25 factor for roles 0x1b and 0x1c with bit 0 of +0x1b4 is not simulated."
+    },
+    {
+      "name": "booked",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value passed to gv_RequestUpdateProductionProgress."
+    },
+    {
+      "name": "message_shown",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Text 0x4126 was formatted for the house (quickjump message 0x5ec, sound _NACHRICHTEN_FRIEDHOF_02, shown when the house is a player and the building owner is absent or has bit 0 of +0x1b4 clear)."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunGrabpflege(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled or aborted."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Tending",
+      "value": "0",
+      "doc": "A gravedigger is tending the grave while the cemetery is open. he_StartGrabpflege assigned the worker, set care = 0, time_left = 0x1fe (510 minutes), +0xbc = now and the first call to now + 5 minutes."
+    },
+    {
+      "id": "ending",
+      "label": "-1 / -2 Ending",
+      "value": "-1",
+      "doc": "Written and consumed inside one call by this function, or set from outside."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The work on the grave has ended and the gravedigger is free. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!open",
+      "calls": [
+        "gm_GetSeason",
+        "gm_AddTime"
+      ],
+      "doc": "Cemetery closed: store now in +0xbc, push +0x52 by 5 and return.",
+      "src": "he_RunGrabpflege.c:70"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "open && !valid",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "doc": "The record has no house or no owner, so it is freed at once. Why such a record would exist is not clear from the code.",
+      "src": "he_RunGrabpflege.c:76"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "open && valid && !worker_found && grave_found && care > 0",
+      "actions": [
+        "booked = care"
+      ],
+      "calls": [
+        "gv_RequestUpdateProductionProgress",
+        "he_FreeAction"
+      ],
+      "doc": "The gravedigger is gone, but the care already given still counts for the grave. action_state = -1 (line 83), book the collected care, free without a message.",
+      "src": "he_RunGrabpflege.c:122"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "open && valid && (!grave_found || (!worker_found && care <= 0))",
+      "calls": [
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The grave is gone, or the gravedigger is gone before any care was given, so nothing is gained. action_state = -1 at lines 83, 87 or 91. Release the worker if it exists, free.",
+      "src": "he_RunGrabpflege.c:147"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "open && valid && worker_found && grave_found && time_left - elapsed > 0 && grave_progress + care + (4 - grave_level) * elapsed / 10 < 0xff",
+      "actions": [
+        "care += (4 - grave_level) * elapsed / 10",
+        "time_left -= elapsed"
+      ],
+      "calls": [
+        "he_AssignActionSlot",
+        "gv_GetSlotEntry",
+        "gm_GetElapsedMinutes",
+        "gm_AddTime"
+      ],
+      "doc": "The gravedigger tends the grave and its condition improves a little. Add care, schedule the next call 5 minutes later, store now in +0xbc.",
+      "src": "he_RunGrabpflege.c:100"
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "tick",
+      "guard": "open && valid && worker_found && grave_found && (time_left - elapsed <= 0 || grave_progress + care + (4 - grave_level) * elapsed / 10 >= 0xff)",
+      "actions": [
+        "care += (4 - grave_level) * elapsed / 10",
+        "time_left -= elapsed",
+        "booked = care",
+        "message_shown = care > 0"
+      ],
+      "calls": [
+        "gv_RequestUpdateProductionProgress",
+        "gm_FindBuildingOwner",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "The work on the grave is finished and the house is told. The time budget is used up (line 106) or the grave is full (line 109): action_state = -1, then the end block books the care when it is above 0, informs the house, releases the worker and frees.",
+      "src": "he_RunGrabpflege.c:106"
+    },
+    {
+      "from": "ending",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "booked = (grave_found && care > 0) ? care : 0",
+        "message_shown = grave_found && worker_found && care > 0"
+      ],
+      "calls": [
+        "gv_RequestUpdateProductionProgress",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "External -1 or -2: the opening hours test is skipped; the end block runs as above.",
+      "src": "he_RunGrabpflege.c:147"
+    },
+    {
+      "from": "s0",
+      "to": "ending",
+      "event": "cancel",
+      "doc": "The grave care is broken off from outside. Other code writes -1 or -2; the next call still books the care given so far.",
+      "src": "he_RunGrabpflege.c:69"
+    }
+  ],
+  "notes": [
+    "The function keeps going after a failed building search: gv_GetSlotEntry at he_RunGrabpflege.c:89 dereferences the null building pointer. The machine folds building and slot into grave_found.",
+    "he_StartGrabpflege frees the record at once when the worker or the building is missing.",
+    "he_HasActiveGrabpflege scans active kind 0x8d actions for the same grave (+0xb0, +0xb4) and is the duplicate check used before a new action starts; it does not change state.",
+    "action_state values below -2 or above 0 make the call return after the per-call checks (lines 112 to 117).",
+    "GOLD 0x00571940 and GOLDDETL 0x0055fc40 are the same function, status RELOC."
+  ]
+}

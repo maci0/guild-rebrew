@@ -1,0 +1,330 @@
+{
+  "id": "action-daily-council-event",
+  "title": "Daily office candidate event (action 0x86)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs every day at 17:00. While an Amt (public office) still wants applicants it spawns one or two candidate characters, waits for both spawn commands, files their applications and looks for the next office 5 minutes later. When no office is left it sleeps until 17:00 of the next day. The record never finishes by itself.",
+  "stateVar": "e->state (+0x70)",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunDailyCouncilEvent.c",
+      "function": "he_RunDailyCouncilEvent",
+      "module": "GOLDTL",
+      "va": "0x0055aca0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocDailyCouncilEvent.c",
+      "function": "he_AllocDailyCouncilEvent",
+      "module": "GOLDTL",
+      "va": "0x0055ac00",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): the record is a replica on a peer that does not drive the action."
+    },
+    {
+      "name": "cmd_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "pending_command_id (+0x84) is -1 or cm_GetCommandStatus(pending_command_id) != 0."
+    },
+    {
+      "name": "search_arg",
+      "role": "internal",
+      "type": "int",
+      "init": 27,
+      "doc": "+0xb0: argument of amt_FindOfficeWantingApplicants. Every writer in these two functions stores 0x1b."
+    },
+    {
+      "name": "office_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_FindOfficeWantingApplicants(+0xb0) returned a nonzero office (stored at +0xac)."
+    },
+    {
+      "name": "second_candidate",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_RandomMod(3) != 0: a second candidate is spawned."
+    },
+    {
+      "name": "status1",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus of the first spawn command (+0xb4)."
+    },
+    {
+      "name": "status2",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      },
+      "doc": "cm_GetCommandStatus of the second spawn command (+0xb8)."
+    },
+    {
+      "name": "slot1",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "+0xb4 != -1: first spawn command outstanding."
+    },
+    {
+      "name": "slot2",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "+0xb8 != -1: second spawn command outstanding."
+    },
+    {
+      "name": "applications",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Calls of amt_PurchaseOfficeApplication (candidate applies for the office)."
+    },
+    {
+      "name": "days_slept",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Times the event rescheduled itself to 17:00 of the next day."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_AllocDailyCouncilEvent()",
+      "doc": "Create handler called from he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "dispatch from he_RunDueActions",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed the record's due time (+0x52)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction writes -2",
+      "doc": "The framework sets action_state = -2 and due_time = now when the owner entity slot is no longer valid."
+    },
+    {
+      "id": "set-he-cancel",
+      "label": "cm_ExSetHE with mode -1",
+      "doc": "Another function cancels the record. The handler itself never sends -1."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Record allocated",
+      "doc": "The record was just allocated by he_CreateEventFromRequest and the create handler is about to run."
+    },
+    {
+      "id": "s0",
+      "label": "0 Find office wanting applicants",
+      "value": "0",
+      "doc": "The event looks for an Amt (public office) that still wants applicants."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for candidate spawns",
+      "value": "1",
+      "machine": "action-daily-council-candidate-slot",
+      "doc": "Candidate characters were requested for the office. The event waits until both requests are answered."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Cancelled",
+      "value": "-1",
+      "doc": "The action is over or was cancelled. The next dispatch only cleans up and frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Cancelled by framework",
+      "value": "-2",
+      "doc": "The framework cancelled the action because its owner entity is gone. The next dispatch cleans up and frees the record."
+    },
+    {
+      "id": "freed",
+      "label": "Record freed",
+      "kind": "final",
+      "doc": "The action record slot is empty again and can be reused by a new action."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "guard": "replica",
+      "src": "he_AllocDailyCouncilEvent.c:12",
+      "doc": "On a peer that does not drive the event nothing is set up. The record waits for state updates from the driving peer."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "create",
+      "actions": [
+        "search_arg = 27",
+        "slot1 = 0",
+        "slot2 = 0"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The town will look for applicants for its vacant offices every day at 17:00. Due today at 17:00, or tomorrow when the current hour is 17 or later. +0xac = 0, +0xb0 = 0x1b, +0xb4 = +0xb8 = -1.",
+      "src": "he_AllocDailyCouncilEvent.c:25"
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "src": "he_CancelInvalidBuildingAction.c:74",
+      "doc": "The framework found the owner entity of the record invalid before the dispatch and marks the action as cancelled."
+    },
+    {
+      "from": "*",
+      "to": "sm1",
+      "event": "set-he-cancel",
+      "src": "command.c:5567",
+      "doc": "Another part of the game ends the event through a state update. No sender was found in the reviewed code."
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDailyCouncilEvent.c:48",
+      "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunDailyCouncilEvent.c:48",
+      "doc": "The handler sees a cancel value and releases the record. Nothing else happens in the game."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && cmd_done && search_arg == 0",
+      "actions": [
+        "search_arg = 27",
+        "days_slept++"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Same reschedule as the next transition. Not reachable through the writers in these two functions.",
+      "src": "he_RunDailyCouncilEvent.c:68"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && cmd_done && !office_found",
+      "actions": [
+        "days_slept++"
+      ],
+      "calls": [
+        "amt_FindOfficeWantingApplicants",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "No office wants applicants: due + 24 hours at 17:00, fields reset, cm_SendSetHE(0).",
+      "src": "he_RunDailyCouncilEvent.c:80"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "actions": [
+        "slot1 = 1",
+        "slot2 = second_candidate"
+      ],
+      "calls": [
+        "amt_FindOfficeWantingApplicants",
+        "amt_SpawnOfficeCandidate",
+        "gm_RandomMod",
+        "cm_SendSetHE"
+      ],
+      "doc": "Spawns one candidate and, in 2 of 3 cases, a second one for the office at +0xac. Due = now.",
+      "src": "he_RunDailyCouncilEvent.c:131"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!replica && cmd_done && (!slot1 || status1 != 0) && (!slot2 || status2 != 0)",
+      "actions": [
+        "applications += (slot1 && status1 == 1) + (slot2 && status2 == 1)",
+        "slot1 = 0",
+        "slot2 = 0"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "cm_GetCommandResult",
+        "amt_PurchaseOfficeApplication",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Every candidate who was created applies for the office; then the next office is looked for. Both commands are resolved (n == 2). Due in 5 minutes.",
+      "src": "he_RunDailyCouncilEvent.c:123"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!replica && cmd_done && 1",
+      "actions": [
+        "applications += (slot1 && status1 == 1) + (slot2 && status2 == 1)",
+        "slot1 = slot1 && status1 == 0",
+        "slot2 = slot2 && status2 == 0"
+      ],
+      "calls": [
+        "cm_GetCommandStatus",
+        "cm_GetCommandResult",
+        "amt_PurchaseOfficeApplication",
+        "cm_SendSetHE"
+      ],
+      "doc": "At least one command still pending. Due = now, cm_SendSetHE(1) again.",
+      "src": "he_RunDailyCouncilEvent.c:131"
+    }
+  ],
+  "notes": [
+    "he_RunDailyCouncilEvent and he_AllocDailyCouncilEvent are RELOC in GOLDTL; the C bodies are the evidence.",
+    "The name DailyCouncilEvent is the reconstruction's. The code only shows office applicant handling through amt_FindOfficeWantingApplicants, amt_SpawnOfficeCandidate and amt_PurchaseOfficeApplication.",
+    "The meaning of the constant 0x1b passed to amt_FindOfficeWantingApplicants was not traced."
+  ]
+}

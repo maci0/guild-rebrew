@@ -1,0 +1,315 @@
+{
+  "id": "ui-d2-seance-action",
+  "title": "Seance action flow",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Runs one Seance (spirit summoning at a rented grave) for the local player. It needs a grave slot entry for the building, shows the seance menu, charges the chosen ritual (status bit 0x800000 and an action point cost) and then runs the result dialog for kind 1, 2 or 3.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceAction",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceAction.c",
+      "module": "GOLDTL",
+      "va": "0x0058ee70",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "FindSlotEntryFiltered(local slot, building, 0, gm_SameEntityId, 0xff) found the grave slot entry."
+    },
+    {
+      "name": "form_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CreateRentAGraveDialog(dlg, g_14b5650) returned nonzero."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "values": {
+        "0": "none",
+        "1": "evidence seance",
+        "2": "item seance",
+        "3": "treasure seance"
+      },
+      "doc": "result.kind written by d2_OpenSeanceDialog."
+    },
+    {
+      "name": "cost",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 8,
+      "doc": "result.cost, the action point price of the ritual."
+    },
+    {
+      "name": "ap_paid",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Action points charged: the amount passed negated to gm_ModifyHealth."
+    },
+    {
+      "name": "bit_requested",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestChangeBits(entity, 0x1cc, 4, 0x800000, 0) was sent."
+    },
+    {
+      "name": "msgbox",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The message box with text g_14b5674 was shown because no grave slot exists."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceAction(building)",
+      "doc": "The player starts a Seance (spirit summoning) at a Friedhof (graveyard) building."
+    },
+    {
+      "id": "menu-accepted",
+      "label": "d2_RunSeanceMenu returns nonzero",
+      "doc": "The player picked a grave and a ritual in the seance menu."
+    },
+    {
+      "id": "menu-cancelled",
+      "label": "d2_RunSeanceMenu returns 0",
+      "doc": "The player left the seance menu without choosing a ritual."
+    },
+    {
+      "id": "dialog-closed",
+      "label": "Result dialog returns",
+      "doc": "The player closed the result screen of the ritual."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "lookup",
+      "label": "Grave slot check",
+      "kind": "choice",
+      "doc": "The game checks whether the player has rented a grave here, which a seance needs."
+    },
+    {
+      "id": "menu",
+      "label": "Seance menu",
+      "machine": "ui-d2-seance-menu",
+      "doc": "The player sees the rented graves and chooses whose spirit to call and which ritual to hold. Rent a grave form created by d2_CreateRentAGraveDialog, driven by d2_RunSeanceMenu. The form is destroyed when the menu returns."
+    },
+    {
+      "id": "charge",
+      "label": "Charge and dispatch",
+      "kind": "choice",
+      "doc": "The ritual is paid for and the matching result screen is selected."
+    },
+    {
+      "id": "evidence",
+      "label": "1 Evidence seance",
+      "value": "1",
+      "machine": "ui-d2-seance-dialog",
+      "doc": "The spirit is asked for evidence against an enemy."
+    },
+    {
+      "id": "items",
+      "label": "2 Item seance",
+      "value": "2",
+      "machine": "ui-d2-seance-items-dialog",
+      "doc": "The spirit is asked for a rare object."
+    },
+    {
+      "id": "treasure",
+      "label": "3 Treasure seance",
+      "value": "3",
+      "machine": "ui-d2-seance-treasure-dialog",
+      "doc": "The spirit is asked for treasure."
+    },
+    {
+      "id": "ended",
+      "label": "Ended",
+      "kind": "final",
+      "doc": "The seance is over and the camera and UI return to normal play. d3_EndCameraAndUiMode (tail jump)."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "kind": "final",
+      "doc": "The player has no rented grave here and is told so. The seance never starts. Message box only, no d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "lookup",
+      "event": "enter",
+      "actions": [
+        "ap_paid = 0",
+        "bit_requested = 0",
+        "msgbox = 0"
+      ],
+      "src": "0x0058eea5",
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "doc": "The game looks for the player's rented grave in this building."
+    },
+    {
+      "from": "lookup",
+      "to": "rejected",
+      "guard": "!slot_found",
+      "actions": [
+        "msgbox = 1"
+      ],
+      "src": "0x0058eeb1",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "No rented grave was found, so a message box explains that the seance is not possible. Branch to 0x58eff9, call at 0x58f002."
+    },
+    {
+      "from": "lookup",
+      "to": "ended",
+      "guard": "!form_ok",
+      "src": "0x0058ef0a",
+      "calls": [
+        "d2_CreateRentAGraveDialog",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The grave list could not be built, so the seance ends without a menu. Tail jump at 0x58ef14."
+    },
+    {
+      "from": "lookup",
+      "to": "menu",
+      "src": "0x0058ef24",
+      "calls": [
+        "gm_GetEntitySlotIndex",
+        "io_FormatTextBuffer",
+        "d2_CreateRentAGraveDialog",
+        "d2_RunSeanceMenu"
+      ],
+      "doc": "The grave list is shown and the seance menu starts."
+    },
+    {
+      "from": "menu",
+      "to": "ended",
+      "event": "menu-cancelled",
+      "src": "0x0058ef3a",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player backed out; nothing is charged."
+    },
+    {
+      "from": "menu",
+      "to": "charge",
+      "event": "menu-accepted",
+      "actions": [
+        "bit_requested = 1",
+        "ap_paid = cost"
+      ],
+      "src": "0x0058ef67",
+      "calls": [
+        "d2_DestroyForm",
+        "cm_RequestChangeBits",
+        "gm_ModifyHealth"
+      ],
+      "doc": "The player committed to a ritual. The player is marked as having held a seance (status bit 0x800000, exact meaning of the bit not established) and pays the ritual's price in action points. gm_ModifyHealth at 0x58ef93 is skipped when cost is 0 (test at 0x58ef73)."
+    },
+    {
+      "from": "charge",
+      "to": "evidence",
+      "guard": "kind == 1",
+      "src": "0x0058efa0",
+      "calls": [
+        "d2_RunSeanceDialog"
+      ],
+      "doc": "Ritual 1 was chosen: the evidence seance runs. Call at 0x58efe4."
+    },
+    {
+      "from": "charge",
+      "to": "items",
+      "guard": "kind == 2",
+      "src": "0x0058efa3",
+      "calls": [
+        "d2_RunSeanceItemsDialog"
+      ],
+      "doc": "Ritual 2 was chosen: the object seance runs. Call at 0x58efc9."
+    },
+    {
+      "from": "charge",
+      "to": "treasure",
+      "guard": "kind == 3",
+      "src": "0x0058efa6",
+      "calls": [
+        "d2_RunSeanceTreasureDialog"
+      ],
+      "doc": "Ritual 3 was chosen: the treasure seance runs. Call at 0x58efae."
+    },
+    {
+      "from": "charge",
+      "to": "ended",
+      "src": "0x0058efa6",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "No known ritual kind was returned, so nothing more happens."
+    },
+    {
+      "from": "evidence",
+      "to": "ended",
+      "event": "dialog-closed",
+      "src": "0x0058eff4",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The evidence seance is over."
+    },
+    {
+      "from": "items",
+      "to": "ended",
+      "event": "dialog-closed",
+      "src": "0x0058efd9",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player closes the result of the object seance and the seance is over."
+    },
+    {
+      "from": "treasure",
+      "to": "ended",
+      "event": "dialog-closed",
+      "src": "0x0058efbe",
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The treasure seance is over."
+    }
+  ],
+  "notes": [
+    "NEAR_MATCHING in GOLD, GOLDDETL and GOLDTL. All transitions were read from the GOLDTL listing at 0x0058ee70 (419 bytes). The control flow equals the C body.",
+    "d2_OpenSeanceDialog sets kind from the pressed ritual button times d2_CheckActionBlocker(local slot, 4, 6 or 8), so the costs match those action point checks. That function belongs to another part of the ui slice.",
+    "Callers: d2_RunFriedhofSeanceMenu and, in GOLD only, d2_RunSeanceContactDialog."
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "id": "ui-d2-kanone-camera-drag",
+  "title": "Kanone camera mouse drag latch",
+  "level": 4,
+  "parent": "ui-d2-kanone-ui",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Mouse drag latch of the Kanone (cannon) aiming camera. Holding the left button inside the play area latches an anchor and then turns the camera by the cursor delta. Without a drag the camera is steered by the arrow keys and the screen edges.",
+  "stateVar": "state->f_88",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateKanoneCamera.c",
+      "function": "d2_UpdateKanoneCamera",
+      "module": "GOLDTL",
+      "va": "0x005875c0",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "locked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Field +0x7c of the cannon state is nonzero. The function returns at once."
+    },
+    {
+      "name": "left_held",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "io_LeftButtonHeld (0x14ce8d0)."
+    },
+    {
+      "name": "in_band",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Cursor y is from 0x50 to screen height - 0x50."
+    },
+    {
+      "name": "mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "key and edge steering",
+        "1": "anchor latched",
+        "2": "drag turn",
+        "3": "no steering"
+      },
+      "doc": "What this frame did."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "d2_UpdateKanoneCamera(state, dt)",
+      "doc": "One call from the d2_RunKanoneUI frame loop."
+    }
+  ],
+  "initial": "free",
+  "states": [
+    {
+      "id": "free",
+      "label": "0 No drag",
+      "value": "0",
+      "doc": "Arrow keys or the cursor within 5 pixels of an edge (10 on the right) accelerate the pitch speed +0x58 and yaw speed +0x54."
+    },
+    {
+      "id": "dragging",
+      "label": "1 Dragging",
+      "value": "1",
+      "doc": "Pitch +0x10 changes by -dy / 120 and yaw +0x14 by -dx / 90 per frame. The anchor +0x80, +0x84 follows the cursor."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "free",
+      "to": "free",
+      "event": "frame",
+      "guard": "locked",
+      "actions": [
+        "mode = 3"
+      ],
+      "doc": "Camera locked (+0x7c nonzero): the function returns without any update.",
+      "src": "0x005875d3"
+    },
+    {
+      "from": "free",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "left_held && in_band",
+      "actions": [
+        "mode = 1"
+      ],
+      "doc": "The player takes hold of the view with the left mouse button and can now turn the cannon by moving the mouse. Stores the cursor in +0x80 and +0x84 and zeroes the speeds +0x54, +0x58, +0x5c, +0x60.",
+      "src": "0x005876a2"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "frame",
+      "guard": "left_held",
+      "actions": [
+        "mode = 3"
+      ],
+      "doc": "Button held outside the band: the latch is written 0 and steering is skipped.",
+      "src": "0x00587671"
+    },
+    {
+      "from": "free",
+      "to": "free",
+      "event": "frame",
+      "actions": [
+        "mode = 0"
+      ],
+      "doc": "No drag: steer with the arrow keys and the screen edges.",
+      "src": "0x00587731"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "locked",
+      "actions": [
+        "mode = 3"
+      ],
+      "doc": "Camera locked (+0x7c nonzero): the function returns without any update.",
+      "src": "0x005875d3"
+    },
+    {
+      "from": "dragging",
+      "to": "dragging",
+      "event": "frame",
+      "guard": "left_held && in_band",
+      "actions": [
+        "mode = 2"
+      ],
+      "doc": "Turn the camera by the cursor delta since the last frame.",
+      "src": "0x005876d8"
+    },
+    {
+      "from": "dragging",
+      "to": "free",
+      "event": "frame",
+      "guard": "left_held",
+      "actions": [
+        "mode = 3"
+      ],
+      "doc": "Button held but the cursor left the band: the latch is cleared and steering is skipped.",
+      "src": "0x00587671"
+    },
+    {
+      "from": "dragging",
+      "to": "free",
+      "event": "frame",
+      "actions": [
+        "mode = 3"
+      ],
+      "doc": "The player lets go of the mouse button and the view no longer follows the mouse.",
+      "src": "0x005876c8"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH on all three client editions. The latch logic was read from the GOLDTL bytes at 0x0058765b to 0x0058772c and agrees with the C.",
+    "A latch value other than 0 or 1 falls through to key and edge steering (0x005876d6). No such value is written here.",
+    "After every unlocked frame the pitch is clamped to -pi/12 .. pi/4 (floats at 0x665f18 and 0x665f14, values read from the binary) and the pitch speed is zeroed when the clamp applied. Yaw is wrapped with fmod 2 pi.",
+    "The writer of the lock field +0x7c was not traced. It lives outside this file."
+  ]
+}

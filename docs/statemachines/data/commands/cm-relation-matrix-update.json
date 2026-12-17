@@ -1,0 +1,320 @@
+{
+  "id": "cm-relation-matrix-update",
+  "title": "Relation matrix update (command 0x1b)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "dispatcher",
+  "summary": "Command 0x1b changes sympathy values between characters. The kind field at +0x1c selects one of five operations on the two 0x300 by 0x300 byte matrices: a global decay pass, a scale of one column, or three ways to add a delta to one cell.",
+  "sources": [
+    {
+      "function": "cm_ExUpdateRelationMatrix",
+      "module": "GOLDTL",
+      "va": "0x004c8de0",
+      "basis": "native",
+      "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
+    },
+    {
+      "function": "cm_ExCopyEntityData",
+      "module": "SERVER",
+      "va": "0x1000ec00",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Dword at +0x1c."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 8,
+      "doc": "Dword at +0x24, the decay strength for kind 4."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The target id at +0x14 is a live entity slot."
+    },
+    {
+      "name": "source_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The source id at +0x10 is a live entity slot."
+    },
+    {
+      "name": "hi",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind 4: values above this decay."
+    },
+    {
+      "name": "lo",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind 4: values below this recover."
+    },
+    {
+      "name": "step_down",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind 4: added to values above hi."
+    },
+    {
+      "name": "step_up",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind 4: added to values below lo."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "exec",
+      "label": "handler called",
+      "doc": "The command reaches the front of the execute queue and its handler is called."
+    },
+    {
+      "id": "return",
+      "label": "handler returns",
+      "doc": "The function has finished and control goes back to its caller."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No relation command is being handled."
+    },
+    {
+      "id": "k4",
+      "label": "4 Decay all pairs",
+      "value": "4",
+      "doc": "Time passes: strong likes and dislikes between all characters fade toward the middle. Higher modes fade faster. For every pair of distinct live slots: value above hi gets step_down, value below lo gets step_up, result clamped to -0x7f..0x7f."
+    },
+    {
+      "id": "find-target",
+      "label": "Find target slot",
+      "kind": "choice",
+      "doc": "Finds the character whose standing is to change."
+    },
+    {
+      "id": "k3",
+      "label": "3 Scale target column of the second matrix",
+      "value": "3",
+      "doc": "Everybody's remembered change of opinion about one character is scaled, for example reduced after some time. Every row whose entity id differs from the target's field +0x210 is multiplied by the float at +0x20."
+    },
+    {
+      "id": "find-source",
+      "label": "Find source slot",
+      "kind": "choice",
+      "doc": "Finds the character whose opinion is to change."
+    },
+    {
+      "id": "k2",
+      "label": "2 Add delta, clear second matrix cell",
+      "value": "2",
+      "doc": "One character's opinion of another changes and the remembered recent change is wiped."
+    },
+    {
+      "id": "k1",
+      "label": "1 Add delta to both matrices",
+      "value": "1",
+      "doc": "One character's opinion of another changes and the change is also remembered. Improvements are remembered at half strength. First matrix: add and clamp. Second matrix: add the clamped result, halved when the delta is not negative, and clamp."
+    },
+    {
+      "id": "k0",
+      "label": "0 Add delta to first matrix",
+      "value": "0",
+      "doc": "One character's opinion of another changes by the given amount, within -127..127."
+    },
+    {
+      "id": "other",
+      "label": "Other kind: no change",
+      "doc": "An unknown kind. Accepted without effect."
+    },
+    {
+      "id": "rejected",
+      "label": "Unknown or dead slot, returns 1",
+      "doc": "One of the two characters does not exist or is dead. Nothing changes."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "k4",
+      "event": "exec",
+      "guard": "kind == 4",
+      "actions": [
+        "hi = mode >= 4 ? 0x28 : mode == 3 ? 0x37 : mode == 2 ? 0x46 : mode == 1 ? 0x55 : 0x64",
+        "lo = mode >= 4 ? -115 : mode == 3 ? -105 : mode == 2 ? -95 : mode == 1 ? -85 : -75",
+        "step_down = mode >= 4 ? -20 : mode == 3 ? -16 : mode == 2 ? -12 : mode == 1 ? -8 : -5",
+        "step_up = mode >= 4 ? 3 : mode == 3 ? 5 : mode == 2 ? 7 : mode == 1 ? 9 : 11",
+        "ret = 0"
+      ],
+      "doc": "The periodic fading of all relations. The four numbers say above which value sympathy shrinks, below which value antipathy shrinks, and by how much. Thresholds as in the server body, command.c:5320-5387.",
+      "src": "0x004c8e0a"
+    },
+    {
+      "from": "idle",
+      "to": "find-target",
+      "event": "exec",
+      "src": "0x004c8f72",
+      "doc": "A command about specific characters arrives."
+    },
+    {
+      "from": "find-target",
+      "to": "rejected",
+      "guard": "!target_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "0x004c8f89",
+      "doc": "The target character is gone."
+    },
+    {
+      "from": "find-target",
+      "to": "k3",
+      "guard": "kind == 3",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004c8fb5",
+      "doc": "The command concerns everybody's view of the target."
+    },
+    {
+      "from": "find-target",
+      "to": "find-source",
+      "src": "0x004c900b",
+      "doc": "The command concerns one pair of characters."
+    },
+    {
+      "from": "find-source",
+      "to": "rejected",
+      "guard": "!source_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "0x004c8f89",
+      "doc": "The source character is gone."
+    },
+    {
+      "from": "find-source",
+      "to": "k2",
+      "guard": "kind == 2",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004c9053",
+      "doc": "Kind 2: change and forget the remembered delta."
+    },
+    {
+      "from": "find-source",
+      "to": "k1",
+      "guard": "kind == 1",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004c909d",
+      "doc": "Kind 1: change and remember."
+    },
+    {
+      "from": "find-source",
+      "to": "k0",
+      "guard": "kind == 0",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004c9113",
+      "doc": "Kind 0: one character's opinion of another simply changes by the given amount."
+    },
+    {
+      "from": "find-source",
+      "to": "other",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "0x004c9115",
+      "doc": "The kind is none of the known ones, so no opinion changes."
+    },
+    {
+      "from": "k4",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "k3",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "k2",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "k1",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "k0",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "other",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c913d",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    },
+    {
+      "from": "rejected",
+      "to": "idle",
+      "event": "return",
+      "src": "0x004c8f89",
+      "doc": "The handler returns and the queue walker goes on to the next queued command."
+    }
+  ],
+  "notes": [
+    "The client function is NEAR_MATCHING in GOLDTL and SIZE_MISMATCH in GOLDDETL. The kind tests, the two slot lookups, the reject path and the common exit were read from the GOLDTL binary at the cited addresses.",
+    "The decay constants were not decoded from the client bytes. They come from the server twin cm_ExCopyEntityData, which is EXACT in SERVER, and the client C body lists the same values.",
+    "The server function name cm_ExCopyEntityData is inherited. Its body is this relation update.",
+    "Matrix names in the client C are gm_EntityRelationMatrix and gm_RelationDeltaMatrix. Rows are source slots, columns are target slots."
+  ]
+}

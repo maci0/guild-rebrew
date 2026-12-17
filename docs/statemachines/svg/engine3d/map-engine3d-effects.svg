@@ -1,0 +1,176 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1475 644" width="1475" height="644" role="img" aria-labelledby="t d" data-machine="map-engine3d-effects" data-body="0 74 1475 570">
+<title id="t">Effects and battle objects</title><desc id="d">Effects and battle objects: the 9 machines of this part of the game and what activates them. Game code starts an effect, and the matching machine takes over.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1475" height="644" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 2 · engine3d · 10 states · 18 transitions</text>
+<text class="fa-title" x="24" y="53">Effects and battle objects</text>
+<line class="fa-rule" x1="24" y1="66" x2="721.5" y2="66"/><line class="fa-rule" x1="753.5" y1="66" x2="1451" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="737.5" cy="66.0" r="7"/><circle cx="737.5" cy="66.0" r="2.4"/><line x1="744.5" y1="66.0" x2="747.5" y2="66.0"/><line x1="742.4" y1="70.9" x2="744.6" y2="73.1"/><line x1="737.5" y1="73.0" x2="737.5" y2="76.0"/><line x1="732.6" y1="70.9" x2="730.4" y2="73.1"/><line x1="730.5" y1="66.0" x2="727.5" y2="66.0"/><line x1="732.6" y1="61.1" x2="730.4" y2="58.9"/><line x1="737.5" y1="59.0" x2="737.5" y2="56.0"/><line x1="742.4" y1="61.1" x2="744.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M535.0,182.0 C535.0,182.0 571.0,189.3 607.0,255.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M535.0,182.0 C535.0,182.0 571.0,189.3 607.0,255.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M607.0,250.0 C571.0,134.0 553.0,134.0 526.1,134.0 C499.2,134.0 463.3,134.0 427.5,134.0 C391.7,134.0 355.8,134.0 332.4,134.0 C309.0,134.0 298.0,134.0 276.0,167.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M607.0,250.0 C571.0,134.0 553.0,134.0 526.1,134.0 C499.2,134.0 463.3,134.0 427.5,134.0 C391.7,134.0 355.8,134.0 332.4,134.0 C309.0,134.0 298.0,134.0 276.0,167.0"/>
+<rect class="fa-lbg" x="323.5" y="123.0" width="208" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="137.0" text-anchor="middle">to-d3-cannon-projectile-slots</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M276.0,187.0 C298.0,231.0 309.0,231.0 332.4,231.0 C355.8,231.0 391.7,231.0 427.5,231.0 C463.3,231.0 499.2,231.0 526.1,231.0 C553.0,231.0 571.0,231.0 607.0,261.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M276.0,187.0 C298.0,231.0 309.0,231.0 332.4,231.0 C355.8,231.0 391.7,231.0 427.5,231.0 C463.3,231.0 499.2,231.0 526.1,231.0 C553.0,231.0 571.0,231.0 607.0,261.0"/>
+<rect class="fa-lbg" x="407.0" y="220.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="234.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M765.0,251.0 C822.0,102.0 850.5,102.0 882.7,102.0 C914.8,102.0 950.7,102.0 986.5,102.0 C1022.3,102.0 1058.2,102.0 1083.3,102.0 C1108.5,102.0 1123.0,102.0 1152.0,65.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,251.0 C822.0,102.0 850.5,102.0 882.7,102.0 C914.8,102.0 950.7,102.0 986.5,102.0 C1022.3,102.0 1058.2,102.0 1083.3,102.0 C1108.5,102.0 1123.0,102.0 1152.0,65.0"/>
+<rect class="fa-lbg" x="912.5" y="91.0" width="148" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="105.0" text-anchor="middle">to-d3-mine-explosion</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M1152.0,45.0 C1123.0,67.0 1108.5,67.0 1083.3,67.0 C1058.2,67.0 1022.3,67.0 986.5,67.0 C950.7,67.0 914.8,67.0 882.7,67.0 C850.5,67.0 822.0,67.0 765.0,247.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,45.0 C1123.0,67.0 1108.5,67.0 1083.3,67.0 C1058.2,67.0 1022.3,67.0 986.5,67.0 C950.7,67.0 914.8,67.0 882.7,67.0 C850.5,67.0 822.0,67.0 765.0,247.0"/>
+<rect class="fa-lbg" x="966.0" y="56.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="70.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M765.0,264.0 C822.0,264.0 890.0,264.0 946.7,264.0 C1003.3,264.0 1048.7,264.0 1078.6,264.0 C1108.5,264.0 1123.0,264.0 1152.0,249.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,264.0 C822.0,264.0 890.0,264.0 946.7,264.0 C1003.3,264.0 1048.7,264.0 1078.6,264.0 C1108.5,264.0 1123.0,264.0 1152.0,249.0"/>
+<rect class="fa-lbg" x="879.0" y="253.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="267.0" text-anchor="middle">to-d3-particle-effect-lifecyc…</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M1152.0,229.0 C1123.0,229.0 1062.0,229.0 1011.2,229.0 C960.3,229.0 919.7,229.0 885.1,229.0 C850.5,229.0 822.0,229.0 765.0,261.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,229.0 C1123.0,229.0 1062.0,229.0 1011.2,229.0 C960.3,229.0 919.7,229.0 885.1,229.0 C850.5,229.0 822.0,229.0 765.0,261.0"/>
+<rect class="fa-lbg" x="966.0" y="218.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="232.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M607.0,277.0 C571.0,336.0 553.0,336.0 526.1,336.0 C499.2,336.0 463.3,336.0 427.5,336.0 C391.7,336.0 355.8,336.0 332.4,336.0 C309.0,336.0 298.0,336.0 276.0,351.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M607.0,277.0 C571.0,336.0 553.0,336.0 526.1,336.0 C499.2,336.0 463.3,336.0 427.5,336.0 C391.7,336.0 355.8,336.0 332.4,336.0 C309.0,336.0 298.0,336.0 276.0,351.0"/>
+<rect class="fa-lbg" x="320.0" y="325.0" width="215" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="339.0" text-anchor="middle">to-d3-particle-emitter-lifecy…</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M276.0,371.0 C298.0,371.0 357.2,371.0 406.6,371.0 C456.0,371.0 495.5,371.0 524.3,371.0 C553.0,371.0 571.0,371.0 607.0,283.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M276.0,371.0 C298.0,371.0 357.2,371.0 406.6,371.0 C456.0,371.0 495.5,371.0 524.3,371.0 C553.0,371.0 571.0,371.0 607.0,283.0"/>
+<rect class="fa-lbg" x="407.0" y="360.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="374.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M607.0,272.0 C571.0,301.0 553.0,301.0 526.1,301.0 C499.2,301.0 463.3,301.0 427.5,301.0 C391.7,301.0 355.8,301.0 332.4,301.0 C309.0,301.0 298.0,301.0 276.0,279.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M607.0,272.0 C571.0,301.0 553.0,301.0 526.1,301.0 C499.2,301.0 463.3,301.0 427.5,301.0 C391.7,301.0 355.8,301.0 332.4,301.0 C309.0,301.0 298.0,301.0 276.0,279.0"/>
+<rect class="fa-lbg" x="330.0" y="290.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="304.0" text-anchor="middle">to-d3-rock-debris-particles</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M276.0,259.0 C298.0,266.0 309.0,266.0 335.4,266.0 C361.8,266.0 403.7,266.0 456.0,266.0 C508.3,266.0 571.0,266.0 607.0,266.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M276.0,259.0 C298.0,266.0 309.0,266.0 335.4,266.0 C361.8,266.0 403.7,266.0 456.0,266.0 C508.3,266.0 571.0,266.0 607.0,266.0"/>
+<rect class="fa-lbg" x="407.0" y="255.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="427.5" y="269.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="10">
+<path class="fa-line" d="M765.0,271.0 C822.0,334.0 850.5,334.0 882.7,334.0 C914.8,334.0 950.7,334.0 986.5,334.0 C1022.3,334.0 1058.2,334.0 1083.3,334.0 C1108.5,334.0 1123.0,334.0 1152.0,341.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,271.0 C822.0,334.0 850.5,334.0 882.7,334.0 C914.8,334.0 950.7,334.0 986.5,334.0 C1022.3,334.0 1058.2,334.0 1083.3,334.0 C1108.5,334.0 1123.0,334.0 1152.0,341.0"/>
+<rect class="fa-lbg" x="922.5" y="323.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="337.0" text-anchor="middle">to-evt-sensenmann</text>
+</g>
+<g class="fa-edge" data-i="11">
+<path class="fa-line" d="M1152.0,321.0 C1123.0,299.0 1108.5,299.0 1083.3,299.0 C1058.2,299.0 1022.3,299.0 986.5,299.0 C950.7,299.0 914.8,299.0 882.7,299.0 C850.5,299.0 822.0,299.0 765.0,268.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,321.0 C1123.0,299.0 1108.5,299.0 1083.3,299.0 C1058.2,299.0 1022.3,299.0 986.5,299.0 C950.7,299.0 914.8,299.0 882.7,299.0 C850.5,299.0 822.0,299.0 765.0,268.0"/>
+<rect class="fa-lbg" x="966.0" y="288.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="302.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="12">
+<path class="fa-line" d="M765.0,278.0 C822.0,404.0 850.5,404.0 882.7,404.0 C914.8,404.0 950.7,404.0 986.5,404.0 C1022.3,404.0 1058.2,404.0 1083.3,404.0 C1108.5,404.0 1123.0,404.0 1152.0,433.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,278.0 C822.0,404.0 850.5,404.0 882.7,404.0 C914.8,404.0 950.7,404.0 986.5,404.0 C1022.3,404.0 1058.2,404.0 1083.3,404.0 C1108.5,404.0 1123.0,404.0 1152.0,433.0"/>
+<rect class="fa-lbg" x="889.0" y="393.0" width="195" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="407.0" text-anchor="middle">to-d3-smoke-particle-window</text>
+</g>
+<g class="fa-edge" data-i="13">
+<path class="fa-line" d="M1152.0,413.0 C1123.0,369.0 1108.5,369.0 1083.3,369.0 C1058.2,369.0 1022.3,369.0 986.5,369.0 C950.7,369.0 914.8,369.0 882.7,369.0 C850.5,369.0 822.0,369.0 765.0,274.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,413.0 C1123.0,369.0 1108.5,369.0 1083.3,369.0 C1058.2,369.0 1022.3,369.0 986.5,369.0 C950.7,369.0 914.8,369.0 882.7,369.0 C850.5,369.0 822.0,369.0 765.0,274.0"/>
+<rect class="fa-lbg" x="966.0" y="358.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="372.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="14">
+<path class="fa-line" d="M765.0,258.0 C822.0,172.0 850.5,172.0 882.7,172.0 C914.8,172.0 950.7,172.0 986.5,172.0 C1022.3,172.0 1058.2,172.0 1083.3,172.0 C1108.5,172.0 1123.0,172.0 1152.0,157.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,258.0 C822.0,172.0 850.5,172.0 882.7,172.0 C914.8,172.0 950.7,172.0 986.5,172.0 C1022.3,172.0 1058.2,172.0 1083.3,172.0 C1108.5,172.0 1123.0,172.0 1152.0,157.0"/>
+<rect class="fa-lbg" x="922.5" y="161.0" width="128" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="175.0" text-anchor="middle">to-d3-snow-effect</text>
+</g>
+<g class="fa-edge" data-i="15">
+<path class="fa-line" d="M1152.0,137.0 C1123.0,137.0 1062.0,137.0 1011.2,137.0 C960.3,137.0 919.7,137.0 885.1,137.0 C850.5,137.0 822.0,137.0 765.0,254.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,137.0 C1123.0,137.0 1062.0,137.0 1011.2,137.0 C960.3,137.0 919.7,137.0 885.1,137.0 C850.5,137.0 822.0,137.0 765.0,254.0"/>
+<rect class="fa-lbg" x="966.0" y="126.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="140.0" text-anchor="middle">done</text>
+</g>
+<g class="fa-edge" data-i="16">
+<path class="fa-line" d="M765.0,285.0 C822.0,474.0 850.5,474.0 882.7,474.0 C914.8,474.0 950.7,474.0 986.5,474.0 C1022.3,474.0 1058.2,474.0 1083.3,474.0 C1108.5,474.0 1123.0,474.0 1152.0,525.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M765.0,285.0 C822.0,474.0 850.5,474.0 882.7,474.0 C914.8,474.0 950.7,474.0 986.5,474.0 C1022.3,474.0 1058.2,474.0 1083.3,474.0 C1108.5,474.0 1123.0,474.0 1152.0,525.0"/>
+<rect class="fa-lbg" x="916.0" y="463.0" width="141" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="477.0" text-anchor="middle">to-cut-active-bombs</text>
+</g>
+<g class="fa-edge" data-i="17">
+<path class="fa-line" d="M1152.0,505.0 C1123.0,439.0 1108.5,439.0 1083.3,439.0 C1058.2,439.0 1022.3,439.0 986.5,439.0 C950.7,439.0 914.8,439.0 882.7,439.0 C850.5,439.0 822.0,439.0 765.0,281.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1152.0,505.0 C1123.0,439.0 1108.5,439.0 1083.3,439.0 C1058.2,439.0 1022.3,439.0 986.5,439.0 C950.7,439.0 914.8,439.0 882.7,439.0 C850.5,439.0 822.0,439.0 765.0,281.0"/>
+<rect class="fa-lbg" x="966.0" y="428.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="986.5" y="442.0" text-anchor="middle">done</text>
+</g>
+<circle class="fa-dot" cx="527" cy="182" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="607" y="244" width="158" height="44" rx="22"/>
+<text x="686" y="271" text-anchor="middle">Between frames</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-cannon-projectile-slots" data-child="d3-cannon-projectile-slots">
+<rect x="32" y="146" width="244" height="62" rx="31"/>
+<text x="154" y="173" text-anchor="middle">Cannon tower volley slots</text>
+<text class="fa-child" x="154" y="191" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-mine-explosion" data-child="d3-mine-explosion">
+<rect x="1152" y="24" width="268" height="62" rx="31"/>
+<text x="1286" y="51" text-anchor="middle">Mine slot fuse and explosion</text>
+<text class="fa-child" x="1286" y="69" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-particle-effect-lifecycle" data-child="d3-particle-effect-lifecycle">
+<rect x="1152" y="208" width="299" height="62" rx="31"/>
+<text x="1301.5" y="235" text-anchor="middle">Particle effect object lifecycle</text>
+<text class="fa-child" x="1301.5" y="253" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-particle-emitter-lifecycle" data-child="d3-particle-emitter-lifecycle">
+<rect x="24" y="330" width="252" height="62" rx="31"/>
+<text x="150" y="357" text-anchor="middle">Particle emitter lifecycle</text>
+<text class="fa-child" x="150" y="375" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-rock-debris-particles" data-child="d3-rock-debris-particles">
+<rect x="63" y="238" width="213" height="62" rx="31"/>
+<text x="169.5" y="265" text-anchor="middle">Rock debris particles</text>
+<text class="fa-child" x="169.5" y="283" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="evt-sensenmann" data-child="evt-sensenmann">
+<rect x="1152" y="300" width="174" height="62" rx="31"/>
+<text x="1239" y="327" text-anchor="middle">Sensenmann event</text>
+<text class="fa-child" x="1239" y="345" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-smoke-particle-window" data-child="d3-smoke-particle-window">
+<rect x="1152" y="392" width="252" height="62" rx="31"/>
+<text x="1278" y="419" text-anchor="middle">Smoke puff activity window</text>
+<text class="fa-child" x="1278" y="437" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="d3-snow-effect" data-child="d3-snow-effect">
+<rect x="1152" y="116" width="213" height="62" rx="31"/>
+<text x="1258.5" y="143" text-anchor="middle">Snow effect lifecycle</text>
+<text class="fa-child" x="1258.5" y="161" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="cut-active-bombs" data-child="cut-active-bombs">
+<rect x="1152" y="484" width="174" height="62" rx="31"/>
+<text x="1239" y="511" text-anchor="middle">Thrown bomb slot</text>
+<text class="fa-child" x="1239" y="529" text-anchor="middle">▸ sub-machine</text>
+</g>
+</g></svg>

@@ -1,0 +1,235 @@
+{
+  "id": "cm-election-join-leave",
+  "title": "Election candidate list (command 0x54)",
+  "level": 3,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "fsm",
+  "summary": "Command 0x54 edits the four candidate slots of an office building's election object (prototype 0x12d). The action code is 'join', 'leav' or 'cler'. The group check and the handler repeat the same tests.",
+  "stateVar": "election object slots at +0x1c .. +0x28",
+  "sources": [
+    {
+      "function": "cm_ChkJoinLeaveElection",
+      "module": "GOLDTL",
+      "va": "0x004c7400",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExJoinLeaveElection",
+      "module": "SERVER",
+      "va": "0x1000fd50",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ChkJoinLeaveElection",
+      "module": "SERVER",
+      "va": "0x1000d110",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "list_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building at +0x18 exists and has an object of prototype 0x12d."
+    },
+    {
+      "name": "owner_blocks",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "'cler' only: the building has an owner record that is not the city, has byte +8 set and whose kind byte +2 is not 0xf."
+    },
+    {
+      "name": "free_slots",
+      "role": "internal",
+      "type": "int",
+      "init": 4,
+      "min": 0,
+      "max": 4,
+      "doc": "Slots holding -1."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "1 means rejected."
+    }
+  ],
+  "events": [
+    {
+      "id": "join",
+      "label": "'join' 0x6a6f696e",
+      "doc": "A character announces its candidacy for an office."
+    },
+    {
+      "id": "leave",
+      "label": "'leav' 0x6c656176",
+      "doc": "A character withdraws its candidacy."
+    },
+    {
+      "id": "clear",
+      "label": "'cler' 0x636c6572",
+      "doc": "The character is struck from the candidate list from outside."
+    },
+    {
+      "id": "other",
+      "label": "any other code",
+      "doc": "A command with an unknown action code."
+    }
+  ],
+  "initial": "out",
+  "states": [
+    {
+      "id": "out",
+      "label": "Player not in the list",
+      "doc": "The character is not standing for this office."
+    },
+    {
+      "id": "in",
+      "label": "Player holds a candidate slot",
+      "doc": "The character is one of up to four candidates for this office."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "out",
+      "to": "in",
+      "event": "join",
+      "guard": "list_ok && free_slots > 0",
+      "actions": [
+        "free_slots--",
+        "ret = 0"
+      ],
+      "src": "command.c:7276",
+      "doc": "The character announces its candidacy and a slot is free."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "join",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The candidacy is refused. No building, no election object, or all four slots taken.",
+      "src": "command.c:7271"
+    },
+    {
+      "from": "in",
+      "to": "in",
+      "event": "join",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The character is already a candidate. Already a candidate.",
+      "src": "command.c:7262"
+    },
+    {
+      "from": "in",
+      "to": "out",
+      "event": "leave",
+      "guard": "list_ok",
+      "actions": [
+        "free_slots++",
+        "ret = 0"
+      ],
+      "src": "command.c:7300",
+      "doc": "The character withdraws its candidacy."
+    },
+    {
+      "from": "in",
+      "to": "in",
+      "event": "leave",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7286",
+      "doc": "The office building or its election record is missing, so the withdrawal fails."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "leave",
+      "actions": [
+        "ret = 1"
+      ],
+      "doc": "The character tries to withdraw without being a candidate. Not a candidate.",
+      "src": "command.c:7295"
+    },
+    {
+      "from": "in",
+      "to": "out",
+      "event": "clear",
+      "guard": "list_ok && !owner_blocks",
+      "actions": [
+        "free_slots++",
+        "ret = 0"
+      ],
+      "doc": "The candidacy is removed from outside, for example when the character can no longer stand. Every slot that holds the player id is set to -1.",
+      "src": "command.c:7337"
+    },
+    {
+      "from": "in",
+      "to": "in",
+      "event": "clear",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7321",
+      "doc": "The removal is refused because the election record is missing or the building's owner blocks it."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "clear",
+      "guard": "list_ok && !owner_blocks",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "command.c:7333",
+      "doc": "The removal succeeds trivially, the character was not listed."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "clear",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7321",
+      "doc": "The removal is refused and the character was not listed anyway."
+    },
+    {
+      "from": "in",
+      "to": "in",
+      "event": "other",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7326",
+      "doc": "An unknown action code is refused."
+    },
+    {
+      "from": "out",
+      "to": "out",
+      "event": "other",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "command.c:7326",
+      "doc": "An unknown action code is refused."
+    }
+  ],
+  "notes": [
+    "Check twins: client cm_ChkJoinLeaveElection at command.c:2950, server at command.c:2864. They return the same verdicts without writing.",
+    "The client handler for slot 0x54 is cm_ClientExJoinLeaveElection in cm_election_trade_commands.c (GOLDTL 0x004cd090). That file was not a candidate of this slice; the transitions cite the server handler.",
+    "The handler presets status 2 and writes status 1 on the accepting paths.",
+    "For 'cler' the check returns 1 when the election object is missing, the handler likewise (command.c:3029, command.c:7329)."
+  ]
+}

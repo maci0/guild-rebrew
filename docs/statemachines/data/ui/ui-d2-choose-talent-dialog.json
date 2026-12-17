@@ -1,0 +1,213 @@
+{
+ "id": "ui-d2-choose-talent-dialog",
+ "title": "New game: distribute talent points",
+ "level": 2,
+ "parent": "ui-dialog-loop",
+ "subsystem": "ui",
+ "kind": "fsm",
+ "summary": "Five talent bars with minus and plus buttons and a pool of 126 points in steps of 21. The accept item is enabled only when the pool is empty.",
+ "stateVar": "local v_len",
+ "sources": [
+  {
+   "function": "d2_RunChooseTalentDialog",
+   "file": "src/Develop/Units/d2.v1/d2_RunChooseTalentDialog.c",
+   "module": "GOLDTL",
+   "va": "0x0053b1b0",
+   "status": "SIZE_MISMATCH",
+   "basis": "native"
+  }
+ ],
+ "variables": [
+  {
+   "name": "row_value",
+   "role": "input",
+   "type": "int",
+   "init": 63,
+   "min": 0,
+   "max": 126,
+   "doc": "Value of the talent whose button was clicked."
+  },
+  {
+   "name": "pool",
+   "role": "internal",
+   "type": "int",
+   "init": 126,
+   "min": 0,
+   "max": 126,
+   "doc": "Local v_len: unspent points."
+  },
+  {
+   "name": "accept_enabled",
+   "role": "output",
+   "type": "bool",
+   "init": 0,
+   "doc": "d2_SetElementEnabled state of the accept item (text 0x1ae4)."
+  },
+  {
+   "name": "ret",
+   "role": "output",
+   "type": "int",
+   "init": 0,
+   "doc": "Return value: 1 when accepted."
+  }
+ ],
+ "events": [
+  {
+   "id": "open",
+   "label": "d2_RunChooseTalentDialog()",
+   "doc": "The game calls this function."
+  },
+  {
+   "id": "click-plus",
+   "label": "Plus button (action 0x51a)",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-minus",
+   "label": "Minus button (action 0x519)",
+   "doc": "The player clicks this control of the dialog."
+  },
+  {
+   "id": "click-accept",
+   "label": "Accept (action 2)",
+   "doc": "The player presses the accept button. d2_DialogButtonAction is 2 (0 in the GOLD build)."
+  },
+  {
+   "id": "click-cancel",
+   "label": "Cancel (action 1)",
+   "doc": "The player presses the cancel button. d2_DialogButtonAction is 1."
+  },
+  {
+   "id": "right-click",
+   "label": "Right mouse button released",
+   "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+  }
+ ],
+ "initial": "idle",
+ "states": [
+  {
+   "id": "idle",
+   "label": "Not open",
+   "doc": "The function has not been called yet, so nothing of it is on screen."
+  },
+  {
+   "id": "spending",
+   "label": "Points left",
+   "doc": "Bars are redrawn after every plus or minus click. Minus is disabled at the minimum, plus at 126 or with an empty pool."
+  },
+  {
+   "id": "spent",
+   "label": "Pool empty",
+   "doc": "Accept item enabled."
+  },
+  {
+   "id": "accepted",
+   "label": "Returned 1",
+   "kind": "final",
+   "doc": "Talent bytes go to the menu player setup at +0x50. Setup bytes 0 and 1 are mapped from the two favoured talent indexes."
+  },
+  {
+   "id": "cancelled",
+   "label": "Returned 0",
+   "kind": "final",
+   "doc": "The player left without confirming the talents."
+  }
+ ],
+ "transitions": [
+  {
+   "from": "idle",
+   "to": "spending",
+   "event": "open",
+   "actions": [
+    "pool = 126",
+    "accept_enabled = 0",
+    "ret = 0"
+   ],
+   "calls": [
+    "d2_LoadForm",
+    "d2_InitWindowBounds",
+    "main_RunFrameLoop"
+   ],
+   "doc": "Before the form opens, the two favoured talents (indexes in st[4] and st[5]) get 63 points each and the minimum table is zeroed.",
+   "src": "0x0053b1b0"
+  },
+  {
+   "from": "spending",
+   "to": "spent",
+   "event": "click-plus",
+   "guard": "pool == 21 && row_value < 126",
+   "actions": [
+    "pool = 0",
+    "accept_enabled = 1"
+   ],
+   "doc": "The player spends the last points.",
+   "src": "0x0053b5eb"
+  },
+  {
+   "from": "spending",
+   "to": "spending",
+   "event": "click-plus",
+   "guard": "row_value < 126",
+   "actions": [
+    "pool -= 21"
+   ],
+   "doc": "The player raises a talent by one step.",
+   "src": "0x0053b5eb"
+  },
+  {
+   "from": "spending",
+   "to": "spending",
+   "event": "click-minus",
+   "guard": "row_value > 0 && pool < 126",
+   "actions": [
+    "pool += 21"
+   ],
+   "doc": "The player lowers a talent and gets the points back.",
+   "src": "0x0053b61d"
+  },
+  {
+   "from": "spent",
+   "to": "spending",
+   "event": "click-minus",
+   "guard": "row_value > 0",
+   "actions": [
+    "pool = 21",
+    "accept_enabled = 0"
+   ],
+   "doc": "The player takes points back, so there is something to spend again.",
+   "src": "0x0053b61d"
+  },
+  {
+   "from": "spent",
+   "to": "accepted",
+   "event": "click-accept",
+   "actions": [
+    "ret = 1"
+   ],
+   "doc": "The player confirms the distribution.",
+   "src": "0x0053b4e6"
+  },
+  {
+   "from": "*",
+   "to": "cancelled",
+   "event": "click-cancel",
+   "doc": "The player presses the cancel button.",
+   "src": "0x0053b4fc"
+  },
+  {
+   "from": "*",
+   "to": "cancelled",
+   "event": "right-click",
+   "doc": "The player right clicks, which dismisses the dialog.",
+   "src": "0x0053b2ab"
+  }
+ ],
+ "notes": [
+  "The C body has status SIZE_MISMATCH in all three editions. Read from GoldTL 0x0053b1b0; it agrees with the C body.",
+  "A close is requested by setting d2_DialogCloseRequested. The next main_RunFrameLoop call then returns 0 and the loop ends.",
+  "Natively the plus test is only pool > 0 (0x0053b5eb) and the minus test is value above the minimum table entry (0x0053b61d). The limits of 126 are enforced by disabling the buttons during redraw (0x0053b44c).",
+  "Enter (scancode 0x1c) also accepts, but only in a frame with a button action, and without testing the pool (0x0053b4eb).",
+  "Accept mapping, jump tables 0x0053b688 and 0x0053b69c: favoured talent 0 to 4 gives setup byte 0 = 0x1c, 0x31, 4, 0x37, 0x10 and setup byte 1 = 0x1c, 0x25, 4, 0, 0x49.",
+  "Loop flags 0x12d6. GOLD uses accept action 0."
+ ]
+}

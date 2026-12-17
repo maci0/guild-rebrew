@@ -1,0 +1,100 @@
+{
+  "id": "ui-d2-wechsel-gebuehren-dialog",
+  "title": "Wechselgebuehren (exchange fee) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Edits the two fee values of a building (fields +0x69 and +0x6d). Accept sends both as a field delta; cancel or right click closes without sending.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunWechselGebuehrenDialog.c",
+      "function": "d2_RunWechselGebuehrenDialog",
+      "module": "GOLDTL",
+      "va": "0x005a6570",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "A change attribute request with fields 0x69 and 0x6d was sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Button action 1",
+      "doc": "The player presses the cancel button."
+    },
+    {
+      "id": "btn-accept",
+      "label": "Accept button action",
+      "doc": "The player presses the accept button."
+    }
+  ],
+  "initial": "open",
+  "states": [
+    {
+      "id": "open",
+      "label": "Form open with two value controls",
+      "doc": "Loop flags 0x677c7. Texts 0x1908 and 0x1907."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The dialog for the Wechselgebuehren (exchange fees) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunWechselGebuehrenDialog.c:54",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunWechselGebuehrenDialog.c:54",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-accept",
+      "actions": [
+        "sent = 1"
+      ],
+      "calls": [
+        "d2_GetControlValue",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_RunWechselGebuehrenDialog.c:57",
+      "doc": "The player accepts the two fee values and they are stored on the building."
+    }
+  ],
+  "notes": [
+    "The accept action code and the form name are macros (WECHSEL_ACCEPT, WECHSEL_FORM) that differ per edition; GOLD is 310 bytes, GOLDTL and GOLDDETL 311."
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "ai-decision-cycle",
+  "title": "AI decision: choose and run one method",
+  "level": 2,
+  "parent": "ai-overview",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "How a computer controlled character picks its next deed. It lists the people it can act on, lets every registered method (Methode, one of 72 AI actions) score itself against the character's drives, stores the winner with its two order records, and runs it. This is the decision half of an entity turn; scheduling, hiring and the feud update are in ai-entity-turn-scheduler and ai-entity-turn.",
+  "stateVar": "entity->current_method / entity->saved_method",
+  "sources": [
+    {
+      "function": "ai_UpdateEntityTurn",
+      "file": "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c",
+      "module": "GOLDTL",
+      "va": "0x0047d810",
+      "basis": "source"
+    },
+    {
+      "function": "ai_SelectEntityMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495180",
+      "basis": "source"
+    },
+    {
+      "function": "ai_RunSelectedMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495690",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte at entity +0x1b1 (busy or jail indicator). A busy character lists its candidates but does not select a method."
+    },
+    {
+      "name": "pick",
+      "role": "input",
+      "type": "int",
+      "init": 9,
+      "doc": "Result of ai_SelectEntityMethod: the id of the method to execute (saved_method), 0 when no method produced a usable plan.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "changed",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The goal method (current_method) differs from the one before the selection, or the method record has flag 0x200 (may be repeated)."
+    },
+    {
+      "name": "run_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The run routine of the stored method returned nonzero."
+    },
+    {
+      "name": "executed",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Method id that was executed in this turn, 0 if none."
+    }
+  ],
+  "events": [
+    {
+      "id": "decide",
+      "label": "ai_UpdateEntityTurn decision block",
+      "doc": "A living character has its turn and its feud target is up to date."
+    },
+    {
+      "id": "step",
+      "label": "next phase",
+      "doc": "ai_UpdateEntityTurn proceeds to its next call."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Nothing to decide",
+      "doc": "The character waits for its next turn. The last plan stays stored."
+    },
+    {
+      "id": "candidates",
+      "label": "List people to act on",
+      "doc": "The character thinks about whom it could help or harm. ai_BuildActionCandidates fills ai_ActionCandidates with up to 32 people, each with a relation score.",
+      "machine": "ai-action-candidates"
+    },
+    {
+      "id": "selecting",
+      "label": "Score and plan all methods",
+      "doc": "Every registered method rates itself against the character's drives; the best ones try to produce a concrete plan through their start routine.",
+      "machine": "ai-method-selection"
+    },
+    {
+      "id": "running",
+      "label": "Execute the stored method",
+      "doc": "The run routine of the stored method turns the two order records into game requests.",
+      "machine": "ai-run-selected-method"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "candidates",
+      "event": "decide",
+      "actions": [
+        "executed = 0"
+      ],
+      "calls": [
+        "ai_BuildActionCandidates"
+      ],
+      "doc": "The character's turn reaches the decision part; the list of possible target persons is rebuilt.",
+      "src": "ai_UpdateEntityTurn.c:108"
+    },
+    {
+      "from": "candidates",
+      "to": "idle",
+      "event": "step",
+      "guard": "busy",
+      "doc": "A busy or jailed character cannot start anything this turn.",
+      "src": "ai_UpdateEntityTurn.c:110"
+    },
+    {
+      "from": "candidates",
+      "to": "selecting",
+      "event": "step",
+      "calls": [
+        "ai_SelectEntityMethod"
+      ],
+      "doc": "The character is free and looks for the most rewarding action.",
+      "src": "ai_UpdateEntityTurn.c:110"
+    },
+    {
+      "from": "selecting",
+      "to": "idle",
+      "event": "step",
+      "guard": "pick == 0",
+      "doc": "No method could produce a plan; the turn ends without an action.",
+      "src": "ai_UpdateEntityTurn.c:110"
+    },
+    {
+      "from": "selecting",
+      "to": "idle",
+      "event": "step",
+      "guard": "!changed",
+      "doc": "The same goal as last turn was chosen and the method is not repeatable, so it is not executed a second time.",
+      "src": "ai_UpdateEntityTurn.c:111"
+    },
+    {
+      "from": "selecting",
+      "to": "running",
+      "event": "step",
+      "calls": [
+        "ai_RunSelectedMethod"
+      ],
+      "doc": "A new plan exists and is carried out now.",
+      "src": "ai_UpdateEntityTurn.c:113"
+    },
+    {
+      "from": "running",
+      "to": "idle",
+      "event": "step",
+      "guard": "run_ok",
+      "actions": [
+        "executed = pick"
+      ],
+      "doc": "The action was sent to the game. The character's drives are relieved by half of the method's effects and the turn ends.",
+      "src": "ai_RunSelectedMethod.c:70"
+    },
+    {
+      "from": "running",
+      "to": "idle",
+      "event": "step",
+      "actions": [
+        "executed = 0"
+      ],
+      "doc": "The run routine refused (target gone, wrong order type). The turn ends with nothing done.",
+      "src": "ai_RunSelectedMethod.c:79"
+    }
+  ],
+  "notes": [
+    "Scheduling (ai-entity-turn-scheduler) and the rest of the turn, that is hiring masters and the feud update (ai-entity-turn), are documented separately and only named here.",
+    "The decision has no explicit cancel step. A plan is dropped only by being overwritten in the next selection; ai_SelectEntityMethod skips the method whose id equals saved_method, so the same step is not planned twice in a row.",
+    "ai_UpdateEntityTurn reads the byte at +0x132 as the state compared before and after selection. In ENTITY_RECORD that offset is not named consistently (one view calls +0x131 current_method and +0x132 saved_method, the other places current_method at +0x131). The guard is modeled as 'pick changed or method flag 0x200'.",
+    "A start routine that lacks a prerequisite asks the other methods for help, see ai-sub-method-selection."
+  ]
+}

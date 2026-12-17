@@ -1,0 +1,209 @@
+{
+  "id": "ui-d2-own-beweise-sichten-dialog",
+  "title": "Own Beweise sichten dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal list of the Beweise (evidence) the local player holds, grouped by accused person. Each person is drawn as a card. Pressing a card opens the evidence details for that person. A right click closes the dialog.",
+  "sources": [
+    {
+      "function": "d2_RunOwnBeweiseSichtenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c0020",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 32,
+      "doc": "Number of crime groups whose entity record was found (at most 32)."
+    },
+    {
+      "name": "card",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": -1,
+      "max": 31,
+      "doc": "Index of the card whose element id equals d2_CurrentElementId, or -1 when the pressed element is no card."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "empty_text",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Text 0x1741 was shown because no group was found."
+    },
+    {
+      "name": "details_for",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "Card index last passed to d2_ShowBeweiseDetails."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunOwnBeweiseSichtenDialog(unused)",
+      "doc": "The game calls the function and the screen or dialog opens."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the usual way to dismiss a dialog."
+    },
+    {
+      "id": "press",
+      "label": "Element pressed",
+      "doc": "The player presses a control in the list. d2_DialogButtonAction is not -1 and no right click happened in this frame."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop has finished: input was read and the screen drawn. The loop reports whether the dialog should stay open."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen and the function has not been called."
+    },
+    {
+      "id": "build",
+      "label": "Build list",
+      "kind": "choice",
+      "doc": "The game gathers the evidence (Beweise) the player holds and groups it by accused person. gm_CollectEntityCrimesByGroup fills ids and two counters per group. Each found record gets a card at y = 10 + i * 0x69 and a right aligned text \"%i (%i) %s\"."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees one card per accused person with the amount of evidence, and can open the details of any of them. Form privillegien\\Beweise_Sichten with scroll buttons, frame mask 0x657c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The evidence list is gone and the camera and interface return to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "build",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "empty_text = 0",
+        "details_for = -1"
+      ],
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:64",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "d2_AddWindowScrollButtons",
+        "gm_CollectEntityCrimesByGroup",
+        "gm_LookupEntityRecordById",
+        "d2_BuildPersonStatusDesc"
+      ],
+      "doc": "The player opens the list of evidence they have collected against others."
+    },
+    {
+      "from": "build",
+      "to": "open",
+      "guard": "count != 0",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:87",
+      "calls": [
+        "d2_DrawPersonCard",
+        "d2_CreateRightAlignedText",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "At least one accused person exists. Each gets a card with two counters and a singular or plural word (text 0x1748 or 0x1749)."
+    },
+    {
+      "from": "build",
+      "to": "open",
+      "actions": [
+        "empty_text = 1"
+      ],
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:106",
+      "calls": [
+        "io_AppendText",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The player holds no evidence, so the dialog only shows a text saying so."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:111",
+      "doc": "The player closes the list with the right mouse button."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press",
+      "guard": "card > -1 && card < count",
+      "actions": [
+        "details_for = card"
+      ],
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:123",
+      "calls": [
+        "d2_ShowBeweiseDetails"
+      ],
+      "doc": "The player presses a person card and the detailed evidence against that person opens."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "press",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:116",
+      "doc": "The player pressed something other than a person card, for example a scroll button; no details open. The pressed element is not a card."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:129",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player asked to close, so the list window is removed."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunOwnBeweiseSichtenDialog.c:129",
+      "doc": "Nothing closed the list this frame; it stays on screen."
+    }
+  ],
+  "notes": [
+    "d2_DialogButtonAction is not reset inside the loop by this function. Whether main_RunFrameLoop resets it each frame is not shown in this file."
+  ]
+}

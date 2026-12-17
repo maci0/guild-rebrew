@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1134 530" width="1134" height="530" role="img" aria-labelledby="t d" data-machine="runtime-dd-display-mode-enum" data-body="0 74 1134 456">
+<title id="t">GOLD DirectDraw display mode probe</title><desc id="d">GOLD edition only. dd_EnumerateDisplayModes clears three flags, makes sure a DirectDraw object exists, and lets DirectDraw call dd_EnumVideoModesCallback once per display mode. The callback sets a flag for each of the sizes 800x600, 1024x768 and 1152x864 that exists as an RGB mode with the requested colour depth.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1134" height="530" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 4 · runtime · 3 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">GOLD DirectDraw display mode probe</text>
+<line class="fa-rule" x1="24" y1="66" x2="551" y2="66"/><line class="fa-rule" x1="583" y1="66" x2="1110" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="567.0" cy="66.0" r="7"/><circle cx="567.0" cy="66.0" r="2.4"/><line x1="574.0" y1="66.0" x2="577.0" y2="66.0"/><line x1="571.9" y1="70.9" x2="574.1" y2="73.1"/><line x1="567.0" y1="73.0" x2="567.0" y2="76.0"/><line x1="562.1" y1="70.9" x2="559.9" y2="73.1"/><line x1="560.0" y1="66.0" x2="557.0" y2="66.0"/><line x1="562.1" y1="61.1" x2="559.9" y2="58.9"/><line x1="567.0" y1="59.0" x2="567.0" y2="56.0"/><line x1="571.9" y1="61.1" x2="574.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M869.0,164.0 C869.0,164.0 881.0,193.0 989.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M869.0,164.0 C869.0,164.0 881.0,193.0 989.0,222.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M1000.0,266.0 C914.0,288.0 914.0,299.0 914.0,309.2 C914.0,319.3 914.0,328.7 914.0,340.3 C914.0,352.0 914.0,366.0 914.0,388.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1000.0,266.0 C914.0,288.0 914.0,299.0 914.0,309.2 C914.0,319.3 914.0,328.7 914.0,340.3 C914.0,352.0 914.0,366.0 914.0,388.0"/>
+<rect class="fa-lbg" x="862.0" y="310.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="914.0" y="324.0" text-anchor="middle">enumerate</text>
+<text class="fa-ac" x="914.0" y="338.0" text-anchor="middle">/ has800 = 0 …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M855.0,388.0 C838.0,366.0 838.0,355.0 838.0,344.8 C838.0,334.7 838.0,325.3 838.0,316.0 C838.0,306.7 838.0,297.3 838.0,276.8 C838.0,256.3 838.0,224.7 838.0,202.4 C838.0,180.2 838.0,167.3 838.0,154.5 C838.0,141.7 838.0,128.8 838.0,116.9 C838.0,105.0 838.0,94.0 918.0,70.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M855.0,388.0 C838.0,366.0 838.0,355.0 838.0,344.8 C838.0,334.7 838.0,325.3 838.0,316.0 C838.0,306.7 838.0,297.3 838.0,276.8 C838.0,256.3 838.0,224.7 838.0,202.4 C838.0,180.2 838.0,167.3 838.0,154.5 C838.0,141.7 838.0,128.8 838.0,116.9 C838.0,105.0 838.0,94.0 918.0,70.0"/>
+<rect class="fa-lbg" x="750.0" y="234.0" width="175" height="20" rx="4"/>
+<text class="fa-gd" x="837.5" y="248.0" text-anchor="middle">[dd_present || driver_ok]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M973.0,388.0 C1045.0,366.0 1045.0,355.0 1045.0,344.8 C1045.0,334.7 1045.0,325.3 1045.0,313.7 C1045.0,302.0 1045.0,288.0 1045.0,266.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M973.0,388.0 C1045.0,366.0 1045.0,355.0 1045.0,344.8 C1045.0,334.7 1045.0,325.3 1045.0,313.7 C1045.0,302.0 1045.0,288.0 1045.0,266.0"/>
+<rect class="fa-lbg" x="980.0" y="317.0" width="130" height="20" rx="4"/>
+<text class="fa-ac" x="1045.0" y="331.0" text-anchor="middle">/ created_here = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M876.0,45.6 C866.0,45.6 863.0,46.8 863.0,48.0 C863.0,49.2 866.0,50.4 876.0,50.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M876.0,45.6 C866.0,45.6 863.0,46.8 863.0,48.0 C863.0,49.2 866.0,50.4 876.0,50.4"/>
+<rect class="fa-lbg" x="615.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="737.5" y="38.0" text-anchor="middle">mode</text>
+<text class="fa-gd" x="737.5" y="52.0" text-anchor="middle">[rgb &amp;&amp; depth_match &amp;&amp; width == 80…]</text>
+<text class="fa-ac" x="737.5" y="66.0" text-anchor="middle">/ has800 = 1</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M876.0,40.7 C601.0,40.7 598.0,44.3 598.0,48.0 C598.0,51.7 601.0,55.3 876.0,55.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M876.0,40.7 C601.0,40.7 598.0,44.3 598.0,48.0 C598.0,51.7 601.0,55.3 876.0,55.3"/>
+<rect class="fa-lbg" x="350.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="472.5" y="38.0" text-anchor="middle">mode</text>
+<text class="fa-gd" x="472.5" y="52.0" text-anchor="middle">[rgb &amp;&amp; depth_match &amp;&amp; width == 10…]</text>
+<text class="fa-ac" x="472.5" y="66.0" text-anchor="middle">/ has1024 = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M876.0,35.8 C336.0,35.8 333.0,41.9 333.0,48.0 C333.0,54.1 336.0,60.2 876.0,60.2" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M876.0,35.8 C336.0,35.8 333.0,41.9 333.0,48.0 C333.0,54.1 336.0,60.2 876.0,60.2"/>
+<rect class="fa-lbg" x="85.0" y="24.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="207.5" y="38.0" text-anchor="middle">mode</text>
+<text class="fa-gd" x="207.5" y="52.0" text-anchor="middle">[rgb &amp;&amp; depth_match &amp;&amp; width == 11…]</text>
+<text class="fa-ac" x="207.5" y="66.0" text-anchor="middle">/ has1152 = 1</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M876.0,30.9 C71.0,30.9 68.0,39.4 68.0,48.0 C68.0,56.6 71.0,65.1 876.0,65.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M876.0,30.9 C71.0,30.9 68.0,39.4 68.0,48.0 C68.0,56.6 71.0,65.1 876.0,65.1"/>
+<rect class="fa-lbg" x="24.0" y="38.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="52.0" text-anchor="middle">mode</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M959.0,70.0 C959.0,94.0 959.0,111.5 959.0,126.1 C959.0,140.7 959.0,152.3 959.0,165.4 C959.0,178.5 959.0,193.0 1023.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M959.0,70.0 C959.0,94.0 959.0,111.5 959.0,126.1 C959.0,140.7 959.0,152.3 959.0,165.4 C959.0,178.5 959.0,193.0 1023.0,222.0"/>
+<rect class="fa-lbg" x="907.0" y="116.0" width="104" height="48" rx="4"/>
+<text class="fa-ev" x="959.0" y="130.0" text-anchor="middle">end</text>
+<text class="fa-gd" x="959.0" y="144.0" text-anchor="middle">[created_here]</text>
+<text class="fa-ac" x="959.0" y="158.0" text-anchor="middle">/ ret = 1 …</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M1001.0,70.0 C1061.0,94.0 1061.0,105.0 1061.0,114.5 C1061.0,124.0 1061.0,132.0 1061.0,140.0 C1061.0,148.0 1061.0,156.0 1061.0,167.3 C1061.0,178.5 1061.0,193.0 1056.0,222.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M1001.0,70.0 C1061.0,94.0 1061.0,105.0 1061.0,114.5 C1061.0,124.0 1061.0,132.0 1061.0,140.0 C1061.0,148.0 1061.0,156.0 1061.0,167.3 C1061.0,178.5 1061.0,193.0 1056.0,222.0"/>
+<rect class="fa-lbg" x="1025.0" y="123.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="1061.0" y="137.0" text-anchor="middle">end</text>
+<text class="fa-ac" x="1061.0" y="151.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="869" cy="156" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="955" y="222" width="135" height="44" rx="22"/>
+<text x="1022.5" y="249" text-anchor="middle">Not probing</text>
+</g>
+<g class="fa-state fa-choice" data-id="driver">
+<rect x="796" y="388" width="236" height="44" rx="22"/>
+<text x="914" y="415" text-anchor="middle">DirectDraw object needed</text>
+</g>
+<g class="fa-state" data-id="listing">
+<rect x="876" y="26" width="166" height="44" rx="22"/>
+<text x="959" y="53" text-anchor="middle">Receiving modes</text>
+</g>
+</g></svg>

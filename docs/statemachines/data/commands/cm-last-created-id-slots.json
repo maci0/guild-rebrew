@@ -1,0 +1,185 @@
+{
+  "id": "cm-last-created-id-slots",
+  "title": "Placeholder ids for records created in the same batch",
+  "level": 4,
+  "parent": "cm-command-dispatch",
+  "subsystem": "commands",
+  "kind": "flags",
+  "summary": "Three remembered ids let a later command refer to a record that an earlier command just created. A packet field of -2, -3 or -4 is replaced by the last created Spieler, Gebaeude or Objekt id before the handler uses it. The server keeps the three ids per connection slot.",
+  "stateVar": "srv_ConnectionSlots[slot] + 0x264200 / +0x264204 / +0x264208",
+  "sources": [
+    {
+      "function": "gm_GetFieldByType",
+      "module": "SERVER",
+      "va": "0x1000ca90",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ResolveSpecialEntityId",
+      "module": "GOLDTL",
+      "va": "0x004c4dc0",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/cm_free_entity.c"
+    },
+    {
+      "function": "cm_ExAllocSpieler",
+      "module": "SERVER",
+      "va": "0x1000d460",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAllocRaum",
+      "module": "SERVER",
+      "va": "0x1000d350",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    },
+    {
+      "function": "cm_ExAllocObjekt",
+      "module": "SERVER",
+      "va": "0x1000e750",
+      "basis": "source",
+      "file": "src/Develop/DieGildeAddOn/command/command.c"
+    }
+  ],
+  "variables": [
+    {
+      "name": "new_id",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "Id of the record an allocation just created."
+    },
+    {
+      "name": "field",
+      "role": "input",
+      "type": "int",
+      "init": -2,
+      "min": -4,
+      "doc": "Packet field to resolve."
+    },
+    {
+      "name": "last_spieler",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot +0x264200 (client cm_LastEntityId)."
+    },
+    {
+      "name": "last_gebaeude",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot +0x264204 (client cm_LastBuildingId)."
+    },
+    {
+      "name": "last_objekt",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Slot +0x264208 (client cm_LastObjectId)."
+    },
+    {
+      "name": "resolved",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value the handler works with."
+    }
+  ],
+  "events": [
+    {
+      "id": "alloc-spieler",
+      "label": "a Spieler or character is allocated",
+      "doc": "A command of the batch creates a person."
+    },
+    {
+      "id": "alloc-gebaeude",
+      "label": "a Gebaeude is allocated",
+      "doc": "A command of the batch creates a building or room."
+    },
+    {
+      "id": "alloc-objekt",
+      "label": "an Objekt is allocated",
+      "doc": "A command of the batch creates an object."
+    },
+    {
+      "id": "resolve",
+      "label": "a handler reads an id field",
+      "doc": "A later command names a record by id or placeholder."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Nothing created yet",
+      "doc": "No record has been created through this connection yet. The placeholders have no useful value."
+    },
+    {
+      "id": "set",
+      "label": "At least one id remembered",
+      "doc": "A placeholder now stands for a record created earlier in the batch."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "set",
+      "event": "alloc-spieler",
+      "actions": [
+        "last_spieler = new_id"
+      ],
+      "doc": "A new person was created. Later commands can call it -2. Also command.c:3318 (client Spieler) and command.c:6846 (character).",
+      "src": "command.c:3266"
+    },
+    {
+      "from": "*",
+      "to": "set",
+      "event": "alloc-gebaeude",
+      "actions": [
+        "last_gebaeude = new_id"
+      ],
+      "doc": "A new building or room was created. Later commands can call it -3. Also command.c:6946 (cm_ExCreateGeb).",
+      "src": "command.c:3199"
+    },
+    {
+      "from": "*",
+      "to": "set",
+      "event": "alloc-objekt",
+      "actions": [
+        "last_objekt = new_id"
+      ],
+      "doc": "A new object was created. Later commands can call it -4. Also command.c:6278 (sermon topic object) and command.c:7609 (war event object).",
+      "src": "command.c:4718"
+    },
+    {
+      "from": "empty",
+      "to": "empty",
+      "event": "resolve",
+      "actions": [
+        "resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field"
+      ],
+      "src": "command.c:1988",
+      "doc": "A command refers to a record by placeholder before anything was created. It gets a stale value."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "resolve",
+      "actions": [
+        "resolved = field == -2 ? last_spieler : field == -3 ? last_gebaeude : field == -4 ? last_objekt : field"
+      ],
+      "src": "command.c:1988",
+      "doc": "A command refers to 'the one just created' and gets the real id. Ordinary ids pass through."
+    }
+  ],
+  "notes": [
+    "The server indexes the slot by packet byte 3, the sender's connection slot (command.c:1989-1996).",
+    "The client twin uses three globals instead (cm_free_entity.c:12-24).",
+    "cm_DistributeStartingWares relies on this: it sends the credit transfer for a new figure with target -2 right after the allocation request.",
+    "The slots are never cleared. Before the first allocation they hold whatever the slot memory holds, 0 after a connection reset."
+  ]
+}

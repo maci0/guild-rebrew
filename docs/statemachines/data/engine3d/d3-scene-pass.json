@@ -1,0 +1,140 @@
+{
+  "id": "d3-scene-pass",
+  "title": "Direct3D scene pass bracket",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "lifecycle",
+  "summary": "d3_BeginScenePass opens a Direct3D scene and sets the fog and depth render states for it; d3_EndScenePass switches fog off, unbinds texture and streams and ends the scene. The two globals d3_ScenePassFogActive and d3_LightingEnabled tell draw code which states are live.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_BeginScenePass.c",
+      "function": "d3_BeginScenePass",
+      "module": "GOLDTL",
+      "va": "0x00437160",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_EndScenePass.c",
+      "function": "d3_EndScenePass",
+      "module": "GOLDTL",
+      "va": "0x00437270",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "fog",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "fog argument."
+    },
+    {
+      "name": "depth",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Third argument (named light in the source). It selects the depth test."
+    },
+    {
+      "name": "wbuffer",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_WBufferEnabled."
+    },
+    {
+      "name": "ambient_only",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_RenderAmbientOnly."
+    },
+    {
+      "name": "fog_active",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_ScenePassFogActive."
+    },
+    {
+      "name": "z_mode",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "depth test off",
+        "1": "z-buffer",
+        "2": "w-buffer"
+      },
+      "doc": "Value written to render state 7."
+    },
+    {
+      "name": "lighting_flag",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_LightingEnabled, a copy of the third argument."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "d3_BeginScenePass(fog, color, depth)",
+      "doc": "The renderer starts drawing one group of geometry and chooses fog and depth testing for it."
+    },
+    {
+      "id": "end",
+      "label": "d3_EndScenePass()",
+      "doc": "The renderer finished drawing that group."
+    }
+  ],
+  "initial": "outside",
+  "states": [
+    {
+      "id": "outside",
+      "label": "No scene open",
+      "doc": "Between passes; draw calls are not allowed on the device."
+    },
+    {
+      "id": "inside",
+      "label": "Scene open",
+      "doc": "Geometry of one pass (world, overlay, interface models) is being drawn with the fog and depth settings chosen at begin."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "outside",
+      "to": "inside",
+      "event": "begin",
+      "actions": [
+        "fog_active = fog",
+        "z_mode = depth ? (wbuffer ? 2 : 1) : 0",
+        "lighting_flag = depth"
+      ],
+      "calls": [
+        "d3_SetScaledMaterial"
+      ],
+      "doc": "The device's BeginScene runs, texture stage 0 is cleared and the material is reset to the scene ambient color. Fog enable (render state 0x1c) follows the argument and the fog color (0x22) is set when fog is on. With depth testing on, depth writes (0xe) are enabled unless only ambient is rendered, and state 0x2f is set to 0x10 in the ambient-only case.",
+      "src": "d3_BeginScenePass.c:23"
+    },
+    {
+      "from": "inside",
+      "to": "outside",
+      "event": "end",
+      "actions": [
+        "fog_active = 0"
+      ],
+      "doc": "Fog is switched off, texture stage 0 and the vertex and index stream bindings are cleared (vtable slots 0xf4, 0x154, 0x14c) and the device's EndScene runs.",
+      "src": "d3_EndScenePass.c:14"
+    }
+  ],
+  "notes": [
+    "Neither function checks the current state; calling begin twice or end without begin is passed straight to Direct3D.",
+    "In the Direct3D 8 enumeration render state 7 is ZENABLE, 0xe ZWRITEENABLE, 0x1c FOGENABLE, 0x22 FOGCOLOR and 0x2f ZBIAS. Those names are not in the source.",
+    "GOLD has no address for these two functions; its counterpart d3d_BeginScene is modelled in d3d-begin-scene-flags."
+  ]
+}

@@ -1,0 +1,280 @@
+{
+  "id": "dd-gold-present-dispatch",
+  "title": "Present by display mode (GOLD)",
+  "level": 4,
+  "parent": "dd-gold-frame-present",
+  "subsystem": "engine3d",
+  "kind": "protocol",
+  "summary": "dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "function": "dd_PresentDrawingBuffer",
+      "module": "GOLD",
+      "va": "0x0041e390",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "doc": "Display mode at 0x014635ac."
+    },
+    {
+      "name": "lock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "dd_LockPrimarySurface on the back surface returned a pointer."
+    },
+    {
+      "name": "hr",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "ok",
+        "1": "0x887601c2 surface lost",
+        "2": "other error"
+      },
+      "doc": "Result of Blt or Flip."
+    },
+    {
+      "name": "restore_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "dd_RestoreAllSurfacesIfActive returned nonzero."
+    },
+    {
+      "name": "page",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flip toggle at 0x0063120c."
+    }
+  ],
+  "events": [
+    {
+      "id": "begin",
+      "label": "mode jump table",
+      "doc": "Present starts and branches on the display mode."
+    },
+    {
+      "id": "copied",
+      "label": "buffer copy finished",
+      "doc": "The lock and copy of the memory frame into the back surface finished or failed."
+    },
+    {
+      "id": "result",
+      "label": "Blt or Flip returns",
+      "doc": "DirectDraw answered a Blt or Flip call."
+    }
+  ],
+  "initial": "start",
+  "states": [
+    {
+      "id": "start",
+      "label": "Select path",
+      "doc": "The jump table at 0x0041e658 picks the code for the display mode."
+    },
+    {
+      "id": "copy",
+      "label": "Copy memory buffer to back surface",
+      "doc": "Modes 2 and 4 render into system memory; the frame is copied row by row into the locked back surface, which is then unlocked."
+    },
+    {
+      "id": "blt",
+      "label": "Blt back surface to screen",
+      "doc": "Mode 2 copies the back surface into the window's client rectangle on the primary surface."
+    },
+    {
+      "id": "flip-buffered",
+      "label": "Flip after copy",
+      "doc": "Mode 4 swaps the copied back surface with the visible one."
+    },
+    {
+      "id": "flip",
+      "label": "Flip drawn surface",
+      "doc": "Mode 3 drew straight on the back surface and swaps it with the visible one."
+    },
+    {
+      "id": "done",
+      "label": "Present finished",
+      "kind": "final",
+      "doc": "The function returns. Failures are not reported to the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "start",
+      "to": "done",
+      "event": "begin",
+      "guard": "mode == 0",
+      "doc": "GDI mode: the DIB is selected into a memory device context and BitBlt copies it to the window.",
+      "src": "0x0041e5e9"
+    },
+    {
+      "from": "start",
+      "to": "done",
+      "event": "begin",
+      "guard": "mode == 1",
+      "doc": "Windowed surface mode: one Blt with flags 0x1000200 into the client rectangle, without a retry.",
+      "src": "0x0041e56f"
+    },
+    {
+      "from": "start",
+      "to": "copy",
+      "event": "begin",
+      "guard": "mode == 2 || mode == 4",
+      "calls": [
+        "dd_LockPrimarySurface"
+      ],
+      "doc": "Buffered modes lock the back surface first (mode 4 enters at 0x0041e3d7).",
+      "src": "0x0041e45c"
+    },
+    {
+      "from": "start",
+      "to": "flip",
+      "event": "begin",
+      "guard": "mode == 3",
+      "doc": "The frame was drawn straight into the hidden picture, so it only has to be swapped onto the screen. Mode 3 goes straight to Flip.",
+      "src": "0x0041e529"
+    },
+    {
+      "from": "start",
+      "to": "done",
+      "event": "begin",
+      "doc": "A mode above 4 presents nothing.",
+      "src": "0x0041e3ca"
+    },
+    {
+      "from": "copy",
+      "to": "blt",
+      "event": "copied",
+      "guard": "mode == 2 && lock_ok",
+      "calls": [
+        "d3_UnlockSurface"
+      ],
+      "doc": "The frame is in the back surface; mode 2 now blits it with flags 0x1000000.",
+      "src": "0x0041e4e9"
+    },
+    {
+      "from": "copy",
+      "to": "flip",
+      "event": "copied",
+      "guard": "mode == 2",
+      "doc": "In mode 2 a failed lock jumps into the Flip code of mode 3 without copying anything.",
+      "src": "0x0041e470"
+    },
+    {
+      "from": "copy",
+      "to": "flip-buffered",
+      "event": "copied",
+      "guard": "lock_ok",
+      "calls": [
+        "d3_UnlockSurface"
+      ],
+      "doc": "The frame is in the back surface; mode 4 now flips.",
+      "src": "0x0041e428"
+    },
+    {
+      "from": "copy",
+      "to": "done",
+      "event": "copied",
+      "doc": "In mode 4 a failed lock ends the present; this frame is not shown.",
+      "src": "0x0041e3ea"
+    },
+    {
+      "from": "blt",
+      "to": "done",
+      "event": "result",
+      "guard": "hr == 0",
+      "doc": "The frame is visible in the game window.",
+      "src": "0x0041e508"
+    },
+    {
+      "from": "blt",
+      "to": "blt",
+      "event": "result",
+      "guard": "hr == 1 && restore_ok",
+      "calls": [
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "The surface was lost; after all surfaces are restored the Blt is repeated.",
+      "src": "0x0041e520"
+    },
+    {
+      "from": "blt",
+      "to": "done",
+      "event": "result",
+      "doc": "Another error, or the surfaces cannot be restored while the game is inactive: give up for this frame.",
+      "src": "0x0041e513"
+    },
+    {
+      "from": "flip-buffered",
+      "to": "done",
+      "event": "result",
+      "guard": "hr == 0",
+      "doc": "The copied frame is visible. This path does not toggle the page flag.",
+      "src": "0x0041e43b"
+    },
+    {
+      "from": "flip-buffered",
+      "to": "flip-buffered",
+      "event": "result",
+      "guard": "hr == 1 && restore_ok",
+      "calls": [
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "Lost surface restored; the Flip is repeated.",
+      "src": "0x0041e453"
+    },
+    {
+      "from": "flip-buffered",
+      "to": "done",
+      "event": "result",
+      "doc": "This frame cannot be shown and is dropped; the game goes on with the next one.",
+      "src": "0x0041e446"
+    },
+    {
+      "from": "flip",
+      "to": "done",
+      "event": "result",
+      "guard": "hr == 0",
+      "actions": [
+        "page = !page"
+      ],
+      "doc": "The drawn surface is visible and the page toggle at 0x0063120c changes, so the next frame is drawn on the other surface.",
+      "src": "0x0041e556"
+    },
+    {
+      "from": "flip",
+      "to": "flip",
+      "event": "result",
+      "guard": "hr == 1 && restore_ok",
+      "calls": [
+        "dd_RestoreAllSurfacesIfActive"
+      ],
+      "doc": "Lost surface restored; the Flip is repeated.",
+      "src": "0x0041e54d"
+    },
+    {
+      "from": "flip",
+      "to": "done",
+      "event": "result",
+      "doc": "Give up for this frame without toggling the page.",
+      "src": "0x0041e540"
+    }
+  ],
+  "notes": [
+    "Read from Europa1400Gold.exe 0x0041e390 (SIZE_MISMATCH). The Flip flags argument is 1, or 9 when the byte at 0x00631221 is 0. In the DirectDraw headers 1 is DDFLIP_WAIT and 8 is DDFLIP_NOVSYNC; the binary does not name them.",
+    "The GDI branch (0x0041e5e9 to 0x0041e651) and the row copy loops were not read call by call."
+  ]
+}

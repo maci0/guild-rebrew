@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1030 834" width="1030" height="834" role="img" aria-labelledby="t d" data-machine="ls-send-game" data-body="0 74 1030 760">
+<title id="t">ls_SendGame: host uploads the savegame</title><desc id="d">The host client reads a savegame file into memory, announces its size rounded up to the next multiple of 128 and queues it in 128 byte chunks for the server, pumping the command queue between chunks. It returns when the client packet queue is empty.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1030" height="834" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Protocol · level 3 · loadsave · 6 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">ls_SendGame: host uploads the savegame</text>
+<line class="fa-rule" x1="24" y1="66" x2="499" y2="66"/><line class="fa-rule" x1="531" y1="66" x2="1006" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="515.0" cy="66.0" r="7"/><circle cx="515.0" cy="66.0" r="2.4"/><line x1="522.0" y1="66.0" x2="525.0" y2="66.0"/><line x1="519.9" y1="70.9" x2="522.1" y2="73.1"/><line x1="515.0" y1="73.0" x2="515.0" y2="76.0"/><line x1="510.1" y1="70.9" x2="507.9" y2="73.1"/><line x1="508.0" y1="66.0" x2="505.0" y2="66.0"/><line x1="510.1" y1="61.1" x2="507.9" y2="58.9"/><line x1="515.0" y1="59.0" x2="515.0" y2="56.0"/><line x1="519.9" y1="61.1" x2="522.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M852.0,40.0 C852.0,40.0 852.0,62.0 852.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M852.0,40.0 C852.0,40.0 852.0,62.0 852.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M874.0,128.0 C967.0,150.0 967.0,161.0 967.0,171.2 C967.0,181.3 967.0,190.7 967.0,200.0 C967.0,209.3 967.0,218.7 967.0,238.7 C967.0,258.7 967.0,289.3 967.0,310.5 C967.0,331.7 967.0,343.3 967.0,355.0 C967.0,366.7 967.0,378.3 967.0,389.7 C967.0,401.0 967.0,412.0 914.0,434.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M874.0,128.0 C967.0,150.0 967.0,161.0 967.0,171.2 C967.0,181.3 967.0,190.7 967.0,200.0 C967.0,209.3 967.0,218.7 967.0,238.7 C967.0,258.7 967.0,289.3 967.0,310.5 C967.0,331.7 967.0,343.3 967.0,355.0 C967.0,366.7 967.0,378.3 967.0,389.7 C967.0,401.0 967.0,412.0 914.0,434.0"/>
+<rect class="fa-lbg" x="927.0" y="250.0" width="79" height="48" rx="4"/>
+<text class="fa-ev" x="966.5" y="264.0" text-anchor="middle">call</text>
+<text class="fa-gd" x="966.5" y="278.0" text-anchor="middle">[!open_ok]</text>
+<text class="fa-ac" x="966.5" y="292.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M829.0,128.0 C829.0,150.0 829.0,169.5 829.0,189.0 C829.0,208.5 829.0,228.0 829.0,252.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M829.0,128.0 C829.0,150.0 829.0,169.5 829.0,189.0 C829.0,208.5 829.0,228.0 829.0,252.7"/>
+<rect class="fa-lbg" x="713.0" y="172.0" width="232" height="34" rx="4"/>
+<text class="fa-ev" x="829.0" y="186.0" text-anchor="middle">call</text>
+<text class="fa-ac" x="829.0" y="200.0" text-anchor="middle">/ transfer = (size / 128 + 1) *… …</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M848.0,296.7 C864.0,320.0 864.0,331.0 864.0,342.3 C864.0,353.7 864.0,365.3 864.0,379.9 C864.0,394.5 864.0,412.0 864.0,434.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M848.0,296.7 C864.0,320.0 864.0,331.0 864.0,342.3 C864.0,353.7 864.0,365.3 864.0,379.9 C864.0,394.5 864.0,412.0 864.0,434.0"/>
+<rect class="fa-lbg" x="783.0" y="349.0" width="162" height="34" rx="4"/>
+<text class="fa-gd" x="864.0" y="363.0" text-anchor="middle">[!alloc_ok || !read_ok]</text>
+<text class="fa-ac" x="864.0" y="377.0" text-anchor="middle">/ ret = 0</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M809.0,296.7 C809.0,296.7 796.3,320.0 682.0,344.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M809.0,296.7 C809.0,296.7 796.3,320.0 682.0,344.0"/>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M611.0,362.9 C601.0,362.9 598.0,364.4 598.0,366.0 C598.0,367.6 601.0,369.1 611.0,369.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,362.9 C601.0,362.9 598.0,364.4 598.0,366.0 C598.0,367.6 601.0,369.1 611.0,369.1"/>
+<rect class="fa-lbg" x="350.0" y="342.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="472.5" y="356.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="472.5" y="370.0" text-anchor="middle">[chunk_ok &amp;&amp; queued + 128 &lt; transf…]</text>
+<text class="fa-ac" x="472.5" y="384.0" text-anchor="middle">/ queued += 128 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M611.0,356.6 C336.0,356.6 333.0,361.3 333.0,366.0 C333.0,370.7 336.0,375.4 611.0,375.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,356.6 C336.0,356.6 333.0,361.3 333.0,366.0 C333.0,370.7 336.0,375.4 611.0,375.4"/>
+<rect class="fa-lbg" x="85.0" y="342.0" width="245" height="48" rx="4"/>
+<text class="fa-ev" x="207.5" y="356.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="207.5" y="370.0" text-anchor="middle">[chunk_ok &amp;&amp; queued + 128 &lt; transf…]</text>
+<text class="fa-ac" x="207.5" y="384.0" text-anchor="middle">/ queued += 128 …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M682.0,388.0 C682.0,412.0 682.0,435.0 682.0,458.0 C682.0,481.0 682.0,504.0 682.0,526.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M682.0,388.0 C682.0,412.0 682.0,435.0 682.0,458.0 C682.0,481.0 682.0,504.0 682.0,526.0"/>
+<rect class="fa-lbg" x="620.0" y="434.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="681.5" y="448.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="681.5" y="462.0" text-anchor="middle">[chunk_ok]</text>
+<text class="fa-ac" x="681.5" y="476.0" text-anchor="middle">/ queued += 128 …</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M611.0,350.3 C71.0,350.3 68.0,358.1 68.0,366.0 C68.0,373.9 71.0,381.7 611.0,381.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M611.0,350.3 C71.0,350.3 68.0,358.1 68.0,366.0 C68.0,373.9 71.0,381.7 611.0,381.7"/>
+<rect class="fa-lbg" x="24.0" y="356.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="44.5" y="370.0" text-anchor="middle">pass</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M603.0,540.7 C593.0,540.7 590.0,544.3 590.0,548.0 C590.0,551.7 593.0,555.3 603.0,555.3" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M603.0,540.7 C593.0,540.7 590.0,544.3 590.0,548.0 C590.0,551.7 593.0,555.3 603.0,555.3"/>
+<rect class="fa-lbg" x="483.0" y="531.0" width="104" height="34" rx="4"/>
+<text class="fa-ev" x="535.0" y="545.0" text-anchor="middle">pass</text>
+<text class="fa-gd" x="535.0" y="559.0" text-anchor="middle">[!queue_empty]</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M682.0,570.0 C682.0,592.0 682.0,611.5 682.0,631.0 C682.0,650.5 682.0,670.0 682.0,692.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M682.0,570.0 C682.0,592.0 682.0,611.5 682.0,631.0 C682.0,650.5 682.0,670.0 682.0,692.0"/>
+<rect class="fa-lbg" x="646.0" y="614.0" width="72" height="34" rx="4"/>
+<text class="fa-ev" x="682.0" y="628.0" text-anchor="middle">pass</text>
+<text class="fa-ac" x="682.0" y="642.0" text-anchor="middle">/ ret = 1</text>
+</g>
+<circle class="fa-dot" cx="852" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="784" y="84" width="135" height="44" rx="22"/>
+<text x="851.5" y="111" text-anchor="middle">Not sending</text>
+</g>
+<g class="fa-state fa-choice" data-id="read">
+<rect x="769" y="252.66666666666666" width="119" height="44" rx="22"/>
+<text x="828.5" y="279.66666666666663" text-anchor="middle">Read file</text>
+</g>
+<g class="fa-state" data-id="chunking">
+<rect x="611" y="344" width="142" height="44" rx="22"/>
+<text x="682" y="371" text-anchor="middle">Queue chunks</text>
+</g>
+<g class="fa-state" data-id="drain">
+<rect x="603" y="526" width="158" height="44" rx="22"/>
+<text x="682" y="553" text-anchor="middle">Wait for queue</text>
+</g>
+<g class="fa-state fa-final" data-id="sent">
+<rect x="607" y="692" width="150" height="44" rx="22"/>
+<rect class="fa-inner" x="610.5" y="695.5" width="143" height="37" rx="18.5"/>
+<text x="682" y="719" text-anchor="middle">Upload queued</text>
+</g>
+<g class="fa-state fa-final" data-id="failed">
+<rect x="814" y="434" width="150" height="44" rx="22"/>
+<rect class="fa-inner" x="817.5" y="437.5" width="143" height="37" rx="18.5"/>
+<text x="889" y="461" text-anchor="middle">Upload failed</text>
+</g>
+</g></svg>

@@ -1,0 +1,370 @@
+{
+  "id": "ui-overview",
+  "title": "User interface overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Everything the player sees and clicks: the town and building views, room menus, dialogs, books, the tutorial, the widgets and the drawing code below them.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateActionPopupFocus.c",
+      "function": "d2_UpdateActionPopupFocus",
+      "module": "GOLDTL",
+      "va": "0x00545aa0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBrauenMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunBrauenMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005a2f70",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_OpenContactEinkaufPanel",
+      "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
+      "module": "GOLDTL",
+      "va": "0x00597ec0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunBuildingUpgradeDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunBuildingUpgradeDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005c30e0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunAlternLassenDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058f6a0",
+      "status": "NEAR_MATCHING",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunAmtsbewerbungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a96a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RunCreatePlayerWizard",
+      "file": "src/Develop/Units/d2.v1/d2_RunCreatePlayerWizard.c",
+      "module": "GOLDTL",
+      "va": "0x005144a0",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c",
+      "function": "d2_ShowCombatEndCutscene",
+      "module": "GOLDTL",
+      "va": "0x004d6170",
+      "basis": "native"
+    },
+    {
+      "function": "d2_OpenBook",
+      "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+      "module": "GOLD",
+      "va": "0x0052f390",
+      "status": "RELOC",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateAnimations.c",
+      "function": "d2_UpdateAnimations",
+      "module": "GOLDTL",
+      "va": "0x0047a090",
+      "basis": "source"
+    },
+    {
+      "function": "d2_Open",
+      "file": "src/Develop/Units/d2.v1/d2_Open.c",
+      "module": "GOLDTL",
+      "va": "0x004700a0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-map-ui-hud",
+      "label": "Town view and HUD",
+      "doc": "The player is in the town view or uses the HUD: Town view and HUD."
+    },
+    {
+      "id": "to-map-ui-workshops",
+      "label": "Workshop and guard rooms",
+      "doc": "The player enters a workshop, a guard house or a farm: Workshop and guard rooms."
+    },
+    {
+      "id": "to-map-ui-places",
+      "label": "Public places and guild houses",
+      "doc": "The player enters a public building: Public places and guild houses."
+    },
+    {
+      "id": "to-map-ui-residence",
+      "label": "Residence rooms",
+      "doc": "The player enters a room of the residence: Residence rooms."
+    },
+    {
+      "id": "to-map-ui-intrigue",
+      "label": "Orders and intrigue dialogs",
+      "doc": "The player opens an order against or for another person: Orders and intrigue dialogs."
+    },
+    {
+      "id": "to-map-ui-office",
+      "label": "Office, title and council screens",
+      "doc": "The player uses an office or takes part in a session: Office, title and council screens."
+    },
+    {
+      "id": "to-map-ui-session",
+      "label": "New game, mission and network screens",
+      "doc": "The player sets up or ends a game: New game, mission and network screens."
+    },
+    {
+      "id": "to-map-ui-combat",
+      "label": "Fight and cannon screens",
+      "doc": "A fight or the cannon view is on screen: Fight and cannon screens."
+    },
+    {
+      "id": "to-map-ui-books",
+      "label": "Books and lists",
+      "doc": "The player opens a book or a list: Books and lists."
+    },
+    {
+      "id": "to-map-ui-widgets",
+      "label": "Windows and controls",
+      "doc": "The player uses the mouse or keyboard on a control: Windows and controls."
+    },
+    {
+      "id": "to-map-ui-drawing",
+      "label": "Surfaces, shapes and start-up",
+      "doc": "The 2D layer draws or loads a picture: Surfaces, shapes and start-up."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "View shown",
+      "doc": "The current view is on screen and the player does nothing."
+    },
+    {
+      "id": "map-ui-hud",
+      "label": "Town view and HUD",
+      "doc": "Town view and HUD: the 23 machines of this part of the game and what activates them. The player is in the town view or uses the HUD, and the matching machine takes over.",
+      "machine": "map-ui-hud"
+    },
+    {
+      "id": "map-ui-workshops",
+      "label": "Workshop and guard rooms",
+      "doc": "Workshop and guard rooms: the 24 machines of this part of the game and what activates them. The player enters a workshop, a guard house or a farm, and the matching machine takes over.",
+      "machine": "map-ui-workshops"
+    },
+    {
+      "id": "map-ui-places",
+      "label": "Public places and guild houses",
+      "doc": "Public places and guild houses: the 15 machines of this part of the game and what activates them. The player enters a public building, and the matching machine takes over.",
+      "machine": "map-ui-places"
+    },
+    {
+      "id": "map-ui-residence",
+      "label": "Residence rooms",
+      "doc": "Residence rooms: the 6 machines of this part of the game and what activates them. The player enters a room of the residence, and the matching machine takes over.",
+      "machine": "map-ui-residence"
+    },
+    {
+      "id": "map-ui-intrigue",
+      "label": "Orders and intrigue dialogs",
+      "doc": "Orders and intrigue dialogs: the 12 machines of this part of the game and what activates them. The player opens an order against or for another person, and the matching machine takes over.",
+      "machine": "map-ui-intrigue"
+    },
+    {
+      "id": "map-ui-office",
+      "label": "Office, title and council screens",
+      "doc": "Office, title and council screens: the 4 machines of this part of the game and what activates them. The player uses an office or takes part in a session, and the matching machine takes over.",
+      "machine": "map-ui-office"
+    },
+    {
+      "id": "map-ui-session",
+      "label": "New game, mission and network screens",
+      "doc": "New game, mission and network screens: the 8 machines of this part of the game and what activates them. The player sets up or ends a game, and the matching machine takes over.",
+      "machine": "map-ui-session"
+    },
+    {
+      "id": "map-ui-combat",
+      "label": "Fight and cannon screens",
+      "doc": "Fight and cannon screens: the 8 machines of this part of the game and what activates them. A fight or the cannon view is on screen, and the matching machine takes over.",
+      "machine": "map-ui-combat"
+    },
+    {
+      "id": "map-ui-books",
+      "label": "Books and lists",
+      "doc": "Books and lists: the 5 machines of this part of the game and what activates them. The player opens a book or a list, and the matching machine takes over.",
+      "machine": "map-ui-books"
+    },
+    {
+      "id": "map-ui-widgets",
+      "label": "Windows and controls",
+      "doc": "Windows and controls: the 22 machines of this part of the game and what activates them. The player uses the mouse or keyboard on a control, and the matching machine takes over.",
+      "machine": "map-ui-widgets"
+    },
+    {
+      "id": "map-ui-drawing",
+      "label": "Surfaces, shapes and start-up",
+      "doc": "Surfaces, shapes and start-up: the 15 machines of this part of the game and what activates them. The 2D layer draws or loads a picture, and the matching machine takes over.",
+      "machine": "map-ui-drawing"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "map-ui-hud",
+      "event": "to-map-ui-hud",
+      "doc": "The player is in the town view or uses the HUD."
+    },
+    {
+      "from": "map-ui-hud",
+      "to": "idle",
+      "event": "done",
+      "doc": "Town view and HUD has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-workshops",
+      "event": "to-map-ui-workshops",
+      "doc": "The player enters a workshop, a guard house or a farm."
+    },
+    {
+      "from": "map-ui-workshops",
+      "to": "idle",
+      "event": "done",
+      "doc": "Workshop and guard rooms has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-places",
+      "event": "to-map-ui-places",
+      "doc": "The player enters a public building."
+    },
+    {
+      "from": "map-ui-places",
+      "to": "idle",
+      "event": "done",
+      "doc": "Public places and guild houses has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-residence",
+      "event": "to-map-ui-residence",
+      "doc": "The player enters a room of the residence."
+    },
+    {
+      "from": "map-ui-residence",
+      "to": "idle",
+      "event": "done",
+      "doc": "Residence rooms has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-intrigue",
+      "event": "to-map-ui-intrigue",
+      "doc": "The player opens an order against or for another person."
+    },
+    {
+      "from": "map-ui-intrigue",
+      "to": "idle",
+      "event": "done",
+      "doc": "Orders and intrigue dialogs has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-office",
+      "event": "to-map-ui-office",
+      "doc": "The player uses an office or takes part in a session."
+    },
+    {
+      "from": "map-ui-office",
+      "to": "idle",
+      "event": "done",
+      "doc": "Office, title and council screens has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-session",
+      "event": "to-map-ui-session",
+      "doc": "The player sets up or ends a game."
+    },
+    {
+      "from": "map-ui-session",
+      "to": "idle",
+      "event": "done",
+      "doc": "New game, mission and network screens has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-combat",
+      "event": "to-map-ui-combat",
+      "doc": "A fight or the cannon view is on screen."
+    },
+    {
+      "from": "map-ui-combat",
+      "to": "idle",
+      "event": "done",
+      "doc": "Fight and cannon screens has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-books",
+      "event": "to-map-ui-books",
+      "doc": "The player opens a book or a list."
+    },
+    {
+      "from": "map-ui-books",
+      "to": "idle",
+      "event": "done",
+      "doc": "Books and lists has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-widgets",
+      "event": "to-map-ui-widgets",
+      "doc": "The player uses the mouse or keyboard on a control."
+    },
+    {
+      "from": "map-ui-widgets",
+      "to": "idle",
+      "event": "done",
+      "doc": "Windows and controls has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "map-ui-drawing",
+      "event": "to-map-ui-drawing",
+      "doc": "The 2D layer draws or loads a picture."
+    },
+    {
+      "from": "map-ui-drawing",
+      "to": "idle",
+      "event": "done",
+      "doc": "Surfaces, shapes and start-up has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

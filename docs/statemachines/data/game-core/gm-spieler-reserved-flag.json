@@ -1,0 +1,145 @@
+{
+  "id": "gm-spieler-reserved-flag",
+  "title": "Citizen reserved for hiring flag",
+  "level": 4,
+  "parent": "gm-spieler-slot-lifecycle",
+  "subsystem": "game-core",
+  "kind": "flags",
+  "summary": "Bit 0x2000 of the slot flags at +0x1c8 marks a free citizen that has been picked as a candidate worker, so a second search does not offer the same person. The employ command clears it.",
+  "stateVar": "*(int*) (slot + 0x1c8) & 0x2000",
+  "sources": [
+    {
+      "function": "gm_FindAndReserveEntity",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "module": "GOLDTL",
+      "va": "0x00500240",
+      "basis": "source"
+    },
+    {
+      "function": "sim_ClaimResident",
+      "file": "src/Develop/DieGildeAddOn/game/sim.c",
+      "basis": "source"
+    },
+    {
+      "function": "cm_ExEmployWorker",
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "module": "SERVER",
+      "va": "0x1000f730",
+      "basis": "source"
+    },
+    {
+      "function": "gm_ChangePlayerIdentityImpl",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "SERVER",
+      "va": "0x10018530",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suitable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Role 0 or 1, no workplace, matching occupation group, matching worker role or none, adult, gender fits the job, and sympathy towards the building's owner above -30."
+    },
+    {
+      "name": "reserved",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 0x2000 of +0x1c8."
+    }
+  ],
+  "events": [
+    {
+      "id": "claim",
+      "label": "gm_FindAndReserveEntity(building, role, group)",
+      "doc": "A workshop looks for a citizen to hire."
+    },
+    {
+      "id": "employ",
+      "label": "cm_ExEmployWorker",
+      "doc": "The hiring command is executed for the citizen."
+    },
+    {
+      "id": "reset",
+      "label": "slot rewritten",
+      "doc": "The slot is cleared by a new allocation or the flags are zeroed by the identity swap."
+    }
+  ],
+  "initial": "unreserved",
+  "states": [
+    {
+      "id": "unreserved",
+      "label": "Available",
+      "value": "0",
+      "doc": "The citizen can be offered as a candidate worker."
+    },
+    {
+      "id": "reserved",
+      "label": "Reserved",
+      "value": "0x2000",
+      "doc": "The citizen is spoken for and is skipped by further searches."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unreserved",
+      "to": "reserved",
+      "event": "claim",
+      "guard": "suitable",
+      "actions": [
+        "reserved = 1"
+      ],
+      "doc": "The first suitable citizen in slot order is reserved and returned to the caller.",
+      "src": "sim.c:593"
+    },
+    {
+      "from": "unreserved",
+      "to": "unreserved",
+      "event": "claim",
+      "doc": "This citizen does not fit the job and is passed over.",
+      "src": "sim.c:557"
+    },
+    {
+      "from": "reserved",
+      "to": "reserved",
+      "event": "claim",
+      "doc": "A reserved citizen is never offered again.",
+      "src": "sim.c:558"
+    },
+    {
+      "from": "reserved",
+      "to": "unreserved",
+      "event": "employ",
+      "actions": [
+        "reserved = 0"
+      ],
+      "doc": "The citizen starts work and the reservation ends.",
+      "src": "command.c:6736"
+    },
+    {
+      "from": "reserved",
+      "to": "unreserved",
+      "event": "reset",
+      "actions": [
+        "reserved = 0"
+      ],
+      "doc": "The whole flag word is cleared.",
+      "src": "spiel.c:5415"
+    },
+    {
+      "from": "unreserved",
+      "to": "unreserved",
+      "event": "employ",
+      "doc": "Hiring a citizen that was not reserved leaves the flag clear.",
+      "src": "command.c:6736"
+    }
+  ],
+  "notes": [
+    "The client employ command clears the bit at cm_ClientExEmployWorker.c:133. That file belongs to the commands slice and was only searched, not read in full.",
+    "No path that releases a reservation when the hire does not happen was found in spiel.c or sim.c.",
+    "sim_ClaimResident (sim.c:498) is the server shaped twin without a row in functions.tsv."
+  ]
+}

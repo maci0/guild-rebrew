@@ -1,0 +1,252 @@
+{
+  "id": "ui-d2-zunft-preismanipulation-dialog",
+  "title": "Zunft Preismanipulation (guild price manipulation) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Shows seven goods icons, one selected, and three buttons: raise the price, lower the price, cancel. Raise and lower call gm_ExecZunftPreismanipulation with kind 3, the selected index plus 1 and direction 1 or -1.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunZunftPreismanipulationDialog.c",
+      "function": "d2_RunZunftPreismanipulationDialog",
+      "module": "GOLDTL",
+      "va": "0x005aa480",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "check",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "gm_CheckZunftPreismanipulation(player)."
+    },
+    {
+      "name": "cur",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "doc": "Selected icon 0 to 6."
+    },
+    {
+      "name": "clicked",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 6,
+      "doc": "Index of the icon being clicked."
+    },
+    {
+      "name": "dir",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Direction passed: 1 or -1."
+    },
+    {
+      "name": "good",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "cur + 1 passed to the exec call."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-up",
+      "label": "Button 1 (direction 1)",
+      "doc": "The player presses the first button."
+    },
+    {
+      "id": "btn-down",
+      "label": "Button 2 (direction -1)",
+      "doc": "The player presses the second button."
+    },
+    {
+      "id": "btn-cancel",
+      "label": "Button 3 (cancel)",
+      "doc": "The player presses the third button."
+    },
+    {
+      "id": "icon",
+      "label": "Icon clicked",
+      "doc": "The player clicks one of the seven goods icons."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Eligibility check",
+      "doc": "A guild member wants to manipulate the price of a good."
+    },
+    {
+      "id": "msg-err",
+      "label": "Message box: check returned -1",
+      "doc": "The player is told that the price manipulation is not available."
+    },
+    {
+      "id": "blocked",
+      "label": "d2_CheckActionBlocker(player, 3) shown",
+      "doc": "Any check result other than 1 and -1.",
+      "kind": "final"
+    },
+    {
+      "id": "rejected",
+      "label": "Returned without a form",
+      "kind": "final",
+      "doc": "The manipulation is not possible and no dialog is shown."
+    },
+    {
+      "id": "open",
+      "label": "Form open",
+      "doc": "Text 0x1643, description 0x1644 with goods text 0x1649 + cur. Loop flags 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Zunft (guild) dialog for Preismanipulation (price manipulation) is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "msg-err",
+      "event": "call",
+      "guard": "check == -1",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:78",
+      "doc": "The guild rule check reports a hard refusal."
+    },
+    {
+      "from": "msg-err",
+      "to": "rejected",
+      "event": "ok",
+      "src": "d2_RunZunftPreismanipulationDialog.c:80",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "entry",
+      "to": "blocked",
+      "event": "call",
+      "guard": "check != 1",
+      "calls": [
+        "d2_CheckActionBlocker"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:82",
+      "doc": "The player lacks the 3 action points; the standard not enough points notice is raised."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "actions": [
+        "cur = 0"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_AddElementToWindow",
+        "d2_CreateButtonRow"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:85",
+      "doc": "The player may manipulate a price and sees the seven goods."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:115",
+      "doc": "The player right clicks to leave."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-cancel",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:120",
+      "doc": "The player cancels, so no price is changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-up",
+      "actions": [
+        "dir = 1",
+        "good = cur + 1"
+      ],
+      "calls": [
+        "gm_ExecZunftPreismanipulation",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:123",
+      "doc": "The player manipulates the price of the selected good in the positive direction."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn-down",
+      "actions": [
+        "dir = -1",
+        "good = cur + 1"
+      ],
+      "calls": [
+        "gm_ExecZunftPreismanipulation",
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:131",
+      "doc": "The player manipulates the price of the selected good in the negative direction."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "icon",
+      "guard": "clicked != cur",
+      "actions": [
+        "cur = clicked"
+      ],
+      "calls": [
+        "io_AppendText"
+      ],
+      "src": "d2_RunZunftPreismanipulationDialog.c:141",
+      "doc": "The player selects a different good and its description is shown."
+    }
+  ],
+  "notes": [
+    "The button texts are macros per edition (ZUNFT_BUTTON1..3); the labels raise and lower are inferred from the direction values 1 and -1, not from the texts.",
+    "GOLD is 998 bytes, GOLDTL and GOLDDETL 982."
+  ]
+}

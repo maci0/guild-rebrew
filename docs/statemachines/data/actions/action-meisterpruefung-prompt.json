@@ -1,0 +1,236 @@
+{
+  "id": "action-meisterpruefung-prompt",
+  "title": "Spende (donation) request, kind 0x54 (HE_EVT_SPENDE)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "The city asks a house for a donation of 3 percent of its wealth. Kind 0x54 (84), HE_EVT_SPENDE (donation) in he_ActionNames; the function name he_RunMeisterpruefungPrompt does not fit. From the start time at +0x44 on it shows a popup with text 0x10b1. Accept moves the credits from the house to the city and raises the office holders' favor by 8; decline lowers it by 6.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
+      "function": "he_RunMeisterpruefungPrompt",
+      "module": "GOLDTL",
+      "va": "0x005507a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartMeisterpruefungPrompt.c",
+      "function": "he_StartMeisterpruefungPrompt",
+      "module": "GOLDTL",
+      "va": "0x00550770",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "slot_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The popup slot pointer at +0x74 is still nonzero in the wait state."
+    },
+    {
+      "name": "prompt_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_ActivePromptActorId equals the popup's id (slot + 8)."
+    },
+    {
+      "name": "button",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 2,
+      "values": {
+        "-1": "none",
+        "0": "0",
+        "1": "1 (decline / close)",
+        "2": "2 (accept)"
+      },
+      "doc": "d2_DialogButtonAction: -1 nothing pressed. 2 pays, 1 declines."
+    },
+    {
+      "name": "started",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CompareGameTime(gm_GameTime, action+0x44) is not -1."
+    },
+    {
+      "name": "favor_delta",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Argument of gm_AdjustOfficeHoldersFavor: 8 after paying, -6 after declining."
+    },
+    {
+      "name": "paid",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestMoveCredits sent wealth * 0.03 from the house to the city."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunMeisterpruefungPrompt(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Open popup",
+      "value": "0",
+      "doc": "The donation request is about to be shown: the house is asked for 3 percent of its wealth."
+    },
+    {
+      "id": "s1",
+      "label": "1 Wait for answer",
+      "value": "1",
+      "doc": "The popup is on screen and the action waits for the player to press a button. There is no deadline."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Cancelled",
+      "value": "-1",
+      "doc": "The action has ended or was called off. It has no further effect on the game and the next tick releases its record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The donation request was answered or called off. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!started",
+      "src": "he_RunMeisterpruefungPrompt.c:27",
+      "doc": "It is too early for this action; it does nothing until its time has come."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!started",
+      "src": "he_RunMeisterpruefungPrompt.c:27",
+      "doc": "It is too early for this action; it does nothing until its time has come."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "calls": [
+        "gm_CalcPersonWealth",
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm",
+        "io_AppendText"
+      ],
+      "src": "he_RunMeisterpruefungPrompt.c:39",
+      "doc": "The player is shown the request to donate 3 percent of the house's wealth."
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!slot_alive",
+      "src": "he_RunMeisterpruefungPrompt.c:43",
+      "doc": "The popup window disappeared without an answer, so the action goes back and opens it again."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "!prompt_active || button == -1",
+      "src": "he_RunMeisterpruefungPrompt.c:46",
+      "doc": "The player has not answered this popup yet, or another popup has the input. The action keeps waiting."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 2",
+      "actions": [
+        "paid = 1",
+        "favor_delta = 8"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "gm_AdjustOfficeHoldersFavor",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPrompt.c:49",
+      "doc": "The player pays: the money goes to the city and the office holders think better of the house."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "tick",
+      "guard": "button == 1",
+      "actions": [
+        "favor_delta = -6"
+      ],
+      "calls": [
+        "gm_AdjustOfficeHoldersFavor",
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPrompt.c:61",
+      "doc": "The player refuses and the office holders think worse of the house."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "src": "he_RunMeisterpruefungPrompt.c:66",
+      "doc": "A button value this action does not know is ignored and the popup stays open."
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "d2_CloseActionPopup",
+        "he_FreeAction"
+      ],
+      "src": "he_RunMeisterpruefungPrompt.c:73",
+      "doc": "The ended action is cleaned up: an open popup is closed and the record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungPrompt.c:26",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "he_RunMeisterpruefungPrompt.c:26",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "State 0 does not check that d2_CreateActionPopupSlot produced a slot before it reads +0x74.",
+    "There is no deadline: the prompt waits until a button is pressed.",
+    "The accept value is 2 in all editions of this function. GOLDDETL 0x00536bd0, same size (406 bytes); no GOLD entry in the function table.",
+    "Nothing in this function writes -1 or -2; the cancel event stands for an outside writer."
+  ]
+}

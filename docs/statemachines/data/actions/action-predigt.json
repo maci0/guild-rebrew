@@ -1,0 +1,424 @@
+{
+  "id": "action-predigt",
+  "title": "Gottesdienst (church service) with Predigt (sermon)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Action kind 43, one per church building (+0x10). Each morning at 7 it checks whether a Predigt (sermon) is set up on the building's sermon object (object type 0x1b5): for a player church the flag byte +0x22 of that object, for an AI church the result of ai_SelectThemaPredigt. One hour later the sermon starts, lasts 1 or 2 hours, and then the collection is paid out and the sermon object is reset. Kind 0x2b is HE_GOTTESDIENST (church service) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunPredigt.c",
+      "function": "he_RunPredigt",
+      "module": "GOLDTL",
+      "va": "0x0054a6a0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c",
+      "function": "he_AllocPredigt",
+      "module": "GOLDTL",
+      "va": "0x0054a5a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "suspended",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Bit 4 of the flags byte at +0x78 is set. The function returns without doing anything."
+    },
+    {
+      "name": "cmd_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "pending_command_id (+0x84) is not -1 and cm_GetCommandStatus still returns 0. The function waits."
+    },
+    {
+      "name": "building_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ResolveEntityById(+0x10) finds the church."
+    },
+    {
+      "name": "has_owner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The building's slot_index (+0x27) is not 0xffff."
+    },
+    {
+      "name": "player_owned",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The owner's kind byte is 6 or 7."
+    },
+    {
+      "name": "sermon_object",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities(objects, 1, 0, 0x1b5) finds the sermon object."
+    },
+    {
+      "name": "sermon_set",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Byte +0x22 of the sermon object is nonzero (a sermon topic was chosen)."
+    },
+    {
+      "name": "ai_picks",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "ai_SelectThemaPredigt(owner, object) returns nonzero for an AI church."
+    },
+    {
+      "name": "collection_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_ApplyPredigtCollection returns nonzero."
+    },
+    {
+      "name": "sermons_held",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Sermons completed with the object reset."
+    },
+    {
+      "name": "paid_out",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestMoveCredits paid the collection total to the church owner."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "he_AllocPredigt(action)",
+      "doc": "The start handler registered for this action kind runs once when the record is created."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunPredigt(action)",
+      "doc": "One call from the action scheduler."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 / -2",
+      "doc": "Code outside this function marks the action as cancelled."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Created",
+      "doc": "A church has been given its sermon cycle; the first morning check is not scheduled yet."
+    },
+    {
+      "id": "s0",
+      "label": "0 Morning check",
+      "value": "0",
+      "doc": "Due daily at hour 7."
+    },
+    {
+      "id": "s1",
+      "label": "1 Sermon starts",
+      "value": "1",
+      "doc": "Due one hour after the check."
+    },
+    {
+      "id": "s2",
+      "label": "2 Sermon ends",
+      "value": "2",
+      "doc": "Due 1 or 2 hours later (gm_RandomMod(2) + 1)."
+    },
+    {
+      "id": "cancelled",
+      "label": "-1 / -2 Ended",
+      "value": "-1",
+      "doc": "The sermon cycle has ended because the church is gone or the action was called off. The next tick releases the record."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The church no longer has a sermon cycle. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "created",
+      "event": "start",
+      "guard": "suspended",
+      "src": "he_AllocPredigt.c:31",
+      "doc": "The record is on hold when it is created, so no sermon cycle is set up. What sets the hold flag was not traced."
+    },
+    {
+      "from": "created",
+      "to": "cancelled",
+      "event": "start",
+      "guard": "!building_found",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "src": "he_AllocPredigt.c:40",
+      "doc": "The church building does not exist, so the sermon cycle ends before it begins."
+    },
+    {
+      "from": "created",
+      "to": "s0",
+      "event": "start",
+      "calls": [
+        "gm_AddTime",
+        "gm_QueryEntities",
+        "cm_RequestAllocThemaPredigt",
+        "cm_SendSetHE"
+      ],
+      "doc": "Due the next day at 7. Creates the sermon object when the church has none. cm_SendSetHE(0).",
+      "src": "he_AllocPredigt.c:50"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "suspended || cmd_pending",
+      "doc": "Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status).",
+      "src": "0x0054a6cc"
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "suspended || cmd_pending",
+      "doc": "Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status).",
+      "src": "0x0054a6cc"
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "suspended || cmd_pending",
+      "doc": "Gate at 0x0054a6cc (flag) and 0x0054a6e2 (command status).",
+      "src": "0x0054a6cc"
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "doc": "Church gone: cm_SendSetHE(-1).",
+      "src": "0x0054a71a"
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "doc": "Church gone: cm_SendSetHE(-1).",
+      "src": "0x0054a71a"
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "tick",
+      "guard": "!building_found",
+      "calls": [
+        "gm_ResolveEntityById",
+        "cm_SendSetHE"
+      ],
+      "doc": "Church gone: cm_SendSetHE(-1).",
+      "src": "0x0054a71a"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!has_owner",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a735"
+    },
+    {
+      "from": "s1",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!has_owner",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a735"
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "guard": "!has_owner",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Unowned church: Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a735"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "player_owned && sermon_object && sermon_set",
+      "calls": [
+        "gm_QueryEntities",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Player church with a sermon set: due in 1 hour, cm_SendSetHE(1).",
+      "src": "0x0054aa10"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "player_owned",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "No sermon today. Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054aa39"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "sermon_object && ai_picks",
+      "calls": [
+        "ai_SelectThemaPredigt",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "AI church chose a topic: due in 1 hour, cm_SendSetHE(1).",
+      "src": "0x0054a9be"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "AI church without object (0x0054a9d6) or without a topic (0x0054a9d1). Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a9e0"
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "calls": [
+        "gm_RandomMod",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The Predigt (sermon) has started and lasts 1 or 2 hours. cm_SendSetHE(2).",
+      "src": "0x0054a973"
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "guard": "sermon_object && sermon_set",
+      "actions": [
+        "sermons_held++",
+        "paid_out = collection_ok"
+      ],
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "he_NotifyThemaPredigt",
+        "cm_AppendPacketFieldDelta",
+        "cm_RequestChangeAttribute",
+        "gm_ApplyPredigtCollection",
+        "io_FormatTextBuffer",
+        "he_PostEntityMessage",
+        "cm_RequestMoveCredits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The sermon ends, the players hear about it and the church collects its donations. he_NotifyThemaPredigt sends the messages and the sermon object is reset (+0x22 = 0, +0x1c and +0x1d = 0xff, +0x1e = -1). When the collection succeeds the owner gets the credits, a player owner also message 0x19a7 (icon 0x5ff), and the total goes to building field 0x69. The next morning check: due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a78f"
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "No sermon object or no sermon set. Due time + 0x18 hours, hour 7, cm_SendSetHE(0).",
+      "src": "0x0054a925"
+    },
+    {
+      "from": "cancelled",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "0x0054aa54",
+      "doc": "The ended action is cleaned up and its record is released."
+    },
+    {
+      "from": "s0",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "0x0054a6ba",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s1",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "0x0054a6ba",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    },
+    {
+      "from": "s2",
+      "to": "cancelled",
+      "event": "cancel",
+      "src": "0x0054a6ba",
+      "doc": "Code outside this function calls the action off by writing an end value into its state. Which code does that was not traced for this action."
+    }
+  ],
+  "notes": [
+    "cm_SendSetHE(n, action) queues client packet 0x1d with the new state, the three timestamps and the payload at +0xac. This machine shows the state as changed at once; in the game it changes when that queued command is applied (the applying code is outside these files).",
+    "he_RunPredigt is NEAR_MATCHING in GOLDTL and GOLDDETL (965 bytes each); states, guards and state writes were read from GOLDTL 0x0054a6a0 and agree with the C body. No GOLD entry in the function table.",
+    "The function writes -1 itself; -2 and outside writes of -1 are the cancel event.",
+    "Choosing the sermon topic (ai_SelectThemaPredigt.c, the player's dialog) and the collection (gm_ApplyPredigtCollection.c) are outside this machine."
+  ]
+}

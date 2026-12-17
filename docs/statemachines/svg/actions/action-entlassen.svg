@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 714" width="724" height="714" role="img" aria-labelledby="t d" data-machine="action-entlassen" data-body="0 74 724 640">
+<title id="t">Entlassen (dismiss worker) action</title><desc id="d">Runs action kind 0x31, Entlassen (dismissal of an employee). The create handler schedules the record one second ahead. The single dispatch detaches the worker at +0xac from the workplace, lowers the relation to the employer to -30, cancels the worker's current event and sends the worker to a public building, then frees the record. Kind 0x31 is HE_ENTLASSEN (dismiss) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="724" height="714" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">State machine · level 3 · actions · 5 states · 7 transitions</text>
+<text class="fa-title" x="24" y="53">Entlassen (dismiss worker) action</text>
+<line class="fa-rule" x1="24" y1="66" x2="346" y2="66"/><line class="fa-rule" x1="378" y1="66" x2="700" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="362.0" cy="66.0" r="7"/><circle cx="362.0" cy="66.0" r="2.4"/><line x1="369.0" y1="66.0" x2="372.0" y2="66.0"/><line x1="366.9" y1="70.9" x2="369.1" y2="73.1"/><line x1="362.0" y1="73.0" x2="362.0" y2="76.0"/><line x1="357.1" y1="70.9" x2="354.9" y2="73.1"/><line x1="355.0" y1="66.0" x2="352.0" y2="66.0"/><line x1="357.1" y1="61.1" x2="354.9" y2="58.9"/><line x1="362.0" y1="59.0" x2="362.0" y2="56.0"/><line x1="366.9" y1="61.1" x2="369.1" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M427.0,40.0 C427.0,40.0 427.0,62.0 427.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M427.0,40.0 C427.0,40.0 427.0,62.0 427.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M427.0,128.0 C427.0,150.0 427.0,166.0 427.0,182.0 C427.0,198.0 427.0,214.0 427.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M427.0,128.0 C427.0,150.0 427.0,166.0 427.0,182.0 C427.0,198.0 427.0,214.0 427.0,236.0"/>
+<rect class="fa-lbg" x="399.0" y="172.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="426.5" y="186.0" text-anchor="middle">create</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M111.0,280.0 C111.0,302.0 111.0,321.5 111.0,341.0 C111.0,360.5 111.0,380.0 111.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M111.0,280.0 C111.0,302.0 111.0,321.5 111.0,341.0 C111.0,360.5 111.0,380.0 111.0,404.0"/>
+<rect class="fa-lbg" x="83.0" y="331.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="110.5" y="345.0" text-anchor="middle">cancel</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M476.0,280.0 C496.0,302.0 496.0,313.0 496.0,321.3 C496.0,329.7 496.0,335.3 496.0,341.0 C496.0,346.7 496.0,352.3 496.0,360.7 C496.0,369.0 496.0,380.0 609.0,404.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M476.0,280.0 C496.0,302.0 496.0,313.0 496.0,321.3 C496.0,329.7 496.0,335.3 496.0,341.0 C496.0,346.7 496.0,352.3 496.0,360.7 C496.0,369.0 496.0,380.0 609.0,404.0"/>
+<rect class="fa-lbg" x="450.0" y="324.0" width="91" height="34" rx="4"/>
+<text class="fa-ev" x="495.5" y="338.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="495.5" y="352.0" text-anchor="middle">[!worker_ok]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M377.0,280.0 C290.0,302.0 290.0,313.0 290.0,323.2 C290.0,333.3 290.0,342.7 290.0,352.0 C290.0,361.3 290.0,370.7 290.0,390.7 C290.0,410.7 290.0,441.3 290.0,462.6 C290.0,483.8 290.0,495.7 290.0,510.5 C290.0,525.3 290.0,543.0 290.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M377.0,280.0 C290.0,302.0 290.0,313.0 290.0,323.2 C290.0,333.3 290.0,342.7 290.0,352.0 C290.0,361.3 290.0,370.7 290.0,390.7 C290.0,410.7 290.0,441.3 290.0,462.6 C290.0,483.8 290.0,495.7 290.0,510.5 C290.0,525.3 290.0,543.0 290.0,572.0"/>
+<rect class="fa-lbg" x="228.0" y="402.0" width="123" height="48" rx="4"/>
+<text class="fa-ev" x="289.5" y="416.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="289.5" y="430.0" text-anchor="middle">[has_workplace]</text>
+<text class="fa-ac" x="289.5" y="444.0" text-anchor="middle">/ dismissed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M427.0,280.0 C427.0,302.0 427.0,321.5 427.0,337.8 C427.0,354.0 427.0,367.0 427.0,388.8 C427.0,410.7 427.0,441.3 427.0,460.2 C427.0,479.0 427.0,486.0 427.0,493.0 C427.0,500.0 427.0,507.0 427.0,517.8 C427.0,528.5 427.0,543.0 310.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M427.0,280.0 C427.0,302.0 427.0,321.5 427.0,337.8 C427.0,354.0 427.0,367.0 427.0,388.8 C427.0,410.7 427.0,441.3 427.0,460.2 C427.0,479.0 427.0,486.0 427.0,493.0 C427.0,500.0 427.0,507.0 427.0,517.8 C427.0,528.5 427.0,543.0 310.0,572.0"/>
+<rect class="fa-lbg" x="365.0" y="409.0" width="123" height="34" rx="4"/>
+<text class="fa-ev" x="426.5" y="423.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="426.5" y="437.0" text-anchor="middle">/ dismissed = 1 …</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M609.0,448.0 C471.0,472.0 471.0,483.0 471.0,490.2 C471.0,497.3 471.0,500.7 471.0,504.0 C471.0,507.3 471.0,510.7 471.0,519.6 C471.0,528.5 471.0,543.0 331.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M609.0,448.0 C471.0,472.0 471.0,483.0 471.0,490.2 C471.0,497.3 471.0,500.7 471.0,504.0 C471.0,507.3 471.0,510.7 471.0,519.6 C471.0,528.5 471.0,543.0 331.0,572.0"/>
+<rect class="fa-lbg" x="450.0" y="494.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="470.5" y="508.0" text-anchor="middle">tick</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M111.0,448.0 C248.0,472.0 248.0,483.0 248.0,490.2 C248.0,497.3 248.0,500.7 248.0,504.0 C248.0,507.3 248.0,510.7 248.0,519.6 C248.0,528.5 248.0,543.0 269.0,572.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M111.0,448.0 C248.0,472.0 248.0,483.0 248.0,490.2 C248.0,497.3 248.0,500.7 248.0,504.0 C248.0,507.3 248.0,510.7 248.0,519.6 C248.0,528.5 248.0,543.0 269.0,572.0"/>
+<rect class="fa-lbg" x="227.0" y="494.0" width="41" height="20" rx="4"/>
+<text class="fa-ev" x="247.5" y="508.0" text-anchor="middle">tick</text>
+</g>
+<circle class="fa-dot" cx="427" cy="32" r="6"/>
+<g class="fa-any"><rect x="69" y="250" width="84" height="30" rx="15"/><text x="111" y="269" text-anchor="middle">any state</text></g>
+<g class="fa-state fa-initial" data-id="unborn">
+<rect x="359" y="84" width="135" height="44" rx="22"/>
+<text x="426.5" y="111" text-anchor="middle">Not created</text>
+</g>
+<g class="fa-state" data-id="s0">
+<rect x="328" y="236" width="197" height="44" rx="22"/>
+<text x="426.5" y="263" text-anchor="middle">0 Pending dismissal</text>
+</g>
+<g class="fa-state" data-id="sm1">
+<rect x="518" y="404" width="182" height="44" rx="22"/>
+<text x="609" y="431" text-anchor="middle">-1 Worker invalid</text>
+</g>
+<g class="fa-state" data-id="sm2">
+<rect x="24" y="404" width="174" height="44" rx="22"/>
+<text x="111" y="431" text-anchor="middle">-2 Owner invalid</text>
+</g>
+<g class="fa-state fa-final" data-id="freed">
+<rect x="248" y="572" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="251.5" y="575.5" width="97" height="37" rx="18.5"/>
+<text x="300" y="599" text-anchor="middle">Freed</text>
+</g>
+</g></svg>

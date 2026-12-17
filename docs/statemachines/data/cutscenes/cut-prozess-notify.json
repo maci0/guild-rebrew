@@ -1,0 +1,216 @@
+{
+  "id": "cut-prozess-notify",
+  "title": "Summons to court",
+  "level": 3,
+  "parent": "cut-prozess-trial",
+  "subsystem": "cutscenes",
+  "kind": "sequence",
+  "summary": "One hour before a trial the host checks whether all parties can come. If so, the human players among them get a summons. If not, they learn why the trial is cancelled and the crime returns to its former state.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_NotifyProzess.c",
+      "function": "cut_NotifyProzess",
+      "module": "GOLDTL",
+      "va": "0x004dc7d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "party",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 6,
+      "values": {
+        "0": "accuser",
+        "1": "defendant",
+        "2": "judge",
+        "3": "first assessor",
+        "4": "second assessor",
+        "5": "torturer",
+        "6": "all checked"
+      },
+      "doc": "Party being checked."
+    },
+    {
+      "name": "count",
+      "role": "input",
+      "type": "int",
+      "init": 6,
+      "min": 0,
+      "max": 16,
+      "doc": "Number of participants. The torturer is only checked when there are at least six."
+    },
+    {
+      "name": "missing",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The party being checked is dead, gone or no longer active."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The party being checked is blocked, for example in prison (record byte +0x1b1)."
+    },
+    {
+      "name": "action_3d",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A running action 0x3d, HE_SPIELER_ENTFUEHRT (player kidnapped), holds the blocked person. It gives a different message."
+    },
+    {
+      "name": "error",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "values": {
+        "0": "none",
+        "1": "accuser missing",
+        "2": "defendant missing",
+        "3": "judge missing",
+        "4": "assessor missing",
+        "5": "torturer missing",
+        "6": "a party is held by kidnappers (action 0x3d)",
+        "7": "a party is blocked"
+      },
+      "doc": "Reason for cancelling."
+    }
+  ],
+  "events": [
+    {
+      "id": "check",
+      "label": "One hour before",
+      "doc": "The scheduler asks whether the trial can take place."
+    },
+    {
+      "id": "next",
+      "label": "Next party",
+      "doc": "The next name on the list is checked."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Trial planned",
+      "doc": "Nobody has been called yet."
+    },
+    {
+      "id": "checking",
+      "label": "Going through the list",
+      "doc": "The parties are checked in turn."
+    },
+    {
+      "id": "judge-person",
+      "label": "Checking one party",
+      "kind": "choice",
+      "doc": "The state of this person decides."
+    },
+    {
+      "id": "summoned",
+      "label": "Parties summoned",
+      "kind": "final",
+      "doc": "All human parties have received a summons that fits their part."
+    },
+    {
+      "id": "cancelled",
+      "label": "Trial cancelled",
+      "kind": "final",
+      "doc": "The human parties read why there will be no trial."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "checking",
+      "event": "check",
+      "src": "cut_NotifyProzess.c:35",
+      "doc": "The list is opened."
+    },
+    {
+      "from": "checking",
+      "to": "judge-person",
+      "event": "next",
+      "guard": "party < 5 || (party == 5 && count >= 6)",
+      "calls": [
+        "gm_LookupEntityRecordById"
+      ],
+      "src": "cut_NotifyProzess.c:55",
+      "doc": "The next party is looked up."
+    },
+    {
+      "from": "checking",
+      "to": "summoned",
+      "event": "next",
+      "calls": [
+        "he_SendCmdMessage"
+      ],
+      "src": "cut_NotifyProzess.c:156",
+      "doc": "All can come and the summonses go out."
+    },
+    {
+      "from": "judge-person",
+      "to": "cancelled",
+      "guard": "missing",
+      "actions": [
+        "error = party < 4 ? party + 1 : party"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestUpdateStraftatState"
+      ],
+      "src": "cut_NotifyProzess.c:189",
+      "doc": "This party no longer exists."
+    },
+    {
+      "from": "judge-person",
+      "to": "cancelled",
+      "guard": "blocked && action_3d",
+      "actions": [
+        "error = 6"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "he_PostEntityMessage",
+        "cm_RequestUpdateStraftatState"
+      ],
+      "src": "cut_NotifyProzess.c:65",
+      "doc": "This party cannot come because kidnappers hold it (action 0x3d)."
+    },
+    {
+      "from": "judge-person",
+      "to": "cancelled",
+      "guard": "blocked",
+      "actions": [
+        "error = 7"
+      ],
+      "calls": [
+        "he_PostEntityMessage",
+        "cm_RequestUpdateStraftatState"
+      ],
+      "src": "cut_NotifyProzess.c:61",
+      "doc": "This party is blocked."
+    },
+    {
+      "from": "judge-person",
+      "to": "checking",
+      "actions": [
+        "party++"
+      ],
+      "src": "cut_NotifyProzess.c:76",
+      "doc": "This party can come."
+    }
+  ],
+  "notes": [
+    "The check of the defendant looks at the blocked byte of the accuser by mistake (cut_NotifyProzess.c:59). A blocked defendant is therefore not noticed. The shipped code does the same.",
+    "The text 0x11d7 is appended to every summons."
+  ]
+}

@@ -1,0 +1,412 @@
+{
+  "id": "ui-d2-expel-worker-dialog",
+  "title": "Arbeiter ausweisen (expel a worker) privilege dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Privilege action that expels one worker of a chosen workshop from town for 5 action points. The AI path acts on the entity named in the request. The player path picks a building on the city map, confirms, and a random worker of that building is removed.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowExpelWorkerDialog.c",
+      "function": "d2_ShowExpelWorkerDialog",
+      "module": "GOLDTL",
+      "va": "0x005d81f0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Actor type byte +2 equals 6."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "min": 0,
+      "max": 30,
+      "doc": "Actor action points."
+    },
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 5,
+      "doc": "request[0]: 3 own office, 4 office of request[0x87]."
+    },
+    {
+      "name": "haveOther",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "request[0x87] is not null."
+    },
+    {
+      "name": "used",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Office holder field +0x1c8 already has bit 0x80."
+    },
+    {
+      "name": "aiTargetsOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI path: the worker entity and the building of the request both exist."
+    },
+    {
+      "name": "picked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunCityScrollMapDialog returned a building with a valid owner slot."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(actor, 5) != 0."
+    },
+    {
+      "name": "acked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(handle) != 0."
+    },
+    {
+      "name": "workerFound",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "A type 0 entity whose pointer +0x16c is the picked building was found, scanning 0x300 slots from a random start."
+    },
+    {
+      "name": "expelled",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "cm_RequestKillSpieler was sent for a worker."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "map-done",
+      "label": "City map picker returns",
+      "doc": "The town map picker closes."
+    },
+    {
+      "id": "pick-yes",
+      "label": "First list entry clicked",
+      "doc": "The player clicks the first answer in the text list, the one that agrees."
+    },
+    {
+      "id": "pick-no",
+      "label": "Second list entry clicked",
+      "doc": "The player clicks the second answer in the text list, the one that declines."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "ok",
+      "label": "Message box dismissed",
+      "doc": "The player acknowledges the message box."
+    },
+    {
+      "id": "step",
+      "label": "cm_StepCommandQueue pass",
+      "doc": "One pass of the client command queue while the dialog waits for the server."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry checks",
+      "doc": "An office holder uses the privilege to expel a worker; the game sorts out who acts and whether the privilege is still available."
+    },
+    {
+      "id": "ret20",
+      "label": "Returned 0x20: AI lacks action points",
+      "kind": "final",
+      "doc": "A computer controlled character tried this privilege without enough action points. Code 0x20 tells the privilege system the action failed for that reason."
+    },
+    {
+      "id": "ret60",
+      "label": "Returned 0x60: bad request",
+      "kind": "final",
+      "doc": "The request does not describe a usable office action. Code 0x60 tells the privilege system the call was invalid."
+    },
+    {
+      "id": "ai-done",
+      "label": "Returned 0x10: AI expelled the worker",
+      "kind": "final",
+      "doc": "A computer controlled office holder expelled the worker named in its request. Code 0x10 reports the action as done."
+    },
+    {
+      "id": "msg-used",
+      "label": "Message 0x1ce0: privilege already used",
+      "doc": "The player is told that this privilege was already used in the current term of office."
+    },
+    {
+      "id": "ret81",
+      "label": "Returned 0x81",
+      "kind": "final",
+      "doc": "The call ends with code 0x81, which the privilege system treats as handled by the player."
+    },
+    {
+      "id": "map",
+      "label": "In d2_RunCityScrollMapDialog",
+      "doc": "Picker kind 6, size 0x410, title text 0x9b (GOLDDETL: 0x1ddc)."
+    },
+    {
+      "id": "ret0",
+      "label": "Returned 0: nothing picked",
+      "kind": "final",
+      "doc": "The player closed the town map without choosing a workshop, so nothing happens."
+    },
+    {
+      "id": "open",
+      "label": "Form privillegien arbeiter_ausweisen open",
+      "doc": "Text 0x1ddd with cost 5. Loop flags 0x657c7."
+    },
+    {
+      "id": "wait",
+      "label": "Waiting for command status",
+      "doc": "The request went to the server and the game blocks here until the server reports a status for it."
+    },
+    {
+      "id": "msg-done",
+      "label": "Message 0x1dde",
+      "doc": "The player is told that the expulsion order was issued."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The dialog for expelling a worker is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "ret20",
+      "event": "call",
+      "guard": "!human && points < 5",
+      "actions": [
+        "result = 0x20"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:80",
+      "doc": "A computer controlled office holder lacks the action points this privilege costs, so nothing happens."
+    },
+    {
+      "from": "entry",
+      "to": "ret60",
+      "event": "call",
+      "guard": "!human && ((kind == 3 && used) ? 1 : (kind != 3 && (kind != 4 || !haveOther || used))) || (!human && !aiTargetsOk)",
+      "actions": [
+        "result = 0x60"
+      ],
+      "doc": "With kind 3 and the bit already set the code falls through to the kind 4 test, which fails.",
+      "src": "d2_ShowExpelWorkerDialog.c:83"
+    },
+    {
+      "from": "entry",
+      "to": "ai-done",
+      "event": "call",
+      "guard": "!human",
+      "actions": [
+        "result = 0x10",
+        "expelled = 1"
+      ],
+      "calls": [
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits",
+        "he_PostEntityMessage",
+        "gm_TransferEntityBuildings",
+        "cm_RequestKillSpieler"
+      ],
+      "doc": "A building owner of type 6 or 7 gets message 0x1ddf.",
+      "src": "d2_ShowExpelWorkerDialog.c:106"
+    },
+    {
+      "from": "entry",
+      "to": "ret60",
+      "event": "call",
+      "guard": "kind != 3 && (kind != 4 || !haveOther)",
+      "actions": [
+        "result = 0x60"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:129",
+      "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused."
+    },
+    {
+      "from": "entry",
+      "to": "msg-used",
+      "event": "call",
+      "guard": "used",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:134",
+      "doc": "The office holder already used this privilege (bit 0x80), so the player only gets a notice."
+    },
+    {
+      "from": "msg-used",
+      "to": "ret81",
+      "event": "ok",
+      "actions": [
+        "result = 0x81"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:137",
+      "doc": "The notice is closed and the privilege call ends."
+    },
+    {
+      "from": "entry",
+      "to": "map",
+      "event": "call",
+      "calls": [
+        "d2_RunCityScrollMapDialog"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:150",
+      "doc": "The player may use the privilege and is first asked to pick the workshop on the town map."
+    },
+    {
+      "from": "map",
+      "to": "ret0",
+      "event": "map-done",
+      "guard": "!picked",
+      "actions": [
+        "result = 0"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:151",
+      "doc": "The player left the map without a valid building."
+    },
+    {
+      "from": "map",
+      "to": "open",
+      "event": "map-done",
+      "guard": "picked",
+      "calls": [
+        "d2_LoadForm"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:159",
+      "doc": "A workshop was picked; the confirmation scroll names its owner and the cost of 5 action points."
+    },
+    {
+      "from": "open",
+      "to": "wait",
+      "event": "pick-yes",
+      "guard": "blockerOk",
+      "calls": [
+        "d2_CheckActionBlocker",
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:170",
+      "doc": "The player confirms. Five action points are charged and the privilege is marked as used."
+    },
+    {
+      "from": "wait",
+      "to": "wait",
+      "event": "step",
+      "guard": "!acked",
+      "calls": [
+        "cm_StepCommandQueue"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:173",
+      "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
+    },
+    {
+      "from": "wait",
+      "to": "msg-done",
+      "event": "step",
+      "guard": "acked",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:176",
+      "doc": "The server accepted the order and the player gets the confirmation text."
+    },
+    {
+      "from": "msg-done",
+      "to": "closed",
+      "event": "ok",
+      "guard": "workerFound",
+      "actions": [
+        "expelled = 1",
+        "result = 0x81"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_PostEntityMessage",
+        "gm_TransferEntityBuildings",
+        "cm_RequestKillSpieler",
+        "d2_DestroyForm"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:203",
+      "doc": "A random worker of the chosen workshop is removed from town and the workshop owner, if a player family, receives a letter about it."
+    },
+    {
+      "from": "msg-done",
+      "to": "closed",
+      "event": "ok",
+      "actions": [
+        "result = 0x81"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "d2_DestroyForm"
+      ],
+      "doc": "No worker found: the action points and the privilege are spent anyway.",
+      "src": "d2_ShowExpelWorkerDialog.c:206"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "pick-no",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:210",
+      "doc": "The player declines. The dialog closes without doing anything."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "d2_ShowExpelWorkerDialog.c:214",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    }
+  ],
+  "notes": [
+    "The expelled worker's buildings go to the city entity (gm_TransferEntityBuildings) before the kill request."
+  ]
+}

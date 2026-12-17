@@ -1,0 +1,259 @@
+{
+  "id": "cut-combat-team-ai",
+  "title": "Give up, attack or flee (turn-based party AI)",
+  "level": 3,
+  "parent": "cut-combat-cutscene",
+  "subsystem": "cutscenes",
+  "kind": "fsm",
+  "summary": "Older looking party AI. It compares the number of living fighters. An outnumbered party may give up as a whole. Otherwise each fighter attacks the nearest enemy or, when badly wounded, usually runs for an exit.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c",
+      "function": "cut_UpdateCombatTeamAI",
+      "module": "GOLDTL",
+      "va": "0x004d7fa0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c",
+      "function": "cut_UpdateCombatTeamOrders",
+      "module": "GOLDTL",
+      "va": "0x004d4430",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "turn",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 100,
+      "doc": "Finished turn rounds. Nothing happens in the first round."
+    },
+    {
+      "name": "own",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 16,
+      "doc": "Living fighters of the own side."
+    },
+    {
+      "name": "foes",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 16,
+      "doc": "Living fighters of the other side."
+    },
+    {
+      "name": "roll_team",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "Random number 0 to 99. Above 20 an outnumbered party gives up."
+    },
+    {
+      "name": "health",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "max": 100,
+      "doc": "Health of the current fighter in percent."
+    },
+    {
+      "name": "roll_man",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": 0,
+      "max": 99,
+      "doc": "Random number 0 to 99. A badly wounded fighter stays in the fight at 30 or less."
+    },
+    {
+      "name": "found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "An enemy to attack was found."
+    },
+    {
+      "name": "exit_off_map",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The nearest exit lies outside the battle grid. Only then does the code send the escape order, which looks like a reversed test."
+    },
+    {
+      "name": "order",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 5,
+      "values": {
+        "0": "none",
+        "2": "attack the nearest enemy",
+        "3": "run for the nearest exit",
+        "5": "give up"
+      },
+      "doc": "Order given last."
+    }
+  ],
+  "events": [
+    {
+      "id": "think",
+      "label": "Think",
+      "doc": "The party is asked for its decision."
+    },
+    {
+      "id": "next",
+      "label": "Next fighter",
+      "doc": "The next fighter of the party is considered."
+    },
+    {
+      "id": "end",
+      "label": "Last fighter done",
+      "doc": "Every fighter has his order."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Waiting",
+      "doc": "The party has no decision to make."
+    },
+    {
+      "id": "strength",
+      "label": "Comparing strength",
+      "kind": "choice",
+      "doc": "The party compares both sides."
+    },
+    {
+      "id": "men",
+      "label": "Going through the men",
+      "doc": "Each fighter is considered on his own."
+    },
+    {
+      "id": "surrendered",
+      "label": "Given up",
+      "kind": "final",
+      "doc": "The party leaves the fight to the enemy."
+    },
+    {
+      "id": "done",
+      "label": "Orders given",
+      "kind": "final",
+      "doc": "All fighters know what to do."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "strength",
+      "event": "think",
+      "guard": "turn >= 1",
+      "src": "0x004d7fa0",
+      "doc": "The fight is under way and the party thinks about it."
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "think",
+      "src": "0x004d7fa0",
+      "doc": "In the opening round nobody fights yet."
+    },
+    {
+      "from": "strength",
+      "to": "surrendered",
+      "guard": "own * 2 <= foes && roll_team > 20",
+      "actions": [
+        "order = 5"
+      ],
+      "calls": [
+        "gm_FindOrCreateEntitySlot"
+      ],
+      "src": "0x004d80c9",
+      "doc": "At most half as many men as the enemy: the leader usually gives up."
+    },
+    {
+      "from": "strength",
+      "to": "men",
+      "src": "0x004d80d8",
+      "doc": "The party keeps fighting."
+    },
+    {
+      "from": "men",
+      "to": "men",
+      "event": "next",
+      "guard": "(health >= 20 || roll_man <= 30) && found",
+      "actions": [
+        "order = 2"
+      ],
+      "calls": [
+        "cut_FindCombatTarget",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "0x004d8137",
+      "doc": "The fighter is strong enough, or brave enough, and goes for the nearest enemy."
+    },
+    {
+      "from": "men",
+      "to": "men",
+      "event": "next",
+      "guard": "health >= 20 || roll_man <= 30",
+      "src": "0x004d8142",
+      "doc": "There is nobody to attack, so the fighter keeps his old order."
+    },
+    {
+      "from": "men",
+      "to": "men",
+      "event": "next",
+      "guard": "exit_off_map",
+      "actions": [
+        "order = 3"
+      ],
+      "calls": [
+        "d3_FindNearestEscapeNode",
+        "cm_SendUpdateCutsceneEntitySlot"
+      ],
+      "src": "0x004d8169",
+      "doc": "The badly wounded fighter runs for the nearest exit."
+    },
+    {
+      "from": "men",
+      "to": "men",
+      "event": "next",
+      "calls": [
+        "d3_FindNearestEscapeNode",
+        "d3sm_3D2SuperMap"
+      ],
+      "src": "0x004d81a9",
+      "doc": "The badly wounded fighter wants to flee, but the order is dropped and he keeps his old one."
+    },
+    {
+      "from": "men",
+      "to": "done",
+      "event": "end",
+      "src": "0x004d81e7",
+      "doc": "Everybody has an order."
+    }
+  ],
+  "notes": [
+    "The escape order is skipped when d3sm_3D2SuperMap succeeds (0x004d81a7, and 0x004d4579 in cut_UpdateCombatTeamOrders). Success is the normal case, so wounded fighters practically never flee through this code. Native code and C agree here.",
+    "No caller of cut_UpdateCombatTeamAI or cut_UpdateCombatTeamOrders exists in the recovered C; native callers were not searched. The battle screen uses cut-combat-team-mode-assignment instead, so this AI may be unused.",
+    "cut_UpdateCombatTeamOrders (0x004d4430) applies the same attack or flee rule directly to the order slots. After the first round it keeps running escape and conquest orders and attacks on living targets (0x004d4458 to 0x004d4482)."
+  ],
+  "findings": [
+    "cut_UpdateCombatTeamAI.c:107 sends healthy fighters to the exit and wounded ones into the attack, while native 0x004d8122 to 0x004d81d2 does the opposite.",
+    "cut_UpdateCombatTeamAI.c:131 stores the attack target in word 5 of the order, native 0x004d8162 stores it in word 4 (slot +0x10), where the battle code reads it."
+  ]
+}

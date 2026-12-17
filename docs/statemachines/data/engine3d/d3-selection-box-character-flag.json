@@ -1,0 +1,111 @@
+{
+  "id": "d3-selection-box-character-flag",
+  "title": "Selection box character flag",
+  "level": 3,
+  "parent": "map-engine3d-frame",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "While the player drags a selection rectangle in the 3D view, each of up to 32 characters in the current context gets a flag at +0x188 that says whether it lies inside the rectangle. A character counts when the local player may control it, its object is in the active scene, and the centre of its bounding box projects into the rectangle in front of the camera.",
+  "stateVar": "character[0x188]",
+  "sources": [
+    {
+      "function": "d3_UpdateSelectionBoxCharacters",
+      "file": "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c",
+      "module": "GOLDTL",
+      "va": "0x005348a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "box_active",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d3_SelectionBoxActive: a drag rectangle is open."
+    },
+    {
+      "name": "alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot holds a character and its byte +8 is nonzero."
+    },
+    {
+      "name": "controllable",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetEntityControlMask for the local player has bit 0x800."
+    },
+    {
+      "name": "in_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The character has a 3D object with model data in d3_ActiveScene and a bounding box."
+    },
+    {
+      "name": "inside",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The projected box centre has depth 0 to 1 and lies within the rectangle."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d3_UpdateSelectionBoxCharacters()",
+      "doc": "Per frame pass over ch_ContextCharacters."
+    }
+  ],
+  "initial": "unmarked",
+  "states": [
+    {
+      "id": "unmarked",
+      "label": "Not in box",
+      "value": "obj[0x188] == 0",
+      "doc": "The character is not caught by the selection rectangle."
+    },
+    {
+      "id": "marked",
+      "label": "In box",
+      "value": "obj[0x188] == 1",
+      "doc": "The character lies inside the rectangle and will be part of the selection."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "marked",
+      "event": "update",
+      "guard": "box_active && alive && controllable && in_scene && inside",
+      "calls": [
+        "gm_GetEntityControlMask",
+        "d3_UpdateObjectCameraTransform",
+        "D3DXVec3Project"
+      ],
+      "doc": "The player's rectangle covers this character, so it is marked.",
+      "src": "d3_UpdateSelectionBoxCharacters.c:112"
+    },
+    {
+      "from": "*",
+      "to": "unmarked",
+      "event": "update",
+      "guard": "box_active && alive",
+      "calls": [
+        "gm_GetEntityControlMask"
+      ],
+      "doc": "The mark is cleared first on every pass. It stays cleared for characters of other players, in other scenes or outside the rectangle.",
+      "src": "d3_UpdateSelectionBoxCharacters.c:73"
+    }
+  ],
+  "notes": [
+    "The rectangle end point follows the cursor, clamped to the viewport (lines 61, 62).",
+    "The box centre is computed by adding the first corner eight times and dividing by 8, so the first corner is used, not the true centre (comment at line 97).",
+    "Without an open rectangle the flags keep their last values (line 58).",
+    "Who reads +0x188 to build the selection is not covered by this machine.",
+    "GOLDDETL 0x0051d190 shares the C text."
+  ]
+}

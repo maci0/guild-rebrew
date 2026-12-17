@@ -1,0 +1,221 @@
+{
+  "id": "ui-d2-seance-dialog",
+  "title": "Seance result dialog: evidence",
+  "level": 4,
+  "parent": "ui-d2-seance-action",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Result of seance kind 1. After the formula playback it either links up to 4 pieces of evidence against the most wanted crime target, pays a random money gift when no target exists, or reports that the spirit did not come. A right click closes the Friedhof form.",
+  "sources": [
+    {
+      "function": "d2_RunSeanceDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunSeanceDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0058e510",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "roll_fail",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomFloat01() + gv_CalcSeanceBonus(building) - 0.1 < 1.0. The spirit does not come."
+    },
+    {
+      "name": "script_running",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_RunSeance returned a script handle."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "target_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_FindMostWantedCrimeTarget(local slot, 4, list, cnt) returned a target."
+    },
+    {
+      "name": "outcome",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "pending",
+        "0": "evidence linked, text 0x40ef",
+        "1": "money gift, text 0x40f0",
+        "2": "spirit absent, text 0x40d3"
+      },
+      "doc": "What the spirit did, shown to the player as text and voice. Held in local b."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunSeanceDialog(building, result)",
+      "doc": "The seance flow runs ritual 1, the request for evidence."
+    },
+    {
+      "id": "ritual-done",
+      "label": "d2_RunSeance returns",
+      "doc": "The incantation has finished."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the standard way to dismiss a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the shared frame loop ends. It returns 0 once a close was requested, which ends the dialog."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The function has not been called yet, so nothing of this dialog is on screen."
+    },
+    {
+      "id": "ritual",
+      "label": "Formula playback",
+      "machine": "ui-d2-seance",
+      "doc": "The incantation is shown before the result."
+    },
+    {
+      "id": "resolve",
+      "label": "Outcome roll",
+      "kind": "choice",
+      "doc": "The game decides whether the spirit appears and what it gives."
+    },
+    {
+      "id": "shown",
+      "label": "Result shown",
+      "doc": "The player reads what the spirit did and hears the matching voice line. Form Locations\\Friedhof\\Friedhof, frame mask 0x777c7. Voice GEIST_KOMMT or GEIST_KOMMT_NICHT with a random variant 0 to 7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The result screen is removed and the crypt scene script is stopped. d2_DestroyForm, then evt_RequestScriptExit when the script is running."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "ritual",
+      "event": "enter",
+      "actions": [
+        "outcome = -1",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunSeanceDialog.c:40",
+      "calls": [
+        "d3snd_SelectVoiceCode",
+        "d2_RunSeance"
+      ],
+      "doc": "The spirit's voice is selected and the incantation starts."
+    },
+    {
+      "from": "ritual",
+      "to": "resolve",
+      "event": "ritual-done",
+      "src": "d2_RunSeanceDialog.c:42",
+      "calls": [
+        "gm_FindMostWantedCrimeTarget",
+        "gv_CalcSeanceBonus",
+        "gm_RandomFloat01",
+        "d2_LoadForm"
+      ],
+      "doc": "The game looks for the player's most wanted crime target and rolls for the spirit's appearance; a higher seance bonus makes success more likely."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "guard": "roll_fail",
+      "actions": [
+        "outcome = 2"
+      ],
+      "src": "d2_RunSeanceDialog.c:81",
+      "calls": [
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The spirit does not come. The player gets nothing."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "guard": "target_found",
+      "actions": [
+        "outcome = 0"
+      ],
+      "src": "d2_RunSeanceDialog.c:62",
+      "calls": [
+        "cm_RequestLinkEvidence",
+        "gm_IncreaseEntityStat",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The spirit reveals evidence: up to 4 pieces of evidence against the target are linked to the player. gm_IncreaseEntityStat(local slot, 1)."
+    },
+    {
+      "from": "resolve",
+      "to": "shown",
+      "actions": [
+        "outcome = 1"
+      ],
+      "src": "d2_RunSeanceDialog.c:70",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "io_AppendText",
+        "d3snd_QueueSound"
+      ],
+      "doc": "The spirit comes but there is nobody to accuse, so it leaves a money gift instead. Amount (gm_RandomMod(0x200) + 0x200) << 5."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunSeanceDialog.c:85",
+      "doc": "The player dismisses the result with the right mouse button."
+    },
+    {
+      "from": "shown",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunSeanceDialog.c:89",
+      "calls": [
+        "d2_DestroyForm",
+        "evt_RequestScriptExit"
+      ],
+      "doc": "The close request takes effect: the form is removed and the caller continues."
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "frame",
+      "src": "d2_RunSeanceDialog.c:88",
+      "doc": "Nothing was decided in this frame, so the dialog stays open."
+    }
+  ],
+  "notes": [
+    "The C file records only the GOLDDETL address. functions.tsv lists RELOC entries for GOLD, GOLDDETL and GOLDTL (0x0058e510)."
+  ]
+}

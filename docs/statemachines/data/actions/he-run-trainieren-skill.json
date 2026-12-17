@@ -1,0 +1,231 @@
+{
+  "id": "he-run-trainieren-skill",
+  "title": "Trainieren (skill training) job",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs action kind 0x16. A character trains one talent in a building. Every 30 minutes state 0 adds the gain for the work minutes since the last tick, capped at 252. When the end time at +0xb8 is reached or the talent is full, state 1 tells the owner and releases the character. Kind 0x16 is HE_SPIELER_TRAINIEREN (train the player character) in he_ActionNames.",
+  "stateVar": "((HE_ACTION_RECORD*) rec)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTrainierenSkill.c",
+      "function": "he_RunTrainierenSkill",
+      "module": "GOLDTL",
+      "va": "0x00560eb0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "trainee_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(f_b0) finds the character."
+    },
+    {
+      "name": "building_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, f_10) finds the building."
+    },
+    {
+      "name": "skill_full",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The talent byte (slot +0x80 + byte at +0xac) is 252 or more."
+    },
+    {
+      "name": "end_reached",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The game time is not earlier than the end time at +0xb8."
+    },
+    {
+      "name": "ai_managed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building owner has bit 1 at +0x1b4."
+    },
+    {
+      "name": "ticks",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Training ticks applied.",
+      "min": 0
+    },
+    {
+      "name": "notified",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message 0x1bc8 was posted."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "he_RunTrainierenSkill()",
+      "doc": "One call of the run handler for this action record."
+    },
+    {
+      "id": "cancel",
+      "label": "action_state = -1 or -2",
+      "doc": "A cancel (-1) or abort (-2) request is written to action_state from outside, for example by cm_SendSetHE(-1) or by the code that clears an entity's actions."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Training",
+      "value": "0",
+      "doc": "The character is training in the building and gains talent points step by step. Due every 0x1e minutes."
+    },
+    {
+      "id": "s1",
+      "label": "1 Finish",
+      "value": "1",
+      "doc": "Training is over. The next call tells the owner and lets the character go back to normal work."
+    },
+    {
+      "id": "cx",
+      "label": "-1/-2 Cancel requested",
+      "value": "-1, -2",
+      "doc": "A cancel or abort request is stored in action_state and is handled on the next call. Frees the record. The trainee's slot is not released here."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The action is over: he_FreeAction released the record and its slot can be reused.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "cx",
+      "event": "cancel",
+      "src": "he_RunTrainierenSkill.c:137",
+      "doc": "Someone outside the handler asks the action to stop: the game cancels it (-1) or the entity's actions are cleared (-2)."
+    },
+    {
+      "from": "cx",
+      "to": "freed",
+      "event": "step",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTrainierenSkill.c:143",
+      "doc": "Training cancelled: the record is released without a message."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "guard": "!trainee_ok || skill_full",
+      "src": "he_RunTrainierenSkill.c:96",
+      "doc": "The trainee is gone or the talent is already at its maximum of 252: go to the finish step."
+    },
+    {
+      "from": "s0",
+      "to": "freed",
+      "event": "step",
+      "guard": "!building_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTrainierenSkill.c:69",
+      "doc": "The training building no longer exists: the job ends silently."
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "step",
+      "guard": "!end_reached",
+      "actions": [
+        "ticks++"
+      ],
+      "calls": [
+        "gm_CalcElapsedWorkMinutes",
+        "gm_GetBuildingTechEffect",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime"
+      ],
+      "doc": "Gain = minutes / 30 * 8 * (1 + tech effect 0xc / 100) / (1 + talent / 252), capped so the talent stays at 252. The tick time at +0x60 is reset.",
+      "src": "he_RunTrainierenSkill.c:93"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "step",
+      "actions": [
+        "ticks++"
+      ],
+      "calls": [
+        "gm_CalcElapsedWorkMinutes",
+        "gm_GetBuildingTechEffect",
+        "cm_BeginPacketFieldDelta",
+        "cm_AppendPacketFieldValue",
+        "cm_RequestChangeAttribute",
+        "gm_AddTime"
+      ],
+      "doc": "Last tick: the gain is computed up to the end time and action_state becomes 1.",
+      "src": "he_RunTrainierenSkill.c:78"
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "!building_ok || !trainee_ok",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunTrainierenSkill.c:102",
+      "doc": "Building or trainee is gone at the finish step: the job ends without a message."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "guard": "ai_managed",
+      "calls": [
+        "gm_FindBuildingOwner",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "src": "he_RunTrainierenSkill.c:135",
+      "doc": "The building is run by a manager (owner bit 1 at +0x1b4), so no message is shown; the trainee is released."
+    },
+    {
+      "from": "s1",
+      "to": "freed",
+      "event": "step",
+      "actions": [
+        "notified = 1"
+      ],
+      "calls": [
+        "gm_QueryEntities",
+        "gm_SetupEntityQuery",
+        "io_FormatTextBuffer",
+        "he_MessageBoxQuickjump",
+        "he_AssignActionSlot",
+        "he_FreeAction"
+      ],
+      "doc": "Message 0x1bc8 with icon 0x5f2 and sound _NACHRICHTEN_HS_81 to the house. The quick jump target is object 0x60 in a category 4 building, 0x145 in category 0x13, otherwise the result of gm_SetupEntityQuery. Without a target no message is sent.",
+      "src": "he_RunTrainierenSkill.c:135"
+    }
+  ],
+  "notes": [
+    "The create handler he_InitTrainieren is not covered by this machine.",
+    "GOLD 0x00558c90 and GOLDDETL 0x00547080 are RELOC with the same size."
+  ]
+}

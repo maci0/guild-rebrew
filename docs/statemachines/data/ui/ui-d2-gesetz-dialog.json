@@ -1,0 +1,330 @@
+{
+  "id": "ui-d2-gesetz-dialog",
+  "title": "Gesetz (law change) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Privilege action that changes one law value. An AI actor validates the requested value and applies it directly. A player actor gets a form whose control depends on the law category and confirms with button 2; the result code 0x80 reports an accepted change.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c",
+      "function": "d2_ShowGesetzDialog",
+      "module": "GOLDTL",
+      "va": "0x005d6540",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "kind",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "values": {
+        "3": "own office",
+        "4": "office of another person"
+      },
+      "min": 0,
+      "max": 5,
+      "doc": "First field of the privilege request: whose office the privilege comes from."
+    },
+    {
+      "name": "haveOther",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "request[0x87] is not null (kind 4)."
+    },
+    {
+      "name": "level",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 3,
+      "doc": "request[0x85]: 1 selects flag 0x80000, 2 selects 0x100000 in field 0x1c8."
+    },
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Actor type byte +2 equals 6."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 30,
+      "doc": "Actor action points (+0x194)."
+    },
+    {
+      "name": "lawFound",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_GetLawEntry(request[1], rec) != 0."
+    },
+    {
+      "name": "aiValueOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "AI path: the requested value differs from the current value and lies within minimum and maximum."
+    },
+    {
+      "name": "category",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "number with range",
+        "1": "choice list 0x13dd",
+        "2": "on/off toggle",
+        "3": "choice list 0x13ec"
+      },
+      "min": 0,
+      "max": 4,
+      "doc": "Law category byte."
+    },
+    {
+      "name": "blockerOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_CheckActionBlocker(actor, 2) != 0."
+    },
+    {
+      "name": "cmdOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_SetLawValue returned a command handle other than -1."
+    },
+    {
+      "name": "usedFlag",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Flag set in field 0x1c8 of the office holder."
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to the caller."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn2",
+      "label": "Button action 2 (confirm)",
+      "doc": "The player presses the confirm button (dialog button action 2)."
+    },
+    {
+      "id": "btn1",
+      "label": "Button action 1 (cancel)",
+      "doc": "The player presses the cancel button (dialog button action 1)."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Request checks",
+      "doc": "An office holder uses the privilege to change a town law; the request is checked before anything is shown."
+    },
+    {
+      "id": "ret60",
+      "label": "Returned 0x60: bad request",
+      "kind": "final",
+      "doc": "The request does not describe a usable office action. Code 0x60 tells the privilege system the call was invalid."
+    },
+    {
+      "id": "ret20",
+      "label": "Returned 0x20: AI lacks action points",
+      "kind": "final",
+      "doc": "A computer controlled character tried this privilege without enough action points. Code 0x20 tells the privilege system the action failed for that reason."
+    },
+    {
+      "id": "ai-done",
+      "label": "AI path: law set, returned 0",
+      "kind": "final",
+      "doc": "A computer controlled office holder changed the law directly, paid 2 action points and used up the privilege."
+    },
+    {
+      "id": "ret0",
+      "label": "Returned 0: no law entry or unknown category",
+      "kind": "final",
+      "doc": "The law could not be found or has an unknown kind, so the player gets no dialog."
+    },
+    {
+      "id": "open",
+      "label": "Form privillegien\\gesetz open",
+      "doc": "Text 0x1ba9. Category 0 uses text 0x13d0 with a numeric control, 1 text 0x13da, 2 text 0x13e3 (toggle, no second control), 3 text 0x13e9. While open, the second control is enabled only when the chosen value differs from the current one. Loop flags 0x657c7."
+    },
+    {
+      "id": "closed",
+      "label": "Form destroyed",
+      "doc": "The Gesetz (law) dialog is gone and the player is back in the game. main_RunFrameLoop returned 0 after d2_DialogCloseRequested was set; d2_DestroyForm ran.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "ret60",
+      "event": "call",
+      "guard": "(kind != 3 && kind != 4) || (kind == 4 && !haveOther) || (level != 1 && level != 2)",
+      "actions": [
+        "result = 0x60"
+      ],
+      "src": "0x005d6540",
+      "doc": "The privilege request names neither the actor's own office nor a valid other office holder, so it is refused. The request must also say which of the two law privileges (level 1 or 2) is being used."
+    },
+    {
+      "from": "entry",
+      "to": "ret20",
+      "event": "call",
+      "guard": "!human && points < 2",
+      "actions": [
+        "result = 0x20"
+      ],
+      "src": "0x005d65d3",
+      "doc": "A computer controlled office holder lacks the action points this privilege costs, so nothing happens."
+    },
+    {
+      "from": "entry",
+      "to": "ret60",
+      "event": "call",
+      "guard": "!human && (!lawFound || !aiValueOk)",
+      "actions": [
+        "result = 0x60"
+      ],
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "src": "0x005d65d3",
+      "doc": "The computer player asked for a value that is unchanged or outside the allowed range of the law."
+    },
+    {
+      "from": "entry",
+      "to": "ai-done",
+      "event": "call",
+      "guard": "!human",
+      "actions": [
+        "result = 0",
+        "usedFlag = level == 1 ? 0x80000 : 0x100000"
+      ],
+      "calls": [
+        "gm_SetLawValue",
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits"
+      ],
+      "src": "0x005d6613",
+      "doc": "The computer player sets the new law value at once, without any dialog."
+    },
+    {
+      "from": "entry",
+      "to": "ret0",
+      "event": "call",
+      "guard": "!lawFound || category > 3",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "gm_GetLawEntry"
+      ],
+      "doc": "For an unknown category the form was already loaded and is not destroyed.",
+      "src": "0x005d667c"
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "calls": [
+        "d2_LoadForm",
+        "io_AppendText",
+        "d2_SetElementValue"
+      ],
+      "src": "0x005d66a9",
+      "doc": "The player sees the law with its current setting and a control to choose a new one."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x005d682b",
+      "doc": "The player right clicks to back out. The dialog closes and nothing is sent or changed."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn2",
+      "guard": "blockerOk && cmdOk",
+      "actions": [
+        "result = 0x80",
+        "usedFlag = level == 1 ? 0x80000 : 0x100000"
+      ],
+      "calls": [
+        "d2_CheckActionBlocker",
+        "d2_GetControlValue",
+        "gm_SetLawValue",
+        "cm_GetCommandStatus",
+        "cm_StepCommandQueue",
+        "cm_RequestModifyHealth",
+        "cm_RequestChangeBits",
+        "d2_DestroyForm"
+      ],
+      "doc": "The new value is 1 minus the current value for category 2, else the control value minus the list base. The queue is stepped until the command has a status, then 2 action points are charged.",
+      "src": "0x005d6897"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn2",
+      "guard": "blockerOk",
+      "actions": [
+        "result = 0x80"
+      ],
+      "calls": [
+        "gm_SetLawValue",
+        "d2_DestroyForm"
+      ],
+      "doc": "The law is not changed and the player pays nothing, yet the caller is told that it worked. gm_SetLawValue returned -1, but the result is still 0x80.",
+      "src": "0x005d68f5"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "btn1",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "src": "0x005d68f5",
+      "doc": "The player declines. The dialog closes without doing anything."
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "The C body uses confirm code 0 for GOLD and 2 for the other editions; only the GOLDTL value 2 was verified natively.",
+    "When the action blocker refuses, button 2 does nothing and the form stays open."
+  ]
+}

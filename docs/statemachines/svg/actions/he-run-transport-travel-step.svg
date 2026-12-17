@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1013 422" width="1013" height="422" role="img" aria-labelledby="t d" data-machine="he-run-transport-travel-step" data-body="0 74 1013 348">
+<title id="t">Transport travel tick dispatch by type</title><desc id="d">Inside state 1 of the transport action each due tick calls one travel stepper selected by the transport type stored at +0xc8. Any other type only reports an error text. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1013" height="422" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Dispatcher · level 4 · actions · 6 states · 10 transitions</text>
+<text class="fa-title" x="24" y="53">Transport travel tick dispatch by type</text>
+<line class="fa-rule" x1="24" y1="66" x2="490.5" y2="66"/><line class="fa-rule" x1="522.5" y1="66" x2="989" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="506.5" cy="66.0" r="7"/><circle cx="506.5" cy="66.0" r="2.4"/><line x1="513.5" y1="66.0" x2="516.5" y2="66.0"/><line x1="511.4" y1="70.9" x2="513.6" y2="73.1"/><line x1="506.5" y1="73.0" x2="506.5" y2="76.0"/><line x1="501.6" y1="70.9" x2="499.4" y2="73.1"/><line x1="499.5" y1="66.0" x2="496.5" y2="66.0"/><line x1="501.6" y1="61.1" x2="499.4" y2="58.9"/><line x1="506.5" y1="59.0" x2="506.5" y2="56.0"/><line x1="511.4" y1="61.1" x2="513.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M372.0,83.0 C372.0,83.0 408.0,92.4 444.0,177.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M372.0,83.0 C372.0,83.0 408.0,92.4 444.0,177.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M444.0,188.0 C408.0,188.0 361.0,188.0 314.0,188.0 C267.0,188.0 220.0,188.0 198.0,188.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M444.0,188.0 C408.0,188.0 361.0,188.0 314.0,188.0 C267.0,188.0 220.0,188.0 198.0,188.0"/>
+<rect class="fa-lbg" x="242.0" y="170.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="307.0" y="184.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="307.0" y="198.0" text-anchor="middle">[travel_type == 2]</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M602.0,184.0 C631.0,184.0 674.0,184.0 709.8,184.0 C745.7,184.0 774.3,184.0 794.2,184.0 C814.0,184.0 825.0,184.0 847.0,162.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M602.0,184.0 C631.0,184.0 674.0,184.0 709.8,184.0 C745.7,184.0 774.3,184.0 794.2,184.0 C814.0,184.0 825.0,184.0 847.0,162.0"/>
+<rect class="fa-lbg" x="666.5" y="166.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="731.5" y="180.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="731.5" y="194.0" text-anchor="middle">[travel_type == 1]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M444.0,199.0 C408.0,272.0 390.0,272.0 370.2,272.0 C350.3,272.0 328.7,272.0 307.0,272.0 C285.3,272.0 263.7,272.0 247.3,272.0 C231.0,272.0 220.0,272.0 198.0,280.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M444.0,199.0 C408.0,272.0 390.0,272.0 370.2,272.0 C350.3,272.0 328.7,272.0 307.0,272.0 C285.3,272.0 263.7,272.0 247.3,272.0 C231.0,272.0 220.0,272.0 198.0,280.0"/>
+<rect class="fa-lbg" x="242.0" y="254.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="307.0" y="268.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="307.0" y="282.0" text-anchor="middle">[travel_type == 3]</text>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M444.0,183.0 C408.0,139.0 390.0,139.0 370.2,139.0 C350.3,139.0 328.7,139.0 307.0,139.0 C285.3,139.0 263.7,139.0 247.3,139.0 C231.0,139.0 220.0,139.0 198.0,116.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M444.0,183.0 C408.0,139.0 390.0,139.0 370.2,139.0 C350.3,139.0 328.7,139.0 307.0,139.0 C285.3,139.0 263.7,139.0 247.3,139.0 C231.0,139.0 220.0,139.0 198.0,116.0"/>
+<rect class="fa-lbg" x="242.0" y="121.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="307.0" y="135.0" text-anchor="middle">tick</text>
+<text class="fa-gd" x="307.0" y="149.0" text-anchor="middle">[travel_type == 4]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M602.0,201.0 C631.0,268.0 645.5,268.0 664.7,268.0 C683.8,268.0 707.7,268.0 731.5,268.0 C755.3,268.0 779.2,268.0 796.6,268.0 C814.0,268.0 825.0,268.0 847.0,242.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M602.0,201.0 C631.0,268.0 645.5,268.0 664.7,268.0 C683.8,268.0 707.7,268.0 731.5,268.0 C755.3,268.0 779.2,268.0 796.6,268.0 C814.0,268.0 825.0,268.0 847.0,242.0"/>
+<rect class="fa-lbg" x="660.0" y="250.0" width="143" height="34" rx="4"/>
+<text class="fa-ev" x="731.5" y="264.0" text-anchor="middle">tick</text>
+<text class="fa-ac" x="731.5" y="278.0" text-anchor="middle">/ error_reported = 1</text>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M198.0,208.0 C220.0,230.0 231.0,230.0 247.3,230.0 C263.7,230.0 285.3,230.0 307.0,230.0 C328.7,230.0 350.3,230.0 370.2,230.0 C390.0,230.0 408.0,230.0 444.0,194.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,208.0 C220.0,230.0 231.0,230.0 247.3,230.0 C263.7,230.0 285.3,230.0 307.0,230.0 C328.7,230.0 350.3,230.0 370.2,230.0 C390.0,230.0 408.0,230.0 444.0,194.0"/>
+<rect class="fa-lbg" x="279.5" y="219.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="307.0" y="233.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M847.0,142.0 C825.0,142.0 783.7,142.0 749.4,142.0 C715.0,142.0 687.5,142.0 666.5,142.0 C645.5,142.0 631.0,142.0 602.0,175.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M847.0,142.0 C825.0,142.0 783.7,142.0 749.4,142.0 C715.0,142.0 687.5,142.0 666.5,142.0 C645.5,142.0 631.0,142.0 602.0,175.0"/>
+<rect class="fa-lbg" x="704.0" y="131.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="731.5" y="145.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M198.0,300.0 C220.0,314.0 231.0,314.0 247.3,314.0 C263.7,314.0 285.3,314.0 307.0,314.0 C328.7,314.0 350.3,314.0 370.2,314.0 C390.0,314.0 408.0,314.0 444.0,205.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,300.0 C220.0,314.0 231.0,314.0 247.3,314.0 C263.7,314.0 285.3,314.0 307.0,314.0 C328.7,314.0 350.3,314.0 370.2,314.0 C390.0,314.0 408.0,314.0 444.0,205.0"/>
+<rect class="fa-lbg" x="279.5" y="303.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="307.0" y="317.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M198.0,96.0 C220.0,35.0 231.0,35.0 247.3,35.0 C263.7,35.0 285.3,35.0 307.0,35.0 C328.7,35.0 350.3,35.0 370.2,35.0 C390.0,35.0 408.0,35.0 444.0,172.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M198.0,96.0 C220.0,35.0 231.0,35.0 247.3,35.0 C263.7,35.0 285.3,35.0 307.0,35.0 C328.7,35.0 350.3,35.0 370.2,35.0 C390.0,35.0 408.0,35.0 444.0,172.0"/>
+<rect class="fa-lbg" x="279.5" y="24.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="307.0" y="38.0" text-anchor="middle">return</text>
+</g>
+<g class="fa-edge" data-i="9">
+<path class="fa-line" d="M847.0,228.0 C825.0,226.0 814.0,226.0 796.6,226.0 C779.2,226.0 755.3,226.0 731.5,226.0 C707.7,226.0 683.8,226.0 664.7,226.0 C645.5,226.0 631.0,226.0 602.0,192.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M847.0,228.0 C825.0,226.0 814.0,226.0 796.6,226.0 C779.2,226.0 755.3,226.0 731.5,226.0 C707.7,226.0 683.8,226.0 664.7,226.0 C645.5,226.0 631.0,226.0 602.0,192.0"/>
+<rect class="fa-lbg" x="704.0" y="215.0" width="55" height="20" rx="4"/>
+<text class="fa-ev" x="731.5" y="229.0" text-anchor="middle">return</text>
+</g>
+<circle class="fa-dot" cx="364" cy="83" r="6"/>
+<g class="fa-state fa-initial" data-id="dispatch">
+<rect x="444" y="166" width="158" height="44" rx="22"/>
+<text x="523" y="193" text-anchor="middle">Select stepper</text>
+</g>
+<g class="fa-state fa-sub" data-id="cart" data-child="he-step-transport-cart">
+<rect x="94" y="167" width="104" height="62" rx="31"/>
+<text x="146" y="194" text-anchor="middle">2 Cart</text>
+<text class="fa-child" x="146" y="212" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="carrier" data-child="he-step-transport-carrier">
+<rect x="847" y="121" width="119" height="62" rx="31"/>
+<text x="906.5" y="148" text-anchor="middle">1 Carrier</text>
+<text class="fa-child" x="906.5" y="166" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="city" data-child="he-transport-stadt-stadt">
+<rect x="24" y="259" width="174" height="62" rx="31"/>
+<text x="111" y="286" text-anchor="middle">3 Stadt to Stadt</text>
+<text class="fa-child" x="111" y="304" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state fa-sub" data-id="entry" data-child="he-step-transport-entry">
+<rect x="94" y="75" width="104" height="62" rx="31"/>
+<text x="146" y="102" text-anchor="middle">4 Entry</text>
+<text class="fa-child" x="146" y="120" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="invalid">
+<rect x="847" y="213" width="142" height="44" rx="22"/>
+<text x="918" y="240" text-anchor="middle">Invalid type</text>
+</g>
+</g></svg>

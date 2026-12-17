@@ -1,0 +1,62 @@
+{
+  "id": "plants-overview",
+  "title": "Plants overview",
+  "level": 1,
+  "parent": "game-systems",
+  "subsystem": "plants",
+  "kind": "dispatcher",
+  "summary": "Plants in the gardens of buildings, from the seed to the harvest.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c",
+      "function": "plt_SetPlantMapSlot",
+      "module": "GOLDTL",
+      "va": "0x004bcda0",
+      "basis": "source"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-plant-slot-lifecycle",
+      "label": "Plant slot lifecycle",
+      "doc": "A plant is set, grows, is harvested or dies: Plant slot lifecycle (Pflanzen map)."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Garden unchanged",
+      "doc": "No plant grows or is harvested."
+    },
+    {
+      "id": "plant-slot-lifecycle",
+      "label": "Plant slot lifecycle",
+      "doc": "One of the 64 plant slots (0x18 bytes each) in a garden building's Pflanzen map (plant map). The byte at +0xd is 0xff for a free slot and otherwise the growth stage.",
+      "machine": "plant-slot-lifecycle"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "plant-slot-lifecycle",
+      "event": "to-plant-slot-lifecycle",
+      "doc": "A plant is set, grows, is harvested or dies."
+    },
+    {
+      "from": "plant-slot-lifecycle",
+      "to": "idle",
+      "event": "done",
+      "doc": "Plant slot lifecycle has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

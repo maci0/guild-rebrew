@@ -1,0 +1,286 @@
+{
+  "id": "ui-d2-enter-building-objekt",
+  "title": "Building entry request",
+  "level": 2,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "fsm",
+  "summary": "Requests that the view moves into a building or into one of its rooms (Objekt, a room or object record inside a Gebaeude). The request sets d2_InsideBuildingActive and either throws control back to the world HUD loop, which performs the entry, or asks the open dialogs to close first. A second request is ignored while one is pending.",
+  "stateVar": "d2_InsideBuildingActive",
+  "sources": [
+    {
+      "function": "d2_EnterBuildingObjekt",
+      "file": "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c",
+      "module": "GOLDTL",
+      "va": "0x00526920",
+      "basis": "native"
+    },
+    {
+      "function": "d2_RunWorldHudLoop",
+      "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",
+      "module": "GOLDTL",
+      "va": "0x0059a340",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "no_cutscene_flag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_LoopFlags & 0x10000 is clear."
+    },
+    {
+      "name": "barred",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The local player is blocked (jailed or captive) and the building is not prototype class 6, nor class 4 with the player as subject."
+    },
+    {
+      "name": "room_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found the room record and its id is nonzero."
+    },
+    {
+      "name": "room_is_current",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The room record is sv_SelectedBuilding, the room shown now."
+    },
+    {
+      "name": "same_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building is the one already visited or shown."
+    },
+    {
+      "name": "is_plain_type",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_CheckEntityType(building) is nonzero."
+    },
+    {
+      "name": "is_warehouse",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_IsWarehouse(building) is nonzero."
+    },
+    {
+      "name": "room_shown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "sv_SelectedBuilding is not 0."
+    },
+    {
+      "name": "interior_shown",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_InteriorBuilding is not 0."
+    },
+    {
+      "name": "nested",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "main_FrameLoopDepth - main_BaseFrameLoopDepth, dialogs open above the HUD loop.",
+      "min": 0
+    },
+    {
+      "name": "close_requested",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value written to d2_DialogCloseRequested."
+    },
+    {
+      "name": "thrown_to_hud",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ExitToFrameHandler(d2_RunWorldHudLoop) was called."
+    }
+  ],
+  "events": [
+    {
+      "id": "request",
+      "label": "d2_EnterBuildingObjekt(building, room id, entry name)",
+      "doc": "The player or game code wants the view to move into a building or one of its rooms, for example after a click on a door or a pick on the city map."
+    },
+    {
+      "id": "hud-consumes",
+      "label": "World HUD loop handles the pending entry",
+      "doc": "The world HUD loop notices the pending entry on its next pass and carries it out."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "0 No entry pending",
+      "value": "0",
+      "doc": "The player is not on the way into a building."
+    },
+    {
+      "id": "resolve",
+      "label": "Resolve target and route",
+      "kind": "choice",
+      "doc": "The building and room are stored in d2_EnteredBuildingEntity and d2_EnteredBuildingObjekt and the flag is set to 1 before the routing below."
+    },
+    {
+      "id": "pending",
+      "label": "1 Entry pending",
+      "value": "1",
+      "doc": "The entry is announced. The world HUD loop sees the flag, enters the building or room and clears the flag."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "request",
+      "guard": "!no_cutscene_flag",
+      "doc": "During a cutscene or another no interruption frame mask nobody may enter a building.",
+      "src": "0x0052693f"
+    },
+    {
+      "from": "idle",
+      "to": "idle",
+      "event": "request",
+      "guard": "barred",
+      "doc": "A jailed or captive player may only enter the kind of building that holds them.",
+      "src": "0x00526994"
+    },
+    {
+      "from": "idle",
+      "to": "resolve",
+      "event": "request",
+      "actions": [
+        "close_requested = 0",
+        "thrown_to_hud = 0"
+      ],
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "doc": "The request is accepted. For a Kontor (type 0x47) the room is always the main room 0xfd.",
+      "src": "0x00526a1a"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "request",
+      "doc": "An entry is already pending, so further requests are dropped.",
+      "src": "0x0052692f"
+    },
+    {
+      "from": "resolve",
+      "to": "idle",
+      "guard": "!room_found && same_building && !interior_shown",
+      "doc": "The room does not exist and the player is already visiting this building: nothing to do.",
+      "src": "0x00526b5f"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "guard": "!room_found",
+      "actions": [
+        "thrown_to_hud = 1"
+      ],
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "No room record: the building itself is entered. All dialogs are abandoned and the HUD loop takes over.",
+      "src": "0x00526b2a"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "guard": "room_is_current && nested > 0",
+      "actions": [
+        "close_requested = nested"
+      ],
+      "doc": "The player is already in that room. Only the dialogs above the room view are closed.",
+      "src": "0x00526b4b"
+    },
+    {
+      "from": "resolve",
+      "to": "idle",
+      "guard": "room_is_current",
+      "doc": "Already in that room with no dialog open: nothing to do.",
+      "src": "0x00526b5f"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "guard": "same_building && is_plain_type && room_shown",
+      "actions": [
+        "close_requested = nested + 1"
+      ],
+      "doc": "Another room of the building the player is in: the new room id is stored in the building and the dialogs plus the current room loop are closed.",
+      "src": "0x00526a76"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "guard": "same_building && is_plain_type",
+      "actions": [
+        "close_requested = nested"
+      ],
+      "doc": "Same building, no room shown yet: the dialogs are closed and the building loop picks the new room.",
+      "src": "0x00526a8e"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "guard": "!is_plain_type && !is_warehouse",
+      "actions": [
+        "thrown_to_hud = 1"
+      ],
+      "calls": [
+        "init_EnsureObjektSceneContext",
+        "init_LoadObjektScene",
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "A different building with its own room scenes: the room scene is loaded in advance if needed, then control is thrown to the HUD loop.",
+      "src": "0x00526ae1"
+    },
+    {
+      "from": "resolve",
+      "to": "pending",
+      "actions": [
+        "thrown_to_hud = 1"
+      ],
+      "calls": [
+        "main_ExitToFrameHandler"
+      ],
+      "doc": "A different building without preloading: control is thrown to the HUD loop.",
+      "src": "0x00526b2a"
+    },
+    {
+      "from": "pending",
+      "to": "idle",
+      "event": "hud-consumes",
+      "calls": [
+        "d2_EnterGebaeudeInterior",
+        "d3_FocusCameraOnEntity"
+      ],
+      "doc": "The HUD loop has acted on the request (entered the interior or moved the camera) and clears the flag.",
+      "src": "d2_RunWorldHudLoop.c:230"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in GOLDTL and GOLDDETL (585 bytes). Branch order and the writes to 0x7e2700 (flag), 0x774654 (close counter) and 0x7746cc (selected room) were read from the GOLDTL listing.",
+    "GOLDDETL (0x0050fbe0) has no test of main_LoopFlags & 0x10000 according to the C comment; that listing was not read.",
+    "Other code also clears the flag: gm_RunGebaeudeVisit, gm_IsGebaeudeOpen, sv_HandleObjects, cut_UpdateCutscenes, d3_UpdateBuildingInteriorState, d2_RunKanoneUI and d2_RunRoundSummaryDialog. Those paths belong to other slices.",
+    "d2_HandleEntityChooser is one caller: it picks a building on the city map and requests the entry (machine ui-d2-entity-chooser)."
+  ]
+}

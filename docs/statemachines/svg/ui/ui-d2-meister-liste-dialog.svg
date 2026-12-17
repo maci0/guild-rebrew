@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 544" width="457" height="544" role="img" aria-labelledby="t d" data-machine="ui-d2-meister-liste-dialog" data-body="0 74 457 470">
+<title id="t">Meisterliste form builder</title><desc id="d">Builds the Meisterliste (list of masters) panel: one row with a wage slider per building of the local player that has a manager other than the player. It returns the form handle, or destroys the form and returns -1 when no row was built. The frame handling lives in the callers.</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="457" height="544" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Lifecycle · level 2 · ui · 4 states · 3 transitions</text>
+<text class="fa-title" x="24" y="53">Meisterliste form builder</text>
+<line class="fa-rule" x1="24" y1="66" x2="212.5" y2="66"/><line class="fa-rule" x1="244.5" y1="66" x2="433" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="228.5" cy="66.0" r="7"/><circle cx="228.5" cy="66.0" r="2.4"/><line x1="235.5" y1="66.0" x2="238.5" y2="66.0"/><line x1="233.4" y1="70.9" x2="235.6" y2="73.1"/><line x1="228.5" y1="73.0" x2="228.5" y2="76.0"/><line x1="223.6" y1="70.9" x2="221.4" y2="73.1"/><line x1="221.5" y1="66.0" x2="218.5" y2="66.0"/><line x1="223.6" y1="61.1" x2="221.4" y2="58.9"/><line x1="228.5" y1="59.0" x2="228.5" y2="56.0"/><line x1="233.4" y1="61.1" x2="235.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M153.0,40.0 C153.0,40.0 153.0,62.0 153.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M153.0,40.0 C153.0,40.0 153.0,62.0 153.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M153.0,128.0 C153.0,150.0 153.0,169.5 153.0,189.0 C153.0,208.5 153.0,228.0 153.0,250.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M153.0,128.0 C153.0,150.0 153.0,169.5 153.0,189.0 C153.0,208.5 153.0,228.0 153.0,250.0"/>
+<rect class="fa-lbg" x="88.0" y="172.0" width="130" height="34" rx="4"/>
+<text class="fa-ev" x="153.0" y="186.0" text-anchor="middle">build</text>
+<text class="fa-ac" x="153.0" y="200.0" text-anchor="middle">/ rows = masters …</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M131.0,294.0 C131.0,316.0 131.0,332.0 131.0,348.0 C131.0,364.0 131.0,380.0 131.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M131.0,294.0 C131.0,316.0 131.0,332.0 131.0,348.0 C131.0,364.0 131.0,380.0 131.0,402.0"/>
+<rect class="fa-lbg" x="88.0" y="338.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="130.5" y="352.0" text-anchor="middle">[rows == 0]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M174.0,294.0 C243.0,316.0 243.0,327.0 243.0,334.2 C243.0,341.3 243.0,344.7 243.0,348.0 C243.0,351.3 243.0,354.7 243.0,361.8 C243.0,369.0 243.0,380.0 350.0,402.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M174.0,294.0 C243.0,316.0 243.0,327.0 243.0,334.2 C243.0,341.3 243.0,344.7 243.0,348.0 C243.0,351.3 243.0,354.7 243.0,361.8 C243.0,369.0 243.0,380.0 350.0,402.0"/>
+<rect class="fa-lbg" x="187.0" y="338.0" width="111" height="20" rx="4"/>
+<text class="fa-ac" x="242.5" y="352.0" text-anchor="middle">/ ret_valid = 1</text>
+</g>
+<circle class="fa-dot" cx="153" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="none">
+<rect x="101" y="84" width="104" height="44" rx="22"/>
+<text x="153" y="111" text-anchor="middle">No form</text>
+</g>
+<g class="fa-state fa-choice" data-id="built">
+<rect x="89" y="250" width="127" height="44" rx="22"/>
+<text x="152.5" y="277" text-anchor="middle">Form built</text>
+</g>
+<g class="fa-state fa-final" data-id="ready">
+<rect x="267" y="402" width="166" height="44" rx="22"/>
+<rect class="fa-inner" x="270.5" y="405.5" width="159" height="37" rx="18.5"/>
+<text x="350" y="429" text-anchor="middle">Handle returned</text>
+</g>
+<g class="fa-state fa-final" data-id="empty">
+<rect x="24" y="402" width="213" height="44" rx="22"/>
+<rect class="fa-inner" x="27.5" y="405.5" width="206" height="37" rx="18.5"/>
+<text x="130.5" y="429" text-anchor="middle">Destroyed, returns -1</text>
+</g>
+</g></svg>

@@ -1,0 +1,227 @@
+{
+  "id": "ui-d2-kerker-zelle-menu",
+  "title": "Kerker cell menu loop",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Modal click menu inside a Kerker (dungeon) cell. On entry it spawns or moves the prisoner character, then each frame registers the clickable status texts and routes a click to the kidnap, ransom or escape dialog. It ends when main_RunFrameLoop returns 0 and then destroys the character it spawned.",
+  "sources": [
+    {
+      "function": "d2_RunKerkerZelleMenu",
+      "file": "src/Develop/Units/d2.v1/d2_RunKerkerZelleMenu.c",
+      "module": "GOLDTL",
+      "va": "0x005af140",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_prisoner",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "building+0x65 is not -1 and gm_LookupEntityRecordById found the record."
+    },
+    {
+      "name": "needs_spawn",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Prisoner has no character instance and entity_state is neither 6 nor 7."
+    },
+    {
+      "name": "ui_flag_200",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_SelectedEntityUiFlags & 0x200. Enables the ENTFUEHREN and LOESEGELD entries."
+    },
+    {
+      "name": "own_prisoner",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The prisoner is the local player's entity and its field +0x1b1 is above 0. Enables AUSBRECHEN."
+    },
+    {
+      "name": "spawned",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A character was spawned on entry and must be destroyed on exit."
+    },
+    {
+      "name": "opened",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "d2_StartEntfuehrungDialog",
+        "2": "d2_RunLoesegeldDialog",
+        "3": "d2_AttemptThiefRescue"
+      },
+      "doc": "Last sub dialog started."
+    },
+    {
+      "name": "destroyed",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "ch_DestroyCharacter ran on exit."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunKerkerZelleMenu(building, visitMessage)",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "click-kidnap",
+      "label": "Click contact_ENTFUEHREN",
+      "doc": "sv_ClickedObjekt equals the handle of text 6583."
+    },
+    {
+      "id": "click-ransom",
+      "label": "Click contact_LOESEGELD",
+      "doc": "sv_ClickedObjekt equals the handle of text 6595."
+    },
+    {
+      "id": "click-escape",
+      "label": "Click contact_AUSBRECHEN",
+      "doc": "sv_ClickedObjekt equals the handle of text 16367."
+    },
+    {
+      "id": "loop-end",
+      "label": "main_RunFrameLoop returns 0",
+      "doc": "The frame loop reports that this room menu is over, for example because the player left the room."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The player is not in this room view. The menu function has not been called."
+    },
+    {
+      "id": "setup",
+      "label": "Prisoner setup",
+      "kind": "choice",
+      "doc": "The game makes the prisoner visible in the cell before the menu starts. Looks up the prisoner and spawns its character at dummy_EINGANG_ZELLE when needed."
+    },
+    {
+      "id": "menu",
+      "label": "Menu loop",
+      "machine": "ui-d2-loesegeld-dialog",
+      "doc": "The player stands in the Kerker (dungeon) cell and can click the hotspots for kidnapping, ransom and breakout. main_RunFrameLoop(d2_RunKerkerZelleMenu, 0x67fff). Status texts are registered again every frame."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The player has left the cell. A prisoner figure spawned only for this view is removed again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "setup",
+      "event": "enter",
+      "actions": [
+        "spawned = 0",
+        "opened = 0",
+        "destroyed = 0"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:32",
+      "doc": "The player enters a dungeon cell. The menu forgets earlier choices."
+    },
+    {
+      "from": "setup",
+      "to": "menu",
+      "guard": "has_prisoner && needs_spawn",
+      "actions": [
+        "spawned = 1"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:43",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "ch_SpawnEntityCharacter",
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "The prisoner has no 3D figure yet and is neither in state 6 nor 7 (meaning of these states unknown), so a figure is spawned at the cell entrance."
+    },
+    {
+      "from": "setup",
+      "to": "menu",
+      "src": "d2_RunKerkerZelleMenu.c:56",
+      "calls": [
+        "cm_RequestChrMoveToUniverse",
+        "d2_ClearStatusTextSlots"
+      ],
+      "doc": "No figure has to be spawned. A prisoner figure standing elsewhere is asked to walk into this cell, then the menu starts. An existing character in another universe is asked to move into the cell."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-kidnap",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 1"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:69",
+      "calls": [
+        "d2_StartEntfuehrungDialog"
+      ],
+      "doc": "The player clicks the kidnap hotspot (text 6583) and the Entfuehrung (kidnapping) dialog opens."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-ransom",
+      "guard": "ui_flag_200",
+      "actions": [
+        "opened = 2"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:72",
+      "calls": [
+        "d2_RunLoesegeldDialog"
+      ],
+      "doc": "The player clicks the ransom hotspot (text 6595) and the Loesegeld (ransom) dialog opens."
+    },
+    {
+      "from": "menu",
+      "to": "menu",
+      "event": "click-escape",
+      "guard": "has_prisoner && own_prisoner",
+      "actions": [
+        "opened = 3"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:75",
+      "calls": [
+        "d2_AttemptThiefRescue"
+      ],
+      "doc": "The player is the prisoner in this cell and clicks the breakout hotspot (text 16367). The game tries to free the prisoner."
+    },
+    {
+      "from": "menu",
+      "to": "closed",
+      "event": "loop-end",
+      "actions": [
+        "destroyed = spawned && has_prisoner"
+      ],
+      "src": "d2_RunKerkerZelleMenu.c:79",
+      "calls": [
+        "ch_DestroyCharacter"
+      ],
+      "doc": "The player leaves the cell. A figure spawned on entry is destroyed so the prisoner is not left standing there."
+    }
+  ],
+  "notes": [
+    "The handles kidnap, ransom and escape keep their last registered value when their condition turns false, so a stale handle can still match. The guards model the normal case where the entry is currently registered.",
+    "Only a GOLDTL address is recorded for this function."
+  ]
+}

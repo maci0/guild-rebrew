@@ -1,0 +1,290 @@
+{
+  "id": "ai-method-selection",
+  "title": "Method selection for one entity",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "ai_SelectEntityMethod walks all 73 method records. Each eligible method rates itself with two scores (sum of its effects weighted by the character's drive levels, once for the direct effects and once for the 'other' effects). A method that beats one of the two running bests must also produce a plan through its start routine. The first channel wins when it is nonzero and at least as high as the second. The winner's goal method, the method to execute now and both order records are stored in the entity.",
+  "stateVar": "entity->saved_method",
+  "sources": [
+    {
+      "function": "ai_SelectEntityMethod",
+      "file": "src/Develop/DieGildeAddOn/game/ai_SelectEntityMethod.c",
+      "module": "GOLDTL",
+      "va": "0x00495180",
+      "basis": "source"
+    },
+    {
+      "function": "ai_ComputeBaseActionScore",
+      "file": "src/Develop/DieGildeAddOn/game/ai_ComputeBaseActionScore.c",
+      "module": "GOLDTL",
+      "va": "0x004a4410",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "index",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Position in am_Methods (0..72).",
+      "min": 0,
+      "max": 73
+    },
+    {
+      "name": "eligible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The slot holds a registered method, it is not the method already stored in saved_method, its flags intersect the entity's method_eligibility_mask and it has a rate routine."
+    },
+    {
+      "name": "rated",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The rate routine returned nonzero (the method has an effect on a drive the character cares about)."
+    },
+    {
+      "name": "s1",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "doc": "First score of the method (direct effects), scaled to an integer.",
+      "min": -1000,
+      "max": 1000
+    },
+    {
+      "name": "s2",
+      "role": "input",
+      "type": "int",
+      "init": 5,
+      "doc": "Second score of the method (other effects), scaled to an integer.",
+      "min": -1000,
+      "max": 1000
+    },
+    {
+      "name": "plan",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of the start routine: the id of the method to execute now. It can differ from the rated method when a prerequisite has to be done first. 0 means no plan.",
+      "min": 0,
+      "max": 72
+    },
+    {
+      "name": "best1",
+      "role": "internal",
+      "type": "int",
+      "init": -1000000,
+      "doc": "Best first score so far (starts at -1e30)."
+    },
+    {
+      "name": "best2",
+      "role": "internal",
+      "type": "int",
+      "init": -1000000,
+      "doc": "Best second score so far (starts at -1e30)."
+    },
+    {
+      "name": "goal1",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Goal method of the best first score."
+    },
+    {
+      "name": "step1",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Method to execute for the best first score."
+    },
+    {
+      "name": "goal2",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Goal method of the best second score."
+    },
+    {
+      "name": "step2",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Method to execute for the best second score."
+    },
+    {
+      "name": "current_method",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Goal method stored in the entity."
+    },
+    {
+      "name": "saved_method",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Method to execute now, stored in the entity. Also the return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "next",
+      "label": "examine next method",
+      "doc": "One iteration of the loop over am_Methods."
+    },
+    {
+      "id": "finish",
+      "label": "loop done",
+      "doc": "All 73 records were examined."
+    }
+  ],
+  "initial": "scanning",
+  "states": [
+    {
+      "id": "scanning",
+      "label": "Scanning methods",
+      "doc": "The loop is examining method records one by one and keeps the two running bests."
+    },
+    {
+      "id": "stored-primary",
+      "label": "Stored: best direct effect",
+      "doc": "The plan with the best first score was written to the entity (current_method, saved_method, order records at +0x134 and +0x14c)."
+    },
+    {
+      "id": "stored-secondary",
+      "label": "Stored: best other effect",
+      "doc": "The first channel was zero or lower than the second, so the plan with the best second score was written. If nothing qualified this stores method 0, which means 'no plan'."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && !eligible",
+      "actions": [
+        "index++"
+      ],
+      "doc": "Empty slot, the method just used, a method this character type may not use, or one without a rate routine: skipped.",
+      "src": "ai_SelectEntityMethod.c:70"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && !rated",
+      "actions": [
+        "index++"
+      ],
+      "doc": "The method does nothing for the character's current drives: skipped.",
+      "src": "ai_SelectEntityMethod.c:90"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && s1 < best1 && s2 < best2",
+      "actions": [
+        "index++"
+      ],
+      "doc": "The method scores below both running bests, so its start routine is not even asked.",
+      "src": "ai_SelectEntityMethod.c:94"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73 && plan == 0",
+      "actions": [
+        "index++"
+      ],
+      "doc": "The method would be attractive but its start routine found no way to do it now (no money, no target, cooldown).",
+      "src": "ai_SelectEntityMethod.c:99"
+    },
+    {
+      "from": "scanning",
+      "to": "scanning",
+      "event": "next",
+      "guard": "index < 73",
+      "actions": [
+        "goal1 = s1 >= best1 ? index : goal1",
+        "step1 = s1 >= best1 ? plan : step1",
+        "goal2 = s2 >= best2 ? index : goal2",
+        "step2 = s2 >= best2 ? plan : step2",
+        "best1 = max(best1, s1)",
+        "best2 = max(best2, s2)",
+        "index++"
+      ],
+      "doc": "The method has a plan and becomes the new best in one or both channels.",
+      "src": "ai_SelectEntityMethod.c:102"
+    },
+    {
+      "from": "scanning",
+      "to": "stored-primary",
+      "event": "finish",
+      "guard": "best1 != 0 && best1 >= best2",
+      "actions": [
+        "current_method = goal1",
+        "saved_method = step1"
+      ],
+      "returns": "saved_method",
+      "doc": "The direct effect channel has a real winner; the character commits to it.",
+      "src": "ai_SelectEntityMethod.c:121"
+    },
+    {
+      "from": "scanning",
+      "to": "stored-secondary",
+      "event": "finish",
+      "actions": [
+        "current_method = goal2",
+        "saved_method = step2"
+      ],
+      "returns": "saved_method",
+      "doc": "Otherwise the character commits to the best 'other effects' plan, or to nothing.",
+      "src": "ai_SelectEntityMethod.c:127"
+    },
+    {
+      "from": "stored-primary",
+      "to": "scanning",
+      "event": "next",
+      "actions": [
+        "index = 0",
+        "best1 = -1000000",
+        "best2 = -1000000",
+        "goal1 = 0",
+        "step1 = 0",
+        "goal2 = 0",
+        "step2 = 0"
+      ],
+      "doc": "The next turn starts a fresh scan.",
+      "src": "ai_SelectEntityMethod.c:56"
+    },
+    {
+      "from": "stored-secondary",
+      "to": "scanning",
+      "event": "next",
+      "actions": [
+        "index = 0",
+        "best1 = -1000000",
+        "best2 = -1000000",
+        "goal1 = 0",
+        "step1 = 0",
+        "goal2 = 0",
+        "step2 = 0"
+      ],
+      "doc": "The next turn starts a fresh scan.",
+      "src": "ai_SelectEntityMethod.c:56"
+    }
+  ],
+  "notes": [
+    "The stored goal is the method kind byte, the model uses the table index; both are equal for registered methods as far as the registration code shows (am_Methods[type]).",
+    "ai_ComputeBaseActionScore: a method whose flags match the character's eligibility mask divides its effects by 40 (effect on the current drive) or 50 (other drives); other methods use 50 and 100 and must have a positive effect on the current drive to be rated at all.",
+    "Line 91 adds the zero result to the index, which changes nothing. ai_SelectEntityMethod has no GOLD address in the source header.",
+    "Start routines may call ai_SelectBestMethod to plan a prerequisite; see ai-sub-method-selection."
+  ]
+}

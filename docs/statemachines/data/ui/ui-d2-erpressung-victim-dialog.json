@@ -1,0 +1,158 @@
+{
+  "id": "ui-d2-erpressung-victim-dialog",
+  "title": "Erpressung (blackmail) confirmation dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "The player has picked a victim and is asked whether to go through with the Erpressung (blackmail). d2_RunErpressungDialog calls this after the choice. Accepting rolls the evidence against a random number below 8: with enough evidence action 0x45, HE_ERPRESSUNG, starts with the player as blackmailer; otherwise the attempt costs favor and 2 action points. The form is privillegien\\erpressung2. The machine id says victim, but the dialog belongs to the blackmailer.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/gm_HandleErpressung.c",
+      "function": "gm_HandleErpressung",
+      "module": "GOLDTL",
+      "va": "0x005d5670",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "evidence",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Evidence the player holds against the victim, from gs_CollectEvidenceForTarget.",
+      "min": 0,
+      "max": 8
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "doc": "gm_RandomMod(8), 0 to 7.",
+      "min": 0,
+      "max": 7
+    },
+    {
+      "name": "result",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 1 when the blackmail was started, 0 otherwise."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "gm_HandleErpressung(blackmailer, victim)",
+      "doc": "The player clicked a victim in the blackmail list."
+    },
+    {
+      "id": "accept",
+      "label": "button action 2 (0 in GOLD)",
+      "doc": "The player picks the first answer and goes through with the blackmail."
+    },
+    {
+      "id": "decline",
+      "label": "button action 1",
+      "doc": "The player picks the second answer and drops the plan."
+    },
+    {
+      "id": "right-click",
+      "label": "right mouse button released",
+      "doc": "The player dismisses the dialog."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog closed",
+      "doc": "No blackmail question is open."
+    },
+    {
+      "id": "open",
+      "label": "Question shown",
+      "doc": "Texts 0x1d57 and 0x1d58 name the victim and the two answers."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "gs_CollectEvidenceForTarget",
+        "d2_LoadForm"
+      ],
+      "doc": "The player's evidence against the victim is collected and the dialog is shown.",
+      "src": "gm_HandleErpressung.c:76"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "accept",
+      "guard": "evidence >= roll",
+      "actions": [
+        "result = 1"
+      ],
+      "calls": [
+        "cm_SendCopyEntityData",
+        "cm_StepCommandQueue",
+        "d2_ShowModalMessageBox",
+        "d2_DestroyForm"
+      ],
+      "doc": "The evidence holds: action 0x45 is sent with the player as blackmailer (+0xac) and the picked person as victim (+0xb0), and the client waits for it. When the player's flag 0x100 is set, text 0x1d5a tells how long the hold lasts (now + 96 hours).",
+      "src": "gm_HandleErpressung.c:95"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "accept",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "cm_RequestCopyEntityData",
+        "cm_RequestModifyHealth",
+        "d2_ShowModalMessageBox",
+        "d2_DestroyForm"
+      ],
+      "doc": "The evidence is too weak: the favor between the two drops by 26, the player loses 2 action points and text 0x1d59 reports the failure.",
+      "src": "gm_HandleErpressung.c:122"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "decline",
+      "actions": [
+        "result = 0"
+      ],
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player takes the second answer and nothing happens.",
+      "src": "gm_HandleErpressung.c:130"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "right-click",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog is dismissed without a decision.",
+      "src": "gm_HandleErpressung.c:135"
+    }
+  ],
+  "notes": [
+    "The roles follow from the packet: sender and +0x58 are the first argument, +0x5c the second, and he_StartDuellChallenge gives the first one the blackmailer's flag 0x100.",
+    "Entities whose kind byte +2 is not 6 or 7 return 0 without a dialog.",
+    "ui-d2-erpressung-dialog is the victim list that opens this dialog (d2_RunErpressungDialog).",
+    "GOLD uses button action 0 for the first answer and a literal form name address."
+  ]
+}

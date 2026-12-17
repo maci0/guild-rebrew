@@ -1,0 +1,185 @@
+{
+  "id": "ui-d2-stammtisch-dialog",
+  "title": "Stammtisch dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal view of the Stammtisch (regulars' table) in the Wirtshaus (tavern). Every frame it resolves the four seat entity ids at objekt+7 and redraws the person cards only when the set of seated persons changed. It closes on a right click.",
+  "sources": [
+    {
+      "function": "d2_RunStammtischDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStammtischDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a1e40",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "seated",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Number of the four seat ids that gm_LookupEntityRecordById resolves this frame."
+    },
+    {
+      "name": "seats_changed",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "At least one resolved record differs from the cached card entity of the same scan position."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested."
+    },
+    {
+      "name": "drawn",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 4,
+      "doc": "Seat count of the last redraw, -1 before the first one."
+    },
+    {
+      "name": "view",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not drawn",
+        "1": "text 0x188e, table empty",
+        "2": "person cards",
+        "3": "person cards and text 0x1892, table full"
+      },
+      "doc": "Content of the card window."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStammtischDialog(gebaeude, objekt)",
+      "doc": "The player looks at the Stammtisch (regulars' table) of a Wirtshaus (tavern)."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "Returns 0 once d2_DialogCloseRequested is set. Otherwise the loop body runs again."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "scan",
+      "label": "Scan seats",
+      "kind": "choice",
+      "doc": "The game looks up who sits on the four seats right now. Compacts the resolved records into sel[0..n-1] and clears the rest."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player sees the persons at the table as portrait cards. Form locations\\Wirtshaus\\Stammtisch, frame mask 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The table view is gone. d2_DestroyForm."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "scan",
+      "event": "enter",
+      "actions": [
+        "close_requested = 0",
+        "drawn = -1",
+        "view = 0"
+      ],
+      "src": "d2_RunStammtischDialog.c:44",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "d2_InitWindowBounds",
+        "d2_SetOverlayAnimation"
+      ],
+      "doc": "The table view opens with no cards drawn yet."
+    },
+    {
+      "from": "scan",
+      "to": "open",
+      "guard": "seats_changed || (drawn == -1 && seated > 0)",
+      "actions": [
+        "drawn = seated",
+        "view = seated == 0 ? 1 : (seated == 4 ? 3 : 2)"
+      ],
+      "src": "d2_RunStammtischDialog.c:77",
+      "calls": [
+        "d2_SetForm",
+        "d2_ClearWindowChildren",
+        "io_AppendText",
+        "d2_BuildPersonStatusDesc",
+        "d2_DrawPersonCard"
+      ],
+      "doc": "Someone sat down or left, so the cards are drawn again. An empty table shows a notice, a full table an extra line. Cards are laid out in two columns, row height 130, first row at y 100."
+    },
+    {
+      "from": "scan",
+      "to": "open",
+      "src": "d2_RunStammtischDialog.c:106",
+      "doc": "The same persons sit at the table as before; the picture is kept."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunStammtischDialog.c:107",
+      "doc": "The player closes the table view with the right mouse button."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunStammtischDialog.c:110",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The player has closed the view of the Stammtisch (regulars' table), so its window is removed."
+    },
+    {
+      "from": "open",
+      "to": "scan",
+      "event": "frame",
+      "src": "d2_RunStammtischDialog.c:109",
+      "doc": "The view stays open and the seats are checked again next frame."
+    }
+  ],
+  "notes": [
+    "The change test compares each resolved record with the card at the current write position, and the cards start zeroed. With an empty table on the first frame nothing differs, so nothing is drawn, not even text 0x188e. Text 0x188e appears only after the table had guests and lost them.",
+    "GOLD variant (GOLD.d2_RunStammtischDialog.c, 0x00598c60): the available width is read as a short at d2_CurrentWindow+8 instead of an int at +0xc, and the helpers have other names (d2_CenterTopLevelWindows, d2_UpdateWindowSpriteBounds, fcn_005be500, d2_FreeWindowSlot). The control flow is the same."
+  ]
+}

@@ -1,0 +1,283 @@
+{
+  "id": "cut-office-session-turn",
+  "title": "Vote of one council member",
+  "level": 3,
+  "parent": "ui-cut-office-sessions",
+  "subsystem": "cutscenes",
+  "kind": "dispatcher",
+  "summary": "Asks one council member for his vote during an Aemtersitzung (office session). Human members see a dialog, computer characters follow their sympathies. A session first votes on motions to remove an office holder and then fills vacant offices.",
+  "stateVar": "m[0]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionStep.c",
+      "function": "cut_HandleOfficeSessionStep",
+      "module": "GOLDTL",
+      "va": "0x004dc5f0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/cut_HandleOfficeSessionEvent.c",
+      "function": "cut_HandleOfficeSessionEvent",
+      "module": "GOLDTL",
+      "va": "0x004dc6e0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "request",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 1,
+      "max": 2,
+      "values": {
+        "1": "remove an office holder (Absetzung)",
+        "2": "fill a vacant office (Wahl)"
+      },
+      "doc": "What the council votes on."
+    },
+    {
+      "name": "human",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The member is a human player."
+    },
+    {
+      "name": "guest",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person only attends and has no vote (slot field +0x9c)."
+    },
+    {
+      "name": "holds_office",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The person holds an office."
+    },
+    {
+      "name": "blocked",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The person is blocked, for example in prison."
+    },
+    {
+      "name": "parties_exist",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The office holder in question and the one who made the motion both exist."
+    },
+    {
+      "name": "may_vote",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The own office entitles the person to vote on the vacant one."
+    },
+    {
+      "name": "choice",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "Vote: 0 yes, 1 no, 2 abstention for a removal; the chosen candidate for an election."
+    },
+    {
+      "name": "vote",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 100000,
+      "values": {
+        "-1": "none"
+      },
+      "doc": "Vote stored in the answer slot."
+    }
+  ],
+  "events": [
+    {
+      "id": "ask",
+      "label": "Vote called",
+      "doc": "The council votes and this person is called."
+    },
+    {
+      "id": "voted",
+      "label": "Vote cast",
+      "doc": "The person has decided, or his time ran out."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "In session",
+      "doc": "The person follows the debate."
+    },
+    {
+      "id": "entitled",
+      "label": "Entitled to vote?",
+      "kind": "choice",
+      "doc": "Not everybody in the room has a vote."
+    },
+    {
+      "id": "removal-human",
+      "label": "Removal dialog",
+      "machine": "ui-d2-council-vote-dialog",
+      "doc": "The player votes yes, no or abstains."
+    },
+    {
+      "id": "removal-ai",
+      "label": "Computer votes on a removal",
+      "doc": "The character compares how much he likes both people."
+    },
+    {
+      "id": "election-human",
+      "label": "Election dialog",
+      "machine": "ui-d2-office-candidate-election",
+      "doc": "The player picks a candidate."
+    },
+    {
+      "id": "election-ai",
+      "label": "Computer elects",
+      "doc": "The character picks the candidate he prefers."
+    },
+    {
+      "id": "done",
+      "label": "Vote stored",
+      "kind": "final",
+      "doc": "The vote will be read out, or the person had none."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "entitled",
+      "event": "ask",
+      "actions": [
+        "vote = -1"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:25",
+      "doc": "The vote is called."
+    },
+    {
+      "from": "entitled",
+      "to": "done",
+      "guard": "guest || holds_office == 0 || blocked",
+      "src": "cut_HandleOfficeSessionStep.c:29",
+      "doc": "Guests, people without office and blocked people have no vote."
+    },
+    {
+      "from": "entitled",
+      "to": "done",
+      "guard": "request == 1 && parties_exist == 0",
+      "src": "cut_HandleOfficeSessionStep.c:35",
+      "doc": "One of the two people concerned is gone."
+    },
+    {
+      "from": "entitled",
+      "to": "removal-human",
+      "guard": "request == 1 && human",
+      "calls": [
+        "d2_RunCouncilVoteDialog"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:38",
+      "doc": "The player decides about the office holder."
+    },
+    {
+      "from": "entitled",
+      "to": "removal-ai",
+      "guard": "request == 1",
+      "calls": [
+        "ai_CompareOfficeCandidates"
+      ],
+      "src": "cut_HandleOfficeSessionEvent.c:47",
+      "doc": "The computer character decides about the office holder."
+    },
+    {
+      "from": "entitled",
+      "to": "done",
+      "guard": "request == 2 && may_vote == 0",
+      "calls": [
+        "amt_IsNextOfficeStep"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:44",
+      "doc": "The own office does not entitle to vote on this one."
+    },
+    {
+      "from": "entitled",
+      "to": "election-human",
+      "guard": "request == 2 && human",
+      "calls": [
+        "cut_ShowSessionDialog"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:47",
+      "doc": "The player elects."
+    },
+    {
+      "from": "entitled",
+      "to": "election-ai",
+      "guard": "request == 2",
+      "calls": [
+        "ai_SelectOfficeCandidate"
+      ],
+      "src": "cut_HandleOfficeSessionEvent.c:64",
+      "doc": "The computer character elects."
+    },
+    {
+      "from": "entitled",
+      "to": "done",
+      "src": "cut_HandleOfficeSessionStep.c:52",
+      "doc": "Nothing to vote on."
+    },
+    {
+      "from": "removal-human",
+      "to": "done",
+      "event": "voted",
+      "actions": [
+        "vote = choice"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:39",
+      "doc": "The vote is stored and will be read out."
+    },
+    {
+      "from": "removal-ai",
+      "to": "done",
+      "event": "voted",
+      "actions": [
+        "vote = choice"
+      ],
+      "src": "cut_HandleOfficeSessionEvent.c:53",
+      "doc": "The vote is stored and will be read out."
+    },
+    {
+      "from": "election-human",
+      "to": "done",
+      "event": "voted",
+      "actions": [
+        "vote = choice"
+      ],
+      "src": "cut_HandleOfficeSessionStep.c:48",
+      "doc": "The vote is stored and will be read out."
+    },
+    {
+      "from": "election-ai",
+      "to": "done",
+      "event": "voted",
+      "actions": [
+        "vote = choice"
+      ],
+      "src": "cut_HandleOfficeSessionEvent.c:65",
+      "doc": "The vote is stored and will be read out."
+    }
+  ],
+  "notes": [
+    "The whole session is described in ui-cut-office-sessions. That request 1 is a removal is confirmed by its native caller, which plays the _ABSETZEN voices and counts votes 0, 1 and 2 as yes, no and abstention (0x004db0e0 to 0x004db2e2)."
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "gm-gebaeude-filter-args",
+  "title": "Building filter tag dispatcher",
+  "level": 4,
+  "parent": "gm-gebaeude-filter-search",
+  "subsystem": "game-core",
+  "kind": "dispatcher",
+  "summary": "gm_StartFilteredEntitySearch reads arg_count tagged arguments. Each tag selects one filter global. Tags 0 to 5 consume one more argument word.",
+  "sources": [
+    {
+      "function": "gm_StartFilteredEntitySearch",
+      "file": "src/Develop/DieGildeAddOn/game/spiel.c",
+      "module": "GOLDTL",
+      "va": "0x00503fe0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tag",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "Low byte of the next argument."
+    },
+    {
+      "name": "value",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "The argument word after the tag."
+    },
+    {
+      "name": "f_type",
+      "role": "output",
+      "type": "int",
+      "init": 255,
+      "doc": "gm_FilterBuildingType: prototype index, 0xff = off."
+    },
+    {
+      "name": "f_id",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "doc": "gm_FilterBuildingId: building id at +1, -1 = off."
+    },
+    {
+      "name": "f_owner",
+      "role": "output",
+      "type": "int",
+      "init": 32767,
+      "doc": "gm_FilterOwnerSlot: field +0x25, 0x7fff = off."
+    },
+    {
+      "name": "f_slot",
+      "role": "output",
+      "type": "int",
+      "init": 32767,
+      "doc": "gm_FilterBuildingSlot: field +0x27, 0x7fff = off."
+    },
+    {
+      "name": "f_cat",
+      "role": "output",
+      "type": "int",
+      "init": 255,
+      "doc": "gm_FilterBuildingCategory: prototype category byte, 0xff = off."
+    },
+    {
+      "name": "allow_any",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_FilterAllowAny."
+    }
+  ],
+  "events": [
+    {
+      "id": "arg",
+      "label": "next tagged argument",
+      "doc": "The next tag in the caller's argument list is read."
+    }
+  ],
+  "initial": "parse",
+  "states": [
+    {
+      "id": "parse",
+      "label": "Read tag",
+      "doc": "Before the loop all filters are reset to their off values and gm_FilterTextDest is set to 0."
+    },
+    {
+      "id": "t0",
+      "label": "0 Prototype index",
+      "value": "0",
+      "doc": "Only buildings of one prototype are wanted, for example all buildings of type 0x47."
+    },
+    {
+      "id": "t1",
+      "label": "1 Building id",
+      "value": "1",
+      "doc": "One specific building is wanted, identified by its id."
+    },
+    {
+      "id": "t2",
+      "label": "2 Text",
+      "value": "2",
+      "doc": "strcpy of the argument string to gm_FilterTextDest, which was just set to 0."
+    },
+    {
+      "id": "t3",
+      "label": "3 Owner slot",
+      "value": "3",
+      "doc": "Only buildings with a given value in the owner field (+0x25) are wanted."
+    },
+    {
+      "id": "t4",
+      "label": "4 Slot",
+      "value": "4",
+      "doc": "Only buildings bound to a given character slot (+0x27) are wanted, for example all buildings of one dynasty."
+    },
+    {
+      "id": "t5",
+      "label": "5 Category",
+      "value": "5",
+      "doc": "Only buildings of one prototype category are wanted, for example category 0xa for the market or 1 for houses."
+    },
+    {
+      "id": "t6",
+      "label": "6 Allow any",
+      "value": "6",
+      "doc": "Every used building matches unless another filter rejects it."
+    },
+    {
+      "id": "ignored",
+      "label": "default",
+      "doc": "An unknown tag changes nothing."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "parse",
+      "to": "t0",
+      "event": "arg",
+      "guard": "tag == 0",
+      "actions": [
+        "f_type = value & 0xff"
+      ],
+      "doc": "The caller restricts the search to one building prototype.",
+      "src": "spiel.c:2867"
+    },
+    {
+      "from": "parse",
+      "to": "t1",
+      "event": "arg",
+      "guard": "tag == 1",
+      "actions": [
+        "f_id = value"
+      ],
+      "doc": "The caller looks for one building by id.",
+      "src": "spiel.c:2871"
+    },
+    {
+      "from": "parse",
+      "to": "t2",
+      "event": "arg",
+      "guard": "tag == 2",
+      "doc": "The caller passes a text. As written the copy targets a null pointer, so this tag is unusable.",
+      "src": "spiel.c:2875"
+    },
+    {
+      "from": "parse",
+      "to": "t3",
+      "event": "arg",
+      "guard": "tag == 3",
+      "actions": [
+        "f_owner = value & 0xffff"
+      ],
+      "doc": "The caller restricts the search by the owner field.",
+      "src": "spiel.c:2879"
+    },
+    {
+      "from": "parse",
+      "to": "t4",
+      "event": "arg",
+      "guard": "tag == 4",
+      "actions": [
+        "f_slot = value & 0xffff"
+      ],
+      "doc": "The caller restricts the search to one character slot's buildings.",
+      "src": "spiel.c:2883"
+    },
+    {
+      "from": "parse",
+      "to": "t5",
+      "event": "arg",
+      "guard": "tag == 5",
+      "actions": [
+        "f_cat = value & 0xff"
+      ],
+      "doc": "The caller restricts the search to one building category.",
+      "src": "spiel.c:2887"
+    },
+    {
+      "from": "parse",
+      "to": "t6",
+      "event": "arg",
+      "guard": "tag == 6",
+      "actions": [
+        "allow_any = 1"
+      ],
+      "doc": "The caller wants all buildings.",
+      "src": "spiel.c:2891"
+    },
+    {
+      "from": "parse",
+      "to": "ignored",
+      "event": "arg",
+      "doc": "The caller passed an unknown search condition (tag above 6), which is ignored.",
+      "src": "spiel.c:2894"
+    },
+    {
+      "from": "t0",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2870"
+    },
+    {
+      "from": "t1",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2874"
+    },
+    {
+      "from": "t2",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2878"
+    },
+    {
+      "from": "t3",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2882"
+    },
+    {
+      "from": "t4",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2886"
+    },
+    {
+      "from": "t5",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2890"
+    },
+    {
+      "from": "t6",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2893"
+    },
+    {
+      "from": "ignored",
+      "to": "parse",
+      "doc": "Back to the argument loop for the next tag.",
+      "src": "spiel.c:2895"
+    }
+  ],
+  "notes": [
+    "Tag 2 would copy through a null pointer as written. No caller in spiel.c or sim.c passes tag 2."
+  ]
+}

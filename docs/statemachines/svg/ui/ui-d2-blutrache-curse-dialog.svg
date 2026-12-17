@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1083 728" width="1083" height="728" role="img" aria-labelledby="t d" data-machine="ui-d2-blutrache-curse-dialog" data-body="0 74 1083 654">
+<title id="t">Zigeuner Blutrache (curse) dialog</title><desc id="d">Fortune teller order (form Locations\zigeuner\blutrache): pick a target person, choose a curse level on a six step gauge limited by the building's slot capacity, and confirm. Confirm sets a player bit, pays level * 32000 in a foreign building and sends packet type 0x9d, the Zigeuner service action (actions/action-0x9d-zigeuner-visit).</desc>
+<style>
+.fa-bg{fill:#0a1130}
+.fa-title{font:700 22px 'Almendra','Palatino Linotype',Palatino,'Book Antiqua',Georgia,serif;fill:#e3b44b}
+.fa-sub{font:500 10.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6;letter-spacing:.12em;text-transform:uppercase}
+.fa-rule{stroke:#e3b44b;stroke-width:1;opacity:.45}
+.fa-state rect{fill:#121c46;stroke:#5a669a;stroke-width:1.2}
+.fa-state text{font:500 13.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#f3ead2}
+.fa-state .fa-child{font:500 9.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b;letter-spacing:.1em;text-transform:uppercase}
+.fa-state.fa-initial rect{stroke:#e3b44b}
+.fa-state.fa-final rect{stroke:#d8463f}
+.fa-state.fa-final .fa-inner{fill:none;stroke:#d8463f;stroke-width:1;opacity:.7}
+.fa-state.fa-choice rect{stroke-dasharray:5 3}
+.fa-state.fa-sub rect{fill:#1b2860}
+.fa-any rect{fill:none;stroke:#98a2c6;stroke-dasharray:3 3}
+.fa-any text{font:italic 500 11px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#98a2c6}
+.fa-dot{fill:#e3b44b}
+.fa-edge path{fill:none;stroke:#5a669a;stroke-width:1.3}
+.fa-edge .fa-hit{stroke:transparent;stroke-width:12}
+.fa-edge .fa-lbg{fill:#0a1130;opacity:.92}
+.fa-edge .fa-ev{font:600 11.5px 'IBM Plex Sans','Segoe UI',system-ui,-apple-system,'Helvetica Neue',Arial,sans-serif;fill:#e3b44b}
+.fa-edge .fa-gd{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#4dff7a;opacity:.85}
+.fa-edge .fa-ac{font:400 10.5px 'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,Consolas,monospace;fill:#f3ead2;opacity:.82}
+.fa-head{fill:#5a669a}
+</style>
+<defs><marker id="fa-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path class="fa-head" d="M0,0 L10,5 L0,10 z"/></marker></defs>
+<rect class="fa-bg" width="1083" height="728" rx="10"/>
+<g class="fa-header"><text class="fa-sub" x="24" y="27">Sequence · level 3 · ui · 5 states · 9 transitions</text>
+<text class="fa-title" x="24" y="53">Zigeuner Blutrache (curse) dialog</text>
+<line class="fa-rule" x1="24" y1="66" x2="525.5" y2="66"/><line class="fa-rule" x1="557.5" y1="66" x2="1059" y2="66"/><g fill="none" stroke="#e3b44b" stroke-width="1.6" stroke-linecap="round" opacity=".85"><circle cx="541.5" cy="66.0" r="7"/><circle cx="541.5" cy="66.0" r="2.4"/><line x1="548.5" y1="66.0" x2="551.5" y2="66.0"/><line x1="546.4" y1="70.9" x2="548.6" y2="73.1"/><line x1="541.5" y1="73.0" x2="541.5" y2="76.0"/><line x1="536.6" y1="70.9" x2="534.4" y2="73.1"/><line x1="534.5" y1="66.0" x2="531.5" y2="66.0"/><line x1="536.6" y1="61.1" x2="534.4" y2="58.9"/><line x1="541.5" y1="59.0" x2="541.5" y2="56.0"/><line x1="546.4" y1="61.1" x2="548.6" y2="58.9"/></g></g>
+<g class="fa-body" transform="translate(0.0,74)">
+<g class="fa-edge" data-init="1">
+<path class="fa-line" d="M968.0,40.0 C968.0,40.0 968.0,62.0 968.0,84.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M968.0,40.0 C968.0,40.0 968.0,62.0 968.0,84.0"/>
+</g>
+<g class="fa-edge" data-i="0">
+<path class="fa-line" d="M968.0,128.0 C968.0,150.0 968.0,166.0 968.0,182.0 C968.0,198.0 968.0,214.0 968.0,236.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M968.0,128.0 C968.0,150.0 968.0,166.0 968.0,182.0 C968.0,198.0 968.0,214.0 968.0,236.0"/>
+<rect class="fa-lbg" x="944.0" y="172.0" width="48" height="20" rx="4"/>
+<text class="fa-ev" x="968.0" y="186.0" text-anchor="middle">enter</text>
+</g>
+<g class="fa-edge" data-i="1">
+<path class="fa-line" d="M998.0,280.0 C998.0,302.0 998.0,328.5 998.0,350.6 C998.0,372.7 998.0,390.3 998.0,414.5 C998.0,438.7 998.0,469.3 998.0,488.2 C998.0,507.0 998.0,514.0 998.0,521.0 C998.0,528.0 998.0,535.0 998.0,544.0 C998.0,553.0 998.0,564.0 931.0,586.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M998.0,280.0 C998.0,302.0 998.0,328.5 998.0,350.6 C998.0,372.7 998.0,390.3 998.0,414.5 C998.0,438.7 998.0,469.3 998.0,488.2 C998.0,507.0 998.0,514.0 998.0,521.0 C998.0,528.0 998.0,535.0 998.0,544.0 C998.0,553.0 998.0,564.0 931.0,586.0"/>
+<rect class="fa-lbg" x="955.0" y="444.0" width="85" height="20" rx="4"/>
+<text class="fa-gd" x="997.5" y="458.0" text-anchor="middle">[flag_0x10]</text>
+</g>
+<g class="fa-edge" data-i="2">
+<path class="fa-line" d="M938.0,280.0 C938.0,280.0 885.8,302.0 880.0,324.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M938.0,280.0 C938.0,280.0 885.8,302.0 880.0,324.0"/>
+</g>
+<g class="fa-edge" data-i="3">
+<path class="fa-line" d="M905.0,386.0 C905.0,408.0 905.0,431.0 905.0,450.2 C905.0,469.3 905.0,484.7 905.0,508.3 C905.0,532.0 905.0,564.0 905.0,586.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M905.0,386.0 C905.0,408.0 905.0,431.0 905.0,450.2 C905.0,469.3 905.0,484.7 905.0,508.3 C905.0,532.0 905.0,564.0 905.0,586.0"/>
+<rect class="fa-lbg" x="869.0" y="444.0" width="72" height="20" rx="4"/>
+<text class="fa-gd" x="905.0" y="458.0" text-anchor="middle">[!picked]</text>
+</g>
+<g class="fa-edge" data-i="4">
+<path class="fa-line" d="M855.0,386.0 C855.0,386.0 842.0,408.0 725.0,432.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M855.0,386.0 C855.0,386.0 842.0,408.0 725.0,432.0"/>
+</g>
+<g class="fa-edge" data-i="5">
+<path class="fa-line" d="M610.0,450.9 C600.0,450.9 597.0,452.4 597.0,454.0 C597.0,455.6 600.0,457.1 610.0,457.1" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,450.9 C600.0,450.9 597.0,452.4 597.0,454.0 C597.0,455.6 600.0,457.1 610.0,457.1"/>
+<rect class="fa-lbg" x="362.0" y="430.0" width="232" height="48" rx="4"/>
+<text class="fa-ev" x="478.0" y="444.0" text-anchor="middle">ok</text>
+<text class="fa-gd" x="478.0" y="458.0" text-anchor="middle">[stock_ok]</text>
+<text class="fa-ac" x="478.0" y="472.0" text-anchor="middle">/ price = foreign ? max(level, … …</text>
+</g>
+<g class="fa-edge" data-i="6">
+<path class="fa-line" d="M610.0,444.6 C348.0,444.6 345.0,449.3 345.0,454.0 C345.0,458.7 348.0,463.4 610.0,463.4" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,444.6 C348.0,444.6 345.0,449.3 345.0,454.0 C345.0,458.7 348.0,463.4 610.0,463.4"/>
+<rect class="fa-lbg" x="193.0" y="437.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="267.5" y="451.0" text-anchor="middle">cancel</text>
+<text class="fa-ac" x="267.5" y="465.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="7">
+<path class="fa-line" d="M610.0,438.3 C179.0,438.3 176.0,446.1 176.0,454.0 C176.0,461.9 179.0,469.7 610.0,469.7" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M610.0,438.3 C179.0,438.3 176.0,446.1 176.0,454.0 C176.0,461.9 179.0,469.7 610.0,469.7"/>
+<rect class="fa-lbg" x="24.0" y="437.0" width="149" height="34" rx="4"/>
+<text class="fa-ev" x="98.5" y="451.0" text-anchor="middle">right-click</text>
+<text class="fa-ac" x="98.5" y="465.0" text-anchor="middle">/ close_requested = 1</text>
+</g>
+<g class="fa-edge" data-i="8">
+<path class="fa-line" d="M725.0,476.0 C822.0,500.0 822.0,511.0 822.0,518.2 C822.0,525.3 822.0,528.7 822.0,532.0 C822.0,535.3 822.0,538.7 822.0,545.8 C822.0,553.0 822.0,564.0 879.0,586.0" marker-end="url(#fa-arrow)"/><path class="fa-hit" d="M725.0,476.0 C822.0,500.0 822.0,511.0 822.0,518.2 C822.0,525.3 822.0,528.7 822.0,532.0 C822.0,535.3 822.0,538.7 822.0,545.8 C822.0,553.0 822.0,564.0 879.0,586.0"/>
+<rect class="fa-lbg" x="760.0" y="522.0" width="123" height="20" rx="4"/>
+<text class="fa-gd" x="821.5" y="536.0" text-anchor="middle">[close_requested]</text>
+</g>
+<circle class="fa-dot" cx="968" cy="32" r="6"/>
+<g class="fa-state fa-initial" data-id="idle">
+<rect x="900" y="84" width="135" height="44" rx="22"/>
+<text x="967.5" y="111" text-anchor="middle">Not running</text>
+</g>
+<g class="fa-state fa-choice" data-id="check">
+<rect x="877" y="236" width="182" height="44" rx="22"/>
+<text x="968" y="263" text-anchor="middle">Player flag check</text>
+</g>
+<g class="fa-state fa-choice fa-sub" data-id="pick" data-child="ui-d2-target-picker">
+<rect x="805" y="324" width="150" height="62" rx="31"/>
+<text x="880" y="351" text-anchor="middle">Target picker</text>
+<text class="fa-child" x="880" y="369" text-anchor="middle">▸ sub-machine</text>
+</g>
+<g class="fa-state" data-id="open">
+<rect x="610" y="432" width="229" height="44" rx="22"/>
+<text x="724.5" y="459" text-anchor="middle">Curse level dialog open</text>
+</g>
+<g class="fa-state fa-final" data-id="closed">
+<rect x="853" y="586" width="104" height="44" rx="22"/>
+<rect class="fa-inner" x="856.5" y="589.5" width="97" height="37" rx="18.5"/>
+<text x="905" y="613" text-anchor="middle">Closed</text>
+</g>
+</g></svg>

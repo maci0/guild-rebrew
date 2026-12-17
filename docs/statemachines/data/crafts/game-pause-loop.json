@@ -1,0 +1,143 @@
+{
+  "id": "game-pause-loop",
+  "title": "Game pause",
+  "level": 3,
+  "parent": "crafts-overview",
+  "subsystem": "crafts",
+  "kind": "fsm",
+  "summary": "d2_PauseGameLoop freezes the game. It stops the game timer, shows the Pause banner, leaves the world HUD state and runs the frame loop with changed flags until the space key (scancode 0x39) is pressed or the frame loop ends.",
+  "stateVar": "tb_TimerPaused",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "function": "d2_PauseGameLoop",
+      "module": "GOLDTL",
+      "va": "0x005e4c50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "loop_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "main_RunFrameLoop(0, flags) returned nonzero."
+    },
+    {
+      "name": "timer_paused",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Game time stands still (tb_TimerPaused)."
+    },
+    {
+      "name": "world_hud",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_InWorldHud. While it is 0 the music scheduler and other world HUD logic do nothing."
+    },
+    {
+      "name": "banner",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The word Pause is shown on the screen."
+    }
+  ],
+  "events": [
+    {
+      "id": "pause",
+      "label": "d2_PauseGameLoop()",
+      "doc": "main_RunFrameLoop calls it when the space bar (0x39) is pressed in the world view while no pause menu is open, client mode flag 4 is clear and no alternate selection mode is active."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop(0, flags)",
+      "doc": "One frame while paused, with no key or another key pressed."
+    },
+    {
+      "id": "space",
+      "label": "io_LastKeyScancode == 0x39",
+      "doc": "The player presses the space bar to go on playing."
+    }
+  ],
+  "initial": "running",
+  "states": [
+    {
+      "id": "running",
+      "label": "Game running",
+      "doc": "Time passes and the world HUD is active."
+    },
+    {
+      "id": "paused",
+      "label": "Paused",
+      "value": "1",
+      "doc": "Game time stands still and the word Pause is shown. Frames are still drawn with loop flag 0x100000 set and 0x2000 cleared."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "running",
+      "to": "paused",
+      "event": "pause",
+      "actions": [
+        "timer_paused = 1",
+        "world_hud = 0",
+        "banner = 1"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The player pauses the game. The timer stops and the Pause banner appears.",
+      "src": "lc_location.c:45"
+    },
+    {
+      "from": "paused",
+      "to": "paused",
+      "event": "frame",
+      "guard": "loop_alive",
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "doc": "The game stays paused and keeps drawing frames.",
+      "src": "lc_location.c:48"
+    },
+    {
+      "from": "paused",
+      "to": "running",
+      "event": "frame",
+      "actions": [
+        "timer_paused = 0",
+        "world_hud = 1",
+        "banner = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The frame loop ended (for example the game is being left). The pause is undone on the way out.",
+      "src": "lc_location.c:54"
+    },
+    {
+      "from": "paused",
+      "to": "running",
+      "event": "space",
+      "actions": [
+        "timer_paused = 0",
+        "world_hud = 1",
+        "banner = 0"
+      ],
+      "calls": [
+        "d2_ShowStatusBanner"
+      ],
+      "doc": "The space bar ends the pause. The banner is cleared and time runs again.",
+      "src": "lc_location.c:49"
+    }
+  ],
+  "notes": [
+    "gm_InWorldHud is set to 1 on exit whatever its value was before the pause.",
+    "The meaning of loop flags 0x2000 and 0x100000 is not visible in this file.",
+    "This function lives in lc_location.c, which is why it is filed with this slice."
+  ]
+}

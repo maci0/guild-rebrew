@@ -1,0 +1,183 @@
+{
+  "id": "action-event-0x85",
+  "title": "Event 0x85: automatic building tour",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs while the global he_Event0x85Enabled is nonzero. It waits for the world HUD, sets the entity_type byte of its dynasty slot to 5, then on each call before hour 0x16 enters a random building of that dynasty or the market (d2_EnterBuildingObjekt). At hour 0x16 it sets the slot type to 6 and frees itself. Clearing the global forces state -1 on the next call.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunEvent0x85.c",
+      "function": "he_RunEvent0x85",
+      "module": "GOLDTL",
+      "va": "0x005703b0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartEvent0x85.c",
+      "function": "he_StartEvent0x85",
+      "module": "GOLDTL",
+      "va": "0x00570370",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "he_Event0x85Enabled != 0. Tested at the top of every call."
+    },
+    {
+      "name": "in_world",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_InWorldHud != 0."
+    },
+    {
+      "name": "hour",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "min": 0,
+      "max": 23,
+      "doc": "gm_GameTimeHour."
+    },
+    {
+      "name": "slot_type",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "unchanged",
+        "5": "5",
+        "6": "6"
+      },
+      "doc": "entity_type written to the dynasty slot of the action."
+    },
+    {
+      "name": "visits",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of d2_EnterBuildingObjekt calls."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "he_RunEvent0x85(action)",
+      "doc": "One call from he_RunQueuedActions through the handler table."
+    }
+  ],
+  "initial": "s0",
+  "states": [
+    {
+      "id": "s0",
+      "label": "0 Wait for world view",
+      "value": "0",
+      "doc": "The tour has not begun; the handler waits until the world view (HUD) is shown."
+    },
+    {
+      "id": "s1",
+      "label": "1 Touring",
+      "value": "1",
+      "doc": "Each call enters one random building, then adds gm_RandomMod(2) to the short at +0x56 and sets +0x58 to gm_RandomMod(0x3c)."
+    },
+    {
+      "id": "s2",
+      "label": "2 End of day",
+      "value": "2",
+      "doc": "Hour 0x16 was reached; the next call ends the tour."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "The tour is over. he_FreeAction released the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "freed",
+      "event": "tick",
+      "guard": "!enabled",
+      "doc": "The automatic tour was switched off and stops at once. Writes action_state = -1 (line 32) and falls into the -1 case, which frees the record (line 71). The slot type is not restored on this path.",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent0x85.c:32"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "enabled && !in_world",
+      "src": "he_RunEvent0x85.c:36",
+      "doc": "The world view is not shown yet, so the tour keeps waiting."
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "tick",
+      "guard": "enabled && in_world",
+      "actions": [
+        "slot_type = 5"
+      ],
+      "src": "he_RunEvent0x85.c:38",
+      "doc": "The world view is up: the dynasty slot is switched to type 5 and the tour of buildings begins."
+    },
+    {
+      "from": "s1",
+      "to": "s2",
+      "event": "tick",
+      "guard": "enabled && hour >= 0x16",
+      "src": "he_RunEvent0x85.c:43",
+      "doc": "It is hour 0x16 or later, so no more buildings are visited today."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "enabled && hour < 0x16",
+      "actions": [
+        "visits++"
+      ],
+      "doc": "The tour enters one random building of the dynasty, or the market. Collects up to 0x40 buildings of the dynasty plus gm_MarketEntity and picks one at random. With gm_RandomMod(4) != 0 and a non-market pick it enters at the building's primary slot or entry object, otherwise with -1.",
+      "calls": [
+        "gm_StartFilteredEntitySearch",
+        "gm_FindNextFilteredEntity",
+        "gm_RandomMod",
+        "gm_FindBuildingPrimarySlot",
+        "gm_SetupEntityQuery",
+        "d2_EnterBuildingObjekt"
+      ],
+      "src": "he_RunEvent0x85.c:63"
+    },
+    {
+      "from": "s2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "enabled",
+      "actions": [
+        "slot_type = 6"
+      ],
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunEvent0x85.c:68",
+      "doc": "The tour ends: the dynasty slot is switched to type 6 and the record is released."
+    }
+  ],
+  "notes": [
+    "GOLD 0x00568000, GOLDTL 0x005703b0 and GOLDDETL 0x00556370 are RELOC with the same size.",
+    "The purpose (a self-running tour, for example a demo mode) is inferred from the calls; the code gives no name. he_Event0x85Enabled is also read in gm_BeginPlayerTurn.c:316 and cut_birth_death_events.c:149.",
+    "Externally written -1 or -2 also free the record (he_RunEvent0x85.c:69); no writer was found in this slice.",
+    "he_StartEvent0x85 sets +0x52 to gm_GameTime with the short at +0x56 = 7 and +0x58 = 0 (he_StartEvent0x85.c:10)."
+  ]
+}

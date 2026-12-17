@@ -1,0 +1,472 @@
+{
+  "id": "action-0x6f-geliebte",
+  "title": "Geliebte (lover) relationship, kind 0x6f (HE_GELIEBTE)",
+  "level": 3,
+  "parent": "action-record-lifecycle",
+  "subsystem": "actions",
+  "kind": "fsm",
+  "summary": "Runs kind 0x6f, HE_GELIEBTE (lover). One record exists per relationship between the owner (+0xac) and the lover (+0xb0, marked with bit 0x800000 at +0x1c8). Every 24 hours the affair costs the owner f_b8 (2) action points and the day is counted. The detail dialog can end the affair (state 1) or use the lover for an action (state 3). The relationship ends when either party is gone.",
+  "stateVar": "((HE_ACTION_RECORD*) action)->action_state",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunAction0x6f.c",
+      "function": "he_RunAction0x6f",
+      "module": "GOLDTL",
+      "va": "0x00556b40",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
+      "function": "he_StartAllocGeliebte",
+      "module": "GOLDTL",
+      "va": "0x00556a20",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunGeliebteDetailDialog.c",
+      "function": "d2_RunGeliebteDetailDialog",
+      "module": "GOLDTL",
+      "va": "0x0059fa80",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "replica",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "flags & 4 (+0x78): this peer holds a replica and does not drive the action."
+    },
+    {
+      "name": "lover_found",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_LookupEntityRecordById(+0xb0) != 0."
+    },
+    {
+      "name": "lover_taken",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The lover already has bit 0x800000 at +0x1c8 when the action is created."
+    },
+    {
+      "name": "owner_alive",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Owner record (+0xac) found and its health byte is nonzero."
+    },
+    {
+      "name": "start_cmd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "cm_GetCommandStatus(pending_command_id) of the cm_SendSetHE(2) sent at creation: 0 pending, 1 done, 2 failed.",
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "pending",
+        "1": "done",
+        "2": "failed"
+      }
+    },
+    {
+      "name": "days",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "f_b4 (+0xb4): days the relationship has lasted.",
+      "min": 0
+    },
+    {
+      "name": "upkeep_days",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of days on which the affair has cost action points (f_b8 per day, set to 2 at creation)."
+    },
+    {
+      "name": "favor_penalty",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Favor change applied to the lover toward the owner by cm_RequestCopyEntityData when the affair ends."
+    }
+  ],
+  "events": [
+    {
+      "id": "create",
+      "label": "he_StartAllocGeliebte",
+      "doc": "Create handler, run once by he_CreateEventFromRequest."
+    },
+    {
+      "id": "tick",
+      "label": "he_RunDueActions dispatch",
+      "doc": "One call of the dispatch handler, made when gm_GameTime has passed due_time (+0x52)."
+    },
+    {
+      "id": "dismiss",
+      "label": "Dialog: end the affair",
+      "doc": "d2_RunGeliebteDetailDialog button A after the confirmation box: cm_SendSetHE(1)."
+    },
+    {
+      "id": "use-lover",
+      "label": "Dialog: send the lover against a target",
+      "doc": "d2_RunGeliebteDetailDialog button B with a picked target: cm_SendSetHE(3). Enabled once per day (f_bc < current day)."
+    },
+    {
+      "id": "cancel",
+      "label": "he_CancelInvalidBuildingAction",
+      "doc": "The owner entity slot no longer matches or is dead: the framework writes action_state = -2 and due_time = now before the next dispatch."
+    }
+  ],
+  "initial": "created",
+  "states": [
+    {
+      "id": "created",
+      "label": "Being created",
+      "doc": "The request for this action was accepted and its create handler is about to run once."
+    },
+    {
+      "id": "s2",
+      "label": "2 Starting",
+      "value": "2",
+      "doc": "Lover marked, favor +50, waiting for the cm_SendSetHE(2) command to complete."
+    },
+    {
+      "id": "s0",
+      "label": "0 Ongoing",
+      "value": "0",
+      "doc": "The two are a couple and the affair costs action points every day. due_time is the next daily charge."
+    },
+    {
+      "id": "s1",
+      "label": "1 Dismissed",
+      "value": "1",
+      "doc": "The player has ended the affair in the lover dialog and the lover is about to be let go. The dialog sets this state with due_time = now."
+    },
+    {
+      "id": "s3",
+      "label": "3 Lover used today",
+      "value": "3",
+      "doc": "The lover has been sent to work on someone's opinion and cannot be sent again today. Set by the dialog; f_bc holds the day."
+    },
+    {
+      "id": "sm1",
+      "label": "-1 Finished or cancelled",
+      "value": "-1",
+      "doc": "The affair is over. Set through cm_SendSetHE(-1). The next dispatch frees the record."
+    },
+    {
+      "id": "sm2",
+      "label": "-2 Owner invalid",
+      "value": "-2",
+      "doc": "The owner is gone or dead. The next dispatch releases the lover and lowers the lover's favor. Set by he_CancelInvalidBuildingAction."
+    },
+    {
+      "id": "freed",
+      "label": "Freed",
+      "doc": "Nothing of the affair is left except the changed favor. he_FreeAction cleared the record.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "created",
+      "to": "created",
+      "event": "create",
+      "guard": "replica",
+      "doc": "Replica: the create handler does nothing. The state arrives with cm_ExSetHE.",
+      "src": "he_StartAllocGeliebte.c:22"
+    },
+    {
+      "from": "created",
+      "to": "sm1",
+      "event": "create",
+      "guard": "!lover_found || lover_taken",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "he_StartAllocGeliebte.c:30",
+      "doc": "The chosen person is gone or is already somebody's lover, so no relationship starts."
+    },
+    {
+      "from": "created",
+      "to": "s2",
+      "event": "create",
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_RequestCopyEntityData",
+        "cm_SendSetHE"
+      ],
+      "doc": "The affair begins: the chosen person is now taken as a lover and likes the owner 50 points more. Sets bit 0x800000 on the lover, favor +0x32, days f_b4 = 0, daily upkeep f_b8 = 2, day of last use f_bc = -1.",
+      "src": "he_StartAllocGeliebte.c:44"
+    },
+    {
+      "from": "sm1",
+      "to": "freed",
+      "event": "tick",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x6f.c:29",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "guard": "replica",
+      "calls": [
+        "he_FreeAction"
+      ],
+      "src": "he_RunAction0x6f.c:34",
+      "doc": "The action is over. Its record is released and the slot can be reused."
+    },
+    {
+      "from": "sm2",
+      "to": "freed",
+      "event": "tick",
+      "actions": [
+        "favor_penalty = (-8 - days) * 5"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_RequestCopyEntityData",
+        "he_FreeAction"
+      ],
+      "doc": "Owner invalid: clear the lover bit and, if the owner record still exists, apply the favor penalty.",
+      "src": "he_RunAction0x6f.c:48"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAction0x6f.c:52",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s1",
+      "to": "s1",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAction0x6f.c:52",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAction0x6f.c:52",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s3",
+      "to": "s3",
+      "event": "tick",
+      "guard": "replica",
+      "src": "he_RunAction0x6f.c:52",
+      "doc": "This peer only mirrors the action. It waits for the driving peer to announce the next state."
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!lover_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:56",
+      "doc": "The lover no longer exists (died or left the game). The relationship ends."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!lover_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:56",
+      "doc": "The lover no longer exists (died or left the game). The relationship ends."
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!lover_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:56",
+      "doc": "The lover no longer exists (died or left the game). The relationship ends."
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!lover_found",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:56",
+      "doc": "The lover no longer exists (died or left the game). The relationship ends."
+    },
+    {
+      "from": "s2",
+      "to": "s2",
+      "event": "tick",
+      "guard": "start_cmd == 0",
+      "src": "he_RunAction0x6f.c:62",
+      "doc": "The network command that announced the new relationship has not completed yet."
+    },
+    {
+      "from": "s2",
+      "to": "s0",
+      "event": "tick",
+      "guard": "start_cmd == 1",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:66",
+      "doc": "All peers know about the relationship. From now on it costs action points every day."
+    },
+    {
+      "from": "s2",
+      "to": "sm1",
+      "event": "tick",
+      "calls": [
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "The other peers could not be told about the affair, so it ends before it starts. The cm_SendSetHE(2) command failed (status 2); cm_SendSetHE(-1) follows, due in 2 minutes.",
+      "src": "he_RunAction0x6f.c:71"
+    },
+    {
+      "from": "s0",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!owner_alive",
+      "calls": [
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Owner gone or dead: clear the lover bit and end.",
+      "src": "he_RunAction0x6f.c:107"
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!owner_alive",
+      "calls": [
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:107",
+      "doc": "The owner of the relationship died or is gone. The lover is released from the relationship."
+    },
+    {
+      "from": "s3",
+      "to": "sm1",
+      "event": "tick",
+      "guard": "!owner_alive",
+      "calls": [
+        "cm_RequestChangeBits",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "src": "he_RunAction0x6f.c:107",
+      "doc": "The owner of the relationship died or is gone. The lover is released from the relationship."
+    },
+    {
+      "from": "s1",
+      "to": "sm1",
+      "event": "tick",
+      "actions": [
+        "favor_penalty = (-2 - days) * 5"
+      ],
+      "calls": [
+        "cm_RequestChangeBits",
+        "cm_RequestCopyEntityData",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Dismissed: clear the lover bit, apply the favor penalty, end 2 minutes later.",
+      "src": "he_RunAction0x6f.c:85"
+    },
+    {
+      "from": "s3",
+      "to": "s0",
+      "event": "tick",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "doc": "Back to ongoing with due_time = now, so the daily branch runs on the next dispatch.",
+      "src": "he_RunAction0x6f.c:90"
+    },
+    {
+      "from": "s0",
+      "to": "s0",
+      "event": "tick",
+      "actions": [
+        "days++",
+        "upkeep_days++"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "he_RegisterApEvent",
+        "gm_AddTime",
+        "cm_SendSetHE"
+      ],
+      "doc": "Text 0xb4 or 0xb5 by the lover's gender, he_RegisterApEvent books a loss of f_b8 action points, next due in 24 hours.",
+      "src": "he_RunAction0x6f.c:102"
+    },
+    {
+      "from": "s0",
+      "to": "s1",
+      "event": "dismiss",
+      "calls": [
+        "cm_SendSetHE"
+      ],
+      "src": "d2_RunGeliebteDetailDialog.c:114",
+      "doc": "The player confirmed in the lover dialog that the affair is over."
+    },
+    {
+      "from": "s0",
+      "to": "s3",
+      "event": "use-lover",
+      "calls": [
+        "cm_SendSetHE",
+        "gm_ModifyHealth",
+        "cm_RequestCopyEntityData"
+      ],
+      "src": "d2_RunGeliebteDetailDialog.c:139",
+      "doc": "The player sent the lover to work on another person's opinion. It costs the player 2 action points and can be done once per day."
+    },
+    {
+      "from": "*",
+      "to": "sm2",
+      "event": "cancel",
+      "doc": "The owner of the affair is gone or dead. Kind 0x6f is in the list of kinds that are also cancelled when the owner's health is <= 0.",
+      "src": "he_CancelInvalidBuildingAction.c:74"
+    }
+  ],
+  "notes": [
+    "State 3 falls through the generic branch at he_RunAction0x6f.c:88 only; while the record is in state 3 the same dispatch that resets it to 0 does not charge upkeep. Because line 89 sets due_time to now, the upkeep branch then runs on the next tick, so using the lover brings the next daily charge forward.",
+    "The dialog code after cm_SendSetHE(3) (d2_RunGeliebteDetailDialog.c:140 onward) was read only as far as the favor transfer call; its exact effect on the target is not modelled.",
+    "he_ClearEntityActions.c:37 also walks kind 0x6f records; it was not read for this machine."
+  ]
+}

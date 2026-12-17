@@ -1,0 +1,291 @@
+{
+  "id": "ui-d2-meisterpruefung-dialog",
+  "title": "Meisterpruefung dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal dialog for the Meisterpruefung (master examination) at the residence. On entry it picks one of four pages from the pending action search, the completion grade and the rank. Confirm is only handled when the grade is at least 1.0: it costs 4 action points (slot field +0x194), then sends action type 0x26, HE_MEISTER_BESTANDEN (master exam passed), and closes. So the examination cannot be failed here: the action delivers the diploma 2 hours later.",
+  "sources": [
+    {
+      "function": "d2_RunMeisterpruefungDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunMeisterpruefungDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005a02b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "exam_pending",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(2, 2, local slot, 0, 0x26) found a passed exam whose diploma is still on its way."
+    },
+    {
+      "name": "grade_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CalcActionCompletionTime(local slot) is at least 1.0."
+    },
+    {
+      "name": "rank",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 1,
+      "max": 8,
+      "doc": "gm_GetOppositeStatIndex(occupation_code) + 1. 7 and above means no further title."
+    },
+    {
+      "name": "points_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The player has at least 4 action points (slot field +0x194)."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 after it is set."
+    },
+    {
+      "name": "page",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "offer, text 0x15bf",
+        "2": "exam already running, text 0x15bd",
+        "3": "top rank reached, text 0x15be",
+        "4": "progress gauge, text 0x15bc"
+      },
+      "doc": "Page chosen on entry."
+    },
+    {
+      "name": "sent",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Action 0x26 (HE_MEISTER_BESTANDEN, the diploma) was sent."
+    },
+    {
+      "name": "warned",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "Message box with text 0x74 was shown because action points are missing."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunMeisterpruefungDialog()",
+      "doc": "The game calls this function to open the screen."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the common way to dismiss a dialog. io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "confirm",
+      "label": "Button action 2",
+      "doc": "MEISTER_CONFIRM_ACTION. GOLD uses action 0."
+    },
+    {
+      "id": "cancel",
+      "label": "Button action 1",
+      "doc": "The player presses the decline button."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the modal frame loop: the game draws a frame, reads input and reports whether the dialog should go on. One pass of the modal frame loop."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The screen is not open. The player has not triggered it yet."
+    },
+    {
+      "id": "select",
+      "label": "Select page",
+      "kind": "choice",
+      "doc": "The game decides which of four texts fits the player's career progress."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player reads the examination text and can confirm, cancel or dismiss. Form locations\\wohnsitz\\meisterpruefung, frame mask 0x677c7."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and the camera returns to normal play. d2_DestroyForm and d3_EndCameraAndUiMode."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "select",
+      "event": "enter",
+      "actions": [
+        "page = 0",
+        "sent = 0",
+        "warned = 0",
+        "close_requested = 0"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:61",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows",
+        "gm_CalcActionCompletionTime",
+        "he_StartHandlungSearch"
+      ],
+      "doc": "The player asks about the Meisterpruefung (master examination) at home."
+    },
+    {
+      "from": "select",
+      "to": "open",
+      "guard": "!exam_pending && grade_ok && rank <= 6",
+      "actions": [
+        "page = 1"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:70",
+      "doc": "The player has enough experience for the next title. The dialog offers to take the examination. Text 0x15c0 is added when the rank is odd."
+    },
+    {
+      "from": "select",
+      "to": "open",
+      "guard": "exam_pending",
+      "actions": [
+        "page = 2"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:83",
+      "doc": "An examination is already scheduled. The dialog only reminds the player."
+    },
+    {
+      "from": "select",
+      "to": "open",
+      "guard": "rank >= 7",
+      "actions": [
+        "page = 3"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:96",
+      "doc": "The player already holds the highest title. The dialog says no further examination exists."
+    },
+    {
+      "from": "select",
+      "to": "open",
+      "actions": [
+        "page = 4"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:103",
+      "calls": [
+        "d2_AddWindowValueGauge",
+        "d2_SetElementValue"
+      ],
+      "doc": "The player is not ready yet. A gauge shows how far the experience has come. Gauge shows grade * 100."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "grade_ok && !points_ok",
+      "actions": [
+        "warned = 1"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:123",
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The player confirms but lacks the 4 action points the examination costs (field +0x194). A warning box appears."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "guard": "grade_ok",
+      "actions": [
+        "sent = 1",
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:128",
+      "calls": [
+        "gm_ModifyHealth",
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The player registers for the examination. 4 action points are deducted and the diploma action (type 0x26) is scheduled 2 hours ahead. gm_ModifyHealth(entity, -4), packet type 0x26 with time now plus 2 hours in field +0x28."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "confirm",
+      "src": "d2_RunMeisterpruefungDialog.c:121",
+      "doc": "The confirm button does nothing because the player is not ready. Ignored while the grade is below 1.0."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "guard": "grade_ok",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:141",
+      "doc": "The player declines the examination."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "cancel",
+      "src": "d2_RunMeisterpruefungDialog.c:121",
+      "doc": "The cancel button does nothing because the player is not ready. Only a right click closes. Ignored while the grade is below 1.0."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "d2_RunMeisterpruefungDialog.c:145",
+      "doc": "The player right clicks to dismiss the dialog. Nothing is sent; the loop ends on the next frame."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "d2_RunMeisterpruefungDialog.c:149",
+      "calls": [
+        "d2_DestroyForm",
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The frame loop sees the close request and ends. The form is removed and the player is back in the game view."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "d2_RunMeisterpruefungDialog.c:120",
+      "doc": "A frame passes with no close request. The dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "The button handling does not look at the page. With a pending exam and a grade of at least 1.0 the confirm action still sends a second action 0x26.",
+    "GOLD (0x005970d0, 1296 bytes) is SIZE_MISMATCH against this C body and was not read. The C macros say GOLD confirms on button action 0 and uses d2_AddWindowSlider. The machine describes GOLDTL and GOLDDETL (RELOC)."
+  ]
+}

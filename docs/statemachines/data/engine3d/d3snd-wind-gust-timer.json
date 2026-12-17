@@ -1,0 +1,146 @@
+{
+  "id": "d3snd-wind-gust-timer",
+  "title": "Wind gust timer",
+  "level": 4,
+  "parent": "d3snd-rain-sound-tier",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "A timer inside the rain sound update that plays a single wind gust (Boehe) now and then. The waiting time comes from a per-season table and shrinks while it rains. When the timer runs out a random roll against a per-season probability decides whether a gust is heard, and heavier rain allows the stronger gust samples.",
+  "stateVar": "d3snd_WindGustLastTick",
+  "sources": [
+    {
+      "function": "d3snd_UpdateRainSoundTier",
+      "file": "src/Develop/Units/d3/d3snd_UpdateRainSoundTier.c",
+      "module": "GOLDTL",
+      "va": "0x004c0cd0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "dt",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 0,
+      "doc": "Time added per tick, in the unit gm_GameTicks * 13."
+    },
+    {
+      "name": "interval",
+      "role": "input",
+      "type": "int",
+      "init": 5000,
+      "min": 0,
+      "doc": "Season entry of the interval table (int after d3snd_WindSoundVol, stride 3 words)."
+    },
+    {
+      "name": "scaled",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Rain drop count * 8. It is added to the elapsed time, so rain shortens the wait."
+    },
+    {
+      "name": "roll",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "probability[season] + rand() / 32767 > 1."
+    },
+    {
+      "name": "rnd",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "doc": "Random number from rand() that picks which gust sample is heard."
+    },
+    {
+      "name": "elapsed",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "gm_GameTicks * 13 minus d3snd_WindGustLastTick."
+    },
+    {
+      "name": "gust",
+      "role": "output",
+      "type": "int",
+      "init": -1,
+      "values": {
+        "-1": "none",
+        "0": "Boehe_Leicht_s",
+        "1": "Boehe_Mittel_s",
+        "2": "Boehe_Stark_s"
+      },
+      "doc": "Index of the gust sample played last."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "rain sound update",
+      "doc": "One enabled call of d3snd_UpdateRainSoundTier in an unchanged season."
+    }
+  ],
+  "initial": "waiting",
+  "states": [
+    {
+      "id": "waiting",
+      "label": "Waiting",
+      "doc": "No gust is due. The timer runs."
+    },
+    {
+      "id": "gust",
+      "label": "Gust played",
+      "doc": "The timer ran out and the roll succeeded: one gust sample was started at the season's volume."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "gust",
+      "event": "tick",
+      "guard": "elapsed + dt + scaled >= interval && roll",
+      "actions": [
+        "elapsed = 0",
+        "gust = scaled > 0x28a ? rnd % 3 : (scaled > 0xfa ? rnd % 2 : 0)"
+      ],
+      "calls": [
+        "rand",
+        "sb_PlayVoice"
+      ],
+      "doc": "A gust blows. In dry or light weather it is always the light gust, with more rain a medium one may be picked, and above 650 (scaled) also the strong one.",
+      "src": "d3snd_UpdateRainSoundTier.c:399"
+    },
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "tick",
+      "guard": "elapsed + dt + scaled >= interval",
+      "actions": [
+        "elapsed = 0"
+      ],
+      "calls": [
+        "rand"
+      ],
+      "doc": "The timer ran out but the roll failed, so it stays quiet and the wait starts again.",
+      "src": "d3snd_UpdateRainSoundTier.c:398"
+    },
+    {
+      "from": "*",
+      "to": "waiting",
+      "event": "tick",
+      "actions": [
+        "elapsed = elapsed + dt"
+      ],
+      "doc": "It is not yet time for a gust; the wait goes on.",
+      "src": "d3snd_UpdateRainSoundTier.c:395"
+    }
+  ],
+  "notes": [
+    "Volume = volume[season] * 127. Probability, volume and interval are three consecutive words per season around the symbol d3snd_WindSoundVol.",
+    "The three sample names are 50 byte slots in d3snd_WindNames. Boehe is the German word for gust."
+  ]
+}

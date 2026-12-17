@@ -1,0 +1,129 @@
+{
+  "id": "amt-zunft-privilege-used-flags",
+  "title": "Used marks of the guild privileges",
+  "level": 4,
+  "parent": "amt-zunft-privileges",
+  "subsystem": "offices",
+  "kind": "flags",
+  "summary": "Three bits in the character dword at +0x1c8 record that a guild privilege was used. Each execution function sets its bit through a change bits command and the matching check refuses while the bit is set.",
+  "stateVar": "entity dword +0x1c8, bits 0x4000000, 0x8000000, 0x10000000",
+  "sources": [
+    {
+      "function": "gm_ExecZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb3e0",
+      "status": "RELOC"
+    },
+    {
+      "function": "gm_ExecZunftAufruhr",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb780",
+      "status": "RELOC"
+    },
+    {
+      "function": "amt_HandleOfficeAction",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eba60",
+      "status": "RELOC"
+    },
+    {
+      "function": "gm_CheckZunftPreismanipulation",
+      "file": "src/Develop/DieGildeAddOn/game/aemter.c",
+      "basis": "source",
+      "module": "GOLDTL",
+      "va": "0x004eb220",
+      "status": "EXACT"
+    }
+  ],
+  "variables": [
+    {
+      "name": "bits",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Bits 0x4000000, 0x8000000 and 0x10000000 of the dword at +0x1c8."
+    }
+  ],
+  "events": [
+    {
+      "id": "use-tier1",
+      "label": "gm_ExecZunftPreismanipulation() succeeds",
+      "doc": "Price manipulation changed at least one market price."
+    },
+    {
+      "id": "use-tier2",
+      "label": "gm_ExecZunftAufruhr() succeeds",
+      "doc": "The unrest was paid and carried out."
+    },
+    {
+      "id": "use-tier3",
+      "label": "amt_HandleOfficeAction() runs",
+      "doc": "The office intrigue was attempted, with or without success."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "No privilege used",
+      "value": "0",
+      "doc": "All three privileges pass the used test."
+    },
+    {
+      "id": "used",
+      "label": "At least one privilege used",
+      "doc": "The check of each marked tier returns -1 and its menu entry is blocked."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-tier1",
+      "actions": [
+        "bits |= 0x4000000"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "Price manipulation is marked as used for this character.",
+      "src": "aemter.c:4605"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-tier2",
+      "actions": [
+        "bits |= 0x8000000"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The unrest privilege is marked as used for this character.",
+      "src": "aemter.c:4683"
+    },
+    {
+      "from": "*",
+      "to": "used",
+      "event": "use-tier3",
+      "actions": [
+        "bits |= 0x10000000"
+      ],
+      "calls": [
+        "cm_RequestChangeBits"
+      ],
+      "doc": "The office intrigue is marked as used, even when the attempt failed.",
+      "src": "aemter.c:4764"
+    }
+  ],
+  "notes": [
+    "The code that clears these bits was not found. A search of the sources for a change bits command or mask with these values on +0x1c8 found only the three setters. The reset period is unknown.",
+    "Other bits of +0x1c8 belong to other features (0x40000 marriage, 0x400 duel, 0x4000 citizenship) and are not part of this machine."
+  ]
+}

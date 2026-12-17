@@ -1,0 +1,491 @@
+[
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenBeichteDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beichte-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenBlutracheDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-blutrache-order-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenFileSelector.c",
+    "verdict": "machine",
+    "machine": "ui-d2-file-selector"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-friedhof-fog-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenPlayerStats.c",
+    "verdict": "machine",
+    "machine": "ui-d2-player-stats-tabs"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenRathausGebInfo.c",
+    "verdict": "machine",
+    "machine": "ui-d2-rathaus-geb-info"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenRaubzugDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-raubzug-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenSeanceDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-seance-price-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTargetPicker.c",
+    "verdict": "machine",
+    "machine": "ui-d2-target-picker"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenDuelTargetPicker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-picker",
+    "reason": "Fills the query record and calls d2_OpenTargetPicker with a callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenPaymentTargetPicker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-picker",
+    "reason": "Fills the query record and calls d2_OpenTargetPicker with a callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenSpionageTargetPicker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-picker",
+    "reason": "Fills the query record and calls d2_OpenTargetPicker with a callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenStraftatAccusePicker.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-target-picker",
+    "reason": "Fills the query record and calls d2_OpenTargetPicker with a callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-taschendiebstahl-order-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenAngriffDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-taschendiebstahl-order-dialog",
+    "reason": "Launches the city map picker with d2_OpenTaschendiebstahlDialog as callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTradeSearch.c",
+    "verdict": "machine",
+    "machine": "ui-d2-trade-search"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-verhoer-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PromptSoeldnerAmountDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-soeldner-amount-prompt"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAblassDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-ablass-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-action-0x35-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-active-history-mission-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAdvancedGfxOptionsDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-advanced-gfx-options-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAlchemistMenu.c",
+    "verdict": "machine",
+    "machine": "ui-d2-alchemist-menu"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAlchemistCreatureHud.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-alchemist-menu",
+    "reason": "Second hotspot loop of the alchemist building, documented in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-alchemistry-workshop-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAlchemyDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-alchemy-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-altern-lassen-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAmtChamberMenu.c",
+    "verdict": "machine",
+    "machine": "ui-d2-amt-chamber-menu"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAmtCandidatesMenu.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-amt-chamber-menu",
+    "reason": "Calls the menu with d2_RunAmtCandidatesDialog as callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTagesordnungDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-amt-chamber-menu",
+    "reason": "Calls the menu with d2_RunTagesordnungDialog as callback."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAmtCandidatesDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-amt-candidates-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunAmtsbewerbungDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-amtsbewerbung-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBankContactMenu.c",
+    "verdict": "machine",
+    "machine": "ui-d2-bank-contact-menu"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeatupDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beatup-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeichtstuhlMenu.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beichtstuhl-menu"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beweise-sichten-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeweiseSichtenAltDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-beweise-sichten-dialog",
+    "reason": "Variant with trial mode 1, differences are in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsTrialDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beweise-details-trial-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeweiseDetailsAltTrialDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-beweise-details-trial-dialog",
+    "reason": "Variant that returns the trial result, differences are in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBeweiseFaelschenDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-beweise-faelschen-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-blutrache-curse-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_Open.c",
+    "verdict": "machine",
+    "machine": "ui-d2-open-init"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LockSurface.c",
+    "verdict": "machine",
+    "machine": "ui-d2-surface-lock"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_UnlockSurface.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-surface-lock",
+    "reason": "Clears the ready flag that d2_LockSurface sets."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c",
+    "verdict": "machine",
+    "machine": "ui-d2-info-panel-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenPersonInfoPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-info-panel-open",
+    "reason": "Fills the info panel slot with the person panel."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTransporterInfoPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-info-panel-open",
+    "reason": "Fills the info panel slot with the cart panel."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_DestroySelectionPanel.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-info-panel-open",
+    "reason": "Empties the info panel slot."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenPlayerBar.c",
+    "verdict": "machine",
+    "machine": "ui-d2-player-bar-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenBook.c",
+    "verdict": "machine",
+    "machine": "ui-d2-book-lifecycle"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenPokerDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-poker-dialog-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenDependencyDiagram.c",
+    "verdict": "machine",
+    "machine": "ui-d2-dependency-diagram-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c",
+    "verdict": "machine",
+    "machine": "ui-d2-entity-status-popup-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenInputIcon.c",
+    "verdict": "machine",
+    "machine": "ui-d2-input-field-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenMarktstandPanel.c",
+    "verdict": "machine",
+    "machine": "ui-d2-marktstand-panel"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenContactEinkaufPanel.c",
+    "verdict": "machine",
+    "machine": "ui-d2-contact-einkauf-hotspot"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenDunkleEcke.c",
+    "verdict": "machine",
+    "machine": "ui-d2-dunkle-ecke-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenStammtischDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-stammtisch-open"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenRazziaDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-city-map-order-launcher"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-city-map-order-launcher",
+    "reason": "Same launch pattern with map mode 4, differences are in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenFriedhofGehilfenDialog.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-city-map-order-launcher",
+    "reason": "Same launch pattern with the graveyard picker, differences are in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PositionControl.c",
+    "verdict": "machine",
+    "machine": "ui-d2-position-control"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_MoveElement.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-position-control",
+    "reason": "GOLD body of the same control move routine."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_Plot.c",
+    "verdict": "machine",
+    "machine": "ui-d2-plot-brush"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTutorialMainDialog.c",
+    "verdict": "machine",
+    "machine": "ui-d2-tutorial-main-dialog"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PollTutorialVoiceDone.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-tutorial-main-dialog",
+    "reason": "Poll half of the open and wait protocol."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTutorialProgress.c",
+    "verdict": "stateless",
+    "reason": "Loads the form tutorial\\progress, centers it and adds one gauge of 400 steps. No branch and no state besides the two stored ids."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateBookActionGauge.c",
+    "verdict": "machine",
+    "machine": "ui-d2-book-action-gauge"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateHireCandidateRows.c",
+    "verdict": "machine",
+    "machine": "ui-d2-hire-candidate-rows"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c",
+    "verdict": "machine",
+    "machine": "ui-d2-save-slot-list"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ProcessMouseInput.c",
+    "verdict": "machine",
+    "machine": "ui-d2-mouse-click-dispatch"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderAllElements.c",
+    "verdict": "machine",
+    "machine": "ui-d2-render-element-kinds"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderFormToTextures.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-render-element-kinds",
+    "reason": "Same kind switch for drawing a form into book page textures, differences are in the notes."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderMarkupText.c",
+    "verdict": "machine",
+    "machine": "ui-d2-markup-text-escapes"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderMarkupLine.c",
+    "verdict": "machine",
+    "machine": "ui-d2-markup-line-tokens"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderProduktionStockRows.c",
+    "verdict": "machine",
+    "machine": "ui-d2-produktion-stock-row-icon"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenWorkerRosterBook.c",
+    "verdict": "machine",
+    "machine": "ui-d2-worker-roster-book"
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenMessageBox.c",
+    "verdict": "lookup",
+    "reason": "Maps flag bit 0x10 or 0x20 to one of three message box form names and loads that form. No state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c",
+    "verdict": "lookup",
+    "reason": "Decodes one pixel by a switch on the surface bit depth (15/16, 24, 32). Pure mapping from pixel format to RGB."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LayoutScrolledItemDialog.c",
+    "verdict": "stateless",
+    "reason": "GOLD layout helper: returns 0 for an empty list, else places the n item rows in one loop and returns 1. No retained state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LeaveAnimationSlotsUnchanged.c",
+    "verdict": "stateless",
+    "reason": "One byte function that only returns."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LeaveDebugCountersUnchanged.c",
+    "verdict": "stateless",
+    "reason": "One byte function that only returns."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LeaveRenderSurfaceUnchanged.c",
+    "verdict": "stateless",
+    "reason": "One byte function that only returns."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_LeaveSpriteStateUnchanged.c",
+    "verdict": "stateless",
+    "reason": "One byte function that only returns."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenForm.c",
+    "verdict": "stateless",
+    "reason": "Loads a form by name, centers it when the load worked and returns its id. No state is kept."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenLagerTradeMode2.c",
+    "verdict": "stateless",
+    "reason": "One line wrapper: d2_RunTradeInventoryPanel(p, 2)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenShopTradePanel.c",
+    "verdict": "stateless",
+    "reason": "One line wrapper: d2_RunTradeInventoryPanel(p, 4)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenTransportPanel.c",
+    "verdict": "stateless",
+    "reason": "One line wrapper: d2_RunTradeInventoryPanel(obj, 1)."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenProduktionDialog.c",
+    "verdict": "stateless",
+    "reason": "One line wrapper: returns d2_RunProduktionDialog()."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenEntityPicker.c",
+    "verdict": "stateless",
+    "reason": "Fills a query record (flags 0x204, caps 6, person type mask and filter) and calls d2_ShowTabbedSelectionDialog. No branch and no retained state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_OpenObjektUpgradeTooltip.c",
+    "verdict": "stateless",
+    "reason": "Builds the tooltip window for one upgrade object in a single pass (position clamp, text choice by selection and component kind). Returns the form id, keeps no state."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PollRadioSlotControl.c",
+    "verdict": "stateless",
+    "reason": "One line wrapper: d2_GetControlValue(*p), result unused."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_PollRadioSlots.c",
+    "verdict": "stateless",
+    "reason": "Loops over the eight radio slots and polls each used one. Keeps no state of its own."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/d2_RenderWrappedText.c",
+    "verdict": "stateless",
+    "reason": "GOLD word wrap renderer (STUB in C, native 0x0046f190 skimmed). One call draws one text block. Flag bits select box, alignment and draw routine, nothing is kept between calls."
+  }
+]

@@ -1,0 +1,92 @@
+{
+  "id": "ui-d2-card-game-bet-gauge",
+  "title": "Card game bet gauge",
+  "level": 4,
+  "parent": "ui-d2-card-game-dialog",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "The slider with which the player sets a bet in the tavern card game. It is created the first time it is asked for and only made visible afterwards.",
+  "stateVar": "d2_CardGameBetGaugeId",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_UpdateCardGameBetGauge.c",
+      "function": "d2_UpdateCardGameBetGauge",
+      "module": "GOLDTL",
+      "va": "0x005e6d10",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "show",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Argument: nonzero asks for the gauge."
+    }
+  ],
+  "events": [
+    {
+      "id": "update",
+      "label": "d2_UpdateCardGameBetGauge(show)",
+      "doc": "The card game dialog reaches a betting step."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No gauge",
+      "doc": "d2_CardGameBetGaugeId is -1."
+    },
+    {
+      "id": "exists",
+      "label": "Gauge exists",
+      "doc": "The gauge element exists in window part 5 of the card game form. Its range runs from the minimum bet (g_776644) to the maximum (g_776648), both converted to the town's currency units."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "none",
+      "to": "exists",
+      "event": "update",
+      "guard": "show",
+      "calls": [
+        "d2_SetForm",
+        "d2_AddWindowValueGauge",
+        "gm_AmountToUnits",
+        "d2_SetElementValue"
+      ],
+      "doc": "The gauge is created and set to the minimum bet.",
+      "src": "d2_UpdateCardGameBetGauge.c:21"
+    },
+    {
+      "from": "exists",
+      "to": "exists",
+      "event": "update",
+      "guard": "show",
+      "calls": [
+        "d2_SetSlotVisibility"
+      ],
+      "doc": "The existing gauge is made visible.",
+      "src": "d2_UpdateCardGameBetGauge.c:40"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "update",
+      "doc": "The bet slider is not needed and does not exist yet. A call with 0 does nothing.",
+      "src": "d2_UpdateCardGameBetGauge.c:18"
+    },
+    {
+      "from": "exists",
+      "to": "exists",
+      "event": "update",
+      "doc": "A call with 0 does nothing; this function never hides the gauge.",
+      "src": "d2_UpdateCardGameBetGauge.c:18"
+    }
+  ],
+  "notes": [
+    "Who resets d2_CardGameBetGaugeId to -1 was not traced."
+  ]
+}

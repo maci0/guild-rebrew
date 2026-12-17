@@ -1,0 +1,137 @@
+[
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchAlchemistCommand.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_DispatchCommand.c",
+    "verdict": "machine",
+    "machine": "alchemy-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_FindRecipePrototypeByKey.c",
+    "verdict": "lookup",
+    "reason": "Read in full. ahm_FindRecipePrototypeByKey is a linear search of the recipe table by object id. ahm_CalcRecipeScore and ahm_CalcWorkshopOutputScore compute a score from the four essences and the recipe bonus floats. Nothing is stored and nothing is dispatched."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_GetCommandPayloadSize.c",
+    "verdict": "machine",
+    "machine": "command-payload-size"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_HandleFireCommand.c",
+    "verdict": "part-of",
+    "machine": "alchemy-lab-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_alchemy_recipe_state.c",
+    "verdict": "machine",
+    "machine": "alchemy-candidate-deal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/alchemistry_logic.c",
+    "verdict": "machine",
+    "machine": "alchemy-lab-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c",
+    "verdict": "machine",
+    "machine": "graveyard-round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_UpdateBuildingVegetation.c",
+    "verdict": "machine",
+    "machine": "bauplatz-vegetation-visibility"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+    "verdict": "machine",
+    "machine": "game-pause-loop"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+    "verdict": "machine",
+    "machine": "graveyard-plot-lifecycle"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_SetMatchingSlotValue.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_AccumulateClampedValue.c",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_CalcResearchStep.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_HasRecipeSlotCapacity.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_UnlockSlotRecipe.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_RequestSetMatchingSlotValue.c",
+    "verdict": "part-of",
+    "machine": "alchemy-recipe-slot"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_RequestApplyColorComponent.c",
+    "verdict": "part-of",
+    "machine": "alchemy-essence-component"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_DealPlayerPrototypes.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/ahm_ClearDrawSlot.c",
+    "verdict": "part-of",
+    "machine": "alchemy-candidate-deal"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/alchemy_command_tags.h",
+    "verdict": "part-of",
+    "machine": "alchemy-command-dispatch"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/command/command_ids.h",
+    "verdict": "part-of",
+    "machine": "command-payload-size"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gv_SendSetGraveOwner.c",
+    "verdict": "part-of",
+    "machine": "graveyard-plot-round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gv_SendExtendProductionTime.c",
+    "verdict": "part-of",
+    "machine": "graveyard-plot-round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/gv_SendSpawnEntities.c",
+    "verdict": "part-of",
+    "machine": "graveyard-round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/he_NotifyContractDefault.c",
+    "verdict": "part-of",
+    "machine": "graveyard-round-update"
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/lc_SetVegetationVisible.c",
+    "verdict": "part-of",
+    "machine": "bauplatz-vegetation-visibility"
+  }
+]

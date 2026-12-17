@@ -1,0 +1,408 @@
+{
+  "id": "ai-start-handle-grave",
+  "title": "AI method 0x3e Handle Grave (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x3e: buy or upgrade a family grave. In its time slot the entity either upgrades its existing grave to a better free slot or, when old enough, buys a first grave on a random graveyard, each within 22% of the treasury.",
+  "sources": [
+    {
+      "function": "ai_StartHandleGrave",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartHandleGrave.c",
+      "module": "GOLDTL",
+      "va": "0x0048fe70",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "a0",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "First argument (parent method id). Must be 0."
+    },
+    {
+      "name": "x50_7fff",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity word +0x50 == 0x7fff."
+    },
+    {
+      "name": "slot_match",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "game hour % 6 == entity id % 6 and game time % 3 == entity id % 3."
+    },
+    {
+      "name": "partner_blocks",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Entity is not kind 5 and the record at +0x5c is kind 5, or has byte +9 == 0 and gm_IsNpcEntityState != 0."
+    },
+    {
+      "name": "graveyards",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "doc": "Number of category 0x1d buildings without flag 1 at +0x5a seen before the scan stops (at most 8 kept)."
+    },
+    {
+      "name": "grave_grade",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 3,
+      "doc": "Grade of the entity's existing grave slot, -1 when it has none."
+    },
+    {
+      "name": "better_grade",
+      "role": "input",
+      "type": "int",
+      "init": 3,
+      "min": 0,
+      "max": 3,
+      "doc": "Highest grade above the current one (3 downwards) with a free slot on that graveyard, 0 when none."
+    },
+    {
+      "name": "age",
+      "role": "input",
+      "type": "int",
+      "init": 40,
+      "doc": "Entity word +0xa."
+    },
+    {
+      "name": "rnd8",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 7,
+      "doc": "gm_RandomMod(8)."
+    },
+    {
+      "name": "free_slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The random graveyard has a free grave slot."
+    },
+    {
+      "name": "price",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "doc": "gv_CalcGraveUpgradePrice or gv_CalcGravePrice result."
+    },
+    {
+      "name": "treasury",
+      "role": "input",
+      "type": "int",
+      "init": 20000,
+      "doc": "gm_GetSeasonTreasury(entity, active town)."
+    },
+    {
+      "name": "op",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "5": "upgrade grave",
+        "4": "buy grave"
+      },
+      "doc": "Value written to out1[4]."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartHandleGrave. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartHandleGrave()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-top",
+      "label": "Top-level call?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-x50",
+      "label": "Word +0x50 valid?",
+      "kind": "choice",
+      "doc": "Word +0x50 with value 0x7fff marks an entity that takes no part in family matters (exact meaning not established)."
+    },
+    {
+      "id": "c-slot",
+      "label": "Own time slot?",
+      "kind": "choice",
+      "doc": "Each entity thinks about graves only in the time slot given by its entity id."
+    },
+    {
+      "id": "c-partner",
+      "label": "Partner record allows it?",
+      "kind": "choice",
+      "doc": "For a person the partner record at +0x5c is checked: a kind 5 partner or a partner in an NPC state blocks the decision."
+    },
+    {
+      "id": "c-grave",
+      "label": "Existing grave?",
+      "kind": "choice",
+      "doc": "The graveyards (building category 0x1d) are searched for a grave that already belongs to the entity."
+    },
+    {
+      "id": "c-upgrade",
+      "label": "Better free slot?",
+      "kind": "choice",
+      "doc": "A family with a grave below the best grade looks for a free grave of a higher grade on the same graveyard."
+    },
+    {
+      "id": "c-first",
+      "label": "Free slot and affordable?",
+      "kind": "choice",
+      "doc": "A family without a grave buys one on a random graveyard when a slot is free and affordable."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x3e)",
+      "value": "0x3e",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartHandleGrave.c:17",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartHandleGrave.c:17",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-top",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartHandleGrave.c:17",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-top",
+      "to": "rejected",
+      "guard": "busy != 0 || a0 != 0",
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:29",
+      "doc": "Only the top-level decision loop may start this method. A nested request from another method is refused."
+    },
+    {
+      "from": "c-top",
+      "to": "c-x50",
+      "src": "ai_StartHandleGrave.c:29",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-x50",
+      "to": "rejected",
+      "guard": "x50_7fff",
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:35",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-x50",
+      "to": "c-slot",
+      "src": "ai_StartHandleGrave.c:35",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-slot",
+      "to": "rejected",
+      "guard": "!slot_match",
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:38",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-slot",
+      "to": "c-partner",
+      "src": "ai_StartHandleGrave.c:38",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-partner",
+      "to": "rejected",
+      "guard": "partner_blocks",
+      "calls": [
+        "gm_LookupEntityRecordById",
+        "gm_IsNpcEntityState"
+      ],
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:47",
+      "doc": "This test fails, so the action is not available to the actor this turn."
+    },
+    {
+      "from": "c-partner",
+      "to": "c-grave",
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "doc": "Scans the building table for graveyards and stops at the first one that holds a grave slot of the entity (gv_MatchEntityGraveyardSlot).",
+      "src": "ai_StartHandleGrave.c:61"
+    },
+    {
+      "from": "c-grave",
+      "to": "c-upgrade",
+      "guard": "grave_grade >= 0",
+      "src": "ai_StartHandleGrave.c:77",
+      "doc": "The family already owns a grave and considers a better one."
+    },
+    {
+      "from": "c-grave",
+      "to": "c-first",
+      "guard": "graveyards != 0 && rnd8 + age >= 0x23",
+      "calls": [
+        "gm_RandomMod"
+      ],
+      "src": "ai_StartHandleGrave.c:107",
+      "doc": "The family has no grave and the actor is old enough (age plus a random 0..7 reaches 35) to think about one."
+    },
+    {
+      "from": "c-grave",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:124",
+      "doc": "No grave, and no graveyard or the actor is still too young."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "grave_grade >= 3",
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:79",
+      "doc": "The grave already has the best grade."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "better_grade <= grave_grade",
+      "calls": [
+        "FindSlotEntryFiltered"
+      ],
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:124",
+      "doc": "No free grave of a higher grade exists there."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "rejected",
+      "guard": "treasury * 22 / 100 <= price",
+      "calls": [
+        "gv_CalcGraveUpgradePrice",
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:96",
+      "doc": "The upgrade costs more than 22% of the treasury allows."
+    },
+    {
+      "from": "c-upgrade",
+      "to": "selected",
+      "actions": [
+        "op = 5",
+        "ret = 0x3e"
+      ],
+      "calls": [
+        "gm_GetEntitySlotIndex"
+      ],
+      "returns": "0x3e",
+      "src": "ai_StartHandleGrave.c:98",
+      "doc": "The upgrade is affordable and is requested."
+    },
+    {
+      "from": "c-first",
+      "to": "rejected",
+      "guard": "!free_slot",
+      "calls": [
+        "gm_RandomMod",
+        "FindSlotEntryFiltered"
+      ],
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:124",
+      "doc": "The graveyard has no free grave."
+    },
+    {
+      "from": "c-first",
+      "to": "rejected",
+      "guard": "treasury * 22 / 100 < price",
+      "calls": [
+        "gv_CalcGravePrice",
+        "gm_GetSeasonTreasury"
+      ],
+      "returns": "0",
+      "src": "ai_StartHandleGrave.c:115",
+      "doc": "The grave costs more than 22% of the treasury."
+    },
+    {
+      "from": "c-first",
+      "to": "selected",
+      "actions": [
+        "op = 4",
+        "ret = 0x3e"
+      ],
+      "returns": "0x3e",
+      "src": "ai_StartHandleGrave.c:117",
+      "doc": "The grave is affordable and is requested."
+    }
+  ],
+  "notes": [
+    "ai_StartHandleGrave exists in GOLDTL and GOLDDETL only.",
+    "The upgrade path tolerates a price equal to the budget less than the buy path does: <= at line 95, < at line 114."
+  ]
+}

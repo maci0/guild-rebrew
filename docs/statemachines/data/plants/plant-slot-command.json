@@ -1,0 +1,220 @@
+{
+  "id": "plant-slot-command",
+  "title": "Plant slot command executor",
+  "level": 3,
+  "parent": "plant-slot-lifecycle",
+  "subsystem": "plants",
+  "kind": "dispatcher",
+  "summary": "plt_ExecutePlantSlotCommand applies one plant command record to the plant map of the target building. The mode byte (cmd+0x1c) and the owner field (cmd+0x1d) select between claim, release and plain set, and the result record gets status 1 (done) or 2 (failed).",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d3/plt_ExecutePlantSlotCommand.c",
+      "function": "plt_ExecutePlantSlotCommand",
+      "module": "GOLDTL",
+      "va": "0x004ca0c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "entity",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_StartFilteredEntitySearch(1, 1, cmd+0x14) found the building."
+    },
+    {
+      "name": "info",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "plt_FindPlantInfo(cmd+0x1a) found the plant type."
+    },
+    {
+      "name": "zone_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "plt_CheckZoneAvailability returned nonzero for the cell and footprint."
+    },
+    {
+      "name": "mode",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 255,
+      "doc": "What the command does with the plant (command byte +0x1c): 0 releases it or sets it without a worker, nonzero claims it for a worker."
+    },
+    {
+      "name": "cmd_owner",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Worker named in the command as owner of the plant (cmd+0x1d); -1 means none is named."
+    },
+    {
+      "name": "rec",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "plt_FindRecord found a used slot at the cell."
+    },
+    {
+      "name": "rec_owner",
+      "role": "input",
+      "type": "int",
+      "init": -1,
+      "doc": "Worker who owns the plant now (slot field +0x10)."
+    },
+    {
+      "name": "slot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "plt_SetPlantMapSlot found or created a plant entry for the map cell."
+    },
+    {
+      "name": "status",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "result[0]: 1 done, 2 failed. 0 here means the result was not written."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Function result. 1 only on the busy exit."
+    }
+  ],
+  "events": [
+    {
+      "id": "command",
+      "label": "plt_ExecutePlantSlotCommand(cmd, result)",
+      "doc": "One plant command is executed for a building's garden."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Idle",
+      "doc": "No plant command is being executed."
+    },
+    {
+      "id": "route",
+      "label": "Route by mode and owner",
+      "kind": "choice",
+      "doc": "The garden building exists. The mode byte and the owner field decide whether a worker claims a plant, releases one, or a plant is set or removed."
+    },
+    {
+      "id": "create",
+      "label": "Set slot",
+      "doc": "The plant is written into the map cell named by the command, replacing what grew there.",
+      "kind": "choice"
+    },
+    {
+      "id": "busy",
+      "label": "Slot already owned",
+      "doc": "Another worker already holds the plant, so the command is turned away. Returns 1 and leaves the result record untouched."
+    },
+    {
+      "id": "released",
+      "label": "Owner released or no match",
+      "doc": "Status 1 is reported whether or not a slot matched the owner."
+    },
+    {
+      "id": "ok",
+      "label": "Status 1",
+      "doc": "The command took effect. The reply tells the sender it is done and carries the slot."
+    },
+    {
+      "id": "failed",
+      "label": "Status 2",
+      "doc": "The command could not be carried out. The reply tells the sender it failed."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "route",
+      "event": "command",
+      "guard": "entity",
+      "actions": [
+        "status = 0",
+        "ret = 0"
+      ],
+      "src": "plt_ExecutePlantSlotCommand.c:36",
+      "doc": "A plant command for an existing garden building arrives from the command queue."
+    },
+    {
+      "from": "*",
+      "to": "failed",
+      "event": "command",
+      "actions": [
+        "status = 2",
+        "ret = 0"
+      ],
+      "doc": "The building whose garden the command names does not exist, so the command fails.",
+      "src": "plt_ExecutePlantSlotCommand.c:113"
+    },
+    {
+      "from": "route",
+      "to": "busy",
+      "guard": "mode != 0 && rec && rec_owner != -1",
+      "actions": [
+        "ret = 1"
+      ],
+      "src": "plt_ExecutePlantSlotCommand.c:56",
+      "doc": "A worker tries to claim a plant that another worker already holds. The command is rejected so the caller can retry later."
+    },
+    {
+      "from": "route",
+      "to": "released",
+      "guard": "mode == 0 && cmd_owner != -1",
+      "actions": [
+        "status = 1"
+      ],
+      "calls": [
+        "d3_DestroyObject",
+        "init_SetPflanzenMap"
+      ],
+      "doc": "A worker gives up his claim. If the plant really belongs to him its model is rebuilt and it has no owner afterwards.",
+      "src": "plt_ExecutePlantSlotCommand.c:81"
+    },
+    {
+      "from": "route",
+      "to": "create",
+      "src": "plt_ExecutePlantSlotCommand.c:86",
+      "doc": "Neither a blocked claim nor a release: the command plants, removes or claims the plant at the cell."
+    },
+    {
+      "from": "create",
+      "to": "ok",
+      "guard": "(!info || mode != 0 || zone_ok) && slot",
+      "actions": [
+        "status = 1"
+      ],
+      "calls": [
+        "plt_SetPlantMapSlot"
+      ],
+      "doc": "The plant stands in its cell and belongs to the building. When the command claims it, the named worker becomes its owner.",
+      "src": "plt_ExecutePlantSlotCommand.c:103"
+    },
+    {
+      "from": "create",
+      "to": "failed",
+      "actions": [
+        "status = 2"
+      ],
+      "doc": "Cell not available for a known plant type, or the table is full.",
+      "src": "plt_ExecutePlantSlotCommand.c:113"
+    }
+  ],
+  "notes": [
+    "GOLD 0x004c9520 and GOLDDETL 0x004b78a0 share this body.",
+    "The d3 scene context of the building is selected around each object change and the previous context (g_633444) restored afterwards."
+  ]
+}

@@ -1,0 +1,237 @@
+{
+  "id": "d3-light-flicker",
+  "title": "Flickering lights",
+  "level": 4,
+  "parent": "map-engine3d-terrain",
+  "subsystem": "engine3d",
+  "kind": "fsm",
+  "summary": "Torches and fires flicker: every light of this kind fades between two random brightness values. When the period of the light is over, the reached value becomes the start and a new random target is drawn.",
+  "stateVar": "light data +0x194 (start tick)",
+  "sources": [
+    {
+      "function": "GOLD 0x00451f00 (flicker and apply, no source file)",
+      "module": "GOLD",
+      "va": "0x00451f00",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c",
+      "function": "d3_UpdateSceneOverlayObjects",
+      "module": "GOLD",
+      "va": "0x00452e00",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_light_flicker.c",
+      "function": "d3_UpdateLightFlicker",
+      "module": "GOLDTL",
+      "va": "0x004508a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_light_flicker.c",
+      "function": "d3_UpdateSceneLightFlickers",
+      "module": "GOLDTL",
+      "va": "0x004509c0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "now",
+      "role": "input",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 100000,
+      "doc": "Game clock gm_GameTicks in ticks."
+    },
+    {
+      "name": "period",
+      "role": "input",
+      "type": "int",
+      "init": 100,
+      "min": 1,
+      "max": 10000,
+      "doc": "Length of one fade in ticks, light data +0x1a0."
+    },
+    {
+      "name": "swing",
+      "role": "input",
+      "type": "int",
+      "init": 30,
+      "min": 0,
+      "max": 100,
+      "doc": "Largest brightness change in percent. The program takes base * scale / highest value among the base and seven stored peaks."
+    },
+    {
+      "name": "roll_a",
+      "role": "input",
+      "type": "int",
+      "init": 50,
+      "min": -100,
+      "max": 100,
+      "doc": "First random roll as a percentage of the swing, -100 to 100."
+    },
+    {
+      "name": "roll_b",
+      "role": "input",
+      "type": "int",
+      "init": -50,
+      "min": -100,
+      "max": 100,
+      "doc": "Second random roll as a percentage of the swing, -100 to 100."
+    },
+    {
+      "name": "hardware",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GOLD byte 0x00633450: the scene is drawn by the graphics card."
+    },
+    {
+      "name": "mesh_visible",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "GOLD: the lit object has a mesh with enough corners and is not excluded by bit 0x40 of its byte +0x96d."
+    },
+    {
+      "name": "start",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Tick at which the current fade began. 0 means the light never flickered."
+    },
+    {
+      "name": "prev",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Brightness at the start of the fade in percent, light +0x68."
+    },
+    {
+      "name": "next",
+      "role": "internal",
+      "type": "int",
+      "init": 100,
+      "doc": "Brightness at the end of the fade in percent, light +0x58."
+    },
+    {
+      "name": "value",
+      "role": "output",
+      "type": "int",
+      "init": 100,
+      "doc": "Brightness of the light in this frame in percent."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "light update of one frame",
+      "doc": "The scene is about to be drawn and each flickering light gets its brightness."
+    },
+    {
+      "id": "apply",
+      "label": "next object lit by this light",
+      "doc": "GOLD only: the light goes through its list of objects and changes their corner colours."
+    }
+  ],
+  "initial": "steady",
+  "states": [
+    {
+      "id": "steady",
+      "label": "Never flickered",
+      "doc": "The light was just created and has no random brightness yet."
+    },
+    {
+      "id": "fading",
+      "label": "Fading",
+      "doc": "The light moves evenly from one random brightness to the next. The player sees a flame that moves."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "steady",
+      "to": "fading",
+      "event": "frame",
+      "guard": "now - start >= period",
+      "actions": [
+        "prev = 100 + roll_a * swing / 100",
+        "next = 100 + roll_b * swing / 100",
+        "start = now",
+        "value = prev"
+      ],
+      "calls": [
+        "rand"
+      ],
+      "doc": "The light comes alive: start and target are both rolled, so lights made together do not flicker alike.",
+      "src": "0x00451f6c"
+    },
+    {
+      "from": "steady",
+      "to": "steady",
+      "event": "frame",
+      "actions": [
+        "value = (prev * (period - now) + next * now) / period"
+      ],
+      "doc": "The game clock is still shorter than one period. The light fades between the values it was created with.",
+      "src": "0x00451fdc"
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "frame",
+      "guard": "now - start >= period",
+      "actions": [
+        "prev = next",
+        "next = 100 + roll_b * swing / 100",
+        "start = now",
+        "value = prev"
+      ],
+      "calls": [
+        "rand"
+      ],
+      "doc": "The target is reached. It becomes the new start and the next target is rolled.",
+      "src": "0x00451f94"
+    },
+    {
+      "from": "fading",
+      "to": "fading",
+      "event": "frame",
+      "actions": [
+        "value = (prev * (period - (now - start)) + next * (now - start)) / period"
+      ],
+      "doc": "The fade goes on, the brightness is mixed from start and target by the time that has passed.",
+      "src": "0x00451fdc"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "apply",
+      "guard": "!mesh_visible",
+      "doc": "The object is hidden or its mesh is simpler than the saved list, so it keeps its colours.",
+      "src": "0x00452020"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "apply",
+      "guard": "hardware",
+      "doc": "Graphics card drawing: the light colour times the brightness is added to every corner. The sum is scaled down so no colour passes 255. White corners are skipped.",
+      "src": "0x0045206b"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "apply",
+      "doc": "Software drawing: each corner gets one grey level from the light, at most 63.",
+      "src": "0x00452227"
+    }
+  ],
+  "notes": [
+    "GOLDTL only stores the brightness in the light data (+0x1a4). GOLD has no such field write: it changes the corner colours of the lit objects at once, after d3_RestoreItemStates put the plain colours back.",
+    "The roll is 2 * rand * swing - swing, added to 1.0.",
+    "The program works with floating point values. The percentages here are rounded."
+  ]
+}

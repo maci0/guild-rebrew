@@ -1,0 +1,490 @@
+{
+  "id": "ui-d2-tech-tree-dialog",
+  "title": "Tech tree (building upgrade) dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Dependency diagram of the upgrades of a building. Clicking a node that is not built yet offers to buy it for money or, when the prototype byte +0x40 is set, for action points. Clicking a built node may enter that object. After a purchase the loop waits for the command status.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_RunTechTreeDialog.c",
+      "function": "d2_RunTechTreeDialog",
+      "module": "GOLDTL",
+      "va": "0x0059aa10",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "visited",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building is d2_VisitedBuilding (tutorial tracking applies)."
+    },
+    {
+      "name": "tutFlag",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x200) != 0."
+    },
+    {
+      "name": "haveRoot",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_QueryEntities found the root object (type a1, or fallback class 4 type 2)."
+    },
+    {
+      "name": "diagramOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_OpenDependencyDiagram returned a form index >= 0."
+    },
+    {
+      "name": "tutEvent",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_DispatchTutorialEvent(0x2b, building, 0, node) != 0."
+    },
+    {
+      "name": "built",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked upgrade already exists in the building."
+    },
+    {
+      "name": "apCost",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 20,
+      "doc": "Prototype byte +0x40 of the upgrade: action point price, 0 for a money price."
+    },
+    {
+      "name": "points",
+      "role": "input",
+      "type": "int",
+      "init": 10,
+      "min": 0,
+      "max": 30,
+      "doc": "Action points of the local player (+0x194)."
+    },
+    {
+      "name": "cityOwned",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Building owner slot equals the city entity slot (public building, paid from the treasury)."
+    },
+    {
+      "name": "fundsOk",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock for the player or d2_CheckFundsAndNotify for the treasury."
+    },
+    {
+      "name": "yes",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The yes/no message box returned nonzero."
+    },
+    {
+      "name": "acked",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(handle) != 0."
+    },
+    {
+      "name": "canEnter",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "A root object exists and d2_InteriorBuilding is set (the native test also contains a comparison that is always false)."
+    },
+    {
+      "name": "textId",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Text id of the last message box."
+    },
+    {
+      "name": "bought",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Number of upgrade commands sent."
+    }
+  ],
+  "events": [
+    {
+      "id": "call",
+      "label": "Dialog function called",
+      "doc": "The function is called."
+    },
+    {
+      "id": "rmb",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero in a frame."
+    },
+    {
+      "id": "btn-effects",
+      "label": "Effects entry (text 0x17e2) clicked",
+      "doc": "The player clicks the line that explains the upgrade effects."
+    },
+    {
+      "id": "node",
+      "label": "Diagram node clicked",
+      "doc": "d2_DialogButtonAction in 0xdf to 0x3bb and the current element is a diagram node. The upgrade type is the action minus 0xdf."
+    },
+    {
+      "id": "answer",
+      "label": "Message box answered",
+      "doc": "The player answers or closes a message box."
+    },
+    {
+      "id": "wait-frame",
+      "label": "Frame while waiting for the command",
+      "doc": "One frame drawn while the dialog waits for the server to answer the command."
+    },
+    {
+      "id": "returned",
+      "label": "Nested screen returns",
+      "doc": "A nested view has closed."
+    }
+  ],
+  "initial": "entry",
+  "states": [
+    {
+      "id": "entry",
+      "label": "Entry checks",
+      "doc": "The player opens the upgrade tree of a building."
+    },
+    {
+      "id": "rejected",
+      "label": "Returned without a form",
+      "kind": "final",
+      "doc": "The upgrade tree cannot be shown for this building."
+    },
+    {
+      "id": "msg-fail",
+      "label": "Message g_14a5398: diagram could not be opened",
+      "doc": "The player is told that the upgrade tree could not be opened."
+    },
+    {
+      "id": "open",
+      "label": "Diagram techtree\\TechTree open",
+      "doc": "Loop flags 0x657c7. d2_UpdateDependencyDiagram runs at the end of every frame."
+    },
+    {
+      "id": "effects",
+      "label": "In d2_ShowTechTreeEffects",
+      "doc": "The player reads the list of what the upgrades do."
+    },
+    {
+      "id": "node",
+      "label": "Node clicked",
+      "kind": "choice",
+      "doc": "The player clicked an upgrade in the tree and the game decides what that click means."
+    },
+    {
+      "id": "ask-money",
+      "label": "Yes/no box: buy for money",
+      "doc": "Text 0x1a for a private building, 0x1c for a city building. Price is eval_ObjektPreis2Credits(type, 100) * (difficulty * 0.25 + 0.5)."
+    },
+    {
+      "id": "ask-ap",
+      "label": "Yes/no box: buy for action points",
+      "doc": "The player is asked whether to buy the upgrade for action points."
+    },
+    {
+      "id": "msg-ap",
+      "label": "Message 0x74: not enough action points",
+      "doc": "The player is told how many action points are missing for this upgrade."
+    },
+    {
+      "id": "wait",
+      "label": "Waiting for command status",
+      "doc": "Runs main_RunFrameLoop(0, 0x657c7) until cm_GetCommandStatus is nonzero; skipped when the send returned -1."
+    },
+    {
+      "id": "object",
+      "label": "In d2_EnterBuildingObjekt",
+      "doc": "The player clicked an upgrade that is already built and visits that object. d2_EnterBuildingObjekt is called with the object name \"ob_\" plus the upper case prototype name."
+    },
+    {
+      "id": "closed",
+      "label": "Diagram closed",
+      "doc": "d2_CloseDependencyDiagram, d2_HudTreasuryCitySlot = 0 and, for the visited building, tutorial input 0x11 with phase 1.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "visited && !tutFlag",
+      "calls": [
+        "d2_TutorialAllowsFlag"
+      ],
+      "src": "0x0059aa2d",
+      "doc": "The tutorial does not allow upgrades yet."
+    },
+    {
+      "from": "entry",
+      "to": "rejected",
+      "event": "call",
+      "guard": "!haveRoot",
+      "calls": [
+        "gm_QueryEntities"
+      ],
+      "src": "0x0059aa98",
+      "doc": "The building has no upgrade root object."
+    },
+    {
+      "from": "entry",
+      "to": "msg-fail",
+      "event": "call",
+      "guard": "!diagramOk",
+      "calls": [
+        "d2_OpenDependencyDiagram",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "0x0059aace",
+      "doc": "The diagram form could not be created."
+    },
+    {
+      "from": "msg-fail",
+      "to": "rejected",
+      "event": "answer",
+      "src": "0x0059aace",
+      "doc": "The player closes the error message."
+    },
+    {
+      "from": "entry",
+      "to": "open",
+      "event": "call",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_OpenDependencyDiagram",
+        "gm_CollectGebaeudeUpgrades"
+      ],
+      "src": "0x0059ab14",
+      "doc": "The upgrade tree is drawn with the upgrades the building already has."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "rmb",
+      "calls": [
+        "d2_CloseDependencyDiagram"
+      ],
+      "src": "0x0059ab2f",
+      "doc": "The player right clicks to close the upgrade tree."
+    },
+    {
+      "from": "open",
+      "to": "effects",
+      "event": "btn-effects",
+      "calls": [
+        "d2_ShowTechTreeEffects"
+      ],
+      "src": "0x0059ab52",
+      "doc": "The player asks for the description of the upgrade effects."
+    },
+    {
+      "from": "effects",
+      "to": "open",
+      "event": "returned",
+      "src": "0x0059ab52",
+      "doc": "The player has closed the list of effects and sees the upgrade diagram again."
+    },
+    {
+      "from": "open",
+      "to": "node",
+      "event": "node",
+      "guard": "tutEvent",
+      "calls": [
+        "d2_DispatchTutorialEvent",
+        "gm_QueryEntities"
+      ],
+      "src": "0x0059abc9",
+      "doc": "The player clicks an upgrade and the tutorial allows the click."
+    },
+    {
+      "from": "node",
+      "to": "object",
+      "guard": "built && canEnter",
+      "calls": [
+        "d2_EnterBuildingObjekt"
+      ],
+      "src": "0x0059afe1",
+      "doc": "The upgrade is already built and is an object one can step up to, so the camera goes to that object."
+    },
+    {
+      "from": "node",
+      "to": "open",
+      "guard": "built",
+      "src": "0x0059ac0f",
+      "doc": "The upgrade is already built; nothing more to do."
+    },
+    {
+      "from": "node",
+      "to": "ask-ap",
+      "guard": "apCost != 0",
+      "actions": [
+        "textId = 0x1b"
+      ],
+      "calls": [
+        "io_FormatTextBuffer",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "0x0059aec3",
+      "doc": "The upgrade is paid in action points."
+    },
+    {
+      "from": "node",
+      "to": "ask-money",
+      "guard": "fundsOk",
+      "actions": [
+        "textId = cityOwned ? 0x1c : 0x1a"
+      ],
+      "calls": [
+        "eval_ObjektPreis2Credits",
+        "gm_CheckEntityStock",
+        "d2_CheckFundsAndNotify",
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "0x0059ade8",
+      "doc": "The upgrade is paid in money and the payer has enough."
+    },
+    {
+      "from": "node",
+      "to": "open",
+      "calls": [
+        "io_FormatTextBuffer"
+      ],
+      "doc": "Funds check failed: the text is formatted but no box is shown.",
+      "src": "0x0059adce"
+    },
+    {
+      "from": "object",
+      "to": "open",
+      "event": "returned",
+      "src": "0x0059afe1",
+      "doc": "The player has left the object and sees the upgrade diagram again."
+    },
+    {
+      "from": "ask-money",
+      "to": "wait",
+      "event": "answer",
+      "guard": "yes",
+      "actions": [
+        "bought++"
+      ],
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "cm_SendLogAction",
+        "cm_RequestMoveCredits",
+        "cm_RequestTransferCurrencyNoKill",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "doc": "A private building pays the owner record through cm_RequestMoveCredits and adds the amount to the player table entry +0x40; a city building pays from its treasury. Command type is 0x0c when the prototype kind byte is 6, else 2.",
+      "src": "0x0059ae96"
+    },
+    {
+      "from": "ask-money",
+      "to": "open",
+      "event": "answer",
+      "guard": "!yes",
+      "src": "0x0059ade8",
+      "doc": "The player decides against the purchase."
+    },
+    {
+      "from": "ask-ap",
+      "to": "open",
+      "event": "answer",
+      "guard": "!yes",
+      "src": "0x0059aed2",
+      "doc": "The player decides against the purchase."
+    },
+    {
+      "from": "ask-ap",
+      "to": "msg-ap",
+      "event": "answer",
+      "guard": "apCost > points",
+      "actions": [
+        "textId = 0x74"
+      ],
+      "calls": [
+        "d2_ShowModalMessageBox"
+      ],
+      "src": "0x0059af08",
+      "doc": "The player agreed but lacks the action points."
+    },
+    {
+      "from": "ask-ap",
+      "to": "wait",
+      "event": "answer",
+      "actions": [
+        "bought++",
+        "points -= apCost"
+      ],
+      "calls": [
+        "cm_SendLogAction",
+        "cm_RequestModifyHealth",
+        "cm_SendCopyEntityData",
+        "cm_SendTraceEnd"
+      ],
+      "src": "0x0059af30",
+      "doc": "The player agreed; the action points are spent and the upgrade order is sent."
+    },
+    {
+      "from": "msg-ap",
+      "to": "open",
+      "event": "answer",
+      "src": "0x0059af08",
+      "doc": "The player closes the notice."
+    },
+    {
+      "from": "wait",
+      "to": "wait",
+      "event": "wait-frame",
+      "guard": "!acked",
+      "calls": [
+        "main_RunFrameLoop"
+      ],
+      "src": "0x0059af64",
+      "doc": "The server has not confirmed the command yet, so the dialog keeps waiting."
+    },
+    {
+      "from": "wait",
+      "to": "open",
+      "event": "wait-frame",
+      "guard": "acked",
+      "calls": [
+        "d2_UpdateDependencyDiagram"
+      ],
+      "src": "0x0059af4e",
+      "doc": "The server confirmed the upgrade and the tree is redrawn."
+    }
+  ],
+  "notes": [
+    "Transitions were read from the GOLDTL native code (function status SIZE_MISMATCH); the C body in the repository agrees with the native control flow where it was compared.",
+    "A node click refused by the tutorial (event 0x2b returns 0) skips the diagram update of that frame.",
+    "The log markers around a purchase use the string \"upgrade\".",
+    "GOLD (0x00591cd0) and GOLDDETL (0x0057fd30) have the same size, 1593 bytes; they were not compared instruction by instruction."
+  ]
+}

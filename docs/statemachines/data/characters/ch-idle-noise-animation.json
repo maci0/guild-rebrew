@@ -1,0 +1,230 @@
+{
+  "id": "ch-idle-noise-animation",
+  "title": "Idle noise animation",
+  "level": 4,
+  "parent": "ch-update-frame",
+  "subsystem": "characters",
+  "kind": "fsm",
+  "summary": "ch_Update plays a looping idle animation on a character that has no action and no animation. Flag 0x1000 of the flag word arms the feature and flag 0x2000 records that the idle animation is attached.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/ch_Update.c",
+      "function": "ch_Update",
+      "module": "GOLDTL",
+      "va": "0x00405e20",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "has_action",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Action queue head (+0x128) is not null."
+    },
+    {
+      "name": "in_scene",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Character is in d3_ActiveScene and d3_CurrentContextIndex is not 0."
+    },
+    {
+      "name": "cur_anim",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Current animation slot (+0x70) is not null."
+    },
+    {
+      "name": "busy",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x2 (animation event running) or model flag 0x40 is set."
+    },
+    {
+      "name": "sitting",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "Flag 0x10 of the flag word."
+    },
+    {
+      "name": "attach_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ch_AttachAni returned an animation."
+    },
+    {
+      "name": "anim",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "sitzend/sitz_newnoise",
+        "2": "stehen/stehen_newnoise"
+      },
+      "doc": "Idle animation attached this frame."
+    }
+  ],
+  "events": [
+    {
+      "id": "frame",
+      "label": "ch_Update slot pass",
+      "doc": "The per frame character update reaches this character's slot."
+    },
+    {
+      "id": "anim-ended",
+      "label": "animation removed",
+      "doc": "ch_CheckAniMorph removed the finished animation from +0x70."
+    }
+  ],
+  "initial": "armed",
+  "states": [
+    {
+      "id": "armed",
+      "label": "Armed (0x1000 set, 0x2000 clear)",
+      "value": "0x1000",
+      "doc": "The character may play an idle animation when it has nothing to do, but none is attached now."
+    },
+    {
+      "id": "attached",
+      "label": "Idle animation attached (0x2000 set)",
+      "value": "0x3000",
+      "doc": "The character is playing its looping idle animation."
+    },
+    {
+      "id": "disabled",
+      "label": "Disabled (0x1000 clear)",
+      "doc": "The character stands or sits still when it has nothing to do. ch_Update never sets 0x1000 again, only ch_CreateMesh sets it.",
+      "value": "0"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "attached",
+      "to": "armed",
+      "event": "frame",
+      "guard": "has_action && cur_anim",
+      "actions": [
+        "cur_anim = 0",
+        "anim = 0"
+      ],
+      "calls": [
+        "d3_RemoveObjectAnimation"
+      ],
+      "src": "ch_Update.c:74",
+      "doc": "The character got an action, so the idle animation is removed to make room for the action's own animation."
+    },
+    {
+      "from": "armed",
+      "to": "disabled",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy && !attach_ok",
+      "actions": [
+        "anim = 0"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:118",
+      "doc": "The idle animation could not be attached, so the feature is switched off for this character."
+    },
+    {
+      "from": "attached",
+      "to": "disabled",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy && !attach_ok",
+      "actions": [
+        "anim = 0"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:129",
+      "doc": "The idle animation could not be attached again, so the feature is switched off for this character."
+    },
+    {
+      "from": "armed",
+      "to": "attached",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy && sitting",
+      "actions": [
+        "anim = 1",
+        "cur_anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:111",
+      "doc": "An idle character that sits gets the seated idle animation."
+    },
+    {
+      "from": "armed",
+      "to": "attached",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy",
+      "actions": [
+        "anim = 2",
+        "cur_anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:122",
+      "doc": "An idle character that stands gets the standing idle animation."
+    },
+    {
+      "from": "attached",
+      "to": "attached",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy && sitting",
+      "actions": [
+        "anim = 1",
+        "cur_anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "doc": "Re-attached after the previous clip ended.",
+      "src": "ch_Update.c:111"
+    },
+    {
+      "from": "attached",
+      "to": "attached",
+      "event": "frame",
+      "guard": "!has_action && in_scene && !cur_anim && !busy",
+      "actions": [
+        "anim = 2",
+        "cur_anim = 1"
+      ],
+      "calls": [
+        "ch_AttachAni"
+      ],
+      "src": "ch_Update.c:122",
+      "doc": "The idle animation is missing although the flag says attached, so the standing idle animation is attached again."
+    },
+    {
+      "from": "attached",
+      "to": "attached",
+      "event": "anim-ended",
+      "actions": [
+        "cur_anim = 0",
+        "anim = 0"
+      ],
+      "calls": [
+        "ch_CheckAniMorph"
+      ],
+      "src": "ch_CheckAniMorph.c:60",
+      "doc": "The idle animation played to its end and the morph check cleared it. The flag stays set and the next frame attaches it again."
+    }
+  ],
+  "notes": [
+    "The attached clip gets started = 0 at +0x6c and its bit 0x10 at +0x6d cleared (ch_Update.c:113).",
+    "Flag 0x2000 is only cleared on the path that removes the clip before an action runs (ch_Update.c:80)."
+  ]
+}

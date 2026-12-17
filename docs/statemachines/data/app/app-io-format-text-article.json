@@ -1,0 +1,346 @@
+{
+  "id": "app-io-format-text-article",
+  "title": "Pending article for the next noun",
+  "level": 3,
+  "parent": "app-io-format-text-directives",
+  "subsystem": "app",
+  "kind": "fsm",
+  "summary": "While io_FormatTextBuffer expands a text, a directive u, U, b, B, e or E announces that the next inserted noun needs an article. The noun directive (S, s or G) then looks up the article in one of three tables by the noun's gender kind and grammatical form, puts it in front of the noun and clears the request. A second flag remembers that a printed number was 0 or more than 1, which makes s nouns plural.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c",
+      "function": "io_FormatTextBuffer",
+      "module": "GOLDTL",
+      "va": "0x0051af00",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    }
+  ],
+  "variables": [
+    {
+      "name": "number",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Value of the last integer directive."
+    },
+    {
+      "name": "plural",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local flag at [esp+0x28]: a number that is 0 or above 1 was printed since the last S or s noun."
+    },
+    {
+      "name": "table",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "1": "io_DirectivePrefixU",
+        "2": "io_DirectivePrefixB",
+        "3": "io_DirectivePrefixE"
+      },
+      "doc": "Article table used for the noun."
+    },
+    {
+      "name": "capital",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The first letter of the result is made upper case (only when main_GetLanguage() is 0)."
+    }
+  ],
+  "events": [
+    {
+      "id": "u",
+      "label": "Directive u",
+      "doc": "The text contains directive u: table U article wanted before the next noun."
+    },
+    {
+      "id": "upper-u",
+      "label": "Directive U",
+      "doc": "The text contains directive U: capitalised table U article wanted."
+    },
+    {
+      "id": "b",
+      "label": "Directive b",
+      "doc": "The text contains directive b: table B article wanted before the next noun."
+    },
+    {
+      "id": "upper-b",
+      "label": "Directive %B",
+      "doc": "The text contains directive B after a percent sign: capitalised table B article wanted."
+    },
+    {
+      "id": "e",
+      "label": "Directive e",
+      "doc": "The text contains directive e: table E article wanted before the next noun."
+    },
+    {
+      "id": "upper-e",
+      "label": "Directive E",
+      "doc": "The text contains directive E: capitalised table E article wanted."
+    },
+    {
+      "id": "number",
+      "label": "Directive i or I",
+      "doc": "An integer directive (i or I) inserted a number into the text."
+    },
+    {
+      "id": "noun",
+      "label": "Directive S, s or G",
+      "doc": "A noun directive (S, s or G) inserts a noun or a building name."
+    }
+  ],
+  "initial": "none",
+  "states": [
+    {
+      "id": "none",
+      "label": "No article pending",
+      "value": "0",
+      "doc": "The next noun is inserted bare."
+    },
+    {
+      "id": "u-lower",
+      "label": "Table U, lower case",
+      "value": "1",
+      "doc": "The next noun gets an article from table U. From the letter this is probably the indefinite article (unbestimmt); the table contents are data and were not read."
+    },
+    {
+      "id": "u-upper",
+      "label": "Table U, capital",
+      "value": "2",
+      "doc": "As state 1, for the start of a sentence."
+    },
+    {
+      "id": "b-lower",
+      "label": "Table B, lower case",
+      "value": "3",
+      "doc": "The next noun gets an article from table B, probably the definite article (bestimmt)."
+    },
+    {
+      "id": "b-upper",
+      "label": "Table B, capital",
+      "value": "4",
+      "doc": "As state 3, for the start of a sentence."
+    },
+    {
+      "id": "e-lower",
+      "label": "Table E, lower case",
+      "value": "5",
+      "doc": "The next noun gets an article from table E. What kind of article table E holds is unknown."
+    },
+    {
+      "id": "e-upper",
+      "label": "Table E, capital",
+      "value": "6",
+      "doc": "As state 5, for the start of a sentence."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "u-lower",
+      "event": "u",
+      "doc": "The text asks for a table U article; the directive itself is removed from the text.",
+      "src": "0x0051bd9c"
+    },
+    {
+      "from": "*",
+      "to": "u-upper",
+      "event": "upper-u",
+      "doc": "The text asks for a capitalised table U article.",
+      "src": "0x0051bdef"
+    },
+    {
+      "from": "*",
+      "to": "b-lower",
+      "event": "b",
+      "doc": "The text asks for a table B article.",
+      "src": "0x0051be2e"
+    },
+    {
+      "from": "*",
+      "to": "b-upper",
+      "event": "upper-b",
+      "doc": "The text asks for a capitalised table B article. A B that does not follow a percent sign is left alone.",
+      "src": "0x0051be7f"
+    },
+    {
+      "from": "*",
+      "to": "e-lower",
+      "event": "e",
+      "doc": "The text asks for a table E article.",
+      "src": "0x0051becf"
+    },
+    {
+      "from": "*",
+      "to": "e-upper",
+      "event": "upper-e",
+      "doc": "The text asks for a capitalised table E article.",
+      "src": "0x0051bf18"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number was printed. Zero or more than one makes following s nouns plural; one or a negative number leaves the flag as it is.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "u-lower",
+      "to": "u-lower",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "u-upper",
+      "to": "u-upper",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "b-lower",
+      "to": "b-lower",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "b-upper",
+      "to": "b-upper",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "e-lower",
+      "to": "e-lower",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "e-upper",
+      "to": "e-upper",
+      "event": "number",
+      "actions": [
+        "plural = plural || number > 1 || number == 0"
+      ],
+      "doc": "A number between article and noun can set the plural flag; the article request stays.",
+      "src": "0x0051b521"
+    },
+    {
+      "from": "none",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 0",
+        "capital = 0"
+      ],
+      "doc": "The noun is inserted without article. The plural flag is kept.",
+      "src": "0x0051b02b"
+    },
+    {
+      "from": "u-lower",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 1",
+        "capital = 0",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted together, for example after a number written before them.",
+      "src": "0x0051b25e"
+    },
+    {
+      "from": "u-upper",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 1",
+        "capital = 1",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted with a capital first letter.",
+      "src": "0x0051b25e"
+    },
+    {
+      "from": "b-lower",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 2",
+        "capital = 0",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted together.",
+      "src": "0x0051b33d"
+    },
+    {
+      "from": "b-upper",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 2",
+        "capital = 1",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted with a capital first letter.",
+      "src": "0x0051b33d"
+    },
+    {
+      "from": "e-lower",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 3",
+        "capital = 0",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted together.",
+      "src": "0x0051b404"
+    },
+    {
+      "from": "e-upper",
+      "to": "none",
+      "event": "noun",
+      "actions": [
+        "table = 3",
+        "capital = 1",
+        "plural = 0"
+      ],
+      "doc": "Article and noun are inserted with a capital first letter.",
+      "src": "0x0051b404"
+    }
+  ],
+  "notes": [
+    "The six stores of the state value (1 to 6) and the comparisons against 2, 4 and 6 were confirmed in the GoldTL bytes (state at [esp+0x1c]). The rest of the noun handlers is taken from the C source of this SIZE_MISMATCH function and is unverified in detail.",
+    "The store for U at 0x51bdef is written as [esp+0x28] because three arguments are already pushed; it is the same variable as [esp+0x1c] in the other five handlers.",
+    "In the C source the G handler clears the article state but not the plural flag; the S and s handlers clear both. The machine clears the flag for every article noun.",
+    "If digits stand directly before the article position they are moved between article and noun (io_CopyTrailingDigits).",
+    "In the S and s handlers the noun and the article are picked with io_SelectDelimitedString(text, digit, 4 or 8): 4 for s without the plural flag, 8 otherwise. That 4 means singular forms and 8 includes plural forms is inferred, not read from the text data. The G handler always uses 4."
+  ]
+}

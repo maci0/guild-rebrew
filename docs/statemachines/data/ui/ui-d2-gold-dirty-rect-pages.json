@@ -1,0 +1,207 @@
+{
+  "id": "ui-d2-gold-dirty-rect-pages",
+  "title": "Interface repair list per screen page (GOLD)",
+  "level": 4,
+  "parent": "map-ui-drawing",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "GOLD draws sliders, gauges and similar parts over the finished interface. Each such rectangle is noted, and before the next frame the clean picture is copied back over it. With page flipping there are two screens, so there are two lists.",
+  "stateVar": "int at 0x0063120c (page) and int[2] at 0x006ed9a4 (counts)",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c",
+      "function": "d2_AddSlotDirtyRect",
+      "module": "GOLD",
+      "va": "0x00468ea0",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d2.v1/d2_FlushDirtyRects.c",
+      "function": "d2_FlushDirtyRects",
+      "module": "GOLD",
+      "va": "0x00468e20",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "function": "dd_PresentDrawingBuffer",
+      "module": "GOLD",
+      "va": "0x0041e390",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "empty_rect",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The rectangle has no width or height left after it was cut to the screen."
+    },
+    {
+      "name": "inside_view",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The rectangle lies fully inside the area at 0x00fb9060 to 0x00fb906c. This looks like the 3D view, which is drawn new in every frame."
+    },
+    {
+      "name": "flips",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The display mode shows frames by a page flip that toggles 0x0063120c (mode 3)."
+    },
+    {
+      "name": "count_a",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 768,
+      "doc": "Rectangles noted for page 0, at most 768."
+    },
+    {
+      "name": "count_b",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 768,
+      "doc": "Rectangles noted for page 1, at most 768."
+    },
+    {
+      "name": "repaired",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Rectangles copied back by the last repair."
+    }
+  ],
+  "events": [
+    {
+      "id": "note",
+      "label": "d2_AddSlotDirtyRect(x, y, w, h)",
+      "doc": "An interface part was painted over the clean picture."
+    },
+    {
+      "id": "repair",
+      "label": "d2_FlushDirtyRects()",
+      "doc": "A new frame starts and the traces of the old one must go."
+    },
+    {
+      "id": "present",
+      "label": "dd_PresentDrawingBuffer()",
+      "doc": "The finished frame is shown to the player."
+    }
+  ],
+  "initial": "page-a",
+  "states": [
+    {
+      "id": "page-a",
+      "label": "Drawing page 0",
+      "value": "0",
+      "doc": "New rectangles go to the first list."
+    },
+    {
+      "id": "page-b",
+      "label": "Drawing page 1",
+      "value": "1",
+      "doc": "New rectangles go to the second list."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "page-a",
+      "to": "page-a",
+      "event": "note",
+      "guard": "count_a >= 768 || empty_rect || inside_view",
+      "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
+      "src": "0x00468ec2"
+    },
+    {
+      "from": "page-a",
+      "to": "page-a",
+      "event": "note",
+      "actions": [
+        "count_a++"
+      ],
+      "doc": "The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair.",
+      "src": "0x00468f5f"
+    },
+    {
+      "from": "page-b",
+      "to": "page-b",
+      "event": "note",
+      "guard": "count_b >= 768 || empty_rect || inside_view",
+      "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
+      "src": "0x00468ec2"
+    },
+    {
+      "from": "page-b",
+      "to": "page-b",
+      "event": "note",
+      "actions": [
+        "count_b++"
+      ],
+      "doc": "The rectangle is stored for the second page.",
+      "src": "0x00468f5f"
+    },
+    {
+      "from": "page-a",
+      "to": "page-a",
+      "event": "repair",
+      "actions": [
+        "repaired = count_a",
+        "count_a = 0"
+      ],
+      "calls": [
+        "d2_BlitSurfaceToSurface"
+      ],
+      "doc": "Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty.",
+      "src": "0x00468e31"
+    },
+    {
+      "from": "page-b",
+      "to": "page-b",
+      "event": "repair",
+      "actions": [
+        "repaired = count_b",
+        "count_b = 0"
+      ],
+      "calls": [
+        "d2_BlitSurfaceToSurface"
+      ],
+      "doc": "The second page is repaired from the same clean picture and its list starts empty.",
+      "src": "0x00468e31"
+    },
+    {
+      "from": "page-a",
+      "to": "page-b",
+      "event": "present",
+      "guard": "flips",
+      "doc": "The page just drawn becomes visible and the game goes on with the other one. Its list still holds what was painted there two frames ago.",
+      "src": "0x0041e558"
+    },
+    {
+      "from": "page-b",
+      "to": "page-a",
+      "event": "present",
+      "guard": "flips",
+      "doc": "The second page becomes visible and drawing returns to the first.",
+      "src": "0x0041e558"
+    },
+    {
+      "from": "*",
+      "to": "*",
+      "event": "present",
+      "doc": "Window modes and copied fullscreen frames use one page only.",
+      "src": "0x0041e390"
+    }
+  ],
+  "notes": [
+    "GOLDTL has no page lists. Its d2_AddDirtyRect keeps one list with an owner per entry, which matches GOLD d2_QueueDirtyRect (0x00468fa0) with the list at 0x006ed9a0.",
+    "d2_Open allocates 0x3000 bytes for each page list (text d2:d2_RedrawInfo2 for the second). That is 768 entries of 16 bytes.",
+    "The meaning of the skipped area is inferred from its use. Only d2_Open, cut_ExecuteCutscene, d2_InitScreenControls and d2_ShowAmountDialog were seen to touch it."
+  ]
+}

@@ -1,0 +1,153 @@
+{
+  "id": "ui-d2-player-bar-form",
+  "title": "Player bar form for person pick dialogs",
+  "level": 3,
+  "parent": "map-ui-hud",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Dialogs that let the player pick one of their own people (training, healing, attack, Razzia, grave care and others) show the player bar, a side panel with up to 32 worker slots, in place of the info panel. d2_InitPlayerBar creates it once and d2_RestoreHudAfterDialog removes it and brings the info panel back.",
+  "stateVar": "d2_PlayerBarFormId",
+  "sources": [
+    {
+      "function": "d2_InitPlayerBar",
+      "file": "src/Develop/Units/d2.v1/d2_InitPlayerBar.c",
+      "module": "GOLDTL",
+      "va": "0x0052a0c0",
+      "basis": "source"
+    },
+    {
+      "function": "d2_RestoreHudAfterDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RestoreHudAfterDialog.c",
+      "module": "GOLDTL",
+      "va": "0x0052a2d0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "low_res",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_ResolutionIndex is 0, which selects the first of two form files."
+    },
+    {
+      "name": "info_panel",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_InfoPanelFormId is not -1."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_LoadForm returned an id other than -1."
+    },
+    {
+      "name": "info_visible",
+      "role": "output",
+      "type": "bool",
+      "init": 1,
+      "doc": "Visibility last set on the info panel."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "d2_InitPlayerBar(unused, filter mode)",
+      "doc": "A dialog that needs the player to pick one of their own people opens."
+    },
+    {
+      "id": "restore",
+      "label": "d2_RestoreHudAfterDialog()",
+      "doc": "That dialog ends and the normal HUD should come back."
+    }
+  ],
+  "initial": "absent",
+  "states": [
+    {
+      "id": "absent",
+      "label": "-1 No player bar",
+      "value": "-1",
+      "doc": "The normal HUD with the info panel is shown."
+    },
+    {
+      "id": "shown",
+      "label": "Player bar shown",
+      "doc": "The bar sits at the right screen edge (x = viewport width - 0x68, y = 0x106) with two scroll buttons and a picture (resource 0x51d). All 32 worker slots start empty."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "absent",
+      "to": "shown",
+      "event": "init",
+      "guard": "load_ok",
+      "actions": [
+        "info_visible = info_panel ? 0 : info_visible"
+      ],
+      "calls": [
+        "d2_LoadForm",
+        "d2_SetForm",
+        "d2_GetWindowListItem",
+        "d2_SetFormVisibility",
+        "d2_AddWindowImage"
+      ],
+      "doc": "A pick dialog opens. The filter mode argument is stored, the info panel is hidden and selected entities with a stat category are deselected.",
+      "src": "d2_InitPlayerBar.c:76"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "init",
+      "doc": "The form could not be loaded. The C body still writes control fields through the invalid id before this test.",
+      "src": "d2_InitPlayerBar.c:93"
+    },
+    {
+      "from": "shown",
+      "to": "shown",
+      "event": "init",
+      "doc": "The bar already exists, so the call does nothing.",
+      "src": "d2_InitPlayerBar.c:73"
+    },
+    {
+      "from": "shown",
+      "to": "absent",
+      "event": "restore",
+      "actions": [
+        "info_visible = info_panel ? 1 : info_visible"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "ResetDisplayCounters",
+        "d2_SetFormVisibility",
+        "d2_UpdateSelectionPanels"
+      ],
+      "doc": "The pick dialog ends. The bar is destroyed, the info panel returns and the selection panels are refreshed.",
+      "src": "d2_RestoreHudAfterDialog.c:17"
+    },
+    {
+      "from": "absent",
+      "to": "absent",
+      "event": "restore",
+      "actions": [
+        "info_visible = info_panel ? 1 : info_visible"
+      ],
+      "calls": [
+        "d2_DestroyForm",
+        "ResetDisplayCounters",
+        "d2_SetFormVisibility",
+        "d2_UpdateSelectionPanels"
+      ],
+      "doc": "Restore without a bar still runs the same calls. d2_DestroyForm receives -1.",
+      "src": "d2_RestoreHudAfterDialog.c:17"
+    }
+  ],
+  "notes": [
+    "Both functions are RELOC in GOLDTL and GOLDDETL. d2_RestoreHudAfterDialog is also RELOC in GOLD (0x00525480). d2_InitPlayerBar has no GOLD row.",
+    "The meaning of the filter mode argument (0 or 1, stored in d2_PlayerBarEntityFilterMode) was not traced. d2_ShowTrainingDialog passes 1, the other callers pass 0.",
+    "The slots are filled by other code after the form exists; that code is not covered by this machine."
+  ]
+}

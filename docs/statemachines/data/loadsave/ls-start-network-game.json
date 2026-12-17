@@ -1,0 +1,486 @@
+{
+  "id": "ls-start-network-game",
+  "title": "ls_StartNetworkGame: client start of a new network game",
+  "level": 2,
+  "parent": "loadsave-overview",
+  "subsystem": "loadsave",
+  "kind": "sequence",
+  "summary": "What a client does between leaving the lobby and playing a new network game. It waits for its role from the server, the host uploads the start savegame, every client downloads and loads it, creates its player character, receives mission and start money, waits for the go command and syncs twice with the other clients.",
+  "stateVar": "position in ls_StartNetworkGame; nt_NetSyncFlags",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
+      "function": "ls_StartNetworkGame",
+      "module": "GOLD",
+      "va": "0x00510e80",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_StartNetworkGame.c",
+      "function": "ls_StartNetworkGame",
+      "module": "GOLDTL",
+      "va": "0x005145a0",
+      "basis": "native",
+      "status": "SIZE_MISMATCH"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c",
+      "function": "sv_WaitForNetworkSync",
+      "module": "GOLDTL",
+      "va": "0x00535770",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "sync_flags",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "nt_NetSyncFlags. Bit 1: this client uploads the savegame. Bit 4: the server sent the go command."
+    },
+    {
+      "name": "send_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ls_SendGame returned non zero."
+    },
+    {
+      "name": "load_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ls_WaitAndLoadNetSave returned non zero."
+    },
+    {
+      "name": "ticket",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": -1,
+      "max": 1,
+      "doc": "Result of cm_SendAllocClientSpieler. -1 means the request could not be queued yet."
+    },
+    {
+      "name": "alloc_done",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "cm_GetCommandStatus(ticket) is not 0."
+    },
+    {
+      "name": "mission",
+      "role": "input",
+      "type": "int",
+      "init": 255,
+      "min": 0,
+      "max": 255,
+      "values": {
+        "254": "not yet announced",
+        "255": "no mission"
+      },
+      "doc": "gm_SelectedMissionIndex."
+    },
+    {
+      "name": "cheat_money",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "main_PostInitMenuFlag is not 0."
+    },
+    {
+      "name": "synced",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sync system message was answered (cm_GetCommandStatus in sv_WaitForNetworkSync)."
+    },
+    {
+      "name": "is_host",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "Local is_host, bit 1 of nt_NetSyncFlags sampled after the upload."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "game started",
+        "1": "upload failed",
+        "2": "download or load failed"
+      },
+      "doc": "Return value."
+    }
+  ],
+  "events": [
+    {
+      "id": "step",
+      "label": "Loop pass or next call",
+      "doc": "One pass of the current wait loop (main_PumpWindowMessages, cm_StepCommandQueue) or the next statement group."
+    }
+  ],
+  "initial": "wait-role",
+  "states": [
+    {
+      "id": "wait-role",
+      "label": "Wait for role",
+      "doc": "The loading screen shows text 7352 with the player count. The client waits until the server's first start command sets a bit in nt_NetSyncFlags.",
+      "machine": "ls-net-sync-flags"
+    },
+    {
+      "id": "upload",
+      "label": "Upload savegame",
+      "doc": "Host only. Status text 7348. The start savegame (default <cities>/AUGSBURG.NET) is sent to the server.",
+      "machine": "ls-send-game"
+    },
+    {
+      "id": "download",
+      "label": "Download and load",
+      "doc": "Status text 7349. ls_WaitAndLoadNetSave waits for the complete savegame from the server and loads the world from it."
+    },
+    {
+      "id": "screen",
+      "label": "Loading screen",
+      "doc": "The network backdrop scene is loaded once, the player's name and family name are stored in game.ini and one of two backdrop pictures is shown at random."
+    },
+    {
+      "id": "alloc",
+      "label": "Request player character",
+      "doc": "The host first tells everyone the player count (system message 6). Then the client asks the server to create its player character from the menu choices. The request is repeated until it can be queued."
+    },
+    {
+      "id": "alloc-wait",
+      "label": "Wait for player character",
+      "doc": "The client waits until the server executed the allocation."
+    },
+    {
+      "id": "mission",
+      "label": "Wait for mission",
+      "doc": "The host draws a random seed and announces that no fixed mission is set (system message 9 with -1). Clients wait while the mission index is still 0xfe."
+    },
+    {
+      "id": "money",
+      "label": "Mission job and start money",
+      "doc": "A mission index other than 0xff gives the player a mission job. The dynasty then receives its start money: 2000 units, or 500000 when main_PostInitMenuFlag is set."
+    },
+    {
+      "id": "wait-go",
+      "label": "Wait for go",
+      "doc": "The client waits for bit 4 of nt_NetSyncFlags, which the server sets with its go command once every player is allocated."
+    },
+    {
+      "id": "sync-1",
+      "label": "First sync",
+      "doc": "The host initializes city and trade state (status text 7350). Then all clients meet at a sync point."
+    },
+    {
+      "id": "sync-2",
+      "label": "Local data and second sync",
+      "doc": "Status text 7351. Each client builds its local data (init_LocalData) and all clients meet at a second sync point."
+    },
+    {
+      "id": "host-market",
+      "label": "Host stocks the markets",
+      "doc": "Host only: the town market is restocked, every town's stock slots are updated and sent, and the game speed is set to 2.",
+      "kind": "choice"
+    },
+    {
+      "id": "started",
+      "label": "Game started",
+      "doc": "The overlay is shown again. For a mission index 0 to 5 the mission briefing is displayed first. The player is in the game.",
+      "kind": "final"
+    },
+    {
+      "id": "failed",
+      "label": "Start failed",
+      "doc": "The caller gets 1 or 2 and the network game does not start.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "wait-role",
+      "to": "wait-role",
+      "event": "step",
+      "guard": "sync_flags == 0",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The server has not sent the start command yet.",
+      "src": "ls_StartNetworkGame.c:85"
+    },
+    {
+      "from": "wait-role",
+      "to": "upload",
+      "event": "step",
+      "guard": "sync_flags & 1",
+      "calls": [
+        "d2_ShowNetworkLoadStatus"
+      ],
+      "doc": "This client is the host and must provide the world.",
+      "src": "ls_StartNetworkGame.c:89"
+    },
+    {
+      "from": "wait-role",
+      "to": "download",
+      "event": "step",
+      "actions": [
+        "is_host = 0"
+      ],
+      "calls": [
+        "d2_ShowNetworkLoadStatus"
+      ],
+      "doc": "This client joins and only receives the world.",
+      "src": "ls_StartNetworkGame.c:98"
+    },
+    {
+      "from": "upload",
+      "to": "failed",
+      "event": "step",
+      "guard": "!send_ok",
+      "actions": [
+        "ret = 1"
+      ],
+      "calls": [
+        "ls_SendGame"
+      ],
+      "doc": "The start savegame could not be opened or read.",
+      "src": "ls_StartNetworkGame.c:94"
+    },
+    {
+      "from": "upload",
+      "to": "download",
+      "event": "step",
+      "actions": [
+        "is_host = sync_flags & 1"
+      ],
+      "calls": [
+        "ls_SendGame",
+        "d2_ShowNetworkLoadStatus"
+      ],
+      "doc": "The upload is queued completely. The host now receives the same data back like every other client.",
+      "src": "ls_StartNetworkGame.c:98"
+    },
+    {
+      "from": "download",
+      "to": "failed",
+      "event": "step",
+      "guard": "!load_ok",
+      "actions": [
+        "ret = 2"
+      ],
+      "calls": [
+        "ls_WaitAndLoadNetSave"
+      ],
+      "doc": "The received savegame could not be loaded.",
+      "src": "ls_StartNetworkGame.c:100"
+    },
+    {
+      "from": "download",
+      "to": "screen",
+      "event": "step",
+      "calls": [
+        "ls_WaitAndLoadNetSave"
+      ],
+      "doc": "The world is loaded on this client.",
+      "src": "ls_StartNetworkGame.c:103"
+    },
+    {
+      "from": "screen",
+      "to": "alloc",
+      "event": "step",
+      "calls": [
+        "d3_LoadScene",
+        "WritePrivateProfileStringA",
+        "d2_SetBackdropResource",
+        "d2_RenderAndPresentFrame"
+      ],
+      "doc": "The backdrop is on screen and the player setup is saved for the next session.",
+      "src": "ls_StartNetworkGame.c:123"
+    },
+    {
+      "from": "alloc",
+      "to": "alloc",
+      "event": "step",
+      "guard": "ticket == -1",
+      "calls": [
+        "cm_SendAllocClientSpieler",
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The request could not be queued and is tried again.",
+      "src": "ls_StartNetworkGame.c:138"
+    },
+    {
+      "from": "alloc",
+      "to": "alloc-wait",
+      "event": "step",
+      "calls": [
+        "cm_RequestSysMessage",
+        "cm_SendAllocClientSpieler"
+      ],
+      "doc": "The request for the player character is on its way.",
+      "src": "ls_StartNetworkGame.c:127"
+    },
+    {
+      "from": "alloc-wait",
+      "to": "alloc-wait",
+      "event": "step",
+      "guard": "!alloc_done",
+      "calls": [
+        "cm_GetCommandStatus",
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The server has not answered yet.",
+      "src": "ls_StartNetworkGame.c:153"
+    },
+    {
+      "from": "alloc-wait",
+      "to": "mission",
+      "event": "step",
+      "calls": [
+        "cm_GetCommandResult",
+        "cm_RequestSysMessage"
+      ],
+      "doc": "The player character exists. The host announces the mission setting and the random seed.",
+      "src": "ls_StartNetworkGame.c:157"
+    },
+    {
+      "from": "mission",
+      "to": "mission",
+      "event": "step",
+      "guard": "mission == 0xfe",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "The mission announcement has not arrived.",
+      "src": "ls_StartNetworkGame.c:166"
+    },
+    {
+      "from": "mission",
+      "to": "money",
+      "event": "step",
+      "calls": [
+        "gm_AllocRandomMissionJob"
+      ],
+      "doc": "The mission setting is known.",
+      "src": "ls_StartNetworkGame.c:170"
+    },
+    {
+      "from": "money",
+      "to": "wait-go",
+      "event": "step",
+      "calls": [
+        "cm_RequestMoveCredits",
+        "gm_ConvertUnitsToAmount"
+      ],
+      "doc": "The start money is requested for the player's dynasty.",
+      "src": "ls_StartNetworkGame.c:176"
+    },
+    {
+      "from": "wait-go",
+      "to": "wait-go",
+      "event": "step",
+      "guard": "(sync_flags & 4) == 0",
+      "calls": [
+        "main_PumpWindowMessages",
+        "cm_StepCommandQueue"
+      ],
+      "doc": "Other players are still being allocated.",
+      "src": "ls_StartNetworkGame.c:192"
+    },
+    {
+      "from": "wait-go",
+      "to": "sync-1",
+      "event": "step",
+      "calls": [
+        "gm_InitCityAndTradeState"
+      ],
+      "doc": "The server released the start.",
+      "src": "ls_StartNetworkGame.c:196"
+    },
+    {
+      "from": "sync-1",
+      "to": "sync-1",
+      "event": "step",
+      "guard": "!synced",
+      "calls": [
+        "sv_WaitForNetworkSync"
+      ],
+      "doc": "Not every client reached the sync point. After 1500 ms a wait message appears.",
+      "src": "ls_StartNetworkGame.c:200"
+    },
+    {
+      "from": "sync-1",
+      "to": "sync-2",
+      "event": "step",
+      "calls": [
+        "d2_ShowNetworkLoadStatus",
+        "init_LocalData"
+      ],
+      "doc": "All clients are at the same point and build their local data.",
+      "src": "ls_StartNetworkGame.c:201"
+    },
+    {
+      "from": "sync-2",
+      "to": "sync-2",
+      "event": "step",
+      "guard": "!synced",
+      "calls": [
+        "sv_WaitForNetworkSync"
+      ],
+      "doc": "Not every client finished its local data.",
+      "src": "ls_StartNetworkGame.c:203"
+    },
+    {
+      "from": "sync-2",
+      "to": "host-market",
+      "event": "step",
+      "doc": "All clients are ready to play.",
+      "src": "ls_StartNetworkGame.c:204"
+    },
+    {
+      "from": "host-market",
+      "to": "started",
+      "guard": "is_host",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "gm_RestockTownMarket",
+        "gm_UpdateMarketStockSlots",
+        "cm_SendRandomMarktSlotDelta",
+        "cm_SetGameSpeedSetting"
+      ],
+      "doc": "The host fills the markets for everybody and sets the game speed.",
+      "src": "ls_StartNetworkGame.c:205"
+    },
+    {
+      "from": "host-market",
+      "to": "started",
+      "actions": [
+        "ret = 0"
+      ],
+      "calls": [
+        "d2_ShowMissionForEntity"
+      ],
+      "doc": "A joining client has nothing more to prepare.",
+      "src": "ls_StartNetworkGame.c:219"
+    }
+  ],
+  "notes": [
+    "Evidence: the C body is byte verified for GOLD (0x00510e80, RELOC). For GOLDTL (0x005145a0, SIZE_MISMATCH) the order of all calls and the sequence of conditional branches were compared in the disassembly and agree with the C body. Operand level details of GOLDTL (argument values of the calls) were not compared. GOLDDETL 0x004ff040 (SIZE_MISMATCH) was not disassembled.",
+    "The server side of these waits: command 4 with payload 9 or 2 (server.c:418) sets the role bits, command 4 with payload 4 (server.c:646) sets the go bit. See server-main-thread-phases.",
+    "System message meanings read in the client handler: 6 stores one byte in a global (command.c:5728), 9 stores the mission index byte and a dword (command.c:5741). That the byte of message 6 is the player count follows from the sender (ls_StartNetworkGame.c:124).",
+    "Status text ids 7348 to 7352 index txt_TextEntries. Their wording was not read."
+  ]
+}

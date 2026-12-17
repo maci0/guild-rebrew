@@ -1,0 +1,143 @@
+{
+  "id": "ui-d2-tech-tree-effects-dialog",
+  "title": "Building upgrade effects dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Dialog techtree\\auswirkungen (effects). It lists every effect class a building has upgrades for, each with a gauge of the current and possible level, and refreshes the gauges every frame. Clicking a label opens a text box that explains the effect.",
+  "sources": [
+    {
+      "file": "src/Develop/Units/d2.v1/d2_ShowTechTreeEffects.c",
+      "function": "d2_ShowTechTreeEffects",
+      "module": "GOLDTL",
+      "va": "0x005c3820",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "building_gone",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The building id is no longer found or the owner record has bit 4 at +0x5b set."
+    }
+  ],
+  "events": [
+    {
+      "id": "open",
+      "label": "d2_ShowTechTreeEffects(building, owner)",
+      "doc": "The player asks for the effects of a building's upgrades."
+    },
+    {
+      "id": "frame",
+      "label": "frame",
+      "doc": "One pass of the dialog loop."
+    },
+    {
+      "id": "label-click",
+      "label": "click on an effect label",
+      "doc": "The player clicks the name of an effect class."
+    },
+    {
+      "id": "message-closed",
+      "label": "message box closed",
+      "doc": "The player dismisses the explanation box."
+    },
+    {
+      "id": "close",
+      "label": "close button or right click",
+      "doc": "The player clicks the list button with text 0x17e1 or releases the right mouse button."
+    }
+  ],
+  "initial": "closed",
+  "states": [
+    {
+      "id": "closed",
+      "label": "Dialog closed",
+      "doc": "The effects list is not on screen."
+    },
+    {
+      "id": "open",
+      "label": "Effects list shown",
+      "doc": "One row per effect class 1 to 0x24 that the building has components for. Class 3 uses a gauge range of 6, class 0x24 a range of 4, others their component sum."
+    },
+    {
+      "id": "explain",
+      "label": "Explanation box",
+      "doc": "The dialog is hidden and a modal message box shows the effect's title and description (text ids class * 2 + 0xf98 and 0xf99)."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "closed",
+      "to": "open",
+      "event": "open",
+      "calls": [
+        "d2_LoadForm",
+        "gm_SumBuildingComponentValues",
+        "d2_AddWindowValueGauge"
+      ],
+      "doc": "The form is loaded, the rows are spread evenly over the window height and the button action is reset.",
+      "src": "0x005c3903"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "building_gone",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The building was removed or its owner record is flagged, so the dialog closes by itself.",
+      "src": "0x005c3b28"
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "calls": [
+        "gm_GetBuildingTechEffect",
+        "d2_SetElementValue"
+      ],
+      "doc": "Each gauge is set to the building's current effect value and the value reachable with upgrades.",
+      "src": "0x005c3c99"
+    },
+    {
+      "from": "open",
+      "to": "explain",
+      "event": "label-click",
+      "calls": [
+        "d2_SetGroupVisibility",
+        "d2_ShowModalMessageBox"
+      ],
+      "doc": "The dialog is hidden and the explanation for the clicked effect is shown.",
+      "src": "0x005c3bc4"
+    },
+    {
+      "from": "explain",
+      "to": "open",
+      "event": "message-closed",
+      "calls": [
+        "d2_SetGroupVisibility"
+      ],
+      "doc": "The effects list becomes visible again.",
+      "src": "0x005c3bc4"
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "close",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The dialog closes on the player's request.",
+      "src": "0x005c3b61"
+    }
+  ],
+  "notes": [
+    "GOLDTL 0x005c3820 and GOLDDETL 0x005a5c60 are SIZE_MISMATCH. Call order, the class limits 3 and 0x24, the +0x5b bit test, both close writes and the loop flags 0x677c7 were read from the native body and agree with the C.",
+    "The effect class names come from a table at 0x14a9180 (GOLDTL) that was not read."
+  ]
+}

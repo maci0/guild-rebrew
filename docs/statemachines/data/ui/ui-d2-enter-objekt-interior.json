@@ -1,0 +1,448 @@
+{
+  "id": "ui-d2-enter-objekt-interior",
+  "title": "Room visit inside a building",
+  "level": 3,
+  "parent": "ui-d2-enter-gebaeude-interior",
+  "subsystem": "ui",
+  "kind": "lifecycle",
+  "summary": "Takes the player from a building's main room into one of its rooms (Objekt) and back. It loads or reuses the room scene, runs the screen that belongs to the room id and then restores the main room.",
+  "sources": [
+    {
+      "function": "d2_EnterObjektInterior",
+      "file": "src/Develop/Units/d2.v1/d2_EnterObjektInterior.c",
+      "module": "GOLDTL",
+      "va": "0x005a86a0",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "scene_index",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Byte from init_SceneContextIndices for the room id.",
+      "values": {
+        "254": "0xfe no own scene",
+        "255": "0xff not loaded"
+      }
+    },
+    {
+      "name": "slot_dirty",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The scene context's reload flag is set."
+    },
+    {
+      "name": "room_id",
+      "role": "input",
+      "type": "int",
+      "init": 45,
+      "doc": "First word of the room record."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_EnterObjektInterior(room)",
+      "doc": "The player clicked a room object inside a building, or a pending room entry is carried out."
+    },
+    {
+      "id": "ready",
+      "label": "Setup or teardown step finished",
+      "doc": "The blocking setup or teardown calls of this phase have returned."
+    },
+    {
+      "id": "leave",
+      "label": "Room screen returns",
+      "doc": "The room screen ended because the player left the room or a close was requested from outside."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "In the building's main room",
+      "doc": "The player is inside a building but in no special room."
+    },
+    {
+      "id": "prepare",
+      "label": "Save view, find the room scene",
+      "kind": "choice",
+      "doc": "The room becomes sv_SelectedBuilding, the camera is remembered and the room's scene index is looked up."
+    },
+    {
+      "id": "scene-setup",
+      "label": "Switch to the room scene",
+      "doc": "The room scene becomes active, its enter script runs and the camera goes to the room's default position."
+    },
+    {
+      "id": "dispatch",
+      "label": "Pick the room screen",
+      "kind": "choice",
+      "doc": "The room id selects a dedicated screen. Ambient sound is switched off while it runs."
+    },
+    {
+      "id": "book",
+      "label": "0x2d Workshop book",
+      "value": "0x2d",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunWorkshopBookHud.",
+      "machine": "ui-d2-workshop-book-hud"
+    },
+    {
+      "id": "wache",
+      "label": "0x33 Wache (guard room)",
+      "value": "0x33",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunWacheInteriorHud.",
+      "machine": "ui-d2-wache-interior-hud"
+    },
+    {
+      "id": "techtree",
+      "label": "0x2c Upgrade tree",
+      "value": "0x2c",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunUpgradeTechTreeHud.",
+      "machine": "ui-d2-upgrade-tech-tree-hud"
+    },
+    {
+      "id": "mine",
+      "label": "0x37 Mine",
+      "value": "0x37",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunMineInteriorHud.",
+      "machine": "ui-d2-mine-interior-hud"
+    },
+    {
+      "id": "gilde",
+      "label": "0x107 Gilde (guild) information",
+      "value": "0x107",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunGildeInfoHud.",
+      "machine": "ui-d2-gilde-info-hud"
+    },
+    {
+      "id": "kapelle",
+      "label": "0x205 Friedhof Kapelle (graveyard chapel) menu",
+      "value": "0x205",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunFriedhofKapelleMenu.",
+      "machine": "ui-d2-friedhof-kapelle-menu"
+    },
+    {
+      "id": "friedhof",
+      "label": "0x211 Friedhof (graveyard) interior",
+      "value": "0x211",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunFriedhofInteriorHud.",
+      "machine": "ui-d2-friedhof-interior-hud"
+    },
+    {
+      "id": "seance",
+      "label": "0x21b Seance menu",
+      "value": "0x21b",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunFriedhofSeanceMenu.",
+      "machine": "ui-d2-friedhof-seance-menu"
+    },
+    {
+      "id": "contact",
+      "label": "0x276 Contact menu",
+      "value": "0x276",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunContactMenu.",
+      "machine": "ui-d2-contact-menu"
+    },
+    {
+      "id": "fortune",
+      "label": "0x28a Fortune teller",
+      "value": "0x28a",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunFortuneTellerHud.",
+      "machine": "ui-d2-fortune-teller-hud"
+    },
+    {
+      "id": "theater",
+      "label": "0x27f Theater",
+      "value": "0x27f",
+      "doc": "The room's own screen runs until the player leaves it. Function d2_RunTheaterInteriorHud.",
+      "machine": "ui-d2-theater-interior-hud"
+    },
+    {
+      "id": "default",
+      "label": "Standard interior loop",
+      "doc": "Rooms without a dedicated screen use the common interior loop with the room as argument."
+    },
+    {
+      "id": "teardown",
+      "label": "Return to the main room",
+      "doc": "Ambient sound returns, selections and status texts are cleared, the room's script is ended and the building's main room 0xfd becomes the rendered sector again."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "prepare",
+      "event": "enter",
+      "calls": [
+        "sv_ResetSelectionState",
+        "sv_ClearObjectSelection"
+      ],
+      "doc": "A room object was chosen inside a building. The base frame depth is raised for the room's dialogs.",
+      "src": "d2_EnterObjektInterior.c:56"
+    },
+    {
+      "from": "prepare",
+      "to": "dispatch",
+      "guard": "scene_index == 0xfe",
+      "doc": "Scene index 0xfe marks a room without a scene of its own. Its screen runs over the current scene.",
+      "src": "d2_EnterObjektInterior.c:71"
+    },
+    {
+      "from": "prepare",
+      "to": "scene-setup",
+      "guard": "scene_index == 0xff || slot_dirty",
+      "calls": [
+        "init_LoadObjektScene"
+      ],
+      "doc": "The room scene is not in memory (0xff) or must be reloaded, so it is loaded first with overlays suppressed.",
+      "src": "d2_EnterObjektInterior.c:72"
+    },
+    {
+      "from": "prepare",
+      "to": "scene-setup",
+      "doc": "The room scene is already loaded.",
+      "src": "d2_EnterObjektInterior.c:77"
+    },
+    {
+      "from": "scene-setup",
+      "to": "dispatch",
+      "event": "ready",
+      "calls": [
+        "d3_SelectSceneContext",
+        "d3_InitUniverse",
+        "d3_UpdateBuildingView",
+        "d3_SetupInteriorScene",
+        "d3_SetNodePosition",
+        "d3_SetObjectRotation"
+      ],
+      "doc": "The player now sees the room. The building remembers the room id in its field +0x29.",
+      "src": "d2_EnterObjektInterior.c:78"
+    },
+    {
+      "from": "dispatch",
+      "to": "book",
+      "guard": "room_id == 0x2d",
+      "calls": [
+        "d2_RunWorkshopBookHud"
+      ],
+      "doc": "Room id 0x2d opens this screen.",
+      "src": "d2_EnterObjektInterior.c:105"
+    },
+    {
+      "from": "book",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "wache",
+      "guard": "room_id == 0x33",
+      "calls": [
+        "d2_RunWacheInteriorHud"
+      ],
+      "doc": "Room id 0x33 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:108"
+    },
+    {
+      "from": "wache",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "techtree",
+      "guard": "room_id == 0x2c || room_id == 0x109",
+      "calls": [
+        "d2_RunUpgradeTechTreeHud"
+      ],
+      "doc": "Room id 0x2c or 0x109 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:111"
+    },
+    {
+      "from": "techtree",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "mine",
+      "guard": "room_id == 0x37",
+      "calls": [
+        "d2_RunMineInteriorHud"
+      ],
+      "doc": "Room id 0x37 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:114"
+    },
+    {
+      "from": "mine",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "gilde",
+      "guard": "room_id == 0x107",
+      "calls": [
+        "d2_RunGildeInfoHud"
+      ],
+      "doc": "Room id 0x107 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:117"
+    },
+    {
+      "from": "gilde",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "kapelle",
+      "guard": "room_id == 0x205",
+      "calls": [
+        "d2_RunFriedhofKapelleMenu"
+      ],
+      "doc": "Room id 0x205 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:123"
+    },
+    {
+      "from": "kapelle",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "friedhof",
+      "guard": "room_id == 0x211",
+      "calls": [
+        "d2_RunFriedhofInteriorHud"
+      ],
+      "doc": "Room id 0x211 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:126"
+    },
+    {
+      "from": "friedhof",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "seance",
+      "guard": "room_id == 0x21b",
+      "calls": [
+        "d2_RunFriedhofSeanceMenu"
+      ],
+      "doc": "Room id 0x21b opens this screen.",
+      "src": "d2_EnterObjektInterior.c:129"
+    },
+    {
+      "from": "seance",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "contact",
+      "guard": "room_id == 0x276",
+      "calls": [
+        "d2_RunContactMenu"
+      ],
+      "doc": "Room id 0x276 opens this screen.",
+      "src": "d2_EnterObjektInterior.c:132"
+    },
+    {
+      "from": "contact",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "fortune",
+      "guard": "room_id == 0x28a",
+      "calls": [
+        "d2_RunFortuneTellerHud"
+      ],
+      "doc": "Room id 0x28a opens this screen.",
+      "src": "d2_EnterObjektInterior.c:135"
+    },
+    {
+      "from": "fortune",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "theater",
+      "guard": "room_id == 0x27f",
+      "calls": [
+        "d2_RunTheaterInteriorHud"
+      ],
+      "doc": "Room id 0x27f opens this screen.",
+      "src": "d2_EnterObjektInterior.c:142"
+    },
+    {
+      "from": "theater",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room screen.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "dispatch",
+      "to": "default",
+      "calls": [
+        "d2_RunDefaultBuildingInterior"
+      ],
+      "doc": "The room has no screen of its own, so the common interior loop runs for it.",
+      "src": "d2_EnterObjektInterior.c:146"
+    },
+    {
+      "from": "default",
+      "to": "teardown",
+      "event": "leave",
+      "doc": "The player left the room and goes back to the main room of the building.",
+      "src": "d2_EnterObjektInterior.c:149"
+    },
+    {
+      "from": "teardown",
+      "to": "idle",
+      "event": "ready",
+      "calls": [
+        "d2_ClearStatusTextSlots",
+        "evt_RequestScriptExit",
+        "evt_WaitForScriptExit",
+        "d3_DeinitUniverse",
+        "d3_SelectSceneContext",
+        "gm_QueryEntities"
+      ],
+      "doc": "The previous scene context, camera position and camera step values are restored and the base frame depth is lowered again.",
+      "src": "d2_EnterObjektInterior.c:171"
+    }
+  ],
+  "notes": [
+    "RELOC in GOLD (0x0059f560), GOLDDETL (0x0058d3a0) and GOLDTL (1418 bytes each).",
+    "GOLD opens d2_RunCurseContactDialog for room id 0x28a instead of the fortune teller screen.",
+    "The English glosses of the room ids come from the called function names. Room ids 0x2c and 0x109 share the upgrade tree screen."
+  ]
+}

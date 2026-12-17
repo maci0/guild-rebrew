@@ -1,0 +1,248 @@
+{
+  "id": "ai-run-resource-master-flag-fetch",
+  "title": "Goods plan flag 0x10: fetch job",
+  "level": 4,
+  "parent": "ai-run-resource-master",
+  "subsystem": "ai",
+  "kind": "fsm",
+  "summary": "Flag 0x10 in ai_ProductionGoodsPlans[i].flags marks a good that a worker must go and get before it can be used. The resource pass sets it for crops (object kind 0x17) and dispatches action 8. The graveyard pass sets it for special goods (class flag 0x400) and dispatches action 0x8c. The table build clears it on every pass.",
+  "stateVar": "ai_ProductionGoodsPlans[i].flags & 0x10",
+  "sources": [
+    {
+      "function": "ai_RunResourceMaster",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c",
+      "module": "GOLDTL",
+      "va": "0x0047f6b0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_PlanMasterProduction",
+      "file": "src/Develop/DieGildeAddOn/game/ai_PlanMasterProduction.c",
+      "module": "GOLDTL",
+      "va": "0x00483480",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    },
+    {
+      "function": "ai_CollectBuildingGoodsPlan",
+      "file": "src/Develop/DieGildeAddOn/game/ai_CollectBuildingGoodsPlan.c",
+      "module": "GOLDTL",
+      "va": "0x004849b0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "pass_kind",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "graveyard pass",
+        "1": "resource pass, building not category 0xb",
+        "2": "resource pass, category 0xb"
+      },
+      "doc": "Which pass and building is running."
+    },
+    {
+      "name": "special",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The plan row has class flag 0x400."
+    },
+    {
+      "name": "counted",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "The row was counted as a task for the worker clamp."
+    },
+    {
+      "name": "action",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "none",
+        "8": "kind 8",
+        "140": "kind 0x8c"
+      },
+      "doc": "Action kind dispatched for the row."
+    }
+  ],
+  "events": [
+    {
+      "id": "collect",
+      "label": "plan table build",
+      "doc": "ai_CollectBuildingGoodsPlan recreates the row with flags 0."
+    },
+    {
+      "id": "crop-missing",
+      "label": "crop not in store",
+      "doc": "The resource pass finds a wanted crop without a batch in the third store."
+    },
+    {
+      "id": "crop-on-farm",
+      "label": "crop chosen in category 0xb",
+      "doc": "The prune step sees a flag 8 crop in a building with fields."
+    },
+    {
+      "id": "special-short",
+      "label": "special good short",
+      "doc": "The graveyard pass finds a request with flags 0x400 and 0x10."
+    },
+    {
+      "id": "count",
+      "label": "task count",
+      "doc": "The pass counts its tasks."
+    },
+    {
+      "id": "dispatch",
+      "label": "dispatch loop",
+      "doc": "The pass walks the plan table and dispatches actions."
+    }
+  ],
+  "initial": "clear",
+  "states": [
+    {
+      "id": "clear",
+      "label": "No fetch job",
+      "value": "0",
+      "doc": "Nothing has to be fetched for this good in the current pass."
+    },
+    {
+      "id": "set",
+      "label": "Fetch job wanted",
+      "value": "0x10",
+      "doc": "A worker should fetch this good. The mark lasts until the next table build."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "clear",
+      "event": "collect",
+      "actions": [
+        "counted = 0",
+        "action = 0"
+      ],
+      "src": "ai_CollectBuildingGoodsPlan.c:86",
+      "doc": "Every pass starts from a fresh row without marks."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "crop-missing",
+      "guard": "pass_kind == 1 || pass_kind == 2",
+      "src": "0x0047fd3a",
+      "doc": "Fallback scan: a better ranked crop is missing from the store (0x0047fd3a). Prune step: a flag 8 crop outside category 0xb has no batch in the store, so flag 8 is swapped for 0x10 (0x0047fdfb)."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "crop-on-farm",
+      "guard": "pass_kind == 2",
+      "src": "0x0047fdb9",
+      "doc": "In a category 0xb building a chosen crop keeps flag 8 and gets 0x10 as well."
+    },
+    {
+      "from": "clear",
+      "to": "set",
+      "event": "special-short",
+      "guard": "pass_kind == 0",
+      "src": "0x00483c15",
+      "doc": "The request for a special good is urgent and has a plan row, so that row is marked."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "count",
+      "guard": "pass_kind == 0",
+      "actions": [
+        "counted = 1"
+      ],
+      "src": "0x00483dbd",
+      "doc": "Graveyard pass: every flag 0x10 row counts as a task."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "count",
+      "guard": "pass_kind == 1",
+      "actions": [
+        "counted = 1"
+      ],
+      "src": "0x0047ff59",
+      "doc": "Resource pass outside category 0xb: the row counts as a task."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "count",
+      "actions": [
+        "counted = 0"
+      ],
+      "src": "0x0047ff57",
+      "doc": "Category 0xb: flag 0x10 rows are not counted."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "pass_kind == 0 && special",
+      "actions": [
+        "action = 0x8c"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x00483e2b",
+      "doc": "Graveyard pass, special good: kind 0x8c is dispatched."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "pass_kind == 0",
+      "actions": [
+        "action = 0"
+      ],
+      "src": "0x00483e1d",
+      "doc": "Graveyard pass, row without class flag 0x400: nothing is dispatched, and flag 8 on the same row is ignored too."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "guard": "pass_kind == 1",
+      "actions": [
+        "action = 8"
+      ],
+      "calls": [
+        "ai_DispatchMeisterAction"
+      ],
+      "src": "0x004801cc",
+      "doc": "Resource pass outside category 0xb: kind 8 is dispatched."
+    },
+    {
+      "from": "set",
+      "to": "set",
+      "event": "dispatch",
+      "actions": [
+        "action = 0"
+      ],
+      "src": "0x004801c6",
+      "doc": "Category 0xb: no fetch action. The crop is handled through flag 8 and kind 0x28."
+    }
+  ],
+  "notes": [
+    "ai_ResourceRequests[i].flags uses bit 0x10 as well, set by ai_PlanGoodIngredients (0x004869d8) for a short special ingredient. The graveyard pass copies it to the plan row at 0x00483c15.",
+    "What a worker does for kinds 8 and 0x8c is defined in ai-meister-action-dispatch.",
+    "ai_RunWorkshopMaster.c also tests plan flag 0x10 with 0x400 (C lines 390 to 396). That function is outside this assignment."
+  ]
+}

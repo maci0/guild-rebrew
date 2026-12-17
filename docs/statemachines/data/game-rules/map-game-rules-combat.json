@@ -1,0 +1,152 @@
+{
+  "id": "map-game-rules-combat",
+  "title": "Fights and movement",
+  "level": 2,
+  "parent": "game-rules-overview",
+  "subsystem": "game-rules",
+  "kind": "dispatcher",
+  "summary": "Fights and movement: the 4 machines of this part of the game and what activates them. A fight or a movement order runs, and the matching machine takes over.",
+  "sources": [
+    {
+      "function": "gm_HandleCannonAimInput",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleCannonAimInput.c",
+      "module": "GOLDTL",
+      "va": "0x00536740",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/gm_ComputeCannonShot.c",
+      "function": "gm_ComputeCannonShot",
+      "module": "GOLDTL",
+      "va": "0x004a6210",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/RunBidirectionalPathSearch.c",
+      "function": "RunBidirectionalPathSearch",
+      "module": "GOLDTL",
+      "va": "0x004214c0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_UpdateTaskProgress",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c",
+      "module": "GOLDTL",
+      "va": "0x004d8d00",
+      "basis": "native"
+    }
+  ],
+  "variables": [],
+  "events": [
+    {
+      "id": "to-cannon-aim-input",
+      "label": "Cannon aim input",
+      "doc": "A fight or a movement order runs: Cannon aim input."
+    },
+    {
+      "id": "to-cannon-shot-solution",
+      "label": "Cannon shot solution cache",
+      "doc": "A fight or a movement order runs: Cannon shot solution cache."
+    },
+    {
+      "id": "to-grid-path-search",
+      "label": "Grid path search",
+      "doc": "A fight or a movement order runs: Grid path search."
+    },
+    {
+      "id": "to-combat-unit-task",
+      "label": "Tactical combat unit task",
+      "doc": "A fight or a movement order runs: Tactical combat unit task."
+    },
+    {
+      "id": "done",
+      "label": "part finished",
+      "doc": "The active part has done its work and returns to the code that called it."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Rules waiting",
+      "doc": "No rule is being applied. The world waits for a tick, a round end or an order."
+    },
+    {
+      "id": "cannon-aim-input",
+      "label": "Cannon aim input",
+      "doc": "Polled once per frame. While Right Shift is held the cursor becomes an aiming cursor, a left click fires at the character under the mouse and a right click drops a bomb on the ground point under the mouse.",
+      "machine": "cannon-aim-input"
+    },
+    {
+      "id": "cannon-shot-solution",
+      "label": "Cannon shot solution cache",
+      "doc": "gm_ComputeCannonShot works out whether a Kanone (cannon) building can hit a target and stores the firing solution in globals keyed by gunner and building. Every call first invalidates the stored solution; only a call that passes all checks leaves one behind.",
+      "machine": "cannon-shot-solution"
+    },
+    {
+      "id": "grid-path-search",
+      "label": "Grid path search",
+      "doc": "RunBidirectionalPathSearch finds a walking route for a character on the town path grid. It expands one node from the start side and one from the goal side in turn until the two fronts meet, one side reaches the other end, or a side runs out of nodes.",
+      "machine": "grid-path-search"
+    },
+    {
+      "id": "combat-unit-task",
+      "label": "Tactical combat unit task",
+      "doc": "In a tactical battle (building raid, duel of bands) each side has up to 16 unit task records. gm_UpdateTaskProgress steps every record once per battle frame: it waits for the last command of the unit, then walks, attacks, hides, captures the flag or carries loot according to the task state, and reports the task as finished by sending the record back with state 0.",
+      "machine": "combat-unit-task"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "cannon-aim-input",
+      "event": "to-cannon-aim-input",
+      "doc": "A fight or a movement order runs."
+    },
+    {
+      "from": "cannon-aim-input",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cannon aim input has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "cannon-shot-solution",
+      "event": "to-cannon-shot-solution",
+      "doc": "A fight or a movement order runs."
+    },
+    {
+      "from": "cannon-shot-solution",
+      "to": "idle",
+      "event": "done",
+      "doc": "Cannon shot solution cache has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "grid-path-search",
+      "event": "to-grid-path-search",
+      "doc": "A fight or a movement order runs."
+    },
+    {
+      "from": "grid-path-search",
+      "to": "idle",
+      "event": "done",
+      "doc": "Grid path search has finished its step and control returns to the caller."
+    },
+    {
+      "from": "idle",
+      "to": "combat-unit-task",
+      "event": "to-combat-unit-task",
+      "doc": "A fight or a movement order runs."
+    },
+    {
+      "from": "combat-unit-task",
+      "to": "idle",
+      "event": "done",
+      "doc": "Tactical combat unit task has finished its step and control returns to the caller."
+    }
+  ],
+  "notes": [
+    "This is a map of the parts below it. It shows what activates each part. Parts that run independently of each other can be active at the same time in the game; the map follows one of them at a time."
+  ]
+}

@@ -1,0 +1,211 @@
+{
+  "id": "ui-d2-stadt-statistik-dialog",
+  "title": "Stadt statistik dialog",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "flags",
+  "summary": "Modal city statistics panel with five history chart series. The persistent word d2_CityStatsSeriesMask holds one bit per series. Any button action rebuilds the mask from the five check boxes and redraws the charts. A right click closes.",
+  "stateVar": "d2_CityStatsSeriesMask",
+  "sources": [
+    {
+      "function": "d2_RunStadtStatistikDialog",
+      "file": "src/Develop/Units/d2.v1/d2_RunStadtStatistikDialog.c",
+      "module": "GOLDTL",
+      "va": "0x005d42e0",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "tutorial_allows",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "d2_TutorialAllowsFlag(0x10) is nonzero."
+    },
+    {
+      "name": "row",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "Check box row that the player toggles."
+    },
+    {
+      "name": "mask",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 31,
+      "doc": "Low word of d2_CityStatsSeriesMask (0x775340). Survives the dialog."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested (0x774654)."
+    },
+    {
+      "name": "charts_drawn",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Mask passed to the last d2_DrawCityHistoryCharts call."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_RunStadtStatistikDialog()",
+      "doc": "The player presses the city statistics button of the HUD."
+    },
+    {
+      "id": "toggle-series",
+      "label": "Check box of series row clicked",
+      "doc": "d2_DialogButtonAction is not -1. The code reads all five boxes with d2_GetControlValue."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "The player releases the right mouse button, the game's general way to back out of a dialog."
+    },
+    {
+      "id": "frame",
+      "label": "main_RunFrameLoop returns",
+      "doc": "One pass of the game's frame loop while the dialog is open. The loop reports 0 once a close was requested."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen; the game runs normally."
+    },
+    {
+      "id": "gate",
+      "label": "Tutorial gate",
+      "kind": "choice",
+      "doc": "The tutorial may forbid the statistics panel at this point. A zero mask is replaced by 1 before the gate."
+    },
+    {
+      "id": "open",
+      "label": "Dialog loop",
+      "doc": "The player reads the town's figures and switches chart lines on and off. Form panel\\statistik_stadt, frame mask 0x657c7. Part 2 shows population and four summary values from gm_GetCityStatsSummary, part 3 the charts, part 4 five check boxes (texts 0x1f25..0x1f29) with a color bar each."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The statistics panel is gone; the chosen chart lines are remembered for next time. d2_DestroyForm and d2_DispatchTutorialInput(0xc, 0, 1, 0)."
+    },
+    {
+      "id": "blocked",
+      "label": "Blocked by tutorial",
+      "kind": "final",
+      "doc": "The tutorial does not allow the panel yet, so nothing opens."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "gate",
+      "event": "enter",
+      "actions": [
+        "mask = mask == 0 ? 1 : mask",
+        "close_requested = 0"
+      ],
+      "src": "0x005d42e6",
+      "doc": "The panel is requested; if no chart line is remembered the first one is switched on."
+    },
+    {
+      "from": "gate",
+      "to": "blocked",
+      "guard": "!tutorial_allows",
+      "src": "0x005d434e",
+      "calls": [
+        "d2_TutorialAllowsFlag"
+      ],
+      "doc": "The tutorial blocks the statistics panel."
+    },
+    {
+      "from": "gate",
+      "to": "open",
+      "actions": [
+        "charts_drawn = mask"
+      ],
+      "src": "0x005d44d5",
+      "calls": [
+        "d2_DispatchTutorialInput",
+        "d2_LoadForm",
+        "d2_SetOverlayAnimation",
+        "d2_CenterDialogWindows",
+        "d2_SetForm",
+        "io_AppendText",
+        "gm_GetCityStatsSummary",
+        "d2_DrawCityHistoryCharts",
+        "d2_AddElementToWindow",
+        "d2_ShowTxt",
+        "d2_SetElementValue",
+        "d2_DrawLine"
+      ],
+      "doc": "The panel opens with the town summary, the history charts and five check boxes."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "toggle-series",
+      "actions": [
+        "mask = mask ^ (1 << row)",
+        "charts_drawn = mask"
+      ],
+      "src": "0x005d4600",
+      "calls": [
+        "d2_GetControlValue",
+        "d2_SetForm",
+        "d2_DrawCityHistoryCharts"
+      ],
+      "doc": "The player switches one chart line on or off and the charts are drawn again. The low word is cleared and rebuilt as the OR of 1 << i for every checked box i in 0..4 (0x005d4618), then the charts are redrawn (0x005d466c)."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "src": "0x005d467b",
+      "doc": "The player backs out with the right mouse button. Nothing is sent to the game."
+    },
+    {
+      "from": "open",
+      "to": "closed",
+      "event": "frame",
+      "guard": "close_requested",
+      "src": "0x005d46a6",
+      "calls": [
+        "d2_DestroyForm",
+        "d2_DispatchTutorialInput"
+      ],
+      "doc": "The panel closes and the tutorial is told so."
+    },
+    {
+      "from": "open",
+      "to": "open",
+      "event": "frame",
+      "src": "0x005d4691",
+      "doc": "Nothing was decided this frame; the dialog stays on screen."
+    }
+  ],
+  "notes": [
+    "All three editions are SIZE_MISMATCH. The GOLDTL listing of 0x005d42e0 was read in full; its control flow agrees with the C body.",
+    "A mask of 0 is allowed while the dialog is open (all boxes off). It is only replaced by 1 at the next call.",
+    "The loop never resets d2_DialogButtonAction itself, so the rebuild and redraw repeat every frame while the frame loop keeps the value. The toggle event models one user click.",
+    "GOLD differences according to the C macros: control record size 0x2ec instead of 0x2f4 and a different summary float for text 0x1f22. The GOLD native code was not read."
+  ]
+}

@@ -1,0 +1,72 @@
+# Tutorial chapter 1 focus lesson filter
+
+Generated from [`data/ui/ui-d2-tutorial-ch1-focus-filter.json`](../../data/ui/ui-d2-tutorial-ch1-focus-filter.json). Do not edit.
+
+[Atlas](../../README.md) / [ui](README.md) / [All systems of the game](../app/game-systems.md) / [User interface overview](ui-overview.md) / [New game, mission and network screens](map-ui-session.md) / [Tutorial lesson sequencer](ui-d2-tutorial-lesson.md)
+
+Event filter of one chapter 1 lesson. It follows the player opening something (event 10 with flag 0), doing a step of type 5 inside it (event 7) and closing it again (event 10 with flag 1), and writes the lesson state for each.
+
+[Open in the simulator](https://maci0.github.io/guild-rebrew/#/m/ui-d2-tutorial-ch1-focus-filter)
+
+| Kind | Level | States | Transitions | State variable |
+| --- | --- | ---: | ---: | --- |
+| fsm | 3 (Component) | 4 | 4 | `d2_TutorialState[1]` |
+
+![Tutorial chapter 1 focus lesson filter](../../svg/ui/ui-d2-tutorial-ch1-focus-filter.svg)
+
+```mermaid
+stateDiagram-v2
+    state "4 Waiting for the player" as s0
+    state "9 View opened" as s1
+    state "10 Goal reached" as s2
+    state "11 Lesson finished" as s3
+    [*] --> s0
+    s0 --> s1: ev10-open
+    s1 --> s0: ev10-close
+    s1 --> s2: ev7 [sub_kind == 5]
+    s2 --> s3: ev10-close
+```
+
+## States
+
+| State | Value | Kind | Meaning | Sub-machine |
+| --- | --- | --- | --- | --- |
+| 4 Waiting for the player | `4` | initial | Lesson state 4: the player has not opened the taught view yet. |  |
+| 9 View opened | `9` | normal | Lesson state 9: prompt and arrow guide the player inside the opened view. |  |
+| 10 Goal reached | `10` | normal | Lesson state 10: the player did the taught step, the countdown runs. |  |
+| 11 Lesson finished | `11` | normal | Lesson state 11: the view is closed again and the lesson lingers. |  |
+
+## Transitions
+
+| # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
+| ---: | --- | --- | --- | --- | --- | --- | --- | --- |
+| 0 | 4 Waiting for the player | ev10-open |  | 9 View opened | The player opened the view the lesson talks about. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:18` |
+| 1 | 9 View opened | ev10-close |  | 4 Waiting for the player | The player closed the view without doing the step, so the lesson waits again. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:25` |
+| 2 | 9 View opened | ev7 | `sub_kind == 5` | 10 Goal reached | The player performed the step of type 5 inside the view. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:41` |
+| 3 | 10 Goal reached | ev10-close |  | 11 Lesson finished | The player closed the view after doing the step, which completes the lesson. | `ret = 1` |  | `d2_UpdateTutCh1FocusStep.c:31` |
+
+## Events
+
+| Event | Label | Notes |
+| --- | --- | --- |
+| `ev10-open` | event 0xa, arg 0 | Tutorial event 0xa with third value 0. The exact game action is not named in the code; it pairs with the close event. |
+| `ev10-close` | event 0xa, arg 1 | Tutorial event 0xa with third value 1. |
+| `ev7` | event 7 | Tutorial event 7 with a record pointer. Fired while the opened view is active. |
+
+## Variables
+
+| Variable | Role | Type | Initial | Range or values | Notes |
+| --- | --- | --- | ---: | --- | --- |
+| `sub_kind` | input | int | 5 |  | Byte +2 of the record passed with event 7. Only 5 counts. |
+| `ret` | output | int | 3 |  | 1 when the filter changed the lesson state, 3 otherwise. |
+
+## Sources
+
+| Function | Evidence | Byte verdict | Address | File |
+| --- | --- | --- | --- | --- |
+| `d2_UpdateTutCh1FocusStep` | C source | RELOC | GOLDTL `0x0057ef30` | [`d2_UpdateTutCh1FocusStep.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateTutCh1FocusStep.c) |
+
+## Notes
+
+- The filter compares d2_TutorialState[1] (the resume state) and writes both state words plus the timer state[3].
+- Event ids 0xa and 7 are raised by callers that were not traced, so their game meaning is unknown.

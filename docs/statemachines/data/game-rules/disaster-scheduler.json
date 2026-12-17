@@ -1,0 +1,397 @@
+{
+  "id": "disaster-scheduler",
+  "title": "Random disaster scheduler",
+  "level": 3,
+  "parent": "round-update",
+  "subsystem": "game-rules",
+  "kind": "fsm",
+  "summary": "Once per round the host adds a random amount to a disaster meter. When the meter passes its threshold a city wide disaster action is started: Pest (plague, kind 0x59), Brand (fire, kind 0x4e) or a storm (kind 0x50). While that action runs the scheduler waits, then starts over.",
+  "stateVar": "gm_DisasterState[7]",
+  "sources": [
+    {
+      "function": "gm_UpdateDisasterState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c",
+      "module": "GOLDTL",
+      "va": "0x004fb7a0",
+      "basis": "native"
+    },
+    {
+      "function": "gm_InitDisasterState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
+      "module": "GOLDTL",
+      "va": "0x004fb650",
+      "basis": "source"
+    },
+    {
+      "function": "gm_EnableDisasterState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
+      "module": "GOLDTL",
+      "va": "0x004fb6e0",
+      "basis": "source"
+    },
+    {
+      "function": "gm_DisableDisasterState",
+      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
+      "module": "GOLDTL",
+      "va": "0x004fb740",
+      "basis": "source"
+    },
+    {
+      "function": "gm_DispatchDisasterCommand",
+      "file": "src/Develop/DieGildeAddOn/game/gm_disaster_state.c",
+      "module": "GOLDTL",
+      "va": "0x004fbc90",
+      "basis": "source"
+    },
+    {
+      "function": "gm_RunRoundUpdate",
+      "file": "src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c",
+      "module": "GOLDTL",
+      "va": "0x00543080",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "enabled",
+      "role": "internal",
+      "type": "int",
+      "init": -1,
+      "min": -1,
+      "max": 1,
+      "doc": "State int [0]. -1 means never set up, 1 on, 0 off."
+    },
+    {
+      "name": "meter",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 100000,
+      "doc": "State float [5], scaled by 100 here: the accumulated disaster pressure."
+    },
+    {
+      "name": "threshold",
+      "role": "internal",
+      "type": "int",
+      "init": 1000,
+      "min": 0,
+      "max": 1000,
+      "doc": "State float [6], scaled by 100: 10.0 minus 2.5 per difficulty step below 4."
+    },
+    {
+      "name": "gain",
+      "role": "input",
+      "type": "int",
+      "init": 125,
+      "min": 100,
+      "max": 150,
+      "doc": "This round: rand01 * [4] + [3], scaled by 100. With the init values 0.5 and 1.0 it is between 100 and 150."
+    },
+    {
+      "name": "running",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "he_StartHandlungSearch(1, 0, kind) finds an action of the started disaster kind still active."
+    },
+    {
+      "name": "pick",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 1,
+      "max": 3,
+      "doc": "Kind chosen from the 16 entry weight table: 1 plague, 2 fire, 3 storm."
+    },
+    {
+      "name": "last",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 4,
+      "doc": "State int [8]: kind of the last disaster, 0 before the first."
+    },
+    {
+      "name": "count",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "State int [1]: number of disasters started."
+    },
+    {
+      "name": "difficulty",
+      "role": "input",
+      "type": "int",
+      "init": 2,
+      "min": 0,
+      "max": 4,
+      "doc": "gm_DifficultyLevel."
+    }
+  ],
+  "events": [
+    {
+      "id": "init",
+      "label": "gm_InitDisasterState",
+      "doc": "First round update with an unset state (head -1); broadcast with tag \"init\"."
+    },
+    {
+      "id": "round",
+      "label": "gm_UpdateDisasterState",
+      "doc": "Round update on the host."
+    },
+    {
+      "id": "disable",
+      "label": "gm_DisableDisasterState",
+      "doc": "Broadcast with tag \"dsbl\": disasters are switched off."
+    },
+    {
+      "id": "enable",
+      "label": "gm_EnableDisasterState",
+      "doc": "Broadcast with tag \"enbl\": disasters are switched on again."
+    }
+  ],
+  "initial": "unset",
+  "states": [
+    {
+      "id": "unset",
+      "label": "Not set up",
+      "value": "[0] == -1",
+      "doc": "A new game: no disaster state exists yet."
+    },
+    {
+      "id": "charging",
+      "label": "0 Meter charging",
+      "value": "0",
+      "doc": "No disaster is active. Each round the meter grows by a random step until it passes the threshold."
+    },
+    {
+      "id": "pick",
+      "label": "Choose the disaster",
+      "kind": "choice",
+      "doc": "The meter is full. The kind depends on the last disaster so the same kind rarely repeats."
+    },
+    {
+      "id": "plague",
+      "label": "1 Pest (plague) running",
+      "value": "1",
+      "doc": "A plague action (kind 0x59) was sent for the city; the scheduler waits until it is gone."
+    },
+    {
+      "id": "fire",
+      "label": "2 Brand (fire) running",
+      "value": "2",
+      "doc": "A fire action (kind 0x4e) was sent for the city; the scheduler waits until it is gone."
+    },
+    {
+      "id": "storm",
+      "label": "3 Storm running",
+      "value": "3",
+      "doc": "A storm action (kind 0x50) was sent for the city; the scheduler waits until it is gone."
+    },
+    {
+      "id": "off",
+      "label": "Disabled",
+      "value": "[0] == 0",
+      "doc": "Disasters are switched off; the round update returns at once."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "unset",
+      "to": "charging",
+      "event": "init",
+      "actions": [
+        "enabled = 1",
+        "meter = 0",
+        "last = 0",
+        "count = 0",
+        "threshold = 1000 - (4 - difficulty) * 250"
+      ],
+      "calls": [
+        "cm_SendRandomEventState"
+      ],
+      "doc": "The state is created: base step 1.0, random part 0.5, and a threshold that is lower on easier settings of gm_DifficultyLevel.",
+      "src": "gm_RunRoundUpdate.c:237"
+    },
+    {
+      "from": "charging",
+      "to": "pick",
+      "event": "round",
+      "guard": "meter + gain > threshold",
+      "actions": [
+        "meter += gain",
+        "count++"
+      ],
+      "doc": "The meter passed the threshold, so a disaster starts this round.",
+      "src": "0x004fb82a"
+    },
+    {
+      "from": "charging",
+      "to": "charging",
+      "event": "round",
+      "actions": [
+        "meter += gain"
+      ],
+      "calls": [
+        "cm_SendRandomEventState"
+      ],
+      "doc": "Not yet: the higher meter is broadcast (tag \"set \") and nothing else happens.",
+      "src": "0x004fb80f"
+    },
+    {
+      "from": "pick",
+      "to": "storm",
+      "guard": "last == 0 || last >= 4",
+      "actions": [
+        "last = 3"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "The first disaster of a game is always a storm. It starts within 0 to 3 hours and 0 or 30 minutes (7 more hours if it is 23:00 or later).",
+      "src": "0x004fb86a"
+    },
+    {
+      "from": "pick",
+      "to": "plague",
+      "guard": "pick == 1",
+      "actions": [
+        "last = 1"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Plague is drawn: 2 of 16 after a plague, 7 of 16 otherwise. It starts within hours, delayed to the morning if it is night, with a random strength parameter of 0, 3 or 6.",
+      "src": "0x004fb91d"
+    },
+    {
+      "from": "pick",
+      "to": "fire",
+      "guard": "pick == 2",
+      "actions": [
+        "last = 2"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Fire is drawn: 7 of 16 after a plague, 2 of 16 after a fire, 7 of 16 after a storm. Its field +0x9c is 1000.",
+      "src": "0x004fba39"
+    },
+    {
+      "from": "pick",
+      "to": "storm",
+      "actions": [
+        "last = 3"
+      ],
+      "calls": [
+        "gm_AddTime",
+        "cm_SendCopyEntityData"
+      ],
+      "doc": "Storm is drawn: 7 of 16 after a plague or a fire, 2 of 16 after a storm. Its field +0x9c is 1000.",
+      "src": "0x004fbb3c"
+    },
+    {
+      "from": "plague",
+      "to": "plague",
+      "event": "round",
+      "guard": "running",
+      "doc": "The plague is still in the city; nothing new is scheduled.",
+      "src": "0x004fb7fa"
+    },
+    {
+      "from": "plague",
+      "to": "charging",
+      "event": "round",
+      "actions": [
+        "meter = 0"
+      ],
+      "calls": [
+        "cm_SendRandomEventState"
+      ],
+      "doc": "The plague is over and the meter starts from zero.",
+      "src": "0x004fb80a"
+    },
+    {
+      "from": "fire",
+      "to": "fire",
+      "event": "round",
+      "guard": "running",
+      "doc": "The fire is still burning; nothing new is scheduled.",
+      "src": "0x004fb7fa"
+    },
+    {
+      "from": "fire",
+      "to": "charging",
+      "event": "round",
+      "actions": [
+        "meter = 0"
+      ],
+      "calls": [
+        "cm_SendRandomEventState"
+      ],
+      "doc": "The fire is over and the meter starts from zero.",
+      "src": "0x004fb80a"
+    },
+    {
+      "from": "storm",
+      "to": "storm",
+      "event": "round",
+      "guard": "running",
+      "doc": "The storm still rages; nothing new is scheduled.",
+      "src": "0x004fb7fa"
+    },
+    {
+      "from": "storm",
+      "to": "charging",
+      "event": "round",
+      "actions": [
+        "meter = 0"
+      ],
+      "calls": [
+        "cm_SendRandomEventState"
+      ],
+      "doc": "The storm is over and the meter starts from zero.",
+      "src": "0x004fb80a"
+    },
+    {
+      "from": "charging",
+      "to": "off",
+      "event": "disable",
+      "actions": [
+        "enabled = 0"
+      ],
+      "doc": "Disasters are switched off on every machine.",
+      "src": "gm_disaster_state.c:141"
+    },
+    {
+      "from": "off",
+      "to": "charging",
+      "event": "enable",
+      "actions": [
+        "enabled = 1"
+      ],
+      "doc": "Disasters are switched on again; the meter keeps its old value.",
+      "src": "gm_disaster_state.c:138"
+    },
+    {
+      "from": "off",
+      "to": "off",
+      "event": "round",
+      "doc": "The round update leaves a disabled scheduler alone.",
+      "src": "0x004fb7b4"
+    }
+  ],
+  "notes": [
+    "gm_UpdateDisasterState is SIZE_MISMATCH in every edition. The GoldTL native code at 0x004fb7a0 (1253 bytes) was read in full and agrees with the C body on every branch used here.",
+    "The state is nine ints at gm_DisasterState (GoldTL 0x0099f5a0): [0] enabled, [1] count, [2] time of last start, [3] base step, [4] random scale, [5] meter, [6] threshold, [7] phase, [8] last kind. It is never written directly on the host: every change goes out through cm_SendRandomEventState and comes back through gm_DispatchDisasterCommand, which copies 0x24 bytes for tags \"init\" and \"set \" and sets [0] for \"enbl\" and \"dsbl\".",
+    "Weight table (index from gm_RandomMod(16)): entries 0 and 1 plague; 2 to 6 fire after a plague, else plague; 7 and 8 fire; 9 to 13 storm after a plague or fire, else fire; 14 and 15 storm.",
+    "The kind names come from the action machines action-plague-event (0x59), action-fire-event (0x4e) and he-run-weather-storm (0x50) of the actions slice.",
+    "Disabling while a disaster runs is possible; the diagram shows it from the charging state only. enable and disable have no caller in this file set.",
+    "The meter and threshold are floats in the game; they are scaled by 100 in this model."
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "ai-start-erpressen",
+  "title": "AI method 0x2c Erpressen (pick)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "sequence",
+  "summary": "Pick callback of computer player method 0x2c: blackmail someone (Erpressen). It presets privilege id 4 in the request and lets ai_SelectPrivTarget validate it and choose the target.",
+  "sources": [
+    {
+      "function": "ai_StartErpressen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_StartErpressen.c",
+      "module": "GOLDTL",
+      "va": "0x0049d0d0",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "k",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "doc": "Third argument (request code). Must be 0."
+    },
+    {
+      "name": "target_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "ai_SelectPrivTarget with request {type 0x10, id 4} returns nonzero."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value of ai_StartErpressen. 0 rejects the method. Any other value is the method id that ends up in entity.saved_method."
+    }
+  ],
+  "events": [
+    {
+      "id": "start",
+      "label": "ai_StartErpressen()",
+      "doc": "ai_SelectEntityMethod or ai_SelectBestMethod calls the pick callback of this method."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not evaluated",
+      "doc": "The callback has not been evaluated for this entity in the current AI turn."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected (returns 0)",
+      "doc": "The method is not a candidate this turn."
+    },
+    {
+      "id": "c-k",
+      "label": "k == 0?",
+      "kind": "choice",
+      "doc": "Entry test: the method only starts from the right caller. A request code or parent method id that this callback does not serve is refused."
+    },
+    {
+      "id": "c-target",
+      "label": "ai_SelectPrivTarget",
+      "kind": "choice",
+      "doc": "The privilege selector checks that the actor holds this privilege and chooses the victim."
+    },
+    {
+      "id": "selected",
+      "label": "Selected (returns 0x2c)",
+      "value": "0x2c",
+      "doc": "The method is a candidate: its id and the two request records can be stored on the entity (saved_method, +0x134, +0x14c) for the run callback."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "c-k",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartErpressen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "rejected",
+      "to": "c-k",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartErpressen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "selected",
+      "to": "c-k",
+      "event": "start",
+      "actions": [
+        "ret = 0"
+      ],
+      "src": "ai_StartErpressen.c:20",
+      "doc": "A new evaluation of this method starts for the entity and the previous result is discarded."
+    },
+    {
+      "from": "c-k",
+      "to": "rejected",
+      "guard": "k != 0",
+      "returns": "0",
+      "src": "ai_StartErpressen.c:37",
+      "doc": "The callback was asked on behalf of another method (non-zero request code), which it does not serve."
+    },
+    {
+      "from": "c-k",
+      "to": "c-target",
+      "src": "ai_StartErpressen.c:28",
+      "doc": "This test is passed and the evaluation moves on to the next question."
+    },
+    {
+      "from": "c-target",
+      "to": "selected",
+      "guard": "target_ok",
+      "actions": [
+        "ret = 0x2c"
+      ],
+      "calls": [
+        "ai_SelectPrivTarget"
+      ],
+      "returns": "0x2c",
+      "src": "ai_StartErpressen.c:34",
+      "doc": "The actor holds the privilege and a victim was found."
+    },
+    {
+      "from": "c-target",
+      "to": "rejected",
+      "returns": "0",
+      "src": "ai_StartErpressen.c:37",
+      "doc": "The actor lacks the privilege or no victim fits."
+    }
+  ],
+  "notes": [
+    "ai_StartErpressen has addresses in GOLD, GOLDTL and GOLDDETL; the C file annotates GOLDTL and GOLDDETL."
+  ]
+}

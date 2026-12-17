@@ -1,0 +1,177 @@
+{
+  "id": "server-outgoing-queue",
+  "title": "Server outgoing command queue of a slot",
+  "level": 4,
+  "parent": "server-connection-slot",
+  "subsystem": "server",
+  "kind": "fsm",
+  "summary": "Each slot owns 0x2000 outgoing command nodes of 0x99 bytes. srv_PutConnSCommand takes a node from the free list and appends it to the queue. ProcessSendData copies the head into the send buffer when the buffer is idle and returns the node to the free list.",
+  "stateVar": "queue head at slot + 0x2641f4, free list head at slot + 0x2641fc",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "srv_PutConnSCommand",
+      "module": "SERVER",
+      "va": "0x1000a9a0",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "ProcessSendData",
+      "module": "SERVER",
+      "va": "0x1000a860",
+      "basis": "source"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOnServer/server.c",
+      "function": "list_unlink_relink",
+      "module": "SERVER",
+      "va": "0x1000aa50",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "send_idle",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "Flag 0x100 of the slot."
+    },
+    {
+      "name": "free_nodes",
+      "role": "internal",
+      "type": "int",
+      "init": 8192,
+      "doc": "Nodes on the free list."
+    },
+    {
+      "name": "queued",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Nodes in the queue."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "queued",
+        "-1": "Commandbuffer full!"
+      },
+      "doc": "Result of the last srv_PutConnSCommand."
+    }
+  ],
+  "events": [
+    {
+      "id": "put",
+      "label": "srv_PutConnSCommand(slot, cmd)",
+      "doc": "Some part of the server wants to send a command to this client."
+    },
+    {
+      "id": "pump",
+      "label": "ProcessSendData takes the head",
+      "doc": "The send pass looks at this client's queue."
+    }
+  ],
+  "initial": "empty",
+  "states": [
+    {
+      "id": "empty",
+      "label": "Queue empty",
+      "value": "0",
+      "doc": "Nothing waits to be sent to this client."
+    },
+    {
+      "id": "pending",
+      "label": "Commands queued",
+      "doc": "Commands for this client wait until its send buffer is free."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "empty",
+      "to": "pending",
+      "event": "put",
+      "actions": [
+        "free_nodes--",
+        "queued = 1",
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_GetCommandPayloadSize"
+      ],
+      "doc": "The node becomes the head. Its length word at +1 is set from ahm_GetCommandPayloadSize.",
+      "src": "server.c:1577"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "put",
+      "guard": "free_nodes > 0",
+      "actions": [
+        "free_nodes--",
+        "queued++",
+        "ret = 0"
+      ],
+      "calls": [
+        "ahm_GetCommandPayloadSize"
+      ],
+      "doc": "The list is walked to its tail and the node is appended.",
+      "src": "server.c:1568"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "put",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "Too many commands already wait for this player, so the new one is refused. Log \"Commandbuffer full!\".",
+      "src": "server.c:1560"
+    },
+    {
+      "from": "pending",
+      "to": "empty",
+      "event": "pump",
+      "guard": "send_idle && queued == 1",
+      "actions": [
+        "queued = 0",
+        "free_nodes++"
+      ],
+      "calls": [
+        "list_unlink_relink"
+      ],
+      "src": "server.c:1496",
+      "doc": "The last waiting command moves into the send buffer and the queue is empty."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "pump",
+      "guard": "send_idle",
+      "actions": [
+        "queued--",
+        "free_nodes++"
+      ],
+      "calls": [
+        "list_unlink_relink"
+      ],
+      "src": "server.c:1496",
+      "doc": "The oldest waiting command moves into the send buffer."
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "pump",
+      "doc": "The previous command is still on its way to the player, so the waiting ones stay in the queue.",
+      "src": "server.c:1489"
+    }
+  ],
+  "notes": [
+    "Node links: previous at +0x91, next at +0x95.",
+    "A -1 result ends the server thread in every caller except the savegame relay, which logs \"Error is not critical!\" and retries the chunk (server.c:521)."
+  ]
+}

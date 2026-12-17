@@ -1,0 +1,181 @@
+{
+  "id": "ai-run-betrieb-bauen",
+  "title": "Run: Betrieb bauen (acquire a business)",
+  "level": 3,
+  "parent": "ai-decision-cycle",
+  "subsystem": "ai",
+  "kind": "dispatcher",
+  "summary": "Executes method 0x13. Depending on the orders the character buys a business that is for sale, upgrades one it owns, or builds a new one.",
+  "sources": [
+    {
+      "function": "ai_RunBetriebBauen",
+      "file": "src/Develop/DieGildeAddOn/game/ai_RunBetriebBauen.c",
+      "module": "GOLDTL",
+      "va": "0x00498c90",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "o1_kind",
+      "role": "input",
+      "type": "int",
+      "init": 4,
+      "doc": "Kind of the first order: 4 is the building type or building.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "o2_kind",
+      "role": "input",
+      "type": "int",
+      "init": 8,
+      "doc": "Kind of the second order: 8 a pending sale action, 4 an existing building, else a site.",
+      "min": 0,
+      "max": 32
+    },
+    {
+      "name": "sale_open",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The sale action still exists."
+    },
+    {
+      "name": "built",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "amt_ExecGebaeudeBauen placed the building."
+    },
+    {
+      "name": "msg",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Kind byte (+4) of the action message sent with cm_SendCopyEntityData, 0 when none was sent."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Value returned to ai_RunSelectedMethod: the id of the method that was executed, or 0 when nothing was done."
+    }
+  ],
+  "events": [
+    {
+      "id": "run",
+      "label": "ai_RunBetriebBauen()",
+      "doc": "ai_RunSelectedMethod calls this routine through am_Methods[saved_method].run with the entity and the two order records stored at entity +0x134 and +0x14c by the method selector."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Order stored, not executed",
+      "doc": "The selector has stored the order records for this method in the entity record. Nothing has been sent to the game yet."
+    },
+    {
+      "id": "bought",
+      "label": "Business bought",
+      "doc": "The character now owns the business that was for sale. gm_BuyBuilding transferred the building to it."
+    },
+    {
+      "id": "rejected",
+      "label": "Rejected",
+      "doc": "The order does not fit this routine or its target no longer exists. Nothing was sent and the turn is wasted."
+    },
+    {
+      "id": "upgraded",
+      "label": "Business upgraded",
+      "doc": "Upgrade action 0x1e sent, 30 percent of the type value paid by the character."
+    },
+    {
+      "id": "built",
+      "label": "Business built",
+      "doc": "A new building was placed and bit 0x1000000 of f_1c8 set on the character."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "bought",
+      "event": "run",
+      "guard": "o1_kind == 4 && o2_kind == 8 && sale_open",
+      "actions": [
+        "ret = 0x13",
+        "msg = 0"
+      ],
+      "calls": [
+        "he_StartHandlungSearch",
+        "gm_BuyBuilding"
+      ],
+      "returns": "0x13",
+      "doc": "The character takes over a business offered for sale.",
+      "src": "ai_RunBetriebBauen.c:27"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "guard": "o1_kind == 4 && o2_kind == 8",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The sale was withdrawn or completed by someone else.",
+      "src": "ai_RunBetriebBauen.c:29"
+    },
+    {
+      "from": "*",
+      "to": "upgraded",
+      "event": "run",
+      "guard": "o2_kind == 4",
+      "actions": [
+        "ret = 0x13",
+        "msg = 0x1e"
+      ],
+      "calls": [
+        "cm_RequestMoveCredits",
+        "cm_SendCopyEntityData"
+      ],
+      "returns": "0x13",
+      "doc": "The character extends an existing business.",
+      "src": "ai_RunBetriebBauen.c:41"
+    },
+    {
+      "from": "*",
+      "to": "built",
+      "event": "run",
+      "guard": "built",
+      "actions": [
+        "ret = 0x13",
+        "msg = 0"
+      ],
+      "calls": [
+        "amt_ExecGebaeudeBauen",
+        "cm_RequestChangeBits"
+      ],
+      "returns": "0x13",
+      "doc": "The character builds a new business on the chosen site.",
+      "src": "ai_RunBetriebBauen.c:63"
+    },
+    {
+      "from": "*",
+      "to": "rejected",
+      "event": "run",
+      "actions": [
+        "ret = 0"
+      ],
+      "returns": "0",
+      "doc": "The character gets no new business, because the chosen site cannot be used. The routine returns 0.",
+      "src": "ai_RunBetriebBauen.c:68"
+    }
+  ],
+  "notes": [
+    "Order record kinds seen in this slice (first byte of the 0x18 byte record): 1 special object owned, 2 goods type and amount, 4 building id, 7 person id, 8 pending action, 0x0a office application, 0x0e study choice, 0x10 privilege or office action, 0x12 money amount, 0x13 goods offer, 0x14 credit terms, 0x17 training choice. The names are inferred from how the run routines use the fields.",
+    "f_1c8 bit 0x1000000 is also set by ai_RunChangeProfession; it appears to mark a character who has built this round. gm_RunRoundUpdate clears it at every round change (see round-entity-flag-reset)."
+  ]
+}

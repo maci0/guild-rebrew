@@ -1,0 +1,198 @@
+{
+  "id": "he-run-transport-wear-check",
+  "title": "Transport tick counter, loss roll and wear roll",
+  "level": 4,
+  "parent": "he-run-transport",
+  "kind": "fsm",
+  "summary": "After each travel tick he_RunTransport increments the counter at +0xd4. On tick 5 the transporter can be lost. From tick 5 on, a one-time roll stored in byte +0xf1 decides whether the transporter takes 10 points of condition damage. Kind 0x0f is HE_TRANSPORT (transport) in he_ActionNames.",
+  "stateVar": "action[0xf1]",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/game/he_RunTransport.c",
+      "function": "he_RunTransport",
+      "module": "GOLDTL",
+      "va": "0x0055ea30",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "ticks",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "How many travel ticks this journey has taken (record field +0xd4). The loss and wear rolls become possible at tick 5."
+    },
+    {
+      "name": "lost_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(0x1e) > byte +0x12 of the transporter."
+    },
+    {
+      "name": "wear_roll",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "gm_RandomMod(0x69) > chance * 0.01 * byte +0x12. chance is 100.0 plus gm_GetBuildingTechEffect(owner Gebaeude, 2, 1) when the Gebaeude at transporter +0x1c resolves (else 0), minus 15.0 when the snow effect value is above 0x64, else minus 10.0 when the rain effect value is above 200."
+    },
+    {
+      "name": "damage",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Condition change applied through gm_ChangeObjektZustand."
+    }
+  ],
+  "events": [
+    {
+      "id": "tick",
+      "label": "Travel tick",
+      "doc": "One pass through case 1 after the stepper call."
+    },
+    {
+      "id": "repath",
+      "label": "+0xd4 := 0",
+      "doc": "he_StepTransportEntry restarts the movement and clears the counter."
+    }
+  ],
+  "initial": "c0",
+  "states": [
+    {
+      "id": "c0",
+      "label": "0 Not rolled",
+      "value": "0",
+      "doc": "The journey is young and the cart has not been tested for wear yet."
+    },
+    {
+      "id": "c1",
+      "label": "1 Roll passed",
+      "value": "1",
+      "doc": "The cart passed its wear test and takes no road damage on this journey."
+    },
+    {
+      "id": "c2",
+      "label": "2 Damaged",
+      "value": "2",
+      "doc": "The cart was worn by the road (worse in snow or rain) and lost condition."
+    },
+    {
+      "id": "lost",
+      "label": "Transporter lost",
+      "doc": "The transporter was destroyed on the road and the transport ends. cm_SendKillTransporter and cm_SendSetHE(-1).",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "*",
+      "to": "lost",
+      "event": "tick",
+      "guard": "ticks + 1 == 5 && lost_roll",
+      "actions": [
+        "ticks++"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_PostEntityMessage",
+        "cm_SendKillTransporter",
+        "cm_SendSetHE"
+      ],
+      "doc": "On the fifth travel tick a weak transporter can be lost entirely; the owner is told. Message 0x1c46 with code 0x5ec to the owning house.",
+      "src": "0x0055ec5a"
+    },
+    {
+      "from": "c0",
+      "to": "c2",
+      "event": "tick",
+      "guard": "ticks + 1 >= 5 && wear_roll",
+      "actions": [
+        "ticks++",
+        "damage = -10"
+      ],
+      "calls": [
+        "gm_RandomMod",
+        "he_PostEntityMessage",
+        "gm_ChangeObjektZustand"
+      ],
+      "doc": "The cart fails its one wear test: it loses condition and a human owner is warned. Message 0x1c45 with code 0x608 only when the owner slot kind is 6 or 7 and bit 1 of transporter +0x20 is clear.",
+      "src": "0x0055ee68"
+    },
+    {
+      "from": "c0",
+      "to": "c1",
+      "event": "tick",
+      "guard": "ticks + 1 >= 5",
+      "actions": [
+        "ticks++"
+      ],
+      "src": "0x0055ee7a",
+      "doc": "The cart passes its one wear test for this journey."
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "tick",
+      "actions": [
+        "ticks++"
+      ],
+      "src": "0x0055ed14",
+      "doc": "Too early in the journey for any roll; only the tick counter advances."
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "tick",
+      "actions": [
+        "ticks++"
+      ],
+      "src": "0x0055ed06",
+      "doc": "The wear test is already passed; only the tick counter advances."
+    },
+    {
+      "from": "c2",
+      "to": "c2",
+      "event": "tick",
+      "actions": [
+        "ticks++"
+      ],
+      "src": "0x0055ed06",
+      "doc": "The damage is already applied; only the tick counter advances."
+    },
+    {
+      "from": "c0",
+      "to": "c0",
+      "event": "repath",
+      "actions": [
+        "ticks = 0"
+      ],
+      "src": "he_StepTransportEntry.c:226",
+      "doc": "The walk into a building was restarted, so the tick count starts over."
+    },
+    {
+      "from": "c1",
+      "to": "c1",
+      "event": "repath",
+      "actions": [
+        "ticks = 0"
+      ],
+      "src": "he_StepTransportEntry.c:226",
+      "doc": "The walk into a building was restarted, so the tick count starts over."
+    },
+    {
+      "from": "c2",
+      "to": "c2",
+      "event": "repath",
+      "actions": [
+        "ticks = 0"
+      ],
+      "src": "he_StepTransportEntry.c:226",
+      "doc": "The walk into a building was restarted, so the tick count starts over."
+    }
+  ],
+  "notes": [
+    "Because he_StepTransportEntry can reset +0xd4 to 0, the loss roll on tick 5 can run more than once for type 4 transports. The wear roll runs once, since +0xf1 stays nonzero."
+  ],
+  "subsystem": "actions"
+}

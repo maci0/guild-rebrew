@@ -1,0 +1,322 @@
+{
+  "id": "ui-d2-placeholder-markup-dispatch",
+  "title": "Text placeholder expansion",
+  "level": 3,
+  "parent": "map-ui-widgets",
+  "subsystem": "ui",
+  "kind": "dispatcher",
+  "summary": "Appends a text to the current window and expands its directives first. A directive is a percent sign, dollar sign or opening brace, an optional digit and a letter. Letters either substitute game values, reserve icon slots, clear the window text, or are left for the text drawer.",
+  "sources": [
+    {
+      "function": "d2_AppendPlaceholderMarkup",
+      "file": "src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c",
+      "module": "GOLDTL",
+      "va": "0x0051c840",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "window_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "hst_CommandlineErrorFlag is nonzero and the current window has its text flag (+0x10161d0 table) set."
+    },
+    {
+      "name": "text_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The text entry exists and is not longer than 0x17c0."
+    },
+    {
+      "name": "directives",
+      "role": "input",
+      "type": "int",
+      "init": 1,
+      "doc": "Trigger characters in the text.",
+      "min": 0
+    },
+    {
+      "name": "letter",
+      "role": "input",
+      "type": "int",
+      "init": 73,
+      "doc": "Character code of the directive letter."
+    },
+    {
+      "name": "is_subst",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The letter is one of w I W u U b B e E N a r D T S s."
+    },
+    {
+      "name": "is_icon",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The letter is one of t l m i."
+    },
+    {
+      "name": "fits",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "strlen(window text) + strlen(buffer) is at most 0x17cf."
+    },
+    {
+      "name": "remaining",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Directives not yet handled."
+    },
+    {
+      "name": "ret",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "doc": "Return value: 0 appended, -1 rejected."
+    }
+  ],
+  "events": [
+    {
+      "id": "append",
+      "label": "d2_AppendPlaceholderMarkup(id, record)",
+      "doc": "Some screen adds a line of text to the window it is filling."
+    },
+    {
+      "id": "next",
+      "label": "Directive handled",
+      "doc": "The directive was expanded or skipped and the scan goes on with the rest of the text."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not called",
+      "doc": "No text is being appended."
+    },
+    {
+      "id": "check",
+      "label": "Window and text available?",
+      "kind": "choice",
+      "doc": "The current window must have text storage and the text id must resolve to a string of at most 0x17c0 characters."
+    },
+    {
+      "id": "scan",
+      "label": "Scan for a directive",
+      "kind": "choice",
+      "doc": "Characters are copied unchanged until a percent sign, a dollar sign or an opening brace is found."
+    },
+    {
+      "id": "letter",
+      "label": "Read digit and letter",
+      "kind": "choice",
+      "doc": "An optional digit 0 to 9 follows the trigger character, then the directive letter decides what happens."
+    },
+    {
+      "id": "clear",
+      "label": "Clear the window text (C)",
+      "doc": "$C wipes the text and icon list collected so far for the window and removes its child controls."
+    },
+    {
+      "id": "subst",
+      "label": "Replace with a value (w I W u U b B e E N a r D T S s)",
+      "doc": "The directive is replaced in place by text built from game data, for example a number (I), the season of a date (D), a text table entry (r) or a string from the argument record (S, s). The per letter meaning is only partly known."
+    },
+    {
+      "id": "icon",
+      "label": "Record an icon slot (t l m i)",
+      "doc": "The directive reserves an entry in the window's icon list (value 0x1c70 for t, l and mt, -1 for the i family). More than 0x40 icons are reported as an error text and skipped."
+    },
+    {
+      "id": "group",
+      "label": "Start a group (G)",
+      "doc": "G reads the record's first byte times 7 and steps the read position back by two. Its purpose was not established."
+    },
+    {
+      "id": "percent",
+      "label": "Literal percent sign (%)",
+      "doc": "A doubled percent sign becomes the control character 0x16, which the text drawer shows as a percent sign."
+    },
+    {
+      "id": "skip",
+      "label": "Leave as is (F and all others)",
+      "doc": "F and unknown letters are stepped over without change."
+    },
+    {
+      "id": "fit",
+      "label": "Does the result fit?",
+      "kind": "choice",
+      "doc": "The window text plus the expanded text may not exceed 0x17cf characters."
+    },
+    {
+      "id": "appended",
+      "label": "Text appended",
+      "kind": "final",
+      "doc": "The expanded text is added to the window text and a per window field (table at 0x10161b8) is set to 2. The meaning of that field is not established."
+    },
+    {
+      "id": "rejected",
+      "label": "Nothing appended",
+      "kind": "final",
+      "doc": "The caller gets -1 and the window text is unchanged."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "check",
+      "event": "append",
+      "actions": [
+        "remaining = directives"
+      ],
+      "doc": "A caller appends a text, given as a text id below 0x4800 or as a string pointer, to the current window.",
+      "src": "0x0051c840"
+    },
+    {
+      "from": "check",
+      "to": "rejected",
+      "guard": "!window_ok || !text_ok",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "No text storage, a missing text entry or an overlong text: nothing is appended.",
+      "src": "0x0051c8a0"
+    },
+    {
+      "from": "check",
+      "to": "scan",
+      "doc": "The text was copied into the work buffer.",
+      "src": "0x0051c9be"
+    },
+    {
+      "from": "scan",
+      "to": "letter",
+      "guard": "remaining > 0",
+      "actions": [
+        "remaining--"
+      ],
+      "doc": "A trigger character was found.",
+      "src": "0x0051ca00"
+    },
+    {
+      "from": "scan",
+      "to": "fit",
+      "doc": "The end of the text was reached.",
+      "src": "0x0051de83"
+    },
+    {
+      "from": "letter",
+      "to": "clear",
+      "guard": "letter == 67",
+      "doc": "The text asks to wipe what the window shows so far. Directive letter C.",
+      "src": "0x0051ca07"
+    },
+    {
+      "from": "clear",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "letter",
+      "to": "subst",
+      "guard": "is_subst",
+      "doc": "One of the directive letters w I W u U b B e E N a r D T S s.",
+      "src": "0x0051ca43"
+    },
+    {
+      "from": "subst",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "letter",
+      "to": "icon",
+      "guard": "is_icon",
+      "doc": "One of the directive letters t l m i.",
+      "src": "0x0051ceb0"
+    },
+    {
+      "from": "icon",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "letter",
+      "to": "group",
+      "guard": "letter == 71",
+      "doc": "The text contains the group directive, letter G. Its meaning is unknown.",
+      "src": "0x0051db24"
+    },
+    {
+      "from": "group",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "letter",
+      "to": "percent",
+      "guard": "letter == 37",
+      "doc": "The text asks for a real percent sign. Directive letter %.",
+      "src": "0x0051de36"
+    },
+    {
+      "from": "percent",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "letter",
+      "to": "skip",
+      "doc": "One of the directive letters F and all others.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "skip",
+      "to": "scan",
+      "event": "next",
+      "doc": "Scanning continues behind the directive.",
+      "src": "0x0051c9af"
+    },
+    {
+      "from": "fit",
+      "to": "rejected",
+      "guard": "!fits",
+      "actions": [
+        "ret = -1"
+      ],
+      "doc": "The window text would become too long.",
+      "src": "0x0051debd"
+    },
+    {
+      "from": "fit",
+      "to": "appended",
+      "actions": [
+        "ret = 0"
+      ],
+      "doc": "The text fits and is appended.",
+      "src": "0x0051dec3"
+    }
+  ],
+  "notes": [
+    "The C body is SIZE_MISMATCH in GOLDTL (6048 bytes), the only edition with a row for this function. The GOLDTL listing was read for the scanner: trigger test up to 0x0051c9be, dispatch at 0x0051ca00 through the jump table at 0x0051df28 with index bytes at 0x0051df88 for characters 0x25 to 0x77.",
+    "Native case targets: C 0x51ca07, S and s 0x51ca43, F 0x51caa2, t 0x51ceb0, l 0x51ced4, T 0x51cef8, w 0x51cf9f, i 0x51cfe2, I 0x51d39f, m 0x51d491, W 0x51d523, u 0x51d63e, U 0x51d674, b 0x51d6bd, B 0x51d715, e 0x51d76d, E 0x51d777, N 0x51d7ef, a 0x51d890, r 0x51d96d, D 0x51da9f, G 0x51db24, percent 0x51de36, all others 0x51c9af. The set of letters matches the C switch.",
+    "Unverified remainder: the bodies of all cases (what each letter substitutes, buffer arithmetic, the icon list writes) were taken from the C body and not checked against the binary. The entry checks before 0x0051c9be were also taken from the C body; the address 0x0051c8a0 cited for the rejection is one compare inside that block. The final length test (cmp with 0x17cf at 0x0051debd) was read from the listing.",
+    "The grouping of letters into substitution and icon classes is a reading aid of this model. The code handles each letter in its own case."
+  ]
+}

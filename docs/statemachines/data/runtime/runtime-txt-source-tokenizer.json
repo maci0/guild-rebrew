@@ -1,0 +1,373 @@
+{
+  "id": "runtime-txt-source-tokenizer",
+  "title": "Text source line scanner",
+  "level": 3,
+  "parent": "runtime-txt-compile",
+  "subsystem": "runtime",
+  "kind": "fsm",
+  "summary": "Inside txt_OpenText each line of a text source file is scanned character by character through a jump table. The scanner keeps a comment depth and a flag that says a quoted text was started and still needs its closing ';'. Labels start with '_', text variants with '(' and random text lists with '{'.",
+  "sources": [
+    {
+      "function": "txt_OpenText",
+      "file": "src/Develop/Units/vfs/txt_OpenText.c",
+      "module": "GOLDTL",
+      "va": "0x0042bf20",
+      "status": "SIZE_MISMATCH",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "closes_on_line",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "For an opening comment: the same line also holds the closing \"*/\". For a new line inside a comment: the line holds \"*/\" and no quote."
+    },
+    {
+      "name": "bad_syntax",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The quoted text or the variant list is malformed."
+    },
+    {
+      "name": "depth",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Comment depth, the local at [esp+0x20]."
+    },
+    {
+      "name": "pending",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "A quoted text was read and its ';' has not been seen, the local at [esp+0x44]."
+    },
+    {
+      "name": "entries",
+      "role": "internal",
+      "type": "int",
+      "init": 0,
+      "doc": "Finished text entries."
+    },
+    {
+      "name": "err",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "no error",
+        "1": "missing ';'",
+        "2": "syntax error",
+        "3": "too many text entries"
+      },
+      "doc": "Why the scan stopped."
+    }
+  ],
+  "events": [
+    {
+      "id": "line",
+      "label": "New line",
+      "doc": "fgets delivered the next line of the text file."
+    },
+    {
+      "id": "quote",
+      "label": "Character '\"'",
+      "doc": "A quoted text starts."
+    },
+    {
+      "id": "semicolon",
+      "label": "Character ';'",
+      "doc": "End of a text entry."
+    },
+    {
+      "id": "underscore",
+      "label": "Character '_'",
+      "doc": "A label name starts."
+    },
+    {
+      "id": "open-comment",
+      "label": "Characters \"/*\"",
+      "doc": "A block comment starts."
+    },
+    {
+      "id": "close-comment",
+      "label": "Characters \"*/\"",
+      "doc": "A block comment ends."
+    },
+    {
+      "id": "paren",
+      "label": "Character '('",
+      "doc": "A list of text variants starts."
+    },
+    {
+      "id": "brace",
+      "label": "Character '{'",
+      "doc": "A random text list starts."
+    }
+  ],
+  "initial": "scan",
+  "states": [
+    {
+      "id": "scan",
+      "label": "Between entries",
+      "value": "depth == 0, pending == 0",
+      "doc": "The scanner expects a label, a quoted text or a comment."
+    },
+    {
+      "id": "pending",
+      "label": "Text read, ';' expected",
+      "value": "pending == 1",
+      "doc": "A quoted text was stored for the current label. The entry is complete only when the ';' arrives."
+    },
+    {
+      "id": "in-comment",
+      "label": "Inside a block comment",
+      "value": "depth != 0",
+      "doc": "Lines are skipped until one closes the comment."
+    },
+    {
+      "id": "failed",
+      "label": "Scan aborted",
+      "doc": "The compile stops with a message box that names the file and the line.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "scan",
+      "to": "pending",
+      "event": "quote",
+      "guard": "!bad_syntax",
+      "actions": [
+        "pending = 1"
+      ],
+      "doc": "The text between the quotes is taken as the wording of the current entry.",
+      "src": "0x0042ca94"
+    },
+    {
+      "from": "scan",
+      "to": "failed",
+      "event": "quote",
+      "actions": [
+        "err = 2"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA"
+      ],
+      "doc": "The quoted text is malformed: \"Syntax error in file %s in line %i\", \"Line too long ...\" or a missing comment mark is reported.",
+      "src": "0x0042c857"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "quote",
+      "guard": "!bad_syntax",
+      "doc": "A further quoted piece before the ';'. The same handler runs and the flag stays set. How the pieces are joined was not verified.",
+      "src": "0x0042ca94"
+    },
+    {
+      "from": "pending",
+      "to": "failed",
+      "event": "quote",
+      "actions": [
+        "err = 2"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA"
+      ],
+      "doc": "The further quoted piece is malformed and the compile stops.",
+      "src": "0x0042c857"
+    },
+    {
+      "from": "pending",
+      "to": "failed",
+      "event": "semicolon",
+      "guard": "entries >= 0x4800",
+      "actions": [
+        "err = 3"
+      ],
+      "calls": [
+        "MessageBoxA"
+      ],
+      "doc": "The entry table is full. \"Zuviele Textenums!\" (too many text enums) is shown.",
+      "src": "0x0042cc9b"
+    },
+    {
+      "from": "pending",
+      "to": "scan",
+      "event": "semicolon",
+      "actions": [
+        "pending = 0",
+        "entries++"
+      ],
+      "doc": "The entry is complete and counted.",
+      "src": "0x0042ccbc"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "semicolon",
+      "doc": "A ';' without a text in front of it. The handler runs with the flag already clear; its effect on the entry count in this case was not verified.",
+      "src": "0x0042cbf1"
+    },
+    {
+      "from": "pending",
+      "to": "failed",
+      "event": "underscore",
+      "actions": [
+        "err = 1"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA"
+      ],
+      "doc": "A new label starts although the previous text has no ';'. The box says \"Syntax error in file %s in line %i: missing ';'\".",
+      "src": "0x0042d160"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "underscore",
+      "doc": "A label name is read and becomes the id of the following text. Too many labels end the compile with \"Zuviele Label! Zeile:%i\" (0x0042d1d7).",
+      "src": "0x0042c615"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "paren",
+      "guard": "!bad_syntax",
+      "calls": [
+        "txt_ParseTextVariants"
+      ],
+      "doc": "A parenthesised list gives several variants of one text, parsed by a helper.",
+      "src": "0x0042c53c"
+    },
+    {
+      "from": "scan",
+      "to": "failed",
+      "event": "paren",
+      "actions": [
+        "err = 2"
+      ],
+      "calls": [
+        "sprintf",
+        "MessageBoxA"
+      ],
+      "doc": "The variant list is malformed: \"Syntax error in file %s in line %i\".",
+      "src": "0x0042c55b"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "brace",
+      "calls": [
+        "txt_ParseRandomText"
+      ],
+      "doc": "A braced list gives texts from which one is picked at random, parsed by a helper.",
+      "src": "0x0042c582"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "open-comment",
+      "guard": "closes_on_line",
+      "doc": "A comment that opens and closes on one line: the depth goes up and straight down again.",
+      "src": "0x0042c5be"
+    },
+    {
+      "from": "scan",
+      "to": "in-comment",
+      "event": "open-comment",
+      "actions": [
+        "depth++"
+      ],
+      "doc": "A block comment opens and continues on later lines.",
+      "src": "0x0042c5a3"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "open-comment",
+      "guard": "closes_on_line",
+      "doc": "A one line comment between a text and its ';' is skipped.",
+      "src": "0x0042c5be"
+    },
+    {
+      "from": "pending",
+      "to": "in-comment",
+      "event": "open-comment",
+      "actions": [
+        "depth++"
+      ],
+      "doc": "A block comment opens between a text and its ';'. The pending flag is kept while lines are skipped.",
+      "src": "0x0042c5a3"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "close-comment",
+      "actions": [
+        "depth = 0"
+      ],
+      "calls": [
+        "sprintf"
+      ],
+      "doc": "A \"*/\" without an open comment makes the depth negative. The text \"txt_TextOpen(): nested comments found. in file %s in line %i\" is formatted. What happens to the depth afterwards was not verified; the model resets it.",
+      "src": "0x0042c5e1"
+    },
+    {
+      "from": "in-comment",
+      "to": "pending",
+      "event": "line",
+      "guard": "closes_on_line && pending",
+      "actions": [
+        "depth = 0"
+      ],
+      "doc": "The line ends the comment and the scanner still waits for the ';' of the text before it.",
+      "src": "0x0042c4c2"
+    },
+    {
+      "from": "in-comment",
+      "to": "scan",
+      "event": "line",
+      "guard": "closes_on_line",
+      "actions": [
+        "depth = 0"
+      ],
+      "doc": "A line without quotes that holds \"*/\" ends the comment. The line itself is skipped.",
+      "src": "0x0042c4c2"
+    },
+    {
+      "from": "in-comment",
+      "to": "in-comment",
+      "event": "line",
+      "doc": "The line belongs to the comment and is skipped.",
+      "src": "0x0042c493"
+    },
+    {
+      "from": "scan",
+      "to": "scan",
+      "event": "line",
+      "doc": "The next line is scanned from its first character.",
+      "src": "0x0042c493"
+    },
+    {
+      "from": "pending",
+      "to": "pending",
+      "event": "line",
+      "doc": "The ';' may follow on a later line.",
+      "src": "0x0042c493"
+    }
+  ],
+  "notes": [
+    "Character jump table at 0x0042d558 with index bytes at 0x0042d57c (character minus 9): tab 0x0042c530, '\"' 0x0042c81d, '(' 0x0042c53c, '*' 0x0042c5da, '/' 0x0042c597, ';' 0x0042cbf1, '_' 0x0042c615, '{' 0x0042c582, all others 0x0042ccc8.",
+    "Verified in the native code: the jump table targets, the depth increments and decrements, the line start test at 0x0042c493 to 0x0042c4c2, the pending flag set at 0x0042ca94, cleared at 0x0042ccbc and tested at 0x0042c615, and the entry limit compare at 0x0042cc9b.",
+    "Unverified remainder: the exact boundary of the entry limit compare (the model uses >= 0x4800), the handling of a line inside a comment that contains a quote, the label bookkeeping behind '_', and the checks that lead to \"Missing '/*'\" (0x0042c985) and \"Missing '*/'\" (0x0042c9b5).",
+    "The C source of this function is SIZE_MISMATCH and was not used for line references."
+  ]
+}

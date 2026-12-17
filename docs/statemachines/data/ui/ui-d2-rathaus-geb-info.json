@@ -1,0 +1,182 @@
+{
+  "id": "ui-d2-rathaus-geb-info",
+  "title": "Rathaus (town hall) building sale list",
+  "level": 3,
+  "parent": "ui-dialog-loop",
+  "subsystem": "ui",
+  "kind": "sequence",
+  "summary": "Modal list of buildings that are flagged for sale (state flag bit 2) and have a type 0x1b action. The list is rebuilt whenever a listed building's state flags change. A click on a foreign building the player can afford enters it.",
+  "sources": [
+    {
+      "function": "d2_OpenRathausGebInfo",
+      "file": "src/Develop/Units/d2.v1/d2_OpenRathausGebInfo.c",
+      "module": "GOLDTL",
+      "va": "0x005a8e20",
+      "status": "RELOC",
+      "basis": "source"
+    }
+  ],
+  "variables": [
+    {
+      "name": "refresh",
+      "role": "internal",
+      "type": "bool",
+      "init": 1,
+      "doc": "Local flag. 1 forces a rebuild of the rows on the next frame."
+    },
+    {
+      "name": "own_building",
+      "role": "input",
+      "type": "bool",
+      "init": 0,
+      "doc": "The clicked row's owner slot is the local player."
+    },
+    {
+      "name": "stock_ok",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "gm_CheckEntityStock(player, price, town) returned nonzero."
+    },
+    {
+      "name": "close_requested",
+      "role": "internal",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_DialogCloseRequested. main_RunFrameLoop returns 0 once it is set."
+    },
+    {
+      "name": "entered",
+      "role": "output",
+      "type": "bool",
+      "init": 0,
+      "doc": "d2_EnterBuildingObjekt was called for a row."
+    }
+  ],
+  "events": [
+    {
+      "id": "enter",
+      "label": "d2_OpenRathausGebInfo()",
+      "doc": "Another part of the game calls this function, which starts the dialog or menu."
+    },
+    {
+      "id": "right-click",
+      "label": "Right mouse button released",
+      "doc": "io_RightButtonReleased is nonzero."
+    },
+    {
+      "id": "flags-changed",
+      "label": "A listed building's state flags changed",
+      "doc": "rows[i].flags differs from the word at +0x5a."
+    },
+    {
+      "id": "row-click",
+      "label": "Row button pressed",
+      "doc": "Player input: row button pressed."
+    }
+  ],
+  "initial": "idle",
+  "states": [
+    {
+      "id": "idle",
+      "label": "Not running",
+      "doc": "The dialog is not on screen. The game waits for the caller to open it."
+    },
+    {
+      "id": "rebuild",
+      "label": "Rebuild rows",
+      "doc": "Clears the window children and scans buildings and type 0x1b actions.",
+      "kind": "choice"
+    },
+    {
+      "id": "listing",
+      "label": "List shown",
+      "doc": "The player sees the buildings that are currently for sale in the town hall and can click one to visit it."
+    },
+    {
+      "id": "closed",
+      "label": "Closed",
+      "kind": "final",
+      "doc": "The dialog is gone and control is back with the caller."
+    }
+  ],
+  "transitions": [
+    {
+      "from": "idle",
+      "to": "rebuild",
+      "event": "enter",
+      "calls": [
+        "d2_LoadForm",
+        "d2_CenterDialogWindows"
+      ],
+      "doc": "The player opens the building sale list in the Rathaus (town hall). The empty list frame is centered on screen.",
+      "src": "d2_OpenRathausGebInfo.c:62"
+    },
+    {
+      "from": "rebuild",
+      "to": "listing",
+      "actions": [
+        "refresh = 0"
+      ],
+      "calls": [
+        "d2_ClearWindowChildren",
+        "gm_StartFilteredEntitySearch",
+        "he_StartHandlungSearch",
+        "d2_GetWindowListItem"
+      ],
+      "doc": "The rows are filled with every building that is flagged for sale, so the list matches the current market.",
+      "src": "d2_OpenRathausGebInfo.c:75"
+    },
+    {
+      "from": "listing",
+      "to": "rebuild",
+      "event": "flags-changed",
+      "actions": [
+        "refresh = 1"
+      ],
+      "doc": "A listed building changed its state, for example it was sold. The list is rebuilt so the player never sees stale rows.",
+      "src": "d2_OpenRathausGebInfo.c:109"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "row-click",
+      "guard": "!own_building && stock_ok",
+      "actions": [
+        "entered = 1"
+      ],
+      "calls": [
+        "gm_CheckEntityStock",
+        "d2_EnterBuildingObjekt"
+      ],
+      "doc": "The player clicks a building that belongs to someone else and has enough money for it. The game takes the player into that building.",
+      "src": "d2_OpenRathausGebInfo.c:120"
+    },
+    {
+      "from": "listing",
+      "to": "listing",
+      "event": "right-click",
+      "actions": [
+        "close_requested = 1"
+      ],
+      "calls": [
+        "d3_EndCameraAndUiMode"
+      ],
+      "doc": "The player right-clicks to leave the list. The camera and UI mode are restored and the list closes at the end of this frame.",
+      "src": "d2_OpenRathausGebInfo.c:114"
+    },
+    {
+      "from": "listing",
+      "to": "closed",
+      "guard": "close_requested",
+      "calls": [
+        "d2_DestroyForm"
+      ],
+      "doc": "The frame loop sees the close request. The dialog is removed from the screen and control returns to the caller.",
+      "src": "d2_OpenRathausGebInfo.c:131"
+    }
+  ],
+  "notes": [
+    "The row click does not set d2_DialogCloseRequested here. Whether d2_EnterBuildingObjekt closes the dialog is decided in that function."
+  ]
+}
