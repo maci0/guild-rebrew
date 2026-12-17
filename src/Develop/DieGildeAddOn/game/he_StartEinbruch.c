@@ -11,6 +11,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* Finds a record other than the entity whose 0xac field matches the entity's,
  * flags that entity, then copies the current selection into it. */
+/* ADDRESS: GOLD 0x00561c40 */
 /* ADDRESS: GOLDTL 0x00569f70 */
 /* ADDRESS: GOLDDETL 0x0054ffb0 */
 void he_StartEinbruch(char* action)

@@ -99,7 +99,7 @@ void d3_UpdateSunRays(char* object)
 		SUNRAY_COLOR color;
 		float factor;
 
-		factor = a * result;
+		factor = result * a;
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
 		color.a = (factor * x * 128.0f);

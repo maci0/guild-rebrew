@@ -20,7 +20,62 @@ extern char str_main[5];
 #else
 #define ADDR_14CB540 0x14cb540
 #endif
+#if defined(REBREW_GOLD)
 /* ADDRESS: GOLD 0x00429ab0 */
+int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
+{
+	int obj;
+	int i;
+	int kind;
+	int* kinds;
+	int* argp;
+	int logIndex;
+
+	if (scriptCtx == 0) {
+		return 0;
+	}
+	if (evt_ParseScript((int) scriptCtx) == 0) {
+		return 0;
+	}
+	obj = evt_FindDefinition((int) scriptCtx, str_main);
+	if (obj == 0) {
+		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_No_entrypoint_main_found_in_script);
+		return 0;
+	}
+	if (argCount != *(char*) (obj + 0x24)) {
+		evt_LogScriptError((int) scriptCtx, 0, str_evt_RunScript_Wrong_parameter_count);
+		evt_RequestScriptExit((int) scriptCtx);
+		return 0;
+	}
+	argp = &argCount;
+	kinds = (int*) (obj + 0x28);
+	for (i = 0; i < *(char*) (obj + 0x24); i++) {
+		kind = *kinds;
+		if (kind == 6) {
+			strcpy((char*) (0x1460400 + i * 0x60), (char*) *++argp);
+		}
+		else if (kind == 1) {
+			*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *++argp;
+		}
+		else if (kind == 2) {
+			*(int*) ((char*) evt_CommandLineArgs + ((int) kinds - obj - 0x28)) = *(char*) ++argp;
+		}
+		kinds++;
+	}
+	evt_EnterFunction((int) scriptCtx, obj);
+	*(int*) (scriptCtx + 0x124) |= evt_SCRIPT_RUNNING;
+	*(int*) (scriptCtx + 0xc28) = (int) scriptCtx + 0x128;
+	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
+	sprintf((char*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) + 4, str_Run_script_s, scriptCtx);
+	logIndex = (evt_ScriptErrorCount << 5) + evt_ScriptErrorCount;
+	*(int*) ((char*) evt_ScriptErrorLog + (logIndex << 2)) = 0;
+	evt_ScriptErrorCount = evt_ScriptErrorCount + 1;
+	if (evt_ScriptErrorCount > 0x1e) {
+		evt_ScriptErrorCount = 0;
+	}
+	return 1;
+}
+#else
 /* ADDRESS: GOLDTL 0x00428340 */
 /* ADDRESS: GOLDDETL 0x00422da0 */
 int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
@@ -91,3 +146,4 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 	}
 	return 1;
 }
+#endif

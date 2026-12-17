@@ -3,6 +3,7 @@
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int arg_count, ...);
 void cm_RequestChangeBits(int id, int offset, int size, int setMask, int clearMask);
 
+/* ADDRESS: GOLD 0x0055bf70 */
 /* ADDRESS: GOLDTL 0x005641b0 */
 /* ADDRESS: GOLDDETL 0x0054a360 */
 void he_StartGebAbreissen(void* event)
