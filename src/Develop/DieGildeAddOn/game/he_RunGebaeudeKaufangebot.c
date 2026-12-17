@@ -51,13 +51,13 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 void he_RunGebaeudeKaufangebot(char* e)
 {
 	float f;
+	float favor;
 	int n;
 	char buf[1024];
 	BUILDING_RECORD* p;
 	unsigned char* rec;
 	ENTITY_SLOT* q;
 	unsigned char type;
-	int ptype;
 	int k;
 	int c;
 
@@ -99,13 +99,12 @@ void he_RunGebaeudeKaufangebot(char* e)
 		else {
 			k = 0;
 			rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[p->type.u8];
-			ptype = ((BUILDING_PROTOTYPE*) rec)->category;
 			if (gm_StartFilteredEntitySearch(
 					2,
 					4,
 					*(unsigned short*) (p->owner_slot_index.u16 * 0x21c + gm_EntitySlotTable),
 					5,
-					ptype
+					((BUILDING_PROTOTYPE*) rec)->category
 				) != 0) {
 				do {
 					k++;
@@ -124,10 +123,9 @@ void he_RunGebaeudeKaufangebot(char* e)
 				f = 1.6f;
 			}
 		}
-		if ((double) f *
-				(dbl_1_5 - (double) gm_CalcEntityFavor(q->entity_index.u16, p->owner_slot_index.u16, 1) * flt_0_01) *
-				(double) n <
-			(double) ((HE_ACTION_RECORD*) e)->f_b0) {
+		favor = gm_CalcEntityFavor(q->entity_index.u16, p->owner_slot_index.u16, 1) * flt_0_01;
+		f = (dbl_1_5 - favor) * f;
+		if (((HE_ACTION_RECORD*) e)->f_b0 > f * n) {
 			io_FormatTextBuffer(buf, 0x17e9, p->slot_index.u16, p);
 			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 2, 0x200);

@@ -71,3 +71,6 @@ GOLD 0x00506890 Reviewed 2026-12-10: gm_TransferEntityBuildings STUB at native s
 # 2026-12-12: 8316b00d8 replaced the raw command-sync addresses in cm_BeginCommandSync with the cm_CommandSyncStart/cm_CommandTick symbols; the body is unchanged and relocates.
 GOLDTL 0x004c44a0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
 GOLDDETL 0x004b1eb0 Reviewed 2026-12-12: cm_BeginCommandSync EXACT -> RELOC 12/12 after raw addresses became symbols
+
+# 2026-12-17: stray row dropped with rebrew orphans drop (docs/provenance.md); 0x57d250 is a Gold VA, inside he_UpdateEvent0a1 in GoldTL.
+GOLDTL 0x0057d250 Reviewed 2026-12-17: stray Gold-VA test row dropped, not a GoldTL function start

@@ -61,7 +61,8 @@ int d3_HandleDebugObjectInput(void)
 	short mx;
 	short my;
 	float f14;
-	float s;
+	float scale_x;
+	float scale_y;
 	u8 ok;
 	char changed;
 	unsigned char dirty;
@@ -147,10 +148,16 @@ int d3_HandleDebugObjectInput(void)
 			d3_DebugObjLastMouseY = my;
 			d3_DebugObjLastMouseX = mx;
 			a18[0] = (float) dy / (float) ht;
-			r = ((float) fabs(dx) + 1.0f) * 30.0f / (float) w;
-			r = (3.0f < r ? 3.0f : r) * f04 * 256.0f;
-			f04 = ((float) fabs(dy) + 1.0f) * 30.0f / (float) ht;
-			f04 = (3.0f < f04 ? 3.0f : f04) * a18[0] * -256.0f;
+			scale_x = ((float) fabs(dx) + 1.0f) * 30.0f / (float) w;
+			if (3.0f < scale_x) {
+				scale_x = 3.0f;
+			}
+			scale_y = ((float) fabs(dy) + 1.0f) * 30.0f / (float) ht;
+			if (3.0f < scale_y) {
+				scale_y = 3.0f;
+			}
+			r = scale_x * f04 * 256.0f;
+			f04 = scale_y * a18[0] * -256.0f;
 		}
 	}
 	if (dirty != 0) {
@@ -174,7 +181,7 @@ transform:
 		}
 		goto both;
 	}
-	if ((d3_DebugMouseAxisXEnabled, io_ShiftKeyDown != 0)) {
+	if (io_ShiftKeyDown != 0) {
 		p28[1] = f14;
 		p34[2] = f04;
 		goto call;
