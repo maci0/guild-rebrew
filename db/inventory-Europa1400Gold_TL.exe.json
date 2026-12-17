@@ -120374,6 +120374,160 @@
     ]
   },
   {
+    "va": 6612815,
+    "size": 9,
+    "name": "fcn.0064e74f",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) crt0dat.obj __lockexit: 9-byte proc (push 0xd; call __lock 0x652b85; pop ecx; ret) after _doexit; 5 fixed bytes match, call masked, callee row is __lock",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:09.050879+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6612824,
+    "size": 9,
+    "name": "fcn.0064e758",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) crt0dat.obj __unlockexit: 9-byte proc (push 0xd; call __unlock 0x652be6; pop ecx; ret) after __lockexit; 5 fixed bytes match, callee row is __unlock",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:09.550385+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6612864,
+    "size": 16,
+    "name": "fcn.0064e780",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 16,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) strchr.obj .text offset 0-0xf: the 204-byte section matches 0x64e780-0x64e84b with 0 differing bytes and no relocations; these 16 bytes (lea eax,[edx-1]; pop ebx; ret and lea esp fill) precede the _strchr entry at +0x10 and carry no public symbol",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:10.014719+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6617585,
+    "size": 9,
+    "name": "fcn.0064f9f1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 9,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) fflush.obj __flushall: 9-byte proc (push 1; call _flsall 0x64f9fa; pop ecx; ret) directly before _flsall; 5 fixed bytes match, callee row is _flsall",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:10.586634+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6621347,
+    "size": 11,
+    "name": "fcn.006508a3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 11,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) delete.obj ??3@YAXPAX@Z (operator delete): 11-byte proc (push [esp+4]; call _free 0x64dfda; pop ecx; ret); 7 fixed bytes match and the callee row is _free, which excludes the other same-shape bodies (atoi, getc, unlink, putchar)",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:11.093230+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6621439,
+    "size": 14,
+    "name": "fcn.006508ff",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 14,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) new.obj ??2@YAPAXI@Z (operator new): 14-byte proc (push 1; push [esp+8]; call __nh_malloc 0x64e0d5; pop ecx x2; ret); 10 fixed bytes match and the callee row is __nh_malloc, which excludes iswupper and mktime",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:11.567262+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6621879,
+    "size": 7,
+    "name": "fcn.00650ab7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) trnsctrl.obj ?_CallMemberFunction0@@YGXPAX0@Z: 7-byte proc (pop eax; pop ecx; xchg [esp],eax; jmp eax); the three _CallMemberFunctionN bodies are byte-identical and trnsctrl.obj emits them 0,1,2, with _CallMemberFunction2 already proven at 0x650ac5",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:12.089945+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6621886,
+    "size": 7,
+    "name": "fcn.00650abe",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) trnsctrl.obj ?_CallMemberFunction1@@YGXPAX00@Z: 7-byte proc between _CallMemberFunction0 (0x650ab7) and _CallMemberFunction2 (0x650ac5), byte-identical to both",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:12.641838+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6622636,
+    "size": 34,
+    "name": "fcn.00650dac",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 34,
+        "reason": "LIBCMT 6.0 SP5 exsup.obj (.text matches 0x650d8c-0x650e79 with 0 differing bytes after relocation masking): __global_unwind2 is the 32-byte proc 0x650d8c-0x650dab ending at the ret after its internal _gu_return label; the static __unwind_handler proc follows as 34 bytes at 0x650dac-0x650dcd before __local_unwind2. Same split as SERVER 0x1001e6e4/0x1001e704",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:18:10.813147+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6625433,
+    "size": 3,
+    "name": "fcn.00651899",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 3,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) setlocal.obj ___init_dummy: 3-byte xor eax,eax; ret between setlocal.obj's __expandlocale (0x651781) and __strcats (0x65189c); 3 of 3 bytes match",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:13.099117+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6626047,
+    "size": 18,
+    "name": "fcn.00651aff",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 18,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) fp8.obj __setdefaultprecision: 18-byte .text (push 0x30000; push 0x10000; call __controlfp 0x650ef7; pop ecx x2; ret) matches with 14 fixed bytes, callee row is __controlfp",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:13.622677+00:00"
+      }
+    ]
+  },
+  {
     "va": 6630374,
     "size": 21,
     "name": "fcn.00652be6",
@@ -120384,6 +120538,34 @@
         "reason": "Stock mlock.obj complete 21-byte unlock body, native entry after ret and reference callers",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-31T11:09:02.725689+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6638672,
+    "size": 17,
+    "name": "fcn.00654c50",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) 87tran.obj .text offset 0-0x10: the 519-byte section matches 0x654c50-0x654e56 with 0 differing fixed bytes (443 fixed); these 17 bytes precede the __fFEXP public at +0x11 and carry no public symbol",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:44:14.131317+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6639009,
+    "size": 13,
+    "name": "fcn.00654da1",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "LIBCMT 6.0 SP5 87tran.obj (.text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking): public __rtinfnpop is 16 bytes at .text+0x141 ending in ret at 0x654da0; the static entry _rtforexpinf follows at .text+0x151 (13 bytes, own entry that branches into __fFLN) before __ffexpm1, so the 29-byte entry held two symbols",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:20:15.021204+00:00"
       }
     ]
   },
@@ -121726,7 +121908,7 @@
   },
   {
     "va": 6622604,
-    "size": 66,
+    "size": 32,
     "name": "fcn.00650d8c",
     "extent_history": [
       {
@@ -121735,6 +121917,13 @@
         "reason": "LIBCMT 6.0 SP5 objects placed by masked exact byte match of each COMDAT section (asm objects only into holes); extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T05:09:38.227140+00:00"
+      },
+      {
+        "old_size": 66,
+        "new_size": 32,
+        "reason": "LIBCMT 6.0 SP5 exsup.obj (.text matches 0x650d8c-0x650e79 with 0 differing bytes after relocation masking): __global_unwind2 is the 32-byte proc 0x650d8c-0x650dab ending at the ret after its internal _gu_return label; the static __unwind_handler proc follows as 34 bytes at 0x650dac-0x650dcd before __local_unwind2. Same split as SERVER 0x1001e6e4/0x1001e704",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:18:10.813147+00:00"
       }
     ]
   },
@@ -123663,7 +123852,7 @@
   },
   {
     "va": 6638993,
-    "size": 29,
+    "size": 16,
     "name": "fcn.00654d91",
     "extent_history": [
       {
@@ -123672,6 +123861,13 @@
         "reason": "LIBCMT 6.0 SP5 objects placed by masked exact byte match of each COMDAT section (asm objects only into holes); extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T05:09:38.227140+00:00"
+      },
+      {
+        "old_size": 29,
+        "new_size": 16,
+        "reason": "LIBCMT 6.0 SP5 87tran.obj (.text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking): public __rtinfnpop is 16 bytes at .text+0x141 ending in ret at 0x654da0; the static entry _rtforexpinf follows at .text+0x151 (13 bytes, own entry that branches into __fFLN) before __ffexpm1, so the 29-byte entry held two symbols",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:20:15.021204+00:00"
       }
     ]
   },
@@ -123816,6 +124012,20 @@
     ]
   },
   {
+    "va": 6640133,
+    "size": 6,
+    "name": "fcn.00655205",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "LIBCMT 6.0 SP5 handler.obj: ?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z is a 36-byte COMDAT matching 0x6551e1-0x655204 (0 differing bytes after relocation masking) and ?_query_new_handler@@YAP6AHI@ZXZ is a separate 6-byte COMDAT (mov eax,[0x776098]; ret) at 0x655205; the 42-byte entry merged both",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:57.259794+00:00"
+      }
+    ]
+  },
+  {
     "va": 6640139,
     "size": 27,
     "name": "fcn.0065520b"
@@ -123827,7 +124037,7 @@
   },
   {
     "va": 6640097,
-    "size": 42,
+    "size": 36,
     "name": "fcn.006551e1",
     "extent_history": [
       {
@@ -123836,6 +124046,13 @@
         "reason": "LIBCMT 6.0 SP5 objects placed by masked exact byte match of each COMDAT section (asm objects only into holes); extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T05:09:38.227140+00:00"
+      },
+      {
+        "old_size": 42,
+        "new_size": 36,
+        "reason": "LIBCMT 6.0 SP5 handler.obj: ?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z is a 36-byte COMDAT matching 0x6551e1-0x655204 (0 differing bytes after relocation masking) and ?_query_new_handler@@YAP6AHI@ZXZ is a separate 6-byte COMDAT (mov eax,[0x776098]; ret) at 0x655205; the 42-byte entry merged both",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:15:57.259794+00:00"
       }
     ]
   },
@@ -125440,6 +125657,34 @@
     ]
   },
   {
+    "va": 6677148,
+    "size": 17,
+    "name": "fcn.0065e29c",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 17,
+        "reason": "LIBCMT 6.0 SP5 unhandld.obj places three COMDATs here: ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z (70 bytes at 0x65e256), ?__CxxSetUnhandledExceptionFilter@@YAXXZ (17 bytes at 0x65e29c, pushes 0x65e256 to SetUnhandledExceptionFilter) and ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ (13 bytes at 0x65e2ad); each matches with 0 differing bytes after relocation masking, and the 100-byte entry merged all three",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:37.253341+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6677165,
+    "size": 13,
+    "name": "fcn.0065e2ad",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "LIBCMT 6.0 SP5 unhandld.obj places three COMDATs here: ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z (70 bytes at 0x65e256), ?__CxxSetUnhandledExceptionFilter@@YAXXZ (17 bytes at 0x65e29c, pushes 0x65e256 to SetUnhandledExceptionFilter) and ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ (13 bytes at 0x65e2ad); each matches with 0 differing bytes after relocation masking, and the 100-byte entry merged all three",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:37.253341+00:00"
+      }
+    ]
+  },
+  {
     "va": 6677178,
     "size": 28,
     "name": "fcn.0065e2ba"
@@ -125480,7 +125725,7 @@
   },
   {
     "va": 6677078,
-    "size": 100,
+    "size": 70,
     "name": "fcn.0065e256",
     "extent_history": [
       {
@@ -125489,6 +125734,13 @@
         "reason": "LIBCMT 6.0 SP5 objects placed by masked exact byte match of each COMDAT section (asm objects only into holes); extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T05:09:38.227140+00:00"
+      },
+      {
+        "old_size": 100,
+        "new_size": 70,
+        "reason": "LIBCMT 6.0 SP5 unhandld.obj places three COMDATs here: ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z (70 bytes at 0x65e256), ?__CxxSetUnhandledExceptionFilter@@YAXXZ (17 bytes at 0x65e29c, pushes 0x65e256 to SetUnhandledExceptionFilter) and ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ (13 bytes at 0x65e2ad); each matches with 0 differing bytes after relocation masking, and the 100-byte entry merged all three",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-17T09:16:37.253341+00:00"
       }
     ]
   },

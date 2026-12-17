@@ -299143,24 +299143,11 @@ kind = "LIBRARY"
 size = 45
 note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. Client raw-link provider is not yet verified. Historical local C comparison receipts retained; copied CRT bodies retired."
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
-
-["GOLDTL.0x0064e63d".verification]
-source_hash = "3d2534d8d3f1b45f50cfed6b2b9cc68d5ca74791fdd6d431fe0228876cfc531c"
-reference_hash = "3d4fb450ed462d33d8c27204dbbb4f2e35240be5014e80de35cc7eb5d7746d50"
-reference_size = "45"
-headers_hash = "5dd6843e8776a9fb6c30acab705c3729d050810889aa80ba53c29bcda38b8e5b"
-compiler_hash = "a23a27e6641313f7b43b332878cdb7986c80b19e049bdb70319f4ae46185c87c"
-toolchain = "(default)"
-cflags = "/O1 /Gd"
-module = "GOLDTL"
-va = "0x64e63d"
-context_hash = ""
-defines = "[]"
-input_hash = "e35d6c4439efe94c32addf03d0555ada8ac3c197b16286df998d0a4e4a4cb3c3"
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-10-13T20:25:08+00:00"
+updated_at = "2026-12-17T09:14:55+00:00"
+file = "src/library_libcmt.h"
+symbol = "__cinit"
+name = "_cinit"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064e63d".binding_history]]
 action = "retire"
@@ -299194,6 +299181,38 @@ status = "RELOC"
 measured_at = "2026-10-13T20:25:08+00:00"
 
 ["GOLDTL.0x0064e63d".binding_history.replacement]
+
+[["GOLDTL.0x0064e63d".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 crt0dat.obj __cinit: 45-byte COMDAT .text matches at 0x64e63d with 0 differing bytes after relocation masking (17 fixed); only matching archive section, extent 45 = section size"
+changed_at = "2026-12-17T09:14:55.846845+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064e63d".binding_history.previous]
+size = 45
+
+["GOLDTL.0x0064e63d".binding_history.previous.verification]
+source_hash = "3d2534d8d3f1b45f50cfed6b2b9cc68d5ca74791fdd6d431fe0228876cfc531c"
+reference_hash = "3d4fb450ed462d33d8c27204dbbb4f2e35240be5014e80de35cc7eb5d7746d50"
+reference_size = "45"
+headers_hash = "5dd6843e8776a9fb6c30acab705c3729d050810889aa80ba53c29bcda38b8e5b"
+compiler_hash = "a23a27e6641313f7b43b332878cdb7986c80b19e049bdb70319f4ae46185c87c"
+toolchain = "(default)"
+cflags = "/O1 /Gd"
+module = "GOLDTL"
+va = "0x64e63d"
+context_hash = ""
+defines = "[]"
+input_hash = "e35d6c4439efe94c32addf03d0555ada8ac3c197b16286df998d0a4e4a4cb3c3"
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-10-13T20:25:08+00:00"
+
+["GOLDTL.0x0064e63d".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__cinit"
+name = "_cinit"
+kind = "LIBRARY"
 ["GOLDTL.0x0064e66a"]
 updated_by = "rehome"
 updated_at = "2026-11-21T06:15:32+00:00"
@@ -299325,7 +299344,12 @@ name = "doexit"
 kind = "LIBRARY"
 ["GOLDTL.0x0064e74f"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:45:11+00:00"
+size = 9
+file = "src/library_libcmt.h"
+symbol = "__lockexit"
+name = "_lockexit"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064e74f".status_history]]
 old_status = "EXACT"
@@ -299346,9 +299370,28 @@ kind = "LIBRARY"
 name = "lockexit"
 
 ["GOLDTL.0x0064e74f".binding_history.replacement]
+
+[["GOLDTL.0x0064e74f".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) crt0dat.obj __lockexit: 9-byte proc (push 0xd; call __lock 0x652b85; pop ecx; ret) after _doexit; 5 fixed bytes match, call masked, callee row is __lock"
+changed_at = "2026-12-17T09:45:11.019614+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064e74f".binding_history.previous]
+
+["GOLDTL.0x0064e74f".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__lockexit"
+name = "_lockexit"
+kind = "LIBRARY"
 ["GOLDTL.0x0064e758"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:45:18+00:00"
+size = 9
+file = "src/library_libcmt.h"
+symbol = "__unlockexit"
+name = "_unlockexit"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064e758".status_history]]
 old_status = "EXACT"
@@ -299369,6 +299412,20 @@ kind = "LIBRARY"
 name = "lockexit"
 
 ["GOLDTL.0x0064e758".binding_history.replacement]
+
+[["GOLDTL.0x0064e758".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) crt0dat.obj __unlockexit: 9-byte proc (push 0xd; call __unlock 0x652be6; pop ecx; ret) after __lockexit; 5 fixed bytes match, callee row is __unlock"
+changed_at = "2026-12-17T09:45:18.580181+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064e758".binding_history.previous]
+
+["GOLDTL.0x0064e758".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__unlockexit"
+name = "_unlockexit"
+kind = "LIBRARY"
 ["GOLDTL.0x0064e761"]
 size = 26
 note = "Complete compatible stock crt0dat.obj component: external _cinit45 plus private _initterm26. All native bytes and typed operands agree; rejecting controls pass. .scratch/goal22/reconstruction/crt-init-stock-native-proof.json. Client raw-link provider is not yet verified. Historical local C comparison receipts retained; copied CRT bodies retired."
@@ -300755,7 +300812,12 @@ name = "_flush"
 kind = "LIBRARY"
 ["GOLDTL.0x0064f9f1"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:44:50+00:00"
+size = 9
+file = "src/library_libcmt.h"
+symbol = "__flushall"
+name = "_flushall"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064f9f1".status_history]]
 old_status = "EXACT"
@@ -300776,6 +300838,20 @@ kind = "LIBRARY"
 name = "flushall"
 
 ["GOLDTL.0x0064f9f1".binding_history.replacement]
+
+[["GOLDTL.0x0064f9f1".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) fflush.obj __flushall: 9-byte proc (push 1; call _flsall 0x64f9fa; pop ecx; ret) directly before _flsall; 5 fixed bytes match, callee row is _flsall"
+changed_at = "2026-12-17T09:44:50.595078+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064f9f1".binding_history.previous]
+
+["GOLDTL.0x0064f9f1".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__flushall"
+name = "_flushall"
+kind = "LIBRARY"
 ["GOLDTL.0x0064f9fa"]
 updated_by = "rehome"
 updated_at = "2026-11-21T06:38:22+00:00"
@@ -301596,7 +301672,12 @@ name = "_fpclass"
 kind = "LIBRARY"
 ["GOLDTL.0x006508a3"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:45:25+00:00"
+size = 11
+file = "src/library_libcmt.h"
+symbol = "??3@YAXPAX@Z"
+name = "_3_YAXPAX_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006508a3".status_history]]
 old_status = "EXACT"
@@ -301617,6 +301698,20 @@ kind = "LIBRARY"
 name = "atoi"
 
 ["GOLDTL.0x006508a3".binding_history.replacement]
+
+[["GOLDTL.0x006508a3".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) delete.obj ??3@YAXPAX@Z (operator delete): 11-byte proc (push [esp+4]; call _free 0x64dfda; pop ecx; ret); 7 fixed bytes match and the callee row is _free, which excludes the other same-shape bodies (atoi, getc, unlink, putchar)"
+changed_at = "2026-12-17T09:45:25.266082+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006508a3".binding_history.previous]
+
+["GOLDTL.0x006508a3".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "??3@YAXPAX@Z"
+name = "_3_YAXPAX_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x006508ae"]
 updated_by = "rehome"
 updated_at = "2026-11-21T06:53:48+00:00"
@@ -301662,7 +301757,12 @@ name = "_snprintf"
 kind = "LIBRARY"
 ["GOLDTL.0x006508ff"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:45:32+00:00"
+size = 14
+file = "src/library_libcmt.h"
+symbol = "??2@YAPAXI@Z"
+name = "_2_YAPAXI_Z"
+kind = "LIBRARY"
 
 [["GOLDTL.0x006508ff".status_history]]
 old_status = "EXACT"
@@ -301683,6 +301783,20 @@ kind = "LIBRARY"
 name = "iswupper"
 
 ["GOLDTL.0x006508ff".binding_history.replacement]
+
+[["GOLDTL.0x006508ff".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) new.obj ??2@YAPAXI@Z (operator new): 14-byte proc (push 1; push [esp+8]; call __nh_malloc 0x64e0d5; pop ecx x2; ret); 10 fixed bytes match and the callee row is __nh_malloc, which excludes iswupper and mktime"
+changed_at = "2026-12-17T09:45:32.468782+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006508ff".binding_history.previous]
+
+["GOLDTL.0x006508ff".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "??2@YAPAXI@Z"
+name = "_2_YAPAXI_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x0065090d"]
 updated_by = "rehome"
 updated_at = "2026-11-21T06:54:22+00:00"
@@ -302200,9 +302314,13 @@ symbol = "?_GetRangeOfTrysToCheck@@YAPBU_s_TryBlockMapEntry@@PBU_s_FuncInfo@@HHP
 name = "GetRangeOfTrysToCheck_YAPBU_s_TryBlockMapEntry_PBU_s_FuncInfo_HHPAI1_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00650d8c"]
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:21:46+00:00"
-size = 66
+updated_by = "rehome"
+updated_at = "2026-12-17T09:18:28+00:00"
+size = 32
+file = "src/library_libcmt.h"
+symbol = "__global_unwind2"
+name = "_global_unwind2"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00650d8c".status_history]]
 old_status = "EXACT"
@@ -302223,6 +302341,21 @@ kind = "LIBRARY"
 name = "global_unwind2"
 
 ["GOLDTL.0x00650d8c".binding_history.replacement]
+
+[["GOLDTL.0x00650d8c".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 exsup.obj __global_unwind2: offset 0 of exsup.obj .text, which matches 0x650d8c-0x650e79 with 0 differing bytes after relocation masking (214 of 238 bytes fixed); 32-byte proc through the ret after _gu_return, as SERVER 0x1001e6e4"
+changed_at = "2026-12-17T09:18:28.760093+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00650d8c".binding_history.previous]
+size = 32
+
+["GOLDTL.0x00650d8c".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__global_unwind2"
+name = "_global_unwind2"
+kind = "LIBRARY"
 ["GOLDTL.0x00650dce"]
 updated_by = "rehome"
 updated_at = "2026-11-21T07:59:37+00:00"
@@ -303429,7 +303562,12 @@ name = "_aullshr"
 kind = "LIBRARY"
 ["GOLDTL.0x00651aff"]
 updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+updated_at = "2026-12-17T09:44:59+00:00"
+size = 18
+file = "src/library_libcmt.h"
+symbol = "__setdefaultprecision"
+name = "_setdefaultprecision"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00651aff".status_history]]
 old_status = "EXACT"
@@ -303450,6 +303588,20 @@ kind = "LIBRARY"
 name = "setdefaultprecision"
 
 ["GOLDTL.0x00651aff".binding_history.replacement]
+
+[["GOLDTL.0x00651aff".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 (msvc6.0-sp5 VC98/Lib/LIBCMT.LIB) fp8.obj __setdefaultprecision: 18-byte .text (push 0x30000; push 0x10000; call __controlfp 0x650ef7; pop ecx x2; ret) matches with 14 fixed bytes, callee row is __controlfp"
+changed_at = "2026-12-17T09:44:59.042162+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00651aff".binding_history.previous]
+
+["GOLDTL.0x00651aff".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__setdefaultprecision"
+name = "_setdefaultprecision"
+kind = "LIBRARY"
 ["GOLDTL.0x00651b11"]
 updated_by = "rehome"
 updated_at = "2026-11-21T07:22:22+00:00"
@@ -639613,29 +639765,11 @@ kind = "LIBRARY"
 ["GOLDTL.0x0065be6a"]
 size = 26
 updated_by = "rehome"
-updated_at = "2026-11-21T20:06:11+00:00"
-
-["GOLDTL.0x0065be6a".verification]
-source_hash = "0383b52baf092c221bac8fb1d831c6efc6ef5ef92af6022f88e8c73f09f3491b"
-reference_hash = "4ed9a743342110e39085dcd1d821c91af320bc3e4ac735b255ac925960be9eb4"
-reference_size = "26"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x65be6a"
-context_hash = ""
-defines = "[]"
-input_hash = "c49bb9ee19f90c7313650e9bf952f641371d2fd61296b5fb54f985c96c8a54e6"
-aligned_pairs = 5
-target_instructions = 5
-candidate_instructions = 5
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "RELOC"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:15:26+00:00"
+file = "src/library_libcmt.h"
+symbol = "_GetLcidFromDefault"
+name = "GetLcidFromDefault"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0065be6a".status_history]]
 old_status = "STUB"
@@ -639681,6 +639815,43 @@ status = "RELOC"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x0065be6a".binding_history.replacement]
+
+[["GOLDTL.0x0065be6a".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 getqloc.obj _GetLcidFromDefault: 26-byte COMDAT .text matches at 0x65be6a with 0 differing bytes after relocation masking (10 fixed), next to getqloc.obj's _CountryEnumProc@4 and _ProcessCodePage; only matching archive section"
+changed_at = "2026-12-17T09:15:26.214924+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065be6a".binding_history.previous]
+size = 26
+
+["GOLDTL.0x0065be6a".binding_history.previous.verification]
+source_hash = "0383b52baf092c221bac8fb1d831c6efc6ef5ef92af6022f88e8c73f09f3491b"
+reference_hash = "4ed9a743342110e39085dcd1d821c91af320bc3e4ac735b255ac925960be9eb4"
+reference_size = "26"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x65be6a"
+context_hash = ""
+defines = "[]"
+input_hash = "c49bb9ee19f90c7313650e9bf952f641371d2fd61296b5fb54f985c96c8a54e6"
+aligned_pairs = 5
+target_instructions = 5
+candidate_instructions = 5
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "RELOC"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x0065be6a".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_GetLcidFromDefault"
+name = "GetLcidFromDefault"
+kind = "LIBRARY"
 ["GOLDTL.0x0064dfbf"]
 size = 9
 updated_by = "rehome"
@@ -643090,29 +643261,11 @@ symbol = "_fcn_0060d8c7"
 ["GOLDTL.0x0064d1df"]
 size = 56
 updated_by = "rehome"
-updated_at = "2026-11-21T20:06:00+00:00"
-
-["GOLDTL.0x0064d1df".verification]
-source_hash = "beb3314b082ba29e01cfa1a268a8df4715df70b8c8e1f86f4f4b4a659e388d63"
-reference_hash = "abcf010d8cfd3af02dc2ea8f04c7e88134c1e93bbd75f326d3bf07e8312afc79"
-reference_size = "56"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x64d1df"
-context_hash = ""
-defines = "[]"
-input_hash = "9bb709c32132d54668f119f582ce5f66f09a046a4ad9c6c1a212f907831411ed"
-aligned_pairs = 8
-target_instructions = 8
-candidate_instructions = 8
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:14:40+00:00"
+file = "src/library_libcmt.h"
+symbol = "__cfltcvt_init"
+name = "_cfltcvt_init"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064d1df".status_history]]
 old_status = "STUB"
@@ -643182,6 +643335,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x0064d1df".binding_history.replacement]
+
+[["GOLDTL.0x0064d1df".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 fpinit.obj __cfltcvt_init: the object's 56-byte COMDAT .text matches at 0x64d1df with 0 differing bytes after relocation masking (12 fixed bytes); the only archive section that matches there, extent 56 = section size"
+changed_at = "2026-12-17T09:14:40.229485+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064d1df".binding_history.previous]
+size = 56
+
+["GOLDTL.0x0064d1df".binding_history.previous.verification]
+source_hash = "beb3314b082ba29e01cfa1a268a8df4715df70b8c8e1f86f4f4b4a659e388d63"
+reference_hash = "abcf010d8cfd3af02dc2ea8f04c7e88134c1e93bbd75f326d3bf07e8312afc79"
+reference_size = "56"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x64d1df"
+context_hash = ""
+defines = "[]"
+input_hash = "9bb709c32132d54668f119f582ce5f66f09a046a4ad9c6c1a212f907831411ed"
+aligned_pairs = 8
+target_instructions = 8
+candidate_instructions = 8
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x0064d1df".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__cfltcvt_init"
+name = "_cfltcvt_init"
+kind = "LIBRARY"
 ["GOLDTL.0x004ce210"]
 size = 74
 file = "src/Develop/DieGildeAddOn/command/lb_RequestToggleReady.c"
@@ -648876,29 +649066,11 @@ updated_by = "test"
 ["GOLDTL.0x0065dd41"]
 size = 3
 updated_by = "rehome"
-updated_at = "2026-11-21T20:06:22+00:00"
-
-["GOLDTL.0x0065dd41".verification]
-source_hash = "38e142fc229f3b9e7d949d37ede7373f6d24557eba9e62d9b9c012154b7ccb2f"
-reference_hash = "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
-reference_size = "3"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x65dd41"
-context_hash = ""
-defines = "[]"
-input_hash = "e9f7125833a279db38027f949a0375d902e6b170ba5357221ae447d2569f0d4a"
-aligned_pairs = 2
-target_instructions = 2
-candidate_instructions = 2
-hunks = 0
-similarity = 100.0
-writer = "verify"
-status = "EXACT"
-measured_at = "2026-11-13T12:22:05+00:00"
+updated_at = "2026-12-17T09:23:30+00:00"
+file = "src/library_libcmt.h"
+symbol = "__matherr"
+name = "_matherr"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0065dd41".status_history]]
 old_status = "STUB"
@@ -648944,6 +649116,43 @@ status = "EXACT"
 measured_at = "2026-11-13T12:22:05+00:00"
 
 ["GOLDTL.0x0065dd41".binding_history.replacement]
+
+[["GOLDTL.0x0065dd41".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 matherr.obj __matherr: 3-byte body (xor eax,eax; ret) matches matherr.obj's .text exactly; the byte-identical ___init_collate, ___init_dummy and filter_simd _reg are ruled out by use: the only references are direct calls from __umatherr (0x659415, passing a struct _exception pointer) and __87except (0x65ca42, testing the result), the _matherr contract, and no locale category table points here"
+changed_at = "2026-12-17T09:23:30.106457+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065dd41".binding_history.previous]
+size = 3
+
+["GOLDTL.0x0065dd41".binding_history.previous.verification]
+source_hash = "38e142fc229f3b9e7d949d37ede7373f6d24557eba9e62d9b9c012154b7ccb2f"
+reference_hash = "4bc724f3b1d0caf4fe369c18cba3102e6c4ea057f63fe1587e3973134a7f755e"
+reference_size = "3"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "95104fbd80c1e609e30b13ef20b27b243f71e781f432fa5d79e9b296b7365371"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x65dd41"
+context_hash = ""
+defines = "[]"
+input_hash = "e9f7125833a279db38027f949a0375d902e6b170ba5357221ae447d2569f0d4a"
+aligned_pairs = 2
+target_instructions = 2
+candidate_instructions = 2
+hunks = 0
+similarity = 100.0
+writer = "verify"
+status = "EXACT"
+measured_at = "2026-11-13T12:22:05+00:00"
+
+["GOLDTL.0x0065dd41".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__matherr"
+name = "_matherr"
+kind = "LIBRARY"
 ["GOLDTL.0x00601965"]
 size = 152
 updated_by = "rehome"
@@ -651885,25 +652094,12 @@ changed_at = "2026-11-30T09:34:51.159121+00:00"
 updated_by = "test"
 ["GOLDTL.0x0064e790"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:12:19+00:00"
-
-["GOLDTL.0x0064e790".verification]
-source_hash = "4697a74b2b1b8e6fa23a981439f8cf46711de7a9930acf1bcdf393cdb04cad43"
-reference_hash = "052f89adda6db9e9795d941d488ae98402a8be69bf8fe0221ae9f2d5ca99a39e"
-reference_size = "192"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x64e790"
-context_hash = ""
-defines = "[]"
-input_hash = "1232abc93802e7f86f377c49cde2194ea152083ac62bfb456f8e17c1996d6072"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:21:57+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0064e790".binding_history]]
 action = "retire"
@@ -651940,6 +652136,7 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x0064e790".binding_history.replacement]
 
 
+
 [["GOLDTL.0x0064e790".binding_history]]
 action = "rebind"
 reason = "0x0064e790 lies in the declared D3DX8 external range 0x5e0000-0x64ffff (linker-supplied band). No configured archive member matches these bytes, so the build provider is unresolved; recorded as LIBRARY without provider attribution. Band evidence: 0x0064e790   192 kernel32-import-thunk      import thunk/IAT stub"
@@ -651972,6 +652169,7 @@ kind = "LIBRARY"
 name = "fcn_0064e790"
 symbol = "fcn_0064e790"
 
+
 [["GOLDTL.0x0064e790".binding_history]]
 action = "retire"
 reason = "Retire a metadata row whose inventory start no longer exists: the native boundary repair merged this fragment into the preceding function using branch evidence, so the row identity was a fragment, not a separate unit. The merged head row owns the bytes."
@@ -652003,6 +652201,38 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x0064e790".binding_history.replacement]
+
+[["GOLDTL.0x0064e790".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 strchr.obj _strchr: public label at .text+0x10 of strchr.obj, whose 204-byte relocation-free .text matches 0x64e780-0x64e84b byte for byte; 6 bytes up to ___from_strstr_to_strchr at .text+0x16. Replaces the retired d3dx8 placeholder"
+changed_at = "2026-12-17T09:21:57.623161+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064e790".binding_history.previous]
+size = 6
+
+["GOLDTL.0x0064e790".binding_history.previous.verification]
+source_hash = "4697a74b2b1b8e6fa23a981439f8cf46711de7a9930acf1bcdf393cdb04cad43"
+reference_hash = "052f89adda6db9e9795d941d488ae98402a8be69bf8fe0221ae9f2d5ca99a39e"
+reference_size = "192"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x64e790"
+context_hash = ""
+defines = "[]"
+input_hash = "1232abc93802e7f86f377c49cde2194ea152083ac62bfb456f8e17c1996d6072"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x0064e790".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strchr"
+name = "strchr"
+kind = "LIBRARY"
 ["GOLDTL.0x00476a50"]
 size = 192
 file = "src/Develop/Units/d2.v1/d2_ReadSurfacePixel.c"
@@ -660544,9 +660774,9 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T23:24:44.219101+00:00"
 updated_by = "test"
 ["GOLDTL.0x00654c50"]
-size = 350
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:04+00:00"
+size = 17
+updated_by = "fix-sizes"
+updated_at = "2026-12-17T09:46:13+00:00"
 
 ["GOLDTL.0x00654c50".verification]
 source_hash = "436daa0e75a604f56b0d18d1136605aa7cfb7b83d291d9cd00290302d9d47fe8"
@@ -939224,9 +939454,27 @@ name = "Release_CD3DXSkinMesh_G_00_0PPPP_UAGKXZ"
 kind = "LIBRARY"
 ["GOLDTL.0x0064d217"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-11-12T14:26:22+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:21:29+00:00"
+file = "src/library_libcmt.h"
+symbol = "___setfflag"
+name = "__setfflag"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0064d217".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 fpinit.obj ___setfflag: 16-byte COMDAT matches at 0x64d217 with 0 differing bytes after relocation masking, directly after fpinit.obj's __cfltcvt_init. The masked bytes also match user.obj ?__set_inconsistency; the operand 0x775fa8 decides it: its other readers are _acos, __ctrandisp2 and DispatchFloatingPointOperation comparing it with 0, the ___fastflag use, not the ?__pInconsistency function pointer"
+changed_at = "2026-12-17T09:21:29.869124+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064d217".binding_history.previous]
+size = 16
+
+["GOLDTL.0x0064d217".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___setfflag"
+name = "__setfflag"
+kind = "LIBRARY"
 ["GOLD.0x0042c3b0"]
 size = 125
 updated_by = "test"
@@ -939629,9 +939877,27 @@ name = "__initstdio"
 kind = "LIBRARY"
 ["GOLDTL.0x0064d333"]
 size = 20
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:09:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:14:48+00:00"
+file = "src/library_libcmt.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0064d333".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 _file.obj ___endstdio: 20-byte COMDAT .text matches at 0x64d333 with 0 differing bytes after relocation masking (8 fixed); it follows ___initstdio from the same object, which ends at 0x64d333; only matching archive section"
+changed_at = "2026-12-17T09:14:48.519795+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064d333".binding_history.previous]
+size = 20
+
+["GOLDTL.0x0064d333".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___endstdio"
+name = "__endstdio"
+kind = "LIBRARY"
 ["GOLDTL.0x0064e68c"]
 size = 15
 updated_by = "rehome"
@@ -939818,9 +940084,27 @@ name = "_tolower"
 kind = "LIBRARY"
 ["GOLDTL.0x006503c8"]
 size = 47
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:18:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:15:04+00:00"
+file = "src/library_libcmt.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
 
+[["GOLDTL.0x006503c8".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 onexit.obj ___onexitinit: 47-byte COMDAT .text matches at 0x6503c8 with 0 differing bytes after relocation masking (23 fixed), directly after _atexit from the same object; only matching archive section"
+changed_at = "2026-12-17T09:15:04.058689+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006503c8".binding_history.previous]
+size = 47
+
+["GOLDTL.0x006503c8".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___onexitinit"
+name = "__onexitinit"
+kind = "LIBRARY"
 ["GOLDTL.0x0065043d"]
 size = 22
 updated_by = "rehome"
@@ -939869,9 +940153,27 @@ name = "_isnan"
 kind = "LIBRARY"
 ["GOLDTL.0x00650ac5"]
 size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:20:37+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:22:55+00:00"
+file = "src/library_libcmt.h"
+symbol = "?_CallMemberFunction2@@YGXPAX00H@Z"
+name = "CallMemberFunction2_YGXPAX00H_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00650ac5".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 trnsctrl.obj ?_CallMemberFunction2@@YGXPAX00H@Z: trnsctrl.obj sections 1-5 sit in order at 0x650a83, 0x650ab7, 0x650abe, 0x650ac5, 0x650acc (sec1 and sec5 already matched); sections 2-4 are three byte-identical 7-byte bodies, so section 4 at 0x650ac5 is _CallMemberFunction2. The only caller, 0x65a9c5, makes the 4-argument call (push 1) under the CT_HASVB test (test byte [esi],4), as frame.cpp calls _CallMemberFunction2(...,1)"
+changed_at = "2026-12-17T09:22:55.938580+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00650ac5".binding_history.previous]
+size = 7
+
+["GOLDTL.0x00650ac5".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?_CallMemberFunction2@@YGXPAX00H@Z"
+name = "CallMemberFunction2_YGXPAX00H_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x00650b51"]
 size = 26
 updated_by = "rehome"
@@ -939920,9 +940222,27 @@ name = "_NLG_Return2"
 kind = "LIBRARY"
 ["GOLDTL.0x00650e75"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:22:33+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:15:11+00:00"
+file = "src/library_libcmt.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00650e75".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 exsup.obj __NLG_Dispatch: public label at .text+0xe9 of exsup.obj, whose whole 238-byte .text matches at 0x650d8c with 0 differing bytes after relocation masking; extent 5 = distance to the section end"
+changed_at = "2026-12-17T09:15:11.324784+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00650e75".binding_history.previous]
+size = 5
+
+["GOLDTL.0x00650e75".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__NLG_Dispatch"
+name = "_NLG_Dispatch"
+kind = "LIBRARY"
 ["GOLDTL.0x00650f0d"]
 size = 43
 updated_by = "rehome"
@@ -940339,9 +940659,27 @@ name = "_lockerr_exit"
 kind = "LIBRARY"
 ["GOLDTL.0x00652c67"]
 size = 30
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:30:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:15:18+00:00"
+file = "src/library_libcmt.h"
+symbol = "__mtterm"
+name = "_mtterm"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00652c67".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 tidtable.obj __mtterm: 30-byte COMDAT .text matches at 0x652c67 with 0 differing bytes after relocation masking (14 fixed), after __mtinit from the same object; only matching archive section"
+changed_at = "2026-12-17T09:15:18.850454+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00652c67".binding_history.previous]
+size = 30
+
+["GOLDTL.0x00652c67".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__mtterm"
+name = "_mtterm"
+kind = "LIBRARY"
 ["GOLDTL.0x00652cff"]
 size = 160
 updated_by = "rehome"
@@ -940367,49 +940705,211 @@ name = "_freeptd"
 kind = "LIBRARY"
 ["GOLDTL.0x00653233"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:14+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:11:29+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rttospopde"
+name = "_rttospopde"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00653233".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rttospopde: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:11:29.040346+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00653233".binding_history.previous]
+size = 5
+
+["GOLDTL.0x00653233".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rttospopde"
+name = "_rttospopde"
+kind = "LIBRARY"
 ["GOLDTL.0x00653238"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:11:36+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rttospop"
+name = "_rttospop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00653238".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rttospop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:11:36.795193+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00653238".binding_history.previous]
+size = 2
+
+["GOLDTL.0x00653238".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rttospop"
+name = "_rttospop"
+kind = "LIBRARY"
 ["GOLDTL.0x0065323a"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:28+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:11:44+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtnospop"
+name = "_rtnospop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065323a".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtnospop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:11:44.262297+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065323a".binding_history.previous]
+size = 2
+
+["GOLDTL.0x0065323a".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtnospop"
+name = "_rtnospop"
+kind = "LIBRARY"
 ["GOLDTL.0x0065323c"]
 size = 1
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:35+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:11:51+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rttosnpop"
+name = "_rttosnpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065323c".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rttosnpop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:11:51.672983+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065323c".binding_history.previous]
+size = 1
+
+["GOLDTL.0x0065323c".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rttosnpop"
+name = "_rttosnpop"
+kind = "LIBRARY"
 ["GOLDTL.0x0065323d"]
 size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:42+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:11:59+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtnospopde"
+name = "_rtnospopde"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065323d".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtnospopde: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:11:59.218696+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065323d".binding_history.previous]
+size = 7
+
+["GOLDTL.0x0065323d".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtnospopde"
+name = "_rtnospopde"
+kind = "LIBRARY"
 ["GOLDTL.0x00653244"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:49+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:06+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtzeropop"
+name = "_rtzeropop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00653244".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtzeropop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:06.709540+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00653244".binding_history.previous]
+size = 2
+
+["GOLDTL.0x00653244".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtzeropop"
+name = "_rtzeropop"
+kind = "LIBRARY"
 ["GOLDTL.0x00653246"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:32:56+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:14+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtzeronpop"
+name = "_rtzeronpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00653246".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtzeronpop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:14.254068+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00653246".binding_history.previous]
+size = 5
+
+["GOLDTL.0x00653246".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtzeronpop"
+name = "_rtzeronpop"
+kind = "LIBRARY"
 ["GOLDTL.0x0065324b"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:33:03+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:21+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtonepop"
+name = "_rtonepop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065324b".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtonepop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:21.651811+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065324b".binding_history.previous]
+size = 2
+
+["GOLDTL.0x0065324b".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtonepop"
+name = "_rtonepop"
+kind = "LIBRARY"
 ["GOLDTL.0x0065324d"]
 size = 5
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:33:10+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:28+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtonenpop"
+name = "_rtonenpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065324d".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtonenpop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:28.939961+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065324d".binding_history.previous]
+size = 5
+
+["GOLDTL.0x0065324d".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtonenpop"
+name = "_rtonenpop"
+kind = "LIBRARY"
 ["GOLDTL.0x00653252"]
 size = 43
 updated_by = "rehome"
@@ -940435,9 +940935,27 @@ name = "_tosnan1"
 kind = "LIBRARY"
 ["GOLDTL.0x0065327d"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:33:25+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:36+00:00"
+file = "src/library_libcmt.h"
+symbol = "__nosnan2"
+name = "_nosnan2"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065327d".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __nosnan2: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:36.182199+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065327d".binding_history.previous]
+size = 2
+
+["GOLDTL.0x0065327d".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__nosnan2"
+name = "_nosnan2"
+kind = "LIBRARY"
 ["GOLDTL.0x0065327f"]
 size = 40
 updated_by = "rehome"
@@ -940486,9 +941004,27 @@ name = "_nan2"
 kind = "LIBRARY"
 ["GOLDTL.0x006532e6"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:33:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:43+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtindfpop"
+name = "_rtindfpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x006532e6".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtindfpop: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:43.643606+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006532e6".binding_history.previous]
+size = 2
+
+["GOLDTL.0x006532e6".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtindfpop"
+name = "_rtindfpop"
+kind = "LIBRARY"
 ["GOLDTL.0x006532e8"]
 size = 17
 updated_by = "rehome"
@@ -940514,9 +941050,27 @@ name = "_rtindfnpop"
 kind = "LIBRARY"
 ["GOLDTL.0x00653303"]
 size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:34:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:12:51+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtchsifneg"
+name = "_rtchsifneg"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00653303".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87disp.obj __rtchsifneg: public label at .text+offset in the object's 458-byte .text section, which sits at 0x653140-0x653309 with 0 differing bytes after masking its 4 relocations; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:12:51.137819+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00653303".binding_history.previous]
+size = 7
+
+["GOLDTL.0x00653303".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtchsifneg"
+name = "_rtchsifneg"
+kind = "LIBRARY"
 ["GOLDTL.0x00653427"]
 size = 1183
 updated_by = "rehome"
@@ -940749,24 +941303,96 @@ name = "_safe_fdiv"
 kind = "LIBRARY"
 ["GOLDTL.0x00654089"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:36:26+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:19:22+00:00"
+file = "src/library_libcmt.h"
+symbol = "__safe_fprem"
+name = "_safe_fprem"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654089".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __safe_fprem: public label at .text+0xd79 of adj_fdiv.obj, whose 3467-byte .text matches 0x653310-0x65409a with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:19:22.242596+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654089".binding_history.previous]
+size = 6
+
+["GOLDTL.0x00654089".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__safe_fprem"
+name = "_safe_fprem"
+kind = "LIBRARY"
 ["GOLDTL.0x0065408f"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:36:34+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:19:32+00:00"
+file = "src/library_libcmt.h"
+symbol = "__safe_fprem1"
+name = "_safe_fprem1"
+kind = "LIBRARY"
 
+[["GOLDTL.0x0065408f".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __safe_fprem1: public label at .text+0xd7f of adj_fdiv.obj, whose 3467-byte .text matches 0x653310-0x65409a with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:19:32.535482+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065408f".binding_history.previous]
+size = 6
+
+["GOLDTL.0x0065408f".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__safe_fprem1"
+name = "_safe_fprem1"
+kind = "LIBRARY"
 ["GOLDTL.0x00654095"]
 size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:36:40+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:19:40+00:00"
+file = "src/library_libcmt.h"
+symbol = "__adj_fpatan"
+name = "_adj_fpatan"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654095".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __adj_fpatan: public label at .text+0xd85 of adj_fdiv.obj, whose 3467-byte .text matches 0x653310-0x65409a with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:19:40.910720+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654095".binding_history.previous]
+size = 3
+
+["GOLDTL.0x00654095".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__adj_fpatan"
+name = "_adj_fpatan"
+kind = "LIBRARY"
 ["GOLDTL.0x00654098"]
 size = 3
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:36:47+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:19:48+00:00"
+file = "src/library_libcmt.h"
+symbol = "__adj_fptan"
+name = "_adj_fptan"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654098".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __adj_fptan: public label at .text+0xd88 of adj_fdiv.obj, whose 3467-byte .text matches 0x653310-0x65409a with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:19:48.803879+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654098".binding_history.previous]
+size = 3
+
+["GOLDTL.0x00654098".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__adj_fptan"
+name = "_adj_fptan"
+kind = "LIBRARY"
 ["GOLDTL.0x00654c61"]
 size = 103
 updated_by = "rehome"
@@ -940792,9 +941418,27 @@ name = "_fFEXP"
 kind = "LIBRARY"
 ["GOLDTL.0x00654cc8"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:37:54+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:19:56+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtinfpopse"
+name = "_rtinfpopse"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654cc8".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __rtinfpopse: public label at .text+0x78 of 87tran.obj, whose 519-byte .text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:19:56.918662+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654cc8".binding_history.previous]
+size = 2
+
+["GOLDTL.0x00654cc8".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtinfpopse"
+name = "_rtinfpopse"
+kind = "LIBRARY"
 ["GOLDTL.0x00654cca"]
 size = 16
 updated_by = "rehome"
@@ -940843,14 +941487,50 @@ name = "_fFLN"
 kind = "LIBRARY"
 ["GOLDTL.0x00654d8f"]
 size = 2
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:38:15+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-17T09:20:04+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtinfpop"
+name = "_rtinfpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654d8f".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __rtinfpop: public label at .text+0x13f of 87tran.obj, whose 519-byte .text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking; extent matches the COFF symbol spacing"
+changed_at = "2026-12-17T09:20:04.915846+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654d8f".binding_history.previous]
+size = 2
+
+["GOLDTL.0x00654d8f".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtinfpop"
+name = "_rtinfpop"
+kind = "LIBRARY"
 ["GOLDTL.0x00654d91"]
-size = 29
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:38:22+00:00"
+size = 16
+updated_by = "rehome"
+updated_at = "2026-12-17T09:20:33+00:00"
+file = "src/library_libcmt.h"
+symbol = "__rtinfnpop"
+name = "_rtinfnpop"
+kind = "LIBRARY"
 
+[["GOLDTL.0x00654d91".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 __rtinfnpop: public label at .text+0x141 of 87tran.obj, whose 519-byte .text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking; 16 bytes through its ret"
+changed_at = "2026-12-17T09:20:33.108411+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654d91".binding_history.previous]
+size = 16
+
+["GOLDTL.0x00654d91".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__rtinfnpop"
+name = "_rtinfnpop"
+kind = "LIBRARY"
 ["GOLDTL.0x00654f5e"]
 size = 13
 updated_by = "rehome"
@@ -940875,10 +941555,28 @@ symbol = "__fast_exit"
 name = "_fast_exit"
 kind = "LIBRARY"
 ["GOLDTL.0x006551e1"]
-size = 42
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T05:39:40+00:00"
+size = 36
+updated_by = "rehome"
+updated_at = "2026-12-17T09:16:13+00:00"
+file = "src/library_libcmt.h"
+symbol = "?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z"
+name = "set_new_handler_YAP6AHI_ZP6AHI_Z_Z"
+kind = "LIBRARY"
 
+[["GOLDTL.0x006551e1".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 handler.obj ?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z: 36-byte COMDAT .text matches at 0x6551e1 with 0 differing bytes after relocation masking (20 fixed); only matching archive section; extent repaired from 42 to 36"
+changed_at = "2026-12-17T09:16:13.625125+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x006551e1".binding_history.previous]
+size = 36
+
+["GOLDTL.0x006551e1".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?_set_new_handler@@YAP6AHI@ZP6AHI@Z@Z"
+name = "set_new_handler_YAP6AHI_ZP6AHI_Z_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x006553f8"]
 size = 168
 updated_by = "rehome"
@@ -946404,8 +947102,9 @@ kind = "LIBRARY"
 
 ["GOLDTL.0x00660ae0"]
 size = 2314
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T18:39:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-17T09:28:25+00:00"
+blocker = "d3dx8.lib .text$x EH region: 111 unwind funclets and __ehhandler stubs (mov eax,FuncInfo; jmp __CxxFrameHandler 0x650b1b) for 70 D3DX parents in 0x5f0fc3-0x62c4c9; all 2314 bytes match d3dx8.lib .text$x sections after relocation masking (.scratch/nosrc3-660ae0-textx.txt). Sections are anonymous and short ones repeat, so library adopt has no unique symbol; needs .text$x support in rebrew, not C."
 
 ["ADVAPI32.0x005ea9ea"]
 file = "src/library_advapi32.h"
@@ -1141561,3 +1142260,181 @@ similarity = 100.0
 status = "EXACT"
 writer = "test"
 measured_at = "2026-12-17T09:41:38+00:00"
+
+["GOLDTL.0x0065d68d"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__tzset"
+name = "_tzset"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:15:33+00:00"
+
+["GOLDTL.0x00655205"]
+size = 6
+updated_by = "rehome"
+updated_at = "2026-12-17T09:16:21+00:00"
+file = "src/library_libcmt.h"
+symbol = "?_query_new_handler@@YAP6AHI@ZXZ"
+name = "query_new_handler_YAP6AHI_ZXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00655205".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 handler.obj ?_query_new_handler@@YAP6AHI@ZXZ: 6-byte COMDAT (mov eax,[_pnhHeap]; ret) at 0x655205 directly after ?_set_new_handler from the same object; its operand 0x776098 is the ?_pnhHeap slot that ?_set_new_handler stores, which rules out the byte-identical getters __get_old_sbh_threshold, ?_query_new_mode, _localeconv and __getmaxstdio"
+changed_at = "2026-12-17T09:16:21.532623+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00655205".binding_history.previous]
+size = 6
+
+["GOLDTL.0x00655205".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?_query_new_handler@@YAP6AHI@ZXZ"
+name = "query_new_handler_YAP6AHI_ZXZ"
+kind = "LIBRARY"
+
+["GOLDTL.0x0065e256"]
+size = 70
+updated_by = "rehome"
+updated_at = "2026-12-17T09:16:53+00:00"
+file = "src/library_libcmt.h"
+symbol = "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z"
+name = "CxxUnhandledExceptionFilter_YGJPAU_EXCEPTION_POINTERS_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0065e256".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 unhandld.obj ?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z: 70-byte COMDAT .text matches at 0x65e256 with 0 differing bytes after relocation masking (54 fixed); only matching archive section; extent repaired from 100 to 70"
+changed_at = "2026-12-17T09:16:53.786854+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065e256".binding_history.previous]
+size = 70
+
+["GOLDTL.0x0065e256".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?__CxxUnhandledExceptionFilter@@YGJPAU_EXCEPTION_POINTERS@@@Z"
+name = "CxxUnhandledExceptionFilter_YGJPAU_EXCEPTION_POINTERS_Z"
+kind = "LIBRARY"
+["GOLDTL.0x0065e29c"]
+size = 17
+updated_by = "rehome"
+updated_at = "2026-12-17T09:17:02+00:00"
+file = "src/library_libcmt.h"
+symbol = "?__CxxSetUnhandledExceptionFilter@@YAXXZ"
+name = "CxxSetUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0065e29c".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 unhandld.obj ?__CxxSetUnhandledExceptionFilter@@YAXXZ: 17-byte COMDAT .text matches at 0x65e29c with 0 differing bytes after relocation masking; only matching archive section; it pushes 0x65e256 (?__CxxUnhandledExceptionFilter) as in the object's relocation"
+changed_at = "2026-12-17T09:17:02.117753+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065e29c".binding_history.previous]
+size = 17
+
+["GOLDTL.0x0065e29c".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?__CxxSetUnhandledExceptionFilter@@YAXXZ"
+name = "CxxSetUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
+["GOLDTL.0x0065e2ad"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:17:10+00:00"
+file = "src/library_libcmt.h"
+symbol = "?__CxxRestoreUnhandledExceptionFilter@@YAXXZ"
+name = "CxxRestoreUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0065e2ad".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 unhandld.obj ?__CxxRestoreUnhandledExceptionFilter@@YAXXZ: 13-byte COMDAT .text matches at 0x65e2ad with 0 differing bytes after relocation masking; only matching archive section; reads the same _pOldExceptFilter slot 0x776368 that ?__CxxSetUnhandledExceptionFilter stores"
+changed_at = "2026-12-17T09:17:10.082022+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065e2ad".binding_history.previous]
+size = 13
+
+["GOLDTL.0x0065e2ad".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?__CxxRestoreUnhandledExceptionFilter@@YAXXZ"
+name = "CxxRestoreUnhandledExceptionFilter_YAXXZ"
+kind = "LIBRARY"
+
+["GOLDTL.0x00650dac"]
+size = 34
+updated_by = "rehome"
+updated_at = "2026-12-17T09:18:36+00:00"
+file = "src/library_libcmt.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00650dac".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 exsup.obj __unwind_handler: static proc at exsup.obj .text+0x20, 34 bytes, inside the same whole-section match at 0x650d8c; as SERVER 0x1001e704 and GOLDDETL 0x6089d8"
+changed_at = "2026-12-17T09:18:36.188388+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00650dac".binding_history.previous]
+size = 34
+
+["GOLDTL.0x00650dac".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__unwind_handler"
+name = "_unwind_handler"
+kind = "LIBRARY"
+
+["GOLDTL.0x00654da1"]
+size = 13
+updated_by = "rehome"
+updated_at = "2026-12-17T09:20:41+00:00"
+file = "src/library_libcmt.h"
+symbol = "_rtforexpinf"
+name = "rtforexpinf"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00654da1".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 _rtforexpinf: static entry at .text+0x151 of 87tran.obj, whose 519-byte .text matches 0x654c50-0x654e56 with 0 differing bytes after relocation masking; 13 bytes up to __ffexpm1"
+changed_at = "2026-12-17T09:20:41.194157+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00654da1".binding_history.previous]
+size = 13
+
+["GOLDTL.0x00654da1".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_rtforexpinf"
+name = "rtforexpinf"
+kind = "LIBRARY"
+
+["GOLDTL.0x00650ab7"]
+size = 7
+file = "src/library_libcmt.h"
+symbol = "?_CallMemberFunction0@@YGXPAX0@Z"
+name = "CallMemberFunction0_YGXPAX0_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:45:39+00:00"
+
+["GOLDTL.0x00650abe"]
+size = 7
+file = "src/library_libcmt.h"
+symbol = "?_CallMemberFunction1@@YGXPAX00@Z"
+name = "CallMemberFunction1_YGXPAX00_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:45:44+00:00"
+
+["GOLDTL.0x00651899"]
+size = 3
+file = "src/library_libcmt.h"
+symbol = "___init_dummy"
+name = "__init_dummy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-17T09:45:51+00:00"
