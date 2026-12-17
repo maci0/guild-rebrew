@@ -58,6 +58,7 @@ char* d3_CreateMorphAnimation(
 	char* copy_src;
 	char* copy_dst;
 
+	dx = 0.0f;
 	res = 0;
 	if (source_frame == 0 || source_model == 0 || (target_model == 0 && (target_animation == 0 || target_frame == 0)) ||
 		end_frame <= 1) {

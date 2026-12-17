@@ -301,7 +301,7 @@ void PrepareFloorWater(char* floor)
 						(mask_or_region_value << 1) |
 						(*(unsigned char*) (((D3_FLOOR_TL*) floor)->textureMap.s32 +
 											span_end_value_or_grid_size * ((D3_FLOOR_TL*) floor)->heightGridSide +
-											neighbor_or_vertex_count) == ((D3_FLOOR_TL*) floor)->waterTextureSlot);
+											((D3_FLOOR_TL*) floor)->waterTextureSlot == neighbor_or_vertex_count));
 					switch (mask_or_region_value) {
 					case 1:
 					case 7:
@@ -415,14 +415,13 @@ void PrepareFloorWater(char* floor)
 				*(int*) (grid_or_region_cursor + 0) = mask_or_region_value;
 				*(int*) (grid_or_region_cursor + 4) = 0;
 				*(int*) (grid_or_region_cursor + 8) = 0;
-				if (mask_or_region_value != 0) {
+				if (mask_or_region_value == 0) {
+					*(int*) (grid_or_region_cursor + 0xc) = 0;
+				} else {
 					*(int*) (grid_or_region_cursor + 0xc) = *(int*) (mask_or_region_value + 0x58);
 					if (row_or_region_index < ((D3_FLOOR_TL*) floor)->waterRegionCount - 1) {
 						d3_AddRefTexture((void*) mask_or_region_value, 1);
 					}
-				}
-				else {
-					*(int*) (grid_or_region_cursor + 0xc) = 0;
 				}
 				*(float*) (grid_or_region_cursor + 0x10) = 63.0f;
 				*(float*) (grid_or_region_cursor + 0x14) = 0.023000000044703484f;

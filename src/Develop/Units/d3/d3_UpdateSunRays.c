@@ -125,6 +125,7 @@ void d3_UpdateSunRays(char* obj)
 	float result;
 	float a;
 
+	result = 0.0f;
 	if (obj == 0 || *(int*) (obj + 0x1cc) == 0 || d3_ActiveCamera == 0) {
 		return;
 	}
@@ -189,7 +190,7 @@ void d3_UpdateSunRays(char* obj)
 
 		memset(&color, 0, sizeof(color));
 		color.c = 1;
-		color.a = (a * result * x * flt_128_0);
+		color.a = (((a * result) * x) * flt_128_0);
 		d3_ChangeObjectTransparency(obj, *(char**) (obj + 0x1cc), color);
 	}
 }

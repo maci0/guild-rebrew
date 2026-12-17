@@ -86,7 +86,6 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 	float slope_a;
 	float slope_b;
 	float left;
-	float right;
 	int ax;
 	int ay;
 	int bx;
@@ -156,22 +155,22 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 		if (ay == cy) {
 			/* one row: a single span from the leftmost to the rightmost x */
 			left = ((ax < bx ? ax : bx) < cx ? (ax < bx ? ax : bx) : cx);
-			right = ((ax > bx ? ax : bx) > cx ? (ax > bx ? ax : bx) : cx);
-			hit = d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, right, ay);
+			sy = ((ax > bx ? ax : bx) > cx ? (ax > bx ? ax : bx) : cx);
+			hit = d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, sy, ay);
 		}
 		else {
 			/* flat top: advance each edge toward the bottom vertex */
 			left = ax;
-			right = bx;
-			hit = d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, right, ay);
+			sy = bx;
+			hit = d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, sy, ay);
 			slope_a = ((double) (cx - ax) / (double) (cy - ay));
 			slope_b = ((double) (cx - bx) / (double) (cy - by));
 			left += slope_a;
-			right += slope_b;
+			sy += slope_b;
 			for (y = ay + 1; y <= cy; y++) {
-				hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, right, y);
+				hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, sy, y);
 				left += slope_a;
-				right += slope_b;
+				sy += slope_b;
 			}
 		}
 	}
@@ -179,20 +178,20 @@ int d3_ComputeTriangleHeightRange(void* obj, void* a, void* b, void* c, void* d,
 		/* general triangle: the top row collapses to the apex */
 		slope_a = ((double) (cx - ax) / (double) (cy - ay));
 		left = (float) ax;
-		right = ax;
+		sy = ax;
 		slope_b = ((double) (bx - ax) / (double) (by - ay));
 		hit = 1;
 		for (y = ay; y <= by; y++) {
-			hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, right, y);
+			hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, sy, y);
 			left += slope_a;
-			right += slope_b;
+			sy += slope_b;
 		}
 		slope_b = ((double) (cx - bx) / (double) (cy - by));
-		right = (float) bx - slope_b;
+		sy = (float) bx - slope_b;
 		for (; y <= cy; y++) {
-			hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, right, y);
+			hit &= d3_ScanMapRowMinMax((Map*) map, &mn, &mx, left, sy, y);
 			left += slope_a;
-			right += slope_b;
+			sy += slope_b;
 		}
 	}
 	if (hit != 0) {
