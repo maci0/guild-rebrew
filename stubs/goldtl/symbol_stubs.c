@@ -246,6 +246,7 @@ int d2_BuildingUiRefreshNeeded = 0;
 int d2_ButtonPulldownResourceId = 0;
 int d2_CameraUiFrameLoopDepth = 0;
 int d2_CardGameBetGaugeId = 0;
+int d2_CardGameButtonIds[1] = {0};
 int d2_CardGameFormId = 0;
 int d2_CardGameRowWindows[1] = {0};
 int d2_CardGameState[1] = {0};
