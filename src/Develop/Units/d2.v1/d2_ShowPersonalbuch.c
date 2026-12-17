@@ -676,7 +676,8 @@ int d2_ShowPersonalbuch(unsigned char* a1, int a2, int a3)
 			e = (char*) &f.rows[0].a08;
 			i = f.v30;
 			do {
-				if (G(e) != G(e + 0x450) || G(e + 0x1c) != G(e + 0x46c)) {
+				if (G(e) != G(e + ((char*) f.rows2 - (char*) f.rows)) ||
+					G(e + 0x1c) != G(e + ((char*) f.rows2 - (char*) f.rows) + 0x1c)) {
 					d2_ClearGauge((int*) (e - 8));
 				}
 				e += 0x5c;
