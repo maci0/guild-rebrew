@@ -17,7 +17,7 @@
 extern unsigned char gm_EntityOccupationCode[1];
 extern int gm_RandomMod(unsigned short range);
 unsigned int gm_AllocSpieler(int p1, int p2, int p3, int p4, int p5, int p6, int p7, int p8);
-void plt_TableLookup(unsigned int a, unsigned short* b);
+int gm_GetBuildingSlotLimits(int, int*);
 extern unsigned char g_slot_table[];
 /* Worker role byte in each entity slot. */
 #define SIM_WORKER_ROLE_IDS ((unsigned char*) g_slot_table + 0x165)
@@ -80,7 +80,6 @@ typedef struct {
 int gm_CheckEntityAgeLimit(int index);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
-int gm_GetBuildingSlotLimits(int, int*);
 void d3_TransformPoint(int, int, float*);
 int gm_EntityClassCheck(int kind);
 int gm_IsInRange(int cls);
@@ -481,7 +480,7 @@ void sim_PriorityUpdate(char* ctx, char* entity)
 	unsigned short tmp[4];
 	char* old;
 
-	plt_TableLookup((unsigned char) entity[0], tmp);
+	gm_GetBuildingSlotLimits((unsigned char) entity[0], (int*) tmp);
 	if ((unsigned short) (unsigned char) entity[0x65] < tmp[0]) {
 		old = *(char**) (ctx + 0x170);
 		if (old != 0) {

@@ -2293,7 +2293,7 @@ void gm_AssignBuildingOwner(char*, uint, uint);
 #pragma clang diagnostic pop
 #endif
 
-void plt_TableLookup(uint, ushort*);
+int gm_GetBuildingSlotLimits(int, int*);
 
 void gm_SetBuildingWorkerLimits(uchar*);
 void gm_AllocBuildingDefaults(uchar*);
@@ -6450,7 +6450,7 @@ int cm_ExSetWohnsitz(int cmd, char* result)
 
 	type_id = (uint) * (uchar*) building;
 	if (*(char*) (g_entity_type_table + type_id * 0x24d) == '\x01') {
-		plt_TableLookup(type_id, caps);
+		gm_GetBuildingSlotLimits(type_id, (int*) caps);
 		if ((ushort) * (uchar*) ((int) building + 0x65) >= caps[0]) {
 			LogMessageInternal(
 				"D:\\Develop\\DieGildeAddOn\\command\\command.c",

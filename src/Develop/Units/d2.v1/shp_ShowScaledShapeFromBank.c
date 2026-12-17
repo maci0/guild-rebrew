@@ -7,7 +7,7 @@ extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
 extern char str_shp_ShowShapeFromBank_Shapenr_is_invalidate_Bank[];
 
-int gfx_CreateSurface(int a1, int a2, char* a3, char* e, int s);
+int d2_DrawAlternateScaledSpriteNoop(int x, int y, char* surface, char* entry, int scale);
 int d2_DrawScaledRleSprite(int x, int y, char* a3, char* e, int s);
 
 int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int shapeIndex, char scale, int alt)
@@ -36,7 +36,7 @@ int shp_ShowScaledShapeFromBank(int x, int y, char* surface, char* bank, int sha
 		case 1:
 			if (scale < 0) {
 				if (alt != 0) {
-					result = gfx_CreateSurface(x, y, surface, entry, abs(scale));
+					result = d2_DrawAlternateScaledSpriteNoop(x, y, surface, entry, abs(scale));
 				}
 				else {
 					result = d2_DrawScaledRleSprite(x, y, surface, entry, abs(scale));
