@@ -67,12 +67,13 @@ void gm_SimulatePoliticians(struct job* job)
 {
 	ENTITY_SLOT* entity;
 	char* list[32];
+	int divisor;
 	int found;
-	char* record;
 	char* candidate;
 	int value;
-	int divisor;
+	char* record;
 	int count;
+	GebProt_559aa0* prot;
 	unsigned char type;
 	unsigned int bit_lo;
 	unsigned int bit_hi;
@@ -107,8 +108,7 @@ void gm_SimulatePoliticians(struct job* job)
 				cm_RequestChangeBits(entity->entity_id.u32, 0x1c8, 4, 0, 0x1000);
 				return;
 			}
-			value = POLITICIAN_GAME_HOUR;
-			if ((value & 0xffff) <= (signed char) job->pada[2] + 1) {
+			if ((*(int*) &POLITICIAN_GAME_HOUR & 0xffff) <= (signed char) job->pada[2] + 1) {
 				return;
 			}
 			job->flags &= 0xbf;
@@ -160,9 +160,15 @@ void gm_SimulatePoliticians(struct job* job)
 		do {
 			record = (char*) (POLITICIAN_BUILDING_INST + value * 0xa9);
 			if (*(char*) record != 0) {
-				type = *(POLITICIAN_BUILDING_PROT + (unsigned char) *(char*) record * 0x24d);
-				bit_hi = type > 0x1f ? 1 << (type - 0x20) : 0;
-				bit_lo = type <= 0x1f ? 1 << type : 0;
+				bit_lo = 0;
+				prot = (GebProt_559aa0*) POLITICIAN_BUILDING_PROT + (unsigned char) *record;
+				bit_hi = 0;
+				if (prot->type > 0x1f) {
+					bit_hi = 1 << (prot->type - 0x20);
+				}
+				else {
+					bit_lo = 1 << prot->type;
+				}
 				if (*(int*) (record + 0x61) != 0) {
 					if ((bit_lo & 0xa7f4c3a0) != 0 || (bit_hi & 1) != 0) {
 						break;

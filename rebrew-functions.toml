@@ -683027,33 +683027,34 @@ file = "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c"
 symbol = "_gm_SimulatePoliticians"
 name = "gm_SimulatePoliticians"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
-status = "STUB"
-blocker = "Application code — pending per-function decompilation"
-similarity = 60.9077598828697
+updated_by = "blocker"
+updated_at = "2026-12-17T07:57:16+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Body compiles at 997 of 1001 bytes, 94.3% aligned. Remaining: MSVC places record at esp+0x10 and divisor at esp+0x14 where the native has them swapped; the native stores divisor/2+1 to its slot and reloads it into edi before idiv while the candidate keeps it in ebx (2 bytes); the native materializes the final lpGebaeudePROT row address before reading its type byte (2 bytes). Declaration order, local names and three formulations of the divisor step did not move either."
+similarity = 94.273127
+blocker_delta = 4
 
 ["GOLDTL.0x00559aa0".verification]
-source_hash = "73c04b0dc2d6876c2d738ac004e186d0dfaf1bee195c46d9a32a41e47d5a26f9"
+source_hash = "869c24256e2c5862003f9db083fbf1594bf0157f1bdce376e9cbff1ddab56a2f"
 reference_hash = "9ba13118df01ea50c65e7e93469f026a5b34688e9ec8319ee54b900da1a8257f"
 reference_size = "1001"
-headers_hash = "935a0a2fc34b72fb7f10ca2ae2396c782fdabe7f8cd4cde118ef7126214bace3"
-compiler_hash = "7dee717714eee197a67b56d092d157eb81b7ee12371c57eb53e0f9ec6e844307"
+headers_hash = "30fa8965a2e76fb95ae65eaa8a41ce3a468a7284a42fe7742fce5ec278bfd557"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x559aa0"
 context_hash = ""
 defines = "(none)"
-input_hash = "6340de0dab1163bfe122cbeef35266c79b390b5e63c439b0b7ebd229b55fbb42"
-aligned_pairs = 208
+input_hash = "2e5416c2f775e20ac88671b00981786fa8c8a5756a9e892d1a6fd6d99eb4150d"
+aligned_pairs = 321
 target_instructions = 341
-candidate_instructions = 342
-hunks = 51
-similarity = 60.9077598828697
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-07T04:48:42+00:00"
+candidate_instructions = 340
+hunks = 17
+similarity = 94.273127
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T07:56:54+00:00"
 
 [["GOLDTL.0x00559aa0".status_history]]
 old_status = "STUB"
@@ -683065,6 +683066,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "STUB"
 changed_at = "2026-11-13T11:47:14.082950+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00559aa0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T07:56:54.263249+00:00"
 updated_by = "test"
 ["GOLDTL.0x00407e30"]
 size = 1006
@@ -847447,36 +847454,37 @@ kind = "FUNCTION"
 ["GOLD.0x005519d0"]
 size = 1001
 updated_by = "blocker"
-updated_at = "2026-12-03T04:29:48+00:00"
+updated_at = "2026-12-17T07:57:19+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c"
 name = "gm_SimulatePoliticians"
 symbol = "_gm_SimulatePoliticians"
 kind = "FUNCTION"
-status = "STUB"
-similarity = 60.9077598828697
-blocker = "Application code — pending per-function decompilation (GOLD twin matches 176/1001 bytes, 210 aligned pairs)"
+status = "SIZE_MISMATCH"
+similarity = 94.273127
+blocker = "Body compiles at 997 of 1001 bytes, 94.3% aligned. Remaining: MSVC places record at esp+0x10 and divisor at esp+0x14 where the native has them swapped; the native stores divisor/2+1 to its slot and reloads it into edi before idiv while the candidate keeps it in ebx (2 bytes); the native materializes the final lpGebaeudePROT row address before reading its type byte (2 bytes). Declaration order, local names and three formulations of the divisor step did not move either."
+blocker_delta = 4
 
 ["GOLD.0x005519d0".verification]
-source_hash = "73c04b0dc2d6876c2d738ac004e186d0dfaf1bee195c46d9a32a41e47d5a26f9"
+source_hash = "869c24256e2c5862003f9db083fbf1594bf0157f1bdce376e9cbff1ddab56a2f"
 reference_hash = "caa2d5665e4dc506fa77c14d4b3091363c1e2056082cce18686e19fd02aedb91"
 reference_size = "1001"
-headers_hash = "935a0a2fc34b72fb7f10ca2ae2396c782fdabe7f8cd4cde118ef7126214bace3"
-compiler_hash = "dc4197e58b1e9a1218eede4cde079309123e0b00c6e8c5ca308b7568a1a098a5"
+headers_hash = "30fa8965a2e76fb95ae65eaa8a41ce3a468a7284a42fe7742fce5ec278bfd557"
+compiler_hash = "e795baeeac04fc06384dae25a42586f661e0caae405a937b183723ae4d7af80e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5519d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a04183cf5da1fd01e188df30a8c75562fbb215814ccdbebd1bd98f0ee292edff"
-aligned_pairs = 208
+input_hash = "3ba9dbdb5568d903d2e965c6e9f4f317ac1f17bf460483dd823b354ae9009e99"
+aligned_pairs = 321
 target_instructions = 341
-candidate_instructions = 342
-hunks = 51
-similarity = 60.9077598828697
-writer = "verify"
-status = "STUB"
-measured_at = "2026-12-07T04:53:04+00:00"
+candidate_instructions = 340
+hunks = 17
+similarity = 94.273127
+status = "SIZE_MISMATCH"
+writer = "test"
+measured_at = "2026-12-17T07:57:00+00:00"
 
 [["GOLD.0x005519d0".binding_history]]
 action = "retire"
@@ -847543,6 +847551,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_SimulatePoliticians.c"
 name = "gm_SimulatePoliticians"
 symbol = "_gm_SimulatePoliticians"
 kind = "FUNCTION"
+
+[["GOLD.0x005519d0".status_history]]
+old_status = "STUB"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-17T07:57:00.089153+00:00"
+updated_by = "test"
 ["GOLD.0x004a0a70"]
 size = 996
 updated_by = "verify"
@@ -1110574,7 +1110588,7 @@ status = "SIZE_MISMATCH"
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 size = 1001
-similarity = 82.991202
+similarity = 87.976539
 
 [["GOLDDETL.0x0053fe00".status_history]]
 old_status = "MISSING_SIZE"
@@ -1110583,26 +1110597,26 @@ changed_at = "2026-12-01T06:52:28.727120+00:00"
 updated_by = "test"
 
 ["GOLDDETL.0x0053fe00".verification]
-source_hash = "e388d894ac46f04e5fc7032042c126ba9179d48b1cdeabbe75dad38c7c1b86a3"
+source_hash = "869c24256e2c5862003f9db083fbf1594bf0157f1bdce376e9cbff1ddab56a2f"
 reference_hash = "8bd7c41f89feb90a3f769dc47c1fbc687a9d40e113468f222ed0c1f8ffa9f292"
 reference_size = "1001"
-headers_hash = "8f707e090a8a36a4a1531e664bd1cd8e5f418ca5ef1c936a60f15354ddedac5d"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "30fa8965a2e76fb95ae65eaa8a41ce3a468a7284a42fe7742fce5ec278bfd557"
+compiler_hash = "52a65e8df01e0eaf9a682fbc5473b43f416480563a3534dbf00b078c99bda12b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x53fe00"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f0c4846678bfcccaba5e8feda7d15e8e30e3e5a0168aa15b09d154a4a0e24862"
-aligned_pairs = 283
+input_hash = "47c211c051a746b9e3f204bfa627974f525896b5637b8b43eb755fd2560fdc4d"
+aligned_pairs = 300
 target_instructions = 341
 candidate_instructions = 341
-hunks = 42
-similarity = 82.991202
-writer = "verify"
+hunks = 29
+similarity = 87.976539
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:31+00:00"
+writer = "test"
+measured_at = "2026-12-17T07:57:06+00:00"
 
 ["SERVERDE.0x10011620"]
 size = 1455
