@@ -780,6 +780,7 @@ void ShutdownVideo(void);
 int d2_DrawShapeFrameHighlighted(int a, int b, int c, char* p, unsigned char index);
 void d2_DrawSpritesWithSurfaceRestore(int arg);
 int d2_GetWindowChildByIndex(int a, int b);
+void d2_RunFortuneTellerHud(int a);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_UpdateUiAndPresent(void);
 void d2_UpdateWindowSpriteBounds(int index);

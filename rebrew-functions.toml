@@ -701934,29 +701934,29 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-16T06:42:31+00:00"
 status = "RELOC"
-similarity = 96.311475
+similarity = 100.0
 
 ["GOLDTL.0x005d1790".verification]
-source_hash = "4308b827c15c09ee11ae618ddb4b4a1f59d08c7536bafb394253ac795bd6a057"
+source_hash = "73807a7c3e290ff00a153ed69884bf5f749901a55ee989c6613b0c010d0dd068"
 reference_hash = "7e36618f5f6df2d9dc018cb8115a4ad891d8a8567d7d17b9399a17d834c5328e"
 reference_size = "3295"
-headers_hash = "402766fdc0922364a9086de0ed3438a73ddb01886aeb2468039b2002a28d5539"
-compiler_hash = "b9547edd6ba3c15447f24d1a16e2504cc964e0f6ca40cfb66d18eaf8d8332df5"
+headers_hash = "12de022548c02de0b21b245004b6c11ac4e0b3a28cd7e9e2ac0853864b3b9fdf"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5d1790"
 context_hash = ""
 defines = "(none)"
-input_hash = "0929f7ff1da75ba3c0740f55d1f22043962dfbba8c18506d7ba4310f77989159"
-aligned_pairs = 940
+input_hash = "37790afc2270af992c6e5506d8e4b86a0ebcd752f61c7948c95b92096d402050"
+aligned_pairs = 976
 target_instructions = 976
 candidate_instructions = 976
-hunks = 36
-similarity = 96.311475
+hunks = 0
+similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-16T06:42:31+00:00"
+measured_at = "2026-12-18T12:36:33+00:00"
 
 [["GOLDTL.0x005d1790".status_history]]
 old_status = "STUB"
