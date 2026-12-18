@@ -261,8 +261,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				if ((j > -1) && (j < count)) {
 					ent = rec[j].ent;
 					if (*(unsigned short*) ent == 0xffff) {
-						sel = 0;
 						p = 0;
+						sel = 0;
 					}
 					else if (!cb) {
 						d2_DialogCloseRequested = 1;

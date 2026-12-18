@@ -26,7 +26,11 @@ typedef struct {
 	char pad1d4[0x2f4 - 0x1d4];
 } GUI_ROW_5893D0;
 int d2_CreateElement(int x, int y, int resourceId);
+#if defined(REBREW_GOLD)
 int d2_PositionControl(int x, int y, int win);
+#else
+int d2_PositionControl(short x, short y, short win);
+#endif
 int d2_AddElementToWindow(int x, int y, int a3, int win);
 int d2_LoadForm(int a0, int a1, char* text);
 void d2_CenterForm(int k, int flags);
