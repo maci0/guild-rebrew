@@ -59,8 +59,12 @@ void d2_ShowBuildingTurnSummary(unsigned char* a)
 	if (st[6] != 0) {
 		io_AppendText((char*) (0xa6), t->x223 + 0x130, st[6]);
 	}
-	if (st[4] + st[5] != 0) {
-		io_AppendText((char*) (0xa7), st[4] + st[5]);
+	{
+		int sum45;
+		sum45 = st[4] + st[5];
+		if (sum45 != 0) {
+			io_AppendText((char*) (0xa7), sum45);
+		}
 	}
 	if (st[8] != 0) {
 		io_AppendText((char*) (0xa8), st[8]);

@@ -292630,34 +292630,34 @@ updated_by = "test"
 size = 639
 status = "RELOC"
 updated_by = "test"
-updated_at = "2026-12-07T22:25:45+00:00"
+updated_at = "2026-12-18T23:57:24+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowBuildingTurnSummary.c"
 symbol = "_d2_ShowBuildingTurnSummary"
 kind = "FUNCTION"
 name = "d2_ShowBuildingTurnSummary"
-similarity = 97.560975
+similarity = 100.0
 
 ["GOLDTL.0x005c95d0".verification]
-source_hash = "c37ce83edb4d06dba3825378adefaf930cc9aa19566f260a92c41ee265c4fb33"
+source_hash = "88688d4d67887bb531a71e946f25a4c79dd9c28853ff414a47704238522a3ac3"
 reference_hash = "d60925e244fd1e0655119b834a304790ffc4f994e6215bf6c13a5bd8e4180333"
 reference_size = "639"
-headers_hash = "c8de097ac16c018623ea65838ee5f4530470a9016c67a57165ee757411ca2b7c"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "37109b599bf73b01268e5c1e5f50c157afbf3aa727a6a2125c9cd20ba8b94b72"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c95d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "827ccf4f2e0c275b5c1f0c1223e171d9956179c06610eaaf11b1d211e7364a9a"
-aligned_pairs = 200
+input_hash = "a459acc8475413b90b252f4139590e6a9e1fbcb28457e37e86557ef8441d14d5"
+aligned_pairs = 205
 target_instructions = 205
 candidate_instructions = 205
-hunks = 6
-similarity = 97.560975
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:55:29+00:00"
+writer = "test"
+measured_at = "2026-12-18T23:57:24+00:00"
 
 [["GOLDTL.0x005c95d0".status_history]]
 old_status = "RELOC"
@@ -292669,6 +292669,18 @@ updated_by = "verify"
 old_status = "NEAR_MATCHING"
 new_status = "RELOC"
 changed_at = "2026-12-07T22:25:45.301017+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005c95d0".status_history]]
+old_status = "RELOC"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-18T23:55:38.267644+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005c95d0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T23:57:24.070752+00:00"
 updated_by = "test"
 ["GOLDTL.0x005ca560"]
 size = 477
@@ -664364,9 +664376,9 @@ symbol = "_d2_ComputeShapeSheetSizes"
 name = "d2_ComputeShapeSheetSizes"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:11+00:00"
+updated_at = "2026-12-18T23:57:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "Register allocation: same instructions, 3 differ only in register choice, first at +0x16b (native `mov eax, dword ptr [esp + 0x54]`, ours `mov ecx, dword ptr [esp + 0x54]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 407/410 register-only after recursive call: native loads post-call shapeCount into eax then mov ecx,eax for rep movsd; compile loads into ecx then mov eax,ecx. add-before-memcpy and drop-extraSheets probes worsen; rebrew-sr --reg-wall 1011 compiles no win."
 similarity = 98.0
 
 ["GOLDTL.0x0047a570".verification]
@@ -1054752,8 +1054764,8 @@ size = 410
 status = "NEAR_MATCHING"
 similarity = 98.0
 updated_by = "blocker"
-updated_at = "2026-12-18T02:49:19+00:00"
-blocker = "Register allocation: same instructions, 3 differ only in register choice, first at +0x16b (native `mov eax, dword ptr [esp + 0x54]`, ours `mov ecx, dword ptr [esp + 0x54]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+updated_at = "2026-12-18T23:57:52+00:00"
+blocker = "NEAR: same post-call eax/ecx reload wall as GoldTL twin (GOLDTL 0x47a570)."
 
 ["GOLDDETL.0x00469560".verification]
 source_hash = "171986aea1bf64022072abe695531b01d5f339f75c5fe634b2e07cdf4756e605"
