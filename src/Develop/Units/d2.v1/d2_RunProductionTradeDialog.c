@@ -306,7 +306,10 @@ int d2_RunProductionTradeDialog(char* building)
 				else {
 					*(int*) (row + 0x50) = 0;
 				}
-				m = gm_QueryEntities(*(unsigned int*) (r + 0x14), 1, 0, *(int*) row);
+				{
+					unsigned int owner_id = *(unsigned int*) (r + 0x14);
+					m = gm_QueryEntities(owner_id, 1, 0, *(int*) row);
+				}
 				if (m) {
 					*(int*) (row + 0x54) = gm_GetMsgField(r, m);
 				}

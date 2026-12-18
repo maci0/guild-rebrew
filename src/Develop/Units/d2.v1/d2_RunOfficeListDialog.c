@@ -135,8 +135,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				if (!ent) {
 					continue;
 				}
-				*(int*) (q + 0x20) = 0;
 				*(int*) (q + 0x1c) = *(unsigned char*) (ent + 0xc) != 0 ? 0x6c9 : 0x6ca;
+				*(int*) (q + 0x20) = 0;
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
 					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = 0;

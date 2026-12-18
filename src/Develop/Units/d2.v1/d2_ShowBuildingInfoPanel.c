@@ -126,7 +126,7 @@ void d2_ShowBuildingInfoPanel(unsigned char* building)
 			((D2_CTRL_VIEW*) INFOPANEL_CONTROLS)[d2_InfoPanelBuildingIconId].link =
 				&gm_EntitySlotTable[*(unsigned short*) (building + 0x27)];
 		}
-		if (*building == 0x57 || (*building == 0x1d || (*building == 0x47))) {
+		if (*building == 0x47 || *building == 0x1d || *building == 0x57) {
 			d2_CurrentValueBar = -1;
 		}
 		else {
