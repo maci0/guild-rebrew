@@ -86,19 +86,19 @@ compile.
 | Function | Gold VA | Native evidence | Before | After |
 |---|---|---|---|---|
 | d2_BlitRleShape16 | 0x47cef0 | hand pushes at 0x47cef6, mode dispatch on header byte 0xd (copy, blend, shadow, remap, fill), bt, 16-bit `and bp` | SIZE_MISMATCH 17/788 | RELOC 772/772 |
-| d2_BlitRleShape16Clipped | 0x47d200 | as above plus per-pixel ClipLeft/ClipRight column counter | SIZE_MISMATCH 52/1037 | SIZE_MISMATCH 293/994 |
+| d2_BlitRleShape16Clipped | 0x47d200 | as above plus per-pixel ClipLeft/ClipRight column counter | SIZE_MISMATCH 52/1037 | RELOC 994/994 |
 | d2_BlitRleShape8 | 0x47d5f0 | hand pushes, `rep movsw` of 8-bit pairs, 16-bit add of the 32-bit row table offset | SIZE_MISMATCH 25/284 | RELOC 258/258 |
-| d2_BlitRleShapePal16 | 0x47d700 | hand pushes, palette lookup `mov bx, [ebx+edx*2]`, shadow loop | SIZE_MISMATCH 32/594 | SIZE_MISMATCH 242/585 |
+| d2_BlitRleShapePal16 | 0x47d700 | hand pushes, palette lookup `mov bx, [ebx+edx*2]`, shadow loop | SIZE_MISMATCH 32/594 | RELOC 585/585 |
 | d2_DarkenRect16 | 0x47d950 | hand pushes, width taken from edx at entry (0x47d95d), reads through an esi it never loads | SIZE_MISMATCH 6/121 | RELOC 121/121 |
 
-Unresolved: d2_BlitRleShape16Clipped (0x47d302, 0x47d30a, 0x47d31a,
-0x47d322, 0x47d32a) and d2_BlitRleShapePal16 (three sites after
-`cmp al, 0..2`) dispatch through 6-byte `0f 84 00000000` jumps to the next
-instruction: the mode code they once reached was removed. The inline
-assembler always emits a 2-byte short jump for these. Splitting the block,
-jumping to C labels, `near` and `near ptr` all failed (`near ptr` is a
-syntax error; `near` raises C4226 and is ignored). The 20 and 12 missing
-bytes are those jumps alone.
+d2_BlitRleShape16Clipped (0x47d302, 0x47d30a, 0x47d31a, 0x47d322, 0x47d32a)
+and d2_BlitRleShapePal16 (three sites after `cmp al, 0..2`) dispatch through
+6-byte `0f 84 00000000` jumps to the next instruction: the mode code they once
+reached was removed. The inline assembler shrinks every `jz LABEL` to the
+2-byte form, and `near` is ignored (warning C4403). `jz $+6` is kept as a
+fixed instruction and assembles to the 6-byte form, which the sources
+spell through a `JZ_NEXT_LONG` macro (a `nop` under clang, whose inline
+assembler parser, used by clang-tidy, has no `$`).
 
 ## Block-fill and block-copy prelude
 

@@ -13,6 +13,15 @@ extern unsigned short* shp_PaletteLookup16;
  * shp_PaletteLookup16 palette, clipped to d2_ClipTop and d2_ClipBottom.
  * The original is one inline assembly block inside a compiler frame
  * (docs/handwritten-asm.md). NOASM builds a C version. */
+/* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
+ * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
+ * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
+#ifdef __clang__
+#define JZ_NEXT_LONG nop
+#else
+#define JZ_NEXT_LONG jz $ + 6
+#endif
+
 /* ADDRESS: GOLD 0x0047d700 */
 void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 {
@@ -223,15 +232,15 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		mov al, byte ptr [esi+0dh]                ; al = draw mode byte of the header
 		add esi, dword ptr d2_RleSpriteDataOffset ; esi = first visible row data
 		cmp al, 0                                 ; mode dispatch
-		jz L0e9                                   ; mode 0
+		JZ_NEXT_LONG                             ; mode 0: 6-byte jz to the next instruction (removed mode code)
 	L0e9:
 		cmp al, 1
-		jz L0f1                                   ; mode 1
+		JZ_NEXT_LONG                             ; mode 1: 6-byte jz to the next instruction (removed mode code)
 	L0f1:
 		cmp al, 2
 		jz L1e8                                   ; mode 2
 		cmp al, 3
-		jz L101                                   ; mode 3
+		JZ_NEXT_LONG                             ; mode 3: 6-byte jz to the next instruction (removed mode code)
 
 		; Modes 0, 1 and 3 all land here: look each 8-bit index up in
 		; shp_PaletteLookup16 and store the 16-bit colour. The native

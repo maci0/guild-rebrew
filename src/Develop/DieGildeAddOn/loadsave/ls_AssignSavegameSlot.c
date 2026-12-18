@@ -14,7 +14,7 @@ int ls_AssignSavegameSlot(int count, char* slots, int slot, char* record)
 {
 	char* name = record + 9;
 	char* entry;
-
+	int r;
 	if (_strcmpi(name, str_QUICKSAVE) == 0) {
 		slot = 1;
 	}
@@ -22,15 +22,18 @@ int ls_AssignSavegameSlot(int count, char* slots, int slot, char* record)
 		slot = 0;
 	}
 	if (slot == 0) {
-		if (_strcmpi(name, str_AUTOSAVE) != 0) {
-			slot = -1;
-		}
+		r = _strcmpi(name, str_AUTOSAVE);
 	}
 	else if (slot == 1) {
-		if (_strcmpi(name, str_QUICKSAVE) != 0) {
-			slot = -1;
-		}
+		r = _strcmpi(name, str_QUICKSAVE);
 	}
+	else {
+		goto skip;
+	}
+	if (r != 0) {
+		slot = -1;
+	}
+skip:
 	if (slot != -1) {
 		entry = slots + slot * 0x220;
 		if (*(int*) (entry + 8) != -1) {

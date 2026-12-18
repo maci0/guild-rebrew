@@ -651171,37 +651171,37 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x005e0090"]
 size = 161
 updated_by = "test"
-updated_at = "2026-12-17T19:46:52+00:00"
+updated_at = "2026-12-18T03:09:46+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
+status = "NEAR_MATCHING"
 blocker = "Save-slot writer, 161-byte reference (compiled 157, 67/161 matched). Body: name = data+9; dispatch by strcmpi against QUICKSAVE (idx 1) and AUTOSAVE (idx 0), else idx = kind; a merged re-check strcmpi(name, idx==1?QUICKSAVE:AUTOSAVE) rejects mismatches and idx == -1 returns -1; entry = table + idx*0x220, reject when entry+8 != -1, store the kind byte at entry+0, copy 0x210 bytes from data to entry+0x10, return idx. Residual: the reference merges the two re-check strcmpi calls into one shared call site (three calls total) while the candidate materialises the ternary string into eax for the first branch (mov eax,imm32; push eax instead of push imm32); the reference sets ebx=-1 then returns it on the reject path (or ebx,-1; mov eax,ebx) while the candidate returns a constant -1 (or eax,-1); the reference loads arg1 into ecx for the table math, candidate into edx; and the reference moves the return value into eax after popping edi in the copy tail, candidate before the rep movsd. Also the row still sits inside the declared external_ranges 0x5e0000-0x64ffff, so later retire/cleanup passes treat it as D3DX8 library code; moving the range start to 0x5e0131 would keep this game row outside the band."
 blocker_delta = 4
-similarity = 87.769784
+similarity = 89.230769
 
 ["GOLDTL.0x005e0090".verification]
-source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
+source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
 reference_hash = "bb970430537edf72f7f4ae9c346713632fa07fdd49dabb1347ab2662f20c77b1"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e0090"
 context_hash = ""
 defines = "(none)"
-input_hash = "427045bffa0e418e70f87112c873e2f007bd7608afcd63fabc10e5335f093cf8"
-aligned_pairs = 61
+input_hash = "643e3f053c72915336065afed19238f0bae1f0d8d9db878fb9626ec25747b987"
+aligned_pairs = 58
 target_instructions = 65
-candidate_instructions = 74
-hunks = 4
-similarity = 87.769784
-status = "SIZE_MISMATCH"
+candidate_instructions = 65
+hunks = 6
+similarity = 89.230769
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T20:19:06+00:00"
+measured_at = "2026-12-18T03:09:46+00:00"
 
 [["GOLDTL.0x005e0090".binding_history]]
 action = "retire"
@@ -651297,6 +651297,12 @@ updated_by = "test"
 old_status = "EXACT"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:46:52.171693+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005e0090".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-18T03:09:46.972050+00:00"
 updated_by = "test"
 ["GOLDTL.0x00509120"]
 size = 161
@@ -748560,35 +748566,35 @@ updated_by = "test"
 ["GOLD.0x005d3b50"]
 size = 161
 updated_by = "test"
-updated_at = "2026-12-17T19:46:56+00:00"
+updated_at = "2026-12-18T03:09:51+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 87.769784
+status = "NEAR_MATCHING"
+similarity = 89.230769
 
 ["GOLD.0x005d3b50".verification]
-source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
+source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
 reference_hash = "122393d6774163e964d5002d0d27821cecc104001de63e01d625cbbd82074aee"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e8a154fa1cb300cdda0aaf16c52cb4694b68949ba83082da480e6b786280822d"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5d3b50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c319bd4840acb0c8ca10e320dc6f39b20ce4099cab347f0edc90878141975120"
-aligned_pairs = 61
+input_hash = "a9bd947a31a0818ebb3c88b01f9f2047682eceaa8b229fc1d78a5d18e065e0be"
+aligned_pairs = 58
 target_instructions = 65
-candidate_instructions = 74
-hunks = 4
-similarity = 87.769784
-status = "SIZE_MISMATCH"
+candidate_instructions = 65
+hunks = 6
+similarity = 89.230769
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T20:19:11+00:00"
+measured_at = "2026-12-18T03:09:51+00:00"
 
 [["GOLD.0x005d3b50".binding_history]]
 action = "retire"
@@ -748678,6 +748684,12 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:46:56.443229+00:00"
+updated_by = "test"
+
+[["GOLD.0x005d3b50".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-18T03:09:51.372350+00:00"
 updated_by = "test"
 ["GOLD.0x00574270"]
 size = 173
@@ -813460,37 +813472,37 @@ symbol = "_d2_OpenRathausGebInfo"
 kind = "FUNCTION"
 ["GOLD.0x0047d700"]
 size = 585
-updated_by = "blocker"
-updated_at = "2026-12-18T00:30:14+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T03:10:25+00:00"
 file = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
 name = "d2_BlitRleShapePal16"
 symbol = "_d2_BlitRleShapePal16"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
+status = "RELOC"
 similarity = 100.0
 blocker = "hand-written inline __asm body (docs/handwritten-asm.md): hand register saves inside the compiler frame, ebp as a register, bt and 16-bit math"
 
 ["GOLD.0x0047d700".verification]
-source_hash = "87f1dd174ed7de3237447f10308a0b0a6c34eee06c0c1aa3f5af3c0ecc7981c6"
+source_hash = "ae12863749dc2fbb231be67f44335ec72a6f267e42a721613a8bc99e377654b7"
 reference_hash = "58dc11f3fa9932918faaf6b28f10f5a4a7b96f9fa0ff3e3aea6db93f7a1d8791"
 reference_size = "585"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "c0f70ae4db2ed2ea33dc09453dc3e507973609cb4bf94194f0df920f6246e310"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47d700"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "79619fec1b697c5a7563d24b355a5e83a57cad933703e22883e792b8c55c4d13"
+input_hash = "8ad5c5aabd1e17bab4ccc3910c1d0190d2924eb91bb47299f7120a117541541f"
 aligned_pairs = 201
 target_instructions = 201
 candidate_instructions = 201
 hunks = 0
 similarity = 100.0
-status = "SIZE_MISMATCH"
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T01:03:54+00:00"
+measured_at = "2026-12-18T03:11:12+00:00"
 
 [["GOLD.0x0047d700".binding_history]]
 action = "retire"
@@ -813557,6 +813569,12 @@ file = "src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c"
 name = "d2_BlitRleShapePal16"
 symbol = "_d2_BlitRleShapePal16"
 kind = "FUNCTION"
+
+[["GOLD.0x0047d700".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:10:25.876707+00:00"
+updated_by = "test"
 ["GOLD.0x004cf9c0"]
 size = 586
 updated_by = "test"
@@ -849769,37 +849787,37 @@ symbol = "_d2_RunBuergerrechtDialog"
 kind = "FUNCTION"
 ["GOLD.0x0047d200"]
 size = 994
-updated_by = "blocker"
-updated_at = "2026-12-18T00:29:19+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T03:10:09+00:00"
 file = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
 name = "d2_BlitRleShape16Clipped"
 symbol = "_d2_BlitRleShape16Clipped"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
+status = "RELOC"
 similarity = 100.0
 blocker = "hand-written inline __asm body (docs/handwritten-asm.md): hand register saves inside the compiler frame, ebp as a register, bt and 16-bit math"
 
 ["GOLD.0x0047d200".verification]
-source_hash = "8c5614a4169f8b32ef0cc6631b00ff45306d2cbbb718cd864ef85c90cf01d78e"
+source_hash = "889dbb821655beadad145fc998843bff985c6c9c0043c7dd787153fcee7a0e14"
 reference_hash = "ca6f7e6435b7e7605bbac9fa2109b7ed1f7956b7922b25d665126f599d43feb6"
 reference_size = "994"
 headers_hash = "2555dc26024df435aadf2e3b19a6c69ecfdd30818767021be0de88b5724e4bb2"
-compiler_hash = "c0f70ae4db2ed2ea33dc09453dc3e507973609cb4bf94194f0df920f6246e310"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47d200"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2068bf29f5cc8d4ea34c340e75d4b7e9277412a9bf0e0bf209ad80b43c73e0aa"
+input_hash = "e3451263aaaec7ed159773b84626d5a87cf33b9793540a4c621535d18bed3bea"
 aligned_pairs = 313
 target_instructions = 313
 candidate_instructions = 313
 hunks = 0
 similarity = 100.0
-status = "SIZE_MISMATCH"
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T01:03:38+00:00"
+measured_at = "2026-12-18T03:11:00+00:00"
 
 [["GOLD.0x0047d200".binding_history]]
 action = "retire"
@@ -849866,6 +849884,12 @@ file = "src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c"
 name = "d2_BlitRleShape16Clipped"
 symbol = "_d2_BlitRleShape16Clipped"
 kind = "FUNCTION"
+
+[["GOLD.0x0047d200".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:10:09.063829+00:00"
+updated_by = "test"
 ["GOLD.0x005c8050"]
 size = 995
 updated_by = "verify"
@@ -894429,16 +894453,16 @@ source_hash = "2157b25e42f45eedd0c09f42232c171fac05637fb8cb40314a764e47608f47ac"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShape16Clipped.c".d2_BlitRleShape16Clipped.GOLD]
-source_hash = "02793cd1d19b6006543201241baee2c69e3ab243beee74ee4be605d19661f73d"
-evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
+source_hash = "a57b5541faeae5b47e0ca6466052179d6f00d9711d300b7499c6b9bc5a7e05ce"
+evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShape8.c".d2_BlitRleShape8.GOLD]
 source_hash = "36e62f6cf129ed066b24cae64e328a672aa651ffa13f67fe69a29ed49ab2cf59"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_BlitRleShapePal16.c".d2_BlitRleShapePal16.GOLD]
-source_hash = "7a128877b0a2696cb42389ddc5c026efe4559ec6011b1ed12a18e86d4379fe51"
-evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
+source_hash = "e8c8681cecb63720c2c8203ab8a23cdf2f1e8b9e9b19bbcd0d9afcd9dfd3919c"
+evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_DarkenRect16.c".d2_DarkenRect16.GOLD]
 source_hash = "ad3ffe21482d9e75fdade5b092fcac6fc99e35dfbc4fb6192f6d9621debf8a55"
@@ -1042290,32 +1042314,32 @@ name = "ls_AssignSavegameSlot"
 kind = "FUNCTION"
 symbol = "_ls_AssignSavegameSlot"
 size = 161
-status = "SIZE_MISMATCH"
-similarity = 87.769784
+status = "NEAR_MATCHING"
+similarity = 89.230769
 updated_by = "test"
-updated_at = "2026-12-17T19:47:00+00:00"
+updated_at = "2026-12-18T03:09:55+00:00"
 
 ["GOLDDETL.0x005c15f0".verification]
-source_hash = "96836a5479f3ea44d90a13fffcb18618b7f46b69755023dc4c18575f2d5ac9eb"
+source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
 reference_hash = "0e988a80cff3efc8a2f09a29a213893c54832aae992f7b6eb2946e82933f3691"
 reference_size = "161"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "585e4935decd068d2eb26e45ee2d74ddb24f48dcb9ccd3c3ce0c370c5e578b36"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5c15f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "5876ffa1b4128ba95f53fa94af4b4b97a1f2c5056720e6206b130c487ef8f90d"
-aligned_pairs = 61
+input_hash = "eb5a62e46863974060f2ed9af57eb606664be7d6518a40fa515f9a120e333159"
+aligned_pairs = 58
 target_instructions = 65
-candidate_instructions = 74
-hunks = 4
-similarity = 87.769784
-status = "SIZE_MISMATCH"
+candidate_instructions = 65
+hunks = 6
+similarity = 89.230769
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T20:19:16+00:00"
+measured_at = "2026-12-18T03:09:55+00:00"
 
 [["GOLDDETL.0x005c15f0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -1042339,6 +1042363,12 @@ updated_by = "test"
 old_status = "NEAR_MATCHING"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T19:47:00.054376+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x005c15f0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-18T03:09:55.420267+00:00"
 updated_by = "test"
 ["GOLDDETL.0x005c5470"]
 file = "src/Develop/DieGildeAddOn/loadsave/ls_CanSaveGame.c"

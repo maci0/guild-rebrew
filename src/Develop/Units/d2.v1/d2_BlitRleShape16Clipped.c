@@ -23,6 +23,15 @@ extern unsigned int shp_HalfPixelMask32;
  * column counter d2_RleClipCurX. The original is one inline assembly
  * block inside a compiler frame (docs/handwritten-asm.md). NOASM builds
  * a C version. */
+/* A 6-byte `jz` to the next instruction. The MSVC 6 inline assembler shrinks
+ * `jz LABEL` to 2 bytes but keeps `jz $+6` at full size. clang's inline
+ * assembler parser (used only by clang-tidy) has no `$`, so it sees a nop. */
+#ifdef __clang__
+#define JZ_NEXT_LONG nop
+#else
+#define JZ_NEXT_LONG jz $ + 6
+#endif
+
 /* ADDRESS: GOLD 0x0047d200 */
 void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 {
@@ -329,21 +338,21 @@ mode5:
 		mov al, byte ptr [esi+0dh]                ; al = draw mode byte of the header
 		add esi, dword ptr d2_RleSpriteDataOffset ; esi = first visible row data
 		cmp al, 0                                 ; mode dispatch
-		jz L108                                   ; mode 0
+		JZ_NEXT_LONG                             ; mode 0: 6-byte jz to the next instruction (removed mode code)
 	L108:
 		cmp al, 1
-		jz L110                                   ; mode 1
+		JZ_NEXT_LONG                             ; mode 1: 6-byte jz to the next instruction (removed mode code)
 	L110:
 		cmp al, 2
 		jz L2ce                                   ; mode 2
 		cmp al, 3
-		jz L120                                   ; mode 3
+		JZ_NEXT_LONG                             ; mode 3: 6-byte jz to the next instruction (removed mode code)
 	L120:
 		cmp al, 4
-		jz L128                                   ; mode 4
+		JZ_NEXT_LONG                             ; mode 4: 6-byte jz to the next instruction (removed mode code)
 	L128:
 		cmp al, 5
-		jz L130                                   ; mode 5
+		JZ_NEXT_LONG                             ; mode 5: 6-byte jz to the next instruction (removed mode code)
 
 		; Modes 0, 1, 3, 4 and 5 all land here: copy with per-pixel
 		; clipping against d2_ClipLeft and d2_ClipRight. The native
