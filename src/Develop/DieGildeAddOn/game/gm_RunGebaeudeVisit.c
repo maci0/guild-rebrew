@@ -53,7 +53,7 @@ void d2_RunRaeuberlagerMenu(int, void*);
 void d2_RunIdleBuildingInterior0x4d(int, void*);
 void d2_RunWachstubeMenu(int, void*);
 void d2_RunWachstubeRegenMenu(int, void*);
-void d2_RunKerkerZelleMenu(int, void*);
+void d2_RunKerkerZelleMenu(char*, char*);
 void d2_RunBeichtstuhlMenu(int, void*);
 void d2_RunParfumerieProductionMenu(int, void*);
 void d2_RunWirtshausContactMenu(int, void*);
@@ -287,7 +287,7 @@ int gm_RunGebaeudeVisit(char* o, int p2)
 				d2_RunWachstubeRegenMenu(*(int*) &d2_VisitedBuilding, msg);
 				break;
 			case 0x65:
-				d2_RunKerkerZelleMenu(*(int*) &d2_VisitedBuilding, msg);
+				d2_RunKerkerZelleMenu(*(char**) &d2_VisitedBuilding, msg);
 				break;
 			case 0xf2:
 				d2_RunBeichtstuhlMenu(*(int*) &d2_VisitedBuilding, msg);

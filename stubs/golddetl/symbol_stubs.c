@@ -219,6 +219,9 @@ int cut_SkipMode = 0;
 int cut_StartTick = 0;
 char cut_SwordSampleBank[1] = {0};
 int cut_TacticalCombatPaused = 0;
+char cut_TrialVerdicts[1] = {0};
+char cut_TrialVoteRecord1Field84[1] = {0};
+char cut_TrialVoteRecord2Field84[1] = {0};
 int cut_TurnDurationTicks = 0;
 int d2_ActionFailedMessage = 0;
 int d2_ActionPopupCount = 0;
@@ -1909,7 +1912,6 @@ char g_779c82[1] = {0};
 char g_77df20[1] = {0};
 short g_77e0a4 = 0;
 int g_77e0a8 = 0;
-char g_7d4190[1] = {0};
 char g_7d5f82[1] = {0};
 int g_7d6118 = 0;
 unsigned char g_7e23e1 = 0;
@@ -3167,9 +3169,11 @@ char str_comment_end[1] = {0};
 char str_contact_ABBAUEN[1] = {0};
 char str_contact_ABLASS[1] = {0};
 char str_contact_ANSCHWAERZEN[1] = {0};
+char str_contact_AUSBRECHEN[1] = {0};
 char str_contact_BEICHTE[1] = {0};
 char str_contact_BEWEISE_FAELSCHEN[1] = {0};
 char str_contact_DROHBRIEF[1] = {0};
+char str_contact_ENTFUEHREN[1] = {0};
 char str_contact_FESTGEBEN[1] = {0};
 char str_contact_FLUCH_WIRKEN[1] = {0};
 char str_contact_GEHILFEN_VERBESSERN[1] = {0};
@@ -3177,6 +3181,7 @@ char str_contact_INFORMATION[1] = {0};
 char str_contact_KAMPF[1] = {0};
 char str_contact_KARTENSPIEL[1] = {0};
 char str_contact_LAGER[1] = {0};
+char str_contact_LOESEGELD[1] = {0};
 char str_contact_NACHT[1] = {0};
 char str_contact_NEBEL_DES_GRAUENS[1] = {0};
 char str_contact_PAMPHLET[1] = {0};
@@ -4073,10 +4078,6 @@ void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
 
-void __cdecl cut_RunProzess(char* event)
-{
-}
-
 void __cdecl d2_AppendShapeToBank(void* a, void* b)
 {
 }
@@ -4097,10 +4098,6 @@ int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
 int __cdecl d2_ReturnEmptyLawTargetSelection(char* s)
 {
 	return 0;
-}
-
-void __cdecl d2_RunKerkerZelleMenu(int a, void* b)
-{
 }
 
 void* __cdecl d3_GetSceneState(void)

@@ -30,6 +30,10 @@ struct line {
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int g_14ab670;
 #include "Develop/client_types.h"
+
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 extern pos14_7f4c00 gm_GameTime;
 extern char str_locations_geldleihe_geldleihe_neuerkredit[];
 
