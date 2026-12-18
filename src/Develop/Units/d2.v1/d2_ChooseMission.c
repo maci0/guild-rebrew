@@ -24,7 +24,7 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_CreateRadioGroup(int);
+int d2_CreateRadioGroup(int n, ...);
 int d2_GetWindowListItem(int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_UpdateRadioGroup(int);

@@ -22,7 +22,7 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int d2_CreateRadioGroup(int);
+int d2_CreateRadioGroup(int n, ...);
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
 #else

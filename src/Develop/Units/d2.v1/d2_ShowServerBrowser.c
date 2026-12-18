@@ -49,7 +49,7 @@ int nt_ListenForServerAnnouncements(int, int, char*, int);
 int d2_DestroyForm(int);
 int d2_ClearWindowChildren(int, int);
 int d2_ClearRadioGroup(int);
-int* d2_CreateRadioGroup(int);
+int d2_CreateRadioGroup(int n, ...);
 int vfs_Tfopen(char*, int, int);
 int ls_LoadSavegameHeader(void*, char*);
 int CloseVfsStream(int);

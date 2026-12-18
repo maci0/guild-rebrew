@@ -26,7 +26,7 @@ int d2_LoadForm(int, int, char*);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 void d2_CenterDialogWindows(int);
-int d2_CreateRadioGroup(int);
+int d2_CreateRadioGroup(int n, ...);
 void d2_AddToRadioGroup(int, int);
 void d2_SelectRadioGroup(int, int);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);

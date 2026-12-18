@@ -21,8 +21,7 @@ int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 	char privilege_query[0x220];
 	char npc_selection_text[0x100];
 	HE_ACTION_RECORD* matching_action;
-	int privilege_result;
-	char* privilege_label_format;
+	unsigned char privilege_result;
 
 	if (*request != 0x10) {
 		return 0;
@@ -45,25 +44,28 @@ int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)
 	*(int*) privilege_query = *(int*) (request + 8);
 	switch (*(int*) (request + 4)) {
 	case 0:
-		privilege_label_format = str_prva_WERBUNG;
+		sprintf(privilege_label, str_prva_WERBUNG);
+		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 3:
-		privilege_label_format = str_prva_ANKLAGE_ERHEBEN;
+		sprintf(privilege_label, str_prva_ANKLAGE_ERHEBEN);
+		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 4:
-		privilege_label_format = str_prva_ERPRESSUNG;
+		sprintf(privilege_label, str_prva_ERPRESSUNG);
+		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 7:
-		privilege_label_format = str_prva_FURCHT_EINFLOESSEN;
+		sprintf(privilege_label, str_prva_FURCHT_EINFLOESSEN);
+		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	case 8:
-		privilege_label_format = str_prva_BELEIDIGUNG;
+		sprintf(privilege_label, str_prva_BELEIDIGUNG);
+		*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 		break;
 	default:
 		return 0;
 	}
-	sprintf(privilege_label, privilege_label_format);
-	*(int*) (privilege_query + 0x214) = *(int*) (context + 4);
 	sprintf(npc_selection_text, str_NPC_s_i_waehlt_s, actor + 0x18, (int) *actor, privilege_label);
 	privilege_result = gm_CheckPrivilege(*(int*) (request + 4), actor, privilege_query);
 	return 0 == (privilege_result & 0x60);

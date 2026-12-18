@@ -40,6 +40,7 @@ extern char shp_ActivePalette[];
 
 /* d2_SetShapeBankPalette must stay in this file: msvc6's same-TU callee analysis sees
  * that it leaves edx alone, so `b` stays in edx across the call. */
+/* ADDRESS: GOLD 0x0047c600 */
 /* ADDRESS: GOLDTL 0x004798c0 */
 int d2_AppendShapeToBank(Shape* shape, Bank* bank)
 {

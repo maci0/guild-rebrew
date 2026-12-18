@@ -1,3 +1,229 @@
+#if defined(REBREW_GOLD)
+#include <string.h>
+
+extern char* d2_CurrentWindow;
+extern char io_LastKeyScancode;
+extern char d2_MenuPlayerSetup[140];
+extern int g_75e180[11];
+extern int g_75e198[6];
+
+#include "Develop/Units/d2.v1/client_dialog_state.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+
+int d2_LoadForm(short x, short y, char* name);
+void d2_CenterTopLevelWindows(int k);
+int d2_SetForm(int k, int i);
+void d2_UpdateWindowSpriteBounds(int index);
+int io_AppendText(char* format_selector, ...);
+int main_RunFrameLoop(int handler_fn, unsigned int flags);
+void d2_DrawSegmentedBar(int x0, int y, int len, int t);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+int d2_GetWindowListItem(int group, int item, int index);
+void d2_SetElementEnabledVisibility(int idx, int flag);
+void d2_FreeWindowSlot(int index);
+
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#define TALENT_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
+#define TALENT_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
+#define TALENT_CONTROL_DISABLED(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].hidden)
+#define TALENT_CONTROL_STATE(id) (*(int*) ((char*) d2_Controls + (id) * sizeof(D2_CONTROL_GOLD) + 0x50))
+#define TALENT_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
+/* ADDRESS: GOLD 0x00534680 */
+int d2_RunChooseTalentDialog(void)
+{
+	int v_len;
+	int v_id;
+	int dlg;
+	int v_first;
+	int v_ret;
+	int id;
+	int st[11];
+	int ids[14];
+	int i;
+	int j;
+	int k;
+	int y;
+	int act;
+
+	v_ret = 0;
+	memset((void*) g_75e198, 0, 24);
+	v_first = 1;
+	v_len = 0x7e;
+	memcpy(st, (void*) g_75e180, 44);
+	v_id = -1;
+
+	for (i = 4; i < 6; i++) {
+		if (i < 4) {
+			st[6 + st[i]] = st[6 + st[i]] + 21.0f;
+		}
+		else {
+			st[6 + st[i]] = st[6 + st[i]] + 63.0;
+		}
+	}
+
+	memcpy((void*) g_75e180, st, 44);
+
+	dlg = d2_LoadForm(0, 0, "menu\\choosecharacter_talent");
+	d2_CenterTopLevelWindows(dlg);
+	d2_SetForm(dlg, 0);
+	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
+	d2_SetForm(dlg, 2);
+	io_AppendText((char*) 0x1ae2);
+
+	if (main_RunFrameLoop((int) d2_RunChooseTalentDialog, 0x12d6) != 0) {
+		do {
+			if (io_RightButtonReleased != 0) {
+				d2_DialogCloseRequested = 1;
+			}
+
+			if (v_first != 0) {
+				d2_SetForm(dlg, 1);
+				io_AppendText("$C$A");
+
+				i = 0;
+				y = 0x1c;
+				for (; y < 0xd5; i++, y += 0x25) {
+					io_AppendText("%s:$N", i + 0x16b7);
+					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
+
+					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c,
+					                           i * 0x25 + 0x1c,
+					                           0x519,
+					                           d2_CurrentWindowId);
+					ids[2 * i] = id;
+					TALENT_CONTROL_VALUE(id) = 1;
+					TALENT_CONTROL_FLAGS(id) = 3;
+
+					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18,
+					                           i * 0x25 + 0x1c,
+					                           0x51a,
+					                           d2_CurrentWindowId);
+					ids[2 * i + 1] = id;
+					TALENT_CONTROL_VALUE(id) = 1;
+					TALENT_CONTROL_FLAGS(id) = 3;
+				}
+
+				io_AppendText((char*) 0x1ae3);
+				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
+				v_id = d2_GetWindowListItem(dlg, 1,
+				                            io_AppendText((char*) 0x1ae4));
+
+				for (i = 0; i < 5; i++) {
+					if (st[6 + i] > g_75e198[i]) {
+						id = ids[2 * i];
+						TALENT_CONTROL_DISABLED(id) = 0;
+						TALENT_CONTROL_STATE(id) = 0;
+					}
+					else {
+						id = ids[2 * i];
+						TALENT_CONTROL_DISABLED(id) = 1;
+						TALENT_CONTROL_STATE(id) = 1;
+					}
+
+					if (v_len > 0 && st[6 + i] < 126.0f) {
+						id = ids[2 * i + 1];
+						TALENT_CONTROL_DISABLED(id) = 0;
+						TALENT_CONTROL_STATE(id) = 0;
+					}
+					else {
+						id = ids[2 * i + 1];
+						TALENT_CONTROL_DISABLED(id) = 1;
+						TALENT_CONTROL_STATE(id) = 1;
+					}
+				}
+
+				v_first = 0;
+			}
+
+			if (v_len != 0) {
+				d2_SetElementEnabledVisibility(v_id, 0);
+			}
+			else {
+				d2_SetElementEnabledVisibility(v_id, 1);
+			}
+
+			act = d2_DialogButtonAction;
+			if (act != -1) {
+				if (act == 0 || io_LastKeyScancode == 0x1c) {
+					v_ret = 1;
+					for (i = 0; i < 5; i++) {
+						d2_MenuPlayerSetup[0x50 + i] = (char) st[6 + i];
+					}
+
+					switch (st[4]) {
+					case 0:
+						d2_MenuPlayerSetup[0] = 0x1c;
+						break;
+					case 1:
+						d2_MenuPlayerSetup[0] = 0x31;
+						break;
+					case 2:
+						d2_MenuPlayerSetup[0] = 4;
+						break;
+					case 3:
+						d2_MenuPlayerSetup[0] = 0x37;
+						break;
+					case 4:
+						d2_MenuPlayerSetup[0] = 0x10;
+						break;
+					}
+
+					switch (st[5]) {
+					case 0:
+						d2_MenuPlayerSetup[1] = 0x1c;
+						break;
+					case 1:
+						d2_MenuPlayerSetup[1] = 0x25;
+						break;
+					case 2:
+						d2_MenuPlayerSetup[1] = 4;
+						break;
+					case 3:
+						d2_MenuPlayerSetup[1] = 0;
+						break;
+					case 4:
+						d2_MenuPlayerSetup[1] = 0x49;
+						break;
+					}
+
+					memcpy((void*) g_75e180, st, 44);
+					d2_DialogCloseRequested = 1;
+				}
+				else if (act == 1) {
+					d2_DialogCloseRequested = 1;
+					continue;
+				}
+
+				if (act == 0x519 || act == 0x51a) {
+					j = 0;
+					v_first = 1;
+					for (; j < 0xc; j++) {
+						if (d2_CurrentElementId != ids[j]) {
+							continue;
+						}
+
+						k = j / 2;
+						if (j % 2 != 0) {
+							if (v_len > 0) {
+								st[6 + k] = st[6 + k] + 21.0f;
+								v_len = v_len - 21.0f;
+							}
+						}
+						else if (st[6 + k] > g_75e198[k]) {
+							st[6 + k] = st[6 + k] - 21.0f;
+							v_len = v_len + 21.0f;
+						}
+					}
+				}
+			}
+		} while (main_RunFrameLoop((int) d2_RunChooseTalentDialog, 0x12d6) != 0);
+	}
+
+	d2_FreeWindowSlot(dlg);
+	return v_ret;
+}
+#else
 /* clang-format off */
 #include <string.h>
 /* clang-format on */
@@ -244,3 +470,4 @@ int d2_RunChooseTalentDialog(void)
 	d2_DestroyForm(dlg);
 	return v_ret;
 }
+#endif

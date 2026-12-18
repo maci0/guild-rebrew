@@ -17,7 +17,7 @@ int d2_GetWindowListItem(int, int, int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int main_RunFrameLoop(int (*)(void), int);
-int d2_CreateRadioGroup(int, int, int);
+int d2_CreateRadioGroup(int n, ...);
 void d2_UpdateRadioGroup(int);
 void d2_SetFormVisibility(int, int);
 void d2_DestroyForm(int);

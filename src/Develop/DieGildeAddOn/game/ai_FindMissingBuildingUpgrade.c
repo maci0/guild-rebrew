@@ -14,6 +14,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 
 /* ADDRESS: GOLDTL 0x004a4fb0 */
 /* ADDRESS: GOLDDETL 0x004939b0 */
+/* ADDRESS: GOLD 0x004a5540 */
 unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* outContainer, unsigned char* building)
 {
 	unsigned int result;
@@ -23,7 +24,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	unsigned short* compSlot;
 	unsigned short* reqSlot;
 	OBJECT_INSTANCE* match;
-	unsigned char objKind;
+	OBJECT_PROTOTYPE* obj;
 	int container;
 	int usedCount;
 	int hasParent;
@@ -33,17 +34,16 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 	rec = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*building];
 	parentItem = 0;
 	idx = 0;
-	if (((BUILDING_PROTOTYPE*) rec)->component_count <= 0) {
-		result = 0;
-		goto done;
+	if (idx >= (int) ((BUILDING_PROTOTYPE*) rec)->component_count) {
+		goto exhausted;
 	}
 	reqSlot = (unsigned short*) (rec + 0xa5);
 	compSlot = (unsigned short*) (rec + 0x23);
 	bld = building;
 	do {
-		objKind = *(unsigned char*) (((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(*compSlot & 0x7fff)]));
-		if (objKind != '!') {
-			if (objKind != 2 && objKind != 6) {
+		obj = &((OBJECT_PROTOTYPE*) lpObjektePROT)[*compSlot & 0x7fff];
+		if (obj->kind != '!') {
+			if (obj->kind != 2 && obj->kind != 6) {
 			label:
 				if (!gm_QueryEntities(container, 1, 0, *compSlot & 0x7fff)) {
 					if (!*(unsigned short*) ((char*) reqSlot - 2) ||
@@ -103,11 +103,9 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 		idx += 1;
 		compSlot += 1;
 		reqSlot += 2;
-		if (idx >= (int) ((BUILDING_PROTOTYPE*) rec)->component_count) {
-			result = 0;
-			goto done;
-		}
-	} while (1);
+	} while (idx < (int) ((BUILDING_PROTOTYPE*) rec)->component_count);
+exhausted:
+	return 0;
 done:
 	return result;
 }

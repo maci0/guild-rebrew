@@ -38,7 +38,7 @@ void d2_SetForm(int, int);
 void d2_SetOverlayAnimation(int, int);
 void d2_OpenEntityQuickSlots(int, int, int, unsigned short, int);
 int main_RunFrameLoop(void*, int);
-void d2_UpdateActiveItemSlots(void);
+unsigned int d2_UpdateActiveItemSlots(void);
 
 int gm_LookupSpecialObject(int);
 void d2_SetFormVisibility(int, int);

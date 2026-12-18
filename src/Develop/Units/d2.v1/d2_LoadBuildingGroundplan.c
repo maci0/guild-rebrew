@@ -62,7 +62,7 @@ void d2_LoadBuildingGroundplan(void)
 #define GROUNDPLAN_DISPLAY_SURFACE ((int) &tp_d2_GroundplanSurface)
 #endif
 	char bitmap_path[256];
-	char pixel_rgb[4];
+	char pixel_rgb[3];
 	unsigned char white[3] = {0xff, 0xff, 0xff};
 	char* resource_root;
 	char* category_or_path_or_palette_cursor;
@@ -112,9 +112,10 @@ void d2_LoadBuildingGroundplan(void)
 	category_or_path_or_palette_cursor = building_prototype;
 	prototype_name = category_or_path_or_palette_cursor + 1;
 	sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-	*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
-	if (*(int*) GROUNDPLAN_MASK_SURFACE) {
-		goto have_image;
+	surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+	*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+	if (surface_or_category_or_y) {
+		goto have_surface;
 	}
 	surface_or_category_or_y = gm_GetBuildingTypeCategory(*building_record);
 	if (surface_or_category_or_y == 1) {
@@ -129,9 +130,10 @@ void d2_LoadBuildingGroundplan(void)
 		}
 		else {
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_%s.bmp", resource_root, prototype_name);
-			*(int*) GROUNDPLAN_MASK_SURFACE = d2_LoadBmp24Surface(bitmap_path);
-			if (*(int*) GROUNDPLAN_MASK_SURFACE) {
-				goto have_image;
+			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
+			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
+			if (surface_or_category_or_y) {
+				goto have_surface;
 			}
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", resource_root);
 		}
@@ -167,7 +169,7 @@ void d2_LoadBuildingGroundplan(void)
 			surface_or_category_or_y = d2_LoadBmp24Surface(bitmap_path);
 			*(int*) GROUNDPLAN_MASK_SURFACE = surface_or_category_or_y;
 			if (surface_or_category_or_y) {
-				goto have_image;
+				goto have_surface;
 			}
 			sprintf(bitmap_path, "%sbmp\\groundplans\\riss_handwerksbetrieb.bmp", resource_root);
 		}
@@ -181,6 +183,7 @@ have_image:
 			return;
 		}
 	}
+have_surface:
 #if defined(REBREW_GOLD)
 	d2_LockSurface(surface_or_category_or_y);
 	d2_LockSurface(*(int*) GROUNDPLAN_DISPLAY_SURFACE);
@@ -269,9 +272,9 @@ have_image:
 						prototype_item_cursor = (short*) (building_prototype + 0x23);
 						while (prototype_item_index < 0x40) {
 							if (*prototype_item_cursor != -1) {
+								resource_root = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*prototype_item_cursor & 0x7fff].kind;
 								prototype_item_id = *prototype_item_cursor & 0x7fff;
-								resource_root = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[prototype_item_id].kind;
-								if (prototype_item_id != 0xfd && (*resource_root == 2 || *resource_root == 6)) {
+								if ((*resource_root == 2 || *resource_root == 6) && prototype_item_id != 0xfd) {
 									if (matching_item_index == pixel_or_color_index) {
 										goto found2;
 									}

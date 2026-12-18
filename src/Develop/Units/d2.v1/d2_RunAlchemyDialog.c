@@ -19,7 +19,7 @@ void d2_CenterDialogWindows(void*);
 void d2_SetForm(void*, int);
 void d2_InitWindowBounds(int);
 int io_AppendText(char*, ...);
-int d2_CreateRadioGroup(int);
+int d2_CreateRadioGroup(int n, ...);
 int d2_AddElementToWindow(int, int, int, int);
 int io_FormatTextBuffer(char*, int, ...);
 void d2_SetElementFont(int, int);

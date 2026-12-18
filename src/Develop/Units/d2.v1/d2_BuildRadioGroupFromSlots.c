@@ -6,7 +6,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-int d2_CreateRadioGroup(int, int);
+int d2_CreateRadioGroup(int n, ...);
 
 /* ADDRESS: GOLDTL 0x004be380 */
 /* ADDRESS: GOLDDETL 0x004abf00 */
