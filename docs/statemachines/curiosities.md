@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (22)
+## Bugs (24)
 
 ### Loans the computer can never get
 
@@ -154,6 +154,18 @@ In GoldTL, when the upgrade dialog accepts a repeat order for a building whose u
 
 Machine: [Building upgrade request](machines/ui/ui-d2-building-upgrade-dialog.md), [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) · Evidence: `GOLDTL 0x005c3452`, `GOLDTL 0x005c345c`, `GOLDTL 0x005c35a5`, `GOLDTL 0x00563c90` · Basis: read in the shipped program's code
 
+### A ninth cannon registers in front of the cannon table
+
+In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table. The free index stays at -1 and the bounds check accepts -1.
+
+Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) · Evidence: `GOLDTL 0x004f0995`, `GOLDTL 0x004f09a5` · Basis: read in the shipped program's code
+
+### Cancelling sound options keeps the previewed volumes
+
+Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.
+
+Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `d2_ShowSoundOptions.c:120`, `d2_ShowSoundOptions.c:132`, `d2_ShowSoundOptions.c:144` · Basis: byte-verified C source
+
 ## Dead code and content (13)
 
 ### Robber knights that never come
@@ -234,7 +246,7 @@ In GoldTL, the employment command is the only caller of the citizen generator an
 
 Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md), [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) · Evidence: `GOLDTL 0x004cbe8f`, `GOLDTL 0x00500585`, `GOLDTL 0x00500590` · Basis: read in the shipped program's code
 
-## Oddities (8)
+## Oddities (12)
 
 ### The host downloads its own savegame
 
@@ -283,4 +295,28 @@ Machine: [Action 0x9a: create decision](machines/actions/he-start-action0x9a.md)
 In GoldTL, the branch for a round counter divisible by five can request immigrants from multiple classes. After the probability check, the random draw starts a search of the eligibility mask, and the subsequent allocation loop still tests the full mask.
 
 Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0054856a`, `GOLDTL 0x00548589`, `GOLDTL 0x005485b6` · Basis: read in the shipped program's code
+
+### Script arithmetic runs left to right
+
+GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.
+
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression.c:207`, `evt_EvaluateExpression.c:231` · Basis: byte-verified C source
+
+### Script keywords are prefix-matched
+
+The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.
+
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00426680`, `evt_ReadToken.c:100`, `evt_MatchTokenPrefix.c:8` · Basis: byte-verified C source
+
+### Action points end at 50
+
+GoldTL command 0x5a adds a signed change to a character’s action-point total and clamps it to 0 through 50. A character with 46 points who gains 14 ends up with 50.
+
+Machine: [Action point change with clamp (command 0x5a)](machines/commands/cm-health-clamp.md) · Evidence: `GOLDTL 0x004cd620`, `cm_ExModifyHealth.c:25`, `main_RundenBeginn.c:144` · Basis: byte-verified C source
+
+### The cannon window has no Esc exit
+
+The GoldTL cannon window’s exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.
+
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00586c10`, `d2_RunKanoneUI.c:326` · Basis: byte-verified C source
 

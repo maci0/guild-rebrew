@@ -362,5 +362,53 @@
     "text": "In GoldTL, when the upgrade dialog accepts a repeat order for a building whose upgrade is still running, it requests payment before sending the order. The action start handler frees the new order on seeing the building’s upgrade bit and issues no refund.",
     "evidence": ["GOLDTL 0x005c3452", "GOLDTL 0x005c345c", "GOLDTL 0x005c35a5", "GOLDTL 0x00563c90"],
     "basis": "native"
+  },
+  {
+    "title": "A ninth cannon registers in front of the cannon table",
+    "category": "bug",
+    "machine": "d3-cannon-projectile-slots",
+    "text": "In GoldTL, registering a new cannon with all eight records occupied returns success and writes its ID one record before the table. The free index stays at -1 and the bounds check accepts -1.",
+    "evidence": ["GOLDTL 0x004f0995", "GOLDTL 0x004f09a5"],
+    "basis": "native"
+  },
+  {
+    "title": "Script arithmetic runs left to right",
+    "category": "odd",
+    "machine": "script-expression-eval",
+    "text": "GoldTL evaluates script arithmetic in reading order, so 2 + 3 * 4 yields 20. The evaluator applies each pending operator to the accumulated value and recurses for parentheses and the right side of a comparison.",
+    "evidence": ["GOLDTL 0x00428800", "evt_EvaluateExpression.c:207", "evt_EvaluateExpression.c:231"],
+    "basis": "source"
+  },
+  {
+    "title": "Script keywords are prefix-matched",
+    "category": "odd",
+    "machine": "script-expression-eval",
+    "text": "The GoldTL script lexer accepts a token that starts with a keyword, even if more characters follow. Its comparison succeeds as soon as it reaches the end of the keyword.",
+    "evidence": ["GOLDTL 0x00426680", "evt_ReadToken.c:100", "evt_MatchTokenPrefix.c:8"],
+    "basis": "source"
+  },
+  {
+    "title": "Action points end at 50",
+    "category": "odd",
+    "machine": "cm-health-clamp",
+    "text": "GoldTL command 0x5a adds a signed change to a character’s action-point total and clamps it to 0 through 50. A character with 46 points who gains 14 ends up with 50.",
+    "evidence": ["GOLDTL 0x004cd620", "cm_ExModifyHealth.c:25", "main_RundenBeginn.c:144"],
+    "basis": "source"
+  },
+  {
+    "title": "Cancelling sound options keeps the previewed volumes",
+    "category": "bug",
+    "machine": "ui-d2-sound-options-dialog",
+    "text": "Dragging a slider in GoldTL immediately previews the music and effects levels. Cancel and Esc close the dialog without restoring those live levels. Only OK saves the settings.",
+    "evidence": ["GOLDTL 0x005e3150", "d2_ShowSoundOptions.c:120", "d2_ShowSoundOptions.c:132", "d2_ShowSoundOptions.c:144"],
+    "basis": "source"
+  },
+  {
+    "title": "The cannon window has no Esc exit",
+    "category": "odd",
+    "machine": "ui-d2-kanone-ui",
+    "text": "The GoldTL cannon window’s exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.",
+    "evidence": ["GOLDTL 0x00586c10", "d2_RunKanoneUI.c:326"],
+    "basis": "source"
   }
 ]
