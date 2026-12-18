@@ -86,9 +86,9 @@ void d3_ProjectObjectVertices(char* object)
 					*(volatile float*) 0xfc2944 * *(float*) (vertex + 4) * inverse + d3_ViewportCenterY;
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
-				fog = *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-					  *(float*) (vertex + 8) * *(float*) (vertex + 8) + *(float*) vertex * *(float*) vertex;
-				*(volatile float*) 0xfc294c = fog;
+				fog = *(float*) (vertex + 8);
+				*(volatile float*) 0xfc294c = *(float*) (vertex + 4) * *(float*) (vertex + 4) +
+					  *(float*) vertex * *(float*) vertex + fog * fog;
 				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
 					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
 					if (255.0 < fog) {

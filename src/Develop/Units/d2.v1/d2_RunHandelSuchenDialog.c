@@ -300,7 +300,7 @@ int d2_AddElementToWindow(int, int, int, int);
 void d2_SetControlText(int, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetOverlayAnimation(int, int);
-void d2_SyncWareProduktionSlotGrid(int, int);
+int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int main_RunFrameLoop(int, int);
 void io_FormatTextBuffer(void*, int, ...);

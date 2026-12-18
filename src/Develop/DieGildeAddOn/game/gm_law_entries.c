@@ -75,12 +75,16 @@ int gm_SumStraftatSeverity(int entityId)
 #if defined(REBREW_GOLDDETL)
 #define EVIDENCE_KIND_FIELD 0x94b8dc
 #define EVIDENCE_ENTITY_FIELD 0x94b8d6
+#elif defined(REBREW_GOLD)
+#define EVIDENCE_KIND_FIELD 0x91f71c
+#define EVIDENCE_ENTITY_FIELD 0x91f716
 #else
 #define EVIDENCE_KIND_FIELD 0x9a381c
 #define EVIDENCE_ENTITY_FIELD 0x9a3816
 #endif
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 
+/* ADDRESS: GOLD 0x004f4d30 */
 /* ADDRESS: GOLDTL 0x004f7120 */
 /* ADDRESS: GOLDDETL 0x004e2f00 */
 int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode)

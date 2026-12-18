@@ -51,7 +51,7 @@ __inline static void fill0(char* dst, int size)
 	/* clang-format on */
 #endif
 }
-
+/* ADDRESS: GOLD 0x00401b90 */
 /* ADDRESS: GOLDTL 0x00401ed0 */
 char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 {
@@ -101,4 +101,8 @@ char SaveBMP24(char* path, int width, int height, unsigned char* pixels)
 		return 1;
 	}
 	return 0;
+}
+
+void bmp_padding_after_save(void)
+{
 }

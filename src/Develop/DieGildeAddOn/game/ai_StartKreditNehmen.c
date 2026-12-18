@@ -30,6 +30,7 @@ extern int gm_GenerateLoanOffers(char*, short*, int, int*);
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
+/* ADDRESS: GOLD 0x0049eec0 */
 /* ADDRESS: GOLDTL 0x0049e900 */
 /* ADDRESS: GOLDDETL 0x0048d330 */
 int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
@@ -39,6 +40,11 @@ int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* o
 #define AI_CREDIT_THRESHOLD_2 0x617264
 #define AI_CREDIT_THRESHOLD_3 0x617260
 #define AI_CREDIT_RATE_SCALE 0x615cbc
+#elif defined(REBREW_GOLD)
+#define AI_CREDIT_THRESHOLD_1 0x5ed0e0
+#define AI_CREDIT_THRESHOLD_2 0x5ed0dc
+#define AI_CREDIT_THRESHOLD_3 0x5ed0d8
+#define AI_CREDIT_RATE_SCALE 0x5ebbfc
 #else
 #define AI_CREDIT_THRESHOLD_1 0x664378
 #define AI_CREDIT_THRESHOLD_2 0x664374

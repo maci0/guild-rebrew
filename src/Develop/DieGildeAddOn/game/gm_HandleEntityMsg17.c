@@ -5,7 +5,7 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int gm_FindEntityCandidatesInRange(void*, int, int*, float, float, unsigned short*);
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
 unsigned short gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(void*, int, int, int);

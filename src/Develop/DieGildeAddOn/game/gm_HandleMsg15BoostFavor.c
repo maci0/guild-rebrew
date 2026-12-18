@@ -5,7 +5,7 @@
 /* clang-format on */
 
 int gm_LookupEntityRecordById(int);
-int gm_FindEntityCandidatesInRange(int*, int, int*, int, int, int*);
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
 int gm_RandomMod(int);
 void cm_RequestCopyEntityData(int, int, int, int);
 void io_FormatTextBuffer(char*, int, ...);
@@ -28,7 +28,7 @@ int gm_HandleMsg15BoostFavor(int* request)
 		return 1;
 	}
 	frame[1] = 0x600c00;
-	if (gm_FindEntityCandidatesInRange(ent, 1, &frame[1], 0, 0x42c80000, &frame[0]) == 0) {
+	if (gm_FindEntityCandidatesInRange(ent, 1, &frame[1], 0.0f, 100.0f, &frame[0]) == 0) {
 		return 0x400;
 	}
 	slot = (ENTITY_SLOT*) ((int) &gm_EntitySlotTable + (frame[0] & 0xffff) * 0x21c);

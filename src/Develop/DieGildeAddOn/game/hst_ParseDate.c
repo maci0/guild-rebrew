@@ -119,6 +119,7 @@ __inline static void copy0(char* d, char* s, int n)
 #endif
 }
 
+/* ADDRESS: GOLD 0x004b2ed0 */
 /* ADDRESS: GOLDTL 0x004b3010 */
 /* ADDRESS: GOLDDETL 0x004a1330 */
 int hst_ParseDate(int key, int flags, int* out, char* text)
@@ -133,6 +134,13 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #define HST_DATE_FORMAT_DAY 0x62b1b0
 #define HST_DATE_CACHE_ADDRESS 0xfaf6e0
 #define HST_DATE_CACHE_PTR ((char*) 0xfaf6e0)
+#elif defined(REBREW_GOLD)
+#define HST_DATE_DIAGNOSTIC 0x601f1c
+#define HST_DATE_FORMAT_YEAR 0x601f14
+#define HST_DATE_FORMAT_MONTH 0x601f08
+#define HST_DATE_FORMAT_DAY 0x601ef8
+#define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
+#define HST_DATE_CACHE_PTR ((char*) &hst_EventHistoryFlags)
 #else
 #define HST_DATE_DIAGNOSTIC 0x680b84
 #define HST_DATE_FORMAT_YEAR 0x680b7c

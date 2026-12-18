@@ -1,4 +1,4 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
+extern float g_6628a0;
 
 typedef struct D3_ANIMATION_CAMERA_STATE {
 	char pad_00[0x4c];
@@ -35,107 +35,101 @@ typedef struct D3_ANIMATION_PATH_STATE {
 	char pad_14[0x54];
 	D3_ANIMATION_PATH_INFO* info;
 } D3_ANIMATION_PATH_STATE;
-
 /* ADDRESS: GOLDTL 0x00431dd0 */
 /* ADDRESS: GOLDDETL 0x0042b480 */
 void d3_EvalAnimSlotPosition(
 	D3_ANIMATION_CAMERA_STATE* cam,
 	D3_ANIMATION_PATH_STATE* ps,
-	int segmentIndex,
-	int segmentOffset,
+	int key,
+	int t,
 	float* out
 )
 {
 	D3_ANIMATION_PATH_INFO* info;
-	D3_PATH_SEGMENT* segs;
-	D3_PATH_SEGMENT* cur;
-	D3_PATH_SEGMENT* tgt;
-	int currentSegment;
-	int currentOffset, currentLength, targetLength;
+	D3_PATH_SEGMENT* frames;
+	int cur;
+	int curt;
+	int keylen;
+	int curlen;
 	int i;
-	float p[3];
-	float d[3];
-	float r[3];
-	float t;
+	float f;
+	float d[4];
+	float acc[4];
 
 	info = ps->info;
 	out[0] = 0.0f;
 	out[1] = 0.0f;
 	out[2] = 0.0f;
 	if (info->pathActive != 0) {
-		segs = info->segments;
-		tgt = &segs[segmentIndex];
-		targetLength = tgt->segmentLength;
-		currentSegment = ps->currentSegmentIndex;
-		currentOffset = ps->currentSegmentOffset;
-		cur = &segs[currentSegment];
-		currentLength = cur->segmentLength;
-		if (segmentOffset == currentOffset && currentSegment == segmentIndex) {
+		frames = info->segments;
+		keylen = frames[key].segmentLength;
+		cur = ps->currentSegmentIndex;
+		curt = ps->currentSegmentOffset;
+		curlen = frames[cur].segmentLength;
+		if (t == curt && cur == key) {
 			out[0] = cam->outputPositionOffset[0] + cam->position[0];
 			out[1] = cam->outputPositionOffset[1] + cam->position[1];
 			out[2] = cam->outputPositionOffset[2] + cam->position[2];
 			return;
 		}
-		if (segmentIndex > currentSegment) {
-			t = flt_1_0 - (float) currentOffset / (float) currentLength;
-			d[0] = segs[currentSegment + 1].positionX - cur->positionX;
-			d[1] = segs[currentSegment + 1].positionY - cur->positionY;
-			d[2] = segs[currentSegment + 1].positionZ - cur->positionZ;
-			p[0] = d[0] * t;
-			p[1] = d[1] * t;
-			p[2] = d[2] * t;
+		if (cur < key) {
+			f = g_6628a0 - (float) curt / (float) curlen;
+			d[0] = frames[cur + 1].positionX - frames[cur].positionX;
+			d[1] = frames[cur + 1].positionY - frames[cur].positionY;
+			d[2] = frames[cur + 1].positionZ - frames[cur].positionZ;
+			acc[0] = d[0] * f;
+			acc[1] = d[1] * f;
+			acc[2] = d[2] * f;
 		}
-		i = currentSegment + 1;
-		if (i < segmentIndex) {
-			do {
-				d[0] = segs[i + 1].positionX - segs[i].positionX;
-				d[1] = segs[i + 1].positionY - segs[i].positionY;
-				d[2] = segs[i + 1].positionZ - segs[i].positionZ;
-				p[0] += d[0];
-				p[1] += d[1];
-				p[2] += d[2];
-				i++;
-			} while (i < segmentIndex);
+		for (i = cur + 1; i < key; i++) {
+			d[0] = frames[i + 1].positionX - frames[i].positionX;
+			d[1] = frames[i + 1].positionY - frames[i].positionY;
+			d[2] = frames[i + 1].positionZ - frames[i].positionZ;
+			acc[0] += d[0];
+			acc[1] += d[1];
+			acc[2] += d[2];
 		}
-		if (currentSegment == segmentIndex) {
-			segmentOffset -= currentOffset;
-			t = (float) segmentOffset / (float) targetLength;
+		if (cur == key) {
+			t -= curt;
+			f = (float) t / (float) keylen;
 		}
 		else {
-			t = (float) segmentOffset / (float) targetLength;
+			f = (float) t / (float) keylen;
 		}
-		d[0] = segs[segmentIndex + 1].positionX - tgt->positionX;
-		d[1] = segs[segmentIndex + 1].positionY - tgt->positionY;
-		d[2] = segs[segmentIndex + 1].positionZ - tgt->positionZ;
-		p[0] += d[0] * t;
-		p[1] += d[1] * t;
-		p[2] += d[2] * t;
-		r[0] = cam->rotationBasis[2][0] * p[2] + cam->rotationBasis[1][0] * p[1] + cam->rotationBasis[0][0] * p[0];
-		r[1] = cam->rotationBasis[2][1] * p[2] + cam->rotationBasis[1][1] * p[1] + cam->rotationBasis[0][1] * p[0];
-		r[2] = cam->rotationBasis[2][2] * p[2] + cam->rotationBasis[1][2] * p[1] + cam->rotationBasis[0][2] * p[0];
-		out[0] = cam->position[0] + r[0];
-		out[1] = cam->position[1] + r[1];
-		out[2] = cam->position[2] + r[2];
+		d[0] = frames[key + 1].positionX - frames[key].positionX;
+		d[1] = frames[key + 1].positionY - frames[key].positionY;
+		d[2] = frames[key + 1].positionZ - frames[key].positionZ;
+		d[0] *= f;
+		d[1] *= f;
+		d[2] *= f;
+		acc[0] += d[0];
+		acc[1] += d[1];
+		acc[2] += d[2];
+		d[0] = acc[2] * cam->rotationBasis[2][0] + acc[1] * cam->rotationBasis[1][0] + acc[0] * cam->rotationBasis[0][0];
+		d[1] = acc[2] * cam->rotationBasis[2][1] + acc[1] * cam->rotationBasis[1][1] + acc[0] * cam->rotationBasis[0][1];
+		d[2] = acc[2] * cam->rotationBasis[2][2] + acc[1] * cam->rotationBasis[1][2] + acc[0] * cam->rotationBasis[0][2];
+		out[0] = d[0] + cam->position[0];
+		out[1] = d[1] + cam->position[1];
+		out[2] = d[2] + cam->position[2];
 	}
 	else {
-		segs = info->segments;
-		cur = &segs[ps->startSegmentIndex];
-		p[0] = cur->positionX;
-		p[1] = cur->positionY;
-		p[2] = cur->positionZ;
-		d[0] = segs[ps->endSegmentIndex].positionX - p[0];
-		d[1] = segs[ps->endSegmentIndex].positionY - p[1];
-		d[2] = segs[ps->endSegmentIndex].positionZ - p[2];
-		t = (float) ps->segmentOffset / (float) cur->segmentLength;
-		p[0] += d[0] * t;
-		p[1] += d[1] * t;
-		p[2] += d[2] * t;
-		r[0] = cam->rotationBasis[2][0] * p[2] + cam->rotationBasis[1][0] * p[1] + cam->rotationBasis[0][0] * p[0];
-		r[1] = cam->rotationBasis[2][1] * p[2] + cam->rotationBasis[1][1] * p[1] + cam->rotationBasis[0][1] * p[0];
-		r[2] = cam->rotationBasis[2][2] * p[2] + cam->rotationBasis[1][2] * p[1] + cam->rotationBasis[0][2] * p[0];
-		out[0] = cam->position[0] + r[0];
-		out[1] = cam->position[1] + r[1];
-		out[2] = cam->position[2] + r[2];
+		frames = info->segments;
+		d[0] = frames[ps->startSegmentIndex].positionX;
+		d[1] = frames[ps->startSegmentIndex].positionY;
+		d[2] = frames[ps->startSegmentIndex].positionZ;
+		acc[0] = frames[ps->endSegmentIndex].positionX - d[0];
+		acc[1] = frames[ps->endSegmentIndex].positionY - d[1];
+		acc[2] = frames[ps->endSegmentIndex].positionZ - d[2];
+		f = (float) ps->segmentOffset / (float) frames[ps->startSegmentIndex].segmentLength;
+		d[0] += acc[0] * f;
+		d[1] += acc[1] * f;
+		d[2] += acc[2] * f;
+		acc[0] = d[2] * cam->rotationBasis[2][0] + d[1] * cam->rotationBasis[1][0] + d[0] * cam->rotationBasis[0][0];
+		acc[1] = d[2] * cam->rotationBasis[2][1] + d[1] * cam->rotationBasis[1][1] + d[0] * cam->rotationBasis[0][1];
+		acc[2] = d[2] * cam->rotationBasis[2][2] + d[1] * cam->rotationBasis[1][2] + d[0] * cam->rotationBasis[0][2];
+		out[0] = acc[0] + cam->position[0];
+		out[1] = acc[1] + cam->position[1];
+		out[2] = acc[2] + cam->position[2];
 	}
 	out[0] = cam->outputPositionOffset[0] + out[0];
 	out[1] = cam->outputPositionOffset[1] + out[1];
