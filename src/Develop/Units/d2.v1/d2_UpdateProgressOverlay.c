@@ -24,7 +24,7 @@ typedef struct D2_PROGRESS_SURF {
 } D2_PROGRESS_SURF;
 
 void d2_DestroyGuiElement(int h);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, void* src, int dst_x, int dst_y, void* dst);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int d2_ClearSurface(char* surface);
 int d2_LockSurface(char* s);
 void d3_UnlockSurfaceHandle(void* s);

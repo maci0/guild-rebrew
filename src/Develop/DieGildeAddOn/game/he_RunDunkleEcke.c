@@ -346,8 +346,8 @@ void he_RunDunkleEcke(char* dlg)
 					found[i] = *(int*) rec;
 					i++;
 				}
-				idx = (idx + step) % 0x200;
 				tries--;
+				idx = (idx + step) % 0x200;
 			} while (tries != 0);
 			((HE_ACTION_RECORD*) dlg)->f_c0 = i;
 			j = 0;

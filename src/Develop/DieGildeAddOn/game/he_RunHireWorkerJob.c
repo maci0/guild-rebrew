@@ -24,7 +24,7 @@ void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_FreeAction(void*);
 char* cm_GetCommandResult(int);
-int cm_RequestAssignWorker(unsigned char*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 char* gm_FindBuildingPrimarySlot(char*);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);

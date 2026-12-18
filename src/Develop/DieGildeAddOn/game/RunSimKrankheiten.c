@@ -35,7 +35,7 @@ int gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 int gm_GetBuildingTechEffect(char*, int, int);
-int gm_ApplyRandomDisease(char*, int*, float*);
+int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 float gm_GetEntityHealth(char*);
 int gm_HasActiveSpecialObject(char*, int);
 int he_IsEntityEligibleForIllness(unsigned short*);

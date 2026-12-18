@@ -15,7 +15,7 @@ int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(int);
 void d2_RunProduktionDialog(int);
-void d2_ShowLagerOptions(int, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(int);
 void d2_OpenBlutracheDialog(int);
 void d2_ShowPersonalbuch(int, char*);

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char hst_HistoryTextActive;
-int hst_ParseDate(int, int, int*, int);
+int hst_ParseDate(int key, int flags, int* out, char* text);
 int hst_ParseTextPasses(char*, int, int);
 
 #if defined(REBREW_GOLD)

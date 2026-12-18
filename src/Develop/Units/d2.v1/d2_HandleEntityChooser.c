@@ -19,7 +19,7 @@ extern char sv_SelectionGuardFlag;
 
 unsigned char* d2_RunCityScrollMapDialog(int, Query*, int, int, int);
 int gm_CheckEntityType(unsigned char*);
-void d2_EnterBuildingObjekt(unsigned char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void d3_FocusCameraOnEntity();
 

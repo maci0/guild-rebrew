@@ -48,16 +48,7 @@ typedef struct {
 #include "Develop/Units/d2.v1/gold_window.h"
 typedef D2_CONTROL_GOLD ResizeControl;
 int gfx_CreateSurface(int* descriptor, int flags);
-void d2_BlitSurfaceToSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	D2_SURF_VIEW* src,
-	int dst_x,
-	int dst_y,
-	D2_SURF_VIEW* dst
-);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void d2_DestroySurface(int surface);
 void d2_AddDirtyRect(int x, int y, int w, int h);
 
@@ -127,16 +118,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 D2_SURF_VIEW* d2_CreateSurface(D2_SURFACE_DESC* d, int kind);
-void d2_BlitSurfaceToSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	D2_SURF_VIEW* src,
-	int dst_x,
-	int dst_y,
-	D2_SURF_VIEW* dst
-);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 void d2_ReleaseSurface(D2_SURF_VIEW* s);
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef D2_CONTROL_TL ResizeControl;

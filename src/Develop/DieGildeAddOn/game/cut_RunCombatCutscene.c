@@ -81,7 +81,7 @@ void cut_RefreshCombatContextCharacters(void);
 void cut_PlaceCombatTeamAtDummies(int*, int);
 void d3_BlendSceneLightingPreset(int, int, float, int);
 void cut_RunCombatStartDialog(COMBAT_CUTSCENE_DLG*);
-void cut_RunTurnRound(COMBAT_CUTSCENE_DLG*, int);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 void d2_DestroyElement(int);
 void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG*);
 /* clang-format off */

@@ -16,7 +16,7 @@ char* gm_FindNextFilteredEntity(void);
 unsigned short gm_RandomMod(int);
 char* gm_FindBuildingPrimarySlot(char*);
 char* gm_SetupEntityQuery(char*);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00556370 */

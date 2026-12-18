@@ -27,7 +27,7 @@ int RegisterStatusText(char*, int, int);
 void he_DispatchEntityInteractReturn(char*);
 void d2_RunProduktionDialog(char*);
 void d2_OpenTransportPanel(char*);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenMeisterbriefDialog(char*);
 
 /* ADDRESS: GOLD 0x00587820 */

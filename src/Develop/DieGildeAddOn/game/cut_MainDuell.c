@@ -70,7 +70,7 @@ char* ch_CreateAction(char* e, int kind, int p);
 char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int d3snd_PlaySoundEffect(int a, int b, int c, int d);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
-void cut_RunTurnRound(unsigned int* a0, int a1);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 int gm_FindPlayerById(int id);
 int cut_RandMod(int n);
 void cut_PlayDuelIntroMove(char* a, char* b, char* c);
@@ -228,7 +228,7 @@ void cut_MainDuell(char* a0)
 		io_AppendText(str_dollar_C);
 		d3snd_PlaySoundEffect(-7, 0, DUEL_INTRO, -1);
 
-		cut_RunTurnRound((unsigned int*) a0, 0);
+		cut_RunTurnRound((unsigned char*) a0, 0);
 		e = (char*) gm_FindPlayerById(sB.idx);
 		if (*(unsigned char*) (e + 0x94) == 1) {
 			p = d3_FindSceneObject(0, 0x100, 0, str_dummy_DUELL_BETRUG_A);
@@ -279,7 +279,7 @@ void cut_MainDuell(char* a0)
 			if (cut_DuelFinishedFlag != 0) {
 				break;
 			}
-			cut_RunTurnRound((unsigned int*) a0, (int) a0);
+			cut_RunTurnRound((unsigned char*) a0, (int) a0);
 			e = (char*) gm_FindPlayerById(sA.idx);
 			cut_DuelAccuracyBoostA = 0;
 			cut_DuelAccuracyBoostB = 0;

@@ -23,7 +23,7 @@ void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char
 void gm_AddTime(char*, int, int, int);
 int gm_CheckEntityStock(char*, int, char);
 int d2_ShowModalMessageBox(char*, int);
-int d2_RunWerbungSelectDialog(char*, int*);
+int d2_RunWerbungSelectDialog(char* a0);
 
 extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"

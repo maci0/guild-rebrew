@@ -1,5 +1,5 @@
 extern int gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
-extern void d2_EnterBuildingObjekt(void* p, int a, void* b);
+extern void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 extern char str_empty;
 
 /* ADDRESS: GOLDTL 0x0057f2e0 */

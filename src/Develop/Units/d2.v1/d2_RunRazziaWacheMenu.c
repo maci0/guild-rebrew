@@ -15,7 +15,7 @@ extern char s_6a956c[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_ShowLagerOptions(int, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunEquipmentDialog(int);
 void d2_OpenTransportPanel(int);
 

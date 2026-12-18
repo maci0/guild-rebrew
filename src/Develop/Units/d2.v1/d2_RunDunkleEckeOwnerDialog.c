@@ -51,7 +51,7 @@ void d2_CenterDialogWindows(int h);
 void d2_SetForm(int h, int page);
 void d2_InitWindowBounds(int a);
 void d2_SetOverlayAnimation(int a, int b);
-int gm_GetStraftatEvidenceOffer(int id, char* rec, int* out1, int* out2, int* idx);
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
 void d2_ClearWindowChildren(int a, int b);
 int io_AppendText(char*, ...);
 int d2_BuildPersonStatusDesc(struct sel* s);
@@ -111,9 +111,9 @@ void d2_RunDunkleEckeOwnerDialog(char* building, char* context, char* entry)
 			int out2;
 			if (gm_GetStraftatEvidenceOffer(
 					*(int*) p,
-					(*(unsigned short*) (building + 0x27)) * 540 + (char*) gm_EntitySlotTable,
+					(short*) ((*(unsigned short*) (building + 0x27)) * 540 + (char*) gm_EntitySlotTable),
 					&out1,
-					&out2,
+					(short*) &out2,
 					&idx[j]
 				)) {
 				if (seen[j] != *(int*) p) {

@@ -14,7 +14,7 @@ int RegisterStatusText(char*, int, int);
 void d2_RunProduktionDialog(char*);
 void d2_OpenTransportPanel(char*);
 void d2_ShowPersonalbuch(char*, char*);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_ShowHandelSearch(char*, int);
 void d2_OpenMeisterbriefDialog(char*);
 extern int g_14ad1f0;

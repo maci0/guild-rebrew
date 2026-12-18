@@ -12,7 +12,7 @@ char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int fil
 void gm_AssignBuildingOwner(char* e, int a, int b);
 void d3_UpdateEntityStageMeshes(char* e, char* q, int a);
 int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
-void cm_RequestAssignWorker(char* e, int a, int b, int c);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void cm_BeginCommandSync(void);
 void cm_EndCommandSync(void);
 char* cm_AreQueuedCommandsDone(void);

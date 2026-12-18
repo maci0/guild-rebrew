@@ -1,4 +1,4 @@
-int ai_DispatchPrivilege(int actor, int request, int context);
+int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context);
 
 /* ADDRESS: GOLD 0x0049d5d0 */
 /* ADDRESS: GOLDTL 0x0049d010 */

@@ -14,7 +14,7 @@ extern int g_14b59d0[];
 int main_RunFrameLoop(void (*)(char*, char*), int);
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunDomizilKabinettDialog(char*, char*);
 void d2_ShowModalMessageBox(int, int);
 void d2_RunProduktionDialog(char*);

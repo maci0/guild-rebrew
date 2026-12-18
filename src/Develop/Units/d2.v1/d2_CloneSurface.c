@@ -14,16 +14,7 @@ typedef struct {
 } res_small;
 
 res_small* gfx_CreateSurface(req40*, int);
-void d2_BlitSurfaceToSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	req40* src,
-	int dst_x,
-	int dst_y,
-	res_small* dst
-);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLD 0x00479770 */
 res_small* d2_CloneSurface(req40* req)
@@ -55,16 +46,7 @@ typedef struct {
 } D2_CLONE_SURFACE_DST;
 
 D2_CLONE_SURFACE_DST* d2_CreateSurface(D2_CLONE_SURFACE_SRC*, int);
-void d2_BlitSurfaceToSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	D2_CLONE_SURFACE_SRC* src,
-	int dst_x,
-	int dst_y,
-	D2_CLONE_SURFACE_DST* dst
-);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 
 /* ADDRESS: GOLDTL 0x00476a00 */
 D2_CLONE_SURFACE_DST* d2_CloneSurface(D2_CLONE_SURFACE_SRC* req)

@@ -27,10 +27,10 @@ extern char s_6aa508[];
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 char* gm_QueryEntities(int, int, int, int, int);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenTransportPanel(char*);
 void d2_RunEquipmentDialog(char*);
-void d2_RunWorkerTrainingDialog(char*);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 void d2_SelectPickpocketTarget(char*);
 
 /* ADDRESS: GOLDDETL 0x00582f90 */

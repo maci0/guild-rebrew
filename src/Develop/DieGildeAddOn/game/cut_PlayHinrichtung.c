@@ -21,6 +21,7 @@ int d3_BlendSceneLightingPreset(int, float, float, int);
 
 /* ADDRESS: GOLDTL 0x004e1b00 */
 /* ADDRESS: GOLDDETL 0x004ce510 */
+/* ADDRESS: GOLD 0x004e01e0 */
 void cut_PlayHinrichtung(int eventRecord)
 {
 	int mode;

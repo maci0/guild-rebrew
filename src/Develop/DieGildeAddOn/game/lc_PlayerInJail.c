@@ -11,7 +11,7 @@ char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
 #include "Develop/Units/Error/error_message.h"
 char* gm_QueryEntities(int, int, int, int);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDDETL 0x0057fc10 */
 void lc_PlayerInJail(void)

@@ -6,6 +6,10 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
+
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 extern int gm_GameTime;
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;

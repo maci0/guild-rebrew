@@ -39,7 +39,7 @@ Name6_53e020 gm_GetStatRecord(int);
 int io_AppendText(char*, ...);
 int d2_OpenMessageBox();
 int main_RunFrameLoop();
-int d2_RunParentProfessionSelection();
+int d2_RunParentProfessionSelection(void);
 int d2_ShowChooseProfessionDialog();
 int d2_RunChoosePlayerDialog();
 int d2_RunChooseCharacterIntroDialog();

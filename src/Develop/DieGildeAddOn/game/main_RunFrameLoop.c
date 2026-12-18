@@ -187,7 +187,7 @@ extern void d2_RunStadtStatistikDialog();
 extern void d2_RunStammbaumDialog(int, int, int, int);
 /* takes TIMER_CALLBACK; void* keeps this header-free view; caller passes &g_538060 */
 extern void tb_SetCallbackPaused(void*, int);
-extern void d2_RunMessageBox(int, int);
+extern int d2_RunMessageBox(int parent, int flags);
 extern void d2_HandleMissionTurnEnd();
 extern int sprintf(char* buf, const char* fmt, ...);
 extern void ls_SaveNetworkGame(char*, char*);

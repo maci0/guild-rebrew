@@ -4,10 +4,10 @@ void he_StartAction0x88(void);
 void he_RunHeimsuchung(char* obj);
 void he_RunHauchDesVerfalls(void);
 void he_StartRohstoffsuchen(void);
-void he_RunRohstoffsuchen(void);
+void he_RunRohstoffsuchen(char* event);
 void he_RunGrabpflege(char* a0);
-void he_StartDeathPact(void);
-void he_RunDeathPact(void);
+void he_StartDeathPact(char* action);
+void he_RunDeathPact(char* event);
 void he_StartDeathPactPrompt(void);
 void he_StartAction0x8e(void);
 void he_RunDeathPactCollection(void);
@@ -16,7 +16,7 @@ void he_StartUpgraden(void);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 /* clang-format on */
 void he_UpdateNecromancerFog(void);
-void he_RunAction0x93(void);
+void he_RunAction0x93(char* e);
 void he_StartFriedhofStealAction(char*);
 void he_RunFriedhofStealAction(char*);
 void he_StartMeisterpruefung(void);

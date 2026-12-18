@@ -61,7 +61,7 @@ int ai_StartBuergermeister(
 			continue;
 		}
 		flags = *(unsigned short*) (e + 0x5a);
-		if ((flags & 0x45) == 0) {
+		if ((flags & 0x40) == 0 && (flags & 4) == 0 && (flags & 1) == 0) {
 			if (*(char*) (e + 0x5c) < 0x50 && (best == 0 || *(char*) (best + 0x5c) > *(char*) (e + 0x5c))) {
 				best = e;
 			}

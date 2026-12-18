@@ -13,7 +13,7 @@ extern char str_contact_REGENERATION[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_RunWorkerTrainingDialog(int);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00594a10 */
 void d2_RunWachhofRegenMenu(int building)

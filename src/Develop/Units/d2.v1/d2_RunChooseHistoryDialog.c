@@ -27,7 +27,7 @@ char d3_SelectSceneContext(int, char);
 extern void d3_SelectSceneContext(int a, int b);
 #endif
 extern int d2_OpenMessageBox(int a, int b);
-extern int d2_RunParentProfessionSelection(int a);
+extern int d2_RunParentProfessionSelection(void);
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_7e242c;

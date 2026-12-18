@@ -1,6 +1,6 @@
 /* cm_ExExitToFrameLoop -- exits to the client frame loop; if(result) *result=1; return 0. */
 
-void main_RunGameLoop(void);
+void main_RunGameLoop(int skipBuildingInit);
 int main_ExitToFrameHandler(int);
 
 /* ADDRESS: GOLD 0x004c8990 */

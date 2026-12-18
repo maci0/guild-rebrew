@@ -25,7 +25,7 @@ void d2_CenterDialogWindows(int handle);
 void d2_SetForm(int handle, int page);
 void d2_InitWindowBounds(int a);
 void d2_SetOverlayAnimation(int a, int b);
-int gm_GetStraftatEvidenceOffer(int id, char* record, int* out1, int* out2, int* idx);
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
 void d2_ClearWindowChildren(int a, int b);
 int io_AppendText(char*, ...);
 int d2_BuildPersonStatusDesc(struct sel* s);

@@ -27,7 +27,7 @@ void* gm_QueryEntities(int, ...);
 unsigned short gm_RandomMod(unsigned short);
 double gm_RandomFloat01(void);
 int amt_GetRoleTemplate(int, Rec18*);
-int gm_GetStraftatEvidenceOffer(unsigned int, void*, void*, void*, void*);
+int gm_GetStraftatEvidenceOffer(int id, short* referenceId, int* a2, short* outEntityId, int* outCode);
 
 /* ADDRESS: GOLDTL 0x004ab1a0 */
 /* ADDRESS: GOLDDETL 0x004994e0 */

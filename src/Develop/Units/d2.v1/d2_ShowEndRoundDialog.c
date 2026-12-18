@@ -9,7 +9,7 @@ void d2_CenterDialogWindows(int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 void main_ExitToFrameHandler(void*);
-void main_RunGameLoop(void);
+void main_RunGameLoop(int skipBuildingInit);
 
 void d2_ShowEndRoundDialog(void)
 {

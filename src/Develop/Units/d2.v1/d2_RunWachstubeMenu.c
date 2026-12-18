@@ -11,10 +11,10 @@ extern int sv_ClickedObjekt;
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_OpenTransportPanel(char*);
 void d2_RunEquipmentDialog(char*);
-void d2_RunWorkerTrainingDialog(char*);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00592ef0 */
 void d2_RunWachstubeMenu(char* e)

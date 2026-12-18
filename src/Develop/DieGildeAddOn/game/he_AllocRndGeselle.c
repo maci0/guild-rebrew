@@ -8,7 +8,7 @@
 extern pos14_7f4c00 gm_GameTime;
 
 void he_FreeAction(char*);
-int cm_RequestAssignWorker(unsigned char*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
 /* ADDRESS: GOLDDETL 0x00536540 */

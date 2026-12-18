@@ -37,7 +37,7 @@ void gm_AddTime(void*, int, int, int);
 char* cut_FindCutsceneById(int);
 int cut_RemoveParticipant(int, int);
 int gm_StartFilteredEntitySearch(int, int, int);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 void io_ClearInputState(void);
 
 /* ADDRESS: GOLDTL 0x0055f590 */

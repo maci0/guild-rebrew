@@ -217,7 +217,7 @@ void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId)
 		}
 		io_AppendText((char*) (0x103), storage_record->quantity + 0x107, 0x3200);
 		if ((*(int*) LAGER_ADDR(0x100f1dc, 0xfb66d4)) != -1) {
-			if (slot_button == (*(int*) LAGER_ADDR(0x67d370, 0x627b78))) {
+			if ((*(int*) LAGER_ADDR(0x67d370, 0x627b78)) == slot_button) {
 				x_count_or_y_limit = storage_record->f_1c.u8[0];
 				if (owner_lookup_or_pending_upgrade) {
 					x_count_or_y_limit += *(int*) (owner_lookup_or_pending_upgrade + 0xb0);

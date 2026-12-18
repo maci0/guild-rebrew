@@ -10,7 +10,7 @@ void sv_ClearObjectSelection(void);
 int sb_PlayVoice(int, void*, int, int, int, int, int);
 int gm_QueryEntities(int, int, int, int);
 void sb_LoadBuildingVoiceBanks(char*);
-int init_LoadObjektScene(int);
+void init_LoadObjektScene(int objectTypeIndex);
 void d3_DeinitUniverse(int);
 int d3_SelectSceneContext(int, int);
 void d3_InitUniverse(int);

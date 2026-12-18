@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void main_ExitToFrameHandler(void* handler_fn);
-int main_RunGameLoop(void);
+void main_RunGameLoop(int skipBuildingInit);
 
 /* ADDRESS: GOLDTL 0x004b5b20 */
 /* ADDRESS: GOLDDETL 0x004a3db0 */

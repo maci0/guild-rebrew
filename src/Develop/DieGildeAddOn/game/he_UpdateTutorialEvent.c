@@ -6,7 +6,7 @@ extern char gm_InWorldHud;
 void d2_CleanupTutorialAction(void);
 void he_FreeAction(char*);
 void main_ExitToFrameHandler(void*);
-void main_RunGameLoop(void);
+void main_RunGameLoop(int skipBuildingInit);
 int d2_StepTutorialStateMachine(void);
 
 /* ADDRESS: GOLDDETL 0x005411f0 */

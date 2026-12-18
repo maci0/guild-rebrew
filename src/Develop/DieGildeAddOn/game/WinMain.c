@@ -93,7 +93,7 @@ extern int main_InitRuntime(void);
 extern int main_CreateGameWindowAndDevice(int topmost);
 extern void main_SetLanguageByName(char* language);
 extern Rec6* gm_GetStatRecord(Rec6* dst, int idx);
-extern void main_RunGameLoop(int v);
+extern void main_RunGameLoop(int skipBuildingInit);
 extern void main_SetScreensaverActive(void* p);
 extern short nt_ServerPort;
 extern char str_patrizier_MANN2[16];

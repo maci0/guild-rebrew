@@ -2113,7 +2113,7 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_PreloadCharacterMotions(char*, int, ...);
-void d3_BindEntitySceneObject(char*, unsigned char*, int);
+void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void* ch_AttachTransport(char*, D3_OBJECT*);
 char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);

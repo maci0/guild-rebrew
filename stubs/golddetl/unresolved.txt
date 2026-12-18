@@ -7,15 +7,15 @@ plant.c.obj : error LNK2001: unresolved external symbol _plt_NextDynamicMapEntry
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_buffer
 d3_PlaceBuildingProxyBoxes.c.obj : error LNK2001: unresolved external symbol _g_aux_entity_count
 plt_SetPlantMapSlot.c.obj : error LNK2001: unresolved external symbol _plt_NextPlantSlotId
-ls_SaveGame.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
-ls_SaveNetworkGame.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
+d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _gm_GameTime
+d3snd_PlaySelectedObjectClickSound.c.obj : error LNK2001: unresolved external symbol _gm_EntitySlotTable
 ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_NextEntityId
 nt_CloseClientConnection.c.obj : error LNK2001: unresolved external symbol _nt_ClientSocket
 ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_TownTable
 cm_CreateGebaeude.c.obj : error LNK2001: unresolved external symbol _cm_LastBuildingId
 d3_StepBallisticProjectile.c.obj : error LNK2001: unresolved external symbol _tp_ch_PathGrid
 ls_SaveNetworkGame.c.obj : error LNK2001: unresolved external symbol _gm_LocalPlayerSlot
-ls_WriteSaveHeader.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
+ls_WaitAndLoadNetSave.c.obj : error LNK2001: unresolved external symbol _gm_ActiveTownIndex
 cm_DispatchCartTransfer.c.obj : error LNK2001: unresolved external symbol _cm_LastCartEscortCount
 cm_DistributeStartingWares.c.obj : error LNK2001: unresolved external symbol _gm_BonusStartEnabled
 cm_DistributeStartingWares.c.obj : error LNK2001: unresolved external symbol _cm_StartingBonusChoices
@@ -30,7 +30,7 @@ cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _gm_Popul
 cm_ExAdvanceGameTick.c.obj : error LNK2001: unresolved external symbol _he_ActionsTickEnabled
 ls_LoadCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_LastEntityId
 command.c.obj : error LNK2001: unresolved external symbol _cm_LastObjectId
-d3_UpdateBuildingSceneScripts.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
+d3_UpdateBuildingInteriorState.c.obj : error LNK2001: unresolved external symbol _lpGebaeudePROT
 d3_ApplyGraphicsOptions.c.obj : error LNK2001: unresolved external symbol _gm_InWorldHud
 ch_SpawnEntityCharacter.c.obj : error LNK2001: unresolved external symbol _str_sp_fmt_i
 cm_ExChangePlayerHe.c.obj : error LNK2001: unresolved external symbol _str_cm_ExChangePlayerHe_invalid_sp_id
@@ -52,7 +52,7 @@ lc_GebaeudeAusrichten.c.obj : error LNK2001: unresolved external symbol _d3_Grou
 cm_ExGebUpgrade.c.obj : error LNK2001: unresolved external symbol _str_gb_prefix
 d2_UpdateBuildingCameraAndUi.c.obj : error LNK2001: unresolved external symbol _g_item_def_table
 gm_FindPlayerById.c.obj : error LNK2001: unresolved external symbol _cut_ParticipantSlots
-d2_ShowWirtshausDiceStep.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
+d2_ShowSellGebaeudeDialog.c.obj : error LNK2001: unresolved external symbol _gm_EntityIdField
 d2_RunKreditGeberDialog.c.obj : error LNK2001: unresolved external symbol _gm_TownRegionTable
 ls_SaveRelationMatrices.c.obj : error LNK2001: unresolved external symbol _gm_RelationDeltaMatrix
 he_RunCourtship.c.obj : error LNK2001: unresolved external symbol _gm_EntityRelationMatrix
@@ -178,7 +178,7 @@ aemter.c.obj : error LNK2001: unresolved external symbol _g_office_slots
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_OfficeSlots
 d2_ShowWirtshausDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeHour
 aemter.c.obj : error LNK2001: unresolved external symbol _amt_RoleCountsByLevel
-d2_GetHudThemeResourceId.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
+d2_BuildCityScrollMap.c.obj : error LNK2001: unresolved external symbol _gm_SlotTableKindView
 aemter.c.obj : error LNK2001: unresolved external symbol _str_amt_calc_zuenfte_could_not_find_a_free_place
 d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d2_ShowPersonalbuch.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
@@ -439,7 +439,7 @@ ls_SaveHighOfficeTargets.c.obj : error LNK2001: unresolved external symbol _amt_
 amt_CalcTotalOfficeSalaries.c.obj : error LNK2001: unresolved external symbol _amt_OfficePayLawMultipliers
 gm_HandleErpressung.c.obj : error LNK2001: unresolved external symbol _io_RightButtonReleased
 main_Menue.c.obj : error LNK2001: unresolved external symbol _d2_CurrentElementId
-d2_RefreshTownView.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
+gm_HandleVerhoerMode2.c.obj : error LNK2001: unresolved external symbol _d2_DialogButtonAction
 amt_HandleOfficeSupport.c.obj : error LNK2001: unresolved external symbol _g_14acb40
 d2_ShowIncitingHatredDialog.c.obj : error LNK2001: unresolved external symbol _gm_TargetPersonTypeMask
 amt_HandleOfficeSupport.c.obj : error LNK2001: unresolved external symbol _g_14ac6a0
@@ -673,7 +673,7 @@ gm_UpdateTaskProgress.c.obj : error LNK2001: unresolved external symbol _dbl_0_0
 cut_ResolveDuelShot.c.obj : error LNK2001: unresolved external symbol _str_DUELL_INTRO_C2_AUSWAHL_SCHIESSEN_TREFFER
 cut_ResolveDuelShot.c.obj : error LNK2001: unresolved external symbol _str_kampf_taumeln
 cut_ResolveDuelShot.c.obj : error LNK2001: unresolved external symbol _str_Schuss
-cut_ResolveDuelShot.c.obj : error LNK2001: unresolved external symbol _dbl_1_5
+d3_UpdateBuildingSlotVisibility.c.obj : error LNK2001: unresolved external symbol _dbl_1_5
 cut_ResolveDuelShot.c.obj : error LNK2001: unresolved external symbol _dbl_0_8
 cut_ResolveSimpleCombat.c.obj : error LNK2001: unresolved external symbol _cut_PlunderedAmount
 cut_ResolveSimpleCombat.c.obj : error LNK2001: unresolved external symbol _cut_CombatResolved
@@ -987,7 +987,7 @@ gm_HandleFriedenStiften.c.obj : error LNK2001: unresolved external symbol _s_6ac
 gm_HandleGegenspionage.c.obj : error LNK2001: unresolved external symbol _s_6acd1c
 d2_ShowSoundOptions.c.obj : error LNK2001: unresolved external symbol _d3snd_SystemSampleBank
 gm_HandleHausbau.c.obj : error LNK2001: unresolved external symbol _d3_ObjectNoopStub
-d2_RunProduktionDialog.c.obj : error LNK2001: unresolved external symbol _he_ActivePromptActorId
+d2_RunProductionTradeDialog.c.obj : error LNK2001: unresolved external symbol _he_ActivePromptActorId
 gm_HandleOfficeIncomePrivilege.c.obj : error LNK2001: unresolved external symbol _str_Z_s_N
 gm_HandleVerhoer.c.obj : error LNK2001: unresolved external symbol _g_14acb58
 gm_HandleVerhoer.c.obj : error LNK2001: unresolved external symbol _s_6ace58
@@ -1297,7 +1297,6 @@ he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_InitEntlassen
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_InitMeisterpruefungNotice
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_ResetActionEndTime
-he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_RunGebaeudeKaufangebot
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _s_6a6ed8
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _s_6a6510
 he_RegisterActionHandlers.c.obj : error LNK2001: unresolved external symbol _he_StartBuildingExpansion

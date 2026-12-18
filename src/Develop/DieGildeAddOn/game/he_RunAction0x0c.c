@@ -10,7 +10,7 @@ int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 char* cm_GetCommandResult(int);
 void gm_AddTime(pos14_7f4c00*, int, int, int);
 
-void d3_BindEntitySceneObject(int, char*, int);
+void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 void he_FreeAction(char*);
 
 /* ADDRESS: GOLDDETL 0x00559a00 */
