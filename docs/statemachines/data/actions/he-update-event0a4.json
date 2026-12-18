@@ -105,7 +105,7 @@
         "he_FreeAction"
       ],
       "src": "he_UpdateEvent0a4.c:19",
-      "doc": "Best result, one chance in five: the owner gets one unit of a random good (gm_PickRandomOfferId(3, 6)), or its season price in gold when gm_CheckEntityObjectSlots reports no room for it."
+      "doc": "Highest roll band, one chance in five. In GoldTL the offer lookup tests text IDs against 3 through 6. All 66 records miss, so the handler passes item ID 0 to the inventory check and then takes the item or currency path."
     },
     {
       "from": "pending",

@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (103)
+## Bugs (105)
 
 ### Loans the computer can never get
 
@@ -639,6 +639,18 @@ Machine: [Right click and Enter handling in the world and building views](machin
 The route load picker calls the goods lookup and proceeds without checking its return value. If the current building type has no goods row, the picker filters the previous shared list against the current building’s stock.
 
 Machine: [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) · Evidence: `GOLDTL 0x004be7a2`, `GOLDTL 0x004be7c0`, `GOLDTL 0x004be7e4`, `GOLDTL 0x005039e0`, `gm_CollectTradeItemsByKind.c:27` · Basis: read in the shipped program's code
+
+### The fortune teller’s item reward selects item zero
+
+The reward asks for an offer with a value from 3 through 6. GoldTL compares that range with the text ID at offset 24 in each offer. None of the 66 rows matches, so the handler passes item ID zero to the inventory check.
+
+Machine: [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a4.md) · Evidence: `GOLDTL 0x0057dc4a`, `GOLDTL 0x0057dc69`, `GOLDTL 0x005b571e`, `GOLDTL 0x005b5738`, `GOLDTL 0x006abb08`, `GOLDTL 0x006ac240` · Basis: read in the shipped program's code
+
+### Dynasty methods can report failure after acting
+
+The loan routine can request a credit transfer and still returns zero, so the dispatcher skips its success-side drive adjustments. The Ehrerbietung start callback accepts method 0x47 and returns 0x45, the ID of Verfluchen.
+
+Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x0049eeca`, `GOLDTL 0x0049ef21`, `GOLDTL 0x004956e4`, `GOLDTL 0x004abe5c`, `GOLDTL 0x004abf78` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

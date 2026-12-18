@@ -206,7 +206,7 @@
       "to": "retire-check",
       "event": "cursor",
       "guard": "age > 0x834 && retire_roll",
-      "doc": "The animal gets its movement update and is marked to leave because the game clock has passed twice its creation tick plus 2100 ticks (the formula looks like a random test but the integer division makes it a fixed threshold).",
+      "doc": "After movement, the age test can mark the animal to leave once the game clock exceeds twice the sum of its creation tick and 2100. The unsigned integer quotient is then zero and the random draw must exceed zero.",
       "src": "gm_UpdateAmbientAnimals.c:98",
       "calls": [
         "anm_UpdateCat",

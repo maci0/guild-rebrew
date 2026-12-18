@@ -2252,5 +2252,34 @@
       "gm_CollectTradeItemsByKind.c:27"
     ],
     "basis": "native"
+  },
+  {
+    "title": "The fortune teller’s item reward selects item zero",
+    "category": "bug",
+    "machine": "he-update-event0a4",
+    "text": "The reward asks for an offer with a value from 3 through 6. GoldTL compares that range with the text ID at offset 24 in each offer. None of the 66 rows matches, so the handler passes item ID zero to the inventory check.",
+    "evidence": [
+      "GOLDTL 0x0057dc4a",
+      "GOLDTL 0x0057dc69",
+      "GOLDTL 0x005b571e",
+      "GOLDTL 0x005b5738",
+      "GOLDTL 0x006abb08",
+      "GOLDTL 0x006ac240"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Dynasty methods can report failure after acting",
+    "category": "bug",
+    "machine": "ai-run-selected-method",
+    "text": "The loan routine can request a credit transfer and still returns zero, so the dispatcher skips its success-side drive adjustments. The Ehrerbietung start callback accepts method 0x47 and returns 0x45, the ID of Verfluchen.",
+    "evidence": [
+      "GOLDTL 0x0049eeca",
+      "GOLDTL 0x0049ef21",
+      "GOLDTL 0x004956e4",
+      "GOLDTL 0x004abe5c",
+      "GOLDTL 0x004abf78"
+    ],
+    "basis": "native"
   }
 ]
