@@ -1062,5 +1062,230 @@
       "hp_prod_entry.h:5"
     ],
     "basis": "source"
+  },
+  {
+    "title": "Allocating a local character reseeds the game RNG",
+    "category": "odd",
+    "machine": "cm-command-dispatch-40-5f",
+    "text": "With no network connection, character allocation stamps the system timer into the command and seeds the game random generator from it. In network play the handler seeds it from the value already in the packet.",
+    "evidence": [
+      "GOLDTL 0x004cc590",
+      "cm_ExAllocCharacter.c:33",
+      "cm_ExAllocCharacter.c:44"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Rain and snow consume the game’s random stream",
+    "category": "odd",
+    "machine": "d3-rain-effect-options",
+    "text": "Each new precipitation particle uses six calls to the same C runtime random generator used by the game’s random-number helper. The calls set its three coordinates, size and drift.",
+    "evidence": [
+      "GOLDTL 0x0041560f",
+      "GOLDTL 0x004156a0",
+      "GOLDTL 0x0042e41a",
+      "d3_SetRainEffectOptions.c:92",
+      "zufall.c:19"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Script particles move one velocity step per callback",
+    "category": "odd",
+    "machine": "d3-blood-spray-particles",
+    "text": "The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.",
+    "evidence": [
+      "GOLDTL 0x0040fb80",
+      "GOLDTL 0x0040f9d0",
+      "CreateParticle.c:55",
+      "d3_UpdateBloodParticles.c:56"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The law book uses different keys for the name and details",
+    "category": "odd",
+    "machine": "ui-d2-gesetzbuch-dialog",
+    "text": "The list formats the law name using the ID stored in the law record. Its details dialog instead computes the template from the law’s row position and category base.",
+    "evidence": [
+      "GOLDTL 0x004f5110",
+      "GOLDTL 0x005ce460",
+      "gm_FormatLawName.c:20",
+      "d2_RunGesetzbuchDialog.c:111"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The sabotage prompt and receipt use different ownership fields",
+    "category": "bug",
+    "machine": "ui-d2-sabotage-dialog",
+    "text": "The order prompt names the building’s current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.",
+    "evidence": [
+      "GOLDTL 0x005bf0d0",
+      "d2_RunSabotageDialog.c:122",
+      "d2_RunSabotageDialog.c:147"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The office session dialog reuses the council vote callback",
+    "category": "odd",
+    "machine": "ui-d2-council-vote-dialog",
+    "text": "Both frame-loop call sites in the office session dialog pass d2_RunCouncilVoteDialog. The council vote dialog passes its own address too, so the two dialogs use the same callback identity.",
+    "evidence": [
+      "GOLDTL 0x004dc561",
+      "GOLDTL 0x004dc5c5",
+      "GOLDTL 0x004dc313"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A secret-room cost tier compares wealth to action-point thresholds",
+    "category": "bug",
+    "machine": "ai-secret-room-mode-setup",
+    "text": "The planner derives three action-point thresholds from the target’s rank. It also compares the participants’ combined wealth against those same thresholds, then uses the lower of the wealth tier and the action-point tier to pick a price.",
+    "evidence": [
+      "GOLDTL 0x0048ddd0",
+      "ai_SetupSecretRoomMode2.c:36",
+      "ai_SetupSecretRoomMode2.c:49"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The AI demands four times the price of a cannon shot",
+    "category": "odd",
+    "machine": "cannon-shot-solution",
+    "text": "After the shot passes the normal cost check, the planner rejects it if a quarter of the actor’s cash cannot cover the shot cost.",
+    "evidence": [
+      "GOLDTL 0x004a6210",
+      "gm_ComputeCannonShot.c:149",
+      "gm_ComputeCannonShot.c:153"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "An open office can move a higher-ranked seat down the list",
+    "category": "bug",
+    "machine": "ai-start-amtsbewerbung",
+    "text": "The office picker scans backward for an entry that outranks the new one, then inserts at that entry’s index. This pushes the higher-ranked entry down instead of placing the new opening after it.",
+    "evidence": [
+      "GOLDTL 0x004e8d10",
+      "aemter.c:2096",
+      "aemter.c:2114"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "An upgrade sets its pending flag before the command runs",
+    "category": "odd",
+    "machine": "he-run-set-geb-upgrade",
+    "text": "The building upgrade start handler sets bit 0x40 in the building record immediately, then queues a command to set that bit again.",
+    "evidence": [
+      "GOLDTL 0x00563bb0",
+      "he_StartAction0x1e.c:49",
+      "he_StartAction0x1e.c:54"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The wine cellar sends a transfer even for an unchanged balance",
+    "category": "odd",
+    "machine": "ui-d2-weinkeller-dialog",
+    "text": "The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.",
+    "evidence": [
+      "GOLDTL 0x005a3e10",
+      "d2_RunWeinkellerDialog.c:53",
+      "d2_RunWeinkellerDialog.c:60"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A figure’s fade can finish before it starts drawing",
+    "category": "odd",
+    "machine": "ch-fade-action",
+    "text": "If a figure leaves the current scene or sector before its fade starts, the handler sets its visibility immediately and removes the fade action. Figures in the shown scene normally get a 50-tick transparency ramp.",
+    "evidence": [
+      "GOLDTL 0x0040ba30",
+      "ch_UpdateFade.c:51",
+      "ch_UpdateFade.c:56",
+      "ch_UpdateFade.c:80"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The winter animal spawn check still draws a random number",
+    "category": "odd",
+    "machine": "ambient-animal-slot",
+    "text": "At a spawn interval the animal updater rolls against the population limit before checking for winter. At detail zero it calls the helper with zero, which returns without consuming a random number.",
+    "evidence": [
+      "GOLDTL 0x004bbd70",
+      "GOLDTL 0x0042e410",
+      "gm_UpdateAmbientAnimals.c:39",
+      "gm_UpdateAmbientAnimals.c:45",
+      "zufall.c:19"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Ambient animal updates tie random draws to frame updates",
+    "category": "odd",
+    "machine": "ambient-animal-slot",
+    "text": "The frame handler calls the animal updater when its ambient update flag is set. Besides the timed spawn checks, it visits one slot per call and can roll to retire an older animal, so the number of frame updates can affect when the game consumes those draws.",
+    "evidence": [
+      "GOLDTL 0x004bbd70",
+      "GOLDTL 0x005331cf",
+      "GOLDTL 0x005331dd",
+      "gm_UpdateAmbientAnimals.c:94",
+      "gm_UpdateAmbientAnimals.c:114"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The alchemy workshop keeps rebuilding after its first 50 ticks",
+    "category": "bug",
+    "machine": "ui-d2-alchemistry-workshop-dialog",
+    "text": "The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.",
+    "evidence": [
+      "GOLDTL 0x00585910",
+      "d2_RunAlchemistryWorkshopDialog.c:114",
+      "d2_RunAlchemistryWorkshopDialog.c:240"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The cannon dialog updates a local settings cache",
+    "category": "odd",
+    "machine": "ui-d2-kanone-ui",
+    "text": "Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. The cache write itself is local and is not a command.",
+    "evidence": [
+      "GOLDTL 0x00588200",
+      "GOLDTL 0x009a921c",
+      "d2_UpdateKanoneDialog.c:265"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Skipping the birth scene can skip game random draws",
+    "category": "odd",
+    "machine": "cut-birth-cutscene",
+    "text": "The birth scene draws a game random number for each cry. If input interrupts either of the two waits before the cries, the loop and its draws are skipped.",
+    "evidence": [
+      "GOLDTL 0x004e2890",
+      "cut_birth_death_events.c:106",
+      "cut_birth_death_events.c:121"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Dispatching a cart ends its pending messages before ordering transport",
+    "category": "odd",
+    "machine": "cm-cart-transfer",
+    "text": "The dispatcher sets each matching message action’s due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.",
+    "evidence": [
+      "GOLDTL 0x005b9df0",
+      "cm_DispatchCartTransfer.c:47",
+      "cm_DispatchCartTransfer.c:51"
+    ],
+    "basis": "source"
   }
 ]

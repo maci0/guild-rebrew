@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (56)
+## Bugs (60)
 
 ### Loans the computer can never get
 
@@ -358,6 +358,30 @@ The prototype lookup returns 0 for an unknown name. The inverse visibility handl
 
 Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName.c:24`, `d3_UpdateBuildingSlotVisibility.c:221` · Basis: byte-verified C source
 
+### The sabotage prompt and receipt use different ownership fields
+
+The order prompt names the building’s current holder from its field at +0x27. The confirmation receipt uses the field at +0x25, so it can name someone else when those fields differ.
+
+Machine: [Sabotage order dialog](machines/ui/ui-d2-sabotage-dialog.md) · Evidence: `GOLDTL 0x005bf0d0`, `d2_RunSabotageDialog.c:122`, `d2_RunSabotageDialog.c:147` · Basis: byte-verified C source
+
+### A secret-room cost tier compares wealth to action-point thresholds
+
+The planner derives three action-point thresholds from the target’s rank. It also compares the participants’ combined wealth against those same thresholds, then uses the lower of the wealth tier and the action-point tier to pick a price.
+
+Machine: [Secret room mode setup (modes 1 to 3)](machines/ai/ai-secret-room-mode-setup.md) · Evidence: `GOLDTL 0x0048ddd0`, `ai_SetupSecretRoomMode2.c:36`, `ai_SetupSecretRoomMode2.c:49` · Basis: byte-verified C source
+
+### An open office can move a higher-ranked seat down the list
+
+The office picker scans backward for an entry that outranks the new one, then inserts at that entry’s index. This pushes the higher-ranked entry down instead of placing the new opening after it.
+
+Machine: [AI method 0xa Amtsbewerbung (pick)](machines/ai/ai-start-amtsbewerbung.md) · Evidence: `GOLDTL 0x004e8d10`, `aemter.c:2096`, `aemter.c:2114` · Basis: byte-verified C source
+
+### The alchemy workshop keeps rebuilding after its first 50 ticks
+
+The panel records its opening tick and activity. Each update rebuilds the statistics page if the activity differs or more than 50 ticks have elapsed from opening. The rebuild keeps the original baseline, so the elapsed-time condition stays true.
+
+Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog.c:114`, `d2_RunAlchemistryWorkshopDialog.c:240` · Basis: byte-verified C source
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -444,7 +468,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (30)
+## Oddities (44)
 
 ### The host downloads its own savegame
 
@@ -625,4 +649,88 @@ Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evi
 The save stores the building, random state, price factor and seven product/share pairs. The loader zeroes each record before reading those fields, so the product locks and the share-adjustment cursor reset.
 
 Machine: [Production settings dialog](machines/ui/ui-d2-prod-settings-dialog.md) · Evidence: `GOLDTL 0x005b1f10`, `GOLDTL 0x005b1ff0`, `ls_SaveProdSettings.c:22`, `ls_LoadProdSettings.c:27`, `hp_prod_entry.h:5` · Basis: byte-verified C source
+
+### Allocating a local character reseeds the game RNG
+
+With no network connection, character allocation stamps the system timer into the command and seeds the game random generator from it. In network play the handler seeds it from the value already in the packet.
+
+Machine: [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md) · Evidence: `GOLDTL 0x004cc590`, `cm_ExAllocCharacter.c:33`, `cm_ExAllocCharacter.c:44` · Basis: byte-verified C source
+
+### Rain and snow consume the game’s random stream
+
+Each new precipitation particle uses six calls to the same C runtime random generator used by the game’s random-number helper. The calls set its three coordinates, size and drift.
+
+Machine: [Rain effect option list](machines/engine3d/d3-rain-effect-options.md) · Evidence: `GOLDTL 0x0041560f`, `GOLDTL 0x004156a0`, `GOLDTL 0x0042e41a`, `d3_SetRainEffectOptions.c:92`, `zufall.c:19` · Basis: read in the shipped program's code
+
+### Script particles move one velocity step per callback
+
+The script particle callback adds each velocity component directly to its position once per update. Elapsed time since the particle spawned affects its vertical velocity and point size.
+
+Machine: [Blood spray burst](machines/engine3d/d3-blood-spray-particles.md) · Evidence: `GOLDTL 0x0040fb80`, `GOLDTL 0x0040f9d0`, `CreateParticle.c:55`, `d3_UpdateBloodParticles.c:56` · Basis: byte-verified C source
+
+### The law book uses different keys for the name and details
+
+The list formats the law name using the ID stored in the law record. Its details dialog instead computes the template from the law’s row position and category base.
+
+Machine: [Gesetzbuch (law book) dialog](machines/ui/ui-d2-gesetzbuch-dialog.md) · Evidence: `GOLDTL 0x004f5110`, `GOLDTL 0x005ce460`, `gm_FormatLawName.c:20`, `d2_RunGesetzbuchDialog.c:111` · Basis: byte-verified C source
+
+### The office session dialog reuses the council vote callback
+
+Both frame-loop call sites in the office session dialog pass d2_RunCouncilVoteDialog. The council vote dialog passes its own address too, so the two dialogs use the same callback identity.
+
+Machine: [Council vote dialog](machines/ui/ui-d2-council-vote-dialog.md) · Evidence: `GOLDTL 0x004dc561`, `GOLDTL 0x004dc5c5`, `GOLDTL 0x004dc313` · Basis: read in the shipped program's code
+
+### The AI demands four times the price of a cannon shot
+
+After the shot passes the normal cost check, the planner rejects it if a quarter of the actor’s cash cannot cover the shot cost.
+
+Machine: [Cannon shot solution cache](machines/game-rules/cannon-shot-solution.md) · Evidence: `GOLDTL 0x004a6210`, `gm_ComputeCannonShot.c:149`, `gm_ComputeCannonShot.c:153` · Basis: byte-verified C source
+
+### An upgrade sets its pending flag before the command runs
+
+The building upgrade start handler sets bit 0x40 in the building record immediately, then queues a command to set that bit again.
+
+Machine: [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) · Evidence: `GOLDTL 0x00563bb0`, `he_StartAction0x1e.c:49`, `he_StartAction0x1e.c:54` · Basis: byte-verified C source
+
+### The wine cellar sends a transfer even for an unchanged balance
+
+The control starts at the hidden-money balance in display units. Confirming always sends a transfer request for the difference, including a zero-credit request when the displayed amount converts back to the original balance.
+
+Machine: [Weinkeller (wine cellar) money dialog](machines/ui/ui-d2-weinkeller-dialog.md) · Evidence: `GOLDTL 0x005a3e10`, `d2_RunWeinkellerDialog.c:53`, `d2_RunWeinkellerDialog.c:60` · Basis: byte-verified C source
+
+### A figure’s fade can finish before it starts drawing
+
+If a figure leaves the current scene or sector before its fade starts, the handler sets its visibility immediately and removes the fade action. Figures in the shown scene normally get a 50-tick transparency ramp.
+
+Machine: [Fade action (kind 56)](machines/characters/ch-fade-action.md) · Evidence: `GOLDTL 0x0040ba30`, `ch_UpdateFade.c:51`, `ch_UpdateFade.c:56`, `ch_UpdateFade.c:80` · Basis: byte-verified C source
+
+### The winter animal spawn check still draws a random number
+
+At a spawn interval the animal updater rolls against the population limit before checking for winter. At detail zero it calls the helper with zero, which returns without consuming a random number.
+
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x0042e410`, `gm_UpdateAmbientAnimals.c:39`, `gm_UpdateAmbientAnimals.c:45`, `zufall.c:19` · Basis: byte-verified C source
+
+### Ambient animal updates tie random draws to frame updates
+
+The frame handler calls the animal updater when its ambient update flag is set. Besides the timed spawn checks, it visits one slot per call and can roll to retire an older animal, so the number of frame updates can affect when the game consumes those draws.
+
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbd70`, `GOLDTL 0x005331cf`, `GOLDTL 0x005331dd`, `gm_UpdateAmbientAnimals.c:94`, `gm_UpdateAmbientAnimals.c:114` · Basis: read in the shipped program's code
+
+### The cannon dialog updates a local settings cache
+
+Updating the cannon dialog writes a group of settings directly to a shared cache for later use by the cannon UI. The cache write itself is local and is not a command.
+
+Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00588200`, `GOLDTL 0x009a921c`, `d2_UpdateKanoneDialog.c:265` · Basis: byte-verified C source
+
+### Skipping the birth scene can skip game random draws
+
+The birth scene draws a game random number for each cry. If input interrupts either of the two waits before the cries, the loop and its draws are skipped.
+
+Machine: [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) · Evidence: `GOLDTL 0x004e2890`, `cut_birth_death_events.c:106`, `cut_birth_death_events.c:121` · Basis: byte-verified C source
+
+### Dispatching a cart ends its pending messages before ordering transport
+
+The dispatcher sets each matching message action’s due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.
+
+Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9df0`, `cm_DispatchCartTransfer.c:47`, `cm_DispatchCartTransfer.c:51` · Basis: byte-verified C source
 
