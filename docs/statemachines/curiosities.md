@@ -1,0 +1,262 @@
+# Curiosities
+
+Generated from [`curiosities.json`](curiosities.json). Do not edit.
+
+Funny, strange, dead or broken things the atlas work found in the game code, and logic bugs a player
+can use. Each entry cites the code that shows it. Basis: native means read in the shipped program's
+code, source means byte-verified C, observed means seen in a recorded game.
+
+## Exploits (2)
+
+### A lease bought for -1
+
+If nobody bids in a later round of a lease auction, the stored bid of the current leader becomes -1 while he stays the winner. The lease goes to him at a price of -1, that -1 is written into the building and the payment is sent with amount -1. The round loop writes -1 into the bid of everyone who did not bid this round, and the result reads the winner's bid from that same array.
+
+Machine: [Auction of a lease (Auktion)](machines/cutscenes/cut-auction.md) · Evidence: `GOLDTL 0x004e3a19`, `GOLDTL 0x004e3b24`, `replayed recorded game (maintainer, 2026-12-17)` · Basis: seen in a recorded game
+
+### A shared monopoly
+
+In a game with several human players, the building monopoly mission goal counts the buildings of all human players together. gm_HasBuildingGroupMonopoly ignores the player it is asked about, and the ownership count accepts any building whose owner is a human player (kind 6 or 7), so humans who split the six building classes between them all meet the goal.
+
+Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
+
+## Bugs (20)
+
+### Loans the computer can never get
+
+The loan branch of a computer dynasty's plan to build a Domizil (residence) or a sculpture never succeeds. Both pass their own method id (0x40 and 0x43) to ai_StartKreditNehmen, which returns 0 for every id except 0x33, 0x13, 0x10 and 0x11.
+
+Machine: [AI method 0x40 Domizil (pick)](machines/ai/ai-start-domizil.md), [AI method 0x43 Sculpture (pick)](machines/ai/ai-start-sculpture.md) · Evidence: `GOLDTL 0x0048d810`, `GOLDTL 0x0048e9a0`, `ai_StartKreditNehmen.c:68` · Basis: read in the shipped program's code
+
+### A cart inside a person hangs the game
+
+Creating a cart walks up its parent chain to find the building it stands in. If the chain reaches a person instead of a building, the loop resolves the same id again forever and the game hangs; the server build logs "Karren in Spieler erzeugt?!?" (cart created inside a player) on every pass.
+
+Machine: [Karren (cart) object setup](machines/game-core/gm-alloc-karren-spawn.md) · Evidence: `spiel.c:2310`, `spiel.c:2323`, `GOLDTL 0x00503259` · Basis: byte-verified C source
+
+### The 17th dynasty leaves a half-built person
+
+Creating a 17th dynasty fails only after a person slot has been claimed. By the time gm_AllocSpieler sees that the dynasty counter is already 16 and returns 0xffff, it has written the slot's index, id and traits and raised the character count, so a half-built person stays in the people table.
+
+Machine: [gm_AllocSpieler creation sequence](machines/game-core/gm-alloc-spieler-sequence.md) · Evidence: `spiel.c:5523`, `spiel.c:5803` · Basis: byte-verified C source
+
+### A ransom cap that rolls again
+
+The ransom base is meant to be a roll of 1.2 to 2.0 million capped at the captive's wealth. The cap compares the wealth with one roll and, when that roll is lower, uses a second independent roll instead, so for a captive worth between 1.2 and 2.0 million the base can be higher than his wealth. The ransom asked is 2 to 10 percent of that base, depending on how many rounds the captive is still to be held.
+
+Machine: [Loesegeld dialog](machines/ui/ui-d2-loesegeld-dialog.md) · Evidence: `d2_RunLoesegeldDialog.c:142` · Basis: byte-verified C source
+
+### Two weapons for one click
+
+One click in the equipment dialog can hand a worker two weapons. After a weapon from the building's store is handed out, the same click also scans the trade cart slots and hands out a selected cart weapon, and the cart path skips the "already armed" test that the store path makes.
+
+Machine: [Worker equipment dialog](machines/ui/ui-d2-equipment-dialog.md) · Evidence: `d2_RunEquipmentDialog.c:141`, `d2_RunEquipmentDialog.c:174` · Basis: byte-verified C source
+
+### Twice the friendship at the regulars' table
+
+When a Stammtisch (regulars' table) meets, favour between the owner and each member rises by 3, but favour between two members rises by 6 in each direction. The member loop visits every ordered pair and sends both directions each time, so each direction gets two +3 updates.
+
+Machine: [Alliance command dispatch](machines/game-rules/alliance-command-dispatch.md) · Evidence: `gm_HandleAllianceCommand.c:195`, `command.c:5467` · Basis: byte-verified C source
+
+### Control number -1
+
+When all 1023 interface control slots are in use, creating another control does not fail cleanly. The free-slot search returns -1, and the table limit test compares that with 0x400 as a signed number, so -1 passes and the new control is written just before the start of the control table.
+
+Machine: [GUI control slot lifecycle by kind](machines/ui/ui-element-lifecycle.md) · Evidence: `GOLDTL 0x0046989a`, `GOLDTL 0x004699fa` · Basis: read in the shipped program's code
+
+### An animation freed while it is being released
+
+Releasing the last reference to an animation can free that animation in the middle of the release. The cache trim counts it as unused and may evict it as the oldest entry; when the trim then still cannot get under the budget it returns 0, and d3_ReleaseAnim goes on working with the freed record.
+
+Machine: [Animation cache](machines/engine3d/d3-anim-cache.md) · Evidence: `d3_ReleaseAnim.c:100`, `d3_ReleaseUnusedAnimations.c:20` · Basis: byte-verified C source
+
+### "Show all improvements" opens something else
+
+The building options panel opens the improvements overview for a click with no list element (-1). Before that test it compares the element with every option's handle, and options not on the panel keep handle -1, so the click opens the first missing option's dialog instead. The overview opens only when every earlier option is on the panel.
+
+Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) · Evidence: `GOLDTL 0x005c410b`, `GOLDTL 0x005c4531`, `GOLDTL 0x005c480d` · Basis: read in the shipped program's code
+
+### An object build that never finishes
+
+Action 0x0c (HE_OBJEKT_BAUEN, build object) waits once a minute for a progress counter to pass 32 before it binds the new object to its 3D model and frees itself. It sets that counter to 0 and nothing counts it up, so the action never ends.
+
+Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `he_RunAction0x0c.c:46`, `he_RunAction0x0c.c:57` · Basis: byte-verified C source
+
+### A favour window measured against garbage
+
+When a computer player searches for a target within a favour range, for example a building of someone it likes at most 32 to 63 for a cannon tower shot, the search compares each favour with an uninitialised local variable for both bounds. A candidate passes only if its favour equals that stale value.
+
+Machine: [AI method 0x42 Cannon Tower (pick)](machines/ai/ai-start-cannon-tower.md) · Evidence: `ai_FindEntityInFavorRange.c:48`, `GOLDTL 0x004a5f6d`, `ai_StartCannonTower.c:87` · Basis: byte-verified C source
+
+### A blood feud curse for five coins
+
+The fortune teller's blood feud curse costs 32000 per level, but the money check asks only for as many coins as the curse level (0 to 5). A nearly broke player therefore passes the check, and the full price is then requested from him anyway.
+
+Machine: [Zigeuner Blutrache (curse) dialog](machines/ui/ui-d2-blutrache-curse-dialog.md) · Evidence: `GOLDTL 0x005e5cdb`, `GOLDTL 0x005e5d37`, `gm_CheckEntityStock.c` · Basis: read in the shipped program's code
+
+### Damaging a conquered building repairs it
+
+After a won fight, choosing to damage the conquered building raises its condition by 1 to 20 points. The choice passes 20 minus a roll of 0 to 19, a positive number, to gm_AdjustGebaeudeCondition, which adds it; the game's real damage events pass negative numbers.
+
+Machine: [Combat end cutscene (result pages and spoils)](machines/ui/ui-d2-combat-end-cutscene.md) · Evidence: `GOLDTL 0x004d73f0`, `gm_AdjustGebaeudeCondition.c` · Basis: read in the shipped program's code
+
+### Spring music outstays the spring
+
+The outdoor music track is stopped when the season changes, except when spring ends. The code treats a stored season of 0 as "not known yet" and only records the new season, but 0 is spring.
+
+Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evidence: `msx_StopOutdoorTrackOnSeason.c:62`, `gm_GetSeason.c` · Basis: byte-verified C source
+
+### Half of the won carts never arrive
+
+The random event in which a dynasty wins a cart in a bet silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.
+
+Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) · Evidence: `gm_DamageRandomBuilding.c:155`, `gm_DamageRandomBuilding.c:172` · Basis: byte-verified C source
+
+### Failed citizen search hands out slot 0
+
+When the town wants a new citizen with parents and no suitable parents are found, the parent search returns 0 instead of 0xffff. The caller only tests for 0xffff, so it returns the person in slot 0 as the new citizen and, for a worker, overwrites that person's role and occupation.
+
+Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md) · Evidence: `sim.c:218`, `sim.c:247`, `sim.c:748` · Basis: byte-verified C source
+
+### A blood feud that hits one ally
+
+A computer player's blood feud should turn the victim against up to four people, but its participant count only grows when a lookup fails. With valid participants only the first is affected, and each failed lookup adds an empty entry that the loop then reads through.
+
+Machine: [Run: Blutrache (blood feud)](machines/ai/ai-run-blutrache.md) · Evidence: `ai_RunBlutrache.c:35`, `ai_RunBlutrache.c:41`, `ai_RunBlutrache.c:50` · Basis: byte-verified C source
+
+### Studies ordered for person 0
+
+When a computer player sends someone to study, the order goes to the person whose id is 0 instead of the planned student. The handler looks up the fixed id 0 and never reads the student id from the order.
+
+Machine: [Run: Studium (university study)](machines/ai/ai-run-studium.md) · Evidence: `ai_RunStudium.c:22`, `GOLDTL 0x004a10a5` · Basis: byte-verified C source
+
+### A lobby seat that may be taken
+
+When a player joins the lobby asking for a seat someone else already holds, the server looks for a free seat number but marks the taken ones by connection position, not by seat number. The newcomer gets the first unmarked position as his seat number, which another player may still hold.
+
+Machine: [Join request handling](machines/lobby/lb-player-has-joined.md) · Evidence: `lobbycommands.c:218`, `lobbycommands.c:224` · Basis: byte-verified C source
+
+### An empty regulars' table cannot be joined
+
+The Stammtisch dialog draws its seat list and the "Join the regulars' table" line only when a seat changed since the last frame. At a table that is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table from this dialog.
+
+Machine: [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md) · Evidence: `GOLDTL 0x005a210d`, `GOLDTL 0x005a2213`, `GOLDTL 0x005a23d4` · Basis: read in the shipped program's code
+
+## Dead code and content (12)
+
+### Robber knights that never come
+
+The history script command FERNHANDEL_RAUBRITTER (robber knights on a long-distance trade route) never does anything. It checks that its argument starts with a direction letter (N, S, O, W or A), then converts that same letter with atoi, gets 0 and skips sending event 0x51.
+
+Machine: [Chronicle command line](machines/events/history-command-dispatch.md) · Evidence: `hst_CmdFernhandelRaubritter.c:26`, `hst_CmdFernhandelRaubritter.c:30`, `GOLDTL 0x004b1900` · Basis: byte-verified C source
+
+### A demo town tour that ends at once
+
+Action 0x85 is a guided town tour for a demo. Its enable flag (0x7747f0) is read in three places and written nowhere, and it lies in zero-filled data, so the action ends as soon as it starts.
+
+Machine: [Event 0x85: automatic building tour](machines/actions/action-event-0x85.md) · Evidence: `GOLDTL 0x005703b0`, `GOLDTL 0x004e2ac1`, `GOLDTL 0x005403a5` · Basis: read in the shipped program's code
+
+### A shooting gallery nobody can open
+
+A leftover input handler turns the cursor into a crosshair while Right Shift is held: a left click plays a shot and makes the person under the cursor flinch, a right click drops a bomb on the clicked ground. Nothing calls it and no table points to it.
+
+Machine: [Cannon aim input](machines/game-rules/cannon-aim-input.md) · Evidence: `GOLDTL 0x00536740` · Basis: read in the shipped program's code
+
+### Tavern dice players never give up
+
+A computer opponent in the tavern dice game has a give-up answer that can never be chosen. It is tested only after a ratio is found to be below 1, and then needs that ratio minus 3.5 times the opponent's dice to exceed 6 minus a seat field that is always 0 in the tavern dialog.
+
+Machine: [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) · Evidence: `GOLDTL 0x00492f7b`, `GOLDTL 0x00492fc1` · Basis: read in the shipped program's code
+
+### A sample that can never be evicted
+
+The sound cache tries to evict the oldest sample by detaching it from the voices that use it, but the test written as (flags | 0x10) != 0 is always true. The search gives up as soon as any voice uses the sample, and the detaching line after it never runs.
+
+Machine: [Sound effect sample bank](machines/audio/sb-sample-bank.md) · Evidence: `sb_FindVoiceBySample.c:97`, `sb_FindVoiceBySample.c:101` · Basis: byte-verified C source
+
+### A copy protection check that never runs
+
+GoldTL contains a protection check that loads math64.dll, calls its _Rainier@0 export and does arithmetic on the result. Its only caller has no call, jump or pointer referring to it, so the check never runs.
+
+Machine: [math64.dll copy protection probe](machines/app/app-rainier-protection-check.md) · Evidence: `main_RunRainierProtectionCheck.c:25`, `GOLDTL 0x00544a90`, `GOLDTL 0x00544c30` · Basis: read in the shipped program's code
+
+### A battle AI left on the shelf
+
+The program contains a second party AI for battles in which an outnumbered side may give up as a whole. No call, jump or pointer refers to it; battles use the team mode assignment instead.
+
+Machine: [Give up, attack or flee (turn-based party AI)](machines/cutscenes/cut-combat-team-ai.md) · Evidence: `GOLDTL 0x004d7fa0`, `GOLDTL 0x004d4430` · Basis: read in the shipped program's code
+
+### An End round dialog nobody opens
+
+A small "Runde beenden" (end round) dialog that ends the round on its second button exists in GoldTL, but the only reference to it is inside the function itself. Rounds are ended with the End key or the HUD clock.
+
+Machine: [Round end request flag](machines/app/app-round-end-request.md) · Evidence: `GOLDTL 0x00538480`, `GOLDTL 0x005384e5` · Basis: read in the shipped program's code
+
+### A combat command form that never appears
+
+The small command form meant to pop up next to a fighter in battle is never opened. The function that shows it has no call, jump or pointer referring to it; only the function that closes it is used.
+
+Machine: [Combat command popup form](machines/ui/ui-d2-combat-command-form.md) · Evidence: `GOLDTL 0x004cffe0`, `GOLDTL 0x004d0050` · Basis: read in the shipped program's code
+
+### The scene editor's controls
+
+The program still contains the input code of a built-in scene editor: a free flying camera and dragging, rotating and lighting of single 3D objects with hotkeys. Neither entry function has a call, jump or pointer referring to it, so the shipped game never reaches them.
+
+Machine: [Scene editor free camera input](machines/engine3d/d3-free-camera-input.md), [Debug object mouse drag](machines/engine3d/d3-debug-object-drag.md), [Debug render hotkeys](machines/engine3d/d3-debug-camera-hotkeys.md) · Evidence: `GOLDTL 0x00449130`, `GOLDTL 0x00449630` · Basis: read in the shipped program's code
+
+### A turn scheduler wrap that cannot happen
+
+After stepping the people's turns, the scheduler tests whether its cursor reached 768 to advance its hour and reset its carry. The cursor is already taken modulo 768 inside the loop, so the test is never true and that block never runs.
+
+Machine: [AI entity turn scheduler](machines/ai/ai-entity-turn-scheduler.md) · Evidence: `ai_StepEntityTurns.c:104`, `ai_StepEntityTurns.c:107` · Basis: byte-verified C source
+
+### A quick start switch nobody can flip
+
+WinMain has a quick start path that skips the main menu and sets up a character from random picks. Its switch (0x7747ec) is read twice and never written, and it lies in zero-filled data, so the menu always appears.
+
+Machine: [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) · Evidence: `GOLDTL 0x0054518d`, `GOLDTL 0x00545329` · Basis: read in the shipped program's code
+
+## Oddities (7)
+
+### The host downloads its own savegame
+
+When a saved network game is started, the server receives the savegame from the host and then sends it to every player, the host included. The start phase marks every active connection as a download target, and nothing clears the host's mark before the relay.
+
+Machine: [ServerMainThread phases](machines/server/server-main-thread-phases.md) · Evidence: `server.c:390`, `server.c:455`, `server.c:535` · Basis: byte-verified C source
+
+### The stink bomb also halves production
+
+The Stink Bomb's description only promises a 33 percent chance to drive the staff out of a competitor's business. While the bomb is active and the building carries its flag, the production step also multiplies the building's production rate by 0.5.
+
+Machine: [Timed special object expiry](machines/game-rules/timed-object-expiry.md) · Evidence: `GOLDTL 0x00571e16`, `GOLDTL 0x00571e3a` · Basis: read in the shipped program's code
+
+### A time-out that needs a hang-up
+
+The server never drops a client that simply goes silent. Its sockets are non-blocking, so reading from a quiet connection reports "would block" and returns at once; the "Connection timed out" branch runs only when the read returns 0, which means the client has already closed the connection.
+
+Machine: [Server connection idle deadline](machines/server/server-connection-timeout.md) · Evidence: `server.c:924`, `server.c:1166`, `server.c:1174` · Basis: byte-verified C source
+
+### The knockout shot comes one shot late
+
+In a duel, the test for a knockout (health below 20 percent) runs before the current shot's damage is applied. A duellist who was brought below 20 percent stays up for that shot and collapses at the next shot fired at him, even if it misses, and the shot that knocks him out takes no health.
+
+Machine: [Action of one duellist](machines/cutscenes/cut-duel-move.md) · Evidence: `cut_ResolveDuelShot.c:84`, `gm_CheckDuelKnockout.c:27` · Basis: byte-verified C source
+
+### Cheating duellists and the doctor
+
+A computer duellist turns early (cheats) in about one duel in five. After the duel the doctor gives an honest fighter back 5 health per damage point he took, but refuses to treat a cheater, whose only reward is a remark about the cheating.
+
+Machine: [Duel (Duell)](machines/cutscenes/cut-duel.md) · Evidence: `cut_SelectDuellResponse.c:11`, `GOLDTL 0x004e0f4a`, `GOLDTL 0x004e0fb4` · Basis: read in the shipped program's code
+
+### Any two people can be parents
+
+The parents of a new townsperson are two independent random picks among living people of kinds 0 to 5, which include computer dynasty members. Nothing checks that the two are different people or of different sex.
+
+Machine: [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) · Evidence: `sim.c:200`, `sim.c:229`, `sim.c:249` · Basis: byte-verified C source
+
+### A pact with death
+
+The third séance pays the player a quarter of his wealth (at least 160000, at most 800000), and 72 hours later death collects the same amount and pays it to nobody. The debt is paid only if the player then has more than the amount; otherwise every listed child of his takes a health loss of 1001, or he takes it himself when he has no children.
+
+Machine: [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) · Evidence: `GOLDTL 0x0058e813`, `GOLDTL 0x0058e8f2`, `he_StartAction0x8e.c:12`, `he_RunDeathPactCollection.c:29`, `he_RunDeathPactCollection.c:39` · Basis: byte-verified C source
+

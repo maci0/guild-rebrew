@@ -108,6 +108,8 @@ the current state. Check the notes before relying on a machine: the
 [coverage](docs/statemachines/coverage.md) percentage counts files with a
 ruling, not verified steps. [Open questions](docs/statemachines/open-questions.md) lists
 unverified parts and places where the C source differs from the native code.
+[Curiosities](docs/statemachines/curiosities.md) lists bugs, exploits, dead code
+and odd design found in the game code, each with the code that shows it.
 
 When a source change alters game logic, update the machine in
 `docs/statemachines/data/` and, for a new C file, add its ruling in

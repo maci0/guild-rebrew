@@ -105,3 +105,23 @@ address of the entry.
 `reviewed.json` lists the machines a second reader has compared with the code,
 transition by transition, after correcting what was wrong. Remove an id when
 its machine changes in substance.
+
+## Curiosities
+
+`curiosities.json` lists funny, strange, dead or broken things in the game code,
+and logic bugs a player can use. It generates `curiosities.md` and the
+Curiosities page of the site. Each entry has:
+
+| Field | Rule |
+| --- | --- |
+| `title` | short and plain, unique |
+| `category` | `exploit` (a player can use it for an advantage), `bug` (logic error with a visible effect), `dead` (code or content the shipped game never reaches) or `odd` (strange or funny design) |
+| `machine` | id of the machine to open in the simulator; optional `machines` lists more |
+| `text` | one to three sentences: what happens in the game, then why in the code |
+| `evidence` | list of references a reader can check: `file.c:line`, `MODULE 0xVA` |
+| `basis` | `native` (read in the shipped program), `source` (C with status EXACT or RELOC), `observed` (seen in a running or replayed game) |
+
+Open the cited code before adding an entry: native code, or a C body whose
+status is EXACT or RELOC. For an exploit, describe the player's steps only as
+far as the code shows them. `bun run check` fails on a missing field, an
+unknown category or basis, or a machine id that does not exist.

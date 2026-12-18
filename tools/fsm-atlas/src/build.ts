@@ -2,9 +2,9 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, write
 import { dirname, join } from "node:path";
 import { ATLAS, ROOT, loadLedger, loadMachines } from "./cli";
 import { type CoverageReport, computeCoverage, coverageMarkdown, coverageSvg, isHub, loadReviewed } from "./coverage";
-import { atlasSvg, functionsMarkdown, glossaryMarkdown, indexMarkdown, machineMarkdown, questionsMarkdown, sliceMarkdown } from "./docs";
+import { atlasSvg, curiositiesMarkdown, functionsMarkdown, glossaryMarkdown, indexMarkdown, machineMarkdown, questionsMarkdown, sliceMarkdown } from "./docs";
 import { scan } from "./scan";
-import type { Machine } from "./schema";
+import { type Curiosity, type Machine, validateCuriosities } from "./schema";
 import { renderSvg } from "./svg";
 
 export type FnInfo = { status: Record<string, string>; va: Record<string, string>; file?: string };
@@ -34,6 +34,12 @@ function loadGlossary(): Term[] {
   if (!existsSync(path)) return [];
   const terms = JSON.parse(readFileSync(path, "utf8")) as Term[];
   return terms.sort((a, b) => a.term.localeCompare(b.term));
+}
+
+// Hand-written list of surprising game behaviour; validated by check and build.
+function loadCuriosities(): unknown {
+  const path = join(ATLAS, "curiosities.json");
+  return existsSync(path) ? JSON.parse(readFileSync(path, "utf8")) : [];
 }
 
 function write(path: string, text: string): void {
@@ -81,6 +87,10 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
   errors.push(...ledger.errors);
   const report = computeCoverage(scan(ROOT), ledger.rows, machines, loadFunctions());
   errors.push(...report.errors);
+  const curiosities = loadCuriosities();
+  const curiosityErrors = validateCuriosities(curiosities, new Set(loaded.machines.map((m) => m.id)));
+  errors.push(...curiosityErrors);
+  const curiosityList = curiosityErrors.length ? [] : (curiosities as Curiosity[]);
   for (const e of errors) console.error(e);
   console.log(
     `${machines.length} machines, ${report.ruled}/${report.candidates} files ruled (${report.pct.toFixed(1)}%), ${errors.length} errors`,
@@ -122,13 +132,14 @@ export async function main(cmd: string | undefined, args: string[]): Promise<voi
     write(join(ATLAS, "functions.md"), functionsMarkdown(machines, report));
     write(join(ATLAS, "open-questions.md"), questionsMarkdown(machines));
     write(join(ATLAS, "GLOSSARY.md"), glossaryMarkdown(loadGlossary()));
+    write(join(ATLAS, "curiosities.md"), curiositiesMarkdown(curiosityList, machines));
     write(join(ATLAS, "svg", "coverage.svg"), coverageSvg(report));
     write(join(ATLAS, "svg", "atlas.svg"), atlasSvg(machines, report));
   }
-  await buildSite(machines, svgs, report);
+  await buildSite(machines, svgs, report, curiosityList);
 }
 
-async function buildSite(machines: Machine[], svgs: Map<string, string>, report: CoverageReport): Promise<void> {
+async function buildSite(machines: Machine[], svgs: Map<string, string>, report: CoverageReport, curiosities: Curiosity[]): Promise<void> {
   const dist = join(ROOT, "tools/fsm-atlas/dist");
   rmSync(dist, { recursive: true, force: true });
   mkdirSync(join(dist, "data/m"), { recursive: true });
@@ -177,6 +188,7 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
   const noted = machines.filter((m) => m.notes?.length || m.findings?.length);
   writeFileSync(join(dist, "data/notes.json"), JSON.stringify(noted.map((m) => ({ id: m.id, title: m.title, subsystem: m.subsystem, notes: m.notes ?? [], findings: m.findings ?? [] }))));
   writeFileSync(join(dist, "data/glossary.json"), JSON.stringify(loadGlossary()));
+  writeFileSync(join(dist, "data/curiosities.json"), JSON.stringify(curiosities));
   for (const m of machines) {
     writeFileSync(join(dist, "data/m", `${m.id}.json`), JSON.stringify(m));
     writeFileSync(join(dist, "svg", `${m.id}.svg`), svgs.get(m.id) as string);

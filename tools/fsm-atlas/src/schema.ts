@@ -180,3 +180,41 @@ function checkAction(src: string, vars: Set<string>, e: string[], at: string): v
     e.push(`${at}: action: ${(err as Error).message}`);
   }
 }
+
+export const CURIOSITY_CATEGORIES = ["exploit", "bug", "dead", "odd"] as const;
+export const CURIOSITY_BASES = ["native", "source", "observed"] as const;
+export type Curiosity = {
+  title: string;
+  category: (typeof CURIOSITY_CATEGORIES)[number];
+  machine: string;
+  machines?: string[];
+  text: string;
+  evidence: string[];
+  basis: (typeof CURIOSITY_BASES)[number];
+};
+
+// Entries of curiosities.json: every field present, known category and basis, machines that exist.
+export function validateCuriosities(list: unknown, ids: Set<string>): string[] {
+  if (!Array.isArray(list)) return ["curiosities.json: must be an array"];
+  const e: string[] = [];
+  const titles = new Set<string>();
+  list.forEach((c: Partial<Curiosity>, i) => {
+    const at = `curiosities.json[${i}]${typeof c?.title === "string" ? ` ${c.title}` : ""}`;
+    for (const f of ["title", "text"] as const) if (typeof c?.[f] !== "string" || !c[f].trim()) e.push(`${at}: missing ${f}`);
+    if (typeof c?.title === "string") {
+      if (titles.has(c.title)) e.push(`${at}: duplicate title`);
+      titles.add(c.title);
+    }
+    if (!CURIOSITY_CATEGORIES.includes(c?.category as Curiosity["category"])) e.push(`${at}: category must be one of ${CURIOSITY_CATEGORIES.join(", ")}`);
+    if (!CURIOSITY_BASES.includes(c?.basis as Curiosity["basis"])) e.push(`${at}: basis must be one of ${CURIOSITY_BASES.join(", ")}`);
+    if (typeof c?.machine !== "string") e.push(`${at}: missing machine`);
+    else if (!ids.has(c.machine)) e.push(`${at}: machine ${c.machine} does not exist`);
+    if (c?.machines !== undefined) {
+      if (!Array.isArray(c.machines)) e.push(`${at}: machines must be an array`);
+      else for (const id of c.machines) if (!ids.has(id)) e.push(`${at}: machine ${id} does not exist`);
+    }
+    if (!Array.isArray(c?.evidence) || !c.evidence.length || c.evidence.some((x) => typeof x !== "string" || !x.trim())) e.push(`${at}: evidence must be a non-empty list of references`);
+    for (const f of ["title", "text"] as const) if (typeof c?.[f] === "string" && c[f].includes("—")) e.push(`${at}: ${f} contains an em dash`);
+  });
+  return e;
+}

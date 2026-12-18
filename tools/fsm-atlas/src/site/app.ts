@@ -1,6 +1,6 @@
 import type { CoverageReport } from "../coverage";
 import { mermaidOf } from "../mermaid";
-import type { Machine, State, Transition } from "../schema";
+import type { Curiosity, Machine, State, Transition } from "../schema";
 import { Sim, type Step } from "../sim";
 
 type Entry = {
@@ -422,6 +422,74 @@ async function viewQuestions(): Promise<void> {
   );
 }
 
+const CURIOSITY_LABELS: Record<Curiosity["category"], string> = { exploit: "Exploit", bug: "Bug", dead: "Dead", odd: "Odd" };
+const CURIOSITY_TAGS: Record<Curiosity["category"], string> = { exploit: "tag gold", bug: "tag seal", dead: "tag", odd: "tag teal" };
+const BASIS_TEXT: Record<Curiosity["basis"], string> = {
+  native: "read in the shipped program's code",
+  source: "byte-verified C source",
+  observed: "seen in a recorded game",
+};
+let curiosities: Curiosity[] | undefined;
+
+async function loadCuriosities(): Promise<Curiosity[]> {
+  curiosities ??= await getJson<Curiosity[]>("data/curiosities.json");
+  return curiosities;
+}
+
+const machinesOf = (c: Curiosity): string[] => [c.machine, ...(c.machines ?? [])];
+
+function curiosityCard(c: Curiosity): HTMLElement {
+  const links = machinesOf(c).flatMap((id, i) => {
+    const el = h("a", { href: `#/m/${id}` }, byId.get(id)?.title ?? id);
+    return i ? [", ", el] : [el];
+  });
+  return h(
+    "section",
+    { class: "curio" },
+    h("h3", {}, c.title, " ", h("span", { class: CURIOSITY_TAGS[c.category] }, CURIOSITY_LABELS[c.category])),
+    h("p", {}, c.text),
+    h(
+      "dl",
+      { class: "kv" },
+      h("dt", {}, "Machine"), h("dd", {}, ...links),
+      h("dt", {}, "Evidence"), h("dd", {}, ...c.evidence.flatMap((e, i) => (i ? [", ", h("code", {}, e)] : [h("code", {}, e)]))),
+      h("dt", {}, "Basis"), h("dd", {}, BASIS_TEXT[c.basis]),
+    ),
+  );
+}
+
+async function viewCuriosities(): Promise<void> {
+  const all = await loadCuriosities();
+  const list = h("div", { class: "qa" });
+  const chips = h("div", { class: "chips", role: "group", "aria-label": "Filter by category" });
+  const show = (cat: string): void => {
+    list.replaceChildren(...all.filter((c) => cat === "all" || c.category === cat).map(curiosityCard));
+    for (const b of chips.querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.cat === cat));
+  };
+  const chip = (cat: string, text: string, n: number): HTMLElement => {
+    const b = h("button", { class: "chip", type: "button", onclick: () => show(cat) }, text, h("b", {}, String(n)));
+    b.dataset.cat = cat;
+    return b;
+  };
+  chips.append(chip("all", "All", all.length));
+  for (const [cat, text] of Object.entries(CURIOSITY_LABELS)) {
+    const n = all.filter((c) => c.category === cat).length;
+    if (n) chips.append(chip(cat, text, n));
+  }
+  page(
+    h("div", { class: "crumbs" }, h("a", { href: "#/" }, "Atlas"), h("span", {}, "Curiosities")),
+    h("div", { class: "section-h" }, h("h1", { style: "font-size:40px" }, "Curiosities")),
+    h(
+      "p",
+      { class: "empty", style: "max-width:80ch;margin-bottom:18px" },
+      "Funny, strange, dead or broken things found in the game code while building the atlas, and logic bugs a player can use. Every entry cites the code that shows it. Exploits name only the steps the code shows; none was tried in a running game unless its basis says so.",
+    ),
+    chips,
+    all.length ? list : h("p", { class: "empty" }, "None recorded yet."),
+  );
+  show("all");
+}
+
 async function viewGlossary(): Promise<void> {
   const terms = await getJson<{ term: string; meaning: string }[]>("data/glossary.json");
   page(
@@ -446,11 +514,13 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
     notFound();
     return;
   }
-  const [m, svgText, cov] = await Promise.all([
+  const [m, svgText, cov, curios] = await Promise.all([
     getJson<Machine>(`data/m/${id}.json`),
     fetch(`svg/${id}.svg`).then((r) => r.text()),
     loadCoverage(),
+    loadCuriosities(),
   ]);
+  const ownCurios = curios.filter((c) => machinesOf(c).includes(id));
   if (!location.hash.startsWith(`#/m/${id}`)) return;
   const sim = new Sim(m);
   const stateById = new Map(m.states.map((s) => [s.id, s]));
@@ -1009,6 +1079,15 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
       m.sources.some((s) => s.basis === "native") ? h("span", { class: "tag teal", title: "Parts were read from native disassembly" }, "native evidence") : null,
     ),
     h("p", {}, m.summary),
+    ownCurios.length
+      ? h(
+          "details",
+          { class: "curios" },
+          h("summary", {}, `Curiosities (${ownCurios.length})`),
+          h("ul", { class: "notes" }, ...ownCurios.map((c) => h("li", {}, h("b", {}, c.title), " ", h("span", { class: CURIOSITY_TAGS[c.category] }, CURIOSITY_LABELS[c.category]), " ", c.text))),
+          h("a", { href: "#/curiosities" }, "All curiosities"),
+        )
+      : null,
   );
   canvas.append(
     h("div", { class: "hint" }, "Drag to pan · scroll to zoom · click a state or arc · double-click a sub-machine"),
@@ -1040,7 +1119,7 @@ async function viewMachine(id: string, query: URLSearchParams): Promise<void> {
 async function route(): Promise<void> {
   const [path, qs = ""] = location.hash.replace(/^#\/?/, "").split("?");
   const [kind, arg] = path.split("/");
-  const pages: Record<string, () => Promise<void>> = { coverage: viewCoverage, functions: viewFunctions, questions: viewQuestions, glossary: viewGlossary };
+  const pages: Record<string, () => Promise<void>> = { coverage: viewCoverage, functions: viewFunctions, questions: viewQuestions, curiosities: viewCuriosities, glossary: viewGlossary };
   side.classList.remove("open");
   results.hidden = true;
   for (const a of document.querySelectorAll(".nav a[data-nav]")) a.classList.toggle("on", a.getAttribute("data-nav") === (kind in pages ? kind : kind ? "" : "home"));

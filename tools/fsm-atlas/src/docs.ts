@@ -1,6 +1,6 @@
 import { type CoverageReport, isHub, loadReviewed } from "./coverage";
 import { mermaidOf } from "./mermaid";
-import type { Machine } from "./schema";
+import type { Curiosity, Machine } from "./schema";
 import { THEME, esc } from "./svg";
 
 export const SITE_URL = "https://maci0.github.io/guild-rebrew/";
@@ -114,7 +114,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "binaries, from process lifecycle down to single flags. Scope is the game's",
     "code under `src/Develop/`.",
     "",
-    `**[Interactive simulator](${SITE_URL})** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)`,
+    `**[Interactive simulator](${SITE_URL})** · [Coverage](coverage.md) · [Function index](functions.md) · [Open questions](open-questions.md) · [Curiosities](curiosities.md) · [Glossary](GLOSSARY.md) · [Authoring guide](AUTHORING.md)`,
     "",
     "![Atlas](svg/atlas.svg)",
     "",
@@ -149,7 +149,7 @@ export function indexMarkdown(machines: Machine[], report: CoverageReport): stri
     "bun run build    # Markdown, SVG, coverage and tools/fsm-atlas/dist/",
     "```",
     "",
-    "Edit only `data/`, `coverage/*.json`, `native.json` and `glossary.json`. Everything else here is generated.",
+    "Edit only `data/`, `coverage/*.json`, `native.json`, `glossary.json` and `curiosities.json`. Everything else here is generated.",
   );
   return `${L.join("\n")}\n`;
 }
@@ -245,5 +245,44 @@ export function questionsMarkdown(machines: Machine[]): string {
 export function glossaryMarkdown(terms: { term: string; meaning: string }[]): string {
   const L = ["# Glossary", "", "Generated from [`glossary.json`](glossary.json). Do not edit.", "", "German game terms kept as the code spells them.", "", "| Term | Meaning |", "| --- | --- |"];
   for (const t of terms) L.push(`| ${cell(t.term)} | ${cell(t.meaning)} |`);
+  return `${L.join("\n")}\n`;
+}
+
+export const CURIOSITY_HEADINGS: Record<Curiosity["category"], string> = {
+  exploit: "Exploits",
+  bug: "Bugs",
+  dead: "Dead code and content",
+  odd: "Oddities",
+};
+export const BASIS_LABELS: Record<Curiosity["basis"], string> = {
+  native: "read in the shipped program's code",
+  source: "byte-verified C source",
+  observed: "seen in a recorded game",
+};
+
+export function curiositiesMarkdown(list: Curiosity[], machines: Machine[]): string {
+  const byId = new Map(machines.map((m) => [m.id, m]));
+  const L = [
+    "# Curiosities",
+    "",
+    "Generated from [`curiosities.json`](curiosities.json). Do not edit.",
+    "",
+    "Funny, strange, dead or broken things the atlas work found in the game code, and logic bugs a player",
+    "can use. Each entry cites the code that shows it. Basis: native means read in the shipped program's",
+    "code, source means byte-verified C, observed means seen in a recorded game.",
+    "",
+  ];
+  for (const [cat, heading] of Object.entries(CURIOSITY_HEADINGS)) {
+    const items = list.filter((c) => c.category === cat);
+    if (!items.length) continue;
+    L.push(`## ${heading} (${items.length})`, "");
+    for (const c of items) {
+      const links = [c.machine, ...(c.machines ?? [])].flatMap((id) => {
+        const m = byId.get(id);
+        return m ? [link(m, null)] : [];
+      });
+      L.push(`### ${c.title}`, "", c.text, "", `Machine: ${links.join(", ")} · Evidence: ${c.evidence.map(code).join(", ")} · Basis: ${BASIS_LABELS[c.basis]}`, "");
+    }
+  }
   return `${L.join("\n")}\n`;
 }
