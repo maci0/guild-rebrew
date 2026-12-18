@@ -551,5 +551,122 @@
       "GOLDTL 0x004dfb4c"
     ],
     "basis": "native"
+  },
+  {
+    "title": "Clearing a crime record can leave its slot occupied",
+    "category": "bug",
+    "machine": "cm-straftat-record-state",
+    "text": "Removing a person clears the identifiers of crime records that match the person in the field at +0x16. The record keeps its state, so the allocator still skips that slot if the state is nonzero.",
+    "evidence": [
+      "GOLDTL 0x00506ab0",
+      "GOLDTL 0x004f57e0",
+      "spiel.c:4090",
+      "spiel.c:4103",
+      "cm_FindFreeCrimeSlot.c:18"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Dog barks use the birds’ seasonal chance",
+    "category": "bug",
+    "machine": "ambient-audio",
+    "text": "Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.",
+    "evidence": [
+      "GOLDTL 0x004c16c0",
+      "GOLDTL 0x004c1c20",
+      "gm_UpdateAmbientAudio.c:103",
+      "gm_UpdateAmbientAudio.c:221"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A threat starts even after a missing person cancels it",
+    "category": "bug",
+    "machine": "action-0x2e",
+    "text": "The threat start handler requests cancellation if either person lookup fails. It then sends the start command and uses both lookup results, so the missing person causes a crash.",
+    "evidence": [
+      "GOLDTL 0x0054b150",
+      "he_StartAction0x2e.c:44",
+      "he_StartAction0x2e.c:51"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The master exam prompt assumes there is a study",
+    "category": "bug",
+    "machine": "action-meisterpruefung-notice",
+    "text": "Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.",
+    "evidence": [
+      "GOLDTL 0x00565100",
+      "he_RunMeisterpruefungNotice.c:79"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A missed cannon shot can carry stale hit data",
+    "category": "bug",
+    "machine": "d3-cannon-projectile-slots",
+    "text": "A cannonball that leaves the map clears just its own hit ID before passing the shared hit buffer to the cannon window. The window copies the full record, including other fields left over from earlier updates.",
+    "evidence": [
+      "GOLDTL 0x004efde0",
+      "GOLDTL 0x00586bd0",
+      "d3_UpdateCannonProjectiles.c:135",
+      "d2_OnKanoneSlotUpdate.c:20"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Crime severity can boost an AI action’s score",
+    "category": "bug",
+    "machine": "ai-method-selection",
+    "text": "The AI adds a crime adjustment to the divisor for positive effects. If the actor’s value at +0x10C is below 2, more severity lowers the divisor and increases a positive contribution while the divisor stays positive.",
+    "evidence": [
+      "GOLDTL 0x004a4680",
+      "ai_ComputeActionScore.c:44",
+      "ai_ComputeActionScore.c:85"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The woodcutter’s order lookup compares against zero",
+    "category": "bug",
+    "machine": "ui-d2-holzfaeller-interior-hud",
+    "text": "When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.",
+    "evidence": [
+      "GOLDTL 0x0059c000",
+      "d2_ResetBuildingUiSlots.c:74",
+      "d2_ResetBuildingUiSlots.c:327",
+      "d2_ResetBuildingUiSlots.c:351"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The last rumor reads past the shuffled order",
+    "category": "bug",
+    "machine": "action-event-0x84-rumors",
+    "text": "The hints action uses index 26 after reading all 26 shuffled entries. It then parks in state 1, which has no handler branch.",
+    "evidence": [
+      "GOLDTL 0x00570250",
+      "GOLDTL 0x0077e020",
+      "he_InitEvent0x84Rumors.c:26",
+      "he_RunEvent0x84Rumors.c:29"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Clicking for a remark advances the game RNG",
+    "category": "odd",
+    "machine": "ui-d2-person-speech-click",
+    "text": "The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.",
+    "evidence": [
+      "GOLDTL 0x00531d20",
+      "GOLDTL 0x0042e410",
+      "d2_UpdateHoverTooltip.c:77",
+      "d2_UpdateHoverTooltip.c:105",
+      "d2_UpdateHoverTooltip.c:129",
+      "d2_UpdateHoverTooltip.c:319",
+      "zufall.c:19"
+    ],
+    "basis": "source"
   }
 ]

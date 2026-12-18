@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (31)
+## Bugs (39)
 
 ### Loans the computer can never get
 
@@ -208,6 +208,54 @@ Right-clicking out of the trade route’s unload picker without choosing a good 
 
 Machine: [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md) · Evidence: `GOLDTL 0x004bea00`, `GOLDTL 0x004bf74c`, `GOLDTL 0x004bf758`, `d2_RunChooseRoutingGoodDialog.c:63`, `d2_RunChooseRoutingGoodDialog.c:99` · Basis: read in the shipped program's code
 
+### Clearing a crime record can leave its slot occupied
+
+Removing a person clears the identifiers of crime records that match the person in the field at +0x16. The record keeps its state, so the allocator still skips that slot if the state is nonzero.
+
+Machine: [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) · Evidence: `GOLDTL 0x00506ab0`, `GOLDTL 0x004f57e0`, `spiel.c:4090`, `spiel.c:4103`, `cm_FindFreeCrimeSlot.c:18` · Basis: byte-verified C source
+
+### Dog barks use the birds’ seasonal chance
+
+Dog barks and the first bird call roll against the same probability in the season table. They use separate timers.
+
+Machine: [Outdoor ambient sound](machines/game-rules/ambient-audio.md) · Evidence: `GOLDTL 0x004c16c0`, `GOLDTL 0x004c1c20`, `gm_UpdateAmbientAudio.c:103`, `gm_UpdateAmbientAudio.c:221` · Basis: byte-verified C source
+
+### A threat starts even after a missing person cancels it
+
+The threat start handler requests cancellation if either person lookup fails. It then sends the start command and uses both lookup results, so the missing person causes a crash.
+
+Machine: [Drohen (threaten), kind 0x2e (HE_DROHEN)](machines/actions/action-0x2e.md) · Evidence: `GOLDTL 0x0054b150`, `he_StartAction0x2e.c:44`, `he_StartAction0x2e.c:51` · Basis: byte-verified C source
+
+### The master exam prompt assumes there is a study
+
+Accepting the master exam notice searches the current building for a study. If the building exists but the search fails, the handler tries to read the study ID from the empty result.
+
+Machine: [Meisterpruefung training notice (action 0x25)](machines/actions/action-meisterpruefung-notice.md) · Evidence: `GOLDTL 0x00565100`, `he_RunMeisterpruefungNotice.c:79` · Basis: byte-verified C source
+
+### A missed cannon shot can carry stale hit data
+
+A cannonball that leaves the map clears just its own hit ID before passing the shared hit buffer to the cannon window. The window copies the full record, including other fields left over from earlier updates.
+
+Machine: [Cannon tower volley slots](machines/engine3d/d3-cannon-projectile-slots.md) · Evidence: `GOLDTL 0x004efde0`, `GOLDTL 0x00586bd0`, `d3_UpdateCannonProjectiles.c:135`, `d2_OnKanoneSlotUpdate.c:20` · Basis: byte-verified C source
+
+### Crime severity can boost an AI action’s score
+
+The AI adds a crime adjustment to the divisor for positive effects. If the actor’s value at +0x10C is below 2, more severity lowers the divisor and increases a positive contribution while the divisor stays positive.
+
+Machine: [Method selection for one entity](machines/ai/ai-method-selection.md) · Evidence: `GOLDTL 0x004a4680`, `ai_ComputeActionScore.c:44`, `ai_ComputeActionScore.c:85` · Basis: byte-verified C source
+
+### The woodcutter’s order lookup compares against zero
+
+When selected workers are assigned to a product, the dialog searches existing orders against a slot field initialized to zero. A running order for a nonzero product therefore fails the comparison, and the dialog can submit a new order for that product.
+
+Machine: [Holzfaeller interior HUD](machines/ui/ui-d2-holzfaeller-interior-hud.md) · Evidence: `GOLDTL 0x0059c000`, `d2_ResetBuildingUiSlots.c:74`, `d2_ResetBuildingUiSlots.c:327`, `d2_ResetBuildingUiSlots.c:351` · Basis: byte-verified C source
+
+### The last rumor reads past the shuffled order
+
+The hints action uses index 26 after reading all 26 shuffled entries. It then parks in state 1, which has no handler branch.
+
+Machine: [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) · Evidence: `GOLDTL 0x00570250`, `GOLDTL 0x0077e020`, `he_InitEvent0x84Rumors.c:26`, `he_RunEvent0x84Rumors.c:29` · Basis: byte-verified C source
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -294,7 +342,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (15)
+## Oddities (16)
 
 ### The host downloads its own savegame
 
@@ -385,4 +433,10 @@ Machine: [Random turn event dispatcher](machines/game-rules/entity-turn-event-di
 The trial prompt can preset the middle sentence. When the timer reaches zero, the dialog exits with the saved selection instead of reevaluating the sentence buttons.
 
 Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) · Evidence: `GOLDTL 0x004dfa5f`, `GOLDTL 0x004dfafc`, `GOLDTL 0x004dfb4c` · Basis: read in the shipped program's code
+
+### Clicking for a remark advances the game RNG
+
+The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.
+
+Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip.c:77`, `d2_UpdateHoverTooltip.c:105`, `d2_UpdateHoverTooltip.c:129`, `d2_UpdateHoverTooltip.c:319`, `zufall.c:19` · Basis: byte-verified C source
 
