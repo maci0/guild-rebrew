@@ -56,7 +56,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	int dlg;
 	char* ent;
 	register char* q;
-	int count;
+	int count = 0;
 	int again;
 	register int sel;
 	int i;
@@ -177,11 +177,11 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					else if (f < flt_350_0) {
 						*(int*) (q + 0x28) = 0x6d1;
 					}
-					else if (f >= flt_650_0) {
-						*(int*) (q + 0x28) = 0x6cf;
+					else if (f < flt_650_0) {
+						*(int*) (q + 0x28) = 0x6d0;
 					}
 					else {
-						*(int*) (q + 0x28) = 0x6d0;
+						*(int*) (q + 0x28) = 0x6cf;
 					}
 				}
 			}

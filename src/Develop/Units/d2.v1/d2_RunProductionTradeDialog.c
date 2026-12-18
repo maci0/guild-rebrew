@@ -164,7 +164,7 @@ int d2_RunProductionTradeDialog(char* building)
 			} while (!has_selected_worker);
 			if (panel_count > 0) {
 				for (k = 0; k < panel_count; k++) {
-					if (*(int*) (d2_ProductionPanels + k * 0x58 + 0x34) == d2_CurrentElementId) {
+					if (d2_CurrentElementId == *(int*) (d2_ProductionPanels + k * 0x58 + 0x34)) {
 						if (!has_selected_worker) {
 							p = (int*) PROD_WORKER_IDS;
 							do {

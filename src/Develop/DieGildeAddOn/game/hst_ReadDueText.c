@@ -30,9 +30,6 @@ int hst_ReadDueText(int date_text, char* textOut)
 		if (diff == 1) {
 			result = 1;
 			hst_ParseText_Real((int) textOut, hst_HistoryTextCursor + 1);
-			if (*textOut == 0) {
-				result = 6;
-			}
 		}
 		else {
 			if (diff <= 1) {
@@ -40,6 +37,9 @@ int hst_ReadDueText(int date_text, char* textOut)
 				continue;
 			}
 			result = 0;
+		}
+		if (diff == 1 && *textOut == 0) {
+			result = 6;
 		}
 		hst_HistoryTextCursor += 3;
 		if (hst_HistoryTextSize < hst_HistoryTextCursor) {

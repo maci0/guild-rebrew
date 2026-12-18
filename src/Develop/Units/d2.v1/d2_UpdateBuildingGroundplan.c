@@ -224,9 +224,9 @@ void d2_UpdateBuildingGroundplan(unsigned int inputFlags)
 					if (d2_InteriorBuilding) {
 						v7 = 0;
 						v8 = 0;
-						v9 = 0;
-						bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *d2_InteriorBuilding];
 						v8 = 0;
+						bp = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned char) *d2_InteriorBuilding];
+						v9 = 0;
 						v9 = 0;
 						for (v7 = 0; v7 < 0x40; v7++) {
 							if (bp->components[v7] != 0xffff) {
