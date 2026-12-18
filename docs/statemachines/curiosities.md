@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (60)
+## Bugs (69)
 
 ### Loans the computer can never get
 
@@ -382,6 +382,60 @@ The panel records its opening tick and activity. Each update rebuilds the statis
 
 Machine: [Alchemist contract (workshop) dialog](machines/ui/ui-d2-alchemistry-workshop-dialog.md) · Evidence: `GOLDTL 0x00585910`, `d2_RunAlchemistryWorkshopDialog.c:114`, `d2_RunAlchemistryWorkshopDialog.c:240` · Basis: byte-verified C source
 
+### A missing town-to-town cart trips a breakpoint
+
+The second-leg handler searches for the cart in the transporter’s container and then outside it. If both searches fail, the handler reaches an INT3 instruction.
+
+Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) · Evidence: `GOLDTL 0x0055e1eb`, `GOLDTL 0x0055e1f7`, `GOLDTL 0x0055e475` · Basis: read in the shipped program's code
+
+### Later NPCs inherit earlier action-flag rolls
+
+The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.
+
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x00495890`, `ai_RollNpcActionFlags.c:19`, `ai_RollNpcActionFlags.c:24`, `gm_RunRoundUpdate.c:231` · Basis: byte-verified C source
+
+### An existing church service can suppress later services
+
+The city scans churches for an existing service action. Once it finds one, it keeps the found flag set for the rest of the scan, so later churches without a service receive no new action in that pass.
+
+Machine: [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) · Evidence: `GOLDTL 0x005471c0`, `he_EnsureCityBuilding0x2bActions.c:43`, `he_EnsureCityBuilding0x2bActions.c:49` · Basis: byte-verified C source
+
+### The bank can receive two notices for one missing borrower
+
+When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.
+
+Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit.c:55`, `he_RunKredit.c:145` · Basis: byte-verified C source
+
+### The first illness writes into the fourth illness slot
+
+The random affliction routine checks the first illness slot when building its list of candidates. When that illness is selected, it writes the severity into the fourth slot, leaving the first eligible for selection again.
+
+Machine: [Entity defect levels](machines/game-rules/entity-defect-flags.md) · Evidence: `GOLDTL 0x005086f0`, `gm_ApplyRandomAffliction.c:45`, `gm_ApplyRandomAffliction.c:83` · Basis: byte-verified C source
+
+### The last law counts twice in the city’s justice rating
+
+The justice calculation sums seven weighted law values. It returns that sum plus the last weighted value again.
+
+Machine: [Buildings, goods and the market](machines/game-rules/map-game-rules-economy.md) · Evidence: `GOLDTL 0x004fc520`, `gm_GetLiteracyRate.c:15`, `gm_GetLiteracyRate.c:20` · Basis: byte-verified C source
+
+### A cancelled building aura keeps running after it frees its action
+
+State -1 or -2 frees and clears the aura record. The handler continues with the cleared building ID and can queue a second cancellation when its lookup fails.
+
+Machine: [Action 0x90 fog of horror pulses](machines/actions/action-0x90-building-aura.md) · Evidence: `GOLDTL 0x0057ad50`, `GOLDTL 0x00546190`, `he_RunAction0x90.c:19`, `he_RunAction0x90.c:27`, `he_FreeAction.c:65` · Basis: byte-verified C source
+
+### The stench curse can improve a commoner’s standing
+
+For a target without an office in the ordinary non-player branch, the curse raises favour with a random office tier by 20 to 35. The officeholder and player branches subtract favour.
+
+Machine: [Zigeuner effect dispatch (he_DispatchZigeunerEvent)](machines/actions/action-zigeuner-event-dispatch.md) · Evidence: `GOLDTL 0x0057c020`, `he_ApplyZigeunerFavorPenalty.c:32`, `he_ApplyZigeunerFavorPenalty.c:36` · Basis: byte-verified C source
+
+### A side-change pass targets the entire remaining group
+
+The action adds the remaining pass count to the remaining headcount, then caps the result at the headcount. With passes still to go, the cap is already the full remaining group, so the first pass can flip everyone eligible.
+
+Machine: [Side change of city entities](machines/actions/he-run-side-change.md) · Evidence: `GOLDTL 0x0055a97b`, `GOLDTL 0x0055a98f`, `GOLDTL 0x0055a9a4`, `he_RunSideChange.c:47` · Basis: read in the shipped program's code
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -468,7 +522,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (44)
+## Oddities (53)
 
 ### The host downloads its own savegame
 
@@ -733,4 +787,58 @@ Machine: [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutsce
 The dispatcher sets each matching message action’s due time to now and its state to -1 directly. It does this before the tutorial check and transport request, so the local change can happen even if no order is sent.
 
 Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9df0`, `cm_DispatchCartTransfer.c:47`, `cm_DispatchCartTransfer.c:51` · Basis: byte-verified C source
+
+### The charter can be offered again each round
+
+The title update checks rank, wealth and the availability of the charter office. It sets the charter flag and can notify the player again without checking whether that flag was already set.
+
+Machine: [Title rank advance](machines/game-rules/title-rank-advance.md) · Evidence: `GOLDTL 0x004f6d60`, `gm_AdvanceTitle.c:69`, `gm_AdvanceTitle.c:78` · Basis: byte-verified C source
+
+### The borrower’s interest notice depends on who owns the bank
+
+If the borrower cannot cover the interest, the collection routine can liquidate goods. The loan handler sends its notice to the borrower only if the bank’s owner is a player character.
+
+Machine: [Kredit (loan) action](machines/actions/action-kredit.md) · Evidence: `GOLDTL 0x00564b90`, `he_RunKredit.c:63`, `he_RunKredit.c:68` · Basis: byte-verified C source
+
+### Character allocation sends the item ID as one byte
+
+The allocation packet has a one-byte item field. Item IDs above 255 lose their high bits before the receiver reads them.
+
+Machine: [Command ids 0x40 to 0x5f](machines/commands/cm-command-dispatch-40-5f.md) · Evidence: `GOLDTL 0x004c64b0`, `cm_SendAllocCharacter.c:15`, `cm_SendAllocCharacter.c:27` · Basis: byte-verified C source
+
+### A cart’s departure can roll an unused stop
+
+The town-to-town handler can choose a random transporter stop in the source building and calculate its position. The walk request uses the grid coordinates computed earlier instead of the new position.
+
+Machine: [Transport stepper, Stadt to Stadt (type 3)](machines/actions/he-transport-stadt-stadt.md) · Evidence: `GOLDTL 0x0055e0eb`, `GOLDTL 0x0055e101`, `GOLDTL 0x0055e141`, `he_TransportStadtStadt.c:118` · Basis: read in the shipped program's code
+
+### Daylight transitions draw lamp offsets from the game RNG
+
+When the daylight stage changes, the frame update visits the lamps and draws their offsets from the game’s random-float helper. It chooses a positive offset from 0.3 to 0.9 for one stage and a negative offset in the same range for the other.
+
+Machine: [Daily lamp fade stage](machines/engine3d/d3-daylight-lamp-stage.md) · Evidence: `GOLDTL 0x0052a910`, `GOLDTL 0x0052a960`, `d3_ToggleSceneObjFlag.c:13`, `d3_UpdateDaylightPhase.c:131` · Basis: byte-verified C source
+
+### The mission continuation is picked outside the completion message
+
+The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.
+
+Machine: [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) · Evidence: `GOLDTL 0x004b6425`, `GOLDTL 0x004b643c`, `d2_FinishHistoryMissionDialog.c:92` · Basis: read in the shipped program's code
+
+### The patrol’s caught-offender state travels as zero
+
+The patrol requests state 0x400, but the command sends one byte and the receiver stores zero. The patrol update can recover the caught-offender state from the separate field that holds the offender’s action serial.
+
+Machine: [Streife (patrol) action, kind 0x43 (HE_STREIFE)](machines/actions/he-update-robbery-action.md) · Evidence: `GOLDTL 0x004c5620`, `GOLDTL 0x004c940b`, `GOLDTL 0x004c9414`, `GOLDTL 0x0054da10`, `he_DetectNearbyPatrolAction.c:84`, `he_UpdateRobberyAction.c:84` · Basis: read in the shipped program's code
+
+### A vote round restores the cutscene random seed
+
+The scripted round saves the cutscene generator’s seed at entry and restores it on exit. The round’s draws therefore do not advance the cutscene generator seen by the next caller.
+
+Machine: [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) · Evidence: `GOLDTL 0x004e51da`, `GOLDTL 0x004e595e` · Basis: read in the shipped program's code
+
+### Fine-grid height interpolation can extend into the next cell
+
+The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.
+
+Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3_GetFloorHeight.c:42`, `d3_GetFloorHeight.c:62` · Basis: byte-verified C source
 

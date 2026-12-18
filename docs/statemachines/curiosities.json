@@ -1287,5 +1287,229 @@
       "cm_DispatchCartTransfer.c:51"
     ],
     "basis": "source"
+  },
+  {
+    "title": "A missing town-to-town cart trips a breakpoint",
+    "category": "bug",
+    "machine": "he-transport-stadt-stadt",
+    "text": "The second-leg handler searches for the cart in the transporter’s container and then outside it. If both searches fail, the handler reaches an INT3 instruction.",
+    "evidence": [
+      "GOLDTL 0x0055e1eb",
+      "GOLDTL 0x0055e1f7",
+      "GOLDTL 0x0055e475"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Later NPCs inherit earlier action-flag rolls",
+    "category": "bug",
+    "machine": "round-update",
+    "text": "The round update initializes the mask once before visiting type-3 NPCs. Each NPC can add flags to the mask, and the next NPC starts with all the flags already set.",
+    "evidence": [
+      "GOLDTL 0x00495890",
+      "ai_RollNpcActionFlags.c:19",
+      "ai_RollNpcActionFlags.c:24",
+      "gm_RunRoundUpdate.c:231"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "An existing church service can suppress later services",
+    "category": "bug",
+    "machine": "action-predigt",
+    "text": "The city scans churches for an existing service action. Once it finds one, it keeps the found flag set for the rest of the scan, so later churches without a service receive no new action in that pass.",
+    "evidence": [
+      "GOLDTL 0x005471c0",
+      "he_EnsureCityBuilding0x2bActions.c:43",
+      "he_EnsureCityBuilding0x2bActions.c:49"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The charter can be offered again each round",
+    "category": "odd",
+    "machine": "title-rank-advance",
+    "text": "The title update checks rank, wealth and the availability of the charter office. It sets the charter flag and can notify the player again without checking whether that flag was already set.",
+    "evidence": [
+      "GOLDTL 0x004f6d60",
+      "gm_AdvanceTitle.c:69",
+      "gm_AdvanceTitle.c:78"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The bank can receive two notices for one missing borrower",
+    "category": "bug",
+    "machine": "action-kredit",
+    "text": "When the interest update finds that the borrower is missing, it notifies the bank owner and queues state -1. On the next run the cleanup branch posts the same notice if the borrower is still missing, then frees the loan.",
+    "evidence": [
+      "GOLDTL 0x00564b90",
+      "he_RunKredit.c:55",
+      "he_RunKredit.c:145"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The borrower’s interest notice depends on who owns the bank",
+    "category": "odd",
+    "machine": "action-kredit",
+    "text": "If the borrower cannot cover the interest, the collection routine can liquidate goods. The loan handler sends its notice to the borrower only if the bank’s owner is a player character.",
+    "evidence": [
+      "GOLDTL 0x00564b90",
+      "he_RunKredit.c:63",
+      "he_RunKredit.c:68"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The first illness writes into the fourth illness slot",
+    "category": "bug",
+    "machine": "entity-defect-flags",
+    "text": "The random affliction routine checks the first illness slot when building its list of candidates. When that illness is selected, it writes the severity into the fourth slot, leaving the first eligible for selection again.",
+    "evidence": [
+      "GOLDTL 0x005086f0",
+      "gm_ApplyRandomAffliction.c:45",
+      "gm_ApplyRandomAffliction.c:83"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The last law counts twice in the city’s justice rating",
+    "category": "bug",
+    "machine": "map-game-rules-economy",
+    "text": "The justice calculation sums seven weighted law values. It returns that sum plus the last weighted value again.",
+    "evidence": [
+      "GOLDTL 0x004fc520",
+      "gm_GetLiteracyRate.c:15",
+      "gm_GetLiteracyRate.c:20"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Character allocation sends the item ID as one byte",
+    "category": "odd",
+    "machine": "cm-command-dispatch-40-5f",
+    "text": "The allocation packet has a one-byte item field. Item IDs above 255 lose their high bits before the receiver reads them.",
+    "evidence": [
+      "GOLDTL 0x004c64b0",
+      "cm_SendAllocCharacter.c:15",
+      "cm_SendAllocCharacter.c:27"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A cancelled building aura keeps running after it frees its action",
+    "category": "bug",
+    "machine": "action-0x90-building-aura",
+    "text": "State -1 or -2 frees and clears the aura record. The handler continues with the cleared building ID and can queue a second cancellation when its lookup fails.",
+    "evidence": [
+      "GOLDTL 0x0057ad50",
+      "GOLDTL 0x00546190",
+      "he_RunAction0x90.c:19",
+      "he_RunAction0x90.c:27",
+      "he_FreeAction.c:65"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The stench curse can improve a commoner’s standing",
+    "category": "bug",
+    "machine": "action-zigeuner-event-dispatch",
+    "text": "For a target without an office in the ordinary non-player branch, the curse raises favour with a random office tier by 20 to 35. The officeholder and player branches subtract favour.",
+    "evidence": [
+      "GOLDTL 0x0057c020",
+      "he_ApplyZigeunerFavorPenalty.c:32",
+      "he_ApplyZigeunerFavorPenalty.c:36"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A cart’s departure can roll an unused stop",
+    "category": "odd",
+    "machine": "he-transport-stadt-stadt",
+    "text": "The town-to-town handler can choose a random transporter stop in the source building and calculate its position. The walk request uses the grid coordinates computed earlier instead of the new position.",
+    "evidence": [
+      "GOLDTL 0x0055e0eb",
+      "GOLDTL 0x0055e101",
+      "GOLDTL 0x0055e141",
+      "he_TransportStadtStadt.c:118"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Daylight transitions draw lamp offsets from the game RNG",
+    "category": "odd",
+    "machine": "d3-daylight-lamp-stage",
+    "text": "When the daylight stage changes, the frame update visits the lamps and draws their offsets from the game’s random-float helper. It chooses a positive offset from 0.3 to 0.9 for one stage and a negative offset in the same range for the other.",
+    "evidence": [
+      "GOLDTL 0x0052a910",
+      "GOLDTL 0x0052a960",
+      "d3_ToggleSceneObjFlag.c:13",
+      "d3_UpdateDaylightPhase.c:131"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The mission continuation is picked outside the completion message",
+    "category": "odd",
+    "machine": "ui-d2-finish-history-mission-dialog",
+    "text": "The history mission dialog clears the completed mission and allocates the selected continuation on the local machine. Its follow-up system message carries the player ID and a stop flag, so that message alone does not identify the selected continuation.",
+    "evidence": [
+      "GOLDTL 0x004b6425",
+      "GOLDTL 0x004b643c",
+      "d2_FinishHistoryMissionDialog.c:92"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The patrol’s caught-offender state travels as zero",
+    "category": "odd",
+    "machine": "he-update-robbery-action",
+    "text": "The patrol requests state 0x400, but the command sends one byte and the receiver stores zero. The patrol update can recover the caught-offender state from the separate field that holds the offender’s action serial.",
+    "evidence": [
+      "GOLDTL 0x004c5620",
+      "GOLDTL 0x004c940b",
+      "GOLDTL 0x004c9414",
+      "GOLDTL 0x0054da10",
+      "he_DetectNearbyPatrolAction.c:84",
+      "he_UpdateRobberyAction.c:84"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A vote round restores the cutscene random seed",
+    "category": "odd",
+    "machine": "cut-combat-turn-round",
+    "text": "The scripted round saves the cutscene generator’s seed at entry and restores it on exit. The round’s draws therefore do not advance the cutscene generator seen by the next caller.",
+    "evidence": [
+      "GOLDTL 0x004e51da",
+      "GOLDTL 0x004e595e"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A side-change pass targets the entire remaining group",
+    "category": "bug",
+    "machine": "he-run-side-change",
+    "text": "The action adds the remaining pass count to the remaining headcount, then caps the result at the headcount. With passes still to go, the cap is already the full remaining group, so the first pass can flip everyone eligible.",
+    "evidence": [
+      "GOLDTL 0x0055a97b",
+      "GOLDTL 0x0055a98f",
+      "GOLDTL 0x0055a9a4",
+      "he_RunSideChange.c:47"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Fine-grid height interpolation can extend into the next cell",
+    "category": "odd",
+    "machine": "map-engine3d-terrain",
+    "text": "The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.",
+    "evidence": [
+      "GOLDTL 0x00441720",
+      "d3_GetFloorHeight.c:42",
+      "d3_GetFloorHeight.c:62"
+    ],
+    "basis": "source"
   }
 ]
