@@ -175800,13 +175800,14 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00437bc0"]
 size = 796
 status = "SIZE_MISMATCH"
-updated_by = "rehome"
-updated_at = "2026-11-30T10:22:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:44:54+00:00"
 file = "src/Develop/Units/d3/d3_view_frustum.c"
 symbol = "_d3_UpdateViewFrustum"
 kind = "FUNCTION"
 name = "d3_UpdateViewFrustum"
 similarity = 95.757575
+blocker = "C compiles to 792 bytes against native 796; 137 structural and 6 register differences, first at +0x82 (native `fld st(0)`, ours `fst dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDTL.0x00437bc0".verification]
 source_hash = "f1858902c6dc6078c27d849fb8348deb36137cc1a342a15a769e127c6402e798"
@@ -263909,13 +263910,14 @@ measured_at = "2026-12-12T00:55:27+00:00"
 ["GOLDTL.0x0052df40"]
 size = 780
 status = "NEAR_MATCHING"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:44:57+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowBuildingInfoPanel.c"
 symbol = "_d2_ShowBuildingInfoPanel"
 kind = "FUNCTION"
 name = "d2_ShowBuildingInfoPanel"
 similarity = 99.590163
+blocker = "Native stores -1 to d2_InfoPanelInventoryBtnId in the non-transport branch where the C stores 1; written as -1, MSVC folds the store into the register that already holds -1 and the function grows by 52 bytes (NEAR_MATCHING to SIZE_MISMATCH), so the C keeps 1. Every other instruction matches."
 
 ["GOLDTL.0x0052df40".verification]
 source_hash = "0d76da369985fbd1a82e6f99eca4a8cc3a357d4507fcccf9413c2d9dd7f2a47b"
@@ -632078,10 +632080,10 @@ name = "ls_LoadCharacter"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave_c/ls_LoadCharacter.c"
 symbol = "_ls_LoadCharacter"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:44:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1909 bytes against native 1915; 346 structural and 2 register differences, first at +0x28 (native `mov dword ptr [esp + 0x34], eax`, ours `mov dword ptr [esp + 0x30], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 95.961227
 
 ["GOLDTL.0x005238c0".verification]
@@ -637998,13 +638000,13 @@ kind = "FUNCTION"
 size = 1276
 note = "Goal73 native-only role: Resource lookup/cache entry: four arguments (name pointer, full four-byte style, low-byte flags/control), resource-pointer/NULL result. Original names unknown. Complete native frame, branches, calls, ownership and narrow flag/control forwarding review in .scratch/goal73/terrain-services/manifest.json, interfaces.json and REPORT.md. Seven existing source files retain incompatible declarations; no canonical cutover is claimed. Original identifier and TU unknown; keep address label. No source, symbol, status, verification, selected provider or storage owner is registered. Library misses remain inconclusive; no new matched bytes."
 name = "d3_LoadOrReuseTexture"
-updated_by = "test"
-updated_at = "2026-12-03T06:32:36+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:01+00:00"
 file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 symbol = "_d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Stack slot layout: same size, locals at different frame offsets (9 structural, 2 register differences), first at +0x63 (native `mov dword ptr [ebp - 0x14], esi`, ours `mov dword ptr [ebp - 0x1c], esi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.722567
 
 ["GOLDTL.0x0045c5b0".verification]
@@ -652026,10 +652028,10 @@ file = "src/Develop/Units/d2.v1/d2_SetElementScale.c"
 symbol = "_d2_SetElementScale"
 name = "d2_SetElementScale"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-08T00:15:11+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:04+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x4b (native `sub eax, esi`, ours `mov edi, dword ptr [esp + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.550724
 
 ["GOLDTL.0x00472680".verification]
@@ -660774,10 +660776,10 @@ file = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 symbol = "_d3_ComputeYawToTarget"
 name = "d3_ComputeYawToTarget"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-04T03:18:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:06+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x136 (native `fld dword ptr [esp + 0x20]`, ours `fld dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.959183
 
 ["GOLDTL.0x00444700".verification]
@@ -662841,10 +662843,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c"
 symbol = "_gm_BindBuildingSceneObjects"
 name = "gm_BindBuildingSceneObjects"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T01:27:06+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:09+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x2d (native `movsx ecx, byte ptr [ebp + 0x4b]`, ours `and eax, 0xffffff`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.058252
 
 ["GOLDTL.0x005109f0".verification]
@@ -664149,10 +664151,10 @@ file = "src/Develop/Units/d2.v1/d2_ComputeShapeSheetSizes.c"
 symbol = "_d2_ComputeShapeSheetSizes"
 name = "d2_ComputeShapeSheetSizes"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:11+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Register allocation: same instructions, 3 differ only in register choice, first at +0x16b (native `mov eax, dword ptr [esp + 0x54]`, ours `mov ecx, dword ptr [esp + 0x54]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.0
 
 ["GOLDTL.0x0047a570".verification]
@@ -664477,10 +664479,10 @@ file = "src/Develop/Units/d2.v1/d2_RunSeanceAction.c"
 symbol = "_d2_RunSeanceAction"
 name = "d2_RunSeanceAction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:30:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:14+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x4e (native `mov dword ptr [esp + 0x84], esi`, ours `mov dword ptr [esp + 0x88], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.461538
 
 ["GOLDTL.0x0058ee70".verification]
@@ -664573,10 +664575,10 @@ file = "src/Develop/Units/d3/d3_UpdateScene.c"
 symbol = "_d3_UpdateScene"
 name = "d3_UpdateScene"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-04T04:43:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:16+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 6 instructions differ in order or operands and 1 only in register choice, first at +0x104 (native `mov ecx, ebx`, ours `mov esi, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.747967
 
 ["GOLDTL.0x0043b170".verification]
@@ -664833,10 +664835,10 @@ file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 symbol = "_msx_OpenDigOutput"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:19+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 1 instruction differs in order or operands and 0 only in register choice, first at +0x25 (native `jl 0xa2`, ours `js 0xa2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.285714
 
 ["GOLDTL.0x0042a120".verification]
@@ -664878,10 +664880,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
 symbol = "_ai_StartGrabpflege"
 name = "ai_StartGrabpflege"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:21+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x16d (native `mov eax, dword ptr [ebp]`, ours `mov word ptr [esp + 0x48], dx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.212598
 
 ["GOLDTL.0x004831f0".verification]
@@ -665471,10 +665473,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ValidateOfficeApplication"
 name = "amt_ValidateOfficeApplication"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:52:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:24+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 426 bytes against native 425; 39 structural and 2 register differences, first at +0x74 (native `je 0x162`, ours `je 0x163`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 95.27559
 
 ["GOLDTL.0x004e7ff0".verification]
@@ -666124,10 +666126,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateWindowScroll.c"
 symbol = "_d2_UpdateWindowScroll"
 name = "d2_UpdateWindowScroll"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-07T23:42:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:26+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 3 instructions differ in order or operands and 1 only in register choice, first at +0x12f (native `movsx ebx, al`, ours `mov al, byte ptr [esi + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.825396
 
 ["GOLDTL.0x0046c310".verification]
@@ -668475,10 +668477,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_SendAction0x8f.c"
 symbol = "_ai_SendAction0x8f"
 name = "ai_SendAction0x8f"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T14:14:17+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:28+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 8 instructions differ in order or operands and 1 only in register choice, first at +0x1a8 (native `mov dl, byte ptr [esi - 0xf8]`, ours `mov dword ptr [esp + 0x6c], 2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.4539
 
 ["GOLDTL.0x00488e10".verification]
@@ -668700,10 +668702,10 @@ file = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 symbol = "_init_BuildObjectProducerTables"
 name = "init_BuildObjectProducerTables"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:31+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x30 (native `mov dword ptr [esp + 0x10], edx`, ours `mov dword ptr [0x8f94a0], 0x2f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.183098
 
 ["GOLDTL.0x00500e40".verification]
@@ -669232,10 +669234,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_CalcWorkMinutesBetween.c"
 symbol = "_gm_CalcWorkMinutesBetween"
 name = "gm_CalcWorkMinutesBetween"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:33+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x11f (native `mov dword ptr [esp + 0x24], edx`, ours `mov dword ptr [esp + 0x28], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.75
 
 ["GOLDTL.0x0050cad0".verification]
@@ -669578,10 +669580,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_CollectEntityCrimesByGroup.c"
 symbol = "_gm_CollectEntityCrimesByGroup"
 name = "gm_CollectEntityCrimesByGroup"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:36:07+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:36+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 116 instructions differ in order or operands and 6 only in register choice, first at +0x75 (native `lea eax, [eax*4 + gm_EntitySlotTable]`, ours `cmp dword ptr [esi - 4], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 95.145631
 
 ["GOLDTL.0x004f61c0".verification]
@@ -670964,10 +670966,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunSideChange.c"
 symbol = "_he_RunSideChange"
 name = "he_RunSideChange"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:43:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:38+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 20 instructions differ in order or operands and 1 only in register choice, first at +0x43 (native `mov dword ptr [esp + 0x24], eax`, ours `jle 0x209`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 95.625
 moved_from = "src/Develop/DieGildeAddOn/game/he_RunAction0x81.c"
 
@@ -671302,10 +671304,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_FindMissingBuildingUpgrade.c"
 symbol = "_ai_FindMissingBuildingUpgrade"
 name = "ai_FindMissingBuildingUpgrade"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T14:16:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 155 instructions differ in order or operands and 3 only in register choice, first at +0x25 (native `lea esi, [esi + eax*4]`, ours `mov cl, byte ptr [esi + eax*4 + 0x22]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.986301
 
 ["GOLDTL.0x004a4fb0".verification]
@@ -672040,10 +672042,10 @@ file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 symbol = "_d3_LoadObjectFile"
 name = "d3_LoadObjectFile"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T01:11:36+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:43+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x2f (native `je 0x103`, ours `je 0x118`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 100.0
 
 ["GOLDTL.0x004488e0".verification]
@@ -672305,10 +672307,10 @@ file = "src/Develop/Units/d2.v1/d2_GetResourceKind.c"
 symbol = "_d2_LoadResourceFile"
 name = "d2_LoadResourceFile"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-13T08:48:47+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 531 bytes against native 525; 48 structural and 2 register differences, first at +0x148 (native `jne 0x1d8`, ours `jne 0x1de`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.358974
 
 ["GOLDTL.0x00473400".verification]
@@ -672894,10 +672896,10 @@ file = "src/Develop/Units/d2.v1/d2_BlitRgb24ShapeToSurface.c"
 symbol = "_d2_BlitRgb24ShapeToSurface"
 name = "d2_BlitRgb24ShapeToSurface"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:48+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Instruction scheduling: same instructions and size, 2 in a different order, first at +0x13f (native `mov eax, dword ptr [esp + 0x10]`, ours `mov edx, dword ptr [esp + 0x92c]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.453551
 
 ["GOLDTL.0x0047a990".verification]
@@ -673567,10 +673569,10 @@ file = "src/Develop/Units/d3/d3_UpdateLensFlareParticles.c"
 symbol = "_d3_UpdateLensFlareParticles"
 name = "d3_UpdateLensFlareParticles"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T11:05:42+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:50+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 14 instructions differ in order or operands and 0 only in register choice, first at +0xcc (native `fmul dword ptr [flt_inv_32767]`, ours `fmul dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.468354
 
 ["GOLDTL.0x004172e0".verification]
@@ -673931,10 +673933,10 @@ file = "src/Develop/Units/d2.v1/d2_FlushQueuedQuads.c"
 symbol = "_d2_FlushQueuedQuads"
 name = "d2_FlushQueuedQuads"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:53+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 14 instructions differ in order or operands and 1 only in register choice, first at +0x0 (native `sub esp, 0x1c`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.354166
 
 ["GOLDTL.0x0047c560".verification]
@@ -675397,10 +675399,10 @@ file = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 symbol = "_d3_UpdateSunRays"
 name = "d3_UpdateSunRays"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T16:09:50+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 627 bytes against native 626; 33 structural and 0 register differences, first at +0xd (native `je 0x26c`, ours `je 0x26d`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.404761
 
 ["GOLDTL.0x00418860".verification]
@@ -677393,10 +677395,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 symbol = "_he_RunEntfuehrungHostage"
 name = "he_RunEntfuehrungHostage"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:45:58+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.553571
 
 ["GOLDTL.0x00569760".verification]
@@ -679298,10 +679300,10 @@ file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveFiguresAndAnimQueue.c"
 symbol = "_ls_SaveFiguresAndAnimQueue"
 name = "ls_SaveFiguresAndAnimQueue"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:16:44+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 839 bytes against native 843; 264 structural and 9 register differences, first at +0xd (native `mov dword ptr [esp + 4], ecx`, ours `cmp dword ptr [eax], 0`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.551724
 
 ["GOLDTL.0x0051ffc0".verification]
@@ -681507,10 +681509,10 @@ file = "src/Develop/Units/d3/d3_UpdateFloorVisibility.c"
 symbol = "_d3_UpdateFloorVisibility"
 name = "d3_UpdateFloorVisibility"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:02+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 5 instructions differ in order or operands and 5 only in register choice, first at +0x23 (native `push edi`, ours `fld st(2)`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.752808
 
 ["GOLDTL.0x00441050".verification]
@@ -682339,10 +682341,10 @@ file = "src/Develop/DieGildeAddOn/game/he_ProcessTradeCartRoute.c"
 symbol = "_he_ProcessTradeCartRoute"
 name = "he_ProcessTradeCartRoute"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:05+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x24f (native `mov ecx, dword ptr [_g_current_year]`, ours `mov eax, dword ptr [ebx + 4]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.601941
 
 ["GOLDTL.0x005705a0".verification]
@@ -683240,10 +683242,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_MatchesTargetFilter.c"
 symbol = "_gm_MatchesTargetFilter"
 name = "gm_MatchesTargetFilter"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 973 bytes against native 982; 95 structural and 3 register differences, first at +0xd (native `je 0x3bc`, ours `je 0x3c6`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.101449
 
 ["GOLDTL.0x005cf720".verification]
@@ -687700,10 +687702,10 @@ file = "src/Develop/DieGildeAddOn/loadsave/ls_SaveRenderSlots.c"
 symbol = "_ls_SaveRenderSlots"
 name = "ls_SaveRenderSlots"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:10+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1163 bytes against native 1157; 304 structural and 0 register differences, first at +0x114 (native `mov edi, 0x7731f0`, ours `mov edi, 0`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.88304
 
 ["GOLDTL.0x004ef2e0".verification]
@@ -690573,10 +690575,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c"
 symbol = "_d2_UpdateBuildingGroundplan"
 name = "d2_UpdateBuildingGroundplan"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:58:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:12+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1295 bytes against native 1305; 207 structural and 4 register differences, first at +0x151 (native `jmp 0x504`, ours `jmp 0x4fa`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.019607
 
 ["GOLDTL.0x005279f0".verification]
@@ -692524,10 +692526,10 @@ file = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
 symbol = "_d3_CreateSmokeEmitter"
 name = "d3_CreateSmokeEmitter"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-10T17:48:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:14+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x1cd (native `mov ecx, eax`, ours `mov edx, dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.701298
 
 ["GOLDTL.0x00418000".verification]
@@ -692861,10 +692863,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartWohnsitzBauen.c"
 symbol = "_ai_StartWohnsitzBauen"
 name = "ai_StartWohnsitzBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1448 bytes against native 1446; 138 structural and 15 register differences, first at +0x364 (native `jge 0x57d`, ours `jge 0x57f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.507462
 
 ["GOLDTL.0x00497ec0".verification]
@@ -695160,10 +695162,10 @@ file = "src/Develop/Units/d2.v1/d2_RunOfficeListDialog.c"
 symbol = "_d2_RunOfficeListDialog"
 name = "d2_RunOfficeListDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:19+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1650 bytes against native 1655; 428 structural and 3 register differences, first at +0x1b (native `mov dword ptr [esp + 0x1c], ebx`, ours `mov dword ptr [esp + 0x28], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.59519
 
 ["GOLDTL.0x005cadc0".verification]
@@ -695273,10 +695275,10 @@ file = "src/Develop/Units/d2.v1/d2_RunRoomUpgradeDialog.c"
 symbol = "_d2_RunRoomUpgradeDialog"
 name = "d2_RunRoomUpgradeDialog"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:23+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:22+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 16 instructions differ in order or operands and 0 only in register choice, first at +0x1eb (native `lea esi, [esp + 0x13c]`, ours `mov dword ptr [esp + 0x20], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.971193
 
 ["GOLDTL.0x005c2a40".verification]
@@ -697023,10 +697025,10 @@ file = "src/Develop/Units/d2.v1/d2_RunChoosePlayerDialog.c"
 symbol = "_d2_RunChoosePlayerDialog"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:24+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 1910 bytes against native 1936; 362 structural and 4 register differences, first at +0x32 (native `mov dword ptr [esp + 0x38], edi`, ours `mov dword ptr [esp + 0x3c], edi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 94.552169
 
 ["GOLDTL.0x0053d490".verification]
@@ -698862,10 +698864,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c"
 symbol = "_d2_UpdateDependencyDiagram"
 name = "d2_UpdateDependencyDiagram"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:39:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:27+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 2257 bytes against native 2251; 15 structural and 0 register differences, first at +0x88a (native `add edi, 0x52`, ours `mov dword ptr [esp + 0x1c], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.618611
 
 ["GOLDTL.0x0050ee80".verification]
@@ -702479,10 +702481,10 @@ file = "src/Develop/DieGildeAddOn/game/main_RunGameLoop.c"
 symbol = "_main_RunGameLoop"
 name = "main_RunGameLoop"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:46:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:29+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 152 instructions differ in order or operands and 5 only in register choice, first at +0x78a (native `jne 0xe29`, ours `jne 0xe21`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.683786
 
 ["GOLDTL.0x005438c0".verification]
@@ -702524,10 +702526,10 @@ file = "src/Develop/Units/d2.v1/d2_ChooseCharacterModel.c"
 symbol = "_d2_ChooseCharacterModel"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:32:16+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "C compiles to 3785 bytes against native 3759; 64 structural and 0 register differences, first at +0xc6b (native `je 0xe83`, ours `je 0xe9d`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.405155
 
 ["GOLDTL.0x0053b6b0".verification]
@@ -734720,14 +734722,15 @@ measured_at = "2026-10-22T08:35:52+00:00"
 ["GOLD.0x0041b189".binding_history.replacement]
 ["GOLD.0x004c62a0"]
 size = 123
-updated_by = "test"
-updated_at = "2026-12-02T21:11:17+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:34+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_SendSetObjektRoute.c"
 name = "cm_SendSetObjektRoute"
 symbol = "_cm_SendSetObjektRoute"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 97.560975
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x40 (native `mov ecx, 0x10`, ours `mov esi, ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x004c62a0".verification]
 source_hash = "99ef38fb75901a5729677754772c57f3ffbf8777a45f59c3187d94fe842cf42f"
@@ -755653,14 +755656,15 @@ name = "ceil"
 kind = "LIBRARY"
 ["GOLD.0x005a6cc0"]
 size = 207
-updated_by = "verify"
-updated_at = "2026-12-12T00:56:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_ProjectMapCoordToScreen.c"
 name = "d2_ProjectMapCoordToScreen"
 symbol = "_d2_ProjectMapCoordToScreen"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 96.551724
+blocker = "C compiles to 211 bytes against native 207; 45 structural and 2 register differences, first at +0x24 (native `fisubr dword ptr [ecx + 0xc]`, ours `fild dword ptr [ecx + 0xc]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x005a6cc0".verification]
 source_hash = "7c9d7cd31c4f6b4cb42e4619c167336de0da44d8d11c119227f856db38be4af1"
@@ -756413,14 +756417,15 @@ changed_at = "2026-12-09T23:52:08.060912+00:00"
 updated_by = "test"
 ["GOLD.0x0045f780"]
 size = 193
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:42+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:39+00:00"
 file = "src/Develop/Units/d3/d3_InitSurfaceCache.c"
 name = "d3_EvictOrCacheSurface"
 symbol = "_d3_EvictOrCacheSurface"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 96.0
+blocker = "Same size: 5 instructions differ in order or operands and 0 only in register choice, first at +0xb (native `mov edx, dword ptr [d3_CurrentTick]`, ours `cmp eax, ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0045f780".verification]
 source_hash = "1c05c40d6eba00e6fcea29a395e3c9732a82249bb5ec06c660a961977d9e5c46"
@@ -762259,14 +762264,15 @@ symbol = "_gv_UpdateGraveCondition"
 kind = "FUNCTION"
 ["GOLD.0x00479cf0"]
 size = 230
-updated_by = "verify"
-updated_at = "2026-12-08T17:53:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:41+00:00"
 file = "src/Develop/Units/d2.v1/shp_BuildLightTable.c"
 name = "shp_BuildLightTable"
 symbol = "_shp_BuildLightTable"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 97.986577
+blocker = "C compiles to 247 bytes against native 230; 19 structural and 2 register differences, first at +0x2b (native `je 0xdf`, ours `je 0xf0`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00479cf0".verification]
 source_hash = "3c1c7127b6ae5e9387d2f379469859e63a253dfcd6e8f5c69dd4fdf2867b16bc"
@@ -769390,14 +769396,15 @@ measured_at = "2026-10-22T08:35:53+00:00"
 ["GOLD.0x0045e04f".binding_history.replacement]
 ["GOLD.0x00475720"]
 size = 275
-updated_by = "rehome"
-updated_at = "2026-12-02T02:34:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:44+00:00"
 file = "src/Develop/Units/d2.v1/d2_form_controls.c"
 name = "d2_CenterWindow"
 symbol = "_d2_CenterWindow"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 95.294117
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x42 (native `fld st(1)`, ours `fld dword ptr [d2_UiCenterScale]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00475720".verification]
 source_hash = "95c1006537ed6936f7857838ae67a2b918dc57f21f5072ae50401cf50514adaf"
@@ -778453,14 +778460,15 @@ changed_at = "2026-12-16T11:05:53.613684+00:00"
 updated_by = "test"
 ["GOLD.0x00448ac0"]
 size = 347
-updated_by = "test"
-updated_at = "2026-12-04T03:18:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:46+00:00"
 file = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 name = "d3_ComputeYawToTarget"
 symbol = "_d3_ComputeYawToTarget"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 97.959183
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x136 (native `fld dword ptr [esp + 0x20]`, ours `fld dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00448ac0".verification]
 source_hash = "0652ca90f40092ec7fa5ea69421dc8a0c4ccace7172dfe68f2d606270026c192"
@@ -789390,14 +789398,15 @@ changed_at = "2026-12-03T10:23:19.927966+00:00"
 updated_by = "test"
 ["GOLD.0x005868d0"]
 size = 419
-updated_by = "test"
-updated_at = "2026-12-03T06:43:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:48+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunSeanceAction.c"
 name = "d2_RunSeanceAction"
 symbol = "_d2_RunSeanceAction"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.461538
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x4e (native `mov dword ptr [esp + 0x84], esi`, ours `mov dword ptr [esp + 0x88], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x005868d0".verification]
 source_hash = "ede05f515d6f3d473982265d82b3c1deb6525868d0c424e27a2f2f2931c8593c"
@@ -789592,14 +789601,14 @@ changed_at = "2026-12-02T22:42:49.102966+00:00"
 updated_by = "test"
 ["GOLD.0x0043e4d0"]
 size = 424
-updated_by = "test"
-updated_at = "2026-12-17T15:44:07+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:51+00:00"
 file = "src/Develop/Units/d3/d3_UpdateScene.c"
 name = "d3_UpdateScene"
 symbol = "_d3_UpdateScene"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 6 instructions differ in order or operands and 1 only in register choice, first at +0x104 (native `mov ecx, ebx`, ours `mov esi, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 96.747967
 
 ["GOLD.0x0043e4d0".verification]
@@ -790071,14 +790080,15 @@ symbol = "_d2_DrawFieldSliderPopup"
 kind = "FUNCTION"
 ["GOLD.0x0043ff90"]
 size = 427
-updated_by = "verify"
-updated_at = "2026-12-02T02:48:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:53+00:00"
 file = "src/Develop/Units/d3/d3_DestroyFloor.c"
 name = "d3_DestroyFloor"
 symbol = "_d3_DestroyFloor"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 98.648648
+blocker = "C compiles to 430 bytes against native 427; 17 structural and 0 register differences, first at +0x12f (native `je 0x179`, ours `je 0x17c`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0043ff90".verification]
 source_hash = "40f94f423073527c1116817785c671e3be67938ab3304c181ecd4bde8617674f"
@@ -791156,14 +791166,15 @@ symbol = "_d2_CollectDuelOrPruegelCandidates"
 kind = "FUNCTION"
 ["GOLD.0x0042b7c0"]
 size = 423
-updated_by = "test"
-updated_at = "2026-12-17T04:01:35+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:55+00:00"
 file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 name = "msx_OpenDigOutput"
 symbol = "_msx_OpenDigOutput"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.285714
+blocker = "Same size: 1 instruction differs in order or operands and 0 only in register choice, first at +0x25 (native `jl 0xa2`, ours `js 0xa2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0042b7c0".verification]
 source_hash = "e99fac4ff843ebf504751ea06828cd0af225e847bbd462c36835a00c93e3cc0d"
@@ -791298,14 +791309,15 @@ symbol = "_msx_OpenDigOutput"
 kind = "FUNCTION"
 ["GOLD.0x00483d20"]
 size = 426
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:46:58+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartGrabpflege.c"
 name = "ai_StartGrabpflege"
 symbol = "_ai_StartGrabpflege"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.212598
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x16d (native `mov eax, dword ptr [ebp]`, ours `mov word ptr [esp + 0x48], dx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00483d20".verification]
 source_hash = "0ff0bcba8aa5da34ff760dbb9d48ca2e17dfa79dafac197bb2d8fa32c924f230"
@@ -795476,14 +795488,15 @@ changed_at = "2026-12-06T09:07:50.318277+00:00"
 updated_by = "test"
 ["GOLD.0x004d1c20"]
 size = 473
-updated_by = "test"
-updated_at = "2026-12-02T22:09:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:00+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 name = "cut_PlaceCombatTeamAtDummies"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.675496
+blocker = "Same size: 5 instructions differ in order or operands and 0 only in register choice, first at +0x1a1 (native `mov ecx, dword ptr [esi + 0x184]`, ours `fstp dword ptr [esp + 0x44]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x004d1c20".verification]
 source_hash = "fd56fdb3987fbe31e1ae77f6b159a1fc179f16332cb0bba03823c1fc2b91d598"
@@ -800855,14 +800868,15 @@ changed_at = "2026-12-03T00:23:14.782870+00:00"
 updated_by = "test"
 ["GOLD.0x004fe370"]
 size = 508
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:02+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_InitItemBuildingMap.c"
 name = "gm_InitItemBuildingMap"
 symbol = "_gm_InitItemBuildingMap"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 95.774647
+blocker = "Same size: 19 instructions differ in order or operands and 0 only in register choice, first at +0x30 (native `mov dword ptr [esp + 0x10], edx`, ours `mov dword ptr [0x875380], 0x2f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x004fe370".verification]
 source_hash = "8ae04ea736db1bc5177f03aca5687be88b718c540f48755449d3b6eafc6e4333"
@@ -801956,14 +801970,15 @@ changed_at = "2026-12-10T17:41:11.251608+00:00"
 updated_by = "test"
 ["GOLD.0x005096d0"]
 size = 497
-updated_by = "test"
-updated_at = "2026-12-02T23:53:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:05+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_CalcWorkMinutesBetween.c"
 name = "gm_CalcWorkMinutesBetween"
 symbol = "_gm_CalcWorkMinutesBetween"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.75
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x11f (native `mov dword ptr [esp + 0x24], edx`, ours `mov dword ptr [esp + 0x28], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x005096d0".verification]
 source_hash = "0d7af9be67fc37397235c499647da3afa42cee78021e373dd9cbbcd231ced59a"
@@ -809577,14 +809592,15 @@ changed_at = "2026-12-14T21:39:45.788817+00:00"
 updated_by = "test"
 ["GOLD.0x004486e0"]
 size = 547
-updated_by = "verify"
-updated_at = "2026-12-02T02:48:44+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:07+00:00"
 file = "src/Develop/Units/d3/d3_GetObjectScreenRect.c"
 name = "d3_GetObjectScreenRect"
 symbol = "_d3_GetObjectScreenRect"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 99.135446
+blocker = "C compiles to 549 bytes against native 547; 53 structural and 2 register differences, first at +0xc (native `je 0x21a`, ours `je 0x21c`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x004486e0".verification]
 source_hash = "e04997513800dbf150feaa3c6b674835bbbc5116015ba10132bda92a8ad7d622"
@@ -818881,9 +818897,9 @@ file = "src/Develop/Units/d3/d3_UpdateSunRays.c"
 symbol = "_d3_UpdateSunRays"
 name = "d3_UpdateSunRays"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T18:57:36+00:00"
-blocker = "Application code — pending per-function decompilation"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:09+00:00"
+blocker = "C compiles to 627 bytes against native 626; 35 structural and 0 register differences, first at +0xd (native `je 0x26c`, ours `je 0x26d`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 status = "SIZE_MISMATCH"
 similarity = 99.404761
 
@@ -828521,14 +828537,15 @@ symbol = "_gm_SolveBallisticTrajectory"
 kind = "FUNCTION"
 ["GOLD.0x00520340"]
 size = 735
-updated_by = "test"
-updated_at = "2026-12-03T01:17:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:12+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadCommandQueue.c"
 name = "ls_LoadCommandQueue"
 symbol = "_ls_LoadCommandQueue"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.467432
+blocker = "Same size: 52 instructions differ in order or operands and 7 only in register choice, first at +0x157 (native `je 0x8c`, ours `je 0x2bd`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00520340".verification]
 source_hash = "fd5d67746a5392e22c6303b5098ef8595969022718c673e4119cd45c52a103a4"
@@ -828723,14 +828740,15 @@ symbol = "_dd_PresentDrawingBuffer"
 kind = "FUNCTION"
 ["GOLD.0x00561480"]
 size = 723
-updated_by = "test"
-updated_at = "2026-12-03T05:35:47+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:14+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 name = "he_RunEntfuehrungHostage"
 symbol = "_he_RunEntfuehrungHostage"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.553571
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00561480".verification]
 source_hash = "43528ca14809c4d54e840b59f9825b5bed1d5c458834ce9f4a98dd4bf3cea070"
@@ -830170,14 +830188,14 @@ name = "assert"
 kind = "LIBRARY"
 ["GOLD.0x0043dbc0"]
 size = 748
-updated_by = "test"
-updated_at = "2026-12-03T01:24:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:17+00:00"
 file = "src/Develop/Units/d3/d3_InflateObject.c"
 name = "d3_InflateObject"
 symbol = "_d3_InflateObject"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 5 instructions differ in order or operands and 1 only in register choice, first at +0x1b4 (native `mov ecx, dword ptr [eax + 0x10]`, ours `mov ecx, dword ptr [ebp - 0xc]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.015873
 
 ["GOLD.0x0043dbc0".verification]
@@ -834777,14 +834795,15 @@ changed_at = "2026-12-03T04:43:25.346335+00:00"
 updated_by = "test"
 ["GOLD.0x0046c6b0"]
 size = 799
-updated_by = "verify"
-updated_at = "2026-12-02T20:40:18+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:19+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateRadioGroup.c"
 name = "d2_UpdateRadioGroup"
 symbol = "_d2_UpdateRadioGroup"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 98.636363
+blocker = "C compiles to 794 bytes against native 799; 33 structural and 0 register differences, first at +0x23 (native `jle 0x31a`, ours `jle 0x315`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0046c6b0".verification]
 source_hash = "4a4905120dfa0b995aaedd1bbf23debbe7fc5976f27cfa68466addb08c6f1fe3"
@@ -834875,14 +834894,15 @@ symbol = "_d2_UpdateRadioGroup"
 kind = "FUNCTION"
 ["GOLD.0x005288a0"]
 size = 788
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:43+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:22+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowBuildingInfoPanel.c"
 name = "d2_ShowBuildingInfoPanel"
 symbol = "_d2_ShowBuildingInfoPanel"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.595141
+blocker = "Native stores -1 to d2_InfoPanelInventoryBtnId in the non-transport branch where the C stores 1; written as -1, MSVC folds the store into the register that already holds -1 and the function grows by 52 bytes (NEAR_MATCHING to SIZE_MISMATCH), so the C keeps 1. Every other instruction matches."
 
 ["GOLD.0x005288a0".verification]
 source_hash = "0d76da369985fbd1a82e6f99eca4a8cc3a357d4507fcccf9413c2d9dd7f2a47b"
@@ -846654,14 +846674,15 @@ changed_at = "2026-12-13T13:06:42.671348+00:00"
 updated_by = "verify"
 ["GOLD.0x0045c610"]
 size = 928
-updated_by = "test"
-updated_at = "2026-12-17T15:43:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:24+00:00"
 file = "src/Develop/Units/d3/d3_UpdateNodeShadowMap.c"
 name = "d3_UpdateNodeShadowMap"
 symbol = "_d3_UpdateNodeShadowMap"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 95.84775
+blocker = "Same size: 1 instruction differs in order or operands and 11 only in register choice, first at +0x2ff (native `lea eax, [ebp + ebx*8]`, ours `lea eax, [ebp + edx*8]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0045c610".verification]
 source_hash = "5dc8c9529d3a7fbc9b75d3218243d0e7beef6a53a4b8bb63947446c7770d4c8a"
@@ -859659,14 +859680,15 @@ changed_at = "2026-12-17T15:42:35.061432+00:00"
 updated_by = "test"
 ["GOLD.0x005224e0"]
 size = 1286
-updated_by = "verify"
-updated_at = "2026-12-03T00:27:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:26+00:00"
 file = "src/Develop/Units/d2.v1/d2_LoadBuildingGroundplan.c"
 name = "d2_LoadBuildingGroundplan"
 symbol = "_d2_LoadBuildingGroundplan"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 98.543689
+blocker = "C compiles to 1285 bytes against native 1286; 17 structural and 2 register differences, first at +0x97 (native `jne 0x23b`, ours `jne 0x218`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x005224e0".verification]
 source_hash = "875402855447a4e88f45e956a60db2a3252b57d861d2e0db288328d94e10c803"
@@ -864370,14 +864392,15 @@ symbol = "_d3_BuildFloorTileAtlasCoordinates"
 kind = "FUNCTION"
 ["GOLD.0x00416340"]
 size = 527
-updated_by = "test"
-updated_at = "2026-12-10T17:45:52+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:29+00:00"
 file = "src/Develop/Units/d3/d3_CreateSmokeEmitter.c"
 name = "d3_CreateSmokeEmitter"
 symbol = "_d3_CreateSmokeEmitter"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.701298
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x1cd (native `mov ecx, eax`, ours `mov edx, dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00416340".verification]
 source_hash = "3cf7085e433145bd9f673278e83e8469c605059dfcb15f8cb6a3a054f3e1aed1"
@@ -867675,14 +867698,15 @@ changed_at = "2026-12-15T13:56:59.993493+00:00"
 updated_by = "test"
 ["GOLD.0x0052a080"]
 size = 1574
-updated_by = "test"
-updated_at = "2026-12-18T00:48:04+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:31+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c"
 name = "d2_UpdateSelectionPanels"
 symbol = "_d2_UpdateSelectionPanels"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 96.551724
+blocker = "Same size: 114 instructions differ in order or operands and 29 only in register choice, first at +0x15 (native `jne 0x524`, ours `jne 0x523`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0052a080".verification]
 source_hash = "83d1225fd27251276e539de4587ac8b99ab6d82411a0e2d4cee2f7442199cfc6"
@@ -873151,14 +873175,15 @@ symbol = "_d3_PickTextureCoordinates"
 kind = "FUNCTION"
 ["GOLD.0x00482ef0"]
 size = 1937
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:33+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 name = "ai_CalcMeisterRaeuber"
 symbol = "_ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.108734
+blocker = "Stack slot layout: same size, locals at different frame offsets (5 structural, 0 register differences), first at +0x29b (native `mov dword ptr [esp + 0x28], edi`, ours `mov dword ptr [esp + 0x20], edi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x00482ef0".verification]
 source_hash = "e594fd83fa2a6cc3caafc077cdc9347db4ce7b18b79148221660fe1a1da67fb7"
@@ -882743,14 +882768,15 @@ changed_at = "2026-12-13T04:22:26.313841+00:00"
 updated_by = "verify"
 ["GOLD.0x0057d250"]
 size = 3264
-updated_by = "test"
-updated_at = "2026-12-08T14:50:10+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:36+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c"
 name = "d2_RunAlchemistryWorkshopDialog"
 symbol = "_d2_RunAlchemistryWorkshopDialog"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.898989
+blocker = "Same size: 1 instruction differs in order or operands and 0 only in register choice, first at +0x1fb (native `mov dword ptr [edx + ecx + 0x5c], 1`, ours `mov dword ptr [ecx + edx + 0x5c], 1`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0057d250".verification]
 source_hash = "022b5c5b0cc6820b07841cc1c8668eb5ff0fa279e9ff7cf92688f91c1972ffa6"
@@ -884440,14 +884466,15 @@ measured_at = "2026-10-22T08:35:53+00:00"
 ["GOLD.0x00456b50".binding_history.replacement]
 ["GOLD.0x0056c0d0"]
 size = 4000
-updated_by = "test"
-updated_at = "2026-12-17T11:58:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:39+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_HandleHausbau.c"
 name = "gm_HandleHausbau"
 symbol = "_gm_HandleHausbau"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 95.807895
+blocker = "Stack slot layout: same size, locals at different frame offsets (55 structural, 0 register differences), first at +0x24 (native `mov dword ptr [esp + 0x1c], edi`, ours `mov dword ptr [esp + 0x18], edi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x0056c0d0".verification]
 source_hash = "0c8a03878b189d0dcdfb1d59d63b2e974c8b4ecf8e2c83fb01ed8e71c2b3eaf5"
@@ -885693,10 +885720,10 @@ file = "src/Develop/DieGildeAddOn/game/ch_Move2Universe.c"
 name = "ch_Move2Universe"
 symbol = "_ch_Move2Universe"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:43:17+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:42+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 4 instructions differ in order or operands and 1 only in register choice, first at +0xcc (native `mov ecx, dword ptr [esi + 0x2c]`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.571428
 
 ["GOLDTL.0x00407390".verification]
@@ -887837,10 +887864,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunChildBirth.c"
 name = "he_RunChildBirth"
 symbol = "_he_RunChildBirth"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:35:15+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:45+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 9 instructions differ in order or operands and 0 only in register choice, first at +0xc7 (native `mov dword ptr [esp + 0x54], edx`, ours `mov dword ptr [esp + 0x34], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 97.368421
 
 ["GOLDTL.0x005513d0".verification]
@@ -889537,10 +889564,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c"
 name = "he_RunGebSpionage"
 symbol = "_he_RunGebSpionage"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size: 14 instructions differ in order or operands and 0 only in register choice, first at +0x5f6 (native `mov eax, dword ptr [esi + 1]`, ours `mov dword ptr [esp + 0x38], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 98.051948
 
 ["GOLDTL.0x0056aef0".verification]
@@ -892983,10 +893010,11 @@ file = "src/Develop/DieGildeAddOn/game/cut_PlaceCombatTeamAtDummies.c"
 symbol = "_cut_PlaceCombatTeamAtDummies"
 name = "cut_PlaceCombatTeamAtDummies"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:50+00:00"
 status = "NEAR_MATCHING"
 similarity = 98.675496
+blocker = "Same size: 5 instructions differ in order or operands and 0 only in register choice, first at +0x1a1 (native `mov ecx, dword ptr [esi + 0x184]`, ours `fstp dword ptr [esp + 0x44]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDTL.0x004d2c80".verification]
 source_hash = "fd56fdb3987fbe31e1ae77f6b159a1fc179f16332cb0bba03823c1fc2b91d598"
@@ -895850,10 +895878,11 @@ file = "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c"
 symbol = "_d2_RunAlternLassenDialog"
 name = "d2_RunAlternLassenDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:53+00:00"
 status = "NEAR_MATCHING"
 similarity = 99.183673
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x229 (native `mov dword ptr [esp + 0xcc], eax`, ours `mov dword ptr [esp + 0x98], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDTL.0x0058f6a0".verification]
 source_hash = "6bdc908e522c18ccb6978d49febfc25b055d3dd8b4c6ccf7bb10ec3fb0a939cc"
@@ -906672,14 +906701,15 @@ writer = "test"
 measured_at = "2026-12-18T01:31:33+00:00"
 ["GOLD.0x00587100"]
 size = 896
-updated_by = "verify"
-updated_at = "2026-12-03T06:33:43+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:56+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunAlternLassenDialog.c"
 name = "d2_RunAlternLassenDialog"
 symbol = "_d2_RunAlternLassenDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 98.780487
+blocker = "C compiles to 894 bytes against native 896; 9 structural and 0 register differences, first at +0x229 (native `mov dword ptr [esp + 0xcc], eax`, ours `mov dword ptr [esp + 0x98], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 [["GOLD.0x00587100".binding_history]]
 action = "retire"
@@ -939885,14 +939915,15 @@ writer = "test"
 measured_at = "2026-12-18T00:28:42+00:00"
 ["GOLDTL.0x0055f5c0"]
 size = 1800
-updated_by = "test"
-updated_at = "2026-12-17T11:48:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:47:58+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_event_messagebox.c"
 name = "he_RunEventMessagebox"
 symbol = "_he_RunEventMessagebox"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 97.989031
+blocker = "Same size: 93 instructions differ in order or operands and 0 only in register choice, first at +0x1b (native `jne 0x6ec`, ours `jne 0x6ea`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 [["GOLDTL.0x0055f5c0".binding_history]]
 action = "rebind"
@@ -957957,8 +957988,9 @@ symbol = "_cm_SendSetObjektRoute"
 size = 123
 status = "NEAR_MATCHING"
 similarity = 97.560975
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:01+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x40 (native `mov ecx, 0x10`, ours `mov esi, ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004b4620".verification]
 source_hash = "99ef38fb75901a5729677754772c57f3ffbf8777a45f59c3187d94fe842cf42f"
@@ -970407,8 +970439,9 @@ symbol = "_ai_FindMissingBuildingUpgrade"
 size = 533
 status = "NEAR_MATCHING"
 similarity = 96.986301
-updated_by = "test"
-updated_at = "2026-12-18T00:16:23+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:04+00:00"
+blocker = "Same size: 155 instructions differ in order or operands and 3 only in register choice, first at +0x25 (native `lea esi, [esi + eax*4]`, ours `mov cl, byte ptr [esi + eax*4 + 0x22]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004939b0".verification]
 source_hash = "d9e28d8d91c02627c4d4b077494be178a9a1d8bf7812bafc5eaf6b4248ae11b8"
@@ -976255,8 +976288,9 @@ symbol = "_ai_StartGrabpflege"
 size = 426
 status = "NEAR_MATCHING"
 similarity = 99.212598
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:07+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x16d (native `mov eax, dword ptr [ebp]`, ours `mov word ptr [esp + 0x48], dx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004721a0".verification]
 source_hash = "0ff0bcba8aa5da34ff760dbb9d48ca2e17dfa79dafac197bb2d8fa32c924f230"
@@ -977144,8 +977178,9 @@ symbol = "_ai_StartWohnsitzBauen"
 size = 1446
 status = "SIZE_MISMATCH"
 similarity = 98.507462
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:10+00:00"
+blocker = "C compiles to 1448 bytes against native 1446; 138 structural and 15 register differences, first at +0x364 (native `jge 0x57d`, ours `jge 0x57f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00486940".verification]
 source_hash = "44212950c2e767797a58792a355ecab004e203b8e179d90149a7aaaa270f259c"
@@ -979985,8 +980020,9 @@ symbol = "_ch_Move2Universe"
 size = 632
 status = "NEAR_MATCHING"
 similarity = 98.571428
-updated_by = "test"
-updated_at = "2026-12-17T15:37:44+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:12+00:00"
+blocker = "Same size: 4 instructions differ in order or operands and 1 only in register choice, first at +0xcc (native `mov ecx, dword ptr [esi + 0x2c]`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00406530".verification]
 source_hash = "6f4b7d2cb7d293866fb39bafbf262719a00011d3daaf92874cf9aabd241209d0"
@@ -984712,8 +984748,9 @@ symbol = "_cut_PlaceCombatTeamAtDummies"
 size = 473
 status = "NEAR_MATCHING"
 similarity = 98.675496
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:20+00:00"
+blocker = "Same size: 5 instructions differ in order or operands and 0 only in register choice, first at +0x1a1 (native `mov ecx, dword ptr [esi + 0x184]`, ours `fstp dword ptr [esp + 0x44]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004bff70".verification]
 source_hash = "fd56fdb3987fbe31e1ae77f6b159a1fc179f16332cb0bba03823c1fc2b91d598"
@@ -989435,8 +989472,9 @@ symbol = "_d2_RunPaymentTargetDialog"
 size = 969
 status = "NEAR_MATCHING"
 similarity = 99.317406
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:25+00:00"
+blocker = "Register allocation: same instructions, 2 differ only in register choice, first at +0x2ab (native `add ebp, eax`, ours `add eax, ebp`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x005a26e0".verification]
 source_hash = "d476dddd3c29e1a2cba1468603a16c8570b0c79ddbbcbb448a231470e746693a"
@@ -989499,8 +989537,9 @@ symbol = "_d2_RunProductionTradeDialog"
 size = 1462
 status = "SIZE_MISMATCH"
 similarity = 96.723163
-updated_by = "rehome"
-updated_at = "2026-12-02T08:26:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:27+00:00"
+blocker = "C compiles to 1474 bytes against native 1462; 88 structural and 6 register differences, first at +0x1c (native `jne 0x5a9`, ours `jne 0x5b5`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00580ce0".verification]
 source_hash = "4bd43f68e3bbb85c4a7f0fee68ac928b77317f1c5ac562a6782113cf4c7aacc4"
@@ -989819,8 +989858,9 @@ symbol = "_d2_RunRoomUpgradeDialog"
 size = 1683
 status = "NEAR_MATCHING"
 similarity = 98.971193
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:32+00:00"
+blocker = "Same size: 16 instructions differ in order or operands and 0 only in register choice, first at +0x1eb (native `lea esi, [esp + 0x13c]`, ours `mov dword ptr [esp + 0x20], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x005a4e80".verification]
 source_hash = "f6520f89999bffa63fa8d8da13c82d75e219815b7e25d10e86e01f9c3bae7f6e"
@@ -990018,8 +990058,9 @@ symbol = "_d2_RunSeanceAction"
 size = 419
 status = "NEAR_MATCHING"
 similarity = 98.461538
-updated_by = "rehome"
-updated_at = "2026-12-02T08:30:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:36+00:00"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x4e (native `mov dword ptr [esp + 0x84], esi`, ours `mov dword ptr [esp + 0x88], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00574b30".verification]
 source_hash = "ede05f515d6f3d473982265d82b3c1deb6525868d0c424e27a2f2f2931c8593c"
@@ -991308,8 +991349,9 @@ symbol = "_d2_ShowBuildingInfoPanel"
 size = 780
 status = "NEAR_MATCHING"
 similarity = 99.590163
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:40+00:00"
+blocker = "Native stores -1 to d2_InfoPanelInventoryBtnId in the non-transport branch where the C stores 1; written as -1, MSVC folds the store into the register that already holds -1 and the function grows by 52 bytes (NEAR_MATCHING to SIZE_MISMATCH), so the C keeps 1. Every other instruction matches."
 
 ["GOLDDETL.0x005168d0".verification]
 source_hash = "0d76da369985fbd1a82e6f99eca4a8cc3a357d4507fcccf9413c2d9dd7f2a47b"
@@ -992143,8 +992185,9 @@ symbol = "_d2_UpdateBuildingGroundplan"
 size = 1305
 status = "SIZE_MISMATCH"
 similarity = 99.019607
-updated_by = "rehome"
-updated_at = "2026-12-02T08:58:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:44+00:00"
+blocker = "C compiles to 1295 bytes against native 1305; 207 structural and 4 register differences, first at +0x151 (native `jmp 0x504`, ours `jmp 0x4fa`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00510c00".verification]
 source_hash = "e83221972b456c2f916721eff961df0c09d87f5b3331da1a5ad0161dd69cf250"
@@ -992397,8 +992440,9 @@ symbol = "_d2_UpdateSelectionPanels"
 size = 1574
 status = "NEAR_MATCHING"
 similarity = 96.551724
-updated_by = "test"
-updated_at = "2026-12-18T00:56:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:46+00:00"
+blocker = "Same size: 114 instructions differ in order or operands and 29 only in register choice, first at +0x15 (native `jne 0x524`, ours `jne 0x523`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00518130".verification]
 source_hash = "83d1225fd27251276e539de4587ac8b99ab6d82411a0e2d4cee2f7442199cfc6"
@@ -992748,8 +992792,9 @@ symbol = "_d3_ComputeYawToTarget"
 size = 347
 status = "NEAR_MATCHING"
 similarity = 97.959183
-updated_by = "test"
-updated_at = "2026-12-04T03:18:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:49+00:00"
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x136 (native `fld dword ptr [esp + 0x20]`, ours `fld dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0043c490".verification]
 source_hash = "0652ca90f40092ec7fa5ea69421dc8a0c4ccace7172dfe68f2d606270026c192"
@@ -998204,8 +998249,9 @@ symbol = "_gm_BindBuildingSceneObjects"
 size = 336
 status = "NEAR_MATCHING"
 similarity = 98.058252
-updated_by = "test"
-updated_at = "2026-11-30T01:27:11+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:52+00:00"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x2d (native `movsx ecx, byte ptr [ebp + 0x4b]`, ours `and eax, 0xffffff`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004fb6c0".verification]
 source_hash = "f0bfd985239527bbb8c1aaa3d944f07a004407d8c7a3809689c80a280d05cb0d"
@@ -999583,8 +999629,9 @@ symbol = "_gm_CalcWorkMinutesBetween"
 size = 497
 status = "NEAR_MATCHING"
 similarity = 98.75
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:59+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:54+00:00"
+blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x11f (native `mov dword ptr [esp + 0x24], edx`, ours `mov dword ptr [esp + 0x28], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004f7870".verification]
 source_hash = "0d7af9be67fc37397235c499647da3afa42cee78021e373dd9cbbcd231ced59a"
@@ -1000783,8 +1000830,9 @@ symbol = "_gm_CollectEntityCrimesByGroup"
 size = 523
 status = "NEAR_MATCHING"
 similarity = 95.145631
-updated_by = "test"
-updated_at = "2026-12-18T00:25:48+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:57+00:00"
+blocker = "Same size: 116 instructions differ in order or operands and 6 only in register choice, first at +0x75 (native `lea eax, [eax*4 + gm_EntitySlotTable]`, ours `cmp dword ptr [esi - 4], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004e1fa0".verification]
 source_hash = "250c7d08926f4b8cc97eb9b7499d5f7ad475131e60f966ea2f7de3c5e543568a"
@@ -1001134,8 +1001182,9 @@ symbol = "_gm_ComputeCannonShotStats"
 size = 133
 status = "NEAR_MATCHING"
 similarity = 97.560975
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:48:59+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x30 (native `mov dword ptr [esp + 0x10], edi`, ours `fadd dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004dd1d0".verification]
 source_hash = "90ea08e6ae7b0043284ae008610f1bc663489bcf690cd841e6b1d706177316d9"
@@ -1022498,8 +1022547,9 @@ symbol = "_he_ProcessTradeCartRoute"
 size = 718
 status = "NEAR_MATCHING"
 similarity = 96.601941
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:02+00:00"
+blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x24f (native `mov ecx, dword ptr [gm_GameTime]`, ours `mov eax, dword ptr [ebx + 4]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00556560".verification]
 source_hash = "edd4075a0286cab51c5593e2ac3af346b0bf42839ce41327fe4b9d9f9bd04897"
@@ -1024293,8 +1024343,9 @@ symbol = "_he_RunChildBirth"
 size = 639
 status = "NEAR_MATCHING"
 similarity = 97.368421
-updated_by = "test"
-updated_at = "2026-12-17T11:38:33+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:05+00:00"
+blocker = "Same size: 9 instructions differ in order or operands and 0 only in register choice, first at +0xc7 (native `mov dword ptr [esp + 0x54], edx`, ours `mov dword ptr [esp + 0x34], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00537780".verification]
 source_hash = "eb77c4e0a8325497a4dca647be252584224ef52a41bf59626145eb8364f8649e"
@@ -1024791,8 +1024842,9 @@ symbol = "_he_RunEntfuehrungHostage"
 size = 723
 status = "NEAR_MATCHING"
 similarity = 99.553571
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:08+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0054f7a0".verification]
 source_hash = "43528ca14809c4d54e840b59f9825b5bed1d5c458834ce9f4a98dd4bf3cea070"
@@ -1025015,8 +1025067,9 @@ symbol = "_he_RunGebSpionage"
 size = 1932
 status = "NEAR_MATCHING"
 similarity = 98.291293
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:11+00:00"
+blocker = "Same size: 16 instructions differ in order or operands and 0 only in register choice, first at +0x5f6 (native `mov eax, dword ptr [esi + 1]`, ours `mov dword ptr [esp + 0x38], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00550ef0".verification]
 source_hash = "e715e95fff693b7642de8ad6f1ca35ce6f49a7e6d11bd37969500eb7342af353"
@@ -1032443,8 +1032496,9 @@ symbol = "_init_BuildObjectProducerTables"
 size = 508
 status = "NEAR_MATCHING"
 similarity = 97.183098
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:14+00:00"
+blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x30 (native `mov dword ptr [esp + 0x10], edx`, ours `mov dword ptr [0x8a1540], 0x2f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004ec550".verification]
 source_hash = "6384db6d3e5edc5a5234ac0dafc8c4b6ae40bda2bce9acab30467382cd19a453"
@@ -1048365,8 +1048419,9 @@ symbol = "_d2_BlitRgb24ShapeToSurface"
 size = 563
 status = "NEAR_MATCHING"
 similarity = 99.453551
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:16+00:00"
+blocker = "Instruction scheduling: same instructions and size, 2 in a different order, first at +0x13f (native `mov eax, dword ptr [esp + 0x10]`, ours `mov edx, dword ptr [esp + 0x92c]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00469980".verification]
 source_hash = "b3e3c1a2e90201271f7e2c201b4096afb7f84ac12ba2f7bdcb02d4199b26339f"
@@ -1050611,8 +1050666,9 @@ symbol = "_d2_ComputeShapeSheetSizes"
 size = 410
 status = "NEAR_MATCHING"
 similarity = 98.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:19+00:00"
+blocker = "Register allocation: same instructions, 3 differ only in register choice, first at +0x16b (native `mov eax, dword ptr [esp + 0x54]`, ours `mov ecx, dword ptr [esp + 0x54]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00469560".verification]
 source_hash = "171986aea1bf64022072abe695531b01d5f339f75c5fe634b2e07cdf4756e605"
@@ -1051114,8 +1051170,9 @@ symbol = "_d2_CreateCannonControls"
 size = 1311
 status = "NEAR_MATCHING"
 similarity = 96.551724
-updated_by = "test"
-updated_at = "2026-12-18T02:42:49+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:21+00:00"
+blocker = "Same size: 32 instructions differ in order or operands and 3 only in register choice, first at +0x94 (native `push str_Locations_domizil_cannon_bottom`, ours `push 0x6a94e8`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0056f090".verification]
 source_hash = "d1b59c4450de59b1b47c86801edd02223af8207d584674e7f352c570d3499ee9"
@@ -1053968,8 +1054025,9 @@ symbol = "_d2_FinishHistoryMissionDialog"
 size = 394
 status = "SIZE_MISMATCH"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:24+00:00"
+blocker = "C compiles to 398 bytes against native 394; 40 structural and 0 register differences, first at +0x9a (native `jne 0xe3`, ours `jne 0xe7`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004a4570".verification]
 source_hash = "5483219c1126b20b4c14738b3053ca2ee8a2257df12957202f968836a11bdfef"
@@ -1054000,8 +1054058,9 @@ symbol = "_d2_FlushQueuedQuads"
 size = 582
 status = "NEAR_MATCHING"
 similarity = 96.354166
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:27+00:00"
+blocker = "Same size: 14 instructions differ in order or operands and 1 only in register choice, first at +0x0 (native `sub esp, 0x1c`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0046b530".verification]
 source_hash = "c4b55ce42ea57a0360858185df29e04b8ce2c2cd2bf2c9ee16c42f46e47b5243"
@@ -1058042,8 +1058101,9 @@ symbol = "_d2_ProjectMapCoordToScreen"
 size = 207
 status = "SIZE_MISMATCH"
 similarity = 96.551724
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:29+00:00"
+blocker = "C compiles to 211 bytes against native 207; 45 structural and 2 register differences, first at +0x24 (native `fisubr dword ptr [ecx + 0xc]`, ours `fild dword ptr [ecx + 0xc]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00594af0".verification]
 source_hash = "7c9d7cd31c4f6b4cb42e4619c167336de0da44d8d11c119227f856db38be4af1"
@@ -1059476,8 +1059536,9 @@ symbol = "_d2_RunAlternLassenDialog"
 size = 894
 status = "NEAR_MATCHING"
 similarity = 99.183673
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:32+00:00"
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x229 (native `mov dword ptr [esp + 0xcc], eax`, ours `mov dword ptr [esp + 0x98], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00575360".verification]
 source_hash = "6bdc908e522c18ccb6978d49febfc25b055d3dd8b4c6ccf7bb10ec3fb0a939cc"
@@ -1061296,8 +1061357,9 @@ symbol = "_d2_RunKerkerplanDialog"
 size = 219
 status = "SIZE_MISMATCH"
 similarity = 96.4539
-updated_by = "test"
-updated_at = "2026-12-17T09:00:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:35+00:00"
+blocker = "C compiles to 215 bytes against native 219; 32 structural and 3 register differences, first at +0x1d (native `je 0xd9`, ours `je 0xd5`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x005919c0".verification]
 source_hash = "4559793f497c66fd4b93b0c6dc76d5e809d85fd5427deccbb234389c8578c806"
@@ -1062774,8 +1062836,9 @@ symbol = "_d2_RunTradeRouteEditor"
 size = 1088
 status = "SIZE_MISMATCH"
 similarity = 97.072419
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:57+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:38+00:00"
+blocker = "C compiles to 1090 bytes against native 1088; 41 structural and 3 register differences, first at +0xa7 (native `mov eax, 0xfad464`, ours `mov eax, 0x10058a4`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x004ad980".verification]
 source_hash = "5b4d0207e1feb1ef0333cec81551123cb11717435c5bc49ad7da5963182effe6"
@@ -1063886,8 +1063949,9 @@ symbol = "_d2_SetElementScale"
 size = 184
 status = "NEAR_MATCHING"
 similarity = 98.550724
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:40+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x4b (native `sub eax, esi`, ours `mov edi, dword ptr [esp + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00465870".verification]
 source_hash = "e3fb44429e9fe74fac478a4ddb08f5c02993b4df37da2126ad7b54fd6f894e48"
@@ -1069286,8 +1069350,9 @@ symbol = "_d2_UpdateWindowScroll"
 size = 452
 status = "NEAR_MATCHING"
 similarity = 96.825396
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:43+00:00"
+blocker = "Same size: 3 instructions differ in order or operands and 1 only in register choice, first at +0x12f (native `movsx ebx, al`, ours `mov al, byte ptr [esi + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0045f990".verification]
 source_hash = "aa6412ed9de398681105a086b2a886056c10e0cce19a1955b28255ff9f24f81c"
@@ -1070965,8 +1071030,9 @@ symbol = "_d3_UpdateScene"
 size = 424
 status = "NEAR_MATCHING"
 similarity = 96.747967
-updated_by = "test"
-updated_at = "2026-12-04T04:43:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:45+00:00"
+blocker = "Same size: 6 instructions differ in order or operands and 1 only in register choice, first at +0x104 (native `mov ecx, ebx`, ours `mov esi, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00433f30".verification]
 source_hash = "108aba4069e2e4a708e9b0923ff49e9d4718b9c053d22e0308b29212bb16ae38"
@@ -1071339,8 +1071405,9 @@ symbol = "_d3_UpdateViewFrustum"
 size = 796
 status = "SIZE_MISMATCH"
 similarity = 95.757575
-updated_by = "rehome"
-updated_at = "2026-11-30T10:22:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:48+00:00"
+blocker = "C compiles to 792 bytes against native 796; 137 structural and 6 register differences, first at +0x82 (native `fld st(0)`, ours `fst dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00430e10".verification]
 source_hash = "f1858902c6dc6078c27d849fb8348deb36137cc1a342a15a769e127c6402e798"
@@ -1075935,8 +1076002,9 @@ symbol = "_d3_CreateSmokeEmitter"
 size = 527
 status = "NEAR_MATCHING"
 similarity = 98.701298
-updated_by = "test"
-updated_at = "2026-12-10T17:46:37+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:50+00:00"
+blocker = "Same size: 7 instructions differ in order or operands and 0 only in register choice, first at +0x1cd (native `mov ecx, eax`, ours `mov edx, dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00415e00".verification]
 source_hash = "3cf7085e433145bd9f673278e83e8469c605059dfcb15f8cb6a3a054f3e1aed1"
@@ -1079199,8 +1079267,9 @@ symbol = "_d3_LoadObjectFile"
 size = 288
 status = "NEAR_MATCHING"
 similarity = 100.0
-updated_by = "test"
-updated_at = "2026-12-07T01:22:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:52+00:00"
+blocker = "Same size: 4 instructions differ in order or operands and 0 only in register choice, first at +0x2f (native `je 0x103`, ours `je 0x118`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00440060".verification]
 source_hash = "2dbddea32cfddd6579968dc7ad95d4c6c3c19e013518db58b4b463f586495421"
@@ -1086222,8 +1086291,9 @@ symbol = "_d3_UpdateFloorVisibility"
 size = 931
 status = "NEAR_MATCHING"
 similarity = 97.752808
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:55+00:00"
+blocker = "Same size: 5 instructions differ in order or operands and 5 only in register choice, first at +0x23 (native `push edi`, ours `fld st(2)`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00439a10".verification]
 source_hash = "31e9d62c6e804e4aa12f2f460886d21ffaa06a7a9cc47798722e06f92036f360"
@@ -1086787,8 +1086857,9 @@ symbol = "_d3_UpdateSunRays"
 size = 626
 status = "SIZE_MISMATCH"
 similarity = 99.404761
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:49:57+00:00"
+blocker = "C compiles to 627 bytes against native 626; 33 structural and 0 register differences, first at +0xd (native `je 0x26c`, ours `je 0x26d`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00416660".verification]
 source_hash = "5345ece959361a27a0da841a3a8f88abc32c1e4a8e2f9244b51845339955f90d"
@@ -1092818,8 +1092889,9 @@ symbol = "_d3_RenderRootSceneObjects"
 size = 600
 status = "SIZE_MISMATCH"
 similarity = 96.531791
-updated_by = "rehome"
-updated_at = "2026-12-01T03:52:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:50:00+00:00"
+blocker = "C compiles to 601 bytes against native 600; 22 structural and 5 register differences, first at +0x1b (native `je 0x21b`, ours `je 0x21c`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00431830".verification]
 source_hash = "0732d84ad53a2b8bae0f1bbbf22b60abf23097b2be6dce3f30f09953fc36d103"
@@ -1118296,10 +1118368,11 @@ name = "ls_LoadCommandQueue"
 kind = "FUNCTION"
 symbol = "_ls_LoadCommandQueue"
 size = 735
-updated_by = "test"
-updated_at = "2026-12-03T01:17:49+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:50:02+00:00"
 status = "NEAR_MATCHING"
 similarity = 98.467432
+blocker = "Same size: 52 instructions differ in order or operands and 7 only in register choice, first at +0x157 (native `je 0x8c`, ours `je 0x2bd`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x0050e5a0".verification]
 source_hash = "fd5d67746a5392e22c6303b5098ef8595969022718c673e4119cd45c52a103a4"
@@ -1139723,14 +1139796,15 @@ symbol = "_AIL_shutdown@0"
 
 ["GOLD.0x004067f0"]
 size = 629
-updated_by = "test"
-updated_at = "2026-12-17T15:36:05+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T02:50:05+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_Move2Universe.c"
 name = "ch_Move2Universe"
 symbol = "_ch_Move2Universe"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.564593
+blocker = "Same size: 4 instructions differ in order or operands and 1 only in register choice, first at +0xc9 (native `mov ecx, dword ptr [esi + 0x2c]`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLD.0x004067f0".verification]
 source_hash = "6f4b7d2cb7d293866fb39bafbf262719a00011d3daaf92874cf9aabd241209d0"
