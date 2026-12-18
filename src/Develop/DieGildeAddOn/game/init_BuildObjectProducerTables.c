@@ -1,34 +1,28 @@
 /* clang-format off */
 #include <string.h>
-#include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#pragma pack(push, 1)
-typedef struct OBJ_PRODUCER_PROTO {
-	char kind;
-	char pad1[0x20];
-	unsigned char x21;
-	char pad22[0x41 - 0x22];
-} OBJ_PRODUCER_PROTO;
-/* SIZE 0x41 */
 
-typedef struct BLD_PRODUCER_PROTO {
-	unsigned char kind;
-	char pad1[0x22 - 1];
-	unsigned char n;
-	unsigned short items[0x100];
-} BLD_PRODUCER_PROTO;
-/* SIZE 0x24d */
-#pragma pack(pop)
+extern int g_8f94a0;
+extern int g_8f949c;
+extern int g_8f9498;
+extern int g_8f94a8;
+extern int g_8f94b8;
+extern int g_8f94bc;
+extern int g_8f94c0;
+extern int g_8f94ac;
+extern int g_8f94b0;
+extern int g_8f94a4;
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4ec550: addresses read from its body (D18) */
-#define ADDR_8F9480 0x8a1520
-#define ADDR_99E0A0 0x946140
-#else
 #define ADDR_8F9480 0x8f9480
 #define ADDR_99E0A0 0x99e0a0
-#endif
+
+typedef struct BLD_PROTO_24D {
+	unsigned char kind;
+	unsigned char pad_001[0x21];
+	unsigned char component_count;
+	unsigned char pad_023[0x24d - 0x23];
+} BLD_PROTO_24D;
 /* ADDRESS: GOLDTL 0x00500e40 */
 /* ADDRESS: GOLDDETL 0x004ec550 */
 void init_BuildObjectProducerTables(void)
@@ -49,33 +43,33 @@ void init_BuildObjectProducerTables(void)
 	int cnt;
 	int n;
 
+	run = 0;
+	count = 0;
 	memset((void*) ADDR_8F9480, 0, 0x64);
 	for (n = 0; n < 0x2dc; n++) {
 		((int*) ADDR_99E0A0)[n] = 0x58;
 	}
-	bld = lpGebaeudePROT;
-	run = 0;
-	count = 0;
-	((int*) ADDR_8F9480)[8] = 0x2f;
-	((int*) ADDR_8F9480)[7] = 0x32;
-	((int*) ADDR_8F9480)[6] = 0x29;
-	((int*) ADDR_8F9480)[10] = 0x21;
-	((int*) ADDR_8F9480)[14] = 0x1e;
-	((int*) ADDR_8F9480)[15] = 0x1f;
-	((int*) ADDR_8F9480)[16] = 0x20;
-	((int*) ADDR_8F9480)[11] = 0x17;
-	((int*) ADDR_8F9480)[12] = 0x35;
-	((int*) ADDR_8F9480)[9] = 0x14;
+	g_8f94a0 = 0x2f;
+	g_8f949c = 0x32;
+	g_8f9498 = 0x29;
+	g_8f94a8 = 0x21;
+	g_8f94b8 = 0x1e;
+	g_8f94bc = 0x1f;
+	g_8f94c0 = 0x20;
+	g_8f94ac = 0x17;
+	g_8f94b0 = 0x35;
+	g_8f94a4 = 0x14;
 	prev = 0x58;
 	i = 0;
+	bld = lpGebaeudePROT;
 	for (; i < 0x58; i++, bld += 0x24d) {
-		type = ((BUILDING_PROTOTYPE*) bld)->category;
+		type = ((BLD_PROTO_24D*) bld)->kind;
 		if (type != prev) {
 			run = 0;
 			prev = type;
 			count = 0;
 			if (i < 0x58) {
-				for (j = i, r = bld; j < 0x58 && ((BUILDING_PROTOTYPE*) r)->category == type; j++, r += 0x24d) {
+				for (j = i, r = bld; j < 0x58 && ((BLD_PROTO_24D*) r)->kind == type; j++, r += 0x24d) {
 					count++;
 				}
 			}
@@ -84,16 +78,15 @@ void init_BuildObjectProducerTables(void)
 			run++;
 		}
 		k = 0;
-		if (((BUILDING_PROTOTYPE*) bld)->component_count > 0) {
-			for (r = bld + 0x23; k < (int) ((BUILDING_PROTOTYPE*) bld)->component_count; k++, r += 2) {
+		if (((BLD_PROTO_24D*) bld)->component_count > 0) {
+			for (r = bld + 0x23; k < (int) ((BLD_PROTO_24D*) bld)->component_count; k++, r += 2) {
 				if (*(unsigned short*) r != 0xffff) {
 					id = *(unsigned short*) r & 0x7fff;
-					tgt = ((int*) ADDR_8F9480)[((OBJECT_PROTOTYPE*) lpObjektePROT)[id].subtype];
-					kind = ((BUILDING_PROTOTYPE*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[tgt])->category;
+					tgt = ((int*) ADDR_8F9480)[((unsigned char*) lpObjektePROT)[id * 0x41 + 0x21]];
+					kind = ((BLD_PROTO_24D*) lpGebaeudePROT)[tgt].kind;
 					cnt = 0;
 					if (tgt < 0x58) {
-						t = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[tgt];
-						for (j = tgt; j < 0x58 && ((BUILDING_PROTOTYPE*) t)->category == kind; j++, t += 0x24d) {
+						while (tgt + cnt < 0x58 && ((BLD_PROTO_24D*) lpGebaeudePROT)[tgt + cnt].kind == kind) {
 							cnt++;
 						}
 					}

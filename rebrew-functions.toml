@@ -225737,38 +225737,36 @@ measured_at = "2026-12-12T00:55:25+00:00"
 
 ["GOLDTL.0x004bd1e0"]
 size = 758
-status = "NEAR_MATCHING"
-updated_by = "blocker"
-updated_at = "2026-12-08T12:09:55+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-18T22:37:54+00:00"
 file = "src/Develop/Units/d3/d3_CollectBkBoundingBox.c"
 symbol = "_d3_CollectBkBoundingBox"
 kind = "FUNCTION"
 name = "d3_CollectBkBoundingBox"
-blocker = "end-of-loop order: native add ecx,0x50; dec esi; fstp [edx] at 0x4bd4bb, compiled emits fstp first. 752/758 bytes; twelve prior variants no improvement (see existing evidence); rechecked this run, delta unchanged."
-blocker_delta = 6
-similarity = 99.541284
+similarity = 100.0
 
 ["GOLDTL.0x004bd1e0".verification]
-source_hash = "726b359beb04a3f6fd039130db19123cc5e47256243cf81f74031ca76b6bf5ff"
+source_hash = "c1f19efaf7826a4b10ade185ada60bc63bbe9cac7b1548568d05bd1e528b5273"
 reference_hash = "7b3f187ba37066ea4d1fadec93bcf21c052a3d6de755dd910219edc6434293ec"
 reference_size = "758"
 headers_hash = "46b65723385a55bcccd631c15eaf33bf1582d93cdc30d34a1561cd1cf59d7713"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "a259303f3ff2bb08c8cbfe35df608943bb2a80aed930e43a595ddaed0585fda5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bd1e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "9d08f6397f88ff49a3e274ea53d7203529bfc93b7fef7b2a21d8480d2b2c1de6"
-aligned_pairs = 217
+input_hash = "09c41fefa017d4ddb3240d8e449d53daa34eaaa107a89afbab566c5aefc18e1e"
+aligned_pairs = 218
 target_instructions = 218
 candidate_instructions = 218
-hunks = 2
-similarity = 99.541284
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:56:47+00:00"
+measured_at = "2026-12-18T22:37:54+00:00"
 
 [["GOLDTL.0x004bd1e0".status_history]]
 old_status = "STUB"
@@ -225840,6 +225838,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-08T06:45:02.678471+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004bd1e0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T22:37:54.815827+00:00"
 updated_by = "test"
 ["GOLDTL.0x004bdd40"]
 size = 89
@@ -660975,33 +660979,32 @@ file = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 symbol = "_d3_ComputeYawToTarget"
 name = "d3_ComputeYawToTarget"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-18T02:45:06+00:00"
-status = "NEAR_MATCHING"
-blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x136 (native `fld dword ptr [esp + 0x20]`, ours `fld dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 97.959183
+updated_by = "test"
+updated_at = "2026-12-18T22:37:38+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x00444700".verification]
-source_hash = "0652ca90f40092ec7fa5ea69421dc8a0c4ccace7172dfe68f2d606270026c192"
+source_hash = "364104346310dd4bdecc914ae92a3e5c7685dca66a8575fa6fdaa09a6223dd0a"
 reference_hash = "8d9bc62966063faa9078ee2126d248d4119a092e32136b2763b51d0e99c533b0"
 reference_size = "347"
 headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "a259303f3ff2bb08c8cbfe35df608943bb2a80aed930e43a595ddaed0585fda5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x444700"
 context_hash = ""
 defines = "(none)"
-input_hash = "bdf5462a697f79757b5677a085ac4a1c5111adb58ab43bd5b7f18bba1f96b4d8"
-aligned_pairs = 96
+input_hash = "65d3c4befe75e42bf01e0e57d4294843e9e366d52a4ba7f3bc827393843d2834"
+aligned_pairs = 98
 target_instructions = 98
 candidate_instructions = 98
-hunks = 1
-similarity = 97.959183
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:57:05+00:00"
+measured_at = "2026-12-18T22:37:38+00:00"
 
 [["GOLDTL.0x00444700".status_history]]
 old_status = "STUB"
@@ -661013,6 +661016,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T03:18:29.846517+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00444700".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T22:37:38.944366+00:00"
 updated_by = "test"
 ["GOLDTL.0x00478d50"]
 size = 347
@@ -668902,33 +668911,32 @@ file = "src/Develop/DieGildeAddOn/game/init_BuildObjectProducerTables.c"
 symbol = "_init_BuildObjectProducerTables"
 name = "init_BuildObjectProducerTables"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-18T02:45:31+00:00"
-status = "NEAR_MATCHING"
-blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x30 (native `mov dword ptr [esp + 0x10], edx`, ours `mov dword ptr [0x8f94a0], 0x2f`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 97.183098
+updated_by = "test"
+updated_at = "2026-12-18T22:38:05+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x00500e40".verification]
-source_hash = "6384db6d3e5edc5a5234ac0dafc8c4b6ae40bda2bce9acab30467382cd19a453"
+source_hash = "1ce70cd38b1429f7fda506949502ee9343641dbf76aef13391daa3a8c799c2e4"
 reference_hash = "8feffc5ee633d86e53f68779aadfb55962edb00fbad8f30831de131db341db8b"
 reference_size = "508"
-headers_hash = "7df85c3ae5e9b5abe7d89a9ce42b4c1fffab8eba2b158e091ee6620828e98139"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "9e3988cbf283eef66f207abe73713de6aa62551bf65511fe7b7f715b8935bc1c"
+compiler_hash = "a259303f3ff2bb08c8cbfe35df608943bb2a80aed930e43a595ddaed0585fda5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x500e40"
 context_hash = ""
 defines = "(none)"
-input_hash = "e11ffffe951c7727fdc1da3b9867412373bac0040298a110ddc763d47749692a"
-aligned_pairs = 138
+input_hash = "68aa1953a70ed21a237518801afafe7adcab86935a3f9a7aee8f88c4749d0925"
+aligned_pairs = 142
 target_instructions = 142
 candidate_instructions = 142
-hunks = 5
-similarity = 97.183098
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T04:20:05+00:00"
+measured_at = "2026-12-18T22:38:05+00:00"
 
 [["GOLDTL.0x00500e40".status_history]]
 old_status = "STUB"
@@ -668941,6 +668949,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:22.222430+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x00500e40".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T22:38:05.262555+00:00"
+updated_by = "test"
 ["GOLDTL.0x00415510"]
 size = 509
 file = "src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c"
@@ -779486,37 +779500,36 @@ changed_at = "2026-12-16T11:05:53.613684+00:00"
 updated_by = "test"
 ["GOLD.0x00448ac0"]
 size = 347
-updated_by = "blocker"
-updated_at = "2026-12-18T02:46:46+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T22:37:05+00:00"
 file = "src/Develop/Units/d3/d3_ComputeYawToTarget.c"
 name = "d3_ComputeYawToTarget"
 symbol = "_d3_ComputeYawToTarget"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 97.959183
-blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x136 (native `fld dword ptr [esp + 0x20]`, ours `fld dword ptr [esp + 0x10]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00448ac0".verification]
-source_hash = "0652ca90f40092ec7fa5ea69421dc8a0c4ccace7172dfe68f2d606270026c192"
+source_hash = "364104346310dd4bdecc914ae92a3e5c7685dca66a8575fa6fdaa09a6223dd0a"
 reference_hash = "8c43cb9bba8c5b0d6b0ddcd9e6365e04ffafab4b2b98e8773e37cad83e3a4f2a"
 reference_size = "347"
 headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
-compiler_hash = "90f29ab724033dc353d4aea7a9ff13590b28428abf379dd490a7131d7ff82849"
+compiler_hash = "fcb7f3a8e5c248e5fa35b1f0716bb69b25ace86260b359b40e4c44b0eaec63ba"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x448ac0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "6364c43633fe1eafac5a97ab0381255fa446c5ca2ae266ea7206ea068c86f5a0"
-aligned_pairs = 96
+input_hash = "54c04b8f0571d5e56d794748a44b9863030137f64d948b04f71e23e57c2144bc"
+aligned_pairs = 98
 target_instructions = 98
 candidate_instructions = 98
-hunks = 1
-similarity = 97.959183
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:57:17+00:00"
+measured_at = "2026-12-18T22:37:05+00:00"
 
 [["GOLD.0x00448ac0".binding_history]]
 action = "retire"
@@ -779588,6 +779601,12 @@ kind = "FUNCTION"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-04T03:18:38.032143+00:00"
+updated_by = "test"
+
+[["GOLD.0x00448ac0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T22:37:05.790944+00:00"
 updated_by = "test"
 ["GOLD.0x0058bb50"]
 size = 348
@@ -876547,37 +876566,36 @@ symbol = "_d3_PickTextureCoordinates"
 kind = "FUNCTION"
 ["GOLD.0x00482ef0"]
 size = 1937
-updated_by = "blocker"
-updated_at = "2026-12-18T02:47:33+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T22:37:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterRaeuber.c"
 name = "ai_CalcMeisterRaeuber"
 symbol = "_ai_CalcMeisterRaeuber"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 99.108734
-blocker = "Stack slot layout: same size, locals at different frame offsets (5 structural, 0 register differences), first at +0x29b (native `mov dword ptr [esp + 0x28], edi`, ours `mov dword ptr [esp + 0x20], edi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x00482ef0".verification]
-source_hash = "e594fd83fa2a6cc3caafc077cdc9347db4ce7b18b79148221660fe1a1da67fb7"
+source_hash = "0771c7a8df073c4787a3803124c999dd57fbd9015632a10787519193e947e011"
 reference_hash = "5d35c50d150f4a97b3a2833cbcac7c74320d684425905aef96fe0c7884357531"
 reference_size = "1937"
 headers_hash = "6fb4e0d9a457fe5788e2e933786483a0b468330f556cf13673a024776c9ff95a"
-compiler_hash = "90f29ab724033dc353d4aea7a9ff13590b28428abf379dd490a7131d7ff82849"
+compiler_hash = "fcb7f3a8e5c248e5fa35b1f0716bb69b25ace86260b359b40e4c44b0eaec63ba"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x482ef0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "e65cd75e6de48e6bc81a119470f51a6455b2091f54ffa9cca6316d1a8eb7247f"
-aligned_pairs = 556
+input_hash = "a7e7a4fbd16db97420fed1596d5663494a01f3802ee98b5c56377c8bb9ebb60b"
+aligned_pairs = 561
 target_instructions = 561
 candidate_instructions = 561
-hunks = 4
-similarity = 99.108734
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T00:13:16+00:00"
+measured_at = "2026-12-18T22:37:21+00:00"
 
 [["GOLD.0x00482ef0".binding_history]]
 action = "retire"
@@ -876650,6 +876668,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:26.241092+00:00"
 updated_by = "verify"
+
+[["GOLD.0x00482ef0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T22:37:21.851999+00:00"
+updated_by = "test"
 ["GOLD.0x004e3830"]
 size = 1953
 updated_by = "rehome"

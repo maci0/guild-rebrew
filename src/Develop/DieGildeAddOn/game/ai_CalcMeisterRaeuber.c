@@ -51,6 +51,7 @@ extern char gm_CrimeGrid[];
 
 typedef struct Master47de Master47de;
 
+/* ADDRESS: GOLD 0x00482ef0 */
 /* ADDRESS: GOLDTL 0x004823c0 */
 /* ADDRESS: GOLDDETL 0x00471370 */
 void ai_CalcMeisterRaeuber(Master47de* master)
@@ -68,9 +69,9 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 	int n;
 	int r;
 	float fmax;
-	int coord_x;
-	float best;
 	int coord_y;
+	float best;
+	int coord_x;
 	float v;
 	int cnt = 0;
 	int action;
@@ -185,11 +186,11 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				((char*) meister) + 0x30
 			);
 			fmax = 0.0f;
-			i = 8;
-			j = 8;
 			coord_x = 8;
-			p = (char*) ai_CRIME_GRID_BASE + 2;
+			j = 8;
 			coord_y = 8;
+			p = (char*) ai_CRIME_GRID_BASE + 2;
+			coord_x = 8;
 			for (; (int) p < ai_CRIME_GRID_BASE + 2 + 0xc0; p += 0x18) {
 				for (cell = (Cell99ef80*) p, j = 8; j != 0; j--, cell = (Cell99ef80*) ((char*) cell + 0xc0)) {
 					v = (float) *(unsigned short*) ((char*) cell - 2) * 0.125f + (float) *(unsigned short*) cell;
@@ -227,8 +228,8 @@ void ai_CalcMeisterRaeuber(Master47de* master)
 				if (*(unsigned char*) prot == 0x21) {
 					continue;
 				}
-				if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &coord_x, &coord_y) != 0) {
-					r = (coord_x * 8 + coord_y) * 0x18;
+				if (*(int*) (p + 0x61) != 0 && gm_PosToStatsGrid(*(int*) (p + 0x61) + 0x4c, &coord_y, &coord_x) != 0) {
+					r = (coord_y * 8 + coord_x) * 0x18;
 					weight = 1.0f - ((float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r)) * 0.125f +
 									 (float) (*(unsigned short*) ((char*) ai_CRIME_GRID_BASE + r + 2))) /
 										fmax;

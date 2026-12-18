@@ -70,8 +70,8 @@ char d3_CollectBkBoundingBox(char* name)
 				: g_aux_entity_buffer[g_aux_entity_count].hi[1];
 		g_aux_entity_buffer[g_aux_entity_count].hi[2] =
 			(double) v[i].p[2] > (double) g_aux_entity_buffer[g_aux_entity_count].hi[2]
-				? v[i].p[2]
-				: g_aux_entity_buffer[g_aux_entity_count].hi[2];
+				? (*(2 + v[i].p))
+				: (*(2 + g_aux_entity_buffer[g_aux_entity_count].hi));
 	}
 	g_aux_entity_count++;
 	return 1;
