@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (69)
+## Bugs (87)
 
 ### Loans the computer can never get
 
@@ -436,6 +436,114 @@ The action adds the remaining pass count to the remaining headcount, then caps t
 
 Machine: [Side change of city entities](machines/actions/he-run-side-change.md) · Evidence: `GOLDTL 0x0055a97b`, `GOLDTL 0x0055a98f`, `GOLDTL 0x0055a9a4`, `he_RunSideChange.c:47` · Basis: read in the shipped program's code
 
+### A lone idle gravedigger fails the AI worker pick
+
+The picker builds a list of eligible idle graveyard workers but returns empty if the list has fewer than two. One available worker therefore cannot satisfy callers of this picker.
+
+Machine: [AI method 0x3d Graveyard Owner (pick)](machines/ai/ai-start-graveyard-owner.md) · Evidence: `GOLDTL 0x0048f450`, `ai_PickIdleGraveyardWorker.c:39` · Basis: byte-verified C source
+
+### Combat target selection keeps the wrong comparison score
+
+The target selector ranks each candidate by distance times health ratio. When a candidate wins, it saves the raw distance as the threshold, so the next candidate can win without beating the previous candidate’s weighted score.
+
+Machine: [Give up, attack or flee (turn-based party AI)](machines/cutscenes/cut-combat-team-ai.md) · Evidence: `GOLDTL 0x004d2f70`, `cut_FindCombatTarget.c:26`, `cut_FindCombatTarget.c:38` · Basis: byte-verified C source
+
+### The AI’s ground-target order is rejected before the cell is used
+
+The AI can find a grid cell for its bomb order and pass the cell without a target entity. The order builder rejects the missing entity before it reads the cell.
+
+Machine: [Order of one fighter](machines/cutscenes/cut-combat-unit-order.md) · Evidence: `GOLDTL 0x004d1020`, `GOLDTL 0x004d4250`, `cut_AssignCombatUnitOrder.c:48`, `cut_AssignTargetOrder.c:49` · Basis: byte-verified C source
+
+### Healing slots share the stealth and combat training count
+
+The dialog displays a separate count for healing. Its order loop instead starts from the sum of active stealth and combat training and stops at three, so those trainings can block new healing orders.
+
+Machine: [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) · Evidence: `GOLDTL 0x005c79a0`, `d2_RunWorkerTrainingDialog.c:219`, `d2_RunWorkerTrainingDialog.c:235` · Basis: byte-verified C source
+
+### The office salary estimate truncates the pay multiplier
+
+The office salary total stores the selected law’s floating-point multiplier in an integer before multiplying any salaries. A multiplier below one becomes zero, while 1.05 and 1.1 both become one.
+
+Machine: [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) · Evidence: `GOLDTL 0x004ec710`, `amt_CalcTotalOfficeSalaries.c:12`, `amt_CalcTotalOfficeSalaries.c:17`, `type_adjustments.c:38` · Basis: byte-verified C source
+
+### Unpausing restores ambient volume without master scaling
+
+The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.
+
+Machine: [Pause options menu](machines/ui/ui-d2-pause-options-menu.md) · Evidence: `GOLDTL 0x005e2590`, `GOLDTL 0x005e43f0`, `msx_ApplyAudioSettings.c:19`, `d2_RunPauseOptionsMenu.c:180` · Basis: byte-verified C source
+
+### The divorce confirmation closes as it is written
+
+After submitting the settlement, the dialog clears its text, writes the confirmation and requests closure in the same button handler. There is no separate confirmation screen to acknowledge.
+
+Machine: [Divorce action](machines/ui/ui-d2-divorce-action.md) · Evidence: `GOLDTL 0x005d52d0`, `d2_RunDivorceAction.c:125`, `d2_RunDivorceAction.c:134` · Basis: byte-verified C source
+
+### A lone regular can fail the AI’s table decision
+
+An AI player alone at the regulars’ table first has a one-in-four chance of planning to leave. If that draw fails, the favour average divides zero by zero, and the comparison that would produce a further plan fails.
+
+Machine: [AI method 0x35 Stammtisch (pick)](machines/ai/ai-start-stammtisch.md) · Evidence: `GOLDTL 0x0049f290`, `ai_StartStammtisch.c:112`, `ai_StartStammtisch.c:118` · Basis: byte-verified C source
+
+### The lending reserve control can open above its maximum
+
+The lending reserve control starts at the money already held in the building, but its maximum comes from the current holder’s cash. These are separate balances, so the initial value can be above the maximum.
+
+Machine: [Kreditfreigabe dialog](machines/ui/ui-d2-kredit-freigabe-dialog.md) · Evidence: `GOLDTL 0x005a4bb0`, `d2_RunKreditFreigabeDialog.c:63`, `d2_RunKreditFreigabeDialog.c:69` · Basis: byte-verified C source
+
+### One finishing animation can suppress another slot’s displayed frame
+
+The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.
+
+Machine: [2D animation slot playback](machines/ui/ui-d2-animation-slot.md) · Evidence: `GOLDTL 0x0047a090`, `d2_UpdateAnimations.c:110`, `d2_UpdateAnimations.c:135`, `d2_UpdateAnimations.c:167` · Basis: byte-verified C source
+
+### Unticking every worker leaves the last graveyard upgrade target selected
+
+The dialog updates its remembered worker when it finds a ticked person. If all ticks are cleared, both the buttons and the upgrade request still use the previous worker.
+
+Machine: [Friedhof improve helper dialog](machines/ui/ui-d2-friedhof-upgrade-worker-dialog.md) · Evidence: `GOLDTL 0x00590070`, `d2_RunFriedhofUpgradeWorkerDialog.c:91`, `d2_RunFriedhofUpgradeWorkerDialog.c:133` · Basis: byte-verified C source
+
+### Quick chat stays hidden during the first 570 ticks
+
+The overlay compares the last message tick with the current tick minus 570 using unsigned arithmetic. Before tick 570 the cutoff wraps to a large value and ordinary chat timestamps fail the display test.
+
+Machine: [Quick chat line overlay](machines/ui/ui-d2-quick-chat-overlay.md) · Evidence: `GOLDTL 0x00536b10`, `d2_UpdateQuickChatOverlay.c:10`, `d2_UpdateQuickChatOverlay.c:43` · Basis: byte-verified C source
+
+### A full lobby chat ring skips its oldest line
+
+The lobby chat reader computes the initial slot by subtracting its line count from the write index. When this goes negative it starts after the write index, and the iterator stops at the write index, so a full ring omits its oldest line.
+
+Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x004ce000`, `GOLDTL 0x004ce040`, `d2_GetCurrentTextLogRecord.c:11`, `d2_NextTextLogRecord.c:19` · Basis: byte-verified C source
+
+### A whisper to other players can repeat the preceding line
+
+The lobby formatter writes a private message only for its sender or recipient. It still appends the formatting buffer for a whisper between other players, so it can display the preceding line again.
+
+Machine: [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) · Evidence: `GOLDTL 0x005941e0`, `d2_profession_lobby_dialogs.c:152`, `d2_profession_lobby_dialogs.c:160` · Basis: byte-verified C source
+
+### The séance can wait for a voice that never starts
+
+With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.
+
+Machine: [Seance formula playback](machines/ui/ui-d2-seance.md) · Evidence: `GOLDTL 0x0058e220`, `GOLDTL 0x00423460`, `d2_RunSeance.c:82`, `d2_RunSeance.c:91`, `d3snd_QueueSound.c:14` · Basis: byte-verified C source
+
+### Without a sound driver the wedding waits for input
+
+The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.
+
+Machine: [Wedding cutscene (KIRCHE_HOCHZEIT)](machines/cutscenes/cut-hochzeit-cutscene.md) · Evidence: `GOLDTL 0x004e2090`, `GOLDTL 0x00423460`, `cut_PlayHochzeitCutscene.c:84`, `sb_CheckVoicePlaying.c:14` · Basis: byte-verified C source
+
+### Loading shuffles the alchemist pool in its current order
+
+The loader restores the alchemy seed and starts another shuffle of the prototype array already in memory. The same seed applies the same swaps to whatever order preceding shuffles left behind.
+
+Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x004edec0`, `GOLDTL 0x004ecaa0`, `GOLDTL 0x004ecb40`, `ls_LoadAlchemyDrawSlots.c:67`, `ahm_alchemy_recipe_state.c:32` · Basis: byte-verified C source
+
+### The shelter search skips the last building it returned
+
+The fallback search resumes at the next building slot and examines only 255 of the 256 slots. With one qualifying shelter, one search finds it and the next scans every other slot and returns empty.
+
+Machine: [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) · Evidence: `GOLDTL 0x00500480`, `sim.c:695`, `sim.c:707`, `sim.c:720` · Basis: byte-verified C source
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -522,7 +630,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (53)
+## Oddities (58)
 
 ### The host downloads its own savegame
 
@@ -841,4 +949,34 @@ Machine: [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md)
 The floor lookup adds 0.5 before truncating to a grid index. In fine-grid mode, the chosen cell can start beyond the sample point, so its height plane is evaluated with a negative fractional coordinate.
 
 Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00441720`, `d3_GetFloorHeight.c:42`, `d3_GetFloorHeight.c:62` · Basis: byte-verified C source
+
+### An AI profession change grants eight action points
+
+After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.
+
+Machine: [Run: change profession](machines/ai/ai-run-change-profession.md) · Evidence: `GOLDTL 0x0049f230`, `GOLDTL 0x004cd620`, `ai_RunChangeProfession.c:14`, `cm_ExModifyHealth.c:19` · Basis: byte-verified C source
+
+### A guild hall with enough cash can choose the donation path
+
+When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.
+
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x004a04b0`, `ai_StartUpgradeZunft.c:81`, `ai_StartUpgradeZunft.c:129`, `ai_StartUpgradeZunft.c:148` · Basis: byte-verified C source
+
+### Building types can reuse another type’s scene slot
+
+The building scene slot is cached by category. On its allocation path, the first type to reserve an empty category slot supplies the scene name, and later types of that category reuse the slot.
+
+Machine: [Character work animation scripts in buildings](machines/engine3d/d3-building-scene-scripts.md) · Evidence: `GOLDTL 0x005155e0`, `init_AllocateGebaeudeSceneSlot.c:67`, `init_AllocateGebaeudeSceneSlot.c:77` · Basis: byte-verified C source
+
+### A saved cart’s transport pointer is rebuilt on load
+
+The object saver writes the bytes that contain a cart’s current transport pointer. The load fix-up clears that field and rebuilds the pointer from the saved transport action and cart ID.
+
+Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) · Evidence: `GOLDTL 0x0051ebc0`, `GOLDTL 0x00525779`, `GOLDTL 0x005258eb`, `GOLDTL 0x005258f7`, `ls_fio_SaveObjekteINST.c:45` · Basis: read in the shipped program's code
+
+### An espionage agent’s head set is drawn anew on lookup
+
+The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.
+
+Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `gm_SelectEntityHeadSet.c:73` · Basis: read in the shipped program's code
 

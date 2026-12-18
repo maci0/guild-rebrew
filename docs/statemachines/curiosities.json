@@ -1511,5 +1511,295 @@
       "d3_GetFloorHeight.c:62"
     ],
     "basis": "source"
+  },
+  {
+    "title": "An AI profession change grants eight action points",
+    "category": "odd",
+    "machine": "ai-run-change-profession",
+    "text": "After a successful profession change, the AI issues a positive eight-point adjustment. The action-point command applies that delta subject to the normal cap.",
+    "evidence": [
+      "GOLDTL 0x0049f230",
+      "GOLDTL 0x004cd620",
+      "ai_RunChangeProfession.c:14",
+      "cm_ExModifyHealth.c:19"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A lone idle gravedigger fails the AI worker pick",
+    "category": "bug",
+    "machine": "ai-start-graveyard-owner",
+    "text": "The picker builds a list of eligible idle graveyard workers but returns empty if the list has fewer than two. One available worker therefore cannot satisfy callers of this picker.",
+    "evidence": [
+      "GOLDTL 0x0048f450",
+      "ai_PickIdleGraveyardWorker.c:39"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Combat target selection keeps the wrong comparison score",
+    "category": "bug",
+    "machine": "cut-combat-team-ai",
+    "text": "The target selector ranks each candidate by distance times health ratio. When a candidate wins, it saves the raw distance as the threshold, so the next candidate can win without beating the previous candidate’s weighted score.",
+    "evidence": [
+      "GOLDTL 0x004d2f70",
+      "cut_FindCombatTarget.c:26",
+      "cut_FindCombatTarget.c:38"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The AI’s ground-target order is rejected before the cell is used",
+    "category": "bug",
+    "machine": "cut-combat-unit-order",
+    "text": "The AI can find a grid cell for its bomb order and pass the cell without a target entity. The order builder rejects the missing entity before it reads the cell.",
+    "evidence": [
+      "GOLDTL 0x004d1020",
+      "GOLDTL 0x004d4250",
+      "cut_AssignCombatUnitOrder.c:48",
+      "cut_AssignTargetOrder.c:49"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Healing slots share the stealth and combat training count",
+    "category": "bug",
+    "machine": "ui-d2-worker-training-dialog",
+    "text": "The dialog displays a separate count for healing. Its order loop instead starts from the sum of active stealth and combat training and stops at three, so those trainings can block new healing orders.",
+    "evidence": [
+      "GOLDTL 0x005c79a0",
+      "d2_RunWorkerTrainingDialog.c:219",
+      "d2_RunWorkerTrainingDialog.c:235"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The office salary estimate truncates the pay multiplier",
+    "category": "bug",
+    "machine": "ai-law-rate-proposal",
+    "text": "The office salary total stores the selected law’s floating-point multiplier in an integer before multiplying any salaries. A multiplier below one becomes zero, while 1.05 and 1.1 both become one.",
+    "evidence": [
+      "GOLDTL 0x004ec710",
+      "amt_CalcTotalOfficeSalaries.c:12",
+      "amt_CalcTotalOfficeSalaries.c:17",
+      "type_adjustments.c:38"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A guild hall with enough cash can choose the donation path",
+    "category": "odd",
+    "machine": "ai-start-upgrade-zunft",
+    "text": "When an upgrade is missing a ware, the planner asks for that ware as a subgoal if the market price is at least the money already in the hall. If the price is lower, it takes the separate funding path instead.",
+    "evidence": [
+      "GOLDTL 0x004a04b0",
+      "ai_StartUpgradeZunft.c:81",
+      "ai_StartUpgradeZunft.c:129",
+      "ai_StartUpgradeZunft.c:148"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Unpausing restores ambient volume without master scaling",
+    "category": "bug",
+    "machine": "ui-d2-pause-options-menu",
+    "text": "The standard audio apply routine multiplies the effects volume by the master volume scale before applying it to ambient sound. The pause-menu exit sends the raw effects byte instead.",
+    "evidence": [
+      "GOLDTL 0x005e2590",
+      "GOLDTL 0x005e43f0",
+      "msx_ApplyAudioSettings.c:19",
+      "d2_RunPauseOptionsMenu.c:180"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The divorce confirmation closes as it is written",
+    "category": "bug",
+    "machine": "ui-d2-divorce-action",
+    "text": "After submitting the settlement, the dialog clears its text, writes the confirmation and requests closure in the same button handler. There is no separate confirmation screen to acknowledge.",
+    "evidence": [
+      "GOLDTL 0x005d52d0",
+      "d2_RunDivorceAction.c:125",
+      "d2_RunDivorceAction.c:134"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A lone regular can fail the AI’s table decision",
+    "category": "bug",
+    "machine": "ai-start-stammtisch",
+    "text": "An AI player alone at the regulars’ table first has a one-in-four chance of planning to leave. If that draw fails, the favour average divides zero by zero, and the comparison that would produce a further plan fails.",
+    "evidence": [
+      "GOLDTL 0x0049f290",
+      "ai_StartStammtisch.c:112",
+      "ai_StartStammtisch.c:118"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Building types can reuse another type’s scene slot",
+    "category": "odd",
+    "machine": "d3-building-scene-scripts",
+    "text": "The building scene slot is cached by category. On its allocation path, the first type to reserve an empty category slot supplies the scene name, and later types of that category reuse the slot.",
+    "evidence": [
+      "GOLDTL 0x005155e0",
+      "init_AllocateGebaeudeSceneSlot.c:67",
+      "init_AllocateGebaeudeSceneSlot.c:77"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The lending reserve control can open above its maximum",
+    "category": "bug",
+    "machine": "ui-d2-kredit-freigabe-dialog",
+    "text": "The lending reserve control starts at the money already held in the building, but its maximum comes from the current holder’s cash. These are separate balances, so the initial value can be above the maximum.",
+    "evidence": [
+      "GOLDTL 0x005a4bb0",
+      "d2_RunKreditFreigabeDialog.c:63",
+      "d2_RunKreditFreigabeDialog.c:69"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "One finishing animation can suppress another slot’s displayed frame",
+    "category": "bug",
+    "machine": "ui-d2-animation-slot",
+    "text": "The animation updater uses one flag for its entire scan. When an earlier slot wraps or ends, a later slot can advance its frame counter without updating the sprite it displays on that pass.",
+    "evidence": [
+      "GOLDTL 0x0047a090",
+      "d2_UpdateAnimations.c:110",
+      "d2_UpdateAnimations.c:135",
+      "d2_UpdateAnimations.c:167"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Unticking every worker leaves the last graveyard upgrade target selected",
+    "category": "bug",
+    "machine": "ui-d2-friedhof-upgrade-worker-dialog",
+    "text": "The dialog updates its remembered worker when it finds a ticked person. If all ticks are cleared, both the buttons and the upgrade request still use the previous worker.",
+    "evidence": [
+      "GOLDTL 0x00590070",
+      "d2_RunFriedhofUpgradeWorkerDialog.c:91",
+      "d2_RunFriedhofUpgradeWorkerDialog.c:133"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Quick chat stays hidden during the first 570 ticks",
+    "category": "bug",
+    "machine": "ui-d2-quick-chat-overlay",
+    "text": "The overlay compares the last message tick with the current tick minus 570 using unsigned arithmetic. Before tick 570 the cutoff wraps to a large value and ordinary chat timestamps fail the display test.",
+    "evidence": [
+      "GOLDTL 0x00536b10",
+      "d2_UpdateQuickChatOverlay.c:10",
+      "d2_UpdateQuickChatOverlay.c:43"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A full lobby chat ring skips its oldest line",
+    "category": "bug",
+    "machine": "ui-d2-lobby-chat-log",
+    "text": "The lobby chat reader computes the initial slot by subtracting its line count from the write index. When this goes negative it starts after the write index, and the iterator stops at the write index, so a full ring omits its oldest line.",
+    "evidence": [
+      "GOLDTL 0x004ce000",
+      "GOLDTL 0x004ce040",
+      "d2_GetCurrentTextLogRecord.c:11",
+      "d2_NextTextLogRecord.c:19"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A whisper to other players can repeat the preceding line",
+    "category": "bug",
+    "machine": "ui-d2-lobby-chat-log",
+    "text": "The lobby formatter writes a private message only for its sender or recipient. It still appends the formatting buffer for a whisper between other players, so it can display the preceding line again.",
+    "evidence": [
+      "GOLDTL 0x005941e0",
+      "d2_profession_lobby_dialogs.c:152",
+      "d2_profession_lobby_dialogs.c:160"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The séance can wait for a voice that never starts",
+    "category": "bug",
+    "machine": "ui-d2-seance",
+    "text": "With a sound driver present, the séance takes the voiced path. If effects are disabled, the sound queue returns null and the first wait for playback keeps pumping frames without advancing the incantation.",
+    "evidence": [
+      "GOLDTL 0x0058e220",
+      "GOLDTL 0x00423460",
+      "d2_RunSeance.c:82",
+      "d2_RunSeance.c:91",
+      "d3snd_QueueSound.c:14"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Without a sound driver the wedding waits for input",
+    "category": "bug",
+    "machine": "cut-hochzeit-cutscene",
+    "text": "The wedding waits while each voice is reported playing. With no sound driver the voice check always reports playing, so at the first voice the scene can advance only through the input exit.",
+    "evidence": [
+      "GOLDTL 0x004e2090",
+      "GOLDTL 0x00423460",
+      "cut_PlayHochzeitCutscene.c:84",
+      "sb_CheckVoicePlaying.c:14"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Loading shuffles the alchemist pool in its current order",
+    "category": "bug",
+    "machine": "ls-load-savegame",
+    "text": "The loader restores the alchemy seed and starts another shuffle of the prototype array already in memory. The same seed applies the same swaps to whatever order preceding shuffles left behind.",
+    "evidence": [
+      "GOLDTL 0x004edec0",
+      "GOLDTL 0x004ecaa0",
+      "GOLDTL 0x004ecb40",
+      "ls_LoadAlchemyDrawSlots.c:67",
+      "ahm_alchemy_recipe_state.c:32"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The shelter search skips the last building it returned",
+    "category": "bug",
+    "machine": "sim-service-building-cursor",
+    "text": "The fallback search resumes at the next building slot and examines only 255 of the 256 slots. With one qualifying shelter, one search finds it and the next scans every other slot and returns empty.",
+    "evidence": [
+      "GOLDTL 0x00500480",
+      "sim.c:695",
+      "sim.c:707",
+      "sim.c:720"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A saved cart’s transport pointer is rebuilt on load",
+    "category": "odd",
+    "machine": "ls-load-savegame",
+    "text": "The object saver writes the bytes that contain a cart’s current transport pointer. The load fix-up clears that field and rebuilds the pointer from the saved transport action and cart ID.",
+    "evidence": [
+      "GOLDTL 0x0051ebc0",
+      "GOLDTL 0x00525779",
+      "GOLDTL 0x005258eb",
+      "GOLDTL 0x005258f7",
+      "ls_fio_SaveObjekteINST.c:45"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "An espionage agent’s head set is drawn anew on lookup",
+    "category": "odd",
+    "machine": "gm-portrait-scratch-ring",
+    "text": "The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.",
+    "evidence": [
+      "GOLDTL 0x004fdb0d",
+      "GOLDTL 0x004fdb18",
+      "gm_SelectEntityHeadSet.c:73"
+    ],
+    "basis": "native"
   }
 ]
