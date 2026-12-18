@@ -72,6 +72,7 @@ typedef struct PairRun {
 	PathPt* pts;
 } PairRun;
 
+/* ADDRESS: GOLD 0x00406bc0 */
 /* ADDRESS: GOLDTL 0x00407760 */
 /* ADDRESS: GOLDDETL 0x00406900 */
 int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale)

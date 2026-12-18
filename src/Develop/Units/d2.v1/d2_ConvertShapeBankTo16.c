@@ -6,7 +6,9 @@ extern char s_67da58[];
 
 extern void* m_alloc(int, char*);
 extern void m_FreeTracked(void*);
-extern void d2_AppendShapeToBank(void*, void*);
+typedef struct Shape Shape;
+typedef struct Bank Bank;
+int d2_AppendShapeToBank(Shape* shape, Bank* bank);
 
 /* Clones a packed record tree. a1 == 1 selects the copy path; the record
  * header decides whether the clone is placed before or after the base region.

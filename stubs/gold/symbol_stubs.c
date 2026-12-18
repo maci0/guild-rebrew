@@ -1116,6 +1116,7 @@ int g_14400d8 = 0;
 int g_144019c = 0;
 int g_14401a0 = 0;
 int g_14401c4 = 0;
+int g_1440510 = 0;
 int g_144089c = 0;
 int g_14408cc = 0;
 char * g_14408e0 = 0;
@@ -1132,6 +1133,7 @@ char * g_14413f0[1] = {0};
 char * g_14414e0 = 0;
 char * g_14414f4 = 0;
 char * g_1441500[1] = {0};
+char * g_144a164 = 0;
 int g_144a17c = 0;
 int g_144a9dc[1] = {0};
 char * g_144aabc = 0;
@@ -1730,6 +1732,8 @@ int g_75e130 = 0;
 int g_75e134 = 0;
 int g_75e138 = 0;
 unsigned short g_75e13c = 0;
+int g_75e180[11] = {0};
+int g_75e198[6] = {0};
 char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e640[1] = {0};
@@ -3566,6 +3570,7 @@ char s_67a9b4[1] = "";
 char s_67a9bc[1] = "";
 char s_67a9c4[1] = "";
 char s_67d444[1] = "";
+char s_67d4b0[1] = "";
 char s_67d67c[1] = "";
 char s_67d8bc[1] = "";
 char s_67da58[1] = "";
@@ -4470,11 +4475,6 @@ int __cdecl d2_CreateItemRowControls(int row, int id, int* out, int layer)
 	return 0;
 }
 
-int __cdecl d2_CreateRadioGroup(int a, int b, int c, int d)
-{
-	return 0;
-}
-
 void __cdecl d2_CreateRightAlignedText(char* a, int b, int c, int d, int e)
 {
 }
@@ -4971,11 +4971,6 @@ void __cdecl d2_UnlockSurface(char* a)
 
 void __cdecl d2_UpdateActionPopupFocus(void)
 {
-}
-
-int __cdecl d2_UpdateActiveItemSlots(void)
-{
-	return 0;
 }
 
 void __cdecl d2_UpdateFloatingStatTexts(void)

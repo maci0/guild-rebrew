@@ -12,7 +12,7 @@ extern void d2_SetForm(int form_id, int window_index);
 int io_AppendText(char*, ...);
 extern int d2_GetWindowListItem(int form_id, int window_index, int item_index);
 extern void d2_DrawPanelFrame(int window_id, int page, int icon);
-extern int d2_CreateRadioGroup(int count, int first_button_id, int second_button_id, int third_button_id);
+int d2_CreateRadioGroup(int n, ...);
 extern int d2_SelectRadioGroup(int group_id, int sel);
 
 extern int main_RunFrameLoop(void* handler_fn, int flags);

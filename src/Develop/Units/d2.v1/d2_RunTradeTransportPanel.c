@@ -66,7 +66,7 @@ void d2_RunTradeRouteEditor(int);
 int d2_GetControlValue(int);
 int gm_GetStorageSlotCapacity(int, int);
 int d2_AddWindowField(int, int, int, int, int);
-int d2_UpdateActiveItemSlots(void);
+unsigned int d2_UpdateActiveItemSlots(void);
 void d2_AddDisplayCounter(int key, int amt);
 int d2_CanCloseWindowDuringTutorial(void);
 void d3_EndCameraAndUiMode(void);

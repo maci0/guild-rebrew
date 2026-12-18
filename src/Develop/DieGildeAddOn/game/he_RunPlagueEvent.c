@@ -30,6 +30,7 @@ typedef struct {
 	unsigned char kind;
 	char unknown[0x24c];
 } BUILDING_PROT_5522;
+/* ADDRESS: GOLD 0x0054a270 */
 /* ADDRESS: GOLDTL 0x005522d0 */
 /* ADDRESS: GOLDDETL 0x00538680 */
 void he_RunPlagueEvent(char* ev)
@@ -246,7 +247,7 @@ void he_RunPlagueEvent(char* ev)
 		}
 		*(unsigned int*) (ev + 0x84) = cm_SendSetHE(1, ev);
 		break;
-	case 3:
+	case 3: /* wait at target */
 		gm_AddTime(ev + 0x52, 0, 5, 0);
 		gm_ResolveEntityById((char**) &rec, 0, 0, ((HE_ACTION_RECORD*) ev)->f_d0.u32);
 		if (!rec) {

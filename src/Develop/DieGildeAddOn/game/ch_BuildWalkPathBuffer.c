@@ -16,7 +16,9 @@ char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #include "Develop/Units/d3/d3_object.h"
 void m_FreeTracked(int);
 int m_alloc(int, char*);
-int ch_DownsamplePath(char*, void*, char*, void*);
+typedef struct PairRun PairRun;
+typedef struct PathPt PathPt;
+int ch_DownsamplePath(char* flags, PairRun* src, PathPt* dst, char* scale);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4081c0: addresses read from its body (D18) */
 #define ADDR_675AD8 0x620a50

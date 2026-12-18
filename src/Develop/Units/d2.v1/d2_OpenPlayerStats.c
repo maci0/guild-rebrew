@@ -28,7 +28,7 @@ void d2_CreateButtonRow(int, int, int*, int, int, int, int);
 int d2_RunGeldInfoDialog(void);
 int d2_CreateGebaeudeListPanel(void);
 int d2_RunMeisterListeDialog(void);
-int d2_CreateRadioGroup(int, int, int, int);
+int d2_CreateRadioGroup(int n, ...);
 void d2_SelectRadioGroup(int, int);
 void d2_SetElementEnabled(int, int);
 void d2_SetFormVisibility(int, int);
