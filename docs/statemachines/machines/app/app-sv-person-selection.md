@@ -57,7 +57,7 @@ stateDiagram-v2
 | 2 | Nobody selected | drag-start | `own_building && !right_held` | Selection box open | The player starts to drag a box in an own building. |  | `d3_BeginSelectionBox` | `0x005316c9` |
 | 3 | People selected | drag-start | `own_building && !right_held` | Selection box open | A new box is started; what it catches replaces the selection. |  | `d3_BeginSelectionBox` | `0x005316c9` |
 | 4 | Selection box open | drag-end |  | Recount | The button is released: a sound plays, the box disappears and the people it marked are counted. |  | `d3snd_PlaySelectedObjectClickSound` `d3_ClearSelectionBox` | `0x00531672` |
-| 5 | People selected | ground-click | `inside` | People selected | Every selected, controllable person is told to walk to the clicked floor cell. The clicked cell is tried first, then six neighbour offsets in a fixed order; a cell outside the walk map or with id 0 or 0xd is skipped. The seventh offset is computed but never accepted, so when none of the first seven fits the person walks to the clicked cell anyway. A running action and script of the person are stopped first. | `orders += count` | `d3sm_RaycastScreenPoint` `he_AssignActionSlot` `evt_RequestScriptExit` `cm_RequestWalkOnPath` | `0x005318f7` |
+| 5 | People selected | ground-click | `inside` | People selected | Each selected, controllable person is told to walk. The first search starts at the clicked cell and tries nearby offsets. The offset counter advances across all people in this click. At eight or more tries the code falls back to the clicked cell. It stops the person’s running action and script before sending the walk order. | `orders += count` | `d3sm_RaycastScreenPoint` `he_AssignActionSlot` `evt_RequestScriptExit` `cm_RequestWalkOnPath` | `0x005318f7` |
 | 6 | People selected | gate-click |  | Nobody selected | The people of the current scene are sent through the clicked gate or out of the building, and the selection is dropped. | `orders += count`<br>`count = 0` | `cm_SendCancelCharacterActions` `he_AssignActionSlot` `init_EnsureObjektSceneContext` `init_AllocateGebaeudeSceneSlot` `cm_RequestUseGate` `sv_ClearObjectSelection` | `0x00531a23` |
 | 7 | People selected | patrol-click |  | People selected | The click recorded a building as target (global 0x7e4318). he_RedirectStreifeSelection sends the selected Streife (patrol) there; what else that function does is outside this slice. |  | `he_RedirectStreifeSelection` | `0x00531a58` |
 | 8 | People selected | right-click |  | Nobody selected | A right click deselects everybody. | `count = 0` | `sv_ClearObjectSelection` | `0x00531b64` |
@@ -99,9 +99,15 @@ stateDiagram-v2
 | `sv_HandleObjects` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005305d0` | [`sv_HandleObjects.c`](../../../../src/Develop/DieGildeAddOn/game/sv_HandleObjects.c) |
 | `sv_ClearObjectSelection` | C source | EXACT | GOLDTL `0x005305a0` | [`sv_ClearObjectSelection.c`](../../../../src/Develop/DieGildeAddOn/game/sv_ClearObjectSelection.c) |
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- sv_UpdateObjectSelection.c:158 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people.
+
 ## Notes
 
-- Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects); both are SIZE_MISMATCH in all three client editions. The native control flow agrees with the C source.
+- Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).
 - The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.
 - With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 are instruction for instruction equal to GoldTL 0x531620; only the call targets carry other names in the Gold symbol set (d3_ResetSelectionBox, d3_PickSupermapCell) and the library routines sit at other addresses.
 - Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.

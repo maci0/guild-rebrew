@@ -180,8 +180,8 @@
     "title": "Half of the won carts never arrive",
     "category": "bug",
     "machine": "entity-turn-event-handlers-1d-38",
-    "text": "The random event in which a dynasty wins a cart in a bet silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.",
-    "evidence": ["gm_DamageRandomBuilding.c:155", "gm_DamageRandomBuilding.c:172"],
+    "text": "Random event 0x31, in which a dynasty wins a cart in a bet, silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.",
+    "evidence": ["gm_DamageRandomBuilding.c:155", "gm_DamageRandomBuilding.c:172", "GOLDTL 0x0068127c", "GOLDTL 0x004ba9f0"],
     "basis": "source"
   },
   {
@@ -266,22 +266,6 @@
     "basis": "native"
   },
   {
-    "title": "Failed citizen search hands out slot 0",
-    "category": "bug",
-    "machine": "sim-create-citizen",
-    "text": "When the town wants a new citizen with parents and no suitable parents are found, the parent search returns 0 instead of 0xffff. The caller only tests for 0xffff, so it returns the person in slot 0 as the new citizen and, for a worker, overwrites that person's role and occupation.",
-    "evidence": ["sim.c:218", "sim.c:247", "sim.c:748"],
-    "basis": "source"
-  },
-  {
-    "title": "Any two people can be parents",
-    "category": "odd",
-    "machine": "sim-find-and-match-parents",
-    "text": "The parents of a new townsperson are two independent random picks among living people of kinds 0 to 5, which include computer dynasty members. Nothing checks that the two are different people or of different sex.",
-    "evidence": ["sim.c:200", "sim.c:229", "sim.c:249"],
-    "basis": "source"
-  },
-  {
     "title": "A blood feud that hits one ally",
     "category": "bug",
     "machine": "ai-run-blutrache",
@@ -327,6 +311,56 @@
     "machine": "ui-d2-player-stammtisch-dialog",
     "text": "The Stammtisch dialog draws its seat list and the \"Join the regulars' table\" line only when a seat changed since the last frame. At a table that is empty when the dialog opens nothing ever changes, so the join line never appears and the player cannot start the table from this dialog.",
     "evidence": ["GOLDTL 0x005a210d", "GOLDTL 0x005a2213", "GOLDTL 0x005a23d4"],
+    "basis": "native"
+  },
+  {
+    "title": "The citizen generator has an unused parent search",
+    "category": "dead",
+    "machine": "sim-create-citizen",
+    "text": "In GoldTL, the employment command is the only caller of the citizen generator and passes flags 6. The generator calls the random parent search only when bit 0 is set, so this command never reaches the parent search or its slot-zero failure path.",
+    "evidence": ["GOLDTL 0x004cbe8f", "GOLDTL 0x00500585", "GOLDTL 0x00500590"],
+    "basis": "native",
+    "machines": ["sim-find-and-match-parents"]
+  },
+  {
+    "title": "A curse pays the computer dynasty",
+    "category": "bug",
+    "machine": "ai-method-verfluchen",
+    "text": "In GoldTL, the computer dynasty can gain the quoted cost of a curse. Its run callback sends a transfer from the caster to destination -1 with the amount negated, and the debit handler subtracts that negative amount from the caster’s balance.",
+    "evidence": ["GOLDTL 0x004abb47", "ai_RunVerfluchen.c:18", "command.c:3507", "spiel.c:2651"],
+    "basis": "native"
+  },
+  {
+    "title": "Action 0x9A can find itself",
+    "category": "odd",
+    "machine": "he-start-action0x9a",
+    "text": "In GoldTL, the creation handler can find the new action itself when it searches the list for another action with the same kind and participants. If the search reaches that record, the match prevents the handler from scheduling the action 24 hours ahead.",
+    "evidence": ["GOLDTL 0x005776e4", "GOLDTL 0x005776f4", "GOLDTL 0x00577a60"],
+    "basis": "native"
+  },
+  {
+    "title": "A late storm writes past the weather tables",
+    "category": "bug",
+    "machine": "he-run-weather-storm",
+    "text": "In GoldTL, a storm started at 21:00 or later writes beyond the 24 hourly slots. The start handler writes both weather values at the next three hour indices without wrapping or clamping them.",
+    "evidence": ["GOLDTL 0x0056da4f", "GOLDTL 0x0056da5e", "GOLDTL 0x0056da65"],
+    "basis": "native"
+  },
+  {
+    "title": "The immigrant draw can leave several classes eligible",
+    "category": "odd",
+    "machine": "round-update",
+    "text": "In GoldTL, the branch for a round counter divisible by five can request immigrants from multiple classes. After the probability check, the random draw starts a search of the eligibility mask, and the subsequent allocation loop still tests the full mask.",
+    "evidence": ["GOLDTL 0x0054856a", "GOLDTL 0x00548589", "GOLDTL 0x005485b6"],
+    "basis": "native"
+   },
+  {
+    "title": "A repeat upgrade order can charge twice",
+    "category": "bug",
+    "machine": "ui-d2-building-upgrade-dialog",
+    "machines": ["he-run-set-geb-upgrade"],
+    "text": "In GoldTL, when the upgrade dialog accepts a repeat order for a building whose upgrade is still running, it requests payment before sending the order. The action start handler frees the new order on seeing the building’s upgrade bit and issues no refund.",
+    "evidence": ["GOLDTL 0x005c3452", "GOLDTL 0x005c345c", "GOLDTL 0x005c35a5", "GOLDTL 0x00563c90"],
     "basis": "native"
   }
 ]

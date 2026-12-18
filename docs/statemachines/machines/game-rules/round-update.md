@@ -152,6 +152,12 @@ stateDiagram-v2
 - [Round pass over the buildings of one owner](owner-building-round-pass.md): Once per round the host runs gm_UpdateOwnerBuildings for every living character. It resets the counters of his buildings, lets them decay, hands ownerless ones to the city, pays the wages of the workers, shifts their mood and sends unhappy workers into quitting or stealing, and finally empties the cash boxes into his purse.
 - [Yearly town price update](town-season-price-update.md): gm_UpdateTownSeasonPrices refreshes the goods table of one town. It reads the size of the town for the current date from a curve of yearly points, then moves basis stock, supply and price of all 85 goods, and on the host refreshes what is on offer.
 
+## Findings
+
+Native code differs from the recovered C source here.
+
+- ai_SpawnRoundImmigrants.c:520 narrows the eligibility mask to one bit in the nonempty, no-vacancy path of the modulo-five case. GoldTL 0x00548589 exits the search without changing the mask, and 0x005485b6 tests the full mask for each class.
+
 ## Notes
 
 - Sleep(100) and cm_StepCommandQueue run between the host passes so queued commands reach the clients in order.

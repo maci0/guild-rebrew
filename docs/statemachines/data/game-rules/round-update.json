@@ -475,5 +475,8 @@
     "gm_UpdateAllTownSeasonPrices calls gm_UpdateTownSeasonPrices per town; see town-season-price-update.",
     "The Gold edition closes the final scroll on dialog button 0, GoldTL and GOLDDETL on button 2.",
     "gm_RunRoundPostActionsNoop is an empty function called after he_RunDailyActionMaintenance."
+  ],
+  "findings": [
+    "ai_SpawnRoundImmigrants.c:520 narrows the eligibility mask to one bit in the nonempty, no-vacancy path of the modulo-five case. GoldTL 0x00548589 exits the search without changing the mask, and 0x005485b6 tests the full mask for each class."
   ]
 }

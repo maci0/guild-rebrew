@@ -12,6 +12,8 @@ instruction, and edition differences.
 - [Event message box action](machines/actions/he-run-event-messagebox.md): he_event_messagebox.c:295-301 (button 2 path) stops the voice when +0xec != 0x10 and writes 0x10 to +0xec and to tb_TimerPaused; native 0x0055fc09-0x0055fc42 stops it when +0xec != 0 and writes 0 to both, as the other exit paths do.
 - [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md): ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
 - [Round loop of a session](machines/app/app-round-loop.md): main_RunGameLoop.c:704-709 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
+- [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md): sv_UpdateObjectSelection.c:158 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people.
+- [Round change update](machines/game-rules/round-update.md): ai_SpawnRoundImmigrants.c:520 narrows the eligibility mask to one bit in the nonempty, no-vacancy path of the modulo-five case. GoldTL 0x00548589 exits the search without changing the mask, and 0x005485b6 tests the full mask for each class.
 
 ## Notes and unverified parts
 
@@ -2327,7 +2329,7 @@ instruction, and edition differences.
 
 ### [Selected people, selection box and move orders](machines/app/app-sv-person-selection.md)
 
-- Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects); both are SIZE_MISMATCH in all three client editions. The native control flow agrees with the C source.
+- Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).
 - The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.
 - With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 are instruction for instruction equal to GoldTL 0x531620; only the call targets carry other names in the Gold symbol set (d3_ResetSelectionBox, d3_PickSupermapCell) and the library routines sit at other addresses.
 - Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.
@@ -4557,6 +4559,7 @@ instruction, and edition differences.
 - The server version ignores its workplace argument and bit 2 (sim.c:741).
 - sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:217, sim.c:246, sim.c:316, sim.c:347), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
 - Clients allocate through gm_AllocClientSpieler, GOLD through gm_CreateCharacterEntity (sim_CreateCitizenFromFlags.c). The flag handling is the same in all three bodies.
+- GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.
 
 ### [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md)
 
@@ -4704,6 +4707,7 @@ instruction, and edition differences.
 
 - Nothing prevents both picks from being the same slot, and gender is not tested.
 - Line numbers refer to the client body (sim.c:268..361). The server body is sim.c:171..259 and differs only in calling gm_AllocSpieler.
+- GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.
 
 ### [Spieler (character) slot lifecycle](machines/game-core/gm-spieler-slot-lifecycle.md)
 

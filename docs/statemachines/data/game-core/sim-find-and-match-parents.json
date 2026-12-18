@@ -251,6 +251,7 @@
   ],
   "notes": [
     "Nothing prevents both picks from being the same slot, and gender is not tested.",
-    "Line numbers refer to the client body (sim.c:268..361). The server body is sim.c:171..259 and differs only in calling gm_AllocSpieler."
+    "Line numbers refer to the client body (sim.c:268..361). The server body is sim.c:171..259 and differs only in calling gm_AllocSpieler.",
+    "GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it."
   ]
 }

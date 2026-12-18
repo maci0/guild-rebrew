@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (20)
+## Bugs (22)
 
 ### Loans the computer can never get
 
@@ -108,15 +108,9 @@ Machine: [Background music scheduler](machines/audio/music-scheduler.md) · Evid
 
 ### Half of the won carts never arrive
 
-The random event in which a dynasty wins a cart in a bet silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.
+Random event 0x31, in which a dynasty wins a cart in a bet, silently fails half the time. A coin toss picks a downward search for the person to name in the message, but that loop only runs while the index is below its end, which is never true when counting down, so nobody is found and the event is declined.
 
-Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) · Evidence: `gm_DamageRandomBuilding.c:155`, `gm_DamageRandomBuilding.c:172` · Basis: byte-verified C source
-
-### Failed citizen search hands out slot 0
-
-When the town wants a new citizen with parents and no suitable parents are found, the parent search returns 0 instead of 0xffff. The caller only tests for 0xffff, so it returns the person in slot 0 as the new citizen and, for a worker, overwrites that person's role and occupation.
-
-Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md) · Evidence: `sim.c:218`, `sim.c:247`, `sim.c:748` · Basis: byte-verified C source
+Machine: [Random turn event handlers 0x1d to 0x2c, 0x31 and 0x36 to 0x38](machines/game-rules/entity-turn-event-handlers-1d-38.md) · Evidence: `gm_DamageRandomBuilding.c:155`, `gm_DamageRandomBuilding.c:172`, `GOLDTL 0x0068127c`, `GOLDTL 0x004ba9f0` · Basis: byte-verified C source
 
 ### A blood feud that hits one ally
 
@@ -142,7 +136,25 @@ The Stammtisch dialog draws its seat list and the "Join the regulars' table" lin
 
 Machine: [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md) · Evidence: `GOLDTL 0x005a210d`, `GOLDTL 0x005a2213`, `GOLDTL 0x005a23d4` · Basis: read in the shipped program's code
 
-## Dead code and content (12)
+### A curse pays the computer dynasty
+
+In GoldTL, the computer dynasty can gain the quoted cost of a curse. Its run callback sends a transfer from the caster to destination -1 with the amount negated, and the debit handler subtracts that negative amount from the caster’s balance.
+
+Machine: [AI method 0x45 Verfluchen](machines/ai/ai-method-verfluchen.md) · Evidence: `GOLDTL 0x004abb47`, `ai_RunVerfluchen.c:18`, `command.c:3507`, `spiel.c:2651` · Basis: read in the shipped program's code
+
+### A late storm writes past the weather tables
+
+In GoldTL, a storm started at 21:00 or later writes beyond the 24 hourly slots. The start handler writes both weather values at the next three hour indices without wrapping or clamping them.
+
+Machine: [Wirbelsturm (whirlwind) event, kind 0x50](machines/actions/he-run-weather-storm.md) · Evidence: `GOLDTL 0x0056da4f`, `GOLDTL 0x0056da5e`, `GOLDTL 0x0056da65` · Basis: read in the shipped program's code
+
+### A repeat upgrade order can charge twice
+
+In GoldTL, when the upgrade dialog accepts a repeat order for a building whose upgrade is still running, it requests payment before sending the order. The action start handler frees the new order on seeing the building’s upgrade bit and issues no refund.
+
+Machine: [Building upgrade request](machines/ui/ui-d2-building-upgrade-dialog.md), [Building upgrade (Gebaeude = building), kind 0x1e](machines/actions/he-run-set-geb-upgrade.md) · Evidence: `GOLDTL 0x005c3452`, `GOLDTL 0x005c345c`, `GOLDTL 0x005c35a5`, `GOLDTL 0x00563c90` · Basis: read in the shipped program's code
+
+## Dead code and content (13)
 
 ### Robber knights that never come
 
@@ -216,7 +228,13 @@ WinMain has a quick start path that skips the main menu and sets up a character 
 
 Machine: [Client program flow (WinMain)](machines/app/app-winmain-program-flow.md) · Evidence: `GOLDTL 0x0054518d`, `GOLDTL 0x00545329` · Basis: read in the shipped program's code
 
-## Oddities (7)
+### The citizen generator has an unused parent search
+
+In GoldTL, the employment command is the only caller of the citizen generator and passes flags 6. The generator calls the random parent search only when bit 0 is set, so this command never reaches the parent search or its slot-zero failure path.
+
+Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md), [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) · Evidence: `GOLDTL 0x004cbe8f`, `GOLDTL 0x00500585`, `GOLDTL 0x00500590` · Basis: read in the shipped program's code
+
+## Oddities (8)
 
 ### The host downloads its own savegame
 
@@ -248,15 +266,21 @@ A computer duellist turns early (cheats) in about one duel in five. After the du
 
 Machine: [Duel (Duell)](machines/cutscenes/cut-duel.md) · Evidence: `cut_SelectDuellResponse.c:11`, `GOLDTL 0x004e0f4a`, `GOLDTL 0x004e0fb4` · Basis: read in the shipped program's code
 
-### Any two people can be parents
-
-The parents of a new townsperson are two independent random picks among living people of kinds 0 to 5, which include computer dynasty members. Nothing checks that the two are different people or of different sex.
-
-Machine: [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) · Evidence: `sim.c:200`, `sim.c:229`, `sim.c:249` · Basis: byte-verified C source
-
 ### A pact with death
 
 The third séance pays the player a quarter of his wealth (at least 160000, at most 800000), and 72 hours later death collects the same amount and pays it to nobody. The debt is paid only if the player then has more than the amount; otherwise every listed child of his takes a health loss of 1001, or he takes it himself when he has no children.
 
 Machine: [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) · Evidence: `GOLDTL 0x0058e813`, `GOLDTL 0x0058e8f2`, `he_StartAction0x8e.c:12`, `he_RunDeathPactCollection.c:29`, `he_RunDeathPactCollection.c:39` · Basis: byte-verified C source
+
+### Action 0x9A can find itself
+
+In GoldTL, the creation handler can find the new action itself when it searches the list for another action with the same kind and participants. If the search reaches that record, the match prevents the handler from scheduling the action 24 hours ahead.
+
+Machine: [Action 0x9a: create decision](machines/actions/he-start-action0x9a.md) · Evidence: `GOLDTL 0x005776e4`, `GOLDTL 0x005776f4`, `GOLDTL 0x00577a60` · Basis: read in the shipped program's code
+
+### The immigrant draw can leave several classes eligible
+
+In GoldTL, the branch for a round counter divisible by five can request immigrants from multiple classes. After the probability check, the random draw starts a search of the eligibility mask, and the subsequent allocation loop still tests the full mask.
+
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0054856a`, `GOLDTL 0x00548589`, `GOLDTL 0x005485b6` · Basis: read in the shipped program's code
 

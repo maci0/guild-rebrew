@@ -104,3 +104,4 @@ stateDiagram-v2
 - The server version ignores its workplace argument and bit 2 (sim.c:741).
 - sim_FindAndMatchParents returns 0 when it finds no mother or no father (sim.c:217, sim.c:246, sim.c:316, sim.c:347), and the callers test only for 0xffff. The record of slot 0 is then returned as the new citizen, and with bit 1 set its worker role and occupation are overwritten.
 - Clients allocate through gm_AllocClientSpieler, GOLD through gm_CreateCharacterEntity (sim_CreateCitizenFromFlags.c). The flag handling is the same in all three bodies.
+- GoldTL reachability: the only direct caller of sim_CreateCitizenClient passes flags 6 at 0x004cbe8f. The parent branch requires bit 0 (0x00500585), so GoldTL employment bypasses it.

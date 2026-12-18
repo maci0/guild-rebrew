@@ -221,7 +221,7 @@
         "evt_RequestScriptExit",
         "cm_RequestWalkOnPath"
       ],
-      "doc": "Every selected, controllable person is told to walk to the clicked floor cell. The clicked cell is tried first, then six neighbour offsets in a fixed order; a cell outside the walk map or with id 0 or 0xd is skipped. The seventh offset is computed but never accepted, so when none of the first seven fits the person walks to the clicked cell anyway. A running action and script of the person are stopped first.",
+      "doc": "Each selected, controllable person is told to walk. The first search starts at the clicked cell and tries nearby offsets. The offset counter advances across all people in this click. At eight or more tries the code falls back to the clicked cell. It stops the person’s running action and script before sending the walk order.",
       "src": "0x005318f7"
     },
     {
@@ -318,11 +318,14 @@
     }
   ],
   "notes": [
-    "Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects); both are SIZE_MISMATCH in all three client editions. The native control flow agrees with the C source.",
+    "Read from the GoldTL bytes at 0x531620 (sv_UpdateObjectSelection) and 0x5305d0 (sv_HandleObjects).",
     "The left drag latch is state index 5 of the mouse state (symbol io_LeftButtonDoubleClicked); see app-io-mouse-left-click.",
     "With addresses masked, GoldDETL 0x519fa0 and Gold 0x52bef0 are instruction for instruction equal to GoldTL 0x531620; only the call targets carry other names in the Gold symbol set (d3_ResetSelectionBox, d3_PickSupermapCell) and the library routines sit at other addresses.",
     "Which characters a selection box marks is decided in d3_UpdateCharacterBoxSelection and d3_UpdateSelectionBoxCharacters, called from main_RunFrameLoop, outside this slice.",
     "The gate order loop walks the 32 entries of ch_ContextCharacters and uses each entry with byte +0x188 set, not only entities whose slot flag is selected.",
     "A display counter is added for a selected person only while its action record matches its owner (+0x2c) and the player is inside a building or has a building other than type 0x120 selected."
+  ],
+  "findings": [
+    "sv_UpdateObjectSelection.c:158 resets the floor-walk offset counter inside the entity loop. GoldTL initializes it before the loop at 0x0053173e, advances it at 0x0053186c and branches back to 0x00531746 from 0x0053191d, carrying the count across people."
   ]
 }
