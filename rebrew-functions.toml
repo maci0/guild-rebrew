@@ -684738,33 +684738,32 @@ file = "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c"
 symbol = "_d2_ShowGesetzDialog"
 name = "d2_ShowGesetzDialog"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:12:00+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Object is 1084 bytes against 1036, 300 of 332 instructions aligned. The native switch cross-jumps the shared box store and the single d2_DialogButtonAction = -1 store after the cases, with -1 held in ebx; this C duplicates both stores into every case. The non-volatile box takes the dead request argument slot as native does."
-similarity = 88.888888
+updated_by = "test"
+updated_at = "2026-12-18T03:29:16+00:00"
+status = "RELOC"
+similarity = 97.897897
 
 ["GOLDTL.0x005d6540".verification]
-source_hash = "a5bbe6bdbe9ddf341320190db3881f471bec30232ba6cab8ea9cc453d1f63c4b"
+source_hash = "deaea37f30a88033df2c2a086dc0b896d4a5c35b16d9ca6c98d5d1badf7dae3c"
 reference_hash = "061c17dc7e1cbe43d40c673fed860e33b6224a4e008ca5abce1d4a2ca7d9a26d"
 reference_size = "1036"
-headers_hash = "108637ed5828001f61760bc8da63f7f84f1b768a39cbc2f91d208a7f0f1ecf7d"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "f7046d776931bed4547390649dbc600d4d6662925e0dc966935665ee5806b58a"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5d6540"
 context_hash = ""
 defines = "(none)"
-input_hash = "6a1fd2d3d1be334e51e4569491984d927343ac18fdb3354e9ff258124c8c16b1"
-aligned_pairs = 300
+input_hash = "c2e6cf73ef69bcc08e019a46d065bda8151b4011cd97f2c73eba8451a2deb576"
+aligned_pairs = 326
 target_instructions = 332
-candidate_instructions = 343
-hunks = 28
-similarity = 88.888888
-status = "SIZE_MISMATCH"
+candidate_instructions = 334
+hunks = 1
+similarity = 97.897897
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T12:21:19+00:00"
+measured_at = "2026-12-18T03:29:16+00:00"
 
 [["GOLDTL.0x005d6540".status_history]]
 old_status = "STUB"
@@ -684782,6 +684781,12 @@ updated_by = "test"
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T08:09:51.588228+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x005d6540".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:29:16.587012+00:00"
 updated_by = "test"
 ["GOLDTL.0x00499640"]
 size = 782
@@ -852221,37 +852226,36 @@ symbol = "_ls_SaveGame"
 kind = "FUNCTION"
 ["GOLD.0x005ca2a0"]
 size = 1036
-updated_by = "blocker"
-updated_at = "2026-12-17T08:12:05+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T03:29:20+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c"
 name = "d2_ShowGesetzDialog"
 symbol = "_d2_ShowGesetzDialog"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 88.888888
-blocker = "Object is 1084 bytes against 1036, 300 of 332 instructions aligned. The native switch cross-jumps the shared box store and the single d2_DialogButtonAction = -1 store after the cases, with -1 held in ebx; this C duplicates both stores into every case. The non-volatile box takes the dead request argument slot as native does."
+status = "RELOC"
+similarity = 97.897897
 
 ["GOLD.0x005ca2a0".verification]
-source_hash = "a5bbe6bdbe9ddf341320190db3881f471bec30232ba6cab8ea9cc453d1f63c4b"
+source_hash = "deaea37f30a88033df2c2a086dc0b896d4a5c35b16d9ca6c98d5d1badf7dae3c"
 reference_hash = "d3804bfda04ed6e256280dfa42b6b20e53d85468eedfeca6112dd3999623ded4"
 reference_size = "1036"
-headers_hash = "108637ed5828001f61760bc8da63f7f84f1b768a39cbc2f91d208a7f0f1ecf7d"
-compiler_hash = "9a3209a517ccd5f1b6263f040d3fec5901609a1c390fc70eba899739f8151b07"
+headers_hash = "f7046d776931bed4547390649dbc600d4d6662925e0dc966935665ee5806b58a"
+compiler_hash = "3c775f58b337e6e1de36637adde11c3ce1b0ad0e963094f00a42a5f4b1a3f7ab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5ca2a0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "33c66f87ef7320522474bd10772276a19bce66e65ccc129d44beb3b45b39f7c2"
-aligned_pairs = 300
+input_hash = "4b478c7cc0def145676bb3ace48f479509d1d740ad48bb54b72aed62bfb0ac04"
+aligned_pairs = 326
 target_instructions = 332
-candidate_instructions = 343
-hunks = 28
-similarity = 88.888888
-status = "SIZE_MISMATCH"
+candidate_instructions = 334
+hunks = 1
+similarity = 97.897897
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T08:11:43+00:00"
+measured_at = "2026-12-18T03:29:20+00:00"
 
 [["GOLD.0x005ca2a0".binding_history]]
 action = "retire"
@@ -852318,6 +852322,12 @@ file = "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c"
 name = "d2_ShowGesetzDialog"
 symbol = "_d2_ShowGesetzDialog"
 kind = "FUNCTION"
+
+[["GOLD.0x005ca2a0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:29:20.997098+00:00"
+updated_by = "test"
 ["GOLD.0x004ab3e0"]
 size = 720
 updated_by = "test"
@@ -1119680,12 +1119690,11 @@ file = "src/Develop/Units/d2.v1/d2_ShowGesetzDialog.c"
 name = "d2_ShowGesetzDialog"
 kind = "FUNCTION"
 symbol = "_d2_ShowGesetzDialog"
-status = "SIZE_MISMATCH"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:12:10+00:00"
+status = "RELOC"
+updated_by = "test"
+updated_at = "2026-12-18T03:29:25+00:00"
 size = 1036
-similarity = 89.153046
-blocker = "German twin of GOLDTL 0x5d6540 sharing its body. Object is 1084 bytes against 1036, 300 of 332 instructions aligned. The native switch cross-jumps the shared box store and the single d2_DialogButtonAction = -1 store after the cases, with -1 held in ebx; this C duplicates both stores into every case. The non-volatile box takes the dead request argument slot as native does."
+similarity = 98.192771
 
 [["GOLDDETL.0x005b7da0".status_history]]
 old_status = "MISSING_SIZE"
@@ -1119698,27 +1119707,33 @@ old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T08:11:33.410211+00:00"
 updated_by = "test"
+
+[["GOLDDETL.0x005b7da0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:29:25.145660+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005b7da0".verification]
-source_hash = "a5bbe6bdbe9ddf341320190db3881f471bec30232ba6cab8ea9cc453d1f63c4b"
+source_hash = "deaea37f30a88033df2c2a086dc0b896d4a5c35b16d9ca6c98d5d1badf7dae3c"
 reference_hash = "06a4ce3a2213dbe705064ba83772412e75078111a346cb3d71368133472ba0e6"
 reference_size = "1036"
-headers_hash = "108637ed5828001f61760bc8da63f7f84f1b768a39cbc2f91d208a7f0f1ecf7d"
-compiler_hash = "583eb129e108ab08345739c4cc685ffadd8ec0e16cb86722f4c07a39ea86388d"
+headers_hash = "f7046d776931bed4547390649dbc600d4d6662925e0dc966935665ee5806b58a"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5b7da0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "64b779b6a412d22cf470b2b72a0bfe8f78893d95c17546869cb3d7a0674ea5cd"
-aligned_pairs = 300
+input_hash = "0f818e5a3b394946ffb6dc092f81b2420af31e6301377d9ab7dc18742e4c6d56"
+aligned_pairs = 326
 target_instructions = 330
-candidate_instructions = 343
-hunks = 28
-similarity = 89.153046
-status = "SIZE_MISMATCH"
+candidate_instructions = 334
+hunks = 1
+similarity = 98.192771
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T08:11:33+00:00"
+measured_at = "2026-12-18T03:29:25+00:00"
 
 ["GOLDDETL.0x004b7600"]
 file = "src/Develop/DieGildeAddOn/command/command.c"
