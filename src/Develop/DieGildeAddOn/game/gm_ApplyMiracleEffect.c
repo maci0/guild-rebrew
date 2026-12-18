@@ -21,7 +21,7 @@ void cm_BeginPacketFieldDelta(void *, int);
 void cm_AppendPacketFieldDelta(int, int, int, void *);
 void cm_AppendPacketFieldValue(int, int, int, void *);
 void cm_RequestChangeAttribute(void);
-unsigned int gm_FindEntityCandidatesInRange(void *, unsigned int, unsigned int *, float, float, unsigned short *);
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
 int srv_GetEntityOfficeSlot(void *, void *, void *);
 void amt_SendOfficeCommand(void *, int, int, int, int);
 void he_PostEntityMessage(int, int, char *, int, int, char *);

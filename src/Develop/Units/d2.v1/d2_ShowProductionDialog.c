@@ -44,7 +44,7 @@ int main_RunFrameLoop(void*, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 void d2_RunProduktionDialog(int);
 void d2_UpdateProduktionPanels(int, int, int, char*);
-int d2_SyncWareProduktionSlotGrid(int, int);
+int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 void d3snd_PlayWorkerOrderVoice(void);
 char* he_StartHandlungSearch(int, ...);

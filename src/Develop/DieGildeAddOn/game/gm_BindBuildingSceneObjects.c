@@ -29,14 +29,18 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 	int v;
 	int i;
 	char* p;
+	int kind;
 
 	if (d3_ResolveSceneObjectProtoId(sceneObject) == 0) {
 		return;
 	}
+	kind = 0;
 	if (*(int*) (sceneObject + 0x48) != -1) {
+		kind = *(char*) (sceneObject + 0x4b);
 		id = *(int*) (sceneObject + 0x48) & 0xffffff;
-		switch (*(char*) (sceneObject + 0x4b)) {
-		case 2:
+	}
+	{
+		if (kind == 2) {
 			if (*(int*) (sceneObject + 0x218) != 0) {
 				if (id == 0x47) {
 					v = gm_AllocGebaeude(0x47, 0xffff);
@@ -69,7 +73,6 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 					*(int*) (sceneObject + 0x204) = v;
 				}
 			}
-			break;
 		}
 	}
 	if (*(int*) (sceneObject + 0x218) == 0 && *(int*) (sceneObject + 0x1fc) != 0) {

@@ -40,7 +40,6 @@ void he_RunPredigt(int action)
 	int preacher;
 	int collection_result;
 	int building_record;
-	PREDIGT_RESULT collection;
 	char announcement_text[256];
 	char building_kind;
 
@@ -75,12 +74,13 @@ void he_RunPredigt(int action)
 		char cleared_sermon_flag;
 		char unset_sermon_byte;
 		unsigned int unset_preacher_id;
+		PREDIGT_RESULT collection;
 		if (preaching_object && ((OBJECT_INSTANCE*) preaching_object)->f_21.c[1]) {
 			cleared_sermon_flag = 0;
 			unset_sermon_byte = 0xff;
 			unset_preacher_id = 0xffffffff;
-			preacher = gm_LookupEntityRecordById(*(int*) (preaching_object + 0x1e));
 			collection.preacher = 0;
+			preacher = gm_LookupEntityRecordById(*(int*) &((OBJECT_INSTANCE*) preaching_object)->f_1c.c[2]);
 			if (preacher) {
 				collection.preacher = (PREDIGT_ENTITY*) preacher;
 				he_NotifyThemaPredigt(
@@ -137,25 +137,25 @@ void he_RunPredigt(int action)
 				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
 			}
 			else {
-				gm_AddTime(action_id + 0x52, 0x18, 0, 0);
-				((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
-				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
-			}
-		}
-		else if (!preaching_object) {
 			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
 			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
 			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
-			return;
+			}
 		}
-		else if (
-			ai_SelectThemaPredigt(
+		else if (preaching_object) {
+			if (ai_SelectThemaPredigt(
 				&gm_EntitySlotTable[((BUILDING_RECORD*) building_record)->slot_index.u16],
 				preaching_object
-			)
-		) {
-			gm_AddTime(action_id + 0x52, 1, 0, 0);
-			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
+			)) {
+				gm_AddTime(action_id + 0x52, 1, 0, 0);
+				((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(1, action_id);
+				return;
+			}
+			else {
+			gm_AddTime(action_id + 0x52, 0x18, 0, 0);
+			((HE_ACTION_RECORD*) action_id)->f_56.u16 = 7;
+			((HE_ACTION_RECORD*) action_id)->pending_command_id = cm_SendSetHE(0, action_id);
+			}
 		}
 		else {
 			gm_AddTime(action_id + 0x52, 0x18, 0, 0);

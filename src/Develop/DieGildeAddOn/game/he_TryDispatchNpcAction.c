@@ -32,7 +32,7 @@ extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-int gm_FindEntityCandidatesInRange(struct house*, int, int*, float, float, unsigned short*);
+unsigned int gm_FindEntityCandidatesInRange(unsigned short* actor, unsigned int requestedCount, unsigned int* queryFlags, float minimumScore, float maximumScore, unsigned short* outIds);
 int ai_FindEntityInFavorRange(
 	unsigned short* entity,
 	int kind,

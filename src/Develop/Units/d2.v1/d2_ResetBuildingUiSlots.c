@@ -172,7 +172,7 @@ void gm_CollectTradeItemsByKind(char*);
 int gm_GetMsgField(int, int);
 void d2_SetLabelText(int, char*);
 void d2_RenderProduktionStockRows(int, int, int, int, int);
-void d2_SyncWareProduktionSlotGrid(char*, int);
+int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, char*);
 void d2_DestroyForm(int);
 void d2_RestoreHudAfterDialog(void);

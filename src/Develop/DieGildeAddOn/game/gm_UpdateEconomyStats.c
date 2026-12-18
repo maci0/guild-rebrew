@@ -1,3 +1,96 @@
+#if defined(REBREW_GOLD)
+typedef struct {
+    int   f0;
+    int   f1;
+    int   f2;
+    int   f3;
+    int   f4;
+    float f5;
+    float f6;
+    int   f7;
+    int   f8;
+    int   f9;
+} CityStats;
+
+typedef struct {
+    int   f0;
+    int   f1;
+    int   f2;
+    int   f3;
+    int   f4;
+    float target;
+    float population;
+    int   f7;
+    int   f8;
+    int   f9;
+    float rate;
+    int   year;
+    int   hour;
+    int   slice;
+    short tail;
+} CityUpdate;
+
+extern CityStats g_91b4c0;
+extern float g_6f1b9c;
+extern float g_6f1ba0;
+extern float g_91aaf4;
+extern int g_770ae0;
+extern int g_770ae4;
+extern int g_770ae8;
+extern short g_770aec;
+extern int g_91b470;
+extern int g_91b474;
+extern int g_91b478;
+extern short g_91b47c;
+
+void __cdecl gm_CollectOccupancyStats(CityStats *stats);
+void __cdecl cm_RequestUpdateEconomyStats(CityUpdate *update);
+/* ADDRESS: GOLD 0x004f8ed0 */
+void __cdecl gm_UpdateEconomyStats(void)
+{
+    CityUpdate update;
+    CityStats occ;
+
+    gm_CollectOccupancyStats(&occ);
+
+
+    if (g_6f1b9c == 0.0f) {
+        g_91b4c0 = occ;
+        g_6f1ba0 = occ.f5;
+        g_6f1b9c = occ.f5 * 0.95;
+    } else {
+        g_91b4c0 = occ;
+        g_6f1ba0 = (occ.f5 - g_6f1ba0) * 0.5f + g_6f1ba0;
+    }
+
+    g_91b4c0.f5 = g_6f1ba0;
+    g_91aaf4 = (g_6f1ba0 - g_6f1b9c) * 0.00073361823314063224;
+    g_91b4c0.f6 = g_6f1b9c;
+
+    g_91b470 = g_770ae0;
+    g_91b474 = g_770ae4;
+    g_91b478 = g_770ae8;
+    g_91b47c = g_770aec;
+
+    update.f0 = g_91b4c0.f0;
+    update.f1 = g_91b4c0.f1;
+    update.f2 = g_91b4c0.f2;
+    update.f3 = g_91b4c0.f3;
+    update.f4 = g_91b4c0.f4;
+    update.target = g_6f1ba0;
+    update.population = g_6f1b9c;
+    update.f7 = g_91b4c0.f7;
+    update.f8 = g_91b4c0.f8;
+    update.f9 = g_91b4c0.f9;
+    update.rate = g_91aaf4;
+    update.year = g_770ae0;
+    update.hour = g_770ae4;
+    update.slice = g_770ae8;
+    update.tail = g_770aec;
+
+    cm_RequestUpdateEconomyStats(&update);
+}
+#else
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
@@ -27,7 +120,6 @@ typedef struct {
 } ECON_PACKET;
 
 /* ADDRESS: GOLDTL 0x004fb390 */
-/* ADDRESS: GOLD 0x004f8ed0 */
 /* ADDRESS: GOLDDETL 0x004e70a0 */
 void gm_UpdateEconomyStats(void)
 {
@@ -61,3 +153,4 @@ void gm_UpdateEconomyStats(void)
 	pkt.time = gm_GameTime;
 	cm_RequestUpdateEconomyStats(&pkt);
 }
+#endif

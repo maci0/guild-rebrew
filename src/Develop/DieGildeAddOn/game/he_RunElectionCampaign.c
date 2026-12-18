@@ -20,7 +20,7 @@ void gm_AddTime(pos14_7f4c00*, int, int, int);
 int cm_SendSetHE(int, char*);
 char* gm_QueryEntities(int, int, int, int, int);
 int gm_GetElapsedMinutes(pos14_7f4c00*, pos14_7f4c00*);
-void gm_HandleAllianceCommand(int, char*, char*, int);
+void gm_HandleAllianceCommand(int cmd, int obj, int arr, int id);
 int gm_RandomMod(int);
 void cm_SendLogAction(char*);
 void cm_RequestJoinLeaveElection(int*);

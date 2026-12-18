@@ -1,3 +1,174 @@
+#if defined(REBREW_GOLD)
+typedef struct Gfx {
+	float f[10];
+} Gfx;
+
+typedef struct Ctrl {
+	char pad0[0x48];
+	int value_048;
+	int disabled;
+	char pad50[0x29c];
+} Ctrl;
+
+typedef struct GOLD_GUI_WINDOW {
+	char unk_000[4];
+	short x;
+	short y;
+	short width;
+	short height;
+	char unk_00c[0x0c];
+	int *list;
+	short count;
+	char unk_01e[0x0a];
+	int surface;
+	char unk_02c[0x218];
+	int limit;
+	int scroll;
+	char scroll_state[0x18];
+	int step;
+	char unk_268[4];
+	int id;
+	char unk_270[0x0c];
+	short font;
+	char unk_27e[2];
+	int active;
+	char unk_284[0x114];
+	int margin[4];
+	int child[3];
+	char unk_3b4[4];
+	int control[3];
+} GOLD_GUI_WINDOW;
+
+typedef struct CityEntry {
+	char pad[0x2f4];
+} CityEntry;
+
+typedef short D2_TEXT_COORD;
+
+extern unsigned short g_6f2f88;
+extern unsigned char g_6f1bc5;
+extern struct CityEntry g_7e3f60[1];
+extern int g_770ae0;
+extern float g_6f1b9c;
+extern int g_6ed938;
+extern struct Ctrl *g_f8f080;
+extern GOLD_GUI_WINDOW g_f8f120[1];
+extern int g_f8a668;
+extern int g_14673a0;
+extern int g_6f22a0;
+
+int d2_TutorialAllowsFlag(int a1);
+void d2_DispatchTutorialInput(int a, int b, int c, int d);
+int d2_LoadForm(short x, short y, char *name);
+void d2_SetOverlayAnimation(int unused_arg, int resource_id);
+void d2_CenterTopLevelWindows(int k);
+int d2_SetForm(int k, int i);
+int io_AppendText(char *format_selector, ...);
+float gm_GetCityStatsSummary(char *p);
+void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win);
+int d2_AddElementToWindow(short x, short y, int image, int window);
+void io_FormatTextBuffer(char *output, int format_selector, ...);
+int d2_ShowTxt(D2_TEXT_COORD x, D2_TEXT_COORD y, char *text, int win);
+void d2_SetElementValue(int id, ...);
+void d2_DrawLine(int x0, int y0, int x1, int y1, unsigned char a4, unsigned char a5, unsigned char a6);
+int d2_GetControlValue(int slot);
+int main_RunFrameLoop(int a0, unsigned int flags);
+void d2_FreeWindowSlot(int index);
+/* ADDRESS: GOLD 0x005c8050 */
+void d2_RunStadtStatistikDialog(void)
+{
+	unsigned char colors[15];
+	int y;
+	unsigned char *cp;
+	int dlg;
+	Gfx gfx;
+	int items[5];
+	char buf[256];
+	int row;
+	int n;
+	int flag;
+	int j;
+	int count;
+	int i;
+
+	colors[0] = 0x33;
+	colors[1] = 0x33;
+	colors[2] = 0x33;
+	colors[3] = 0x10;
+	colors[4] = 0xee;
+	colors[5] = 0x10;
+	colors[6] = 0xee;
+	colors[7] = 0x10;
+	colors[8] = 0x10;
+	colors[9] = 0xee;
+	colors[10] = 0xee;
+	colors[11] = 0x00;
+	colors[12] = 0xee;
+	colors[13] = 0x10;
+	colors[14] = 0xee;
+	if (g_6f2f88 == 0) {
+		g_6f2f88 = 1;
+	}
+	if (!d2_TutorialAllowsFlag(0x10)) {
+		return;
+	}
+	d2_DispatchTutorialInput(0x0c, 0, 0, 0);
+	dlg = d2_LoadForm(0, 0, "panel\\statistik_stadt");
+	d2_SetOverlayAnimation(0, 0);
+	d2_CenterTopLevelWindows(dlg);
+	d2_SetForm(dlg, 1);
+	io_AppendText((char *)0x1f0e, (char *)&g_7e3f60[g_6f1bc5], &g_770ae0);
+	gm_GetCityStatsSummary((char *)gfx.f);
+	d2_SetForm(dlg, 2);
+	io_AppendText((char *)0x1f14, (int)g_6f1b9c);
+	n = (int)((gfx.f[9] + 1.0) * 2.5);
+	if (n > 4) {
+		n = 4;
+	}
+	io_AppendText((char *)0x1f15, n + 0x1f16);
+	n = (int)(gfx.f[2] * 5.0f);
+	if (n > 4) {
+		n = 4;
+	}
+	io_AppendText((char *)0x1f1b, n + 0x1f1c);
+	io_AppendText((char *)0x1f21, (int)(gfx.f[1] * 100.0f > 0.0 ? gfx.f[1] * 100.0f : 0.0));
+	n = (int)((gfx.f[3] > 0.0 ? gfx.f[3] : 0.0) * 100.0);
+	io_AppendText((char *)0x1f22, n);
+	d2_SetForm(dlg, 3);
+	d2_DrawCityHistoryCharts(g_6f2f88, gfx, g_6ed938);
+	d2_SetForm(dlg, 4);
+	for (row = 0; row < 5; row++) {
+		flag = (1 << row) & (unsigned short)(*(int *)&g_6f2f88);
+		flag = flag != 0;
+		n = d2_AddElementToWindow(5, row * 30 + 5, 0, g_6ed938);
+		items[row] = n;
+		io_FormatTextBuffer(buf, row + 0x1f25);
+		d2_ShowTxt(0x19, row * 30 + 4, buf, g_6ed938);
+		g_f8f080[n].disabled = 1;
+		g_f8f080[n].value_048 = 1;
+		d2_SetElementValue(n, flag);
+		for (j = 0; j < 10; j++) {
+			d2_DrawLine(g_f8f120[g_6ed938].width - 1, row * 30 + 9 + j, g_f8f120[g_6ed938].width - 0xb, row * 30 + 9 + j, colors[row * 3], colors[row * 3 + 1], colors[row * 3 + 2]);
+		}
+	}
+	g_f8a668 = -1;
+	do {
+		if (g_f8a668 != -1) {
+			g_6f2f88 = 0;
+			for (i = 0; i < 5; i++) {
+				g_6f2f88 |= d2_GetControlValue(items[i]) ? (1 << i) : 0;
+			}
+			d2_SetForm(dlg, 3);
+			d2_DrawCityHistoryCharts(g_6f2f88, gfx, g_6ed938);
+		}
+		if (g_14673a0 != 0) {
+			g_6f22a0 = 1;
+		}
+	} while (main_RunFrameLoop((int)d2_RunStadtStatistikDialog, 0x657c7) != 0);
+	d2_FreeWindowSlot(dlg);
+	d2_DispatchTutorialInput(0x0c, 0, 1, 0);
+}
+#else
 /* Float block handed to d2_DrawCityHistoryCharts and filled by gm_GetCityStatsSummary. */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct Gfx {
@@ -171,3 +342,4 @@ void d2_RunStadtStatistikDialog(void)
 	d2_DestroyForm(dlg);
 	d2_DispatchTutorialInput(0xc, 0, 1, 0);
 }
+#endif

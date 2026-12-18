@@ -53,6 +53,12 @@ void d2_ShowCenteredText(int, int, int, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+#if defined(REBREW_GOLD)
+#define WERBUNG_WINDOW_WIDTH (*(short*) (d2_CurrentWindow + 8))
+#else
+#define WERBUNG_WINDOW_WIDTH (((int*) d2_CurrentWindow)[3])
+#endif
+/* ADDRESS: GOLD 0x005c6bf0 */
 /* ADDRESS: GOLDTL 0x005d2ec0 */
 /* ADDRESS: GOLDDETL 0x005b4720 */
 int d2_RunWerbungSelectDialog(char* a0)
@@ -74,8 +80,8 @@ int d2_RunWerbungSelectDialog(char* a0)
 	d2_SetForm(dlg, 1);
 	io_AppendText((char*) (0x1ce3));
 	d2_SetForm(dlg, 2);
-	w = (((int*) d2_CurrentWindow)[3] - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) / 4;
-	off = (((int*) d2_CurrentWindow)[3] - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) % 4 / 2;
+	w = (WERBUNG_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) / 4;
+	off = (WERBUNG_WINDOW_WIDTH - *(short*) (d2_FileObjTable + 0x1ebd8) * 3) % 4 / 2;
 	for (i = 0; i < count; i++) {
 		items[i].x = off + (*(short*) (d2_FileObjTable + 0x1ebd8) + 10) * (i % 3) + (i % 3 + 1) * w - 10;
 		items[i].y = i / 3 * 0x41 * 2 + 5;

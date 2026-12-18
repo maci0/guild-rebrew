@@ -15622,3 +15622,6 @@ DINPUT.lib(dilib1.obj) : error LNK2001: unresolved external symbol _GUID_XAxis
 d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
 d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
 d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask32
+cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _g_6b5c60
+cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str__TOD_HS
+d3_EvalAnimSlotPosition.c.obj : error LNK2001: unresolved external symbol _g_6628a0

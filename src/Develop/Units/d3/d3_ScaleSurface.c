@@ -7,36 +7,31 @@ void d3_UpsampleSurface16(unsigned int* destination, unsigned int* source);
 void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source);
 void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source);
 
-/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
- * destination boundary, then dwords, then the tail. Inputs: edi destination,
- * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
- * saves the ebx, esi and edi it sees used. Asm because the original likely
- * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
- * sequence (docs/handwritten-asm.md). */
+/* Copies or rescales source into destination when both surfaces have the same
+ * pixel format: smaller destinations are downsampled, larger ones upsampled
+ * and equal sizes copied row by row. Only 8-bit indexed, 16, 24 and 32 bit
+ * formats are handled. */
 /* ADDRESS: GOLD 0x00420140 */
 void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 {
 	unsigned int bpp;
-	unsigned int indexed;
-	unsigned int dstWidth;
 	unsigned int srcWidth;
+	unsigned int dstWidth;
+	unsigned int indexed;
 	unsigned int y;
-	char* d;
 	char* s;
+	char* d;
 	int n;
 
 	bpp = source[0x15];
 	if (bpp != destination[0x15]) {
 		return;
 	}
-	indexed = source[0x13] & 0x20;
-	if (!indexed && bpp != 16 && bpp != 24 && bpp != 32) {
+	if (!(source[0x13] & 0x20) &&bpp != 16 && bpp != 24 && bpp != 32) {
 		return;
 	}
-	dstWidth = destination[3];
-	srcWidth = source[3];
-	if (dstWidth < srcWidth) {
-		if (indexed) {
+	if (destination[3] < source[3]) {
+		if (source[0x13] & 0x20) {
 			d3_ScaleSurface8(destination, source);
 		}
 		else if (bpp == 16) {
@@ -50,64 +45,45 @@ void d3_ScaleSurface(unsigned int* destination, unsigned int* source)
 		}
 		return;
 	}
-	if (dstWidth == srcWidth) {
-		if (indexed) {
-			n = srcWidth;
+	if (destination[3] == source[3]) {
+		if (source[0x13] & 0x20) {
+			n =source[3];
 		}
 		else if (bpp == 16) {
-			n = srcWidth * 2;
+			n = source[3] * 2;
 		}
 		else if (bpp == 24) {
-			n = srcWidth * 3;
+			n = source[3] * 3;
 		}
 		else if (bpp == 32) {
-			n = srcWidth * 4;
+			n = source[3] * 4;
 		}
 		for (y = 0; y < destination[3]; y++) {
 			s = (char*) source[9] + source[4] * y;
 			d = (char*) destination[9] + destination[4] * y;
-#ifdef NOASM
-			{
-				char* copy_dst_ = (char*) (d);
-				const char* copy_src_ = (const char*) (s);
-				int copy_len_ = (int) (n);
-
-				while (copy_len_-- > 0) {
-					*copy_dst_++ = *copy_src_++;
-				}
-			}
-#else
-			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
-			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
-			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
-			 * esi and edi; the compiler saves the ebx, esi and edi it sees
-			 * used. Asm because the original likely used an inline asm copy
-			 * macro, and no MSVC 6 memcpy spelling emits this sequence
-			 * (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, d           ; edi = destination
-				mov esi, s           ; esi = source
-				mov ebx, n           ; ebx = byte count
-				lea ecx, [edi+edi*2] ; ecx = 3 * destination
-				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
-				sub ebx, ecx         ; bytes left after the head
-				jle short tail       ; too short for the aligned path: do it all bytewise
-				rep movsb            ; copy one byte at a time
-				mov ecx, ebx         ; ecx = bytes after the head
-				and ebx, 3           ; ebx = tail bytes
-				shr ecx, 2           ; ecx = whole dwords
-				rep movsd            ; copy four bytes at a time
+				mov edi, d
+				mov esi, s
+				mov ebx, n
+				lea ecx, [edi+edi*2]
+				and ecx, 3
+				sub ebx, ecx
+				jle short tail
+				rep movsb
+				mov ecx, ebx
+				and ebx, 3
+				shr ecx, 2
+				rep movsd
 			tail:
-				add ecx, ebx         ; ecx = remaining bytes
-				rep movsb            ; copy one byte at a time
+				add ecx, ebx
+				rep movsb
 			}
 			/* clang-format on */
-#endif
 		}
 		return;
 	}
-	if (indexed) {
+	if (source[0x13] & 0x20) {
 		d3_ScatterSurface8(destination, source);
 	}
 	else if (bpp == 16) {

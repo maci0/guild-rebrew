@@ -3,79 +3,75 @@
 /* clang-format on */
 extern void* d3d_Device;
 extern int d3d_LastResult;
+extern void *g_633418;
+extern int g_14661a4;
+extern float g_5ebbf8;
 #if defined(REBREW_GOLD)
 void d3d_LogResultError(const char*, int, const char*);
 void d3d_SetBlendAndAlphaState(unsigned char, unsigned char, unsigned char);
 
 /* ADDRESS: GOLD 0x0045ce50 */
-char d3_RenderSkyLayer(char* dome, char* layer)
+char d3_RenderSkyLayer(char *dome, char *layer)
 {
-	void* dev;
 	float scale;
-	int hr;
 	unsigned int color;
-	unsigned char shade;
+	unsigned char rgb[4];
 	int i;
-	float* uv;
-	unsigned int* vtx;
+	float *uv;
+	unsigned int *vtx;
+	float f;
 
-	if (dome == 0 || *(int*) (dome + 0xaa8) <= 0 || layer == 0 || *(int*) (layer + 0x1c) == 0) {
+	if (dome == 0 || *(int *)(dome + 0xaa8) <= 0 || layer == 0 || *(int *)(layer + 0x1c) == 0) {
 		return 0;
 	}
-	scale = *(float*) layer * 0.5f * 0.31830987334251404f;
-	if (((unsigned char*) layer)[0x26] != 0) {
-		dev = d3d_Device;
-		hr =
-			(*(int(__stdcall**)(void*, int, int))(*(int*) dev + 0x98))(dev, 0, *(int*) (*(int*) (layer + 0x1c) + 0x64));
-		d3d_LastResult = hr;
-		if (hr != 0) {
-			d3d_LogResultError((const char*) 0x5fcf1c, 0x26, (const char*) 0x5fcf3c);
-		}
-		d3d_SetBlendAndAlphaState(
-			(((unsigned char*) layer)[0x26] != 0xff),
-			(((unsigned char*) layer)[0x22] & 1),
-			((((unsigned char*) layer)[0x22] >> 1) & 1)
-		);
-		if (((unsigned char*) layer)[0x22] & 1) {
-			shade = ((unsigned char*) dome)[0xaa7];
-			color =
-				(((((unsigned int) ((unsigned char*) dome)[0xaa6] * shade) >> 8) << 16) |
-				 ((((unsigned int) ((unsigned char*) dome)[0xaa5] * shade) >> 8) << 8) |
-				 (((unsigned int) ((unsigned char*) dome)[0xaa4] * shade) >> 8));
-		}
-		else {
-			color = ((unsigned int) ((unsigned char*) layer)[0x26] << 24) |
-					((unsigned int) ((unsigned char*) dome)[0xaa6] << 16) |
-					((unsigned int) ((unsigned char*) dome)[0xaa5] << 8) |
-					(unsigned int) ((unsigned char*) dome)[0xaa4];
-		}
-		vtx = (unsigned int*) (dome + 0x10);
-		uv = (float*) (dome + 0x604);
-		for (i = 0; i < *(int*) (dome + 0xaa8); i++, uv += 4, vtx += 8) {
-			if (((unsigned char*) vtx)[6] != 0) {
+	scale = *(float *)layer;
+	scale *= 0.5f;
+	scale *= g_5ebbf8;
+	if (((unsigned char *)layer)[0x26] == 0) {
+		return 1;
+	}
+	g_14661a4 = ((int (__stdcall *)(void *, int, void *))(*(int **)g_633418)[0x98 / 4])(g_633418, 0, (void *)*(int *)(*(int *)(layer + 0x1c) + 0x64));
+	if (g_14661a4 != 0) {
+		d3d_LogResultError("D:\\develop\\Units\\d3\\d3_sky.c", 0x26, "d3d_Device->lpVtbl->SetTexture(d3d_Device, 0, l->t->surftext)");
+	}
+	d3d_SetBlendAndAlphaState(((unsigned char *)layer)[0x26] < 0xff, ((unsigned char *)layer)[0x22] & 1, (((unsigned char *)layer)[0x22] >> 1) & 1);
+	if (((unsigned char *)layer)[0x22] & 1) {
+		rgb[2] = ((unsigned char *)dome)[0xaa6] * ((unsigned char *)dome)[0xaa7] >> 8;
+		rgb[1] = ((unsigned char *)dome)[0xaa5] * ((unsigned char *)dome)[0xaa7] >> 8;
+		rgb[0] = ((unsigned char *)dome)[0xaa4] * ((unsigned char *)dome)[0xaa7] >> 8;
+		color = *(unsigned int *)rgb;
+	} else {
+		color = (unsigned short)(((unsigned char *)layer)[0x26] << 8);
+		color |= ((unsigned char *)dome)[0xaa6];
+		color = (color << 8) | ((unsigned char *)dome)[0xaa5];
+		color = (color << 8) | ((unsigned char *)dome)[0xaa4];
+	}
+	i = 0;
+	if (*(int *)(dome + 0xaa8) > 0) {
+		uv = (float *)(dome + 0x604);
+		vtx = (unsigned int *)(dome + 0x10);
+		do {
+			if (((unsigned char *)vtx)[6] != 0) {
+				f = uv[2];
 				vtx[0] = color;
-				*(float*) &vtx[2] = (uv[2] + *(float*) (dome + 0xab0)) * scale + *(float*) (layer + 4);
-				*(float*) &vtx[3] = -(*(float*) (layer + 0x18) * uv[0]) + *(float*) (layer + 0x14);
+				f += *(float *)(dome + 0xab0);
+				f *= scale;
+				*(float *)&vtx[2] = f + *(float *)(layer + 4);
+				f = *(float *)(layer + 0x18) * uv[0];
+				f = -f;
+				*(float *)&vtx[3] = f + *(float *)(layer + 0x14);
 			}
+			i++;
+			uv += 4;
+			vtx += 8;
+		} while (i < *(int *)(dome + 0xaa8));
+	}
+	if (*(int *)(dome + 0xaa8) != 0 && *(int *)(dome + 0xaac) != 0) {
+		g_14661a4 = ((int (__stdcall *)(void *, int, int, void *, int, void *, int, int))(*(int **)g_633418)[0x74 / 4])(g_633418, 4, 0x1c4, dome, *(int *)(dome + 0xaa8), dome + 0x900, *(int *)(dome + 0xaac), 0x1c);
+		if (g_14661a4 != 0) {
+			d3d_LogResultError("D:\\develop\\Units\\d3\\d3_sky.c", 0x43, "d3d_Device->lpVtbl->DrawIndexedPrimitive(d3d_Device, D3DPT_TRIANGLELIST, D3D_VERTEX_STRUCT, (void*)&s->buffer, s->num_buffer, s->indices, s->num_indices, D3DDP_DONOTUPDATEEXTENTS | D3DDP_DONOTLIGHT | D3DDP_DONOTCLIP)");
 		}
-		if (*(int*) (dome + 0xaa8) != 0 && *(int*) (dome + 0xaac) != 0) {
-			dev = d3d_Device;
-			hr = (*(int(__stdcall**)(void*, int, int, void*, int, void*, int, int))(*(int*) dev + 0x74))(
-				dev,
-				4,
-				0x1c4,
-				dome,
-				*(int*) (dome + 0xaa8),
-				dome + 0x900,
-				*(int*) (dome + 0xaac),
-				0x1c
-			);
-			d3d_LastResult = hr;
-			if (hr != 0) {
-				d3d_LogResultError((const char*) 0x5fcf1c, 0x43, (const char*) 0x5fce40);
-			}
-			return d3d_LastResult == 0;
-		}
+		return g_14661a4 == 0;
 	}
 	return 1;
 }

@@ -22,63 +22,43 @@ void d3snd_PlayShopFavorGreeting(void* arg)
 	stock_has_no_entries = 0;
 	greeting_variant = gm_RandomMod(3);
 	obj = *(void**) (*(int*) ((char*) arg + 0x34) + 0x204);
-	if (obj == 0) {
-		return;
-	}
-	shop_entity = *(unsigned char**) ((char*) obj + 0x16c);
-	favor_tier = (int) gm_CalcEntityFavor(gm_LocalPlayerSlot, *(unsigned short*) (shop_entity + 0x27), 1) / 33;
-	if (*shop_entity == 0x20 || *shop_entity == 0x1f || *shop_entity == 0x1e) {
-		stock_found = gm_CollectStockEntries(shop_entity, stock, 0);
-	}
-	else {
-		stock_found = gm_CollectBuildingStock(shop_entity, stock, 0);
-	}
-	if (stock_found != 0) {
-		if (*(int*) (stock + 4) == 0) {
-			stock_has_no_entries = 1;
+	if (obj != 0) {
+		shop_entity = *(unsigned char**) ((char*) obj + 0x16c);
+		favor_tier = (int) gm_CalcEntityFavor(gm_LocalPlayerSlot, *(unsigned short*) (shop_entity + 0x27), 1) / 33;
+		if (*shop_entity == 0x20 || *shop_entity == 0x1f || *shop_entity == 0x1e) {
+			if (gm_CollectStockEntries(shop_entity, stock, 0) != 0 && *(int*) (stock + 4) == 0) {
+				stock_has_no_entries = 1;
+			}
 		}
-	}
+		else {
+			if (gm_CollectBuildingStock(shop_entity, stock, 0) != 0 && *(int*) (stock + 4) == 0) {
+				stock_has_no_entries = 1;
+			}
+		}
 
-	if (favor_tier == 0) {
-		if (stock_has_no_entries) {
-			d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", 3);
+		if (favor_tier == 0) {
+			if (stock_has_no_entries) {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", 3);
+			}
+			else {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_SCHLECHTE_GUNST", greeting_variant);
+			}
 		}
-		else {
-			d3snd_PlaySoundEffect(
-				*(unsigned short*) obj,
-				d3snd_ShopGreetingSampleBank,
-				(int) "_SCHLECHTE_GUNST",
-				greeting_variant
-			);
+		else if (favor_tier == 1) {
+			if (stock_has_no_entries) {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
+			}
+			else {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", greeting_variant);
+			}
 		}
-		return;
-	}
-	if (favor_tier == 1) {
-		if (stock_has_no_entries) {
-			d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_MITTLERE_GUNST", 3);
+		else if (favor_tier >= 2) {
+			if (stock_has_no_entries) {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
+			}
+			else {
+				d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", greeting_variant);
+			}
 		}
-		else {
-			d3snd_PlaySoundEffect(
-				*(unsigned short*) obj,
-				d3snd_ShopGreetingSampleBank,
-				(int) "_MITTLERE_GUNST",
-				greeting_variant
-			);
-		}
-		return;
-	}
-	if (favor_tier < 2) {
-		return;
-	}
-	if (stock_has_no_entries) {
-		d3snd_PlaySoundEffect(*(unsigned short*) obj, d3snd_ShopGreetingSampleBank, (int) "_GUTE_GUNST", 3);
-	}
-	else {
-		d3snd_PlaySoundEffect(
-			*(unsigned short*) obj,
-			d3snd_ShopGreetingSampleBank,
-			(int) "_GUTE_GUNST",
-			greeting_variant
-		);
 	}
 }
