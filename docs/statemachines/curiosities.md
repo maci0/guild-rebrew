@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (107)
+## Bugs (108)
 
 ### Loans the computer can never get
 
@@ -663,6 +663,12 @@ Machine: [Special object use dispatcher](machines/game-rules/special-object-use.
 GoldTL applies grey to a selected fighter when mesh flag 0x80 is clear, but the tint helper changes only the colour. The deselection pass clears the colour only when that flag is set. Combat effects can set the flag separately, so the tint can persist when those effects leave it clear.
 
 Machine: [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md) · Evidence: `GOLDTL 0x004d18cc`, `GOLDTL 0x004d18e5`, `GOLDTL 0x00414c30`, `GOLDTL 0x00414be0`, `GOLDTL 0x004d02c8` · Basis: read in the shipped program's code
+
+### A host looking into a room skips a construction's map rebuild
+
+When a construction reaches exactly stage 2, the authoritative side requests system message 0xc, which rebuilds the outdoor scene map on every client. GoldTL makes that request only while the main scene context is active. If the host is looking into a room on that tick, the request is skipped and is not retried. The next rebuild comes from the completion message.
+
+Machine: [Hausbau construction action](machines/game-rules/hausbau-action.md) · Evidence: `GOLDTL 0x00574e7b`, `GOLDTL 0x00574ec9`, `GOLDTL 0x005752ee`, `command.c:5762-5770` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

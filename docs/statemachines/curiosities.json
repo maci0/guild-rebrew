@@ -2310,5 +2310,18 @@
       "GOLDTL 0x004d02c8"
     ],
     "basis": "native"
+  },
+  {
+    "title": "A host looking into a room skips a construction's map rebuild",
+    "category": "bug",
+    "machine": "hausbau-action",
+    "text": "When a construction reaches exactly stage 2, the authoritative side requests system message 0xc, which rebuilds the outdoor scene map on every client. GoldTL makes that request only while the main scene context is active. If the host is looking into a room on that tick, the request is skipped and is not retried. The next rebuild comes from the completion message.",
+    "evidence": [
+      "GOLDTL 0x00574e7b",
+      "GOLDTL 0x00574ec9",
+      "GOLDTL 0x005752ee",
+      "command.c:5762-5770"
+    ],
+    "basis": "native"
   }
 ]
