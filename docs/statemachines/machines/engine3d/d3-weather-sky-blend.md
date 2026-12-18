@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateWeatherAndSkyBlend` | C source | NEAR_MATCHING | GOLD `0x005301d0` | [`d3_UpdateWeatherAndSkyBlend.c`](../../../../src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c) |
+| `d3_UpdateWeatherAndSkyBlend` | C source | RELOC | GOLD `0x005301d0` | [`d3_UpdateWeatherAndSkyBlend.c`](../../../../src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c) |
 
 ## Sub-machines
 

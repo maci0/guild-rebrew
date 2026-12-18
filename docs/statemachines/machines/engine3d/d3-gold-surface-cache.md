@@ -93,7 +93,7 @@ stateDiagram-v2
 | `d3_ShutdownSurfaceCache` | C source | RELOC | GOLD `0x0045f640` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
 | `d3_StoreSurfaceCacheSlot` | C source | RELOC | GOLD `0x0045f6c0` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
 | `d3_EvictOrCacheSurface` | native disassembly | NEAR_MATCHING | GOLD `0x0045f780` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
-| `d3_AcquireCachedSurface` | native disassembly | SIZE_MISMATCH | GOLD `0x0045f8c0` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
+| `d3_AcquireCachedSurface` | native disassembly | NEAR_MATCHING | GOLD `0x0045f8c0` | [`d3_InitSurfaceCache.c`](../../../../src/Develop/Units/d3/d3_InitSurfaceCache.c) |
 | `d3_ReleaseSceneResourceData` | C source | RELOC | GOLD `0x0045fb40` | [`d3_ReleaseSceneResourceData.c`](../../../../src/Develop/Units/d3/d3_ReleaseSceneResourceData.c) |
 | `d3_EnsureTextureSurface` | C source | RELOC |  | [`d3_EnsureTextureSurface.c`](../../../../src/Develop/Units/d3/d3_EnsureTextureSurface.c) |
 

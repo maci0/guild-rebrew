@@ -57,8 +57,12 @@ export function nativeVerdicts(unbound: string[], machines: Set<string>): { file
     else if (r.verdict === "twin" && !r.twin) errors.push(`native ledger: ${k}: twin needs the address of its counterpart`);
     else if (r.verdict !== "machine" && !r.reason) errors.push(`native ledger: ${k}: ${r.verdict} needs a reason`);
     else {
-      if (r.within && !inventory.has(key(r.module, Number(r.within)))) errors.push(`native ledger: ${k}: ${r.within} is not an open inventory row`);
-      else if (r.within && !inventory.has(k)) keys.push(k);
+      // A containing function that gained a C body makes its `within` rows obsolete: warn, do not fail the publish.
+      if (r.within && !inventory.has(key(r.module, Number(r.within)))) {
+        console.error(`warning: native ledger: ${k}: ${r.within} now has a C body; remove this within row`);
+        continue;
+      }
+      if (r.within && !inventory.has(k)) keys.push(k);
       if (ruled.has(k)) errors.push(`native ledger: ${k}: ruled twice`);
       ruled.set(k, r);
     }

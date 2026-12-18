@@ -123,7 +123,7 @@ stateDiagram-v2
 | `GOLD 0x00451f00 (flicker and apply, no source file)` | native disassembly | UNKNOWN | GOLD `0x00451f00` |  |
 | `d3_SelectFloorChunkLod` | C source | RELOC | GOLDTL `0x0043bc30` | [`d3_SelectFloorChunkLod.c`](../../../../src/Develop/Units/d3/d3_SelectFloorChunkLod.c) |
 | `d3_BuildFloorTileTextures` | native disassembly | STUB | GOLD `0x00446180` | [`d3_BuildFloorTileTextures.c`](../../../../src/Develop/Units/d3/d3_BuildFloorTileTextures.c) |
-| `d3_UpdateWeatherAndSkyBlend` | C source | NEAR_MATCHING | GOLD `0x005301d0` | [`d3_UpdateWeatherAndSkyBlend.c`](../../../../src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c) |
+| `d3_UpdateWeatherAndSkyBlend` | C source | RELOC | GOLD `0x005301d0` | [`d3_UpdateWeatherAndSkyBlend.c`](../../../../src/Develop/Units/d3/d3_UpdateWeatherAndSkyBlend.c) |
 | `d3sm_GetSceneSuperMap` | C source | RELOC | GOLDTL `0x004026f0` | [`d3sm_supermaps.c`](../../../../src/Develop/Units/d3/d3sm_supermaps.c) |
 | `d3_UpdateAndRenderSky` | C source | RELOC | GOLDTL `0x00459530` | [`d3_UpdateAndRenderSky.c`](../../../../src/Develop/Units/d3/d3_UpdateAndRenderSky.c) |
 | `d3_UpdateSunRays` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00418860` | [`d3_UpdateSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateSunRays.c) |

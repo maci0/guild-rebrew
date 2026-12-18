@@ -1483,17 +1483,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x0050d6a0",
-  "within": "0x0050d550",
-  "size": 47,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x00510b40",
-  "function": "d3_InheritSceneNodeData",
-  "file": "src/Develop/Units/d3/d3_InheritSceneNodeData.c",
-  "reason": "Same loop: GOLD walks the parent link at +0x1f8 and copies +0x200, GOLDTL uses +0x1fc and +0x204. gm_LoadCityMap passes it to d3_VisitSceneNodes at 0x00510b73, where GOLDTL passes d3_InheritSceneNodeData."
- },
- {
-  "module": "GOLD",
   "va": "0x0050d7f0",
   "size": 938,
   "verdict": "twin",
@@ -1816,17 +1805,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x0054e9c0",
-  "within": "0x0054e110",
-  "size": 275,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x00556a20",
-  "function": "he_StartAllocGeliebte",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartAllocGeliebte.c",
-  "reason": "Same instructions; only the addresses of globals differ. The jump table of the head's switch fills 0x0054e9a0 to 0x0054e9bf."
- },
- {
-  "module": "GOLD",
   "va": "0x0054f3b0",
   "size": 2544,
   "verdict": "twin",
@@ -1884,17 +1862,6 @@
   "function": "he_RunAssassinAction",
   "file": "src/Develop/DieGildeAddOn/game/he_RunAssassinAction.c",
   "reason": "Same calls, constants and texts. The jump table of its switch follows at 0x0056f220."
- },
- {
-  "module": "GOLD",
-  "va": "0x0056f260",
-  "within": "0x0056e850",
-  "size": 123,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x005776a0",
-  "function": "he_StartAction0x9a",
-  "file": "src/Develop/DieGildeAddOn/game/he_StartAction0x9a.c",
-  "reason": "Same instructions; only the addresses of globals differ. It follows the 16 entry jump table of the head's switch at 0x0056f220."
  },
  {
   "module": "GOLD",

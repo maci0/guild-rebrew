@@ -1184,7 +1184,7 @@ Game functions cited as the source of a machine.
 | `d2_RunPersonDialog` | [Person tooltip dialog](machines/ui/ui-d2-person-dialog.md) | source | RELOC |
 | `d2_RunPlayerEditorDialog` | [Player editor wizard](machines/ui/ui-d2-player-editor-dialog.md) | source | RELOC |
 | `d2_RunPlayerRankingDialog` | [Player ranking dialog](machines/ui/ui-d2-player-ranking-dialog.md) | source | RELOC |
-| `d2_RunPlayerStammtischDialog` | [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunPlayerStammtischDialog` | [Player Stammtisch dialog](machines/ui/ui-d2-player-stammtisch-dialog.md) | native | RELOC |
 | `d2_RunProdSettingsDialog` | [Character flag +0x1b4 bit 0: master active, assistant idling](machines/game-rules/character-script-flag.md) | source | RELOC |
 | `d2_RunProdSettingsDialog` | [Production settings dialog](machines/ui/ui-d2-prod-settings-dialog.md) | source | RELOC |
 | `d2_RunProductionTradeDialog` | [Production trade dialog](machines/ui/ui-d2-production-trade-dialog.md) | native | SIZE_MISMATCH |
@@ -1507,7 +1507,7 @@ Game functions cited as the source of a machine.
 | `d2_WriteSurfacePixel` | [Surface pixel write by bit depth](machines/ui/ui-surface-pixel-write.md) | source | RELOC |
 | `d2_WriteSurfacePixel` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | RELOC |
 | `d3_AcquireCachedShadowTexture` | [Shadow texture cache slot](machines/engine3d/d3-shadow-texture-cache-slot.md) | source | RELOC |
-| `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | SIZE_MISMATCH |
+| `d3_AcquireCachedSurface` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | native | NEAR_MATCHING |
 | `d3_AcquireFloorTextureCacheSlot` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | EXACT |
 | `d3_AcquireFloorTileTexture` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | source | RELOC |
 | `d3_AcquireModel` | [Cached AGF model reference count](machines/engine3d/d3-cached-model-refcount.md) | source | RELOC |
@@ -1877,9 +1877,9 @@ Game functions cited as the source of a machine.
 | `d3_UpdateTerrainSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | RELOC |
 | `d3_UpdateTerrainSeasonTextures` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | RELOC |
 | `d3_UpdateTextureScrollOffsets` | [Texture scroll offsets](machines/engine3d/d3-texture-scroll-offsets.md) | source | RELOC |
-| `d3_UpdateWeatherAndSkyBlend` | [Hourly weather and sky blend](machines/engine3d/d3-weather-sky-blend.md) | source | NEAR_MATCHING |
-| `d3_UpdateWeatherAndSkyBlend` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | NEAR_MATCHING |
-| `d3_UpdateWeatherAndSkyBlend` | [Weather sky layer crossfade](machines/engine3d/d3-weather-sky-layer-crossfade.md) | source | NEAR_MATCHING |
+| `d3_UpdateWeatherAndSkyBlend` | [Hourly weather and sky blend](machines/engine3d/d3-weather-sky-blend.md) | source | RELOC |
+| `d3_UpdateWeatherAndSkyBlend` | [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) | source | RELOC |
+| `d3_UpdateWeatherAndSkyBlend` | [Weather sky layer crossfade](machines/engine3d/d3-weather-sky-layer-crossfade.md) | source | RELOC |
 | `d3_WriteEventTable` | [Scene and object script event table](machines/engine3d/d3-scene-event-table.md) | source | RELOC |
 | `d3_WriteSceneNodeTree` | [Model, scene and texture files](machines/engine3d/map-engine3d-loading.md) | source | RELOC |
 | `d3_WriteSceneNodeTree` | [Scene tree writer record types](machines/engine3d/d3-scene-node-tree-writer.md) | source | RELOC |
@@ -2910,7 +2910,7 @@ Game functions cited as the source of a machine.
 | `hst_ParseContext` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | native | SIZE_MISMATCH |
 | `hst_ParseDate` | [Chronicle date label](machines/events/history-date-parse.md) | source | RELOC |
 | `hst_ParseTextPasses` | [Town chronicle reader](machines/events/history-text-reader.md) | source | RELOC |
-| `hst_ReadDueText` | [Town chronicle reader](machines/events/history-text-reader.md) | native | NEAR_MATCHING |
+| `hst_ReadDueText` | [Town chronicle reader](machines/events/history-text-reader.md) | native | RELOC |
 | `hst_ReadNextChronicleEntry` | [Town chronicle reader](machines/events/history-text-reader.md) | native | NEAR_MATCHING |
 | `hst_SelectRichestPerson` | [Chronicle text placeholder](machines/events/history-context-dispatch.md) | source | RELOC |
 | `hst_SendPlayerRoundNotice` | [Chronicle command line](machines/events/history-command-dispatch.md) | source | RELOC |
