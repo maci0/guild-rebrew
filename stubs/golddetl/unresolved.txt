@@ -72,7 +72,7 @@ cm_RequestSendCutInfo.c.obj : error LNK2001: unresolved external symbol _str_cm_
 vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _gm_GameTicks
 cm_ResetCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_NextLocalTickDeadline
 cm_ResetCommandQueue.c.obj : error LNK2001: unresolved external symbol _cm_SessionQuitEntityId
-txt_LoadTextFileDefinition.c.obj : error LNK2001: unresolved external symbol _str_empty
+txt_OpenText.c.obj : error LNK2001: unresolved external symbol _str_empty
 lb_RequestToggleReady.c.obj : error LNK2001: unresolved external symbol _lb_LocalClientId
 init_SpawnBuildingCharacter.c.obj : error LNK2001: unresolved external symbol _str_dummy_EINGANG
 spiel.c.obj : error LNK2001: unresolved external symbol _gm_MarketStockTable
@@ -160,7 +160,7 @@ SetLowPoly.c.obj : error LNK2001: unresolved external symbol _str_SetLowPoly_inv
 StopCharacter.c.obj : error LNK2001: unresolved external symbol _evt_StopCharacterErrStr
 d3_ResetLightBuffers.c.obj : error LNK2001: unresolved external symbol _d3_SceneRenderLock
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_ScreensaverWasActive
-main_Menue.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
+d3_EndCameraAndUiMode.c.obj : error LNK2001: unresolved external symbol _d2_DialogCloseRequested
 WinMain.c.obj : error LNK2001: unresolved external symbol _main_QuitAppFlag
 WinMain.c.obj : error LNK2001: unresolved external symbol _str_patrizier_MANN2
 WinMain.c.obj : error LNK2001: unresolved external symbol _str_BERUF
@@ -183,7 +183,7 @@ aemter.c.obj : error LNK2001: unresolved external symbol _str_amt_calc_zuenfte_c
 d2_ShowProductionDialog.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeTailWord
 d2_ShowPersonalbuch.c.obj : error LNK2001: unresolved external symbol _gm_GameTimeSliceDword
 d2_RenderProduktionStockRows.c.obj : error LNK2001: unresolved external symbol _dbl_1_0_alt
-d3snd_UpdateAmbientSources.c.obj : error LNK2001: unresolved external symbol _flt_1_0
+hp_prod_setting_lookup.c.obj : error LNK2001: unresolved external symbol _flt_1_0
 hp_UpdateProdSetting.c.obj : error LNK2001: unresolved external symbol _gm_RecipeTable
 d3_physics_particle.c.obj : error LNK2001: unresolved external symbol _flt_0_0
 aemter.c.obj : error LNK2001: unresolved external symbol _g_68de84
@@ -654,7 +654,8 @@ cut_PlaceCombatTeamAtDummies.c.obj : error LNK2001: unresolved external symbol _
 cut_PlaceCombatTeamAtDummies.c.obj : error LNK2001: unresolved external symbol _str_dummy_s_FERN_02i
 cut_birth_death_events.c.obj : error LNK2001: unresolved external symbol _cut_StartTick
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_GLOCKEN_r
-cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_TOD_HS
+cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str__TOD_HS
+cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _g_6b5c60
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Sky_Schoen_02
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str_Tod_ed3
 d2_UpdateSceneTooltip.c.obj : error LNK2001: unresolved external symbol _d2_SuppressOverlay
@@ -3371,6 +3372,7 @@ d3_DisplaySetupDlgProc.c.obj : error LNK2001: unresolved external symbol _d3_Dis
 d3_DrawBuildingUpgradeLabel.c.obj : error LNK2001: unresolved external symbol _txt_HoverEnterBuildingHint
 d3_DrawBuildingUpgradeLabel.c.obj : error LNK2001: unresolved external symbol _str_gate
 d3_UpdateAndRenderEffect.c.obj : error LNK2001: unresolved external symbol _d3_RenderedVertexCount
+d3_EvalAnimSlotPosition.c.obj : error LNK2001: unresolved external symbol _g_6628a0
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_AnimListHead
 d3_Shutdown.c.obj : error LNK2001: unresolved external symbol _d3_ModelListSentinel
 d3_FindCachedModel.c.obj : error LNK2001: unresolved external symbol _d3_ModelListHead
