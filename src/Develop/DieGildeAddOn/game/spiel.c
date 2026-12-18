@@ -3130,23 +3130,42 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 	 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C memset spelling emits
 	 * it.  Reproduced as a block-fill with ordinary named operands. */
 #ifdef REBREW_SERVER
-	__asm {
-		mov edi, s.dest
-		mov ebx, count
-		xor eax, eax
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short L1
-		rep stosb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep stosd
-	L1:
-		add ecx, ebx
-		rep stosb
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (s.dest);
+		int fill_len_ = (int) (count);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
 	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, s.dest      ; edi = destination
+		mov ebx, count       ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	L1:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 #else
 	memset(s.dest, 0, count);
 #endif

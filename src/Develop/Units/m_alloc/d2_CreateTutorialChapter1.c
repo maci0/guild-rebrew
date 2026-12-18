@@ -65,23 +65,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L0
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L0:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L0         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L0:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x6e747231;
@@ -113,23 +133,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L1
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L1:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317341;
@@ -162,23 +202,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L2
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L2:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L2         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317343;
@@ -214,23 +274,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L3
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L3:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L3         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L3:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317344;
@@ -266,23 +346,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L4
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L4:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L4         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L4:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317345;
@@ -315,23 +415,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L5
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L5:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L5         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L5:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317346;
@@ -362,23 +482,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L6
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L6:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L6         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L6:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317347;
@@ -411,23 +551,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L7
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L7:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L7         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L7:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317348;
@@ -460,23 +620,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L8
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L8:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L8         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L8:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x63317349;
@@ -509,23 +689,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L9
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L9:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L9         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L9:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x6331734a;
@@ -558,23 +758,43 @@ int* d2_CreateTutorialChapter1(void)
 		int flen;
 
 		flen = 0x74;
-		__asm {
-			mov edi, p
-			mov ebx, flen
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L10
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L10:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (flen);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, flen        ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L10        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L10:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	p[0x0] = 1;
 	p[0x1] = 0x75747231;

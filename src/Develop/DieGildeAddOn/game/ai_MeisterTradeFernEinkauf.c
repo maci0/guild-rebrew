@@ -118,9 +118,21 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 	gm_CollectBuildingStock(meister->home_building.p, &st2, 0);
 	for (trade_cart_index = 0; trade_cart_index < ai_TradeCartCount; trade_cart_index++) {
 		if (n > 3) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
 			/* clang-format off */
-			__asm { int 3 }
+			__asm {
+				int 3 ; breakpoint trap
+			}
 			/* clang-format on */
+#endif
 		}
 		trade_cart = ai_TradeCartList[trade_cart_index];
 		if (*(unsigned char*) (trade_cart + 0x12) < 0x21) {

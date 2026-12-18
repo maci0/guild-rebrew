@@ -102,30 +102,48 @@ void d3_InflateObject(char* object)
 		mapping = m_alloc(d3_TextureBankCount * 4, "d3:!InflateObject(mat)");
 		fill = -1;
 		len = d3_TextureBankCount * 4;
-		/* clang-format off */
-        __asm {
-            mov edi, mapping
-            mov eax, fill
-            mov ebx, len
-            mov ah, al
-            shl eax, 0x10
-            mov ecx, eax
-            shr ecx, 0x10
-            add eax, ecx
-            lea ecx, [edi+edi*2]
-            and ecx, 3
-            sub ebx, ecx
-            jle short FillMapTail
-            rep stosb
-            mov ecx, ebx
-            and ebx, 3
-            shr ecx, 2
-            rep stosd
-        FillMapTail:
-            add ecx, ebx
-            rep stosb
+#ifdef NOASM
+        {
+        	char* fill_dst_ = (char*) (mapping);
+        	int fill_len_ = (int) (len);
+
+        	while (fill_len_-- > 0) {
+        		*fill_dst_++ = (char) (fill);
+        	}
         }
-		/* clang-format on */
+#else
+        /* Block fill: zero (or, for the value variant, fill with the low byte
+         * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+         * dwords, then the tail. Inputs: edi destination, ebx byte count.
+         * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+         * it sees used. Asm because the original likely used an inline asm
+         * fill macro, and no MSVC 6 memset spelling emits this sequence
+         * (docs/handwritten-asm.md). */
+        /* clang-format off */
+        __asm {
+            mov edi, mapping      ; edi = destination
+            mov eax, fill         ; eax = fill value
+            mov ebx, len          ; ebx = byte count
+            mov ah, al            ; replicate the fill byte into ah
+            shl eax, 0x10         ; move the two fill bytes to the high word
+            mov ecx, eax          ; copy them
+            shr ecx, 0x10         ; back down to the low word
+            add eax, ecx          ; eax = fill byte in all four bytes
+            lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+            and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+            sub ebx, ecx          ; bytes left after the head
+            jle short FillMapTail ; too short for the aligned path: do it all bytewise
+            rep stosb             ; fill one byte at a time
+            mov ecx, ebx          ; ecx = bytes after the head
+            and ebx, 3            ; ebx = tail bytes
+            shr ecx, 2            ; ecx = whole dwords
+            rep stosd             ; fill four bytes at a time
+        FillMapTail:
+            add ecx, ebx          ; ecx = remaining bytes
+            rep stosb             ; fill one byte at a time
+        }
+        /* clang-format on */
+#endif
 		next_material = 0;
 		face = bank->faces;
 		for (i = 0; i < bank->face_count; i++, face++) {

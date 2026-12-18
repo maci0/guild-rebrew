@@ -17,10 +17,12 @@ int gm_MatchesTargetFilter(unsigned short, unsigned short, unsigned char*, int);
 
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 
-/* Fills out[] with the entries amt_CollectOfficeCandidates lists for e[0x168], then up to
- * three players whose byte 0x168 matches. Returns the count filled; with
- * max == 0, the count available. The inventory entry also holds a second
- * function at 0x5cc100 (314 bytes). */
+/* Block fill: zero (or, for the value variant, fill with the low byte of eax)
+ * the ebx bytes at edi: bytewise up to a 4-byte boundary, then dwords, then
+ * the tail. Inputs: edi destination, ebx byte count. Clobbers eax, ebx, ecx
+ * and edi; the compiler saves the ebx and edi it sees used. Asm because the
+ * original likely used an inline asm fill macro, and no MSVC 6 memset spelling
+ * emits this sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x005bfd90 */
 /* ADDRESS: GOLDTL 0x005cbfb0 */
 /* ADDRESS: GOLDDETL 0x005ada40 */

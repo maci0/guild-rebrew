@@ -39,11 +39,21 @@ int evt_AllocVariable(char* obj, int type, int count)
 		size = 4;
 	}
 	else {
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on an unknown variable type; no registers
+		 * used. Asm because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
 		__asm {
-			int 3
+			int 3 ; breakpoint trap
 		}
 		/* clang-format on */
+#endif
 	}
 	rec = (EVT_VAR_RECORD*) (*(int*) (obj + 0x114) * 0x30 + *(int*) (obj + 0x108));
 	rec->type_word = (rec->type_word ^ type) & 0xf ^ rec->type_word;

@@ -144,25 +144,42 @@ void d3_AddFLChunk(char* name, char flag)
 	strcpy(pfad, name);
 	block_dst = &info;
 	block_count = sizeof(info);
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (block_dst);
+		int fill_len_ = (int) (block_count);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-        mov edi, block_dst
-        mov ebx, block_count
-        xor eax, eax
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L_tail_info
-        rep stosb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep stosd
+        mov edi, block_dst    ; edi = destination
+        mov ebx, block_count  ; ebx = byte count
+        xor eax, eax          ; fill value 0
+        lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+        and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx          ; bytes left after the head
+        jle short L_tail_info ; too short for the aligned path: do it all bytewise
+        rep stosb             ; fill one byte at a time
+        mov ecx, ebx          ; ecx = bytes after the head
+        and ebx, 3            ; ebx = tail bytes
+        shr ecx, 2            ; ecx = whole dwords
+        rep stosd             ; fill four bytes at a time
     L_tail_info:
-        add ecx, ebx
-        rep stosb
-    }
+        add ecx, ebx          ; ecx = remaining bytes
+        rep stosb             ; fill one byte at a time
+	}
 	/* clang-format on */
+#endif
 	stream = vfs_Tfopen(name, "rb", vfs_RootDir);
 	if (stream == 0) {
 		return;
@@ -237,25 +254,42 @@ void d3_AddFLChunk(char* name, char flag)
 		}
 		block_dst = marker;
 		block_count = info.anzahl_mat;
-		/* clang-format off */
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (block_dst);
+		int fill_len_ = (int) (block_count);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
 	__asm {
-        mov edi, block_dst
-        mov ebx, block_count
-        xor eax, eax
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L_tail_marker
-        rep stosb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep stosd
+        mov edi, block_dst      ; edi = destination
+        mov ebx, block_count    ; ebx = byte count
+        xor eax, eax            ; fill value 0
+        lea ecx, [edi+edi*2]    ; ecx = 3 * destination
+        and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx            ; bytes left after the head
+        jle short L_tail_marker ; too short for the aligned path: do it all bytewise
+        rep stosb               ; fill one byte at a time
+        mov ecx, ebx            ; ecx = bytes after the head
+        and ebx, 3              ; ebx = tail bytes
+        shr ecx, 2              ; ecx = whole dwords
+        rep stosd               ; fill four bytes at a time
     L_tail_marker:
-        add ecx, ebx
-        rep stosb
-    }
-		/* clang-format on */
+        add ecx, ebx            ; ecx = remaining bytes
+        rep stosb               ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 		for (i = 0; i < info.anzahl_pol; i++)
 		{
 			material = info.pol[i].material;
@@ -285,49 +319,85 @@ void d3_AddFLChunk(char* name, char flag)
 	block_dst = obj->pol;
 	block_src = info.pol;
 	block_count = info.anzahl_pol * sizeof(FL_POL);
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (block_dst);
+		const char* copy_src_ = (const char*) (block_src);
+		int copy_len_ = (int) (block_count);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-        mov edi, block_dst
-        mov esi, block_src
-        mov ebx, block_count
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L_tail_pol
-        rep movsb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep movsd
+        mov edi, block_dst   ; edi = destination
+        mov esi, block_src   ; esi = source
+        mov ebx, block_count ; ebx = byte count
+        lea ecx, [edi+edi*2] ; ecx = 3 * destination
+        and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx         ; bytes left after the head
+        jle short L_tail_pol ; too short for the aligned path: do it all bytewise
+        rep movsb            ; copy one byte at a time
+        mov ecx, ebx         ; ecx = bytes after the head
+        and ebx, 3           ; ebx = tail bytes
+        shr ecx, 2           ; ecx = whole dwords
+        rep movsd            ; copy four bytes at a time
     L_tail_pol:
-        add ecx, ebx
-        rep movsb
-    }
+        add ecx, ebx         ; ecx = remaining bytes
+        rep movsb            ; copy one byte at a time
+	}
 	/* clang-format on */
+#endif
 	marker = m_alloc(info.anzahl_mat, "d3_io_fs:Materials(bool)");
 	tmpmat = m_alloc(info.anzahl_mat * 0xe0, "d3_io_fs:TempMat[ReOrder]");
 	block_dst = tmpmat;
 	block_src = info.mat;
 	block_count = info.anzahl_mat * sizeof(FL_MAT);
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (block_dst);
+		const char* copy_src_ = (const char*) (block_src);
+		int copy_len_ = (int) (block_count);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-        mov edi, block_dst
-        mov esi, block_src
-        mov ebx, block_count
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L_tail_temp
-        rep movsb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep movsd
+        mov edi, block_dst    ; edi = destination
+        mov esi, block_src    ; esi = source
+        mov ebx, block_count  ; ebx = byte count
+        lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+        and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx          ; bytes left after the head
+        jle short L_tail_temp ; too short for the aligned path: do it all bytewise
+        rep movsb             ; copy one byte at a time
+        mov ecx, ebx          ; ecx = bytes after the head
+        and ebx, 3            ; ebx = tail bytes
+        shr ecx, 2            ; ecx = whole dwords
+        rep movsd             ; copy four bytes at a time
     L_tail_temp:
-        add ecx, ebx
-        rep movsb
-    }
+        add ecx, ebx          ; ecx = remaining bytes
+        rep movsb             ; copy one byte at a time
+	}
 	/* clang-format on */
+#endif
 	dstoff = 0;
 	newcount = 0;
 	for (i = 0; i < obj->anzahl_pol; i++) {
@@ -347,25 +417,43 @@ void d3_AddFLChunk(char* name, char flag)
 		block_dst = (char*) info.mat + dstoff;
 		block_src = &tmpmat[material];
 		block_count = sizeof(FL_MAT);
-		/* clang-format off */
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (block_dst);
+		const char* copy_src_ = (const char*) (block_src);
+		int copy_len_ = (int) (block_count);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
 	__asm {
-        mov edi, block_dst
-        mov esi, block_src
-        mov ebx, block_count
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L_tail_material
-        rep movsb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep movsd
+        mov edi, block_dst        ; edi = destination
+        mov esi, block_src        ; esi = source
+        mov ebx, block_count      ; ebx = byte count
+        lea ecx, [edi+edi*2]      ; ecx = 3 * destination
+        and ecx, 3                ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx              ; bytes left after the head
+        jle short L_tail_material ; too short for the aligned path: do it all bytewise
+        rep movsb                 ; copy one byte at a time
+        mov ecx, ebx              ; ecx = bytes after the head
+        and ebx, 3                ; ebx = tail bytes
+        shr ecx, 2                ; ecx = whole dwords
+        rep movsd                 ; copy four bytes at a time
     L_tail_material:
-        add ecx, ebx
-        rep movsb
-    }
-		/* clang-format on */
+        add ecx, ebx              ; ecx = remaining bytes
+        rep movsb                 ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
 		dstoff += sizeof(FL_MAT);
 		newcount++;
 	}

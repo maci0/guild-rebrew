@@ -18,14 +18,42 @@ void ch_ValidateQueueSlotPointers(void)
 			continue;
 		}
 		if (!m_is_tracked((int) p)) {
-			__asm { int 3 }
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			/* clang-format off */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+			/* clang-format on */
+#endif
 		}
 		p = *(int**) ((char*) p + 0x34);
 		if (p == 0) {
 			continue;
 		}
 		if (!m_is_tracked((int) p)) {
-			__asm { int 3 }
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			/* clang-format off */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+			/* clang-format on */
+#endif
 		}
 	}
 }

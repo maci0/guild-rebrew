@@ -46,9 +46,12 @@ int ch_CollectMatchingDummyNodes(char* object, CH_DUMMY_PICKS* picks)
 	return picks->count < 32;
 }
 
-/* Fills p through the ch_CollectMatchingDummyNodes scene callback and returns a random
- * entry, or 0 when p.count is 0. The inventory entry also holds a second
- * function at 0x407390 (632 bytes). */
+/* Block fill: zero (or, for the value variant, fill with the low byte of eax)
+ * the ebx bytes at edi: bytewise up to a 4-byte boundary, then dwords, then
+ * the tail. Inputs: edi destination, ebx byte count. Clobbers eax, ebx, ecx
+ * and edi; the compiler saves the ebx and edi it sees used. Asm because the
+ * original likely used an inline asm fill macro, and no MSVC 6 memset spelling
+ * emits this sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLD 0x00406790 */
 /* ADDRESS: GOLDTL 0x00407330 */
 /* ADDRESS: GOLDDETL 0x004064d0 */

@@ -170,25 +170,44 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				}
 				cells = t->H * t->H;
 				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) (cand);
+					int fill_len_ = (int) (cells);
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
+				}
+#else
+				/* Block fill: zero (or, for the value variant, fill with the
+				 * low byte of eax) the ebx bytes at edi: bytewise up to a
+				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
+				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * the compiler saves the ebx and edi it sees used. Asm because
+				 * the original likely used an inline asm fill macro, and no
+				 * MSVC 6 memset spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
-					mov edi, cand
-					mov ebx, cells
-					xor eax, eax
-					lea ecx, [edi+edi*2]
-					and ecx, 3
-					sub ebx, ecx
-					jle short L1
-					rep stosb
-					mov ecx, ebx
-					and ebx, 3
-					shr ecx, 2
-					rep stosd
+					mov edi, cand        ; edi = destination
+					mov ebx, cells       ; ebx = byte count
+					xor eax, eax         ; fill value 0
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L1         ; too short for the aligned path: do it all bytewise
+					rep stosb            ; fill one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep stosd            ; fill four bytes at a time
 				L1:
-					add ecx, ebx
-					rep stosb
+					add ecx, ebx         ; ecx = remaining bytes
+					rep stosb            ; fill one byte at a time
 				}
 				/* clang-format on */
+#endif
 				limitY = t->H * y1;
 				if (limitY > t->W - 1) {
 					limitY = t->W - 1;
@@ -240,25 +259,45 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					v0 = count;
 					cells = t->H * t->H;
 					/* align-up copy prelude, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+					{
+						char* copy_dst_ = (char*) (bestmap);
+						const char* copy_src_ = (const char*) (cand);
+						int copy_len_ = (int) (cells);
+
+						while (copy_len_-- > 0) {
+							*copy_dst_++ = *copy_src_++;
+						}
+					}
+#else
+					/* Block copy: copy ebx bytes from esi to edi: bytewise up
+					 * to a 4-byte destination boundary, then dwords, then the
+					 * tail. Inputs: edi destination, esi source, ebx byte
+					 * count. Clobbers ebx, ecx, esi and edi; the compiler
+					 * saves the ebx, esi and edi it sees used. Asm because the
+					 * original likely used an inline asm copy macro, and no
+					 * MSVC 6 memcpy spelling emits this sequence
+					 * (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, bestmap
-						mov esi, cand
-						mov ebx, cells
-						lea ecx, [edi+edi*2]
-						and ecx, 3
-						sub ebx, ecx
-						jle short L2
-						rep movsb
-						mov ecx, ebx
-						and ebx, 3
-						shr ecx, 2
-						rep movsd
+						mov edi, bestmap     ; edi = destination
+						mov esi, cand        ; esi = source
+						mov ebx, cells       ; ebx = byte count
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L2         ; too short for the aligned path: do it all bytewise
+						rep movsb            ; copy one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep movsd            ; copy four bytes at a time
 					L2:
-						add ecx, ebx
-						rep movsb
+						add ecx, ebx         ; ecx = remaining bytes
+						rep movsb            ; copy one byte at a time
 					}
 					/* clang-format on */
+#endif
 				}
 			}
 			off = (x + y * MATERIALS) * REGION_STRIDE;
@@ -313,25 +352,44 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				}
 				cells = t->H * t->H;
 				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) (map);
+					int fill_len_ = (int) (cells);
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
+				}
+#else
+				/* Block fill: zero (or, for the value variant, fill with the
+				 * low byte of eax) the ebx bytes at edi: bytewise up to a
+				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
+				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * the compiler saves the ebx and edi it sees used. Asm because
+				 * the original likely used an inline asm fill macro, and no
+				 * MSVC 6 memset spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
-					mov edi, map
-					mov ebx, cells
-					xor eax, eax
-					lea ecx, [edi+edi*2]
-					and ecx, 3
-					sub ebx, ecx
-					jle short L3
-					rep stosb
-					mov ecx, ebx
-					and ebx, 3
-					shr ecx, 2
-					rep stosd
+					mov edi, map         ; edi = destination
+					mov ebx, cells       ; ebx = byte count
+					xor eax, eax         ; fill value 0
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L3         ; too short for the aligned path: do it all bytewise
+					rep stosb            ; fill one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep stosd            ; fill four bytes at a time
 				L3:
-					add ecx, ebx
-					rep stosb
+					add ecx, ebx         ; ecx = remaining bytes
+					rep stosb            ; fill one byte at a time
 				}
 				/* clang-format on */
+#endif
 				limitY2 = t->H * y1;
 				if (limitY2 > t->W - 1) {
 					limitY2 = t->W - 1;
@@ -361,30 +419,49 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					n = count1 * 4;
 					fill = -1;
 					len = (t->H + 1) * (t->H + 1) * 4;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (idx);
+						int fill_len_ = (int) (len);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = (char) (fill);
+						}
+					}
+#else
+					/* Block fill: zero (or, for the value variant, fill with
+					 * the low byte of eax) the ebx bytes at edi: bytewise up
+					 * to a 4-byte boundary, then dwords, then the tail.
+					 * Inputs: edi destination, ebx byte count. Clobbers eax,
+					 * ebx, ecx and edi; the compiler saves the ebx and edi it
+					 * sees used. Asm because the original likely used an
+					 * inline asm fill macro, and no MSVC 6 memset spelling
+					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, idx
-						mov eax, fill
-						mov ebx, len
-						mov ah, al
-						shl eax, 0x10
-						mov ecx, eax
-						shr ecx, 0x10
-						add eax, ecx
-						lea ecx, [edi+edi*2]
-						and ecx, 3
-						sub ebx, ecx
-						jle short L4
-						rep stosb
-						mov ecx, ebx
-						and ebx, 3
-						shr ecx, 2
-						rep stosd
+						mov edi, idx         ; edi = destination
+						mov eax, fill        ; eax = fill value
+						mov ebx, len         ; ebx = byte count
+						mov ah, al           ; replicate the fill byte into ah
+						shl eax, 0x10        ; move the two fill bytes to the high word
+						mov ecx, eax         ; copy them
+						shr ecx, 0x10        ; back down to the low word
+						add eax, ecx         ; eax = fill byte in all four bytes
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L4         ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
 					L4:
-						add ecx, ebx
-						rep stosb
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
 					}
 					/* clang-format on */
+#endif
 					for (row = 0; row < t->H; row++)
 					{
 						for (col = 0; col < t->H; col++) {
@@ -521,30 +598,49 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					nn = count2 * 4;
 					fill = -1;
 					len = (t->H + 1) * (t->H + 1) * 4;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (idx);
+						int fill_len_ = (int) (len);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = (char) (fill);
+						}
+					}
+#else
+					/* Block fill: zero (or, for the value variant, fill with
+					 * the low byte of eax) the ebx bytes at edi: bytewise up
+					 * to a 4-byte boundary, then dwords, then the tail.
+					 * Inputs: edi destination, ebx byte count. Clobbers eax,
+					 * ebx, ecx and edi; the compiler saves the ebx and edi it
+					 * sees used. Asm because the original likely used an
+					 * inline asm fill macro, and no MSVC 6 memset spelling
+					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, idx
-						mov eax, fill
-						mov ebx, len
-						mov ah, al
-						shl eax, 0x10
-						mov ecx, eax
-						shr ecx, 0x10
-						add eax, ecx
-						lea ecx, [edi+edi*2]
-						and ecx, 3
-						sub ebx, ecx
-						jle short L5
-						rep stosb
-						mov ecx, ebx
-						and ebx, 3
-						shr ecx, 2
-						rep stosd
+						mov edi, idx         ; edi = destination
+						mov eax, fill        ; eax = fill value
+						mov ebx, len         ; ebx = byte count
+						mov ah, al           ; replicate the fill byte into ah
+						shl eax, 0x10        ; move the two fill bytes to the high word
+						mov ecx, eax         ; copy them
+						shr ecx, 0x10        ; back down to the low word
+						add eax, ecx         ; eax = fill byte in all four bytes
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short L5         ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
 					L5:
-						add ecx, ebx
-						rep stosb
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
 					}
 					/* clang-format on */
+#endif
 					for (row = 0; row < t->H; row++)
 					{
 						for (col = 0; col < t->H; col++) {

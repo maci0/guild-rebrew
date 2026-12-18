@@ -87,23 +87,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L1
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L1:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1;
 	strcpy(d.name, "DummyUnversehrtheit");
@@ -121,23 +141,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L2
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L2:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L2         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L2:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2;
 	strcpy(d.name, "DummyBeruf");
@@ -155,23 +195,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L3
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L3:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L3         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L3:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x3;
 	strcpy(d.name, "DummyVergnuegen");
@@ -189,23 +249,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L4
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L4:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L4         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L4:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x4;
 	strcpy(d.name, "Bildung");
@@ -223,23 +303,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L5
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L5:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L5         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L5:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x5;
 	strcpy(d.name, "Bildung (Beruf)");
@@ -257,23 +357,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L6
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L6:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L6         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L6:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x6;
 	strcpy(d.name, "DummyRechtschaffenheit");
@@ -291,23 +411,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L7
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L7:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L7         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L7:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x7;
 	strcpy(d.name, "DummySicherheit");
@@ -325,23 +465,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L8
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L8:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L8         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L8:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x8;
 	strcpy(d.name, "DummyFortpflanzung");
@@ -359,23 +519,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L9
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L9:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L9         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L9:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x9;
 	strcpy(d.name, "Bestechung");
@@ -393,23 +573,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L10
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L10:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L10        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L10:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xa;
 	strcpy(d.name, "Amtsbewerbung");
@@ -427,23 +627,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L11
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L11:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L11        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L11:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xb;
 	strcpy(d.name, "Objekt kaufen");
@@ -461,23 +681,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L12
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L12:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L12        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L12:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xd;
 	strcpy(d.name, "Objekt kaufen (AP)");
@@ -495,23 +735,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L13
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L13:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L13        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L13:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xe;
 	strcpy(d.name, "Raum kaufen");
@@ -529,23 +789,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L14
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L14:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L14        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L14:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xf;
 	strcpy(d.name, "Repair Building");
@@ -563,23 +843,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L15
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L15:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L15        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L15:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x10;
 	strcpy(d.name, "Wohnsitz kaufen");
@@ -597,23 +897,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L16
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L16:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L16        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L16:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x11;
 	strcpy(d.name, "Wohnsitz bauen");
@@ -631,23 +951,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L17
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L17:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L17        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L17:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x12;
 	strcpy(d.name, "Wohnsitz upgraden (Credits)");
@@ -665,23 +1005,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L18
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L18:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L18        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L18:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x13;
 	strcpy(d.name, "Betrieb bauen");
@@ -699,23 +1059,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L19
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L19:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L19        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L19:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x14;
 	strcpy(d.name, "Betrieb upgraden (AP)");
@@ -733,23 +1113,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L20
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L20:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L20        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L20:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x15;
 	strcpy(d.name, "Betrieb upgraden (Credits)");
@@ -767,23 +1167,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L21
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L21:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L21        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L21:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x16;
 	strcpy(d.name, "Medicus ausfsuchen");
@@ -801,23 +1221,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L22
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L22:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L22        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L22:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x17;
 	strcpy(d.name, "Sabotieren");
@@ -835,23 +1275,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L23
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L23:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L23        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L23:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x18;
 	strcpy(d.name, "Verpruegeln");
@@ -869,23 +1329,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L24
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L24:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L24        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L24:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x19;
 	strcpy(d.name, "Buergerrecht");
@@ -903,23 +1383,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L25
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L25:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L25        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L25:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1a;
 	strcpy(d.name, "ApsSparen");
@@ -937,23 +1437,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L26
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L26:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L26        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L26:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1b;
 	strcpy(d.name, "UseObject (Military)");
@@ -971,23 +1491,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L27
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L27:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L27        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L27:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1c;
 	strcpy(d.name, "UseObject (Ansehen)");
@@ -1005,23 +1545,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L28
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L28:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L28        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L28:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1d;
 	strcpy(d.name, "UseObject (APS)");
@@ -1039,23 +1599,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L29
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L29:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L29        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L29:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1e;
 	strcpy(d.name, "UseObject (Bildung)");
@@ -1073,23 +1653,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L30
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L30:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L30        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L30:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x1f;
 	strcpy(d.name, "UseObject (Unversehrtheit)");
@@ -1107,23 +1707,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L31
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L31:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L31        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L31:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x20;
 	strcpy(d.name, "UseObject (Dynastie)");
@@ -1141,23 +1761,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L32
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L32:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L32        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L32:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x21;
 	strcpy(d.name, "UseObject (Gemeinheit)");
@@ -1175,23 +1815,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L33
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L33:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L33        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L33:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x22;
 	strcpy(d.name, "UseObject (Sicherheit)");
@@ -1209,23 +1869,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L34
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L34:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L34        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L34:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x23;
 	strcpy(d.name, "Use Parfuem");
@@ -1243,23 +1923,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L35
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L35:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L35        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L35:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x24;
 	strcpy(d.name, "Use Trank");
@@ -1277,23 +1977,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L36
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L36:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L36        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L36:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x25;
 	strcpy(d.name, "Spionage");
@@ -1311,23 +2031,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L37
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L37:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L37        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L37:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0xc;
 	strcpy(d.name, "Objekt Kaufen (Markt)");
@@ -1345,23 +2085,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L38
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L38:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L38        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L38:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x26;
 	strcpy(d.name, "Ablass Kaufen");
@@ -1379,23 +2139,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L39
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L39:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L39        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L39:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x27;
 	strcpy(d.name, "UseAmt");
@@ -1413,23 +2193,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L40
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L40:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L40        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L40:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x28;
 	strcpy(d.name, "Drohen");
@@ -1447,23 +2247,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L41
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L41:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L41        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L41:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x29;
 	strcpy(d.name, "Pamphlete");
@@ -1481,23 +2301,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L42
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L42:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L42        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L42:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2a;
 	strcpy(d.name, "Anschwaerzen");
@@ -1515,23 +2355,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L43
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L43:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L43        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L43:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2b;
 	strcpy(d.name, "Beleidigen");
@@ -1549,23 +2409,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L44
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L44:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L44        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L44:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2c;
 	strcpy(d.name, "Erpressen");
@@ -1583,23 +2463,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L45
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L45:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L45        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L45:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2d;
 	strcpy(d.name, "UsePrivs");
@@ -1617,23 +2517,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L46
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L46:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L46        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L46:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2e;
 	strcpy(d.name, "Buergermeister");
@@ -1651,23 +2571,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L47
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L47:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L47        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L47:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x2f;
 	strcpy(d.name, "Baumeister");
@@ -1685,23 +2625,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L48
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L48:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L48        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L48:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x30;
 	strcpy(d.name, "Buergermeister upgrade");
@@ -1719,23 +2679,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L49
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L49:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L49        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L49:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x31;
 	strcpy(d.name, "Buergermeister Rathaus");
@@ -1753,23 +2733,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L50
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L50:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L50        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L50:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x3c;
 	strcpy(d.name, "Buergermeister Kerker");
@@ -1787,23 +2787,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L51
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L51:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L51        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L51:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x32;
 	strcpy(d.name, "Dunkle Ecke");
@@ -1821,23 +2841,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L52
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L52:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L52        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L52:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x33;
 	strcpy(d.name, "Kredit Nehmen");
@@ -1855,23 +2895,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L53
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L53:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L53        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L53:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x34;
 	strcpy(d.name, "Change Profession");
@@ -1889,23 +2949,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L54
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L54:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L54        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L54:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x35;
 	strcpy(d.name, "Stammtisch");
@@ -1923,23 +3003,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L55
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L55:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L55        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L55:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x36;
 	strcpy(d.name, "Zunft Preismanipulation");
@@ -1957,23 +3057,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L56
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L56:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L56        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L56:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x37;
 	strcpy(d.name, "Zunft Aufruhr");
@@ -1991,23 +3111,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L57
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L57:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L57        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L57:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x38;
 	strcpy(d.name, "Zunft Level 3");
@@ -2025,23 +3165,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L58
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L58:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L58        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L58:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x39;
 	strcpy(d.name, "Upgrade Zunft");
@@ -2059,23 +3219,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L59
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L59:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L59        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L59:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x3a;
 	strcpy(d.name, "Berufsausbildung");
@@ -2093,23 +3273,43 @@ int am_RegisterGameMethods(char* e)
 		len = sizeof(d);
 		p = (char*) &d;
 		/* block-fill prelude, see archived docs/codegen-walls.md section 6b */
-		__asm {
-			mov edi, p
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L60
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L60:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (p);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, p           ; edi = destination
+			mov ebx, len         ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L60        ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L60:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d.type = 0x3b;
 	strcpy(d.name, "Studium");

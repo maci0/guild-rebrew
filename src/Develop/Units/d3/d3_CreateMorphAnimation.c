@@ -91,23 +91,44 @@ char* d3_CreateMorphAnimation(
 		copy_len = *(int*) (p + 0x140) * 0xc;
 		copy_src = *(char**) (source_frame + 0xbc);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
-		__asm {
-			mov edi, copy_dst
-			mov esi, copy_src
-			mov ebx, copy_len
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short copy_done_1
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
-		copy_done_1:
-			add ecx, ebx
-			rep movsb
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (copy_dst);
+			const char* copy_src_ = (const char*) (copy_src);
+			int copy_len_ = (int) (copy_len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
 		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, copy_dst     ; edi = destination
+			mov esi, copy_src     ; esi = source
+			mov ebx, copy_len     ; ebx = byte count
+			lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+			and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx          ; bytes left after the head
+			jle short copy_done_1 ; too short for the aligned path: do it all bytewise
+			rep movsb             ; copy one byte at a time
+			mov ecx, ebx          ; ecx = bytes after the head
+			and ebx, 3            ; ebx = tail bytes
+			shr ecx, 2            ; ecx = whole dwords
+			rep movsd             ; copy four bytes at a time
+		copy_done_1:
+			add ecx, ebx          ; ecx = remaining bytes
+			rep movsb             ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
 		*(char**) (*(int*) (p + 0x15c) + 0x17c) =
 			m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints1);
 	}
@@ -116,23 +137,44 @@ char* d3_CreateMorphAnimation(
 		copy_len = *(int*) (p + 0x140) * 3;
 		copy_src = *(char**) (source_frame + 0xb4);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xb4);
-		__asm {
-			mov edi, copy_dst
-			mov esi, copy_src
-			mov ebx, copy_len
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short copy_done_2
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
-		copy_done_2:
-			add ecx, ebx
-			rep movsb
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (copy_dst);
+			const char* copy_src_ = (const char*) (copy_src);
+			int copy_len_ = (int) (copy_len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
 		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, copy_dst     ; edi = destination
+			mov esi, copy_src     ; esi = source
+			mov ebx, copy_len     ; ebx = byte count
+			lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+			and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx          ; bytes left after the head
+			jle short copy_done_2 ; too short for the aligned path: do it all bytewise
+			rep movsb             ; copy one byte at a time
+			mov ecx, ebx          ; ecx = bytes after the head
+			and ebx, 3            ; ebx = tail bytes
+			shr ecx, 2            ; ecx = whole dwords
+			rep movsd             ; copy four bytes at a time
+		copy_done_2:
+			add ecx, ebx          ; ecx = remaining bytes
+			rep movsb             ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
 		*(int*) (*(int*) (p + 0x15c) + 8) = *(int*) (source_frame + 8);
 		*(int*) (*(int*) (p + 0x15c) + 0xc) = *(int*) (source_frame + 0xc);
 		*(int*) (*(int*) (p + 0x15c) + 0x10) = *(int*) (source_frame + 0x10);
@@ -275,45 +317,87 @@ char* d3_CreateMorphAnimation(
 			copy_len = *(int*) (p + 0x140) * 0xc;
 			copy_src = *(char**) (target_frame + 0xbc);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x17c);
-			__asm {
-				mov edi, copy_dst
-				mov esi, copy_src
-				mov ebx, copy_len
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short copy_done_3
-				rep movsb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep movsd
-			copy_done_3:
-				add ecx, ebx
-				rep movsb
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (copy_dst);
+				const char* copy_src_ = (const char*) (copy_src);
+				int copy_len_ = (int) (copy_len);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+			 * esi and edi; the compiler saves the ebx, esi and edi it sees
+			 * used. Asm because the original likely used an inline asm copy
+			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, copy_dst     ; edi = destination
+				mov esi, copy_src     ; esi = source
+				mov ebx, copy_len     ; ebx = byte count
+				lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+				and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx          ; bytes left after the head
+				jle short copy_done_3 ; too short for the aligned path: do it all bytewise
+				rep movsb             ; copy one byte at a time
+				mov ecx, ebx          ; ecx = bytes after the head
+				and ebx, 3            ; ebx = tail bytes
+				shr ecx, 2            ; ecx = whole dwords
+				rep movsd             ; copy four bytes at a time
+			copy_done_3:
+				add ecx, ebx          ; ecx = remaining bytes
+				rep movsb             ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
 		}
 		if (*(int*) (source_frame + 0xb4) != 0) {
 			copy_len = *(int*) (p + 0x140) * 3;
 			copy_src = *(char**) (target_frame + 0xb4);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x174);
-			__asm {
-				mov edi, copy_dst
-				mov esi, copy_src
-				mov ebx, copy_len
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short copy_done_4
-				rep movsb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep movsd
-			copy_done_4:
-				add ecx, ebx
-				rep movsb
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (copy_dst);
+				const char* copy_src_ = (const char*) (copy_src);
+				int copy_len_ = (int) (copy_len);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+			 * esi and edi; the compiler saves the ebx, esi and edi it sees
+			 * used. Asm because the original likely used an inline asm copy
+			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, copy_dst     ; edi = destination
+				mov esi, copy_src     ; esi = source
+				mov ebx, copy_len     ; ebx = byte count
+				lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+				and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx          ; bytes left after the head
+				jle short copy_done_4 ; too short for the aligned path: do it all bytewise
+				rep movsb             ; copy one byte at a time
+				mov ecx, ebx          ; ecx = bytes after the head
+				and ebx, 3            ; ebx = tail bytes
+				shr ecx, 2            ; ecx = whole dwords
+				rep movsd             ; copy four bytes at a time
+			copy_done_4:
+				add ecx, ebx          ; ecx = remaining bytes
+				rep movsb             ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
 			*(int*) (*(int*) (p + 0x15c) + 0xc8) = *(int*) (target_frame + 8);
 			*(int*) (*(int*) (p + 0x15c) + 0xcc) = *(int*) (target_frame + 0xc);
 			*(int*) (*(int*) (p + 0x15c) + 0xd0) = *(int*) (target_frame + 0x10);

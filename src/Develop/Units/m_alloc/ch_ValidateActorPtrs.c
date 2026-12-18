@@ -28,33 +28,131 @@ void ch_ValidateActorPtrs(struct VAL_OBJ* o)
 	}
 	if (!m_is_tracked(o)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	p = o->f034;
 	if (p != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	if (o->f070 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f070)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	if (o->f074 != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f074)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	p = o->f078;
 	if (p != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	if (o->f07c != 0 && (p = ((CH_ACTOR_VALIDATE_SUB*) o->f07c)->f068) != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	p = o->f080;
 	if (p != 0 && !m_is_tracked(p)) {
 		DumpErrorContext();
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 }

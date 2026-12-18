@@ -63,25 +63,46 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 
 							copy_count = *(int*) (q + 0x18) * 6;
 							copy_src = *(void**) (q - 8);
+#ifdef NOASM
+							{
+								char* copy_dst_ = (char*) (buf);
+								const char* copy_src_ = (const char*) (copy_src);
+								int copy_len_ = (int) (copy_count);
+
+								while (copy_len_-- > 0) {
+									*copy_dst_++ = *copy_src_++;
+								}
+							}
+#else
+							/* Block copy: copy ebx bytes from esi to edi:
+							 * bytewise up to a 4-byte destination boundary,
+							 * then dwords, then the tail. Inputs: edi
+							 * destination, esi source, ebx byte count.
+							 * Clobbers ebx, ecx, esi and edi; the compiler
+							 * saves the ebx, esi and edi it sees used. Asm
+							 * because the original likely used an inline asm
+							 * copy macro, and no MSVC 6 memcpy spelling emits
+							 * this sequence (docs/handwritten-asm.md). */
 							/* clang-format off */
 							__asm {
-								mov edi, buf
-								mov esi, copy_src
-								mov ebx, copy_count
-								lea ecx, [edi+edi*2]
-								and ecx, 3
-								sub ebx, ecx
-								jle short L_copy_0x18_6
-								rep movsb
-								mov ecx, ebx
-								and ebx, 3
-								shr ecx, 2
-								rep movsd
+								mov edi, buf            ; edi = destination
+								mov esi, copy_src       ; esi = source
+								mov ebx, copy_count     ; ebx = byte count
+								lea ecx, [edi+edi*2]    ; ecx = 3 * destination
+								and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
+								sub ebx, ecx            ; bytes left after the head
+								jle short L_copy_0x18_6 ; too short for the aligned path: do it all bytewise
+								rep movsb               ; copy one byte at a time
+								mov ecx, ebx            ; ecx = bytes after the head
+								and ebx, 3              ; ebx = tail bytes
+								shr ecx, 2              ; ecx = whole dwords
+								rep movsd               ; copy four bytes at a time
 							L_copy_0x18_6:
-								add ecx, ebx
-								rep movsb
+								add ecx, ebx            ; ecx = remaining bytes
+								rep movsb               ; copy one byte at a time
 							}
 							/* clang-format on */
+#endif
 						}
 						(*(void(__stdcall**)(void*))(*(int*) *(int*) q + 0x44))(*(void**) q);
 					}
@@ -108,25 +129,46 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 
 							copy_count = *(int*) (q + 0x1c) * 6;
 							copy_src = *(void**) (q - 4);
+#ifdef NOASM
+							{
+								char* copy_dst_ = (char*) (buf);
+								const char* copy_src_ = (const char*) (copy_src);
+								int copy_len_ = (int) (copy_count);
+
+								while (copy_len_-- > 0) {
+									*copy_dst_++ = *copy_src_++;
+								}
+							}
+#else
+							/* Block copy: copy ebx bytes from esi to edi:
+							 * bytewise up to a 4-byte destination boundary,
+							 * then dwords, then the tail. Inputs: edi
+							 * destination, esi source, ebx byte count.
+							 * Clobbers ebx, ecx, esi and edi; the compiler
+							 * saves the ebx, esi and edi it sees used. Asm
+							 * because the original likely used an inline asm
+							 * copy macro, and no MSVC 6 memcpy spelling emits
+							 * this sequence (docs/handwritten-asm.md). */
 							/* clang-format off */
 							__asm {
-								mov edi, buf
-								mov esi, copy_src
-								mov ebx, copy_count
-								lea ecx, [edi+edi*2]
-								and ecx, 3
-								sub ebx, ecx
-								jle short L_copy_0x1c_6
-								rep movsb
-								mov ecx, ebx
-								and ebx, 3
-								shr ecx, 2
-								rep movsd
+								mov edi, buf            ; edi = destination
+								mov esi, copy_src       ; esi = source
+								mov ebx, copy_count     ; ebx = byte count
+								lea ecx, [edi+edi*2]    ; ecx = 3 * destination
+								and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
+								sub ebx, ecx            ; bytes left after the head
+								jle short L_copy_0x1c_6 ; too short for the aligned path: do it all bytewise
+								rep movsb               ; copy one byte at a time
+								mov ecx, ebx            ; ecx = bytes after the head
+								and ebx, 3              ; ebx = tail bytes
+								shr ecx, 2              ; ecx = whole dwords
+								rep movsd               ; copy four bytes at a time
 							L_copy_0x1c_6:
-								add ecx, ebx
-								rep movsb
+								add ecx, ebx            ; ecx = remaining bytes
+								rep movsb               ; copy one byte at a time
 							}
 							/* clang-format on */
+#endif
 						}
 						(*(void(__stdcall**)(void*))(*(int*) *(int*) srf2 + 0x44))(*(void**) srf2);
 						if (*(int*) (q - 0x14) != 0) {
@@ -143,25 +185,47 @@ void d3_RebuildFloorMeshes(char* terrainObject)
 
 								copy_count = *(int*) (q + 0x1c) * 4;
 								copy_src = *(void**) (q - 0x14);
+#ifdef NOASM
+								{
+									char* copy_dst_ = (char*) (buf2);
+									const char* copy_src_ = (const char*) (copy_src);
+									int copy_len_ = (int) (copy_count);
+
+									while (copy_len_-- > 0) {
+										*copy_dst_++ = *copy_src_++;
+									}
+								}
+#else
+								/* Block copy: copy ebx bytes from esi to edi:
+								 * bytewise up to a 4-byte destination
+								 * boundary, then dwords, then the tail.
+								 * Inputs: edi destination, esi source, ebx
+								 * byte count. Clobbers ebx, ecx, esi and edi;
+								 * the compiler saves the ebx, esi and edi it
+								 * sees used. Asm because the original likely
+								 * used an inline asm copy macro, and no MSVC 6
+								 * memcpy spelling emits this sequence
+								 * (docs/handwritten-asm.md). */
 								/* clang-format off */
 								__asm {
-									mov edi, buf2
-									mov esi, copy_src
-									mov ebx, copy_count
-									lea ecx, [edi+edi*2]
-									and ecx, 3
-									sub ebx, ecx
-									jle short L_copy_0x1c_4
-									rep movsb
-									mov ecx, ebx
-									and ebx, 3
-									shr ecx, 2
-									rep movsd
+									mov edi, buf2           ; edi = destination
+									mov esi, copy_src       ; esi = source
+									mov ebx, copy_count     ; ebx = byte count
+									lea ecx, [edi+edi*2]    ; ecx = 3 * destination
+									and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
+									sub ebx, ecx            ; bytes left after the head
+									jle short L_copy_0x1c_4 ; too short for the aligned path: do it all bytewise
+									rep movsb               ; copy one byte at a time
+									mov ecx, ebx            ; ecx = bytes after the head
+									and ebx, 3              ; ebx = tail bytes
+									shr ecx, 2              ; ecx = whole dwords
+									rep movsd               ; copy four bytes at a time
 								L_copy_0x1c_4:
-									add ecx, ebx
-									rep movsb
+									add ecx, ebx            ; ecx = remaining bytes
+									rep movsb               ; copy one byte at a time
 								}
 								/* clang-format on */
+#endif
 							}
 							(*(void(__stdcall**)(void*))(*(int*) *(int*) srf2 + 0x5c))(*(void**) srf2);
 						}

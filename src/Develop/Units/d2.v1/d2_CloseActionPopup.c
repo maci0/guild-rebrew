@@ -29,9 +29,21 @@ void d2_CloseActionPopup(char* obj)
 		*(int*) (*(int*) (obj + 0x74) + 4) = -1;
 	}
 	else {
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
-        __asm { int 3 }
+		__asm {
+			int 3 ; breakpoint trap
+		}
 		/* clang-format on */
+#endif
 	}
 	if (*(int*) (*(int*) (obj + 0x74) + 8) != -1) {
 		d2_DestroyForm(*(int*) (*(int*) (obj + 0x74) + 8));
@@ -58,9 +70,21 @@ void d2_CloseActionPopup(char* obj)
 					d2_ActionPopupSlots[i + 1].p = 0;
 					d2_ActionPopupSlots[i + 1].x8 = -1;
 					if (d2_ActionPopupSlots[i].h == -1 && d2_ActionPopupSlots[i].p != 0) {
+#ifdef NOASM
+						{
+							__declspec(dllimport) void __stdcall DebugBreak(void);
+
+							DebugBreak();
+						}
+#else
+						/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+						 * because MSVC 6 has no breakpoint intrinsic. */
 						/* clang-format off */
-                        __asm { int 3 }
+						__asm {
+							int 3 ; breakpoint trap
+						}
 						/* clang-format on */
+#endif
 					}
 				}
 			}

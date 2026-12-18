@@ -13853,3 +13853,14 @@ vfs_OpenMemoryStream.c.obj : error LNK2001: unresolved external symbol _vfs_Stre
 vfs_InsertDirectoryFile.c.obj : error LNK2001: unresolved external symbol _str_dot_BIN5
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteDataOffset
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRowSkip
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _d2_RleSpriteRows
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _shp_ColorRemapTable16
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _shp_FillColor32
+d2_BlitRleShape16.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixelMask32
+d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipCurX
+d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipStartX
+d2_BlitRleShape16Clipped.c.obj : error LNK2001: unresolved external symbol _d2_RleClipY
+d2_BlitRleShapePal16.c.obj : error LNK2001: unresolved external symbol _shp_PaletteLookup16
+d2_DarkenRect16.c.obj : error LNK2001: unresolved external symbol _d2_DarkenRectWidth

@@ -37,7 +37,21 @@ unsigned int d2_EvictOldestActionPopupSlot(void)
 		return 0xf;
 	}
 	if (foundi != -1) {
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	return foundi;
 }

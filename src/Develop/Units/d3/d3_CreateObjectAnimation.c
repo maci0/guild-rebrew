@@ -38,23 +38,44 @@ int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int fram
 		frame_data = (int*) m_alloc(frameCount * 0x58, str_d3_int_CrObjAnimFrameData);
 		animation[0x10] = (int) frame_data;
 		copy_count = *animation * 0x58;
-		__asm {
-			mov edi, frame_data
-			mov esi, srcFrames
-			mov ebx, copy_count
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L_copy_tail
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
-		L_copy_tail:
-			add ecx, ebx
-			rep movsb
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (frame_data);
+			const char* copy_src_ = (const char*) (srcFrames);
+			int copy_len_ = (int) (copy_count);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
 		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, frame_data   ; edi = destination
+			mov esi, srcFrames    ; esi = source
+			mov ebx, copy_count   ; ebx = byte count
+			lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+			and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx          ; bytes left after the head
+			jle short L_copy_tail ; too short for the aligned path: do it all bytewise
+			rep movsb             ; copy one byte at a time
+			mov ecx, ebx          ; ecx = bytes after the head
+			and ebx, 3            ; ebx = tail bytes
+			shr ecx, 2            ; ecx = whole dwords
+			rep movsd             ; copy four bytes at a time
+		L_copy_tail:
+			add ecx, ebx          ; ecx = remaining bytes
+			rep movsb             ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
 		*(int*) (animation[0x10] - 0x58 + *animation * 0x58) = *(int*) (animation[0x10] + *animation * 0x58 - 0xb0);
 		for (i = 0; i < *animation; i++) {
 			int* e;

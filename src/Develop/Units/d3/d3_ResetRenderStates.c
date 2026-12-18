@@ -91,25 +91,43 @@ void d3_ResetRenderStates(unsigned char* flags)
 		return;
 	}
 	copy_size = 8;
-	/* clang-format off */
-    __asm {
-        mov edi, offset d3_RenderQualityFlags
-        mov esi, flags
-        mov ebx, copy_size
-        lea ecx, [edi+edi*2]
-        and ecx, 3
-        sub ebx, ecx
-        jle short L436aa0copy
-        rep movsb
-        mov ecx, ebx
-        and ebx, 3
-        shr ecx, 2
-        rep movsd
-    L436aa0copy:
-        add ecx, ebx
-        rep movsb
+#ifdef NOASM
+    {
+    	char* copy_dst_ = (char*) (&d3_RenderQualityFlags);
+    	const char* copy_src_ = (const char*) (flags);
+    	int copy_len_ = (int) (copy_size);
+
+    	while (copy_len_-- > 0) {
+    		*copy_dst_++ = *copy_src_++;
+    	}
     }
-	/* clang-format on */
+#else
+    /* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+     * destination boundary, then dwords, then the tail. Inputs: edi
+     * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+     * the compiler saves the ebx, esi and edi it sees used. Asm because the
+     * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+     * spelling emits this sequence (docs/handwritten-asm.md). */
+    /* clang-format off */
+    __asm {
+        mov edi, offset d3_RenderQualityFlags ; edi = destination
+        mov esi, flags                        ; esi = source
+        mov ebx, copy_size                    ; ebx = byte count
+        lea ecx, [edi+edi*2]                  ; ecx = 3 * destination
+        and ecx, 3                            ; low 2 bits: bytes up to the next 4-byte boundary
+        sub ebx, ecx                          ; bytes left after the head
+        jle short L436aa0copy                 ; too short for the aligned path: do it all bytewise
+        rep movsb                             ; copy one byte at a time
+        mov ecx, ebx                          ; ecx = bytes after the head
+        and ebx, 3                            ; ebx = tail bytes
+        shr ecx, 2                            ; ecx = whole dwords
+        rep movsd                             ; copy four bytes at a time
+    L436aa0copy:
+        add ecx, ebx                          ; ecx = remaining bytes
+        rep movsb                             ; copy one byte at a time
+    }
+    /* clang-format on */
+#endif
 }
 /* Layout scaffolding: shifts the next source object to its reference
  * VA. 0x90 filler, not reconstruction. Layout filler only. */

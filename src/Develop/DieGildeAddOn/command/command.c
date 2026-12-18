@@ -5910,9 +5910,12 @@ void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
 HE_ACTION* he_fn_Handlung(void);
 void he_NotifyCrimeRecorded(char*, char*);
 
-/* Copies the crime description of a source record into the crime table,
- * resolves the offender, reports the new entry and walks the entity list
- * that belongs to the case. */
+/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+ * destination boundary, then dwords, then the tail. Inputs: edi destination,
+ * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
+ * saves the ebx, esi and edi it sees used. Asm because the original likely
+ * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+ * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLDTL 0x004c9a10 */
 /* ADDRESS: GOLDDETL 0x004b71f0 */
 /* ADDRESS: GOLD 0x004c8e70 */

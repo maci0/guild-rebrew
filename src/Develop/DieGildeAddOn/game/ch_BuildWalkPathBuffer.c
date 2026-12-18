@@ -124,7 +124,21 @@ unsigned int ch_BuildWalkPathBuffer(int walk_action)
 	path_buffer_or_destination = m_alloc(*(int*) WALK_PATH_COUNT * 2, (char*) WALK_PATH_ALLOC_TAG);
 	*(int*) (walk_action + 0xf4) = path_buffer_or_destination;
 	if (path_buffer_or_destination == 0) {
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	*(int*) (walk_action + 0xf0) = ch_DownsamplePath(
 		(char*) walking_character,
