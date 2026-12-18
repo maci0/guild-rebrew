@@ -110512,26 +110512,26 @@ status = "EXACT"
 similarity = 100.0
 
 ["GOLD.0x0050ab50".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "fb9c5fd43cc48230e93ec5dcad601b2dabac65859b089d5fc68b587b2cc9d552"
 reference_size = "39"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "b7f707ca0fb025b8967c7fe4c71366faec57e18f71854df3d6fd78f9759487f5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50ab50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bd9faeadd34c201acbe0a5d7ce2ed45ba8dafa397f225bad49ff4ce334e5a947"
+input_hash = "38d0f97022acf16599e40464fbccf4f265175b9fe0253c55646e5e02a541fd09"
 aligned_pairs = 14
 target_instructions = 14
 candidate_instructions = 14
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:35:25+00:00"
 
 [["GOLD.0x0050ab50".status_history]]
 old_status = "EXACT"
@@ -258559,26 +258559,26 @@ status = "EXACT"
 similarity = 100.0
 
 ["GOLDTL.0x0050dfd0".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "fb9c5fd43cc48230e93ec5dcad601b2dabac65859b089d5fc68b587b2cc9d552"
 reference_size = "39"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "df014f9cf3a0d4163fd1de066461f9cd9fdfff5ebffa97d70e050c4c9be880a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50dfd0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b894797f6a7c6f1581d76ba5e79c76588342e9ab92aff6adc582e60fea8e3793"
+input_hash = "26cc91b1e3b1953bce381284fd23aa254d4efb98b8015440ae4ec27355ab962c"
 aligned_pairs = 14
 target_instructions = 14
 candidate_instructions = 14
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:35:20+00:00"
 
 [["GOLDTL.0x0050dfd0".binding_history]]
 action = "rebind"
@@ -647200,34 +647200,32 @@ file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
 symbol = "_gm_GetFreeStorageSlotCapacity"
 name = "gm_GetFreeStorageSlotCapacity"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:36:20+00:00"
-status = "NEAR_MATCHING"
-blocker = "register home swap: reference ebx=total, edi=i with push ebx/push esi prologue; build edi=total, ebx=i with push esi/push edi. Five declaration and initialiser shapes unchanged, statement order identical. measured 100/121"
-blocker_delta = 104
-similarity = 71.929824
+updated_by = "test"
+updated_at = "2026-12-18T03:35:20+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x0050e170".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "11ba2c50e9f20a9a44e89d380765529e0a252f36ea2e5b1cc9d57bb00fe3eb29"
 reference_size = "121"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "df014f9cf3a0d4163fd1de066461f9cd9fdfff5ebffa97d70e050c4c9be880a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x50e170"
 context_hash = ""
 defines = "(none)"
-input_hash = "6a1ea03059a7abd8a92b1e2b3ff3297437706172a771b85d234a3c7ec624c6d3"
-aligned_pairs = 41
+input_hash = "43034e63778dcbc8a13c0fa7e6c03d33dde566c4b00c2f36892f44e1fe37fa0e"
+aligned_pairs = 57
 target_instructions = 57
 candidate_instructions = 57
-hunks = 15
-similarity = 71.929824
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:27+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T03:35:20+00:00"
 
 [["GOLDTL.0x0050e170".status_history]]
 old_status = "STUB"
@@ -647281,6 +647279,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-11-23T17:54:42.223891+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0050e170".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:35:20.764961+00:00"
 updated_by = "test"
 ["GOLDTL.0x0042a2d0"]
 size = 125
@@ -737328,35 +737332,35 @@ measured_at = "2026-10-22T08:35:54+00:00"
 ["GOLD.0x0050acf0"]
 size = 121
 updated_by = "test"
-updated_at = "2026-12-08T22:42:02+00:00"
+updated_at = "2026-12-18T03:35:25+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
 name = "gm_GetFreeStorageSlotCapacity"
 symbol = "_gm_GetFreeStorageSlotCapacity"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 71.929824
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0050acf0".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "87146f5bc779b9ad88d27264e73a87b3e300c190ef3696a559c3e80d18f8e3f5"
 reference_size = "121"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "b7f707ca0fb025b8967c7fe4c71366faec57e18f71854df3d6fd78f9759487f5"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x50acf0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dbc3acabb2f03a98d0b8bb27ae1d2e9f7eaabb2fe040a79831575cb262c684c2"
-aligned_pairs = 41
+input_hash = "4b273e9f35c0c2d52f4097f021a04bf3ff7c82def5952b45359b513812cced57"
+aligned_pairs = 57
 target_instructions = 57
 candidate_instructions = 57
-hunks = 15
-similarity = 71.929824
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:31+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T03:35:25+00:00"
 
 [["GOLD.0x0050acf0".binding_history]]
 action = "retire"
@@ -737423,6 +737427,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
 name = "gm_GetFreeStorageSlotCapacity"
 symbol = "_gm_GetFreeStorageSlotCapacity"
 kind = "FUNCTION"
+
+[["GOLD.0x0050acf0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:35:25.210988+00:00"
+updated_by = "test"
 ["GOLD.0x0041ddb0"]
 size = 119
 updated_by = "rehome"
@@ -965810,58 +965820,65 @@ updated_by = "rehome"
 updated_at = "2026-11-30T09:36:20+00:00"
 
 ["GOLDDETL.0x004f8d20".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "fb9c5fd43cc48230e93ec5dcad601b2dabac65859b089d5fc68b587b2cc9d552"
 reference_size = "39"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "df014f9cf3a0d4163fd1de066461f9cd9fdfff5ebffa97d70e050c4c9be880a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f8d20"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "484368a45b2c060dbcd231adc09963ad2b2c73e4a7c314dbf69b96093e302c05"
+input_hash = "129fd570aac9ac70681241c6e4d3b94186a3ef9033a801733332b481602b092a"
 aligned_pairs = 14
 target_instructions = 14
 candidate_instructions = 14
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:35:29+00:00"
 ["GOLDDETL.0x004f8ec0"]
 file = "src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c"
 name = "gm_GetFreeStorageSlotCapacity"
 kind = "FUNCTION"
 symbol = "_gm_GetFreeStorageSlotCapacity"
 size = 121
-status = "NEAR_MATCHING"
-similarity = 71.929824
-updated_by = "rehome"
-updated_at = "2026-11-30T09:36:20+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-18T03:35:29+00:00"
 
 ["GOLDDETL.0x004f8ec0".verification]
-source_hash = "754af2d2f3f884788627275ecab336b90f3acf18740e8ce1f14bf54dd91e8e37"
+source_hash = "ff61734cd5f7932802d2cdd919c21bdeec7e65a99f0a9e409b4d8cd2b0ef2917"
 reference_hash = "87146f5bc779b9ad88d27264e73a87b3e300c190ef3696a559c3e80d18f8e3f5"
 reference_size = "121"
-headers_hash = "a3d3b78c480af5dd776987f9fd3796b14fe593e35e41342d3761b1fa41183173"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "eb7ac3044ff0421422e852a93c9be8519ea39d142b87ef68e5605b374db56ec7"
+compiler_hash = "df014f9cf3a0d4163fd1de066461f9cd9fdfff5ebffa97d70e050c4c9be880a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f8ec0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "a8d24a867cbfec00bdca885ce0a6e677c277717b7a717fd38be1d2280d6d64d0"
-aligned_pairs = 41
+input_hash = "b2b1bf35269f05328bfa9dda9d10d682db8940fd8f5cecced7dce74345dadf49"
+aligned_pairs = 57
 target_instructions = 57
 candidate_instructions = 57
-hunks = 15
-similarity = 71.929824
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T03:35:29+00:00"
+
+
+[["GOLDDETL.0x004f8ec0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T03:35:29.293632+00:00"
+updated_by = "test"
 ["GOLDDETL.0x0052f630"]
 file = "src/Develop/DieGildeAddOn/game/he_PostSimPersonal.c"
 name = "he_PostSimPersonal"

@@ -48,6 +48,9 @@ int gm_GetFreeStorageSlotCapacity(STORAGE_SLOT* slot, int itemId, int maxAmount)
 	}
 	i = 0;
 	if (gm_QueryEntities(slot->id, 1, 5) != 0) {
+		/* Redundant reset: the extra definition raises i's allocation weight so
+		 * c2 ranks it above total (i in edi, total in ebx, as native). */
+		i = 0;
 		do {
 			i++;
 		} while (gm_NextEntityQueryMatch() != 0);
