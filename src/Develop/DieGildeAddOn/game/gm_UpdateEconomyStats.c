@@ -1,4 +1,5 @@
 #if defined(REBREW_GOLD)
+/* clang-format off */
 typedef struct {
     int   f0;
     int   f1;
@@ -90,6 +91,7 @@ void __cdecl gm_UpdateEconomyStats(void)
 
     cm_RequestUpdateEconomyStats(&update);
 }
+/* clang-format on */
 #else
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_data.h"
@@ -125,10 +127,15 @@ void gm_UpdateEconomyStats(void)
 {
 	ECON_STATS buf;
 	ECON_PACKET pkt;
+	float pop;
 
 	gm_CollectOccupancyStats(&buf);
-	memcpy(gm_CityStatsBuffer, &buf, 0x28);
-	if (gm_CityPopulation == 0.0f) {
+	/* Compare population before the buffer copy so MSVC can emit fld/fcomp, then
+	   set up edi/esi/ecx for rep movsd, then fnstsw (native 0x4fb39f..0x4fb3c2).
+	   Name the destination first so the inlined copy loads edi before ecx. */
+	pop = gm_CityPopulation;
+	*(ECON_STATS*) gm_CityStatsBuffer = buf;
+	if (pop == 0.0f) {
 		gm_TargetCityPopulation = buf.f14;
 		gm_CityPopulation = (buf.f14 * 0.95);
 	}

@@ -776552,18 +776552,18 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x004f8ed0".verification]
-source_hash = "03bafd537d06f5cb61b2dbb0e3b2832d78cab676578a8a3575f8dd9093974a57"
+source_hash = "12f2c8563279a5cda39f1a12930c00af1a3c654e4b33162245f909bef723085a"
 reference_hash = "2b9488b636bf2f43c620e2efa4cf3f36479a37e150e10b453693f2346906973f"
 reference_size = "327"
 headers_hash = "5410c3d6373a7839ba43152cfbe74318941d2e9a17e39fb2d1b032f45ced42b6"
-compiler_hash = "f4dcf9879496cc3633f39b13ed21a34a8e71408e69311ae576b6e69112c3ea72"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4f8ed0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f0227a6704f638b5411b43ecd8c97f672df64f02a26f622968b5c3922966aa0d"
+input_hash = "ee73ada1618be219a353987feef585acc3cf9f9db4c44126574a23b13ffe2398"
 aligned_pairs = 74
 target_instructions = 74
 candidate_instructions = 74
@@ -776571,7 +776571,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T09:13:13+00:00"
+measured_at = "2026-12-18T23:40:40+00:00"
 
 [["GOLD.0x004f8ed0".binding_history]]
 action = "retire"
@@ -916530,32 +916530,33 @@ file = "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c"
 symbol = "_gm_UpdateEconomyStats"
 name = "gm_UpdateEconomyStats"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-04T01:08:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T23:39:36+00:00"
 status = "NEAR_MATCHING"
-similarity = 87.837837
+similarity = 95.945945
+blocker = "NEAR 306/327 (was ~93.6%): float compare now precedes the buffer copy (fld/fcomp, fld buf.f14, memcpy setup, fnstsw). Remaining: inlined copy loads ecx before edi (native mov edi,buffer then mov ecx,10). GoldDETL twin same."
 
 ["GOLDTL.0x004fb390".verification]
-source_hash = "6266b6c153000a3b1062f618823625d2b4230ab91600837579347530abbb37ad"
+source_hash = "12f2c8563279a5cda39f1a12930c00af1a3c654e4b33162245f909bef723085a"
 reference_hash = "1b9de355a648e0e7d4d3b9d5f6cfb6a5b7a9580a5361ffaaf7c7b140052d72f5"
 reference_size = "327"
-headers_hash = "648437bf95e5ddb35b368aab270d75e2594eb28cf34f725768d315d49434ac87"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "5410c3d6373a7839ba43152cfbe74318941d2e9a17e39fb2d1b032f45ced42b6"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4fb390"
 context_hash = ""
 defines = "(none)"
-input_hash = "70425dbd1d72d09a2a1d449dde616f3ec5d33774dd88e37e289d565d2241404e"
-aligned_pairs = 65
+input_hash = "996c5e62d69e318924832d32b3d7a3805aff267c5277a3ad5ec1a11f505f55d3"
+aligned_pairs = 71
 target_instructions = 74
 candidate_instructions = 74
-hunks = 9
-similarity = 87.837837
-writer = "verify"
+hunks = 4
+similarity = 95.945945
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:27+00:00"
+writer = "test"
+measured_at = "2026-12-18T23:40:35+00:00"
 
 [["GOLDTL.0x004fb390".status_history]]
 old_status = "STUB"
@@ -1018623,31 +1018624,32 @@ kind = "FUNCTION"
 symbol = "_gm_UpdateEconomyStats"
 size = 327
 status = "NEAR_MATCHING"
-similarity = 87.837837
-updated_by = "test"
-updated_at = "2026-12-04T01:08:25+00:00"
+similarity = 95.945945
+updated_by = "blocker"
+updated_at = "2026-12-18T23:39:47+00:00"
+blocker = "NEAR 306/327: same as GoldTL twin after float-before-copy schedule; remaining ecx-before-edi inlined copy setup."
 
 ["GOLDDETL.0x004e70a0".verification]
-source_hash = "6266b6c153000a3b1062f618823625d2b4230ab91600837579347530abbb37ad"
+source_hash = "12f2c8563279a5cda39f1a12930c00af1a3c654e4b33162245f909bef723085a"
 reference_hash = "61870989362d1f90bd0630d23327c51fbb4675f2245bf64ce824be87e6f06ac9"
 reference_size = "327"
-headers_hash = "648437bf95e5ddb35b368aab270d75e2594eb28cf34f725768d315d49434ac87"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "5410c3d6373a7839ba43152cfbe74318941d2e9a17e39fb2d1b032f45ced42b6"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4e70a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e213faab1b70277e69abc9634b6b7de637f731444e01899f0806eecf649e6080"
-aligned_pairs = 65
+input_hash = "e05478e3b1024b77223e97acdd8f92c121a93c6f71b7dc3692ed8ba0ca0b2d51"
+aligned_pairs = 71
 target_instructions = 74
 candidate_instructions = 74
-hunks = 9
-similarity = 87.837837
-writer = "verify"
+hunks = 4
+similarity = 95.945945
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:38+00:00"
+writer = "test"
+measured_at = "2026-12-18T23:40:46+00:00"
 
 [["GOLDDETL.0x004e70a0".status_history]]
 old_status = "SIZE_MISMATCH"
