@@ -631941,33 +631941,32 @@ name = "cut_MainDuell"
 file = "src/Develop/DieGildeAddOn/game/cut_MainDuell.c"
 symbol = "_cut_MainDuell"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 91.117478
+updated_by = "test"
+updated_at = "2026-12-18T00:55:34+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x004e0620".verification]
-source_hash = "6bdb287293201bb98754230b07b6b72de2a3cc176f5dadf035cfa68a8d1c54e5"
+source_hash = "84925acb4492b08c1bf2ceeeb598f55544c5036e3b28e58140267252b38a4748"
 reference_hash = "83cdbe63a19f872277653eea9453ca2df362f2f2faaefcc96aa9e41c86cb584e"
 reference_size = "3335"
-headers_hash = "c3ed34f71b4a9dc7834cc912cb3c4eac4ba6a7ef95e32899e8831de3f1340f01"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "a10958e6c699a1476ba62cd0e6d5c1b85525ecc6609c97b5682598441fe2a4a3"
+compiler_hash = "3804eae514e409863dff519e5c462de382c49f2abd806e67bbbf3990166877b3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e0620"
 context_hash = ""
 defines = "(none)"
-input_hash = "8f4f79fd32c5daaa191a09af755fc754322274e6c40e6e88547970e12b6f6df2"
-aligned_pairs = 795
+input_hash = "a5e4b96a4c115cc49dd52439d91b9e3a5373b57f861177793d1f2ac451e6a73a"
+aligned_pairs = 873
 target_instructions = 873
-candidate_instructions = 872
-hunks = 71
-similarity = 91.117478
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:22+00:00"
+candidate_instructions = 873
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T00:57:53+00:00"
 
 [["GOLDTL.0x004e0620".status_history]]
 old_status = "STUB"
@@ -631980,6 +631979,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:22.116877+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x004e0620".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T00:55:34.024157+00:00"
+updated_by = "test"
 ["GOLDTL.0x004eab40"]
 size = 1173
 note = "Goal63 native mapping. Attested diagnostic identifier; role confirmed against native/Kuna. Computes guild/office candidates for the selected office type; preserve the attested lowercase spelling. Evidence: 0x4eaeaf -> 0x68de2c: amt_calc_zuenfte(): could not find a free place.... Gold diagnostic candidates 0x004e8dc0; shared-body/provider proof remains open. See docs/naming_conventions.md (Goal63). No source provider, compilation verdict, storage owner or executable extent is claimed; SIZE retains the native inventory span."
@@ -883975,36 +883980,36 @@ changed_at = "2026-12-08T14:49:34.576767+00:00"
 updated_by = "test"
 ["GOLD.0x004ded10"]
 size = 3335
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:26+00:00"
+updated_by = "test"
+updated_at = "2026-12-18T00:55:41+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_MainDuell.c"
 name = "cut_MainDuell"
 symbol = "_cut_MainDuell"
 kind = "FUNCTION"
-status = "NEAR_MATCHING"
-similarity = 91.117478
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x004ded10".verification]
-source_hash = "6bdb287293201bb98754230b07b6b72de2a3cc176f5dadf035cfa68a8d1c54e5"
+source_hash = "84925acb4492b08c1bf2ceeeb598f55544c5036e3b28e58140267252b38a4748"
 reference_hash = "26881e85070f0a4cd91c1d96794e943884670ae44b6d13a3533f407c36197fc6"
 reference_size = "3335"
-headers_hash = "c3ed34f71b4a9dc7834cc912cb3c4eac4ba6a7ef95e32899e8831de3f1340f01"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "a10958e6c699a1476ba62cd0e6d5c1b85525ecc6609c97b5682598441fe2a4a3"
+compiler_hash = "e143a2ec43e9118b3c945aef5b1911af3a15fa82f569f2097ea0dac082294315"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4ded10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "45d6ab28959827375fd268923c393155e435bfa221a1312c05936e30d16bbc1c"
-aligned_pairs = 795
+input_hash = "7a73a7195c0209babe540c1cc832a7cee2fb3f220510c2123ea5a89bd41155e7"
+aligned_pairs = 873
 target_instructions = 873
-candidate_instructions = 872
-hunks = 71
-similarity = 91.117478
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:26+00:00"
+candidate_instructions = 873
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T00:58:01+00:00"
 
 [["GOLD.0x004ded10".binding_history]]
 action = "retire"
@@ -884077,6 +884082,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:26.766150+00:00"
 updated_by = "verify"
+
+[["GOLD.0x004ded10".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T00:55:41.856567+00:00"
+updated_by = "test"
 ["GOLD.0x005c5460"]
 size = 3385
 updated_by = "verify"
@@ -985693,39 +985704,44 @@ name = "cut_MainDuell"
 kind = "FUNCTION"
 symbol = "_cut_MainDuell"
 size = 3335
-status = "NEAR_MATCHING"
-similarity = 91.117478
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:30+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-18T00:55:49+00:00"
 
 ["GOLDDETL.0x004cd040".verification]
-source_hash = "6bdb287293201bb98754230b07b6b72de2a3cc176f5dadf035cfa68a8d1c54e5"
+source_hash = "84925acb4492b08c1bf2ceeeb598f55544c5036e3b28e58140267252b38a4748"
 reference_hash = "464e3dee7be49181410e8d67157add84a130431659fb08809bd60f793f72c8aa"
 reference_size = "3335"
-headers_hash = "c3ed34f71b4a9dc7834cc912cb3c4eac4ba6a7ef95e32899e8831de3f1340f01"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "a10958e6c699a1476ba62cd0e6d5c1b85525ecc6609c97b5682598441fe2a4a3"
+compiler_hash = "3804eae514e409863dff519e5c462de382c49f2abd806e67bbbf3990166877b3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4cd040"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f007c0481a6e1f4dc19cfe0b18c5c2a031a7d89f64bde9c6385882a7c6b218c3"
-aligned_pairs = 795
+input_hash = "168b53656d38ee6334a17cf46f4613772fd41098d8c67fce587bbe9320773e83"
+aligned_pairs = 873
 target_instructions = 873
-candidate_instructions = 872
-hunks = 71
-similarity = 91.117478
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:30+00:00"
-
+candidate_instructions = 873
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T00:58:08+00:00"
 
 [["GOLDDETL.0x004cd040".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:30.566099+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x004cd040".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T00:55:49.490292+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004c4400"]
 file = "src/Develop/DieGildeAddOn/game/cut_NotifyCombatCutscene.c"
 name = "cut_NotifyCombatCutscene"
