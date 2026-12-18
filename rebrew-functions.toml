@@ -165004,10 +165004,10 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "SIZE_MISMATCH"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 blocker_delta = 2
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:12+00:00"
+updated_at = "2026-12-18T05:19:06+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
@@ -665291,9 +665291,9 @@ symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:08+00:00"
+updated_at = "2026-12-18T05:19:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if."
+blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if. Rechecked under msvc-6.0-sp5-pp (rebrew test): current source 437/425; default: break gives NEAR_MATCHING 424/425 but native's ja and the default table entry both go to the return-0 block at 0x448baf, so unknown keys must not reach the tail; goto tail inside case 0x30, goto from both cases, case 0x1f first (429), default after 0x30, default: goto out, an early return and an extra return-0 case (441) do not help."
 similarity = 80.985915
 blocker_delta = 12
 
@@ -835952,14 +835952,14 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x00423e80"]
 size = 791
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:17+00:00"
+updated_at = "2026-12-18T05:19:12+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 name = "msx_UpdateTracks"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 68.924302
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 
 ["GOLD.0x00423e80".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -1049136,8 +1049136,8 @@ size = 791
 status = "SIZE_MISMATCH"
 similarity = 78.4
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:22+00:00"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+updated_at = "2026-12-18T05:19:15+00:00"
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 
 ["GOLDDETL.0x0041d170".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
