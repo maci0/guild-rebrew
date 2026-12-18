@@ -133,23 +133,43 @@ char* gm_AllocGebaeude(unsigned char geb_type, unsigned short owner)
 
 			fillBytes = 0x30;
 			fillStart = ((char*) geb) + 0x65;
-			__asm {
-		mov edi, fillStart
-		mov ebx, fillBytes
-		xor eax, eax
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short fill_end
-		rep stosb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep stosd
-	fill_end:
-		add ecx, ebx
-		rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fillStart);
+				int fill_len_ = (int) (fillBytes);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+		mov edi, fillStart   ; edi = destination
+		mov ebx, fillBytes   ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short fill_end   ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
+	fill_end:
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 		}
 		n = 0;
 		alias = ((BUILDING_NAME_ROW*) gm_BuildingNameTable)[type].alias;

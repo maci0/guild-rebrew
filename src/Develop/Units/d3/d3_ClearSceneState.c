@@ -109,25 +109,44 @@ void d3_ClearSceneState(void)
 		 * found; recorded C copy probes did not emit the prelude
 		 * (archived docs/codegen-walls.md section 6b).
 		 */
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (d);
+			const char* copy_src_ = (const char*) (&d3_ActiveFogPalette);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, d
-			mov esi, offset d3_ActiveFogPalette
-			mov ebx, n
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L1
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
+			mov edi, d                          ; edi = destination
+			mov esi, offset d3_ActiveFogPalette ; esi = source
+			mov ebx, n                          ; ebx = byte count
+			lea ecx, [edi+edi*2]                ; ecx = 3 * destination
+			and ecx, 3                          ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                        ; bytes left after the head
+			jle short L1                        ; too short for the aligned path: do it all bytewise
+			rep movsb                           ; copy one byte at a time
+			mov ecx, ebx                        ; ecx = bytes after the head
+			and ebx, 3                          ; ebx = tail bytes
+			shr ecx, 2                          ; ecx = whole dwords
+			rep movsd                           ; copy four bytes at a time
 		L1:
-			add ecx, ebx
-			rep movsb
+			add ecx, ebx                        ; ecx = remaining bytes
+			rep movsb                           ; copy one byte at a time
 		}
 		/* clang-format on */
+#endif
 	}
 	d3_MegaCamera = 0;
 	d3_SideViewCamera = 0;

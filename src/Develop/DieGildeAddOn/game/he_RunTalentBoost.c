@@ -61,23 +61,44 @@ void he_RunTalentBoost(char* actionRecord)
 			if (value > (int) ((float) id * 0.023809524f)) {
 				fn = 0xf8;
 				fp = packet;
-				__asm {
-					mov edi, fp
-					mov ebx, fn
-					xor eax, eax
-					lea ecx, [edi+edi*2]
-					and ecx, 3
-					sub ebx, ecx
-					jle short L1
-					rep stosb
-					mov ecx, ebx
-					and ebx, 3
-					shr ecx, 2
-					rep stosd
-				L1:
-					add ecx, ebx
-					rep stosb
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) (fp);
+					int fill_len_ = (int) (fn);
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
 				}
+#else
+				/* Block fill: zero (or, for the value variant, fill with the
+				 * low byte of eax) the ebx bytes at edi: bytewise up to a
+				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
+				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * the compiler saves the ebx and edi it sees used. Asm because
+				 * the original likely used an inline asm fill macro, and no
+				 * MSVC 6 memset spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, fp          ; edi = destination
+					mov ebx, fn          ; ebx = byte count
+					xor eax, eax         ; fill value 0
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L1         ; too short for the aligned path: do it all bytewise
+					rep stosb            ; fill one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep stosd            ; fill four bytes at a time
+				L1:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep stosb            ; fill one byte at a time
+				}
+				/* clang-format on */
+#endif
 				((HE_MESSAGE_HEADER*) packet)->f_8.s32 = row->entity_id.s32;
 				((HE_MESSAGE_HEADER*) packet)->game_time = gm_GameTime;
 				((HE_MESSAGE_HEADER*) packet)->game_time_hour.s32 = gm_GameTimeHour;

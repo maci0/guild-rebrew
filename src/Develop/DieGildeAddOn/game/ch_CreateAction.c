@@ -54,9 +54,21 @@ CH_ACTION* ch_CreateAction(char* e, int kind, ...)
 	if (kind == 0x33) {
 		i = -1;
 		if (t->unbekannt_034 != i && t->unbekannt_038 == i) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
 			/* clang-format off */
-			__asm { int 3 }
+			__asm {
+				int 3 ; breakpoint trap
+			}
 			/* clang-format on */
+#endif
 		}
 		if (t->parameter == 0 && t->unbekannt_034 != i) {
 			goto drop;

@@ -10,13 +10,12 @@ extern int d2_RleSpriteRowSkip;
 extern int d2_RleSpriteRows;
 extern unsigned int shp_HalfPixelMask32;
 
-/* Copies an RLE sprite to a 16-bit surface, clipped to d2_ClipTop and
- * d2_ClipBottom. Each row is a span count followed by (skip bytes, pixel
- * count, pixels) spans. The original is one inline assembly block inside a
- * compiler frame: it saves edi, esi, eax, ebx, edx, ecx and ebp by hand on
- * top of the compiler's ebx/esi/edi saves, uses ebp as a register, and
- * carries three blend loops that no jump reaches. NOASM builds the plain C
- * copy loop with the same results. */
+/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+ * destination boundary, then dwords, then the tail. Inputs: edi destination,
+ * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
+ * saves the ebx, esi and edi it sees used. Asm because the original likely
+ * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+ * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLDTL 0x0047a320 */
 void d2_BlitRleSprite(int x, int y, int dst_bits, int sprite)
 {

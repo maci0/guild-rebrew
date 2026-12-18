@@ -1,0 +1,151 @@
+# Hand-written inline assembly
+
+These functions were most likely C with hand-written MSVC 6 inline `__asm`
+blocks. Each reconstruction keeps the C function and its compiler frame and
+writes the hand-written part as an `__asm` block of mnemonics. No block uses
+`_emit` or raw bytes. Every block has a purpose comment and per-instruction
+comments. A pure C version of the same behaviour sits under `#ifdef NOASM`
+inside the same function body; it compiles but does not match unless noted.
+
+To check a NOASM body, add `#define NOASM` at the top of the file, run
+`uv run --frozen rebrew test <file> --source-targets --no-promote`, then
+remove the define.
+
+## How the evidence was gathered
+
+All three clients (Europa1400Gold_TL.exe, Europa1400Gold.exe,
+GildeGold_TL.exe) were scanned function by function with capstone over the
+inventories in `db/` for pushaw/popaw/pushad/popad, `66`-prefixed 16-bit
+arithmetic, hand register saves after a `push ebp; mov ebp, esp` frame,
+bswap, non-register-pair xchg, loop/loope/loopne, jecxz, lods/stos/movs
+outside `rep`, adc/sbb, shld/shrd, cld/std and bt. Library code was
+excluded. Most hits are compiler output or data decoded as code:
+
+- `neg ax`, `sbb` and `adc` come from ordinary short and comparison C.
+- Single `pushad`, `popad`, `loop*`, `daa` or `aaa` hits inside functions
+  that already reach RELOC from C are switch tables or strings decoded as
+  code.
+- `imul edx; shrd eax, edx, n` in d3_SetupLeftEdgeStep (Gold 0x459e40,
+  GoldTL 0x456400, GoldDETL 0x44bbc0) and d3_RasterizeHeightRows (Gold
+  0x459fa0) is the MSVC 6 form of a 32-bit result of `(__int64) a * b >> n`
+  inside a frameless compiler body. Weak evidence, documented only.
+- Isolated 16-bit `add`, `sub`, `xor` and `inc` in large dialog and
+  simulation functions sit in compiler code (short locals). Not asm.
+
+The strong evidence is the blitter family below: a compiler frame followed
+by seven hand register pushes, ebp used as a data register, `bt ecx, 0`,
+and 16-bit math on 32-bit values.
+
+## gfx_UnpackPixelRgb
+
+- GoldTL 0x41bb70, GoldDETL 0x419810.
+- Native: two `66 60` pushaw / `66 61` popaw pairs around 16-bit
+  `and ax`/`shr ax` channel masks for RGB565 (format 0x17) and X1R5G5B5
+  (0x18), with the channel bytes written through per-branch stack slots
+  inside a normal compiler prologue.
+- Reconstruction: C dispatch on `d3_RenderPixelFormat`; each 16-bit branch
+  has block-scoped byte locals and one `__asm { pusha ... popa }` block.
+  MSVC 6 inline `pusha`/`popa` assemble as the 16-bit `66 60`/`66 61`
+  (there is no `pushaw` mnemonic). The 32-bit formats stay C.
+- Status: SIZE_MISMATCH 144/317 (plain C) to RELOC 317/317 on both targets.
+- NOASM: compiles; plain C, does not match.
+
+## d2_BlitRleSprite
+
+- GoldTL 0x47a320 (586 bytes). No Gold or GoldDETL binding.
+- Native: `push ebp; mov ebp, esp; push ebx; push esi; push edi` (compiler)
+  then `push edi, esi, eax, ebx, edx, ecx, ebp` by hand at 0x47a326; the
+  arguments are loaded from `[ebp+8..0x14]` before ebp becomes the row skip
+  register (0x47a362); `sub bp, word ptr [esi+6]` and `add ax, word ptr
+  [esi+0xa]` are 16-bit adds of 32-bit values; `bt ecx, 0` and `rep movsd`
+  copy each span (0x47a422-0x47a436). Three loops after the `jmp` at
+  0x47a440 (0x47a445 and 0x47a4a5 blend, 0x47a502 shadow) are unreachable:
+  this is the Gold d2_BlitRleShape16 with its mode dispatch removed.
+- Reconstruction: one `__asm` block for the whole body, dead loops
+  included. The scratch words became the named globals
+  `d2_RleSpriteRowSkip` (0x100eb60), `d2_RleSpriteRows` (0x100eb68) and
+  `shp_HalfPixelMask32` (0x100f1b0) because inline asm `ds:[addr]` adds a
+  `3e` segment prefix the native code lacks.
+- Status: SIZE_MISMATCH 25/586 (plain C) to RELOC 586/586.
+- NOASM: compiles; the previous plain C copy loop, without the dead loops.
+
+## Gold RLE blitters
+
+All five sit in Europa1400Gold.exe only and share the d2_BlitRleSprite
+frame: compiler prologue, seven hand pushes, arguments read from the frame,
+ebp as a register, hand pops, compiler epilogue. Each is one `__asm` block
+holding the whole body. Gold data names added for them: `d2_ClipBottom`
+(0x5fed60), `d2_RleSpriteDataOffset` (0x5feee0), `d2_RleClipCurX`,
+`d2_RleClipY`, `d2_RleClipStartX` (0xf8a108-0xf8a110),
+`d2_RleSpriteRowSkip` (0xf8a114), `d2_RleSpriteRows` (0xf8a118),
+`d2_DarkenRectWidth` (0xf8a634), `shp_FillColor32` (0xf8a638),
+`shp_HalfPixelMask32` (0xf8a640), `shp_PaletteLookup16` (0xf8a644) and
+`shp_ColorRemapTable16` (0x6f0460). NOASM bodies are the previous C; all
+compile.
+
+| Function | Gold VA | Native evidence | Before | After |
+|---|---|---|---|---|
+| d2_BlitRleShape16 | 0x47cef0 | hand pushes at 0x47cef6, mode dispatch on header byte 0xd (copy, blend, shadow, remap, fill), bt, 16-bit `and bp` | SIZE_MISMATCH 17/788 | RELOC 772/772 |
+| d2_BlitRleShape16Clipped | 0x47d200 | as above plus per-pixel ClipLeft/ClipRight column counter | SIZE_MISMATCH 52/1037 | SIZE_MISMATCH 293/994 |
+| d2_BlitRleShape8 | 0x47d5f0 | hand pushes, `rep movsw` of 8-bit pairs, 16-bit add of the 32-bit row table offset | SIZE_MISMATCH 25/284 | RELOC 258/258 |
+| d2_BlitRleShapePal16 | 0x47d700 | hand pushes, palette lookup `mov bx, [ebx+edx*2]`, shadow loop | SIZE_MISMATCH 32/594 | SIZE_MISMATCH 242/585 |
+| d2_DarkenRect16 | 0x47d950 | hand pushes, width taken from edx at entry (0x47d95d), reads through an esi it never loads | SIZE_MISMATCH 6/121 | RELOC 121/121 |
+
+Unresolved: d2_BlitRleShape16Clipped (0x47d302, 0x47d30a, 0x47d31a,
+0x47d322, 0x47d32a) and d2_BlitRleShapePal16 (three sites after
+`cmp al, 0..2`) dispatch through 6-byte `0f 84 00000000` jumps to the next
+instruction: the mode code they once reached was removed. The inline
+assembler always emits a 2-byte short jump for these. Splitting the block,
+jumping to C labels, `near` and `near ptr` all failed (`near ptr` is a
+syntax error; `near` raises C4226 and is ignored). The 20 and 12 missing
+bytes are those jumps alone.
+
+## Block-fill and block-copy prelude
+
+- 340 blocks in 137 files across all client targets and the servers; the
+  per-function rows are in `rebrew-functions.toml` with the shared blocker
+  text pointing at section 6b of the archived codegen-walls notes.
+- Native: `mov edi, p; mov ebx, n; xor eax, eax; lea ecx, [edi+edi*2];
+  and ecx, 3; sub ebx, ecx; jle L; rep stosb; mov ecx, ebx; and ebx, 3;
+  shr ecx, 2; rep stosd; L: add ecx, ebx; rep stosb` (copy: esi source,
+  `movs`). Both operands are homed to stack slots and reloaded into edi and
+  ebx, and callee-saved ebx is the scratch register, as an `__asm` block
+  naming two C variables produces (d2_ShowHistoryScrollDialog, Gold
+  0x4b36dd-0x4b3741, shows two fills with `[ebp-8]`/`[ebp-4]` homing). No
+  memset or memcpy spelling reproduces it (the probe list is in the
+  comment above `m_PoolAlloc` in `src/Develop/Units/m_alloc/m_alloc.c`).
+  Three blocks (d3_InflateObject, d3_LoadOrReuseTexture twice) fill with a
+  byte value replicated into eax by `mov ah, al; shl eax, 16`.
+- Reconstruction: unchanged instructions; each block now has the same
+  purpose comment and the same per-instruction comments in every copy.
+- Status: unchanged (the bytes are identical).
+- NOASM: a byte loop with the same result for positive counts. The native
+  code with a negative count runs `rep stosb` with a huge count; NOASM does
+  nothing.
+
+## d2_ShowHistoryScrollDialog
+
+- Gold 0x4b36d0, GoldTL 0x4b3810, GoldDETL 0x4a1b30.
+- Native: two block-fill preludes at the top of the body (above).
+- Status: RELOC before and after. NOASM: byte loops, compiles.
+
+## int 3 checks
+
+- 30 blocks in 17 files (pointer and slot validators such as
+  ch_AssertValidCharacterSlot, ch_ValidateQueueSlotPointers,
+  evt_AllocVariable).
+- Native: a lone `cc` inside compiler code after a failed check.
+- Reconstruction: `__asm { int 3 }`, now commented. MSVC 6 has no
+  breakpoint intrinsic.
+- Status: unchanged. NOASM: calls `DebugBreak()` through a block-scope
+  declaration; compiles.
+
+## ls_AssignSavegameSlot (plain C, checked)
+
+- Gold 0x5d3b50, GoldTL 0x5e0090, GoldDETL 0x5c15f0.
+- Native: ordinary compiler code; no asm evidence. The residual is the
+  tail-merged shared `_strcmpi` call site for the QUICKSAVE/AUTOSAVE
+  re-check.
+- Status: SIZE_MISMATCH 47/176 (GoldTL), 46/176 (Gold, GoldDETL),
+  unchanged. Returning -1 directly from both re-checks scored worse (172
+  bytes, 46). No asm added.

@@ -24,23 +24,43 @@ int sbs_CreateSet(char* set_name)
 		if (new_set != 0) {
 			int zero_byte_count = sizeof(SBS_SET_RECORD);
 			char* zero_destination = new_set;
-			__asm {
-				mov edi, zero_destination
-				mov ebx, zero_byte_count
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short L34
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			L34:
-				add ecx, ebx
-				rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (zero_destination);
+				int fill_len_ = (int) (zero_byte_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, zero_destination ; edi = destination
+				mov ebx, zero_byte_count  ; ebx = byte count
+				xor eax, eax              ; fill value 0
+				lea ecx, [edi+edi*2]      ; ecx = 3 * destination
+				and ecx, 3                ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx              ; bytes left after the head
+				jle short L34             ; too short for the aligned path: do it all bytewise
+				rep stosb                 ; fill one byte at a time
+				mov ecx, ebx              ; ecx = bytes after the head
+				and ebx, 3                ; ebx = tail bytes
+				shr ecx, 2                ; ecx = whole dwords
+				rep stosd                 ; fill four bytes at a time
+			L34:
+				add ecx, ebx              ; ecx = remaining bytes
+				rep stosb                 ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			strncpy(last_set->next_set.p, set_name, sizeof(last_set->set_name));
 			sbs_BankCount++;
 			return 0;
@@ -52,23 +72,43 @@ int sbs_CreateSet(char* set_name)
 		zero_destination = new_set;
 		if (new_set != 0) {
 			int zero_byte_count = sizeof(SBS_SET_RECORD);
-			__asm {
-				mov edi, zero_destination
-				mov ebx, zero_byte_count
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short L44
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			L44:
-				add ecx, ebx
-				rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (zero_destination);
+				int fill_len_ = (int) (zero_byte_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, zero_destination ; edi = destination
+				mov ebx, zero_byte_count  ; ebx = byte count
+				xor eax, eax              ; fill value 0
+				lea ecx, [edi+edi*2]      ; ecx = 3 * destination
+				and ecx, 3                ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx              ; bytes left after the head
+				jle short L44             ; too short for the aligned path: do it all bytewise
+				rep stosb                 ; fill one byte at a time
+				mov ecx, ebx              ; ecx = bytes after the head
+				and ebx, 3                ; ebx = tail bytes
+				shr ecx, 2                ; ecx = whole dwords
+				rep stosd                 ; fill four bytes at a time
+			L44:
+				add ecx, ebx              ; ecx = remaining bytes
+				rep stosb                 ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			strncpy(new_set, set_name, sizeof(last_set->set_name));
 			((SBS_SET_RECORD*) sbs_BankManager)->next_set.p = new_set;
 			sbs_BankCount++;

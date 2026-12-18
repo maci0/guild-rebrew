@@ -25,7 +25,7 @@
 | Names and original spellings | [Naming conventions](naming_conventions.md), [name ledger](name-ledger.tsv) |
 | Global storage and placement | [Data ownership](data-ownership.md) |
 | Original toolchains, options, SDKs; compiler and runtime evidence | [Build facts](general-knowledge.md#original-toolchains-and-sdks) |
-| MSVC6 code generation | [C shapes](msvc6-c-shapes.md), [register allocation](msvc6-allocator.md), [search results](codegen-walls.md) |
+| MSVC6 code generation | [C shapes](msvc6-c-shapes.md), [register allocation](msvc6-allocator.md), [search results](codegen-walls.md), [hand-written inline asm](handwritten-asm.md) |
 | Linked image layout | [Link layout](msvc6-link-layout.md) |
 | Original and reconstructed assembly | [Assembly audit](assembly-audit.md) |
 | Game systems and formats | [Game reference](game-compendium.md), [community research](community-research.md) |

@@ -70,23 +70,44 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 		int len;
 
 		len = 0x58;
-		__asm {
-			mov edi, offset d3_InitConfig
-			mov esi, cfg
-			mov ebx, len
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L1
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
-		L1:
-			add ecx, ebx
-			rep movsb
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (&d3_InitConfig);
+			const char* copy_src_ = (const char*) (cfg);
+			int copy_len_ = (int) (len);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
 		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_InitConfig ; edi = destination
+			mov esi, cfg                  ; esi = source
+			mov ebx, len                  ; ebx = byte count
+			lea ecx, [edi+edi*2]          ; ecx = 3 * destination
+			and ecx, 3                    ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                  ; bytes left after the head
+			jle short L1                  ; too short for the aligned path: do it all bytewise
+			rep movsb                     ; copy one byte at a time
+			mov ecx, ebx                  ; ecx = bytes after the head
+			and ebx, 3                    ; ebx = tail bytes
+			shr ecx, 2                    ; ecx = whole dwords
+			rep movsd                     ; copy four bytes at a time
+		L1:
+			add ecx, ebx                  ; ecx = remaining bytes
+			rep movsb                     ; copy one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	if (d3_InitConfig.x + d3_InitConfig.cw > d3_InitConfig.w) {
 		d3_InitConfig.x = d3_InitConfig.w - d3_InitConfig.cw;
@@ -147,23 +168,43 @@ char d3_Init(D3_INIT_CONFIG* cfg)
 		int len;
 
 		len = 0xf700;
-		__asm {
-			mov edi, offset d3_Universes
-			mov ebx, len
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L2
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L2:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (&d3_Universes);
+			int fill_len_ = (int) (len);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, offset d3_Universes ; edi = destination
+			mov ebx, len                 ; ebx = byte count
+			xor eax, eax                 ; fill value 0
+			lea ecx, [edi+edi*2]         ; ecx = 3 * destination
+			and ecx, 3                   ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx                 ; bytes left after the head
+			jle short L2                 ; too short for the aligned path: do it all bytewise
+			rep stosb                    ; fill one byte at a time
+			mov ecx, ebx                 ; ecx = bytes after the head
+			and ebx, 3                   ; ebx = tail bytes
+			shr ecx, 2                   ; ecx = whole dwords
+			rep stosd                    ; fill four bytes at a time
+		L2:
+			add ecx, ebx                 ; ecx = remaining bytes
+			rep stosb                    ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	d3_InitRenderVertexBuffer();
 	return 1;

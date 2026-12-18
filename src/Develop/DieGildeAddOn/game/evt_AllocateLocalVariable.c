@@ -49,7 +49,21 @@ found:
 		sz = 0x60;
 	}
 	else {
-		__asm { int 3 }
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
+		/* clang-format off */
+		__asm {
+			int 3 ; breakpoint trap
+		}
+		/* clang-format on */
+#endif
 	}
 	rec = *(char**) (obj + 0xc38);
 	*(int*) (rec + 0x24) = size;

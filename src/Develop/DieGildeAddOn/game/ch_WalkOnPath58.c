@@ -91,9 +91,21 @@ void ch_WalkOnPath58(char* obj)
 		r = m_alloc(0x200, "ch_t:waypoints");
 		*(int*) (obj + 0xf4) = r;
 		if (r == 0) {
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
 			/* clang-format off */
-			__asm { int 3 }
+			__asm {
+				int 3 ; breakpoint trap
+			}
 			/* clang-format on */
+#endif
 		}
 		*(int*) (obj + 0xf0) = 0x100;
 		*(int*) (obj + 0xf8) = 0;

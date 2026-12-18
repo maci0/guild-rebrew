@@ -62,7 +62,21 @@ unsigned int evt_ParseVarDecl(int script, unsigned int kind)
 			strcpy(q, name);
 		}
 		else {
-			__asm { int 3 }
+#ifdef NOASM
+			{
+				__declspec(dllimport) void __stdcall DebugBreak(void);
+
+				DebugBreak();
+			}
+#else
+			/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+			 * because MSVC 6 has no breakpoint intrinsic. */
+			/* clang-format off */
+			__asm {
+				int 3 ; breakpoint trap
+			}
+			/* clang-format on */
+#endif
 		}
 		evt_ReadToken(
 			*(unsigned int*) &(((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p),

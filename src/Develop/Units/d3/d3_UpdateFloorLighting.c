@@ -85,23 +85,43 @@ void d3_UpdateFloorLighting(char* floor_data)
 		w = *(int*) self;
 		floor_data = (char*) (w * w);
 		fillDst = *(char**) (self + 0x1c);
-		__asm {
-			mov edi, fillDst
-			mov ebx, floor_data
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short LightFillTail
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		LightFillTail:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (fillDst);
+			int fill_len_ = (int) (floor_data);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, fillDst        ; edi = destination
+			mov ebx, floor_data     ; ebx = byte count
+			xor eax, eax            ; fill value 0
+			lea ecx, [edi+edi*2]    ; ecx = 3 * destination
+			and ecx, 3              ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx            ; bytes left after the head
+			jle short LightFillTail ; too short for the aligned path: do it all bytewise
+			rep stosb               ; fill one byte at a time
+			mov ecx, ebx            ; ecx = bytes after the head
+			and ebx, 3              ; ebx = tail bytes
+			shr ecx, 2              ; ecx = whole dwords
+			rep stosd               ; fill four bytes at a time
+		LightFillTail:
+			add ecx, ebx            ; ecx = remaining bytes
+			rep stosb               ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 		it.obj = self;
 		it.item = 0;
 		d3_VisitSceneObjects((char*) d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, &it);

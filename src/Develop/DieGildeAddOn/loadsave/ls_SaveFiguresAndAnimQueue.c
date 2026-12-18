@@ -93,7 +93,21 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 		if (idx >= 0 && idx < 0x300) {
 			object = *(char**) ((char*) ch_CharacterSlots + idx * 4);
 			if (!m_is_tracked(object)) {
-				__asm { int 3 }
+#ifdef NOASM
+				{
+					__declspec(dllimport) void __stdcall DebugBreak(void);
+
+					DebugBreak();
+				}
+#else
+				/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+				 * because MSVC 6 has no breakpoint intrinsic. */
+				/* clang-format off */
+				__asm {
+					int 3 ; breakpoint trap
+				}
+				/* clang-format on */
+#endif
 			}
 			if (object != 0 && *(int*) (*(char**) (object + 0x34) + 0x204) != 0) {
 				flag = src[9];

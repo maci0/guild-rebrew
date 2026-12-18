@@ -589,23 +589,43 @@ void* m_alloc(unsigned int size, const char* tag)
 		 * (archived docs/msvc6-allocator.md Finding 19); no msvc6 C spelling emits
 		 * it.  Reproduced as a block-fill with ordinary named locals, which
 		 * is what the target's operand homing at [ebp-4]/[ebp-8] is. */
-		__asm {
-			mov edi, mem
-			mov ebx, sz
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short L1
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
-		L1:
-			add ecx, ebx
-			rep stosb
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (mem);
+			int fill_len_ = (int) (sz);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
 		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
+		/* clang-format off */
+		__asm {
+			mov edi, mem         ; edi = destination
+			mov ebx, sz          ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short L1         ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
+		L1:
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
+		}
+		/* clang-format on */
+#endif
 	}
 	/* The guard is `g_stat2 < g_array_count`, but a plain spelling lets msvc6
 	 * fold one side into `cmp dword ptr [mem], reg` and read g_stat2 twice --
@@ -855,23 +875,42 @@ void m_init(int n)
 	 * found; no msvc6 C memset/memcpy form emits the prelude
 	 * (archived docs/msvc6-allocator.md Finding 19).
 	 */
-	__asm {
-		mov edi, m_TrackedSlotArray
-		mov ebx, n
-		xor eax, eax
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short L1
-		rep stosb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep stosd
-	L1:
-		add ecx, ebx
-		rep stosb
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (m_TrackedSlotArray);
+		int fill_len_ = (int) (n);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
 	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+		mov edi, m_TrackedSlotArray ; edi = destination
+		mov ebx, n                  ; ebx = byte count
+		xor eax, eax                ; fill value 0
+		lea ecx, [edi+edi*2]        ; ecx = 3 * destination
+		and ecx, 3                  ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx                ; bytes left after the head
+		jle short L1                ; too short for the aligned path: do it all bytewise
+		rep stosb                   ; fill one byte at a time
+		mov ecx, ebx                ; ecx = bytes after the head
+		and ebx, 3                  ; ebx = tail bytes
+		shr ecx, 2                  ; ecx = whole dwords
+		rep stosd                   ; fill four bytes at a time
+	L1:
+		add ecx, ebx                ; ecx = remaining bytes
+		rep stosb                   ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 	g_alloc_root_name = g_default_group_name;
 	g_alloc_root_name_4 = g_default_group_name_4;
 	g_alloc_root_count = 0;
@@ -1215,23 +1254,44 @@ void* m_PoolAlloc(struct M_POOL_BLOCK** head, int size, int max_items)
 				*(int*) (slot - 4) = (int) block;
 				fdest = (char*) slot;
 				flen = (int) alen;
-				__asm {
-					mov edi, fdest
-					mov ebx, flen
-					xor eax, eax
-					lea ecx, [edi+edi*2]
-					and ecx, 3
-					sub ebx, ecx
-					jle short L1
-					rep stosb
-					mov ecx, ebx
-					and ebx, 3
-					shr ecx, 2
-					rep stosd
-				L1:
-					add ecx, ebx
-					rep stosb
+#ifdef NOASM
+				{
+					char* fill_dst_ = (char*) (fdest);
+					int fill_len_ = (int) (flen);
+
+					while (fill_len_-- > 0) {
+						*fill_dst_++ = 0;
+					}
 				}
+#else
+				/* Block fill: zero (or, for the value variant, fill with the
+				 * low byte of eax) the ebx bytes at edi: bytewise up to a
+				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
+				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * the compiler saves the ebx and edi it sees used. Asm because
+				 * the original likely used an inline asm fill macro, and no
+				 * MSVC 6 memset spelling emits this sequence
+				 * (docs/handwritten-asm.md). */
+				/* clang-format off */
+				__asm {
+					mov edi, fdest       ; edi = destination
+					mov ebx, flen        ; ebx = byte count
+					xor eax, eax         ; fill value 0
+					lea ecx, [edi+edi*2] ; ecx = 3 * destination
+					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+					sub ebx, ecx         ; bytes left after the head
+					jle short L1         ; too short for the aligned path: do it all bytewise
+					rep stosb            ; fill one byte at a time
+					mov ecx, ebx         ; ecx = bytes after the head
+					and ebx, 3           ; ebx = tail bytes
+					shr ecx, 2           ; ecx = whole dwords
+					rep stosd            ; fill four bytes at a time
+				L1:
+					add ecx, ebx         ; ecx = remaining bytes
+					rep stosb            ; fill one byte at a time
+				}
+				/* clang-format on */
+#endif
 				return slot;
 			}
 		}

@@ -185,23 +185,42 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	}
 	copy_dst = &hdr;
 	copy_size = sizeof(hdr);
-	__asm {
-	    mov edi, copy_dst
-	    mov ebx, copy_size
-	    xor eax, eax
-	    lea ecx, [edi+edi*2]
-	    and ecx, 3
-	    sub ebx, ecx
-	    jle short L44b480fill
-	    rep stosb
-	    mov ecx, ebx
-	    and ebx, 3
-	    shr ecx, 2
-	    rep stosd
-	L44b480fill:
-	    add ecx, ebx
-	    rep stosb
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (copy_dst);
+		int fill_len_ = (int) (copy_size);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
 	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+	    mov edi, copy_dst     ; edi = destination
+	    mov ebx, copy_size    ; ebx = byte count
+	    xor eax, eax          ; fill value 0
+	    lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+	    and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+	    sub ebx, ecx          ; bytes left after the head
+	    jle short L44b480fill ; too short for the aligned path: do it all bytewise
+	    rep stosb             ; fill one byte at a time
+	    mov ecx, ebx          ; ecx = bytes after the head
+	    and ebx, 3            ; ebx = tail bytes
+	    shr ecx, 2            ; ecx = whole dwords
+	    rep stosd             ; fill four bytes at a time
+	L44b480fill:
+	    add ecx, ebx          ; ecx = remaining bytes
+	    rep stosb             ; fill one byte at a time
+	}
+	/* clang-format on */
+#endif
 	stream = vfs_Tfopen(buf, str_rb, *(void**) AGF_STREAM);
 	if (stream == 0) {
 		goto done;
@@ -341,23 +360,43 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	copy_dst = obj->polys;
 	copy_src = hdr.pol;
 	copy_size = hdr.anzahl_pol * 0x38;
-	__asm {
-	    mov edi, copy_dst
-	    mov esi, copy_src
-	    mov ebx, copy_size
-	    lea ecx, [edi+edi*2]
-	    and ecx, 3
-	    sub ebx, ecx
-	    jle short L44b480pol
-	    rep movsb
-	    mov ecx, ebx
-	    and ebx, 3
-	    shr ecx, 2
-	    rep movsd
-	L44b480pol:
-	    add ecx, ebx
-	    rep movsb
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (copy_dst);
+		const char* copy_src_ = (const char*) (copy_src);
+		int copy_len_ = (int) (copy_size);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
 	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+	    mov edi, copy_dst    ; edi = destination
+	    mov esi, copy_src    ; esi = source
+	    mov ebx, copy_size   ; ebx = byte count
+	    lea ecx, [edi+edi*2] ; ecx = 3 * destination
+	    and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+	    sub ebx, ecx         ; bytes left after the head
+	    jle short L44b480pol ; too short for the aligned path: do it all bytewise
+	    rep movsb            ; copy one byte at a time
+	    mov ecx, ebx         ; ecx = bytes after the head
+	    and ebx, 3           ; ebx = tail bytes
+	    shr ecx, 2           ; ecx = whole dwords
+	    rep movsd            ; copy four bytes at a time
+	L44b480pol:
+	    add ecx, ebx         ; ecx = remaining bytes
+	    rep movsb            ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
 
 	/* Compact the used texture records to the front of the header block. */
 	seen = m_alloc(hdr.anzahl_tex, str_d3_io_Materials_bool);
@@ -365,23 +404,43 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	copy_dst = snapshot;
 	copy_src = hdr.tex;
 	copy_size = hdr.anzahl_tex * 0xe0;
-	__asm {
-	    mov edi, copy_dst
-	    mov esi, copy_src
-	    mov ebx, copy_size
-	    lea ecx, [edi+edi*2]
-	    and ecx, 3
-	    sub ebx, ecx
-	    jle short L44b480snap
-	    rep movsb
-	    mov ecx, ebx
-	    and ebx, 3
-	    shr ecx, 2
-	    rep movsd
-	L44b480snap:
-	    add ecx, ebx
-	    rep movsb
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (copy_dst);
+		const char* copy_src_ = (const char*) (copy_src);
+		int copy_len_ = (int) (copy_size);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
 	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
+	/* clang-format off */
+	__asm {
+	    mov edi, copy_dst     ; edi = destination
+	    mov esi, copy_src     ; esi = source
+	    mov ebx, copy_size    ; ebx = byte count
+	    lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+	    and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+	    sub ebx, ecx          ; bytes left after the head
+	    jle short L44b480snap ; too short for the aligned path: do it all bytewise
+	    rep movsb             ; copy one byte at a time
+	    mov ecx, ebx          ; ecx = bytes after the head
+	    and ebx, 3            ; ebx = tail bytes
+	    shr ecx, 2            ; ecx = whole dwords
+	    rep movsd             ; copy four bytes at a time
+	L44b480snap:
+	    add ecx, ebx          ; ecx = remaining bytes
+	    rep movsb             ; copy one byte at a time
+	}
+	/* clang-format on */
+#endif
 	newn = 0;
 	copyoff = 0;
 	for (k = 0; k < obj->anzahl_polys; k++) {
@@ -396,23 +455,44 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 			copy_dst = (char*) hdr.tex + copyoff;
 			copy_src = snapshot + idx * 0xe0;
 			copy_size = 0xe0;
-			__asm {
-			    mov edi, copy_dst
-			    mov esi, copy_src
-			    mov ebx, copy_size
-			    lea ecx, [edi+edi*2]
-			    and ecx, 3
-			    sub ebx, ecx
-			    jle short L44b480tex
-			    rep movsb
-			    mov ecx, ebx
-			    and ebx, 3
-			    shr ecx, 2
-			    rep movsd
-			L44b480tex:
-			    add ecx, ebx
-			    rep movsb
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (copy_dst);
+				const char* copy_src_ = (const char*) (copy_src);
+				int copy_len_ = (int) (copy_size);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+			 * esi and edi; the compiler saves the ebx, esi and edi it sees
+			 * used. Asm because the original likely used an inline asm copy
+			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+			    mov edi, copy_dst    ; edi = destination
+			    mov esi, copy_src    ; esi = source
+			    mov ebx, copy_size   ; ebx = byte count
+			    lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			    and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			    sub ebx, ecx         ; bytes left after the head
+			    jle short L44b480tex ; too short for the aligned path: do it all bytewise
+			    rep movsb            ; copy one byte at a time
+			    mov ecx, ebx         ; ecx = bytes after the head
+			    and ebx, 3           ; ebx = tail bytes
+			    shr ecx, 2           ; ecx = whole dwords
+			    rep movsd            ; copy four bytes at a time
+			L44b480tex:
+			    add ecx, ebx         ; ecx = remaining bytes
+			    rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
 			newn++;
 			copyoff += 0xe0;
 		}

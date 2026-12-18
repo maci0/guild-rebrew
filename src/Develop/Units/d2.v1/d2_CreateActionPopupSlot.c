@@ -53,14 +53,38 @@ found_slot:
 	d2_CenterForm(*(int*) ((char*) *(int*) (e + 0x74) + 8), 3);
 	d2_SetFormVisibility(*(int*) ((char*) *(int*) (e + 0x74) + 8), 0);
 	if (*(int*) ((char*) *(int*) (e + 0x74) + 4) == -1) {
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
-		__asm { int 3 }
+		__asm {
+			int 3 ; breakpoint trap
+		}
 		/* clang-format on */
+#endif
 	}
 	if (*(int*) ((char*) *(int*) (e + 0x74) + 8) == -1) {
+#ifdef NOASM
+		{
+			__declspec(dllimport) void __stdcall DebugBreak(void);
+
+			DebugBreak();
+		}
+#else
+		/* Debugger breakpoint on a failed pointer check; no registers used. Asm
+		 * because MSVC 6 has no breakpoint intrinsic. */
 		/* clang-format off */
-		__asm { int 3 }
+		__asm {
+			int 3 ; breakpoint trap
+		}
 		/* clang-format on */
+#endif
 	}
 	return 0;
 }

@@ -95,42 +95,82 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 											  0.33f)) {
 			clear_byte_count = 0x18;
 			clear_destination = &o1;
-			__asm {
-				mov edi, clear_destination
-				mov ebx, clear_byte_count
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short L104
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			L104:
-				add ecx, ebx
-				rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (clear_destination);
+				int fill_len_ = (int) (clear_byte_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, clear_destination ; edi = destination
+				mov ebx, clear_byte_count  ; ebx = byte count
+				xor eax, eax               ; fill value 0
+				lea ecx, [edi+edi*2]       ; ecx = 3 * destination
+				and ecx, 3                 ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx               ; bytes left after the head
+				jle short L104             ; too short for the aligned path: do it all bytewise
+				rep stosb                  ; fill one byte at a time
+				mov ecx, ebx               ; ecx = bytes after the head
+				and ebx, 3                 ; ebx = tail bytes
+				shr ecx, 2                 ; ecx = whole dwords
+				rep stosd                  ; fill four bytes at a time
+			L104:
+				add ecx, ebx               ; ecx = remaining bytes
+				rep stosb                  ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			clear_byte_count = 0x18;
 			clear_destination = &o1; /* native clears o1 twice and leaves o2 as is */
-			__asm {
-				mov edi, clear_destination
-				mov ebx, clear_byte_count
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short L107
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			L107:
-				add ecx, ebx
-				rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (clear_destination);
+				int fill_len_ = (int) (clear_byte_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, clear_destination ; edi = destination
+				mov ebx, clear_byte_count  ; ebx = byte count
+				xor eax, eax               ; fill value 0
+				lea ecx, [edi+edi*2]       ; ecx = 3 * destination
+				and ecx, 3                 ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx               ; bytes left after the head
+				jle short L107             ; too short for the aligned path: do it all bytewise
+				rep stosb                  ; fill one byte at a time
+				mov ecx, ebx               ; ecx = bytes after the head
+				and ebx, 3                 ; ebx = tail bytes
+				shr ecx, 2                 ; ecx = whole dwords
+				rep stosd                  ; fill four bytes at a time
+			L107:
+				add ecx, ebx               ; ecx = remaining bytes
+				rep stosb                  ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			t = ai_StartWohnsitzBauen(0x13, ent, 0, &o1, &o2);
 			if (t != 0) {
 				*out1 = o1;

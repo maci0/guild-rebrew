@@ -116,23 +116,43 @@ void he_RunUpgradeDummy(char* o)
 			Msg55c270 msg;
 			fill_dst = &msg;
 			fill_count = sizeof(msg);
-			__asm {
-                mov edi, fill_dst
-                mov ebx, fill_count
-                xor eax, eax
-                lea ecx, [edi+edi*2]
-                and ecx, 3
-                sub ebx, ecx
-                jle short L_fill_tail
-                rep stosb
-                mov ecx, ebx
-                and ebx, 3
-                shr ecx, 2
-                rep stosd
-            L_fill_tail:
-                add ecx, ebx
-                rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fill_dst);
+				int fill_len_ = (int) (fill_count);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+                mov edi, fill_dst     ; edi = destination
+                mov ebx, fill_count   ; ebx = byte count
+                xor eax, eax          ; fill value 0
+                lea ecx, [edi+edi*2]  ; ecx = 3 * destination
+                and ecx, 3            ; low 2 bits: bytes up to the next 4-byte boundary
+                sub ebx, ecx          ; bytes left after the head
+                jle short L_fill_tail ; too short for the aligned path: do it all bytewise
+                rep stosb             ; fill one byte at a time
+                mov ecx, ebx          ; ecx = bytes after the head
+                and ebx, 3            ; ebx = tail bytes
+                shr ecx, 2            ; ecx = whole dwords
+                rep stosd             ; fill four bytes at a time
+            L_fill_tail:
+                add ecx, ebx          ; ecx = remaining bytes
+                rep stosb             ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 			msg.kind = 0x2a;
 			msg.x8 = *(int*) (gm_CityEntity + 4);
 			msg.xc = e->entity_id.s32;

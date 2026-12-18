@@ -96,10 +96,12 @@ extern void* d2_RenderToSurface;
 int d2_BuildQuadVertices(int x, int y, int w, int h, BlitQuad* out);
 void d3_SetRenderMaterialState(int alpha, int flags, int color, int test, int cull);
 
-/* Copies a source rectangle to dst_x/dst_y. A render-target destination
- * draws the source texture as a quad through ID3DXRenderToSurface; other
- * destinations use CopyRects on level 0 surfaces, cached in +0x24.
- * Returns 0 on failure. */
+/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+ * destination boundary, then dwords, then the tail. Inputs: edi destination,
+ * esi source, ebx byte count. Clobbers ebx, ecx, esi and edi; the compiler
+ * saves the ebx, esi and edi it sees used. Asm because the original likely
+ * used an inline asm copy macro, and no MSVC 6 memcpy spelling emits this
+ * sequence (docs/handwritten-asm.md). */
 /* ADDRESS: GOLDTL 0x00476120 */
 /* ADDRESS: GOLDDETL 0x004684d0 */
 int d2_BlitSurfaceCore(int src_x, int src_y, int width, int height, BlitSurf* src, int dst_x, int dst_y, BlitSurf* dst)

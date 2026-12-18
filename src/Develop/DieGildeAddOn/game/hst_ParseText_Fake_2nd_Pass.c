@@ -47,48 +47,85 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 	{
 		int n = sizeof(buf);
 		char* fp = buf;
+#ifdef NOASM
+		{
+			char* fill_dst_ = (char*) (fp);
+			int fill_len_ = (int) (n);
+
+			while (fill_len_-- > 0) {
+				*fill_dst_++ = 0;
+			}
+		}
+#else
+		/* Block fill: zero (or, for the value variant, fill with the low byte
+		 * of eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+		 * dwords, then the tail. Inputs: edi destination, ebx byte count.
+		 * Clobbers eax, ebx, ecx and edi; the compiler saves the ebx and edi
+		 * it sees used. Asm because the original likely used an inline asm
+		 * fill macro, and no MSVC 6 memset spelling emits this sequence
+		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, fp
-			mov ebx, n
-			xor eax, eax
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short fill_end1
-			rep stosb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep stosd
+			mov edi, fp          ; edi = destination
+			mov ebx, n           ; ebx = byte count
+			xor eax, eax         ; fill value 0
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short fill_end1  ; too short for the aligned path: do it all bytewise
+			rep stosb            ; fill one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep stosd            ; fill four bytes at a time
 		fill_end1:
-			add ecx, ebx
-			rep stosb
+			add ecx, ebx         ; ecx = remaining bytes
+			rep stosb            ; fill one byte at a time
 		}
 		/* clang-format on */
+#endif
 	}
 	{
 		int n = strlen(out);
 		char* fp = buf;
+#ifdef NOASM
+		{
+			char* copy_dst_ = (char*) (fp);
+			const char* copy_src_ = (const char*) (out);
+			int copy_len_ = (int) (n);
+
+			while (copy_len_-- > 0) {
+				*copy_dst_++ = *copy_src_++;
+			}
+		}
+#else
+		/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+		 * destination boundary, then dwords, then the tail. Inputs: edi
+		 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and
+		 * edi; the compiler saves the ebx, esi and edi it sees used. Asm
+		 * because the original likely used an inline asm copy macro, and no
+		 * MSVC 6 memcpy spelling emits this sequence (docs/handwritten-
+		 * asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, fp
-			mov esi, out
-			mov ebx, n
-			lea ecx, [edi+edi*2]
-			and ecx, 3
-			sub ebx, ecx
-			jle short fill_end2
-			rep movsb
-			mov ecx, ebx
-			and ebx, 3
-			shr ecx, 2
-			rep movsd
+			mov edi, fp          ; edi = destination
+			mov esi, out         ; esi = source
+			mov ebx, n           ; ebx = byte count
+			lea ecx, [edi+edi*2] ; ecx = 3 * destination
+			and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+			sub ebx, ecx         ; bytes left after the head
+			jle short fill_end2  ; too short for the aligned path: do it all bytewise
+			rep movsb            ; copy one byte at a time
+			mov ecx, ebx         ; ecx = bytes after the head
+			and ebx, 3           ; ebx = tail bytes
+			shr ecx, 2           ; ecx = whole dwords
+			rep movsd            ; copy four bytes at a time
 		fill_end2:
-			add ecx, ebx
-			rep movsb
+			add ecx, ebx         ; ecx = remaining bytes
+			rep movsb            ; copy one byte at a time
 		}
 		/* clang-format on */
+#endif
 	}
 	slot = hst_ParseCommandline_1st_Pass(id);
 	s = buf;
@@ -101,25 +138,45 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 					{
 						int n = sizeof(work.label);
 						char* fp = work.label;
+#ifdef NOASM
+						{
+							char* fill_dst_ = (char*) (fp);
+							int fill_len_ = (int) (n);
+
+							while (fill_len_-- > 0) {
+								*fill_dst_++ = 0;
+							}
+						}
+#else
+						/* Block fill: zero (or, for the value variant, fill
+						 * with the low byte of eax) the ebx bytes at edi:
+						 * bytewise up to a 4-byte boundary, then dwords, then
+						 * the tail. Inputs: edi destination, ebx byte count.
+						 * Clobbers eax, ebx, ecx and edi; the compiler saves
+						 * the ebx and edi it sees used. Asm because the
+						 * original likely used an inline asm fill macro, and
+						 * no MSVC 6 memset spelling emits this sequence
+						 * (docs/handwritten-asm.md). */
 						/* clang-format off */
 						__asm {
-							mov edi, fp
-							mov ebx, n
-							xor eax, eax
-							lea ecx, [edi+edi*2]
-							and ecx, 3
-							sub ebx, ecx
-							jle short fill_end3
-							rep stosb
-							mov ecx, ebx
-							and ebx, 3
-							shr ecx, 2
-							rep stosd
+							mov edi, fp          ; edi = destination
+							mov ebx, n           ; ebx = byte count
+							xor eax, eax         ; fill value 0
+							lea ecx, [edi+edi*2] ; ecx = 3 * destination
+							and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+							sub ebx, ecx         ; bytes left after the head
+							jle short fill_end3  ; too short for the aligned path: do it all bytewise
+							rep stosb            ; fill one byte at a time
+							mov ecx, ebx         ; ecx = bytes after the head
+							and ebx, 3           ; ebx = tail bytes
+							shr ecx, 2           ; ecx = whole dwords
+							rep stosd            ; fill four bytes at a time
 						fill_end3:
-							add ecx, ebx
-							rep stosb
+							add ecx, ebx         ; ecx = remaining bytes
+							rep stosb            ; fill one byte at a time
 						}
 						/* clang-format on */
+#endif
 					}
 					p = work.label;
 					*p++ = *s;
@@ -172,25 +229,44 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 				{
 					int n = sizeof(work.slotname);
 					char* fq = work.slotname;
+#ifdef NOASM
+					{
+						char* fill_dst_ = (char*) (fq);
+						int fill_len_ = (int) (n);
+
+						while (fill_len_-- > 0) {
+							*fill_dst_++ = 0;
+						}
+					}
+#else
+					/* Block fill: zero (or, for the value variant, fill with
+					 * the low byte of eax) the ebx bytes at edi: bytewise up
+					 * to a 4-byte boundary, then dwords, then the tail.
+					 * Inputs: edi destination, ebx byte count. Clobbers eax,
+					 * ebx, ecx and edi; the compiler saves the ebx and edi it
+					 * sees used. Asm because the original likely used an
+					 * inline asm fill macro, and no MSVC 6 memset spelling
+					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, fq
-						mov ebx, n
-						xor eax, eax
-						lea ecx, [edi+edi*2]
-						and ecx, 3
-						sub ebx, ecx
-						jle short fill_end4
-						rep stosb
-						mov ecx, ebx
-						and ebx, 3
-						shr ecx, 2
-						rep stosd
+						mov edi, fq          ; edi = destination
+						mov ebx, n           ; ebx = byte count
+						xor eax, eax         ; fill value 0
+						lea ecx, [edi+edi*2] ; ecx = 3 * destination
+						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+						sub ebx, ecx         ; bytes left after the head
+						jle short fill_end4  ; too short for the aligned path: do it all bytewise
+						rep stosb            ; fill one byte at a time
+						mov ecx, ebx         ; ecx = bytes after the head
+						and ebx, 3           ; ebx = tail bytes
+						shr ecx, 2           ; ecx = whole dwords
+						rep stosd            ; fill four bytes at a time
 					fill_end4:
-						add ecx, ebx
-						rep stosb
+						add ecx, ebx         ; ecx = remaining bytes
+						rep stosb            ; fill one byte at a time
 					}
 					/* clang-format on */
+#endif
 				}
 				*p = 0;
 				if (hst_ParseContext(work.label, work.slotname, slot) == 0) {
@@ -216,25 +292,43 @@ int hst_ParseText_Fake_2nd_Pass(char* out, int id)
 		{
 			int n = sizeof(work.slotname);
 			char* fq = work.slotname;
+#ifdef NOASM
+			{
+				char* fill_dst_ = (char*) (fq);
+				int fill_len_ = (int) (n);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
+			}
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, fq
-				mov ebx, n
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short fill_end5
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
+				mov edi, fq          ; edi = destination
+				mov ebx, n           ; ebx = byte count
+				xor eax, eax         ; fill value 0
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short fill_end5  ; too short for the aligned path: do it all bytewise
+				rep stosb            ; fill one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep stosd            ; fill four bytes at a time
 			fill_end5:
-				add ecx, ebx
-				rep stosb
+				add ecx, ebx         ; ecx = remaining bytes
+				rep stosb            ; fill one byte at a time
 			}
 			/* clang-format on */
+#endif
 		}
 		*p = 0;
 		if (hst_ParseContext(work.label, work.slotname, slot) == 0) {

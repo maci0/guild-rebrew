@@ -32,25 +32,42 @@ __inline static void fill0(char* d, int n)
 
 	nn = n;
 	dd = d;
+#ifdef NOASM
+	{
+		char* fill_dst_ = (char*) (dd);
+		int fill_len_ = (int) (nn);
+
+		while (fill_len_-- > 0) {
+			*fill_dst_++ = 0;
+		}
+	}
+#else
+	/* Block fill: zero (or, for the value variant, fill with the low byte of
+	 * eax) the ebx bytes at edi: bytewise up to a 4-byte boundary, then
+	 * dwords, then the tail. Inputs: edi destination, ebx byte count. Clobbers
+	 * eax, ebx, ecx and edi; the compiler saves the ebx and edi it sees used.
+	 * Asm because the original likely used an inline asm fill macro, and no
+	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, dd
-		mov ebx, nn
-		xor eax, eax
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short L1
-		rep stosb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep stosd
+		mov edi, dd          ; edi = destination
+		mov ebx, nn          ; ebx = byte count
+		xor eax, eax         ; fill value 0
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L1         ; too short for the aligned path: do it all bytewise
+		rep stosb            ; fill one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep stosd            ; fill four bytes at a time
 	L1:
-		add ecx, ebx
-		rep stosb
+		add ecx, ebx         ; ecx = remaining bytes
+		rep stosb            ; fill one byte at a time
 	}
 	/* clang-format on */
+#endif
 }
 
 /* block-copy prelude, see archived docs/codegen-walls.md section 6b */
@@ -63,25 +80,43 @@ __inline static void copy0(char* d, char* s, int n)
 	nn = n;
 	sp_ = s;
 	dd = d;
+#ifdef NOASM
+	{
+		char* copy_dst_ = (char*) (dd);
+		const char* copy_src_ = (const char*) (sp_);
+		int copy_len_ = (int) (nn);
+
+		while (copy_len_-- > 0) {
+			*copy_dst_++ = *copy_src_++;
+		}
+	}
+#else
+	/* Block copy: copy ebx bytes from esi to edi: bytewise up to a 4-byte
+	 * destination boundary, then dwords, then the tail. Inputs: edi
+	 * destination, esi source, ebx byte count. Clobbers ebx, ecx, esi and edi;
+	 * the compiler saves the ebx, esi and edi it sees used. Asm because the
+	 * original likely used an inline asm copy macro, and no MSVC 6 memcpy
+	 * spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, dd
-		mov esi, sp_
-		mov ebx, nn
-		lea ecx, [edi+edi*2]
-		and ecx, 3
-		sub ebx, ecx
-		jle short L2
-		rep movsb
-		mov ecx, ebx
-		and ebx, 3
-		shr ecx, 2
-		rep movsd
+		mov edi, dd          ; edi = destination
+		mov esi, sp_         ; esi = source
+		mov ebx, nn          ; ebx = byte count
+		lea ecx, [edi+edi*2] ; ecx = 3 * destination
+		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+		sub ebx, ecx         ; bytes left after the head
+		jle short L2         ; too short for the aligned path: do it all bytewise
+		rep movsb            ; copy one byte at a time
+		mov ecx, ebx         ; ecx = bytes after the head
+		and ebx, 3           ; ebx = tail bytes
+		shr ecx, 2           ; ecx = whole dwords
+		rep movsd            ; copy four bytes at a time
 	L2:
-		add ecx, ebx
-		rep movsb
+		add ecx, ebx         ; ecx = remaining bytes
+		rep movsb            ; copy one byte at a time
 	}
 	/* clang-format on */
+#endif
 }
 
 /* ADDRESS: GOLDTL 0x004b3010 */
@@ -97,12 +132,14 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #define HST_DATE_FORMAT_MONTH 0x62b1c0
 #define HST_DATE_FORMAT_DAY 0x62b1b0
 #define HST_DATE_CACHE_ADDRESS 0xfaf6e0
+#define HST_DATE_CACHE_PTR ((char*) 0xfaf6e0)
 #else
 #define HST_DATE_DIAGNOSTIC 0x680b84
 #define HST_DATE_FORMAT_YEAR 0x680b7c
 #define HST_DATE_FORMAT_MONTH 0x680b70
 #define HST_DATE_FORMAT_DAY 0x680b60
 #define HST_DATE_CACHE_ADDRESS offset hst_EventHistoryFlags
+#define HST_DATE_CACHE_PTR ((char*) &hst_EventHistoryFlags)
 #endif
 	char buf[0x17d0];
 	Parts parts;
@@ -161,25 +198,44 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 
 				n6 = strlen(buf);
 				s6 = buf;
-				/* clang-format off */
-			__asm {
-				mov edi, text
-				mov esi, s6
-				mov ebx, n6
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short Lc4
-				rep movsb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep movsd
-			Lc4:
-				add ecx, ebx
-				rep movsb
+#ifdef NOASM
+			{
+				char* copy_dst_ = (char*) (text);
+				const char* copy_src_ = (const char*) (s6);
+				int copy_len_ = (int) (n6);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
-				/* clang-format on */
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+			 * esi and edi; the compiler saves the ebx, esi and edi it sees
+			 * used. Asm because the original likely used an inline asm copy
+			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, text        ; edi = destination
+				mov esi, s6          ; esi = source
+				mov ebx, n6          ; ebx = byte count
+				lea ecx, [edi+edi*2] ; ecx = 3 * destination
+				and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx         ; bytes left after the head
+				jle short Lc4        ; too short for the aligned path: do it all bytewise
+				rep movsb            ; copy one byte at a time
+				mov ecx, ebx         ; ecx = bytes after the head
+				and ebx, 3           ; ebx = tail bytes
+				shr ecx, 2           ; ecx = whole dwords
+				rep movsd            ; copy four bytes at a time
+			Lc4:
+				add ecx, ebx         ; ecx = remaining bytes
+				rep movsb            ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
 			}
 			else if ((flags & 2) != 0) {
 				switch (mode) {
@@ -217,46 +273,83 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 				char* s8;
 
 				n7 = 0x10;
-				/* clang-format off */
-			__asm {
-				mov edi, HST_DATE_CACHE_ADDRESS
-				mov ebx, n7
-				xor eax, eax
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short Lf5
-				rep stosb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep stosd
-			Lf5:
-				add ecx, ebx
-				rep stosb
+#ifdef NOASM
+			{
+				char* fill_dst_ = HST_DATE_CACHE_PTR;
+				int fill_len_ = (int) (n7);
+
+				while (fill_len_-- > 0) {
+					*fill_dst_++ = 0;
+				}
 			}
-				/* clang-format on */
+#else
+			/* Block fill: zero (or, for the value variant, fill with the low
+			 * byte of eax) the ebx bytes at edi: bytewise up to a 4-byte
+			 * boundary, then dwords, then the tail. Inputs: edi destination,
+			 * ebx byte count. Clobbers eax, ebx, ecx and edi; the compiler
+			 * saves the ebx and edi it sees used. Asm because the original
+			 * likely used an inline asm fill macro, and no MSVC 6 memset
+			 * spelling emits this sequence (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, HST_DATE_CACHE_ADDRESS ; edi = destination
+				mov ebx, n7                     ; ebx = byte count
+				xor eax, eax                    ; fill value 0
+				lea ecx, [edi+edi*2]            ; ecx = 3 * destination
+				and ecx, 3                      ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx                    ; bytes left after the head
+				jle short Lf5                   ; too short for the aligned path: do it all bytewise
+				rep stosb                       ; fill one byte at a time
+				mov ecx, ebx                    ; ecx = bytes after the head
+				and ebx, 3                      ; ebx = tail bytes
+				shr ecx, 2                      ; ecx = whole dwords
+				rep stosd                       ; fill four bytes at a time
+			Lf5:
+				add ecx, ebx                    ; ecx = remaining bytes
+				rep stosb                       ; fill one byte at a time
+			}
+			/* clang-format on */
+#endif
 				n7 = 0xa;
 				s8 = buf;
-				/* clang-format off */
-			__asm {
-				mov edi, HST_DATE_CACHE_ADDRESS
-				mov esi, s8
-				mov ebx, n7
-				lea ecx, [edi+edi*2]
-				and ecx, 3
-				sub ebx, ecx
-				jle short Lc6
-				rep movsb
-				mov ecx, ebx
-				and ebx, 3
-				shr ecx, 2
-				rep movsd
-			Lc6:
-				add ecx, ebx
-				rep movsb
+#ifdef NOASM
+			{
+				char* copy_dst_ = HST_DATE_CACHE_PTR;
+				const char* copy_src_ = (const char*) (s8);
+				int copy_len_ = (int) (n7);
+
+				while (copy_len_-- > 0) {
+					*copy_dst_++ = *copy_src_++;
+				}
 			}
-				/* clang-format on */
+#else
+			/* Block copy: copy ebx bytes from esi to edi: bytewise up to a
+			 * 4-byte destination boundary, then dwords, then the tail. Inputs:
+			 * edi destination, esi source, ebx byte count. Clobbers ebx, ecx,
+			 * esi and edi; the compiler saves the ebx, esi and edi it sees
+			 * used. Asm because the original likely used an inline asm copy
+			 * macro, and no MSVC 6 memcpy spelling emits this sequence
+			 * (docs/handwritten-asm.md). */
+			/* clang-format off */
+			__asm {
+				mov edi, HST_DATE_CACHE_ADDRESS ; edi = destination
+				mov esi, s8                     ; esi = source
+				mov ebx, n7                     ; ebx = byte count
+				lea ecx, [edi+edi*2]            ; ecx = 3 * destination
+				and ecx, 3                      ; low 2 bits: bytes up to the next 4-byte boundary
+				sub ebx, ecx                    ; bytes left after the head
+				jle short Lc6                   ; too short for the aligned path: do it all bytewise
+				rep movsb                       ; copy one byte at a time
+				mov ecx, ebx                    ; ecx = bytes after the head
+				and ebx, 3                      ; ebx = tail bytes
+				shr ecx, 2                      ; ecx = whole dwords
+				rep movsd                       ; copy four bytes at a time
+			Lc6:
+				add ecx, ebx                    ; ecx = remaining bytes
+				rep movsb                       ; copy one byte at a time
+			}
+			/* clang-format on */
+#endif
 			}
 			return 1;
 		}
@@ -268,6 +361,7 @@ int hst_ParseDate(int key, int flags, int* out, char* text)
 #undef HST_DATE_FORMAT_MONTH
 #undef HST_DATE_FORMAT_DAY
 #undef HST_DATE_CACHE_ADDRESS
+#undef HST_DATE_CACHE_PTR
 #undef c
 #if defined(REBREW_GOLDDETL)
 #undef hst_CommandlineErrorFlag
