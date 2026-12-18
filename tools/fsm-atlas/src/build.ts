@@ -150,8 +150,14 @@ async function buildSite(machines: Machine[], svgs: Map<string, string>, report:
     for (const l of result.logs) console.error(l);
     process.exit(1);
   }
-  cpSync(join(site, "index.html"), join(dist, "index.html"));
   cpSync(join(site, "style.css"), join(dist, "style.css"));
+  // Pages caches assets for 10 minutes; content-hashed URLs keep a new page from loading an old script.
+  const hash = (f: string): string => new Bun.CryptoHasher("sha256").update(readFileSync(join(dist, f), "utf8")).digest("hex").slice(0, 12);
+  const html = readFileSync(join(site, "index.html"), "utf8")
+    .replace('href="style.css"', `href="style.css?v=${hash("style.css")}"`)
+    .replace('src="app.js"', `src="app.js?v=${hash("app.js")}"`);
+  if (!html.includes("style.css?v=") || !html.includes("app.js?v=")) throw new Error("index.html: style.css or app.js reference not found");
+  writeFileSync(join(dist, "index.html"), html);
   cpSync(join(site, "favicon.svg"), join(dist, "favicon.svg"));
   writeFileSync(join(dist, ".nojekyll"), "");
   const mods = join(ROOT, "tools/fsm-atlas/node_modules");
