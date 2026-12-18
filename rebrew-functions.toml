@@ -673175,10 +673175,11 @@ file = "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c"
 symbol = "_he_RunTalentBoost"
 name = "he_RunTalentBoost"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-11T23:50:14+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:16:53+00:00"
 status = "RELOC"
 similarity = 100.0
+blocker = "RELOC. The inline __asm is the shared block-fill prelude (docs/handwritten-asm.md, block-fill section): fixed-EBX LEA/AND/SUB then rep stosb/stosd/stosb, which MSVC 6 memset never emits."
 
 ["GOLDTL.0x00551d50".verification]
 source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
@@ -812754,14 +812755,15 @@ changed_at = "2026-12-08T20:15:59.276799+00:00"
 updated_by = "test"
 ["GOLD.0x00549cf0"]
 size = 575
-updated_by = "test"
-updated_at = "2026-12-18T01:30:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:16:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunTalentBoost.c"
 name = "he_RunTalentBoost"
 symbol = "_he_RunTalentBoost"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
+blocker = "RELOC. The inline __asm is the shared block-fill prelude (docs/handwritten-asm.md, block-fill section): fixed-EBX LEA/AND/SUB then rep stosb/stosd/stosb, which MSVC 6 memset never emits."
 
 ["GOLD.0x00549cf0".verification]
 source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
@@ -928200,10 +928202,11 @@ file = "src/Develop/DieGildeAddOn/game/ch_ValidateQueueSlotPointers.c"
 symbol = "_ch_ValidateQueueSlotPointers"
 name = "ch_ValidateQueueSlotPointers"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:17:02+00:00"
 status = "RELOC"
 similarity = 100.0
+blocker = "RELOC. The inline __asm is an int 3 debug break (docs/handwritten-asm.md, int 3 section), which has no C form in MSVC 6 without a library call."
 
 ["GOLDTL.0x004e7340".verification]
 source_hash = "327c58c4099081ee7cb2f45df45b852e8c70c683c6744488df0ca750a220654e"
@@ -1030152,8 +1030155,9 @@ symbol = "_he_RunTalentBoost"
 size = 575
 status = "RELOC"
 similarity = 100.0
-updated_by = "test"
-updated_at = "2026-12-11T23:45:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:16:59+00:00"
+blocker = "RELOC. The inline __asm is the shared block-fill prelude (docs/handwritten-asm.md, block-fill section): fixed-EBX LEA/AND/SUB then rep stosb/stosd/stosb, which MSVC 6 memset never emits."
 
 ["GOLDDETL.0x00538100".verification]
 source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
