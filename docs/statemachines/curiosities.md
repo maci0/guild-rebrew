@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (50)
+## Bugs (56)
 
 ### Loans the computer can never get
 
@@ -322,6 +322,42 @@ The buy path subtracts the reserve from stock and compares the result with the r
 
 Machine: [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) · Evidence: `GOLDTL 0x00573684`, `GOLDTL 0x0057368b`, `GOLDTL 0x005736bd` · Basis: read in the shipped program's code
 
+### The object-building action waits on a counter it never advances
+
+The action zeroes its progress counter on entering state 2. It advances the due clock each time through that state, but it can only finish normally when something else raises the counter above 32.
+
+Machine: [Action 0x0c (HE_OBJEKT_BAUEN) object creation](machines/actions/action-0x0c-objekt-bauen.md) · Evidence: `GOLDTL 0x00573a80`, `he_RunAction0x0c.c:45`, `he_RunAction0x0c.c:50` · Basis: byte-verified C source
+
+### Haunting sends its next due date before adding the delay
+
+The haunting handler sets the due date to now and sends the transition to state 5. The packet copies the due date immediately, before the handler adds the extra rounds to its local record.
+
+Machine: [Heimsuchung (haunting) action](machines/actions/action-heimsuchung.md) · Evidence: `GOLDTL 0x005784d0`, `GOLDTL 0x004c5620`, `he_RunHeimsuchung.c:116`, `cm_SendSetHE.c:22` · Basis: byte-verified C source
+
+### A cancelled recipe refinement can stay active
+
+An alchemy refinement with valid prerequisites keeps processing after it is marked -1. During open hours its state check returns without freeing the record. The invalid-prerequisite path sets -2 and frees it.
+
+Machine: [Action 0x96 alchemist recipe refinement](machines/actions/action-0x96-ahm-refine-recipe.md) · Evidence: `GOLDTL 0x00575e10`, `he_RunAhmRefineRecipe.c:34`, `he_RunAhmRefineRecipe.c:60`, `he_RunAhmRefineRecipe.c:76` · Basis: byte-verified C source
+
+### Cancelling a resource search can still yield one unit
+
+The cancelled search takes the same yield branch as normal completion and raises truncated progress to at least one. If the destination exists and has space, it can receive a unit even when progress was zero.
+
+Machine: [Rohstoffsuchen (raw material search) action](machines/actions/action-rohstoffsuchen.md) · Evidence: `GOLDTL 0x00579a29`, `GOLDTL 0x00579a49`, `GOLDTL 0x00579a62`, `he_RunRohstoffsuchen.c:167` · Basis: read in the shipped program's code
+
+### Wear that would take a cart below zero is discarded
+
+When a condition loss would make an object’s condition negative, the update sends a zero delta. A cart with less than ten condition therefore keeps its condition when the transport handler requests a loss of ten.
+
+Machine: [Transport tick counter, loss roll and wear roll](machines/actions/he-run-transport-wear-check.md) · Evidence: `GOLDTL 0x0050fef0`, `gm_ChangeObjektZustand.c:22`, `he_RunTransport.c:237` · Basis: byte-verified C source
+
+### An unknown inverse room name is treated as object type zero
+
+The prototype lookup returns 0 for an unknown name. The inverse visibility handler skips only -1, so it queries type 0 and shows the subtree if that query finds nothing.
+
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x00501490`, `GOLDTL 0x005156a0`, `gm_FindObjektPrototypeByName.c:24`, `d3_UpdateBuildingSlotVisibility.c:221` · Basis: byte-verified C source
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -408,7 +444,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (19)
+## Oddities (30)
 
 ### The host downloads its own savegame
 
@@ -523,4 +559,70 @@ Machine: [Building filter search iterator](machines/game-core/gm-gebaeude-filter
 The turn setup puts the system timer value into the day-change message. Recipients use the value to seed the shared game random generator before rolling the day’s weather.
 
 Machine: [Daily weather roll](machines/game-rules/weather-day.md) · Evidence: `GOLDTL 0x005401c6`, `GOLDTL 0x005401dc`, `GOLDTL 0x004c9596`, `GOLDTL 0x004c95b6`, `GOLDTL 0x004c95c1` · Basis: read in the shipped program's code
+
+### Two action-point items use the same label
+
+The round-opening report formats both the six-point bonus from item 0x2C1 and the one-point bonus from item 0x15B with text 0x2052. It passes different arguments and registers different point values.
+
+Machine: [Round loop of a session](machines/app/app-round-loop.md) · Evidence: `GOLDTL 0x0053fc80`, `main_RundenBeginn.c:86`, `main_RundenBeginn.c:93` · Basis: byte-verified C source
+
+### The first wage also adds to the dynasty’s record
+
+On the hiring step the handler pays the first wage and adds the same amount to the dynasty record’s field at +0x4C. The credit to that field is part of the hire action.
+
+Machine: [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md) · Evidence: `GOLDTL 0x0055c740`, `he_RunHireWorkerJob.c:189`, `he_RunHireWorkerJob.c:200` · Basis: byte-verified C source
+
+### Essence boosting rechecks the existing essence strength
+
+The start handler schedules the boost after consuming positive essence capacity. The run handler checks the existing essence value separately and aborts if that value is zero or negative.
+
+Machine: [Action 0x97 alchemist essence boost](machines/actions/action-0x97-ahm-boost-essence.md) · Evidence: `GOLDTL 0x00576070`, `GOLDTL 0x00576180`, `he_StartAhmBoostEssence.c:22`, `he_RunAhmBoostEssence.c:34` · Basis: byte-verified C source
+
+### The path search generation wraps after 65,536 searches
+
+Forward and bidirectional path search increment a shared 16-bit generation marker and stamp the starting node with it. After 65,536 increments the marker repeats.
+
+Machine: [Grid path search](machines/game-rules/grid-path-search.md) · Evidence: `GOLDTL 0x00421890`, `GOLDTL 0x004214c0`, `RunForwardPathSearch.c:72`, `RunBidirectionalPathSearch.c:74` · Basis: byte-verified C source
+
+### Foreign market updates drain the command queue
+
+The foreign-town stock update ends by stepping the command queue until it is empty. The active-town branch waits for individual sale commands but bypasses that final queue drain.
+
+Machine: [Foreign town goods availability](machines/game-rules/market-foreign-slot.md) · Evidence: `GOLDTL 0x005019d3`, `GOLDTL 0x00501bba`, `GOLDTL 0x00501cfd`, `GOLDTL 0x00501d06` · Basis: read in the shipped program's code
+
+### Pickpocket takings and the final payout are separate rolls
+
+Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action’s owner from that total, independently of the amounts debited earlier.
+
+Machine: [Taschendieb (pickpocket) round](machines/actions/he-run-taschendieb.md) · Evidence: `GOLDTL 0x00552a60`, `he_RunTaschendieb.c:163`, `he_RunTaschendieb.c:238`, `he_RunTaschendieb.c:270` · Basis: byte-verified C source
+
+### A visitor camera needs both an alternate position and rotation
+
+The visitor camera for someone else’s category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.
+
+Machine: [Gebaeude (building) visit](machines/game-rules/gebaeude-visit.md) · Evidence: `GOLDTL 0x005a76b0`, `GOLDTL 0x00451840`, `gm_RunGebaeudeVisit.c:186`, `CompareVector3WithinTolerance.c:10` · Basis: byte-verified C source
+
+### Tied church donors share the lower rank
+
+The rank shown after an indulgence purchase counts every other eligible person whose total is at least as large. The church’s top-five list inserts with a strict greater-than comparison, so it still shows tied people in separate positions.
+
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x0050e600`, `GOLDTL 0x0050e670`, `gm_GetKircheRank.c:17`, `gm_GetKircheTop5.c:26`, `d2_RunAblassDialog.c:139` · Basis: byte-verified C source
+
+### Only an outstanding master advertisement blocks another
+
+The master advertisement searches for hiring actions at the same building and blocks on the master job byte 0. Worker vacancies with a different job byte do not stop the advertisement.
+
+Machine: [Meisterbrief request dialog](machines/ui/ui-d2-confirm-meisterbrief-dialog.md) · Evidence: `GOLDTL 0x005ceb20`, `d2_ConfirmMeisterbrief.c:111` · Basis: byte-verified C source
+
+### Indulgence prices and proceeds can use different owners
+
+The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.
+
+Machine: [Ablass (indulgence) dialog](machines/ui/ui-d2-ablass-dialog.md) · Evidence: `GOLDTL 0x005ab3e0`, `d2_RunAblassDialog.c:74`, `d2_RunAblassDialog.c:115` · Basis: byte-verified C source
+
+### Workshop product locks reset on loading a save
+
+The save stores the building, random state, price factor and seven product/share pairs. The loader zeroes each record before reading those fields, so the product locks and the share-adjustment cursor reset.
+
+Machine: [Production settings dialog](machines/ui/ui-d2-prod-settings-dialog.md) · Evidence: `GOLDTL 0x005b1f10`, `GOLDTL 0x005b1ff0`, `ls_SaveProdSettings.c:22`, `ls_LoadProdSettings.c:27`, `hp_prod_entry.h:5` · Basis: byte-verified C source
 

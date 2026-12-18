@@ -846,5 +846,221 @@
       "GOLDTL 0x004c95c1"
     ],
     "basis": "native"
+  },
+  {
+    "title": "Two action-point items use the same label",
+    "category": "odd",
+    "machine": "app-round-loop",
+    "text": "The round-opening report formats both the six-point bonus from item 0x2C1 and the one-point bonus from item 0x15B with text 0x2052. It passes different arguments and registers different point values.",
+    "evidence": [
+      "GOLDTL 0x0053fc80",
+      "main_RundenBeginn.c:86",
+      "main_RundenBeginn.c:93"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The first wage also adds to the dynasty’s record",
+    "category": "odd",
+    "machine": "action-hire-worker-job",
+    "text": "On the hiring step the handler pays the first wage and adds the same amount to the dynasty record’s field at +0x4C. The credit to that field is part of the hire action.",
+    "evidence": [
+      "GOLDTL 0x0055c740",
+      "he_RunHireWorkerJob.c:189",
+      "he_RunHireWorkerJob.c:200"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The object-building action waits on a counter it never advances",
+    "category": "bug",
+    "machine": "action-0x0c-objekt-bauen",
+    "text": "The action zeroes its progress counter on entering state 2. It advances the due clock each time through that state, but it can only finish normally when something else raises the counter above 32.",
+    "evidence": [
+      "GOLDTL 0x00573a80",
+      "he_RunAction0x0c.c:45",
+      "he_RunAction0x0c.c:50"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Haunting sends its next due date before adding the delay",
+    "category": "bug",
+    "machine": "action-heimsuchung",
+    "text": "The haunting handler sets the due date to now and sends the transition to state 5. The packet copies the due date immediately, before the handler adds the extra rounds to its local record.",
+    "evidence": [
+      "GOLDTL 0x005784d0",
+      "GOLDTL 0x004c5620",
+      "he_RunHeimsuchung.c:116",
+      "cm_SendSetHE.c:22"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A cancelled recipe refinement can stay active",
+    "category": "bug",
+    "machine": "action-0x96-ahm-refine-recipe",
+    "text": "An alchemy refinement with valid prerequisites keeps processing after it is marked -1. During open hours its state check returns without freeing the record. The invalid-prerequisite path sets -2 and frees it.",
+    "evidence": [
+      "GOLDTL 0x00575e10",
+      "he_RunAhmRefineRecipe.c:34",
+      "he_RunAhmRefineRecipe.c:60",
+      "he_RunAhmRefineRecipe.c:76"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Essence boosting rechecks the existing essence strength",
+    "category": "odd",
+    "machine": "action-0x97-ahm-boost-essence",
+    "text": "The start handler schedules the boost after consuming positive essence capacity. The run handler checks the existing essence value separately and aborts if that value is zero or negative.",
+    "evidence": [
+      "GOLDTL 0x00576070",
+      "GOLDTL 0x00576180",
+      "he_StartAhmBoostEssence.c:22",
+      "he_RunAhmBoostEssence.c:34"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The path search generation wraps after 65,536 searches",
+    "category": "odd",
+    "machine": "grid-path-search",
+    "text": "Forward and bidirectional path search increment a shared 16-bit generation marker and stamp the starting node with it. After 65,536 increments the marker repeats.",
+    "evidence": [
+      "GOLDTL 0x00421890",
+      "GOLDTL 0x004214c0",
+      "RunForwardPathSearch.c:72",
+      "RunBidirectionalPathSearch.c:74"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Foreign market updates drain the command queue",
+    "category": "odd",
+    "machine": "market-foreign-slot",
+    "text": "The foreign-town stock update ends by stepping the command queue until it is empty. The active-town branch waits for individual sale commands but bypasses that final queue drain.",
+    "evidence": [
+      "GOLDTL 0x005019d3",
+      "GOLDTL 0x00501bba",
+      "GOLDTL 0x00501cfd",
+      "GOLDTL 0x00501d06"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Cancelling a resource search can still yield one unit",
+    "category": "bug",
+    "machine": "action-rohstoffsuchen",
+    "text": "The cancelled search takes the same yield branch as normal completion and raises truncated progress to at least one. If the destination exists and has space, it can receive a unit even when progress was zero.",
+    "evidence": [
+      "GOLDTL 0x00579a29",
+      "GOLDTL 0x00579a49",
+      "GOLDTL 0x00579a62",
+      "he_RunRohstoffsuchen.c:167"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Pickpocket takings and the final payout are separate rolls",
+    "category": "odd",
+    "machine": "he-run-taschendieb",
+    "text": "Successful theft debits the victim. The return phase rolls a fresh take for each remaining thief and pays the action’s owner from that total, independently of the amounts debited earlier.",
+    "evidence": [
+      "GOLDTL 0x00552a60",
+      "he_RunTaschendieb.c:163",
+      "he_RunTaschendieb.c:238",
+      "he_RunTaschendieb.c:270"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Wear that would take a cart below zero is discarded",
+    "category": "bug",
+    "machine": "he-run-transport-wear-check",
+    "text": "When a condition loss would make an object’s condition negative, the update sends a zero delta. A cart with less than ten condition therefore keeps its condition when the transport handler requests a loss of ten.",
+    "evidence": [
+      "GOLDTL 0x0050fef0",
+      "gm_ChangeObjektZustand.c:22",
+      "he_RunTransport.c:237"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "An unknown inverse room name is treated as object type zero",
+    "category": "bug",
+    "machine": "d3-building-slot-visibility",
+    "text": "The prototype lookup returns 0 for an unknown name. The inverse visibility handler skips only -1, so it queries type 0 and shows the subtree if that query finds nothing.",
+    "evidence": [
+      "GOLDTL 0x00501490",
+      "GOLDTL 0x005156a0",
+      "gm_FindObjektPrototypeByName.c:24",
+      "d3_UpdateBuildingSlotVisibility.c:221"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A visitor camera needs both an alternate position and rotation",
+    "category": "odd",
+    "machine": "gebaeude-visit",
+    "text": "The visitor camera for someone else’s category 1 or 8 building uses the sixth position and rotation pair only if each vector has a component more than 0.1 from zero. A position alone leaves the original camera in place.",
+    "evidence": [
+      "GOLDTL 0x005a76b0",
+      "GOLDTL 0x00451840",
+      "gm_RunGebaeudeVisit.c:186",
+      "CompareVector3WithinTolerance.c:10"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Tied church donors share the lower rank",
+    "category": "odd",
+    "machine": "ui-d2-ablass-dialog",
+    "text": "The rank shown after an indulgence purchase counts every other eligible person whose total is at least as large. The church’s top-five list inserts with a strict greater-than comparison, so it still shows tied people in separate positions.",
+    "evidence": [
+      "GOLDTL 0x0050e600",
+      "GOLDTL 0x0050e670",
+      "gm_GetKircheRank.c:17",
+      "gm_GetKircheTop5.c:26",
+      "d2_RunAblassDialog.c:139"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Only an outstanding master advertisement blocks another",
+    "category": "odd",
+    "machine": "ui-d2-confirm-meisterbrief-dialog",
+    "text": "The master advertisement searches for hiring actions at the same building and blocks on the master job byte 0. Worker vacancies with a different job byte do not stop the advertisement.",
+    "evidence": [
+      "GOLDTL 0x005ceb20",
+      "d2_ConfirmMeisterbrief.c:111"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Indulgence prices and proceeds can use different owners",
+    "category": "odd",
+    "machine": "ui-d2-ablass-dialog",
+    "text": "The dialog calculates the price using the church owner at opening. It keeps that price and crime count while open, then reads the current owner again to decide who receives the proceeds.",
+    "evidence": [
+      "GOLDTL 0x005ab3e0",
+      "d2_RunAblassDialog.c:74",
+      "d2_RunAblassDialog.c:115"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Workshop product locks reset on loading a save",
+    "category": "odd",
+    "machine": "ui-d2-prod-settings-dialog",
+    "text": "The save stores the building, random state, price factor and seven product/share pairs. The loader zeroes each record before reading those fields, so the product locks and the share-adjustment cursor reset.",
+    "evidence": [
+      "GOLDTL 0x005b1f10",
+      "GOLDTL 0x005b1ff0",
+      "ls_SaveProdSettings.c:22",
+      "ls_LoadProdSettings.c:27",
+      "hp_prod_entry.h:5"
+    ],
+    "basis": "source"
   }
 ]
