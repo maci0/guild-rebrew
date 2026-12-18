@@ -56,7 +56,7 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 	int dlg;
 	char* ent;
 	register char* q;
-	int count;
+	int count = 0;
 	int again;
 	register int sel;
 	int i;
@@ -135,8 +135,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				if (!ent) {
 					continue;
 				}
-				*(int*) (q + 0x20) = 0;
 				*(int*) (q + 0x1c) = *(unsigned char*) (ent + 0xc) != 0 ? 0x6c9 : 0x6ca;
+				*(int*) (q + 0x20) = 0;
 				if ((*(unsigned char*) (gm_LocalPlayerSlot * 0x21c + 0x7f4ca9) != *(unsigned char*) (ent + 9)) &&
 					(*(unsigned int*) (ent + 0x1c8) & 0x800000)) {
 					j = 0;
@@ -177,11 +177,11 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 					else if (f < flt_350_0) {
 						*(int*) (q + 0x28) = 0x6d1;
 					}
-					else if (f >= flt_650_0) {
-						*(int*) (q + 0x28) = 0x6cf;
+					else if (f < flt_650_0) {
+						*(int*) (q + 0x28) = 0x6d0;
 					}
 					else {
-						*(int*) (q + 0x28) = 0x6d0;
+						*(int*) (q + 0x28) = 0x6cf;
 					}
 				}
 			}
@@ -261,8 +261,8 @@ char* d2_RunOfficeListDialog(int officeKind, int arg1, int titleId, int fallback
 				if ((j > -1) && (j < count)) {
 					ent = rec[j].ent;
 					if (*(unsigned short*) ent == 0xffff) {
-						sel = 0;
 						p = 0;
+						sel = 0;
 					}
 					else if (!cb) {
 						d2_DialogCloseRequested = 1;

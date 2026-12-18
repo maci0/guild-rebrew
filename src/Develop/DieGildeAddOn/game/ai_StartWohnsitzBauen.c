@@ -98,9 +98,9 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 							if (t < 2 || t == 3) {
 								int bid;
 
+								j = 0;
 								cmd.kind = 5;
 								bid = *q;
-								j = 0;
 								if (bid != 7) {
 									while (chain[++j] != bid) {
 									}
@@ -192,8 +192,8 @@ int ai_StartWohnsitzBauen(int a0, short* entity, int a2, Cmd* request, Cmd* a4)
 					cmd.f1 = v;
 					out.kind = 4;
 					out.f1 = *(int*) (q + 1);
-					out.f2 = 1;
 					v = ((float) gm_GetTypeProductValue(v) * 0.3f);
+					out.f2 = 1;
 					if (!ai_PrepareBuildSite(a0, entity, a2, &cmd, &out, 0)) {
 						return 0;
 					}

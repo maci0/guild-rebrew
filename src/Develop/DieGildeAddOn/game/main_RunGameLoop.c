@@ -656,8 +656,8 @@ void main_RunGameLoop(int skipBuildingInit)
 		if (nt_ClientSocket == -1) {
 			tb_SetCallbackPaused((void*) LOOP_PAUSE_CALLBACK, 1);
 			r[0].x = *(int*) ((int) gm_GameTime);
-			r[0].w = *(int*) ((int) (gm_GameTime + 8));
 			(r[0]).y = *(int*) ((int) (gm_GameTime + 4));
+			r[0].w = *(int*) ((int) (gm_GameTime + 8));
 			r[0].h = *(short*) ((int) (gm_GameTime + 12));
 			while ((unsigned short) r[0].y < 0x17) {
 				gm_AddTime(&r[0], 0, 0x1e, 0);

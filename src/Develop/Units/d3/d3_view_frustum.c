@@ -257,7 +257,7 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[1] = 0.0f;
 	d3_FrustumPlanes[2] = s;
 	d3_FrustumPlanes[3] = -1e-7f;
-	d3_FrustumPlanes[4] = -c;
+	d3_FrustumPlanes[4] = (-c);
 	d3_FrustumPlanes[5] = 0.0f;
 	d3_FrustumPlanes[6] = s;
 	d3_FrustumPlanes[7] = 1e-7f;
@@ -266,11 +266,11 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
-	d3_FrustumPlanes[9] = c;
 	d3_FrustumPlanes[10] = s;
+	d3_FrustumPlanes[9] = c;
 	d3_FrustumPlanes[11] = 1e-7f;
 	d3_FrustumPlanes[12] = 0.0f;
-	d3_FrustumPlanes[13] = -c;
+	d3_FrustumPlanes[13] = (-c);
 	d3_FrustumPlanes[14] = s;
 	d3_FrustumPlanes[15] = -1e-7f;
 	a[0] = -angle_y;

@@ -63,7 +63,7 @@ void d2_LoadBuildingGroundplan(void)
 #endif
 	char bitmap_path[256];
 	char pixel_rgb[4];
-	unsigned char white[3] = { 0xff, 0xff, 0xff };
+	unsigned char white[3] = {0xff, 0xff, 0xff};
 	char* resource_root;
 	char* category_or_path_or_palette_cursor;
 	char* prototype_name;
@@ -80,7 +80,6 @@ void d2_LoadBuildingGroundplan(void)
 	short* prototype_item_cursor;
 	int prototype_item_id;
 	int created_element_id;
-	char* object_kind;
 	int pixel_or_color_index;
 
 	resource_root = (char*) GROUNDPLAN_RESOURCE_DIR;
@@ -271,8 +270,8 @@ have_image:
 						while (prototype_item_index < 0x40) {
 							if (*prototype_item_cursor != -1) {
 								prototype_item_id = *prototype_item_cursor & 0x7fff;
-								object_kind = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[prototype_item_id].kind;
-								if (prototype_item_id != 0xfd && (*object_kind == 2 || *object_kind == 6)) {
+								resource_root = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[prototype_item_id].kind;
+								if (prototype_item_id != 0xfd && (*resource_root == 2 || *resource_root == 6)) {
 									if (matching_item_index == pixel_or_color_index) {
 										goto found2;
 									}
@@ -289,8 +288,7 @@ have_image:
 				}
 				goto next_pixel;
 			found2:
-				ware_instance =
-					gm_QueryEntities(*(unsigned int*) (building_record + 0x5d), 1, 0, prototype_item_id);
+				ware_instance = gm_QueryEntities(*(unsigned int*) (building_record + 0x5d), 1, 0, prototype_item_id);
 			found:
 				if (ware_instance != 0) {
 					ware_icon_id = gm_GetWareIconId(ware_instance);
