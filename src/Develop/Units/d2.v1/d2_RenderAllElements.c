@@ -184,15 +184,28 @@ void d2_RenderAllElements(int clearAll)
 				}
 				v = ((D2_CONTROL_VIEW_GOLD*) ent)->scale;
 				if (v != 0 && v != 1 && v != -1) {
-					d2_DrawOrMeasureSpriteFrame(
-						dx,
-						dy,
-						(char*) surf,
-						((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
-						0,
-						v,
-						((D2_CONTROL_VIEW_GOLD*) ent)->f_2c ? 1 : 0
-					);
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->f_2c) {
+						d2_DrawOrMeasureSpriteFrame(
+							dx,
+							dy,
+							(char*) surf,
+							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+							0,
+							v,
+							1
+						);
+					}
+					else {
+						d2_DrawOrMeasureSpriteFrame(
+							dx,
+							dy,
+							(char*) surf,
+							((D2_CONTROL_VIEW_GOLD*) ent)->data.p,
+							0,
+							v,
+							0
+						);
+					}
 				}
 				else {
 					if (!((D2_CONTROL_VIEW_GOLD*) ent)->f_58) {

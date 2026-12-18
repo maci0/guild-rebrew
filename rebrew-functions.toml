@@ -165009,10 +165009,10 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "SIZE_MISMATCH"
-blocker = "Induction base is track+0x110 instead of native track+0x118. Six memory-operand widths give a net +2 bytes; loop forms, isolated/unit context and quick flag sweep did not improve it. Evidence: .scratch/goal20/msx-start-volume/updater-diff-before.json and updater-probes*.json."
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
 blocker_delta = 2
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:39:12+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
@@ -651170,14 +651170,14 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x005ed7f8".binding_history.replacement]
 ["GOLDTL.0x005e0090"]
 size = 161
-updated_by = "test"
-updated_at = "2026-12-18T03:09:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:38:37+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-blocker = "Save-slot writer, 161-byte reference (compiled 157, 67/161 matched). Body: name = data+9; dispatch by strcmpi against QUICKSAVE (idx 1) and AUTOSAVE (idx 0), else idx = kind; a merged re-check strcmpi(name, idx==1?QUICKSAVE:AUTOSAVE) rejects mismatches and idx == -1 returns -1; entry = table + idx*0x220, reject when entry+8 != -1, store the kind byte at entry+0, copy 0x210 bytes from data to entry+0x10, return idx. Residual: the reference merges the two re-check strcmpi calls into one shared call site (three calls total) while the candidate materialises the ternary string into eax for the first branch (mov eax,imm32; push eax instead of push imm32); the reference sets ebx=-1 then returns it on the reject path (or ebx,-1; mov eax,ebx) while the candidate returns a constant -1 (or eax,-1); the reference loads arg1 into ecx for the table math, candidate into edx; and the reference moves the return value into eax after popping edi in the copy tail, candidate before the rep movsd. Also the row still sits inside the declared external_ranges 0x5e0000-0x64ffff, so later retire/cleanup passes treat it as D3DX8 library code; moving the range start to 0x5e0131 would keep this game row outside the band."
+blocker = "NEAR 104/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
 blocker_delta = 4
 similarity = 89.230769
 
@@ -665285,9 +665285,9 @@ symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T07:56:11+00:00"
+updated_at = "2026-12-18T03:39:08+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Block layout: native places the shared InvalidateSceneRenderCache/ResetRenderStates tail directly after case 0x30 and case 0x1f jumps back to it; MSVC6 places the join after case 0x1f for every break, goto and label placement tried, so case 0x30 jumps forward and the candidate is 12 bytes longer"
+blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if."
 similarity = 80.985915
 blocker_delta = 12
 
@@ -701525,29 +701525,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T23:09:26+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 71.538461
+similarity = 76.623376
 
 ["GOLDTL.0x0046a110".verification]
-source_hash = "11eeeb9f1e469ce0004e14ca2f6992327f0c579b6982d125a48dc48f4eb6f567"
+source_hash = "3861719ee96bb7e886d11f2d0a819f1a9ceeb6d58e0ce85e20afa5b01a4b0b3a"
 reference_hash = "635d5c4c556e6df694509e61567712f792aa583de91e848fc8e1ddcbc98efcca"
 reference_size = "2848"
-headers_hash = "82427e8ecca3cbc61b9f6c1a8ac47c157f15ecd84f1d5fd807bfbc4c8a620b3d"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "b90e9a47ecf8604ff7d477a8b9a66ddf772319e93463a8b1ed0ddcc9766e5fe8"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x46a110"
 context_hash = ""
 defines = "(none)"
-input_hash = "7398260364cc0e5d86284c9caeafba8585ffeb0a91744afc8f83aba2966c3b1d"
-aligned_pairs = 651
+input_hash = "0add6c977f5b75ee2c5cc5cbb651401648e3e59d0ab754c5a5ade5a0572189be"
+aligned_pairs = 708
 target_instructions = 923
-candidate_instructions = 897
-hunks = 149
-similarity = 71.538461
-writer = "verify"
+candidate_instructions = 925
+hunks = 151
+similarity = 76.623376
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:45:31+00:00"
 
 [["GOLDTL.0x0046a110".status_history]]
 old_status = "STUB"
@@ -748570,14 +748570,15 @@ changed_at = "2026-12-06T08:45:57.090785+00:00"
 updated_by = "test"
 ["GOLD.0x005d3b50"]
 size = 161
-updated_by = "test"
-updated_at = "2026-12-18T03:09:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:38:45+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.230769
+blocker = "NEAR 104/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLD.0x005d3b50".verification]
 source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
@@ -798936,29 +798937,29 @@ name = "d2_RenderAllElements"
 symbol = "_d2_RenderAllElements"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 56.752803
+similarity = 57.475728
 
 ["GOLD.0x0046d3c0".verification]
-source_hash = "11eeeb9f1e469ce0004e14ca2f6992327f0c579b6982d125a48dc48f4eb6f567"
+source_hash = "3861719ee96bb7e886d11f2d0a819f1a9ceeb6d58e0ce85e20afa5b01a4b0b3a"
 reference_hash = "2d6f789f6bede1b510042b2d4aaf4703bc7e91c12bae44bf7c0f746bd8a1f501"
 reference_size = "3451"
-headers_hash = "82427e8ecca3cbc61b9f6c1a8ac47c157f15ecd84f1d5fd807bfbc4c8a620b3d"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "b90e9a47ecf8604ff7d477a8b9a66ddf772319e93463a8b1ed0ddcc9766e5fe8"
+compiler_hash = "3c775f58b337e6e1de36637adde11c3ce1b0ad0e963094f00a42a5f4b1a3f7ab"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x46d3c0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f1b41a0a5b7c065fbc72ac79b790ecf73fdf42b07a7650e5aee1ea99753862c8"
-aligned_pairs = 582
+input_hash = "4809c50381ca3ee38269b6055302cda5a5cd64345aa876b554caf6c289f17ebe"
+aligned_pairs = 592
 target_instructions = 1151
-candidate_instructions = 900
-hunks = 206
-similarity = 56.752803
-writer = "verify"
+candidate_instructions = 909
+hunks = 207
+similarity = 57.475728
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:45:37+00:00"
 
 [["GOLD.0x0046d3c0".binding_history]]
 action = "retire"
@@ -835886,14 +835887,15 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x005daf40".binding_history.replacement]
 ["GOLD.0x00423e80"]
 size = 791
-updated_by = "verify"
-updated_at = "2026-12-02T01:59:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:39:17+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 name = "msx_UpdateTracks"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 68.924302
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLD.0x00423e80".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -938794,11 +938796,11 @@ kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 name = "cm_ExUpdateRelationMatrix"
 symbol = "_cm_ExUpdateRelationMatrix"
-updated_by = "test"
-updated_at = "2026-12-14T14:21:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:39:26+00:00"
 status = "NEAR_MATCHING"
 size = 889
-blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret. Prologue/dispatch/search/kind3 already match modulo relocs."
+blocker = "NEAR 677/889. Kind4 clamp now nests as if (v > -0x7f) {...} else v = -0x7f, giving native jle, but native puts the else block (mov eax,-0x7f; jmp store) after the outer loop exit, and the kind1/kind0 -0x7f blocks after their code or after the final ret; MSVC6 places every else arm inline before the store. Nested, flat, ternary and two-if spellings of each clamp leave the placement unchanged."
 similarity = 93.548387
 
 [["GOLDTL.0x004c8de0".status_history]]
@@ -957636,9 +957638,9 @@ symbol = "_cm_ExUpdateRelationMatrix"
 size = 889
 status = "NEAR_MATCHING"
 similarity = 93.548387
-updated_by = "test"
-updated_at = "2026-12-18T03:35:21+00:00"
-blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret."
+updated_by = "blocker"
+updated_at = "2026-12-18T03:39:31+00:00"
+blocker = "NEAR 677/889. Kind4 clamp now nests as if (v > -0x7f) {...} else v = -0x7f, giving native jle, but native puts the else block (mov eax,-0x7f; jmp store) after the outer loop exit, and the kind1/kind0 -0x7f blocks after their code or after the final ret; MSVC6 places every else arm inline before the store. Nested, flat, ternary and two-if spellings of each clamp leave the placement unchanged."
 
 ["GOLDDETL.0x004b65c0".verification]
 source_hash = "b83181e05c50fd64d9d0c9f20dac222649ff38f0c27432ad2e98f1cdafef5e02"
@@ -1042333,8 +1042335,9 @@ symbol = "_ls_AssignSavegameSlot"
 size = 161
 status = "NEAR_MATCHING"
 similarity = 89.230769
-updated_by = "test"
-updated_at = "2026-12-18T03:09:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:38:51+00:00"
+blocker = "NEAR 104/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLDDETL.0x005c15f0".verification]
 source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
@@ -1048948,8 +1048951,9 @@ symbol = "_msx_UpdateTracks"
 size = 791
 status = "SIZE_MISMATCH"
 similarity = 78.4
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T03:39:22+00:00"
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLDDETL.0x0041d170".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -1061751,31 +1061755,31 @@ kind = "FUNCTION"
 symbol = "_d2_RenderAllElements"
 size = 2843
 status = "SIZE_MISMATCH"
-similarity = 72.18543
+similarity = 77.282608
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 
 ["GOLDDETL.0x0045d900".verification]
-source_hash = "11eeeb9f1e469ce0004e14ca2f6992327f0c579b6982d125a48dc48f4eb6f567"
+source_hash = "3861719ee96bb7e886d11f2d0a819f1a9ceeb6d58e0ce85e20afa5b01a4b0b3a"
 reference_hash = "de7dbaa8985d976a85d063ee0cf30207a6f978ad8b2d899ea2f4b4845110cc08"
 reference_size = "2843"
-headers_hash = "82427e8ecca3cbc61b9f6c1a8ac47c157f15ecd84f1d5fd807bfbc4c8a620b3d"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "b90e9a47ecf8604ff7d477a8b9a66ddf772319e93463a8b1ed0ddcc9766e5fe8"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x45d900"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "c9ab1f6a71b7710a120a30b0bcfbc936c3b7ec00b739ba3ca397c253fb52cd93"
-aligned_pairs = 654
+input_hash = "98eb784db48a85fc1d925965c78015f9933b4c7f1079656b83dc12f2bd491842"
+aligned_pairs = 711
 target_instructions = 915
-candidate_instructions = 897
-hunks = 144
-similarity = 72.18543
-writer = "verify"
+candidate_instructions = 925
+hunks = 146
+similarity = 77.282608
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-18T03:45:44+00:00"
 ["GOLDDETL.0x0045e420"]
 file = "src/Develop/Units/d2.v1/d2_RenderAndPresentFrame.c"
 name = "d2_RenderAndPresentFrame"
