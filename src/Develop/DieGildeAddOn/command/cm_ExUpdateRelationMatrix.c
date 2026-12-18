@@ -98,11 +98,13 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 					else if (relation_value < lower_threshold) {
 						relation_value += lower_adjustment;
 					}
-					if (relation_value <= -0x7f) {
-						relation_value = -0x7f;
+					if (relation_value > -0x7f) {
+						if (relation_value >= 0x7f) {
+							relation_value = 0x7f;
+						}
 					}
-					else if (relation_value >= 0x7f) {
-						relation_value = 0x7f;
+					else {
+						relation_value = -0x7f;
 					}
 					gm_EntityRelationMatrix[row_index][column_index] = (signed char) relation_value;
 				}

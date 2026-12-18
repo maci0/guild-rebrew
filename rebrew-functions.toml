@@ -938799,7 +938799,7 @@ updated_at = "2026-12-14T14:21:55+00:00"
 status = "NEAR_MATCHING"
 size = 889
 blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret. Prologue/dispatch/search/kind3 already match modulo relocs."
-similarity = 84.677419
+similarity = 93.548387
 
 [["GOLDTL.0x004c8de0".status_history]]
 old_status = "MISSING_SIZE"
@@ -938819,26 +938819,26 @@ new_status = "NEAR_MATCHING"
 changed_at = "2026-12-14T14:21:55.491695+00:00"
 updated_by = "test"
 ["GOLDTL.0x004c8de0".verification]
-source_hash = "ee89e0996c8b2f3855bb668eaae6838d18f01a91c12844f752de4368f7b3994e"
+source_hash = "b83181e05c50fd64d9d0c9f20dac222649ff38f0c27432ad2e98f1cdafef5e02"
 reference_hash = "28aa740df0103cbe151815be078690ce9071d8c40c3ea09cc16cfdf80516c7d4"
 reference_size = "889"
-headers_hash = "1c3bb5d1b8490fcd7d3727dc3fe294dd362ebef51db4e1c48a07527f3f41c273"
-compiler_hash = "6ae1f0b5d072887027498be6a0f515604849cfed3b13ff4a217ee81e491d7bab"
+headers_hash = "c90df077ec93b5fe68172ccd5784825ce32770ad6d5352e4d8030c559da1c8d2"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c8de0"
 context_hash = ""
 defines = "(none)"
-input_hash = "fef95c7ed4d59e94830c11e42398522167d6b15a98d4467fe8886985f7178078"
-aligned_pairs = 210
+input_hash = "3938bcc4f7acce105e8e19e02578edeac8f606a759f19b27c9d13b4ced619152"
+aligned_pairs = 232
 target_instructions = 246
 candidate_instructions = 250
-hunks = 27
-similarity = 84.677419
+hunks = 12
+similarity = 93.548387
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-14T14:21:55+00:00"
+measured_at = "2026-12-18T03:35:16+00:00"
 ["GOLDTL.0x004c9340"]
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
@@ -957634,33 +957634,40 @@ name = "cm_ExUpdateRelationMatrix"
 kind = "FUNCTION"
 symbol = "_cm_ExUpdateRelationMatrix"
 size = 889
-status = "SIZE_MISMATCH"
-similarity = 86.938775
-updated_by = "blocker"
-updated_at = "2026-12-11T15:57:57+00:00"
+status = "NEAR_MATCHING"
+similarity = 93.548387
+updated_by = "test"
+updated_at = "2026-12-18T03:35:21+00:00"
 blocker = "881/889B. Clamp ternaries in kind1/kind0 rewritten to if/else (jl shape, matches native). Remaining: kind4 clamp store block order, kind1 second clamp duplicated-store blocks, kind0 trailing cold block after ret."
 
 ["GOLDDETL.0x004b65c0".verification]
-source_hash = "37f654df5d969913b7eb2d4f48112eacf0ecb3d615f4c2b6352481bec90b479d"
+source_hash = "b83181e05c50fd64d9d0c9f20dac222649ff38f0c27432ad2e98f1cdafef5e02"
 reference_hash = "7dc61ff48e2e589fe88a97ff33476ca088d727c8a97b1449d0da485840281ba6"
 reference_size = "889"
-headers_hash = "63409cb184a447126edfaf8e0b71c27fe6bd220927395ed84a84b2f01391f65b"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c90df077ec93b5fe68172ccd5784825ce32770ad6d5352e4d8030c559da1c8d2"
+compiler_hash = "f948a6d01f2c7c57c0f488babc9b744a84b9962e8ced8716e651629a92631d97"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4b65c0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "50fef0d552725fcddaf61f73a3d3e9ed60064ad5f9aee90c18965cd0ab944c89"
-aligned_pairs = 213
+input_hash = "c8252f471210d74881b081604750db7df67457c64cbf2dd2aac7522c04be8c03"
+aligned_pairs = 232
 target_instructions = 246
-candidate_instructions = 244
-hunks = 25
-similarity = 86.938775
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:38+00:00"
+candidate_instructions = 250
+hunks = 12
+similarity = 93.548387
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-18T03:35:21+00:00"
+
+
+[["GOLDDETL.0x004b65c0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-18T03:35:21.003985+00:00"
+updated_by = "test"
 ["GOLDDETL.0x004b9bb0"]
 file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateResidenceDecor.c"
 name = "cm_ExUpdateResidenceDecor"
