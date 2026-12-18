@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (24)
+## Bugs (31)
 
 ### Loans the computer can never get
 
@@ -166,7 +166,49 @@ Dragging a slider in GoldTL immediately previews the music and effects levels. C
 
 Machine: [Sound options dialog](machines/ui/ui-d2-sound-options-dialog.md) · Evidence: `GOLDTL 0x005e3150`, `d2_ShowSoundOptions.c:120`, `d2_ShowSoundOptions.c:132`, `d2_ShowSoundOptions.c:144` · Basis: byte-verified C source
 
-## Dead code and content (13)
+### A cancelled hire still checks a command ticket
+
+Cancelling the hire or losing its building frees and clears the action. The handler then continues into state 0 and checks command ticket 0 from the cleared record.
+
+Machine: [Random journeyman (Geselle) hire action](machines/actions/action-hire-journeyman.md) · Evidence: `GOLDTL 0x00550150`, `GOLDTL 0x00546190`, `he_RunHireJourneymanAction.c:30`, `he_FreeAction.c:65` · Basis: byte-verified C source
+
+### Removing a stack leaves its child slots occupied
+
+Removing an object from a stack clears its type and decrements the object count. The recursive cleanup unlinks its children and releases their resources while leaving their slot types set.
+
+Machine: [Objekt (object) record lifecycle](machines/game-core/gm-objekt-lifecycle.md) · Evidence: `GOLDTL 0x00502e30`, `GOLDTL 0x00502f80`, `spiel.c:2008`, `spiel.c:2097` · Basis: byte-verified C source
+
+### Accepting a ransom skips state 3
+
+Accepting the ransom in the player prompt sets state 3, then the shared exit overwrites it with -1. The computer branch returns with state 3 still set.
+
+Machine: [Loesegeld ransom action](machines/game-rules/loesegeld-action.md) · Evidence: `GOLDTL 0x00569a90`, `gm_HandleLoesegeld.c:140`, `gm_HandleLoesegeld.c:162`, `gm_HandleLoesegeld.c:225` · Basis: byte-verified C source
+
+### The divorce prompt shows a larger settlement
+
+The divorce prompt displays the sum of an 8% share and a separately rounded 4% share of wealth. The funds check and the actual transfer use only the 8% share.
+
+Machine: [Divorce action](machines/ui/ui-d2-divorce-action.md) · Evidence: `GOLDTL 0x005d52d0`, `d2_RunDivorceAction.c:87`, `d2_RunDivorceAction.c:94`, `d2_RunDivorceAction.c:108`, `d2_RunDivorceAction.c:125` · Basis: byte-verified C source
+
+### A demolition order waits for a missing building
+
+If the target building is already missing when the demolition order starts, the handler returns in state 0 with the action still allocated. The next update starts at the same building lookup.
+
+Machine: [GebAbreissen (demolish building) action](machines/actions/he-update-geb-abreissen.md) · Evidence: `GOLDTL 0x00564210`, `he_UpdateGebAbreissen.c:51` · Basis: byte-verified C source
+
+### A failed death pact collection frees the action twice
+
+If the debtor’s treasury is at or below the amount due, the collection frees the action in that branch and again at the end of the handler. Both calls decrement the active action count when the first free succeeds.
+
+Machine: [Pakt mit dem Tod (death pact) debt collection, action 0x8e](machines/actions/action-death-pact-collection.md) · Evidence: `GOLDTL 0x0057a180`, `GOLDTL 0x00546190`, `he_RunDeathPactCollection.c:29`, `he_RunDeathPactCollection.c:48`, `he_FreeAction.c:64` · Basis: byte-verified C source
+
+### Dismissing the unload picker clears the selected good
+
+Right-clicking out of the trade route’s unload picker without choosing a good returns 0. The route editor stores that value directly in the slot.
+
+Machine: [Trade route: choose good](machines/ui/ui-d2-choose-routing-good-dialog.md) · Evidence: `GOLDTL 0x004bea00`, `GOLDTL 0x004bf74c`, `GOLDTL 0x004bf758`, `d2_RunChooseRoutingGoodDialog.c:63`, `d2_RunChooseRoutingGoodDialog.c:99` · Basis: read in the shipped program's code
+
+## Dead code and content (14)
 
 ### Robber knights that never come
 
@@ -246,7 +288,13 @@ In GoldTL, the employment command is the only caller of the citizen generator an
 
 Machine: [Citizen creation by flags](machines/game-core/sim-create-citizen.md), [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) · Evidence: `GOLDTL 0x004cbe8f`, `GOLDTL 0x00500585`, `GOLDTL 0x00500590` · Basis: read in the shipped program's code
 
-## Oddities (12)
+### The brawl skips its walk-home state
+
+When the brawl resolves, the handler jumps to state 4. It has a walk-home branch for state 3, but its own transitions never enter it.
+
+Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
+
+## Oddities (15)
 
 ### The host downloads its own savegame
 
@@ -319,4 +367,22 @@ Machine: [Action point change with clamp (command 0x5a)](machines/commands/cm-he
 The GoldTL cannon window’s exit check listens for a right-button release or its exit button while the cannon is idle. Esc alone does not satisfy the check.
 
 Machine: [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) · Evidence: `GOLDTL 0x00586c10`, `d2_RunKanoneUI.c:326` · Basis: byte-verified C source
+
+### Players and AI refuse captive release differently
+
+A refusal posts the same notice for players and AI. The AI refusal also sends a copy-entity-data command with arguments 10 and 1.
+
+Machine: [Kerkermeister bestechen (bribe the jailer), kind 0x39 (HE_KERKER_MEISTER_BESTECHEN)](machines/actions/action-captive-release-offer.md) · Evidence: `GOLDTL 0x00566d00`, `he_RunCaptiveReleaseOffer.c:64`, `he_RunCaptiveReleaseOffer.c:88` · Basis: byte-verified C source
+
+### Random turn events reseed from the clock
+
+The turn-event routine draws the number of extra events from its current private random state. It then seeds the generator from GetTickCount before drawing each event’s payload value.
+
+Machine: [Random turn event dispatcher](machines/game-rules/entity-turn-event-dispatch.md) · Evidence: `GOLDTL 0x004bbc30`, `gm_entity_turn_events.c:60`, `gm_entity_turn_events.c:69` · Basis: byte-verified C source
+
+### The trial timer leaves the preset sentence selected
+
+The trial prompt can preset the middle sentence. When the timer reaches zero, the dialog exits with the saved selection instead of reevaluating the sentence buttons.
+
+Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.md) · Evidence: `GOLDTL 0x004dfa5f`, `GOLDTL 0x004dfafc`, `GOLDTL 0x004dfb4c` · Basis: read in the shipped program's code
 
