@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (39)
+## Bugs (50)
 
 ### Loans the computer can never get
 
@@ -256,6 +256,72 @@ The hints action uses index 26 after reading all 26 shuffled entries. It then pa
 
 Machine: [Event 0x84: rumor hint messages](machines/actions/action-event-0x84-rumors.md) · Evidence: `GOLDTL 0x00570250`, `GOLDTL 0x0077e020`, `he_InitEvent0x84Rumors.c:26`, `he_RunEvent0x84Rumors.c:29` · Basis: byte-verified C source
 
+### Some buildings can reach zero condition without collapsing
+
+The condition update requests a collapse only for building categories below 0x17, with additional exclusions among those categories. Buildings outside that range can reach zero condition without a collapse request from this routine.
+
+Machine: [AI method 0x39 Upgrade Zunft (pick)](machines/ai/ai-start-upgrade-zunft.md) · Evidence: `GOLDTL 0x0050ff70`, `gm_AdjustGebaeudeCondition.c:37` · Basis: byte-verified C source
+
+### A departed worker’s equipment buttons stay in the row cache
+
+When a worker leaves the equipment list, the row updater clears the worker reference and destroys the portrait, background and window. It skips the six item-button records, which are checked separately for rows with a worker still present.
+
+Machine: [Training dialog unit row](machines/ui/ui-d2-training-row.md) · Evidence: `GOLDTL 0x005c6a10`, `d2_UpdateTrainingRows.c:62`, `d2_UpdateTrainingRows.c:79` · Basis: byte-verified C source
+
+### Accepting protection money requests two transfers
+
+Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.
+
+Machine: [Schutzgeld (protection money) action](machines/actions/action-schutzgeld.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00553823`, `GOLDTL 0x00553875`, `he_RunSchutzgeldDialog.c:81` · Basis: read in the shipped program's code
+
+### A closed protection prompt can reopen after it is freed
+
+Cancelling the prompt or losing its referenced action or building frees and clears its action record. The handler then switches on the cleared state and enters the dialog setup again.
+
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `GOLDTL 0x00546190`, `he_RunSchutzgeldDialog.c:49`, `he_RunSchutzgeldDialog.c:110`, `he_FreeAction.c:65` · Basis: byte-verified C source
+
+### The protection demand formats text in only two languages
+
+The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.
+
+Machine: [Schutzgeld (protection money) answer dialog](machines/actions/he-run-schutzgeld-dialog.md) · Evidence: `GOLDTL 0x00553110`, `he_RunSchutzgeldDialog.c:110`, `he_RunSchutzgeldDialog.c:118` · Basis: byte-verified C source
+
+### The sabotage charge has two argument orders
+
+The sabotage formatter uses the same template with victim and building in one order for German and English, and reversed for French. The Italian and Spanish language cases leave the output untouched by this branch.
+
+Machine: [Charge text by crime kind](machines/offices/gs-straftat-text-format.md) · Evidence: `GOLDTL 0x004f53a0`, `gs_FormatStraftatTextHigh.c:60` · Basis: byte-verified C source
+
+### Exact cash cannot buy an offered building
+
+The buy button checks whether the player has strictly more cash than the asking price. A player with exactly the asking price never reaches the confirmation prompt.
+
+Machine: [Gebaeude options panel](machines/ui/ui-d2-gebaeude-optionen-dialog.md) · Evidence: `GOLDTL 0x005c3f10`, `d2_RunGebaeudeOptionenDialog.c:391` · Basis: byte-verified C source
+
+### The lender checks the same loan count against both limits
+
+The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the current bank’s count, so nine loans elsewhere do not trigger the overall limit.
+
+Machine: [Geldleihe (money lender) loan dialog](machines/ui/ui-d2-loan-dialog.md) · Evidence: `GOLDTL 0x005a45c8`, `GOLDTL 0x005a45e9`, `GOLDTL 0x005a4609`, `GOLDTL 0x005a4622` · Basis: read in the shipped program's code
+
+### The death pact’s rescue excludes player characters
+
+The pact prompt can take payment from the local player and set the rescue flag on that character. The ageing routine only consumes the flag to restore health for characters outside player kinds 6 and 7.
+
+Machine: [Pakt mit dem Tod (death pact) collector walk, action 0x8a](machines/actions/action-death-pact.md) · Evidence: `GOLDTL 0x00579460`, `GOLDTL 0x00579390`, `GOLDTL 0x004fe5f0`, `he_HandleDeathPactPrompt.c:84`, `he_AcceptDeathPactPayment.c:39`, `gm_AgeAndUpdateEntity.c:245` · Basis: byte-verified C source
+
+### The progress overlay leaves a fade slot occupied
+
+When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.
+
+Machine: [Full screen fade overlay](machines/ui/ui-d2-screen-fade-overlay.md) · Evidence: `GOLDTL 0x00526bf0`, `GOLDTL 0x004730c0`, `GOLDTL 0x00473320`, `d2_UpdateProgressOverlay.c:127`, `d2_StartScreenFade.c:40` · Basis: byte-verified C source
+
+### A trade order can pass the reserve check below reserve
+
+The buy path subtracts the reserve from stock and compares the result with the requested amount as unsigned. A negative difference can therefore leave the requested amount in place, subject to the later budget limit.
+
+Machine: [Handelsroute (trade route) stop handler, kind 0x0b](machines/actions/action-handelsroute-trade.md) · Evidence: `GOLDTL 0x00573684`, `GOLDTL 0x0057368b`, `GOLDTL 0x005736bd` · Basis: read in the shipped program's code
+
 ## Dead code and content (14)
 
 ### Robber knights that never come
@@ -342,7 +408,7 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (16)
+## Oddities (19)
 
 ### The host downloads its own savegame
 
@@ -439,4 +505,22 @@ Machine: [Questions to a human in court](machines/cutscenes/cut-prozess-prompt.m
 The person-remark handler makes a random draw and discards the result before picking a topic. Topic and text selection can draw again from the same game random stream.
 
 Machine: [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) · Evidence: `GOLDTL 0x00531d20`, `GOLDTL 0x0042e410`, `d2_UpdateHoverTooltip.c:77`, `d2_UpdateHoverTooltip.c:105`, `d2_UpdateHoverTooltip.c:129`, `d2_UpdateHoverTooltip.c:319`, `zufall.c:19` · Basis: byte-verified C source
+
+### Employee deaths and accidents share a message filter
+
+Employee death and accident notices both use message category 0x60A. The same filter applies to notifications from both paths.
+
+Machine: [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) · Evidence: `GOLDTL 0x004fe5f0`, `GOLDTL 0x00549580`, `gm_AgeAndUpdateEntity.c:276`, `he_HandleAccidentOutcome.c:97` · Basis: byte-verified C source
+
+### Wealth uses the building’s first ownership field
+
+The wealth calculation sums buildings matched by filter 3, which compares the ownership field at +0x25. A building whose current holder at +0x27 differs is counted for the person in the first field.
+
+Machine: [Building filter search iterator](machines/game-core/gm-gebaeude-filter-search.md) · Evidence: `GOLDTL 0x0050dac0`, `GOLDTL 0x00503e80`, `spiel.c:2785`, `spiel.c:7195` · Basis: byte-verified C source
+
+### The daily weather message reseeds the game RNG
+
+The turn setup puts the system timer value into the day-change message. Recipients use the value to seed the shared game random generator before rolling the day’s weather.
+
+Machine: [Daily weather roll](machines/game-rules/weather-day.md) · Evidence: `GOLDTL 0x005401c6`, `GOLDTL 0x005401dc`, `GOLDTL 0x004c9596`, `GOLDTL 0x004c95b6`, `GOLDTL 0x004c95c1` · Basis: read in the shipped program's code
 

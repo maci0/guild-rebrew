@@ -668,5 +668,183 @@
       "zufall.c:19"
     ],
     "basis": "source"
+  },
+  {
+    "title": "Some buildings can reach zero condition without collapsing",
+    "category": "bug",
+    "machine": "ai-start-upgrade-zunft",
+    "text": "The condition update requests a collapse only for building categories below 0x17, with additional exclusions among those categories. Buildings outside that range can reach zero condition without a collapse request from this routine.",
+    "evidence": [
+      "GOLDTL 0x0050ff70",
+      "gm_AdjustGebaeudeCondition.c:37"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A departed worker’s equipment buttons stay in the row cache",
+    "category": "bug",
+    "machine": "ui-d2-training-row",
+    "text": "When a worker leaves the equipment list, the row updater clears the worker reference and destroys the portrait, background and window. It skips the six item-button records, which are checked separately for rows with a worker still present.",
+    "evidence": [
+      "GOLDTL 0x005c6a10",
+      "d2_UpdateTrainingRows.c:62",
+      "d2_UpdateTrainingRows.c:79"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Employee deaths and accidents share a message filter",
+    "category": "odd",
+    "machine": "ui-d2-message-filter-mask",
+    "text": "Employee death and accident notices both use message category 0x60A. The same filter applies to notifications from both paths.",
+    "evidence": [
+      "GOLDTL 0x004fe5f0",
+      "GOLDTL 0x00549580",
+      "gm_AgeAndUpdateEntity.c:276",
+      "he_HandleAccidentOutcome.c:97"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Wealth uses the building’s first ownership field",
+    "category": "odd",
+    "machine": "gm-gebaeude-filter-search",
+    "text": "The wealth calculation sums buildings matched by filter 3, which compares the ownership field at +0x25. A building whose current holder at +0x27 differs is counted for the person in the first field.",
+    "evidence": [
+      "GOLDTL 0x0050dac0",
+      "GOLDTL 0x00503e80",
+      "spiel.c:2785",
+      "spiel.c:7195"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Accepting protection money requests two transfers",
+    "category": "bug",
+    "machine": "action-schutzgeld",
+    "text": "Accepting the demand issues a payment and sets the running protection action to state 3 with the accepted outcome. The accepted branch of state 3 requests the same payment again.",
+    "evidence": [
+      "GOLDTL 0x00553110",
+      "GOLDTL 0x00553823",
+      "GOLDTL 0x00553875",
+      "he_RunSchutzgeldDialog.c:81"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A closed protection prompt can reopen after it is freed",
+    "category": "bug",
+    "machine": "he-run-schutzgeld-dialog",
+    "text": "Cancelling the prompt or losing its referenced action or building frees and clears its action record. The handler then switches on the cleared state and enters the dialog setup again.",
+    "evidence": [
+      "GOLDTL 0x00553110",
+      "GOLDTL 0x00546190",
+      "he_RunSchutzgeldDialog.c:49",
+      "he_RunSchutzgeldDialog.c:110",
+      "he_FreeAction.c:65"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The protection demand formats text in only two languages",
+    "category": "bug",
+    "machine": "he-run-schutzgeld-dialog",
+    "text": "The protection-money prompt formats the demand only for language indices 0 and 1. It opens the form for other indices and skips the text insertion.",
+    "evidence": [
+      "GOLDTL 0x00553110",
+      "he_RunSchutzgeldDialog.c:110",
+      "he_RunSchutzgeldDialog.c:118"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The sabotage charge has two argument orders",
+    "category": "bug",
+    "machine": "gs-straftat-text-format",
+    "text": "The sabotage formatter uses the same template with victim and building in one order for German and English, and reversed for French. The Italian and Spanish language cases leave the output untouched by this branch.",
+    "evidence": [
+      "GOLDTL 0x004f53a0",
+      "gs_FormatStraftatTextHigh.c:60"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Exact cash cannot buy an offered building",
+    "category": "bug",
+    "machine": "ui-d2-gebaeude-optionen-dialog",
+    "text": "The buy button checks whether the player has strictly more cash than the asking price. A player with exactly the asking price never reaches the confirmation prompt.",
+    "evidence": [
+      "GOLDTL 0x005c3f10",
+      "d2_RunGebaeudeOptionenDialog.c:391"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The lender checks the same loan count against both limits",
+    "category": "bug",
+    "machine": "ui-d2-loan-dialog",
+    "text": "The dialog counts loans across all lenders and loans at the current bank. Both the nine-loan and three-loan refusal checks use the current bank’s count, so nine loans elsewhere do not trigger the overall limit.",
+    "evidence": [
+      "GOLDTL 0x005a45c8",
+      "GOLDTL 0x005a45e9",
+      "GOLDTL 0x005a4609",
+      "GOLDTL 0x005a4622"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The death pact’s rescue excludes player characters",
+    "category": "bug",
+    "machine": "action-death-pact",
+    "text": "The pact prompt can take payment from the local player and set the rescue flag on that character. The ageing routine only consumes the flag to restore health for characters outside player kinds 6 and 7.",
+    "evidence": [
+      "GOLDTL 0x00579460",
+      "GOLDTL 0x00579390",
+      "GOLDTL 0x004fe5f0",
+      "he_HandleDeathPactPrompt.c:84",
+      "he_AcceptDeathPactPayment.c:39",
+      "gm_AgeAndUpdateEntity.c:245"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The progress overlay leaves a fade slot occupied",
+    "category": "bug",
+    "machine": "ui-d2-screen-fade-overlay",
+    "text": "When the progress overlay finishes, it starts a fade with flag 2 and discards the returned pointer. The sweep frees overlays marked with flag 8, so this path leaves its slot occupied. The fade allocator returns null when all 32 slots are in use.",
+    "evidence": [
+      "GOLDTL 0x00526bf0",
+      "GOLDTL 0x004730c0",
+      "GOLDTL 0x00473320",
+      "d2_UpdateProgressOverlay.c:127",
+      "d2_StartScreenFade.c:40"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A trade order can pass the reserve check below reserve",
+    "category": "bug",
+    "machine": "action-handelsroute-trade",
+    "text": "The buy path subtracts the reserve from stock and compares the result with the requested amount as unsigned. A negative difference can therefore leave the requested amount in place, subject to the later budget limit.",
+    "evidence": [
+      "GOLDTL 0x00573684",
+      "GOLDTL 0x0057368b",
+      "GOLDTL 0x005736bd"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The daily weather message reseeds the game RNG",
+    "category": "odd",
+    "machine": "weather-day",
+    "text": "The turn setup puts the system timer value into the day-change message. Recipients use the value to seed the shared game random generator before rolling the day’s weather.",
+    "evidence": [
+      "GOLDTL 0x005401c6",
+      "GOLDTL 0x005401dc",
+      "GOLDTL 0x004c9596",
+      "GOLDTL 0x004c95b6",
+      "GOLDTL 0x004c95c1"
+    ],
+    "basis": "native"
   }
 ]
