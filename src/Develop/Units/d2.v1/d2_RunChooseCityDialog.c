@@ -13,6 +13,15 @@ extern char str_rb[3];
 extern char str_stadt_s[9];
 extern char* sv_ClickedObjekt;
 #include "Develop/Units/vfs/txt_text_entries.h"
+/* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
+ * reloads that global as native does instead of caching it in a register.
+ * Gold keeps the symbol, where the absolute store lowers the match. */
+#if defined(REBREW_GOLDDETL)
+#define d2_DialogCloseRequested (*(int*) 0x0071d770)
+#elif !defined(REBREW_GOLD)
+#define d2_DialogCloseRequested (*(int*) 0x00774654)
+#endif
+
 extern unsigned char gm_PlayerCount;
 extern int vfs_RootDir;
 extern int g_14b5e50;
@@ -360,3 +369,6 @@ int d2_RunChooseCityDialog(int unused, int network)
 	}
 	return result;
 }
+#if !defined(REBREW_GOLD)
+#undef d2_DialogCloseRequested
+#endif

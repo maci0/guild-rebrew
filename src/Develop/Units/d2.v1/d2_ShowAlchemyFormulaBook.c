@@ -74,6 +74,16 @@ typedef struct D2_WIN {
 } D2_WIN;
 #endif
 #include "Develop/DieGildeAddOn/game/spiel.h"
+/* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
+ * reloads that global as native does instead of caching it in a register. */
+#if defined(REBREW_GOLD)
+#define d2_DialogCloseRequested (*(int*) 0x006f22a0)
+#elif defined(REBREW_GOLDDETL)
+#define d2_DialogCloseRequested (*(int*) 0x0071d770)
+#else
+#define d2_DialogCloseRequested (*(int*) 0x00774654)
+#endif
+
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDETL 0x0056acf0 */
@@ -248,3 +258,4 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	d2_DestroyForm(win);
 	d3_EndCameraAndUiMode();
 }
+#undef d2_DialogCloseRequested
