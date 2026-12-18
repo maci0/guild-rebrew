@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_MainDuell` | native disassembly | NEAR_MATCHING | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
+| `cut_MainDuell` | native disassembly | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
 | `cut_SelectDuellResponse` | C source | RELOC | GOLDTL `0x004e1890` | [`cut_SelectDuellResponse.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c) |
 
 ## Sub-machines
@@ -127,12 +127,6 @@ stateDiagram-v2
 - [Action of one duellist](cut-duel-move.md): Plays the action one duellist chose for the round. A taunt that works spoils the aim of the opponent, a dodge that works softens the next hit.
 - [Duel nobody watches](cut-duel-office-loss.md): Works out a duel without showing it (cut_MainDuell calls it in skip mode). The duellist with the higher skill 3 wins, and the loser gives up his office.
 - [Duel shuffled index pool](gm-cyclic-shuffled-index.md): A table of shuffled indices with a draw cursor. The duel cutscene fills the pool with 10 shuffled values; each draw reads the entry at the cursor modulo the pool size, reduces it modulo the caller's range and advances the cursor, so the duel's random choices (moves, shots) cycle through the shuffled order.
-
-## Findings
-
-Native code differs from the recovered C source here.
-
-- cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office. A matched fix was tried on 2026-12-18: `* 135` compiles like native, but the function then has 3 extra bytes, because two other spots are already too long (a volatile reload at +0x868, 2 bytes; `0x10c8 + (p[9] != 0)` in ecx instead of eax at +0xb89, 1 byte). GA and flag sweeps were not tried.
 
 ## Notes
 

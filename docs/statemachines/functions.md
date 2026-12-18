@@ -722,8 +722,8 @@ Game functions cited as the source of a machine.
 | `cut_HandleOfficeSessionStep` | [Vote of one council member](machines/cutscenes/cut-office-session-turn.md) | source | RELOC |
 | `cut_HandleProzessEvent` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | RELOC |
 | `cut_InitShufflePool` | [Duel shuffled index pool](machines/cutscenes/gm-cyclic-shuffled-index.md) | source | RELOC |
-| `cut_MainDuell` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | NEAR_MATCHING |
-| `cut_MainDuell` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | native | NEAR_MATCHING |
+| `cut_MainDuell` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | RELOC |
+| `cut_MainDuell` | [Duel (Duell)](machines/cutscenes/cut-duel.md) | native | RELOC |
 | `cut_NoopTobyCutsceneStep` | [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md) | source | EXACT |
 | `cut_NotifyProzess` | [Summons to court](machines/cutscenes/cut-prozess-notify.md) | source | RELOC |
 | `cut_PlayBirthCutscene` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | RELOC |
