@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (95)
+## Bugs (103)
 
 ### Loans the computer can never get
 
@@ -592,7 +592,55 @@ The terrain cache tests 15 substrings to classify a nonempty texture name. The l
 
 Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) · Evidence: `GOLDTL 0x0045a2e0`, `GOLDTL 0x00662dc8`, `d3sm_GetCellMaterial.c:19` · Basis: byte-verified C source
 
-## Dead code and content (15)
+### A comma can leave a global script variable undeclared
+
+The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.
+
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl.c:43`, `evt_ParseVarDecl.c:48`, `evt_ParseVarDecl.c:110`, `evt_InitScriptEngine.c:50` · Basis: byte-verified C source
+
+### A script prototype can claim the next function body
+
+After parsing a function’s arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.
+
+Machine: [Script statement interpreter](machines/events/script-statement-dispatch.md) · Evidence: `GOLDTL 0x00427830`, `evt_ParseVarDecl.c:91`, `evt_ParseVarDecl.c:97` · Basis: byte-verified C source
+
+### A typed action search can miss its only candidate
+
+When the first used slot is also the last used slot, the iterator’s initial cursor equals its end address. It returns empty before testing that slot against the requested action type.
+
+Machine: [Handlung search: filtered iterator over the action slots](machines/actions/he-start-handlung-search.md) · Evidence: `GOLDTL 0x005463a0`, `GOLDTL 0x005462ef`, `GOLDTL 0x005462f1` · Basis: read in the shipped program's code
+
+### A width before %I can leave a leading percent sign
+
+The grouped integer width path reserves one separator for every three rendered characters. It copies backward and inserts separators only between groups, so a positive number with exactly three characters can leave the original percent sign at the front.
+
+Machine: [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b6fa`, `GOLDTL 0x0051b71d`, `GOLDTL 0x0051b731`, `GOLDTL 0x0051b754`, `GOLDTL 0x0051b798` · Basis: read in the shipped program's code
+
+### A deposit search can reuse an earlier goods list
+
+When the goods lookup finds no matching building type, it leaves the shared list and count intact. The deposit handler uses that list even after a failed lookup, so it can consider goods left by a previous query.
+
+Machine: [Neue Vorkommen suchen (search for new deposits) action](machines/actions/action-resource-suchen.md) · Evidence: `GOLDTL 0x005039e0`, `GOLDTL 0x00572a50`, `gm_CollectTradeItemsByKind.c:27`, `he_RunResourceSuchen.c:65` · Basis: byte-verified C source
+
+### The imperial office announcement lacks the popup flag
+
+The office allocator sends the appointment separately from the award announcement. The announcement requests an action with flag 1, but the popup allocator requires bit 8 and the title handler frees an announcement that has no popup.
+
+Machine: [Title award popup](machines/ui/ui-d2-title-award-popup.md) · Evidence: `GOLDTL 0x004ad6a0`, `GOLDTL 0x00545670`, `GOLDTL 0x0055b020`, `amt_AssignSpecialOffices.c:161`, `d2_CreateActionPopupSlot.c:24`, `d2_ShowTitleAward.c:300` · Basis: byte-verified C source
+
+### Room controls can keep an earlier set of rights
+
+The frame updater recalculates a scratch rights word separately from the word used by room controls. The latter recalculates on a building or room change, or an explicit refresh flag, so it can remain stale while the player stays in the room.
+
+Machine: [Right click and Enter handling in the world and building views](machines/ui/ui-d2-building-view-right-click.md) · Evidence: `GOLDTL 0x00533719`, `GOLDTL 0x00533738`, `GOLDTL 0x0053374f`, `GOLDTL 0x00533772` · Basis: read in the shipped program's code
+
+### A route’s goods picker can reuse the previous lookup
+
+The route load picker calls the goods lookup and proceeds without checking its return value. If the current building type has no goods row, the picker filters the previous shared list against the current building’s stock.
+
+Machine: [Trade route stop editor](machines/ui/ui-d2-route-point-edit-dialog.md) · Evidence: `GOLDTL 0x004be7a2`, `GOLDTL 0x004be7c0`, `GOLDTL 0x004be7e4`, `GOLDTL 0x005039e0`, `gm_CollectTradeItemsByKind.c:27` · Basis: read in the shipped program's code
+
+## Dead code and content (18)
 
 ### Robber knights that never come
 
@@ -684,7 +732,25 @@ The graveyard method table registers a séance starter. That function only retur
 
 Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x004901b0`, `ai_StartUseSeance.c:2`, `ai_RegisterGraveyardMethods.c:175` · Basis: byte-verified C source
 
-## Oddities (72)
+### The round host’s fanfare flag is only cleared
+
+The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.
+
+Machine: [Round change update](machines/game-rules/round-update.md) · Evidence: `GOLDTL 0x0053f959`, `GOLDTL 0x005434ae`, `GOLDTL 0x00774965`, `gm_RunRoundUpdate.c:262` · Basis: read in the shipped program's code
+
+### The script print commands return without printing
+
+The script command table registers Print, PrintInt and PrintFloat. Each handler returns zero without producing output.
+
+Machine: [Script engine command call](machines/events/script-command-call.md) · Evidence: `GOLDTL 0x0040c7c0`, `GOLDTL 0x0040c400`, `GOLDTL 0x0040c410`, `GOLDTL 0x0040c420`, `evt_RegisterCoreCommands.c:26` · Basis: byte-verified C source
+
+### The history loader leaves comments with no active range
+
+The history loader and reset routine set both comment offsets to -1. With those two bounds the due-event gate rejects every cursor position, even if a saved cursor is restored.
+
+Machine: [Town chronicle reader](machines/events/history-text-reader.md) · Evidence: `GOLDTL 0x004b1b60`, `GOLDTL 0x004b1e60`, `GOLDTL 0x004b1f80`, `hst_LoadHistoryText.c:95`, `hst_TriggerDueEvent.c:38` · Basis: byte-verified C source
+
+## Oddities (73)
 
 ### The host downloads its own savegame
 
@@ -1117,4 +1183,10 @@ Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.m
 The transport cleanup helper finds the cart’s existing transport action, makes it due immediately and queues state -1 for that action.
 
 Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9fb0`, `GOLDTL 0x004c5620`, `cm_CompleteAction0x0f.c:16` · Basis: byte-verified C source
+
+### The history scroll setting leaves ruler succession on the historical table
+
+The setup dialog changes the history scroll flag. Ruler retirement and appointment still use their historical entries, regardless of that flag.
+
+Machine: [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) · Evidence: `GOLDTL 0x0053de0b`, `GOLDTL 0x004b20d0`, `GOLDTL 0x004acf60`, `GOLDTL 0x004ad1c0`, `amt_RetireExpiredRulers.c:50`, `amt_SpawnHistoricalOfficeHolders.c:30` · Basis: read in the shipped program's code
 

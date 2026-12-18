@@ -2089,5 +2089,168 @@
       "cm_CompleteAction0x0f.c:16"
     ],
     "basis": "source"
+  },
+  {
+    "title": "A comma can leave a global script variable undeclared",
+    "category": "bug",
+    "machine": "script-statement-dispatch",
+    "text": "The declaration parser consumes the token after the name. It allocates a plain variable at a semicolon, but the comma takes an early return before the allocation. In a comma-separated global declaration the first name can therefore go undeclared.",
+    "evidence": [
+      "GOLDTL 0x00427830",
+      "evt_ParseVarDecl.c:43",
+      "evt_ParseVarDecl.c:48",
+      "evt_ParseVarDecl.c:110",
+      "evt_InitScriptEngine.c:50"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A script prototype can claim the next function body",
+    "category": "bug",
+    "machine": "script-statement-dispatch",
+    "text": "After parsing a function’s arguments, the declaration parser looks for the next opening brace with a character search. A semicolon between the declaration and that brace does not stop the search.",
+    "evidence": [
+      "GOLDTL 0x00427830",
+      "evt_ParseVarDecl.c:91",
+      "evt_ParseVarDecl.c:97"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A typed action search can miss its only candidate",
+    "category": "bug",
+    "machine": "he-start-handlung-search",
+    "text": "When the first used slot is also the last used slot, the iterator’s initial cursor equals its end address. It returns empty before testing that slot against the requested action type.",
+    "evidence": [
+      "GOLDTL 0x005463a0",
+      "GOLDTL 0x005462ef",
+      "GOLDTL 0x005462f1"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The history scroll setting leaves ruler succession on the historical table",
+    "category": "odd",
+    "machine": "amt-historical-ruler-lifecycle",
+    "text": "The setup dialog changes the history scroll flag. Ruler retirement and appointment still use their historical entries, regardless of that flag.",
+    "evidence": [
+      "GOLDTL 0x0053de0b",
+      "GOLDTL 0x004b20d0",
+      "GOLDTL 0x004acf60",
+      "GOLDTL 0x004ad1c0",
+      "amt_RetireExpiredRulers.c:50",
+      "amt_SpawnHistoricalOfficeHolders.c:30"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A width before %I can leave a leading percent sign",
+    "category": "bug",
+    "machine": "app-io-format-text-directives",
+    "text": "The grouped integer width path reserves one separator for every three rendered characters. It copies backward and inserts separators only between groups, so a positive number with exactly three characters can leave the original percent sign at the front.",
+    "evidence": [
+      "GOLDTL 0x0051b6fa",
+      "GOLDTL 0x0051b71d",
+      "GOLDTL 0x0051b731",
+      "GOLDTL 0x0051b754",
+      "GOLDTL 0x0051b798"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The round host’s fanfare flag is only cleared",
+    "category": "dead",
+    "machine": "round-update",
+    "text": "The round host has a scroll and fanfare behind a one-byte flag. The shipped executable directly references the flag only to clear it at session initialization and to read it before showing the scroll.",
+    "evidence": [
+      "GOLDTL 0x0053f959",
+      "GOLDTL 0x005434ae",
+      "GOLDTL 0x00774965",
+      "gm_RunRoundUpdate.c:262"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "The script print commands return without printing",
+    "category": "dead",
+    "machine": "script-command-call",
+    "text": "The script command table registers Print, PrintInt and PrintFloat. Each handler returns zero without producing output.",
+    "evidence": [
+      "GOLDTL 0x0040c7c0",
+      "GOLDTL 0x0040c400",
+      "GOLDTL 0x0040c410",
+      "GOLDTL 0x0040c420",
+      "evt_RegisterCoreCommands.c:26"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "A deposit search can reuse an earlier goods list",
+    "category": "bug",
+    "machine": "action-resource-suchen",
+    "text": "When the goods lookup finds no matching building type, it leaves the shared list and count intact. The deposit handler uses that list even after a failed lookup, so it can consider goods left by a previous query.",
+    "evidence": [
+      "GOLDTL 0x005039e0",
+      "GOLDTL 0x00572a50",
+      "gm_CollectTradeItemsByKind.c:27",
+      "he_RunResourceSuchen.c:65"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The imperial office announcement lacks the popup flag",
+    "category": "bug",
+    "machine": "ui-d2-title-award-popup",
+    "text": "The office allocator sends the appointment separately from the award announcement. The announcement requests an action with flag 1, but the popup allocator requires bit 8 and the title handler frees an announcement that has no popup.",
+    "evidence": [
+      "GOLDTL 0x004ad6a0",
+      "GOLDTL 0x00545670",
+      "GOLDTL 0x0055b020",
+      "amt_AssignSpecialOffices.c:161",
+      "d2_CreateActionPopupSlot.c:24",
+      "d2_ShowTitleAward.c:300"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "The history loader leaves comments with no active range",
+    "category": "dead",
+    "machine": "history-text-reader",
+    "text": "The history loader and reset routine set both comment offsets to -1. With those two bounds the due-event gate rejects every cursor position, even if a saved cursor is restored.",
+    "evidence": [
+      "GOLDTL 0x004b1b60",
+      "GOLDTL 0x004b1e60",
+      "GOLDTL 0x004b1f80",
+      "hst_LoadHistoryText.c:95",
+      "hst_TriggerDueEvent.c:38"
+    ],
+    "basis": "source"
+  },
+  {
+    "title": "Room controls can keep an earlier set of rights",
+    "category": "bug",
+    "machine": "ui-d2-building-view-right-click",
+    "text": "The frame updater recalculates a scratch rights word separately from the word used by room controls. The latter recalculates on a building or room change, or an explicit refresh flag, so it can remain stale while the player stays in the room.",
+    "evidence": [
+      "GOLDTL 0x00533719",
+      "GOLDTL 0x00533738",
+      "GOLDTL 0x0053374f",
+      "GOLDTL 0x00533772"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "A route’s goods picker can reuse the previous lookup",
+    "category": "bug",
+    "machine": "ui-d2-route-point-edit-dialog",
+    "text": "The route load picker calls the goods lookup and proceeds without checking its return value. If the current building type has no goods row, the picker filters the previous shared list against the current building’s stock.",
+    "evidence": [
+      "GOLDTL 0x004be7a2",
+      "GOLDTL 0x004be7c0",
+      "GOLDTL 0x004be7e4",
+      "GOLDTL 0x005039e0",
+      "gm_CollectTradeItemsByKind.c:27"
+    ],
+    "basis": "native"
   }
 ]
