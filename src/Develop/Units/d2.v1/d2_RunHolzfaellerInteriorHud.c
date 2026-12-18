@@ -14,9 +14,9 @@ extern int d2_InfoPanelPlantingBtnId;
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 void d2_OpenTransportPanel(char*);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunMetalProduktionDialog(char*);
-void d2_RunWorkerTrainingDialog(char*);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00581c40 */
 void d2_RunHolzfaellerInteriorHud(char* e)

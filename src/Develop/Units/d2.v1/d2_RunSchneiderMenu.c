@@ -17,7 +17,7 @@ extern char s_6a9924[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunProduktionDialog(char*);
 void d2_OpenTransportPanel(char*);
 void d2_ShowPersonalbuch(char*, char*);

@@ -15,11 +15,11 @@ extern int sv_ClickedObjekt;
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
 int gm_QueryEntities(int, int, int, int, int);
-void d2_ShowLagerOptions(char*, int);
+void d2_ShowLagerOptions(unsigned char* buildingRecord, int ownerEntityId);
 void d2_RunProductionTradeDialog(char*);
 void d2_OpenTransportPanel(char*);
 void d2_RunMetalProduktionDialog(char*);
-void d2_RunWorkerTrainingDialog(char*);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00581de0 */
 void d2_RunSteinbruchInteriorHud(char* e)

@@ -4289,10 +4289,6 @@ void __cdecl he_RunGebaeudeBauen(char* a)
 {
 }
 
-void __cdecl he_RunGebaeudeKaufangebot(char* e)
-{
-}
-
 int __cdecl he_ShutdownCoreActionHandlers(void)
 {
 	return 0;

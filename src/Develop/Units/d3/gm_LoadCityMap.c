@@ -41,7 +41,7 @@ void* d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* matchName);
 #include "Develop/Units/d3/d3_gold_scene_lookup.h"
 
 void d3_TraverseSceneObjects(int, int, int, void*);
-void gm_BindBuildingSceneObjects(void);
+void gm_BindBuildingSceneObjects(int sceneObject);
 void d3_InheritSceneNodeData(void);
 void cm_RequestAllocRaum(int, int, int, int);
 int cm_RequestAllocSpieler(int, int, int, short, int, unsigned char, int, int);

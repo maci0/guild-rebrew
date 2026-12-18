@@ -18,7 +18,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern unsigned int d3_LastSceneScriptTick;
-void init_LoadObjektScene(int);
+void init_LoadObjektScene(int objectTypeIndex);
 void d3_SelectSceneContext(int, int);
 void d3_InitUniverse(int);
 void d3_UpdateBuildingView(void*, int);

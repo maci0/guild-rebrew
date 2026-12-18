@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-int cut_RunTurnRound(int a, int b);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 
 /* ADDRESS: GOLD 0x004e0010 */
 /* ADDRESS: GOLDTL 0x004e1920 */

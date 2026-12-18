@@ -7,7 +7,7 @@ extern char s_6ab2a0[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-void d2_RunWorkerTrainingDialog(int);
+void d2_RunWorkerTrainingDialog(unsigned char* obj);
 
 /* ADDRESS: GOLDDETL 0x00593000 */
 void d2_RunWachstubeRegenMenu(int building)

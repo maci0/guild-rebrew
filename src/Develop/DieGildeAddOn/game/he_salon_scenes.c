@@ -43,7 +43,7 @@ void d2_StartScreenFade(
 int gm_QueryEntities(int, int, int, int);
 int gm_CheckEntityType(unsigned char*);
 void init_LoadGebaeudeScene(int);
-void init_LoadObjektScene(int);
+void init_LoadObjektScene(int objectTypeIndex);
 void d3_SelectSceneContext(int, int);
 void d3_InitUniverse(char);
 

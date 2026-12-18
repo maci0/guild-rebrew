@@ -4,6 +4,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
+
+#if defined(REBREW_GOLD)
+extern unsigned char* lpGebaeudeINST;
+#endif
 /* clang-format on */
 #pragma pack(push, 1)
 typedef struct Bld {

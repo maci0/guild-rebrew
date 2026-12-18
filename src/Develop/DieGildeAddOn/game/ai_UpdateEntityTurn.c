@@ -25,7 +25,7 @@ extern char g_f83f50[];
 
 int ai_IsEntityTurnActive(AI_TURN_ENTITY* entity);
 int gm_GetBuildingTypeCategory(int arg1);
-int cm_RequestAssignWorker(int building, int arg2, int arg3, int arg4);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 int sprintf(char*, const char*, ...);
 AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg);
 void ai_BuildActionCandidates(AI_TURN_ENTITY* subjectArg);

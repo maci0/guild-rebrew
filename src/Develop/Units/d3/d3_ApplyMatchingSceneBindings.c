@@ -1,4 +1,4 @@
-extern void d3_BindEntitySceneObject(char*, char*, int);
+extern void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 extern unsigned char* g_entity_ptr;
 /* ADDRESS: GOLD 0x0051d520 */
 unsigned char d3_ApplyMatchingSceneBindings(char* p)

@@ -7,7 +7,7 @@ extern char str_empty[];
 
 char* gm_StartFilteredEntitySearch(int, int, int, int, int);
 char* gm_QueryEntities(int, int, int, int);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDDETL 0x00565b70 */
 void d2_FocusTutorialBuilding0x02(int a)

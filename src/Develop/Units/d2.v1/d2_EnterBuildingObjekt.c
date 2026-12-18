@@ -21,7 +21,7 @@ char* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int fil
 int gm_CheckEntityType(void* p);
 int gm_IsWarehouse(void* p);
 int init_EnsureObjektSceneContext(void* p);
-void init_LoadObjektScene(int id);
+void init_LoadObjektScene(int objectTypeIndex);
 void main_ExitToFrameHandler(void* p);
 
 void d2_RunWorldHudLoop(void);

@@ -48,6 +48,7 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 #define OFFER_ACCEPT_ACTION 2
 #endif
 /* ADDRESS: GOLDTL 0x00564460 */
+/* ADDRESS: GOLDDETL 0x0054a610 */
 void he_RunGebaeudeKaufangebot(char* e)
 {
 	float f;

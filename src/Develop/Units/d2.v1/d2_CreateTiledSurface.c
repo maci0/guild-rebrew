@@ -46,7 +46,7 @@ extern RGB_COLOR shp_KeyColor;
 
 Tiles* d2_AllocShapeBuffer(int, int);
 Tex* d2_CreateSurface(TexDesc* d, int fmt);
-void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, Img* src, int dst_x, int dst_y, Tex* dst);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int d2_LockSurface(Tex*);
 void d2_ReadSurfacePixel(int, int, Tex*, RGB_COLOR*);
 void d2_WriteSurfacePixel(int, int, unsigned char, unsigned char, unsigned char, Tex*);

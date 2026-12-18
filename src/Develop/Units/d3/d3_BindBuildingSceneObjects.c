@@ -4,7 +4,7 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 /* clang-format on */
-void d3_BindEntitySceneObject(char*, char*, int);
+void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 
 /* ADDRESS: GOLDDETL 0x0050b780 */
 char d3_BindBuildingSceneObjects(char* e)

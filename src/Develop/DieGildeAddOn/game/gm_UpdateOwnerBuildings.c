@@ -26,7 +26,7 @@ void cm_SendSetGebBesitzer(int, int, int);
 void cm_SendCopyEntityData(void*);
 void cm_RequestCopyEntityData(int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-void cm_RequestAssignWorker(char*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void gm_AdjustGebaeudeCondition(char*, int);
 unsigned char* gm_FindBuildingOwner(unsigned char*);
 unsigned char* ahm_GetWorkshopOwner(unsigned char*);

@@ -55,7 +55,7 @@ typedef struct S2d {
 } S2d;
 
 int gs_FormatStraftatText(int a, S2d s, int c);
-void cut_RunTurnRound(unsigned int* a0, int a1);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 void* memcpy(void*, const void*, unsigned int);
 
 typedef struct CMsg {

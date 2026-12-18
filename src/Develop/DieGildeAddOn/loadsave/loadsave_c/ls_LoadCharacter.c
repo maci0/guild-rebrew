@@ -34,7 +34,7 @@ extern int vfs_ResolvePath(char*, void*, void*, char*);
 extern int ch_CreateMesh(void*, char*, void*);
 extern void ch_StartLoopingAnimation(void*, void*);
 extern void d3_SetObjectRotation(void*, void*);
-extern void d3_BindEntitySceneObject(void*, void*, int);
+extern void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 extern char* d3_CreateSceneModelObject(int, void*, void*, char*);
 extern char SelectTextureSet(void*, void*, unsigned char, char);
 extern int ch_AttachTransport(void*, void*);

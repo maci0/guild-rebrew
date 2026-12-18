@@ -1,15 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 typedef struct D2_SURF_VIEW D2_SURF_VIEW;
-void d2_BlitSurfaceToSurface(
-	int src_x,
-	int src_y,
-	int width,
-	int height,
-	D2_SURF_VIEW* src,
-	int dst_x,
-	int dst_y,
-	D2_SURF_VIEW* dst
-);
+void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 extern void RunBidirectionalPathSearch(void);
 #define FRONT (*(D2_SURF_VIEW**) &d2_ScreenSurface)
 #define BACK (*(D2_SURF_VIEW**) 0x6ed92c)

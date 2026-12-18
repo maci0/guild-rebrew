@@ -8,7 +8,7 @@ extern pos14_7f4c00 gm_GameTime;
 
 void he_FreeAction(char*);
 unsigned char* gm_SearchTable67(int);
-int cm_RequestAssignWorker(unsigned char*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 unsigned short gm_RandomMod(int);
 int gm_GetRangeStatId(int, int);
 int cm_RequestAllocSpieler(int, int, int, short, int, int, int, int);

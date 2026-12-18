@@ -56,7 +56,7 @@ float eval_ObjektPreis2Credits(int, int);
 int gm_CheckEntityStock(char*, int, char);
 int d2_CheckFundsAndNotify(char*, int, int, char);
 void io_FormatTextBuffer(char*, int, ...);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 char* gm_FindBuildingTreasury(char*);
 void cm_SendLogAction(char*);
 void cm_SendTraceEnd(char*);

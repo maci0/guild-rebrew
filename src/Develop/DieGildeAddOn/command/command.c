@@ -6965,7 +6965,7 @@ void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
 char lc_CollectVegetationObjects(char* obj, void* list);
 void ReportClientMessage(char* msg);
 void d3_CreateEntityFlagPennant(void* p);
-void rd_ConnectBuildingToSupermap(int a, int b);
+int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 /* ADDRESS: GOLDTL 0x004cc820 */

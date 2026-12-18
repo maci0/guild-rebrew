@@ -58,7 +58,7 @@ OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 void gm_ChangeBuildingRoom(int n, int v);
 void d2_SetMouseTooltip(char* a);
-void d2_EnterBuildingObjekt(int a, int b, int c);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 int sprintf(char*, const char*, ...);
 char* strupr(char*);
 

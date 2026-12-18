@@ -12,7 +12,7 @@ extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
 
-void main_RunGameLoop(int);
+void main_RunGameLoop(int skipBuildingInit);
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterForm(int, int);

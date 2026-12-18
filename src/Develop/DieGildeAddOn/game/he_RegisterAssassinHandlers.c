@@ -5,7 +5,7 @@
 
 int he_RegisterHandler(int, void (*)(void), void (*)(void));
 void he_StartAssassinAction(void);
-void he_RunAssassinAction(void);
+void he_RunAssassinAction(char* e);
 void he_StartAction0x9a(void);
 
 /* ADDRESS: GOLDDETL 0x0055ca10 */

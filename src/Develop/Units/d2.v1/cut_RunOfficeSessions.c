@@ -35,7 +35,7 @@ int d3snd_QueueSoundIfAllowed(int, ...);
 int io_AppendText(char*, ...);
 unsigned int cut_RandMod(unsigned int, ...);
 int d2_ClearWindowChildren(int, int);
-int cut_RunTurnRound(unsigned int*, void*);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 int amt_IsNextOfficeStep(void*, int);
 int amt_SendOfficeCommand(unsigned char, unsigned char*, unsigned char*, int, int);
 int cm_StepCommandQueue(void);

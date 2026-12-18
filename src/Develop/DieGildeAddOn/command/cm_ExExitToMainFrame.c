@@ -1,4 +1,4 @@
-void main_RunGameLoop(int);
+void main_RunGameLoop(int skipBuildingInit);
 
 void main_ExitToFrameHandler(int);
 

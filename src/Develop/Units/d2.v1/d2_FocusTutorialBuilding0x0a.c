@@ -2,7 +2,7 @@ extern char str_empty[];
 /* d2_FocusTutorialBuilding0x0a -- on the first pass, tag the filtered entry. */
 
 void* gm_StartFilteredEntitySearch(int, int, int);
-void d2_EnterBuildingObjekt(void*, int, int);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 /* ADDRESS: GOLDTL 0x0057f3b0 */
 /* ADDRESS: GOLDDETL 0x005650b0 */

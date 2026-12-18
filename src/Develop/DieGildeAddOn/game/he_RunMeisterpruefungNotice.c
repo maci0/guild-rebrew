@@ -17,7 +17,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void d3snd_QueueSound(int, int, char*, int, int);
 int io_AppendText(char*, ...);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int, int);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 
 #if defined(REBREW_GOLD)
 #define NOTICE_ACCEPT_ACTION 0

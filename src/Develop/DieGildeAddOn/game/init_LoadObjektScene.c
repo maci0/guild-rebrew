@@ -32,6 +32,10 @@ void d3_TransformPoint(char*, float*, float*);
 void ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/Units/d3/d3_object.h"
+
+#if defined(REBREW_GOLD)
+extern char gm_InWorldHud;
+#endif
 void ReportClientMessage(const char*);
 void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);

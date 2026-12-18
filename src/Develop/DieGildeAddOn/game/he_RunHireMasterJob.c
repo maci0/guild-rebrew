@@ -33,7 +33,7 @@ int gm_AccumulateTyped2(char*);
 void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 void he_FreeAction(char*);
-int cm_RequestAssignWorker(char*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 char* cm_GetCommandResult(int);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);

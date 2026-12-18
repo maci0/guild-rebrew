@@ -47,7 +47,7 @@ int cm_SendSellObjekt(int, int, int, int, char, int);
 int gm_ConvertUnitsToAmount(int, char);
 void cm_RequestMoveCredits(int, int, char, int);
 int gv_AssignGraveyardField(Player*);
-int cm_RequestAssignWorker(Player*, int, int, int);
+int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
 void cm_StepCommandQueue(void);
 Handle* cm_GetCommandResult(int);
 int gm_CheckEntityType(Player*);

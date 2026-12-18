@@ -70,7 +70,7 @@ char* ch_CreateAction(char* e, int kind, int p);
 char* ch_CreateQueuedAction(char* e, int a, int b, int c, int d);
 int d3snd_PlaySoundEffect(int a, int b, int c, int d);
 void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
-void cut_RunTurnRound(unsigned int* a0, int a1);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 int gm_FindPlayerById(int id);
 int cut_RandMod(int n);
 void cut_PlayDuelIntroMove(char* a, char* b, char* c);

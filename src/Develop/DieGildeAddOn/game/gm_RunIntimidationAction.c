@@ -39,7 +39,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void cm_SendCopyEntityData(struct msg*);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_OpenTargetPicker(Req*, char*, int, void*);
-void d2_ShowIntimidationDialog(void);
+int d2_ShowIntimidationDialog(unsigned short* target);
 
 /* The message struct is local to the branch that sends it: with it at function
    scope the header stores before the e+4 load issue ahead of the push. */

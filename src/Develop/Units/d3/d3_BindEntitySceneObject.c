@@ -4,6 +4,10 @@
 #include "Develop/Units/d3/client_scene_loader.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/object_kinds.h"
+
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
 int sprintf(char*, const char*, ...);
 void d3_SetSubtreeVisible(char*, int);
 

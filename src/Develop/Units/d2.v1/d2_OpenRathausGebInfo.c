@@ -41,7 +41,7 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int d2_GetWindowListItem(int, int, int);
 int gm_CheckEntityStock(Player*, int, char);
-void d2_EnterBuildingObjekt(char*, int, char*);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 

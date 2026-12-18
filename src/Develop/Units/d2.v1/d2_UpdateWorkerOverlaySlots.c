@@ -20,7 +20,7 @@ void d2_SetElementFont(int element, int font_id);
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_EntityAccumulate(int entity);
 void io_FormatTextBuffer(char* buf, char* fmt, ...);
-void d2_EnterBuildingObjekt(char* text, int objektId, int entryText);
+void d2_EnterBuildingObjekt(char* buildingRecord, int objektId, char* entryText);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {

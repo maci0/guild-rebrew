@@ -45,7 +45,7 @@ void d3snd_QueueSoundIfAllowed(int id, int bank, char* label, int a, int b);
 void d2_SetFormVisibility(int dlg, int a);
 void d2_CenterForm(int dlg, int a);
 void cut_WaitForScript(int a);
-void cut_RunTurnRound(int arg, int* ids);
+void cut_RunTurnRound(unsigned char* cutscene, int id);
 void cut_WaitTicks(int a);
 int gm_GetGuildHall(int a);
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2, int filter_word_3);

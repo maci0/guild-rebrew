@@ -3,7 +3,7 @@
 
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-int gm_ApplyRandomDisease(char*, int*, int*);
+int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 
