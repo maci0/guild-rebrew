@@ -61,13 +61,13 @@ int d2_ChooseCharacterModel(void);
 /* ADDRESS: GOLDDETL 0x00522eb0 */
 unsigned int d2_ChooseCharacterModel(int jobCode)
 {
-	float pos[4];
+	int selected = 0;
 	char name[0x30];
 	int id1;
 	int id2;
 	int id3;
 	int prev = -1;
-	int selected = 0;
+	float pos[4];
 	void* view;
 	void* obj = 0;
 	char maenner[17][0x20] = {

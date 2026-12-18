@@ -44,26 +44,41 @@ extern char str_fmt_s[];
 /* SIZE 0xf8 */
 typedef struct {
 	char pad0[4];
-	unsigned char kind;    /* +0x04 */
+	unsigned char kind; /* +0x04 */
 	char pad5[3];
-	int owner;             /* +0x08 */
-	int self;              /* +0x0c */
+	int owner; /* +0x08 */
+	int self;  /* +0x0c */
 	char pad10[0x18];
-	int date0;             /* +0x28 */
-	int date1;             /* +0x2c */
-	int date2;             /* +0x30 */
-	short date3;           /* +0x34 */
-	unsigned char flag;    /* +0x36 */
+	int date0;          /* +0x28 */
+	int date1;          /* +0x2c */
+	int date2;          /* +0x30 */
+	short date3;        /* +0x34 */
+	unsigned char flag; /* +0x36 */
 	char pad37;
-	int list[6];           /* +0x38 */
+	int list[6]; /* +0x38 */
 	char pad50[8];
-	unsigned char count;   /* +0x58 */
+	unsigned char count; /* +0x58 */
 	char pad59;
-	unsigned short good;   /* +0x5a */
-	int extra;             /* +0x5c */
+	unsigned short good; /* +0x5a */
+	int extra;           /* +0x5c */
 	char pad60[0x98];
 } HANDEL_SEARCH_REQ;
 
+#if defined(REBREW_GOLDDETL)
+#define ADDR_1015F4C 0xfbb3ac
+#define ADDR_14A79C0 0x144c920
+#define ADDR_7F4CA0 0x79cd40
+#define ADDR_85A0A4 0x802144
+#define ADDR_14AB324 0x1450284
+#define ADDR_774654 0x71d770
+#else
+#define ADDR_1015F4C 0x1015f4c
+#define ADDR_14A79C0 0x14a79c0
+#define ADDR_7F4CA0 0x7f4ca0
+#define ADDR_85A0A4 0x85a0a4
+#define ADDR_14AB324 0x14ab324
+#define ADDR_774654 0x774654
+#endif
 /* ADDRESS: GOLDTL 0x0059e740 */
 /* ADDRESS: GOLDDETL 0x005835c0 */
 void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
@@ -152,7 +167,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 	d2_CenterDialogWindows(dlg);
 	d2_SetForm(dlg, i);
 	i = 0;
-	y = *(int*) (0x3cc * d2_CurrentWindowId + 0x1015f4c) / 2 - 0xa8;
+	y = *(int*) (0x3cc * d2_CurrentWindowId + ADDR_1015F4C) / 2 - 0xa8;
 	if (count > 0) {
 		dlg = 0x19;
 		do {
@@ -162,7 +177,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1dc) = 100;
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x1e0) = 0x10;
 			*(int*) (((char*) &((D2_CONTROL_TL*) d2_Controls)[h]) + 0x84) = 0x54;
-			d2_SetControlText(h, (char*) *(int*) (ids[i] * 8 + 0x14a79c0));
+			d2_SetControlText(h, (char*) *(int*) (ids[i] * 8 + ADDR_14A79C0));
 			handles[i] = h;
 			if (0) {
 			}
@@ -211,7 +226,8 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 							memset(&pkt, 0, sizeof(pkt));
 							pkt.kind = 0x14;
 							pkt.flag = 1;
-							pkt.owner = ((ENTITY_RECORD*) 0x7f4ca0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
+							pkt.owner =
+								((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (targetBuilding + 0x27)].entity_id;
 							pkt.self = *(int*) (targetBuilding + 1);
 							pkt.date0 = gm_GameTime;
 							pkt.date1 = gm_GameTimeHour;
@@ -232,7 +248,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 									}
 									p = p + 0x21c;
 								}
-							} while (p < 0x85a0a4);
+							} while (p < ADDR_85A0A4);
 							if (j < 6) {
 								k = j;
 								while (k < 6) {
@@ -251,7 +267,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 								cm_GetCommandResult(h);
 							}
 							else {
-								d2_ShowModalMessageBox((char*) *(int*) 0x14ab324, 4);
+								d2_ShowModalMessageBox((char*) *(int*) ADDR_14AB324, 4);
 							}
 						}
 						break;
@@ -259,7 +275,7 @@ void d2_ShowHandelSearch(unsigned char* targetBuilding, unsigned char* a1)
 				}
 			}
 			else if (io_RightButtonReleased != 0) {
-				*(int*) 0x774654 = 1;
+				*(int*) ADDR_774654 = 1;
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowHandelSearch, 0x677c7) != 0);
 	}

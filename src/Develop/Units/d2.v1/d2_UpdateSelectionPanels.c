@@ -235,11 +235,11 @@ snapshot:
 		return;
 	}
 	*(char**) ((int) &d2_PrevVisitedBuilding) = d2_VisitedBuilding;
-	*(int*) ((int) &d2_PrevSelectedPerson) = focus;
 	*(char**) ((int) &d2_PrevSelectedBuilding) = record;
-	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
+	*(int*) ((int) &d2_PrevSelectedPerson) = focus;
 	*(unsigned short**) ((int) &d2_LastSelectedItem) = item;
 	*(char**) ((int) &d2_LastSelectedBuilding) = selected;
+	*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
 	if ((item != 0 || record != 0) && d2_InfoPanelFormId == -1) {
 		*(u8**) ((int) &d2_PrevInteriorBuilding) = (u8*) kind;
 		*(char**) ((int) &d2_PrevSelectedBuilding) = record;

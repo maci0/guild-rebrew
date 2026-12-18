@@ -66,8 +66,8 @@ void init_BuildObjectProducerTables(void)
 	((int*) ADDR_8F9480)[11] = 0x17;
 	((int*) ADDR_8F9480)[12] = 0x35;
 	((int*) ADDR_8F9480)[9] = 0x14;
-	i = 0;
 	prev = 0x58;
+	i = 0;
 	for (; i < 0x58; i++, bld += 0x24d) {
 		type = ((BUILDING_PROTOTYPE*) bld)->category;
 		if (type != prev) {

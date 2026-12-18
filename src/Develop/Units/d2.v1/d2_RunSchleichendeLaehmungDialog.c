@@ -171,7 +171,10 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 						((HE_MESSAGE_99*) msg)->f_58 = tmp;
 					}
 					tmp = cm_SendCopyEntityData(msg);
-					while (tmp != -1 && cm_GetCommandStatus(tmp) == 0) {
+					while (1) {
+						if (!(tmp != -1 && cm_GetCommandStatus(tmp) == 0)) {
+							break;
+						}
 						main_RunFrameLoop(0, 0x20007);
 					}
 					d3snd_PlaySoundEffect(-7, 0, "KOMMENTARE", -1);
