@@ -92,7 +92,7 @@
     {
       "id": "set-owner",
       "label": "Write owner field",
-      "doc": "The building is recorded as the property of its new owner. +0x25 = owner."
+      "doc": "The routine writes +0x25. GoldTL uses the slot argument at this offset. The server body uses the owner argument."
     },
     {
       "id": "prod-settings",
@@ -137,8 +137,8 @@
       "to": "done",
       "event": "step",
       "guard": "!has_slot",
-      "doc": "Only the owner field changes when no character slot is given.",
-      "src": "spiel.c:3696"
+      "doc": "With slot 0xffff, the function returns after writing +0x25. GoldTL leaves +0x27 untouched and has written 0xffff to +0x25.",
+      "src": "0x005059e1"
     },
     {
       "from": "set-owner",
@@ -245,5 +245,8 @@
   ],
   "notes": [
     "Server body: spiel.c:3521..3571. Client body: spiel.c:3683..3772. The server has no production setting, texture or pennant step."
+  ],
+  "findings": [
+    "spiel.c:3714 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff."
   ]
 }

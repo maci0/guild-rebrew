@@ -2281,5 +2281,34 @@
       "GOLDTL 0x004abf78"
     ],
     "basis": "native"
+  },
+  {
+    "title": "Reusable item updates add to the existing timer",
+    "category": "bug",
+    "machine": "special-object-use",
+    "text": "A successful reusable-item action sends an additive attribute update. It adds the reuse delay, increments the active counter and adds the current clock fields to the stored timestamp. The inventory disables the item button while its active counter is nonzero. If another use reaches the handler and the callback succeeds, the fields accumulate again.",
+    "evidence": [
+      "GOLDTL 0x005dc05c",
+      "GOLDTL 0x005dc077",
+      "GOLDTL 0x005dc0ac",
+      "GOLDTL 0x005dc108",
+      "cm_RequestChangeAttribute.c:15",
+      "d2_UpdateActiveItemSlots.c:62-65"
+    ],
+    "basis": "native"
+  },
+  {
+    "title": "Combat deselection can leave a fighter grey",
+    "category": "bug",
+    "machine": "cut-combat-selection-box",
+    "text": "GoldTL applies grey to a selected fighter when mesh flag 0x80 is clear, but the tint helper changes only the colour. The deselection pass clears the colour only when that flag is set. Combat effects can set the flag separately, so the tint can persist when those effects leave it clear.",
+    "evidence": [
+      "GOLDTL 0x004d18cc",
+      "GOLDTL 0x004d18e5",
+      "GOLDTL 0x00414c30",
+      "GOLDTL 0x00414be0",
+      "GOLDTL 0x004d02c8"
+    ],
+    "basis": "native"
   }
 ]

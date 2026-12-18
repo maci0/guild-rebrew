@@ -45,7 +45,7 @@ stateDiagram-v2
 
 | State | Value | Kind | Meaning | Sub-machine |
 | --- | --- | --- | --- | --- |
-| Write owner field |  | initial | The building is recorded as the property of its new owner. +0x25 = owner. |  |
+| Write owner field |  | initial | The routine writes +0x25. GoldTL uses the slot argument at this offset. The server body uses the owner argument. |  |
 | Move production settings |  | normal | Client only, when the slot changes: hp_RemoveProdEntry(building id) if the old slot's state byte is 6, hp_AddProdSetting(building) if the new slot's state byte is 6. |  |
 | Clear old slot's residence pointer |  | normal | If the old slot's +0x170 points at this building it is zeroed. Then +0x27 = slot. |  |
 | Update residence pointer |  | normal | Category 2 only. The slot's +0x170 takes this building when it is empty or its building has a prototype index less than or equal to this one. The client first calls gm_UpdateResidenceOwnerDecor. |  |
@@ -58,7 +58,7 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Write owner field | step | `!has_slot` | Returned | Only the owner field changes when no character slot is given. |  |  | `spiel.c:3696` |
+| 0 | Write owner field | step | `!has_slot` | Returned | With slot 0xffff, the function returns after writing +0x25. GoldTL leaves +0x27 untouched and has written 0xffff to +0x25. |  |  | `0x005059e1` |
 | 1 | Write owner field | step | `is_client` | Move production settings | Clients also keep the player's production settings list in step with ownership. |  |  | `spiel.c:3699` |
 | 2 | Write owner field | step | `!is_client` | Clear old slot's residence pointer | Servers have no production settings list. |  |  | `spiel.c:3534` |
 | 3 | Move production settings | step |  | Clear old slot's residence pointer | A building leaving the local player's hands drops out of the production overview, one coming in is added. |  | `hp_RemoveProdEntry` `hp_AddProdSetting` | `spiel.c:3707` |
@@ -95,6 +95,12 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AssignBuildingOwner` | C source | RELOC | SERVER `0x10017b00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+
+## Findings
+
+Native code differs from the recovered C source here.
+
+- spiel.c:3714 writes the second argument to +0x25. GoldTL loads the third argument at 0x005059dc and stores its low word at 0x005059e1. The same slot argument goes to +0x27 at 0x00505a68 when it is not 0xffff.
 
 ## Notes
 

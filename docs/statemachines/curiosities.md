@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (105)
+## Bugs (107)
 
 ### Loans the computer can never get
 
@@ -651,6 +651,18 @@ Machine: [Zigeuner event 0xa4: random reward](machines/actions/he-update-event0a
 The loan routine can request a credit transfer and still returns zero, so the dispatcher skips its success-side drive adjustments. The Ehrerbietung start callback accepts method 0x47 and returns 0x45, the ID of Verfluchen.
 
 Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x0049eeca`, `GOLDTL 0x0049ef21`, `GOLDTL 0x004956e4`, `GOLDTL 0x004abe5c`, `GOLDTL 0x004abf78` · Basis: read in the shipped program's code
+
+### Reusable item updates add to the existing timer
+
+A successful reusable-item action sends an additive attribute update. It adds the reuse delay, increments the active counter and adds the current clock fields to the stored timestamp. The inventory disables the item button while its active counter is nonzero. If another use reaches the handler and the callback succeeds, the fields accumulate again.
+
+Machine: [Special object use dispatcher](machines/game-rules/special-object-use.md) · Evidence: `GOLDTL 0x005dc05c`, `GOLDTL 0x005dc077`, `GOLDTL 0x005dc0ac`, `GOLDTL 0x005dc108`, `cm_RequestChangeAttribute.c:15`, `d2_UpdateActiveItemSlots.c:62-65` · Basis: read in the shipped program's code
+
+### Combat deselection can leave a fighter grey
+
+GoldTL applies grey to a selected fighter when mesh flag 0x80 is clear, but the tint helper changes only the colour. The deselection pass clears the colour only when that flag is set. Combat effects can set the flag separately, so the tint can persist when those effects leave it clear.
+
+Machine: [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selection-box.md) · Evidence: `GOLDTL 0x004d18cc`, `GOLDTL 0x004d18e5`, `GOLDTL 0x00414c30`, `GOLDTL 0x00414be0`, `GOLDTL 0x004d02c8` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

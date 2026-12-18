@@ -159,7 +159,7 @@
         "d3_SetObjectGreyTint"
       ],
       "src": "cut_UpdateCombatSelectionBox.c:57",
-      "doc": "All selected fighters take the order, say so, and are no longer selected."
+      "doc": "All selected fighters take the order, acknowledge it and become deselected. In GoldTL the colour can stay grey when the mesh flag is clear."
     },
     {
       "from": "chosen",

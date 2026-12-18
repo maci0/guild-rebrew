@@ -207,7 +207,7 @@
         "d2_ShowUseObjDialog"
       ],
       "src": "gm_UseSpecialObject.c:84",
-      "doc": "A reusable object is kept: its reuse delay, active flag and the current game time are written to the object, the entry's flags go onto the user, a crime is recorded if the entry has one, and the player sees the result text."
+      "doc": "The reusable item stays in the inventory. The attribute command adds the reuse delay, active fields and current clock fields to the object. The entry can also set user flags, record a crime or show result text."
     },
     {
       "from": "settle",
