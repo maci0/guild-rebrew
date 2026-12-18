@@ -261474,13 +261474,13 @@ measured_at = "2026-12-12T00:55:27+00:00"
 ["GOLDTL.0x0051f480"]
 size = 2167
 status = "SIZE_MISMATCH"
-updated_by = "test"
-updated_at = "2026-10-26T20:06:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:05:48+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/loadsave.c"
 symbol = "_ls_SaveEntities"
 kind = "FUNCTION"
 name = "ls_SaveEntities"
-blocker = "Recorded STATUS STUB is stale: current diff vs GOLDTL 0x51f480 shows 251/278 exact + 27 reloc-masked, 0 structural, sizes 682/682; full match after relocation masking, needs rebrew test to re-record RELOC."
+blocker = "previous blocker was stale and described a different function: rebrew test measures ls_SaveEntities SIZE_MISMATCH 86/2167 (GOLDTL). The body is not reconstructed to the native extent; not a codegen wall"
 similarity = 93.73297
 
 ["GOLDTL.0x0051f480".verification]
@@ -635950,12 +635950,12 @@ size = 1136
 note = "Goal70 native-only role mapping: D3 scene-map height/entry rebuild. Checks the scene-map pointer, positive dimension, height storage and current camera; collects scene bounds, incorporates optional terrain data, derives map origin/scales, initializes height bytes and entry records, and rebuilds grid data. Gold has substantial additional lighting/shadow work, so no identical source body is claimed. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1136 bytes, inventory span 1136 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x45e610 (2184 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
 name = "d3sm_Rebuild"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:02:10+00:00"
+updated_at = "2026-12-18T04:05:51+00:00"
 file = "src/Develop/Units/d3/d3sm_Rebuild.c"
 symbol = "_d3sm_Rebuild"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order."
+blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order. Also inert under the PP compiler (standalone compiles): scalars instead of the mn/org arrays, volatile pts, /Op, /Oa, /Ow. A static __inline helper taking the coordinate by value (if (!(v > *m)) *m = v) does produce fstp copies, but keeps the single load on the stack (fld; fcom; fstp or fstp st(0)) where native reloads, so no source form for the reload is known."
 similarity = 89.325842
 
 ["GOLDTL.0x0045b290".verification]
@@ -646908,10 +646908,10 @@ file = "src/Develop/DieGildeAddOn/command/cm_SendSetObjektRoute.c"
 symbol = "_cm_SendSetObjektRoute"
 name = "cm_SendSetObjektRoute"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-08T06:47:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T04:05:59+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR kept at 113/123 same-offset bytes (delta 10; was 107). Remaining delta is one 10-byte block: reference expands the 0x40-byte memcpy as mov edi,edx / mov ecx,0x10 / mov esi,ebx / mov ebx,[ebx+0x3c] / add edx,0x40 / dec ebp / rep movsd, while the compiled body orders it mov edi,edx / mov esi,ebx / mov ebx,[ebx+0x3c] / mov ecx,0x10 / add / dec / rep; same instruction set, only the loop-invariant mov ecx,0x10 placement differs (the three reloc call sites are masked). Source shape now advances the list pointer before the copy through a saved src pointer, which matches the reference's load-before-rep order; all other statement orders, struct-temp copies, do/while, unsigned and pointer-type variants reproduce the same or worse bytes. No C-level form found that moves the rep count setup ahead of the src setup under MSVC 6 PP."
+blocker = "NEAR kept at 113/123 same-offset bytes (delta 10; was 107). Remaining delta is one 10-byte block: reference expands the 0x40-byte memcpy as mov edi,edx / mov ecx,0x10 / mov esi,ebx / mov ebx,[ebx+0x3c] / add edx,0x40 / dec ebp / rep movsd, while the compiled body orders it mov edi,edx / mov esi,ebx / mov ebx,[ebx+0x3c] / mov ecx,0x10 / add / dec / rep; same instruction set, only the loop-invariant mov ecx,0x10 placement differs (the three reloc call sites are masked). Source shape now advances the list pointer before the copy through a saved src pointer, which matches the reference's load-before-rep order; all other statement orders, struct-temp copies, do/while, unsigned and pointer-type variants reproduce the same or worse bytes. No C-level form found that moves the rep count setup ahead of the src setup under MSVC 6 PP. PP compiles (cg-misc): copy before the next-pointer load gives mov ecx,0x10 first (ecx, esi, edi, rep, then the load); next-pointer load before the copy gives edi, esi, load, ecx. The native edi, ecx, esi order appeared only when the copy source was a register other than the list pointer, so it likely needs a separate source-pointer variable that c2 does not coalesce with the list pointer."
 blocker_delta = 10
 similarity = 97.560975
 
@@ -653092,9 +653092,9 @@ symbol = "_d2_ProjectMapCoordToScreen"
 name = "d2_ProjectMapCoordToScreen"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T11:46:02+00:00"
+updated_at = "2026-12-18T04:05:44+00:00"
 status = "SIZE_MISMATCH"
-blocker = "211 vs 207 bytes, 70/207 positional. Native computes the second axis with fisubr [ecx+0xc], consuming mapCenter on the x87 stack; this build reloads with fild and fsub st(1) and pops mapCenter later (4 extra bytes). Operand order swap, inlining mapCenter in both expressions and a 20-generation GA (pop 16) do not change it."
+blocker = "x87 stack lifetime, measured under the PP compiler (msvc-6.0-sp5-pp; the non-PP Linux cl is not valid for client x87 rows). Native frees mapCenter at its last use with fisubr [ecx+0xc]; this build keeps it live through the second axis (fild; fsub st,st(1)) and pops it with fstp st(0) after, 4 bytes long, everything else identical. fisubr appears whenever only one of the two if/else blocks on a and b follows (one if, or the b block placed before the a block), so the second compare block extends mapCenter's stack lifetime. Inert: double/float/register mapCenter, inline or block-scoped mapCenter, operand order, casts on fabs, ternaries, >= polarity, statement order of v and w."
 similarity = 96.551724
 blocker_delta = 4
 
@@ -1090930,11 +1090930,11 @@ name = "d3sm_Rebuild"
 kind = "FUNCTION"
 symbol = "_d3sm_Rebuild"
 size = 1136
-blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order."
+blocker = "native compares each corner coordinate by reloading it and copies the minimum and maximum through the FPU (fld/fstp); the z maximum uses fld, fld st(1), fcompp. MSVC folds the reload into fcom and copies with mov, 4 bytes short. Ternary, temporary-local and polarity forms keep the short shape. pts[3] = side + pts[2] also loads its operands in the other order. Also inert under the PP compiler (standalone compiles): scalars instead of the mn/org arrays, volatile pts, /Op, /Oa, /Ow. A static __inline helper taking the coordinate by value (if (!(v > *m)) *m = v) does produce fstp copies, but keeps the single load on the stack (fld; fcom; fstp or fstp st(0)) where native reloads, so no source form for the reload is known."
 status = "SIZE_MISMATCH"
 similarity = 89.325842
 updated_by = "blocker"
-updated_at = "2026-12-17T08:02:13+00:00"
+updated_at = "2026-12-18T04:05:55+00:00"
 
 ["GOLDDETL.0x00450350".verification]
 source_hash = "d2a0d7b0ecfd9e46c24d5fdf8b857b907147bdeafbde6ea9172add20ba29d400"
