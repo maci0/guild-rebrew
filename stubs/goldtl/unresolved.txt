@@ -15625,3 +15625,13 @@ d2_BlitRleSprite.c.obj : error LNK2001: unresolved external symbol _shp_HalfPixe
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _g_6b5c60
 cut_PlayDeathCutscene.c.obj : error LNK2001: unresolved external symbol _str__TOD_HS
 d3_EvalAnimSlotPosition.c.obj : error LNK2001: unresolved external symbol _g_6628a0
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f9498
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f949c
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a0
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a4
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a8
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94ac
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94b0
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94b8
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94bc
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94c0
