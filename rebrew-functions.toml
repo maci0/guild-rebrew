@@ -665047,9 +665047,9 @@ symbol = "_msx_OpenDigOutput"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:19+00:00"
+updated_at = "2026-12-18T23:48:24+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 1 instruction differs in order or operands and 0 only in register choice, first at +0x25 (native `jl 0xa2`, ours `js 0xa2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 422/423: after test ebx,ebx on msx_FindFreeWaveDriver result, native jl fail vs compiled js fail (equivalent after test). ((unsigned)index)>>31, index&0x80000000, and (int)index>>31 all keep 422/423 with js; index<0 family drops to 408/423 via regalloc (ebx->edi). Flag sweep and rebrew-sr --reg-wall no win. Gold/GoldDETL same 422/423."
 similarity = 99.285714
 
 ["GOLDTL.0x0042a120".verification]
@@ -792382,14 +792382,14 @@ kind = "FUNCTION"
 ["GOLD.0x0042b7c0"]
 size = 423
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:55+00:00"
+updated_at = "2026-12-18T23:48:28+00:00"
 file = "src/Develop/Units/m_alloc/msx_OpenDigOutput.c"
 name = "msx_OpenDigOutput"
 symbol = "_msx_OpenDigOutput"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.285714
-blocker = "Same size: 1 instruction differs in order or operands and 0 only in register choice, first at +0x25 (native `jl 0xa2`, ours `js 0xa2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 422/423: same jl-vs-js wall as GoldTL twin after test on free-driver index (see GOLDTL 0x42a120)."
 
 ["GOLD.0x0042b7c0".verification]
 source_hash = "e99fac4ff843ebf504751ea06828cd0af225e847bbd462c36835a00c93e3cc0d"
@@ -1099164,11 +1099164,11 @@ name = "msx_OpenDigOutput"
 kind = "FUNCTION"
 symbol = "_msx_OpenDigOutput"
 size = 423
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "NEAR 422/423: same jl-vs-js wall as GoldTL twin (stored RELOC was stale)."
 status = "NEAR_MATCHING"
 similarity = 99.285714
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T23:48:32+00:00"
 
 ["GOLDDETL.0x00424ab0".verification]
 source_hash = "e99fac4ff843ebf504751ea06828cd0af225e847bbd462c36835a00c93e3cc0d"
