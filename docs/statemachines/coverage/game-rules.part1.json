@@ -691,5 +691,16 @@
     "verdict": "machine",
     "machine": "privilege-dispatch",
     "reason": "Not in the candidate list; used as the source of the dispatcher."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_FindEntityCandidatesInRange.c",
+    "verdict": "stateless",
+    "reason": "Scans candidates in random order and writes matching IDs to the caller’s list. Search state is local."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_HandleAllianceCommand.c",
+    "verdict": "part-of",
+    "machine": "alliance-command-dispatch",
+    "reason": "Gold handler for the alliance commands."
   }
 ]

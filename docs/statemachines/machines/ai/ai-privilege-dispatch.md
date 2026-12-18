@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_DispatchPrivilege` | native disassembly | NEAR_MATCHING | GOLDTL `0x004aa550` | [`ai_DispatchPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c) |
+| `ai_DispatchPrivilege` | native disassembly | RELOC | GOLDTL `0x004aa550` | [`ai_DispatchPrivilege.c`](../../../../src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c) |
 
 ## Notes
 

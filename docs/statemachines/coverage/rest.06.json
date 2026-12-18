@@ -1438,5 +1438,17 @@
     "verdict": "part-of",
     "machine": "ui-d2-render-element-kinds",
     "reason": "Draws a UI field as text or as a numeric value box with units, an icon or a progress overlay, and records it as tooltip target when hovered."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_CreateRadioGroup.c",
+    "verdict": "part-of",
+    "machine": "ui-radio-group-update",
+    "reason": "Gold allocates a radio group and marks its controls with the group initially unselected."
+  },
+  {
+    "file": "src/Develop/Unassigned/GOLD.fcn_00461690.c",
+    "verdict": "part-of",
+    "machine": "d3-object-transparency-mode",
+    "reason": "Gold checks the texture flags and requested alpha before cloning the texture."
   }
 ]

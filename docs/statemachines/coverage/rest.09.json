@@ -1389,5 +1389,11 @@
     "file": "src/Develop/Units/d3/d3_EmitOrientedNodeEffect.c",
     "verdict": "stateless",
     "reason": "Computes a position offset from a node's anchor and the heading and pitch toward it, then animates the object at 0x6b8014 there over 0x28 ticks; no caller in the reconstruction."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_SyncProduktionSlotGrid.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-stock-slot",
+    "reason": "Gold refreshes the storage grid and queues changes to fill settings."
   }
 ]

@@ -74,11 +74,11 @@ Game functions cited as the source of a machine.
 | `ai_ComputeBaseActionScore` | [Method selection for one entity](machines/ai/ai-method-selection.md) | source | RELOC |
 | `ai_DispatchDunkleEcke` | [Run: Dunkle Ecke (shady corner dealings)](machines/ai/ai-run-dunkle-ecke.md) | source | RELOC |
 | `ai_DispatchMeisterAction` | [Meister action dispatch (ai_DispatchMeisterAction)](machines/ai/ai-meister-action-dispatch.md) | native | SIZE_MISMATCH |
-| `ai_DispatchPrivilege` | [AI privilege dispatch (ai_DispatchPrivilege)](machines/ai/ai-privilege-dispatch.md) | native | NEAR_MATCHING |
+| `ai_DispatchPrivilege` | [AI privilege dispatch (ai_DispatchPrivilege)](machines/ai/ai-privilege-dispatch.md) | native | RELOC |
 | `ai_DispatchWorkerRecovery` | [Meister sends workers to training](machines/ai/ai-worker-training.md) | source | RELOC |
 | `ai_EvalBlackjackAction` | [AI move in the Wirtshaus dice game (ai_EvalBlackjackAction)](machines/ai/ai-blackjack-action.md) | native | NEAR_MATCHING |
 | `ai_EvalBlackjackAction` | [Computer players overview](machines/ai/ai-overview.md) | native | NEAR_MATCHING |
-| `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | native | NEAR_MATCHING |
+| `ai_EvaluateCardGameFold` | [Card game AI fold decision](machines/game-rules/card-game-ai-fold.md) | native | RELOC |
 | `ai_EvaluateLaw0x09` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | RELOC |
 | `ai_EvaluateLaw0x09` | [Computer players overview](machines/ai/ai-overview.md) | source | RELOC |
 | `ai_EvaluateLaw0x0a` | [AI proposal for the tax rate laws 9 and 10](machines/ai/ai-law-rate-proposal.md) | source | RELOC |
@@ -727,8 +727,8 @@ Game functions cited as the source of a machine.
 | `cut_NoopTobyCutsceneStep` | [Toby test cutscene](machines/cutscenes/cut-toby-cutscene.md) | source | EXACT |
 | `cut_NotifyProzess` | [Summons to court](machines/cutscenes/cut-prozess-notify.md) | source | RELOC |
 | `cut_PlayBirthCutscene` | [Birth event and cutscene (Geburt)](machines/cutscenes/cut-birth-cutscene.md) | source | RELOC |
-| `cut_PlayDeathCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | NEAR_MATCHING |
-| `cut_PlayDeathCutscene` | [Death of a family head (Tod)](machines/cutscenes/cut-death-cutscene.md) | native | NEAR_MATCHING |
+| `cut_PlayDeathCutscene` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | native | RELOC |
+| `cut_PlayDeathCutscene` | [Death of a family head (Tod)](machines/cutscenes/cut-death-cutscene.md) | native | RELOC |
 | `cut_PlayDuelIntroMove` | [Action of one duellist](machines/cutscenes/cut-duel-move.md) | source | RELOC |
 | `cut_PlayHinrichtung` | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) | source | RELOC |
 | `cut_PlayHinrichtung` | [Execution (Hinrichtung)](machines/cutscenes/cut-hinrichtung.md) | source | RELOC |
@@ -1230,7 +1230,7 @@ Game functions cited as the source of a machine.
 | `d2_RunSoeldnerbuchDialog` | [Soeldnerbuch row state](machines/ui/ui-d2-soeldnerbuch-dialog-row.md) | native | SIZE_MISMATCH |
 | `d2_RunSpecialMissionDialog` | [Special mission dialog](machines/ui/ui-d2-special-mission-dialog.md) | source | RELOC |
 | `d2_RunSpionageDialog` | [Spionage dialog](machines/ui/ui-d2-spionage-dialog.md) | native | NEAR_MATCHING |
-| `d2_RunSpyCabinetDialog` | [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunSpyCabinetDialog` | [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md) | native | RELOC |
 | `d2_RunStadtBauenDialog` | [Stadt bauen dialog](machines/ui/ui-d2-stadt-bauen-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunStadtkasseMenu` | [Stadtkasse menu loop](machines/ui/ui-d2-stadtkasse-menu.md) | source | RELOC |
 | `d2_RunStadtStatistikDialog` | [Stadt statistik dialog](machines/ui/ui-d2-stadt-statistik-dialog.md) | native | SIZE_MISMATCH |
@@ -1338,7 +1338,7 @@ Game functions cited as the source of a machine.
 | `d2_ShowFestInvitation` | [Fest (feast at the residence) invitation](machines/ui/ui-d2-fest-invitation.md) | native | SIZE_MISMATCH |
 | `d2_ShowFriedhofGehilfenDialog` | [Friedhof Gehilfe (graveyard helper) hire dialog](machines/ui/ui-d2-friedhof-gehilfen-dialog.md) | source | RELOC |
 | `d2_ShowGameOptions` | [Game options screen](machines/ui/ui-d2-game-options.md) | source | RELOC |
-| `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | native | SIZE_MISMATCH |
+| `d2_ShowGesetzDialog` | [Gesetz (law change) dialog](machines/ui/ui-d2-gesetz-dialog.md) | native | RELOC |
 | `d2_ShowGraphicsOptions` | [Graphics options screen](machines/ui/ui-d2-graphics-options.md) | native | SIZE_MISMATCH |
 | `d2_ShowGreenMessageBox` | [Green message box](machines/ui/ui-d2-green-message-box.md) | source | RELOC |
 | `d2_ShowLagerOptions` | [Lageroptionen (storage options) dialog](machines/ui/ui-d2-lager-options.md) | native | SIZE_MISMATCH |
@@ -1651,7 +1651,7 @@ Game functions cited as the source of a machine.
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
-| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | native | NEAR_MATCHING |
+| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | native | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_ProjectObjectToSupermap` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | SIZE_MISMATCH |
@@ -2068,7 +2068,7 @@ Game functions cited as the source of a machine.
 | `gm_BeginPlayerTurn` | [Player turn begin sequence](machines/game-rules/player-turn-begin.md) | native | NEAR_MATCHING |
 | `gm_BeginPlayerTurn` | [Rounds, time and weather](machines/game-rules/map-game-rules-time.md) | native | NEAR_MATCHING |
 | `gm_BeginPlayerTurn` | [Wirtshaus dice partner chance](machines/ui/ui-d2-wirtshaus-dice-partner-chance.md) | native | NEAR_MATCHING |
-| `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | native | NEAR_MATCHING |
+| `gm_BindBuildingSceneObjects` | [Gebaeude (building) record lifecycle](machines/game-core/gm-gebaeude-lifecycle.md) | native | RELOC |
 | `gm_BoostRandomBuildingLevel` | [Random turn event handlers 0x1c and 0x2d to 0x44](machines/game-rules/entity-turn-event-handlers-2d-44.md) | source | RELOC |
 | `gm_CalcProzessBasePenalty` | [Court trial (Prozess)](machines/cutscenes/cut-prozess-trial.md) | source | RELOC |
 | `gm_CalcTrialTortureRounds` | [Torture during a trial (Folter)](machines/cutscenes/cut-prozess-torture.md) | source | RELOC |
@@ -2679,7 +2679,7 @@ Game functions cited as the source of a machine.
 | `he_RunPlagueEvent` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | RELOC |
 | `he_RunPlagueSpread` | [Plague event (action 89)](machines/actions/action-plague-event.md) | source | RELOC |
 | `he_RunPoliticians` | [Politicians simulation (action 122)](machines/actions/action-politicians.md) | source | RELOC |
-| `he_RunPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | native | NEAR_MATCHING |
+| `he_RunPredigt` | [Gottesdienst (church service) with Predigt (sermon)](machines/actions/action-predigt.md) | native | RELOC |
 | `he_RunProduktion` | [Produktion (workshop production) action](machines/actions/action-produktion.md) | native | NEAR_MATCHING |
 | `he_RunProduktion` | [Produktion hourly efficiency refresh counter](machines/actions/action-produktion-efficiency-refresh.md) | native | NEAR_MATCHING |
 | `he_RunProduktion` | [Produktion work cycle and stall flag](machines/actions/action-produktion-work-cycle.md) | native | NEAR_MATCHING |
@@ -2921,7 +2921,7 @@ Game functions cited as the source of a machine.
 | `init_LoadCharacterNames` | [Character name table lifecycle](machines/game-core/gm-head-icon-table.md) | source | RELOC |
 | `init_LoadGebaeudeScene` | [Client program overview](machines/app/app-overview.md) | source | RELOC |
 | `init_LoadGebaeudeScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | source | RELOC |
-| `init_LoadObjektScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | native | NEAR_MATCHING |
+| `init_LoadObjektScene` | [Interior scene loading per building and Objekt type](machines/app/app-init-scene-context.md) | native | RELOC |
 | `init_SetPflanzenMap` | [Plant model load (init_SetPflanzenMap)](machines/plants/plant-model-select.md) | native | SIZE_MISMATCH |
 | `InitializeLogAndErrorHandler` | [Log and error handler lifecycle](machines/runtime/runtime-err-handler-lifecycle.md) | source | RELOC |
 | `io_AcquireKeyboard` | [DirectInput device setup and acquisition](machines/app/app-io-directinput-devices.md) | source | RELOC |

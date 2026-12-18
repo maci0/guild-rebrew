@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (87)
+## Bugs (95)
 
 ### Loans the computer can never get
 
@@ -544,7 +544,55 @@ The fallback search resumes at the next building slot and examines only 255 of t
 
 Machine: [Fallback public building cursor](machines/game-core/sim-service-building-cursor.md) · Evidence: `GOLDTL 0x00500480`, `sim.c:695`, `sim.c:707`, `sim.c:720` · Basis: byte-verified C source
 
-## Dead code and content (14)
+### A single-statement script block can consume its function’s closing brace
+
+The semicolon handler only pops an open single-statement block when the nesting count exceeds one. A block at the first level can stay on the stack until the function’s closing brace, which pops the block instead of returning from the function.
+
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `GOLDTL 0x004291c0`, `evt_EvaluateExpression.c:263`, `evt_ExecuteStatements.c:58` · Basis: byte-verified C source
+
+### A failed animal spawn can still use up the population count
+
+The slot allocator increments the active count before spawning the animal. A cat spawn that cannot find a position can leave that slot empty, and the update loop skips empty slots instead of decrementing the count.
+
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bc010`, `GOLDTL 0x004bc1e0`, `GOLDTL 0x004bbd70`, `gm_AllocAmbientAnimalSlot.c:23`, `gm_SpawnAmbientCat.c:15`, `gm_UpdateAmbientAnimals.c:74` · Basis: byte-verified C source
+
+### An animal’s retirement threshold depends on when it spawned
+
+The ageing check divides the absolute creation tick plus the grace period by the ticks elapsed since that threshold. The unsigned quotient must fall below one before the random draw can mark an animal done, so later spawns can wait longer. Winter can mark animals done separately.
+
+Machine: [Ambient animal slot](machines/game-rules/ambient-animal-slot.md) · Evidence: `GOLDTL 0x004bbf18`, `GOLDTL 0x004bbf2f`, `GOLDTL 0x004bbf45`, `gm_UpdateAmbientAnimals.c:91` · Basis: read in the shipped program's code
+
+### A vanished voter can leave a cutscene round waiting
+
+The all-voted check reads the participant record without checking whether the associated person still exists. A seat that is still marked used and has a handle keeps the round waiting while its done flag remains clear.
+
+Machine: [Turn round of a cutscene](machines/cutscenes/cut-combat-turn-round.md) · Evidence: `GOLDTL 0x004e4fc0`, `cut_AreAllPlayersDone.c:22` · Basis: byte-verified C source
+
+### A boosted skill can show a full star in place of a half
+
+For a skill above its base value, the front row draws the odd last segment with the same graphic as the full segments. The ordinary row switches to the half-star graphic for that segment.
+
+Machine: [Person tooltip dialog](machines/ui/ui-d2-person-dialog.md) · Evidence: `GOLDTL 0x00534210`, `d2_DrawSkillBar.c:84`, `d2_DrawSkillBar.c:102` · Basis: byte-verified C source
+
+### A timed action can fail to free if its UI entry is missing
+
+When an action carries the active-list flag, the free routine searches the UI list first. If the pointer check fails it returns before clearing the action or decrementing the active count.
+
+Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x00546190`, `he_FreeAction.c:41`, `he_FreeAction.c:47`, `he_FreeAction.c:64` · Basis: byte-verified C source
+
+### A width before %i builds an extra percent into the format
+
+The integer width branch uses the template %0%ii to construct a second format string. It passes that result directly to the next formatting call.
+
+Machine: [Text formatting directives (io_FormatTextBuffer)](machines/app/app-io-format-text-directives.md) · Evidence: `GOLDTL 0x0051b52e`, `GOLDTL 0x0051b534`, `GOLDTL 0x0051b547`, `GOLDTL 0x006a2354` · Basis: read in the shipped program's code
+
+### An unknown terrain texture matches the empty surface name
+
+The terrain cache tests 15 substrings to classify a nonempty texture name. The last substring is empty, so any name that misses all earlier entries is assigned surface type 14 instead of keeping the default.
+
+Machine: [Terrain surface type cache](machines/engine3d/d3-terrain-surface-type-cache.md) · Evidence: `GOLDTL 0x0045a2e0`, `GOLDTL 0x00662dc8`, `d3sm_GetCellMaterial.c:19` · Basis: byte-verified C source
+
+## Dead code and content (15)
 
 ### Robber knights that never come
 
@@ -630,7 +678,13 @@ When the brawl resolves, the handler jumps to state 4. It has a walk-home branch
 
 Machine: [Pruegel (hired beating) action](machines/actions/action-pruegel.md) · Evidence: `GOLDTL 0x00562ba0`, `he_RunPruegel.c:119`, `he_RunPruegel.c:145`, `he_RunPruegel.c:182` · Basis: byte-verified C source
 
-## Oddities (58)
+### The AI’s séance method cannot start a séance
+
+The graveyard method table registers a séance starter. That function only returns zero, so selecting this method never starts the action.
+
+Machine: [Execute the stored method and book its effects](machines/ai/ai-run-selected-method.md) · Evidence: `GOLDTL 0x004901b0`, `ai_StartUseSeance.c:2`, `ai_RegisterGraveyardMethods.c:175` · Basis: byte-verified C source
+
+## Oddities (72)
 
 ### The host downloads its own savegame
 
@@ -979,4 +1033,88 @@ Machine: [ls_LoadSavegame read sequence](machines/loadsave/ls-load-savegame.md) 
 The portrait selector chooses one of three head sets with a new game random draw each time it handles an espionage agent. Callers that query it again can get a different head set.
 
 Machine: [Custom portrait head set ring](machines/characters/gm-portrait-scratch-ring.md) · Evidence: `GOLDTL 0x004fdb0d`, `GOLDTL 0x004fdb18`, `gm_SelectEntityHeadSet.c:73` · Basis: read in the shipped program's code
+
+### Script logic evaluates both sides and combines the bits
+
+The expression evaluator always reads the right side of && and ||. It combines the operands with bitwise AND or OR, so the right side still runs when the left side alone would determine a conventional Boolean result.
+
+Machine: [Script expression evaluator](machines/events/script-expression-eval.md) · Evidence: `GOLDTL 0x00428800`, `evt_EvaluateExpression.c:226`, `evt_InitScriptEngine.c:56` · Basis: byte-verified C source
+
+### A new ruler resets everyone’s favour matrix
+
+Initializing a pope or emperor refills every cell in the 768-by-768 favour matrix with a random value from -32 to 31. It clears the entire favour-change matrix alongside it.
+
+Machine: [Historical rulers of slots 0x26 and 0x27](machines/offices/amt-historical-ruler-lifecycle.md) · Evidence: `GOLDTL 0x004adcd0`, `amt_InitRulerEntity.c:76` · Basis: byte-verified C source
+
+### The night watch option changes which random draws run
+
+Some night watch lines roll against the shared game generator only when the announcement option is enabled. Turning the option off skips those draws along with the speech.
+
+Machine: [Night watchman announcements (action 0x73)](machines/actions/action-night-watchman-announcements.md) · Evidence: `GOLDTL 0x0056e980`, `he_RunNightWatchmanAnnouncements.c:61`, `he_RunNightWatchmanAnnouncements.c:134`, `he_RunNightWatchmanAnnouncements.c:203` · Basis: byte-verified C source
+
+### A full event bar may discard an action to make room
+
+When the bar is full, its allocator closes and frees the oldest popup that started before the current time. If every popup started at the current time, the new message is left without a popup.
+
+Machine: [Action record lifecycle (he_ActionSlots)](machines/actions/action-record-lifecycle.md) · Evidence: `GOLDTL 0x005455b0`, `GOLDTL 0x00545670`, `d2_EvictOldestActionPopupSlot.c:20`, `d2_CreateActionPopupSlot.c:37` · Basis: byte-verified C source
+
+### Binding room equipment clears two effect flags locally
+
+After the visibility update binds an equipment slot, it clears two bits in the item’s flags directly. That mask update is local to the binding routine and is not sent as a command.
+
+Machine: [Building furniture slot visibility](machines/engine3d/d3-building-slot-visibility.md) · Evidence: `GOLDTL 0x005156a0`, `d3_UpdateBuildingSlotVisibility.c:218` · Basis: byte-verified C source
+
+### Watching the stage-play dialog can advance the game RNG
+
+The dialog draws a random hour when it opens. If no play is running, a timed refresh or a different choice can roll the hour again even without confirming an order.
+
+Machine: [Theaterstueck (theatre performance) booking dialog, action 0xa0](machines/ui/ui-d2-show-blutrache-dialog.md) · Evidence: `GOLDTL 0x005e5ea0`, `d2_ShowBlutracheDialog.c:97`, `d2_ShowBlutracheDialog.c:138`, `d2_ShowBlutracheDialog.c:156` · Basis: byte-verified C source
+
+### Graveyard chatter uses the game random generator
+
+The graveyard’s scene update makes a random check before starting incidental chatter. When it proceeds, it uses the same game generator to select speakers for the local script.
+
+Machine: [Friedhof bystander chat cooldown](machines/ui/ui-friedhof-chat-cooldown.md) · Evidence: `GOLDTL 0x00590500`, `d3_TriggerFriedhofChatScript.c:39`, `d3_TriggerFriedhofChatScript.c:52` · Basis: byte-verified C source
+
+### Clearing the selection also clears local cart selection bits
+
+The selection reset clears the selected item and building, then scans objects in the relevant building. It directly clears mask 2 on each cart record it finds.
+
+Machine: [Scene click handling (sv_HandleObjects)](machines/app/app-sv-click-target.md) · Evidence: `GOLDTL 0x00530510`, `sv_ResetSelectionState.c:23`, `sv_ResetSelectionState.c:51` · Basis: byte-verified C source
+
+### Dying workers lose their workplace before the death animation ends
+
+The death handler clears the workplace reference before the figure finishes its animation. The person remains in the table until the later removal command.
+
+Machine: [Player character death animation, action 0x71](machines/actions/action-death-animation.md) · Evidence: `GOLDTL 0x0056e170`, `GOLDTL 0x0056e3c0`, `he_RunDeathAnimation.c:48`, `he_RunDeathAnimation.c:63`, `he_RunCharacterDeath.c:103` · Basis: byte-verified C source
+
+### Message filters can change local action serials
+
+A disabled message is dropped before its event record is created. In local play this skips allocating the serial it would have used. In network play the handler first takes the serial from the incoming command.
+
+Machine: [Message filter mask bits](machines/ui/ui-d2-message-filter-mask.md) · Evidence: `GOLDTL 0x004c9160`, `GOLDTL 0x0057de80`, `cm_ExCreateEvent.c:41`, `cm_ExCreateEvent.c:43` · Basis: byte-verified C source
+
+### The first item valuation can differ from later calls
+
+The price routine can return a newly calculated recipe value and save a truncated version in the item prototype. Later calls use the cached units, which can produce a different price for the same item.
+
+Machine: [Object base price cache](machines/game-rules/objekt-price-cache.md) · Evidence: `GOLDTL 0x0050b980`, `eval_ObjektPreis2Credits.c:138`, `eval_ObjektPreis2Credits.c:182` · Basis: byte-verified C source
+
+### Entering a cell can create the prisoner’s figure locally
+
+If a non-player prisoner lacks a figure, opening the cell menu creates one for the scene. Closing the menu destroys the figure that this visit created and clears the link.
+
+Machine: [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) · Evidence: `GOLDTL 0x005af140`, `d2_RunKerkerZelleMenu.c:40`, `d2_RunKerkerZelleMenu.c:79` · Basis: byte-verified C source
+
+### The animated dice faces spend game random draws
+
+The dice animation draws random face icons each time it refreshes. The refresh intervals grow during the roll, and each refresh consumes draws from the game generator.
+
+Machine: [Tavern dice game display step](machines/ui/ui-d2-wirtshaus-dice-step.md) · Evidence: `GOLDTL 0x005a0a40`, `GOLDTL 0x005a0ad0`, `GOLDTL 0x005a0cd0`, `d2_ShowWirtshausDiceStep.c:41`, `d2_RenderDiceRollIcons.c:32` · Basis: byte-verified C source
+
+### Dispatching a cart can finish its previous transport order
+
+The transport cleanup helper finds the cart’s existing transport action, makes it due immediately and queues state -1 for that action.
+
+Machine: [Cart dispatch](machines/commands/cm-cart-transfer.md) · Evidence: `GOLDTL 0x005b9fb0`, `GOLDTL 0x004c5620`, `cm_CompleteAction0x0f.c:16` · Basis: byte-verified C source
 

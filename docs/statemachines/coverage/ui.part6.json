@@ -698,5 +698,17 @@
     "verdict": "machine",
     "machine": "ui-shp-create-sprite-from-surface",
     "reason": "Grabber dispatch on alpha and bit depth."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_SyncWareProduktionSlotGrid.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-produktion-stock-slot",
+    "reason": "Gold refreshes and frees production stock and cart slots."
+  },
+  {
+    "file": "src/Develop/Units/d2.v1/GOLD.d2_UpdateActiveItemSlots.c",
+    "verdict": "part-of",
+    "machine": "ui-d2-inventory-item-slot",
+    "reason": "Gold updates occupied inventory slots and their displayed counts."
   }
 ]

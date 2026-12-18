@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1429 machines, 7840 states, 16681 transitions. 5475 of 5475 source files and native functions ruled on (100.0%).
+1429 machines, 7840 states, 16681 transitions. 5473 of 5473 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
