@@ -19535,8 +19535,6 @@ measured_at = "2026-12-12T00:56:27+00:00"
 ["GOLD.0x00422ba0"]
 size = 131
 status = "EXACT"
-blocker = "Loop shape and register allocation: native 131 bytes plus 13 NOPs; current PP /O2 body 136 bytes. Quick flag sweep and bounded C/type/control-flow probes do not match; receipts .scratch/goal21/pool-iterator."
-blocker_delta = 5
 note = "Existing name and m_alloc unit placement are inferred. Complete native control-flow extent established independently; trailing NOPs are alignment. Shared no-log C compiles to 136 bytes versus native 131; this is explicitly unmatched. Native first and exit caller destinations identify this routine. The iterator is three 32-bit words; existing names and M_POOL_BLOCK fields remain reconstructed. No assembler, target-specific flags, storage or byte-match claim. M_POOL_BLOCK is an inferred canonical tag for the native16-byte block layout."
 updated_by = "test"
 updated_at = "2026-12-07T22:01:39+00:00"
@@ -151330,12 +151328,12 @@ updated_by = "verify"
 size = 170
 status = "NEAR_MATCHING"
 updated_by = "blocker"
-updated_at = "2026-12-08T01:10:16+00:00"
+updated_at = "2026-12-18T05:27:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c"
 symbol = "_ch_IsNextPathSegmentClear"
 kind = "FUNCTION"
 name = "ch_IsNextPathSegmentClear"
-blocker = "NEAR_MATCHING 150/170 obj170: count<2 cmp fixed; residual register/scheduling wall at loop entry (native ebp=stride,ebx=map,eax=pairs[0] temp vs candidate ecx=pairs base,ebx=pairs[0] temp; limit reload in ecx vs eax). 22 stmts climb+qualifiers no improving move."
+blocker = "NEAR_MATCHING 152/170 obj 170: count<2 cmp fixed; residual register/scheduling wall at loop entry (native ebp=stride,ebx=map,eax=pairs[0] temp vs candidate ecx=pairs base,ebx=pairs[0] temp; limit reload in ecx vs eax). 22 stmts climb+qualifiers no improving move."
 similarity = 95.714285
 blocker_delta = 20
 
@@ -158402,7 +158400,6 @@ file = "src/Develop/Units/d3/d3_ApplyObjectAnimation.c"
 symbol = "_d3_ApplyObjectAnimation"
 name = "d3_ApplyObjectAnimation"
 kind = "FUNCTION"
-blocker = "Application code — pending per-function decompilation"
 similarity = 99.350649
 
 [["GOLDTL.0x00412f10".status_history]]
@@ -165007,10 +165004,10 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00420210"]
 size = 791
 status = "SIZE_MISMATCH"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 blocker_delta = 2
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:12+00:00"
+updated_at = "2026-12-18T05:19:06+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
@@ -174144,13 +174141,13 @@ updated_by = "test"
 ["GOLDTL.0x004306b0"]
 size = 446
 status = "RELOC"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:30:36+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:09:45+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
 symbol = "_vfs_ReadData"
 kind = "FUNCTION"
 name = "vfs_ReadData"
-blocker = "Diff: 8/169 exact; lea folding and jump swap walls (mnemonic ratio 0.88); sizes 414/446."
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x004306b0".verification]
@@ -628012,14 +628009,14 @@ updated_by = "test"
 ["GOLDTL.0x005043d0"]
 size = 1488
 name = "gm_AllocGebaeude"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:19:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:41+00:00"
 note = "Identified building factory from native type table0x868050, gm_SearchStruct0x504100, building field/owner initialization and f3_gm:PlantMap/AHM_INFO labels. The shared server reconstruction seed compiled to1050 bytes versus the complete1488-byte native client extent; the trial is historical, not a current source-provider claim. The seed assembly is guarded by REBREW_SERVER and the client branch uses C memset. Native client code still requires real C reconstruction and original unit confirmation. Complete native inventory extent1488 includes switch regions. .scratch/goal34/tl-building-true-kuna.c and tl-building-true-dossier.json"
 file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 symbol = "_gm_AllocGebaeude"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Close-push body kept at 219/1488, obj 1398, frame now 0x71c (type and comp widened to int give the 7th scalar). Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Remaining 90 bytes are the client-only statements not yet transcribed (attested strings AHM_INFO, f3_gm:PlantMap and the msg-buffer paths)."
+blocker = "Close-push body measures 531/1488, obj 1490, frame now 0x71c (type and comp widened to int give the 7th scalar). Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Earlier note (at obj 1398): the client-only statements not yet transcribed were (attested strings AHM_INFO, f3_gm:PlantMap and the msg-buffer paths)."
 blocker_delta = 90
 similarity = 71.224489
 
@@ -632042,7 +632039,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-02T17:35:18+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x004eab40".verification]
@@ -633772,10 +633768,10 @@ name = "d2_RenderMarkupText"
 file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 symbol = "_d2_RenderMarkupText"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:44+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Full body reconstructed from the native listing (frame 0x6f8, saved esi/edi at entry with ebx sunk to its first use): bounds and pen setup, the %/$ markup loop with all 20 switch cases plus default, the plain-text wrap path (bufA/bufC/bufE staging, backward '~'/'-' break search, run-table append), the object overlap scan and the closing box/measure tail. Instruction-level alignment is 1:1 (1884 vs 1884, 1859 structural), but only 21 instructions are byte-exact: 943/6080 bytes equal, object 6016 vs 6080. Residual is register allocation and stack-slot assignment, not statement order - the reference keeps slot in esi, the zero constant in edi and penX in a late-pushed ebx, while this source gets slot in ebx and the zero in esi, and its scalar slots sit 4 bytes high (frame 0x6f4 before locals are forced). Evidence: .scratch/g46c5a0/ (asm.json, blocks.txt, listing.txt, t5.json, rebrew diff d.json)."
+blocker = "Full body reconstructed from the native listing (frame 0x6f8, saved esi/edi at entry with ebx sunk to its first use): bounds and pen setup, the %/$ markup loop with all 20 switch cases plus default, the plain-text wrap path (bufA/bufC/bufE staging, backward '~'/'-' break search, run-table append), the object overlap scan and the closing box/measure tail. Instruction-level alignment is 1:1 (1884 vs 1884, 1859 structural), but only 21 instructions are byte-exact: 389/6080 bytes equal, object 6176 vs 6080 (rebrew test 2026-12-18; the 943/6016 figures were from an earlier build). Residual is register allocation and stack-slot assignment, not statement order - the reference keeps slot in esi, the zero constant in edi and penX in a late-pushed ebx, while this source gets slot in ebx and the zero in esi, and its scalar slots sit 4 bytes high (frame 0x6f4 before locals are forced). Evidence: .scratch/g46c5a0/ (asm.json, blocks.txt, listing.txt, t5.json, rebrew diff d.json)."
 blocker_delta = 943
 similarity = 41.06583
 
@@ -635858,13 +635854,13 @@ updated_by = "test"
 size = 1223
 note = "Goal70 native-only role mapping: Universe state selection and save/restore. Rejects signed indices >=64, short-circuits the same current index, snapshots current universe lists/terrain/render state into the indexed row, restores the selected row and global pointer/index, and updates camera/shadow/cache state. Negative indices are not rejected by the entry guard; no lower-bound validation is invented. Original function identifier and source-unit placement remain unresolved; retain the address placeholder. Complete executable extent 1223 bytes, inventory span 1232 bytes; trailing alignment is separate. Native role and decoded initializer call destinations support Gold 0x4478e0 (1400 executable bytes), not a shared compiled body, complete operand proof or selected provider. The cached 7,102,296-signature scan includes DirectX signatures and has no hit at this entry; a miss is inconclusive and library origin remains unresolved. No C source, original prototype, comparison status, allocation owner, library classification or raw-link provider is registered. Evidence .scratch/goal70/no-source-resources/manifest.json and REPORT.md."
 name = "d3_SelectSceneContext"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:09:53+00:00"
 file = "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c"
 symbol = "_d3_SelectSceneContext"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 76.282051
 
 ["GOLDTL.0x004432d0".verification]
@@ -642181,10 +642177,10 @@ file = "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c"
 symbol = "_tr_FreeStartupBuffer"
 name = "tr_FreeStartupBuffer"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-13T23:35:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:09:57+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
@@ -644939,7 +644935,6 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:01:48+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x0042e120".verification]
@@ -647346,10 +647341,10 @@ file = "src/Develop/DieGildeAddOn/game/ch_AssertValidCharacterSlot.c"
 symbol = "_ch_AssertValidCharacterSlot"
 name = "ch_AssertValidCharacterSlot"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:46:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:05+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x004e7310".verification]
@@ -649803,7 +649798,6 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-12-06T09:01:25+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x0042e180".verification]
@@ -652122,10 +652116,10 @@ file = "src/Develop/Units/d2.v1/d2_EvictOldestActionPopupSlot.c"
 symbol = "_d2_EvictOldestActionPopupSlot"
 name = "d2_EvictOldestActionPopupSlot"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:13+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x005455b0".verification]
@@ -652251,8 +652245,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-11-30T09:34:51+00:00"
 status = "RELOC"
-blocker = "Load scheduling / truncation shape, not logic. Reference: mov edx,[esp+0x18] (t.d); push esi; mov esi,[esp+0x18] (t.c); sub edx,esi; inc; call gm_RandomMod; add eax,esi. Second window: mov edx,[esp+0xe] (DWORD at t.hi, unaligned) and mov esi,[esp+0xc] (DWORD at t.lo) cached in ESI across the third gm_RandomMod; the 4th arg is the call expression inline (short)(gm_RandomMod(t.hi-t.lo+1)+t.lo) and the 8-arg fcn_004c4fc0 args are pushed as (char)g,0,(char)v,-1,s,-1,-1,0x13. Tried and rejected: separate int c/lo locals with inline 4th arg (191 B, 67 matches, drops edi but MSVC loads c into eax then mov esi,eax and movsx for lo); direct t.c/t.hi/t.lo field reads (194 B, 68); TierInfo* indirection (208); nested-block initializers (208, reintroduces edi); dword type-pun for t.lo (190 B, 66); split r statement (191). Best body remains the separate-local form at 86/189, one byte over target 188: MSVC will not CSE the direct field read across gm_RandomMod nor load t.c straight into ESI when the value is a separate int local."
-blocker_delta = 103
 similarity = 100.0
 
 ["GOLDTL.0x004e9730".verification]
@@ -652486,10 +652478,10 @@ file = "src/Develop/Units/d3/d3snd_TrackQueuedVoice.c"
 symbol = "_d3snd_TrackQueuedVoice"
 name = "d3snd_TrackQueuedVoice"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:22+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 98.529411
 
 ["GOLDTL.0x004c0a80".verification]
@@ -653757,10 +653749,10 @@ file = "src/Develop/Units/m_alloc/ch_ValidateActorPtrs.c"
 symbol = "_ch_ValidateActorPtrs"
 name = "ch_ValidateActorPtrs"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:26+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x0042e260".verification]
@@ -654408,7 +654400,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-11-29T14:36:00+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x004e97f0".verification]
@@ -656095,10 +656086,10 @@ file = "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c"
 symbol = "_d3_CreateParticleEmitter"
 name = "d3_CreateParticleEmitter"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:34+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 96.969696
 
 ["GOLDTL.0x00454460".verification]
@@ -656802,7 +656793,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-03T23:36:11+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x0042f010".verification]
@@ -657007,10 +656997,10 @@ file = "src/Develop/Units/d2.v1/d2_CreateActionPopupSlot.c"
 symbol = "_d2_CreateActionPopupSlot"
 name = "d2_CreateActionPopupSlot"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:43+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 96.703296
 
 ["GOLDTL.0x00545670".verification]
@@ -657164,10 +657154,10 @@ file = "src/Develop/Units/m_alloc/sbs_CreateSet.c"
 symbol = "_sbs_CreateSet"
 name = "sbs_CreateSet"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-16T10:00:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:47+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 99.029126
 
 ["GOLDTL.0x00423e10".verification]
@@ -657722,10 +657712,10 @@ file = "src/Develop/DieGildeAddOn/game/evt_AllocateLocalVariable.c"
 symbol = "_evt_AllocateLocalVariable"
 name = "evt_AllocateLocalVariable"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:50+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 97.979797
 
 ["GOLDTL.0x00425ec0".verification]
@@ -658122,10 +658112,10 @@ file = "src/Develop/Units/d2.v1/d2_CloseActionPopup.c"
 symbol = "_d2_CloseActionPopup"
 name = "d2_CloseActionPopup"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:10:54+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x00545780".verification]
@@ -663707,7 +663697,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-11-30T23:02:24+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 99.212598
 
 ["GOLDTL.0x00424420".verification]
@@ -664564,7 +664553,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-16T12:06:45+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x00496e60".verification]
@@ -665073,7 +665061,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-16T09:52:48+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 99.285714
 
 ["GOLDTL.0x00424270".verification]
@@ -665304,9 +665291,9 @@ symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:08+00:00"
+updated_at = "2026-12-18T05:19:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if."
+blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if. Rechecked under msvc-6.0-sp5-pp (rebrew test): current source 437/425; default: break gives NEAR_MATCHING 424/425 but native's ja and the default table entry both go to the return-0 block at 0x448baf, so unknown keys must not reach the tail; goto tail inside case 0x30, goto from both cases, case 0x1f first (429), default after 0x30, default: goto out, an early return and an extra return-0 case (441) do not help."
 similarity = 80.985915
 blocker_delta = 12
 
@@ -667120,7 +667107,6 @@ kind = "FUNCTION"
 updated_by = "rename"
 updated_at = "2026-12-07T00:58:25+00:00"
 status = "EXACT"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x0042f240".verification]
@@ -667468,10 +667454,10 @@ file = "src/Develop/Units/d3/d3_AnimateObjectToTransform.c"
 symbol = "_d3_AnimateObjectToTransform"
 name = "d3_AnimateObjectToTransform"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-10T17:55:16+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:14+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 97.183098
 
 ["GOLDTL.0x00412b10".verification]
@@ -668414,10 +668400,10 @@ file = "src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c"
 symbol = "_hst_ParseText_Real"
 name = "hst_ParseText_Real"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:18+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 97.142857
 
 ["GOLDTL.0x004b2e20".verification]
@@ -670729,10 +670715,10 @@ file = "src/Develop/DieGildeAddOn/game/hst_ParseCommandline_1st_Pass.c"
 symbol = "_hst_ParseText_Fake_1st_Pass"
 name = "hst_ParseText_Fake_1st_Pass"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-07T19:50:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:21+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 96.938775
 
 ["GOLDTL.0x004b20e0".verification]
@@ -671160,7 +671146,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-11-30T10:26:06+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 91.566265
 
 ["GOLDTL.0x00506ab0".verification]
@@ -672141,10 +672126,10 @@ file = "src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c"
 symbol = "_d2_ConvertShapeBankTo16"
 name = "d2_ConvertShapeBankTo16"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:47:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 428/464; 6 structural + 21 register-only. Registers ecx/esi/edx/si homing is swapped from target (target size in ecx, total in esi, dl for byte flags; ours esi/ecx/edx). Four declaration-order permutations measured 428/428/427/428: allocator wall."
+blocker = "NEAR 442/464; 6 structural + 21 register-only. Registers ecx/esi/edx/si homing is swapped from target (target size in ecx, total in esi, dl for byte flags; ours esi/ecx/edx). Four declaration-order permutations measured 428/428/427/428 at the time: allocator wall."
 blocker_delta = 36
 similarity = 89.502762
 
@@ -672535,10 +672520,10 @@ file = "src/Develop/Units/d3/d3_RebuildFloorMeshes.c"
 symbol = "_d3_RebuildFloorMeshes"
 name = "d3_RebuildFloorMeshes"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:28+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x0043b990".verification]
@@ -678160,10 +678145,10 @@ file = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
 symbol = "_evt_ParseVarDecl"
 name = "evt_ParseVarDecl"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:31+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 100.0
 
 ["GOLDTL.0x00427830".verification]
@@ -679128,10 +679113,10 @@ file = "src/Develop/Units/d3/d3_ResetRenderStates.c"
 symbol = "_d3_ResetRenderStates"
 name = "d3_ResetRenderStates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:35+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 99.628252
 
 ["GOLDTL.0x00436aa0".verification]
@@ -680299,7 +680284,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-02T08:09:48+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x004ea620".verification]
@@ -681110,7 +681094,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-02T17:26:24+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x004e8360".verification]
@@ -681373,10 +681356,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_AdvanceTitle.c"
 symbol = "_gm_AdvanceTitle"
 name = "gm_AdvanceTitle"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-28T14:55:16+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:46+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 96.108949
 
 ["GOLDTL.0x004f6d60".verification]
@@ -681796,7 +681779,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-13T12:37:02+00:00"
 status = "RELOC"
-blocker = "598/947: native frame 0x17f8 needs 8 bytes at ebp-0x24..-0x1d that no instruction accesses (frame unreachable from evidenced C, 0x17f4); remaining delta is allocator scheduling at offset 164 hoisted xor and epilogue order"
 similarity = 100.0
 
 ["GOLDTL.0x004b3010".verification]
@@ -683114,10 +683096,10 @@ file = "src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c"
 symbol = "_d2_OpenFriedhofFogDialog"
 name = "d2_OpenFriedhofFogDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-08T20:38:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:53+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 98.269896
 
 ["GOLDTL.0x0058dbe0".verification]
@@ -684921,10 +684903,10 @@ file = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
 symbol = "_d3_CreateGraphicsDevice"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs assembly (not permitted); 124/1031 at extent 1031. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
 similarity = 67.567567
 
 ["GOLDTL.0x0041a970".verification]
@@ -686795,10 +686777,10 @@ file = "src/Develop/Units/d3/d3sm_BuildFromTerrain.c"
 symbol = "_d3sm_BuildFromTerrain"
 name = "d3sm_BuildFromTerrain"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): body now 1304/1388 (was 465), 29 matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
+blocker = "multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): object 1389/1388, 58 bytes matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
 blocker_delta = 84
 similarity = 36.196319
 
@@ -689370,10 +689352,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c"
 symbol = "_he_RunUpgradeDummy"
 name = "he_RunUpgradeDummy"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-28T14:54:28+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:11:57+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 96.721311
 
 ["GOLDTL.0x0055c270".verification]
@@ -690770,10 +690752,10 @@ file = "src/Develop/Units/d2.v1/d2_CreateCannonControls.c"
 symbol = "_d2_CreateCannonControls"
 name = "d2_CreateCannonControls"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-18T02:42:31+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:56+00:00"
 status = "NEAR_MATCHING"
-blocker = "4 bytes short (1307/1311). At both d2_PositionControl calls native indexes d2_WindowElementIdView and d2_Windows+4 by SIB (id*243 in edx, lea eax,[edx*4+d2_Windows]); every tried spelling (int index, D2_WIN pointer, char offset, separate int[] view) CSEs id*4 into shl eax,2. The second weather gauge also flushes add esp,0x3c before the call where the candidate defers it"
+blocker = "NEAR_MATCHING 1253/1311, object 1311. At both d2_PositionControl calls native indexes d2_WindowElementIdView and d2_Windows+4 by SIB (id*243 in edx, lea eax,[edx*4+d2_Windows]); every tried spelling (int index, D2_WIN pointer, char offset, separate int[] view) CSEs id*4 into shl eax,2. The second weather gauge also flushes add esp,0x3c before the call where the candidate defers it"
 similarity = 96.551724
 blocker_delta = 4
 
@@ -694541,10 +694523,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 symbol = "_ai_StartBetriebBauen"
 name = "ai_StartBetriebBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "AI action selector; SIZE_MISMATCH 143/1558, object 1565B (+7). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
+blocker = "AI action selector; SIZE_MISMATCH 313/1558, object 1562B (+4). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
 similarity = 65.225563
 
 ["GOLDTL.0x00498670".verification]
@@ -694637,10 +694619,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c"
 symbol = "_d2_UpdateSelectionPanels"
 name = "d2_UpdateSelectionPanels"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:46:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:02+00:00"
 status = "NEAR_MATCHING"
-blocker = "Partial reconstruction kept (no STUB): SIZE_MISMATCH 29/1574, obj 487. Recovered from the native body: the g_6a25b4/-1 and g_774964 guard, the fcn_00502cd0(sel+0x5d,2,6,0/42) prefetch, fcn_00472640(g_6a25e4,1), and the g_7e46ac&0x2000 dispatch heads including fcn_0057ec20/fcn_0057e880/fcn_005cd440, fcn_00504bd0 kind test with the 0x868050 type probe, fcn_005ba910/fcn_00525ef0, and fcn_00506380/fcn_005c49e0/fcn_005c3f10. Remaining: the fcn_00472640 candidate-list loop at 0x6a25c4..0x6a25d4, the 0x52ea30 group (fcn_0046b2b0 teardown, fcn_004bfe00, fcn_0046f2c0, fcn_0046f7e0/0x46f740 slot build, fcn_0050df70 + fcn_0064d41a text, fcn_00529800 list, 0x5a2524 message paths, 0x402a00/0x4025xx, the 0x64d41a dialog rows), i.e. the whole lower half of the native body."
+blocker = "NEAR_MATCHING 1260/1574, obj 1574; the recovery notes below are from the earlier partial body (29/1574, obj 487). Recovered from the native body: the g_6a25b4/-1 and g_774964 guard, the fcn_00502cd0(sel+0x5d,2,6,0/42) prefetch, fcn_00472640(g_6a25e4,1), and the g_7e46ac&0x2000 dispatch heads including fcn_0057ec20/fcn_0057e880/fcn_005cd440, fcn_00504bd0 kind test with the 0x868050 type probe, fcn_005ba910/fcn_00525ef0, and fcn_00506380/fcn_005c49e0/fcn_005c3f10. Remaining: the fcn_00472640 candidate-list loop at 0x6a25c4..0x6a25d4, the 0x52ea30 group (fcn_0046b2b0 teardown, fcn_004bfe00, fcn_0046f2c0, fcn_0046f7e0/0x46f740 slot build, fcn_0050df70 + fcn_0064d41a text, fcn_00529800 list, 0x5a2524 message paths, 0x402a00/0x4025xx, the 0x64d41a dialog rows), i.e. the whole lower half of the native body."
 blocker_delta = 1545
 similarity = 96.551724
 
@@ -697767,9 +697749,9 @@ symbol = "_he_RunSchutzgeld"
 name = "he_RunSchutzgeld"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-08T15:11:23+00:00"
+updated_at = "2026-12-18T05:28:05+00:00"
 status = "NEAR_MATCHING"
-blocker = "4 structural in case 2 msg fill: native loads ecx=[ebp+1] seed then eax=[edx+owner] id, stores to [esp+0x20]/[esp+0x1c]; candidate reversed. Swapping msg.id/msg.seed statements measured 1952/1992 both targets, no improvement; MSVC6 reorders loads by address expression"
+blocker = "NEAR_MATCHING 1982/1992. 4 structural in case 2 msg fill: native loads ecx=[ebp+1] seed then eax=[edx+owner] id, stores to [esp+0x20]/[esp+0x1c]; candidate reversed. Swapping msg.id/msg.seed statements measured 1952/1992 both targets, no improvement; MSVC6 reorders loads by address expression"
 similarity = 98.045879
 
 ["GOLDTL.0x00553490".verification]
@@ -697969,10 +697951,10 @@ file = "src/Develop/Units/d2.v1/main_Menue.c"
 symbol = "_main_Menue"
 name = "main_Menue"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-04T03:04:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:00+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 93.979933
 
 ["GOLDTL.0x0053a400".verification]
@@ -698729,7 +698711,6 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-02T17:45:27+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLDTL.0x004eba60".verification]
@@ -700691,10 +700672,10 @@ file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 symbol = "_d2_RunNetLobbySetup"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:08+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2593/2584."
+blocker = "Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2613/2584, 206 bytes matched."
 blocker_delta = 9
 similarity = 71.341874
 
@@ -701711,10 +701692,10 @@ file = "src/Develop/Units/d3/d3_AddFLChunk.c"
 symbol = "_d3_AddFLChunk"
 name = "d3_AddFLChunk"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:12+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 blocker_delta = 2991
 similarity = 59.275053
 
@@ -743274,7 +743255,6 @@ name = "amt_ReleaseEntityOffices"
 kind = "FUNCTION"
 updated_by = "rename"
 updated_at = "2026-12-17T02:43:59+00:00"
-blocker = "Application code — pending per-function decompilation"
 status = "RELOC"
 similarity = 100.0
 
@@ -744446,14 +744426,14 @@ symbol = "_TakeObjectLeft"
 kind = "FUNCTION"
 ["GOLD.0x00417650"]
 size = 154
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:11+00:00"
 file = "src/Develop/Units/d3/d3snd_InitSoundSources.c"
 name = "d3snd_InitSoundSources"
 symbol = "_d3snd_InitSoundSources"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 98.214285
 
 ["GOLD.0x00417650".verification]
@@ -748612,14 +748592,14 @@ updated_by = "test"
 ["GOLD.0x005d3b50"]
 size = 161
 updated_by = "blocker"
-updated_at = "2026-12-18T03:38:45+00:00"
+updated_at = "2026-12-18T05:28:15+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.230769
-blocker = "NEAR 104/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
+blocker = "NEAR 105/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLD.0x005d3b50".verification]
 source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
@@ -752801,10 +752781,10 @@ new_status = "RELOC"
 changed_at = "2026-12-06T16:36:42.519596+00:00"
 updated_by = "test"
 ["GOLD.0x0053d890"]
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code \u2014 pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 size = 191
-updated_by = "test"
-updated_at = "2026-12-18T00:06:52+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:15+00:00"
 file = "src/Develop/Units/d2.v1/d2_EvictOldestActionPopupSlot.c"
 name = "d2_EvictOldestActionPopupSlot"
 symbol = "_d2_EvictOldestActionPopupSlot"
@@ -759497,15 +759477,15 @@ symbol = "_main_LoadCitySelectionScene"
 kind = "FUNCTION"
 ["GOLD.0x0045d870"]
 size = 218
-updated_by = "test"
-updated_at = "2026-12-10T15:55:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:18+00:00"
 file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 name = "d3_AddSkyLayer"
 symbol = "_d3_AddSkyLayer"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.041095
-blocker = "Exact size 218B (15/218 matched, 51 pairs); register allocation order (ebx/ebp/esi/edi) and early-exit layout differ under MSVC 6 /O2."
+blocker = "Exact size 218B (217/218 matched); register allocation order (ebx/ebp/esi/edi) and early-exit layout differ under MSVC 6 /O2."
 
 ["GOLD.0x0045d870".verification]
 source_hash = "f03d9b75bfc9852d08294d79c6f16913863dfaa36ab539103f9d1604712868a0"
@@ -767580,9 +767560,9 @@ file = "src/Develop/Units/d3/d3_ResetFloorTileCache.c"
 symbol = "_d3_ResetFloorTileCache"
 name = "d3_ResetFloorTileCache"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
-blocker = "Application code — pending per-function decompilation"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:19+00:00"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
 
@@ -768336,14 +768316,14 @@ symbol = "_d2_LayoutFavorCandidateList"
 kind = "FUNCTION"
 ["GOLD.0x0040b2f0"]
 size = 264
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:22+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_CreateAction.c"
 name = "ch_CreateAction"
 symbol = "_ch_CreateAction"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 similarity = 95.145631
 
 ["GOLD.0x0040b2f0".verification]
@@ -768943,15 +768923,15 @@ symbol = "_rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
 ["GOLD.0x004205c0"]
 size = 268
-updated_by = "test"
-updated_at = "2026-12-17T15:50:47+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:21+00:00"
 file = "src/Develop/Units/d3/d3_ConvertSurfaceFormat.c"
 name = "d3_ConvertSurfaceFormat"
 symbol = "_d3_ConvertSurfaceFormat"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.198198
-blocker = "body not yet reconstructed: the bound C covers 1/268 bytes of the native function (rebrew diff); first missing: mov ebp, esp"
+blocker = "NEAR_MATCHING 260/268, object 268 (rebrew test 2026-12-18): the body is reconstructed; the old 1/268 'not yet reconstructed' note predates it"
 
 ["GOLD.0x004205c0".verification]
 source_hash = "1b8871b18cedfbeb2af056ffc0652bbda52445a05f1483e0415835a7e8a3629a"
@@ -769153,7 +769133,6 @@ name = "vfs_FindPathNode"
 symbol = "_vfs_FindPathNode"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 100.0
 
 ["GOLD.0x0042f7e0".verification]
@@ -781958,14 +781937,14 @@ changed_at = "2026-12-13T12:31:53.336499+00:00"
 updated_by = "test"
 ["GOLD.0x00439870"]
 size = 366
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:29+00:00"
 file = "src/Develop/Units/d3/d3_UpdateObjectCameraTransform.c"
 name = "d3_UpdateObjectCameraTransform"
 symbol = "_d3_UpdateObjectCameraTransform"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 100.0
 
 ["GOLD.0x00439870".verification]
@@ -789554,14 +789533,14 @@ symbol = "_gm_ApplyRandomAffliction"
 kind = "FUNCTION"
 ["GOLD.0x00411960"]
 size = 407
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:32+00:00"
 file = "src/Develop/Units/d3/d3_AttachObjectAnim.c"
 name = "d3_AttachObjectAnim"
 symbol = "_d3_AttachObjectAnim"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 99.350649
 
 ["GOLD.0x00411960".verification]
@@ -794107,14 +794086,14 @@ changed_at = "2026-12-10T17:48:28.285866+00:00"
 updated_by = "test"
 ["GOLD.0x00430bd0"]
 size = 446
-updated_by = "rehome"
-updated_at = "2026-11-28T11:49:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:36+00:00"
 file = "src/Develop/Units/vfs/vfs.c"
 name = "vfs_ReadData"
 symbol = "_vfs_ReadData"
 kind = "FUNCTION"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 100.0
 
 ["GOLD.0x00430bd0".verification]
@@ -799572,14 +799551,14 @@ updated_by = "test"
 ["GOLD.0x004437f0"]
 size = 494
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:41+00:00"
+updated_at = "2026-12-18T05:28:24+00:00"
 file = "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c"
 name = "d3_UpdateFloorChunkLods"
 symbol = "_d3_UpdateFloorChunkLods"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 2.380952
-blocker = "body not yet reconstructed: the bound C covers 3/494 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 45/494, object 490 (rebrew test 2026-12-18); the stored STUB status and the old 3/494 stub figure predate it"
 
 ["GOLD.0x004437f0".verification]
 source_hash = "e4fd1cd9a7e96291adadde3f48f54fc25f26b3fac883ae51b8381b3c72501e6f"
@@ -825824,15 +825803,15 @@ symbol = "_ai_SelectZunftPrivilegeGroup"
 kind = "FUNCTION"
 ["GOLD.0x0043d180"]
 size = 688
-updated_by = "test"
-updated_at = "2026-12-17T15:40:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:40+00:00"
 file = "src/Develop/Units/d3/d3_CloneObject.c"
 name = "d3_CloneObject"
 symbol = "_d3_CloneObject"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 100.0
-blocker = "SIZE_MISMATCH. The __asm block is original assembly: Gold native 0x43d2d6..0x43d2f2 is the fixed-EBX copy core (lea ecx,[edi+edi*2]; and ecx,3; sub ebx,ecx; rep movsb; and ebx,3; shr ecx,2; rep movsd), as in the TL twin 0x43a140, which MSVC 6 does not emit for memcpy; checked with rebrew binary asm show. Evidence cannot be attached with document-assembly while this file holds a separate Gold-only definition of d3_CloneObject beside the shared one."
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 
 ["GOLD.0x0043d180".verification]
 source_hash = "37d5b52cbb4345fadf0c108b39909c3cf03a1140967685c5e360beda7b87acae"
@@ -829907,15 +829886,15 @@ symbol = "_he_RunOfficeAudit"
 kind = "FUNCTION"
 ["GOLD.0x0049a090"]
 size = 496
-updated_by = "test"
-updated_at = "2026-12-11T23:53:44+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RunBuergerrecht.c"
 name = "ai_RunBuergerrecht"
 symbol = "_ai_RunBuergerrecht"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 97.350993
-blocker = "GOLD twin of GOLDTL 0x499ad0 (RELOC 496/496 at entry, 147 pairs); GOLD inventory extent 736B swallows ai_StartApsSparen (227B) + cm_RunApsSparen (6B) and needs lead extent split; inline __asm block is shared from reviewed GOLDTL/GOLDDETL source."
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 
 ["GOLD.0x0049a090".verification]
 source_hash = "49710474190c7c167cf8ab542da5005249eb8fb1080d29700aedd53b73486885"
@@ -834137,14 +834116,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478cb0"]
 size = 754
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:56+00:00"
+updated_at = "2026-12-18T05:28:27+00:00"
 file = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
 name = "gfx_CreateSurface"
 symbol = "_gfx_CreateSurface"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 1.785714
-blocker = "body not yet reconstructed: the bound C covers 3/754 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 41/754, object 771 (rebrew test 2026-12-18); the stored STUB status and the old 3/754 stub figure predate it"
 
 ["GOLD.0x00478cb0".verification]
 source_hash = "136c29b06ef5e52728c716baa63c28cc67e0b96b1e30aba5247a8a0f38c8ef4c"
@@ -835762,10 +835741,10 @@ name = "he_InitSpionage"
 symbol = "_he_InitSpionage"
 kind = "FUNCTION"
 ["GOLD.0x00428fa0"]
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code \u2014 pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 size = 783
-updated_by = "test"
-updated_at = "2026-12-18T00:20:36+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:46+00:00"
 file = "src/Develop/Units/m_alloc/evt_ParseVarDecl.c"
 name = "evt_ParseVarDecl"
 symbol = "_evt_ParseVarDecl"
@@ -835973,14 +835952,14 @@ measured_at = "2026-10-22T08:36:01+00:00"
 ["GOLD.0x00423e80"]
 size = 791
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:17+00:00"
+updated_at = "2026-12-18T05:19:12+00:00"
 file = "src/Develop/Units/Msx/msx_UpdateTracks.c"
 name = "msx_UpdateTracks"
 symbol = "_msx_UpdateTracks"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 68.924302
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 
 ["GOLD.0x00423e80".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -848256,14 +848235,14 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x004550d0"]
 size = 974
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:59+00:00"
+updated_at = "2026-12-18T05:28:30+00:00"
 file = "src/Develop/Units/d3/d3_RenderMirroredObject.c"
 name = "d3_RenderMirroredObject"
 symbol = "_d3_RenderMirroredObject"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.6688963210702341
-blocker = "body not yet reconstructed: the bound C covers 3/974 bytes of the native function (rebrew diff); first missing: sub esp, 0x10"
+blocker = "body compiles: SIZE_MISMATCH 41/974, object 901 (rebrew test 2026-12-18); the stored STUB status and the old 3/974 stub figure predate it"
 
 ["GOLD.0x004550d0".verification]
 source_hash = "316822971773f5abb87038c334a01fe52f762e7e57a506159db9aa0d617eff88"
@@ -848597,15 +848576,15 @@ changed_at = "2026-12-17T15:43:45.643401+00:00"
 updated_by = "test"
 ["GOLD.0x00585640"]
 size = 975
-updated_by = "test"
-updated_at = "2026-12-11T23:57:42+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:50+00:00"
 file = "src/Develop/Units/d2.v1/d2_OpenFriedhofFogDialog.c"
 name = "d2_OpenFriedhofFogDialog"
 symbol = "_d2_OpenFriedhofFogDialog"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 98.269896
-blocker = "inline-asm block inherited from GOLDTL twin — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 
 ["GOLD.0x00585640".verification]
 source_hash = "7e52410b4c418cf704af33f0dff5fa317592494f680f288767852151192a178b"
@@ -862173,14 +862152,14 @@ kind = "FUNCTION"
 ["GOLD.0x005229f0"]
 size = 1295
 updated_by = "blocker"
-updated_at = "2026-12-03T00:28:25+00:00"
+updated_at = "2026-12-18T05:28:33+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c"
 name = "d2_UpdateBuildingGroundplan"
 symbol = "_d2_UpdateBuildingGroundplan"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 81.27294981640148
-blocker = "Unmodified shared d2_UpdateBuildingGroundplan (1295/1295 exact size, 332 aligned pairs, 0.813 sim; remaining byte diffs are GOLD-specific data addresses / minor scheduling)"
+blocker = "Unmodified shared d2_UpdateBuildingGroundplan: SIZE_MISMATCH 229/1295, object 1299 (rebrew test 2026-12-18); residual includes GOLD-specific data addresses"
 
 ["GOLD.0x005229f0".verification]
 source_hash = "66037aa784274550f7b18770a28590f5530737258b54733954361046af006ed6"
@@ -865764,14 +865743,14 @@ updated_by = "test"
 ["GOLD.0x004fec10"]
 size = 1407
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:05+00:00"
+updated_at = "2026-12-18T05:28:36+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
 name = "gm_UpdateCityMarketStock"
 symbol = "_gm_UpdateCityMarketStock"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.8948545861297539
-blocker = "body not yet reconstructed: the bound C covers 3/1407 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 107/1407, object 1507 (rebrew test 2026-12-18); the stored STUB status and the old 3/1407 stub figure predate it"
 
 ["GOLD.0x004fec10".verification]
 source_hash = "3c4dd11edd595c5cde2fd275929582aacca61c2980b14f002aa652277763943a"
@@ -881395,14 +881374,14 @@ updated_by = "test"
 ["GOLD.0x005540e0"]
 size = 1168
 updated_by = "blocker"
-updated_at = "2026-12-04T08:58:05+00:00"
+updated_at = "2026-12-18T05:12:53+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunUpgradeDummy.c"
 name = "he_RunUpgradeDummy"
 symbol = "_he_RunUpgradeDummy"
 kind = "FUNCTION"
 status = "RELOC"
 similarity = 96.721311
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 
 ["GOLD.0x005540e0".verification]
 source_hash = "d7972489889cee2f2b2d23909c1c34599da2d1ee3b782c2ab82c269b0cd31574"
@@ -882625,14 +882604,14 @@ kind = "LIBRARY"
 ["GOLD.0x0058a1e0"]
 size = 2595
 updated_by = "blocker"
-updated_at = "2026-12-03T09:00:50+00:00"
+updated_at = "2026-12-18T05:28:45+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 name = "d2_RunNetLobbySetup"
 symbol = "_d2_RunNetLobbySetup"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 69.576897
-blocker = "Whole body transcribed (GOLD twin of GOLDTL.0x005926f0; reviewed inline __asm fill core from native 00592719..00592731); residual codegen shaping, obj 2606/2595, 517/2595B matched, 520 aligned pairs."
+blocker = "Whole body transcribed (GOLD twin of GOLDTL.0x005926f0; reviewed inline __asm fill core from native 00592719..00592731); residual codegen shaping, obj 2613/2595, 364/2595B matched (rebrew test 2026-12-18)."
 
 ["GOLD.0x0058a1e0".verification]
 source_hash = "7e0633fcc9344f29e49258b871754011b96bef56ef22d5aa1dc0dffa7e44e517"
@@ -885648,10 +885627,10 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T18:58:17.532609+00:00"
 updated_by = "test"
 ["GOLD.0x00451240"]
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "This row measures SIZE_MISMATCH 470/3117, object 2952 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0044fc70 blocker of the same definition applies: 426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 size = 3117
-updated_by = "rehome"
-updated_at = "2026-12-17T23:57:05+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:48+00:00"
 file = "src/Develop/Units/d3/d3_AddFLChunk.c"
 name = "d3_AddFLChunk"
 symbol = "_d3_AddFLChunk"
@@ -889019,14 +888998,14 @@ kind = "FUNCTION"
 ["GOLD.0x004439e0"]
 size = 10143
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:17+00:00"
+updated_at = "2026-12-18T05:28:39+00:00"
 file = "src/Develop/Units/d3/d3_RenderFloor.c"
 name = "d3_RenderFloor"
 symbol = "_d3_RenderFloor"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.141944
-blocker = "body not yet reconstructed: the bound C covers 3/10143 bytes of the native function (rebrew diff); first missing: sub esp, 0x150"
+blocker = "body compiles: SIZE_MISMATCH 118/10143, object 2027 (rebrew test 2026-12-18); most of the native body is not transcribed; the stored STUB status and the old 3/10143 stub figure predate it"
 
 ["GOLD.0x004439e0".verification]
 source_hash = "5738a1bd4e775ec51ac2f7fc30d2c412366403b5cc43da43a8542712bb8d0d1b"
@@ -889249,10 +889228,10 @@ file = "src/Develop/Units/m_alloc/d3snd_InitSources.c"
 name = "d3snd_InitSources"
 symbol = "_d3snd_InitSources"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:56+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 98.214285
 
 ["GOLDTL.0x00418bc0".verification]
@@ -892174,10 +892153,10 @@ file = "src/Develop/Units/d2.v1/d2_RunDunkleEckeOwnerDialog.c"
 name = "d2_RunDunkleEckeOwnerDialog"
 symbol = "_d2_RunDunkleEckeOwnerDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-01T01:02:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:12:59+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 similarity = 97.972972
 
 ["GOLDTL.0x005a2580".verification]
@@ -892228,7 +892207,6 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-12-02T08:42:26+00:00"
 status = "RELOC"
-blocker = "Application code — pending per-function decompilation"
 similarity = 93.700787
 
 ["GOLDTL.0x005a2db0".verification]
@@ -908863,14 +908841,14 @@ name = "init_block"
 ["GOLD.0x0046f190"]
 size = 1690
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:20+00:00"
+updated_at = "2026-12-18T05:28:42+00:00"
 file = "src/Develop/Units/d2.v1/d2_RenderWrappedText.c"
 name = "d2_RenderWrappedText"
 symbol = "_d2_RenderWrappedText"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.7722
-blocker = "body not yet reconstructed: the bound C covers 3/1690 bytes of the native function (rebrew diff); first missing: push ebx"
+blocker = "body compiles: SIZE_MISMATCH 48/1690, object 1237 (rebrew test 2026-12-18); the stored STUB status and the old 3/1690 stub figure predate it"
 
 [["GOLD.0x0046f190".binding_history]]
 action = "retire"
@@ -916443,10 +916421,10 @@ file = "src/Develop/Units/d3/d3_BuildStockObjectMesh.c"
 symbol = "_d3_BuildStockObjectMesh"
 name = "d3_BuildStockObjectMesh"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:06+00:00"
 status = "RELOC"
-blocker = "Real partial body written from the 827-byte disassembly; measured SIZE_MISMATCH 27/827, obj 326. Recovered: fcn_00601a9b(index_count, 3*count, 0x110, 0x112, g_6b5de0, &arg) then the vertex upload fcn_0041db70(count*0xc,\"d3io:StockObjectVertices\") into +0x27c with the 3-float copy from +0x40 stride 0x18, the index upload fcn_0041db70(icount*6,\"d3io:Indices\") into +0x280, the vtable +0x58 lock, the per-index store of [o+0x48]+i*0x38+0x28 into the locked dword array plus the three u16s from +0x18/+0x1c/+0x20 into the +0x280 word array, vtable +0x5c unlock and +0x38 call. Remaining: the rest of the native body after 0x44b008 (the draw/primitive calls, further vtable sequences and teardown), which is why the object is 326 bytes against 827."
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 blocker_delta = 800
 similarity = 98.951048
 
@@ -978772,7 +978750,6 @@ name = "ai_StartAmtsbewerbung"
 kind = "FUNCTION"
 symbol = "_ai_StartAmtsbewerbung"
 size = 406
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "RELOC"
 similarity = 100.0
 updated_by = "test"
@@ -979065,11 +979042,11 @@ name = "ai_StartBetriebBauen"
 kind = "FUNCTION"
 symbol = "_ai_StartBetriebBauen"
 size = 1558
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: AI action selector; SIZE_MISMATCH 143/1558, object 1565B (+7). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
+blocker = "This row measures SIZE_MISMATCH 316/1558, object 1562 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x00498670 blocker of the same definition applies: AI action selector; SIZE_MISMATCH 313/1558, object 1562B (+4). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
 status = "SIZE_MISMATCH"
 similarity = 65.225563
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:55+00:00"
 
 ["GOLDDETL.0x004870e0".verification]
 source_hash = "4108050bdcca2fc9da804a7aaf1569fcef031c4429008cb456fe830cbbda4cda"
@@ -992902,11 +992879,11 @@ name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 symbol = "_d2_RunNetLobbySetup"
 size = 2584
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2593/2584."
+blocker = "This row measures SIZE_MISMATCH 266/2584, object 2613 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x005926f0 blocker of the same definition applies: Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2613/2584, 206 bytes matched."
 status = "SIZE_MISMATCH"
 similarity = 70.802427
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:58+00:00"
 
 ["GOLDDETL.0x005783a0".verification]
 source_hash = "7e0633fcc9344f29e49258b871754011b96bef56ef22d5aa1dc0dffa7e44e517"
@@ -995991,11 +995968,11 @@ name = "d3_AnimateObjectToTransform"
 kind = "FUNCTION"
 symbol = "_d3_AnimateObjectToTransform"
 size = 474
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 97.183098
-updated_by = "test"
-updated_at = "2026-12-11T23:41:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:13+00:00"
 
 ["GOLDDETL.0x004113a0".verification]
 source_hash = "9ed234fcf10d1c0c06fd7cff32604d1247aae3dc25793cf6ad689e9afe786d00"
@@ -996755,11 +996732,11 @@ name = "d3_SelectSceneContext"
 kind = "FUNCTION"
 symbol = "_d3_SelectSceneContext"
 size = 1223
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 76.282051
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:17+00:00"
 
 ["GOLDDETL.0x0043b720".verification]
 source_hash = "d65da650a8780807b8806ad1df3ffabb5c6c0810f2117f1cad48ae1e1adc50e9"
@@ -998095,11 +998072,11 @@ name = "evt_AllocateLocalVariable"
 kind = "FUNCTION"
 symbol = "_evt_AllocateLocalVariable"
 size = 277
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 97.979797
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:20+00:00"
 
 ["GOLDDETL.0x00420990".verification]
 source_hash = "269113320234de7a9d58966605a01deddad8783931d2d110d7bf1d6a70a08d3a"
@@ -1000759,11 +1000736,11 @@ name = "gm_AdvanceTitle"
 kind = "FUNCTION"
 symbol = "_gm_AdvanceTitle"
 size = 922
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 96.108949
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:23+00:00"
 
 ["GOLDDETL.0x004e2b40".verification]
 source_hash = "8d24776ca98cde7a15df15c1335fcd2f67e1559eea6fbedae0cf8b112daf626d"
@@ -1030363,11 +1030340,11 @@ name = "he_RunUpgradeDummy"
 kind = "FUNCTION"
 symbol = "_he_RunUpgradeDummy"
 size = 1168
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 96.721311
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:28+00:00"
 
 ["GOLDDETL.0x005424c0".verification]
 source_hash = "d7972489889cee2f2b2d23909c1c34599da2d1ee3b782c2ab82c269b0cd31574"
@@ -1035405,11 +1035382,11 @@ name = "hst_ParseText_Fake_1st_Pass"
 kind = "FUNCTION"
 symbol = "_hst_ParseText_Fake_1st_Pass"
 size = 537
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 96.938775
-updated_by = "rehome"
-updated_at = "2026-12-07T19:50:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:32+00:00"
 
 ["GOLDDETL.0x004a0400".verification]
 source_hash = "27b0323b09162e8739010cf8af23ce328d11952b7b7f1b95720d83064958938f"
@@ -1035483,11 +1035460,11 @@ name = "hst_ParseText_Real"
 kind = "FUNCTION"
 symbol = "_hst_ParseText_Real"
 size = 490
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 97.142857
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:36+00:00"
 
 ["GOLDDETL.0x004a1140".verification]
 source_hash = "50e39137558e3316e5ba7354395f157eae16f7acdb240917d90f7abd6b283f9d"
@@ -1049159,8 +1049136,8 @@ size = 791
 status = "SIZE_MISMATCH"
 similarity = 78.4
 updated_by = "blocker"
-updated_at = "2026-12-18T03:39:22+00:00"
-blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md."
+updated_at = "2026-12-18T05:19:15+00:00"
+blocker = "Induction base is track+0x110 instead of native track+0x118 (native addresses target_volume as [esi], 4 uses; this C puts fade_start_ms there, 2 uses), net +2 bytes. Not chosen by use count: removing the mode-2 block moves the base to +0x124 (next), dropping the mode-2 target_volume divide moves it to +0x10c; removing single statements elsewhere leaves +0x110. The c2 base selection rule is not derived; see .scratch/sr-patterns/cg-flow.md. Rechecked under msvc-6.0-sp5-pp (the client profile, rebrew test): the same +0x110 base and 793/791 bytes; a pointer loop (821), a counted pointer loop (804), indexed msx_Tracks[i] access and moving fade_volume = 0 above the mode-2 divide (793) do not help."
 
 ["GOLDDETL.0x0041d170".verification]
 source_hash = "db85ecadfdf43f30ec40dbbd20772db649db0f5c3ffe6143b1285461f45cf7e8"
@@ -1053891,11 +1053868,11 @@ name = "d2_CloseActionPopup"
 kind = "FUNCTION"
 symbol = "_d2_CloseActionPopup"
 size = 295
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:39+00:00"
 
 ["GOLDDETL.0x0052be30".verification]
 source_hash = "fc4558348fb9b972e7378c1266b61b31b21e692f9594455e46d2df5a5a021260"
@@ -1054561,11 +1054538,11 @@ name = "d2_CreateActionPopupSlot"
 kind = "FUNCTION"
 symbol = "_d2_CreateActionPopupSlot"
 size = 269
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 96.703296
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:43+00:00"
 
 ["GOLDDETL.0x0052bd20".verification]
 source_hash = "c6dbcd3490b7c378b685106f8776f078a8d246d15db04b371a99e3c3aabea987"
@@ -1057307,11 +1057284,11 @@ name = "d2_EvictOldestActionPopupSlot"
 kind = "FUNCTION"
 symbol = "_d2_EvictOldestActionPopupSlot"
 size = 191
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:46+00:00"
 
 ["GOLDDETL.0x0052bc60".verification]
 source_hash = "afe67681247341363d4cbcf728a682f68de41dfc6a740b29492a87f9e0a43f08"
@@ -1060183,11 +1060160,11 @@ name = "d2_OpenFriedhofFogDialog"
 kind = "FUNCTION"
 symbol = "_d2_OpenFriedhofFogDialog"
 size = 975
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 98.269896
-updated_by = "test"
-updated_at = "2026-12-10T11:37:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:49+00:00"
 
 ["GOLDDETL.0x005738a0".verification]
 source_hash = "7e52410b4c418cf704af33f0dff5fa317592494f680f288767852151192a178b"
@@ -1064115,11 +1064092,11 @@ name = "d2_RunDunkleEckeOwnerDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunDunkleEckeOwnerDialog"
 size = 1007
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 97.972972
-updated_by = "test"
-updated_at = "2026-12-01T01:02:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:52+00:00"
 
 ["GOLDDETL.0x00587400".verification]
 source_hash = "43a024c1c9f634a8fbed0a4b9cd5fd076e55bac613b2be598da4eda3fc5aa75a"
@@ -1074047,11 +1074024,11 @@ name = "main_Menue"
 kind = "FUNCTION"
 symbol = "_main_Menue"
 size = 2014
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 93.979933
-updated_by = "test"
-updated_at = "2026-12-04T03:04:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:56+00:00"
 
 ["GOLDDETL.0x00521c00".verification]
 source_hash = "bfc6752f99c86d6012a62d8acb8ea0dd1cbce5fbf8f8d1649a271f81da8d381f"
@@ -1075911,11 +1075888,11 @@ name = "d3_AddFLChunk"
 kind = "FUNCTION"
 symbol = "_d3_AddFLChunk"
 size = 3117
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "This row measures SIZE_MISMATCH 431/3117, object 2952 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0044fc70 blocker of the same definition applies: 426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 status = "SIZE_MISMATCH"
 similarity = 59.275053
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:51+00:00"
 
 ["GOLDDETL.0x00445890".verification]
 source_hash = "3714795cf9463a3f12ef4d38c1b1980d338d3ba289f9166d7da4f8a51ffde33f"
@@ -1077323,11 +1077300,11 @@ name = "d3_BuildStockObjectMesh"
 kind = "FUNCTION"
 symbol = "_d3_BuildStockObjectMesh"
 size = 827
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Real partial body written from the 827-byte disassembly; measured SIZE_MISMATCH 27/827, obj 326. Recovered: fcn_00601a9b(index_count, 3*count, 0x110, 0x112, g_6b5de0, &arg) then the vertex upload fcn_0041db70(count*0xc,\"d3io:StockObjectVertices\") into +0x27c with the 3-float copy from +0x40 stride 0x18, the index upload fcn_0041db70(icount*6,\"d3io:Indices\") into +0x280, the vtable +0x58 lock, the per-index store of [o+0x48]+i*0x38+0x28 into the locked dword array plus the three u16s from +0x18/+0x1c/+0x20 into the +0x280 word array, vtable +0x5c unlock and +0x38 call. Remaining: the rest of the native body after 0x44b008 (the draw/primitive calls, further vtable sequences and teardown), which is why the object is 326 bytes against 827."
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 98.951048
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:13:59+00:00"
 
 ["GOLDDETL.0x004414a0".verification]
 source_hash = "76efb516b693f6a8ede9ff1a445cd0dd579a4f3f29ad608c8494b73ce9f6b1c4"
@@ -1079190,11 +1079167,11 @@ name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 symbol = "_d3_CreateGraphicsDevice"
 size = 1031
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs assembly (not permitted); 124/1031 at extent 1031. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "This row measures SIZE_MISMATCH 166/1031, object 1041 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0041a970 blocker of the same definition applies: byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
 status = "SIZE_MISMATCH"
 similarity = 67.567567
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:29:01+00:00"
 
 ["GOLDDETL.0x004186b0".verification]
 source_hash = "8d3c7ea06a1b1e4e44a03c3f17936e5bf39ba9ff2191164cbb971aadb4b4ac27"
@@ -1084958,11 +1084935,11 @@ name = "d3_RebuildFloorMeshes"
 kind = "FUNCTION"
 symbol = "_d3_RebuildFloorMeshes"
 size = 567
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:02+00:00"
 
 ["GOLDDETL.0x00434740".verification]
 source_hash = "1cd78582638ab94382a1d3af8a149795ad5e1914174f9b9f822f4cf32185fb0c"
@@ -1086523,11 +1086500,11 @@ name = "d3_ResetRenderStates"
 kind = "FUNCTION"
 symbol = "_d3_ResetRenderStates"
 size = 843
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 99.628252
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:06+00:00"
 
 ["GOLDDETL.0x0042ffc0".verification]
 source_hash = "537fe9f89bbf0e7163b378ff45a7062fc3f8afb086a2c08b41135273061a842b"
@@ -1090795,11 +1090772,11 @@ name = "d3sm_BuildFromTerrain"
 kind = "FUNCTION"
 symbol = "_d3sm_BuildFromTerrain"
 size = 1388
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): body now 1304/1388 (was 465), 29 matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
+blocker = "This row measures SIZE_MISMATCH 58/1388, object 1389 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0045a3a0 blocker of the same definition applies: multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): object 1389/1388, 58 bytes matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
 status = "SIZE_MISMATCH"
 similarity = 36.196319
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:29:04+00:00"
 
 ["GOLDDETL.0x0044f460".verification]
 source_hash = "227e6ab143bb649aa0ecf8e078acef68743936b8aa8ddc9760593d4becc62690"
@@ -1094998,11 +1094975,11 @@ name = "d3_CreateParticleEmitter"
 kind = "FUNCTION"
 symbol = "_d3_CreateParticleEmitter"
 size = 248
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 96.969696
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:10+00:00"
 
 ["GOLDDETL.0x00449d10".verification]
 source_hash = "7b51125fb0b16016600101c13ad232ba304926871084cb578450634878211d68"
@@ -1097051,11 +1097028,11 @@ name = "d3snd_InitSources"
 kind = "FUNCTION"
 symbol = "_d3snd_InitSources"
 size = 154
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 98.214285
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:13+00:00"
 
 ["GOLDDETL.0x00416950".verification]
 source_hash = "e9c98e93e0620293c951b4953e2a495192caee1eefcb4eaff5bfd049050c041e"
@@ -1097148,11 +1097125,11 @@ name = "d3snd_TrackQueuedVoice"
 kind = "FUNCTION"
 symbol = "_d3snd_TrackQueuedVoice"
 size = 174
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm block-fill prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 98.529411
-updated_by = "rehome"
-updated_at = "2026-12-01T03:53:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:16+00:00"
 
 ["GOLDDETL.0x004ae5b0".verification]
 source_hash = "72084fdd78ee5aa5cca39846df9d63334ac21dd93662936526d8d5b166f126e4"
@@ -1097452,11 +1097429,11 @@ name = "evt_ParseVarDecl"
 kind = "FUNCTION"
 symbol = "_evt_ParseVarDecl"
 size = 783
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:20+00:00"
 
 ["GOLDDETL.0x00422290".verification]
 source_hash = "d9cbf9153aa5272b4c2fc16bd1e47013b1c2ba4a77d4d6de8effa9376ea285e4"
@@ -1097581,7 +1097558,6 @@ name = "gfx_UnpackPixelRgb"
 kind = "FUNCTION"
 symbol = "_gfx_UnpackPixelRgb"
 size = 317
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "RELOC"
 similarity = 100.0
 updated_by = "test"
@@ -1098875,11 +1098851,11 @@ name = "tr_FreeStartupBuffer"
 kind = "FUNCTION"
 symbol = "_tr_FreeStartupBuffer"
 size = 59
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
+blocker = "inline __asm int 3 debug break (docs/handwritten-asm.md, int 3 checks): MSVC 6 C has no spelling for a bare 0xcc; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "rehome"
-updated_at = "2026-12-13T23:35:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:26+00:00"
 moved_from = "src/Develop/Units/m_alloc/tr_TraceBuffer.c"
 
 ["GOLDDETL.0x00427eb0".verification]
@@ -1102004,11 +1101980,11 @@ name = "vfs_ReadData"
 kind = "FUNCTION"
 symbol = "_vfs_ReadData"
 size = 446
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Diff: 8/169 exact; lea folding and jump swap walls (mnemonic ratio 0.88); sizes 414/446."
+blocker = "inline __asm block-copy prelude (fixed-EBX lea/and/sub, then rep passes; docs/handwritten-asm.md, block-fill and block-copy prelude): MSVC 6 memset/memcpy never emit it; the rest of the body is C"
 status = "RELOC"
 similarity = 100.0
-updated_by = "test"
-updated_at = "2026-11-28T21:57:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:14:30+00:00"
 
 ["GOLDDETL.0x00429ec0".verification]
 source_hash = "704163570c6b6bfcb43d35fa1cccb078e481e86677a607d0ede032bca572a33a"
