@@ -108580,8 +108580,6 @@ updated_by = "test"
 ["GOLD.0x00506430"]
 size = 65
 status = "RELOC"
-blocker = "MSVC6 register allocation:65-byte native body, eleven differing bytes in index test/multiply. Eight isolated C formulations across24 target builds did not improve either client; two bounds rewrites broke SERVER, cached-word form changed unrelated caller bytes. No source or flags applied. See .scratch/goal20/table-entry-shape/probe-complete.json and probe-phase2-complete.json/probe-phase3-complete.json. Flag and identifier sweeps not performed."
-blocker_delta = 11
 note = "Inferred shared table-entry helper identity from complete native CFG: kinds5/6/7, flag0x8000, index0..15 and stride172. Complete65-byte client extent excludes15 alignment NOPs. Existing shared C has eleven register/scheduling differences; this binding does not assert a byte match. Evidence .scratch/goal20/stat-level-extent/proof-complete.json."
 updated_by = "test"
 updated_at = "2026-12-10T14:33:46+00:00"
@@ -256829,8 +256827,6 @@ updated_by = "test"
 ["GOLDTL.0x00509570"]
 size = 65
 status = "RELOC"
-blocker = "index temp allocation: reference keeps the index in eax with test eax,eax; jl, build copies it to ecx and folds the sign test into the and flags, so the strength-reduction chain runs in swapped registers. measured NEAR_MATCHING 54/65, three shapes unchanged."
-blocker_delta = 15
 note = "Inferred shared table-entry helper identity from complete native CFG: kinds5/6/7, flag0x8000, index0..15 and stride172. Complete65-byte client extent excludes15 alignment NOPs. Existing shared C has eleven register/scheduling differences; this binding does not assert a byte match. Evidence .scratch/goal20/stat-level-extent/proof-complete.json."
 updated_by = "test"
 updated_at = "2026-12-10T14:39:54+00:00"
@@ -673182,22 +673178,21 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-11T23:50:14+00:00"
 status = "RELOC"
-blocker = "NEAR_MATCHING, 6 structural instructions. First row byte load: native loads al via [ecx+edx*4+table+0x80] then lea ebx row; ours lea ebx first then [ebx+ecx+0x80]. Second load SIB base/index swapped ([eax+ebx+0x80] vs [ebx+eax+0x80]). Reordering row assignment or indexing form tried: both SIZE_MISMATCH (572-583). Pointer form in original likely correct; allocator scheduling differs."
 similarity = 100.0
 
 ["GOLDTL.0x00551d50".verification]
-source_hash = "8e521f6aac7324833ad34b04304fc05790d966a89bcf8e015964d2291eab2b94"
+source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
 reference_hash = "64d3700e33762b3a27439c839107cfb2eae0dc17638f1a0a4dcefca1301c6b53"
 reference_size = "575"
 headers_hash = "6b00d61f76e9ec3b6fd4c4cdeb1e7b3cb96e579133d9d8df1c0629995e7b662b"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x551d50"
 context_hash = ""
 defines = "(none)"
-input_hash = "3f7d20070b0fffb9cf48ce78c2d5bbb1fd56f99d47e82f4f9140e25498968bfb"
+input_hash = "0c4639588d7cbcfb4a34274f68d418a62eebc40a740bd7db67d1f979a59dc658"
 aligned_pairs = 165
 target_instructions = 165
 candidate_instructions = 165
@@ -673205,7 +673200,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T01:30:21+00:00"
+measured_at = "2026-12-18T04:05:35+00:00"
 
 [["GOLDTL.0x00551d50".status_history]]
 old_status = "STUB"
@@ -690231,29 +690226,29 @@ kind = "FUNCTION"
 updated_by = "test"
 updated_at = "2026-12-07T21:12:04+00:00"
 status = "RELOC"
-similarity = 97.982708
+similarity = 100.0
 
 ["GOLDTL.0x00487470".verification]
-source_hash = "5cfee2886fe48d718c28fac444e67b97fbfc20cd1b890d55ab5e34b68141f6ca"
+source_hash = "2f17868d39f4076d39e0ca9a912a4be47384899d20bde29b3a8a2f1db93f3a69"
 reference_hash = "9de602954c2892f22195d6e30af8e8459238fe3318c517c93d070b5f0fbc2bda"
 reference_size = "1266"
-headers_hash = "dcee033a091bae56bef1c5cb165fd52d02affecf0881190bd4b4d854ac24a6e5"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c5410eb9e6b95f0df409d9871b8f271bbe31d08d3d3e8166847376221f085cec"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x487470"
 context_hash = ""
 defines = "(none)"
-input_hash = "37a1cd443bdc8c87e26b3876166d2ab44c3be068023eddf517c3a89c4613abab"
-aligned_pairs = 340
+input_hash = "215e6c6e05d2198081732a10f060e75565f4a41e8a76277526a8a04aa2621a3f"
+aligned_pairs = 347
 target_instructions = 347
 candidate_instructions = 347
-hunks = 7
-similarity = 97.982708
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-18T04:05:18+00:00"
 
 [["GOLDTL.0x00487470".status_history]]
 old_status = "STUB"
@@ -812758,7 +812753,6 @@ new_status = "RELOC"
 changed_at = "2026-12-08T20:15:59.276799+00:00"
 updated_by = "test"
 ["GOLD.0x00549cf0"]
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: NEAR_MATCHING, 6 structural instructions. First row byte load: native loads al via [ecx+edx*4+table+0x80] then lea ebx row; ours lea ebx first then [ebx+ecx+0x80]. Second load SIB base/index swapped ([eax+ebx+0x80] vs [ebx+eax+0x80]). Reordering row assignment or indexing form tried: both SIZE_MISMATCH (572-583). Pointer form in original likely correct; allocator scheduling differs."
 size = 575
 updated_by = "test"
 updated_at = "2026-12-18T01:30:27+00:00"
@@ -812770,18 +812764,18 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00549cf0".verification]
-source_hash = "8e521f6aac7324833ad34b04304fc05790d966a89bcf8e015964d2291eab2b94"
+source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
 reference_hash = "80a881bc9cd0d1eba740ca9c606471ed9d9bcc50057ebd359c4a40097217bf08"
 reference_size = "575"
 headers_hash = "6b00d61f76e9ec3b6fd4c4cdeb1e7b3cb96e579133d9d8df1c0629995e7b662b"
-compiler_hash = "a39e8c6f8922e9a409f5afbaaebf4ddc92ac171630b848154373ee5bd3a87c77"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x549cf0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "0a3994401a2eb17abe2552c1c14a4c5fbc1007dde512f28b0ad8ea73e30c1707"
+input_hash = "5150398160f7c4e7456a5f2cf06e36d28c39779b8f01c1b8e11e457ddbadf2e8"
 aligned_pairs = 165
 target_instructions = 165
 candidate_instructions = 165
@@ -812789,7 +812783,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T01:30:27+00:00"
+measured_at = "2026-12-18T04:05:40+00:00"
 
 [["GOLD.0x00549cf0".binding_history]]
 action = "retire"
@@ -861858,29 +861852,29 @@ name = "ai_BuyStallGoods"
 symbol = "_ai_BuyStallGoods"
 kind = "FUNCTION"
 status = "RELOC"
-similarity = 97.982708
+similarity = 100.0
 
 ["GOLD.0x00487fa0".verification]
-source_hash = "5cfee2886fe48d718c28fac444e67b97fbfc20cd1b890d55ab5e34b68141f6ca"
+source_hash = "2f17868d39f4076d39e0ca9a912a4be47384899d20bde29b3a8a2f1db93f3a69"
 reference_hash = "95774625ef65e1e0bd3c77c83367b2d66374190abcc014c67cc2264ec12f6e6d"
 reference_size = "1266"
-headers_hash = "dcee033a091bae56bef1c5cb165fd52d02affecf0881190bd4b4d854ac24a6e5"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "c5410eb9e6b95f0df409d9871b8f271bbe31d08d3d3e8166847376221f085cec"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x487fa0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "4cb335ccbf2f82d419ef40b59a1b1298450a71feabdb6e5cd0c8107ee61e4432"
-aligned_pairs = 340
+input_hash = "8c723d222a0955611dd25ef0369dcb1d2d466220e78111f451b19471e02b4a2b"
+aligned_pairs = 347
 target_instructions = 347
 candidate_instructions = 347
-hunks = 7
-similarity = 97.982708
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-18T04:05:22+00:00"
 
 [["GOLD.0x00487fa0".binding_history]]
 action = "retire"
@@ -928209,30 +928203,29 @@ kind = "FUNCTION"
 updated_by = "rehome"
 updated_at = "2026-11-28T00:42:45+00:00"
 status = "RELOC"
-blocker = "GA_CEILING: register-only byte delta (effective match), not byte-reproducible from portable C (compiler register allocation); GA exhausted 29 generations at best score 7000.00; run `rebrew prove` for PROVEN"
 similarity = 100.0
 
 ["GOLDTL.0x004e7340".verification]
-source_hash = "4ea8eb23aa0633c4f63c1e6106f3b2949e94c7aa5e511730f0172603b4664dd8"
+source_hash = "327c58c4099081ee7cb2f45df45b852e8c70c683c6744488df0ca750a220654e"
 reference_hash = "9f4a055d8ec786669f121f586a6bdf1a32f77ddbe23dd7c5578f51a747cdf7bd"
 reference_size = "77"
-headers_hash = "f0b5582efe62affcd7c9b5f2945c3665e1a15cdbf967969d5f13633e515b94f9"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "9e3988cbf283eef66f207abe73713de6aa62551bf65511fe7b7f715b8935bc1c"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4e7340"
 context_hash = ""
 defines = "(none)"
-input_hash = "b5d2acc220ddadd3b7f5bfaa6589625958f7c18fb489a2222ca74224951d747d"
+input_hash = "8450c9fd655b35a56069b01930ef8ecc6db8190042bb974c75a96bc4ff5a777d"
 aligned_pairs = 31
 target_instructions = 31
 candidate_instructions = 31
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:55:26+00:00"
+writer = "test"
+measured_at = "2026-12-18T04:05:11+00:00"
 
 [["GOLDTL.0x004e7340".status_history]]
 old_status = "NEAR_MATCHING"
@@ -971141,31 +971134,31 @@ kind = "FUNCTION"
 symbol = "_ai_BuyStallGoods"
 size = 1266
 status = "RELOC"
-similarity = 97.982708
+similarity = 100.0
 updated_by = "test"
 updated_at = "2026-12-10T11:37:01+00:00"
 
 ["GOLDDETL.0x00476420".verification]
-source_hash = "5cfee2886fe48d718c28fac444e67b97fbfc20cd1b890d55ab5e34b68141f6ca"
+source_hash = "2f17868d39f4076d39e0ca9a912a4be47384899d20bde29b3a8a2f1db93f3a69"
 reference_hash = "a05be83a1fffad75c57c1b7a749db5ba92f18d7cb5e33ce907dc6e6342247c05"
 reference_size = "1266"
-headers_hash = "dcee033a091bae56bef1c5cb165fd52d02affecf0881190bd4b4d854ac24a6e5"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "c5410eb9e6b95f0df409d9871b8f271bbe31d08d3d3e8166847376221f085cec"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x476420"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f6cecbd5190ede84ffa20c89e8def5fa5bd754e03f20102b272399f88e6597b9"
-aligned_pairs = 340
+input_hash = "dc7196495581b8197ca7a612fffd10de044a18485e55f5c57ef7d7c5361dac5a"
+aligned_pairs = 347
 target_instructions = 347
 candidate_instructions = 347
-hunks = 7
-similarity = 97.982708
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-18T04:05:27+00:00"
 
 [["GOLDDETL.0x00476420".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1030157,25 +1030150,24 @@ name = "he_RunTalentBoost"
 kind = "FUNCTION"
 symbol = "_he_RunTalentBoost"
 size = 575
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Application code — pending per-function decompilation"
 status = "RELOC"
 similarity = 100.0
 updated_by = "test"
 updated_at = "2026-12-11T23:45:34+00:00"
 
 ["GOLDDETL.0x00538100".verification]
-source_hash = "8e521f6aac7324833ad34b04304fc05790d966a89bcf8e015964d2291eab2b94"
+source_hash = "784997a7fdcedd226ffeff8d3cdfd98d81c317795bcc0a7dc236fd77ca0fc02b"
 reference_hash = "5ece611efe87768e39707e7cbba5c06b4a76d7dba9654a213796142f093321e5"
 reference_size = "575"
 headers_hash = "6b00d61f76e9ec3b6fd4c4cdeb1e7b3cb96e579133d9d8df1c0629995e7b662b"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x538100"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "51a415a98f2b2c149ec158be9874924b3418d09c3f012bca5e45876f0e1f9d97"
+input_hash = "d658c0840b6b35241e334862ff40f7b2d1ba596040ee6f0e4c27db60d161ecec"
 aligned_pairs = 165
 target_instructions = 165
 candidate_instructions = 165
@@ -1030183,7 +1030175,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T01:30:34+00:00"
+measured_at = "2026-12-18T04:05:44+00:00"
 
 [["GOLDDETL.0x00538100".status_history]]
 old_status = "NEAR_MATCHING"
