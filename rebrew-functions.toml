@@ -151328,12 +151328,12 @@ updated_by = "verify"
 size = 170
 status = "NEAR_MATCHING"
 updated_by = "blocker"
-updated_at = "2026-12-08T01:10:16+00:00"
+updated_at = "2026-12-18T05:27:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_IsNextPathSegmentClear.c"
 symbol = "_ch_IsNextPathSegmentClear"
 kind = "FUNCTION"
 name = "ch_IsNextPathSegmentClear"
-blocker = "NEAR_MATCHING 150/170 obj170: count<2 cmp fixed; residual register/scheduling wall at loop entry (native ebp=stride,ebx=map,eax=pairs[0] temp vs candidate ecx=pairs base,ebx=pairs[0] temp; limit reload in ecx vs eax). 22 stmts climb+qualifiers no improving move."
+blocker = "NEAR_MATCHING 152/170 obj 170: count<2 cmp fixed; residual register/scheduling wall at loop entry (native ebp=stride,ebx=map,eax=pairs[0] temp vs candidate ecx=pairs base,ebx=pairs[0] temp; limit reload in ecx vs eax). 22 stmts climb+qualifiers no improving move."
 similarity = 95.714285
 blocker_delta = 20
 
@@ -628009,14 +628009,14 @@ updated_by = "test"
 ["GOLDTL.0x005043d0"]
 size = 1488
 name = "gm_AllocGebaeude"
-updated_by = "rehome"
-updated_at = "2026-11-30T09:19:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:41+00:00"
 note = "Identified building factory from native type table0x868050, gm_SearchStruct0x504100, building field/owner initialization and f3_gm:PlantMap/AHM_INFO labels. The shared server reconstruction seed compiled to1050 bytes versus the complete1488-byte native client extent; the trial is historical, not a current source-provider claim. The seed assembly is guarded by REBREW_SERVER and the client branch uses C memset. Native client code still requires real C reconstruction and original unit confirmation. Complete native inventory extent1488 includes switch regions. .scratch/goal34/tl-building-true-kuna.c and tl-building-true-dossier.json"
 file = "src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c"
 symbol = "_gm_AllocGebaeude"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Close-push body kept at 219/1488, obj 1398, frame now 0x71c (type and comp widened to int give the 7th scalar). Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Remaining 90 bytes are the client-only statements not yet transcribed (attested strings AHM_INFO, f3_gm:PlantMap and the msg-buffer paths)."
+blocker = "Close-push body measures 531/1488, obj 1490, frame now 0x71c (type and comp widened to int give the 7th scalar). Head still diverges at the prologue: reference pushes ebx and holds the zero in it, then stores *(int*)(ebp-0x1c)=0 before gm_SearchStruct; candidate keeps the zero in edi and hoists the g_868050 load before the register saves. Earlier note (at obj 1398): the client-only statements not yet transcribed were (attested strings AHM_INFO, f3_gm:PlantMap and the msg-buffer paths)."
 blocker_delta = 90
 similarity = 71.224489
 
@@ -633768,10 +633768,10 @@ name = "d2_RenderMarkupText"
 file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 symbol = "_d2_RenderMarkupText"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:44+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Full body reconstructed from the native listing (frame 0x6f8, saved esi/edi at entry with ebx sunk to its first use): bounds and pen setup, the %/$ markup loop with all 20 switch cases plus default, the plain-text wrap path (bufA/bufC/bufE staging, backward '~'/'-' break search, run-table append), the object overlap scan and the closing box/measure tail. Instruction-level alignment is 1:1 (1884 vs 1884, 1859 structural), but only 21 instructions are byte-exact: 943/6080 bytes equal, object 6016 vs 6080. Residual is register allocation and stack-slot assignment, not statement order - the reference keeps slot in esi, the zero constant in edi and penX in a late-pushed ebx, while this source gets slot in ebx and the zero in esi, and its scalar slots sit 4 bytes high (frame 0x6f4 before locals are forced). Evidence: .scratch/g46c5a0/ (asm.json, blocks.txt, listing.txt, t5.json, rebrew diff d.json)."
+blocker = "Full body reconstructed from the native listing (frame 0x6f8, saved esi/edi at entry with ebx sunk to its first use): bounds and pen setup, the %/$ markup loop with all 20 switch cases plus default, the plain-text wrap path (bufA/bufC/bufE staging, backward '~'/'-' break search, run-table append), the object overlap scan and the closing box/measure tail. Instruction-level alignment is 1:1 (1884 vs 1884, 1859 structural), but only 21 instructions are byte-exact: 389/6080 bytes equal, object 6176 vs 6080 (rebrew test 2026-12-18; the 943/6016 figures were from an earlier build). Residual is register allocation and stack-slot assignment, not statement order - the reference keeps slot in esi, the zero constant in edi and penX in a late-pushed ebx, while this source gets slot in ebx and the zero in esi, and its scalar slots sit 4 bytes high (frame 0x6f4 before locals are forced). Evidence: .scratch/g46c5a0/ (asm.json, blocks.txt, listing.txt, t5.json, rebrew diff d.json)."
 blocker_delta = 943
 similarity = 41.06583
 
@@ -672126,10 +672126,10 @@ file = "src/Develop/Units/d2.v1/d2_ConvertShapeBankTo16.c"
 symbol = "_d2_ConvertShapeBankTo16"
 name = "d2_ConvertShapeBankTo16"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:47:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 428/464; 6 structural + 21 register-only. Registers ecx/esi/edx/si homing is swapped from target (target size in ecx, total in esi, dl for byte flags; ours esi/ecx/edx). Four declaration-order permutations measured 428/428/427/428: allocator wall."
+blocker = "NEAR 442/464; 6 structural + 21 register-only. Registers ecx/esi/edx/si homing is swapped from target (target size in ecx, total in esi, dl for byte flags; ours esi/ecx/edx). Four declaration-order permutations measured 428/428/427/428 at the time: allocator wall."
 blocker_delta = 36
 similarity = 89.502762
 
@@ -684903,10 +684903,10 @@ file = "src/Develop/Units/d3/d3_CreateGraphicsDevice.c"
 symbol = "_d3_CreateGraphicsDevice"
 name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs assembly (not permitted); 124/1031 at extent 1031. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
 similarity = 67.567567
 
 ["GOLDTL.0x0041a970".verification]
@@ -686777,10 +686777,10 @@ file = "src/Develop/Units/d3/d3sm_BuildFromTerrain.c"
 symbol = "_d3sm_BuildFromTerrain"
 name = "d3sm_BuildFromTerrain"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): body now 1304/1388 (was 465), 29 matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
+blocker = "multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): object 1389/1388, 58 bytes matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
 blocker_delta = 84
 similarity = 36.196319
 
@@ -690752,10 +690752,10 @@ file = "src/Develop/Units/d2.v1/d2_CreateCannonControls.c"
 symbol = "_d2_CreateCannonControls"
 name = "d2_CreateCannonControls"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-18T02:42:31+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:56+00:00"
 status = "NEAR_MATCHING"
-blocker = "4 bytes short (1307/1311). At both d2_PositionControl calls native indexes d2_WindowElementIdView and d2_Windows+4 by SIB (id*243 in edx, lea eax,[edx*4+d2_Windows]); every tried spelling (int index, D2_WIN pointer, char offset, separate int[] view) CSEs id*4 into shl eax,2. The second weather gauge also flushes add esp,0x3c before the call where the candidate defers it"
+blocker = "NEAR_MATCHING 1253/1311, object 1311. At both d2_PositionControl calls native indexes d2_WindowElementIdView and d2_Windows+4 by SIB (id*243 in edx, lea eax,[edx*4+d2_Windows]); every tried spelling (int index, D2_WIN pointer, char offset, separate int[] view) CSEs id*4 into shl eax,2. The second weather gauge also flushes add esp,0x3c before the call where the candidate defers it"
 similarity = 96.551724
 blocker_delta = 4
 
@@ -694523,10 +694523,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBetriebBauen.c"
 symbol = "_ai_StartBetriebBauen"
 name = "ai_StartBetriebBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:27:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "AI action selector; SIZE_MISMATCH 143/1558, object 1565B (+7). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
+blocker = "AI action selector; SIZE_MISMATCH 313/1558, object 1562B (+4). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
 similarity = 65.225563
 
 ["GOLDTL.0x00498670".verification]
@@ -694619,10 +694619,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateSelectionPanels.c"
 symbol = "_d2_UpdateSelectionPanels"
 name = "d2_UpdateSelectionPanels"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:46:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:02+00:00"
 status = "NEAR_MATCHING"
-blocker = "Partial reconstruction kept (no STUB): SIZE_MISMATCH 29/1574, obj 487. Recovered from the native body: the g_6a25b4/-1 and g_774964 guard, the fcn_00502cd0(sel+0x5d,2,6,0/42) prefetch, fcn_00472640(g_6a25e4,1), and the g_7e46ac&0x2000 dispatch heads including fcn_0057ec20/fcn_0057e880/fcn_005cd440, fcn_00504bd0 kind test with the 0x868050 type probe, fcn_005ba910/fcn_00525ef0, and fcn_00506380/fcn_005c49e0/fcn_005c3f10. Remaining: the fcn_00472640 candidate-list loop at 0x6a25c4..0x6a25d4, the 0x52ea30 group (fcn_0046b2b0 teardown, fcn_004bfe00, fcn_0046f2c0, fcn_0046f7e0/0x46f740 slot build, fcn_0050df70 + fcn_0064d41a text, fcn_00529800 list, 0x5a2524 message paths, 0x402a00/0x4025xx, the 0x64d41a dialog rows), i.e. the whole lower half of the native body."
+blocker = "NEAR_MATCHING 1260/1574, obj 1574; the recovery notes below are from the earlier partial body (29/1574, obj 487). Recovered from the native body: the g_6a25b4/-1 and g_774964 guard, the fcn_00502cd0(sel+0x5d,2,6,0/42) prefetch, fcn_00472640(g_6a25e4,1), and the g_7e46ac&0x2000 dispatch heads including fcn_0057ec20/fcn_0057e880/fcn_005cd440, fcn_00504bd0 kind test with the 0x868050 type probe, fcn_005ba910/fcn_00525ef0, and fcn_00506380/fcn_005c49e0/fcn_005c3f10. Remaining: the fcn_00472640 candidate-list loop at 0x6a25c4..0x6a25d4, the 0x52ea30 group (fcn_0046b2b0 teardown, fcn_004bfe00, fcn_0046f2c0, fcn_0046f7e0/0x46f740 slot build, fcn_0050df70 + fcn_0064d41a text, fcn_00529800 list, 0x5a2524 message paths, 0x402a00/0x4025xx, the 0x64d41a dialog rows), i.e. the whole lower half of the native body."
 blocker_delta = 1545
 similarity = 96.551724
 
@@ -697749,9 +697749,9 @@ symbol = "_he_RunSchutzgeld"
 name = "he_RunSchutzgeld"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-08T15:11:23+00:00"
+updated_at = "2026-12-18T05:28:05+00:00"
 status = "NEAR_MATCHING"
-blocker = "4 structural in case 2 msg fill: native loads ecx=[ebp+1] seed then eax=[edx+owner] id, stores to [esp+0x20]/[esp+0x1c]; candidate reversed. Swapping msg.id/msg.seed statements measured 1952/1992 both targets, no improvement; MSVC6 reorders loads by address expression"
+blocker = "NEAR_MATCHING 1982/1992. 4 structural in case 2 msg fill: native loads ecx=[ebp+1] seed then eax=[edx+owner] id, stores to [esp+0x20]/[esp+0x1c]; candidate reversed. Swapping msg.id/msg.seed statements measured 1952/1992 both targets, no improvement; MSVC6 reorders loads by address expression"
 similarity = 98.045879
 
 ["GOLDTL.0x00553490".verification]
@@ -700672,10 +700672,10 @@ file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 symbol = "_d2_RunNetLobbySetup"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:08+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2593/2584."
+blocker = "Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2613/2584, 206 bytes matched."
 blocker_delta = 9
 similarity = 71.341874
 
@@ -701692,10 +701692,10 @@ file = "src/Develop/Units/d3/d3_AddFLChunk.c"
 symbol = "_d3_AddFLChunk"
 name = "d3_AddFLChunk"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:12+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 blocker_delta = 2991
 similarity = 59.275053
 
@@ -748592,14 +748592,14 @@ updated_by = "test"
 ["GOLD.0x005d3b50"]
 size = 161
 updated_by = "blocker"
-updated_at = "2026-12-18T03:38:45+00:00"
+updated_at = "2026-12-18T05:28:15+00:00"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_AssignSavegameSlot.c"
 name = "ls_AssignSavegameSlot"
 symbol = "_ls_AssignSavegameSlot"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.230769
-blocker = "NEAR 104/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
+blocker = "NEAR 105/161, object size equals native. Native is the per-arm form (if (slot == 0) { if (_strcmpi(name, str_AUTOSAVE) != 0) slot = -1; } else if (slot == 1) {...}): AUTOSAVE arm falls into the call tail, the QUICKSAVE arm sits after its epilogue, and the success branch jumps past cmp ebx,-1. MSVC6 compiles that form to the same layout but never cross-jumps the second complete arm (169 bytes, four strcmpi calls); the funnel form (r = call per arm, one test) merges but always gives the tail to the arm tested last and loses the slot != -1 knowledge. Tried 25 spellings (switch, ||, ?:, goto chk inside either arm, shared bad label, inverted tests, early return); see .scratch/sr-patterns/cg-flow.md."
 
 ["GOLD.0x005d3b50".verification]
 source_hash = "58c84138c711184355da2cf78aa9394dc9ad227ab3f4a80c1c423edfacf4d6e4"
@@ -759477,15 +759477,15 @@ symbol = "_main_LoadCitySelectionScene"
 kind = "FUNCTION"
 ["GOLD.0x0045d870"]
 size = 218
-updated_by = "test"
-updated_at = "2026-12-10T15:55:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:18+00:00"
 file = "src/Develop/Units/d3/d3_UnlinkSkyLayer.c"
 name = "d3_AddSkyLayer"
 symbol = "_d3_AddSkyLayer"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.041095
-blocker = "Exact size 218B (15/218 matched, 51 pairs); register allocation order (ebx/ebp/esi/edi) and early-exit layout differ under MSVC 6 /O2."
+blocker = "Exact size 218B (217/218 matched); register allocation order (ebx/ebp/esi/edi) and early-exit layout differ under MSVC 6 /O2."
 
 ["GOLD.0x0045d870".verification]
 source_hash = "f03d9b75bfc9852d08294d79c6f16913863dfaa36ab539103f9d1604712868a0"
@@ -768923,15 +768923,15 @@ symbol = "_rd_AllBauplatzToSupermap"
 kind = "FUNCTION"
 ["GOLD.0x004205c0"]
 size = 268
-updated_by = "test"
-updated_at = "2026-12-17T15:50:47+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:21+00:00"
 file = "src/Develop/Units/d3/d3_ConvertSurfaceFormat.c"
 name = "d3_ConvertSurfaceFormat"
 symbol = "_d3_ConvertSurfaceFormat"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 98.198198
-blocker = "body not yet reconstructed: the bound C covers 1/268 bytes of the native function (rebrew diff); first missing: mov ebp, esp"
+blocker = "NEAR_MATCHING 260/268, object 268 (rebrew test 2026-12-18): the body is reconstructed; the old 1/268 'not yet reconstructed' note predates it"
 
 ["GOLD.0x004205c0".verification]
 source_hash = "1b8871b18cedfbeb2af056ffc0652bbda52445a05f1483e0415835a7e8a3629a"
@@ -799551,14 +799551,14 @@ updated_by = "test"
 ["GOLD.0x004437f0"]
 size = 494
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:41+00:00"
+updated_at = "2026-12-18T05:28:24+00:00"
 file = "src/Develop/Units/d3/d3_UpdateFloorChunkLods.c"
 name = "d3_UpdateFloorChunkLods"
 symbol = "_d3_UpdateFloorChunkLods"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 2.380952
-blocker = "body not yet reconstructed: the bound C covers 3/494 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 45/494, object 490 (rebrew test 2026-12-18); the stored STUB status and the old 3/494 stub figure predate it"
 
 ["GOLD.0x004437f0".verification]
 source_hash = "e4fd1cd9a7e96291adadde3f48f54fc25f26b3fac883ae51b8381b3c72501e6f"
@@ -834116,14 +834116,14 @@ kind = "FUNCTION"
 ["GOLD.0x00478cb0"]
 size = 754
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:56+00:00"
+updated_at = "2026-12-18T05:28:27+00:00"
 file = "src/Develop/Units/d2.v1/gfx_CreateSurface.c"
 name = "gfx_CreateSurface"
 symbol = "_gfx_CreateSurface"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 1.785714
-blocker = "body not yet reconstructed: the bound C covers 3/754 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 41/754, object 771 (rebrew test 2026-12-18); the stored STUB status and the old 3/754 stub figure predate it"
 
 ["GOLD.0x00478cb0".verification]
 source_hash = "136c29b06ef5e52728c716baa63c28cc67e0b96b1e30aba5247a8a0f38c8ef4c"
@@ -848235,14 +848235,14 @@ measured_at = "2026-10-22T08:36:00+00:00"
 ["GOLD.0x004550d0"]
 size = 974
 updated_by = "blocker"
-updated_at = "2026-12-02T03:27:59+00:00"
+updated_at = "2026-12-18T05:28:30+00:00"
 file = "src/Develop/Units/d3/d3_RenderMirroredObject.c"
 name = "d3_RenderMirroredObject"
 symbol = "_d3_RenderMirroredObject"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.6688963210702341
-blocker = "body not yet reconstructed: the bound C covers 3/974 bytes of the native function (rebrew diff); first missing: sub esp, 0x10"
+blocker = "body compiles: SIZE_MISMATCH 41/974, object 901 (rebrew test 2026-12-18); the stored STUB status and the old 3/974 stub figure predate it"
 
 ["GOLD.0x004550d0".verification]
 source_hash = "316822971773f5abb87038c334a01fe52f762e7e57a506159db9aa0d617eff88"
@@ -862152,14 +862152,14 @@ kind = "FUNCTION"
 ["GOLD.0x005229f0"]
 size = 1295
 updated_by = "blocker"
-updated_at = "2026-12-03T00:28:25+00:00"
+updated_at = "2026-12-18T05:28:33+00:00"
 file = "src/Develop/Units/d2.v1/d2_UpdateBuildingGroundplan.c"
 name = "d2_UpdateBuildingGroundplan"
 symbol = "_d2_UpdateBuildingGroundplan"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 81.27294981640148
-blocker = "Unmodified shared d2_UpdateBuildingGroundplan (1295/1295 exact size, 332 aligned pairs, 0.813 sim; remaining byte diffs are GOLD-specific data addresses / minor scheduling)"
+blocker = "Unmodified shared d2_UpdateBuildingGroundplan: SIZE_MISMATCH 229/1295, object 1299 (rebrew test 2026-12-18); residual includes GOLD-specific data addresses"
 
 ["GOLD.0x005229f0".verification]
 source_hash = "66037aa784274550f7b18770a28590f5530737258b54733954361046af006ed6"
@@ -865743,14 +865743,14 @@ updated_by = "test"
 ["GOLD.0x004fec10"]
 size = 1407
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:05+00:00"
+updated_at = "2026-12-18T05:28:36+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateCityMarketStock.c"
 name = "gm_UpdateCityMarketStock"
 symbol = "_gm_UpdateCityMarketStock"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.8948545861297539
-blocker = "body not yet reconstructed: the bound C covers 3/1407 bytes of the native function (rebrew diff); first missing: push ebp"
+blocker = "body compiles: SIZE_MISMATCH 107/1407, object 1507 (rebrew test 2026-12-18); the stored STUB status and the old 3/1407 stub figure predate it"
 
 ["GOLD.0x004fec10".verification]
 source_hash = "3c4dd11edd595c5cde2fd275929582aacca61c2980b14f002aa652277763943a"
@@ -882604,14 +882604,14 @@ kind = "LIBRARY"
 ["GOLD.0x0058a1e0"]
 size = 2595
 updated_by = "blocker"
-updated_at = "2026-12-03T09:00:50+00:00"
+updated_at = "2026-12-18T05:28:45+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunNetLobbySetup.c"
 name = "d2_RunNetLobbySetup"
 symbol = "_d2_RunNetLobbySetup"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 69.576897
-blocker = "Whole body transcribed (GOLD twin of GOLDTL.0x005926f0; reviewed inline __asm fill core from native 00592719..00592731); residual codegen shaping, obj 2606/2595, 517/2595B matched, 520 aligned pairs."
+blocker = "Whole body transcribed (GOLD twin of GOLDTL.0x005926f0; reviewed inline __asm fill core from native 00592719..00592731); residual codegen shaping, obj 2613/2595, 364/2595B matched (rebrew test 2026-12-18)."
 
 ["GOLD.0x0058a1e0".verification]
 source_hash = "7e0633fcc9344f29e49258b871754011b96bef56ef22d5aa1dc0dffa7e44e517"
@@ -885627,10 +885627,10 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T18:58:17.532609+00:00"
 updated_by = "test"
 ["GOLD.0x00451240"]
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "This row measures SIZE_MISMATCH 470/3117, object 2952 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0044fc70 blocker of the same definition applies: 426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 size = 3117
-updated_by = "rehome"
-updated_at = "2026-12-17T23:57:05+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:48+00:00"
 file = "src/Develop/Units/d3/d3_AddFLChunk.c"
 name = "d3_AddFLChunk"
 symbol = "_d3_AddFLChunk"
@@ -888998,14 +888998,14 @@ kind = "FUNCTION"
 ["GOLD.0x004439e0"]
 size = 10143
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:17+00:00"
+updated_at = "2026-12-18T05:28:39+00:00"
 file = "src/Develop/Units/d3/d3_RenderFloor.c"
 name = "d3_RenderFloor"
 symbol = "_d3_RenderFloor"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.141944
-blocker = "body not yet reconstructed: the bound C covers 3/10143 bytes of the native function (rebrew diff); first missing: sub esp, 0x150"
+blocker = "body compiles: SIZE_MISMATCH 118/10143, object 2027 (rebrew test 2026-12-18); most of the native body is not transcribed; the stored STUB status and the old 3/10143 stub figure predate it"
 
 ["GOLD.0x004439e0".verification]
 source_hash = "5738a1bd4e775ec51ac2f7fc30d2c412366403b5cc43da43a8542712bb8d0d1b"
@@ -908841,14 +908841,14 @@ name = "init_block"
 ["GOLD.0x0046f190"]
 size = 1690
 updated_by = "blocker"
-updated_at = "2026-12-02T03:28:20+00:00"
+updated_at = "2026-12-18T05:28:42+00:00"
 file = "src/Develop/Units/d2.v1/d2_RenderWrappedText.c"
 name = "d2_RenderWrappedText"
 symbol = "_d2_RenderWrappedText"
 kind = "FUNCTION"
 status = "STUB"
 similarity = 0.7722
-blocker = "body not yet reconstructed: the bound C covers 3/1690 bytes of the native function (rebrew diff); first missing: push ebx"
+blocker = "body compiles: SIZE_MISMATCH 48/1690, object 1237 (rebrew test 2026-12-18); the stored STUB status and the old 3/1690 stub figure predate it"
 
 [["GOLD.0x0046f190".binding_history]]
 action = "retire"
@@ -979042,11 +979042,11 @@ name = "ai_StartBetriebBauen"
 kind = "FUNCTION"
 symbol = "_ai_StartBetriebBauen"
 size = 1558
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: AI action selector; SIZE_MISMATCH 143/1558, object 1565B (+7). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
+blocker = "This row measures SIZE_MISMATCH 316/1558, object 1562 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x00498670 blocker of the same definition applies: AI action selector; SIZE_MISMATCH 313/1558, object 1562B (+4). Full faithful translation from a fresh pdg at the true entry, using the Cmd type and helper shapes from src/client_dialog_helpers.h: early rejects on ent byte2==3, a1!=0, mode/out1 kind; fcn_0050d320(ent,g_773d75) times float constant g_664178 through __ftol gives the threshold; first scan over g_90e094 stride 0xa9 counting id matches and summing g_868050[byte*0x24d+0x247] with the g_66414c float scaled gap and the 0.33 gate into fcn_00497ec0(0x13,...); second scan with the 0x41 flag mask, the g_868050[+0x247] < [+0x248] capacity test, the 0.25 rejection and action codes 0x12/0x13; then the ent+0x1c8 & 0x1000000, count>3, ones/cap and g_7f4c00&7 gates, fcn_004a4bb0(0,ent,mode,&c1,&c2,1), and the empty-slot search through 0x503fe0/0x503e80/0x5463a0/0x5462a0 with the 0x507080/0x507b00/0x507d10/0x5074e0/0x507910/0x50cf50/0x50d170/0x50d200 capacity math and the -0.5*ratio+0.25 comparison. Residual is codegen shape plus float expression grouping: 17 exact and 516 structural instructions of 533, 6 target instructions uncovered (first is an fadd in the float capacity expression), with comparison-direction, condition-polarity and zero-extend swaps. Next step is pinning the exact float expression grouping for the 0x50cf50 ratio test and the two float data constants, plus confirming helper argument orders that the header marks inferred."
 status = "SIZE_MISMATCH"
 similarity = 65.225563
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:55+00:00"
 
 ["GOLDDETL.0x004870e0".verification]
 source_hash = "4108050bdcca2fc9da804a7aaf1569fcef031c4429008cb456fe830cbbda4cda"
@@ -992879,11 +992879,11 @@ name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 symbol = "_d2_RunNetLobbySetup"
 size = 2584
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2593/2584."
+blocker = "This row measures SIZE_MISMATCH 266/2584, object 2613 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x005926f0 blocker of the same definition applies: Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2613/2584, 206 bytes matched."
 status = "SIZE_MISMATCH"
 similarity = 70.802427
-updated_by = "rehome"
-updated_at = "2026-12-02T08:24:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:58+00:00"
 
 ["GOLDDETL.0x005783a0".verification]
 source_hash = "7e0633fcc9344f29e49258b871754011b96bef56ef22d5aa1dc0dffa7e44e517"
@@ -1075888,11 +1075888,11 @@ name = "d3_AddFLChunk"
 kind = "FUNCTION"
 symbol = "_d3_AddFLChunk"
 size = 3117
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Prefix only, 126/3117 (12 exact bytes, 4 more masked while CloseVfsStream was an unresolved placeholder). Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
+blocker = "This row measures SIZE_MISMATCH 431/3117, object 2952 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0044fc70 blocker of the same definition applies: 426/3117 matched, object 2952 (rebrew test 2026-12-18); the notes below date from the 126-byte prefix. Frame 0x2a8 against native 0x2d4: native's 0x2c of scalar homes (ebp-0x2c stream, ebp-0x10 0x2a4 object pointer, ebp-0x8/ebp-0x4 counters, ebp-0x20..ebp-0x18 vector temp) belong to the untranscribed 0x44fd13+ body. Native also saves ebx at entry for a function-wide zero register (first missing op is push ebx at 0x44fc79) and its 0x198 clear uses the alignment-checking memset form. Next: transcribe 0x44fd13: m_alloc(0x2a4, (char*) 0x67bbc0), then the info[1] and arg2 byte tests and the 0x451840 shape loop."
 status = "SIZE_MISMATCH"
 similarity = 59.275053
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:28:51+00:00"
 
 ["GOLDDETL.0x00445890".verification]
 source_hash = "3714795cf9463a3f12ef4d38c1b1980d338d3ba289f9166d7da4f8a51ffde33f"
@@ -1079167,11 +1079167,11 @@ name = "d3_CreateGraphicsDevice"
 kind = "FUNCTION"
 symbol = "_d3_CreateGraphicsDevice"
 size = 1031
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs assembly (not permitted); 124/1031 at extent 1031. #pragma optimize(\"y\", off) restores the native EBP frame."
+blocker = "This row measures SIZE_MISMATCH 166/1031, object 1041 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0041a970 blocker of the same definition applies: byte match blocked by the hand-written alignment-copy prelude at 0x41acfe (0xd4) and 0x41ad44 (0x10), which needs inline asm with evidence (docs/handwritten-asm.md, block-fill and block-copy prelude); now 163/1031, object 1041. #pragma optimize(\"y\", off) restores the native EBP frame."
 status = "SIZE_MISMATCH"
 similarity = 67.567567
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:29:01+00:00"
 
 ["GOLDDETL.0x004186b0".verification]
 source_hash = "8d3c7ea06a1b1e4e44a03c3f17936e5bf39ba9ff2191164cbb971aadb4b4ac27"
@@ -1090772,11 +1090772,11 @@ name = "d3sm_BuildFromTerrain"
 kind = "FUNCTION"
 symbol = "_d3sm_BuildFromTerrain"
 size = 1388
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): body now 1304/1388 (was 465), 29 matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
+blocker = "This row measures SIZE_MISMATCH 58/1388, object 1389 (rebrew test 2026-12-18). Shared definition; the GOLDTL 0x0045a3a0 blocker of the same definition applies: multi-line arm added (grid fill for lines rows + repeated 2x2 /5 mip average + verdict copy): object 1389/1388, 58 bytes matched. residual: phase-B index arithmetic is structurally derived, not byte-verified (native uses masked wrap indexing and 0xcccccccd /5 with three verdict copies), and the phase-A plane offset uses x*lines+y while native steps by lines per cell; needs a register-level pass on 0x45a6cc-0x45a905"
 status = "SIZE_MISMATCH"
 similarity = 36.196319
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-18T05:29:04+00:00"
 
 ["GOLDDETL.0x0044f460".verification]
 source_hash = "227e6ab143bb649aa0ecf8e078acef68743936b8aa8ddc9760593d4becc62690"
