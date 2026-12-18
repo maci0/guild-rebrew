@@ -113,7 +113,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 	int cnt2;
 	int cnt3;
 	int cnt6c;
-	short sum;
+	int sum;
 	int i;
 	double alpha;
 	int hwnd;
@@ -221,8 +221,6 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 		while (p != 0) {
 			cnt6c++;
 			p = he_fn_Handlung();
-			cnt6c++;
-			p = he_fn_Handlung();
 		}
 		hwnd = d2_CurrentWindowId;
 		d2_CurrentWindowId = out[2];
@@ -231,11 +229,12 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 		io_AppendText((s_6aa194), cnt3, 0x51e, 0x1a47, 0x16ba);
 		d2_CurrentWindowId = out[8];
 		io_AppendText((s_6ac7dc), cnt6c, 0x51e, 0x1a48);
-		if (CountDisplayCounters() != 0 && (d2_DialogButtonAction != -1)) {
+		if (d2_DialogButtonAction != -1 && CountDisplayCounters() != 0) {
 			for (i = 0; i < 3; i++) {
 				if (out[i * 3] != -1 && d2_CurrentElementId == out[i * 3]) {
 					sum = cnt2 + cnt3;
-					if (i == 2) {
+					/* the ternary keeps VC6 from strength-reducing out[i * 3] */
+					if (i != 0 ? i != 1 && 1 : 0) {
 						for (j = 0; j < 0x300; j++) {
 							if (sum >= 3) {
 								break;
@@ -291,7 +290,7 @@ void d2_RunWorkerTrainingDialog(unsigned char* obj)
 						}
 					}
 					if (sum == 0) {
-						d2_ShowModalMessageBox((char*) g_14abc44, 0);
+						d2_ShowModalMessageBox((char*) g_14abc44, sum);
 					}
 					else {
 						d3snd_PlayWorkerOrderVoice();

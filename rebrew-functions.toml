@@ -696428,33 +696428,32 @@ file = "src/Develop/Units/d2.v1/d2_RunWorkerTrainingDialog.c"
 symbol = "_d2_RunWorkerTrainingDialog"
 name = "d2_RunWorkerTrainingDialog"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:40+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 94.094869
+updated_by = "test"
+updated_at = "2026-12-18T00:49:57+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x005c79a0".verification]
-source_hash = "901347ae1b90ba745941a5f381694c8d493bced302a73b6de402254a735e6574"
+source_hash = "0337b387576c172fa6c3d2b08490228c80a8da9fb50d3120787b88d08332bf7b"
 reference_hash = "337476f63840e5a1abd020d440c2f4cc70c5f9a06321e15c0582e6cf41588d7f"
 reference_size = "1772"
-headers_hash = "4d13de16555a5b4a15df8e64c061dab31083bb211999669a5e705951cabe6cf2"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "3ec42560eab2064c0678b9d20afbee70beeb7d60688c4b86e35c0cd56e89ba0f"
+compiler_hash = "00c16429adf397f9f51d00cb694389e47f2709ac8a6ef7e3478c428473289cb0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c79a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "4c9efae7633c3c1e7779edb82aeeeaea86e37537cb1701f294f103dd2fb4f01a"
-aligned_pairs = 486
+input_hash = "35220e90af84d7d9a1bc16ddf53b636a46d4b060ee310532daf474c95862cf39"
+aligned_pairs = 517
 target_instructions = 517
-candidate_instructions = 516
-hunks = 28
-similarity = 94.094869
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:40+00:00"
+candidate_instructions = 517
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T00:49:57+00:00"
 
 [["GOLDTL.0x005c79a0".status_history]]
 old_status = "STUB"
@@ -696467,6 +696466,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:40.738753+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x005c79a0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T00:49:57.369673+00:00"
+updated_by = "test"
 ["GOLDTL.0x00585030"]
 size = 1839
 file = "src/Develop/Units/d2.v1/d2_ShowAlchemyFormulaBook.c"
@@ -1064074,39 +1064079,44 @@ name = "d2_RunWorkerTrainingDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunWorkerTrainingDialog"
 size = 1772
-status = "NEAR_MATCHING"
-similarity = 94.094869
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:46+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-18T00:50:01+00:00"
 
 ["GOLDDETL.0x005a9840".verification]
-source_hash = "901347ae1b90ba745941a5f381694c8d493bced302a73b6de402254a735e6574"
+source_hash = "0337b387576c172fa6c3d2b08490228c80a8da9fb50d3120787b88d08332bf7b"
 reference_hash = "c1a2a77ffee0f96bac1dcc6fb9daeb5487bf70950249fadab521f21a83051bcb"
 reference_size = "1772"
-headers_hash = "4d13de16555a5b4a15df8e64c061dab31083bb211999669a5e705951cabe6cf2"
-compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
+headers_hash = "3ec42560eab2064c0678b9d20afbee70beeb7d60688c4b86e35c0cd56e89ba0f"
+compiler_hash = "00c16429adf397f9f51d00cb694389e47f2709ac8a6ef7e3478c428473289cb0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5a9840"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "34048f40a468b1b3ed8e5decb88c1adffc403fd3a86f951b37368115d395bd6e"
-aligned_pairs = 486
+input_hash = "3f9138c7830d35cd42cccddac547d7597f95a77519a14adf91a0cdff5c21007e"
+aligned_pairs = 517
 target_instructions = 517
-candidate_instructions = 516
-hunks = 28
-similarity = 94.094869
-writer = "verify"
-status = "NEAR_MATCHING"
-measured_at = "2026-12-13T13:06:46+00:00"
-
+candidate_instructions = 517
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-18T00:50:01+00:00"
 
 [["GOLDDETL.0x005a9840".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T13:06:46.245916+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x005a9840".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-18T00:50:01.441908+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005c6670"]
 file = "src/Develop/Units/d2.v1/d2_RunZigeunerBlutracheDialog.c"
 name = "d2_RunZigeunerBlutracheDialog"
