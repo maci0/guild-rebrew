@@ -23,6 +23,10 @@ typedef struct {
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
 /* clang-format on */
 int atoi(char*);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);

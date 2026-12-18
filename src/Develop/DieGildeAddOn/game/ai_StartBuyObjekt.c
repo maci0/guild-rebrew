@@ -5,6 +5,10 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 OBJECT_INSTANCE* gm_FindRecordById(unsigned int);
 BUILDING_RECORD* gm_SearchTable67(unsigned int);

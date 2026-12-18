@@ -68,8 +68,6 @@ int ai_ScoreVerpruegeln = 0;
 const char ai_SlotSearchStepTable[1] = {0};
 const int ai_SmallCellSearchSteps[1] = {0};
 const int ai_SmallPrimeSteps[1] = {0};
-int ai_StartBuergermeister = 0;
-int ai_StartZunftPreismanipulation = 0;
 int ai_SupplyCandidates[1] = {0};
 int ai_SysMessageRoundFlag = 0;
 int ai_TickEnabled = 0;
@@ -364,7 +362,6 @@ int d2_InsideBuildingActive = 0;
 unsigned char* d2_InteriorBuilding = 0;
 int d2_InventoryItemButtons[6] = {0};
 char* d2_InventoryPanelEntity = 0;
-int d2_InventoryPanelWindowId = 0;
 char d2_KanoneFireKeyPending = 0;
 char d2_KanoneHitTable[1] = {0};
 char d2_KanoneShiftSpeedKey = 0;
@@ -548,7 +545,6 @@ float d3_CamOrbitStartPitchFrac = 0;
 float d3_CamOrbitStartYaw = 0;
 int d3_CamPanDragActive = 0;
 int d3_CameraAnimDuration = 0;
-int d3_CameraAnimating = 0;
 int d3_CameraEdgeScrollCooldown = 0;
 float d3_CameraHeightFraction = 0;
 float d3_CameraHeightStep = 0;
@@ -630,6 +626,7 @@ int d3_LobbySceneState = 0;
 int d3_MaxGeometryUpdateVerts = 0;
 int d3_MaxLightingUpdateVerts = 0;
 int d3_MegaCamera = 0;
+unsigned char d3_MissingLodFlag = 0;
 unsigned int d3_ModelDetailMode = 0;
 const char d3_NegPi[1] = {0};
 int d3_NextTextureId = 0;
@@ -821,6 +818,7 @@ const double dbl_0_07 = 0;
 const double dbl_0_3 = 0;
 const double dbl_0_33 = 0;
 const double dbl_0_35 = 0;
+double dbl_0_4_f32 = 0;
 const double dbl_0_5 = 0;
 const double dbl_0_6 = 0;
 const double dbl_0_66 = 0;
@@ -837,6 +835,7 @@ const double dbl_1_1 = 0;
 const double dbl_1_47 = 0;
 double dbl_1_5 = 0;
 const double dbl_25_0 = 0;
+const double dbl_2_0 = 0;
 const double dbl_2_5 = 0;
 const char dbl_2_9081633[1] = {0};
 const double dbl_2_div_33 = 0;
@@ -948,6 +947,7 @@ const float flt_0_2 = 0;
 const float flt_0_22 = 0;
 const float flt_0_25 = 0;
 const float flt_0_33 = 0;
+const float flt_0_4 = 0;
 const float flt_0_44 = 0;
 const float flt_0_5 = 0;
 const float flt_0_6 = 0;
@@ -971,6 +971,7 @@ float flt_1_0 = 0;
 const float flt_1_0000ep10 = 0;
 const float flt_1_1 = 0;
 const float flt_1_25 = 0;
+const float flt_1_2_2 = 0;
 const float flt_1em7 = 0;
 const float flt_2048000_0 = 0;
 const float flt_20_0 = 0;
@@ -1053,6 +1054,12 @@ float g_10098a8[8] = {0};
 float g_100991c = 0;
 float g_100993c = 0;
 float g_10099d0[8] = {0};
+float g_1009b6c = 0;
+float g_1009b74 = 0;
+float g_1009b7c = 0;
+float g_1009b8c = 0;
+float g_1009b94 = 0;
+float g_1009b9c = 0;
 float g_100a0a0 = 0;
 float g_100a0c0[1] = {0};
 float g_100af14 = 0;
@@ -1069,6 +1076,7 @@ int g_100e764 = 0;
 int g_100f1a0 = 0;
 char g_1016198[1] = {0};
 char g_10161b4[1] = {0};
+int g_10161cc[1] = {0};
 int g_102cbc4[8] = {0};
 int g_1038150[1] = {0};
 float g_10404c4[15] = {0};
@@ -1246,6 +1254,7 @@ int g_14ab0b8 = 0;
 char* g_14ab248 = 0;
 int g_14ab294 = 0;
 int g_14ab314 = 0;
+int g_14ab670 = 0;
 int g_14ab750 = 0;
 int g_14ab89c = 0;
 int g_14ab8c8 = 0;
@@ -1387,6 +1396,17 @@ char* g_14b5a08 = 0;
 char* g_14b5a14 = 0;
 char* g_14b5a18 = 0;
 int g_14b5a20 = 0;
+int g_14b5a24 = 0;
+int g_14b5a28 = 0;
+int g_14b5a2c = 0;
+int g_14b5a48 = 0;
+int g_14b5a4c = 0;
+int g_14b5a50 = 0;
+int g_14b5a54 = 0;
+int g_14b5a58 = 0;
+int g_14b5a5c = 0;
+int g_14b5a80 = 0;
+int g_14b5a84 = 0;
 int g_14b5ab4 = 0;
 int g_14b5ac0 = 0;
 int g_14b5ac4 = 0;
@@ -1580,6 +1600,7 @@ int g_6653bc = 0;
 int g_677508 = 0;
 char g_67ac98[1] = {0};
 char g_67b04c[1] = {0};
+char g_681820[1] = {0};
 char g_68de84[1] = {0};
 int g_68ff80[29] = {0};
 int g_6995bc[1] = {0};
@@ -1719,11 +1740,12 @@ float g_7764cc[1] = {0};
 float g_7764e4 = 0;
 float g_77652c[1] = {0};
 float g_77658c = 0;
+int g_776644 = 0;
+int g_776648 = 0;
 int g_778d48[4] = {0};
 char g_77df20[1] = {0};
 short g_77e0a4 = 0;
 int g_77e0a8 = 0;
-char g_7d4190[1] = {0};
 char g_7d5f82[1] = {0};
 int g_7d6118 = 0;
 unsigned char g_7e23e1 = 0;
@@ -2001,6 +2023,10 @@ int gm_AllEntitiesControllable = 0;
 int gm_AmbientAnimalRetireCursor = 0;
 unsigned int gm_AmbientAnimalSpawnTick = 0;
 void* gm_AmbientAnimals = 0;
+int gm_AmbientLastSeason = 0;
+char gm_AmbientLogBuf = 0;
+int* gm_AmbientPrimaryVoice = 0;
+int* gm_AmbientSecondaryVoice = 0;
 int gm_BaseGameSpeedStep = 0;
 int gm_BonusStartEnabled = 0;
 int gm_BookSceneModelId = 0;
@@ -2470,6 +2496,7 @@ int main_ShowIntroFlag = 0;
 int main_SoundEnabledInitFlag = 0;
 unsigned char main_WindowActivated = 0;
 int main_WindowMinimized = 0;
+int msx_ActiveAmbientTrackIdx = 0;
 int msx_AmbientDriver = 0;
 int msx_AmbientVolume = 0;
 unsigned char msx_AudioExtraSettings[4] = {0};
@@ -2727,6 +2754,7 @@ char str_Entfuehren[10] = {0};
 char str_Entlassen[1] = {0};
 char str_Error[6] = {0};
 char str_Error_hex[1] = {0};
+char str_Expecting_semicolon[1] = {0};
 char str_Explosion[1] = {0};
 char str_FERNEINKAUF[1] = {0};
 char str_FONT[6] = {0};
@@ -2779,6 +2807,7 @@ char str_GetRndSubObjectHandle[22] = {0};
 char str_GetSubObjectHandle[19] = {0};
 char str_HILFE_s_0[1] = {0};
 char str_Home_Sweet_Home[1] = {0};
+char str_Illegal_array_size[1] = {0};
 char str_Inconsistent_Avatar_count_fmt[1] = {0};
 char str_InitBetrieb[1] = {0};
 char str_KATASTROPHE_PEST_HS_0_i[1] = {0};
@@ -2802,6 +2831,7 @@ char str_Locations_Friedhof_Graves[1] = {0};
 char str_Locations_Friedhof_RentAGrave[1] = {0};
 char str_Locations_Friedhof_RentAGrave2[1] = {0};
 char str_Locations_Friedhof_Seance2[1] = {0};
+char str_Locations_Rathaus_Buergerrecht[1] = {0};
 char str_Locations_zigeuner_blutrache[29] = {0};
 char str_Loesegeld[9] = {0};
 char str_MAIN_PLAYER_SPECS[1] = {0};
@@ -2816,6 +2846,7 @@ char str_Menu_CHOOSENETWORK_IP[1] = {0};
 char str_Misc_PlayerBar[1] = {0};
 char str_Misc_PlayerBar_1[1] = {0};
 char str_Missing_operand[17] = {0};
+char str_Missing_rbracket[1] = {0};
 char str_MoveObject[11] = {0};
 char str_MoveObjectRelative[19] = {0};
 char str_N[3] = {0};
@@ -2868,6 +2899,7 @@ char str_PreloadAnimation_Invalid_character[1] = {0};
 char str_Produktion[1] = {0};
 char str_Pruegel[7] = {0};
 char str_QUICKSAVE[1] = {0};
+char str_RAUSWURF[1] = {0};
 char str_RCPID[1] = {0};
 char str_RCP_li[1] = {0};
 char str_Random_decision_interrupt_running_track_s_propab[1] = {0};
@@ -2950,6 +2982,7 @@ char str_Verkauf_von_s[15] = {0};
 char str_Verkauf_wegen_guter_Gewinnspanne_von_li_Einheite[54] = {0};
 char str_Voicesample_not_found[1] = {0};
 char str_Voicesample_not_found_variation[1] = {0};
+char str_WAHRSAGERIN_FLUCH_0_d[1] = {0};
 char str_Y_Z_s[1] = {0};
 char str_Z_2N1_A_s[1] = {0};
 char str_Z_T_A[7] = {0};
@@ -2975,6 +3008,7 @@ char str_ai_MeisterTradeAllgemein_s_hat_leeren_Slot_fuer[56] = {0};
 char str_ai_MeisterTradeAllgemein_s_ist_in_s_schon_vorhan[59] = {0};
 char str_ai_MeisterTrade_Fake_Verkauf_in_s_von_li_Einheit[83] = {0};
 char str_aip_ExecDrohen[1] = {0};
+char str_amt_ExecGebaeudeBauen_Keine_Group_fuer_s_gefunde[53] = {0};
 char str_bau_brunnen[1] = {0};
 char str_berufe_meisterbrief_1[1] = {0};
 char str_bewegung_gehen[1] = {0};
@@ -3191,6 +3225,7 @@ char str_line_comment[3] = {0};
 char str_locations_Wirtshaus_WS_regeln[1] = {0};
 char str_locations_friedhof_schlag_FRIEDHOF_esc[1] = {0};
 char str_locations_geldleihe_Wechsel[1] = {0};
+char str_locations_geldleihe_geldleihe_neuerkredit[1] = {0};
 char str_locations_wirtshaus_WS[23] = {0};
 char str_locations_wirtshaus_WSIntro[28] = {0};
 char str_locations_zirkuszelt_theaterauffuehrung_esc[1] = {0};
@@ -3435,6 +3470,25 @@ char s_681140[1] = "";
 char s_6811b0[1] = "";
 char s_681730[1] = "";
 char s_689d24[1] = "";
+char s_689dc0[1] = "";
+char s_689ddc[1] = "";
+char s_689dfc[1] = "";
+char s_689e18[1] = "";
+char s_689e68[1] = "";
+char s_689ebc[1] = "";
+char s_689ec8[1] = "";
+char s_689ed4[1] = "";
+char s_689ee0[1] = "";
+char s_689ee8[1] = "";
+char s_689f48[1] = "";
+char s_689fac[1] = "";
+char s_689ff0[1] = "";
+char s_68a03c[1] = "";
+char s_68a070[1] = "";
+char s_68a09c[1] = "";
+char s_68a0c4[1] = "";
+char s_68a0d0[1] = "";
+char s_68a124[1] = "";
 char s_68a130[1] = "";
 char s_68a14c[1] = "";
 char s_68b0d8[1] = "";
@@ -3519,6 +3573,7 @@ char s_6aa6d0[1] = "";
 char s_6aa6e4[1] = "";
 char s_6aa700[1] = "";
 char s_6aa714[1] = "";
+char s_6aa830[1] = "";
 char s_6aade4[1] = "";
 char s_6aaebc[1] = "";
 char s_6aaedc[1] = "";
@@ -3526,6 +3581,7 @@ char s_6aaef4[1] = "";
 char s_6aaf08[1] = "";
 char s_6aaf24[1] = "";
 char s_6aaf40[1] = "";
+char s_6ab048[1] = "";
 char s_6ab060[1] = "";
 char s_6ab214[1] = "";
 char s_6ab230[1] = "";
@@ -3540,6 +3596,8 @@ char s_6ab3a0[1] = "";
 char s_6ab3b0[1] = "";
 char s_6ab3cc[1] = "";
 char s_6ab408[1] = "";
+char s_6ac730[1] = "";
+char s_6ac738[1] = "";
 char s_6ac77c[1] = "";
 char s_6ac848[1] = "";
 char s_6ac850[1] = "";
@@ -3828,11 +3886,6 @@ int __cdecl RunScriptString(void)
 	return 0;
 }
 
-char __cdecl SaveBMP24(char* a, int b, int c, unsigned char* d)
-{
-	return 0;
-}
-
 int* __cdecl SpeechQueued(int* code, int* bank, int* sample_name, int* variation, int* delay)
 {
 	return (void*) 0;
@@ -3875,15 +3928,6 @@ int __cdecl ai_FindEntityInFavorRange(void* a, int b, int c, float d, float e, i
 	return 0;
 }
 
-unsigned int __cdecl ai_FindMissingBuildingUpgrade(
-	unsigned int* outItem,
-	unsigned int* outContainer,
-	unsigned char* building
-)
-{
-	return 0;
-}
-
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
 {
 	return 0;
@@ -3896,11 +3940,6 @@ int __cdecl ai_LoadHistoricalDfn(int* a)
 
 void __cdecl ai_MeisterTradeFernEinkauf(char* a, char* b)
 {
-}
-
-int __cdecl ai_RunAblassKaufen(int entityArg, char* purchaseReq, char* commandArg)
-{
-	return 0;
 }
 
 int __cdecl ai_RunBeatUp(int actor, char* request)
@@ -3973,27 +4012,12 @@ int __cdecl ai_StartBetriebUpgraden(int actionKind, char* actor, int busy, void*
 	return 0;
 }
 
-int __cdecl ai_StartBildung(int unused, char* actorEntity, int mode, char* out1, char* out2)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBildungBeruf(int unused, char* obj, int flag, int* out1, int* out2)
-{
-	return 0;
-}
-
 int __cdecl ai_StartBuergermeisterKerker(void)
 {
 	return 0;
 }
 
 int __cdecl ai_StartBuergermeisterRathaus(int method_or_building_id, char* e, char* q, void* o1, void* o2)
-{
-	return 0;
-}
-
-int __cdecl ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, char* targetCmd)
 {
 	return 0;
 }
@@ -4009,11 +4033,6 @@ int __cdecl ai_StartGraveyardOwner(void)
 }
 
 int __cdecl ai_StartHandleGrave(void)
-{
-	return 0;
-}
-
-int __cdecl ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2)
 {
 	return 0;
 }
@@ -4081,11 +4100,6 @@ int __cdecl am_StartBuyObjektAP(void)
 float __cdecl amt_CalcOfficeFavor(void* a, void* b, int c, unsigned int d)
 {
 	return 0.0f;
-}
-
-int __cdecl amt_ExecGebaeudeBauen(int actor, char* building_spec, char* site_spec)
-{
-	return 0;
 }
 
 int __cdecl amt_GetEffectiveRoleLevel(int a, int b)
@@ -4444,10 +4458,6 @@ void __cdecl d2_NoopTargetPickerCallback(void)
 {
 }
 
-void __cdecl d2_OpenEntityQuickSlots(int a, int b, int c, int d, int e)
-{
-}
-
 void* __cdecl d2_OpenJournalBook(char* a, char* b, int c, char* d, char* e)
 {
 	return (void*) 0;
@@ -4539,15 +4549,7 @@ int __cdecl d2_RunBeweiseSichtenDialog(char* a, char* b)
 	return 0;
 }
 
-void __cdecl d2_RunBlutracheDialog(char* entity)
-{
-}
-
 void __cdecl d2_RunBorrowerKrediteDialog(char* owner, int id)
-{
-}
-
-void __cdecl d2_RunBuergerrechtDialog(char* p)
 {
 }
 
@@ -4591,10 +4593,6 @@ void __cdecl d2_RunFriedhofSeanceMenu(void* a)
 {
 }
 
-void __cdecl d2_RunGelageDialog(char* a)
-{
-}
-
 int __cdecl d2_RunGeldInfoDialog(void)
 {
 	return 0;
@@ -4616,7 +4614,7 @@ void __cdecl d2_RunIdleBuildingInterior0xd6(int a, void* b)
 {
 }
 
-void __cdecl d2_RunKerkerZelleMenu(int a, void* b)
+void __cdecl d2_RunKerkerZelleMenu(char* a, char* b)
 {
 }
 
@@ -4735,11 +4733,6 @@ void __cdecl d2_RunTalenteDialog(char* a, int b, int c)
 {
 }
 
-int __cdecl d2_RunTaschendiebstahlDialog(int unused, char* param)
-{
-	return 0;
-}
-
 void __cdecl d2_RunTradeInventoryPanel(void* a, int b)
 {
 }
@@ -4750,10 +4743,6 @@ int __cdecl d2_RunTradeRouteEditor(char* a)
 }
 
 void __cdecl d2_RunTutorialOfficeStep(int action)
-{
-}
-
-void __cdecl d2_RunWeinkellerDialog(void)
 {
 }
 
@@ -4820,10 +4809,6 @@ void __cdecl d2_ShowIntimidationDialog(void)
 }
 
 void __cdecl d2_ShowInventoryDialog(void)
-{
-}
-
-void __cdecl d2_ShowKircheTop5(void)
 {
 }
 
@@ -4989,6 +4974,11 @@ char __cdecl d3_BindAnimTrackNodes(char* obj)
 
 void __cdecl d3_BlendSceneLightingPreset(int a, float b, float c, int d)
 {
+}
+
+int __cdecl d3_CalcMeshBinarySize(char* mesh, char* obj)
+{
+	return 0;
 }
 
 void __cdecl d3_CalculateAnimNormals(char* anim, char* mesh)
@@ -5180,12 +5170,11 @@ char __cdecl d3_LoadCityScene(char* a)
 	return 0;
 }
 
-int __cdecl d3_LoadModelTemplateInternal(char* a, int b, int c, int d, int e)
+void __cdecl d3_LoadFlInfoChunks(void* a, void* b)
 {
-	return 0;
 }
 
-int __cdecl d3_LoadObjectFile(char* path, void* stream, char* parent)
+int __cdecl d3_LoadModelTemplateInternal(char* a, int b, int c, int d, int e)
 {
 	return 0;
 }
@@ -5293,11 +5282,6 @@ char __cdecl d3_SpawnCombatFlagObjects(char* dummy)
 	return 0;
 }
 
-int __cdecl d3_StartCameraFlight(int duration, int count, ...)
-{
-	return 0;
-}
-
 unsigned char __cdecl d3_TestBoxAgainstFrustum(void* a, char* b, char* c)
 {
 	return 0;
@@ -5370,6 +5354,10 @@ void __cdecl d3snd_QueueSoundIfAllowed(int a, int b, char* s, int c, int d)
 {
 }
 
+void __cdecl d3snd_SetSourceVolume(int a, int b)
+{
+}
+
 void __cdecl d3snd_StopSceneObjectSfxVoice(void)
 {
 }
@@ -5416,11 +5404,6 @@ void __cdecl evt_GetLoadAndRunGfxScriptFunc(void)
 }
 
 int __cdecl evt_LoadScript(char* path)
-{
-	return 0;
-}
-
-unsigned int __cdecl evt_ParseVarDecl(int script, unsigned int kind)
 {
 	return 0;
 }
@@ -5696,10 +5679,6 @@ void __cdecl gm_UpdateAllTownSeasonPrices(void)
 {
 }
 
-void __cdecl gm_UpdateAmbientAudio(void)
-{
-}
-
 void __cdecl gm_UpdateCityEconomyStats(void* a)
 {
 }
@@ -5744,10 +5723,6 @@ void __cdecl he_AllocDummyEvent(void)
 }
 
 void __cdecl he_AllocLevelTraining(void)
-{
-}
-
-void __cdecl he_ApplyFluchEffect(char* obj)
 {
 }
 
@@ -6048,10 +6023,6 @@ void __cdecl he_StartErnten(void)
 }
 
 void __cdecl he_StartEventMessagebox(void)
-{
-}
-
-void __cdecl he_StartFest(char* e)
 {
 }
 

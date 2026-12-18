@@ -3,6 +3,10 @@
 
 #include <string.h>
 
+#if defined(REBREW_GOLD)
+extern unsigned char* lpGebaeudeINST;
+#endif
+
 /* SIZE 0xb4; recipe calculation record (see ai_EvalRecipePriceRatios). */
 typedef struct Calc {
 	int id;

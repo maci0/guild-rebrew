@@ -4,6 +4,10 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+
+#if defined(REBREW_GOLD)
+extern char* lpObjektePROT;
+#endif
 /* clang-format on */
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
