@@ -1955,6 +1955,16 @@ unsigned int g_868118 = 0;
 char g_86834c[1] = {0};
 char g_868354[1] = {0};
 char* g_889f74 = 0;
+int g_8f9498 = 0;
+int g_8f949c = 0;
+int g_8f94a0 = 0;
+int g_8f94a4 = 0;
+int g_8f94a8 = 0;
+int g_8f94ac = 0;
+int g_8f94b0 = 0;
+int g_8f94b8 = 0;
+int g_8f94bc = 0;
+int g_8f94c0 = 0;
 int g_91b580 = 0;
 int g_91b584 = 0;
 int g_91b5c0 = 0;
@@ -4080,8 +4090,9 @@ void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
 
-void __cdecl d2_AppendShapeToBank(void* a, void* b)
+int __cdecl d2_AppendShapeToBank(void* shape, void* bank)
 {
+	return 0;
 }
 
 void __cdecl d2_LoadingScreenTimerCallback(void)

@@ -1501,6 +1501,16 @@ ls_SaveHistoryState.c.obj : error LNK2001: unresolved external symbol _hst_DueEv
 hst_ResetHistoryState.c.obj : error LNK2001: unresolved external symbol _str_historie_text_H_s
 d2_form_controls.c.obj : error LNK2001: unresolved external symbol _d2_Windows
 init_AssignBuildingNames.c.obj : error LNK2001: unresolved external symbol _str_Building_name_too_long_s
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a4
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94b0
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94ac
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94c0
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94bc
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94b8
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a8
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f9498
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f949c
+init_BuildObjectProducerTables.c.obj : error LNK2001: unresolved external symbol _g_8f94a0
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _s_68b0f4
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _s_6a1c1c
 init_LoadObjektScene.c.obj : error LNK2001: unresolved external symbol _s_6a1c30
