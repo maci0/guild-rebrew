@@ -14,6 +14,15 @@ extern int g_14abe84;
 extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/vfs.h"
+/* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
+ * reloads that global as native does instead of caching it in a register.
+ * Gold keeps the symbol, where the absolute store lowers the match. */
+#if defined(REBREW_GOLDDETL)
+#define d2_DialogCloseRequested (*(int*) 0x0071d770)
+#elif !defined(REBREW_GOLD)
+#define d2_DialogCloseRequested (*(int*) 0x00774654)
+#endif
+
 extern char io_GameIniPath[];
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
@@ -337,3 +346,6 @@ int d2_RunChoosePlayerDialog(int a0, int a1)
 		return result;
 	}
 }
+#if !defined(REBREW_GOLD)
+#undef d2_DialogCloseRequested
+#endif

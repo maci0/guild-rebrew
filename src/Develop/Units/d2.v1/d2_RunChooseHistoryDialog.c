@@ -30,6 +30,15 @@ extern int d2_OpenMessageBox(int a, int b);
 extern int d2_RunParentProfessionSelection(void);
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
+/* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop
+ * reloads that global as native does instead of caching it in a register.
+ * Gold keeps the symbol, where the absolute store lowers the match. */
+#if defined(REBREW_GOLDDETL)
+#define d2_DialogCloseRequested (*(int*) 0x0071d770)
+#elif !defined(REBREW_GOLD)
+#define d2_DialogCloseRequested (*(int*) 0x00774654)
+#endif
+
 extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
 
@@ -249,3 +258,6 @@ int d2_RunChooseHistoryDialog(void)
 	*(int*) HISTORY_FLAGS_ADDRESS = 0;
 	return 0;
 }
+#if !defined(REBREW_GOLD)
+#undef d2_DialogCloseRequested
+#endif
