@@ -13,7 +13,6 @@ instruction, and edition differences.
 - [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md): ai_RebalanceCityStock.c:90 declares the function void and returns nothing (lines 115, 118, 379); native GOLDTL returns 1 after the cart loop (0x0048d5ee) and 0 when the entry test fails (0x0048d5fc). The callers in ai_CalcMeisterLager.c (lines 145 and 153) ignore the value, so game behaviour is the same.
 - [Round loop of a session](machines/app/app-round-loop.md): main_RunGameLoop.c:704-709 leaves the wait after cm_EnqueueStagedPacket after one cm_StepCommandQueue (break inside the loop); native GoldTL 0x0054468c to 0x005446a8 loops on cm_GetCommandStatus until the command is done.
 - [Duel (Duell)](machines/cutscenes/cut-duel.md): cut_MainDuell.c:382 finds the local player with slot * 15, native 0x004e1169 to 0x004e1172 uses slot * 135 words, the size of an entity record. In the C only player 0 can trigger the loss of office. A matched fix was tried on 2026-12-18: `* 135` compiles like native, but the function then has 3 extra bytes, because two other spots are already too long (a volatile reload at +0x868, 2 bytes; `0x10c8 + (p[9] != 0)` in ecx instead of eax at +0xb89, 1 byte). GA and flag sweeps were not tried.
-- [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md): d2_RunWorkerTrainingDialog.c:221-226 counts each running action 0x6c twice per loop pass (two increments and two he_fn_Handlung calls); native GoldTL 0x005c7c60-0x005c7c68 increments once per record, so the regeneration row shows the true count. A matched fix was tried on 2026-12-18: with the single count, an int sum, the button test before CountDisplayCounters and sum passed to d2_ShowModalMessageBox the object is 1764 bytes (99.42%); the rest is the kind dispatch (native tests i against 0 then 1), and every C form producing it spills out[i*3] to the stack. Flag and qualifier sweeps were not tried.
 
 ## Notes and unverified parts
 
@@ -713,7 +712,7 @@ instruction, and edition differences.
 
 ### [Kredit (loan) action](machines/actions/action-kredit.md)
 
-- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan.c:107 and ai_RunKreditNehmen.c:51, set the request flags to 0x12, which he_CreateEventFromRequest.c:109 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate.c:118 (main_RunGameLoop.c:718); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
+- he_RunKredit does not reschedule +0x52 and does not need to: both creators, d2_ChooseNewLoan.c:111 and ai_RunKreditNehmen.c:51, set the request flags to 0x12, which he_CreateEventFromRequest.c:109 copies to +0x78. Bit 0x10 keeps the record out of he_RunDueActions (flags & 0x18) and makes he_DispatchFlaggedEvents call it once per round from gm_RunRoundUpdate.c:118 (main_RunGameLoop.c:718); bit 8 is clear, so he_RunQueuedActions never sees it. The term at +0xbc therefore counts rounds.
 - At the end of the term the lender building is searched again (he_RunKredit.c:97). If it is missing the record is freed without collecting; the machine folds this into lender_found being checked once per call.
 - The interest is computed in float and truncated; the simulator uses integer division.
 - Readers of the same records outside this slice file set: he_GetActiveKrediteByBorrower and he_GetActiveKrediteByLender (he_handlung_a.c) and the d2 Kredit dialogs list active loans; they were not modeled.
@@ -1483,7 +1482,7 @@ instruction, and edition differences.
 
 ### [AI method 0x36 Zunft Preismanipulation](machines/ai/ai-method-zunft-preismanipulation.md)
 
-- ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:60..234.
+- ai_StartZunftPreismanipulation has status SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL decompile at 0x0049f6d0, which agrees with ai_StartZunftPreismanipulation.c:64..234.
 - When a later trade scores below the current lowest one, the code stores index 1 in k, not the loop index (native 0x0049f6d0, C line 188). The machine treats k as given.
 - Score per trade: (total + 1 - own) / total * (16 - own) / 15 * average price ratio, with total and own capped at 15.
 - ai_RunZunftPreismanipulation is in ai_StartZunftAufruhr.c and has status RELOC.
@@ -1566,7 +1565,7 @@ instruction, and edition differences.
 
 ### [AI method 0xb Objekt kaufen (pick)](machines/ai/ai-start-buy-objekt.md)
 
-- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:28..167.
+- Status is SIZE_MISMATCH in GOLDTL and GOLDDETL. The transitions were read from the GOLDTL disassembly at 0x00497030, which agrees with the control flow of ai_StartBuyObjekt.c:32..167.
 
 ### [AI method 0xe Raum kaufen (pick)](machines/ai/ai-start-raum-kaufen.md)
 

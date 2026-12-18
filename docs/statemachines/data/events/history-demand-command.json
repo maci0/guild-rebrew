@@ -126,7 +126,7 @@
       "guard": "!syntax_ok",
       "returns": "0",
       "doc": "The command word is written wrongly and changes nothing.",
-      "src": "hst_AdjustMarketCategoryPrices.c:38"
+      "src": "hst_AdjustMarketCategoryPrices.c:42"
     },
     {
       "from": "idle",
@@ -137,7 +137,7 @@
         "changed = 0"
       ],
       "doc": "Demand for weapons changes, for example in times of war.",
-      "src": "hst_AdjustMarketCategoryPrices.c:84"
+      "src": "hst_AdjustMarketCategoryPrices.c:88"
     },
     {
       "from": "idle",
@@ -148,7 +148,7 @@
         "changed = 0"
       ],
       "doc": "Demand for books changes.",
-      "src": "hst_AdjustMarketCategoryPrices.c:105"
+      "src": "hst_AdjustMarketCategoryPrices.c:109"
     },
     {
       "from": "idle",
@@ -158,7 +158,7 @@
         "changed = 0"
       ],
       "doc": "Demand for finished goods changes.",
-      "src": "hst_AdjustMarketCategoryPrices.c:126"
+      "src": "hst_AdjustMarketCategoryPrices.c:130"
     },
     {
       "from": "weapons",
@@ -174,14 +174,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a weapon. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices.c:99"
+      "src": "hst_AdjustMarketCategoryPrices.c:103"
     },
     {
       "from": "weapons",
       "to": "weapons",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a weapon.",
-      "src": "hst_AdjustMarketCategoryPrices.c:90"
+      "src": "hst_AdjustMarketCategoryPrices.c:94"
     },
     {
       "from": "weapons",
@@ -189,7 +189,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices.c:103"
+      "src": "hst_AdjustMarketCategoryPrices.c:107"
     },
     {
       "from": "books",
@@ -205,14 +205,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a book. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices.c:120"
+      "src": "hst_AdjustMarketCategoryPrices.c:124"
     },
     {
       "from": "books",
       "to": "books",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a book.",
-      "src": "hst_AdjustMarketCategoryPrices.c:111"
+      "src": "hst_AdjustMarketCategoryPrices.c:115"
     },
     {
       "from": "books",
@@ -220,7 +220,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices.c:124"
+      "src": "hst_AdjustMarketCategoryPrices.c:128"
     },
     {
       "from": "products",
@@ -236,14 +236,14 @@
         "cm_SendUpdateSlot80"
       ],
       "doc": "This object is a finished product. Its price and value are recalculated and sent to all players.",
-      "src": "hst_AdjustMarketCategoryPrices.c:141"
+      "src": "hst_AdjustMarketCategoryPrices.c:145"
     },
     {
       "from": "products",
       "to": "products",
       "event": "slot",
       "doc": "The place is empty, not traded, or holds something other than a finished product.",
-      "src": "hst_AdjustMarketCategoryPrices.c:132"
+      "src": "hst_AdjustMarketCategoryPrices.c:136"
     },
     {
       "from": "products",
@@ -251,7 +251,7 @@
       "event": "end",
       "returns": "1",
       "doc": "All prices of this class are adjusted.",
-      "src": "hst_AdjustMarketCategoryPrices.c:149"
+      "src": "hst_AdjustMarketCategoryPrices.c:153"
     }
   ],
   "notes": [

@@ -68,7 +68,7 @@
     {
       "id": "player-asks",
       "label": "gm_GenerateLoanOffers(bank, player, 3, out)",
-      "doc": "A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan.c:61)."
+      "doc": "A player borrower (kind byte 6) opens the new loan dialog of a money lender (d2_ChooseNewLoan.c:65)."
     },
     {
       "id": "take-offer",
@@ -147,7 +147,7 @@
         "cm_SendCopyEntityData"
       ],
       "doc": "The player borrows the offered sum; the slot is marked taken in the local building record.",
-      "src": "d2_ChooseNewLoan.c:126"
+      "src": "d2_ChooseNewLoan.c:130"
     },
     {
       "from": "taken",

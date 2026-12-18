@@ -52,19 +52,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Normal market | command | `!syntax_ok` | Normal market | The command word is written wrongly and changes nothing. | returns `0` |  | `hst_AdjustMarketCategoryPrices.c:38` |
-| 1 | Normal market | command | `category == 0` | Weapons | Demand for weapons changes, for example in times of war. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:84` |
-| 2 | Normal market | command | `category == 1` | Books | Demand for books changes. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:105` |
-| 3 | Normal market | command |  | Finished goods | Demand for finished goods changes. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:126` |
-| 4 | Weapons | slot | `traded && in_class` | Weapons | This object is a weapon. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:99` |
-| 5 | Weapons | slot |  | Weapons | The place is empty, not traded, or holds something other than a weapon. |  |  | `hst_AdjustMarketCategoryPrices.c:90` |
-| 6 | Weapons | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:103` |
-| 7 | Books | slot | `traded && in_class` | Books | This object is a book. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:120` |
-| 8 | Books | slot |  | Books | The place is empty, not traded, or holds something other than a book. |  |  | `hst_AdjustMarketCategoryPrices.c:111` |
-| 9 | Books | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:124` |
-| 10 | Finished goods | slot | `traded && in_class` | Finished goods | This object is a finished product. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:141` |
-| 11 | Finished goods | slot |  | Finished goods | The place is empty, not traded, or holds something other than a finished product. |  |  | `hst_AdjustMarketCategoryPrices.c:132` |
-| 12 | Finished goods | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:149` |
+| 0 | Normal market | command | `!syntax_ok` | Normal market | The command word is written wrongly and changes nothing. | returns `0` |  | `hst_AdjustMarketCategoryPrices.c:42` |
+| 1 | Normal market | command | `category == 0` | Weapons | Demand for weapons changes, for example in times of war. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:88` |
+| 2 | Normal market | command | `category == 1` | Books | Demand for books changes. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:109` |
+| 3 | Normal market | command |  | Finished goods | Demand for finished goods changes. | `changed = 0` |  | `hst_AdjustMarketCategoryPrices.c:130` |
+| 4 | Weapons | slot | `traded && in_class` | Weapons | This object is a weapon. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:103` |
+| 5 | Weapons | slot |  | Weapons | The place is empty, not traded, or holds something other than a weapon. |  |  | `hst_AdjustMarketCategoryPrices.c:94` |
+| 6 | Weapons | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:107` |
+| 7 | Books | slot | `traded && in_class` | Books | This object is a book. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:124` |
+| 8 | Books | slot |  | Books | The place is empty, not traded, or holds something other than a book. |  |  | `hst_AdjustMarketCategoryPrices.c:115` |
+| 9 | Books | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:128` |
+| 10 | Finished goods | slot | `traded && in_class` | Finished goods | This object is a finished product. Its price and value are recalculated and sent to all players. | `price_percent = 100 + percent`<br>`changed = changed + 1` | `eval_ObjektPreis2Credits` `cm_SendUpdateSlot80` | `hst_AdjustMarketCategoryPrices.c:145` |
+| 11 | Finished goods | slot |  | Finished goods | The place is empty, not traded, or holds something other than a finished product. |  |  | `hst_AdjustMarketCategoryPrices.c:136` |
+| 12 | Finished goods | end |  | Normal market | All prices of this class are adjusted. | returns `1` |  | `hst_AdjustMarketCategoryPrices.c:153` |
 
 ## Events
 

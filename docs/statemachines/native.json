@@ -853,17 +853,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x00496600",
-  "within": "0x004965a0",
-  "size": 1184,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x00495fe0",
-  "function": "ai_StartBildungBeruf",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartBildungBeruf.c",
-  "reason": "Same instructions; only the addresses of globals differ."
- },
- {
-  "module": "GOLD",
   "va": "0x00497650",
   "size": 869,
   "verdict": "twin",
@@ -1105,17 +1094,6 @@
   "function": "hst_AdjustMarketCategoryPrices",
   "file": "src/Develop/DieGildeAddOn/game/hst_AdjustMarketCategoryPrices.c",
   "reason": "Same calls, constants and texts."
- },
- {
-  "module": "GOLD",
-  "va": "0x004b1600",
-  "within": "0x004b11e0",
-  "size": 213,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x004b1740",
-  "function": "he_ScheduleSellObjektForPersons",
-  "file": "src/Develop/DieGildeAddOn/game/he_ScheduleSellObjektForPersons.c",
-  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -2138,17 +2116,6 @@
   "function": "d2_OpenUeberfallDialog",
   "file": "src/Develop/Units/d2.v1/d2_OpenUeberfallDialog.c",
   "reason": "Same calls and constants."
- },
- {
-  "module": "GOLD",
-  "va": "0x005942a0",
-  "within": "0x00594260",
-  "size": 676,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x0059d060",
-  "function": "d2_RunTaschendiebstahlDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunTaschendiebstahlDialog.c",
-  "reason": "Same calls and constants in the same order; only the addresses of globals differ."
  },
  {
   "module": "GOLD",

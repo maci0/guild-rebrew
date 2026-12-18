@@ -1287,7 +1287,7 @@ Game functions cited as the source of a machine.
 | `d2_RunWirtshausContactMenu` | [Wirtshaus (tavern) contact menu](machines/ui/ui-d2-wirtshaus-contact-menu.md) | source | RELOC |
 | `d2_RunWirtshausTableMenu` | [Public places and guild houses](machines/ui/map-ui-places.md) | source | RELOC |
 | `d2_RunWirtshausTableMenu` | [Wirtshaus (tavern) table menu](machines/ui/ui-d2-wirtshaus-table-menu.md) | source | RELOC |
-| `d2_RunWorkerTrainingDialog` | [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) | native | NEAR_MATCHING |
+| `d2_RunWorkerTrainingDialog` | [Worker training and regeneration dialog](machines/ui/ui-d2-worker-training-dialog.md) | native | RELOC |
 | `d2_RunWorkshopBookHud` | [Workshop and guard rooms](machines/ui/map-ui-workshops.md) | source | RELOC |
 | `d2_RunWorkshopBookHud` | [Workshop book HUD](machines/ui/ui-d2-workshop-book-hud.md) | source | RELOC |
 | `d2_RunWorldHudLoop` | [Building entry request](machines/ui/ui-d2-enter-building-objekt.md) | source | RELOC |

@@ -771,7 +771,7 @@
         "hst_AdjustMarketCategoryPrices"
       ],
       "doc": "The word NACHFRAGE calls its handler. The text after the name is passed on as its argument.",
-      "src": "hst_AdjustMarketCategoryPrices.c:33"
+      "src": "hst_AdjustMarketCategoryPrices.c:37"
     },
     {
       "from": "lookup",
