@@ -3,7 +3,6 @@
 void d3_VisitSceneObjectsUntilStopped(int scene, char* node, int flags, void* callback, void* context);
 char d3_FindSceneObjectMatchCallback(char*, void*);
 
-extern int d3_ActiveScene;
 /* ADDRESS: GOLD 0x00449770 */
 char* d3_FindSceneObjectI(char* o, int flags, char* ptr, char* name)
 {

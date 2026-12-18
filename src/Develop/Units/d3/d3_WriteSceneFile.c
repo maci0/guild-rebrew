@@ -5,7 +5,6 @@ extern char str_wb[3];
 extern char* d3_MegaCamera;
 extern char* d3_ObjectListHead;
 #include "Develop/client_types.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern void* vfs_RootDir;
 int vfs_Tfopen(char*, const char*, int);
 void vfs_WriteDword(int, unsigned int);

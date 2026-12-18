@@ -17,7 +17,6 @@ typedef struct Query {
 	char path[0x80];
 } Query;
 
-extern int g_aux_entity_count;
 
 void d3_VisitSceneObjects(int scene, int node, int flags, int (*callback)(), Query* context);
 #ifdef REBREW_GOLD

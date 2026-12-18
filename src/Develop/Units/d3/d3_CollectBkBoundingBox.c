@@ -11,7 +11,6 @@ typedef struct BoxVtx {
 
 typedef BoxVtx* (*BoxFn)(char* name, char* obj, float* m);
 
-extern int g_aux_entity_count;
 
 int _strnicmp(const char* a, const char* b, int n);
 int strcmpi(const char* a, const char* b);

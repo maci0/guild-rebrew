@@ -8,7 +8,6 @@ extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
-extern VECTOR3 d3_SceneAmbientColor;
 
 typedef struct D3_OBJECT_LIGHT_QUERY {
 	char* ref;

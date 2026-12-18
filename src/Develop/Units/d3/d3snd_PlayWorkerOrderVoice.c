@@ -11,7 +11,6 @@ void d3snd_PlaySoundEffect(int, int, char*, int);
 float gm_CalcEntityFavor(unsigned int entity_id, unsigned int target_id, unsigned int flags);
 
 extern char str_MITTLERE_GUNST[15];
-extern char* ch_ContextCharacters[32];
 extern float d3_DaylightCloudFactor;
 /* ADDRESS: GOLDTL 0x004c35f0 */
 /* ADDRESS: GOLDDETL 0x004b10a0 */
