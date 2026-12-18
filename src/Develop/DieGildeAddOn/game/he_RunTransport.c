@@ -88,6 +88,8 @@ void sb_PlayVoice(int, char*, int, int, int, int, int);
 void d2_CloseWindow(int);
 int gm_IsGebaeudeOpen(char*, int, int);
 
+#define TOWN_INDEX (*(char*) &q)
+
 /* ADDRESS: GOLDTL 0x0055ea30 */
 /* ADDRESS: GOLDDETL 0x00544c40 */
 void he_RunTransport(char* action)
@@ -96,15 +98,22 @@ void he_RunTransport(char* action)
 	char* required_type45_building;
 	OBJECT_INSTANCE* transport;
 	BUILDING_RECORD* destination_building;
-	int destination_building_id;
+	/* Cases 4 and 5 keep the town index in q's low byte: the reference
+	   stores it at q's frame slot, and a separate char local gets its own
+	   slot and reorders the frame. */
 	char* q;
 	float condition_chance_percent;
 	float condition_chance_fraction;
 	char* r;
-	char town_index;
 	int n;
 	char message_buffer[1128];
-	pos14_7f4c00 adjusted_game_time;
+	/* One 0x14-byte frame object (esp+0xc in the reference) holds the
+	   adjusted game time and later the destination building id. */
+	union {
+		pos14_7f4c00 time;
+		int building_id;
+		char raw[0x14];
+	} scratch;
 
 	if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) && (n = ((HE_ACTION_RECORD*) action)->pending_command_id) != -1) {
 		if (!cm_GetCommandStatus(n)) {
@@ -239,11 +248,11 @@ void he_RunTransport(char* action)
 		if (n == -1 || cm_GetCommandStatus(n)) {
 			((HE_ACTION_RECORD*) action)->f_ec = -1;
 			gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
-			adjusted_game_time = TRANSPORT_GAME_TIME;
-			gm_AddTime((char*) &adjusted_game_time, 0, 0, 1);
+			scratch.time = TRANSPORT_GAME_TIME;
+			gm_AddTime((char*) &scratch.time, 0, 0, 1);
 			r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
-			destination_building_id = *(int*) (r + 1);
-			cm_RequestSysMessage(4, &destination_building_id);
+			scratch.building_id = *(int*) (r + 1);
+			cm_RequestSysMessage(4, &scratch.building_id);
 			if (TRANSPORT_VISITED_BUILDING == r || TRANSPORT_INTERIOR_BUILDING == r) {
 				sb_PlayVoice(TRANSPORT_VOICE_HANDLE, TRANSPORT_VOICE_TAG, 1, 0x3f, 0x7f, 0, 0);
 			}
@@ -265,12 +274,12 @@ void he_RunTransport(char* action)
 		if ((((HE_ACTION_RECORD*) action)->flags.u8 & 2) == 0) {
 			break;
 		}
-		town_index = TRANSPORT_ACTIVE_TOWN;
+		TOWN_INDEX = TRANSPORT_ACTIVE_TOWN;
 		r = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action)->f_b4.s32);
 		if (*r == 'G') {
-			town_index = *(unsigned char*) (r + 0x65);
+			TOWN_INDEX = *(unsigned char*) (r + 0x65);
 		}
-		he_UnloadTransportCargoAtStop(transport, town_index);
+		he_UnloadTransportCargoAtStop(transport, TOWN_INDEX);
 		((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(5, action);
 		return;
 	case 5:
@@ -286,11 +295,11 @@ void he_RunTransport(char* action)
 			goto ret_minus1;
 		}
 		if (gm_IsGebaeudeOpen(r, 0, 0) != 0) {
-			town_index = TRANSPORT_ACTIVE_TOWN;
+			TOWN_INDEX = TRANSPORT_ACTIVE_TOWN;
 			if (*r == 'G') {
-				town_index = *(unsigned char*) (r + 0x65);
+				TOWN_INDEX = *(unsigned char*) (r + 0x65);
 			}
-			he_BuyTransportCargoAtStop(transport, town_index);
+			he_BuyTransportCargoAtStop(transport, TOWN_INDEX);
 			((HE_ACTION_RECORD*) action)->pending_command_id = cm_SendSetHE(-1, action);
 			return;
 		}
@@ -341,3 +350,5 @@ void he_RunTransport(char* action)
 ret190:
 	he_FreeAction(action);
 }
+
+#undef TOWN_INDEX
