@@ -41805,3 +41805,18 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1710/8798; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_ShowPersonalbuch gauntlet naming
+
+Renamed FRAME slot locals and opaque temporaries in
+`src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c` (`v10`/`v18`/`v2c`/`v30`/
+`v40`/`v50`/`tbl`/`el`/`r`/`e`/`t`/…) to role names (`zeile_i`/`auswahl_i`/
+`mass_oder_besitzer`/`spalten_i`/`radio_gruppe`/`regler_element`/
+`typ_datensatz`/`element`/`besitzer`/`mitarbeiter`/`zwischen`/…). Unrecovered
+SEL `aXX` and MSG `fXX` offset labels left as-is. Prologue esi-before-stos
+wall unchanged.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 481/5643; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
