@@ -4,7 +4,7 @@ Generated. Do not edit.
 
 [Atlas](../../README.md) · [Coverage](../../coverage.md)
 
-45 machines, 369 states, 830 transitions. 236 of 236 source files ruled on.
+46 machines, 374 states, 835 transitions. 236 of 236 source files ruled on.
 
 ## Hierarchy
 
@@ -34,6 +34,7 @@ Generated. Do not edit.
     - [Command ids 0x20 to 0x3f](cm-command-dispatch-20-3f.md) (dispatcher, level 3, 33 states)
     - [Command ids 0x40 to 0x5f](cm-command-dispatch-40-5f.md) (dispatcher, level 3, 33 states)
     - [Command ids 0x60 to 0x69](cm-command-dispatch-60-69.md) (dispatcher, level 3, 11 states)
+      - [Graveyard worker allocation result](cm-graveyard-worker-allocation.md) (sequence, level 4, 5 states)
     - [Cutscene action dispatch (command 0x55)](cm-ex-dispatch-cutscene-action.md) (dispatcher, level 3, 10 states)
     - [Election candidate list (command 0x54)](cm-election-join-leave.md) (fsm, level 3, 2 states)
     - [Employ worker (command 0x3d)](cm-employ-worker.md) (sequence, level 3, 10 states)
@@ -86,6 +87,7 @@ Generated. Do not edit.
 | [Fragment chain completion and reassembly](cm-fragment-reassembly.md) | fsm | 4 | 5 | 9 | source | Decides whether a queued command may run. A command that names a follow up tick must wait until every type 7 fragment of its chain is in the execute queue. The chain is then copied into cm_IncomingPacketData. |
 | [Game speed index](cm-game-speed.md) | fsm | 4 | 5 | 13 | source | The game speed is an index from 0 to 4 that selects the simulation tick interval. Clients never change it locally: they send system message 0x12 and every side applies the clamped index when the message executes. |
 | [Graveyard sub command dispatch (command 0x60)](cm-graveyard-command-dispatch.md) | dispatcher | 3 | 9 | 24 | source | Command 0x60 carries a sub command number at +0x10 that selects one of seven graveyard operations. The client reports status 1 when the callee returns 0. The server stamps a fresh object id and a random seed into the packet before it dispatches. |
+| [Graveyard worker allocation result](cm-graveyard-worker-allocation.md) | sequence | 4 | 5 | 5 | native | GoldTL command 0x62 calls the graveyard worker allocator and interprets its return value. It recognizes 0xffff as failure, while negative allocator errors fall through as successful slot indices. |
 | [Group check for CHANGE_ATTRIBUTE](cm-validate-attribute-delta.md) | sequence | 4 | 9 | 14 | source | Precondition check for command 0x16 inside a group. Walks the same descriptor list as the handler and rejects writes to a Spieler record's id field and spouse links that point at a missing or already married partner. |
 | [Group check handler dispatch](cm-chain-check-dispatch.md) | dispatcher | 4 | 12 | 33 | native | Routes each member of a command group to its precondition check by command id. Ten ids have a real check, all others map to a no-op. cm_CheckCommandGroup calls the table once per member before any member runs. |
 | [Object 0x12c slot commands (command 0x53)](cm-election-or-trade.md) | dispatcher | 3 | 5 | 9 | source | Command 0x53 keeps the evidence offer of a Dunkle Ecke (dark corner, building type 0x16): object 0x12c under the building's object 0x120 holds the ids of three offered pieces of evidence and a year. Code 'cler' (he_ClearDunkleEcke) empties the offer when more than one year has passed. Code 'buy ' (the player in d2_ShowDunkleEcke, the AI in ai_RequestBuyGood) removes one bought piece from the offer. |

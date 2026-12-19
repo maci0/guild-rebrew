@@ -8,7 +8,7 @@ code under `src/Develop/`.
 
 ![Atlas](svg/atlas.svg)
 
-1429 machines, 7841 states, 16682 transitions. 5435 of 5435 source files and native functions ruled on (100.0%).
+1430 machines, 7846 states, 16687 transitions. 5435 of 5435 source files and native functions ruled on (100.0%).
 
 Each machine page has a rendered SVG, a Mermaid chart, and tables of states,
 transitions, events, variables and sources. The simulator runs the same
@@ -96,7 +96,7 @@ flowchart LR
 | [app](machines/app/README.md) | 37 | 311 | 603 | [Client program overview](machines/app/app-overview.md) |
 | [audio](machines/audio/README.md) | 20 | 96 | 275 | [Sound and music overview](machines/audio/audio-overview.md) |
 | [characters](machines/characters/README.md) | 41 | 184 | 474 | [Characters overview](machines/characters/characters-overview.md) |
-| [commands](machines/commands/README.md) | 45 | 369 | 830 | [Command system overview](machines/commands/commands-overview.md) |
+| [commands](machines/commands/README.md) | 46 | 374 | 835 | [Command system overview](machines/commands/commands-overview.md) |
 | [crafts](machines/crafts/README.md) | 16 | 76 | 239 | [Crafts overview](machines/crafts/crafts-overview.md) |
 | [cutscenes](machines/cutscenes/README.md) | 47 | 289 | 482 | [Cutscenes overview](machines/cutscenes/cutscenes-overview.md) |
 | [engine3d](machines/engine3d/README.md) | 160 | 636 | 1361 | [3D engine overview](machines/engine3d/engine3d-overview.md) |

@@ -89,8 +89,8 @@ stateDiagram-v2
 | 3 | Idle | exec-client | `cmd == 0x61` | 0x61 cmdt_MOVE_SLOT | A client runs this command when it comes back from the server, or at once when playing offline. Moves an entry between graveyard slots through gv_MoveSlotEntry; status 1 when it returns 0. |  | `cm_ChkGraveyardTransfer` | `0x0068ab64` |
 | 4 | Idle | exec-server | `cmd == 0x61` | 0x61 cmdt_MOVE_SLOT | The server first applies the command to its own copy of the world (cm_DispatchMoveSlot), filling in ids or random seeds where clients must agree, and relays it only if that worked. Moves an entry between graveyard slots through gv_MoveSlotEntry. |  | `cm_DispatchMoveSlot` | `command.c:2151` |
 | 5 | 0x61 cmdt_MOVE_SLOT | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
-| 6 | Idle | exec-client | `cmd == 0x62` | 0x62 cmdt_ALLOC_GRAVEYARD_WORKER | A client runs this command when it comes back from the server, or at once when playing offline. Creates a graveyard worker. |  | `cm_ExAllocGraveyardWorker` | `0x0068ab68` |
-| 7 | Idle | exec-server | `cmd == 0x62` | 0x62 cmdt_ALLOC_GRAVEYARD_WORKER | The server first applies the command to its own copy of the world (cm_ExAllocGraveyardWorker), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a graveyard worker. |  | `cm_ExAllocGraveyardWorker` | `command.c:2152` |
+| 6 | Idle | exec-client | `cmd == 0x62` | 0x62 cmdt_ALLOC_GRAVEYARD_WORKER | A client runs this command when it comes back from the server, or at once when playing offline. The handler treats negative allocation errors as success; with a result buffer it returns a pointer before the person table. |  | `cm_ExAllocGraveyardWorker` | `0x0068ab68` |
+| 7 | Idle | exec-server | `cmd == 0x62` | 0x62 cmdt_ALLOC_GRAVEYARD_WORKER | The server applies the command, fills in the id and random seed, then relays it when its handler reports success. The handler only recognizes 0xffff as failure. |  | `cm_ExAllocGraveyardWorker` | `command.c:2152` |
 | 8 | 0x62 cmdt_ALLOC_GRAVEYARD_WORKER | return |  | Idle | The handler is done with this packet. The queue walker continues with the next queued command. |  |  | `cm_IsQueuedCommandComplete.c:192` |
 | 9 | Idle | exec-client | `cmd == 0x63` | 0x63 cmdt_ALLOC_ALCHEMIST | A client runs this command when it comes back from the server, or at once when playing offline. Creates an alchemist. |  | `cm_ClientExAllocAlchemist` | `0x0068ab6c` |
 | 10 | Idle | exec-server | `cmd == 0x63` | 0x63 cmdt_ALLOC_ALCHEMIST | The server first applies the command to its own copy of the world (cm_ExAllocAlchemist), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates an alchemist. |  | `cm_ExAllocAlchemist` | `command.c:2153` |
@@ -136,6 +136,10 @@ stateDiagram-v2
 | `client command table (data, 106 handler pointers)` | native disassembly | UNKNOWN | GOLDTL `0x0068a9e0` |  |
 | `cm_ProcessCommandQueue` | C source | EXACT | SERVER `0x1000aac0` | [`server.c`](../../../../src/Develop/DieGildeAddOnServer/server.c) |
 | `cm_CommandDispatchTable` | C source | UNKNOWN | SERVER `0x1002c3f8` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
+
+## Sub-machines
+
+- [Graveyard worker allocation result](cm-graveyard-worker-allocation.md): GoldTL command 0x62 calls the graveyard worker allocator and interprets its return value. It recognizes 0xffff as failure, while negative allocator errors fall through as successful slot indices.
 
 ## Notes
 

@@ -199,7 +199,7 @@
       "calls": [
         "cm_ExAllocGraveyardWorker"
       ],
-      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. Creates a graveyard worker.",
+      "doc": "A client runs this command when it comes back from the server, or at once when playing offline. The handler treats negative allocation errors as success; with a result buffer it returns a pointer before the person table.",
       "src": "0x0068ab68"
     },
     {
@@ -210,7 +210,7 @@
       "calls": [
         "cm_ExAllocGraveyardWorker"
       ],
-      "doc": "The server first applies the command to its own copy of the world (cm_ExAllocGraveyardWorker), filling in ids or random seeds where clients must agree, and relays it only if that worked. Creates a graveyard worker.",
+      "doc": "The server applies the command, fills in the id and random seed, then relays it when its handler reports success. The handler only recognizes 0xffff as failure.",
       "src": "command.c:2152"
     },
     {

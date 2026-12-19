@@ -579,6 +579,7 @@ Game functions cited as the source of a machine.
 | `cm_ExAdvanceGameTick` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | source | RELOC |
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
 | `cm_ExAllocCutscene` | [Server assigned ids for created records](machines/commands/cm-server-id-assignment.md) | source | RELOC |
+| `cm_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | native | RELOC |
 | `cm_ExAllocObjekt` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocRaum` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | EXACT |
 | `cm_ExAllocSpieler` | [Placeholder ids for records created in the same batch](machines/commands/cm-last-created-id-slots.md) | source | RELOC |
@@ -2458,6 +2459,7 @@ Game functions cited as the source of a machine.
 | `gv_ActivateSection` | [Graveyard section activation](machines/crafts/graveyard-section-flags.md) | source | RELOC |
 | `gv_CheckSlotActive` | [Grave plot tenancy and condition](machines/crafts/graveyard-plot-lifecycle.md) | source | EXACT |
 | `gv_CheckSlotActive` | [Graveyard section activation](machines/crafts/graveyard-section-flags.md) | source | EXACT |
+| `gv_ExAllocGraveyardWorker` | [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) | native | NEAR_MATCHING |
 | `gv_ExtendProductionTime` | [Grave plot tenancy and condition](machines/crafts/graveyard-plot-lifecycle.md) | source | RELOC |
 | `gv_SendExtendProductionTime` | [Grave plot upkeep decision](machines/crafts/graveyard-plot-round-update.md) | source | RELOC |
 | `gv_SendSetGraveOwner` | [Grave plot upkeep decision](machines/crafts/graveyard-plot-round-update.md) | source | RELOC |

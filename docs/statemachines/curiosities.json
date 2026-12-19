@@ -2367,5 +2367,21 @@
       "cm_ApplyFieldDeltaPacket.c:68-74"
     ],
     "basis": "native"
+  },
+  {
+    "title": "A failed graveyard hire can report success",
+    "category": "bug",
+    "machine": "cm-graveyard-worker-allocation",
+    "text": "GoldTL’s graveyard worker allocator returns negative values for several invalid requests, but the command handler recognizes only 0xffff as failure. It reports success without creating a worker; when a result buffer is supplied, its 32-bit address calculation returns a pointer before the person table.",
+    "evidence": [
+      "GOLDTL 0x004f332b",
+      "GOLDTL 0x004f33a6",
+      "GOLDTL 0x004f33ba",
+      "GOLDTL 0x004f33d8",
+      "GOLDTL 0x004f36e6",
+      "GOLDTL 0x004cdae0",
+      "GOLDTL 0x004cdb01"
+    ],
+    "basis": "native"
   }
 ]

@@ -2936,6 +2936,11 @@ instruction, and edition differences.
 - cm_DispatchGraveyardCommand does not exist in GOLD (cm_graveyard_war_commands.c:72). GOLD slot 0x60 points at a function without an inventory name.
 - The graveyard callees themselves belong to another slice.
 
+### [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md)
+
+- The GoldTL allocator returns -6, -1, -2, -3 or -4 for validation failures, and 0xffff for selected allocation failures. The handler compares the full 32-bit result with 0xffff (0x004cdae0).
+- This diagram covers the client handler. A separate server handler also tests only 0xffff.
+
 ### [Group check for CHANGE_ATTRIBUTE](machines/commands/cm-validate-attribute-delta.md)
 
 - Server twin cm_ChkChangeAttribute: command.c:2592-2691, same tests with log lines at 0x243d, 0x2479, 0x249b and 0x24a5.

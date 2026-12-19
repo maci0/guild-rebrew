@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (111)
+## Bugs (112)
 
 ### Loans the computer can never get
 
@@ -687,6 +687,12 @@ Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invi
 When a patrol releases a caught raid, GoldTL calculates the fine only if it can resolve the raiding house. If that lookup fails but the target and patrol building still resolve, the game sends an uninitialized stack value as a delta to the patrol building’s field at +0x65. The game can therefore change the field by an unrelated amount.
 
 Machine: [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) · Evidence: `GOLDTL 0x0056f3ce`, `GOLDTL 0x0056f3f6`, `GOLDTL 0x0056f42d`, `GOLDTL 0x0056f4b1`, `GOLDTL 0x0056f4d2`, `cm_ApplyFieldDeltaPacket.c:68-74` · Basis: read in the shipped program's code
+
+### A failed graveyard hire can report success
+
+GoldTL’s graveyard worker allocator returns negative values for several invalid requests, but the command handler recognizes only 0xffff as failure. It reports success without creating a worker; when a result buffer is supplied, its 32-bit address calculation returns a pointer before the person table.
+
+Machine: [Graveyard worker allocation result](machines/commands/cm-graveyard-worker-allocation.md) · Evidence: `GOLDTL 0x004f332b`, `GOLDTL 0x004f33a6`, `GOLDTL 0x004f33ba`, `GOLDTL 0x004f33d8`, `GOLDTL 0x004f36e6`, `GOLDTL 0x004cdae0`, `GOLDTL 0x004cdb01` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

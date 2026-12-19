@@ -1,0 +1,146 @@
+{
+  "id": "cm-graveyard-worker-allocation",
+  "title": "Graveyard worker allocation result",
+  "level": 4,
+  "parent": "cm-command-dispatch-60-69",
+  "subsystem": "commands",
+  "kind": "sequence",
+  "summary": "GoldTL command 0x62 calls the graveyard worker allocator and interprets its return value. It recognizes 0xffff as failure, while negative allocator errors fall through as successful slot indices.",
+  "sources": [
+    {
+      "file": "src/Develop/DieGildeAddOn/command/command.c",
+      "function": "cm_ExAllocGraveyardWorker",
+      "module": "GOLDTL",
+      "va": "0x004cda90",
+      "basis": "native"
+    },
+    {
+      "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
+      "function": "gv_ExAllocGraveyardWorker",
+      "module": "GOLDTL",
+      "va": "0x004f3310",
+      "basis": "native"
+    }
+  ],
+  "variables": [
+    {
+      "name": "allocation",
+      "role": "input",
+      "type": "int",
+      "init": 0,
+      "min": 0,
+      "max": 2,
+      "values": {
+        "0": "worker allocated",
+        "1": "allocator returned 0xffff",
+        "2": "allocator returned a negative error"
+      },
+      "doc": "The allocator's result: a valid person slot, the special 0xffff failure value, or a negative validation error."
+    },
+    {
+      "name": "has_result",
+      "role": "input",
+      "type": "bool",
+      "init": 1,
+      "doc": "The caller supplied a result buffer for the worker pointer and status."
+    },
+    {
+      "name": "reported",
+      "role": "output",
+      "type": "int",
+      "init": 0,
+      "values": {
+        "0": "not reported",
+        "1": "failure",
+        "2": "success",
+        "3": "success with invalid pointer"
+      },
+      "doc": "The command's reported outcome; a negative error yields an invalid pointer only when a result buffer is present."
+    }
+  ],
+  "events": [
+    {
+      "id": "execute",
+      "label": "Execute command 0x62",
+      "doc": "The client processes a request to create a graveyard worker."
+    }
+  ],
+  "initial": "request",
+  "states": [
+    {
+      "id": "request",
+      "label": "Hire request",
+      "doc": "The handler prepares the random seed and asks the allocator to create the worker."
+    },
+    {
+      "id": "check",
+      "label": "Check allocator result",
+      "doc": "The allocator has returned a slot or an error.",
+      "kind": "choice"
+    },
+    {
+      "id": "failed",
+      "label": "Failure reported",
+      "doc": "The allocator returned 0xffff and the command returns -1.",
+      "kind": "final"
+    },
+    {
+      "id": "allocated",
+      "label": "Success reported",
+      "doc": "The command returns success, with a valid worker pointer if requested.",
+      "kind": "final"
+    },
+    {
+      "id": "false-success",
+      "label": "Error reported as success",
+      "doc": "No worker was allocated, but the command returns success. A requested result pointer lies before the person table.",
+      "kind": "final"
+    }
+  ],
+  "transitions": [
+    {
+      "from": "request",
+      "to": "check",
+      "event": "execute",
+      "calls": ["srv_SeedRandom", "gv_ExAllocGraveyardWorker"],
+      "doc": "The handler seeds the random generator and requests a worker.",
+      "src": "0x004cdad2"
+    },
+    {
+      "from": "check",
+      "to": "failed",
+      "guard": "allocation == 1",
+      "actions": ["reported = 1"],
+      "doc": "Only the special 0xffff value is rejected.",
+      "src": "0x004cdae0"
+    },
+    {
+      "from": "check",
+      "to": "false-success",
+      "guard": "allocation == 2 && has_result",
+      "actions": ["reported = 3"],
+      "doc": "A negative error is multiplied by the slot stride and returned as a pointer before the table.",
+      "src": "0x004cdaf1"
+    },
+    {
+      "from": "check",
+      "to": "false-success",
+      "guard": "allocation == 2 && !has_result",
+      "actions": ["reported = 2"],
+      "doc": "Without a result buffer, the same error still returns success.",
+      "src": "0x004cdb0b"
+    },
+    {
+      "from": "check",
+      "to": "allocated",
+      "guard": "allocation == 0",
+      "actions": ["reported = 2"],
+      "doc": "A valid slot is reported as a successful hire.",
+      "src": "0x004cdb01"
+    }
+  ],
+  "notes": [
+    "The GoldTL allocator returns -6, -1, -2, -3 or -4 for validation failures, and 0xffff for selected allocation failures. The handler compares the full 32-bit result with 0xffff (0x004cdae0).",
+    "This diagram covers the client handler. A separate server handler also tests only 0xffff."
+  ]
+}
