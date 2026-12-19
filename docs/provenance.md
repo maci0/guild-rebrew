@@ -41715,3 +41715,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 467/6355
 (sim 42.94); lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — ch_Move2Universe gauntlet naming
+
+Renamed parameter `a0` to `handlung_rec` in
+`src/Develop/DieGildeAddOn/game/ch_Move2Universe.c`. Post-call
+`ch_RenderSceneId` vs `character+0x2c` load-order probes (character-first,
+direct global compare) dropped match to ~250/633 and were reverted.
+
+Verification: `rebrew test --no-promote` still NEAR_MATCHING 618/632; lint
+clean for the file. Residual: eax/edx choice and RenderSceneId load timing
+after `d3_SelectSceneContext`.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

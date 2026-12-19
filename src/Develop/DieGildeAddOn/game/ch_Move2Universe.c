@@ -30,7 +30,7 @@ extern char str_dummy_EINGANG[];
 
 /* ADDRESS: GOLDTL 0x00407390 */
 /* ADDRESS: GOLDDETL 0x00406530 */
-void ch_Move2Universe(char* a0)
+void ch_Move2Universe(char* handlung_rec)
 {
 	char* action;
 	char* character;
@@ -40,8 +40,8 @@ void ch_Move2Universe(char* a0)
 	char entrance_position[16];
 	char entrance_name[0x80];
 
-	action = a0;
-	character = *(char**) (a0 + 0x14);
+	action = handlung_rec;
+	character = *(char**) (handlung_rec + 0x14);
 	if (*(int*) (action + 0x30) < 0) {
 		ReportClientMessage(str_ch_Move2Universe_Invalid_universe_0);
 		ch_RemoveQueueEntry(action);
