@@ -41728,3 +41728,15 @@ clean for the file. Residual: eax/edx choice and RenderSceneId load timing
 after `d3_SelectSceneContext`.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_AppendPlaceholderMarkup gauntlet naming
+
+Renamed opaque stack buffers and cursors in
+`src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c` (`z42`/`dt`/`s98`/
+`b1`/`b2`/`b3`/`tmp`/`id`/…) to role names (`zero_pad`, `spielzeit`,
+`name_scratch`, `prefix_u`/`prefix_b`/`prefix_e`, `arbeits_buf`, `text_id`).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 877/6048
+(sim 79.01); lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
