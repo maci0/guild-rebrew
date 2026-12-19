@@ -41982,3 +41982,18 @@ Verification: `rebrew test --no-promote` on each; lint clean. No semantic
 change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — InitStartingEntities / Sabotage naming
+
+Gauntlet-renamed opaque locals (match held):
+
+- `gm_InitStartingEntitiesAndRelations.c`: `e`/`f`/`total`/
+  `category_setup_mode` → `entity_zeiger`/`favor_zeiger`/`gesamt`/
+  `kategorie_modus` (176/3633). Scalar pool wall unchanged.
+- `he_RunSabotage.c`: `text`/`pos`/`duel_score` → `text_buf`/
+  `patrol_oder_effekt`/`duell_wertung` (NEAR 2590/3588).
+
+Verification: `rebrew test --no-promote` on each; lint clean. No semantic
+change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

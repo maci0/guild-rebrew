@@ -114,11 +114,11 @@ void d3_ComputeObjectYawToTarget(float*, int);
 void gm_InitStartingEntitiesAndRelations(void)
 {
 	int i = 0;
-	int total = 0;
-	char category_setup_mode[34] = {0, 0, 3, 0, 1, 1, 0, 1, 1, 1, 0, 2, 2, 2, 1, 0, 2,
-									1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 3, 3, 1, 0, 1, 1, 0};
-	char* e;
-	char* f;
+	int gesamt = 0;
+	char kategorie_modus[34] = {0, 0, 3, 0, 1, 1, 0, 1, 1, 1, 0, 2, 2, 2, 1, 0, 2,
+								1, 1, 1, 1, 1, 1, 0, 0, 0, 0, 3, 3, 1, 0, 1, 1, 0};
+	char* entity_zeiger;
+	char* favor_zeiger;
 	Player* player_building;
 	BUILDING_PROTOTYPE* building_prototype;
 	int j;
@@ -146,23 +146,25 @@ void gm_InitStartingEntitiesAndRelations(void)
 		memset(building_counts_by_category, 0, sizeof(building_counts_by_category));
 		memset(initial_entity_records, 0, sizeof(initial_entity_records));
 		memset(debug_created_worker_records, 0, sizeof(debug_created_worker_records));
-		e = gm_EntitySlotTable + 2;
+		entity_zeiger = gm_EntitySlotTable + 2;
 		do {
-			if (total >= 8) {
+			if (gesamt >= 8) {
 				break;
 			}
-			if (*(unsigned short*) (e - 2) != 0xffff && (*e == 6 || *e == 7 || *e == 5)) {
-				initial_entity_records[total] = (int) (e - 2);
-				total++;
+			if (*(unsigned short*) (entity_zeiger - 2) != 0xffff &&
+				(*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5)) {
+				initial_entity_records[gesamt] = (int) (entity_zeiger - 2);
+				gesamt++;
 			}
-			e += sizeof(ENTITY_RECORD);
-		} while ((int) e < ENTITY_SLOTS_END_ID);
-		for (i = 0; i < total; i++) {
-			e = (char*) initial_entity_records[i];
-			if (e == 0) {
+			entity_zeiger += sizeof(ENTITY_RECORD);
+		} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID);
+		for (i = 0; i < gesamt; i++) {
+			entity_zeiger = (char*) initial_entity_records[i];
+			if (entity_zeiger == 0) {
 				continue;
 			}
-			if (!(*(unsigned char*) (e + 2) == 6 || *(unsigned char*) (e + 2) == 7 || *(unsigned char*) (e + 2) == 5)) {
+			if (!(*(unsigned char*) (entity_zeiger + 2) == 6 || *(unsigned char*) (entity_zeiger + 2) == 7 ||
+				  *(unsigned char*) (entity_zeiger + 2) == 5)) {
 				continue;
 			}
 			done = 0;
@@ -176,8 +178,12 @@ void gm_InitStartingEntitiesAndRelations(void)
 					building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office];
 					for (j = 0; j < 6; j++) {
 						if (building_prototype->worker_kind[j] != 0 &&
-							building_prototype->worker_kind[j] == *(unsigned char*) (e + 0x164)) {
-							done = cm_SendSetGebBesitzer(player_building->id, *(int*) (e + 4), *(int*) (e + 4));
+							building_prototype->worker_kind[j] == *(unsigned char*) (entity_zeiger + 0x164)) {
+							done = cm_SendSetGebBesitzer(
+								player_building->id,
+								*(int*) (entity_zeiger + 4),
+								*(int*) (entity_zeiger + 4)
+							);
 							while (cm_GetCommandStatus(done) == 0) {
 								cm_StepCommandQueue();
 							}
@@ -191,7 +197,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 				building_instance_offset += 0xa9;
 			} while (building_instance_offset < 0xa900);
 			if (!done) {
-				building_kind = gm_JobToBuildingType(*(unsigned char*) (e + 0x164));
+				building_kind = gm_JobToBuildingType(*(unsigned char*) (entity_zeiger + 0x164));
 				if (lc_GetBauplatzPrefix(building_kind, building_lot_prefix) &&
 					(res = d3_CollectUnusedSceneObjects(building_lot_prefix, (char**) scene_object_candidates)) != 0) {
 					j = 0;
@@ -207,7 +213,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 						path
 					);
 					d3_ComputeObjectYawToTarget(building_rotation, scene_object_candidates[j]);
-					h = cm_RequestCreateGeb(*(int*) (e + 4), building_kind, path, building_rotation);
+					h = cm_RequestCreateGeb(*(int*) (entity_zeiger + 4), building_kind, path, building_rotation);
 					while (h != -1 && cm_GetCommandStatus(h) == 0) {
 						cm_StepCommandQueue();
 					}
@@ -220,16 +226,16 @@ void gm_InitStartingEntitiesAndRelations(void)
 		}
 
 		d2_SetProgressPercent(0, 0x55);
-		for (i = 0; i < total; i++) {
-			e = (char*) initial_entity_records[i];
-			if (e == 0) {
+		for (i = 0; i < gesamt; i++) {
+			entity_zeiger = (char*) initial_entity_records[i];
+			if (entity_zeiger == 0) {
 				continue;
 			}
-			h = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) e);
+			h = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) entity_zeiger);
 			if (h && gm_CheckEntityType((unsigned char*) h)) {
 				h = 0;
 			}
-			if (*(unsigned char*) (e + 2) != 5 && *(unsigned char*) (e + 2) != 4) {
+			if (*(unsigned char*) (entity_zeiger + 2) != 5 && *(unsigned char*) (entity_zeiger + 2) != 4) {
 				if (h) {
 					q = gm_FindNearestEligibleEntity((unsigned char*) h, 4);
 					if (!q) {
@@ -267,8 +273,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 					}
 				}
 			}
-			cm_RequestSetWohnsitz(*(int*) (e + 4), *(int*) (q + 1));
-			h = cm_SendSetGebBesitzer(*(int*) (q + 1), *(int*) (e + 4), *(int*) (e + 4));
+			cm_RequestSetWohnsitz(*(int*) (entity_zeiger + 4), *(int*) (q + 1));
+			h = cm_SendSetGebBesitzer(*(int*) (q + 1), *(int*) (entity_zeiger + 4), *(int*) (entity_zeiger + 4));
 			while (cm_GetCommandStatus(h) == 0) {
 				cm_StepCommandQueue();
 			}
@@ -276,67 +282,71 @@ void gm_InitStartingEntitiesAndRelations(void)
 
 		d2_SetProgressPercent(0, 0x5a);
 		for (k = 0xb; k <= 0xd; k++) {
-			e = (char*) gm_StartFilteredEntitySearch(2, 4, 0xffff, 5, k);
-			if (e == 0) {
+			entity_zeiger = (char*) gm_StartFilteredEntitySearch(2, 4, 0xffff, 5, k);
+			if (entity_zeiger == 0) {
 				continue;
 			}
-			building_value = gm_CalculateGebaeudeValue((unsigned char*) e, 100);
-			cm_BeginPacketFieldDelta(e, *(int*) (e + 1));
+			building_value = gm_CalculateGebaeudeValue((unsigned char*) entity_zeiger, 100);
+			cm_BeginPacketFieldDelta(entity_zeiger, *(int*) (entity_zeiger + 1));
 			cm_AppendPacketFieldDelta(4, 1, 0x65, (char*) &building_value);
 			building_value = building_value * 2;
 			cm_AppendPacketFieldDelta(4, 1, 0x69, (char*) &building_value);
 			cm_RequestChangeAttribute();
-			building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e];
-			cm_SendSetGebBesitzer(*(int*) (e + 1), *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
+			building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger];
+			cm_SendSetGebBesitzer(
+				*(int*) (entity_zeiger + 1),
+				*(int*) (gm_CityEntity + 4),
+				*(int*) (gm_CityEntity + 4)
+			);
 			cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				1,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_230,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_230,
 				building_prototype->worker_kind[0]
 			);
 			cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				0,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_22f,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_22f,
 				0
 			);
 			cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				0,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_22f,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_22f,
 				0
 			);
-			cm_SendSellObjekt(*(int*) (e + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 			building_counts_by_category[k]++;
 		}
 
 		d2_SetProgressPercent(0, 0x5f);
-		e = (char*) gm_StartFilteredEntitySearch(2, 4, 0xffff, 5, 0x10);
-		if (e) {
+		entity_zeiger = (char*) gm_StartFilteredEntitySearch(2, 4, 0xffff, 5, 0x10);
+		if (entity_zeiger) {
 			h = cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				2,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_230,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_230,
 				0x2d
 			);
 			while (cm_GetCommandStatus(h) == 0) {
 				cm_StepCommandQueue();
 			}
 			h = *(int*) (cm_GetCommandResult(h) + 4);
-			cm_SendSetGebBesitzer(*(int*) (e + 1), h, h);
+			cm_SendSetGebBesitzer(*(int*) (entity_zeiger + 1), h, h);
 			cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				0,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_22f,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_22f,
 				0
 			);
 			cm_RequestAssignWorker(
-				(unsigned char*) e,
+				(int) entity_zeiger,
 				0,
-				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) e].role_230,
+				((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) entity_zeiger].role_230,
 				0
 			);
-			cm_SendSellObjekt(*(int*) (e + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
+			cm_SendSellObjekt(*(int*) (entity_zeiger + 1), -1, 0x135, 1, gm_ActiveTownIndex, 0);
 			building_counts_by_category[0x10]++;
 		}
 
@@ -349,10 +359,10 @@ void gm_InitStartingEntitiesAndRelations(void)
 				}
 				building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office];
 				building_kind = building_prototype->category;
-				if (category_setup_mode[building_kind] != 1 || building_counts_by_category[building_kind] >= 2) {
+				if (kategorie_modus[building_kind] != 1 || building_counts_by_category[building_kind] >= 2) {
 					continue;
 				}
-				f = (char*) &building_counts_by_category[building_kind];
+				favor_zeiger = (char*) &building_counts_by_category[building_kind];
 				worker_kind = 0;
 				cm_BeginCommandSync();
 				for (j = 5; j >= 0; j--) {
@@ -362,7 +372,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 					}
 				}
 				h = cm_RequestAssignWorker(
-					(unsigned char*) player_building,
+					(int) player_building,
 					2,
 					((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office].role_230,
 					worker_kind
@@ -385,11 +395,11 @@ void gm_InitStartingEntitiesAndRelations(void)
 				if (building_prototype->category != 9 && building_prototype->category != 5) {
 					if (building_prototype->category != 4 && building_prototype->category != 0x10 &&
 						building_prototype->category != 0x13) {
-						cm_RequestAssignWorker((unsigned char*) player_building, 0, building_prototype->role_22f, 0);
+						cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_22f, 0);
 					}
 					else {
-						cm_RequestAssignWorker((unsigned char*) player_building, 0, building_prototype->role_22f, 0);
-						cm_RequestAssignWorker((unsigned char*) player_building, 0, building_prototype->role_230, 0);
+						cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_22f, 0);
+						cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_230, 0);
 					}
 				}
 				cm_SendSellObjekt(player_building->id, -1, 0x135, 1, gm_ActiveTownIndex, 0);
@@ -403,7 +413,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 				}
 				init_Betrieb((unsigned char*) player_building);
 				cm_EndCommandSync();
-				(*(int*) f)++;
+				(*(int*) favor_zeiger)++;
 			}
 			while (cm_AreQueuedCommandsDone() == 0) {
 				cm_FlushCommandQueue();
@@ -411,11 +421,11 @@ void gm_InitStartingEntitiesAndRelations(void)
 				cm_ExecCommand();
 			}
 			for (i = 0; i < outer; i++) {
-				e = (char*) debug_created_worker_records[i];
-				if (e == 0) {
+				entity_zeiger = (char*) debug_created_worker_records[i];
+				if (entity_zeiger == 0) {
 					continue;
 				}
-				h = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) e);
+				h = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) entity_zeiger);
 				if (h == 0 || gm_CheckEntityType((unsigned char*) h) != 0) {
 					q = gm_StartFilteredEntitySearch(2, 0, 5, 4, 0xffff);
 					if (!q) {
@@ -434,8 +444,8 @@ void gm_InitStartingEntitiesAndRelations(void)
 						}
 					}
 				}
-				cm_RequestSetWohnsitz(*(int*) (e + 4), *(int*) (q + 1));
-				h = cm_SendSetGebBesitzer(*(int*) (q + 1), *(int*) (e + 4), *(int*) (e + 4));
+				cm_RequestSetWohnsitz(*(int*) (entity_zeiger + 4), *(int*) (q + 1));
+				h = cm_SendSetGebBesitzer(*(int*) (q + 1), *(int*) (entity_zeiger + 4), *(int*) (entity_zeiger + 4));
 				while (cm_GetCommandStatus(h) == 0) {
 					cm_StepCommandQueue();
 				}
@@ -443,9 +453,14 @@ void gm_InitStartingEntitiesAndRelations(void)
 			goto handles_done;
 		release_handles:
 			for (; i < outer; i++) {
-				e = (char*) debug_created_worker_records[i];
-				if (e) {
-					cm_RequestMoveCredits(*(int*) (e + 4), -1, gm_ActiveTownIndex, gm_GetTypeProductValue(4));
+				entity_zeiger = (char*) debug_created_worker_records[i];
+				if (entity_zeiger) {
+					cm_RequestMoveCredits(
+						*(int*) (entity_zeiger + 4),
+						-1,
+						gm_ActiveTownIndex,
+						gm_GetTypeProductValue(4)
+					);
 				}
 			}
 		handles_done:;
@@ -462,38 +477,23 @@ void gm_InitStartingEntitiesAndRelations(void)
 			building_prototype = &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[player_building->office];
 			resident_slot = player_building->slot;
 			if (resident_slot != unassigned_slot) {
-				if (category_setup_mode[building_prototype->category] == 2 ||
-					category_setup_mode[building_prototype->category] == 1) {
-					e = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[resident_slot];
-					if (*(unsigned char*) (e + 2) == 5 || *(unsigned char*) (e + 2) == 4) {
+				if (kategorie_modus[building_prototype->category] == 2 ||
+					kategorie_modus[building_prototype->category] == 1) {
+					entity_zeiger = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[resident_slot];
+					if (*(unsigned char*) (entity_zeiger + 2) == 5 || *(unsigned char*) (entity_zeiger + 2) == 4) {
 						if (gm_DebugSetupLogFlag) {
 							if (building_prototype->category != 9 && building_prototype->category != 5) {
 								if (building_prototype->category != 4 && building_prototype->category != 0x10 &&
 									building_prototype->category != 0x13) {
-									cm_RequestAssignWorker(
-										(unsigned char*) player_building,
-										0,
-										building_prototype->role_22f,
-										0
-									);
+									cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_22f, 0);
 								}
 								else {
-									cm_RequestAssignWorker(
-										(unsigned char*) player_building,
-										0,
-										building_prototype->role_22f,
-										0
-									);
-									cm_RequestAssignWorker(
-										(unsigned char*) player_building,
-										0,
-										building_prototype->role_230,
-										0
-									);
+									cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_22f, 0);
+									cm_RequestAssignWorker((int) player_building, 0, building_prototype->role_230, 0);
 								}
 							}
 							cm_RequestAssignWorker(
-								(unsigned char*) player_building,
+								(int) player_building,
 								1,
 								building_prototype->role_230,
 								building_prototype->worker_kind[0]
@@ -505,7 +505,7 @@ void gm_InitStartingEntitiesAndRelations(void)
 					}
 				}
 			}
-			if (category_setup_mode[building_prototype->category] == 0 && resident_slot == unassigned_slot) {
+			if (kategorie_modus[building_prototype->category] == 0 && resident_slot == unassigned_slot) {
 				cm_SendSetGebBesitzer(player_building->id, *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
 			}
 		}
@@ -517,30 +517,35 @@ void gm_InitStartingEntitiesAndRelations(void)
 		}
 		amt_InitOfficeHolders(0);
 		gm_UpdateEconomyStats();
-		e = (char*) gm_StartFilteredEntitySearch(1, 6);
-		while (e) {
-			if (*(short*) (e + 0x25) == (short) unassigned_slot && *e != 'E' && *e != 'D' && *e != 'F') {
+		entity_zeiger = (char*) gm_StartFilteredEntitySearch(1, 6);
+		while (entity_zeiger) {
+			if (*(short*) (entity_zeiger + 0x25) == (short) unassigned_slot && *entity_zeiger != 'E' &&
+				*entity_zeiger != 'D' && *entity_zeiger != 'F') {
 				msg.b4 = 0x1b;
 				msg.fc = -1;
 				msg.f8 = *(int*) (gm_CityEntity + 4);
 				msg.b36 = 2;
-				msg.f58 = *(int*) (e + 1);
-				msg.f5c = gm_CalculateGebaeudeValue((unsigned char*) e, e[0x5c]);
-				cm_SendSetGebBesitzer(*(int*) (e + 1), *(int*) (gm_CityEntity + 4), *(int*) (gm_CityEntity + 4));
+				msg.f58 = *(int*) (entity_zeiger + 1);
+				msg.f5c = gm_CalculateGebaeudeValue((unsigned char*) entity_zeiger, entity_zeiger[0x5c]);
+				cm_SendSetGebBesitzer(
+					*(int*) (entity_zeiger + 1),
+					*(int*) (gm_CityEntity + 4),
+					*(int*) (gm_CityEntity + 4)
+				);
 				cm_SendCopyEntityData(&msg);
 			}
-			e = (char*) gm_FindNextFilteredEntity();
+			entity_zeiger = (char*) gm_FindNextFilteredEntity();
 		}
 		if (gm_SelectedMissionIndex == 5) {
 			k = 0;
-			e = gm_EntitySlotTable + 2;
+			entity_zeiger = gm_EntitySlotTable + 2;
 			do {
-				if (*e == 6) {
+				if (*entity_zeiger == 6) {
 					break;
 				}
-				e += sizeof(ENTITY_RECORD);
+				entity_zeiger += sizeof(ENTITY_RECORD);
 				k++;
-			} while ((int) e < ENTITY_SLOTS_END_ID);
+			} while ((int) entity_zeiger < ENTITY_SLOTS_END_ID);
 			memset(&msg, 0, sizeof(msg));
 			msg.b4 = 0x4c;
 			msg.f8 = *(int*) ((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[k].entity_id);
@@ -556,29 +561,33 @@ void gm_InitStartingEntitiesAndRelations(void)
 		he_EnsureAction0x7a();
 		he_EnsureCityBuilding0x2bActions();
 		outer = 0;
-		e = gm_EntitySlotTable + 2;
-		for (; (int) e < ENTITY_SLOTS_END_ID - sizeof(ENTITY_RECORD); e += sizeof(ENTITY_RECORD), outer++) {
-			if (*e == 6 || *e == 7 || *e == 5 || *e == 3 || *e == 4 || *e == 2) {
-				total = 0;
+		entity_zeiger = gm_EntitySlotTable + 2;
+		for (; (int) entity_zeiger < ENTITY_SLOTS_END_ID - sizeof(ENTITY_RECORD);
+			 entity_zeiger += sizeof(ENTITY_RECORD), outer++) {
+			if (*entity_zeiger == 6 || *entity_zeiger == 7 || *entity_zeiger == 5 || *entity_zeiger == 3 ||
+				*entity_zeiger == 4 || *entity_zeiger == 2) {
+				gesamt = 0;
 				if (outer + 1 < 0x300) {
-					for (f = e + sizeof(ENTITY_RECORD); (int) f < ENTITY_SLOTS_END_ID; f += sizeof(ENTITY_RECORD)) {
-						if (!(*f == 6 || *f == 7 || *f == 5 || *f == 3 || *f == 4 || *f == 2)) {
+					for (favor_zeiger = entity_zeiger + sizeof(ENTITY_RECORD); (int) favor_zeiger < ENTITY_SLOTS_END_ID;
+						 favor_zeiger += sizeof(ENTITY_RECORD)) {
+						if (!(*favor_zeiger == 6 || *favor_zeiger == 7 || *favor_zeiger == 5 || *favor_zeiger == 3 ||
+							  *favor_zeiger == 4 || *favor_zeiger == 2)) {
 							continue;
 						}
 						cm_RequestCopyEntityData(
-							*(int*) (e + 2),
-							*(int*) (f + 2),
+							*(int*) (entity_zeiger + 2),
+							*(int*) (favor_zeiger + 2),
 							(gm_RandomMod(0x40) & 0xffff) - 0x20,
 							0
 						);
 						res = cm_RequestCopyEntityData(
-							*(int*) (f + 2),
-							*(int*) (e + 2),
+							*(int*) (favor_zeiger + 2),
+							*(int*) (entity_zeiger + 2),
 							(gm_RandomMod(0x40) & 0xffff) - 0x20,
 							0
 						);
-						total += 2;
-						while (res != -1 && total % 10 == 0 && cm_GetCommandStatus(res) == 0) {
+						gesamt += 2;
+						while (res != -1 && gesamt % 10 == 0 && cm_GetCommandStatus(res) == 0) {
 							cm_StepCommandQueue();
 						}
 					}

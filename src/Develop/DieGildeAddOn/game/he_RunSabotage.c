@@ -103,9 +103,9 @@ typedef struct {
 void he_RunSabotage(void* action)
 {
 	unsigned char* action_record;
-	char text[0x400];
+	char text_buf[0x400];
 	unsigned char msg[0xf8];
-	float pos[8];
+	float patrol_oder_effekt[8];
 
 	action_record = action;
 	if (((HE_ACTION_RECORD*) action_record)->f_c8.s32 != -1 &&
@@ -194,11 +194,11 @@ void he_RunSabotage(void* action)
 		if (target_building == 0 || *(unsigned short*) (target_building + 0x27) == 0xffff) {
 			goto cancel_sabotage;
 		}
-		*(void**) pos = target_building;
-		pos[1] = 4000.0f;
-		*(void**) (pos + 2) = action_record;
-		pos[3] = 0.0f;
-		if (he_DetectNearbyPatrolAction(pos) != 0) {
+		*(void**) patrol_oder_effekt = target_building;
+		patrol_oder_effekt[1] = 4000.0f;
+		*(void**) (patrol_oder_effekt + 2) = action_record;
+		patrol_oder_effekt[3] = 0.0f;
+		if (he_DetectNearbyPatrolAction(patrol_oder_effekt) != 0) {
 			((HE_ACTION_RECORD*) action_record)->f_c8.s32 = gm_TryRecordCrime(
 				0x18,
 				1,
@@ -208,7 +208,7 @@ void he_RunSabotage(void* action)
 						 4),
 				((HE_ACTION_RECORD*) action_record)->f_ac.s32
 			);
-			*(int*) (action_record + 0x52 + 0x7a) = *(int*) (*(unsigned char**) (pos + 3) + 4);
+			*(int*) (action_record + 0x52 + 0x7a) = *(int*) (*(unsigned char**) (patrol_oder_effekt + 3) + 4);
 			*(int*) (action_record + 0x52 + 0x1e) = 7;
 			*(SABOTAGE_GAME_TIME*) (action_record + 0x52) = *(SABOTAGE_GAME_TIME*) &gm_GameTime;
 			return;
@@ -279,7 +279,7 @@ void he_RunSabotage(void* action)
 	}
 	case 4: {
 		unsigned char* actionTime;
-		float duel_score;
+		float duell_wertung;
 		ENTITY_SLOT* action_house_entity;
 		ENTITY_SLOT* target_entity;
 		unsigned char* target_building;
@@ -298,16 +298,16 @@ void he_RunSabotage(void* action)
 		target_entity = (ENTITY_SLOT*) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (target_building + 0x27)];
 		action_house_entity =
 			(ENTITY_SLOT*) &((ENTITY_RECORD*) ADDR_7F4CA0)[((HE_ACTION_RECORD*) action_record)->house];
-		duel_score = gm_CalcSkillDuelScore(action_house_entity, target_entity, 2);
-		if (!(gm_RandomFloat01() + duel_score >= 1.0f)) {
+		duell_wertung = gm_CalcSkillDuelScore(action_house_entity, target_entity, 2);
+		if (!(gm_RandomFloat01() + duell_wertung >= 1.0f)) {
 			goto resolve_failed_duel;
 		}
 		if (gm_HasActiveSpecialObject(target_entity, 0x2c0) == 0) {
-			io_FormatTextBuffer(text, 0x1735, target_entity->entity_index.u16, target_building);
+			io_FormatTextBuffer(text_buf, 0x1735, target_entity->entity_index.u16, target_building);
 			he_MessageBoxQuickjump(
 				action_house_entity->entity_id.s32,
 				-1,
-				text,
+				text_buf,
 				0,
 				0x5f0,
 				*(int*) (target_building + 1),
@@ -325,11 +325,11 @@ void he_RunSabotage(void* action)
 					);
 				}
 				else {
-					io_FormatTextBuffer(text, 0x1736, target_building);
+					io_FormatTextBuffer(text_buf, 0x1736, target_building);
 					he_MessageBoxQuickjump(
 						target_entity->entity_id.s32,
 						-1,
-						text,
+						text_buf,
 						0,
 						0x5f0,
 						*(int*) (target_building + 1),
@@ -355,11 +355,11 @@ void he_RunSabotage(void* action)
 				if ((*(recipientEntityIdField - 2) == 6 || *(recipientEntityIdField - 2) == 7) &&
 					*(int*) recipientEntityIdField != target_entity->entity_id.s32 &&
 					*(int*) recipientEntityIdField != action_house_entity->entity_id.s32) {
-					io_FormatTextBuffer(text, 0x1737, target_entity->entity_index.u16, target_building);
+					io_FormatTextBuffer(text_buf, 0x1737, target_entity->entity_index.u16, target_building);
 					he_MessageBoxQuickjump(
 						*(int*) recipientEntityIdField,
 						-1,
-						text,
+						text_buf,
 						0,
 						0x5f0,
 						*(int*) (target_building + 1),
@@ -385,22 +385,22 @@ void he_RunSabotage(void* action)
 			)) {
 			gm_ModifyHealth(action_house_entity->entity_id.s32, -1);
 			if (action_house_entity->entity_state.u8 == 6 || action_house_entity->entity_state.u8 == 7) {
-				io_FormatTextBuffer(text, 0x1013, target_entity->entity_index.u16, target_building);
-				he_PostEntityMessage(action_house_entity->entity_id.s32, -1, text, 0, 0x5fa, 0);
+				io_FormatTextBuffer(text_buf, 0x1013, target_entity->entity_index.u16, target_building);
+				he_PostEntityMessage(action_house_entity->entity_id.s32, -1, text_buf, 0, 0x5fa, 0);
 			}
 			if (target_entity->entity_state.u8 == 6 || target_entity->entity_state.u8 == 7) {
-				io_FormatTextBuffer(text, 0x1011, target_building);
-				he_PostEntityMessage(target_entity->entity_id.s32, -1, text, 0, 0x5fb, str_NACHRICHTEN_HS_17);
+				io_FormatTextBuffer(text_buf, 0x1011, target_building);
+				he_PostEntityMessage(target_entity->entity_id.s32, -1, text_buf, 0, 0x5fb, str_NACHRICHTEN_HS_17);
 			}
 		advance_action_state:
 			((HE_ACTION_RECORD*) action_record)->action_state = ((HE_ACTION_RECORD*) action_record)->action_state + 1;
 			return;
 		}
-		io_FormatTextBuffer(text, 0x1738, *(unsigned short*) (target_building + 0x27), target_building);
+		io_FormatTextBuffer(text_buf, 0x1738, *(unsigned short*) (target_building + 0x27), target_building);
 		he_MessageBoxQuickjump(
 			action_house_entity->entity_id.s32,
 			-1,
-			text,
+			text_buf,
 			0,
 			0x5f0,
 			*(int*) (target_building + 1),
@@ -409,11 +409,11 @@ void he_RunSabotage(void* action)
 			0
 		);
 		if (*(unsigned short*) (target_building + 0x27) != 0xffff) {
-			io_FormatTextBuffer(text, 0x1739, target_building);
+			io_FormatTextBuffer(text_buf, 0x1739, target_building);
 			he_MessageBoxQuickjump(
 				target_entity->entity_id.s32,
 				-1,
-				text,
+				text_buf,
 				0,
 				0x5f0,
 				*(int*) (target_building + 1),
@@ -453,14 +453,14 @@ void he_RunSabotage(void* action)
 			int n;
 
 			savedSceneContext = d3_CurrentContextIndex;
-			pos[0] = -243.0f;
-			pos[1] = -90.0f;
-			pos[2] = 190.0f;
-			pos[3] = 0.0f;
-			pos[4] = -50.0f;
-			*(int*) (pos + 5) = 0;
-			pos[6] = 38.0f;
-			*(int*) (pos + 7) = 0;
+			patrol_oder_effekt[0] = -243.0f;
+			patrol_oder_effekt[1] = -90.0f;
+			patrol_oder_effekt[2] = 190.0f;
+			patrol_oder_effekt[3] = 0.0f;
+			patrol_oder_effekt[4] = -50.0f;
+			*(int*) (patrol_oder_effekt + 5) = 0;
+			patrol_oder_effekt[6] = 38.0f;
+			*(int*) (patrol_oder_effekt + 7) = 0;
 			explosionScale = 1.0f;
 			target_building =
 				(unsigned char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
@@ -502,7 +502,7 @@ void he_RunSabotage(void* action)
 				n = gm_RandomMod(3) & 0xffff;
 				model = d3_FindSceneObject((void*) *(int*) (target_building + 0x61), 0x100, 0, &names[n][0]);
 				if (model != 0) {
-					d3_TransformPoint((char*) model, (char*) model + 0x4c, pos);
+					d3_TransformPoint((char*) model, (char*) model + 0x4c, patrol_oder_effekt);
 				}
 				else {
 					model = d3_FindSceneObject((void*) *(int*) (target_building + 0x61), 0x100, 0, "dummy_TUER");
@@ -511,17 +511,17 @@ void he_RunSabotage(void* action)
 			if (model == 0 || savedSceneContext != 0) {
 				goto reschedule_effects;
 			}
-			d3_TransformPoint((char*) model, (char*) model + 0x4c, pos);
-			pos[0] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[0] - 32.0f;
-			pos[1] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[1];
-			pos[2] = (float) (gm_RandomMod(0x40) & 0xffff) + pos[2] - 32.0f;
+			d3_TransformPoint((char*) model, (char*) model + 0x4c, patrol_oder_effekt);
+			patrol_oder_effekt[0] = (float) (gm_RandomMod(0x40) & 0xffff) + patrol_oder_effekt[0] - 32.0f;
+			patrol_oder_effekt[1] = (float) (gm_RandomMod(0x40) & 0xffff) + patrol_oder_effekt[1];
+			patrol_oder_effekt[2] = (float) (gm_RandomMod(0x40) & 0xffff) + patrol_oder_effekt[2] - 32.0f;
 			color[3] = 0x3f;
 			color[2] = 0xc0;
 			color[1] = 0xc0;
 			color[0] = 0xc0;
 			d3_CreateSmokeEmitter(
 				savedSceneContext,
-				pos,
+				patrol_oder_effekt,
 				0x1e,
 				15.0f,
 				50.0f,
@@ -529,14 +529,14 @@ void he_RunSabotage(void* action)
 				150.0f,
 				140.0f,
 				35.0f,
-				pos + 4,
+				patrol_oder_effekt + 4,
 				400,
 				6,
 				*(int*) color
 			);
 			d3_SpawnRockDebrisEffect(
 				savedSceneContext,
-				pos,
+				patrol_oder_effekt,
 				0x1e,
 				5.0f,
 				2.5f,
@@ -550,7 +550,7 @@ void he_RunSabotage(void* action)
 			);
 			d3_CreateExplosionEmitter(
 				savedSceneContext,
-				pos,
+				patrol_oder_effekt,
 				(explosionScale * 40.0f),
 				explosionScale * 140.0f,
 				explosionScale * 100.0f,
