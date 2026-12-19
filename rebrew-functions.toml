@@ -896131,7 +896131,7 @@ source_hash = "e8c8681cecb63720c2c8203ab8a23cdf2f1e8b9e9b19bbcd0d9afcd9dfd3919c"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md. The 6-byte jumps to the next instruction are spelled jz $+6, which the inline assembler keeps at full size."
 
 [source.definitions."src/Develop/Units/d2.v1/d2_DarkenRect16.c".d2_DarkenRect16.GOLD]
-source_hash = "ad3ffe21482d9e75fdade5b092fcac6fc99e35dfbc4fb6192f6d9621debf8a55"
+source_hash = "091923985db56fb34a4847b358b3d6706f8ee90c96a8089b8ada715a05bf8791"
 evidence = "Inference: very likely original inline assembly. The native body sits inside a compiler frame (push ebp; mov ebp, esp; push ebx; push esi; push edi) and then saves edi, esi, eax, ebx, edx, ecx and ebp by hand, reads its arguments from the frame before reusing ebp as a data register, and uses bt and 16-bit adds of 32-bit values; the matching pops precede the compiler epilogue. Evidence and addresses: docs/handwritten-asm.md."
 
 [source.definitions."src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c".gfx_UnpackPixelRgb.GOLDTL]
