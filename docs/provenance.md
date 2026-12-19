@@ -42044,3 +42044,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 250/5542; lint
 
 Decision owner: reconstruction goal (gauntlet naming on every touch; English
 role names preferred over translating everything to German).
+
+## 2026-12-19 — io_AppendText English role naming
+
+Renamed opaque/or-name locals in
+`src/Develop/DieGildeAddOn/game/io_AppendText.c` (`abuf`/`rbuf`/`ap`/
+`window_offset_or_random_count`/long or-names) to shorter English roles
+(`arg_bufs`/`render_buf`/`arg_cursor`/`window_offset`/`arg_len_or_result`/…).
+Callee-saved ebx wall unchanged (SIZE_MISMATCH 616/7527).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 616/7527; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
