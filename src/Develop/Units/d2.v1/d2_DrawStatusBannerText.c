@@ -8,6 +8,8 @@ void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #ifdef REBREW_GOLD
 void d2_AddDirtyRect(int, int, int, int);
+extern int d2_LastTextWidth;
+extern int d2_LastTextHeight;
 #endif
 
 /* ADDRESS: GOLDDETL 0x0051c0e0 */
@@ -28,7 +30,7 @@ void d2_DrawStatusBannerText(void)
 		}
 		d2_DrawWordWrappedText(x, y, 0x258, 0x18, d2_ScreenSurface, d2_StatusBannerText, 0x28);
 #ifdef REBREW_GOLD
-		d2_AddDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+		d2_AddDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 #endif
 		if ((*(unsigned int*) &gm_GameTicks) >= (unsigned int) (d2_StatusBannerStartTick + 0x15e)) {
 			d2_StatusBannerText[0] = 0;

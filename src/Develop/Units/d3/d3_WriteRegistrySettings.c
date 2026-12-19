@@ -20,6 +20,7 @@ extern char str_d3_window_far_z[16];
 extern char str_d3_window_viewdistance[23];
 extern char str_d3_registry_version[20];
 extern char str_empty[];
+extern unsigned int d3_ModelDetailMode;
 int io_OpenRegistryKey(int, int);
 void io_WriteRegistryDword(int, char*, int);
 void io_WriteRegistryString(int, char*, char*);
@@ -73,7 +74,7 @@ void d3_WriteRegistrySettings(
 	io_WriteRegistryDword(sectionId, str_d3d_static_texture_fourcc, static_texture_fourcc);
 	io_WriteRegistryDword(sectionId, str_d3d_windowed, windowed);
 	lodText = buf;
-	switch (*(int*) 0x67ac90) {
+	switch (d3_ModelDetailMode) {
 	case 1:
 		strcpy(lodText, "d3io_LOD_SWITCH");
 		break;

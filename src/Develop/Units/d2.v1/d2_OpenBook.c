@@ -15,6 +15,7 @@ void d2_RenderFormToTextures(int);
 void d2_SetFormVisible(int, int);
 void d3_SetZEnable(int);
 SOUND_VOICE* sb_PlayVoice(char*, const char*, int, int, int, int, int);
+extern int d3snd_BookSampleBank;
 
 /* ADDRESS: GOLD 0x0052f390 */
 char* d2_OpenBook(int model, char* parent, signed char count, ...)
@@ -80,7 +81,7 @@ char* d2_OpenBook(int model, char* parent, signed char count, ...)
 			d3_SetZEnable(0);
 		}
 	}
-	sb_PlayVoice(*(char**) 0x6f240c, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
+	sb_PlayVoice((char*) d3snd_BookSampleBank, "Aufklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	return (char*) book;
 }
 
@@ -118,6 +119,6 @@ void d2_CloseBook(char* book)
 			d3_SetZEnable(1);
 		}
 		m_FreeTracked(book);
-		sb_PlayVoice(*(char**) 0x6f240c, (char*) 0x624444, 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayVoice((char*) d3snd_BookSampleBank, (char*) 0x624444, 1, 0x3f, 0x7f, 0, 0);
 	}
 }

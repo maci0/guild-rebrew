@@ -7,6 +7,7 @@
 void d2_ResolveResourceData(int, void**, int*);
 int d2_AllocAnimSlot(int, int, void*, int);
 char* d2_GetResourceBankEntry(void*, unsigned short);
+extern int d2_ResourceCount;
 /* ADDRESS: GOLD 0x0046cb10 */
 int d2_CreateGuiElement(int x, int y, int type)
 {
@@ -18,7 +19,7 @@ int d2_CreateGuiElement(int x, int y, int type)
 	int handle;
 
 	handle = type;
-	id = *(int*) 0x6ed91c;
+	id = d2_ResourceCount;
 	data = 0;
 	if (handle > id) {
 		return -1;
@@ -37,8 +38,8 @@ int d2_CreateGuiElement(int x, int y, int type)
 	s->y = y;
 	s->f1e = *(short*) &d2_ClipLeft;
 	s->f20 = *(short*) &d2_ClipRight;
-	s->f22 = *(short*) 0x6f045c;
-	s->f24 = *(short*) 0x5fed60;
+	s->f22 = *(short*) &d2_ClipTop;
+	s->f24 = *(short*) &d2_ClipBottom;
 	s->f1c = 2;
 	d2_AddRefcount(handle);
 	if (s->kind == 8) {

@@ -21,9 +21,9 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 
 	esi = dst;
 	edi = dst;
-	*(unsigned int*) 0xf8a634 = width;
+	*(unsigned int*) &d2_DarkenRectWidth = width;
 	do {
-		cnt = *(unsigned int*) 0xf8a634;
+		cnt = *(unsigned int*) &d2_DarkenRectWidth;
 		if ((cnt & 1) == 1) {
 			tmp16 = *(unsigned short*) esi;
 			tmp16 >>= 1;
@@ -42,7 +42,7 @@ void d2_DarkenRect16(unsigned int* dst, unsigned int width, int height)
 			cnt--;
 		} while (cnt != 0);
 		pitch = *(unsigned int*) &d2_RenderSurfaceWidth;
-		diff = (pitch << 1) - (*(unsigned int*) 0xf8a634 << 1);
+		diff = (pitch << 1) - (*(unsigned int*) &d2_DarkenRectWidth << 1);
 		edi = (unsigned int*) ((char*) edi + diff);
 		height--;
 	} while (height != 0);

@@ -15,6 +15,7 @@ int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);
 void d2_DrawPersonCard(int, int, int, int, Item*, int);
 void d2_EnableDialogItems(unsigned int, Item*);
+extern char* txt_TextEntries[];
 
 /* ADDRESS: GOLD 0x005c0420 */
 int d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int alternateForm, unsigned int n, Item* items)
@@ -28,7 +29,7 @@ int d2_LayoutAlternatePersonCandidates(int dialog, int selectedForm, int alterna
 	}
 	y = d2_ClearAndScrollSubform(dialog, selectedForm, alternateForm);
 	half = d2_Windows[d2_CurrentWindowId].width / 2;
-	d2_ShowCenteredText(*(int*) 0x0143fc34, half, 8, half * 2, 0x55);
+	d2_ShowCenteredText((int) txt_TextEntries[5789], half, 8, half * 2, 0x55);
 	for (i = 0; i < n; i++) {
 		items[i].x10 = (d2_Windows[d2_CurrentWindowId].width - *(short*) (d2_FileObjTable + 0x1ebd8)) / 2;
 		items[i].x14 = i * 0x70 + 0x28;

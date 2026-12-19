@@ -21,17 +21,7 @@ int d3_FindSceneObject(int rootObj, int flags, int matchPtr, char* name);
 void he_CreateGfxInfo(unsigned char* p, char* fmt, int v);
 
 #if defined(REBREW_GOLD)
-#define io_OptShowGebInfo (*(unsigned char*) 0x006f361b)
 #define g_7f4e68 ((int*) (g_slot_table + 0x1c8))
-#define str_he_muenze ((char*) 0x0062680c)
-#define str_he_hammer_gold ((char*) 0x006267fc)
-#define str_he_saege_hammer_gold ((char*) 0x006267e4)
-#define str_he_plus_hammer ((char*) 0x006267d4)
-#define str_he_fernglas ((char*) 0x006267c8)
-#define str_ob_SCHWARZES_BRETT ((char*) 0x006267b4)
-#define str_ob_TRIBUENE ((char*) 0x006267a8)
-#define str_he_schlaege ((char*) 0x0062679c)
-#define str_he_ausrufezeichen ((char*) 0x00626788)
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* ptr, char* name);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif

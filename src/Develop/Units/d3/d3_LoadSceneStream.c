@@ -210,7 +210,7 @@ char d3_LoadSceneStream(const char* filename, void* stream, SCENE_PROGRESS progr
 			d3sm_Build(clone, 0);
 		}
 		else {
-			(*(char**) 0x633df8) = d3sm_Create(0, -(*(int*) 0x633dcc), 1);
+			(*(char**) 0x633df8) = d3sm_Create(0, -d3_ShadowSupermapDepth, 1);
 		}
 	}
 	else {

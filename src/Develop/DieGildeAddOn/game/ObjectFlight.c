@@ -6,7 +6,6 @@ void d3_CreateFlightAnimation(int, int, int, int*);
 
 #if defined(REBREW_GOLD)
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
-#define str_ObjectFlight_Could_not_find_object ((char*) 0x5f28d8)
 #define OBJECT_FLIGHT_TASK 0x21f8
 #define OBJECT_FLIGHT_SCRIPT 0x21d4
 #define d3_FindSceneObject(a, b, c, d) ((int) d3_FindSceneObjectGold((char*) (a), (b), (char*) (c), (char*) (d)))

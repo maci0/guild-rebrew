@@ -2485,3 +2485,7 @@ impl = """
 /* Placeholder for gm_SlotTableKindView. Comparison capacity, not an image owner. */
 char gm_SlotTableKindView[3072] = {0};
 """
+
+# Source now defines d3_CloneTextureWithColorKey; drop the Gold comparison stub.
+[specials.d3_CloneTextureWithColorKey]
+impl = ""

@@ -79,10 +79,10 @@ void d2_SetControlText(int id, char* text);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SyncWareProduktionSlotGrid(int a0, int a1);
-void fcn_0058dde0(int a0, int a1, int a2, int a3);
+void d2_RefreshWorkshopInventoryGrids(int a0, int a1, int a2, int a3);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
-void fcn_004c2d20(void);
+void d3snd_PlayWorkerOrderVoice(void);
 void sv_ClearObjectSelection(void);
 int cm_SendCopyEntityData(void* packet);
 int cm_GetCommandStatus(int i);
@@ -152,11 +152,11 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-	fcn_0058dde0(total, 1, 0, gebaeude);
+	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
 		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-		fcn_0058dde0(total, 1, 0, gebaeude);
+		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
@@ -223,7 +223,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				}
 				req.f58 = cnt;
 				if (cnt != 0) {
-					fcn_004c2d20();
+					d3snd_PlayWorkerOrderVoice();
 					sv_ClearObjectSelection();
 					sel = cm_SendCopyEntityData(&req);
 					while (!cm_GetCommandStatus(sel)) {

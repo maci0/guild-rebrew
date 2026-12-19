@@ -31,6 +31,7 @@ void cm_SendCopyEntityData(void*);
 void sv_ClearObjectSelection(void);
 
 extern char sv_SelectedBuilding[];
+extern char* txt_TextEntries[];
 /* ADDRESS: GOLDTL 0x0059dcf0 */
 void d2_ConfirmHeilenAction(void* entity)
 {
@@ -45,7 +46,7 @@ void d2_ConfirmHeilenAction(void* entity)
 		return;
 	}
 	d2_InitPlayerBar(entity, 0);
-	if (d2_ShowModalMessageBox((void*) *(int*) 0x14abb7c, 1) != 0) {
+	if (d2_ShowModalMessageBox((void*) (int) txt_TextEntries[6679], 1) != 0) {
 		for (i = 0; i < 0x20; i++) {
 			if (ch_ContextCharacters[i] != 0 && *(unsigned char*) ((char*) ch_ContextCharacters[i] + 0x188) != 0) {
 				entry = ch_ContextCharacters[i];

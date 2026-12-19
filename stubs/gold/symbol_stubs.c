@@ -5068,10 +5068,7 @@ void __cdecl d3_ClearSelectionBox(void)
 {
 }
 
-int __cdecl d3_CloneTextureWithColorKey(int h, int c, int flag)
-{
-	return 0;
-}
+
 
 void __cdecl d3_CloseBookPagerDialog(void* a)
 {

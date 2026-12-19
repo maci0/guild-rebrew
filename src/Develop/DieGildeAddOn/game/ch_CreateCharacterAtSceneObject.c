@@ -20,7 +20,7 @@ typedef struct Figure {
 } Figure;
 
 extern float d3_UnitAxisVectors[3];
-extern int g_14abee0[];
+extern char* txt_TextEntries[];
 
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_TransformPoint(char*, float*, float*);
@@ -36,7 +36,6 @@ void RegisterStatusText(Model*, int, int);
 #if defined(REBREW_GOLD)
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
-#define g_14abee0 ((int*) 0x1440d80)
 #endif
 
 /* ADDRESS: GOLDDETL 0x00522890 */
@@ -76,7 +75,7 @@ Figure* ch_CreateCharacterAtSceneObject(char* res, char* kind, int anim)
 		f->target = -1;
 		f->active = 1;
 		f->state = 4;
-		RegisterStatusText(f->model, g_14abee0[anim], 0);
+		RegisterStatusText(f->model, (int) txt_TextEntries[6896 + anim], 0);
 	}
 	return f;
 }

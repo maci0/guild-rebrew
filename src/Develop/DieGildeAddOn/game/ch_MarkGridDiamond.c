@@ -19,10 +19,6 @@ extern char tp_ch_PathGrid[];
 #if defined(REBREW_GOLD)
 /* Gold404fd2..404fe3 select a 992-byte scene record, TL uses988. */
 #define GRID_CONTEXT_POINTER_STRIDE 248
-#define ch_DirtyGridMinX (*(int*) 0x5f12a8)
-#define ch_DirtyGridMinY (*(int*) 0x5f12ac)
-#define ch_DirtyGridMaxX (*(int*) 0x63107c)
-#define ch_DirtyGridMaxY (*(int*) 0x631080)
 #else
 #define GRID_CONTEXT_POINTER_STRIDE 247
 #endif

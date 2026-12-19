@@ -1,5 +1,8 @@
 int strncmp(const char*, const char*, unsigned int);
 
+extern int d3_CollectedNodeCount;
+extern char* d3_CollectedNodes[];
+
 /* ADDRESS: GOLD 0x004d2550 */
 char d3_CollectMismatchedWareObjects(char* s, int b)
 {
@@ -13,9 +16,9 @@ char d3_CollectMismatchedWareObjects(char* s, int b)
 		rec = *(char**) (s + 0x200);
 		w = *(unsigned short*) inner;
 		if (*(int*) (rec + 0xa) != w) {
-			slot = *(int*) 0x6f0d60;
-			((int*) 0x930380)[slot] = (int) s;
-			*(int*) 0x6f0d60 = slot + 1;
+			slot = d3_CollectedNodeCount;
+			d3_CollectedNodes[slot] = s;
+			d3_CollectedNodeCount = slot + 1;
 		}
 	}
 	return 1;

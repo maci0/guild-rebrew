@@ -3,8 +3,8 @@
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 /* clang-format on */
 extern char* evt_CurrentScript;
-#define str_SetEmitterAcceleration_invalid_handle (*(char*) 0x5f2a8c)
-#define flt_0_001 (*(float*) 0x5eb90c)
+extern char str_SetEmitterAcceleration_invalid_handle[];
+extern float flt_0_001;
 #define m_is_tracked m_is_tracked
 #define EMITTER_ACCELERATION_OFFSET 0x90
 #else

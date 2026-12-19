@@ -1,4 +1,3 @@
-extern char d3_ActiveCameraAnimation[];
 extern int d3_CameraAnimating;
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"

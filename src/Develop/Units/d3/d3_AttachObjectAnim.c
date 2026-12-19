@@ -10,6 +10,7 @@ int d3_FindAnimByName(unsigned int);
 void d3_LoadAnimStream(char*, unsigned int, int);
 int d3_AttachAnimationToContext(char*, unsigned int, GOLD_ATTACH_OPTIONS);
 char* d3_LoadObjectAnimFromFile(char*, char*, int);
+extern int d3_ObjectBasePathDir;
 
 /* ADDRESS: GOLD 0x00411960 */
 int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
@@ -90,7 +91,7 @@ int d3_AttachObjectAnim(char* object, char* name, unsigned int flags)
 		d3_AttachAnimationToContext(*(char**) (object + 0x1ec) + 0xf4, id, options)) {
 		return 1;
 	}
-	sprintf(path, "%s%s.oam", *(char**) 0xfba940, name);
+	sprintf(path, "%s%s.oam", *(char**) &d3_ObjectBasePathDir, name);
 	result = d3_LoadObjectAnimFromFile(path, object, 1);
 	if (result != 0) {
 		if (flags & 2) {

@@ -16,6 +16,7 @@ typedef struct ENTITY_TYPE {
 extern char *g_entity_type_table, *g_item_def_table;
 extern unsigned char* g_entity_ptr;
 extern unsigned short* g_query_base;
+extern unsigned int gm_ProducerInitDataTable[2720];
 /* ADDRESS: GOLD 0x004fe570 */
 int gm_InitializeGameTables(char* prefix)
 {
@@ -39,7 +40,7 @@ int gm_InitializeGameTables(char* prefix)
 		*(int*) (base - 8) = 1000;
 		*(int*) (base - 4) = *(int*) src;
 		*(int*) base = 1000;
-		memcpy(copy_dst, (void*) 0x6178a8, 0x2a80);
+		memcpy(copy_dst, gm_ProducerInitDataTable, 0x2a80);
 	}
 	g_entity_type_table = m_alloc(0xca78, "f3_gm:lpGebaeudePROT");
 	if (!g_entity_type_table) {

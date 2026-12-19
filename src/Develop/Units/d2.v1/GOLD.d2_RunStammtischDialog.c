@@ -14,7 +14,7 @@ int gm_LookupEntityRecordById(int);
 int d2_ClearWindowChildren(int win, int keep);
 int io_AppendText(int format_selector, ...);
 int d2_BuildPersonStatusDesc(void* s);
-void fcn_005be500(int, int, int, int, void*, int);
+void d2_DrawPersonCard(int, int, int, int, void*, int);
 int main_RunFrameLoop(void (*handler_fn)(int, int*), unsigned int flags);
 void d2_FreeWindowSlot(void* index);
 
@@ -94,7 +94,7 @@ void d2_RunStammtischDialog(int gebaeude, int* objekt)
 					sel[i].x = x;
 					sel[i].y = (i / 2) * 130 + 100;
 					d2_BuildPersonStatusDesc(&sel[i]);
-					fcn_005be500(sel[i].x, sel[i].y, d2_CurrentWindowId, 0x54, &sel[i], 1);
+					d2_DrawPersonCard(sel[i].x, sel[i].y, d2_CurrentWindowId, 0x54, &sel[i], 1);
 				}
 			}
 			d2_SetForm(dlg, 2);

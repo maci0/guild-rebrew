@@ -12,8 +12,8 @@ extern char str_Locations_zigeuner_blutrache[29];
 extern int d2_DialogCloseRequested;
 extern int g_144a9dc[];
 
-void fcn_00521440(int, int, int);
-char* fcn_005c1280(void*, int, int, int);
+void d2_ShowGreenMessageBox(int, int, int);
+char* d2_OpenTargetPicker(void*, int, int, int);
 void d3_EndCameraAndUiMode(void);
 int d2_LoadForm(short, short, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -58,7 +58,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 		return;
 	}
 	if (*(unsigned char*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c + 0x1cc) & 0x20) {
-		fcn_00521440(g_144a9dc[0], g_144a9dc[1], 0);
+		d2_ShowGreenMessageBox(g_144a9dc[0], g_144a9dc[1], 0);
 		return;
 	}
 	memset(&query, 0, sizeof(query));
@@ -68,7 +68,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.flags = 0x400;
 	query.type = 6;
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
-	target = fcn_005c1280(&query, g_144a9dc[2], 0, 0);
+	target = d2_OpenTargetPicker(&query, g_144a9dc[2], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
