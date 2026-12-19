@@ -41920,3 +41920,17 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 368/3979; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — he_RunRaubzug gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/he_RunRaubzug.c` (`msg`/`str`/`buf`/`req`/
+`q`/`h`/`e`/`cnt`/`row`/`val`/`ent`/…) to role names (`nachricht_buf`/
+`namen_buf`/`text_buf`/`anforderung`/`anfrage`/`skript_hnd`/`raueber`/
+`treffer_zahl`/`zeile`/`wert`/`entity_id`/…). Match unchanged
+(SIZE_MISMATCH 444/3556).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 444/3556; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
