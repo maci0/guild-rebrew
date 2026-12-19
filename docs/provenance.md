@@ -41934,3 +41934,21 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 444/3556; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — OwnerBuildings / Courtship / MarktSupervisor naming
+
+Gauntlet-renamed opaque locals (match held):
+
+- `gm_UpdateOwnerBuildings.c`: `tile`/`slot`/`out`/`buf4`/`idx`/`off`/`cv`/
+  `delta`/… → `kachel`/`gebaeude_slot`/`ergebnis`/`buf_vier`/`index`/
+  `offset`/`steuer_byte`/`delta_byte`/… (277/3510).
+- `he_RunCourtship.c`: `courting_entity`/`courtship_target`/`pa`/`msg`/
+  `line`/… → `werber`/`zielperson`/`eltern_a`/`nachricht`/`zeile_buf`/…
+  (240/3480).
+- `he_RunMarktSupervisor.c`: `uf`/`g` → `umlauf_faktor`/`gewichtung`
+  (493/3519). Unrecovered Msg float/int offset fields left as-is.
+
+Verification: `rebrew test --no-promote` on each file; lint clean. No semantic
+change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

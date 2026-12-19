@@ -80,9 +80,9 @@ int gm_eval_SlotVoll(char*, int, int);
 /* ADDRESS: GOLDDETL 0x0054e0a0 */
 void he_RunMarktSupervisor(char* action)
 {
-	float uf;
+	float umlauf_faktor;
 	int i;
-	float g;
+	float gewichtung;
 	union {
 		int n;
 		char* p;
@@ -156,32 +156,46 @@ void he_RunMarktSupervisor(char* action)
 			}
 			gm_RandomMod(10);
 			d = (double) v * dbl_inv_60;
-			uf = (rec.f34 * 0.0714285746f * d);
+			umlauf_faktor = (rec.f34 * 0.0714285746f * d);
 			up.n = gm_RandomMod(100) & 0xffff;
-			uf = (up.n + 80.0f) * uf * 0.01f;
-			if (uf != flt_0_0) {
-				if (flt_1_0 > uf) {
-					uf = 1.0f;
+			umlauf_faktor = (up.n + 80.0f) * umlauf_faktor * 0.01f;
+			if (umlauf_faktor != flt_0_0) {
+				if (flt_1_0 > umlauf_faktor) {
+					umlauf_faktor = 1.0f;
 				}
 			}
 			if (ub.n < rec.f34 * dbl_0_5) {
-				rec.f10 = (rec.f10 + uf);
+				rec.f10 = (rec.f10 + umlauf_faktor);
 				if (rec.f24 > rec.f20 * dbl_0_5) {
-					cm_SendSellObjekt(((OBJECT_INSTANCE*) ent)->entity_id.s32, -1, rec.id, uf, gm_ActiveTownIndex, 0);
+					cm_SendSellObjekt(
+						((OBJECT_INSTANCE*) ent)->entity_id.s32,
+						-1,
+						rec.id,
+						umlauf_faktor,
+						gm_ActiveTownIndex,
+						0
+					);
 				}
 				rec.f24 = rec.f34 * 0.0714285746f * d * flt_0_8 + rec.f24;
 			}
 			else if (ub.n > rec.f34 * dbl_0_75) {
-				rec.f24 = rec.f24 - (uf = (rec.f34 * 0.0714285746f * d)) * flt_0_6;
+				rec.f24 = rec.f24 - (umlauf_faktor = (rec.f34 * 0.0714285746f * d)) * flt_0_6;
 				rec.f24 = rec.f24 < rec.f20 * 0.25 ? rec.f20 * 0.25 : rec.f24;
 				if (flt_1_0 > rec.f24) {
 					rec.f24 = 1.0f;
 				}
-				if (flt_1_0 > uf) {
-					uf = 1.0f;
+				if (flt_1_0 > umlauf_faktor) {
+					umlauf_faktor = 1.0f;
 				}
-				cm_SendSellObjekt(-1, ((OBJECT_INSTANCE*) ent)->entity_id.s32, rec.id, uf, gm_ActiveTownIndex, 0);
-				rec.f14 = (rec.f14 + uf);
+				cm_SendSellObjekt(
+					-1,
+					((OBJECT_INSTANCE*) ent)->entity_id.s32,
+					rec.id,
+					umlauf_faktor,
+					gm_ActiveTownIndex,
+					0
+				);
+				rec.f14 = (rec.f14 + umlauf_faktor);
 			}
 			if (rec.f20 * 1.5f < rec.f24) {
 				if (gm_RandomFloat01() > (rec.f20 * 1.5f) / rec.f24) {
@@ -225,9 +239,9 @@ void he_RunMarktSupervisor(char* action)
 				ub.n = 0;
 			}
 			gm_RandomMod(10);
-			g = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
-			if (g != flt_0_0) {
-				rec.f2c = rec.f2c + g;
+			gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+			if (gewichtung != flt_0_0) {
+				rec.f2c = rec.f2c + gewichtung;
 			}
 			if (rec.f2c >= flt_1_0) {
 				t = rec.f2c;
@@ -244,7 +258,7 @@ void he_RunMarktSupervisor(char* action)
 			}
 			if (t != 0) {
 				rec.f14 = rec.f14 + t;
-				rec.f24 = rec.f24 - g * flt_0_6;
+				rec.f24 = rec.f24 - gewichtung * flt_0_6;
 				rec.f24 = rec.f24 < 1.0 ? 1.0 : rec.f24;
 				ub.n = (t * dbl_0_33);
 				if (ub.n < 1) {
@@ -255,7 +269,7 @@ void he_RunMarktSupervisor(char* action)
 				}
 			}
 			else {
-				rec.f24 = rec.f24 + g * flt_0_8;
+				rec.f24 = rec.f24 + gewichtung * flt_0_8;
 				if (gm_RandomFloat01() < 0.25) {
 					units = (gm_RandomMod(3) & 0xffff) + 1;
 					cm_SendSellObjekt(
@@ -266,7 +280,7 @@ void he_RunMarktSupervisor(char* action)
 						gm_ActiveTownIndex,
 						0
 					);
-					rec.f24 = units * g * flt_0_6 + rec.f24;
+					rec.f24 = units * gewichtung * flt_0_6 + rec.f24;
 				}
 				rec.f24 = rec.f20 * dbl_3_0 < rec.f24 ? rec.f20 * dbl_3_0 : rec.f24;
 			}
@@ -318,8 +332,8 @@ void he_RunMarktSupervisor(char* action)
 					continue;
 				}
 				ub.n = gm_GetMsgField(ent, q);
-				g = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
-				rec.f2c = rec.f2c + g;
+				gewichtung = (rec.f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+				rec.f2c = rec.f2c + gewichtung;
 				if (rec.f2c < flt_1_0) {
 					up.n = 0;
 				}
@@ -345,12 +359,12 @@ void he_RunMarktSupervisor(char* action)
 						);
 					}
 				}
-				if (ub.n < g) {
-					rec.f24 = rec.f24 + (g - ub.n) * 0.4;
+				if (ub.n < gewichtung) {
+					rec.f24 = rec.f24 + (gewichtung - ub.n) * 0.4;
 					rec.f24 = rec.f24 > rec.f20 * dbl_3_0 ? rec.f20 * dbl_3_0 : rec.f24;
 				}
 				else {
-					rec.f24 = rec.f24 - g * dbl_0_5;
+					rec.f24 = rec.f24 - gewichtung * dbl_0_5;
 					rec.f24 = rec.f20 * 0.25 > rec.f24 ? rec.f20 * 0.25 : rec.f24;
 					if (flt_1_0 > rec.f24) {
 						rec.f24 = 1.0f;
@@ -385,30 +399,30 @@ void he_RunMarktSupervisor(char* action)
 				if (q == 0) {
 					continue;
 				}
-				g = (((MarktSlot*) scratch)->f20 * 0.0714285746f * ((double) v * dbl_inv_60));
-				uf = (float) (gm_RandomMod(3) & 0xffff) + g;
-				if (flt_1_0 > uf) {
-					uf = 1.0f;
+				gewichtung = (((MarktSlot*) scratch)->f20 * 0.0714285746f * ((double) v * dbl_inv_60));
+				umlauf_faktor = (float) (gm_RandomMod(3) & 0xffff) + gewichtung;
+				if (flt_1_0 > umlauf_faktor) {
+					umlauf_faktor = 1.0f;
 				}
-				ub.n = gm_eval_SlotVoll(ent, ((MarktSlot*) scratch)->id, uf);
-				uf = ub.n;
+				ub.n = gm_eval_SlotVoll(ent, ((MarktSlot*) scratch)->id, umlauf_faktor);
+				umlauf_faktor = ub.n;
 				ub.n = gm_GetMsgField(ent, q);
 				if (ub.n < ((MarktSlot*) scratch)->f20 * dbl_0_5) {
 					cm_SendSellObjekt(
 						((OBJECT_INSTANCE*) ent)->entity_id.s32,
 						-1,
 						((MarktSlot*) scratch)->id,
-						uf,
+						umlauf_faktor,
 						gm_ActiveTownIndex,
 						0
 					);
-					((MarktSlot*) scratch)->f24 = g * dbl_0_5 + ((MarktSlot*) scratch)->f24;
+					((MarktSlot*) scratch)->f24 = gewichtung * dbl_0_5 + ((MarktSlot*) scratch)->f24;
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f20 * dbl_3_0 < ((MarktSlot*) scratch)->f24
 													  ? ((MarktSlot*) scratch)->f20 * dbl_3_0
 													  : ((MarktSlot*) scratch)->f24;
 				}
 				else {
-					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - g * 0.1;
+					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 - gewichtung * 0.1;
 					((MarktSlot*) scratch)->f24 = ((MarktSlot*) scratch)->f24 < ((MarktSlot*) scratch)->f20 * 0.25
 													  ? ((MarktSlot*) scratch)->f20 * 0.25
 													  : ((MarktSlot*) scratch)->f24;
