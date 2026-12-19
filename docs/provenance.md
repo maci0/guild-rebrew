@@ -41740,3 +41740,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 877/6048
 (sim 79.01); lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_DrawValueGauge gauntlet naming
+
+Renamed bank-entry handles in `src/Develop/Units/d2.v1/d2_DrawValueGauge.c`:
+Gold `e0`/`e1`/`e3`/`e6` → `ende_form`/`fuell_kachel`/`rahmen_form`/
+`marke_form`; TL `h0`/`h1`/`hs` → `ende_form_tl`/`fuell_kachel_tl`/
+`bank_handle`. Also refreshed the AppendPlaceholderMarkup frame comment to
+match prior renames.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 447/4699
+(sim 64.70); lint clean for both touched files. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

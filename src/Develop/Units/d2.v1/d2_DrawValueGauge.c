@@ -54,10 +54,10 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	void* surface;
 	int* elem;
 	int bank;
-	char* e1;
-	char* e0;
-	char* e3;
-	char* e6;
+	char* fuell_kachel;
+	char* ende_form;
+	char* rahmen_form;
+	char* marke_form;
 	unsigned int flags;
 	int barLen, curVal, minVal, maxVal, range;
 	float fLen, fillPx, markPx;
@@ -77,10 +77,10 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	hoverB = 0;
 	elem = (int*) (*(char**) 0xf8f080 + slotIndex * 0x2ec);
 	bank = elem[3];
-	e1 = d2_GetResourceBankEntry(bank, 1);
-	e0 = d2_GetResourceBankEntry(bank, 0);
-	e3 = d2_GetResourceBankEntry(bank, 3);
-	e6 = d2_GetResourceBankEntry(bank, 6);
+	fuell_kachel = d2_GetResourceBankEntry(bank, 1);
+	ende_form = d2_GetResourceBankEntry(bank, 0);
+	rahmen_form = d2_GetResourceBankEntry(bank, 3);
+	marke_form = d2_GetResourceBankEntry(bank, 6);
 	flags = elem[0x22];
 	barLen = elem[0x23];
 	curVal = elem[0x1f];
@@ -103,40 +103,40 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		if (flags & 1) {
 			rem = (double) fLen - (double) fillPx;
 			if (rem > 0.0 && (flags & 8) == 0) {
-				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 				((BlitSubFn) 0x479470)(
 					w,
 					0,
 					w,
 					((double) (float) rem + 1.0 + 1.5),
 					elem[0x26],
-					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
-					(int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 + (int) ((short*) elem)[9],
+					((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
+					(int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16 + (int) ((short*) elem)[9],
 					surface
 				);
 			}
 			if ((flags & 0x10) && markPx > 0.0f) {
-				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 				((BlitSubFn) 0x479470)(
 					w * 2,
 					(((double) fLen - (double) markPx) + 1.0 + 0.5),
 					w,
 					((double) markPx + 1.5),
 					elem[0x26],
-					((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
+					((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8],
 					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) markPx) -
-					  (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) +
+					  (double) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) +
 					 0.5),
 					surface
 				);
 			}
 			if (fillPx > 0.0f) {
-				w = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+				w = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 				y =
 					((((double) ((int) ((short*) elem)[11] + (int) ((short*) elem)[9]) - (double) fillPx) -
-					  (double) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) +
+					  (double) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) +
 					 0.5);
-				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8];
+				x = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 - w) / 2 + (int) ((short*) elem)[8];
 				h = ((double) fillPx + 1.5);
 				if (flags & 8) {
 					((BlitSubFn) 0x479470)(w, 0, w, h, elem[0x26], x, y, surface);
@@ -154,11 +154,11 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 						my = *(int*) 0xfa5f0c;
 					}
 					y = ((short*) elem)[9];
-					if (my >= y && my < y + (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16) {
+					if (my >= y && my < y + (int) ((SHP_SHAPE_HEADER*) marke_form)->f_a.u16) {
 						hoverA = 1;
 					}
 					else if (
-						my >= y + (int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e6)->f_a.u16 &&
+						my >= y + (int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) marke_form)->f_a.u16 &&
 						my < y + (int) ((short*) elem)[11]
 					) {
 						hoverB = 1;
@@ -166,10 +166,12 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				}
 				((unsigned char*) elem)[0x2e0] = hoverA;
 				((unsigned char*) elem)[0x2e1] = hoverB;
-				x = ((int) ((SHP_SHAPE_HEADER*) e3)->f_6.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16) / 2 +
+				x = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 -
+					 (int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16) /
+						2 +
 					(int) ((short*) elem)[8];
 				d2_DrawShapeFrame(x, ((short*) elem)[9], surface, bank, 0);
-				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16;
+				y = ((short*) elem)[9] + barLen + (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16;
 				if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
 					d2_DrawShapeFrame(x, y, surface, bank, 0);
 				}
@@ -183,10 +185,10 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			if ((flags & 0x48) == 0) {
 				d2_DrawShapeFrame(
 					((short*) elem)[8],
-					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16 +
+					(((double) ((int) ((short*) elem)[11] - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16 +
 								(int) ((short*) elem)[9]) -
 					  (double) fillPx) -
-					 (double) (((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1)),
+					 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1)),
 					surface,
 					bank,
 					3
@@ -211,15 +213,15 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	}
 	rem = (double) fLen - (double) fillPx;
 	if (rem > 0.0 && (flags & 8) == 0) {
-		h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
+		h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
 		((BlitSubFn) 0x479470)(
 			fillPx,
 			h,
 			((double) (float) rem + 1.0),
 			h,
 			elem[0x26],
-			((double) ((int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (int) ((short*) elem)[8]) + (double) fillPx),
-			((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + (int) ((short*) elem)[9],
+			((double) ((int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (int) ((short*) elem)[8]) + (double) fillPx),
+			((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + (int) ((short*) elem)[9],
 			surface
 		);
 	}
@@ -243,9 +245,11 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
 					d2_WritePixel16(
-						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
 						((short*) elem)[9] + y +
-							((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
+							((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 -
+							 (int) ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16) /
+								2,
 						packed,
 						surface
 					);
@@ -257,9 +261,11 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				for (x = 0; (double) x < (double) fillPx; x++) {
 					packed = d3_PackSurfaceRgb(cr, cg, cb);
 					d2_SetPixel16(
-						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) e0)->f_6.u16,
+						((short*) elem)[8] + x + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16,
 						((short*) elem)[9] + y +
-							((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2,
+							((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 -
+							 (int) ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16) /
+								2,
 						packed,
 						surface
 					);
@@ -269,47 +275,48 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		d2_SetClipRect(
 			((short*) elem)[8],
 			((int*) surface)[10],
-			(int) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8] + barLen,
+			(int) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8] + barLen,
 			((int*) surface)[0xc]
 		);
-		tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+		tileW = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 		for (k = 0; (double) (barLen / tileW) + 0.5 >= (double) k; k++) {
 			d2_DrawShapeFrame(
-				tileW * k + ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e1)->f_a.u16) / 2 +
+				tileW * k + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16) /
+						2 +
 					((short*) elem)[9],
 				surface,
 				bank,
 				1
 			);
-			tileW = ((SHP_SHAPE_HEADER*) e1)->f_6.u16;
+			tileW = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
 	}
 	else {
 		if ((flags & 0x10) && markPx > 0.0f) {
-			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
+			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
 			((BlitSubFn) 0x479470)(
 				0,
 				h * 2,
 				markPx,
 				h,
 				elem[0x26],
-				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
 				surface
 			);
 		}
 		if (fillPx > 0.0f) {
-			h = ((SHP_SHAPE_HEADER*) e1)->f_a.u16;
+			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
 			((BlitSubFn) 0x479470)(
 				0,
 				(flags & 8) ? h : 0,
 				fillPx,
 				h,
 				elem[0x26],
-				((SHP_SHAPE_HEADER*) e0)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
 				surface
 			);
 		}
@@ -323,11 +330,11 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 				mx = *(int*) 0xfa5f08;
 			}
 			x = ((short*) elem)[8];
-			if (mx >= x && mx < x + (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16) {
+			if (mx >= x && mx < x + (int) ((SHP_SHAPE_HEADER*) marke_form)->f_6.u16) {
 				hoverA = 1;
 			}
 			else if (
-				mx >= x + (int) ((short*) elem)[10] - (int) ((SHP_SHAPE_HEADER*) e6)->f_6.u16 &&
+				mx >= x + (int) ((short*) elem)[10] - (int) ((SHP_SHAPE_HEADER*) marke_form)->f_6.u16 &&
 				mx < x + (int) ((short*) elem)[10]
 			) {
 				hoverB = 1;
@@ -335,19 +342,19 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		}
 		((unsigned char*) elem)[0x2e0] = hoverA;
 		((unsigned char*) elem)[0x2e1] = hoverB;
-		y = ((int) ((SHP_SHAPE_HEADER*) e3)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 +
+		y = ((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 +
 			((short*) elem)[9];
 		d2_DrawShapeFrame(((short*) elem)[8], y, surface, bank, 0);
 		if (hoverA) {
 			d2_DrawShapeFrameHighlighted(((short*) elem)[8], y, surface, bank, 6);
 		}
-		x = ((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) e0)->f_6.u16;
+		x = ((short*) elem)[8] + barLen + ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16;
 		if (!d2_DrawShapeFrame(x, y, surface, bank, 5)) {
 			d2_DrawShapeFrame(x, y, surface, bank, 0);
 		}
 		if (hoverB) {
 			d2_DrawShapeFrameHighlighted(
-				((short*) elem)[10] - ((SHP_SHAPE_HEADER*) e6)->f_6.u16 + ((short*) elem)[8],
+				((short*) elem)[10] - ((SHP_SHAPE_HEADER*) marke_form)->f_6.u16 + ((short*) elem)[8],
 				y,
 				surface,
 				bank,
@@ -357,8 +364,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	}
 	if ((flags & 0x48) == 0) {
 		d2_DrawShapeFrame(
-			(((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
-			 (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1) + 0.5),
+			(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+			 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1) + 0.5),
 			((short*) elem)[9],
 			surface,
 			bank,
@@ -367,23 +374,23 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		fnt = ((short*) elem)[0x3a] ? ((short*) elem)[0x3a] : (*(int*) 0x5fe73c + 1);
 		d2_SetCurrentFont(fnt);
 		px =
-			(((double) ((SHP_SHAPE_HEADER*) e0)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
-			 (double) (((SHP_SHAPE_HEADER*) e3)->f_6.u16 >> 1));
+			(((double) ((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + (double) ((short*) elem)[8] + (double) fillPx) -
+			 (double) (((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16 >> 1));
 		if (((char*) elem)[0xdc] != 0) {
 			d2_DrawWrappedText(slotIndex, curVal, buf);
-			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2);
+			py = ((short*) elem)[9] + 1 + ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2);
 			d2_RenderWrappedText(
 				px,
 				py,
-				((SHP_SHAPE_HEADER*) e3)->f_6.u16,
-				((SHP_SHAPE_HEADER*) e3)->f_a.u16,
+				((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16,
+				((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16,
 				surface,
 				buf,
 				8
 			);
 		}
 		else {
-			py = ((((SHP_SHAPE_HEADER*) e3)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
+			py = ((((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 >> 1) - *(int*) 0xf8f084 / 2) + 2 + ((short*) elem)[9];
 			if (flags & 0x1000) {
 				val = elem[0xb9] * curVal;
 				fmt = str_fmt_i_pct;
@@ -400,8 +407,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			d2_RenderWrappedText(
 				px,
 				py,
-				((SHP_SHAPE_HEADER*) e3)->f_6.u16,
-				((SHP_SHAPE_HEADER*) e3)->f_a.u16,
+				((SHP_SHAPE_HEADER*) rahmen_form)->f_6.u16,
+				((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16,
 				surface,
 				buf,
 				8
@@ -429,7 +436,7 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			d2_AddDirtyRect(px, py, *(int*) 0x6ed968, *(int*) 0x6ed96c);
 		}
 		sprintf(numBuf, str_fmt_i, minVal);
-		n = (*(int*) 0xf8f084 - (int) ((SHP_SHAPE_HEADER*) e0)->f_a.u16) / 2 - 1;
+		n = (*(int*) 0xf8f084 - (int) ((SHP_SHAPE_HEADER*) ende_form)->f_a.u16) / 2 - 1;
 		tw = d2_CalcTextWidth(numBuf, *(int*) 0x5fe718);
 		d2_DrawDefaultFontText(((short*) elem)[8] - tw - 4, ((short*) elem)[9] - n, surface, numBuf, 0);
 		d2_AddDirtyRect(((short*) elem)[8] - 0x16, ((short*) elem)[9] + n, *(int*) 0x6ed968, *(int*) 0x6ed96c);
@@ -557,9 +564,9 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	D2_GAUGE_DRAW_FRAME f;
 	int* e;
 	int* b;
-	char* h1;
-	char* h0;
-	char* hs;
+	char* fuell_kachel_tl;
+	char* ende_form_tl;
+	char* bank_handle;
 	int n;
 	int x;
 	int y;
@@ -568,12 +575,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	e = (int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[slotIndex]);
 	f.v34 = 0;
 	f.v2c = 0;
-	hs = (char*) *(int*) (&(*(D2_CONTROL_TL*) e).data);
-	f.v14 = (int) hs;
-	h1 = d2_GetBankEntry(hs, 1);
-	h0 = d2_GetBankEntry(hs, 0);
-	f.v1c = (int) d2_GetBankEntry(hs, 3);
-	f.v28 = (int) d2_GetBankEntry(hs, 6);
+	bank_handle = (char*) *(int*) (&(*(D2_CONTROL_TL*) e).data);
+	f.v14 = (int) bank_handle;
+	fuell_kachel_tl = d2_GetBankEntry(bank_handle, 1);
+	ende_form_tl = d2_GetBankEntry(bank_handle, 0);
+	f.v1c = (int) d2_GetBankEntry(bank_handle, 3);
+	f.v28 = (int) d2_GetBankEntry(bank_handle, 6);
 	f.v30 = (*(D2_CONTROL_TL*) e).payload.fields.value_08c;
 	f.v10 = (*(D2_CONTROL_TL*) e).payload.fields.value_094;
 	f.v20 = (*(D2_CONTROL_TL*) e).payload.fields.value_098;
@@ -602,12 +609,17 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		b = (int*) surface;
 
 		/* 0x467a69: bar frame */
-		d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24, b[0xe]);
+		d2_SetClipRect(
+			(*(D2_CONTROL_TL*) e).x,
+			b[0xc],
+			(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+			b[0xe]
+		);
 
 		/* 0x467a90: fill run of the value bar */
 		f.w8.f = f.v24;
 		if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
-			f.w0.idx = GLYPH_W(h1);
+			f.w0.idx = GLYPH_W(fuell_kachel_tl);
 			n = (f.w8.f / (float) f.w0.idx + flt_1_0);
 			d2_SharedTempX = n;
 			if (f.v10 == f.v38) {
@@ -615,15 +627,15 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			if (!(*(D2_CONTROL_TL*) e).disabled) {
 				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 				}
 			}
 			else {
 				for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 					d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
 				}
 			}
@@ -634,69 +646,74 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			/* 0x467bcf: the end mark of the fill run */
 			if (f.v20 & 0x10) {
 				if (f.wc.f > 0.0f) {
-					f.w8.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
+					f.w8.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], ((float) f.w8.i + f.wc.f), b[0xe]);
-					f.w8.i = GLYPH_W(h1);
+					f.w8.i = GLYPH_W(fuell_kachel_tl);
 					n = (f.wc.f / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
 					for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+						x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+						y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 						d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 4);
 					}
 				}
 			}
 
 			/* 0x467ca7: bar frame of the fill run */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24, b[0xe]);
+			d2_SetClipRect(
+				(*(D2_CONTROL_TL*) e).x,
+				b[0xc],
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+				b[0xe]
+			);
 
 			if (f.v18 > 0.0f) {
 				/* 0x467cce: filled part, no tick offset */
 				if (!(f.v20 & 8)) {
-					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
+					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
-					f.w8.i = GLYPH_W(h1);
+					f.w8.i = GLYPH_W(fuell_kachel_tl);
 					n = (f.v18 / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 2);
 						}
 					}
 					else {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 2);
 						}
 					}
 					d2_SetClipRect(
 						(*(D2_CONTROL_TL*) e).x,
 						b[0xc],
-						(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+						(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
 						b[0xe]
 					);
 				}
 				/* 0x467e39: filled part with the tick offset */
 				else {
-					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
+					f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 					d2_SetClipRect(f.wc.i, b[0xc], ((float) f.wc.i + f.v18), b[0xe]);
-					f.w8.i = GLYPH_W(h1);
+					f.w8.i = GLYPH_W(fuell_kachel_tl);
 					n = (f.v18 / (float) f.w8.i + flt_1_0);
 					d2_SharedTempX = n;
 					if ((*(D2_CONTROL_TL*) e).disabled) {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 							d2_DrawDimmedSpriteFrame(x, y, (int) b, (char*) f.v14, 1);
 						}
 					}
 					else {
 						for (f.w0.idx = 0; f.w0.idx < d2_SharedTempX; f.w0.idx++) {
-							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+							x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+							y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 							d2_DrawSpriteFromSet(x, y, (int) b, (char*) f.v14, 1);
 						}
 					}
@@ -704,7 +721,12 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 
 			/* 0x467f5c: closing rect of the bar frame */
-			d2_SetClipRect((*(D2_CONTROL_TL*) e).x, b[0xc], (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) * 2 + f.v24, b[0xe]);
+			d2_SetClipRect(
+				(*(D2_CONTROL_TL*) e).x,
+				b[0xc],
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) * 2 + f.v24,
+				b[0xe]
+			);
 		}
 		else {
 			/* 0x467f7d: label colour gradient */
@@ -725,7 +747,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			/* 0x46802e: label bitmap clipped into the bar rect */
 			n = d2_QueueTexturedQuad(
 				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2,
 				(*(D2_CONTROL_TL*) e).width,
 				(*(D2_CONTROL_TL*) e).height,
 				(int) d2_WhiteSurface->surface,
@@ -734,13 +756,13 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (n) {
 				d2_SetQuadVertexColor((int*) n, 1, 1, 1);
 			}
-			f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0);
+			f.wc.i = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl);
 			d2_SetClipRect(f.wc.i, ((int*) surface)[0xc], ((float) f.wc.i + f.v18), ((int*) surface)[0xe]);
 
 			/* 0x4680b3: clamped label bitmap */
 			n = d2_QueueTexturedQuad(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0),
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2,
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl),
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2,
 				f.v18,
 				(*(D2_CONTROL_TL*) e).height,
 				(int) d2_WhiteSurface->surface,
@@ -754,15 +776,15 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			d2_SetClipRect(
 				(*(D2_CONTROL_TL*) e).x,
 				((int*) surface)[0xc],
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
 				((int*) surface)[0xe]
 			);
 			if (!(f.v20 & 8)) {
-				f.wc.i = GLYPH_W(h1);
+				f.wc.i = GLYPH_W(fuell_kachel_tl);
 				f.w8.i = (f.w8.f / (float) f.wc.i + flt_1_0);
 				for (f.w0.idx = 0; f.w0.idx < f.w8.i; f.w0.idx++) {
-					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + GLYPH_W(h1) * f.w0.idx;
-					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h1)) / 2;
+					x = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + GLYPH_W(fuell_kachel_tl) * f.w0.idx;
+					y = (*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(fuell_kachel_tl)) / 2;
 					d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 				}
 			}
@@ -815,14 +837,14 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(*(D2_CONTROL_TL*) e).value_060) {
 			d2_DrawSpriteFromSet(
 				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 				surface,
 				(char*) f.v14,
 				0
 			);
 			if (d2_DrawSpriteFromSet(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					5
@@ -830,8 +852,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				goto ticks;
 			}
 			d2_DrawSpriteFromSet(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 				surface,
 				(char*) f.v14,
 				0
@@ -840,14 +862,14 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		else {
 			d2_DrawDimmedSpriteFrame(
 				(*(D2_CONTROL_TL*) e).x,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 				surface,
 				(char*) f.v14,
 				0
 			);
 			if (d2_DrawDimmedSpriteFrame(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					5
@@ -855,8 +877,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				goto ticks;
 			}
 			d2_DrawDimmedSpriteFrame(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) + f.v24,
-				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) + f.v24,
+				(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 				surface,
 				(char*) f.v14,
 				0
@@ -869,7 +891,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (f.v28) {
 				d2_DrawHighlightSprite(
 					(*(D2_CONTROL_TL*) e).x,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					6
@@ -878,7 +900,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (!f.v28) {
 				d2_DrawHighlightSprite(
 					(*(D2_CONTROL_TL*) e).x,
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					3
@@ -895,7 +917,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (f.v28) {
 				d2_DrawHighlightSprite(
 					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H6),
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H6) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H6) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					7
@@ -904,7 +926,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			if (!f.v28) {
 				d2_DrawHighlightSprite(
 					(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width - GLYPH_W(H3),
-					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(h0)) / 2,
+					(*(D2_CONTROL_TL*) e).y + (GLYPH_H(H3) - GLYPH_H(ende_form_tl)) / 2,
 					surface,
 					(char*) f.v14,
 					3
@@ -917,7 +939,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 		if (!(f.v20 & 0x48)) {
 			f.v28 = f.v18;
 			d2_DrawSpriteFromSet(
-				(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - GLYPH_W(H3) / 2 + f.v28,
+				(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - GLYPH_W(H3) / 2 + f.v28,
 				(*(D2_CONTROL_TL*) e).y,
 				(int) b,
 				(char*) f.v14,
@@ -928,7 +950,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
 				f.v2c = GLYPH_W(H3);
 				d2_DrawWordWrappedText(
-					(*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - f.v2c / 2 + f.v28,
+					(*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - f.v2c / 2 + f.v28,
 					(*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 1,
 					GLYPH_W(H3),
 					GLYPH_H(H3),
@@ -939,7 +961,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 			}
 			else {
 				d2_SelectFont((*(D2_CONTROL_TL*) e).font ? (*(D2_CONTROL_TL*) e).font : d2_DefaultFont + 1);
-				f.v2c = (*(D2_CONTROL_TL*) e).x + GLYPH_W(h0) - GLYPH_W(H3) / 2 + f.v28;
+				f.v2c = (*(D2_CONTROL_TL*) e).x + GLYPH_W(ende_form_tl) - GLYPH_W(H3) / 2 + f.v28;
 				f.v28 = (*(D2_CONTROL_TL*) e).y + GLYPH_H(H3) / 2 - d2_FontHeight / 2 + 2;
 				if (f.v20 & 0x1000) {
 					sprintf(f.buf, str_67d43c, f.v30);
@@ -975,7 +997,7 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 				);
 			}
 			sprintf(f.v3c, str_67d444, f.v38);
-			n = (d2_FontHeight - GLYPH_H(h0)) / 2 - 1;
+			n = (d2_FontHeight - GLYPH_H(ende_form_tl)) / 2 - 1;
 			x = d2_MeasureTextWidth(f.v3c, d2_CurrentFont);
 			d2_DrawDefaultFontText((*(D2_CONTROL_TL*) e).x - x - 4, (*(D2_CONTROL_TL*) e).y - n, (int) b, f.v3c, 0);
 			sprintf(f.v3c, str_67d444, f.v10);
@@ -1016,11 +1038,11 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	/* 0x4688d7: gauge ends */
 	f.w8.f = f.v24;
 	if (f.w8.f - f.v18 > 0.0f && !(f.v20 & 8)) {
-		f.v10 = GLYPH_H(h1);
+		f.v10 = GLYPH_H(fuell_kachel_tl);
 		d2_SharedTempY = (f.w8.f / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h0) + GLYPH_H(h1) * (f.w0.idx - 1);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
+			y = (*(D2_CONTROL_TL*) e).y + GLYPH_H(ende_form_tl) + GLYPH_H(fuell_kachel_tl) * (f.w0.idx - 1);
+			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 		}
 	}
@@ -1028,36 +1050,36 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 	if ((f.v20 & 0x10) && f.wc.f > 0.0f) {
 		d2_SetClipRect(
 			(*(D2_CONTROL_TL*) e).x,
-			(*(D2_CONTROL_TL*) e).y + GLYPH_H(h0),
+			(*(D2_CONTROL_TL*) e).y + GLYPH_H(ende_form_tl),
 			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
-			(*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0)
+			(*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(ende_form_tl)
 		);
-		f.v10 = GLYPH_H(h1);
+		f.v10 = GLYPH_H(fuell_kachel_tl);
 		d2_SharedTempY = (f.wc.f / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			f.v10 = GLYPH_H(h0);
-			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
+			f.v10 = GLYPH_H(ende_form_tl);
+			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;
 			y = ((float) (*(D2_CONTROL_TL*) e).height - f.wc.f - (float) f.v10 + (float) f.w8.i);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
+			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 4);
 		}
 	}
 	/* 0x468a74 */
 	if (f.v18 > 0.0f) {
-		f.v10 = (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(h0);
+		f.v10 = (*(D2_CONTROL_TL*) e).y + (*(D2_CONTROL_TL*) e).height - GLYPH_H(ende_form_tl);
 		d2_SetClipRect(
 			(*(D2_CONTROL_TL*) e).x,
 			((float) f.v10 - f.v18),
 			(*(D2_CONTROL_TL*) e).x + (*(D2_CONTROL_TL*) e).width,
 			f.v10
 		);
-		f.v10 = GLYPH_H(h1);
+		f.v10 = GLYPH_H(fuell_kachel_tl);
 		d2_SharedTempY = (f.v18 / (float) f.v10 + flt_1_0);
 		for (f.w0.idx = 0; f.w0.idx < d2_SharedTempY; f.w0.idx++) {
-			f.v10 = GLYPH_H(h0);
-			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(h1) * f.w0.idx;
+			f.v10 = GLYPH_H(ende_form_tl);
+			f.w8.i = (*(D2_CONTROL_TL*) e).y + GLYPH_H(fuell_kachel_tl) * f.w0.idx;
 			y = ((float) (*(D2_CONTROL_TL*) e).height - f.v18 - (float) f.v10 + (float) f.w8.i);
-			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(h1)) / 2;
+			x = (*(D2_CONTROL_TL*) e).x + (GLYPH_W(H3) - GLYPH_W(fuell_kachel_tl)) / 2;
 			d2_DrawSpriteFromSet(x, y, surface, (char*) f.v14, 1);
 		}
 		(*(D2_CONTROL_TL*) e).value_074 = 0;
