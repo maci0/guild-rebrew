@@ -10,10 +10,10 @@
  * allocation, the four callee-saved registers are saved after the two
  * early exits, and the record tables are 16-byte entries cleared to -1.
  *
- * Native order: the record tables hold (id, -1, text, x, y, 0) entries. The
- * child walk fills tabB by slot 0/1 then 4/5, tabA holds the two parents and
- * tabC the records whose +2 byte is below 0xa. The last three passes print
- * the labels and the visibility bit comes from the treeDisplayFlags flag bits.
+ * Native order: the record tables hold (entity_id_tmp, -1, text, x, y, 0) entries. The
+ * child walk fills gen_mitte by slot_i 0/1 then 4/5, gen_eltern holds the two parents and
+ * gen_kinder the records whose +2 byte is below 0xa. The last three passes print
+ * the labels and the visibility bit comes from the baum_anzeige_flags ehe_flag bits.
  */
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -42,23 +42,23 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 typedef struct TreeRec {
-	short id; /* +0 */
-	short f2; /* +2 */
-	int text; /* +4 */
-	short x;  /* +8 */
-	short y;  /* +10 */
-	int f12;  /* +12 */
+	short entity_id_tmp; /* +0 */
+	short f2;            /* +2 */
+	int text;            /* +4 */
+	short x;             /* +8 */
+	short y;             /* +10 */
+	int f12;             /* +12 */
 } TreeRec;
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define TREE_CONTROL(id) ((char*) &d2_Controls[(id)])
+#define TREE_CONTROL(entity_id_tmp) ((char*) &d2_Controls[(entity_id_tmp)])
 #define TREE_FLAGS_OFFSET 0x1c0
 #define TREE_OBJECT_OFFSET 0x2e8
 #define TREE_ENABLED_OFFSET 0x4c
 #define TREE_WINDOW_ROWS (d2_Windows[d2_CurrentWindowId].width)
 #else
-#define TREE_CONTROL(id) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(id)])
+#define TREE_CONTROL(entity_id_tmp) ((char*) &((D2_CONTROL_TL*) d2_Controls)[(entity_id_tmp)])
 #define TREE_FLAGS_OFFSET 0x1d0
 #define TREE_OBJECT_OFFSET 0x2f0
 #define TREE_ENABLED_OFFSET 0x5c
@@ -78,487 +78,498 @@ extern char str_Special_Stammbaum[18];
 
 /* ADDRESS: GOLDTL 0x005d0660 */
 /* ADDRESS: GOLDDETL 0x005b1ec0 */
-void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleTextToken, int frameLoopFlags)
+void d2_RunStammbaumDialog(int wurzel_entity_id, int baum_anzeige_flags, int titel_text_token, int frame_loop_flags)
 {
-	char buf[768];
-	TreeRec tabC[5];
-	TreeRec tabB[6];
-	int posC[5];
-	int posB[4];
-	TreeRec tabA[2];
-	int windowWidth;
-	int posY[2];
-	int windowId;
-	int rebuildTree;
-	int posX[2];
-	int flag;
-	int halfWindowWidth;
-	int nc;
-	int w;
-	ENTITY_SLOT* rootEntity;
-	int h;
-	int n3;
-	int nb;
-	int idx;
-	int t0;
+	char text_buf[768];
+	TreeRec gen_kinder[5];
+	TreeRec gen_mitte[6];
+	int pos_kinder[5];
+	int pos_mitte[4];
+	TreeRec gen_eltern[2];
+	int fenster_breite;
+	int pos_y[2];
+	int fenster_id;
+	int baum_neu;
+	int pos_x[2];
+	int ehe_flag;
+	int halbe_fenster_breite;
+	int kinder_zahl;
+	int bild_breite;
+	ENTITY_SLOT* wurzel;
+	int bild_hoehe;
+	int kinder_zahl_cap;
+	int mitte_zahl;
+	int eintrag_i;
+	int zeitstempel;
 
 	if (!d2_TutorialAllowsFlag(1)) {
 		return;
 	}
 	d2_DispatchTutorialInput(6, 0, 0, 0);
-	rootEntity = (ENTITY_SLOT*) gm_LookupEntityRecordById(rootEntityId);
-	if (!rootEntity) {
+	wurzel = (ENTITY_SLOT*) gm_LookupEntityRecordById(wurzel_entity_id);
+	if (!wurzel) {
 		return;
 	}
-	windowId = (int) d2_LoadForm(0, 0, str_Special_Stammbaum);
+	fenster_id = (int) d2_LoadForm(0, 0, str_Special_Stammbaum);
 	d2_SetOverlayAnimation(0, 0);
-	d2_CenterDialogWindows(windowId);
-	d2_SetForm(windowId, 2);
-	if (titleTextToken) {
-		io_AppendText((char*) (titleTextToken));
+	d2_CenterDialogWindows(fenster_id);
+	d2_SetForm(fenster_id, 2);
+	if (titel_text_token) {
+		io_AppendText((char*) (titel_text_token));
 	}
 	else {
 		io_AppendText((char*) (0x9f));
 	}
-	d2_SetForm(windowId, 1);
-	rebuildTree = 1;
+	d2_SetForm(fenster_id, 1);
+	baum_neu = 1;
 	d2_DialogButtonAction = -1;
-	windowWidth = TREE_WINDOW_ROWS;
+	fenster_breite = TREE_WINDOW_ROWS;
 	for (;;) {
-		if (rebuildTree) {
-			halfWindowWidth = windowWidth / 2;
-			w = *(short*) ((char*) d2_FileObjTable + 0x1ec2c);
-			h = *(short*) ((char*) d2_FileObjTable + 0x1ec2e);
-			memset(tabA, 0xff, sizeof tabA);
-			nc = 0;
-			memset(tabB, 0xff, sizeof tabB);
-			nb = 0;
-			memset(tabC, 0xff, sizeof tabC);
-			flag = 0;
-			rebuildTree = 0;
+		if (baum_neu) {
+			halbe_fenster_breite = fenster_breite / 2;
+			bild_breite = *(short*) ((char*) d2_FileObjTable + 0x1ec2c);
+			bild_hoehe = *(short*) ((char*) d2_FileObjTable + 0x1ec2e);
+			memset(gen_eltern, 0xff, sizeof gen_eltern);
+			kinder_zahl = 0;
+			memset(gen_mitte, 0xff, sizeof gen_mitte);
+			mitte_zahl = 0;
+			memset(gen_kinder, 0xff, sizeof gen_kinder);
+			ehe_flag = 0;
+			baum_neu = 0;
 			{
-				ENTITY_SLOT* er;
-				ENTITY_SLOT* rec;
-				int slot;
-				int id;
-				int k;
-				char* p;
+				ENTITY_SLOT* aktuell;
+				ENTITY_SLOT* verwandter;
+				int slot_i;
+				int entity_id_tmp;
+				int kind_i;
+				char* zeiger;
 
-				slot = 0;
-				er = rootEntity;
-				tabB[2].id = er->entity_index.s16;
-				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->spouse_entity_id);
-				if (rec) {
-					if (!(er->f_1c8.s32 & 0x40000) && !(rec->f_1c8.s32 & 0x40000)) {
-						flag = 1;
-						tabB[3].id = rec->entity_index.s16;
+				slot_i = 0;
+				aktuell = wurzel;
+				gen_mitte[2].entity_id_tmp = aktuell->entity_index.s16;
+				verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(aktuell->spouse_entity_id);
+				if (verwandter) {
+					if (!(aktuell->f_1c8.s32 & 0x40000) && !(verwandter->f_1c8.s32 & 0x40000)) {
+						ehe_flag = 1;
+						gen_mitte[3].entity_id_tmp = verwandter->entity_index.s16;
 					}
 				}
-				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->f_64);
-				if (rec) {
-					tabA[1].id = rec->entity_index.s16;
+				verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(aktuell->f_64);
+				if (verwandter) {
+					gen_eltern[1].entity_id_tmp = verwandter->entity_index.s16;
 				}
-				rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(er->f_60);
-				if (rec) {
-					tabA[0].id = rec->entity_index.s16;
-					p = ((char*) rec) + 0x68;
-					idx = 3;
+				verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(aktuell->f_60);
+				if (verwandter) {
+					gen_eltern[0].entity_id_tmp = verwandter->entity_index.s16;
+					zeiger = ((char*) verwandter) + 0x68;
+					eintrag_i = 3;
 					for (;;) {
-						if (slot >= 6) {
+						if (slot_i >= 6) {
 							break;
 						}
-						id = *(int*) p;
-						if (id != -1) {
-							if (id != er->entity_id.s32) {
-								rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-								if (rec) {
-									tabB[slot].id = rec->entity_index.s16;
-									nb++;
-									slot++;
-									if (slot == 2) {
-										slot = 4;
+						entity_id_tmp = *(int*) zeiger;
+						if (entity_id_tmp != -1) {
+							if (entity_id_tmp != aktuell->entity_id.s32) {
+								verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity_id_tmp);
+								if (verwandter) {
+									gen_mitte[slot_i].entity_id_tmp = verwandter->entity_index.s16;
+									mitte_zahl++;
+									slot_i++;
+									if (slot_i == 2) {
+										slot_i = 4;
 									}
 								}
 							}
 						}
-						p += 4;
-						idx++;
-						if (idx >= 8) {
+						zeiger += 4;
+						eintrag_i++;
+						if (eintrag_i >= 8) {
 							break;
 						}
 					}
 				}
-				p = (char*) tabC;
-				for (k = 3; k < 8; k++) {
-					if (nc >= 5) {
+				zeiger = (char*) gen_kinder;
+				for (kind_i = 3; kind_i < 8; kind_i++) {
+					if (kinder_zahl >= 5) {
 						break;
 					}
-					id = *(int*) (((char*) er) + 0x68 + (k - 3) * 4);
-					if (id != -1) {
-						rec = (ENTITY_SLOT*) gm_LookupEntityRecordById(id);
-						if (rec) {
-							if (rec->entity_state.u8 < 0xa) {
-								*(short*) p = rec->entity_index.s16;
-								nc++;
-								p += 0x10;
+					entity_id_tmp = *(int*) (((char*) aktuell) + 0x68 + (kind_i - 3) * 4);
+					if (entity_id_tmp != -1) {
+						verwandter = (ENTITY_SLOT*) gm_LookupEntityRecordById(entity_id_tmp);
+						if (verwandter) {
+							if (verwandter->entity_state.u8 < 0xa) {
+								*(short*) zeiger = verwandter->entity_index.s16;
+								kinder_zahl++;
+								zeiger += 0x10;
 							}
 						}
 					}
 				}
 
-				d2_SetForm(windowId, 1);
+				d2_SetForm(fenster_id, 1);
 				d2_ClearPaintbox();
 				d2_ClearWindowChildren(d2_CurrentWindowId, 1);
-				posY[0] = halfWindowWidth - w;
-				tabA[0].text = d2_AddElementToWindow(posY[0] - 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
-				n3 = w / 2;
-				t0 = posY[0] + n3;
-				tabA[0].x = (t0 - 0x5a);
-				tabA[0].y = 0xa;
-				idx = posY[0] - 0x58;
-				if (tabA[0].id != -1) {
-					id = tabA[0].id & 0xffff;
+				pos_y[0] = halbe_fenster_breite - bild_breite;
+				gen_eltern[0].text = d2_AddElementToWindow(pos_y[0] - 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
+				kinder_zahl_cap = bild_breite / 2;
+				zeitstempel = pos_y[0] + kinder_zahl_cap;
+				gen_eltern[0].x = (zeitstempel - 0x5a);
+				gen_eltern[0].y = 0xa;
+				eintrag_i = pos_y[0] - 0x58;
+				if (gen_eltern[0].entity_id_tmp != -1) {
+					entity_id_tmp = gen_eltern[0].entity_id_tmp & 0xffff;
 					d2_AddElementToWindow(
-						idx,
+						eintrag_i,
 						0xc,
-						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 						d2_CurrentWindowId
 					);
 
-					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_FLAGS_OFFSET) = 3;
-					*(int*) (TREE_CONTROL(tabA[0].text) + TREE_OBJECT_OFFSET) =
-						(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+					*(int*) (TREE_CONTROL(gen_eltern[0].text) + TREE_FLAGS_OFFSET) = 3;
+					*(int*) (TREE_CONTROL(gen_eltern[0].text) + TREE_OBJECT_OFFSET) =
+						(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 				}
 				else {
-					d2_AddElementToWindow(idx, 0xc, 0x4fb, d2_CurrentWindowId);
-					tabA[0].text = -1;
+					d2_AddElementToWindow(eintrag_i, 0xc, 0x4fb, d2_CurrentWindowId);
+					gen_eltern[0].text = -1;
 				}
-				tabA[1].text = d2_AddElementToWindow(halfWindowWidth + 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
-				tabA[1].x = (n3 + halfWindowWidth + 0x5a);
-				tabA[1].y = 0xa;
-				idx = halfWindowWidth + 0x5c;
-				if (tabA[1].id != -1) {
-					id = tabA[1].id & 0xffff;
+				gen_eltern[1].text = d2_AddElementToWindow(halbe_fenster_breite + 0x5a, 0xa, 0x5db, d2_CurrentWindowId);
+				gen_eltern[1].x = (kinder_zahl_cap + halbe_fenster_breite + 0x5a);
+				gen_eltern[1].y = 0xa;
+				eintrag_i = halbe_fenster_breite + 0x5c;
+				if (gen_eltern[1].entity_id_tmp != -1) {
+					entity_id_tmp = gen_eltern[1].entity_id_tmp & 0xffff;
 					d2_AddElementToWindow(
-						idx,
+						eintrag_i,
 						0xc,
-						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 						d2_CurrentWindowId
 					);
 
-					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_FLAGS_OFFSET) = 3;
-					*(int*) (TREE_CONTROL(tabA[1].text) + TREE_OBJECT_OFFSET) =
-						(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+					*(int*) (TREE_CONTROL(gen_eltern[1].text) + TREE_FLAGS_OFFSET) = 3;
+					*(int*) (TREE_CONTROL(gen_eltern[1].text) + TREE_OBJECT_OFFSET) =
+						(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 				}
 				else {
-					d2_AddElementToWindow(idx, 0xc, 0x4fb, d2_CurrentWindowId);
-					tabA[1].text = -1;
+					d2_AddElementToWindow(eintrag_i, 0xc, 0x4fb, d2_CurrentWindowId);
+					gen_eltern[1].text = -1;
 				}
 
-				if (flag) {
-					tabB[2].text = d2_AddElementToWindow(posY[0] - 0x10, 0x96, 0x5db, d2_CurrentWindowId);
-					tabB[2].x = (t0 - 0x10);
-					tabB[2].y = 0x96;
-					idx = posY[0] - 0xe;
-					if (tabB[2].id != -1) {
-						id = tabB[2].id & 0xffff;
+				if (ehe_flag) {
+					gen_mitte[2].text = d2_AddElementToWindow(pos_y[0] - 0x10, 0x96, 0x5db, d2_CurrentWindowId);
+					gen_mitte[2].x = (zeitstempel - 0x10);
+					gen_mitte[2].y = 0x96;
+					eintrag_i = pos_y[0] - 0xe;
+					if (gen_mitte[2].entity_id_tmp != -1) {
+						entity_id_tmp = gen_mitte[2].entity_id_tmp & 0xffff;
 						d2_AddElementToWindow(
-							idx,
+							eintrag_i,
 							0x98,
-							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 							d2_CurrentWindowId
 						);
-						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_FLAGS_OFFSET) = 3;
-						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_OBJECT_OFFSET) =
-							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+						*(int*) (TREE_CONTROL(gen_mitte[2].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(gen_mitte[2].text) + TREE_OBJECT_OFFSET) =
+							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 					}
 					else {
-						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
-						tabB[2].text = -1;
+						d2_AddElementToWindow(eintrag_i, 0x98, 0x4fb, d2_CurrentWindowId);
+						gen_mitte[2].text = -1;
 					}
-					tabB[3].text = d2_AddElementToWindow(halfWindowWidth + 0x10, 0x96, 0x5db, d2_CurrentWindowId);
-					tabB[3].x = (n3 + halfWindowWidth + 0x10);
-					tabB[3].y = 0x96;
-					idx = halfWindowWidth + 0x12;
-					if (tabB[3].id != -1) {
-						id = tabB[3].id & 0xffff;
+					gen_mitte[3].text =
+						d2_AddElementToWindow(halbe_fenster_breite + 0x10, 0x96, 0x5db, d2_CurrentWindowId);
+					gen_mitte[3].x = (kinder_zahl_cap + halbe_fenster_breite + 0x10);
+					gen_mitte[3].y = 0x96;
+					eintrag_i = halbe_fenster_breite + 0x12;
+					if (gen_mitte[3].entity_id_tmp != -1) {
+						entity_id_tmp = gen_mitte[3].entity_id_tmp & 0xffff;
 						d2_AddElementToWindow(
-							idx,
+							eintrag_i,
 							0x98,
-							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 							d2_CurrentWindowId
 						);
-						*(int*) (TREE_CONTROL(tabB[3].text) + TREE_FLAGS_OFFSET) = 3;
-						*(int*) (TREE_CONTROL(tabB[3].text) + TREE_OBJECT_OFFSET) =
-							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+						*(int*) (TREE_CONTROL(gen_mitte[3].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(gen_mitte[3].text) + TREE_OBJECT_OFFSET) =
+							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 					}
 					else {
-						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
-						tabB[3].text = -1;
+						d2_AddElementToWindow(eintrag_i, 0x98, 0x4fb, d2_CurrentWindowId);
+						gen_mitte[3].text = -1;
 					}
 				}
 				else {
-					idx = halfWindowWidth - n3;
-					tabB[2].text = d2_AddElementToWindow(idx, 0x96, 0x5db, d2_CurrentWindowId);
-					tabB[2].x = halfWindowWidth;
-					tabB[2].y = 0x96;
-					idx += 2;
-					if (tabB[2].id != -1) {
-						id = tabB[2].id & 0xffff;
+					eintrag_i = halbe_fenster_breite - kinder_zahl_cap;
+					gen_mitte[2].text = d2_AddElementToWindow(eintrag_i, 0x96, 0x5db, d2_CurrentWindowId);
+					gen_mitte[2].x = halbe_fenster_breite;
+					gen_mitte[2].y = 0x96;
+					eintrag_i += 2;
+					if (gen_mitte[2].entity_id_tmp != -1) {
+						entity_id_tmp = gen_mitte[2].entity_id_tmp & 0xffff;
 						d2_AddElementToWindow(
-							idx,
+							eintrag_i,
 							0x98,
-							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+							*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 							d2_CurrentWindowId
 						);
-						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_FLAGS_OFFSET) = 3;
-						*(int*) (TREE_CONTROL(tabB[2].text) + TREE_OBJECT_OFFSET) =
-							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+						*(int*) (TREE_CONTROL(gen_mitte[2].text) + TREE_FLAGS_OFFSET) = 3;
+						*(int*) (TREE_CONTROL(gen_mitte[2].text) + TREE_OBJECT_OFFSET) =
+							(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 					}
 					else {
-						d2_AddElementToWindow(idx, 0x98, 0x4fb, d2_CurrentWindowId);
-						tabB[2].text = -1;
+						d2_AddElementToWindow(eintrag_i, 0x98, 0x4fb, d2_CurrentWindowId);
+						gen_mitte[2].text = -1;
 					}
 				}
 
-				if (nb) {
-					nb = windowWidth / 5;
-					posX[0] = nb + 0x10;
-					t0 = (windowWidth * 4) / 5;
-					posX[1] = t0 - w - 0x10;
+				if (mitte_zahl) {
+					mitte_zahl = fenster_breite / 5;
+					pos_x[0] = mitte_zahl + 0x10;
+					zeitstempel = (fenster_breite * 4) / 5;
+					pos_x[1] = zeitstempel - bild_breite - 0x10;
 					{
-						char* p;
-						int k;
+						char* zeiger;
+						int kind_i;
 						int* px;
 
-						idx = 2;
-						p = (char*) tabB;
-						for (k = 0; k < 2; k++) {
-							if (*(short*) p == -1) {
+						eintrag_i = 2;
+						zeiger = (char*) gen_mitte;
+						for (kind_i = 0; kind_i < 2; kind_i++) {
+							if (*(short*) zeiger == -1) {
 								break;
 							}
-							*(int*) (p + 4) = d2_AddElementToWindow(posX[k], 0x96, 0x5db, d2_CurrentWindowId);
-							*(short*) (p + 0xa) = 0x96;
-							*(short*) (p + 8) = (posX[k] + n3);
-							id = *(short*) p & 0xffff;
+							*(int*) (zeiger + 4) =
+								d2_AddElementToWindow(pos_x[kind_i], 0x96, 0x5db, d2_CurrentWindowId);
+							*(short*) (zeiger + 0xa) = 0x96;
+							*(short*) (zeiger + 8) = (pos_x[kind_i] + kinder_zahl_cap);
+							entity_id_tmp = *(short*) zeiger & 0xffff;
 							d2_AddElementToWindow(
-								posX[k] + 2,
+								pos_x[kind_i] + 2,
 								0x98,
-								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 								d2_CurrentWindowId
 							);
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
-								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
-							p += 0x10;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_OBJECT_OFFSET) =
+								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
+							zeiger += 0x10;
 						}
-						posX[0] = nb - w - 0x10;
-						posX[1] = t0 + 0x10;
-						px = posX;
-						p = (char*) &tabB[4];
-						for (k = 4; k < 6; k++) {
-							if (*(short*) p == -1) {
+						pos_x[0] = mitte_zahl - bild_breite - 0x10;
+						pos_x[1] = zeitstempel + 0x10;
+						px = pos_x;
+						zeiger = (char*) &gen_mitte[4];
+						for (kind_i = 4; kind_i < 6; kind_i++) {
+							if (*(short*) zeiger == -1) {
 								break;
 							}
-							*(int*) (p + 4) = d2_AddElementToWindow(*px, 0x96, 0x5db, d2_CurrentWindowId);
-							*(short*) (p + 0xa) = 0x96;
-							*(short*) (p + 8) = (*px + n3);
-							id = *(short*) p & 0xffff;
+							*(int*) (zeiger + 4) = d2_AddElementToWindow(*px, 0x96, 0x5db, d2_CurrentWindowId);
+							*(short*) (zeiger + 0xa) = 0x96;
+							*(short*) (zeiger + 8) = (*px + kinder_zahl_cap);
+							entity_id_tmp = *(short*) zeiger & 0xffff;
 							d2_AddElementToWindow(
 								*px + 2,
 								0x98,
-								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 								d2_CurrentWindowId
 							);
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
-								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_OBJECT_OFFSET) =
+								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
 							px++;
-							p += 0x10;
+							zeiger += 0x10;
 						}
 					}
 				}
 
-				t0 = (*((int*) (&tabB[2].y))) & 0xffff;
-				posY[1] = (((int) t0 - h - 0xa) / 2) + h + 0xa;
+				zeitstempel = (*((int*) (&gen_mitte[2].y))) & 0xffff;
+				pos_y[1] = (((int) zeitstempel - bild_hoehe - 0xa) / 2) + bild_hoehe + 0xa;
 				{
-					char* p;
-					int k;
+					char* zeiger;
+					int kind_i;
 
-					p = (char*) &tabA[0].x;
-					for (k = 0; k < 2; k++) {
+					zeiger = (char*) &gen_eltern[0].x;
+					for (kind_i = 0; kind_i < 2; kind_i++) {
 						d2_DrawLine(
-							*(unsigned short*) p,
-							*(unsigned short*) (p + 2) + h + 5,
-							*(unsigned short*) p,
-							posY[1],
+							*(unsigned short*) zeiger,
+							*(unsigned short*) (zeiger + 2) + bild_hoehe + 5,
+							*(unsigned short*) zeiger,
+							pos_y[1],
 							0x10,
 							0x10,
 							0x10
 						);
-						p += 0x10;
+						zeiger += 0x10;
 					}
 				}
-				idx = *(int*) (&tabA[1].x) & 0xffff;
-				nb = *(int*) (&tabA[0].x) & 0xffff;
+				eintrag_i = *(int*) (&gen_eltern[1].x) & 0xffff;
+				mitte_zahl = *(int*) (&gen_eltern[0].x) & 0xffff;
 				{
-					char* p;
-					int k;
+					char* zeiger;
+					int kind_i;
 
-					p = (char*) tabB;
-					for (k = 0; k < 6; k++) {
-						if (*(short*) p != -1 && k != 3) {
+					zeiger = (char*) gen_mitte;
+					for (kind_i = 0; kind_i < 6; kind_i++) {
+						if (*(short*) zeiger != -1 && kind_i != 3) {
 							d2_DrawLine(
-								*(unsigned short*) (p + 8),
-								*(unsigned short*) (p + 0xa) + h + 5,
-								*(unsigned short*) (p + 8),
-								posY[1],
+								*(unsigned short*) (zeiger + 8),
+								*(unsigned short*) (zeiger + 0xa) + bild_hoehe + 5,
+								*(unsigned short*) (zeiger + 8),
+								pos_y[1],
 								0x10,
 								0x10,
 								0x10
 							);
-							if (*(unsigned short*) (p + 8) < nb) {
-								nb = *(unsigned short*) (p + 8);
+							if (*(unsigned short*) (zeiger + 8) < mitte_zahl) {
+								mitte_zahl = *(unsigned short*) (zeiger + 8);
 							}
-							if (*(unsigned short*) (p + 8) > idx) {
-								idx = *(unsigned short*) (p + 8);
+							if (*(unsigned short*) (zeiger + 8) > eintrag_i) {
+								eintrag_i = *(unsigned short*) (zeiger + 8);
 							}
 						}
-						p += 0x10;
+						zeiger += 0x10;
 					}
 				}
-				if (nb != idx) {
-					idx++;
+				if (mitte_zahl != eintrag_i) {
+					eintrag_i++;
 				}
-				d2_DrawLine(nb, posY[1], idx, posY[1], 0x10, 0x10, 0x10);
-				tabC[0].y = 0x122;
-				if (nc) {
-					char* p;
-					int k;
+				d2_DrawLine(mitte_zahl, pos_y[1], eintrag_i, pos_y[1], 0x10, 0x10, 0x10);
+				gen_kinder[0].y = 0x122;
+				if (kinder_zahl) {
+					char* zeiger;
+					int kind_i;
 
-					if (nc & 1) {
-						posC[0] = halfWindowWidth - n3;
-						posC[1] = posC[0] - w - 0x28;
-						posC[2] = posC[0] + w + 0x28;
-						posC[3] = posC[1] - w - 0x28;
-						posC[4] = posC[2] + w + 0x28;
-						p = (char*) tabC;
-						for (k = 0; k < 5; k++) {
-							if (*(short*) p == -1) {
+					if (kinder_zahl & 1) {
+						pos_kinder[0] = halbe_fenster_breite - kinder_zahl_cap;
+						pos_kinder[1] = pos_kinder[0] - bild_breite - 0x28;
+						pos_kinder[2] = pos_kinder[0] + bild_breite + 0x28;
+						pos_kinder[3] = pos_kinder[1] - bild_breite - 0x28;
+						pos_kinder[4] = pos_kinder[2] + bild_breite + 0x28;
+						zeiger = (char*) gen_kinder;
+						for (kind_i = 0; kind_i < 5; kind_i++) {
+							if (*(short*) zeiger == -1) {
 								break;
 							}
-							*(int*) (p + 4) = d2_AddElementToWindow(posC[k], 0x122, 0x5db, d2_CurrentWindowId);
-							*(short*) (p + 0xa) = 0x122;
-							*(short*) (p + 8) = (posC[k] + n3);
-							id = *(short*) p & 0xffff;
+							*(int*) (zeiger + 4) =
+								d2_AddElementToWindow(pos_kinder[kind_i], 0x122, 0x5db, d2_CurrentWindowId);
+							*(short*) (zeiger + 0xa) = 0x122;
+							*(short*) (zeiger + 8) = (pos_kinder[kind_i] + kinder_zahl_cap);
+							entity_id_tmp = *(short*) zeiger & 0xffff;
 							d2_AddElementToWindow(
-								posC[k] + 2,
+								pos_kinder[kind_i] + 2,
 								0x124,
-								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 								d2_CurrentWindowId
 							);
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
-								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
-							p += 0x10;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_OBJECT_OFFSET) =
+								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
+							zeiger += 0x10;
 						}
 					}
 					else {
-						posB[0] = posY[0] - 0x14;
-						posB[1] = halfWindowWidth + 0x14;
-						posB[2] = posB[0] - w - 0x28;
-						posB[3] = posB[1] + w + 0x28;
-						p = (char*) tabC;
-						for (k = 0; k < 4; k++) {
-							if (*(short*) p == -1) {
+						pos_mitte[0] = pos_y[0] - 0x14;
+						pos_mitte[1] = halbe_fenster_breite + 0x14;
+						pos_mitte[2] = pos_mitte[0] - bild_breite - 0x28;
+						pos_mitte[3] = pos_mitte[1] + bild_breite + 0x28;
+						zeiger = (char*) gen_kinder;
+						for (kind_i = 0; kind_i < 4; kind_i++) {
+							if (*(short*) zeiger == -1) {
 								break;
 							}
-							*(int*) (p + 4) = d2_AddElementToWindow(posB[k], 0x122, 0x5db, d2_CurrentWindowId);
-							*(short*) (p + 0xa) = 0x122;
-							*(short*) (p + 8) = (posB[k] + n3);
-							id = *(short*) p & 0xffff;
+							*(int*) (zeiger + 4) =
+								d2_AddElementToWindow(pos_mitte[kind_i], 0x122, 0x5db, d2_CurrentWindowId);
+							*(short*) (zeiger + 0xa) = 0x122;
+							*(short*) (zeiger + 8) = (pos_mitte[kind_i] + kinder_zahl_cap);
+							entity_id_tmp = *(short*) zeiger & 0xffff;
 							d2_AddElementToWindow(
-								posB[k] + 2,
+								pos_mitte[kind_i] + 2,
 								0x124,
-								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]) + 0x18c),
+								*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]) + 0x18c),
 								d2_CurrentWindowId
 							);
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_FLAGS_OFFSET) = 3;
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_OBJECT_OFFSET) =
-								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[id]));
-							p += 0x10;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_FLAGS_OFFSET) = 3;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_OBJECT_OFFSET) =
+								(int) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[entity_id_tmp]));
+							zeiger += 0x10;
 						}
 					}
 				}
 				{
-					char* p;
-					int k;
+					char* zeiger;
+					int kind_i;
 
-					nb = *(&tabB[2].x) & 0xffff;
-					idx = nb;
-					posY[0] = idx;
-					if (flag) {
-						idx = *(&tabB[3].x) & 0xffff;
-						p = (char*) &tabB[2].x;
-						for (k = 0; k < 2; k++) {
+					mitte_zahl = *(&gen_mitte[2].x) & 0xffff;
+					eintrag_i = mitte_zahl;
+					pos_y[0] = eintrag_i;
+					if (ehe_flag) {
+						eintrag_i = *(&gen_mitte[3].x) & 0xffff;
+						zeiger = (char*) &gen_mitte[2].x;
+						for (kind_i = 0; kind_i < 2; kind_i++) {
 							d2_DrawLine(
-								*(short*) p,
-								*(short*) (p + 2) + h + 5,
-								*(short*) p,
-								(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+								*(short*) zeiger,
+								*(short*) (zeiger + 2) + bild_hoehe + 5,
+								*(short*) zeiger,
+								(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+									bild_hoehe,
 								0x10,
 								0x10,
 								0x10
 							);
-							p += 0x10;
+							zeiger += 0x10;
 						}
 						d2_DrawLine(
-							nb,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							idx + 1,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+							mitte_zahl,
+							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+								bild_hoehe,
+							eintrag_i + 1,
+							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+								bild_hoehe,
 							0x10,
 							0x10,
 							0x10
 						);
 					}
-					p = (char*) &tabC[0].x;
-					for (k = 0; k < 5; k++, p += 0x10) {
-						if (*(short*) (p - 8) == -1) {
+					zeiger = (char*) &gen_kinder[0].x;
+					for (kind_i = 0; kind_i < 5; kind_i++, zeiger += 0x10) {
+						if (*(short*) (zeiger - 8) == -1) {
 							continue;
 						}
 						d2_DrawLine(
-							*(short*) p,
-							*(short*) (p + 2) + h + 5,
-							*(short*) p,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+							*(short*) zeiger,
+							*(short*) (zeiger + 2) + bild_hoehe + 5,
+							*(short*) zeiger,
+							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+								bild_hoehe,
 							0x10,
 							0x10,
 							0x10
 						);
-						if (*(unsigned short*) p < nb) {
-							nb = *(unsigned short*) p;
+						if (*(unsigned short*) zeiger < mitte_zahl) {
+							mitte_zahl = *(unsigned short*) zeiger;
 						}
-						if (*(unsigned short*) p > idx) {
-							idx = *(unsigned short*) p;
+						if (*(unsigned short*) zeiger > eintrag_i) {
+							eintrag_i = *(unsigned short*) zeiger;
 						}
 					}
-					if (nc) {
+					if (kinder_zahl) {
 						d2_DrawLine(
-							nb,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
-							nb + 1,
-							(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+							mitte_zahl,
+							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+								bild_hoehe,
+							mitte_zahl + 1,
+							(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+								bild_hoehe,
 							0x10,
 							0x10,
 							0x10
 						);
-						if (!flag) {
+						if (!ehe_flag) {
 							d2_DrawLine(
-								posY[0],
-								t0 + h + 5,
-								posY[0],
-								(((*(&tabC[0].y) & 0xffff) - t0 - h) / 2) + t0 + h,
+								pos_y[0],
+								zeitstempel + bild_hoehe + 5,
+								pos_y[0],
+								(((*(&gen_kinder[0].y) & 0xffff) - zeitstempel - bild_hoehe) / 2) + zeitstempel +
+									bild_hoehe,
 								0x10,
 								0x10,
 								0x10
@@ -568,143 +579,178 @@ void d2_RunStammbaumDialog(int rootEntityId, int treeDisplayFlags, int titleText
 				}
 
 				{
-					char* p;
-					int k;
+					char* zeiger;
+					int kind_i;
 
-					p = (char*) tabB;
-					for (k = 6; k; k--, p += 0x10) {
-						if (*(short*) p == -1) {
+					zeiger = (char*) gen_mitte;
+					for (kind_i = 6; kind_i; kind_i--, zeiger += 0x10) {
+						if (*(short*) zeiger == -1) {
 							continue;
 						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) treeDisplayFlags & 1) && !((unsigned char) treeDisplayFlags & 0xc)) ||
-									((unsigned char) treeDisplayFlags & 0x10)
+						*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) =
+							(((unsigned char) baum_anzeige_flags & 1) && !((unsigned char) baum_anzeige_flags & 0xc)) ||
+									((unsigned char) baum_anzeige_flags & 0x10)
 								? 1
 								: 0;
 						io_FormatTextBuffer(
-							buf + 0x100,
+							text_buf + 0x100,
 							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-							*(unsigned short*) p
+							*(unsigned short*) zeiger
 						);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x100, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
-						if (*(short*) p == rootEntity->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
+						mitte_zahl = *(unsigned short*) (zeiger + 8);
+						zeitstempel = *(unsigned short*) (zeiger + 0xa);
+						d2_ShowCenteredText(
+							text_buf + 0x100,
+							mitte_zahl,
+							zeitstempel + halbe_fenster_breite + 3,
+							0x50,
+							0x56
+						);
+						if (*(short*) zeiger == wurzel->entity_index.s16) {
+							d2_AddElementToWindow(
+								mitte_zahl - kinder_zahl_cap - 0xa,
+								zeitstempel - 0xa,
+								wurzel->f_54,
+								d2_CurrentWindowId
+							);
 						}
 					}
-					p = (char*) tabA;
-					for (k = 2; k; k--, p += 0x10) {
-						if (*(short*) p == -1) {
+					zeiger = (char*) gen_eltern;
+					for (kind_i = 2; kind_i; kind_i--, zeiger += 0x10) {
+						if (*(short*) zeiger == -1) {
 							continue;
 						}
-						if ((unsigned char) treeDisplayFlags & 0xc) {
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = 0;
+						if ((unsigned char) baum_anzeige_flags & 0xc) {
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) = 0;
 						}
 						else {
-							*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) = 1;
+							*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) = 1;
 						}
-						io_FormatTextBuffer(buf, TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc), *(unsigned short*) p);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
-						if (*(short*) p == rootEntity->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
+						io_FormatTextBuffer(
+							text_buf,
+							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
+							*(unsigned short*) zeiger
+						);
+						mitte_zahl = *(unsigned short*) (zeiger + 8);
+						zeitstempel = *(unsigned short*) (zeiger + 0xa);
+						d2_ShowCenteredText(text_buf, mitte_zahl, zeitstempel + halbe_fenster_breite + 3, 0x50, 0x56);
+						if (*(short*) zeiger == wurzel->entity_index.s16) {
+							d2_AddElementToWindow(
+								mitte_zahl - kinder_zahl_cap - 0xa,
+								zeitstempel - 0xa,
+								wurzel->f_54,
+								d2_CurrentWindowId
+							);
 						}
 					}
-					p = (char*) tabC;
-					for (k = 5; k; k--, p += 0x10) {
-						if (*(short*) p == -1) {
+					zeiger = (char*) gen_kinder;
+					for (kind_i = 5; kind_i; kind_i--, zeiger += 0x10) {
+						if (*(short*) zeiger == -1) {
 							continue;
 						}
-						*(int*) (TREE_CONTROL(*(int*) (p + 4)) + TREE_ENABLED_OFFSET) =
-							(((unsigned char) treeDisplayFlags & 1) && !((unsigned char) treeDisplayFlags & 0xc)) ||
-									((unsigned char) treeDisplayFlags & 2) && ((unsigned char) treeDisplayFlags & 8) &&
+						*(int*) (TREE_CONTROL(*(int*) (zeiger + 4)) + TREE_ENABLED_OFFSET) =
+							(((unsigned char) baum_anzeige_flags & 1) && !((unsigned char) baum_anzeige_flags & 0xc)) ||
+									((unsigned char) baum_anzeige_flags & 2) &&
+										((unsigned char) baum_anzeige_flags & 8) &&
 										*(unsigned short*) (((char*) &(
 																(ENTITY_RECORD*) gm_EntitySlotTable
-															)[(*(short*) p & 0xffff)]) +
+															)[(*(short*) zeiger & 0xffff)]) +
 															0xa) > 0xa
 								? 1
 								: 0;
 						io_FormatTextBuffer(
-							buf + 0x200,
+							text_buf + 0x200,
 							TREE_ADDRESS(0x6ac96c, 0x6564b4, 0x62d1fc),
-							*(unsigned short*) p
+							*(unsigned short*) zeiger
 						);
-						nb = *(unsigned short*) (p + 8);
-						t0 = *(unsigned short*) (p + 0xa);
-						d2_ShowCenteredText(buf + 0x200, nb, t0 + halfWindowWidth + 3, 0x50, 0x56);
-						if (*(short*) p == rootEntity->entity_index.s16) {
-							d2_AddElementToWindow(nb - n3 - 0xa, t0 - 0xa, rootEntity->f_54, d2_CurrentWindowId);
+						mitte_zahl = *(unsigned short*) (zeiger + 8);
+						zeitstempel = *(unsigned short*) (zeiger + 0xa);
+						d2_ShowCenteredText(
+							text_buf + 0x200,
+							mitte_zahl,
+							zeitstempel + halbe_fenster_breite + 3,
+							0x50,
+							0x56
+						);
+						if (*(short*) zeiger == wurzel->entity_index.s16) {
+							d2_AddElementToWindow(
+								mitte_zahl - kinder_zahl_cap - 0xa,
+								zeitstempel - 0xa,
+								wurzel->f_54,
+								d2_CurrentWindowId
+							);
 						}
 					}
 				}
 			}
 		}
-		if (io_RightButtonReleased != 0 && !((unsigned char) treeDisplayFlags & 8)) {
+		if (io_RightButtonReleased != 0 && !((unsigned char) baum_anzeige_flags & 8)) {
 			d2_DialogCloseRequested = 1;
 		}
 		if (d2_DialogButtonAction != -1) {
-			int rec;
+			int verwandter;
 			int hid;
 			char* q;
-			int k;
+			int kind_i;
 
-			rec = 0;
+			verwandter = 0;
 			hid = -1;
-			q = (char*) &tabB[0].text;
-			for (k = 0; k < 6; k++, q += 0x10) {
+			q = (char*) &gen_mitte[0].text;
+			for (kind_i = 0; kind_i < 6; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
-					hid = k;
-					rec = gm_LookupEntityRecordById(
-						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(tabB[k].id & 0xffff)]) + 4)
-					);
+					hid = kind_i;
+					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
+																		(ENTITY_RECORD*) gm_EntitySlotTable
+																	)[(gen_mitte[kind_i].entity_id_tmp & 0xffff)]) +
+																	4));
 					break;
 				}
 			}
-			q = (char*) &tabA[0].text;
-			for (k = 0; k < 2 && hid == -1; k++, q += 0x10) {
+			q = (char*) &gen_eltern[0].text;
+			for (kind_i = 0; kind_i < 2 && hid == -1; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
-					hid = k;
-					rec = gm_LookupEntityRecordById(
-						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(tabA[k].id & 0xffff)]) + 4)
-					);
+					hid = kind_i;
+					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
+																		(ENTITY_RECORD*) gm_EntitySlotTable
+																	)[(gen_eltern[kind_i].entity_id_tmp & 0xffff)]) +
+																	4));
 					break;
 				}
 			}
-			q = (char*) &tabC[0].text;
-			for (k = 0; k < 5 && hid == -1; k++, q += 0x10) {
+			q = (char*) &gen_kinder[0].text;
+			for (kind_i = 0; kind_i < 5 && hid == -1; kind_i++, q += 0x10) {
 				if (d2_CurrentElementId == *(int*) q) {
-					rec = gm_LookupEntityRecordById(
-						*(int*) (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[(tabC[k].id & 0xffff)]) + 4)
-					);
+					verwandter = gm_LookupEntityRecordById(*(int*) (((char*) &(
+																		(ENTITY_RECORD*) gm_EntitySlotTable
+																	)[(gen_kinder[kind_i].entity_id_tmp & 0xffff)]) +
+																	4));
 					break;
 				}
 			}
-			if (rec) {
-				d2_SetFormVisibility(windowId, 0);
-				if ((unsigned char) treeDisplayFlags & 0x10) {
-					d2_ShowSpielerInfoDialog((void*) rec, 0);
+			if (verwandter) {
+				d2_SetFormVisibility(fenster_id, 0);
+				if ((unsigned char) baum_anzeige_flags & 0x10) {
+					d2_ShowSpielerInfoDialog((void*) verwandter, 0);
 				}
-				else if ((unsigned char) treeDisplayFlags & 8) {
-					if (rootEntity != rec) {
-						d2_ShowSpielerInfoDialog((void*) rec, 1);
+				else if ((unsigned char) baum_anzeige_flags & 8) {
+					if (wurzel != verwandter) {
+						d2_ShowSpielerInfoDialog((void*) verwandter, 1);
 					}
 					else {
-						d2_ShowSpielerInfoDialog((void*) rec, 0);
+						d2_ShowSpielerInfoDialog((void*) verwandter, 0);
 					}
 				}
-				d2_SetFormVisibility(windowId, 1);
+				d2_SetFormVisibility(fenster_id, 1);
 			}
 			else {
-				rebuildTree = 1;
+				baum_neu = 1;
 			}
 		}
-		if (!main_RunFrameLoop((void*) d2_RunStammbaumDialog, frameLoopFlags)) {
+		if (!main_RunFrameLoop((void*) d2_RunStammbaumDialog, frame_loop_flags)) {
 			break;
 		}
 	}
-	d2_DestroyForm(windowId);
+	d2_DestroyForm(fenster_id);
 	d2_DispatchTutorialInput(6, 0, 1, 0);
 }
 

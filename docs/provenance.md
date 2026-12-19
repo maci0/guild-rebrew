@@ -41820,3 +41820,17 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 481/5643; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_RunStammbaumDialog gauntlet naming
+
+Renamed opaque locals and generation tables in
+`src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c` (`tabA`/`tabB`/`tabC`/
+`pos*`/`rootEntity`/`nc`/`nb`/`t0`/`idx`/`er`/`rec`/…) to role names
+(`gen_eltern`/`gen_mitte`/`gen_kinder`/`wurzel`/`kinder_zahl`/`mitte_zahl`/
+`zeitstempel`/`eintrag_i`/`aktuell`/`verwandter`/…). TreeRec offset field
+`f2`/`f12` left as-is.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 402/4402; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
