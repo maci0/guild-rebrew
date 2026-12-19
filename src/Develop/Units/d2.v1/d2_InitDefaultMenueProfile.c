@@ -9,18 +9,14 @@ typedef struct {
 } Name5;
 
 extern char d2_MenuPlayerSetup[];
-extern unsigned char g_7e23e1;
-extern unsigned char g_7e23e2;
 extern char d2_PlayerProfession;
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
 extern char d2_PlayerFirstName[];
 extern char d2_PlayerFamilyName[];
-extern char g_7e2430[5];
 extern int d2_PlayerHeadIcon;
-extern char* g_14b4fa8;
-extern char* g_14b4fac;
+extern char* txt_TextEntries[];
 extern char str_patrizier_MANN2[];
 
 char* strcpy(char*, const char*);
@@ -34,15 +30,15 @@ void d2_InitDefaultMenueProfile(void)
 	Name6 r;
 
 	(*(unsigned char*) d2_MenuPlayerSetup) = 0x4b;
-	g_7e23e1 = 0x18;
+	d2_MenuPlayerSetup[1] = 0x18;
 	(*(unsigned char*) &d2_PlayerProfession) = 0x33;
-	g_7e23e2 = 0x10;
+	d2_MenuPlayerSetup[2] = 0x10;
 	d2_PlayerCoatOfArms = 0x59a;
 	(*(unsigned char*) &d2_PlayerGender) = 0;
 	(*(unsigned char*) &d2_PlayerFaith) = 0;
 	d2_PlayerHeadIcon = gm_FindHeadIconIndex(str_patrizier_MANN2) + 0x639;
-	strcpy(d2_PlayerFirstName, g_14b4fa8);
-	strcpy(d2_PlayerFamilyName, g_14b4fac);
+	strcpy(d2_PlayerFirstName, txt_TextEntries[16162]);
+	strcpy(d2_PlayerFamilyName, txt_TextEntries[16163]);
 	r = gm_GetStatRecord((*(unsigned char*) &d2_PlayerProfession));
-	*(Name5*) g_7e2430 = *(Name5*) &r;
+	*(Name5*) (d2_MenuPlayerSetup + 0x50) = *(Name5*) &r;
 }

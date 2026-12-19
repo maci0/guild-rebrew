@@ -5,10 +5,12 @@ extern char str_Startmenu_A_Stadtwahl_esc[26];
 extern char str_patrizier_MANN2[16];
 extern char str_BLACK[6];
 extern int d2_PlayerHeadIcon;
-extern char g_7e2430[5];
+extern char d2_MenuPlayerSetup[];
 extern char d2_PlayerProfession;
-extern int g_14abee0[];
+extern char* txt_TextEntries[];
 extern int d2_DialogCloseRequested;
+extern int d2_HistoryMenuSelection;
+extern int d2_HistoryMessageBoxForm;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 int d3_SelectSceneContext();
@@ -74,8 +76,8 @@ int d2_RunChooseHistoryMenu(void)
 	if (*&gm_PlayerCount > 1) {
 		multiplayer_mission_control = d2_GetWindowListItem(dialog, 0, io_AppendText(str_it_s, 2, 0x1acb));
 	}
-	if (*(int*) 0x776700 <= -1) {
-		*(int*) 0x776700 = -1;
+	if (d2_HistoryMenuSelection <= -1) {
+		d2_HistoryMenuSelection = -1;
 	}
 	group = d2_CreateRadioGroup(
 		4,
@@ -84,7 +86,7 @@ int d2_RunChooseHistoryMenu(void)
 		mission_two_control,
 		list_base_or_final_control_or_fade
 	);
-	r = *(int*) 0x776700;
+	r = d2_HistoryMenuSelection;
 	if (r != -1) {
 		d2_SelectRadioGroup(group, r + 1);
 	}
@@ -119,7 +121,7 @@ int d2_RunChooseHistoryMenu(void)
 				*(unsigned char*) &gm_SelectedMissionIndex = 5;
 			}
 			r = *&gm_SelectedMissionIndex;
-			*(int*) 0x776700 = r;
+			d2_HistoryMenuSelection = r;
 			if (r != -1) {
 				d2_SelectRadioGroup(group, r + 1);
 			}
@@ -140,7 +142,7 @@ int d2_RunChooseHistoryMenu(void)
 				r = d2_RunChooseCharacterIntroDialog(0);
 				if (r == 1) {
 					d2_SuppressOverlay = r;
-					*(int*) 0x6a37f8 = d2_OpenMessageBox(g_14abee0[9], 0);
+					d2_HistoryMessageBoxForm = d2_OpenMessageBox((int) txt_TextEntries[6905], 0);
 					if (d2_RunParentProfessionSelection(0) == 0) {
 						d3_SelectSceneContext(0, 0);
 						retry_selection = 1;
@@ -149,7 +151,7 @@ int d2_RunChooseHistoryMenu(void)
 				else if (r == 0) {
 					if (d2_ShowChooseProfessionDialog(0xc6) != 0) {
 						profession_stats = gm_GetStatRecord((unsigned char) d2_PlayerProfession);
-						*(Name5_53e020*) g_7e2430 = *(Name5_53e020*) &profession_stats;
+						*(Name5_53e020*) (d2_MenuPlayerSetup + 0x50) = *(Name5_53e020*) &profession_stats;
 						d2_PlayerHeadIcon = gm_FindHeadIconIndex((int) str_patrizier_MANN2) + 0x639;
 					}
 					else {

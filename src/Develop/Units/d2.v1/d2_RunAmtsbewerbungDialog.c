@@ -28,6 +28,7 @@ extern int d2_AmtButton3Text;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 extern char str_locations_rathaus_amtsbewerbung2[];
+extern char* txt_TextEntries[];
 extern unsigned char g_slot_table[];
 
 int amt_FindOfficeSlotByType(int, void*);
@@ -59,10 +60,10 @@ int amt_SubmitOfficeApplication(char*, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define amt_ApplyForOffice amt_SubmitOfficeApplication
 #define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
-#define AMT_FORM ((char*) 0x62bd58)
-#define AMT_BUTTON1 (*(int*) 0x14409e0)
-#define AMT_BUTTON2 (*(int*) 0x14409e4)
-#define AMT_BUTTON3 (*(int*) 0x14409e8)
+#define AMT_FORM str_locations_rathaus_amtsbewerbung2
+#define AMT_BUTTON1 ((int) txt_TextEntries[6664])
+#define AMT_BUTTON2 ((int) txt_TextEntries[6665])
+#define AMT_BUTTON3 ((int) txt_TextEntries[6666])
 #define AMT_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
 #else
 #define AMT_ENTITIES ((ENTITY_RECORD*) gm_EntitySlotTable)

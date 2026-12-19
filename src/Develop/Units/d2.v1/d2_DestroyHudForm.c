@@ -7,10 +7,10 @@ void d2_DestroyForm(int);
 void d2_DestroyHudForm(void)
 {
 	int h;
-	h = *(int*) 0x60cb40;
+	h = d2_CombatCommandFormId;
 	if (h != -1) {
 		d2_FreeWindowSlot(h);
-		*(int*) 0x60cb40 = 0xffffffff;
+		d2_CombatCommandFormId = -1;
 	}
 }
 #else

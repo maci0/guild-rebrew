@@ -8,6 +8,7 @@
 /* clang-format on */
 extern char* d2_CurrentFontBank;
 extern int d2_DefaultFontSpacing;
+extern int d2_DefaultFontSpaceWidth;
 extern int d2_LastTextHeight;
 extern int d2_LastTextWidth;
 extern char str_FONT[];
@@ -27,7 +28,7 @@ int shp_ShowShapeFromBankMode2(int x, int y, int surface, void* bank, unsigned c
 #define DEFAULT_FONT_BEARING_OFFSET 0x16
 #define DEFAULT_FONT_ADVANCE_OFFSET 0x1a
 #define DEFAULT_FONT_SPACING d2_DefaultFontSpacing
-#define DEFAULT_FONT_SPACE (*(int*) 0x5fe724)
+#define DEFAULT_FONT_SPACE d2_DefaultFontSpaceWidth
 #define DEFAULT_FONT_LIMIT d2_ViewportWidth
 #define DEFAULT_TEXT_HEIGHT d2_LastTextHeight
 #define DEFAULT_TEXT_WIDTH d2_LastTextWidth

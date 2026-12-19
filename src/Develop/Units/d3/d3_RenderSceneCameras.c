@@ -115,8 +115,8 @@ void d3_RenderSceneCameras(void)
 			if (d3_DebugSelectedNode && *(int*) (d3_DebugSelectedNode + 0x218) == 3) {
 				d3_SetActiveCamera(d3_DebugSelectedNode);
 			}
-			((void (*)(int, char)) d3_RenderScene)(0x17e, *(char*) 0x6b8488);
-			((int (*)(int, char, int, int)) d3_UpdateScene)(0x17e, *(char*) 0x6b8488, 1, 1);
+			((void (*)(int, char)) d3_RenderScene)(0x17e, d3_RenderSubViewFlag);
+			((int (*)(int, char, int, int)) d3_UpdateScene)(0x17e, d3_RenderSubViewFlag, 1, 1);
 		}
 		p = (int*) d3_DebugSelectedNode;
 		if (p) {
@@ -136,7 +136,7 @@ void d3_RenderSceneCameras(void)
 					(double) (*((float*) p + 0x23) * 57.2957764f),
 					p
 				);
-				*(char*) 0x6b85a1 = 0;
+				d3_RenderSceneCamerasBusy = 0;
 				return;
 			case 5:
 			case 6:
@@ -151,7 +151,7 @@ void d3_RenderSceneCameras(void)
 					(double) *((float*) p + 0x26),
 					p
 				);
-				*(char*) 0x6b85a1 = 0;
+				d3_RenderSceneCamerasBusy = 0;
 				return;
 			case 0:
 				displayValue = *((float*) p + 0x1a);
@@ -164,7 +164,7 @@ void d3_RenderSceneCameras(void)
 					displayValue,
 					p
 				);
-				*(char*) 0x6b85a1 = 0;
+				d3_RenderSceneCamerasBusy = 0;
 				return;
 			case 8:
 				if (*((unsigned char*) p + 0x215) & 4) {
@@ -181,7 +181,7 @@ void d3_RenderSceneCameras(void)
 						displayValue,
 						p
 					);
-					*(char*) 0x6b85a1 = 0;
+					d3_RenderSceneCamerasBusy = 0;
 					return;
 				}
 				displayValue = *((float*) p + 0x25);
@@ -194,7 +194,7 @@ void d3_RenderSceneCameras(void)
 					displayValue,
 					p
 				);
-				*(char*) 0x6b85a1 = 0;
+				d3_RenderSceneCamerasBusy = 0;
 				return;
 			case 7:
 				displayValue = *((float*) p + 0x25);
@@ -213,7 +213,7 @@ void d3_RenderSceneCameras(void)
 				break;
 			}
 		}
-		*(char*) 0x6b85a1 = 0;
+		d3_RenderSceneCamerasBusy = 0;
 	}
 	return;
 }

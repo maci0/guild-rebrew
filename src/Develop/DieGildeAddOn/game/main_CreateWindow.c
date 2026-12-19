@@ -13,9 +13,6 @@ LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 
 #if defined(REBREW_GOLD)
 #define g_7e25a0 ((char*) 0x75e760)
-#define main_GameWindow (*(HWND*) 0x6f2588)
-#define main_ScreenWidth (*(int*) 0x62d7d0)
-#define main_ScreenHeight (*(int*) 0x62d7d4)
 #define CREATE_WINDOW_PROC ((WNDPROC) 0x5317b0)
 #define WINDOW_FULLSCREEN_MODE 3
 #else

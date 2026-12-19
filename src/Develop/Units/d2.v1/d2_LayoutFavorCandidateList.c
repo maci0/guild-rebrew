@@ -9,7 +9,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
 #define FAVOR_WINDOWS d2_Windows
-#define FAVOR_TITLE (*(int*) 0x0143fc2c)
+#define FAVOR_TITLE ((int) txt_TextEntries[5787])
 #else
 #define FAVOR_WINDOWS ((D2_WIN*) d2_Windows)
 #define FAVOR_TITLE d2_FavorTitleText
@@ -28,6 +28,7 @@ typedef struct {
 extern Win_1015f40 d2_Windows[0x60];
 #endif
 extern int d2_FavorTitleText;
+extern char* txt_TextEntries[];
 
 int d2_ClearAndScrollSubform(int, int, int);
 void d2_ShowCenteredText(int, int, int, int, int);

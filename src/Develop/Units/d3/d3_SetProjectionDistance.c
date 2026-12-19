@@ -2,6 +2,7 @@
 void d3_InvalidateSceneRenderCache(int a);
 
 extern double dbl_0_0;
+extern float flt_neg_1_0;
 /* ADDRESS: GOLDTL 0x00438fc0 */
 void d3_SetProjectionDistance(float v)
 {
@@ -13,10 +14,10 @@ void d3_SetProjectionDistance(float v)
 	if (v == d3_ProjectionDist) {
 		return;
 	}
-	t = *(float*) 0x1042a18;
+	t = d3_ViewportAspectRatio;
 	d3_ProjectionDist = v;
 	t *= v;
-	*(float*) 0x1042584 = t * *(float*) 0x662a94;
+	d3_ProjectionScaleY = t * flt_neg_1_0;
 	d3_UpdateViewFrustum();
 	d3_InvalidateSceneRenderCache(0);
 }

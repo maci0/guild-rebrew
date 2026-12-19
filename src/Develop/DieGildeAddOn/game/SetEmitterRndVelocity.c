@@ -11,7 +11,6 @@ extern char* evt_CurrentScript;
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 /* clang-format on */
-#define str_SetEmitterRndVelocity_invalid_handle (*(char*) 0x5f2ab8)
 #define m_is_tracked m_is_tracked
 #define EMITTER_RANDOM_VELOCITY 0x84
 #else

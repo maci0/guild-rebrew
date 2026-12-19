@@ -15,7 +15,7 @@ int d3_GetContextIndex(int object);
 /* Gold4045f9 calls the scene-context helper;40460e loads this frame. */
 int d3_GetSceneContextIndex(char*);
 #define d3_GetContextIndex(object) d3_GetSceneContextIndex((char*) (object))
-#define ch_AttachAniFrameValue (*(int*) 0x5f12a0)
+#define ch_AttachAniFrameValue ch_AttachFrameValue
 #endif
 
 /* ADDRESS: GOLDTL 0x00404dc0 */

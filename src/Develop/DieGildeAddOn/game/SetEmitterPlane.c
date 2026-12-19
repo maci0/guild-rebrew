@@ -8,7 +8,6 @@ extern char* evt_CurrentScript;
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 /* clang-format on */
-#define str_SetEmitterPlane_invalid_handle (*(char*) 0x5f2ae4)
 #define m_is_tracked m_is_tracked
 #define EMITTER_PLANE 0x9c
 #else

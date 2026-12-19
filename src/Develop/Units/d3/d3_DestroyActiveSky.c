@@ -1,12 +1,14 @@
+extern int d3_ActiveSky;
+
 int d3_DestroySky(int);
 
 void d3_DestroyActiveSky(void)
 {
 	int h;
 
-	h = *(int*) 0x633dd4;
+	h = d3_ActiveSky;
 	if (h != 0) {
 		d3_DestroySky(h);
-		*(int*) 0x633dd4 = 0;
+		d3_ActiveSky = 0;
 	}
 }

@@ -25,12 +25,9 @@ void d2_CenterTopLevelWindows(int);
 void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define str_menu_choosecharacter_intro ((char*) 0x6251d4)
 #define gm_SelectedMissionIndex (*(signed char*) 0x624588)
 #define io_LastKeyScancode (*(char*) 0x1468410)
 #define io_RightButtonReleased (*(int*) 0x14673a0)
-#define d2_DialogCloseRequested (*(int*) 0x6f22a0)
-#define d2_DialogButtonAction (*(int*) 0xf8a668)
 #define CHARACTER_INTRO_ACCEPT_ACTION 0
 #else
 #define CHARACTER_INTRO_ACCEPT_ACTION 2

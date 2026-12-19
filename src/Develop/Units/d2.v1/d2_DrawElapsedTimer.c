@@ -8,6 +8,8 @@ int sprintf(char*, const char*, ...);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);
 #if defined(REBREW_GOLD)
 void d2_AddDirtyRect(int, int, int, int);
+extern int d2_LastTextWidth;
+extern int d2_LastTextHeight;
 #endif
 
 /* ADDRESS: GOLDTL 0x004da1b0 */
@@ -26,6 +28,6 @@ void d2_DrawElapsedTimer(void)
 	);
 	d2_DrawWordWrappedText(0, 10, 200, 0x18, d2_ScreenSurface, buf, 0x30);
 #if defined(REBREW_GOLD)
-	d2_AddDirtyRect(0, 10, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+	d2_AddDirtyRect(0, 10, d2_LastTextWidth, d2_LastTextHeight);
 #endif
 }

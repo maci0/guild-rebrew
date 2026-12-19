@@ -1,3 +1,7 @@
+#include "Develop/client_types.h"
+
+extern D2_FORM_RECORD d2_Forms[];
+
 void* d3_FindTextureByName(char* name);
 int d2_BlitSurfaceClipped(int x, int y, int w, int h, char* s, int sx, int sy, int* dds);
 
@@ -10,7 +14,7 @@ void d2_RestoreFormPageTextures(int slot)
 	char* tex;
 	int size;
 
-	form = (char*) 0x00fb1020 + slot * 0x2ac;
+	form = (char*) d2_Forms + slot * 0x2ac;
 	for (i = 0; i < 2; i++) {
 		if (i == 0) {
 			name = form + 0x1ac;

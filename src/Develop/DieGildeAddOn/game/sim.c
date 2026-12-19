@@ -1023,10 +1023,10 @@ void gm_FreeHeadIconTable(void)
 void gm_FreeHeadIconTable(void)
 {
 	int h;
-	h = *(int*) 0x6f1b94;
+	h = *(int*) &gm_HeadIconEntries;
 	if (h != 0) {
 		m_FreeTracked((void*) h);
-		*(int*) 0x6f1b94 = 0;
+		*(int*) &gm_HeadIconEntries = 0;
 	}
 }
 #endif

@@ -11,8 +11,8 @@ void main_PopFrameLoopsToBase(void)
 	if (gm_LocalPlayerSlot == 0xffff) {
 		return;
 	}
-	a = *(int*) 0x774650;
-	b = *(int*) 0x774658;
+	a = main_FrameLoopDepth;
+	b = main_BaseFrameLoopDepth;
 	if (a > b) {
 		d2_DialogCloseRequested = a - b;
 	}

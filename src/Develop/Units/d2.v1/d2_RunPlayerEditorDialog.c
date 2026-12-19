@@ -21,15 +21,10 @@ extern int d2_RadioGroupItems[];
 extern int g_102cbcc[];
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];
-extern unsigned char g_7e23e1;
-extern unsigned char g_7e23e2;
 extern int d2_PlayerCoatOfArms;
 extern char d2_PlayerGender;
 extern char d2_PlayerFaith;
-extern int g_14abe74;
-extern int g_14abe78;
-extern int g_14abe80;
-extern int g_14abe84;
+extern char* txt_TextEntries[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/vfs/vfs.h"
@@ -142,12 +137,12 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 	second = d2_GetWindowListItem(h, 2, io_AppendText((char*) (0x1ad1), 0x1ad3));
 	d2_SetForm(h, 3);
 	io_AppendText((char*) (0x1ad4));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, g_14abe74, g_14abe78);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, (int) txt_TextEntries[6869], (int) txt_TextEntries[6870]);
 	sex0 = out[0];
 	sex1 = out[1];
 	d2_SetForm(h, 4);
 	io_AppendText((char*) (0x1ad7));
-	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, g_14abe80, g_14abe84);
+	d2_CreateButtonRow(d2_CurrentWindowId, 0x1c, out, 2, (int) txt_TextEntries[6872], (int) txt_TextEntries[6873]);
 	faith0 = out[0];
 	faith1 = out[1];
 	d2_SetForm(h, 5);
@@ -319,8 +314,8 @@ int d2_RunPlayerEditorDialog(int msg, int param)
 		}
 		else if (sel == 5) {
 			d2_MenuPlayerSetup[0] = 0;
-			(*(char*) &g_7e23e1) = 0;
-			(*(char*) &g_7e23e2) = 0x12;
+			d2_MenuPlayerSetup[1] = 0;
+			d2_MenuPlayerSetup[2] = 0x12;
 			d2_PlayerCoatOfArms = D2_CTL_V008(g_102cbcc[group * 35 + d2_RadioGroupItems[group * 35]]);
 			/* NOLINTNEXTLINE(bugprone-branch-clone): identical branches reproduce the native code */
 			if (gm_SelectedMissionIndex != -1 && param != 0) {

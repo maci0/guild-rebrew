@@ -6,6 +6,7 @@ extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
 extern int d2_ActionFailedMessage;
+extern char* txt_TextEntries[];
 extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[];
 #if defined(REBREW_GOLD)
@@ -33,10 +34,10 @@ int main_RunFrameLoop(void*, int);
 void d2_UpdateWindowSpriteBounds(int);
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*) 0x62be34)
-#define ZUNFT_ERROR (*(int*) 0x143fbd8)
-#define ZUNFT_BUTTON1 (*(char**) 0x143fad4)
-#define ZUNFT_BUTTON2 (*(char**) 0x143fad8)
-#define ZUNFT_BUTTON3 (*(char**) 0x143fadc)
+#define ZUNFT_ERROR ((int) txt_TextEntries[5766])
+#define ZUNFT_BUTTON1 txt_TextEntries[5701]
+#define ZUNFT_BUTTON2 txt_TextEntries[5702]
+#define ZUNFT_BUTTON3 txt_TextEntries[5703]
 #define ZUNFT_BOUNDS d2_UpdateWindowSpriteBounds
 #define ZUNFT_CURRENT d2_CurrentElementId
 #define ZUNFT_FLAG(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].value_04c)

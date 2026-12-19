@@ -1,4 +1,3 @@
-/* Mode byte at Gold 0x5fbf78 has no canonical declaration. */
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
@@ -28,7 +27,7 @@ char* d3_AcquireModelTemplate(char* name, char* path)
 					++*(int*) (extra + 0x1dc);
 				}
 			}
-			if ((*(unsigned int*) 0x5fbf78 & 0x7f) == 1) {
+			if ((d3_ModelDetailMode & 0x7f) == 1) {
 				for (i = 1; i < 3; i++) {
 					if (d3_FormatModelVariantName(name, (int) path, i, second, first) != 0) {
 						extra = d3_LoadModelTemplate(second, first);

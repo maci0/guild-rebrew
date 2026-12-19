@@ -1,13 +1,15 @@
 /* gm_FreeAmbientAnimals -- if([0x6f0738]) { m_FreeTracked(h); [0x6f0738]=0; }. */
 
+#include "Develop/DieGildeAddOn/game/ambient_animal_slot.h"
+
 int m_FreeTracked(int);
 
 void gm_FreeAmbientAnimals(void)
 {
 	int h;
-	h = *(int*) 0x6f0738;
+	h = (int) gm_AmbientAnimals;
 	if (h != 0) {
 		m_FreeTracked(h);
-		*(int*) 0x6f0738 = 0;
+		gm_AmbientAnimals = 0;
 	}
 }

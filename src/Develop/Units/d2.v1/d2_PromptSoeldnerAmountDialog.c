@@ -15,6 +15,8 @@ typedef struct {
 /* clang-format on */
 extern int d2_SoeldnerMessageText;
 extern char s_68d704[];
+extern char str_misc_Messagebox[];
+extern char* txt_TextEntries[];
 
 int gm_CheckEntityStock(Player*, int, char);
 int d2_LoadForm(int, int, char*);
@@ -31,10 +33,10 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define SOELDNER_FORM ((char*) 0x60ea48)
+#define SOELDNER_FORM str_misc_Messagebox
 #define SOELDNER_PLAYER ((Player*) &((ENTITY_RECORD_VIEW*) 0x770b80)[gm_LocalPlayerSlot])
 #define SOELDNER_LOOP main_LoopFlags
-#define SOELDNER_MESSAGE (*(int*) 0x1440a94)
+#define SOELDNER_MESSAGE ((int) txt_TextEntries[6709])
 #define SOELDNER_KEY io_LastKeyScancode
 #define SOELDNER_ACCEPT 0
 #else
