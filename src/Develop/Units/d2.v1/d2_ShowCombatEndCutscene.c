@@ -108,8 +108,8 @@ void d2_ShowCombatEndCutscene(COMBAT_CUTSCENE_DLG* ctx)
 	char* self;
 
 	self = (char*) ctx;
-	mode = 0;
 	rec = 0;
+	mode = 0;
 	d2_SetMouseTooltip(str_empty);
 	d2_ShowStatusBanner(str_empty);
 	if (*(int*) (self + 0x10c) != -1) {

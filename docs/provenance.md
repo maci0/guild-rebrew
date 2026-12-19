@@ -41588,3 +41588,5 @@ Verified: production source restored at 422/423; lint not re-run (no source edit
 - 2026-12-19. GOLDTL 0x0046c5a0 d2_RenderMarkupText safe reorders 416/6080 (obj 6160, sim 41.52, aligned 794): flag 0x20 before 0x8, clip saves right/left/top, MARKUP_Y+= before 0x4000 resize block with tmp before 0x2000. Full positional climb to 488 crossed GOLD/non-GOLD ifdefs and was reverted. Decision owner: maintainer. Verification: `rebrew test 0x0046c5a0 --json --no-promote`.
 
 - 2026-12-19. GOLDTL 0x00547770 ai_SpawnRoundImmigrants still 1562/5595 (obj 5594, sim 92.04). rebrew-sr diagnose shared slots (n7a/sel/msk, a/r, v/p1) and ebx-zero; union and clamp probes drop positional match; aligned climb moves tb init past its loop (reverted). Decision owner: maintainer. Verification: `rebrew test 0x00547770 --json --no-promote`, rebrew-sr unblock diag.
+
+- 2026-12-19. GOLDTL 0x004d6170 d2_ShowCombatEndCutscene rec=0 before mode=0 raises match to 724/4923 (obj 4898, sim 82.93, aligned 1251). Positional climb to 833 moved LoadForm after CenterForm and SetForm before i=1 (reverted). Decision owner: maintainer. Verification: `rebrew test 0x004d6170 --json --no-promote`.

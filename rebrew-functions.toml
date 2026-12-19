@@ -636863,13 +636863,13 @@ kind = "FUNCTION"
 size = 4923
 note = "Goal72 inferred role: Combat outcome/results UI and post-combat settlement. Counterpart GOLD.0x004d4d70 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "d2_ShowCombatEndCutscene"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T01:53:32+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c"
 symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "slot permutation: mode at [esp+0x18] against native [esp+0x1c] and rec at [esp+0x24] against [esp+0x14] are allocator output, first mismatch offset 24"
+blocker = "SIZE_MISMATCH 724/4923 obj 4898 sim 82.93 aligned 1251. rec=0 before mode=0 (+2). Full climb moves LoadForm/CenterForm and SetForm/i init unsafely — reverted."
 similarity = 82.863771
 
 ["GOLDTL.0x004d6170".verification]
