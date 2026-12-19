@@ -41586,3 +41586,10 @@ Verified: production source restored at 422/423; lint not re-run (no source edit
 - 2026-12-19. GOLDTL 0x004dcf50 cut_RunProzess hnd[7] before hnd[6] (+2 to 1710/8798, obj 8776, sim 91.08, aligned 2129) on top of nested i-clamp. Early 0x1c/0x2c zeros and cold i=4 sink remain. Decision owner: maintainer. Verification: `rebrew test 0x004dcf50 --json --no-promote`.
 
 - 2026-12-19. GOLDTL 0x0046c5a0 d2_RenderMarkupText safe reorders 416/6080 (obj 6160, sim 41.52, aligned 794): flag 0x20 before 0x8, clip saves right/left/top, MARKUP_Y+= before 0x4000 resize block with tmp before 0x2000. Full positional climb to 488 crossed GOLD/non-GOLD ifdefs and was reverted. Decision owner: maintainer. Verification: `rebrew test 0x0046c5a0 --json --no-promote`.
+## 2026-12-18 D3 duplicate extern declarations
+
+Reviewed 313 recovered gauntlet candidates against current source. Removed nine declarations identical to declarations in earlier unconditional direct includes. Diff check passed. Native verification and relinking remain pending. The local Podman store lacks the pinned MSVC image.
+
+## 2026-12-18 D3 declaration verification
+
+Rebuilt the pinned VC6 images from toolchain release v1.21.0 in AMD64 Podman. All 14 affected function comparisons across the nine files preserved verdicts, match counts, object sizes, relocations and mismatch reports. All five lint targets passed after scaffold regeneration. The raw English server matched its reference byte for byte. Client links and the full checkpoint remain pending.

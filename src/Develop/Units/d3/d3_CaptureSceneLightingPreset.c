@@ -4,7 +4,6 @@ void d3_SaveObjectKeyframe(void);
 int d3_VisitSceneObjects(int scene, int node, int flags, int callback, int context);
 
 #include "Develop/client_types.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 /* ADDRESS: GOLDTL 0x00445ec0 */
 void d3_CaptureSceneLightingPreset(unsigned presetIndex, int visitFilter, char savePreset)

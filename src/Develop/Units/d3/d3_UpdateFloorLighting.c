@@ -12,7 +12,6 @@ extern float flt_neg_4_0;
 extern double dbl_neg_1023_0;
 extern float d3_UnitAxisVectors[3];
 #include "Develop/client_types.h"
-extern VECTOR3 d3_SceneAmbientColor;
 extern VECTOR3 d3_SceneLightingVec;
 extern float g_6b86c8;
 extern float g_6b86cc;
