@@ -41652,3 +41652,16 @@ Reason: gauntlet naming while probing early-zero and hnd-order walls. Match
 unchanged at 1710/8798; hnd[6]-before-[7] probe dropped to 1708 and was reverted.
 
 Evidence: `.scratch/cut-names-only.json`. Decision owner: reconstruction goal.
+
+## 2026-12-19 — cut_RunOfficeSessions gauntlet naming
+
+Renamed opaque stack-slot locals (`s00`/`s0C`/`v1`/`numSel`/…) and blk field
+labels in `src/Develop/Units/d2.v1/cut_RunOfficeSessions.c` to German/role names
+(`slot_zeiger`, `teilnehmer_zahl`, `amts_gruppe`, `stimmen_zaehler`,
+`kandidaten_zahl`, `blkA.teilnehmer`, …) per
+`docs/gauntlet-prompts/naming-and-types-review.md`.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1252/7066
+(sim 64.78); lint `--warnings-as-errors` clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
