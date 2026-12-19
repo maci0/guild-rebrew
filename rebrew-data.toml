@@ -639,11 +639,10 @@ kind = "GLOBAL"
 type = "float[4]"
 size = 16
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:14:47+00:00"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict. Existing float[4] declaration is also passed as a sixteen-byte vec4 view elsewhere; scene translation consumes its first three words."
-status = "DISPLACED"
 
 ["GOLD.0x005ebba4".verification]
 status = "DISPLACED"
@@ -845,11 +844,10 @@ kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:14:51+00:00"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
-status = "DISPLACED"
 
 ["GOLD.0x005f122c".verification]
 status = "DISPLACED"
@@ -884,11 +882,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred field-value name; four-byte accessed view used by ch_FinishAni at animation+0x3c. Reference bytes ffffffff. Complete backing allocation, source storage owner and original name unknown; this extern declaration allocates no storage and earns no data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:14:55+00:00"
 
 ["GOLD.0x005f129c".verification]
 status = "DISPLACED"
@@ -1162,12 +1159,11 @@ name = "SonnenstrahlenStartZeit"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view; native four-byte access at Gold417170/417190. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:45+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x005f345c".verification]
 status = "DISPLACED"
@@ -1303,11 +1299,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:00+00:00"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
-status = "DISPLACED"
 
 ["GOLD.0x005f8430".verification]
 status = "DISPLACED"
@@ -1364,11 +1359,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:04+00:00"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict. Integer C view of the current-universe pointer slot retained for compiler-sensitive legacy callers."
-status = "DISPLACED"
 
 ["GOLD.0x005fb5b0".verification]
 status = "DISPLACED"
@@ -1465,11 +1459,10 @@ kind = "GLOBAL"
 type = "VECTOR3"
 section = ".data"
 note = "Accessed three-float view (12 bytes). Complete backing allocation extent and storage owner unresolved; extern declaration only."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:09+00:00"
 size = 12
-storage_kind = "alias"
-status = "DISPLACED"
+storage_kind = "object"
 
 ["GOLD.0x005fcc78".verification]
 status = "DISPLACED"
@@ -1876,13 +1869,12 @@ name = "srv_EntityKindNames"
 kind = "GLOBAL"
 type = "char[][24]"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_srv_EntityKindNames"
 note = "Inferred existing declaration label for a class-name view. Native code guards ten ordinary 24-byte rows and uses base+240 as fallback. Its neighboring string differs between clients. Complete backing allocation extent and original source expression remain unproven. Declaration only; no additional allocation, backing owner or linked-client data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:13+00:00"
 size = 240
-status = "DISPLACED"
 
 ["GOLD.0x0060eac0".verification]
 status = "DISPLACED"
@@ -2132,12 +2124,11 @@ name = "SonnenstrahlenObjekt"
 kind = "GLOBAL"
 type = "char*"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view; native four-byte access at Gold417170/417190. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:49+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x00631120".verification]
 status = "DISPLACED"
@@ -2153,12 +2144,11 @@ name = "SonnenstrahlenAktiv"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view; native four-byte access at Gold417170/417190. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:53+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x00631124".verification]
 status = "DISPLACED"
@@ -2174,12 +2164,11 @@ name = "SonnenstrahlenPhase"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view; native four-byte access at Gold417170/417190. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:58+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x00631128".verification]
 status = "DISPLACED"
@@ -2317,11 +2306,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:17+00:00"
 
 ["GOLD.0x006325c4".verification]
 status = "DISPLACED"
@@ -2338,11 +2326,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:22+00:00"
 
 ["GOLD.0x006325c8".verification]
 status = "DISPLACED"
@@ -2604,11 +2591,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:51+00:00"
 
 ["GOLD.0x006332b8".verification]
 status = "DISPLACED"
@@ -2625,11 +2611,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:27+00:00"
+storage_kind = "object"
 note = "Provisional native game declaration view used by shared character helpers. Size describes the declared accessed view, not a complete backing allocation. Original name, allocation extent and storage owner unknown; extern only, no data verdict."
-status = "DISPLACED"
 
 ["GOLD.0x006332dc".verification]
 status = "DISPLACED"
@@ -2874,11 +2859,10 @@ kind = "GLOBAL"
 type = "void *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only native4-byte accessed view; no storage definition or data verification. Complete allocation owner and interface type unresolved. Device name attested in native diagnostic; LastResult name inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:31+00:00"
 
 ["GOLD.0x00633418".verification]
 status = "DISPLACED"
@@ -2894,12 +2878,11 @@ name = "d3_CurrentFloor"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:36+00:00"
+storage_kind = "object"
 size = 4
 note = "Terrain pointer integer transport declaration view, 4-byte C access width. Native helper/slot references and rejecting operand controls establish these accesses; complete backing allocation and storage owner remain unknown. Extern only in canonical client_lighting.h. PE zero-filled .data tail, not initialized file bytes; no data verdict. Names and interface are inferred."
-status = "DISPLACED"
 
 ["GOLD.0x00633738".verification]
 status = "DISPLACED"
@@ -2967,11 +2950,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:40+00:00"
 
 ["GOLD.0x006ed918".verification]
 status = "DISPLACED"
@@ -3007,11 +2989,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:45+00:00"
 
 ["GOLD.0x006ed98c".verification]
 status = "DISPLACED"
@@ -3028,11 +3009,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460*"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native four-byte track-pointer slot view. Acquisition result is stored here and passed to MSX track APIs; all known users share the canonical declaration. Inferred name; storage owner and backing allocation unresolved. Declaration only; no new storage or data byte verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:50+00:00"
 
 ["GOLD.0x006f0b6c".verification]
 status = "DISPLACED"
@@ -3049,11 +3029,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460*"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native four-byte track-pointer slot view. Acquisition result is stored here and passed to MSX track APIs; all known users share the canonical declaration. Inferred name; storage owner and backing allocation unresolved. Declaration only; no new storage or data byte verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:55+00:00"
 
 ["GOLD.0x006f0b74".verification]
 status = "DISPLACED"
@@ -3108,11 +3087,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460 *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:15:59+00:00"
 
 ["GOLD.0x006f0d4c".verification]
 status = "DISPLACED"
@@ -3244,11 +3222,10 @@ kind = "GLOBAL"
 type = "unsigned char"
 size = 1
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:04+00:00"
 
 ["GOLD.0x006f1bc5".verification]
 status = "DISPLACED"
@@ -3265,11 +3242,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:08+00:00"
 
 ["GOLD.0x006f1bdc".verification]
 status = "DISPLACED"
@@ -3286,11 +3262,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained; declaration-only native accessed view. .data zero-filled virtual tail; no storage or data verdict. Complete backing allocation and storage owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:12+00:00"
 
 ["GOLD.0x006f1bf8".verification]
 status = "DISPLACED"
@@ -3549,11 +3524,10 @@ kind = "GLOBAL"
 type = "char*[32]"
 size = 128
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only 32-pointer output-table view in the physical .data zero-filled virtual tail. Gold 0x004d0a30 clears all 128 bytes, fills at most 31 entries, and independently agrees with seven native users. Storage owner and containing backing allocation unresolved; no C definition/native linker symbol invented. Evidence: .scratch/goal-tl-callee-identities/{Gold-list-audit,Gold-output-users}.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:16+00:00"
 
 ["GOLD.0x007603a0".verification]
 status = "DISPLACED"
@@ -3624,12 +3598,11 @@ kind = "GLOBAL"
 type = "int"
 size = 14
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_gm_CurrentYear"
 note = "gm_CurrentYear: four-byte year view at GOLD calendar base 0x770ae0; extent corrected 4->14 so hour/slice/tail alias views at +4/+8/+0xc are contained, matching GOLDTL/GOLDDETL gm_GameTime pos14_7f4c00 (14 bytes). Four remains measured year access width, not complete backing allocation; owner unresolved, no storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:19+00:00"
 
 ["GOLD.0x00770ae0".verification]
 status = "DISPLACED"
@@ -3821,11 +3794,10 @@ kind = "GLOBAL"
 type = "unsigned char[2752]"
 size = 2752
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only accessed view: native table-entry helper checks index0..15 and returns base+index*172, covering2752 accessed bytes. Inherited inferred name; complete backing allocation and its storage owner remain unresolved. No new C storage. Evidence .scratch/goal20/stat-level-extent/proof-complete.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:23+00:00"
 
 ["GOLD.0x007d5f80".verification]
 status = "DISPLACED"
@@ -3841,12 +3813,11 @@ name = "gm_MarketStockTable"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:59+00:00"
+storage_kind = "object"
 size = 54464
 note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to g_entity_type_table; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of gm_SeasonalMarketTables)."
-status = "DISPLACED"
 
 ["GOLD.0x007d6a70".verification]
 status = "DISPLACED"
@@ -3863,11 +3834,10 @@ kind = "GLOBAL"
 type = "char*"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only native binding for the shared building-prototype table pointer. Complete Gold bodies 0x004ef3c0/0x004eff50/0x00502520 and matching canonical users agree on this word; native allocation at 0x004fe5ba-0x004fe5d3 passes f3_gm:lpGebaeudePROT and requests 0xca78 bytes (88 records of stride 0x24d). Four-byte word lies in the zero-filled virtual tail of .data. Storage owner and any containing backing allocation remain unresolved; no storage definition or native linker-symbol claim. Evidence: .scratch/goal-gold-prototype-sharing/extent-audit.json and allocation-witness.json."
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:26+00:00"
 
 ["GOLD.0x007e3f30".verification]
 status = "DISPLACED"
@@ -3884,11 +3854,10 @@ kind = "GLOBAL"
 type = "unsigned short *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:29+00:00"
 
 ["GOLD.0x007e3f34".verification]
 status = "DISPLACED"
@@ -3942,11 +3911,10 @@ kind = "GLOBAL"
 type = "unsigned char*"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only native address binding for the shared entity-query table pointer. Gold 0x005012b0 and 0x00502020 complete bodies, independently supported by 0x004fe7f0/0x004fe9c0 and native allocation/zeroing at 0x004fe5e2-0x004fe60c (0xa900 bytes). Pointer word is in the zero-filled virtual tail of .data. Storage owner and any containing backing allocation remain unresolved; this row allocates no storage and does not claim a native linker symbol. Evidence: .scratch/goal-gold-query-bindings/extent-audit.json and allocation-witness.json."
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:33+00:00"
 
 ["GOLD.0x00889f74".verification]
 status = "DISPLACED"
@@ -3963,11 +3931,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:37+00:00"
+storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-status = "DISPLACED"
 
 ["GOLD.0x0091aaf0".verification]
 status = "DISPLACED"
@@ -4133,11 +4100,10 @@ kind = "GLOBAL"
 type = "char[17280]"
 size = 17280
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only accessed view: Gold 0x004d0a30 scans exactly 32 records with 0x21c stride; native endpoints 0x930784 and 0x934b04 include the 0x184 reference field. Physical .data zero-filled virtual tail. Native storage owner and containing backing allocation remain unresolved; no C storage is added. Different from the TL 768-slot world table. Complete typed/native proof: .scratch/goal-tl-callee-identities/Gold-list-audit.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:40+00:00"
 
 ["GOLD.0x00930600".verification]
 status = "DISPLACED"
@@ -4333,11 +4299,10 @@ name = "d2_HoverTextBuffer"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Unassigned native game string-buffer view used by GOLD478860. Previously mispaired with TL420760 music-path buffer. Original name, complete extent and allocation owner unresolved; declaration only."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:44+00:00"
 
 ["GOLD.0x00f8aae0".verification]
 status = "DISPLACED"
@@ -4373,11 +4338,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:47+00:00"
 
 ["GOLD.0x00f8f080".verification]
 status = "DISPLACED"
@@ -4431,11 +4395,10 @@ kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:47+00:00"
 
 ["GOLD.0x00fb9070".verification]
 status = "DISPLACED"
@@ -4452,11 +4415,10 @@ kind = "GLOBAL"
 type = "short"
 size = 2
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Existing reconstructed C spelling retained, original name unproven. Declaration-only accessed view bound from d2_SetElementImage native operand; .data zero-filled virtual tail, accessed size only. Complete backing extent, allocation identity and storage owner unresolved; no storage definition or data-byte verdict. Header is a reconstructed declaration home, not original unit evidence."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:50+00:00"
 
 ["GOLD.0x00fb9072".verification]
 status = "DISPLACED"
@@ -4838,12 +4800,11 @@ name = "msx_TrackPath"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native MSX path-buffer view used by GOLD4243d0 setter and GOLD423b30 start helper. Does not alias the unrelated f8aae0 game buffer. Complete extent and allocation owner unresolved; declaration only."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:53+00:00"
 size = 256
-status = "DISPLACED"
 
 ["GOLD.0x014611a0".verification]
 status = "DISPLACED"
@@ -4860,11 +4821,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460"
 size = 296
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native296-byte stride and bound; dummy record extent follows native acquisition pointer and296-byte clear. Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:56+00:00"
 
 ["GOLD.0x014612a0".verification]
 status = "DISPLACED"
@@ -4881,11 +4841,10 @@ kind = "GLOBAL"
 type = "CRITICAL_SECTION"
 size = 24
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed declaration view; no new storage or data verdict. Original global/type spelling and complete backing allocation owner unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:16:59+00:00"
 
 ["GOLD.0x014613e0".verification]
 status = "DISPLACED"
@@ -4902,11 +4861,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Declaration-only native4-byte accessed view; no storage definition or data verification. Complete allocation owner and interface type unresolved. Device name attested in native diagnostic; LastResult name inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:02+00:00"
 
 ["GOLD.0x014661a4".verification]
 status = "DISPLACED"
@@ -5795,10 +5753,10 @@ name = "SonnenstrahlenStartZeit"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view only; four-byte native access in TL4186f0/418710. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T03:11:01+00:00"
 size = 4
 
 ["GOLDTL.0x0067754c".verification]
@@ -6899,10 +6857,10 @@ name = "SonnenstrahlenObjekt"
 kind = "GLOBAL"
 type = "char*"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view only; four-byte native access in TL4186f0/418710. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T03:11:06+00:00"
 size = 4
 
 ["GOLDTL.0x006b5cf8".verification]
@@ -6919,10 +6877,10 @@ name = "SonnenstrahlenAktiv"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view only; four-byte native access in TL4186f0/418710. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T03:11:12+00:00"
 size = 4
 
 ["GOLDTL.0x006b5cfc".verification]
@@ -6939,10 +6897,10 @@ name = "SonnenstrahlenPhase"
 kind = "GLOBAL"
 type = "int"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Inferred scalar access view only; four-byte native access in TL4186f0/418710. Backing allocation, complete extent and storage owner unresolved. Declaration only; no storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T03:11:16+00:00"
 size = 4
 
 ["GOLDTL.0x006b5d00".verification]
@@ -7075,10 +7033,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x6b7d40). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:28+00:00"
+updated_at = "2026-12-19T03:09:14+00:00"
 
 ["GOLDTL.0x006b72b4"]
 file = "src/Develop/Units/Msx/msx.h"
@@ -8112,8 +8070,8 @@ kind = "GLOBAL"
 type = "pos14_7f4c00"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-08T10:03:53+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:09:06+00:00"
+storage_kind = "object"
 link_symbol = "_g_current_year"
 note = "Declaration-only packed calendar view; native delimiter operands read its first four bytes as an integer year. _g_current_year is the inferred shared C scalar-view spelling, independently resolved against native operands; not another allocation. The existing 14-byte declaration does not establish the complete backing extent or storage owner; both remain unresolved."
 size = 14
@@ -8216,8 +8174,8 @@ kind = "GLOBAL"
 type = "char[]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-15T09:18:35+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:09:18+00:00"
+storage_kind = "object"
 size = 54464
 note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to lpGebaeudePROT; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of gm_SeasonalMarketTables)."
 
@@ -8287,11 +8245,11 @@ name = "amt_OfficeSlots"
 kind = "GLOBAL"
 type = "Rec18_68da68[42]"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_g_office_slots"
 note = "Existing declaration-only client slot-table view. Native query operands independently bind the shared _g_office_slots spelling; complete backing allocation and client storage owner are not established by the 42-row declaration. No replacement storage or linked verdict."
 updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_at = "2026-12-19T03:09:10+00:00"
 size = 1008
 
 ["GOLDTL.0x009a9220".verification]
@@ -8599,10 +8557,10 @@ kind = "GLOBAL"
 type = "char *"
 size = 4
 section = ".bss"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (171 of 190 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:11:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:08:45+00:00"
 
 ["GOLDTL.0x01015ea0".verification]
 status = "DISPLACED"
@@ -17639,11 +17597,10 @@ kind = "DATA"
 type = "void (__cdecl *)(int)"
 size = 4
 section = ".data"
-status = "EXACT"
 note = "_exit hook fnptr"
-updated_by = "verify"
-updated_at = "2026-11-18T10:53:38+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:02+00:00"
+storage_kind = "object"
 link_symbol = "__aexit_rtn"
 
 ["SERVER.0x100317f0".verification]
@@ -17728,11 +17685,10 @@ kind = "DATA"
 type = "CRITICAL_SECTION*[0x30]"
 size = 192
 section = ".data"
-status = "EXACT"
 note = "per-lock CRITICAL_SECTION ptr table (0x30 = 48 entries, 0x10031aac..0x10031b6c)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:06+00:00"
+storage_kind = "object"
 link_symbol = "__locktable"
 
 ["SERVER.0x10031aac".verification]
@@ -17793,11 +17749,10 @@ kind = "DATA"
 type = "char"
 size = 1
 section = ".data"
-status = "EXACT"
 note = "block allocator region-list head node"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:11+00:00"
+storage_kind = "object"
 link_symbol = "___old_small_block_heap"
 
 ["SERVER.0x10031b78".verification]
@@ -17838,11 +17793,10 @@ type = "OldSbhRegion *"
 size = 4
 section = ".data"
 note = "__old_sbh_p_starting_region (V5 sbh rover)"
-updated_by = "verify"
-updated_at = "2026-12-08T17:46:46+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:16+00:00"
+storage_kind = "object"
 link_symbol = "___old_sbh_p_starting_region"
-status = "EXACT"
 
 ["SERVER.0x10033b98".verification]
 status = "EXACT"
@@ -17860,11 +17814,10 @@ kind = "DATA"
 type = "unsigned int"
 size = 4
 section = ".data"
-status = "EXACT"
 note = "block alloc threshold (allocator mode 2)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:21+00:00"
+storage_kind = "object"
 link_symbol = "___old_sbh_threshold"
 
 ["SERVER.0x10033b9c".verification]
@@ -17904,11 +17857,10 @@ kind = "DATA"
 type = "struct rterr_entry[18]"
 size = 144
 section = ".data"
-status = "EXACT"
 note = "_NMSG_WRITE runtime-error table (0x1001fe31)"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:25+00:00"
+storage_kind = "object"
 link_symbol = "_rterrs"
 
 ["SERVER.0x10033ef0".verification]
@@ -19595,12 +19547,11 @@ kind = "DATA"
 type = "char**"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "__envp"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "__environ"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:30+00:00"
 
 ["SERVER.0x100354d0".verification]
 status = "EXACT"
@@ -19681,12 +19632,11 @@ kind = "DATA"
 type = "char"
 size = 1
 section = ".bss"
-status = "EXACT"
 note = "0x1001bb4c tail flag"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "__exitflag"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:34+00:00"
 
 ["SERVER.0x100354e8".verification]
 status = "EXACT"
@@ -19767,12 +19717,11 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "__CRT_INIT attach/detach refcount"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "___proc_attached"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:39+00:00"
 
 ["SERVER.0x100354fc".verification]
 status = "EXACT"
@@ -19895,12 +19844,11 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "new-handler retry flag (_callnewh)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "__newmode"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:43+00:00"
 
 ["SERVER.0x1003559c".verification]
 status = "EXACT"
@@ -19918,12 +19866,11 @@ kind = "DATA"
 type = "void *"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "_pnhheap new-handler fnptr (0x1001d238)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "?_pnhHeap@@3P6AHI@ZA"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:48+00:00"
 
 ["SERVER.0x100355a0".verification]
 status = "EXACT"
@@ -19941,12 +19888,11 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "fully-free page count (SBH)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "___old_sbh_decommitable_pages"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:53+00:00"
 
 ["SERVER.0x100355a4".verification]
 status = "EXACT"
@@ -19985,12 +19931,11 @@ kind = "DATA"
 type = "char[0x104]"
 size = 260
 section = ".bss"
-status = "EXACT"
 note = "module filename buffer (0x104)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_?_pgmname@?1??_setargv@@9@9"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:12:58+00:00"
 
 ["SERVER.0x100355d8".verification]
 status = "EXACT"
@@ -20008,12 +19953,11 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "env mode: 0=uninit, 1=W, 2=A"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_?f_use@?1??__crtGetEnvironmentStringsA@@9@9"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:02+00:00"
 
 ["SERVER.0x100356dc".verification]
 status = "EXACT"
@@ -20031,12 +19975,11 @@ kind = "DATA"
 type = "void (*)(void)"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "_crt_runtime_error user hook (0x1001fdf8)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "__adbgmsg"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:07+00:00"
 
 ["SERVER.0x100356e0".verification]
 status = "EXACT"
@@ -20075,12 +20018,11 @@ kind = "DATA"
 type = "void *"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "cached MessageBoxA proc (0x10022107)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_?pfnMessageBoxA@?1??__crtMessageBoxA@@9@9"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:11+00:00"
 
 ["SERVER.0x10035838".verification]
 status = "EXACT"
@@ -20098,12 +20040,11 @@ kind = "DATA"
 type = "void *"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "cached GetActiveWindow proc (0x10022107)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_?pfnGetActiveWindow@?1??__crtMessageBoxA@@9@9"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:17+00:00"
 
 ["SERVER.0x1003583c".verification]
 status = "EXACT"
@@ -20121,12 +20062,11 @@ kind = "DATA"
 type = "void *"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "cached GetLastActivePopup proc (0x10022107)"
-storage_kind = "alias"
+storage_kind = "object"
 link_symbol = "_?pfnGetLastActivePopup@?1??__crtMessageBoxA@@9@9"
-updated_by = "verify"
-updated_at = "2026-11-26T11:38:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:22+00:00"
 
 ["SERVER.0x10035840".verification]
 status = "EXACT"
@@ -22646,11 +22586,10 @@ kind = "DATA"
 type = "unsigned int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "max pool allocation size (allocator mode 3)"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:26+00:00"
+storage_kind = "object"
 link_symbol = "___sbh_threshold"
 
 ["SERVER.0x11766448".verification]
@@ -22755,11 +22694,10 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "current stream count"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:32+00:00"
+storage_kind = "object"
 link_symbol = "__nhandle"
 
 ["SERVER.0x11766560".verification]
@@ -22863,11 +22801,10 @@ kind = "DATA"
 type = "int (__stdcall *)(void *, unsigned int, void *)"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "DllMain user handler fnptr"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:37+00:00"
+storage_kind = "object"
 link_symbol = "__pRawDllMain"
 
 ["SERVER.0x11767588".verification]
@@ -22886,11 +22823,10 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "__envp built flag"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:41+00:00"
+storage_kind = "object"
 link_symbol = "___env_initialized"
 
 ["SERVER.0x1176758c".verification]
@@ -22909,11 +22845,10 @@ kind = "DATA"
 type = "int"
 size = 4
 section = ".bss"
-status = "EXACT"
 note = "cmdline/env parsed flag"
-updated_by = "verify"
-updated_at = "2026-10-31T05:00:26+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:13:45+00:00"
+storage_kind = "object"
 link_symbol = "___mbctype_initialized"
 
 ["SERVER.0x11767590".verification]
@@ -22951,13 +22886,12 @@ file = "src/Develop/Units/d3/client_lighting.h"
 name = "d3_SceneRenderLock"
 kind = "GLOBAL"
 type = "int"
-storage_kind = "alias"
+storage_kind = "object"
 size = 4
 section = ".data"
 note = "Counter declaration view, 4-byte C access width. Native helper/slot references and rejecting operand controls establish these accesses; complete backing allocation and storage owner remain unknown. Extern only in canonical client_lighting.h. PE zero-filled .data tail, not initialized file bytes; no data verdict. Names and interface are inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:05+00:00"
 
 ["GOLD.0x00633b04".verification]
 status = "DISPLACED"
@@ -22972,13 +22906,12 @@ file = "src/Develop/Units/d3/client_lighting.h"
 name = "LightingUpdateCount"
 kind = "GLOBAL"
 type = "int"
-storage_kind = "alias"
+storage_kind = "object"
 size = 4
 section = ".data"
 note = "Lighting update counter declaration view, 4-byte C access width. Native helper/slot references and rejecting operand controls establish these accesses; complete backing allocation and storage owner remain unknown. Extern only in canonical client_lighting.h. PE zero-filled .data tail, not initialized file bytes; no data verdict. Names and interface are inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:09+00:00"
 
 ["GOLD.0x00633b10".verification]
 status = "DISPLACED"
@@ -22993,13 +22926,12 @@ file = "src/Develop/Units/d3/client_lighting.h"
 name = "d3_LightingUpdatePending"
 kind = "GLOBAL"
 type = "unsigned char"
-storage_kind = "alias"
+storage_kind = "object"
 size = 1
 section = ".data"
 note = "Lighting update pending byte declaration view, 1-byte C access width. Native helper/slot references and rejecting operand controls establish these accesses; complete backing allocation and storage owner remain unknown. Extern only in canonical client_lighting.h. PE zero-filled .data tail, not initialized file bytes; no data verdict. Names and interface are inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:11+00:00"
 
 ["GOLD.0x00633b14".verification]
 status = "DISPLACED"
@@ -23014,13 +22946,12 @@ file = "src/Develop/Units/d3/client_lighting.h"
 name = "d3_EditorModeEnabled"
 kind = "GLOBAL"
 type = "char"
-storage_kind = "alias"
+storage_kind = "object"
 size = 1
 section = ".data"
 note = "Existing byte flag declaration view, 1-byte C access width. Native helper/slot references and rejecting operand controls establish these accesses; complete backing allocation and storage owner remain unknown. Extern only in canonical client_lighting.h. PE zero-filled .data tail, not initialized file bytes; no data verdict. Names and interface are inferred."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:15+00:00"
 
 ["GOLD.0x00633438".verification]
 status = "DISPLACED"
@@ -23037,10 +22968,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Four-byte declaration view accessed by TL object-animation callers in initialized .data; reference bytes are zero. No allocation, storage owner or complete backing extent established. Existing numeric name retained; inferred meaning pending. Function comparisons do not verify data."
-updated_by = "rename"
-updated_at = "2026-11-18T22:16:25+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:21+00:00"
 
 ["GOLDTL.0x006b5cbc".verification]
 status = "DISPLACED"
@@ -23057,10 +22988,10 @@ kind = "GLOBAL"
 type = "int"
 size = 4
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Four-byte declaration view accessed by TL object-animation callers in initialized .data; reference bytes are zero. No allocation, storage owner or complete backing extent established. Existing numeric name retained; inferred meaning pending. Function comparisons do not verify data."
-updated_by = "rename"
-updated_at = "2026-11-18T18:44:49+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:11:25+00:00"
 
 ["GOLDTL.0x006b5cc0".verification]
 status = "DISPLACED"
@@ -23096,12 +23027,11 @@ file = "src/Develop/Units/d3/d3_d3d.h"
 name = "d3d_PrecacheBuffer"
 kind = "DATA"
 type = "char[]"
-storage_kind = "alias"
+storage_kind = "object"
 section = ".data"
 note = "Name d3d_PrecacheBuffer attested in native d3_d3d.c DrawPrimitive diagnostic. Declaration-only address view passed to DrawPrimitive; complete allocation extent, vertex declaration and storage owner unresolved. No storage or initialized-data verification is claimed."
-updated_by = "verify"
-updated_at = "2026-10-17T12:44:33+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:18+00:00"
 
 ["GOLD.0x00fe7a20".verification]
 status = "DISPLACED"
@@ -23116,13 +23046,12 @@ file = "src/Develop/DieGildeAddOn/game/cutscene_clock.h"
 name = "cut_CurrentTick"
 kind = "DATA"
 type = "int"
-storage_kind = "alias"
+storage_kind = "object"
 section = ".data"
 note = "Inferred scalar access view for the cutscene clock; complete backing allocation and storage owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:21+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x006f0d80".verification]
 status = "DISPLACED"
@@ -23137,13 +23066,12 @@ file = "src/Develop/DieGildeAddOn/game/cutscene_clock.h"
 name = "cut_ClockDeadline"
 kind = "DATA"
 type = "int"
-storage_kind = "alias"
+storage_kind = "object"
 section = ".data"
 note = "Inferred scalar access view for the cutscene clock; complete backing allocation and storage owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:24+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x006f0d84".verification]
 status = "DISPLACED"
@@ -23158,13 +23086,12 @@ file = "src/Develop/DieGildeAddOn/game/cutscene_clock.h"
 name = "cut_ClockExpired"
 kind = "DATA"
 type = "int"
-storage_kind = "alias"
+storage_kind = "object"
 section = ".data"
 note = "Inferred scalar access view for the cutscene clock; complete backing allocation and storage owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:27+00:00"
 size = 4
-status = "DISPLACED"
 
 ["GOLD.0x006f0d88".verification]
 status = "DISPLACED"
@@ -23334,7 +23261,7 @@ built_va = "0x624051"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631224"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "char"
 name = "DialogArgument4"
 size = 1
@@ -23342,9 +23269,8 @@ section = ".data"
 file = "src/Develop/Units/d3/client_d3_dialog.h"
 kind = "GLOBAL"
 note = "Inferred argument-slot name and scalar declaration view for Gold41cf60. Native stores prove only this C access width. PE .data zero-filled virtual tail; complete backing allocation, original name and storage owner unknown. Extern only; no allocation, initialization blob or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:31+00:00"
 
 ["GOLD.0x00631224".verification]
 status = "DISPLACED"
@@ -23355,7 +23281,7 @@ built_va = "0x61f1dc"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00631218"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int"
 name = "DialogArgument5"
 size = 4
@@ -23363,9 +23289,8 @@ section = ".data"
 file = "src/Develop/Units/d3/client_d3_dialog.h"
 kind = "GLOBAL"
 note = "Inferred argument-slot name and scalar declaration view for Gold41cf60. Native stores prove only this C access width. PE .data zero-filled virtual tail; complete backing allocation, original name and storage owner unknown. Extern only; no allocation, initialization blob or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:35+00:00"
 
 ["GOLD.0x00631218".verification]
 status = "DISPLACED"
@@ -23376,7 +23301,7 @@ built_va = "0x61f1e0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0063121c"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int"
 name = "DialogArgument1"
 size = 4
@@ -23384,9 +23309,8 @@ section = ".data"
 file = "src/Develop/Units/d3/client_d3_dialog.h"
 kind = "GLOBAL"
 note = "Inferred argument-slot name and scalar declaration view for Gold41cf60. Native stores prove only this C access width. PE .data zero-filled virtual tail; complete backing allocation, original name and storage owner unknown. Extern only; no allocation, initialization blob or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:38+00:00"
 
 ["GOLD.0x0063121c".verification]
 status = "DISPLACED"
@@ -23397,7 +23321,7 @@ built_va = "0x61f1d8"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f3240"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int"
 name = "CursorOsBypass"
 size = 4
@@ -23405,9 +23329,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. Initialized PE .data contains1; predicate nonzero bypasses OS cursor update."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:40+00:00"
 
 ["GOLD.0x005f3240".verification]
 status = "DISPLACED"
@@ -23418,7 +23341,7 @@ built_va = "0x61f1d0"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014683c0"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "io_PolledCursorX"
 size = 2
@@ -23426,9 +23349,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:44+00:00"
 
 ["GOLD.0x014683c0".verification]
 status = "DISPLACED"
@@ -23439,7 +23361,7 @@ built_va = "0x748c58"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014683c2"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "CursorY1"
 size = 2
@@ -23447,9 +23369,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:47+00:00"
 
 ["GOLD.0x014683c2".verification]
 status = "VERIFIED"
@@ -23458,7 +23379,7 @@ input_hash = "308fc9f5e8eebc7479b6e2e98f771c77897ae9ce5d624a7f14678b09e7c0bb76"
 definition_hash = "59464b8e03c8aaefe73d30c6d72ec6c994d7ce5de020941e97c7690038be5b28"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014673e0"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "io_ActiveInputCursorX"
 size = 2
@@ -23466,9 +23387,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:50+00:00"
 
 ["GOLD.0x014673e0".verification]
 status = "DISPLACED"
@@ -23479,7 +23399,7 @@ built_va = "0x748896"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014673e2"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "CursorY2"
 size = 2
@@ -23487,9 +23407,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:53+00:00"
 
 ["GOLD.0x014673e2".verification]
 status = "DISPLACED"
@@ -23500,7 +23419,7 @@ built_va = "0x61f1d4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01467380"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "io_CursorXGold"
 size = 2
@@ -23508,9 +23427,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:56+00:00"
 
 ["GOLD.0x01467380".verification]
 status = "DISPLACED"
@@ -23521,7 +23439,7 @@ built_va = "0x7488a4"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x01467382"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "short"
 name = "io_CursorYGold"
 size = 2
@@ -23529,9 +23447,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
 note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:17:59+00:00"
 
 ["GOLD.0x01467382".verification]
 status = "DISPLACED"
@@ -23542,7 +23459,7 @@ built_va = "0x7488a6"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00fa6038"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "char[]"
 name = "d2_BildArgument2"
 size = 4
@@ -23550,9 +23467,8 @@ section = ".data"
 file = "src/Develop/Units/d2.v1/d2_gui.h"
 kind = "GLOBAL"
 note = "Inferred second-argument slot view selected through GUI bild_offset and native 0x160 stride. Four-byte first-slot write, not a complete array or allocation extent. Original name, full backing allocation and storage owner unknown. Declaration only; no storage definition or data verdict."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:18:02+00:00"
 
 ["GOLD.0x00fa6038".verification]
 status = "DISPLACED"
@@ -23900,11 +23816,10 @@ name = "d3_SceneRootSentinel"
 type = "char[]"
 section = ".data"
 note = "Unattested address name retained. Sentinel identity: 30 immediate references in Gold. In the zero-filled .data virtual tail beyond file-backed end 0x631000. Full static allocation extent and storage owner unknown. d3_object.h is an extern declaration home, not a storage definition. Evidence: .scratch/goal83-gold-scene/helper-followup/data-followup/REPORT.md."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "alias"
+updated_by = "data"
+updated_at = "2026-12-19T03:18:04+00:00"
+storage_kind = "object"
 size = 504
-status = "DISPLACED"
 
 ["GOLD.0x00fc2700".verification]
 status = "DISPLACED"
@@ -24643,9 +24558,9 @@ section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/CreateCharacterAtDummy.c"
 note = "Type conflict canonicalized: majority .c declaration 'char *' (76 of 78 .c files)."
 updated_by = "data"
-updated_at = "2026-12-14T06:49:18+00:00"
+updated_at = "2026-12-19T03:08:57+00:00"
 size = 4
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x006b7e98".verification]
 status = "DISPLACED"
@@ -24734,9 +24649,9 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_ShowTxt.c"
 note = "Type conflict canonicalized: majority .c declaration 'Win_1015f40[0x60]' (83 of 90 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_at = "2026-12-19T03:08:35+00:00"
 size = 93312
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x01015f40".verification]
 status = "DISPLACED"
@@ -26848,9 +26763,9 @@ section = ".data"
 file = "src/Develop/DieGildeAddOn/loadsave/ls_LoadSavegame.c"
 note = "Type conflict canonicalized: majority .c declaration 'pos14_7f4c00' (3 of 4 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T11:10:09+00:00"
+updated_at = "2026-12-19T03:09:02+00:00"
 size = 14
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x007e1f70".verification]
 status = "DISPLACED"
@@ -26940,9 +26855,9 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_at = "2026-12-19T03:08:23+00:00"
 size = 12
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x007e3a40".verification]
 status = "DISPLACED"
@@ -26999,9 +26914,9 @@ section = ".bss"
 file = "src/Develop/Units/d3/d3_SetCameraHeightFraction.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[3]' (8 of 10 .c files)."
 updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_at = "2026-12-19T03:08:30+00:00"
 size = 12
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x007e3a50".verification]
 status = "DISPLACED"
@@ -27885,9 +27800,9 @@ section = ".bss"
 file = "src/Develop/Units/d2.v1/d2_AddClippedDirtyRect.c"
 note = "Type conflict resolved from source usage evidence: indexed g_77257c[i][n].x struct fields."
 updated_by = "data"
-updated_at = "2026-12-08T11:42:45+00:00"
+updated_at = "2026-12-19T03:08:51+00:00"
 size = 8
-storage_kind = "alias"
+storage_kind = "object"
 
 ["GOLDTL.0x0077257c".verification]
 status = "DISPLACED"
@@ -28319,15 +28234,14 @@ built_va = "0x621748"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f8438"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int"
 name = "evt_LastGfxScriptId"
 size = 4
 section = ".data"
 note = "GOLD twin of TL g_6791d0: int, 13 xrefs, neighbour g_6791c8 at 0x005f8430, no source definition, owner unknown Gold 0x42b6e3 stores script context field +0x100 here and 0x42b6ee stores -1 on a failed lookup. The GoldTL ledger documents the corresponding role at 0x006791d0."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:18:07+00:00"
 
 ["GOLD.0x005f8438".verification]
 status = "DISPLACED"
@@ -28338,15 +28252,14 @@ built_va = "0x5ddd68"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00633444"]
-storage_kind = "alias"
+storage_kind = "object"
 type = "int"
 name = "d3_CurrentContextIndex"
 size = 4
 section = ".data"
 note = "GOLD twin of TL g_6b8010: int index, 142 xrefs, no source definition, owner unknown"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:18:10+00:00"
 
 ["GOLD.0x00633444".verification]
 status = "DISPLACED"
@@ -28435,12 +28348,11 @@ kind = "GLOBAL"
 name = "d2_Windows"
 type = "GOLD_GUI_WINDOW[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:43+00:00"
 note = "GOLD d2_Windows: gold_window.h GOLD_GUI_WINDOW (0x3c4) under REBREW_GOLD; TL Win_1015f40[0x60] (0x3cc) is TL-only view at GOLDTL 0x1015f40. No storage/owner claimed."
 size = 92544
-storage_kind = "alias"
-status = "DISPLACED"
+storage_kind = "object"
 
 ["GOLD.0x00f8f120".verification]
 status = "DISPLACED"
@@ -32019,10 +31931,9 @@ name = "d3_CameraTargetRotation"
 type = "float[3]"
 section = ".data"
 size = 12
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-storage_kind = "alias"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:39+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0075fb90".verification]
 status = "DISPLACED"
@@ -32080,10 +31991,9 @@ name = "d3_SavedCameraPos"
 type = "float[3]"
 section = ".data"
 size = 12
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-storage_kind = "alias"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:36+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0075fb80".verification]
 status = "DISPLACED"
@@ -32267,10 +32177,9 @@ name = "gm_SyncGameTime"
 type = "pos14_7f4c00"
 section = ".data"
 size = 14
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-storage_kind = "alias"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:09:55+00:00"
+storage_kind = "object"
 
 ["GOLD.0x0075e130".verification]
 status = "DISPLACED"
@@ -32895,8 +32804,8 @@ type = "char *"
 section = ".data"
 size = 4
 updated_by = "data"
-updated_at = "2026-12-14T06:50:19+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:23+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x00620b2c"]
 kind = "GLOBAL"
@@ -33409,10 +33318,10 @@ kind = "GLOBAL"
 type = "Chan_14cc460[10]"
 size = 2960
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 note = "Native accessed track view. Ten-record table extent follows native 296-byte stride and bound; ends at nt_WsaInitialized (0x661060). Backing allocation and original storage owner remain unresolved. Declaration only; no new storage or data verdict."
 updated_by = "data"
-updated_at = "2026-12-07T12:04:28+00:00"
+updated_at = "2026-12-19T03:10:40+00:00"
 
 ["GOLDDETL.0x01471360"]
 kind = "GLOBAL"
@@ -34076,9 +33985,9 @@ name = "d2_Controls"
 size = 4
 type = "char *"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-08T13:08:44+00:00"
+updated_at = "2026-12-19T03:10:18+00:00"
 
 ["GOLDDETL.0x0071b8f0"]
 kind = "GLOBAL"
@@ -34161,8 +34070,8 @@ type = "Win_1015f40[0x60]"
 section = ".data"
 size = 93312
 updated_by = "data"
-updated_at = "2026-12-08T11:43:15+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:14+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x00fb66d4"]
 kind = "GLOBAL"
@@ -34404,8 +34313,8 @@ type = "pos14_7f4c00"
 section = ".data"
 size = 14
 updated_by = "data"
-updated_at = "2026-12-08T10:29:23+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:31+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0079cca8"]
 kind = "GLOBAL"
@@ -35447,11 +35356,11 @@ kind = "GLOBAL"
 name = "gm_MarketStockTable"
 type = "char[]"
 section = ".data"
-storage_kind = "alias"
+storage_kind = "object"
 size = 54464
 note = "Interior view at gm_SeasonTable+0x10; extent 54464 (0xd4c0) to lpGebaeudePROT; 5*0x2a90-0x10 parent extent; no separate allocation, owner unresolved in client layout (SERVER alias of gm_SeasonalMarketTables)."
 updated_by = "data"
-updated_at = "2026-12-15T09:18:35+00:00"
+updated_at = "2026-12-19T03:10:36+00:00"
 
 ["GOLDDETL.0x00618a70"]
 kind = "GLOBAL"
@@ -35633,8 +35542,8 @@ type = "pos14_7f4c00"
 section = ".data"
 size = 14
 updated_by = "data"
-updated_at = "2026-12-08T10:29:23+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:27+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0071d79c"]
 kind = "GLOBAL"
@@ -35670,8 +35579,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-08T11:43:15+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:10+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0078bd54"]
 kind = "GLOBAL"
@@ -35704,8 +35613,8 @@ type = "float[3]"
 section = ".data"
 size = 12
 updated_by = "data"
-updated_at = "2026-12-08T11:43:15+00:00"
-storage_kind = "alias"
+updated_at = "2026-12-19T03:10:06+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x0078bd44"]
 kind = "GLOBAL"

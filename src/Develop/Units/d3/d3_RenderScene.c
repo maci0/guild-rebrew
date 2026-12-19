@@ -27,7 +27,8 @@ void d3_FlushRenderQueues(void);
 extern float flt_1_0000ep10;
 
 extern int g_633b04;
-extern unsigned char g_633450, d3_GoldInitialized, g_6334a2, g_6334a4, g_6334a5;
+extern unsigned char g_633450, g_6334a2, g_6334a4, g_6334a5;
+extern char d3_GoldInitialized;
 extern unsigned char g_fe7670, g_fe7671, g_fb9928;
 extern char *g_fc2dec, *d3_SceneRenderListHead;
 extern int d3_ActiveScene;

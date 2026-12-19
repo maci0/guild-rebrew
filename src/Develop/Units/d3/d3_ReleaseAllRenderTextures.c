@@ -6,7 +6,7 @@
 extern void* d3_HiColorTextureBank;
 extern int d3_HiColorTextureCount;
 extern int d3_HiColorTextureCapacity;
-extern int d3_TextureCount;
+extern unsigned int d3_TextureCount;
 extern int d3_TextureRootDir;
 extern int d3_DefaultMipLevels;
 

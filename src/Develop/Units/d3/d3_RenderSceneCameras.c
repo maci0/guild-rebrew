@@ -13,7 +13,7 @@ void d3_RenderScene(int, int);
 int d3_UpdateScene(int, int, int, int);
 int sprintf(char*, const char*, ...);
 
-extern unsigned char d3_Initialized;
+extern char d3_Initialized;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;

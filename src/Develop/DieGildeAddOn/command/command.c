@@ -1890,7 +1890,7 @@ typedef struct ChainNode {
 #define nt_SendBuffer nt_SendCmd
 #define nt_CloseClientConnection nt_Disconnect
 #define nt_FlushSend nt_Send
-extern int nt_Socket;
+extern SOCKET nt_Socket;
 int nt_Send(void);
 void nt_Disconnect(void);
 /* The German server queue implementations share declarations in this order. */

@@ -1,5 +1,5 @@
 void d3_ShutdownShadowSystem(void);
-extern unsigned char d3_GoldInitialized;
+extern char d3_GoldInitialized;
 extern unsigned char g_63345c;
 extern unsigned int g_633dc4;
 extern char* g_633448;
