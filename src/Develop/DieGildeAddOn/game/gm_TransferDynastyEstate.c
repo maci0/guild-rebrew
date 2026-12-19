@@ -5,7 +5,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <string.h>
-extern char* gm_CityEntity;
 extern unsigned char* g_entity_ptr;
 
 extern void* gm_LookupEntityRecordById(int id);

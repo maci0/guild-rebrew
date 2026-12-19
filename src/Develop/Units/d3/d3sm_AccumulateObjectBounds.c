@@ -1,4 +1,4 @@
-extern char* d3_ActiveCamera;
+#include "Develop/Units/d3/d3_camera.h"
 typedef float* (*D3_OBJECT_CORNER_ROWS_FN)(char* object, char* object_context, char* draw_data);
 
 void d3_UpdateObjectCameraTransform(char* obj, char* cam, int flag);

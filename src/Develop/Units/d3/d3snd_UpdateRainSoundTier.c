@@ -2,11 +2,11 @@
  * one of four intensity tiers, starts/stops the per-tier loop sounds and
  * returns the volume through the shared voice bank. */
 
+#include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_CurrentFloor;
 extern char d3snd_AmbientEnabled;
 extern volatile int gm_GameTicks;
-extern char* d3_ActiveCamera;
 extern int d3_RainEffect;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;

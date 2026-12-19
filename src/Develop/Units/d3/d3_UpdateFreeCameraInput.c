@@ -1,4 +1,5 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 extern float flt_100_0;
 extern float flt_30_0;
@@ -23,7 +24,6 @@ extern char io_TabKeyDown;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
-extern char* d3_ActiveCamera;
 
 void io_SetMouseCursorPos(int x, int y);
 char d3_StepObjectBasisTransform(int obj, float* dir, float* pos, char* g, char* outA, char* outB);

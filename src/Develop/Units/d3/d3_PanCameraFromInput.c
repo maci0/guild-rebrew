@@ -1,11 +1,11 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 extern const float d3_UnitAxisVectors[3];
 extern unsigned short d2_CursorStateId;
 extern short io_ActiveCursorX;
 extern int d2_InteriorBuilding;
 extern int d2_VisitedBuilding;
-extern char* d3_ActiveCamera;
 extern volatile int gm_GameTicks;
 extern int io_MouseLeftBound;
 extern int d3_ActiveScene;

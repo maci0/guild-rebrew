@@ -3667,7 +3667,6 @@ typedef struct {
 #if defined(REBREW_GOLD)
 extern unsigned short* lpObjekteINST;
 #endif
-extern char* gm_CityEntity;
 
 void hp_RemoveProdEntry(int);
 void hp_AddProdSetting(Estate*);

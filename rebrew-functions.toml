@@ -683103,29 +683103,29 @@ updated_by = "verify"
 updated_at = "2026-12-13T04:22:22+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 87.943262
+similarity = 91.489361
 
 ["GOLDTL.0x00509620".verification]
-source_hash = "dd1342ebea93281d9316452d68d7b5e33e6c282e93a561f715c629441639c853"
+source_hash = "85f0eb6c648b6d42826caf7931b2222af38b326398522b5d5bcf716d29c0afe9"
 reference_hash = "b2c3134fc1112f14c7741efad864d9fed674d44ccc30c816ef2209898b88b5dd"
 reference_size = "953"
-headers_hash = "cbd9c3f2395a2b7b85fac4cb1753ea3b68919c0d8310d572d1ff5d46b8865674"
-compiler_hash = "ae1eccad8c343b7457980440c4adb360776a0fb614493b8f2468a4caa0909e62"
+headers_hash = "0e081f1b2cc2de25f7060f5c6e1cd1ff179fc870f78497d9567ffe6d1851d53e"
+compiler_hash = "1a2d3f75d6b8ddbcdc2d9cc7d2801d2dbd684f1c3068e1fb6f52a8f4783f0d02"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x509620"
 context_hash = ""
 defines = "(none)"
-input_hash = "75c85d4664039ec91efe42404d2b658fc02e79306cf4fe7dee1384aba6586597"
-aligned_pairs = 248
+input_hash = "c66d75492a8a0be54c25287910ac818f36659197697d85e5563983472f0385bc"
+aligned_pairs = 258
 target_instructions = 282
 candidate_instructions = 282
-hunks = 20
-similarity = 87.943262
+hunks = 12
+similarity = 91.489361
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T02:53:17+00:00"
+measured_at = "2026-12-19T03:55:56+00:00"
 
 [["GOLDTL.0x00509620".status_history]]
 old_status = "STUB"
@@ -848337,29 +848337,29 @@ name = "gm_TransferDynastyEstate"
 symbol = "_gm_TransferDynastyEstate"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 87.943262
+similarity = 91.489361
 
 ["GOLD.0x005064d0".verification]
-source_hash = "dd1342ebea93281d9316452d68d7b5e33e6c282e93a561f715c629441639c853"
+source_hash = "85f0eb6c648b6d42826caf7931b2222af38b326398522b5d5bcf716d29c0afe9"
 reference_hash = "5b67cf813652fadb4d6cba1c3a19374ccd758ebe3de89098e0c13ddf56031011"
 reference_size = "953"
-headers_hash = "cbd9c3f2395a2b7b85fac4cb1753ea3b68919c0d8310d572d1ff5d46b8865674"
-compiler_hash = "d3407c5bac56a5d4af49532ab3293236e88c715f9ef577b28c9f0f7e5a836980"
+headers_hash = "0e081f1b2cc2de25f7060f5c6e1cd1ff179fc870f78497d9567ffe6d1851d53e"
+compiler_hash = "c380fc9d6477cd943f9dd99ce4d1efbf1aa2c0043ea05467e935b3a52be917d7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5064d0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "72d09a1309209623f6ca04a8d0af396c1a6ffcd144bb163e6a08e43678d97b5b"
-aligned_pairs = 248
+input_hash = "23e9b80dfa9ad0328fa0880bc122b6add0a2fb1927b7a97390665b199a32619b"
+aligned_pairs = 258
 target_instructions = 282
 candidate_instructions = 282
-hunks = 20
-similarity = 87.943262
+hunks = 12
+similarity = 91.489361
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T02:53:22+00:00"
+measured_at = "2026-12-19T03:56:02+00:00"
 
 [["GOLD.0x005064d0".binding_history]]
 action = "retire"
@@ -1018614,31 +1018614,31 @@ kind = "FUNCTION"
 symbol = "_gm_TransferDynastyEstate"
 size = 953
 status = "NEAR_MATCHING"
-similarity = 87.943262
+similarity = 91.489361
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:30+00:00"
 
 ["GOLDDETL.0x004f46a0".verification]
-source_hash = "dd1342ebea93281d9316452d68d7b5e33e6c282e93a561f715c629441639c853"
+source_hash = "85f0eb6c648b6d42826caf7931b2222af38b326398522b5d5bcf716d29c0afe9"
 reference_hash = "074879bc32c333d8c282dc5174d455debd450b0d9704e008250d6be1bf12f794"
 reference_size = "953"
-headers_hash = "cbd9c3f2395a2b7b85fac4cb1753ea3b68919c0d8310d572d1ff5d46b8865674"
-compiler_hash = "ae1eccad8c343b7457980440c4adb360776a0fb614493b8f2468a4caa0909e62"
+headers_hash = "0e081f1b2cc2de25f7060f5c6e1cd1ff179fc870f78497d9567ffe6d1851d53e"
+compiler_hash = "1a2d3f75d6b8ddbcdc2d9cc7d2801d2dbd684f1c3068e1fb6f52a8f4783f0d02"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f46a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "53c3e20b5b4dd176192787ab79a6f494c6efb2380a27ce5817542c3c6030bcfd"
-aligned_pairs = 248
+input_hash = "8a26c93cd25ffb719ef79a585bdd9184f96f78f665d510746574542df1d7051e"
+aligned_pairs = 258
 target_instructions = 282
 candidate_instructions = 282
-hunks = 20
-similarity = 87.943262
+hunks = 12
+similarity = 91.489361
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T02:53:26+00:00"
+measured_at = "2026-12-19T03:56:08+00:00"
 
 [["GOLDDETL.0x004f46a0".status_history]]
 old_status = "SIZE_MISMATCH"

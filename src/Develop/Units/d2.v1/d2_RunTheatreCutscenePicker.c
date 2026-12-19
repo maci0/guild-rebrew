@@ -11,7 +11,6 @@
 extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/entity.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern char* gm_CityEntity;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

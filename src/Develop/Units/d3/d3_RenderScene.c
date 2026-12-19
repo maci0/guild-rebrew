@@ -1,11 +1,11 @@
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_camera.h"
 extern void* d3_RenderNodePool;
 
 float d3_CalcFloorFogDistance();
 void d3_SetFogRange(float, float);
 
 #if defined(REBREW_GOLD)
-#include "Develop/Units/d3/d3_camera.h"
 
 void d3_ClearViewport(void*);
 void d3_ClearSoftwareViewport(void*, unsigned char, unsigned char, unsigned char);
@@ -184,10 +184,9 @@ extern unsigned char d3_CullDisabled;
 extern int d3_ViewportRect[4];
 extern float d3_FrameMaxDepth, d3_FogStart, d3_FogEnd;
 extern float d3_ReflectionMatrix[16], d3_ReflectionNormalMatrix[16];
-extern int d3_CurrentFloor, d3_RenderedRootObjectCount, d3_LastRenderedVertexCount, d3_RenderedVertexCount;
+extern int d3_RenderedRootObjectCount, d3_LastRenderedVertexCount, d3_RenderedVertexCount;
 extern int d3_LastRenderedFaceCount, d3_LastSceneStat, d3_LastFrameFaceCount, d3_LastSceneAuxStat;
 extern int d3_PlanarReflectionTarget, d3_LastFramePolyCount;
-extern char* d3_ActiveCamera;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x433ae0, paired with GOLDTL operands (D18) */
 #define ADDR_6B805C 0x66137c
 #define ADDR_1042A00 0xfe7900

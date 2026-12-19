@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 typedef struct D3_PICK_VIEWPORT {
 	unsigned long x;
@@ -13,7 +14,6 @@ typedef struct D3_FLOOR_PICK_CELL {
 	char pad2[5];
 } D3_FLOOR_PICK_CELL;
 
-extern char* d3_ActiveCamera;
 extern char d3_D3DViewport[];
 extern float d3_ProjectionMatrix[16];
 extern float d3_FrameMaxDepth;

@@ -1,9 +1,9 @@
 /* clang-format off */
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_draw_part_gold.h"
 /* clang-format on */
 void* d3_SelectObjectLod(void*);
 int d3_BuildViewMatrix(void*, int, int, void*);
-extern char* d3_ActiveCamera;
 
 void d3_UpdateObjectLodMesh(void* obj)
 {

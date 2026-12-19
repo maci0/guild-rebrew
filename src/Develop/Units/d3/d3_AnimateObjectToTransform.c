@@ -1,5 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_animation.h"
+#include "Develop/Units/d3/d3_camera.h"
 
 #include <string.h>
 typedef struct D3_ANIM_KEYFRAME {
@@ -9,9 +10,7 @@ typedef struct D3_ANIM_KEYFRAME {
 	float rotation[3];
 	char unknown_020[0x58 - 0x20];
 } D3_ANIM_KEYFRAME;
-extern char* d3_ActiveCamera;
 extern int d3_CameraAnimating;
-extern float d3_CameraTargetPos[3];
 extern float g_14ce890[3];
 int* d3_CreateObjectAnimation(char* object, D3_ANIMATION_OPTIONS flags, int count, void* frames);
 void d3_WrapEulerAnglesPi(void* first_angles, void* second_angles, void* wrapped_first, void* wrapped_second);

@@ -1,3 +1,4 @@
+#include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -20,7 +21,6 @@ int d3_RenderFloor(void)
 	float f3;
 	unsigned char* p;
 	unsigned char* q;
-	extern char* d3_ActiveCamera;
 	extern int d3_SceneAmbientColor;
 	extern int d3_SceneAmbientColorG;
 	extern int d3_SceneAmbientColorB;
