@@ -41586,3 +41586,5 @@ Verified: production source restored at 422/423; lint not re-run (no source edit
 - 2026-12-19. GOLDTL 0x004dcf50 cut_RunProzess hnd[7] before hnd[6] (+2 to 1710/8798, obj 8776, sim 91.08, aligned 2129) on top of nested i-clamp. Early 0x1c/0x2c zeros and cold i=4 sink remain. Decision owner: maintainer. Verification: `rebrew test 0x004dcf50 --json --no-promote`.
 
 - 2026-12-19. GOLDTL 0x0046c5a0 d2_RenderMarkupText safe reorders 416/6080 (obj 6160, sim 41.52, aligned 794): flag 0x20 before 0x8, clip saves right/left/top, MARKUP_Y+= before 0x4000 resize block with tmp before 0x2000. Full positional climb to 488 crossed GOLD/non-GOLD ifdefs and was reverted. Decision owner: maintainer. Verification: `rebrew test 0x0046c5a0 --json --no-promote`.
+
+- 2026-12-19. GOLDTL 0x00547770 ai_SpawnRoundImmigrants still 1562/5595 (obj 5594, sim 92.04). rebrew-sr diagnose shared slots (n7a/sel/msk, a/r, v/p1) and ebx-zero; union and clamp probes drop positional match; aligned climb moves tb init past its loop (reverted). Decision owner: maintainer. Verification: `rebrew test 0x00547770 --json --no-promote`, rebrew-sr unblock diag.

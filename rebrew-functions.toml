@@ -634300,10 +634300,10 @@ name = "ai_SpawnRoundImmigrants"
 file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
 symbol = "_ai_SpawnRoundImmigrants"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:46:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T01:50:41+00:00"
 status = "SIZE_MISMATCH"
-blocker = "counter-home wall: the hand reconstruction is past the older decompiler transliteration, and the remaining gap is stack-slot assignment. Native homes the two counting-loop counters at [esp+0x10] and [esp+0x20]; the object picks [esp+0x28] and [esp+0x18], so every stack-referencing byte after 0x00547788 differs even where the C is identical. Verified faithful and not to be re-derived: record stride 0xa9 over 0x100 records, type stride 0x24c, class stride 0x21c from 0x7f4cac, the wi clamp, signed /4 + 1, thr = a/(a+flt[wi]) with its fld/fstp pair, both 0x84 memsets, arm order 1,2,3,0,4, every call's argument order, e2 = 2*callee at both sites, all e2/lvl constant pairs, 4c4fc0's eight arguments including the v byte, and the tail jmp 0x4c5360 after frame restore. Reverted because they cost match: clamp as if/else-if (731), hoisting tb (731), arm-1 nested chain (388), real prototypes for the nine undefined callees (741). The nine callees still need prototypes when their bodies are recovered: fcn_0042e410(int)->int, fcn_0042e450(void)->float, fcn_004c4fc0(8 int)->int, fcn_004c4510(void*,int)->void, fcn_004c5150(int,int,unsigned char,int)->void, fcn_004c5360(void)->void, fcn_0050d170(int)->int, fcn_00535960(void)->void, fcn_00547670(void)->void"
+blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe) — reverted."
 blocker_delta = 1357
 similarity = 92.044482
 
