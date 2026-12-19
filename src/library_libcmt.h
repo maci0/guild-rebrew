@@ -24,8 +24,10 @@
 // GOLDDETL 0x00605fb9 78 _shortsort
 // GOLDDETL 0x00606007 44 _swap
 // GOLDDETL 0x00606033 52 _sscanf
+// GOLDDETL 0x0060628d 317 _calloc
 // GOLDDETL 0x006064b3 18 _malloc
 // GOLDDETL 0x006064c5 44 __nh_malloc
+// GOLDDETL 0x006064f1 252 __heap_alloc
 // GOLDDETL 0x006065ed 49 _fclose
 // GOLDDETL 0x0060661e 76 __fclose_lk
 // GOLDDETL 0x0060666a 78 _fputs
@@ -72,6 +74,7 @@
 // GOLDDETL 0x00607c61 59 _fputc
 // GOLDDETL 0x00607d6b 111 _tolower
 // GOLDDETL 0x00607dda 203 __tolower_lk
+// GOLDDETL 0x00607ea5 815 _realloc
 // GOLDDETL 0x006081d4 207 _ceil
 // GOLDDETL 0x006082a3 264 _WinMainCRTStartup
 // GOLDDETL 0x006083ab 37 __amsg_exit
@@ -81,7 +84,9 @@
 // GOLDDETL 0x006084c7 146 __fpclass
 // GOLDDETL 0x00608559 11 ??3@YAXPAX@Z
 // GOLDDETL 0x00608564 14 ??2@YAPAXI@Z
+// GOLDDETL 0x00608572 128 ??_M@YGXPAXIHP6EX0@Z@Z
 // GOLDDETL 0x006085f2 94 ?__ArrayUnwind@@YGXPAXIHP6EX0@Z@Z
+// GOLDDETL 0x00608650 130 ??_L@YGXPAXIHP6EX0@Z1@Z
 // GOLDDETL 0x006086d2 52 ?_JumpToContinuation@@YGXPAXPAUEHRegistrationNode@@@Z
 // GOLDDETL 0x00608714 79 ?_UnwindNestedFrames@@YGXPAUEHRegistrationNode@@PAUEHExceptionRecord@@@Z
 // GOLDDETL 0x00608799 84 ?_CallCatchBlock2@@YAPAXPAUEHRegistrationNode@@PBU_s_FuncInfo@@PAXHK@Z
@@ -135,6 +140,7 @@
 // GOLDDETL 0x0060a1eb 51 __ctrandisp1
 // GOLDDETL 0x0060a21e 60 __fload
 // GOLDDETL 0x0060a260 103 __trandisp1
+// GOLDDETL 0x0060a430 279 _fdiv_main_routine
 // GOLDDETL 0x0060a547 1183 __adj_fdiv_r
 // GOLDDETL 0x0060a9e6 19 __fdivp_sti_st
 // GOLDDETL 0x0060a9f9 19 __fdivrp_sti_st
@@ -180,6 +186,7 @@
 // GOLDDETL 0x0060c8e4 777 ___sbh_alloc_block
 // GOLDDETL 0x0060cbed 177 ___sbh_alloc_new_region
 // GOLDDETL 0x0060cc9e 251 ___sbh_alloc_new_group
+// GOLDDETL 0x0060cd99 758 ___sbh_resize_block
 // GOLDDETL 0x0060d08f 324 ___old_sbh_new_region
 // GOLDDETL 0x0060d1d3 86 ___old_sbh_release_region
 // GOLDDETL 0x0060d229 194 ___old_sbh_decommit_pages
@@ -207,9 +214,11 @@
 // GOLDDETL 0x0060e1f0 9 ___crtMessageBoxA
 // GOLDDETL 0x0060e279 45 __itoa
 // GOLDDETL 0x0060e2a6 92 _xtoa
+// GOLDDETL 0x0060e320 224 _strcat
 // GOLDDETL 0x0060e400 220 __filbuf
 // GOLDDETL 0x0060e4dc 101 __read
 // GOLDDETL 0x0060e541 473 __read_lk
+// GOLDDETL 0x0060e720 821 _memcpy
 // GOLDDETL 0x0060ea55 101 __write
 // GOLDDETL 0x0060eaba 395 __write_lk
 // GOLDDETL 0x0060ec45 329 ___crtGetStringTypeA
@@ -245,6 +254,9 @@
 // GOLDDETL 0x0060feec 436 _parse_cmdline
 // GOLDDETL 0x006100a0 306 ___crtGetEnvironmentStringsA
 // GOLDDETL 0x006101d2 57 __FF_MSGBANNER
+// GOLDDETL 0x0061020b 339 __NMSG_WRITE
+// GOLDDETL 0x0061035e 238 __msize
+// GOLDDETL 0x0061044c 97 ?terminate@@YAXXZ
 // GOLDDETL 0x00610503 155 ___InternalCxxFrameHandler
 // GOLDDETL 0x0061059e 435 ?FindHandler@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@EH1@Z
 // GOLDDETL 0x00610751 170 ?FindHandlerForForeignException@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@HH1@Z
@@ -252,6 +264,7 @@
 // GOLDDETL 0x00610858 158 ___FrameUnwindToState
 // GOLDDETL 0x006108f6 22 ?FrameUnwindFilter@@YAHPAU_EXCEPTION_POINTERS@@@Z
 // GOLDDETL 0x0061090c 123 ?CatchIt@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PAXPBU_s_FuncInfo@@PBU_s_HandlerType@@PBU_s_CatchableType@@PBU_s_TryBlockMapEntry@@H1E@Z
+// GOLDDETL 0x00610987 283 ?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z
 // GOLDDETL 0x00610aa2 42 ?ExFilterRethrow@@YAHPAU_EXCEPTION_POINTERS@@@Z
 // GOLDDETL 0x00610acc 452 ?BuildCatchObject@@YAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PBU_s_HandlerType@@PBU_s_CatchableType@@@Z
 // GOLDDETL 0x00610c90 103 ?_DestructExceptionObject@@YAXPAUEHExceptionRecord@@E@Z
@@ -279,8 +292,10 @@
 // GOLDDETL 0x00611635 68 __getbuf
 // GOLDDETL 0x00611679 208 __87except
 // GOLDDETL 0x00611749 1233 ___strgtold12
+// GOLDDETL 0x00611c77 201 __mbtowc_lk
 // GOLDDETL 0x00611d40 31 __allshl
 // GOLDDETL 0x00611d5f 110 __ungetc_lk
+// GOLDDETL 0x00611de4 517 _strtoxl
 // GOLDDETL 0x00611fe9 719 __sopen
 // GOLDDETL 0x006122e6 647 __tzset_lk
 // GOLDDETL 0x0061256d 33 __isindst
@@ -315,6 +330,7 @@
 // GOLDDETL 0x00613c69 391 ___crtsetenv
 // GOLDDETL 0x00613df0 88 _findenv
 // GOLDDETL 0x00613e48 103 _copy_environ
+// GOLDDETL 0x00613eaf 151 __mbschr
 // GOLDDETL 0x00613f56 308 __strupr
 // GOLDDETL 0x006140dd 213 __getdcwd_lk
 // GOLDDETL 0x006141b2 55 __validdrive

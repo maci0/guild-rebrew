@@ -34424,13 +34424,23 @@
   },
   {
     "va": 6316685,
-    "size": 290,
-    "name": "fcn.0060628d"
-  },
-  {
-    "va": 6316975,
-    "size": 27,
-    "name": "fcn.006063af"
+    "size": 317,
+    "name": "fcn.0060628d",
+    "extent_history": [
+      {
+        "old_size": 290,
+        "new_size": 317,
+        "reason": "0x6063af is interior of LIBCMT calloc.obj _calloc (presence size 317=290+27); false inventory split",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:41:07.092298+00:00",
+        "merged": {
+          "va": 6316975,
+          "size": 27,
+          "name": "fcn.006063af",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6317002,
@@ -34459,18 +34469,36 @@
   },
   {
     "va": 6317297,
-    "size": 103,
-    "name": "fcn.006064f1"
-  },
-  {
-    "va": 6317400,
-    "size": 95,
-    "name": "fcn.00606558"
-  },
-  {
-    "va": 6317495,
-    "size": 54,
-    "name": "fcn.006065b7"
+    "size": 252,
+    "name": "fcn.006064f1",
+    "extent_history": [
+      {
+        "old_size": 103,
+        "new_size": 198,
+        "reason": "0x606558 and 0x6065b7 are interiors of LIBCMT malloc.obj __heap_alloc (presence size 252=103+95+54)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:46:12.605869+00:00",
+        "merged": {
+          "va": 6317400,
+          "size": 95,
+          "name": "fcn.00606558",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 198,
+        "new_size": 252,
+        "reason": "0x606558 and 0x6065b7 are interiors of LIBCMT malloc.obj __heap_alloc (presence size 252=103+95+54)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:46:12.605869+00:00",
+        "merged": {
+          "va": 6317495,
+          "size": 54,
+          "name": "fcn.006065b7",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6317549,
@@ -34798,13 +34826,23 @@
   },
   {
     "va": 6323877,
-    "size": 729,
-    "name": "fcn.00607ea5"
-  },
-  {
-    "va": 6324606,
-    "size": 86,
-    "name": "fcn.0060817e"
+    "size": 815,
+    "name": "fcn.00607ea5",
+    "extent_history": [
+      {
+        "old_size": 729,
+        "new_size": 815,
+        "reason": "0x60817e is interior of LIBCMT realloc.obj _realloc (presence size 815=729+86)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:42:21.704072+00:00",
+        "merged": {
+          "va": 6324606,
+          "size": 86,
+          "name": "fcn.0060817e",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6324692,
@@ -34867,13 +34905,23 @@
   },
   {
     "va": 6325618,
-    "size": 104,
-    "name": "fcn.00608572"
-  },
-  {
-    "va": 6325722,
-    "size": 24,
-    "name": "fcn.006085da"
+    "size": 128,
+    "name": "fcn.00608572",
+    "extent_history": [
+      {
+        "old_size": 104,
+        "new_size": 128,
+        "reason": "0x6085da is interior of LIBCMT ehvecdtr.obj eh-vector-destructor (presence size 128=104+24)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:45:49.876017+00:00",
+        "merged": {
+          "va": 6325722,
+          "size": 24,
+          "name": "fcn.006085da",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6325746,
@@ -34882,13 +34930,23 @@
   },
   {
     "va": 6325840,
-    "size": 106,
-    "name": "fcn.00608650"
-  },
-  {
-    "va": 6325946,
-    "size": 24,
-    "name": "fcn.006086ba"
+    "size": 130,
+    "name": "fcn.00608650",
+    "extent_history": [
+      {
+        "old_size": 106,
+        "new_size": 130,
+        "reason": "0x6086ba is interior of LIBCMT ehvecctr.obj eh-vector-constructor (presence size 130=106+24)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:45:20.168189+00:00",
+        "merged": {
+          "va": 6325946,
+          "size": 24,
+          "name": "fcn.006086ba",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6325970,
@@ -35303,13 +35361,23 @@
   },
   {
     "va": 6333488,
-    "size": 154,
-    "name": "fcn.0060a430"
-  },
-  {
-    "va": 6333642,
-    "size": 125,
-    "name": "fcn.0060a4ca"
+    "size": 279,
+    "name": "fcn.0060a430",
+    "extent_history": [
+      {
+        "old_size": 154,
+        "new_size": 279,
+        "reason": "0x60a4ca is interior of LIBCMT adj_fdiv.obj _fdiv_main_routine (presence size 279=154+125)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:44:27.206571+00:00",
+        "merged": {
+          "va": 6333642,
+          "size": 125,
+          "name": "fcn.0060a4ca",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6333767,
@@ -35694,8 +35762,17 @@
   },
   {
     "va": 6344089,
-    "size": 967,
-    "name": "fcn.0060cd99"
+    "size": 758,
+    "name": "fcn.0060cd99",
+    "extent_history": [
+      {
+        "old_size": 967,
+        "new_size": 758,
+        "reason": "library presence places LIBCMT sbheap.obj ___sbh_resize_block at 0x60cd99 size 758; inventory 967 overlapped ___old_sbh_new_region",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:42:41.997616+00:00"
+      }
+    ]
   },
   {
     "va": 6344847,
@@ -36125,23 +36202,51 @@
   },
   {
     "va": 6357515,
-    "size": 388,
-    "name": "fcn.0061020b"
+    "size": 339,
+    "name": "fcn.0061020b",
+    "extent_history": [
+      {
+        "old_size": 388,
+        "new_size": 339,
+        "reason": "library presence places LIBCMT crt0msg.obj __NMSG_WRITE at 0x61020b size 339 (ratio 1.0); inventory 388 overlapped __msize",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:41:36.511771+00:00"
+      }
+    ]
   },
   {
     "va": 6357854,
-    "size": 229,
-    "name": "fcn.0061035e"
-  },
-  {
-    "va": 6358083,
-    "size": 9,
-    "name": "fcn.00610443"
+    "size": 238,
+    "name": "fcn.0061035e",
+    "extent_history": [
+      {
+        "old_size": 229,
+        "new_size": 238,
+        "reason": "0x610443 is interior of LIBCMT msize.obj __msize (presence size 238=229+9)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:42:00.097543+00:00",
+        "merged": {
+          "va": 6358083,
+          "size": 9,
+          "name": "fcn.00610443",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6358092,
-    "size": 92,
-    "name": "fcn.0061044c"
+    "size": 97,
+    "name": "fcn.0061044c",
+    "extent_history": [
+      {
+        "old_size": 92,
+        "new_size": 97,
+        "reason": "library presence places LIBCMT hooks.obj terminate at 0x61044c size 97 (includes 5B gap jmp before _inconsistency); inventory was 92",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:47:16.509978+00:00"
+      }
+    ]
   },
   {
     "va": 6358189,
@@ -36185,13 +36290,23 @@
   },
   {
     "va": 6359431,
-    "size": 205,
-    "name": "fcn.00610987"
-  },
-  {
-    "va": 6359636,
-    "size": 78,
-    "name": "fcn.00610a54"
+    "size": 283,
+    "name": "fcn.00610987",
+    "extent_history": [
+      {
+        "old_size": 205,
+        "new_size": 283,
+        "reason": "0x610a54 is interior of LIBCMT frame.obj CallCatchBlock (presence size 283=205+78)",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:43:52.349402+00:00",
+        "merged": {
+          "va": 6359636,
+          "size": 78,
+          "name": "fcn.00610a54",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6359714,
@@ -36392,8 +36507,17 @@
   },
   {
     "va": 6364279,
-    "size": 205,
-    "name": "fcn.00611c77"
+    "size": 201,
+    "name": "fcn.00611c77",
+    "extent_history": [
+      {
+        "old_size": 205,
+        "new_size": 201,
+        "reason": "library presence places LIBCMT mbtowc.obj __mbtowc_lk at 0x611c77 size 201; inventory 205 had 4 trailing bytes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:43:25.875889+00:00"
+      }
+    ]
   },
   {
     "va": 6364480,
@@ -36421,8 +36545,17 @@
   },
   {
     "va": 6364644,
-    "size": 563,
-    "name": "fcn.00611de4"
+    "size": 517,
+    "name": "fcn.00611de4",
+    "extent_history": [
+      {
+        "old_size": 563,
+        "new_size": 517,
+        "reason": "library presence places LIBCMT strtol.obj _strtoxl at 0x611de4 size 517; inventory 563 overlapped next CRT body",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T03:42:58.849544+00:00"
+      }
+    ]
   },
   {
     "va": 6365161,

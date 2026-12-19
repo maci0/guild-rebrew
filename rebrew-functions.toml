@@ -1145530,9 +1145530,27 @@ updated_at = "2026-12-07T00:39:31+00:00"
 
 ["GOLDDETL.0x0060e320"]
 size = 224
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:39:31+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-19T03:40:21+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strcat"
+name = "strcat"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x0060e320".binding_history]]
+action = "rebind"
+reason = "LIBCMT mt_obj strcat.obj/mbscat.obj unique 224B body at 0x60e320 (byte-identical aliases; choose _strcat as SERVER/SERVERDE LIBCMT)"
+changed_at = "2026-12-19T03:40:21.524233+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060e320".binding_history.previous]
+size = 224
+
+["GOLDDETL.0x0060e320".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strcat"
+name = "strcat"
+kind = "LIBRARY"
 ["GOLDDETL.0x00610d20"]
 size = 39
 updated_by = "rehome"
@@ -1152487,3 +1152505,333 @@ file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 name = "he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
 symbol = "_he_RunGebaeudeKaufangebot"
+
+["GOLDDETL.0x0060e720"]
+size = 821
+file = "src/library_libcmt.h"
+symbol = "_memcpy"
+name = "memcpy"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T03:40:00+00:00"
+
+["GOLDDETL.0x00613eaf"]
+size = 151
+file = "src/library_libcmt.h"
+symbol = "__mbschr"
+name = "_mbschr"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T03:40:35+00:00"
+
+["GOLDDETL.0x0060628d"]
+size = 317
+updated_by = "rehome"
+updated_at = "2026-12-19T03:41:21+00:00"
+file = "src/library_libcmt.h"
+symbol = "_calloc"
+name = "calloc"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0060628d".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT mt_obj calloc.obj _calloc after merging false interior split at 0x6063af (presence ratio 1.0, size 317)"
+changed_at = "2026-12-19T03:41:21.419051+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060628d".binding_history.previous]
+size = 317
+
+["GOLDDETL.0x0060628d".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_calloc"
+name = "calloc"
+kind = "LIBRARY"
+
+["GOLDDETL.0x0061020b"]
+size = 339
+updated_by = "rehome"
+updated_at = "2026-12-19T03:41:55+00:00"
+file = "src/library_libcmt.h"
+symbol = "__NMSG_WRITE"
+name = "_NMSG_WRITE"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0061020b".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT crt0msg.obj __NMSG_WRITE after shrinking inventory to presence size 339"
+changed_at = "2026-12-19T03:41:55.532935+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0061020b".binding_history.previous]
+size = 339
+
+["GOLDDETL.0x0061020b".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__NMSG_WRITE"
+name = "_NMSG_WRITE"
+kind = "LIBRARY"
+
+["GOLDDETL.0x0061035e"]
+size = 238
+updated_by = "rehome"
+updated_at = "2026-12-19T03:42:16+00:00"
+file = "src/library_libcmt.h"
+symbol = "__msize"
+name = "_msize"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0061035e".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT msize.obj __msize after merging false interior split at 0x610443 (presence size 238)"
+changed_at = "2026-12-19T03:42:16.663183+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0061035e".binding_history.previous]
+size = 238
+
+["GOLDDETL.0x0061035e".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__msize"
+name = "_msize"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00607ea5"]
+size = 815
+updated_by = "rehome"
+updated_at = "2026-12-19T03:42:33+00:00"
+file = "src/library_libcmt.h"
+symbol = "_realloc"
+name = "realloc"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00607ea5".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT realloc.obj _realloc after merging false interior split at 0x60817e (presence size 815)"
+changed_at = "2026-12-19T03:42:33.103250+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00607ea5".binding_history.previous]
+size = 815
+
+["GOLDDETL.0x00607ea5".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_realloc"
+name = "realloc"
+kind = "LIBRARY"
+
+["GOLDDETL.0x0060cd99"]
+size = 758
+updated_by = "rehome"
+updated_at = "2026-12-19T03:42:54+00:00"
+file = "src/library_libcmt.h"
+symbol = "___sbh_resize_block"
+name = "__sbh_resize_block"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0060cd99".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT sbheap.obj ___sbh_resize_block after shrinking inventory to presence size 758"
+changed_at = "2026-12-19T03:42:54.089294+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060cd99".binding_history.previous]
+size = 758
+
+["GOLDDETL.0x0060cd99".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "___sbh_resize_block"
+name = "__sbh_resize_block"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00611de4"]
+size = 517
+updated_by = "rehome"
+updated_at = "2026-12-19T03:43:12+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strtoxl"
+name = "strtoxl"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00611de4".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT strtol.obj _strtoxl after shrinking inventory to presence size 517"
+changed_at = "2026-12-19T03:43:12.926675+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00611de4".binding_history.previous]
+size = 517
+
+["GOLDDETL.0x00611de4".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strtoxl"
+name = "strtoxl"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00611c77"]
+size = 201
+updated_by = "rehome"
+updated_at = "2026-12-19T03:43:40+00:00"
+file = "src/library_libcmt.h"
+symbol = "__mbtowc_lk"
+name = "_mbtowc_lk"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00611c77".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT mbtowc.obj __mbtowc_lk after shrinking inventory to presence size 201"
+changed_at = "2026-12-19T03:43:40.436795+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00611c77".binding_history.previous]
+size = 201
+
+["GOLDDETL.0x00611c77".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__mbtowc_lk"
+name = "_mbtowc_lk"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00610987"]
+size = 283
+updated_by = "rehome"
+updated_at = "2026-12-19T03:44:13+00:00"
+file = "src/library_libcmt.h"
+symbol = "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z"
+name = "CallCatchBlock_YAPAXPAUEHExceptionRecord_PAUEHRegistrationNode_PAU_CONTEXT_PBU_s_FuncInfo_PAXHK_Z"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00610987".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT frame.obj CallCatchBlock after merging false interior split at 0x610a54 (presence size 283)"
+changed_at = "2026-12-19T03:44:13.437068+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00610987".binding_history.previous]
+size = 283
+
+["GOLDDETL.0x00610987".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?CallCatchBlock@@YAPAXPAUEHExceptionRecord@@PAUEHRegistrationNode@@PAU_CONTEXT@@PBU_s_FuncInfo@@PAXHK@Z"
+name = "CallCatchBlock_YAPAXPAUEHExceptionRecord_PAUEHRegistrationNode_PAU_CONTEXT_PBU_s_FuncInfo_PAXHK_Z"
+kind = "LIBRARY"
+
+["GOLDDETL.0x0060a430"]
+size = 279
+updated_by = "rehome"
+updated_at = "2026-12-19T03:44:45+00:00"
+file = "src/library_libcmt.h"
+symbol = "_fdiv_main_routine"
+name = "fdiv_main_routine"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0060a430".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT adj_fdiv.obj _fdiv_main_routine after merging false interior split at 0x60a4ca (presence size 279)"
+changed_at = "2026-12-19T03:44:45.651768+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060a430".binding_history.previous]
+size = 279
+
+["GOLDDETL.0x0060a430".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_fdiv_main_routine"
+name = "fdiv_main_routine"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00608650"]
+size = 130
+updated_by = "rehome"
+updated_at = "2026-12-19T03:45:35+00:00"
+file = "src/library_libcmt.h"
+symbol = "??_L@YGXPAXIHP6EX0@Z1@Z"
+name = "L_YGXPAXIHP6EX0_Z1_Z"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00608650".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT ehvecctr.obj eh-vector-constructor after merging false interior split at 0x6086ba (presence size 130)"
+changed_at = "2026-12-19T03:45:35.758718+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00608650".binding_history.previous]
+size = 130
+
+["GOLDDETL.0x00608650".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "??_L@YGXPAXIHP6EX0@Z1@Z"
+name = "L_YGXPAXIHP6EX0_Z1_Z"
+kind = "LIBRARY"
+
+["GOLDDETL.0x00608572"]
+size = 128
+updated_by = "rehome"
+updated_at = "2026-12-19T03:46:05+00:00"
+file = "src/library_libcmt.h"
+symbol = "??_M@YGXPAXIHP6EX0@Z@Z"
+name = "M_YGXPAXIHP6EX0_Z_Z"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x00608572".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT ehvecdtr.obj eh-vector-destructor after merging false interior split at 0x6085da (presence size 128)"
+changed_at = "2026-12-19T03:46:05.561882+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00608572".binding_history.previous]
+size = 128
+
+["GOLDDETL.0x00608572".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "??_M@YGXPAXIHP6EX0@Z@Z"
+name = "M_YGXPAXIHP6EX0_Z_Z"
+kind = "LIBRARY"
+
+["GOLDDETL.0x006064f1"]
+size = 252
+updated_by = "rehome"
+updated_at = "2026-12-19T03:46:26+00:00"
+file = "src/library_libcmt.h"
+symbol = "__heap_alloc"
+name = "_heap_alloc"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x006064f1".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT malloc.obj __heap_alloc after merging false interior splits at 0x606558 and 0x6065b7 (presence size 252)"
+changed_at = "2026-12-19T03:46:26.872286+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x006064f1".binding_history.previous]
+size = 252
+
+["GOLDDETL.0x006064f1".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__heap_alloc"
+name = "_heap_alloc"
+kind = "LIBRARY"
+
+["GOLDDETL.0x0061044c"]
+size = 97
+updated_by = "rehome"
+updated_at = "2026-12-19T03:47:33+00:00"
+file = "src/library_libcmt.h"
+symbol = "?terminate@@YAXXZ"
+name = "terminate_YAXXZ"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x0061044c".binding_history]]
+action = "rebind"
+reason = "unique LIBCMT hooks.obj terminate after growing inventory to presence size 97"
+changed_at = "2026-12-19T03:47:33.015666+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0061044c".binding_history.previous]
+size = 97
+
+["GOLDDETL.0x0061044c".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "?terminate@@YAXXZ"
+name = "terminate_YAXXZ"
+kind = "LIBRARY"
