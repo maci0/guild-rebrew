@@ -41597,3 +41597,5 @@ Rebuilt the pinned VC6 images from toolchain release v1.21.0 in AMD64 Podman. Al
 - 2026-12-19. Documented the GoldTL terrain triangle scan's shifted lower edge because it can change object alignment on uneven ground. Evidence: native 0x00413b8c-0x00413bd6 and object alignment at 0x0041447b. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
 
 - 2026-12-19. GOLDTL 0x00547770 ai_SpawnRoundImmigrants still 1562/5595 (obj 5594, sim 92.04). rebrew-sr diagnose shared slots (n7a/sel/msk, a/r, v/p1) and ebx-zero; union and clamp probes drop positional match; aligned climb moves tb init past its loop (reverted). Decision owner: maintainer. Verification: `rebrew test 0x00547770 --json --no-promote`, rebrew-sr unblock diag.
+
+- 2026-12-19. GOLDTL 0x004d6170 d2_ShowCombatEndCutscene rec=0 before mode=0 raises match to 724/4923 (obj 4898, sim 82.93, aligned 1251). Positional climb to 833 moved LoadForm after CenterForm and SetForm before i=1 (reverted). Decision owner: maintainer. Verification: `rebrew test 0x004d6170 --json --no-promote`.
