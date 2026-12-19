@@ -36,7 +36,7 @@ void* gm_SearchTable67(int);
 int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_SendCopyEntityData(char*);
-void fcn_00521180(int, int);
+void d2_ShowModalMessageBox(int, int);
 void d2_FreeWindowSlot(int);
 
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
@@ -86,7 +86,7 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			m.other = e->entity_id.s32;
 			m.extra = gm_ConvertUnitsToAmount(d2_GetControlValue(h), gm_ActiveTownIndex);
 			cm_SendCopyEntityData((char*) &m);
-			fcn_00521180(g_14400d8, 0);
+			d2_ShowModalMessageBox(g_14400d8, 0);
 			d2_DialogCloseRequested = 1;
 		} else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;

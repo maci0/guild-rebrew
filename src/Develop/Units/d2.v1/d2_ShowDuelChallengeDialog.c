@@ -178,8 +178,6 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define DUEL_ACCEPT 0
 #define s_6ac494 ((char*) 0x62cd48)
-#define d2_ShowModalMessageBox ((void (*)(char*, int)) 0x521180)
-#define d2_DrawLawCandidateStatus ((void (*)(int*)) 0x5bd3a0)
 #else
 #define DUEL_ACCEPT 2
 #endif

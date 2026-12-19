@@ -21,7 +21,7 @@ double gm_RandomFloat01(void);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendSetHE(int, int);
-void fcn_00521180(int, int);
+void d2_ShowModalMessageBox(int, int);
 void d2_FreeWindowSlot(int);
 
 extern int g_144019c;
@@ -85,7 +85,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 						do {
 							if (ent->f_ac.s32 == e->entity_id.s32) {
 								ent->pending_command_id = cm_SendSetHE(-1, (int) ent);
-								fcn_00521180(g_144019c, 4);
+								d2_ShowModalMessageBox(g_144019c, 4);
 								break;
 							}
 							ent = he_fn_Handlung();
@@ -94,7 +94,7 @@ void d2_RunFireExtinguishDialog(BUILDING_RECORD* e)
 					d2_DialogCloseRequested = 1;
 				}
 				else {
-					fcn_00521180(g_14401a0, 4);
+					d2_ShowModalMessageBox(g_14401a0, 4);
 				}
 				d2_SetFormVisibility(win, 1);
 			}

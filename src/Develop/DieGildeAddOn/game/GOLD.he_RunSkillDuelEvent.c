@@ -8,8 +8,8 @@ unsigned short* gm_LookupEntityRecordById(int);
 float gm_CalcSkillDuelScore(char* attacker, char* defender, int skill_index);
 float gm_RandomFloat01(void);
 void he_FreeAction(char*);
-void fcn_0053d950(char*, int, int, char*, int);
-void fcn_0053da60(char*);
+void d2_CreateActionPopupSlot(char*, int, int, char*, int);
+void d2_CloseActionPopup(char*);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void io_FormatTextBuffer(char*, int, ...);
 int io_AppendText(char*, ...);
@@ -39,7 +39,7 @@ void he_RunSkillDuelEvent(char* action_record)
 		affected_entity == 0) {
 		he_FreeAction(duel_action);
 		if (*(int*) (duel_action + 0x74) != 0) {
-			fcn_0053da60(duel_action);
+			d2_CloseActionPopup(duel_action);
 		}
 		return;
 	}
@@ -49,7 +49,7 @@ void he_RunSkillDuelEvent(char* action_record)
 	}
 	switch (((HE_ACTION_RECORD*) duel_action)->action_state) {
 	case 0:
-		fcn_0053d950(duel_action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
+		d2_CreateActionPopupSlot(duel_action, 0, 0, "Berufe\\Messagebox_Meisterpruefung", 0x5ec);
 		if (*(int*) (duel_action + 0x74) == 0) {
 			he_FreeAction(duel_action);
 			return;
@@ -64,7 +64,7 @@ void he_RunSkillDuelEvent(char* action_record)
 		return;
 	case 1:
 		if (gm_CompareGameTime(&gm_GameTime, action_record + 0x52) > 0) {
-			fcn_0053da60(duel_action);
+			d2_CloseActionPopup(duel_action);
 			((HE_ACTION_RECORD*) duel_action)->action_state = 2;
 			return;
 		}
@@ -120,7 +120,7 @@ void he_RunSkillDuelEvent(char* action_record)
 					1
 				);
 			}
-			fcn_0053da60(duel_action);
+			d2_CloseActionPopup(duel_action);
 			he_FreeAction(duel_action);
 			return;
 		}

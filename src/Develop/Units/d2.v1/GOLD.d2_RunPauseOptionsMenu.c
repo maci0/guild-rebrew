@@ -28,7 +28,7 @@ void d2_ResetScreenInputState(void);
 int d2_AddDialogChoiceButton(int, int, int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_ClearFlag0x6f2660(void);
-int fcn_0046c480(int, ...);
+int d2_CreateRadioGroup(int, ...);
 void msx_SetAmbientVolumeImpl(int);
 void snd_StopMarketAmbient(void);
 int main_RunFrameLoop(int, unsigned int);
@@ -92,7 +92,7 @@ void d2_RunPauseOptionsMenu(void)
 		tb_TimerPaused = 1;
 	}
 	resume_button = d2_AddDialogChoiceButton(7, g_1441348, d2_CurrentWindowId);
-	radio_group_id = fcn_0046c480(
+	radio_group_id = d2_CreateRadioGroup(
 		7, load_button, save_button, game_options_button,
 		graphics_options_button, sound_options_button, quit_button, resume_button);
 	msx_SetAmbientVolumeImpl(0);

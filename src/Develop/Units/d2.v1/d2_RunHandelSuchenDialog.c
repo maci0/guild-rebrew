@@ -78,7 +78,7 @@ int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int id, char* text);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
-void fcn_0058d800(int a0, int a1);
+void d2_SyncWareProduktionSlotGrid(int a0, int a1);
 void fcn_0058dde0(int a0, int a1, int a2, int a3);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
@@ -87,7 +87,7 @@ void sv_ClearObjectSelection(void);
 int cm_SendCopyEntityData(void* packet);
 int cm_GetCommandStatus(int i);
 int cm_GetCommandResult(int slot_idx);
-void fcn_00521180(int a0, int a1);
+void d2_ShowModalMessageBox(int a0, int a1);
 void d2_RestoreHudAfterDialog(void);
 void d2_FreeWindowSlot(int index);
 void d3_EndCameraAndUiMode(void);
@@ -151,11 +151,11 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		d2_SetElementEnabledVisibility(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
-	fcn_0058d800(gebaeude, ids[6]);
+	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
 	fcn_0058dde0(total, 1, 0, gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
-		fcn_0058d800(gebaeude, ids[6]);
+		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
 		fcn_0058dde0(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
@@ -232,7 +232,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 					cm_GetCommandResult(sel);
 				}
 				else {
-					fcn_00521180(g_14401c4, 4);
+					d2_ShowModalMessageBox(g_14401c4, 4);
 				}
 			}
 		skip_req:;

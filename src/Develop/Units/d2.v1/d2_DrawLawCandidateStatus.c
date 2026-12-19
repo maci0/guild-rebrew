@@ -15,6 +15,7 @@ int d2_AddElementToWindow(int, int, int, int);
 #endif
 int io_AppendText(char*, ...);
 
+/* ADDRESS: GOLD 0x005bd3a0 */
 /* ADDRESS: GOLDDETL 0x005ab080 */
 void d2_DrawLawCandidateStatus(int* o)
 {

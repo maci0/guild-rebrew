@@ -9,7 +9,7 @@ void d2_CenterTopLevelWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-int fcn_0046c480(int, int, int, int, int, int, int, int);
+int d2_CreateRadioGroup(int, int, int, int, int, int, int, int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_SelectRadioGroup(int, int);
 int main_RunFrameLoop(int, unsigned int);
@@ -45,7 +45,7 @@ int d2_RunChooseHistoryLevelDialog(int n)
     b4 = d2_GetWindowListItem(dlg, 0, base + 4);
     b5 = d2_GetWindowListItem(dlg, 0, base + 5);
     b6 = d2_GetWindowListItem(dlg, 0, base + 6);
-    list = fcn_0046c480(7, b0, b1, b2, b3, b4, b5, b6);
+    list = d2_CreateRadioGroup(7, b0, b1, b2, b3, b4, b5, b6);
     sel = 1;
     if (n > 0) {
         d2_SetElementEnabledVisibility(b1, 0);

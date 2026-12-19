@@ -18,7 +18,7 @@ unsigned short* gm_StartFilteredEntitySearch(int a, ...);
 int gm_HasActiveSpecialObject(char* slot, int mode);
 double gm_RandomFloat01(void);
 int he_PostEntityMessage(int a, int b, char* buf, unsigned char c, int d, char* e);
-void fcn_00505230(char* slot, int a, int b);
+int gm_ApplyRandomDisease(char* entity, unsigned int* selectionOut, float* valueOut);
 
 typedef struct {
 	short w[7];
@@ -86,7 +86,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		h = *(short*) action;
 		cm_AppendPacketFieldDelta(4, 1, h - g_a68d2c + 0x25, esi + 1);
 		cm_RequestChangeAttribute();
-		fcn_00505230(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
+		gm_ApplyRandomDisease(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
 		if ((g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
 			(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {
 			io_FormatTextBuffer(line, 0xff1);
@@ -119,7 +119,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	cm_RequestChangeAttribute();
 	if (gm_HasActiveSpecialObject(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0x2c4) == 0 ||
 		g_5eb94c < (float) gm_RandomFloat01()) {
-		fcn_00505230(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
+		gm_ApplyRandomDisease(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
 	}
 	if ((g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
 		(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {

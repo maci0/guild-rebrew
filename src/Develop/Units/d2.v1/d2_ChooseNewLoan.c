@@ -56,7 +56,7 @@ void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int cm_SendCopyEntityData(char*);
 int cm_GetCommandStatus(int);
 void d2_SetFormVisible(int, int);
-int fcn_00521180(int, int);
+int d2_ShowModalMessageBox(int, int);
 void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x0059aeb0 */
 void d2_ChooseNewLoan(char* p)
@@ -133,7 +133,7 @@ void d2_ChooseNewLoan(char* p)
 				main_RunFrameLoop(0, 0x677c7);
 			}
 			d2_SetFormVisible(h, 0);
-			fcn_00521180(g_1440510, 4);
+			d2_ShowModalMessageBox(g_1440510, 4);
 			d2_SetFormVisible(h, 1);
 			*(int*) (p + list[i].slot * 0xc + 0x71) = -1;
 			d2_DialogCloseRequested = 1;

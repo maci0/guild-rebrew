@@ -49,10 +49,9 @@ void cm_RequestModifyHealth(int entityId, int delta);
 void cm_SendCopyEntityData(char *packet);
 void gm_AddTime(Time *clock, int hours_to_add, int minutes_to_add, int seconds_to_add);
 void io_FormatTextBuffer(char *output, int format_selector, ...);
-void fcn_00521180(char *text, int mode);
+void d2_ShowModalMessageBox(char *text, int mode);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void d2_FreeWindowSlot(int index);
-int fcn_005c9f40(unsigned short *param_1);
 /* ADDRESS: GOLD 0x005c9f40 */
 int d2_ShowIntimidationDialog(unsigned short *param_1)
 {
@@ -98,7 +97,7 @@ int d2_ShowIntimidationDialog(unsigned short *param_1)
 
                     gm_AddTime(&time, 0x18, 0, 0);
                     io_FormatTextBuffer(buffer, 0x1d63, &time, *param_1);
-                    fcn_00521180(buffer, 0);
+                    d2_ShowModalMessageBox(buffer, 0);
 
                     d2_DialogCloseRequested = 4;
                     result = 1;
@@ -113,7 +112,7 @@ int d2_ShowIntimidationDialog(unsigned short *param_1)
             d2_DialogCloseRequested = 1;
         }
 
-        if (main_RunFrameLoop((int)fcn_005c9f40, 0x657c7) == 0) {
+        if (main_RunFrameLoop((int)d2_ShowIntimidationDialog, 0x657c7) == 0) {
             break;
         }
     }

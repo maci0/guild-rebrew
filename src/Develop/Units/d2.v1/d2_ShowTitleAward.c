@@ -15,8 +15,8 @@ extern int gm_GameTime;
 extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
-int fcn_0053d950(char*, short, short, char*, int);
-void fcn_0053da60(char*);
+int d2_CreateActionPopupSlot(char*, short, short, char*, int);
+void d2_CloseActionPopup(char*);
 void he_FreeAction(char*);
 char* gm_LookupEntityRecordById(int);
 int* d3snd_QueueSound(int, int, char*, int, int);
@@ -52,7 +52,7 @@ void d2_ShowTitleAward(char* o)
 	state = ((HE_ACTION_RECORD*) o)->action_state;
 	if (state == -2 || state == -1 || *slot == 0xffff || g == 0) {
 		if (*(int*) (o + 0x74)) {
-			fcn_0053da60(o);
+			d2_CloseActionPopup(o);
 		}
 		he_FreeAction(o);
 		return;
@@ -70,7 +70,7 @@ void d2_ShowTitleAward(char* o)
 			return;
 		}
 		if (d2_DialogButtonAction == 0) {
-			fcn_0053da60(o);
+			d2_CloseActionPopup(o);
 			he_FreeAction(o);
 			return;
 		}
@@ -81,7 +81,7 @@ void d2_ShowTitleAward(char* o)
 			return;
 		}
 		d2_UiActionModalActive = 0;
-		fcn_0053da60(o);
+		d2_CloseActionPopup(o);
 		he_FreeAction(o);
 		return;
 	default:
@@ -89,10 +89,10 @@ void d2_ShowTitleAward(char* o)
 	}
 	if (*(int*) (o + 0x74) == 0) {
 		if (g == (char*) slot) {
-			fcn_0053d950(o, 0, 0, "SPECIAL\\TITEL", 0x5fd);
+			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL", 0x5fd);
 		}
 		else {
-			fcn_0053d950(o, 0, 0, "SPECIAL\\TITEL_ANDERE", 0x5fe);
+			d2_CreateActionPopupSlot(o, 0, 0, "SPECIAL\\TITEL_ANDERE", 0x5fe);
 		}
 	}
 	if (*(int*) (o + 0x74) == 0) {

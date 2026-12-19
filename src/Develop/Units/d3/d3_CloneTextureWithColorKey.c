@@ -23,6 +23,18 @@ typedef struct {
 	D3_TEXTURE_COLOR_STYLE style;
 } D3_TEXTURE_COLOR_VIEW;
 
+#if defined(REBREW_GOLD)
+void d3_CloneTexture(unsigned char* source, char style_lo, char clone_animation_frames);
+
+/* ADDRESS: GOLD 0x00461690 */
+void d3_CloneTextureWithColorKey(unsigned char* source, char style_lo, char clone_animation_frames)
+{
+	/* GOLD color fields at 0x6c/0x6e; char params match the measured object. */
+	if (source[0x6c] >= 0xff && (source[0x6e] & 1) == 0 && style_lo != -1) {
+		d3_CloneTexture(source, style_lo, clone_animation_frames);
+	}
+}
+#else
 void d3_CloneTexture(unsigned char* source, D3_TEXTURE_COLOR_STYLE style, char clone_animation_frames);
 
 /* ADDRESS: GOLDTL 0x0045d3b0 */
@@ -36,3 +48,4 @@ void d3_CloneTextureWithColorKey(unsigned char* source, D3_TEXTURE_COLOR_STYLE s
 		d3_CloneTexture(source, style, clone_animation_frames);
 	}
 }
+#endif
