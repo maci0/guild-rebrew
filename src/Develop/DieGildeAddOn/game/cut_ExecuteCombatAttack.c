@@ -20,7 +20,7 @@ typedef struct {
 } Ev_4d89c0;
 
 extern int d3_ActiveScene;
-extern char* cut_ActiveBattleContext;
+extern void* cut_ActiveBattleContext;
 extern char cut_ParticipantSlots[];
 extern int cut_ActivePlayerEntity;
 extern int cut_CombatActive;

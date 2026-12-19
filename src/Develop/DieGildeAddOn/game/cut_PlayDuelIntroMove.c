@@ -9,7 +9,7 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern DuelActionAnim str_kampf_schiessen_pistole;
+extern char str_kampf_schiessen_pistole[24];
 
 unsigned char* gm_FindPlayerById(int);
 int d2_SetForm(int, int);
@@ -49,7 +49,7 @@ void cut_PlayDuelIntroMove(char* e, char* foe)
 			o = ch_CreateQueuedAction(*(char**) (e + 0x184), (void*) cut_ResolveDuelShot, 6, 0x2e, 1);
 			o->f_17c.p = foe;
 			o->f_180.p = e;
-			*(DuelActionAnim*) (((char*) o) + 0xf0) = str_kampf_schiessen_pistole;
+			*(DuelActionAnim*) (((char*) o) + 0xf0) = *(DuelActionAnim*) &str_kampf_schiessen_pistole;
 			break;
 		case 3:
 			d2_SetForm(cut_DuelHudFormId, 0);

@@ -1,6 +1,6 @@
 #include <string.h>
 
-extern void* evt_CommandLineArgs;
+extern int* evt_CommandLineArgs;
 extern char g_1460400[];
 
 void evt_LogScriptError(char* s, unsigned int pos, const char* msg);

@@ -2,7 +2,7 @@
 #include <string.h>
 /* clang-format on */
 
-extern char g_6f1bc5;
+extern unsigned char g_6f1bc5;
 extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;

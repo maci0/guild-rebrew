@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/script_flags.h"
-extern void* evt_CommandLineArgs;
+extern int* evt_CommandLineArgs;
 extern int* evt_ScriptErrorLog;
 extern int evt_ScriptErrorCount;
 

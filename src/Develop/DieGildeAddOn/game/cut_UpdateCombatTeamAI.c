@@ -2,7 +2,7 @@
 #include "Develop/DieGildeAddOn/game/cut_entity_slot.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern char* cut_ActiveBattleContext;
+extern void* cut_ActiveBattleContext;
 extern int cut_DuelTurnCounter;
 extern unsigned short* cut_CombatDefenderEntity;
 extern int d3_ActiveScene;

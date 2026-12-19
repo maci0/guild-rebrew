@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
-typedef void(__stdcall* AIL_LAST_ERROR_FN)(void);
+typedef void(__stdcall* AILLastErrorFn)(void);
 __declspec(dllimport) int __stdcall AIL_set_sample_file(int, int, int);
-extern AIL_LAST_ERROR_FN imp_AIL_last_error;
+extern AILLastErrorFn imp_AIL_last_error;
 
 /* ADDRESS: GOLDTL 0x0042a580 */
 int msx_SetSampleFile(int sampleHandle, int fileData)

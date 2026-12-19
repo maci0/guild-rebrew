@@ -7,7 +7,7 @@ extern int g_7f4c00;
 extern int g_7f4c04;
 extern int g_7f4c08;
 extern short g_7f4c0c;
-extern char g_773d75;
+extern unsigned char g_773d75;
 extern int g_773da8;
 
 char* gm_FindPublicTreasury(int building_slot);

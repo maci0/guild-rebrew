@@ -1,6 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/net/net.h"
-extern char g_85a0a2[];
+extern unsigned char g_85a0a2[];
 extern char str_empty[];
 extern int gm_TurnTickCounter;
 extern char gm_SlotTableKindView[];

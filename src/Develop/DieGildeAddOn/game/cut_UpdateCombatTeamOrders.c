@@ -2,7 +2,7 @@
 extern int cut_DuelTurnCounter;
 extern unsigned short* cut_ActivePlayerEntity;
 extern unsigned short* cut_CombatDefenderEntity;
-extern char* cut_ActiveBattleContext;
+extern void* cut_ActiveBattleContext;
 extern int d3_ActiveScene;
 
 char* gm_LookupEntityRecordIn32SlotTable(int id);

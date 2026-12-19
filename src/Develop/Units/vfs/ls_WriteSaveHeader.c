@@ -11,7 +11,11 @@ extern unsigned char gm_ActiveTownIndex;
 extern char ls_SaveSlotIndex;
 extern char gm_DifficultyLevel[];
 extern char ls_CurrentSaveTitle[];
-extern char ls_NetSavePeerChecksums[];
+typedef struct {
+	int id;
+	int pad;
+} Peer;
+extern Peer ls_NetSavePeerChecksums[8];
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
@@ -189,8 +193,8 @@ int ls_WriteSaveHeader(void* outputStream, int flags)
 		building_id = no_building_id;
 	}
 	vfs_fwrite(&building_id, 4, 1, outputStream);
-	p = ls_NetSavePeerChecksums + 4;
-	while ((int) p < (int) (ls_NetSavePeerChecksums + 0x44)) {
+	p = (char*) ls_NetSavePeerChecksums + 4;
+	while ((int) p < (int) ((char*) ls_NetSavePeerChecksums + 0x44)) {
 		vfs_fwrite(p, 4, 1, outputStream);
 		p += 8;
 	}

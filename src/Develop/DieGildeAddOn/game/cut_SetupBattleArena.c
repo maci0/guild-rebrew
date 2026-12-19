@@ -58,7 +58,13 @@ typedef struct BuildingRow4d1ff0 {
 } BuildingRow4d1ff0;
 typedef struct COMBAT_CUTSCENE_DLG COMBAT_CUTSCENE_DLG;
 extern int d2_EntityStatusPopupWinIds[];
-extern char cut_BombThrowSlots[];
+typedef struct {
+	char* obj;
+	int handle;
+	int a;
+	int b;
+} Slot4cf450;
+extern Slot4cf450 cut_BombThrowSlots[32];
 extern int cut_BootMarkerModel;
 extern float cut_BattleArenaScale;
 extern float d3_CameraPanSpeedScale;

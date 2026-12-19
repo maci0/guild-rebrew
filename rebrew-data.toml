@@ -37192,7 +37192,9 @@ name = "str_kampf_schiessen_pistole"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:20+00:00"
+updated_at = "2026-12-19T03:41:26+00:00"
+storage_kind = "literal"
+note = "Compiler literal \"kampf/schiessen_pistole\" including NUL; complete 24-byte native extent. No separate C global allocation."
 
 ["GOLDTL.0x0068cd3c"]
 type = "char[21]"
@@ -46631,9 +46633,10 @@ type = "char[24]"
 name = "str_kampf_schiessen_pistole"
 size = 24
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T03:41:30+00:00"
+storage_kind = "literal"
+note = "Compiler literal \"kampf/schiessen_pistole\" including NUL; complete 24-byte native extent. No separate C global allocation."
 
 ["GOLD.0x0060dfb4".verification]
 status = "DISPLACED"
@@ -57723,7 +57726,9 @@ name = "str_kampf_schiessen_pistole"
 size = 24
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:42+00:00"
+updated_at = "2026-12-19T03:41:34+00:00"
+storage_kind = "literal"
+note = "Compiler literal \"kampf/schiessen_pistole\" including NUL; complete 24-byte native extent. No separate C global allocation."
 
 ["GOLDDETL.0x0063736c"]
 type = "char[21]"

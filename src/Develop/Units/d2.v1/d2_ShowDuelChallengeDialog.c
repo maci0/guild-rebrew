@@ -28,7 +28,7 @@ extern unsigned short g_6f25b8;
 extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
-extern unsigned short g_770aec;
+extern short g_770aec;
 extern unsigned char g_770b80[];
 #define DUEL_ENTITY_RECORD(idx) (g_770b80 + (idx) * 0x21c)
 

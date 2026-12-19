@@ -41,7 +41,7 @@ extern char gm_EntityIdField[];
 extern int gm_CurrentYear;
 extern unsigned short gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
-extern unsigned short gm_GameTimeTailWord;
+extern short gm_GameTimeTailWord;
 extern int g_1440510;
 
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);

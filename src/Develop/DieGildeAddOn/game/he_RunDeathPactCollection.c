@@ -1,4 +1,4 @@
-extern char g_773d75;
+extern unsigned char g_773d75;
 
 char* gm_LookupEntityRecordById(int id);
 int gm_GetSeasonTreasury(char* entity, char season);

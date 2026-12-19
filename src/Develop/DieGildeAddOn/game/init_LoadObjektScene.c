@@ -41,8 +41,9 @@ void ReportClientMessage(const char*);
 void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
-extern char ch_WalkPathState[];
-#define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
+struct path_421350;
+extern struct path_421350 ch_WalkPathState;
+#define OBJ_SCENE_CHARACTER_END ((int) &ch_WalkPathState)
 
 void init_LoadObjektScene(int objectTypeIndex)
 {
@@ -188,8 +189,9 @@ void ReportClientMessage(const char*);
 void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
-extern char ch_WalkPathState[];
-#define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
+struct path_421350;
+extern struct path_421350 ch_WalkPathState;
+#define OBJ_SCENE_CHARACTER_END ((int) &ch_WalkPathState)
 
 /* ADDRESS: GOLDTL 0x00510c90 */
 /* ADDRESS: GOLDDETL 0x004fb960 */

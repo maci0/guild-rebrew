@@ -7,12 +7,12 @@ extern int g_6f2f78;
 extern int g_770ae0;
 extern int g_770ae4;
 extern int g_770ae8;
-extern unsigned short g_770aec;
+extern short g_770aec;
 extern unsigned short g_770b80;
 extern unsigned char g_770b82;
 extern int g_770b84;
 extern int g_770cf8;
-extern char g_6f1bc5;
+extern unsigned char g_6f1bc5;
 
 int gm_GetElapsedMinutes(void*, void*);
 void* gm_QueryEntities(int, int, int);

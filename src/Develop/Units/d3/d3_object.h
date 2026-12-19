@@ -737,7 +737,7 @@ extern float d3_CameraMaxPitch;
 extern float d3_CameraMinHeight;
 extern float d3_CameraMinPitch;
 extern int d3_CameraPanActive;
-extern char d3_CameraPanSpeedScale[];
+extern float d3_CameraPanSpeedScale;
 extern float d3_CameraPitchFraction;
 extern float d3_CameraTargetRotY;
 extern unsigned int d3_CapsMaxTextureDim;

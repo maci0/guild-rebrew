@@ -19,7 +19,7 @@ struct MouseDevice {
 
 extern MouseDevice* g_1467360;
 extern void* g_146735c;
-extern int g_1467380;
+extern short g_1467380;
 extern short g_1467382;
 extern int g_14673a8;
 extern short g_14673e0, g_14673e2, g_14673e4;

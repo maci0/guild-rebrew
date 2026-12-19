@@ -5,7 +5,7 @@
 extern char g_9b8f44[];
 extern char g_1043378[];
 extern char g_9b4bc4[];
-extern char d3_CameraPanSpeedScale[];
+extern float d3_CameraPanSpeedScale;
 extern char cut_CameraUpdateEnabled[];
 extern char str_empty[];
 /* clang-format off */

@@ -1,7 +1,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern char g_85a0a2[];
+extern unsigned char g_85a0a2[];
 extern char gm_SlotTableKindView[];
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 

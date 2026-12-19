@@ -1,4 +1,4 @@
-extern int d2_RenderToSurface;
+extern void* d2_RenderToSurface;
 extern char d3_Direct3DDevice8[];
 extern int d3_RenderPixelFormat;
 

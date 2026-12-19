@@ -74,7 +74,7 @@ float gm_RandomFloat01(void);
 typedef struct Master47de Master47de;
 
 extern char gm_SlotTableKindView[];
-extern char g_entity_base[];
+extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x470360: paired native operands (D18) */
 #define ADDR_7F4E05 0x79cea5
 #define ADDR_85A205 0x8022a5

@@ -2,17 +2,17 @@ void d3_ShutdownShadowSystem(void);
 extern char d3_GoldInitialized;
 extern unsigned char g_63345c;
 extern unsigned int g_633dc4;
-extern char* g_633448;
+extern void* g_633448;
 extern int g_633444;
 extern char g_fd7c20;
 extern char g_fe7420;
 extern char* d3_ObjectListHead;
 extern char g_fc2700;
 extern char* g_fb98f4;
-extern char g_fb9280;
+extern char g_fb9280[];
 extern int g_6338c4;
 extern char* g_633738;
-extern char* g_633dd4;
+extern void* g_633dd4;
 extern char* g_5fb5b0;
 extern char* g_fc2ffc;
 extern char g_fc4a40;
@@ -52,9 +52,9 @@ void d3_Shutdown(void)
 	}
 	d3_GoldInitialized = 0;
 	saved = g_633444;
-	(*(int**) (g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
-	(*(int**) (g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
-	d3_DisposeObject(g_633448);
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x3f] = (g_633dc4 >> 4) * 25;
+	(*(int**) ((char*) g_633448 + 0x1ec))[0x40] = g_633dc4 * 2;
+	d3_DisposeObject((char*) g_633448);
 	g_633448 = 0;
 	i = 0;
 	context = &g_fd7c20;
@@ -65,7 +65,7 @@ void d3_Shutdown(void)
 				d3_DisposeObject(temp);
 			}
 			g_6338c4 = 0;
-			while ((temp = g_fb98f4) != &g_fb9280) {
+			while ((temp = g_fb98f4) != g_fb9280) {
 				d3_DestroyEffect(temp);
 			}
 			temp = g_633738;

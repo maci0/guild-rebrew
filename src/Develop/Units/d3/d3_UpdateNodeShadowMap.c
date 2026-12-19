@@ -10,7 +10,7 @@ extern int d3_CurrentTick;
 extern char d3_ShadowFormatFlag[];
 extern float d3_UnitAxisVectors[3];
 extern int d3_CurrentFloor;
-extern char* g_633448;
+extern void* g_633448;
 extern unsigned int g_633dc4;
 
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;
@@ -458,7 +458,7 @@ void d3_RenderObjectShadowMap(
 );
 char d3_SubmitShadowDecal(D3_SHADOW_MAP_ITEM* rec, int floor);
 extern unsigned int g_633dc4;
-extern char* g_633448;
+extern void* g_633448;
 #else
 D3_SHADOW_MAP_TEX* d3_LoadOrReuseTexture(
 	char* name,
