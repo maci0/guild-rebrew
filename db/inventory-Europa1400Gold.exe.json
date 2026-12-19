@@ -34443,8 +34443,31 @@
   },
   {
     "va": 6154378,
-    "size": 40,
-    "name": "fcn.005de88a"
+    "size": 10,
+    "name": "fcn.005de88a",
+    "extent_history": [
+      {
+        "old_size": 40,
+        "new_size": 10,
+        "reason": "native tail-call thunk is 10 bytes: jmp at 0x5de88f, next function starts 0x5de894; inventory size 40 included the following fprem helper",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T09:54:43.767355+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6154388,
+    "size": 30,
+    "name": "fcn.005de894",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 30,
+        "reason": "native fprem helper is 30 bytes: ret at 0x5de8b1, int3 pad, next inventory row 0x5de8c0; absent after 0x5de88a extent repair",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T09:54:50.241610+00:00"
+      }
+    ]
   },
   {
     "va": 6154432,
@@ -34739,7 +34762,7 @@
   },
   {
     "va": 6161028,
-    "size": 9,
+    "size": 183,
     "name": "fcn.005e0284",
     "extent_history": [
       {
@@ -34748,13 +34771,21 @@
         "reason": "asm object split at its external symbols: each piece is one LIBCMT/LIBC function placed by masked exact byte match (.scratch/libcov/place.py)",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-11-21T08:36:06.260299+00:00"
+      },
+      {
+        "old_size": 9,
+        "new_size": 183,
+        "reason": "LIBC acos.obj _acos is 183 bytes at 0x5e0284; inventory split the lea/call prefix (9) from the interior body at 0x5e028d (174)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T10:05:10.199224+00:00",
+        "merged": {
+          "va": 6161037,
+          "size": 174,
+          "name": "fcn.005e028d",
+          "extent_history": []
+        }
       }
     ]
-  },
-  {
-    "va": 6161037,
-    "size": 174,
-    "name": "fcn.005e028d"
   },
   {
     "va": 6161211,
@@ -35032,13 +35063,23 @@
   },
   {
     "va": 6167988,
-    "size": 58,
-    "name": "fcn.005e1db4"
-  },
-  {
-    "va": 6168046,
-    "size": 311,
-    "name": "fcn.005e1dee"
+    "size": 369,
+    "name": "fcn.005e1db4",
+    "extent_history": [
+      {
+        "old_size": 58,
+        "new_size": 369,
+        "reason": "LIBC 87cdisp.obj __ctrandisp2 is 369 bytes at 0x5e1db4; inventory split the body at interior row 0x5e1dee (58+311)",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T10:06:27.253365+00:00",
+        "merged": {
+          "va": 6168046,
+          "size": 311,
+          "name": "fcn.005e1dee",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6168357,

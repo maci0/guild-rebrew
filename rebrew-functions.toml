@@ -298594,8 +298594,9 @@ file = "src/library_libcmt.h"
 symbol = "_strstr"
 kind = "LIBRARY"
 name = "strstr"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:08:46+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-19T09:57:26+00:00"
+size = 128
 
 [["GOLDTL.0x0064d470".status_history]]
 old_status = "EXACT"
@@ -298739,8 +298740,9 @@ file = "src/library_libcmt.h"
 symbol = "__CIpow"
 kind = "LIBRARY"
 name = "CIpow"
-updated_by = "rehome"
-updated_at = "2026-11-21T19:08:46+00:00"
+updated_by = "fix-sizes"
+updated_at = "2026-12-19T10:01:31+00:00"
+size = 25
 
 [["GOLDTL.0x0064dc80".status_history]]
 old_status = "EXACT"
@@ -308938,18 +308940,37 @@ new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:39.447212+00:00"
 updated_by = ""
 ["GOLDTL.0x0065cf66"]
-file = "src/library_libcmt.h"
-symbol = "_mbstowcs"
-kind = "LIBRARY"
-name = "mbstowcs"
 updated_by = "rehome"
-updated_at = "2026-11-21T19:08:46+00:00"
+updated_at = "2026-12-19T09:38:06+00:00"
+size = 93
+file = "src/library_libcmt.h"
+symbol = "_mbtowc"
+name = "mbtowc"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0065cf66".status_history]]
 old_status = "EXACT"
 new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:39.447212+00:00"
 updated_by = ""
+
+[["GOLDTL.0x0065cf66".binding_history]]
+action = "rebind"
+reason = "LIBCMT mbtowc.obj _mbtowc: whole-body match; callee __mbtowc_lk at 0x65cfc3 supports _mbtowc and contradicts stored _mbstowcs and alias _wcstombs"
+changed_at = "2026-12-19T09:38:06.193157+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065cf66".binding_history.previous]
+file = "src/library_libcmt.h"
+symbol = "_mbstowcs"
+kind = "LIBRARY"
+name = "mbstowcs"
+
+["GOLDTL.0x0065cf66".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_mbtowc"
+name = "mbtowc"
+kind = "LIBRARY"
 ["GOLDTL.0x0065cfc3"]
 file = "src/library_libcmt.h"
 symbol = "__mbtowc_lk"
@@ -308992,12 +309013,12 @@ changed_at = "2026-10-04T06:16:39.447212+00:00"
 updated_by = ""
 ["GOLDTL.0x0065d146"]
 size = 23
-file = "src/library_libcmt.h"
-symbol = "__spawnv"
-name = "_spawnv"
-kind = "LIBRARY"
 updated_by = "rehome"
-updated_at = "2026-11-21T18:28:59+00:00"
+updated_at = "2026-12-19T09:40:43+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0065d146".status_history]]
 old_status = "EXACT"
@@ -309021,6 +309042,25 @@ name = "strtol"
 file = "src/library_libcmt.h"
 symbol = "__spawnv"
 name = "_spawnv"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0065d146".binding_history]]
+action = "rebind"
+reason = "LIBCMT strtol.obj _strtol: whole-body match; callee _strtoxl at 0x65d15d supports _strtol and contradicts stored __spawnv plus _wcstol and spawn aliases. GOLDTL map selects LIBCMT:strtol.obj _strtol"
+changed_at = "2026-12-19T09:40:43.220676+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0065d146".binding_history.previous]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "__spawnv"
+name = "_spawnv"
+kind = "LIBRARY"
+
+["GOLDTL.0x0065d146".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
 kind = "LIBRARY"
 ["GOLDTL.0x0065d15d"]
 file = "src/library_libcmt.h"
@@ -627246,18 +627286,37 @@ changed_at = "2026-10-04T06:16:38.081141+00:00"
 updated_by = ""
 ["SERVER.0x10020fe1"]
 size = 23
-file = "src/library_libcmt.h"
-symbol = "call_with_zero"
-kind = "LIBRARY"
-name = "call_with_zero"
 updated_by = "rehome"
-updated_at = "2026-11-21T19:00:26+00:00"
+updated_at = "2026-12-19T09:41:17+00:00"
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
+kind = "LIBRARY"
 
 [["SERVER.0x10020fe1".status_history]]
 old_status = "EXACT"
 new_status = "UNKNOWN"
 changed_at = "2026-10-04T06:16:38.081141+00:00"
 updated_by = ""
+
+[["SERVER.0x10020fe1".binding_history]]
+action = "rebind"
+reason = "LIBCMT strtol.obj _strtol: whole-body match; callee _strtoxl at 0x10020ff8 supports _strtol and contradicts stored call_with_zero plus _wcstol and spawn aliases"
+changed_at = "2026-12-19T09:41:17.479514+00:00"
+counterpart_va = 0
+
+["SERVER.0x10020fe1".binding_history.previous]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "call_with_zero"
+kind = "LIBRARY"
+name = "call_with_zero"
+
+["SERVER.0x10020fe1".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
+kind = "LIBRARY"
 ["SERVER.0x10020ff8"]
 size = 517
 file = "src/library_libcmt.h"
@@ -641149,30 +641208,13 @@ symbol = "?init_D3DXVec3Project@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@P
 name = "init_D3DXVec3Project_YGPAUD3DXVECTOR3_PAU1_PBU1_PBU_D3DVIEWPORT8_PBUD3DXMATRIX_33_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0064d4fa"]
-size = 40
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:27+00:00"
-file = "src/library_d3dx8.h"
+size = 10
+updated_by = "rehome"
+updated_at = "2026-12-19T09:57:02+00:00"
+file = "src/library_libcmt.h"
+symbol = "__CIfmod"
+name = "_CIfmod"
 kind = "LIBRARY"
-name = "DispatchFloatRemainder"
-symbol = "DispatchFloatRemainder"
-
-["GOLDTL.0x0064d4fa".verification]
-source_hash = "7c48ca7e73704f1d7b305485063f40196c18b49079bfc9cc9c5a06a129b5981f"
-reference_hash = "a43577c40ac3807687ec23bae227e0b38dd00bd8be67d276903a5c70c0875c30"
-reference_size = "40"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x64d4fa"
-context_hash = ""
-defines = "[]"
-input_hash = "3fa9d838d48a43ed78731251ccc5d400dbf1ec76ee5ffb2f8aca4d04185688c7"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T19:01:53+00:00"
 
 [["GOLDTL.0x0064d4fa".binding_history]]
 action = "retire"
@@ -641208,6 +641250,7 @@ measured_at = "2026-10-23T19:01:53+00:00"
 
 ["GOLDTL.0x0064d4fa".binding_history.replacement]
 
+
 [["GOLDTL.0x0064d4fa".binding_history]]
 action = "rebind"
 reason = "0x0064d4fa lies in the declared D3DX8 external range 0x5e0000-0x64ffff (linker-supplied band). No configured archive member matches these bytes, so the build provider is unresolved; recorded as LIBRARY without provider attribution. Band evidence: 0x0064d4fa    40 kernel32-import-thunk      import thunk/IAT stub"
@@ -641239,6 +641282,42 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "fcn_0064d4fa"
 symbol = "fcn_0064d4fa"
+
+[["GOLDTL.0x0064d4fa".binding_history]]
+action = "rebind"
+reason = "87fmod.obj __CIfmod: 10-byte thunk jmps to __cintrindisp2; follows _fmod layout and precedes fFMOD"
+changed_at = "2026-12-19T09:57:02.414507+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064d4fa".binding_history.previous]
+size = 10
+file = "src/library_d3dx8.h"
+kind = "LIBRARY"
+name = "DispatchFloatRemainder"
+symbol = "DispatchFloatRemainder"
+
+["GOLDTL.0x0064d4fa".binding_history.previous.verification]
+source_hash = "7c48ca7e73704f1d7b305485063f40196c18b49079bfc9cc9c5a06a129b5981f"
+reference_hash = "a43577c40ac3807687ec23bae227e0b38dd00bd8be67d276903a5c70c0875c30"
+reference_size = "40"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x64d4fa"
+context_hash = ""
+defines = "[]"
+input_hash = "3fa9d838d48a43ed78731251ccc5d400dbf1ec76ee5ffb2f8aca4d04185688c7"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T19:01:53+00:00"
+
+["GOLDTL.0x0064d4fa".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "__CIfmod"
+name = "_CIfmod"
+kind = "LIBRARY"
 ["GOLDTL.0x0064de75"]
 size = 40
 updated_by = "rehome"
@@ -667671,12 +667750,8 @@ changed_at = "2026-11-16T11:34:16.251170+00:00"
 updated_by = "test"
 ["GOLDTL.0x0064dca2"]
 size = 507
-updated_by = "rename"
-updated_at = "2026-12-02T03:03:28+00:00"
-file = "src/library_d3dx8.h"
-kind = "LIBRARY"
-name = "DispatchFloatingPointOperation"
-symbol = "DispatchFloatingPointOperation"
+updated_by = "rehome"
+updated_at = "2026-12-19T10:02:07+00:00"
 
 ["GOLDTL.0x0064dca2".verification]
 source_hash = "314a9ebacac95c4cc6163fdf29b197675443a4563b446d4cbc2dcb2675357df0"
@@ -667729,6 +667804,7 @@ measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x0064dca2".binding_history.replacement]
 
+
 [["GOLDTL.0x0064dca2".binding_history]]
 action = "rebind"
 reason = "0x0064dca2 lies in the declared D3DX8 external range 0x5e0000-0x64ffff (linker-supplied band). No configured archive member matches these bytes, so the build provider is unresolved; recorded as LIBRARY without provider attribution. Band evidence: 0x0064dca2   467 kernel32-import-thunk      import thunk/IAT stub"
@@ -667760,6 +667836,38 @@ file = "src/library_d3dx8.h"
 kind = "LIBRARY"
 name = "fcn_0064dca2"
 symbol = "fcn_0064dca2"
+
+[["GOLDTL.0x0064dca2".binding_history]]
+action = "retire"
+reason = "0x64dca2 is _pow+9 inside LIBCMT _pow at 0x64dc99, not a function start. DispatchFloatingPointOperation is absent from d3dx8.lib and the bytes do not match that archive; the inventory row was retired"
+changed_at = "2026-12-19T10:02:07.381376+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0064dca2".binding_history.previous]
+size = 507
+file = "src/library_d3dx8.h"
+kind = "LIBRARY"
+name = "DispatchFloatingPointOperation"
+symbol = "DispatchFloatingPointOperation"
+
+["GOLDTL.0x0064dca2".binding_history.previous.verification]
+source_hash = "314a9ebacac95c4cc6163fdf29b197675443a4563b446d4cbc2dcb2675357df0"
+reference_hash = "c2cf7dfeaec213ef68619b2c974f6d91e2da118804b0e88af73216dad62da5a5"
+reference_size = "467"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x64dca2"
+context_hash = ""
+defines = "[]"
+input_hash = "9fb3fd1d11265e730a2f0371326b2bdf75cac83237746a29c5023329fb1c8b99"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x0064dca2".binding_history.replacement]
 ["GOLDTL.0x004fd0a0"]
 size = 469
 file = "src/Develop/DieGildeAddOn/game/gm_RefreshEntityChainStats.c"
@@ -705667,10 +705775,10 @@ kind = "LIBRARY"
 ["GOLD.0x005e8a0d"]
 size = 23
 updated_by = "rehome"
-updated_at = "2026-11-21T06:00:08+00:00"
+updated_at = "2026-12-19T09:41:00+00:00"
 file = "src/library_libc.h"
-symbol = "__spawnv"
-name = "_spawnv"
+symbol = "_strtol"
+name = "strtol"
 kind = "LIBRARY"
 
 [["GOLD.0x005e8a0d".binding_history]]
@@ -705707,6 +705815,7 @@ measured_at = "2026-10-22T21:55:19+00:00"
 
 ["GOLD.0x005e8a0d".binding_history.replacement]
 
+
 [["GOLD.0x005e8a0d".binding_history]]
 action = "rebind"
 reason = "LIBCMT 6.0 SP5 spawnv.obj __spawnv: unique masked byte match of the object section at 0x5e8a0d"
@@ -705737,6 +705846,25 @@ measured_at = "2026-10-22T21:55:19+00:00"
 file = "src/library_libc.h"
 symbol = "__spawnv"
 name = "_spawnv"
+kind = "LIBRARY"
+
+[["GOLD.0x005e8a0d".binding_history]]
+action = "rebind"
+reason = "LIBC strtol.obj _strtol: whole-body match; callee _strtoxl at 0x5e8a24 supports _strtol and contradicts stored __spawnv plus _wcstol and spawn aliases. GOLD map selects LIBC:strtol.obj _strtol"
+changed_at = "2026-12-19T09:41:00.760212+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e8a0d".binding_history.previous]
+size = 23
+file = "src/library_libc.h"
+symbol = "__spawnv"
+name = "_spawnv"
+kind = "LIBRARY"
+
+["GOLD.0x005e8a0d".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_strtol"
+name = "strtol"
 kind = "LIBRARY"
 ["GOLD.0x005e661c"]
 size = 25
@@ -705963,25 +706091,12 @@ symbol = "_fcn_0044e2c0"
 kind = "FUNCTION"
 ["GOLD.0x005e0270"]
 size = 20
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:36:25+00:00"
-
-["GOLD.0x005e0270".verification]
-source_hash = "a2d7f5306392e1640059608a90ccb69f1b5159ba9ca1a17fe0f405645d1aaa49"
-reference_hash = "cc06d0bc12378f25537c2c7414b0f4aaca8e7cf96216cb3242cb079eb40558ac"
-reference_size = "29"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5e0270"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "7c24952d6d0b47052a485c8032774356262d3a40cfc12959275b4732b2debf6e"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-22T22:19:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-19T10:05:32+00:00"
+file = "src/library_libc.h"
+symbol = "__CIacos"
+name = "_CIacos"
+kind = "LIBRARY"
 
 [["GOLD.0x005e0270".binding_history]]
 action = "retire"
@@ -706016,6 +706131,38 @@ writer = "test"
 measured_at = "2026-10-22T22:19:08+00:00"
 
 ["GOLD.0x005e0270".binding_history.replacement]
+
+[["GOLD.0x005e0270".binding_history]]
+action = "rebind"
+reason = "LIBC acos.obj __CIacos: 20-byte thunk at 0x5e0270 calls the check helper then _acos+9 at 0x5e028d; _acos is uniquely matched at 0x5e0284. Masked CI thunks alias, and the following _acos body selects __CIacos"
+changed_at = "2026-12-19T10:05:32.413342+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e0270".binding_history.previous]
+size = 20
+
+["GOLD.0x005e0270".binding_history.previous.verification]
+source_hash = "a2d7f5306392e1640059608a90ccb69f1b5159ba9ca1a17fe0f405645d1aaa49"
+reference_hash = "cc06d0bc12378f25537c2c7414b0f4aaca8e7cf96216cb3242cb079eb40558ac"
+reference_size = "29"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e0270"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "7c24952d6d0b47052a485c8032774356262d3a40cfc12959275b4732b2debf6e"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-22T22:19:08+00:00"
+
+["GOLD.0x005e0270".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__CIacos"
+name = "_CIacos"
+kind = "LIBRARY"
 ["GOLD.0x004e3230"]
 size = 17
 updated_by = "rehome"
@@ -712782,9 +712929,9 @@ name = "gm_CollectCardGameAnte"
 symbol = "_gm_CollectCardGameAnte"
 kind = "FUNCTION"
 ["GOLD.0x005e1db4"]
-size = 58
-updated_by = "rehome"
-updated_at = "2026-10-23T17:18:27+00:00"
+size = 369
+updated_by = "fix-sizes"
+updated_at = "2026-12-19T10:06:29+00:00"
 file = "src/library_libc.h"
 symbol = "__ctrandisp2"
 name = "ctrandisp2"
@@ -901519,26 +901666,13 @@ symbol = "__amsg_exit"
 name = "_amsg_exit"
 kind = "LIBRARY"
 ["GOLD.0x005de88a"]
-size = 40
+size = 10
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005de88a".verification]
-source_hash = "213bef6bfbcfe91979233edb7f32193332926ab9767f480a3acab5eab1c74011"
-reference_hash = "a22a9481363e5664147754dae07b9b19d374ea0065a29fd54f9d7dd4666a9053"
-reference_size = "40"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5de88a"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "090c0a78d49b04ca13ec6422947a10fe8ea7d2c9283dbaa6ed49f27a9500141e"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T09:57:20+00:00"
+updated_at = "2026-12-19T10:00:23+00:00"
+file = "src/library_libc.h"
+symbol = "__CIfmod"
+name = "_CIfmod"
+kind = "LIBRARY"
 
 [["GOLD.0x005de88a".binding_history]]
 action = "retire"
@@ -901573,6 +901707,38 @@ writer = "test"
 measured_at = "2026-10-23T09:57:20+00:00"
 
 ["GOLD.0x005de88a".binding_history.replacement]
+
+[["GOLD.0x005de88a".binding_history]]
+action = "rebind"
+reason = "LIBC 6.0 SP5 87fmod.obj __CIfmod: 10-byte thunk mov edx,__OP_FMODjmptab at 0x62e110, jmp __cintrindisp2 at 0x5e1d40; previous row 0x5de880 is _fmod and next row 0x5de894 is fFMOD; stock _fmod and __CIfmod share the masked thunk shape so the jmp target selects __CIfmod"
+changed_at = "2026-12-19T10:00:23.209385+00:00"
+counterpart_va = 0
+
+["GOLD.0x005de88a".binding_history.previous]
+size = 10
+
+["GOLD.0x005de88a".binding_history.previous.verification]
+source_hash = "213bef6bfbcfe91979233edb7f32193332926ab9767f480a3acab5eab1c74011"
+reference_hash = "a22a9481363e5664147754dae07b9b19d374ea0065a29fd54f9d7dd4666a9053"
+reference_size = "40"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5de88a"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "090c0a78d49b04ca13ec6422947a10fe8ea7d2c9283dbaa6ed49f27a9500141e"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T09:57:20+00:00"
+
+["GOLD.0x005de88a".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__CIfmod"
+name = "_CIfmod"
+kind = "LIBRARY"
 ["GOLD.0x005e1951"]
 size = 53
 updated_by = "rehome"
@@ -948281,13 +948447,11 @@ kind = "LIBRARY"
 ["GOLD.0x005de880"]
 size = 10
 updated_by = "rehome"
-updated_at = "2026-12-08T05:46:03+00:00"
-file = "src/Develop/Unassigned/d2_GetSceneResourceByFixedId.c"
-name = "d2_GetSceneResourceByFixedId"
-symbol = "@d2_GetSceneResourceByFixedId@8"
-kind = "FUNCTION"
-status = "RELOC"
-similarity = 50.0
+updated_at = "2026-12-19T09:59:54+00:00"
+file = "src/library_libc.h"
+symbol = "_fmod"
+name = "fmod"
+kind = "LIBRARY"
 
 [["GOLD.0x005de880".binding_history]]
 action = "rebind"
@@ -948304,7 +948468,23 @@ name = "fcn_005de880"
 symbol = "@fcn_005de880@8"
 kind = "FUNCTION"
 
-["GOLD.0x005de880".verification]
+
+[["GOLD.0x005de880".binding_history]]
+action = "rebind"
+reason = "LIBC 6.0 SP5 87fmod.obj _fmod: 10-byte thunk mov edx,__OP_FMODjmptab at 0x62e110, jmp __ctrandisp2 at 0x5e1db4; next rows are the __CIfmod thunk and fFMOD. The game claim d2_GetSceneResourceByFixedId is a reconstruction of this thunk"
+changed_at = "2026-12-19T09:59:54.253938+00:00"
+counterpart_va = 0
+
+["GOLD.0x005de880".binding_history.previous]
+size = 10
+file = "src/Develop/Unassigned/d2_GetSceneResourceByFixedId.c"
+name = "d2_GetSceneResourceByFixedId"
+symbol = "@d2_GetSceneResourceByFixedId@8"
+kind = "FUNCTION"
+status = "RELOC"
+similarity = 50.0
+
+["GOLD.0x005de880".binding_history.previous.verification]
 source_hash = "19dcfaea2dd8e7afd9a4d734932355fca61211f549cda45de21440bb5198c160"
 reference_hash = "2b926031220e76bfb05662ad5eb8c7221ffd8a7ea96a2bf852f4994e682992e3"
 reference_size = "10"
@@ -948325,6 +948505,12 @@ similarity = 50.0
 writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:56:33+00:00"
+
+["GOLD.0x005de880".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_fmod"
+name = "fmod"
+kind = "LIBRARY"
 ["GOLD.0x005e0c63"]
 size = 47
 updated_by = "fix-sizes"
@@ -948630,10 +948816,28 @@ symbol = "___from_strstr_to_strchr"
 name = "__from_strstr_to_strchr"
 kind = "LIBRARY"
 ["GOLD.0x005e0284"]
-size = 9
-updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:36:32+00:00"
+size = 183
+updated_by = "rehome"
+updated_at = "2026-12-19T10:05:21+00:00"
+file = "src/library_libc.h"
+symbol = "_acos"
+name = "acos"
+kind = "LIBRARY"
 
+[["GOLD.0x005e0284".binding_history]]
+action = "rebind"
+reason = "unique LIBC 6.0 SP5 acos.obj _acos: whole-body match at 0x5e0284 size 183"
+changed_at = "2026-12-19T10:05:21.520569+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e0284".binding_history.previous]
+size = 183
+
+["GOLD.0x005e0284".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_acos"
+name = "acos"
+kind = "LIBRARY"
 ["GOLD.0x005e2083"]
 size = 5
 updated_by = "fix-sizes"
@@ -1146313,9 +1146517,27 @@ name = "strstr"
 kind = "LIBRARY"
 ["GOLDDETL.0x006058e0"]
 size = 10
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:33:46+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-19T09:59:19+00:00"
+file = "src/library_libcmt.h"
+symbol = "_fmod"
+name = "fmod"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x006058e0".binding_history]]
+action = "rebind"
+reason = "LIBCMT 6.0 SP5 87fmod.obj _fmod: 10-byte thunk mov edx,__OP_FMODjmptab at 0x65bca0, jmp __ctrandisp2 at 0x60a06b; next row 0x6058ea is the following __CIfmod thunk; stock _fmod and __CIfmod share the masked thunk shape so the jmp target selects _fmod"
+changed_at = "2026-12-19T09:59:19.660543+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x006058e0".binding_history.previous]
+size = 10
+
+["GOLDDETL.0x006058e0".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_fmod"
+name = "fmod"
+kind = "LIBRARY"
 ["GOLDDETL.0x00606b60"]
 size = 6
 updated_by = "fix-sizes"
@@ -1146393,10 +1146615,28 @@ symbol = "_fputc"
 name = "fputc"
 kind = "LIBRARY"
 ["GOLDDETL.0x00607c9c"]
-size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:35:41+00:00"
+size = 207
+updated_by = "rehome"
+updated_at = "2026-12-19T09:50:08+00:00"
+file = "src/library_libcmt.h"
+symbol = "_floor"
+name = "floor"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x00607c9c".binding_history]]
+action = "rebind"
+reason = "LIBCMT stock floor.obj _floor: unique whole-body match of 207-byte body at 0x607c9c; callees __ctrlfp and __except1 supported"
+changed_at = "2026-12-19T09:50:08.500972+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x00607c9c".binding_history.previous]
+size = 207
+
+["GOLDDETL.0x00607c9c".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_floor"
+name = "floor"
+kind = "LIBRARY"
 ["GOLDDETL.0x006089b8"]
 size = 32
 updated_by = "rehome"
@@ -1154543,3 +1154783,291 @@ size = 6
 object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
 section = 154
 name = ".text"
+
+["GOLDDETL.0x00611c1a"]
+size = 93
+file = "src/library_libcmt.h"
+symbol = "_mbtowc"
+name = "mbtowc"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:36:59+00:00"
+
+["GOLDDETL.0x00609dfb"]
+size = 84
+file = "src/library_libcmt.h"
+symbol = "__mtinit"
+name = "_mtinit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:37:40+00:00"
+
+["GOLDDETL.0x006104ad"]
+size = 86
+file = "src/library_libcmt.h"
+symbol = "?_inconsistency@@YAXXZ"
+name = "inconsistency_YAXXZ"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:38:30+00:00"
+
+["GOLDDETL.0x00609e62"]
+size = 103
+file = "src/library_libcmt.h"
+symbol = "__getptd"
+name = "_getptd"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:38:50+00:00"
+
+["GOLDDETL.0x0060c29c"]
+size = 101
+file = "src/library_libcmt.h"
+symbol = "__d_inttype"
+name = "_d_inttype"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:39:10+00:00"
+
+["GOLDDETL.0x00611dcd"]
+size = 23
+file = "src/library_libcmt.h"
+symbol = "_strtol"
+name = "strtol"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:40:27+00:00"
+
+["GOLDDETL.0x00609de6"]
+size = 21
+file = "src/library_libcmt.h"
+symbol = "__unlock"
+name = "_unlock"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:43:11+00:00"
+
+["GOLDDETL.0x00606a6b"]
+size = 17
+file = "src/library_libcmt.h"
+symbol = "__exit"
+name = "_exit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:43:50+00:00"
+
+["GOLDDETL.0x00608763"]
+size = 54
+file = "src/library_libcmt.h"
+symbol = "___CxxFrameHandler"
+name = "__CxxFrameHandler"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:44:10+00:00"
+
+["GOLDDETL.0x00608afc"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__controlfp"
+name = "_controlfp"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:44:28+00:00"
+
+["GOLDDETL.0x00608c2d"]
+size = 40
+file = "src/library_libcmt.h"
+symbol = "_isdigit"
+name = "isdigit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:44:48+00:00"
+
+["GOLDDETL.0x00608c55"]
+size = 40
+file = "src/library_libcmt.h"
+symbol = "_isspace"
+name = "isspace"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:45:05+00:00"
+
+["GOLDDETL.0x0060c491"]
+size = 93
+file = "src/library_libcmt.h"
+symbol = "__heap_init"
+name = "_heap_init"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:45:26+00:00"
+
+["GOLDDETL.0x006114df"]
+size = 105
+file = "src/library_libcmt.h"
+symbol = "__wctomb_lk"
+name = "_wctomb_lk"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:45:44+00:00"
+
+["GOLDDETL.0x00612984"]
+size = 17
+file = "src/library_libcmt.h"
+symbol = "__ismbblead"
+name = "_ismbblead"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:46:26+00:00"
+
+["GOLDDETL.0x00613695"]
+size = 124
+file = "src/library_libcmt.h"
+symbol = "___multtenpow12"
+name = "__multtenpow12"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:46:46+00:00"
+
+["GOLDDETL.0x00613711"]
+size = 293
+file = "src/library_libcmt.h"
+symbol = "__chsize_lk"
+name = "_chsize_lk"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:47:03+00:00"
+
+["GOLDDETL.0x006140b6"]
+size = 39
+file = "src/library_libcmt.h"
+symbol = "__getcwd"
+name = "_getcwd"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:47:29+00:00"
+
+["GOLDDETL.0x00608472"]
+size = 18
+file = "src/library_libcmt.h"
+symbol = "_atexit"
+name = "atexit"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:50:34+00:00"
+
+["GOLDDETL.0x006063ca"]
+size = 233
+file = "src/library_libcmt.h"
+symbol = "_free"
+name = "free"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:51:25+00:00"
+
+["GOLDDETL.0x006058f4"]
+size = 30
+file = "src/library_libcmt.h"
+symbol = "fFMOD"
+name = "fFMOD"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:51:47+00:00"
+
+["GOLD.0x005de894"]
+size = 30
+file = "src/library_libc.h"
+symbol = "fFMOD"
+name = "fFMOD"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:54:59+00:00"
+
+["GOLDTL.0x0064d504"]
+size = 30
+file = "src/library_libcmt.h"
+symbol = "fFMOD"
+name = "fFMOD"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:56:07+00:00"
+
+["GOLDTL.0x0064d4f0"]
+size = 10
+file = "src/library_libcmt.h"
+symbol = "_fmod"
+name = "fmod"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:57:38+00:00"
+
+["GOLDDETL.0x006058ea"]
+size = 10
+file = "src/library_libcmt.h"
+symbol = "__CIfmod"
+name = "_CIfmod"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T09:59:31+00:00"
+
+["GOLDTL.0x0064dc99"]
+size = 516
+file = "src/library_libcmt.h"
+symbol = "_pow"
+name = "pow"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:01:56+00:00"
+
+["GOLDDETL.0x00606089"]
+size = 516
+file = "src/library_libcmt.h"
+symbol = "_pow"
+name = "pow"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:02:49+00:00"
+
+["GOLDDETL.0x00606070"]
+size = 25
+file = "src/library_libcmt.h"
+symbol = "__CIpow"
+name = "_CIpow"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:03:09+00:00"
+
+["GOLDDETL.0x0060a06b"]
+size = 384
+file = "src/library_libcmt.h"
+symbol = "__ctrandisp2"
+name = "_ctrandisp2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:03:44+00:00"
+
+["GOLDDETL.0x006078b4"]
+size = 183
+file = "src/library_libcmt.h"
+symbol = "_acos"
+name = "acos"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:04:35+00:00"
+
+["GOLDDETL.0x006078a0"]
+size = 20
+file = "src/library_libcmt.h"
+symbol = "__CIacos"
+name = "_CIacos"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:04:47+00:00"
+
+["GOLDDETL.0x0061408a"]
+size = 44
+file = "src/library_libcmt.h"
+symbol = "__mkdir"
+name = "_mkdir"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T10:06:02+00:00"

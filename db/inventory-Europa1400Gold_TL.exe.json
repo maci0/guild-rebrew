@@ -120515,12 +120515,35 @@
   },
   {
     "va": 6607984,
-    "size": 138,
-    "name": "fcn.0064d470"
+    "size": 128,
+    "name": "fcn.0064d470",
+    "extent_history": [
+      {
+        "old_size": 138,
+        "new_size": 128,
+        "reason": "native _strstr body is 128 bytes: ret at 0x64d4ef, next function 0x64d4f0 _fmod; inventory size 138 included the _fmod thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T09:57:25.005183+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6608112,
+    "size": 10,
+    "name": "fcn.0064d4f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "native _fmod thunk is 10 bytes: jmp at 0x64d4f5 to __ctrandisp2 0x652f4b, next inventory row 0x64d4fa __CIfmod; absent from inventory",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T09:57:31.429562+00:00"
+      }
+    ]
   },
   {
     "va": 6608122,
-    "size": 40,
+    "size": 10,
     "name": "fcn.0064d4fa",
     "extent_history": [
       {
@@ -120536,6 +120559,27 @@
         "reason": "reviewed tail padding: trailing 0x90/0xCC runs after the last control-transfer instruction; 0x64d4fa 0xCCx14 0x64d522..0x64d52f, 0x64d701 0xCCx6 0x64d70a..0x64d70f, 0x64dc43 0xCCx9 0x64dc77..0x64dc7f, 0x657bf8 0xCCx13 0x657c13..0x657c1f, 0x657e51 0xCCx6 0x65802a..0x65802f, 0x65aa71 0xCCx12 0x65aa94..0x65aa9f, 0x65b4d9 0xCCx15 0x65b721..0x65b72f, 0x65b730 0xCCx12 0x65b7b4..0x65b7bf",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-02T21:45:51.883907+00:00"
+      },
+      {
+        "old_size": 40,
+        "new_size": 10,
+        "reason": "native tail-call thunk is 10 bytes: jmp at 0x64d4ff, next function starts 0x64d504; inventory size 40 included the following fprem helper. Current D3DX8 name DispatchFloatRemainder is not a d3dx8.lib symbol",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T09:55:43.985127+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6608132,
+    "size": 30,
+    "name": "fcn.0064d504",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 30,
+        "reason": "native fprem helper is 30 bytes: ret at 0x64d521, int3 pad, next inventory row 0x64d530; absent after 0x64d4fa extent repair",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T09:55:56.423307+00:00"
       }
     ]
   },
@@ -120672,41 +120716,29 @@
   },
   {
     "va": 6610048,
-    "size": 34,
-    "name": "fcn.0064dc80"
-  },
-  {
-    "va": 6610082,
-    "size": 507,
-    "name": "fcn.0064dca2",
+    "size": 25,
+    "name": "fcn.0064dc80",
     "extent_history": [
       {
-        "old_size": 467,
-        "new_size": 29385,
-        "reason": "Control-flow closure resize: a branch inside this entry targets code past its recorded end, so the boundary cut one function; the entry now spans the decoded closure and the swallowed row was retired in the paired repair.",
+        "old_size": 34,
+        "new_size": 25,
+        "reason": "LIBCMT pow.obj __CIpow is 25 bytes: ret at 0x64dc98; inventory size 34 includes the first 9 bytes of _pow",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-25T09:54:26.863102+00:00"
-      },
+        "changed_at": "2026-12-19T10:01:29.253877+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6610073,
+    "size": 516,
+    "name": "fcn.0064dc99",
+    "extent_history": [
       {
-        "old_size": 29385,
-        "new_size": 806,
-        "reason": "Split the over-merged import-thunk extent around two unowned interior gaps: the entry starts at 0x64dca2 and held 198 library rows plus two code fragments (0x64dfc8 18 bytes and the 0x64dfda continuation) that no row covers. Trim the head to the first fragment start and admit the fragment and the remainder as their own entries.",
+        "old_size": null,
+        "new_size": 516,
+        "reason": "LIBCMT pow.obj _pow is 516 bytes at 0x64dc99: lea/call entry, interior +9 at 0x64dca2 called from __CIpow, body ends at 0x64de9d before _calloc",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-25T09:55:28.601502+00:00"
-      },
-      {
-        "old_size": 806,
-        "new_size": 824,
-        "reason": "Control-flow closure resize after merging fall-through entries: an interior branch targets code past an interior ret, so the entry extends to its decoded closure and never past the next entry start.",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-10-25T10:09:06.742485+00:00"
-      },
-      {
-        "old_size": 824,
-        "new_size": 507,
-        "reason": "LIBCMT 6.0 SP5 objects placed by masked exact byte match of each COMDAT section (asm objects only into holes); extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place.py, plan.py)",
-        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
-        "changed_at": "2026-11-21T05:09:38.227140+00:00"
+        "changed_at": "2026-12-19T10:01:46.657957+00:00"
       }
     ]
   },

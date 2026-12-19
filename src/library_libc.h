@@ -10,6 +10,9 @@
 // GOLD 0x005de784 30 _rand
 // GOLD 0x005de7a2 82 _sprintf
 // GOLD 0x005de800 n/a _strstr
+// GOLD 0x005de880 10 _fmod
+// GOLD 0x005de88a 10 __CIfmod
+// GOLD 0x005de894 30 fFMOD
 // GOLD 0x005de8c0 n/a _strncpy
 // GOLD 0x005de9be 77 _atof
 // GOLD 0x005dea0b 45 __cinit
@@ -53,6 +56,8 @@
 // GOLD 0x005e0119 202 __findfirst
 // GOLD 0x005e01e3 31 __findclose
 // GOLD 0x005e0202 100 ___timet_from_ft
+// GOLD 0x005e0270 20 __CIacos
+// GOLD 0x005e0284 183 _acos
 // GOLD 0x005e033b 220 __fdopen
 // GOLD 0x005e0417 59 _fflush
 // GOLD 0x005e0452 92 __flush
@@ -96,7 +101,7 @@
 // GOLD 0x005e1c1d 277 __flsbuf
 // GOLD 0x005e1d40 n/a __cintrindisp2
 // GOLD 0x005e1d7e 54 __cintrindisp1
-// GOLD 0x005e1db4 58 __ctrandisp2
+// GOLD 0x005e1db4 369 __ctrandisp2
 // GOLD 0x005e1f25 44 __ctrandisp1
 // GOLD 0x005e1f51 60 __fload
 // GOLD 0x005e1f90 n/a __trandisp1
@@ -248,7 +253,7 @@
 // GOLD 0x005e8952 40 _isspace
 // GOLD 0x005e8980 n/a __allshl
 // GOLD 0x005e899f 110 _ungetc
-// GOLD 0x005e8a0d 23 __spawnv
+// GOLD 0x005e8a0d 23 _strtol
 // GOLD 0x005e8a24 520 _strtoxl
 // GOLD 0x005e8c2c 149 __alloc_osfhnd
 // GOLD 0x005e8cc1 119 __set_osfhnd

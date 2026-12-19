@@ -34417,8 +34417,17 @@
   },
   {
     "va": 6313438,
-    "size": 73,
-    "name": "fcn.006055de"
+    "size": 56,
+    "name": "fcn.006055de",
+    "extent_history": [
+      {
+        "old_size": 73,
+        "new_size": 56,
+        "reason": "native __cfltcvt_init body is 56 bytes: ret at 0x605615, int3 pad, next inventory row 0x605618 __ftol; inventory size 73 included padding and overlapped ftol. Twin GOLDTL 0x64d1df is 56-byte LIBCMT",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:41:31.474919+00:00"
+      }
+    ]
   },
   {
     "va": 6313496,
@@ -34532,8 +34541,31 @@
   },
   {
     "va": 6314218,
-    "size": 40,
-    "name": "fcn.006058ea"
+    "size": 10,
+    "name": "fcn.006058ea",
+    "extent_history": [
+      {
+        "old_size": 40,
+        "new_size": 10,
+        "reason": "native tail-call thunk is 10 bytes: jmp at 0x6058ef, next function starts 0x6058f4; inventory size 40 included the following fprem helper",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:51:32.978552+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6314228,
+    "size": 30,
+    "name": "fcn.006058f4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 30,
+        "reason": "native fprem helper is 30 bytes: ret at 0x605911, int3 pad, next inventory row 0x605920; absent after 0x6058ea extent repair",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:51:39.267685+00:00"
+      }
+    ]
   },
   {
     "va": 6314272,
@@ -34592,18 +34624,31 @@
   },
   {
     "va": 6316144,
-    "size": 34,
-    "name": "fcn.00606070"
+    "size": 25,
+    "name": "fcn.00606070",
+    "extent_history": [
+      {
+        "old_size": 34,
+        "new_size": 25,
+        "reason": "LIBCMT pow.obj __CIpow is 25 bytes: ret at 0x606088; inventory size 34 includes the first 9 bytes of _pow",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T10:02:37.336623+00:00"
+      }
+    ]
   },
   {
-    "va": 6316178,
-    "size": 467,
-    "name": "fcn.00606092"
-  },
-  {
-    "va": 6316645,
-    "size": 40,
-    "name": "fcn.00606265"
+    "va": 6316169,
+    "size": 516,
+    "name": "fcn.00606089",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 516,
+        "reason": "LIBCMT pow.obj _pow is 516 bytes at 0x606089: lea/call entry, interior +9 at 0x606092 called from __CIpow, body ends at 0x60628d",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T10:02:43.445302+00:00"
+      }
+    ]
   },
   {
     "va": 6316685,
@@ -34627,18 +34672,36 @@
   },
   {
     "va": 6317002,
-    "size": 106,
-    "name": "fcn.006063ca"
-  },
-  {
-    "va": 6317108,
-    "size": 88,
-    "name": "fcn.00606434"
-  },
-  {
-    "va": 6317196,
-    "size": 39,
-    "name": "fcn.0060648c"
+    "size": 233,
+    "name": "fcn.006063ca",
+    "extent_history": [
+      {
+        "old_size": 106,
+        "new_size": 194,
+        "reason": "native _free is one 233-byte body: ret at 0x6064b2, next row 0x6064b3 _malloc; inventory split EH unlock tails 0x606434 and 0x60648c. Twin GOLDTL 0x64dfda is 233-byte LIBCMT _free",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:51:17.655083+00:00",
+        "merged": {
+          "va": 6317108,
+          "size": 88,
+          "name": "fcn.00606434",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 194,
+        "new_size": 233,
+        "reason": "native _free is one 233-byte body: ret at 0x6064b2, next row 0x6064b3 _malloc; inventory split EH unlock tails 0x606434 and 0x60648c. Twin GOLDTL 0x64dfda is 233-byte LIBCMT _free",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:51:17.655083+00:00",
+        "merged": {
+          "va": 6317196,
+          "size": 39,
+          "name": "fcn.0060648c",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6317235,
@@ -34750,8 +34813,17 @@
   },
   {
     "va": 6318699,
-    "size": 47,
-    "name": "fcn.00606a6b"
+    "size": 17,
+    "name": "fcn.00606a6b",
+    "extent_history": [
+      {
+        "old_size": 47,
+        "new_size": 17,
+        "reason": "native body is 17 bytes: ret at 0x606a7b, next inventory row 0x606a7c; inventory size 47 ran past the ret into padding and the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:43:41.009915+00:00"
+      }
+    ]
   },
   {
     "va": 6318716,
@@ -34921,13 +34993,31 @@
   },
   {
     "va": 6322336,
-    "size": 29,
-    "name": "fcn.006078a0"
+    "size": 20,
+    "name": "fcn.006078a0",
+    "extent_history": [
+      {
+        "old_size": 29,
+        "new_size": 20,
+        "reason": "native CI math thunk is 20 bytes: ret at 0x6078b3, next function starts 0x6078b4; inventory size 29 included that thunk. Twin GOLDTL 0x64f6f0 is 20 bytes",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:50:51.060857+00:00"
+      }
+    ]
   },
   {
-    "va": 6322365,
-    "size": 174,
-    "name": "fcn.006078bd"
+    "va": 6322356,
+    "size": 183,
+    "name": "fcn.006078b4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 183,
+        "reason": "LIBCMT acos.obj _acos is 183 bytes at 0x6078b4: lea/call entry, interior +9 at 0x6078bd called from __CIacos, body ends before 0x607970",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T10:04:29.195637+00:00"
+      }
+    ]
   },
   {
     "va": 6322544,
@@ -34985,7 +35075,7 @@
   },
   {
     "va": 6323356,
-    "size": 16,
+    "size": 207,
     "name": "fcn.00607c9c",
     "extent_history": [
       {
@@ -34994,6 +35084,13 @@
         "reason": "German LIBCMT range inventory extent held several functions; `rebrew library presence` over the extracted LIBCMT stock objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan_cmt.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-07T00:35:38.713856+00:00"
+      },
+      {
+        "old_size": 16,
+        "new_size": 207,
+        "reason": "native _floor body is 207 bytes: ret at 0x607d6a, next inventory row 0x607d6b; inventory size 16 truncated the body. Twin GOLDTL 0x64fbd8 is 207-byte LIBCMT",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:49:22.804876+00:00"
       }
     ]
   },
@@ -35054,8 +35151,31 @@
   },
   {
     "va": 6325362,
-    "size": 65,
-    "name": "fcn.00608472"
+    "size": 18,
+    "name": "fcn.00608472",
+    "extent_history": [
+      {
+        "old_size": 65,
+        "new_size": 18,
+        "reason": "native _atexit body is 18 bytes: ret at 0x608483, next function starts 0x608484; inventory size 65 included the following CRT body. Twin GOLDTL 0x6503b6 is 18-byte LIBCMT",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:50:27.121172+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6325380,
+    "size": 47,
+    "name": "fcn.00608484",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "native ___onexitinit body is 47 bytes: ret at 0x6084b2, next inventory row 0x6084b3; absent from inventory after _atexit extent repair. Twin GOLDTL 0x6503c8 is 47-byte LIBCMT",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:50:41.553990+00:00"
+      }
+    ]
   },
   {
     "va": 6325427,
@@ -35143,8 +35263,17 @@
   },
   {
     "va": 6326115,
-    "size": 80,
-    "name": "fcn.00608763"
+    "size": 54,
+    "name": "fcn.00608763",
+    "extent_history": [
+      {
+        "old_size": 80,
+        "new_size": 54,
+        "reason": "native body is 54 bytes: ret at 0x608798, next inventory row 0x608799 ?_CallCatchBlock2; inventory size 80 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:44:02.576443+00:00"
+      }
+    ]
   },
   {
     "va": 6326169,
@@ -35254,8 +35383,17 @@
   },
   {
     "va": 6327036,
-    "size": 65,
-    "name": "fcn.00608afc"
+    "size": 22,
+    "name": "fcn.00608afc",
+    "extent_history": [
+      {
+        "old_size": 65,
+        "new_size": 22,
+        "reason": "native body is 22 bytes: ret at 0x608b11, next inventory row 0x608b12 __abstract_cw; inventory size 65 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:44:20.101080+00:00"
+      }
+    ]
   },
   {
     "va": 6327058,
@@ -35269,13 +35407,31 @@
   },
   {
     "va": 6327341,
-    "size": 85,
-    "name": "fcn.00608c2d"
+    "size": 40,
+    "name": "fcn.00608c2d",
+    "extent_history": [
+      {
+        "old_size": 85,
+        "new_size": 40,
+        "reason": "native body is 40 bytes: ret at 0x608c54, next inventory row 0x608c55; inventory size 85 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:44:40.025972+00:00"
+      }
+    ]
   },
   {
     "va": 6327381,
-    "size": 80,
-    "name": "fcn.00608c55"
+    "size": 40,
+    "name": "fcn.00608c55",
+    "extent_history": [
+      {
+        "old_size": 80,
+        "new_size": 40,
+        "reason": "native body is 40 bytes: ret at 0x608c7c, next inventory row 0x608c7d; inventory size 80 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:44:55.644539+00:00"
+      }
+    ]
   },
   {
     "va": 6327421,
@@ -35474,13 +35630,31 @@
   },
   {
     "va": 6331878,
-    "size": 45,
-    "name": "fcn.00609de6"
+    "size": 21,
+    "name": "fcn.00609de6",
+    "extent_history": [
+      {
+        "old_size": 45,
+        "new_size": 21,
+        "reason": "native __unlock body is 21 bytes: ret at 0x609dfa, next inventory row 0x609dfb __mtinit; inventory size 45 overlapped __mtinit. Twin GOLDTL 0x652be6 is 21-byte LIBCMT mlock.obj __unlock",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:43:01.572384+00:00"
+      }
+    ]
   },
   {
     "va": 6331899,
-    "size": 114,
-    "name": "fcn.00609dfb"
+    "size": 84,
+    "name": "fcn.00609dfb",
+    "extent_history": [
+      {
+        "old_size": 114,
+        "new_size": 84,
+        "reason": "native __mtinit body is 84 bytes: ret at 0x609e4e, next inventory row 0x609e4f __initptd; inventory size 114 overlapped that row. Twin GOLDTL 0x652c13 is 84-byte LIBCMT tidtable.obj __mtinit",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:37:25.271492+00:00"
+      }
+    ]
   },
   {
     "va": 6331983,
@@ -35489,8 +35663,17 @@
   },
   {
     "va": 6332002,
-    "size": 275,
-    "name": "fcn.00609e62"
+    "size": 103,
+    "name": "fcn.00609e62",
+    "extent_history": [
+      {
+        "old_size": 275,
+        "new_size": 103,
+        "reason": "native __getptd body is 103 bytes: ret at 0x609ec8, next inventory row 0x609ec9 __flsbuf; inventory size 275 overlapped later CRT rows. Twin GOLDTL 0x652c98 is 103-byte LIBCMT tidtable.obj __getptd",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:38:43.876913+00:00"
+      }
+    ]
   },
   {
     "va": 6332105,
@@ -35509,13 +35692,23 @@
   },
   {
     "va": 6332523,
-    "size": 72,
-    "name": "fcn.0060a06b"
-  },
-  {
-    "va": 6332595,
-    "size": 312,
-    "name": "fcn.0060a0b3"
+    "size": 384,
+    "name": "fcn.0060a06b",
+    "extent_history": [
+      {
+        "old_size": 72,
+        "new_size": 384,
+        "reason": "LIBCMT 87cdisp.obj __ctrandisp2 is 384 bytes at 0x60a06b; inventory split the body at the interior call target 0x60a0b3 (72+312). GOLDTL twin 0x652f4b is one 384-byte row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T10:03:37.230024+00:00",
+        "merged": {
+          "va": 6332595,
+          "size": 312,
+          "name": "fcn.0060a0b3",
+          "extent_history": []
+        }
+      }
+    ]
   },
   {
     "va": 6332907,
@@ -35534,13 +35727,30 @@
   },
   {
     "va": 6333127,
-    "size": 338,
-    "name": "fcn.0060a2c7"
-  },
-  {
-    "va": 6333465,
-    "size": 23,
-    "name": "fcn.0060a419"
+    "size": 355,
+    "name": "fcn.0060a2c7",
+    "extent_history": [
+      {
+        "old_size": 338,
+        "new_size": 361,
+        "reason": "native __trandisp2 continues through ret at 0x60a429; inventory row 0x60a419 is interior. Twin GOLDTL __trandisp2",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:51:58.415435+00:00",
+        "merged": {
+          "va": 6333465,
+          "size": 23,
+          "name": "fcn.0060a419",
+          "extent_history": []
+        }
+      },
+      {
+        "old_size": 361,
+        "new_size": 355,
+        "reason": "native __trandisp2 body is 355 bytes: ret at 0x60a429, int3 pad, next inventory row 0x60a430; merged inventory size 361 included padding",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:52:04.510682+00:00"
+      }
+    ]
   },
   {
     "va": 6333488,
@@ -35867,8 +36077,17 @@
   },
   {
     "va": 6341276,
-    "size": 143,
-    "name": "fcn.0060c29c"
+    "size": 101,
+    "name": "fcn.0060c29c",
+    "extent_history": [
+      {
+        "old_size": 143,
+        "new_size": 101,
+        "reason": "native __d_inttype body is 101 bytes: ret at 0x60c300, next inventory row 0x60c301 __callnewh; inventory size 143 overlapped that row. Twin GOLDTL 0x65517c is 101-byte LIBCMT powhlp.obj __d_inttype",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:39:02.174379+00:00"
+      }
+    ]
   },
   {
     "va": 6341377,
@@ -35887,8 +36106,17 @@
   },
   {
     "va": 6341777,
-    "size": 261,
-    "name": "fcn.0060c491"
+    "size": 93,
+    "name": "fcn.0060c491",
+    "extent_history": [
+      {
+        "old_size": 261,
+        "new_size": 93,
+        "reason": "native body is 93 bytes: ret at 0x60c4ed, int3 pad, next inventory row 0x60c4f0 _memset; inventory size 261 overlapped _memset and later rows",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:45:18.006393+00:00"
+      }
+    ]
   },
   {
     "va": 6341872,
@@ -36433,8 +36661,17 @@
   },
   {
     "va": 6358189,
-    "size": 81,
-    "name": "fcn.006104ad"
+    "size": 86,
+    "name": "fcn.006104ad",
+    "extent_history": [
+      {
+        "old_size": 81,
+        "new_size": 86,
+        "reason": "native ?_inconsistency@@YAXXZ body is 86 bytes: tail jmp at 0x6104fe, next inventory row 0x610503; inventory size 81 truncated the EH epilogue. Twin GOLDTL 0x65a227 is 86-byte LIBCMT hooks.obj",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:38:21.867850+00:00"
+      }
+    ]
   },
   {
     "va": 6358275,
@@ -36655,8 +36892,17 @@
   },
   {
     "va": 6362335,
-    "size": 114,
-    "name": "fcn.006114df"
+    "size": 105,
+    "name": "fcn.006114df",
+    "extent_history": [
+      {
+        "old_size": 114,
+        "new_size": 105,
+        "reason": "native body is 105 bytes: ret at 0x611547, int3 pad, next inventory row 0x611550 __aulldiv; inventory size 114 ran past the ret into padding",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:45:37.328657+00:00"
+      }
+    ]
   },
   {
     "va": 6362448,
@@ -36747,8 +36993,17 @@
   },
   {
     "va": 6365880,
-    "size": 68,
-    "name": "fcn.006122b8"
+    "size": 46,
+    "name": "fcn.006122b8",
+    "extent_history": [
+      {
+        "old_size": 68,
+        "new_size": 46,
+        "reason": "native __tzset body is 46 bytes: ret at 0x6122e5, next inventory row 0x6122e6 __tzset_lk; inventory size 68 overlapped __tzset_lk",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:45:56.112796+00:00"
+      }
+    ]
   },
   {
     "va": 6365926,
@@ -36777,8 +37032,17 @@
   },
   {
     "va": 6367620,
-    "size": 73,
-    "name": "fcn.00612984"
+    "size": 17,
+    "name": "fcn.00612984",
+    "extent_history": [
+      {
+        "old_size": 73,
+        "new_size": 17,
+        "reason": "native body is 17 bytes: ret at 0x612994, next inventory row 0x612995 _x_ismbbtype; inventory size 73 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:46:18.588496+00:00"
+      }
+    ]
   },
   {
     "va": 6367637,
@@ -36930,13 +37194,31 @@
   },
   {
     "va": 6370965,
-    "size": 213,
-    "name": "fcn.00613695"
+    "size": 124,
+    "name": "fcn.00613695",
+    "extent_history": [
+      {
+        "old_size": 213,
+        "new_size": 124,
+        "reason": "native body is 124 bytes: ret at 0x613710, next inventory row 0x613711; inventory size 213 ran past the ret into the next row",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:46:36.422327+00:00"
+      }
+    ]
   },
   {
     "va": 6371089,
-    "size": 326,
-    "name": "fcn.00613711"
+    "size": 293,
+    "name": "fcn.00613711",
+    "extent_history": [
+      {
+        "old_size": 326,
+        "new_size": 293,
+        "reason": "native body is 293 bytes: ret at 0x613835, next inventory row 0x613836 __getenv_lk; inventory size 326 overlapped __getenv_lk",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:46:53.993555+00:00"
+      }
+    ]
   },
   {
     "va": 6371382,
@@ -37000,8 +37282,17 @@
   },
   {
     "va": 6373558,
-    "size": 80,
-    "name": "fcn.006140b6"
+    "size": 39,
+    "name": "fcn.006140b6",
+    "extent_history": [
+      {
+        "old_size": 80,
+        "new_size": 39,
+        "reason": "native body is 39 bytes: ret at 0x6140dc, next inventory row 0x6140dd __getdcwd_lk; inventory size 80 overlapped __getdcwd_lk",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T09:47:13.298727+00:00"
+      }
+    ]
   },
   {
     "va": 6373597,

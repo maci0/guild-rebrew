@@ -2357,6 +2357,4 @@
 // GOLDTL 0x006480e1 202 ?start_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@E@Z
 // GOLDTL 0x006481ab 1 ?finish_pass_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z
 // GOLDTL 0x006481ac 20 ?new_color_map_1_quant@D3DX@@YAXPAUjpeg_decompress_struct@1@@Z
-// GOLDTL 0x0064d4fa 40 DispatchFloatRemainder
-// GOLDTL 0x0064dca2 507 DispatchFloatingPointOperation
 // GOLDTL 0x00660ae0 2314 d3dx8_sections_00660ae0
