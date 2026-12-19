@@ -280,10 +280,10 @@ EXPECTED = {
 ANCHOR = re.compile(r"/\* ADDRESS: (\S+) (0x[0-9a-fA-F]+) \*/")
 
 
-def _stack_lines(text: str, func: str) -> list[str]:
+def _stack_lines(text: str, func: str) -> list[list[str]]:
+    """Anchor stacks directly above each `func(` line (one per edition-specific definition)."""
     lines = text.splitlines()
-    # Definition: the func( line whose anchor stack sits directly above it
-    # (prototypes/calls above a stack from another definition are skipped).
+    stacks = []
     for idx, line in enumerate(lines):
         if f"{func}(" not in line:
             continue
@@ -293,8 +293,8 @@ def _stack_lines(text: str, func: str) -> list[str]:
             stack.append(lines[j].strip())
             j -= 1
         if stack:
-            return list(reversed(stack))
-    return []
+            stacks.append(list(reversed(stack)))
+    return stacks
 
 
 def test_scoped_m_alloc_definitions_stack_edition_anchors() -> None:
@@ -302,7 +302,7 @@ def test_scoped_m_alloc_definitions_stack_edition_anchors() -> None:
         text = (M_ALLOC / name).read_text(encoding="latin-1")
         for func, editions in funcs.items():
             expected = [f"/* ADDRESS: {mod} {va} */" for mod, va in editions]
-            assert _stack_lines(text, func) == expected, (name, func)
+            assert expected in _stack_lines(text, func), (name, func)
 
 
 def test_scoped_library_imports_use_sdk_declarations() -> None:

@@ -99,8 +99,15 @@ extern int evt_ActiveContextId;
 
 extern int evt_LastGfxScriptId;
 
-#include "Develop/Units/d3/d3_camera.h"
+/* Server keeps its own camera externs: the client headers change the server
+ * TU's declarations and shift MSVC6 register choices in gm_Open and
+ * gm_AllocSpieler. */
+#if !defined(REBREW_SERVER)
 #include "Develop/Units/d3/client_lighting.h"
+#include "Develop/Units/d3/d3_camera.h"
+#else
+extern char* d3_ActiveCamera;
+#endif
 
 extern char* d2_VisitedBuilding;
 
@@ -108,11 +115,35 @@ extern char* sv_SelectedBuilding;
 
 extern int d2_InsideBuildingActive;
 
+#if defined(REBREW_SERVER)
+extern float d3_SavedCameraPos[3];
+
+extern float d3_SavedCameraPosY;
+
+extern float d3_SavedCameraPosZ;
+
+extern float d3_CameraTargetRotation[3];
+
+extern float d3_CameraTargetRotY;
+
+extern float d3_CameraTargetRotZ;
+#endif
+
 extern int d2_SelectedPerson;
 
 extern char init_SceneContextIndices[];
 
+#if defined(REBREW_SERVER)
+extern int d3_CurrentFloor;
+#endif
+
 extern unsigned char* d2_InteriorBuilding;
+
+#if defined(REBREW_SERVER)
+extern float d3_CameraTargetPos[3];
+
+extern int d3_ActiveCameraAnimation;
+#endif
 
 extern int d2_CurrentWindowId;
 
