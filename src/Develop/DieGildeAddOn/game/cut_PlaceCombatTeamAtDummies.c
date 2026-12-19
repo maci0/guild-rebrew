@@ -4,7 +4,7 @@
 extern char str_dummy_s_FERN_02i[19];
 extern char str_dummy_s_NAHK_02i[19];
 extern float d3_UnitAxisVectors[3];
-extern void* gm_LookupEntityRecordIn32SlotTable(int);
+extern int gm_LookupEntityRecordIn32SlotTable(int);
 extern void* gm_GetEquippedCombatGear(void*);
 extern int sprintf(char*, const char*, ...);
 extern void* d3_FindSceneObject(int, int, int, char*);
@@ -18,12 +18,13 @@ extern void d3_SetObjectRotation(void*, float*);
 
 /* ADDRESS: GOLDTL 0x004d2c80 */
 /* ADDRESS: GOLDDETL 0x004bff70 */
+/* ADDRESS: GOLD 0x004d1c20 */
 void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 {
 	char buf[0x100];
-	float direction[3], position[4], rotation[3], height;
-	void *floor, *actor, *dummy, *p;
-	int j, v, ok, col, row, x, y, special = 1, ordinary = 1;
+	float direction[3], position[4], height;
+	void *floor, *dummy, *p;
+	int actor, j, v, ok, col, row, x, y, special = 1, ordinary = 1;
 	unsigned long* q;
 
 	floor = *(void**) (d3_ActiveScene + 0xb0);
@@ -36,7 +37,7 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 		if (actor == 0) {
 			continue;
 		}
-		p = gm_GetEquippedCombatGear(actor);
+		p = gm_GetEquippedCombatGear((void*) actor);
 		q = p;
 		if (q != 0 && (*q == 0x174 || *q == 0x176 || *q == 0x15e || *q == 0x160)) {
 
@@ -58,12 +59,16 @@ void cut_PlaceCombatTeamAtDummies(int* arr, int teamTag)
 		ch_FindWalkableCell(floor, p, p, col, row, &x, &y, 2, 0);
 		d3_GridPointToWorld(floor, x, y, position);
 		ch_SetPosition(((ENTITY_SLOT*) actor)->character_instance.vp, position, 1);
-		rotation[0] = 0.0f;
-		rotation[1] = 0.0f;
-		rotation[2] = 0.0f;
-		d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
-		rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
-		d3_SetObjectRotation(*(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34), rotation);
+		{
+			float rotation[3];
+
+			rotation[0] = 0.0f;
+			rotation[1] = 0.0f;
+			rotation[2] = 0.0f;
+			d3_TransformDirection(dummy, d3_UnitAxisVectors, direction);
+			rotation[1] = d3_SignedPlanarAngle(d3_UnitAxisVectors, direction);
+			d3_SetObjectRotation(*(void**) ((char*) ((ENTITY_SLOT*) actor)->character_instance.vp + 0x34), rotation);
+		}
 	}
 	return;
 }
