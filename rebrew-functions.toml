@@ -638827,25 +638827,12 @@ section = 1
 name = ".text"
 ["GOLDTL.0x005ec8bf"]
 size = 17
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:03+00:00"
-
-["GOLDTL.0x005ec8bf".verification]
-source_hash = "2ffc603a0fd296bb3028b78688d57941994bcda8aaa6acd0424d35206eb8aa7f"
-reference_hash = "a44c59d70f69140f5f3b9f8fcb970fb71f06601d80b35c97dfa2a196d0386f03"
-reference_size = "17"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "16511433537d1fd016712287aea7cc8506570ab5802aaf9eef04a8e267b0c45b"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5ec8bf"
-context_hash = ""
-defines = "[]"
-input_hash = "4b79e2075d651f64234867a8328bc4cd73fa58d0b2ef07f39097dd3474456ece"
-status = "RELOC"
-writer = "test"
-measured_at = "2026-10-25T08:21:14+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:21:54+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec8bf"
+name = "d3dx8_sections_005ec8bf"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ec8bf".status_history]]
 old_status = "STUB"
@@ -638893,6 +638880,7 @@ measured_at = "2026-10-24T11:02:40+00:00"
 ["GOLDTL.0x005ec8bf".binding_history.replacement]
 
 
+
 [["GOLDTL.0x005ec8bf".binding_history]]
 action = "rebind"
 reason = "Rollback of an over-broad merged-row retirement: the VA was still a live inventory row or a live claim, so the previous identity is restored."
@@ -638924,6 +638912,7 @@ file = "src/GOLDTL.fcn_005ec8bf.c"
 kind = "FUNCTION"
 name = "fcn_005ec8bf"
 symbol = "_fcn_005ec8bf"
+
 
 [["GOLDTL.0x005ec8bf".binding_history]]
 action = "retire"
@@ -638957,6 +638946,45 @@ writer = "test"
 measured_at = "2026-10-25T08:21:14+00:00"
 
 ["GOLDTL.0x005ec8bf".binding_history.replacement]
+
+[["GOLDTL.0x005ec8bf".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:21:50.549244+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec8bf".binding_history.previous]
+size = 17
+
+["GOLDTL.0x005ec8bf".binding_history.previous.verification]
+source_hash = "2ffc603a0fd296bb3028b78688d57941994bcda8aaa6acd0424d35206eb8aa7f"
+reference_hash = "a44c59d70f69140f5f3b9f8fcb970fb71f06601d80b35c97dfa2a196d0386f03"
+reference_size = "17"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "16511433537d1fd016712287aea7cc8506570ab5802aaf9eef04a8e267b0c45b"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5ec8bf"
+context_hash = ""
+defines = "[]"
+input_hash = "4b79e2075d651f64234867a8328bc4cd73fa58d0b2ef07f39097dd3474456ece"
+status = "RELOC"
+writer = "test"
+measured_at = "2026-10-25T08:21:14+00:00"
+
+["GOLDTL.0x005ec8bf".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec8bf"
+name = "d3dx8_sections_005ec8bf"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec8bf".library_sections]]
+offset = 0
+size = 17
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 114
+name = ".text"
 ["GOLDTL.0x004c2d90"]
 size = 23
 updated_by = "rehome"
@@ -639451,25 +639479,12 @@ name = "DirectDrawCreateEx"
 symbol = "DirectDrawCreateEx"
 ["GOLDTL.0x005eaeca"]
 size = 16
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005eaeca".verification]
-source_hash = "76606b746eb1d6f3eefbd7318be4007130e9dc0504f6887a407d59dc67aa12f8"
-reference_hash = "d50d4d1f48651303d3b169953ac261a3d0416d5474a2ae50615bbb5dfac4a210"
-reference_size = "16"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eaeca"
-context_hash = ""
-defines = "[]"
-input_hash = "facfae867510ddc0bc8b388cdcd40c805bdbeea30f7db023e80bc379e5016acc"
-status = "STUB"
-writer = "test"
-measured_at = "2026-10-23T19:02:28+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:21:24+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeca"
+name = "d3dx8_sections_005eaeca"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eaeca".binding_history]]
 action = "retire"
@@ -639504,6 +639519,52 @@ writer = "test"
 measured_at = "2026-10-23T19:02:28+00:00"
 
 ["GOLDTL.0x005eaeca".binding_history.replacement]
+
+[["GOLDTL.0x005eaeca".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:21:21.432287+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaeca".binding_history.previous]
+size = 16
+
+["GOLDTL.0x005eaeca".binding_history.previous.verification]
+source_hash = "76606b746eb1d6f3eefbd7318be4007130e9dc0504f6887a407d59dc67aa12f8"
+reference_hash = "d50d4d1f48651303d3b169953ac261a3d0416d5474a2ae50615bbb5dfac4a210"
+reference_size = "16"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "02fcca0cce07abb116ee1e36e7671ab69074ad5eab23bf509964a6cf57572108"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eaeca"
+context_hash = ""
+defines = "[]"
+input_hash = "facfae867510ddc0bc8b388cdcd40c805bdbeea30f7db023e80bc379e5016acc"
+status = "STUB"
+writer = "test"
+measured_at = "2026-10-23T19:02:28+00:00"
+
+["GOLDTL.0x005eaeca".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeca"
+name = "d3dx8_sections_005eaeca"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eaeca".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+[["GOLDTL.0x005eaeca".library_sections]]
+offset = 6
+size = 10
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 54
+name = ".text"
 ["GOLDTL.0x0062a1ee"]
 size = 5
 updated_by = "rename"
@@ -641274,26 +641335,13 @@ name = "D3DXCheckCubeTextureRequirements"
 kind = "LIBRARY"
 ["GOLDTL.0x005f0e27"]
 size = 31
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:03+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:22:11+00:00"
 cflags = "/O1 /G6"
-
-["GOLDTL.0x005f0e27".verification]
-source_hash = "dddea263488a7f362f2783d6f7de60369a16a26ff82b5b07926d0ecec987279e"
-reference_hash = "59e82d7db59fe993503089ebf167e7b14fc7c5d203289ab9e9df6c40625b5221"
-reference_size = "31"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "16511433537d1fd016712287aea7cc8506570ab5802aaf9eef04a8e267b0c45b"
-toolchain = "(default)"
-cflags = "/O1 /G6"
-module = "GOLDTL"
-va = "0x5f0e27"
-context_hash = ""
-defines = "[]"
-input_hash = "27a5ea54b7b94240a0cec4f583686b7dee849efd63ba442702995574334de94b"
-status = "EXACT"
-writer = "test"
-measured_at = "2026-10-25T08:29:53+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0e27"
+name = "d3dx8_sections_005f0e27"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005f0e27".status_history]]
 old_status = "STUB"
@@ -641342,6 +641390,7 @@ measured_at = "2026-10-24T11:02:40+00:00"
 ["GOLDTL.0x005f0e27".binding_history.replacement]
 
 
+
 [["GOLDTL.0x005f0e27".binding_history]]
 action = "rebind"
 reason = "Rollback of an over-broad merged-row retirement: the VA was still a live inventory row or a live claim, so the previous identity is restored."
@@ -641374,6 +641423,7 @@ file = "src/GOLDTL.fcn_005f0e27.c"
 kind = "FUNCTION"
 name = "fcn_005f0e27"
 symbol = "_fcn_005f0e27"
+
 
 [["GOLDTL.0x005f0e27".binding_history]]
 action = "retire"
@@ -641408,6 +641458,46 @@ writer = "test"
 measured_at = "2026-10-25T08:29:53+00:00"
 
 ["GOLDTL.0x005f0e27".binding_history.replacement]
+
+[["GOLDTL.0x005f0e27".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:22:06.687719+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0e27".binding_history.previous]
+size = 31
+cflags = "/O1 /G6"
+
+["GOLDTL.0x005f0e27".binding_history.previous.verification]
+source_hash = "dddea263488a7f362f2783d6f7de60369a16a26ff82b5b07926d0ecec987279e"
+reference_hash = "59e82d7db59fe993503089ebf167e7b14fc7c5d203289ab9e9df6c40625b5221"
+reference_size = "31"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "16511433537d1fd016712287aea7cc8506570ab5802aaf9eef04a8e267b0c45b"
+toolchain = "(default)"
+cflags = "/O1 /G6"
+module = "GOLDTL"
+va = "0x5f0e27"
+context_hash = ""
+defines = "[]"
+input_hash = "27a5ea54b7b94240a0cec4f583686b7dee849efd63ba442702995574334de94b"
+status = "EXACT"
+writer = "test"
+measured_at = "2026-10-25T08:29:53+00:00"
+
+["GOLDTL.0x005f0e27".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0e27"
+name = "d3dx8_sections_005f0e27"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0e27".library_sections]]
+offset = 0
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 217
+name = ".text"
 ["GOLDTL.0x0060ffe8"]
 size = 41
 updated_by = "rehome"
@@ -646775,26 +646865,13 @@ name = "BreakBackToBackTris_YAJPAUID3DXMesh_PAK_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x00607eb8"]
 size = 121
-updated_by = "rehome"
-updated_at = "2026-10-25T10:19:03+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:19:27+00:00"
 cflags = "/O2 /Gd /G6"
-
-["GOLDTL.0x00607eb8".verification]
-source_hash = "7b97e9ede9dbfd7faf11ca0830d67fdc4dcfd409b67cf5fc01cf34906bf42588"
-reference_hash = "9a013faa8c3b787219466840b9cdc98cf4185c6eb00b1c532f3d22d61b162aee"
-reference_size = "121"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
-toolchain = "(default)"
-cflags = "/O2 /Gd /G6"
-module = "GOLDTL"
-va = "0x607eb8"
-context_hash = ""
-defines = "[]"
-input_hash = "85bcafce47f4c886370253b3b469b2c0a753bfb80350082b033767ecb36c0c3e"
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-10-25T06:09:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00607eb8"
+name = "d3dx8_sections_00607eb8"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00607eb8".status_history]]
 old_status = "STUB"
@@ -646838,6 +646915,7 @@ measured_at = "2026-10-24T11:02:40+00:00"
 ["GOLDTL.0x00607eb8".binding_history.replacement]
 
 
+
 [["GOLDTL.0x00607eb8".binding_history]]
 action = "rebind"
 reason = "Rollback of an over-broad merged-row retirement: the VA was still a live inventory row or a live claim, so the previous identity is restored."
@@ -646870,6 +646948,7 @@ file = "src/GOLDTL.fcn_00607eb8.c"
 kind = "FUNCTION"
 name = "fcn_00607eb8"
 symbol = "_fcn_00607eb8@24"
+
 
 [["GOLDTL.0x00607eb8".binding_history]]
 action = "retire"
@@ -646904,6 +646983,46 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-10-25T06:09:26+00:00"
 
 ["GOLDTL.0x00607eb8".binding_history.replacement]
+
+[["GOLDTL.0x00607eb8".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:19:23.082750+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00607eb8".binding_history.previous]
+size = 121
+cflags = "/O2 /Gd /G6"
+
+["GOLDTL.0x00607eb8".binding_history.previous.verification]
+source_hash = "7b97e9ede9dbfd7faf11ca0830d67fdc4dcfd409b67cf5fc01cf34906bf42588"
+reference_hash = "9a013faa8c3b787219466840b9cdc98cf4185c6eb00b1c532f3d22d61b162aee"
+reference_size = "121"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "1a15f18f3252384c9aab6285a1b834666514515de54f459deca277eed385dbf2"
+toolchain = "(default)"
+cflags = "/O2 /Gd /G6"
+module = "GOLDTL"
+va = "0x607eb8"
+context_hash = ""
+defines = "[]"
+input_hash = "85bcafce47f4c886370253b3b469b2c0a753bfb80350082b033767ecb36c0c3e"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-25T06:09:26+00:00"
+
+["GOLDTL.0x00607eb8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00607eb8"
+name = "d3dx8_sections_00607eb8"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00607eb8".library_sections]]
+offset = 0
+size = 121
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1197
+name = ".text"
 ["GOLDTL.0x0062ae18"]
 size = 123
 updated_by = "rehome"
@@ -650249,25 +650368,12 @@ name = "D3DXMatrixTranslation"
 kind = "LIBRARY"
 ["GOLDTL.0x005fc024"]
 size = 164
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005fc024".verification]
-source_hash = "977758c4a2038f8723d674a7eb965e4fa1b52396a08add95931880748d1a67c1"
-reference_hash = "f03b61571f315289edffcb45bc329a45041cf034cc6ab1394b42fb05a8c36945"
-reference_size = "164"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5fc024"
-context_hash = ""
-defines = "[]"
-input_hash = "3675c27d547d55332159030bd6109aee7507fce69dd782125a1d806214faf856"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:18:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fc024"
+name = "d3dx8_sections_005fc024"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005fc024".binding_history]]
 action = "retire"
@@ -650302,6 +650408,66 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005fc024".binding_history.replacement]
+
+[["GOLDTL.0x005fc024".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:18:49.734755+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fc024".binding_history.previous]
+size = 164
+
+["GOLDTL.0x005fc024".binding_history.previous.verification]
+source_hash = "977758c4a2038f8723d674a7eb965e4fa1b52396a08add95931880748d1a67c1"
+reference_hash = "f03b61571f315289edffcb45bc329a45041cf034cc6ab1394b42fb05a8c36945"
+reference_size = "164"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5fc024"
+context_hash = ""
+defines = "[]"
+input_hash = "3675c27d547d55332159030bd6109aee7507fce69dd782125a1d806214faf856"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005fc024".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fc024"
+name = "d3dx8_sections_005fc024"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fc024".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\ccompiler.obj"
+section = 327
+name = ".text"
+
+[["GOLDTL.0x005fc024".library_sections]]
+offset = 28
+size = 56
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 764
+name = ".text"
+
+[["GOLDTL.0x005fc024".library_sections]]
+offset = 84
+size = 56
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 766
+name = ".text"
+
+[["GOLDTL.0x005fc024".library_sections]]
+offset = 140
+size = 24
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 768
+name = ".text"
 ["GOLDTL.0x006195e3"]
 size = 144
 updated_by = "rehome"
@@ -650422,25 +650588,12 @@ changed_at = "2026-11-16T21:09:12.892580+00:00"
 updated_by = "test"
 ["GOLDTL.0x005f0ed9"]
 size = 165
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005f0ed9".verification]
-source_hash = "ec9f43b813d90d9d662b7c75623c0a2c908de03f75a1b6d6a2821024e600739b"
-reference_hash = "b1620122e0ac6892e3dcc680770ff9e07bf24d800784c39650bc5f8b12cd1bee"
-reference_size = "165"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5f0ed9"
-context_hash = ""
-defines = "[]"
-input_hash = "55450958483e79ad67ad68773c6f260b641820d99329d3fcfe1378b90af9ec7d"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:17:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0ed9"
+name = "d3dx8_sections_005f0ed9"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005f0ed9".binding_history]]
 action = "retire"
@@ -650475,6 +650628,136 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005f0ed9".binding_history.replacement]
+
+[["GOLDTL.0x005f0ed9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:17:13.994255+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0ed9".binding_history.previous]
+size = 165
+
+["GOLDTL.0x005f0ed9".binding_history.previous.verification]
+source_hash = "ec9f43b813d90d9d662b7c75623c0a2c908de03f75a1b6d6a2821024e600739b"
+reference_hash = "b1620122e0ac6892e3dcc680770ff9e07bf24d800784c39650bc5f8b12cd1bee"
+reference_size = "165"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5f0ed9"
+context_hash = ""
+defines = "[]"
+input_hash = "55450958483e79ad67ad68773c6f260b641820d99329d3fcfe1378b90af9ec7d"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005f0ed9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0ed9"
+name = "d3dx8_sections_005f0ed9"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 0
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 221
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 31
+size = 10
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 223
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 41
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 225
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 48
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 227
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 55
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 229
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 62
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 231
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 69
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 233
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 76
+size = 7
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 235
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 83
+size = 15
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 259
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 98
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 8
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 101
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 263
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 132
+size = 10
+object = "d3dx8.lib:obj\\i386\\cleanmesh.obj"
+section = 8
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 142
+size = 20
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 267
+name = ".text"
+
+[["GOLDTL.0x005f0ed9".library_sections]]
+offset = 162
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x0041bdc0"]
 size = 166
 file = "src/Develop/Units/d3/d3_InitOctreeTables.c"
@@ -651190,25 +651473,12 @@ measured_at = "2026-10-23T09:43:41+00:00"
 ["GOLDTL.0x0064f70d".binding_history.replacement]
 ["GOLDTL.0x005ed7f8"]
 size = 175
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005ed7f8".verification]
-source_hash = "a6936ca52e06cfda3c2729976f206d32a27eb9a9bf59c958d987456db140b3fd"
-reference_hash = "f651e42c61c4c7e3374d35272d0dc11612806d519467cf767a96a839d9c8de47"
-reference_size = "175"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5ed7f8"
-context_hash = ""
-defines = "[]"
-input_hash = "06c77fc614a33540c4650e01313f70c1eb9e5f2c19f38f56fa187d74186ea304"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:15:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed7f8"
+name = "d3dx8_sections_005ed7f8"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005ed7f8".binding_history]]
 action = "retire"
@@ -651243,6 +651513,66 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005ed7f8".binding_history.replacement]
+
+[["GOLDTL.0x005ed7f8".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:15:00.036841+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed7f8".binding_history.previous]
+size = 175
+
+["GOLDTL.0x005ed7f8".binding_history.previous.verification]
+source_hash = "a6936ca52e06cfda3c2729976f206d32a27eb9a9bf59c958d987456db140b3fd"
+reference_hash = "f651e42c61c4c7e3374d35272d0dc11612806d519467cf767a96a839d9c8de47"
+reference_size = "175"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5ed7f8"
+context_hash = ""
+defines = "[]"
+input_hash = "06c77fc614a33540c4650e01313f70c1eb9e5f2c19f38f56fa187d74186ea304"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005ed7f8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed7f8"
+name = "d3dx8_sections_005ed7f8"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed7f8".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+[["GOLDTL.0x005ed7f8".library_sections]]
+offset = 6
+size = 150
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 367
+name = ".text"
+
+[["GOLDTL.0x005ed7f8".library_sections]]
+offset = 156
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005ed7f8".library_sections]]
+offset = 169
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 16
+name = ".text"
 ["GOLDTL.0x005e0090"]
 size = 161
 updated_by = "blocker"
@@ -659444,25 +659774,12 @@ name = "CalculateDiff_YAMKKKKKKPAEK_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005f94fa"]
 size = 328
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x005f94fa".verification]
-source_hash = "4ae688e8fe4144ad484e6ca4782ae847e99d312efef2d80c96f3596cdc387b99"
-reference_hash = "2ba4f998958540ee45fe51723c329786ff948dbc2502e0c8257b0dd77ff521e6"
-reference_size = "328"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5f94fa"
-context_hash = ""
-defines = "[]"
-input_hash = "ddc5da0a561c035fab3f928fa5345e76b72c4e9f98a894dcf5b3af457f836c3b"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-20T07:14:10+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:18:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f94fa"
+name = "d3dx8_sections_005f94fa"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005f94fa".binding_history]]
 action = "retire"
@@ -659497,6 +659814,45 @@ status = "STUB"
 measured_at = "2026-10-20T07:14:10+00:00"
 
 ["GOLDTL.0x005f94fa".binding_history.replacement]
+
+[["GOLDTL.0x005f94fa".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:18:22.144249+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f94fa".binding_history.previous]
+size = 328
+
+["GOLDTL.0x005f94fa".binding_history.previous.verification]
+source_hash = "4ae688e8fe4144ad484e6ca4782ae847e99d312efef2d80c96f3596cdc387b99"
+reference_hash = "2ba4f998958540ee45fe51723c329786ff948dbc2502e0c8257b0dd77ff521e6"
+reference_size = "328"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5f94fa"
+context_hash = ""
+defines = "[]"
+input_hash = "ddc5da0a561c035fab3f928fa5345e76b72c4e9f98a894dcf5b3af457f836c3b"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-20T07:14:10+00:00"
+
+["GOLDTL.0x005f94fa".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f94fa"
+name = "d3dx8_sections_005f94fa"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f94fa".library_sections]]
+offset = 0
+size = 328
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 690
+name = ".text"
 ["GOLDTL.0x005f9734"]
 size = 328
 updated_by = "rehome"
@@ -663587,25 +663943,12 @@ name = "TruncVertexSkinData_CD3DXSkinMesh_G_00_0PPPP_QAEJKPAK_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x0060a93d"]
 size = 399
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x0060a93d".verification]
-source_hash = "6a80d303d0ef38b669f152c1aacc7326d996193c73c8f4801e79a21ddea05552"
-reference_hash = "001132811e3076bf0b518b19b14c9dd434e4a7af02bb27e903b22dbfde469249"
-reference_size = "399"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x60a93d"
-context_hash = ""
-defines = "[]"
-input_hash = "1709683ca22aeb5c3ab2a59652efafc7eaab220bb4c1d05b5b715d5d1e0c573d"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-20T07:14:10+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:19:42+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_0060a93d"
+name = "d3dx8_sections_0060a93d"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0060a93d".binding_history]]
 action = "retire"
@@ -663640,6 +663983,45 @@ status = "STUB"
 measured_at = "2026-10-20T07:14:10+00:00"
 
 ["GOLDTL.0x0060a93d".binding_history.replacement]
+
+[["GOLDTL.0x0060a93d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:19:37.963034+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0060a93d".binding_history.previous]
+size = 399
+
+["GOLDTL.0x0060a93d".binding_history.previous.verification]
+source_hash = "6a80d303d0ef38b669f152c1aacc7326d996193c73c8f4801e79a21ddea05552"
+reference_hash = "001132811e3076bf0b518b19b14c9dd434e4a7af02bb27e903b22dbfde469249"
+reference_size = "399"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x60a93d"
+context_hash = ""
+defines = "[]"
+input_hash = "1709683ca22aeb5c3ab2a59652efafc7eaab220bb4c1d05b5b715d5d1e0c573d"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-20T07:14:10+00:00"
+
+["GOLDTL.0x0060a93d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_0060a93d"
+name = "d3dx8_sections_0060a93d"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0060a93d".library_sections]]
+offset = 0
+size = 399
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1244
+name = ".text"
 ["GOLDTL.0x00507130"]
 size = 400
 file = "src/Develop/DieGildeAddOn/game/gm_GetJobTrainingAttributes.c"
@@ -670549,25 +670931,12 @@ changed_at = "2026-10-25T04:44:22.696384+00:00"
 updated_by = "test"
 ["GOLDTL.0x00607c9d"]
 size = 539
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x00607c9d".verification]
-source_hash = "fb5f5fdcf5fab890fee89fec0f324580b62f2d4ea9b4cdd2a010fe2710415512"
-reference_hash = "0a481de720f8e9a09ac23e8fbfa8e4ea1f1404ced660e4ff421c913081b685b7"
-reference_size = "539"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x607c9d"
-context_hash = ""
-defines = "[]"
-input_hash = "ab93baecf99fd6e4f1185e8e4b88dc55ec9c91a87f8bf189d9e849c1fb806cbb"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:19:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00607c9d"
+name = "d3dx8_sections_00607c9d"
+kind = "LIBRARY"
 
 [["GOLDTL.0x00607c9d".binding_history]]
 action = "retire"
@@ -670602,6 +670971,52 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x00607c9d".binding_history.replacement]
+
+[["GOLDTL.0x00607c9d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:19:06.768448+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x00607c9d".binding_history.previous]
+size = 539
+
+["GOLDTL.0x00607c9d".binding_history.previous.verification]
+source_hash = "fb5f5fdcf5fab890fee89fec0f324580b62f2d4ea9b4cdd2a010fe2710415512"
+reference_hash = "0a481de720f8e9a09ac23e8fbfa8e4ea1f1404ced660e4ff421c913081b685b7"
+reference_size = "539"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x607c9d"
+context_hash = ""
+defines = "[]"
+input_hash = "ab93baecf99fd6e4f1185e8e4b88dc55ec9c91a87f8bf189d9e849c1fb806cbb"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x00607c9d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_00607c9d"
+name = "d3dx8_sections_00607c9d"
+kind = "LIBRARY"
+
+[["GOLDTL.0x00607c9d".library_sections]]
+offset = 0
+size = 121
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1197
+name = ".text"
+
+[["GOLDTL.0x00607c9d".library_sections]]
+offset = 121
+size = 418
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1193
+name = ".text"
 ["GOLDTL.0x0057ceb0"]
 size = 541
 file = "src/Develop/DieGildeAddOn/game/he_AwardEvent0a1Yield.c"
@@ -702641,25 +703056,12 @@ changed_at = "2026-10-19T22:21:49.245459+00:00"
 updated_by = "test"
 ["GOLDTL.0x0060ad7b"]
 size = 3490
-updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
-
-["GOLDTL.0x0060ad7b".verification]
-source_hash = "10748bf7c3d5e35bf5857c0d222cc52a35d3d78477615fb8f44e1dd216e1e693"
-reference_hash = "9d12d9507b27c59e57e3b7e358304797771842796aea79acf537782f602798eb"
-reference_size = "3490"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x60ad7b"
-context_hash = ""
-defines = "[]"
-input_hash = "49d8f4ef98a4bd859ea3bb5191b4021c16b182e76098eaf89010445091d777e5"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-23T09:43:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:09:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_0060ad7b"
+name = "d3dx8_sections_0060ad7b"
+kind = "LIBRARY"
 
 [["GOLDTL.0x0060ad7b".binding_history]]
 action = "retire"
@@ -702694,6 +703096,52 @@ status = "STUB"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x0060ad7b".binding_history.replacement]
+
+[["GOLDTL.0x0060ad7b".binding_history]]
+action = "rebind"
+reason = "Auto-tile d3dx8.lib createmesh.obj .text sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:09:08.309857+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x0060ad7b".binding_history.previous]
+size = 3490
+
+["GOLDTL.0x0060ad7b".binding_history.previous.verification]
+source_hash = "10748bf7c3d5e35bf5857c0d222cc52a35d3d78477615fb8f44e1dd216e1e693"
+reference_hash = "9d12d9507b27c59e57e3b7e358304797771842796aea79acf537782f602798eb"
+reference_size = "3490"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x60ad7b"
+context_hash = ""
+defines = "[]"
+input_hash = "49d8f4ef98a4bd859ea3bb5191b4021c16b182e76098eaf89010445091d777e5"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x0060ad7b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_0060ad7b"
+name = "d3dx8_sections_0060ad7b"
+kind = "LIBRARY"
+
+[["GOLDTL.0x0060ad7b".library_sections]]
+offset = 0
+size = 329
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1221
+name = ".text"
+
+[["GOLDTL.0x0060ad7b".library_sections]]
+offset = 329
+size = 3161
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1252
+name = ".text"
 ["GOLDTL.0x005422c0"]
 size = 3510
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c"
@@ -1140118,9 +1140566,55 @@ name = "c_D3DXVec2BaryCentric_YGPAUD3DXVECTOR2_PAU1_PBU1_11MM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cb539"]
 size = 52
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:04:17+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:23:01+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb539"
+name = "d3dx8_sections_005cb539"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cb539".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:22:58.402048+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cb539".binding_history.previous]
+size = 52
+
+["GOLDDETL.0x005cb539".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb539"
+name = "d3dx8_sections_005cb539"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cb539".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDDETL.0x005cb539".library_sections]]
+offset = 13
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 38
+name = ".text"
+
+[["GOLDDETL.0x005cb539".library_sections]]
+offset = 26
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 42
+name = ".text"
+
+[["GOLDDETL.0x005cb539".library_sections]]
+offset = 39
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 46
+name = ".text"
 ["GOLDDETL.0x005cb59d"]
 size = 174
 updated_by = "rehome"
@@ -1140421,9 +1140915,34 @@ name = "c_D3DXMatrixScaling_YGPAUD3DXMATRIX_PAU1_MMM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc79f"]
 size = 46
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:10:04+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:27:41+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc79f"
+name = "d3dx8_sections_005cc79f"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc79f".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:27:38.470878+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc79f".binding_history.previous]
+size = 46
+
+["GOLDDETL.0x005cc79f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc79f"
+name = "d3dx8_sections_005cc79f"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc79f".library_sections]]
+offset = 0
+size = 46
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 216
+name = ".text"
 ["GOLDDETL.0x005cc7cd"]
 size = 6
 updated_by = "fix-sizes"
@@ -1140500,9 +1141019,34 @@ name = "c_D3DXMatrixRotationX_YGPAUD3DXMATRIX_PAU1_M_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc8cb"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:11:12+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:27:54+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc8cb"
+name = "d3dx8_sections_005cc8cb"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc8cb".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:27:51.031670+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc8cb".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005cc8cb".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc8cb"
+name = "d3dx8_sections_005cc8cb"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc8cb".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 232
+name = ".text"
 ["GOLDDETL.0x005cc8e7"]
 size = 123
 updated_by = "rehome"
@@ -1140528,9 +1141072,34 @@ name = "c_D3DXMatrixRotationY_YGPAUD3DXMATRIX_PAU1_M_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc962"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:11:48+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:28:08+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc962"
+name = "d3dx8_sections_005cc962"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc962".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:28:05.393549+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc962".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005cc962".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc962"
+name = "d3dx8_sections_005cc962"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc962".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 232
+name = ".text"
 ["GOLDDETL.0x005cc97e"]
 size = 124
 updated_by = "rehome"
@@ -1140630,9 +1141199,34 @@ name = "c_D3DXMatrixRotationQuaternion_YGPAUD3DXMATRIX_PAU1_PBUD3DXQUATERNION_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005ccc11"]
 size = 46
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:13:29+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:28:20+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccc11"
+name = "d3dx8_sections_005ccc11"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ccc11".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:28:17.570198+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ccc11".binding_history.previous]
+size = 46
+
+["GOLDDETL.0x005ccc11".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccc11"
+name = "d3dx8_sections_005ccc11"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005ccc11".library_sections]]
+offset = 0
+size = 46
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 216
+name = ".text"
 ["GOLDDETL.0x005ccece"]
 size = 157
 updated_by = "rehome"
@@ -1140816,9 +1141410,34 @@ updated_at = "2026-12-06T23:16:20+00:00"
 
 ["GOLDDETL.0x005cd2eb"]
 size = 185
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:16:55+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:23:14+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd2eb"
+name = "d3dx8_sections_005cd2eb"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd2eb".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:23:11.931210+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd2eb".binding_history.previous]
+size = 185
+
+["GOLDDETL.0x005cd2eb".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd2eb"
+name = "d3dx8_sections_005cd2eb"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd2eb".library_sections]]
+offset = 0
+size = 185
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 373
+name = ".text"
 ["GOLDDETL.0x005cd3a4"]
 size = 13
 updated_by = "fix-sizes"
@@ -1141064,14 +1141683,64 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005cf19b"]
 size = 42
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:21:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:28:32+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf19b"
+name = "d3dx8_sections_005cf19b"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf19b".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:28:29.766793+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf19b".binding_history.previous]
+size = 42
+
+["GOLDDETL.0x005cf19b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf19b"
+name = "d3dx8_sections_005cf19b"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf19b".library_sections]]
+offset = 0
+size = 42
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 132
+name = ".text"
 ["GOLDDETL.0x005cf1c5"]
 size = 35
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:21:41+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:28:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf1c5"
+name = "d3dx8_sections_005cf1c5"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf1c5".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:28:41.539729+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf1c5".binding_history.previous]
+size = 35
+
+["GOLDDETL.0x005cf1c5".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf1c5"
+name = "d3dx8_sections_005cf1c5"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf1c5".library_sections]]
+offset = 0
+size = 35
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 134
+name = ".text"
 ["GOLDDETL.0x005cf1e8"]
 size = 5
 updated_by = "fix-sizes"
@@ -1141079,49 +1141748,274 @@ updated_at = "2026-12-06T23:21:41+00:00"
 
 ["GOLDDETL.0x005cf2c9"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:22:34+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:28:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2c9"
+name = "d3dx8_sections_005cf2c9"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf2c9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:28:53.408489+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf2c9".binding_history.previous]
+size = 16
+
+["GOLDDETL.0x005cf2c9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2c9"
+name = "d3dx8_sections_005cf2c9"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf2c9".library_sections]]
+offset = 0
+size = 16
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 136
+name = ".text"
 ["GOLDDETL.0x005cf2d9"]
 size = 35
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:22:34+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:29:07+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2d9"
+name = "d3dx8_sections_005cf2d9"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf2d9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:29:04.373086+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf2d9".binding_history.previous]
+size = 35
+
+["GOLDDETL.0x005cf2d9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2d9"
+name = "d3dx8_sections_005cf2d9"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf2d9".library_sections]]
+offset = 0
+size = 35
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 138
+name = ".text"
 ["GOLDDETL.0x005cf2fc"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:22:58+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:29:20+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2fc"
+name = "d3dx8_sections_005cf2fc"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf2fc".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:29:17.129024+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf2fc".binding_history.previous]
+size = 16
+
+["GOLDDETL.0x005cf2fc".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf2fc"
+name = "d3dx8_sections_005cf2fc"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf2fc".library_sections]]
+offset = 0
+size = 16
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 140
+name = ".text"
 ["GOLDDETL.0x005cf30c"]
 size = 48
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:22:58+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:29:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf30c"
+name = "d3dx8_sections_005cf30c"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf30c".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:29:30.894502+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf30c".binding_history.previous]
+size = 48
+
+["GOLDDETL.0x005cf30c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf30c"
+name = "d3dx8_sections_005cf30c"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf30c".library_sections]]
+offset = 0
+size = 48
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 142
+name = ".text"
 ["GOLDDETL.0x005cf33c"]
 size = 110
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:23:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:23:27+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf33c"
+name = "d3dx8_sections_005cf33c"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf33c".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:23:24.305828+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf33c".binding_history.previous]
+size = 110
+
+["GOLDDETL.0x005cf33c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf33c"
+name = "d3dx8_sections_005cf33c"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf33c".library_sections]]
+offset = 0
+size = 110
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 146
+name = ".text"
 ["GOLDDETL.0x005cf3aa"]
 size = 38
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:23:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:29:49+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3aa"
+name = "d3dx8_sections_005cf3aa"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf3aa".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:29:45.406420+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf3aa".binding_history.previous]
+size = 38
+
+["GOLDDETL.0x005cf3aa".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3aa"
+name = "d3dx8_sections_005cf3aa"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf3aa".library_sections]]
+offset = 0
+size = 38
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 158
+name = ".text"
 ["GOLDDETL.0x005cf3d0"]
 size = 38
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:23:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:30:03+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3d0"
+name = "d3dx8_sections_005cf3d0"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf3d0".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:30:00.073501+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf3d0".binding_history.previous]
+size = 38
+
+["GOLDDETL.0x005cf3d0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3d0"
+name = "d3dx8_sections_005cf3d0"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf3d0".library_sections]]
+offset = 0
+size = 38
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 160
+name = ".text"
 ["GOLDDETL.0x005cf3f6"]
 size = 64
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:23:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:23:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3f6"
+name = "d3dx8_sections_005cf3f6"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf3f6".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:23:36.671369+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf3f6".binding_history.previous]
+size = 64
+
+["GOLDDETL.0x005cf3f6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf3f6"
+name = "d3dx8_sections_005cf3f6"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf3f6".library_sections]]
+offset = 0
+size = 64
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 162
+name = ".text"
 ["GOLDDETL.0x005cf477"]
 size = 31
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:24:02+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:30:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf477"
+name = "d3dx8_sections_005cf477"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cf477".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:30:13.422202+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cf477".binding_history.previous]
+size = 31
+
+["GOLDDETL.0x005cf477".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cf477"
+name = "d3dx8_sections_005cf477"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cf477".library_sections]]
+offset = 0
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 221
+name = ".text"
 ["GOLDDETL.0x005cf496"]
 size = 3
 updated_by = "fix-sizes"
@@ -1141152,14 +1142046,64 @@ name = "DrawSubset_GXTri3Mesh_G_00_0PPPP_UAGJK_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005d2297"]
 size = 19
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:24:51+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:30:33+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d2297"
+name = "d3dx8_sections_005d2297"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d2297".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:30:29.281090+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d2297".binding_history.previous]
+size = 19
+
+["GOLDDETL.0x005d2297".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d2297"
+name = "d3dx8_sections_005d2297"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d2297".library_sections]]
+offset = 0
+size = 19
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 638
+name = ".text"
 ["GOLDDETL.0x005d4a49"]
 size = 352
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:25:34+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:23:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d4a49"
+name = "d3dx8_sections_005d4a49"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d4a49".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:23:48.383972+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d4a49".binding_history.previous]
+size = 352
+
+["GOLDDETL.0x005d4a49".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d4a49"
+name = "d3dx8_sections_005d4a49"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d4a49".library_sections]]
+offset = 0
+size = 352
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 776
+name = ".text"
 ["GOLDDETL.0x005d4ba9"]
 size = 627
 updated_by = "rehome"
@@ -1141209,24 +1142153,124 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x005d5481"]
 size = 352
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:26:43+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:24:03+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d5481"
+name = "d3dx8_sections_005d5481"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d5481".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:00.524833+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d5481".binding_history.previous]
+size = 352
+
+["GOLDDETL.0x005d5481".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d5481"
+name = "d3dx8_sections_005d5481"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d5481".library_sections]]
+offset = 0
+size = 352
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 776
+name = ".text"
 ["GOLDDETL.0x005d55e1"]
 size = 457
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:26:43+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:24:14+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d55e1"
+name = "d3dx8_sections_005d55e1"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d55e1".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:12.236034+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d55e1".binding_history.previous]
+size = 457
+
+["GOLDDETL.0x005d55e1".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d55e1"
+name = "d3dx8_sections_005d55e1"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d55e1".library_sections]]
+offset = 0
+size = 457
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 794
+name = ".text"
 ["GOLDDETL.0x005d86b4"]
 size = 121
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:27:08+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:24:26+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d86b4"
+name = "d3dx8_sections_005d86b4"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d86b4".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:23.532770+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d86b4".binding_history.previous]
+size = 121
+
+["GOLDDETL.0x005d86b4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d86b4"
+name = "d3dx8_sections_005d86b4"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d86b4".library_sections]]
+offset = 0
+size = 121
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1197
+name = ".text"
 ["GOLDDETL.0x005d872d"]
 size = 418
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:27:08+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:24:37+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d872d"
+name = "d3dx8_sections_005d872d"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005d872d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:34.863753+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005d872d".binding_history.previous]
+size = 418
+
+["GOLDDETL.0x005d872d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005d872d"
+name = "d3dx8_sections_005d872d"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005d872d".library_sections]]
+offset = 0
+size = 418
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 1193
+name = ".text"
 ["GOLDDETL.0x005da308"]
 size = 117
 updated_by = "rehome"
@@ -1141252,9 +1142296,34 @@ name = "Initialize_CD3DXSprite_QAEJPAUIDirect3DDevice8_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005da37d"]
 size = 38
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:27:26+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:30:49+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da37d"
+name = "d3dx8_sections_005da37d"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005da37d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:30:45.619291+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005da37d".binding_history.previous]
+size = 38
+
+["GOLDDETL.0x005da37d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da37d"
+name = "d3dx8_sections_005da37d"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005da37d".library_sections]]
+offset = 0
+size = 38
+object = "d3dx8.lib:obj\\i386\\cd3dxrendertoenvmap.obj"
+section = 19
+name = ".text"
 ["GOLDDETL.0x005da3a3"]
 size = 43
 updated_by = "rehome"
@@ -1141303,9 +1142372,41 @@ name = "OnLostDevice_CD3DXSprite_UAGJXZ"
 kind = "LIBRARY"
 ["GOLDDETL.0x005da40d"]
 size = 24
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:27:26+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:31:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da40d"
+name = "d3dx8_sections_005da40d"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005da40d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:31:01.649172+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005da40d".binding_history.previous]
+size = 24
+
+["GOLDDETL.0x005da40d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005da40d"
+name = "d3dx8_sections_005da40d"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005da40d".library_sections]]
+offset = 0
+size = 5
+object = "d3dx8.lib:obj\\i386\\cd3dxrendertoenvmap.obj"
+section = 43
+name = ".text"
+
+[["GOLDDETL.0x005da40d".library_sections]]
+offset = 5
+size = 19
+object = "d3dx8.lib:obj\\i386\\cd3dxfont.obj"
+section = 34
+name = ".text"
 ["GOLDDETL.0x005da8aa"]
 size = 215
 updated_by = "rehome"
@@ -1141499,9 +1142600,41 @@ name = "SaveDIB_CD3DXImage_AAEJPAXH_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005dbff6"]
 size = 29
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:32:39+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:31:22+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005dbff6"
+name = "d3dx8_sections_005dbff6"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005dbff6".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:31:17.843946+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005dbff6".binding_history.previous]
+size = 29
+
+["GOLDDETL.0x005dbff6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005dbff6"
+name = "d3dx8_sections_005dbff6"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005dbff6".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\cd3dximage.obj"
+section = 16
+name = ".text"
+
+[["GOLDDETL.0x005dbff6".library_sections]]
+offset = 28
+size = 1
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 29
+name = ".text"
 ["GOLDDETL.0x005de5fa"]
 size = 278
 updated_by = "rehome"
@@ -1141527,9 +1142660,34 @@ name = "mmx_BoxFilter2D_A8R8G8B8_YAJPAI0IIII_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005de710"]
 size = 44
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:33:24+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:31:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005de710"
+name = "d3dx8_sections_005de710"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005de710".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:31:34.824793+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005de710".binding_history.previous]
+size = 44
+
+["GOLDDETL.0x005de710".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005de710"
+name = "d3dx8_sections_005de710"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005de710".library_sections]]
+offset = 0
+size = 44
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 47
+name = ".text"
 ["GOLDDETL.0x005e1e61"]
 size = 160
 updated_by = "rehome"
@@ -1141602,9 +1142760,34 @@ name = "_0CD3DXCodec_IAE_PAUD3DX_BLT_IK_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005e256a"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:35:10+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:31:57+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e256a"
+name = "d3dx8_sections_005e256a"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e256a".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:31:53.062670+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e256a".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005e256a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e256a"
+name = "d3dx8_sections_005e256a"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005e256a".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\ccompiler.obj"
+section = 327
+name = ".text"
 ["GOLDDETL.0x005e4d0d"]
 size = 135
 updated_by = "rehome"
@@ -1141677,9 +1142860,34 @@ name = "_0CD3DXCodecYUV_QAE_PAUD3DX_BLT_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005e5761"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:37:05+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:32:17+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e5761"
+name = "d3dx8_sections_005e5761"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e5761".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:32:11.301084+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e5761".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005e5761".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e5761"
+name = "d3dx8_sections_005e5761"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005e5761".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\ccompiler.obj"
+section = 327
+name = ".text"
 ["GOLDDETL.0x005e57d1"]
 size = 492
 updated_by = "rehome"
@@ -1141705,14 +1142913,64 @@ name = "Commit_CD3DXCodecYUV_QAEJXZ"
 kind = "LIBRARY"
 ["GOLDDETL.0x005e59bd"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:37:43+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:32:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e59bd"
+name = "d3dx8_sections_005e59bd"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e59bd".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:32:34.051185+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e59bd".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005e59bd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e59bd"
+name = "d3dx8_sections_005e59bd"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005e59bd".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 235
+name = ".text"
 ["GOLDDETL.0x005e6301"]
 size = 28
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:38:23+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:33:01+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e6301"
+name = "d3dx8_sections_005e6301"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e6301".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:32:55.837776+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e6301".binding_history.previous]
+size = 28
+
+["GOLDDETL.0x005e6301".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e6301"
+name = "d3dx8_sections_005e6301"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005e6301".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\cd3dxcodec.obj"
+section = 235
+name = ".text"
 ["GOLDDETL.0x005e631d"]
 size = 681
 updated_by = "rehome"
@@ -1141762,9 +1143020,41 @@ name = "Create_CD3DXCodec_SAPAV1_PAUD3DX_BLT_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005e6e8d"]
 size = 56
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:39:02+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:24:48+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e6e8d"
+name = "d3dx8_sections_005e6e8d"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005e6e8d".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:46.180069+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005e6e8d".binding_history.previous]
+size = 56
+
+["GOLDDETL.0x005e6e8d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005e6e8d"
+name = "d3dx8_sections_005e6e8d"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005e6e8d".library_sections]]
+offset = 0
+size = 28
+object = "d3dx8.lib:obj\\i386\\ccompiler.obj"
+section = 327
+name = ".text"
+
+[["GOLDDETL.0x005e6e8d".library_sections]]
+offset = 28
+size = 28
+object = "d3dx8.lib:obj\\i386\\cd3dxbuffer.obj"
+section = 27
+name = ".text"
 ["GOLDDETL.0x005e78ce"]
 size = 249
 updated_by = "rehome"
@@ -1142098,9 +1143388,41 @@ name = "D3DXEncodeDXT5_YAJPAEPBUD3DXCOLOR_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005ee17c"]
 size = 70
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:45:52+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:25:01+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ee17c"
+name = "d3dx8_sections_005ee17c"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ee17c".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:24:58.315195+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ee17c".binding_history.previous]
+size = 70
+
+["GOLDDETL.0x005ee17c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ee17c"
+name = "d3dx8_sections_005ee17c"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005ee17c".library_sections]]
+offset = 0
+size = 35
+object = "d3dx8.lib:obj\\i386\\dxtn.obj"
+section = 83
+name = ".text"
+
+[["GOLDDETL.0x005ee17c".library_sections]]
+offset = 35
+size = 35
+object = "d3dx8.lib:obj\\i386\\dxtn.obj"
+section = 85
+name = ".text"
 ["GOLDDETL.0x005ee2d0"]
 size = 64
 updated_by = "rehome"
@@ -1142335,9 +1143657,48 @@ updated_at = "2026-12-06T23:49:03+00:00"
 
 ["GOLDDETL.0x005ef8b0"]
 size = 446
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:25:56+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ef8b0"
+name = "d3dx8_sections_005ef8b0"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ef8b0".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:25:52.657469+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ef8b0".binding_history.previous]
+size = 446
+
+["GOLDDETL.0x005ef8b0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ef8b0"
+name = "d3dx8_sections_005ef8b0"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005ef8b0".library_sections]]
+offset = 0
+size = 208
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 18
+name = ".text"
+
+[["GOLDDETL.0x005ef8b0".library_sections]]
+offset = 208
+size = 224
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 19
+name = ".text"
+
+[["GOLDDETL.0x005ef8b0".library_sections]]
+offset = 432
+size = 14
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 21
+name = ".text"
 ["GOLDDETL.0x005efa6e"]
 size = 690
 updated_by = "fix-sizes"
@@ -1142345,9 +1143706,41 @@ updated_at = "2026-12-06T23:49:03+00:00"
 
 ["GOLDDETL.0x005efd20"]
 size = 190
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:26:12+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005efd20"
+name = "d3dx8_sections_005efd20"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005efd20".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:26:09.211614+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005efd20".binding_history.previous]
+size = 190
+
+["GOLDDETL.0x005efd20".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005efd20"
+name = "d3dx8_sections_005efd20"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005efd20".library_sections]]
+offset = 0
+size = 176
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 23
+name = ".text"
+
+[["GOLDDETL.0x005efd20".library_sections]]
+offset = 176
+size = 14
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 25
+name = ".text"
 ["GOLDDETL.0x005efdde"]
 size = 114
 updated_by = "fix-sizes"
@@ -1142375,9 +1143768,62 @@ updated_at = "2026-12-06T23:49:03+00:00"
 
 ["GOLDDETL.0x005effb0"]
 size = 1360
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:49:03+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:26:37+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005effb0"
+name = "d3dx8_sections_005effb0"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005effb0".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:26:34.214063+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005effb0".binding_history.previous]
+size = 1360
+
+["GOLDDETL.0x005effb0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005effb0"
+name = "d3dx8_sections_005effb0"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005effb0".library_sections]]
+offset = 0
+size = 240
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 39
+name = ".text"
+
+[["GOLDDETL.0x005effb0".library_sections]]
+offset = 240
+size = 400
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 40
+name = ".text"
+
+[["GOLDDETL.0x005effb0".library_sections]]
+offset = 640
+size = 224
+object = "d3dx8.lib:objf\\i386\\d3dxmathsse.obj"
+section = 41
+name = ".text"
+
+[["GOLDDETL.0x005effb0".library_sections]]
+offset = 864
+size = 288
+object = "d3dx8.lib:objf\\i386\\d3dxquatsse.obj"
+section = 13
+name = ".text"
+
+[["GOLDDETL.0x005effb0".library_sections]]
+offset = 1152
+size = 208
+object = "d3dx8.lib:objf\\i386\\d3dxquatsse.obj"
+section = 14
+name = ".text"
 ["GOLDDETL.0x005f0500"]
 size = 153
 updated_by = "rehome"
@@ -1143286,9 +1144732,34 @@ name = "sse2_SinCos4_YAXQBMQAM1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005fa140"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:07:23+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:33:22+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fa140"
+name = "d3dx8_sections_005fa140"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005fa140".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:33:17.669571+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005fa140".binding_history.previous]
+size = 16
+
+["GOLDDETL.0x005fa140".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fa140"
+name = "d3dx8_sections_005fa140"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005fa140".library_sections]]
+offset = 0
+size = 16
+object = "d3dx8.lib:.\\Release\\math.obj"
+section = 2
+name = ".text"
 ["GOLDDETL.0x005fb1d6"]
 size = 264
 updated_by = "rehome"
@@ -1143384,9 +1144855,34 @@ name = "start_iMCU_row_D3DX_YAXPAUjpeg_decompress_struct_1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005fb47b"]
 size = 16
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:09:36+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:33:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fb47b"
+name = "d3dx8_sections_005fb47b"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005fb47b".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:33:39.667106+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005fb47b".binding_history.previous]
+size = 16
+
+["GOLDDETL.0x005fb47b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fb47b"
+name = "d3dx8_sections_005fb47b"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005fb47b".library_sections]]
+offset = 0
+size = 16
+object = "d3dx8.lib:obj\\i386\\jdcoefct.obj"
+section = 4
+name = ".text"
 ["GOLDDETL.0x005fb48b"]
 size = 474
 updated_by = "rehome"
@@ -1146837,9 +1148333,34 @@ name = "GD3DXQUATERNION_QBE_AU0_ABU0_Z"
 kind = "LIBRARY"
 ["GOLDTL.0x005ec2d9"]
 size = 44
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:19:05+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:21:38+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec2d9"
+name = "d3dx8_sections_005ec2d9"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec2d9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:21:35.598349+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec2d9".binding_history.previous]
+size = 44
+
+["GOLDTL.0x005ec2d9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec2d9"
+name = "d3dx8_sections_005ec2d9"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec2d9".library_sections]]
+offset = 0
+size = 44
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 49
+name = ".text"
 ["GOLDTL.0x005ec305"]
 size = 45
 updated_by = "rehome"
@@ -1147026,9 +1148547,34 @@ name = "D3DXQuaternionSquadSetup"
 kind = "LIBRARY"
 ["GOLDTL.0x005edde4"]
 size = 164
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:19:05+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:16:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edde4"
+name = "d3dx8_sections_005edde4"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005edde4".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:16:16.297314+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edde4".binding_history.previous]
+size = 164
+
+["GOLDTL.0x005edde4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edde4"
+name = "d3dx8_sections_005edde4"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005edde4".library_sections]]
+offset = 0
+size = 164
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 420
+name = ".text"
 ["GOLDTL.0x005ede88"]
 size = 13
 updated_by = "rehome"
@@ -1147634,139 +1149180,1157 @@ kind = "LIBRARY"
 
 ["GOLDTL.0x005eb111"]
 size = 124
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:09:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb111"
+name = "d3dx8_sections_005eb111"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb111".binding_history]]
+action = "rebind"
+reason = "Auto-tile d3dx8.lib .text sections for retired body in configured D3DX8 external range"
+changed_at = "2026-12-19T03:09:51.063735+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb111".binding_history.previous]
+size = 124
+
+["GOLDTL.0x005eb111".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb111"
+name = "d3dx8_sections_005eb111"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 0
+size = 93
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 82
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 93
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 8
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 96
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 99
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 14
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 102
+size = 3
+object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
+section = 13
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 105
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb111".library_sections]]
+offset = 118
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005eb47c"]
 size = 59
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:10:21+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb47c"
+name = "d3dx8_sections_005eb47c"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb47c".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:10:16.492235+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb47c".binding_history.previous]
+size = 59
+
+["GOLDTL.0x005eb47c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb47c"
+name = "d3dx8_sections_005eb47c"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb47c".library_sections]]
+offset = 0
+size = 40
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 138
+name = ".text"
+
+[["GOLDTL.0x005eb47c".library_sections]]
+offset = 40
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb47c".library_sections]]
+offset = 53
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005eb730"]
 size = 183
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:10:40+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb730"
+name = "d3dx8_sections_005eb730"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb730".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:10:35.067958+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb730".binding_history.previous]
+size = 183
+
+["GOLDTL.0x005eb730".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb730"
+name = "d3dx8_sections_005eb730"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb730".library_sections]]
+offset = 0
+size = 119
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 162
+name = ".text"
+
+[["GOLDTL.0x005eb730".library_sections]]
+offset = 119
+size = 45
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 164
+name = ".text"
+
+[["GOLDTL.0x005eb730".library_sections]]
+offset = 164
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb730".library_sections]]
+offset = 177
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005eb7e7"]
 size = 178
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:10:58+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb7e7"
+name = "d3dx8_sections_005eb7e7"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb7e7".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:10:53.429874+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb7e7".binding_history.previous]
+size = 178
+
+["GOLDTL.0x005eb7e7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb7e7"
+name = "d3dx8_sections_005eb7e7"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb7e7".library_sections]]
+offset = 0
+size = 159
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 170
+name = ".text"
+
+[["GOLDTL.0x005eb7e7".library_sections]]
+offset = 159
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb7e7".library_sections]]
+offset = 172
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005eb899"]
 size = 215
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:11:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb899"
+name = "d3dx8_sections_005eb899"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb899".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:11:13.232897+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb899".binding_history.previous]
+size = 215
+
+["GOLDTL.0x005eb899".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb899"
+name = "d3dx8_sections_005eb899"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb899".library_sections]]
+offset = 0
+size = 202
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 176
+name = ".text"
+
+[["GOLDTL.0x005eb899".library_sections]]
+offset = 202
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005eb976"]
 size = 585
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:11:36+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb976"
+name = "d3dx8_sections_005eb976"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eb976".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:11:31.901421+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb976".binding_history.previous]
+size = 585
+
+["GOLDTL.0x005eb976".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb976"
+name = "d3dx8_sections_005eb976"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb976".library_sections]]
+offset = 0
+size = 566
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 182
+name = ".text"
+
+[["GOLDTL.0x005eb976".library_sections]]
+offset = 566
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005eb976".library_sections]]
+offset = 579
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ebc3f"]
 size = 611
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:11:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ebc3f"
+name = "d3dx8_sections_005ebc3f"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ebc3f".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:11:50.484471+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ebc3f".binding_history.previous]
+size = 611
+
+["GOLDTL.0x005ebc3f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ebc3f"
+name = "d3dx8_sections_005ebc3f"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ebc3f".library_sections]]
+offset = 0
+size = 566
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 194
+name = ".text"
+
+[["GOLDTL.0x005ebc3f".library_sections]]
+offset = 566
+size = 32
+object = "d3dx8.lib:obj\\i386\\cd3dxblt.obj"
+section = 37
+name = ".text"
+
+[["GOLDTL.0x005ebc3f".library_sections]]
+offset = 598
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005ec4b9"]
 size = 156
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:12:14+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec4b9"
+name = "d3dx8_sections_005ec4b9"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec4b9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:12:09.768937+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec4b9".binding_history.previous]
+size = 156
+
+["GOLDTL.0x005ec4b9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec4b9"
+name = "d3dx8_sections_005ec4b9"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec4b9".library_sections]]
+offset = 0
+size = 122
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 236
+name = ".text"
+
+[["GOLDTL.0x005ec4b9".library_sections]]
+offset = 122
+size = 28
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 232
+name = ".text"
+
+[["GOLDTL.0x005ec4b9".library_sections]]
+offset = 150
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ec555"]
 size = 157
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:12:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec555"
+name = "d3dx8_sections_005ec555"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec555".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:12:29.884965+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec555".binding_history.previous]
+size = 157
+
+["GOLDTL.0x005ec555".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec555"
+name = "d3dx8_sections_005ec555"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec555".library_sections]]
+offset = 0
+size = 123
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 242
+name = ".text"
+
+[["GOLDTL.0x005ec555".library_sections]]
+offset = 123
+size = 28
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 232
+name = ".text"
+
+[["GOLDTL.0x005ec555".library_sections]]
+offset = 151
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ec5f2"]
 size = 162
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:12:53+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec5f2"
+name = "d3dx8_sections_005ec5f2"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec5f2".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:12:48.706925+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec5f2".binding_history.previous]
+size = 162
+
+["GOLDTL.0x005ec5f2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec5f2"
+name = "d3dx8_sections_005ec5f2"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec5f2".library_sections]]
+offset = 0
+size = 124
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 248
+name = ".text"
+
+[["GOLDTL.0x005ec5f2".library_sections]]
+offset = 124
+size = 32
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 250
+name = ".text"
+
+[["GOLDTL.0x005ec5f2".library_sections]]
+offset = 156
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ec694"]
 size = 271
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:13:13+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec694"
+name = "d3dx8_sections_005ec694"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec694".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:13:08.104750+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec694".binding_history.previous]
+size = 271
+
+["GOLDTL.0x005ec694".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec694"
+name = "d3dx8_sections_005ec694"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec694".library_sections]]
+offset = 0
+size = 258
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 254
+name = ".text"
+
+[["GOLDTL.0x005ec694".library_sections]]
+offset = 258
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005ec7a9"]
 size = 295
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:13:33+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec7a9"
+name = "d3dx8_sections_005ec7a9"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ec7a9".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:13:27.254417+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec7a9".binding_history.previous]
+size = 295
+
+["GOLDTL.0x005ec7a9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec7a9"
+name = "d3dx8_sections_005ec7a9"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ec7a9".library_sections]]
+offset = 0
+size = 226
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 260
+name = ".text"
+
+[["GOLDTL.0x005ec7a9".library_sections]]
+offset = 226
+size = 46
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 216
+name = ".text"
+
+[["GOLDTL.0x005ec7a9".library_sections]]
+offset = 272
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
+
+[["GOLDTL.0x005ec7a9".library_sections]]
+offset = 278
+size = 17
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 114
+name = ".text"
 ["GOLDTL.0x005ed478"]
 size = 176
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:13:51+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed478"
+name = "d3dx8_sections_005ed478"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed478".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:13:46.790187+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed478".binding_history.previous]
+size = 176
+
+["GOLDTL.0x005ed478".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed478"
+name = "d3dx8_sections_005ed478"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed478".library_sections]]
+offset = 0
+size = 157
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 340
+name = ".text"
+
+[["GOLDTL.0x005ed478".library_sections]]
+offset = 157
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005ed478".library_sections]]
+offset = 170
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ed528"]
 size = 346
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:14:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed528"
+name = "d3dx8_sections_005ed528"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed528".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:14:05.678745+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed528".binding_history.previous]
+size = 346
+
+["GOLDTL.0x005ed528".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed528"
+name = "d3dx8_sections_005ed528"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed528".library_sections]]
+offset = 0
+size = 308
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 347
+name = ".text"
+
+[["GOLDTL.0x005ed528".library_sections]]
+offset = 308
+size = 32
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 250
+name = ".text"
+
+[["GOLDTL.0x005ed528".library_sections]]
+offset = 340
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ed682"]
 size = 144
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:14:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed682"
+name = "d3dx8_sections_005ed682"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed682".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:14:24.121223+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed682".binding_history.previous]
+size = 144
+
+["GOLDTL.0x005ed682".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed682"
+name = "d3dx8_sections_005ed682"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed682".library_sections]]
+offset = 0
+size = 92
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 355
+name = ".text"
+
+[["GOLDTL.0x005ed682".library_sections]]
+offset = 92
+size = 46
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 216
+name = ".text"
+
+[["GOLDTL.0x005ed682".library_sections]]
+offset = 138
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ed712"]
 size = 236
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:14:45+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed712"
+name = "d3dx8_sections_005ed712"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed712".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:14:41.297244+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed712".binding_history.previous]
+size = 236
+
+["GOLDTL.0x005ed712".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed712"
+name = "d3dx8_sections_005ed712"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed712".library_sections]]
+offset = 0
+size = 217
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 361
+name = ".text"
+
+[["GOLDTL.0x005ed712".library_sections]]
+offset = 217
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005ed712".library_sections]]
+offset = 230
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 12
+name = ".text"
 ["GOLDTL.0x005ed973"]
 size = 193
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:15:25+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed973"
+name = "d3dx8_sections_005ed973"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005ed973".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:15:20.182370+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ed973".binding_history.previous]
+size = 193
+
+["GOLDTL.0x005ed973".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ed973"
+name = "d3dx8_sections_005ed973"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005ed973".library_sections]]
+offset = 0
+size = 180
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 379
+name = ".text"
+
+[["GOLDTL.0x005ed973".library_sections]]
+offset = 180
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005eda3a"]
 size = 139
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:15:45+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eda3a"
+name = "d3dx8_sections_005eda3a"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005eda3a".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:15:39.563006+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eda3a".binding_history.previous]
+size = 139
+
+["GOLDTL.0x005eda3a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eda3a"
+name = "d3dx8_sections_005eda3a"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eda3a".library_sections]]
+offset = 0
+size = 126
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 386
+name = ".text"
+
+[["GOLDTL.0x005eda3a".library_sections]]
+offset = 126
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005edd46"]
 size = 152
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:16:04+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edd46"
+name = "d3dx8_sections_005edd46"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005edd46".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:15:59.149201+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edd46".binding_history.previous]
+size = 152
+
+["GOLDTL.0x005edd46".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edd46"
+name = "d3dx8_sections_005edd46"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005edd46".library_sections]]
+offset = 0
+size = 139
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 414
+name = ".text"
+
+[["GOLDTL.0x005edd46".library_sections]]
+offset = 139
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005edf9b"]
 size = 175
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:16:35+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edf9b"
+name = "d3dx8_sections_005edf9b"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005edf9b".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:16:31.248914+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005edf9b".binding_history.previous]
+size = 175
+
+["GOLDTL.0x005edf9b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edf9b"
+name = "d3dx8_sections_005edf9b"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005edf9b".library_sections]]
+offset = 0
+size = 162
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 438
+name = ".text"
+
+[["GOLDTL.0x005edf9b".library_sections]]
+offset = 162
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
 ["GOLDTL.0x005f030a"]
 size = 79
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:16:50+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f030a"
+name = "d3dx8_sections_005f030a"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f030a".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:16:46.628498+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f030a".binding_history.previous]
+size = 79
+
+["GOLDTL.0x005f030a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f030a"
+name = "d3dx8_sections_005f030a"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f030a".library_sections]]
+offset = 0
+size = 65
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 123
+name = ".text"
+
+[["GOLDTL.0x005f030a".library_sections]]
+offset = 65
+size = 14
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 125
+name = ".text"
 ["GOLDTL.0x005f0dd6"]
 size = 112
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:17:03+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0dd6"
+name = "d3dx8_sections_005f0dd6"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f0dd6".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:17:00.713117+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f0dd6".binding_history.previous]
+size = 112
+
+["GOLDTL.0x005f0dd6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f0dd6"
+name = "d3dx8_sections_005f0dd6"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f0dd6".library_sections]]
+offset = 0
+size = 75
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 211
+name = ".text"
+
+[["GOLDTL.0x005f0dd6".library_sections]]
+offset = 75
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 8
+name = ".text"
+
+[["GOLDTL.0x005f0dd6".library_sections]]
+offset = 78
+size = 3
+object = "d3dx8.lib:obj\\i386\\btri.obj"
+section = 10
+name = ".text"
+
+[["GOLDTL.0x005f0dd6".library_sections]]
+offset = 81
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 217
+name = ".text"
 ["GOLDTL.0x005f38d8"]
 size = 52
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:17:32+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f38d8"
+name = "d3dx8_sections_005f38d8"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f38d8".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:17:28.139155+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f38d8".binding_history.previous]
+size = 52
+
+["GOLDTL.0x005f38d8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f38d8"
+name = "d3dx8_sections_005f38d8"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f38d8".library_sections]]
+offset = 0
+size = 36
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 452
+name = ".text"
+
+[["GOLDTL.0x005f38d8".library_sections]]
+offset = 36
+size = 16
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 446
+name = ".text"
 ["GOLDTL.0x005f3bbe"]
 size = 73
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:17:46+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f3bbe"
+name = "d3dx8_sections_005f3bbe"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f3bbe".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:17:42.912274+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f3bbe".binding_history.previous]
+size = 73
+
+["GOLDTL.0x005f3bbe".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f3bbe"
+name = "d3dx8_sections_005f3bbe"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f3bbe".library_sections]]
+offset = 0
+size = 42
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 482
+name = ".text"
+
+[["GOLDTL.0x005f3bbe".library_sections]]
+offset = 42
+size = 31
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 474
+name = ".text"
 ["GOLDTL.0x005f6677"]
 size = 735
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:17:59+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f6677"
+name = "d3dx8_sections_005f6677"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f6677".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:17:56.160987+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f6677".binding_history.previous]
+size = 735
+
+["GOLDTL.0x005f6677".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f6677"
+name = "d3dx8_sections_005f6677"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f6677".library_sections]]
+offset = 0
+size = 716
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 636
+name = ".text"
+
+[["GOLDTL.0x005f6677".library_sections]]
+offset = 716
+size = 19
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 638
+name = ".text"
 ["GOLDTL.0x005f76f7"]
 size = 313
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:18:12+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f76f7"
+name = "d3dx8_sections_005f76f7"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005f76f7".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:18:09.016873+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005f76f7".binding_history.previous]
+size = 313
+
+["GOLDTL.0x005f76f7".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005f76f7"
+name = "d3dx8_sections_005f76f7"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005f76f7".library_sections]]
+offset = 0
+size = 294
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 654
+name = ".text"
+
+[["GOLDTL.0x005f76f7".library_sections]]
+offset = 294
+size = 19
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 638
+name = ".text"
 ["GOLDTL.0x005fbcbe"]
 size = 219
-updated_by = "fix-sizes"
-updated_at = "2026-12-17T09:39:11+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T03:18:38+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fbcbe"
+name = "d3dx8_sections_005fbcbe"
+kind = "LIBRARY"
 
+[["GOLDTL.0x005fbcbe".binding_history]]
+action = "rebind"
+reason = "Auto-tile linked archive sections for retired body in configured external range"
+changed_at = "2026-12-19T03:18:35.696226+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005fbcbe".binding_history.previous]
+size = 219
+
+["GOLDTL.0x005fbcbe".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005fbcbe"
+name = "d3dx8_sections_005fbcbe"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005fbcbe".library_sections]]
+offset = 0
+size = 216
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 750
+name = ".text"
+
+[["GOLDTL.0x005fbcbe".library_sections]]
+offset = 216
+size = 3
+object = "d3dx8.lib:obj\\i386\\createmesh.obj"
+section = 744
+name = ".text"
 ["GOLDTL.0x005eb337"]
 size = 13
 file = "src/library_d3dx8.h"
