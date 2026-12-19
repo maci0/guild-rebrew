@@ -41878,3 +41878,18 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 276/3800; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — ai_CalcMeisterDiebe gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c` (`rec`/`msg`/`factor`/
+`handle`/`saved`/`found`/`e`/`n`/`cx`/`cy`/…) to role names (`meister`/
+`nachricht`/`faktor`/`objekt_handle`/`lager_handle`/`such_treffer`/
+`ressourcen_zeiger`/`zentrum_x`/`zentrum_y`/…). Kept
+`ai_MeisterDebugState.owner` field spelling. Scalar slot-map wall unchanged
+(SIZE_MISMATCH 489/4100).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 489/4100; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
