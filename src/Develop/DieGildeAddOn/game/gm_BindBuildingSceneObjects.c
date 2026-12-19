@@ -10,15 +10,17 @@ int strcmpi(const char* a0, const char* a1);
 char* strcpy(char* a0, const char* a1);
 int sprintf(char* a0, const char* a1, ...);
 
-#if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fb6c0: addresses read from its body (D18) */
+#if defined(REBREW_GOLD)
+#define ADDR_868354 0x7e4234
+#define ADDR_868C30 0x7e4b10
+#elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4fb6c0: addresses read from its body (D18) */
 #define ADDR_868354 0x8103f4
 #define ADDR_868C30 0x810cd0
-#define BUILDING_SCENE_NAME_TABLE 0x144b4b8
 #else
 #define ADDR_868354 0x868354
 #define ADDR_868C30 0x868c30
-#define BUILDING_SCENE_NAME_TABLE 0x14a6558
 #endif
+/* ADDRESS: GOLD 0x0050d550 */
 /* ADDRESS: GOLDTL 0x005109f0 */
 /* ADDRESS: GOLDDETL 0x004fb6c0 */
 void gm_BindBuildingSceneObjects(int sceneObject)
@@ -67,15 +69,16 @@ void gm_BindBuildingSceneObjects(int sceneObject)
 					sprintf(
 						buf,
 						str_f3_init_Gebaeude_des_Typs_s_allokiert,
-						*(int*) (BUILDING_SCENE_NAME_TABLE + id * 56)
+						*(int*) (gm_BuildingNameTable + id * 56)
 					);
 					((BUILDING_RECORD*) v)->scene_object.s32 = sceneObject;
-					*(int*) (sceneObject + 0x204) = v;
+					*(int*) ((D3_OBJECT*) sceneObject)->unbekannt_nach_kinder = v;
 				}
 			}
 		}
 	}
-	if (*(int*) (sceneObject + 0x218) == 0 && *(int*) (sceneObject + 0x1fc) != 0) {
-		*(int*) (sceneObject + 0x204) = *(int*) (*(int*) (sceneObject + 0x1fc) + 0x204);
+	if (*(int*) (sceneObject + 0x218) == 0 && ((D3_OBJECT*) sceneObject)->eltern != 0) {
+		*(int*) ((D3_OBJECT*) sceneObject)->unbekannt_nach_kinder =
+			*(int*) ((D3_OBJECT*) ((D3_OBJECT*) sceneObject)->eltern)->unbekannt_nach_kinder;
 	}
 }
