@@ -20,7 +20,6 @@ struct ctlinfo {
 #ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
-extern float d3_ViewportZFar;
 extern char str_Misc_Loading_net[];
 extern char str_Misc_Loading_game[];
 extern int d2_LoadingScreenFormId;

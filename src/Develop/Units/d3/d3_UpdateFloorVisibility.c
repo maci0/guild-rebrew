@@ -1,19 +1,9 @@
 #include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <math.h>
-
-extern float d3_FloorCellAxisYX;
-extern float d3_FloorCellAxisYY;
-extern float d3_FloorCellAxisYZ;
-extern float d3_FloorCellOriginX;
-extern float d3_FloorCellOriginY;
-extern float d3_FloorCellOriginZ;
-extern float d3_FloorCellAxisXX;
-extern float d3_FloorCellAxisXY;
-extern float d3_FloorCellAxisXZ;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 
 extern unsigned int d3_ProjectFloorCellBounds(int, int, int, int);
 extern unsigned char d3_TestBoxAgainstFrustum(void*, char*, char*);

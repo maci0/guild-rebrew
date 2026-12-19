@@ -1,12 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
-extern char* d3_CulledObjectListHead;
-extern char* d3_VisibleObjectListHead;
-extern char* d3_ShadowLightListHead;
 extern char* d3_DirectionalLightList;
 extern char* d3_SceneLightListHead;
-extern int d3_ShadowLightCount;
-extern int d3_DirLightCount;
-extern int d3_PointLightCount;
 extern float d3_UnitAxisVectors[3];
 
 void d3_TransformDirectionToRef(char* o, char* a, float* v, char* m);

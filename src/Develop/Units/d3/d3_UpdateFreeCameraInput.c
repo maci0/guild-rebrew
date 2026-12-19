@@ -7,7 +7,6 @@ extern float flt_3_0;
 #include <math.h>
 extern double dbl_1_0_alt;
 
-extern int d3_DebugSelectedNode;
 extern int io_LeftButtonPressed;
 extern int io_LeftButtonHeld;
 extern int io_RightButtonPressed;
@@ -16,18 +15,11 @@ extern int io_LeftButtonClicked;
 extern int io_RightButtonReleased;
 extern int io_MouseWheelDown;
 extern int io_MouseWheelUp;
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
 extern short io_ActiveCursorX;
 extern short io_PolledCursorState;
 extern char io_ShiftKeyDown;
 extern char io_LeftControlKeyDown;
 extern char io_TabKeyDown;
-extern char d3_DebugMouseAxisXEnabled;
-extern char d3_DebugMouseAxisYEnabled;
-extern int CursorOsBypass;
-extern int d3_FreeCamLastMouseX;
-extern int d3_FreeCamLastMouseY;
 extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;

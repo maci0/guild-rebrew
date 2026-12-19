@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_floor_chunk_gold.h"
 #include "Develop/Units/d3/d3_floor_gold.h"
+#include "Develop/Units/d3/d3_object.h"
 /* ADDRESS: GOLD 0x004439e0 */
 int d3_RenderFloor(void)
 {
@@ -23,18 +24,8 @@ int d3_RenderFloor(void)
 	extern int d3_SceneAmbientColor;
 	extern int d3_SceneAmbientColorG;
 	extern int d3_SceneAmbientColorB;
-	extern char d3_FogEnabled;
 	extern char* d3_TextureBank;
-	extern int d3_CurrentTick;
 	extern int gm_GameTicks;
-	extern float d3_ProjectionDist;
-	extern float d3_ProjectionScaleY;
-	extern float d3_ViewportCenterX;
-	extern float d3_ViewportCenterY;
-	extern float d3_FogStart;
-	extern float d3_FogInvRange;
-	extern float d3_FogStartSquared;
-	extern float d3_FrameMinDepth;
 	if (*(char*) 0x633450 == 0) {
 		return 0;
 	}

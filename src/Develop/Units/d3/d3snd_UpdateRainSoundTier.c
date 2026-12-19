@@ -5,23 +5,9 @@
 #include "Develop/Units/d3/d3_object.h"
 extern int d3_CurrentFloor;
 extern char d3snd_AmbientEnabled;
-extern int d3snd_RainLastSeason;
-extern int d3snd_WindGustLastTick;
 extern volatile int gm_GameTicks;
 extern char* d3_ActiveCamera;
 extern int d3_RainEffect;
-extern int d3snd_RainSampleBank;
-extern int* d3snd_RainDripVoice;
-extern int* d3snd_RainLightNearVoice;
-extern int* d3snd_RainMediumNearVoice;
-extern int* d3snd_RainHeavyNearVoice;
-extern int* d3snd_RainLightFarVoice;
-extern int* d3snd_RainMediumFarVoice;
-extern int* d3snd_RainHeavyFarVoice;
-extern int d3snd_RainLastUpdateTime;
-extern int d3snd_RainLastUpdateHour;
-extern int d3snd_RainLastUpdateSlice;
-extern short d3snd_RainLastUpdateTail;
 extern short gm_GameTimeTailWord;
 extern int gm_GameTime, gm_GameTimeHour, gm_GameTimeSliceDword;
 int gm_GetSeason(int* p);

@@ -32,21 +32,11 @@ extern int g_6a290c;
 extern int g_6a2916;
 extern int g_6a2920;
 extern int g_6a292a;
-extern int d3_DaylightNightStartSec;
-extern unsigned char* d3_CloudSkyLayer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int g_7e4468;
 extern int g_7e446c;
-extern int d3_DaylightLightingFrozen;
-extern float d3_DaylightCloudFactor;
-extern int d3_LastDaylightTimelinePos;
-extern int d3_LastDaylightContextIndex;
-extern int d3_LastDaylightPhaseIndex;
-extern char d3_DaylightLampStage;
-extern int d3_DaylightPhaseIndex;
-extern float d3_DaylightPhaseFraction;
 
 double fabs(double);
 int abs(int);

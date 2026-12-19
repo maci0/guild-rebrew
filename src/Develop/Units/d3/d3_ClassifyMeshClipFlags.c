@@ -1,5 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern float d3_ViewportZFar;
 
 typedef struct ClipVertex {
 	float x;

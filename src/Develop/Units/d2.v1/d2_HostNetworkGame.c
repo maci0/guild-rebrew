@@ -28,7 +28,6 @@ extern unsigned char gm_PlayerCount;
 extern char str_s_slash_s_dot_net[];
 extern char main_CitiesDataPath[];
 extern short nt_ServerPort;
-extern float d3_ViewportZFar;
 /* SIZE 4 */
 struct shortpair {
 	short lo;

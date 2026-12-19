@@ -1,17 +1,11 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_SummerAmbientColorPresets[7][4];
-extern float d3_WinterAmbientColorPresets[7][4];
-#include "Develop/DieGildeAddOn/game/hourly_weather.h"
-extern float d3_SceneAmbientColorG;
-extern float d3_SceneAmbientColorB;
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/hourly_weather.h"
 /* SIZE 0x60 */
 struct s_1041d80 {
 	float v[3];
 	char pad[0x54];
 };
-
-extern char d3_CurrentLightingPreset[];
 
 void d3_VisitSceneObjects(char* scene, int node, int flags, void* callback, void* context);
 #include "Develop/Units/d3/d3_gold_scene_visit.h"

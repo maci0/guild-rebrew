@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
-extern unsigned char d3_FogEnabled;
 
 /* Private views of Gold fields evidenced by 45d56a..45d5ea and 45d51a..45d55e. */
 typedef struct D3_GOLD_SKY_LAYER {

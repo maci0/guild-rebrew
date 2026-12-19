@@ -13,17 +13,13 @@ typedef struct {
 	char data[0x48];
 } Slot;
 
-extern int d3_ActiveFogPaletteIndex;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float d3_SceneFogStart;
-extern float d3_SceneFogEnd;
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Pal_1041d20 d3_ActiveFogPalette[6];
-extern char d3_CurrentLightingPreset[];
 
 /* ADDRESS: GOLDTL 0x00445e40 */
 void d3_SaveSceneLightingPreset(int idx)

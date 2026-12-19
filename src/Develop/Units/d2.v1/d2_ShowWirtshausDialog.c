@@ -3,8 +3,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_locations_wirtshaus_WSIntro[28];
 extern char str_locations_wirtshaus_WS[23];
-extern int d2_CurrentElementId;
-extern char str_dollar_C[];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
@@ -24,10 +22,7 @@ extern char gm_EntitySlotTable[];
  * choice loop. Chosen action opens the guest/order subdialog, runs the Wirtshaus
  * action helpers (0x5a0cd0, 0x492d60, 0x493000) and formats the result lines.
  * Stack slots are bound to the native frame offsets (frame 0x390). */
-extern int d2_DialogCloseRequested;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentWindowId;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned short gm_LocalPlayerSlot;
 extern unsigned short gm_GameTimeHour;
@@ -537,8 +532,6 @@ destroy_tavern_dialog:
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char str_locations_wirtshaus_WSIntro[28];
 extern char str_locations_wirtshaus_WS[23];
-extern int d2_CurrentElementId;
-extern char str_dollar_C[];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
 #define WIRT_ENTITY_BASE ((int) g_slot_table)
@@ -558,10 +551,7 @@ extern char gm_EntitySlotTable[];
  * choice loop. Chosen action opens the guest/order subdialog, runs the Wirtshaus
  * action helpers (0x5a0cd0, 0x492d60, 0x493000) and formats the result lines.
  * Stack slots are bound to the native frame offsets (frame 0x390). */
-extern int d2_DialogCloseRequested;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentWindowId;
 extern unsigned char gm_ActiveTownIndex;
 extern unsigned short gm_LocalPlayerSlot;
 extern unsigned short gm_GameTimeHour;

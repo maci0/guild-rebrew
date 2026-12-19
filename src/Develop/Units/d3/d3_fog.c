@@ -1,30 +1,12 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/d8_vesa/d3d_device_view.h"
 /* clang-format on */
-extern float d3_FogStart;
-extern float d3_FogEnd;
-extern float d3_FogInvRange;
-extern float d3_FogStartSquared;
-extern char d3_FogEnabled;
-extern float d3_FogCutoffZ;
-extern float d3_ViewportZFar;
-extern float d3_ViewportScreenHeight;
-extern float d3_ViewportScreenWidth;
-extern float d3_ViewportY;
-extern float d3_ViewportX;
-extern float d3_ViewportHeightF;
-extern float d3_ViewportWidthF;
 
 void d3_SetViewport(float, float, float, float, float, float, float, float, float);
 void d3_InvalidateSceneRenderCache(unsigned char);
-/* clang-format off */
-#include "Develop/Units/d8_vesa/d3d_device_view.h"
-/* clang-format on */
 typedef long(__stdcall* FloatRenderStateFn)(D3D_DEVICE_VIEW*, int, float);
-
-extern float d3_SceneFogStart;
-extern float d3_SceneFogEnd;
 
 /* ADDRESS: GOLD 0x0043a610 */
 /* ADDRESS: GOLDTL 0x00438840 */

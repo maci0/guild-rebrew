@@ -60,10 +60,6 @@ extern pos14_7f4c00 gm_GameTime;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 extern char d3_CurrentSeason;
-extern int d3_FogDensitySetting;
-extern char d3_FloorFogClampEnabled;
-extern float d3_FogDistanceScale;
-extern char d3_SceneContextSwitched;
 
 int gm_GetSeason(char*);
 /* clang-format off */

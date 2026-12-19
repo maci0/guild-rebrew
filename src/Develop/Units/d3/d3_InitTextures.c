@@ -3,14 +3,8 @@
 
 #include <string.h>
 
-extern int d3_TextureRootDir;
-extern int d3_DefaultMipLevels;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* d3_TextureBank;
-extern int d3_TextureScrollUOffsets[32];
-extern int d3_NextTextureId;
-extern int d3_TextureScrollVOffsets[32];
-extern int d3_TextureScrollLastTick;
 extern char str_d3_ts_InitTextures_tex[];
 
 void* m_alloc(int, void*);

@@ -1,21 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
-/* clang-format on */
-extern float d3_ViewportWidthF;
-extern float d3_ViewportHeightF;
-extern float d3_ViewportX;
-extern float d3_ViewportY;
-extern float d3_ViewportZFar;
-extern float d3_ViewportScreenWidth;
-extern float d3_ViewportScreenHeight;
-extern float d3_ViewportHalfWidth;
-/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float d3_ViewportHalfHeight;
-extern float d3_InvViewportZFar;
-extern float d3_ViewportAspectRatio;
-extern float d3_FrustumHalfFovY;
 
 void d3_InvalidateSceneRenderCache(unsigned char);
 

@@ -6,16 +6,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern float d3_CachedMaterialAlpha;
-extern int d3_CachedMaterialColor;
-extern char d3_CachedMaterialFlags;
-extern char d3_RenderAmbientOnly;
-extern unsigned char d3_AdditiveBlendActive;
-extern unsigned char d3_AlphaTestActive;
-extern unsigned char d3_ScenePassFogActive;
-extern unsigned char d3_CullDisabled;
-extern unsigned char d3_SphereEnvMapActive;
-extern char d3_ReflectionPassActive;
 char d3_LightingEnabled = 1;
 
 /* ADDRESS: GOLDDETL 0x004307d0 */

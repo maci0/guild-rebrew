@@ -27,7 +27,6 @@ extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 extern char str_s_slash_s_dot_net[];
 extern char main_CitiesDataPath[];
 extern short nt_ServerPort;
-extern float d3_ViewportZFar;
 
 void d2_ClearBackdropResource(void);
 int sprintf(char*, const char*, ...);

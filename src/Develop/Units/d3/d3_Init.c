@@ -26,33 +26,20 @@ typedef struct {
 } D3_INIT_CONFIG;
 /* SIZE 0x58 */
 
+#include "Develop/Units/d3/d3_camera.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d3/d3_object.h"
 extern D3_INIT_CONFIG d3_InitConfig;
-extern char d3_EditorModeEnabled;
 extern char g_1042fc4;
 extern char g_1042fc5;
-extern unsigned char d3_SceneObjectTailSentinelFlags;
 extern unsigned char g_1043277;
-extern int d3_DefaultEffectMaterial;
-extern char d3_SceneObjectHeadSentinel;
-extern unsigned int d3d_CapsMaxActiveLights;
-#include "Develop/Units/d3/d3_camera.h"
 extern int g_1042ef8;
 extern int g_1042c3c;
 extern char* d3_ModelListTail;
 extern char g_1042a40[];
 extern int g_1052ba0;
 extern int g_1042324;
-extern char* d3_AnimListTail;
 extern char g_10421c0[];
-extern int d3_DefaultRenderStateFlags;
-extern unsigned char d3_TextureMipSkip;
-extern char d3_Initialized;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d3/d3_object.h"
-extern float d3_ViewportHalfWidth;
-extern float d3_ViewportHalfFovX;
-extern float d3_ViewportHalfHeight;
-extern float d3_ViewportHalfFovY;
 extern char d3_Universes[];
 
 #if !defined(REBREW_GOLD)
