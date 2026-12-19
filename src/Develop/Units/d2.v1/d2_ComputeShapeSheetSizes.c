@@ -70,12 +70,15 @@ int d2_ComputeShapeSheetSizes(int shapeCount, int cellW, int cellH, int* countOu
 		sizesOut[k] = size;
 	}
 	if (sheetCount >= 1 && shapeCount % prod != 0 && shapeCount > prod && allowSplit != 0) {
+		{
+			int nested;
 
-		d2_ComputeShapeSheetSizes(shapeCount % prod, cellW, cellH, &shapeCount, tmp, 0);
-		if (shapeCount > 0) {
-			extraSheets = shapeCount;
-			memcpy(&sizesOut[sheetCount], tmp, extraSheets * 4);
-			sheetCount += extraSheets;
+			d2_ComputeShapeSheetSizes(shapeCount % prod, cellW, cellH, &nested, tmp, 0);
+			if (nested > 0) {
+				extraSheets = nested;
+				memcpy(&sizesOut[sheetCount], tmp, extraSheets * 4);
+				sheetCount += extraSheets;
+			}
 		}
 	}
 	*countOut = sheetCount;
