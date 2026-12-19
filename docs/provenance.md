@@ -41678,3 +41678,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1562/5595
 (sim 92.04); lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — txt_OpenText gauntlet naming
+
+Renamed opaque `v10`/`v14`/`buf250`/`p`/`q`/`r` and camelCase file helpers in
+`src/Develop/Units/vfs/txt_OpenText.c` to role names (`zeilen_pos`,
+`spalten_pos`, `label_pfad`, `cursor`, `datei_index`, …) per
+naming-and-types-review.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1300/5840
+(sim 79.89); lint clean for the file. No semantic change. Early stack-slot
+home and ebp-vs-/Oy frame difference remain the match wall.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
