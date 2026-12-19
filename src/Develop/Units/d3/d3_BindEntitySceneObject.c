@@ -11,6 +11,7 @@ extern char* lpObjektePROT;
 int sprintf(char*, const char*, ...);
 void d3_SetSubtreeVisible(char*, int);
 
+/* ADDRESS: GOLD 0x0050d380 */
 /* ADDRESS: GOLDDETL 0x004fb4f0 */
 void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 {
@@ -39,7 +40,11 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		break;
 	}
 	d3_ResolveSceneObjectProtoId(obj);
+#if defined(REBREW_GOLD)
+	*(unsigned char**) (obj + 0x200) = ent;
+#else
 	*(unsigned char**) (obj + 0x204) = ent;
+#endif
 	p = *(void***) (obj + 0x1ec);
 	if (p != 0) {
 		*p = (void*) d3_DetachEntitySceneSubtree;

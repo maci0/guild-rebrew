@@ -101,6 +101,7 @@ void ob_HandleBepflanzung(char* building)
 	unsigned int plant_value_in_credits;
 	unsigned short* query_item_or_plant_info;
 	unsigned int building_plant_zone_table;
+	int control_id;
 
 	unsigned int plant_type_ids[8];
 	int plant_control_ids[8];
@@ -113,47 +114,43 @@ void ob_HandleBepflanzung(char* building)
 	char preview_object_path[256];
 	char load_error_message[256];
 
-	building_plant_zone_table = *(unsigned int*) (building + 0x71);
-	previous_plant_index = -1;
-	plant_radio_group_id = -1;
-	v17 = 0;
 	preview_object = 0;
-	plant_count_or_control_id = 0;
 	pick[0] = 0.0f;
 	pick[1] = 0.0f;
 	pick[2] = 0.0f;
-	pick[3] = 0.0f;
-	can_plant_here = 1;
+	*(int*) &pick[3] = 0;
 	plant_grid_x = 0;
 	plant_grid_y = 0;
+	can_plant_here = 1;
 	plantable_texture_index = 0;
+	building_plant_zone_table = *(unsigned int*) (building + 0x71);
+	previous_plant_index = -1;
+	plant_radio_group_id = -1;
 	selected_plant_index = 0;
 	selected_plant_info = 0;
-	plant_type_count = 0;
+	plant_count_or_control_id = 0;
 	if (!d3_CurrentFloor) {
 		return;
 	}
 	texture_index_or_floor_pick = 0;
 	do {
-		texture_name_address_or_planting_fee = v17 + 0x7e24 + (int) d3_CurrentFloor;
-		if (strstr((char*) texture_name_address_or_planting_fee, "PFLANZBAR")) {
+		if (strstr(d3_CurrentFloor + 0x7e24 + (int) texture_index_or_floor_pick * 0x40, "PFLANZBAR")) {
 			plantable_texture_index = texture_index_or_floor_pick;
 		}
-		v17 += 0x40;
 		texture_index_or_floor_pick += 1;
-	} while (v17 < 0x200);
-	v17 = (int) gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xff);
-	if (!v17) {
+	} while ((int) texture_index_or_floor_pick < 8);
+	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) (building + 0x5d), 1, 0, 0xff);
+	if (!query_item_or_plant_info) {
 		return;
 	}
-	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) ((char*) v17 + 0x14), 1, 4, 0x17);
+	query_item_or_plant_info =
+		gm_QueryEntities(*(unsigned int*) ((char*) query_item_or_plant_info + 0x14), 1, 4, 0x17);
 	if (query_item_or_plant_info) {
 		do {
 			plant_type_ids[plant_count_or_control_id] = *query_item_or_plant_info;
 			plant_count_or_control_id += 1;
 			query_item_or_plant_info = gm_NextEntityQueryMatch();
 		} while (query_item_or_plant_info);
-		plant_type_count = plant_count_or_control_id;
 	}
 	plant_bar_form_id = d2_LoadForm(d2_ViewportWidth - 0x5f, 0x10a, "Misc\\PlantBar");
 	if (plant_bar_form_id == -1) {
@@ -166,20 +163,19 @@ void ob_HandleBepflanzung(char* building)
 	v17 = 0;
 	if (plant_count_or_control_id > 0) {
 		do {
-			plant_count_or_control_id =
+			control_id =
 				d2_AddElementToWindow(0x1a, v17 * 0x32, plant_type_ids[v17] + 0xdf, d2_CurrentWindowId);
-			plant_control_ids[v17] = plant_count_or_control_id;
+			plant_control_ids[v17] = control_id;
 			if (plant_radio_group_id == -1) {
-				plant_radio_group_id = d2_CreateRadioGroup(1, plant_count_or_control_id);
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[plant_count_or_control_id].value_038) = 1;
-				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[plant_count_or_control_id].value_03c) = 1;
+				plant_radio_group_id = d2_CreateRadioGroup(1, control_id);
+				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id].value_038) = 1;
+				*(unsigned int*) (&((D2_CONTROL_TL*) (d2_Controls))[control_id].value_03c) = 1;
 			}
 			else {
-				d2_AddToRadioGroup(plant_radio_group_id, plant_count_or_control_id);
+				d2_AddToRadioGroup(plant_radio_group_id, control_id);
 			}
 			v17 += 1;
-		} while (v17 < plant_type_count);
-		plant_count_or_control_id = plant_type_count;
+		} while (v17 < plant_count_or_control_id);
 	}
 	radio_group_word_index = plant_radio_group_id * 0x23;
 	for (;;) {
@@ -208,23 +204,17 @@ void ob_HandleBepflanzung(char* building)
 					plant_grid_y,
 					(unsigned char) ((char*) selected_plant_info)[0x42]
 				) != 0) {
-				plant_count_or_control_id = plant_type_count;
 				can_plant_here = 1;
-				d3_SetSubtreeColor(preview_object, 0, 0, 0);
 			}
 			else {
-				plant_count_or_control_id = plant_type_count;
 				can_plant_here = 0;
-				d3_SetSubtreeColor(preview_object, 0xc0, 0x40, 0x40);
 			}
 		}
+		if (can_plant_here) {
+			d3_SetSubtreeColor(preview_object, 0, 0, 0);
+		}
 		else {
-			if (can_plant_here) {
-				d3_SetSubtreeColor(preview_object, 0, 0, 0);
-			}
-			else {
-				d3_SetSubtreeColor(preview_object, 0xc0, 0x40, 0x40);
-			}
+			d3_SetSubtreeColor(preview_object, 0xc0, 0x40, 0x40);
 		}
 		query_item_or_plant_info = selected_plant_info;
 		if (io_LeftButtonClicked && texture_index_or_floor_pick != 0xffffffff && can_plant_here) {

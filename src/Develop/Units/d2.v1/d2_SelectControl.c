@@ -108,7 +108,6 @@ void d2_SelectControl(int slot)
 	}
 }
 #else
-int CountDisplayCounters(void);
 typedef struct List0474cf0 {
 #if defined(REBREW_GOLD)
 	char pad0[0x18];
@@ -136,6 +135,12 @@ typedef struct Item0474cf0 {
 	int slot;
 	int font;
 } Item0474cf0;
+typedef struct Pair0474cf0 {
+	int count;
+	Item0474cf0* item;
+} Pair0474cf0;
+
+Pair0474cf0 CountDisplayCounters(void);
 
 extern int tp_d2_SelectedControl;
 #if defined(REBREW_GOLD)
@@ -212,23 +217,22 @@ extern int d2_ExtraSymbolsResourceId;
 void d2_SelectControl(int slot)
 {
 	Item0474cf0* it;
-	Slot0474cf0* slots;
+	Item0474cf0* p;
 	List0474cf0* list;
 	int i;
-	int y;
+	Pair0474cf0 pair;
 
-	slots = SELECT_SLOTS;
-	it = SELECT_ITEM(slots[slot]);
+	it = SELECT_ITEM(SELECT_SLOTS[slot]);
 	if (SELECT_CURRENT == it) {
 		return;
 	}
 	if (SELECT_CURRENT != 0) {
-		SELECT_ACTIVE(slots[SELECT_CURRENT->slot]) = 0;
-		slots = SELECT_SLOTS;
+		SELECT_ACTIVE(SELECT_SLOTS[SELECT_CURRENT->slot]) = 0;
 	}
 	SELECT_CURRENT = it;
-	SELECT_ACTIVE(slots[it->slot]) = 1;
-	list = SELECT_LIST(SELECT_SLOTS[SELECT_CURRENT->slot]);
+	SELECT_ACTIVE(SELECT_SLOTS[it->slot]) = 1;
+	p = SELECT_CURRENT;
+	list = SELECT_LIST(SELECT_SLOTS[p->slot]);
 	i = 0;
 	while (list != 0 && i < list->count) {
 		if (list->ids[i] == it->slot) {
@@ -236,26 +240,27 @@ void d2_SelectControl(int slot)
 		}
 		i++;
 	}
-	if ((SELECT_CURRENT->flags & 0x40) && SELECT_CURRENT->x18 == 0 && SELECT_CURRENT->x1c == 0 &&
-		CountDisplayCounters() == 0 && SELECT_CURRENT->x12c == 0) {
-		SELECT_CURRENT->x12c = -1;
+	if ((p->flags & 0x40) != 0 && p->x18 == 0 && p->x1c == 0) {
+		pair = CountDisplayCounters();
+		p = pair.item;
+		if (pair.count == 0 && p->x12c == 0) {
+			p->x12c = -1;
+			p = SELECT_CURRENT;
+		}
 	}
-	if ((SELECT_CURRENT->flags & 2) && SELECT_CURRENT->x18 != 0) {
-		SELECT_CURRENT->x12c = 1;
+	if ((p->flags & 2) != 0 && p->x18 != 0) {
+		p->x12c = 1;
+		p = SELECT_CURRENT;
 	}
-	if ((SELECT_CURRENT->flags & 1) != 0) {
-#ifdef REBREW_GOLD
-		SELECT_TEXT_X = SELECT_MEASURE(SELECT_CURRENT->text, SELECT_CURRENT->font) + SELECT_CURRENT->x;
-#else
-		SELECT_TEXT_X = SELECT_MEASURE(it->text, it->font) + SELECT_CURRENT->x;
-#endif
+	if ((p->flags & 1) != 0) {
+		SELECT_TEXT_X = SELECT_MEASURE(p->text, p->font) + SELECT_CURRENT->x;
 		SELECT_TEXT_Y = SELECT_CURRENT->y;
-		y = SELECT_TEXT_Y - SELECT_CURSOR_OFFSET;
 		if (SELECT_CURSOR_SLOT == -1) {
-			SELECT_CURSOR_SLOT = SELECT_CREATE((short) SELECT_TEXT_X, (short) y, SELECT_CURSOR_IMAGE);
+			SELECT_CURSOR_SLOT =
+				SELECT_CREATE((short) SELECT_TEXT_X, (short) (SELECT_TEXT_Y - SELECT_CURSOR_OFFSET), SELECT_CURSOR_IMAGE);
 			return;
 		}
-		SELECT_MOVE(SELECT_TEXT_X, y, SELECT_CURSOR_SLOT);
+		SELECT_MOVE(SELECT_TEXT_X, SELECT_TEXT_Y - SELECT_CURSOR_OFFSET, SELECT_CURSOR_SLOT);
 		return;
 	}
 	if (SELECT_CURSOR_SLOT != -1) {

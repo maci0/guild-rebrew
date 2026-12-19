@@ -13,6 +13,7 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 int gm_LookupEntityRecordById(int);
 int gm_CheckPrivilege(int, void*, void*);
 
+/* ADDRESS: GOLD 0x004aa430 */
 /* ADDRESS: GOLDTL 0x004aa550 */
 /* ADDRESS: GOLDDETL 0x00498890 */
 int ai_DispatchPrivilege(unsigned short* actor, char* request, char* context)

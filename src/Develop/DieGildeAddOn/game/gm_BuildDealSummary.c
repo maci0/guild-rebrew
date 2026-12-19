@@ -35,7 +35,7 @@ typedef struct {
 char* gm_StartFilteredEntitySearch(int mode, int kind, int owner);
 char* gm_AddObjekt(void);
 char* gm_FindNextFilteredEntity(void);
-void gm_CollectBuildingObjectSlots(char* obj, Sorted* out);
+int gm_CollectBuildingObjectSlots(unsigned char* building, void* outArg);
 
 /* ADDRESS: GOLDDETL 0x004f90d0 */
 int gm_BuildDealSummary(int owner, Summary* out)

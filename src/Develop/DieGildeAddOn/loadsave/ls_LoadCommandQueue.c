@@ -110,11 +110,14 @@ int ls_LoadCommandQueue(void* queueStream)
 		return 0;
 	}
 	stored_index_or_count = (ls_SaveVersion >= 0x1003c) ? 0x8000 : 0x2000;
-	for (record_cursor = (char*) cm_CommandStatusQueue; entry_index < stored_index_or_count;
-		 entry_index++, record_cursor += 0xa) {
-		if (!ls_ReadVfsDataChecked(record_cursor, 0xa, 1, queueStream)) {
-			return 0;
+	if (entry_index < stored_index_or_count) {
+		for (record_cursor = (char*) cm_CommandStatusQueue; entry_index < stored_index_or_count;
+			 entry_index++, record_cursor += 0xa) {
+			if (!ls_ReadVfsDataChecked(record_cursor, 0xa, 1, queueStream)) {
+				return 0;
+			}
 		}
+		entry_index = 0;
 	}
 	if (!ls_ReadVfsDataChecked(&cm_CommandSyncStart, 4, 1, queueStream)) {
 		return 0;
@@ -122,12 +125,15 @@ int ls_LoadCommandQueue(void* queueStream)
 	if (!ls_ReadVfsDataChecked(&cm_CommandSyncEnd, 4, 1, queueStream)) {
 		return 0;
 	}
-	cm_LastEntityId = 0;
+	cm_LastEntityId = entry_index;
 	if (!ls_ReadVfsDataChecked(&cm_LastEntityId, 4, 1, queueStream)) {
 		return 0;
 	}
-	if (!ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 4), 4, 1, queueStream)) {
+	if (!ls_ReadVfsDataChecked(cm_LastBuildingId, 4, 1, queueStream)) {
 		return 0;
 	}
-	return ls_ReadVfsDataChecked(((char*) &cm_LastEntityId + 8), 4, 1, queueStream) != 0;
+	if (ls_ReadVfsDataChecked(cm_LastObjectId, 4, 1, queueStream)) {
+		return 1;
+	}
+	return 0;
 }

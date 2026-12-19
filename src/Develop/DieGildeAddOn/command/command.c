@@ -1890,7 +1890,7 @@ typedef struct ChainNode {
 #define nt_SendBuffer nt_SendCmd
 #define nt_CloseClientConnection nt_Disconnect
 #define nt_FlushSend nt_Send
-extern SOCKET nt_Socket;
+extern int nt_Socket;
 int nt_Send(void);
 void nt_Disconnect(void);
 /* The German server queue implementations share declarations in this order. */
@@ -6970,6 +6970,11 @@ void ReportClientMessage(char* msg);
 void d3_CreateEntityFlagPennant(void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern int g_5f8b10;
+extern int g_60bd6c;
+extern char g_75dca0[];
+extern int g_68a9d4;
+extern char g_7e1ae0[];
 
 /* ADDRESS: GOLDTL 0x004cc820 */
 /* ADDRESS: GOLDDETL 0x004ba000 */
@@ -6977,14 +6982,14 @@ int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);
 int cm_ExCreateGeb(char* request, char* out)
 {
 #if defined(REBREW_GOLDDETL)
-#define CREATE_GEB_ID_SLOT 0x635024
+#define CREATE_GEB_ID_SLOT (*(int*) 0x635024)
 #define CREATE_GEB_DATA_ROOT 0x789e60
 #elif defined(REBREW_GOLD)
-#define CREATE_GEB_ID_SLOT 0x60bd6c
-#define CREATE_GEB_DATA_ROOT 0x75dca0
+#define CREATE_GEB_ID_SLOT g_60bd6c
+#define CREATE_GEB_DATA_ROOT g_75dca0
 #else
-#define CREATE_GEB_ID_SLOT 0x68a9d4
-#define CREATE_GEB_DATA_ROOT 0x7e1ae0
+#define CREATE_GEB_ID_SLOT g_68a9d4
+#define CREATE_GEB_DATA_ROOT g_7e1ae0
 #endif
 	char name[260];
 	char tmp[128];
@@ -7015,10 +7020,14 @@ int cm_ExCreateGeb(char* request, char* out)
 	if (geb == 0) {
 		return 1;
 	}
-	*(int*) CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
+	CREATE_GEB_ID_SLOT = *(int*) (geb + 1);
 	kind = *geb;
+#if defined(REBREW_GOLD)
+	*(int*) name = g_5f8b10;
+#else
 	/* Prefix literal at native 0x6798d4. */
 	strcpy(name, "gb_");
+#endif
 	strcat(name, ((char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[kind] + 1));
 	strupr(name + 2);
 	for (i = 0; i < 4; i++) {
@@ -7050,7 +7059,14 @@ load:
 	d3_SetObjectGroundPosition((char*) handle, (float*) pos);
 	d3_BindEntitySceneObject((char*) handle, (unsigned char*) geb, 2);
 	lc_GetBauplatzPrefix(*geb, tmp);
+#if defined(REBREW_GOLD) || defined(REBREW_GOLDDETL)
 	strcpy(shortname, tmp);
+#else
+	i = 0;
+	do {
+		shortname[i] = tmp[i];
+	} while (tmp[i++] != 0);
+#endif
 	sprintf(name, "cm_ExCreateGeb(): bauplatze name:%s", tmp);
 	if (lc_GetGebaeudeBauplatz(shortname, geb) != 0) {
 		memset(&list, 0, sizeof list);
@@ -7065,8 +7081,8 @@ load:
 			if (d3_SceneCellTree != 0) {
 				d3_RemoveSubTreeFromCellTree(list.items[i], (int*) d3_SceneCellTree);
 			}
-			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s", list.items[i]);
 			sprintf(msg, "cm_ExCreateGeb(): killing objectptr: %s", list.items[i]);
+			sprintf(msg, "cm_ExCreateGeb(): killing objectname: %s", list.items[i]);
 			d3_DestroyObject((D3_OBJECT*) list.items[i]);
 		}
 	}

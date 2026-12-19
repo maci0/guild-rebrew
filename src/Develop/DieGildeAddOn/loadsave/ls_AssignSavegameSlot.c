@@ -10,37 +10,44 @@ extern char str_QUICKSAVE[]; /* 0x006a33e8 */
 /* ADDRESS: GOLD 0x005d3b50 */
 /* ADDRESS: GOLDTL 0x005e0090 */
 /* ADDRESS: GOLDDETL 0x005c15f0 */
-int ls_AssignSavegameSlot(int count, char* slots, int slot, char* record)
+int ls_AssignSavegameSlot(int count, unsigned char* slots, int slot, const void* record)
 {
-	char* name = record + 9;
-	char* entry;
+	const char* name = (const char*) record + 9;
+	unsigned char* entry;
+	int index;
 	int r;
 	if (_strcmpi(name, str_QUICKSAVE) == 0) {
-		slot = 1;
+		index = 1;
 	}
 	else if (_strcmpi(name, str_AUTOSAVE) == 0) {
-		slot = 0;
+		index = 0;
 	}
-	if (slot == 0) {
+	else {
+		index = slot;
+	}
+	if (index == 0) {
 		r = _strcmpi(name, str_AUTOSAVE);
 	}
-	else if (slot == 1) {
+	else if (index == 1) {
 		r = _strcmpi(name, str_QUICKSAVE);
 	}
 	else {
-		goto skip;
+		if (index == -1) {
+			goto done;
+		}
+		r = 0;
 	}
 	if (r != 0) {
-		slot = -1;
+		index = -1;
 	}
-skip:
-	if (slot != -1) {
-		entry = slots + slot * 0x220;
-		if (*(int*) (entry + 8) != -1) {
+	else {
+		if (*(int*) (slots + 8 + index * 0x220) != -1) {
 			return -1;
 		}
-		entry[0] = (char) slot;
+		entry = slots + index * 0x220;
+		entry[0] = (unsigned char) index;
 		memcpy(entry + 0x10, record, 0x210);
 	}
-	return slot;
+done:
+	return index;
 }
