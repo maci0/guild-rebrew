@@ -22,7 +22,7 @@ typedef struct CUTSCENE_ENTITY_SLOT {
 	char pad8[0x24];
 } CUTSCENE_ENTITY_SLOT; /* SIZE 0x2c */
 
-extern char* d3_CombatFlagObjects[];             /* 0x9b9e40, object pointer table */
+extern char* d3_CombatFlagObjects[]; /* 0x9b9e40, object pointer table */
 
 int gm_LookupEntityRecordIn32SlotTable(int search_id);
 void* gm_FindOrCreateEntitySlot(void* rec, char* entity);
@@ -106,9 +106,9 @@ char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 	if (result != 0) {
 		i = 0;
 		i = 0;
-		n = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
+		n = *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x30);
 		if (n > 0) {
-			p = (int*) (cut_ActiveBattleContext + 0x34);
+			p = (int*) ((char*) cut_ActiveBattleContext + 0x34);
 			do {
 				if (*p != -1) {
 					break;
