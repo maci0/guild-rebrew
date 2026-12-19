@@ -42065,3 +42065,5 @@ Decision owner: reconstruction goal (gauntlet naming on every touch).
 - 2026-12-19. Documented the raid fine's uninitialized delta when the raiding house lookup fails, and corrected the raid diagram. Evidence: GoldTL 0x0056f3ce-0x0056f4dd and cm_ApplyFieldDeltaPacket.c:65-72. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
 
 - 2026-12-19. Diagrammed the GoldTL graveyard worker handler's false success and invalid result pointer. Evidence: allocator returns at 0x004f332b, 0x004f33a6, 0x004f33ba, 0x004f33d8 and 0x004f36e6; handler at 0x004cdae0-0x004cdb0e. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
+
+- 2026-12-19. Documented the GoldTL periodic city report's reads of uninitialized message-id slots. Evidence: GoldTL 0x004fbfa1-0x004fbfd2 (four ids stored, table indexed by index, index + 2, index + 4). Decision owner: maintainer. Verification: atlas typecheck, lint and tests pass; `bun run check` reports 95 "ledger: file not in source tree" errors from renamed files, none from this change.
