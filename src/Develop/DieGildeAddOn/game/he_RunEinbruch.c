@@ -15,7 +15,7 @@ extern double dbl_0_35;
 extern int d2_ObjektNameTable[];
 extern int gm_GameTime;
 
-/* Out-parameter block of the entity search helper at 0x55be70. */
+/* Out-parameter block of the einbrecher search helper at 0x55be70. */
 typedef struct {
 	void* obj;    /* +0x00 */
 	float radius; /* +0x04 */
@@ -86,269 +86,296 @@ int gm_GetMsgField(char*, char*);
 /* Advances the active message of the player object through its states. */
 /* ADDRESS: GOLDTL 0x00569ff0 */
 /* ADDRESS: GOLDDETL 0x00550030 */
-void he_RunEinbruch(char* action_record)
+void he_RunEinbruch(char* aktions_rec)
 {
-	int* character_id_cursor;
-	int flag;
-	char* px;
+	int* charakter_id_cursor;
+	int erfolg_flag;
+	char* zeiger_x;
 	OBJECT_INSTANCE* loot_container;
-	int num;
-	char* pb;
-	int hits;
-	BUILDING_RECORD* searched_building;
-	char* q;
-	char* pc;
-	float fv;
-	int n;
-	int c0;
-	ENTITY_SLOT* entity;
+	int menge;
+	char* zeiger_b;
+	int treffer_zahl;
+	BUILDING_RECORD* durchsuchtes_gebaeude;
+	char* zeiger_q;
+	char* zeiger_c;
+	float zufalls_float;
+	int anzahl;
+	int zustand_c0;
+	ENTITY_SLOT* einbrecher;
 	SEARCH patrol_search;
-	char message_buffer[0x200];
-	char loot_line_buffer[0x100];
-	char loot_summary_buffer[0x400];
+	char nachricht_buf[0x200];
+	char beute_zeile_buf[0x100];
+	char beute_summe_buf[0x400];
 
-	pc = 0;
-	num = 0;
-	hits = 0;
+	zeiger_c = 0;
+	menge = 0;
+	treffer_zahl = 0;
 	loot_container = 0;
-	switch (((HE_ACTION_RECORD*) action_record)->action_state) {
+	switch (((HE_ACTION_RECORD*) aktions_rec)->action_state) {
 	case 0:
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		if (searched_building == 0) {
-			((HE_ACTION_RECORD*) action_record)->action_state = -1;
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		if (durchsuchtes_gebaeude == 0) {
+			((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 			return;
 		}
 		{
-			character_id_cursor = (int*) (action_record + 0x8c);
-			c0 = 8;
+			charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+			zustand_c0 = 8;
 			do {
-				if (*character_id_cursor != -1) {
-					entity = gm_LookupEntityRecordById(*character_id_cursor);
-					if (entity != 0) {
+				if (*charakter_id_cursor != -1) {
+					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+					if (einbrecher != 0) {
 						((void (*)(char*, int, int, int)) he_AssignActionSlot)(
-							(char*) searched_building,
+							(char*) durchsuchtes_gebaeude,
 							0,
-							entity->entity_index.u16,
-							(int) action_record
+							einbrecher->entity_index.u16,
+							(int) aktions_rec
 						);
-						cm_SendCancelCharacterActions(*character_id_cursor);
-						ch_StartMovement(*character_id_cursor, searched_building->entity_id.s32, -1, 0, 1, "Einbruch");
+						cm_SendCancelCharacterActions(*charakter_id_cursor);
+						ch_StartMovement(
+							*charakter_id_cursor,
+							durchsuchtes_gebaeude->entity_id.s32,
+							-1,
+							0,
+							1,
+							"Einbruch"
+						);
 					}
 				}
-				character_id_cursor++;
-			} while (--c0);
+				charakter_id_cursor++;
+			} while (--zustand_c0);
 		}
-		MSG_COPY(action_record + 0x52);
-		gm_AddTime(action_record + 0x52, 0, 4, 0);
-		((HE_ACTION_RECORD*) action_record)->action_state = 1;
+		MSG_COPY(aktions_rec + 0x52);
+		gm_AddTime(aktions_rec + 0x52, 0, 4, 0);
+		((HE_ACTION_RECORD*) aktions_rec)->action_state = 1;
 		return;
 	case 1:
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		if (searched_building == 0) {
-			((HE_ACTION_RECORD*) action_record)->action_state = -1;
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		if (durchsuchtes_gebaeude == 0) {
+			((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 			return;
 		}
 		{
-			int* character_id_cursor;
+			int* charakter_id_cursor;
 			int c;
 
-			character_id_cursor = (int*) (action_record + 0x8c);
-			for (c = 0; c < 8; c++, character_id_cursor++) {
-				if (*character_id_cursor != -1) {
-					entity = gm_LookupEntityRecordById(*character_id_cursor);
-					if (entity != 0 && entity->character_instance.s32 != 0) {
-						if (gm_IsEntityAtBuilding((char*) entity, (char*) searched_building) == 0) {
-							action_record += 0x52;
-							MSG_COPY(action_record);
-							gm_AddTime(action_record, 0, 4, 0);
+			charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+			for (c = 0; c < 8; c++, charakter_id_cursor++) {
+				if (*charakter_id_cursor != -1) {
+					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+					if (einbrecher != 0 && einbrecher->character_instance.s32 != 0) {
+						if (gm_IsEntityAtBuilding((char*) einbrecher, (char*) durchsuchtes_gebaeude) == 0) {
+							aktions_rec += 0x52;
+							MSG_COPY(aktions_rec);
+							gm_AddTime(aktions_rec, 0, 4, 0);
 							return;
 						}
 					}
 				}
 			}
 		}
-		MSG_COPY(action_record + 0x52);
-		gm_AddTime(action_record + 0x52, 0, 0, 1);
-		((HE_ACTION_RECORD*) action_record)->action_state = 2;
+		MSG_COPY(aktions_rec + 0x52);
+		gm_AddTime(aktions_rec + 0x52, 0, 0, 1);
+		((HE_ACTION_RECORD*) aktions_rec)->action_state = 2;
 		return;
 	case 2:
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		if (searched_building != 0) {
-			patrol_search.obj = searched_building;
-			px = (char*) ((char*) &gm_EntitySlotTable + searched_building->slot_index.u16 * 0x21c);
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		if (durchsuchtes_gebaeude != 0) {
+			patrol_search.obj = durchsuchtes_gebaeude;
+			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
 			patrol_search.radius = 5000.0f;
-			patrol_search.owner = action_record;
+			patrol_search.owner = aktions_rec;
 			patrol_search.found = 0;
 			if (he_DetectNearbyPatrolAction((int*) &patrol_search) != 0) {
-				q = (char*) patrol_search.found;
-				((HE_ACTION_RECORD*) action_record)->f_b4.s32 = gm_TryRecordCrime(
+				zeiger_q = (char*) patrol_search.found;
+				((HE_ACTION_RECORD*) aktions_rec)->f_b4.s32 = gm_TryRecordCrime(
 					0x17,
 					1,
-					*(int*) ((char*) &gm_EntityIdField + ((HE_ACTION_RECORD*) action_record)->house * 0x21c),
-					*(int*) (px + 4),
-					searched_building->entity_id.s32
+					*(int*) ((char*) &gm_EntityIdField + ((HE_ACTION_RECORD*) aktions_rec)->house * 0x21c),
+					*(int*) (zeiger_x + 4),
+					durchsuchtes_gebaeude->entity_id.s32
 				);
-				((HE_ACTION_RECORD*) action_record)->f_b8 = *(int*) (q + 4);
-				((HE_ACTION_RECORD*) action_record)->f_bc = *(int*) (q + 0xb0);
-				((HE_ACTION_RECORD*) action_record)->action_state = 3;
-				action_record += 0x52;
-				MSG_COPY(action_record);
+				((HE_ACTION_RECORD*) aktions_rec)->f_b8 = *(int*) (zeiger_q + 4);
+				((HE_ACTION_RECORD*) aktions_rec)->f_bc = *(int*) (zeiger_q + 0xb0);
+				((HE_ACTION_RECORD*) aktions_rec)->action_state = 3;
+				aktions_rec += 0x52;
+				MSG_COPY(aktions_rec);
 				return;
 			}
 		}
-		((HE_ACTION_RECORD*) action_record)->action_state = 5;
-		MSG_COPY(action_record + 0x52);
-		gm_AddTime(action_record + 0x52, 0, 0xf, 0);
+		((HE_ACTION_RECORD*) aktions_rec)->action_state = 5;
+		MSG_COPY(aktions_rec + 0x52);
+		gm_AddTime(aktions_rec + 0x52, 0, 0xf, 0);
 		return;
 	case 3:
-		if (((HE_ACTION_RECORD*) action_record)->f_b4.s32 != -1 &&
-			cm_GetCommandStatus(((HE_ACTION_RECORD*) action_record)->f_b4.s32) == 0) {
+		if (((HE_ACTION_RECORD*) aktions_rec)->f_b4.s32 != -1 &&
+			cm_GetCommandStatus(((HE_ACTION_RECORD*) aktions_rec)->f_b4.s32) == 0) {
 			return;
 		}
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		pb = (char*) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b8);
-		if (searched_building == 0 || pb == 0) {
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		zeiger_b = (char*) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b8);
+		if (durchsuchtes_gebaeude == 0 || zeiger_b == 0) {
 			goto fail;
 		}
-		if (*(int*) (pb + 0xd4) != ((HE_ACTION_RECORD*) action_record)->serial) {
+		if (*(int*) (zeiger_b + 0xd4) != ((HE_ACTION_RECORD*) aktions_rec)->serial) {
 			goto fail;
 		}
-		if (((HE_ACTION_RECORD*) action_record)->f_b4.s32 == -1) {
+		if (((HE_ACTION_RECORD*) aktions_rec)->f_b4.s32 == -1) {
 			goto fail;
 		}
-		px = (char*) ((int) &gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
-		q = cm_GetCommandResult(((HE_ACTION_RECORD*) action_record)->f_b4.s32);
-		if (px != 0 && q != 0) {
-			cm_RequestLinkEvidence(*(int*) q, *(int*) (px + 4));
+		zeiger_x = (char*) ((int) &gm_EntitySlotTable + *(unsigned short*) (zeiger_b + 8) * 0x21c);
+		zeiger_q = cm_GetCommandResult(((HE_ACTION_RECORD*) aktions_rec)->f_b4.s32);
+		if (zeiger_x != 0 && zeiger_q != 0) {
+			cm_RequestLinkEvidence(*(int*) zeiger_q, *(int*) (zeiger_x + 4));
 		}
-		((HE_ACTION_RECORD*) action_record)->action_state = 4;
-		gm_AddTime(action_record + 0x52, 0, 0xa, 0);
+		((HE_ACTION_RECORD*) aktions_rec)->action_state = 4;
+		gm_AddTime(aktions_rec + 0x52, 0, 0xa, 0);
 		return;
 	case 4:
-		pb = (char*) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b8);
-		if (pb == 0) {
-			((HE_ACTION_RECORD*) action_record)->action_state = -1;
+		zeiger_b = (char*) he_StartHandlungSearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b8);
+		if (zeiger_b == 0) {
+			((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 			return;
 		}
-		if (*(int*) (pb + 0xd4) == ((HE_ACTION_RECORD*) action_record)->serial) {
-			gm_AddTime(action_record + 0x52, 0, 6, 0);
+		if (*(int*) (zeiger_b + 0xd4) == ((HE_ACTION_RECORD*) aktions_rec)->serial) {
+			gm_AddTime(aktions_rec + 0x52, 0, 6, 0);
 			return;
 		}
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		if (searched_building != 0) {
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0);
-			if (q != 0) {
-				pc = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
-																*(unsigned short*) (q + 0x27) * 0x21c));
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		if (durchsuchtes_gebaeude != 0) {
+			zeiger_q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0);
+			if (zeiger_q != 0) {
+				zeiger_c = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
+																	  *(unsigned short*) (zeiger_q + 0x27) * 0x21c));
 			}
-			px = (char*) ((char*) &gm_EntitySlotTable + *(unsigned short*) (pb + 8) * 0x21c);
-			if (px != 0 && pc != 0) {
-				num = gm_ConvertUnitsToAmount((gm_RandomMod(0xc8) & 0xffff) + 0x226, (char) gm_ActiveTownIndex);
-				io_FormatTextBuffer(message_buffer, 0x19ea, searched_building, num, *(unsigned short*) px);
+			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + *(unsigned short*) (zeiger_b + 8) * 0x21c);
+			if (zeiger_x != 0 && zeiger_c != 0) {
+				menge = gm_ConvertUnitsToAmount((gm_RandomMod(0xc8) & 0xffff) + 0x226, (char) gm_ActiveTownIndex);
+				io_FormatTextBuffer(nachricht_buf, 0x19ea, durchsuchtes_gebaeude, menge, *(unsigned short*) zeiger_x);
 				he_PostEntityMessage(
-					*(int*) (pc + 4),
-					*(int*) (pc + 4),
-					message_buffer,
+					*(int*) (zeiger_c + 4),
+					*(int*) (zeiger_c + 4),
+					nachricht_buf,
 					1,
 					0x5f0,
 					"_NACHRICHTEN_HS_76"
 				);
-				io_FormatTextBuffer(message_buffer, 0x19eb, searched_building, num);
+				io_FormatTextBuffer(nachricht_buf, 0x19eb, durchsuchtes_gebaeude, menge);
 				he_PostEntityMessage(
-					*(int*) (px + 4),
-					*(int*) (px + 4),
-					message_buffer,
+					*(int*) (zeiger_x + 4),
+					*(int*) (zeiger_x + 4),
+					nachricht_buf,
 					1,
 					0x5f0,
 					"_NACHRICHTEN_HS_77"
 				);
-				cm_RequestTransferCurrencyNoKill(*(int*) (px + 4), *(int*) (pc + 4), gm_ActiveTownIndex, num);
+				cm_RequestTransferCurrencyNoKill(
+					*(int*) (zeiger_x + 4),
+					*(int*) (zeiger_c + 4),
+					gm_ActiveTownIndex,
+					menge
+				);
 			}
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_bc);
-			if (q != 0) {
-				cm_BeginPacketFieldDelta(q, *(int*) (q + 1));
-				cm_AppendPacketFieldValue(4, 1, 0x65, &num);
+			zeiger_q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_bc);
+			if (zeiger_q != 0) {
+				cm_BeginPacketFieldDelta(zeiger_q, *(int*) (zeiger_q + 1));
+				cm_AppendPacketFieldValue(4, 1, 0x65, &menge);
 				cm_RequestChangeAttribute();
 			}
 		}
 		{
-			int* character_id_cursor;
+			int* charakter_id_cursor;
 
-			character_id_cursor = (int*) (action_record + 0x8c);
-			n = 8;
+			charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+			anzahl = 8;
 			do {
-				if (*character_id_cursor != -1) {
-					entity = gm_LookupEntityRecordById(*character_id_cursor);
-					if (entity != 0) {
-						gm_ApplyEntityHealthDelta(entity->entity_index.s16, -100 - (gm_RandomMod(0x64) & 0xffff));
+				if (*charakter_id_cursor != -1) {
+					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+					if (einbrecher != 0) {
+						gm_ApplyEntityHealthDelta(einbrecher->entity_index.s16, -100 - (gm_RandomMod(0x64) & 0xffff));
 					}
 				}
-				character_id_cursor++;
-			} while (--n);
+				charakter_id_cursor++;
+			} while (--anzahl);
 		}
-		q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0);
-		if (q != 0) {
-			pc = (char*) gm_SetupEntityQuery(q);
+		zeiger_q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0);
+		if (zeiger_q != 0) {
+			zeiger_c = (char*) gm_SetupEntityQuery(zeiger_q);
 			{
-				int* character_id_cursor;
+				int* charakter_id_cursor;
 
-				character_id_cursor = (int*) (action_record + 0x8c);
-				n = 8;
+				charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+				anzahl = 8;
 				do {
-					if (*character_id_cursor != -1) {
-						cm_SendCancelCharacterActions(*character_id_cursor);
-						ch_StartMovement(*character_id_cursor, *(int*) (q + 1), *(int*) (pc + 2), 0, 0, "Entdeckt");
+					if (*charakter_id_cursor != -1) {
+						cm_SendCancelCharacterActions(*charakter_id_cursor);
+						ch_StartMovement(
+							*charakter_id_cursor,
+							*(int*) (zeiger_q + 1),
+							*(int*) (zeiger_c + 2),
+							0,
+							0,
+							"Entdeckt"
+						);
 					}
-					character_id_cursor++;
-				} while (--n);
+					charakter_id_cursor++;
+				} while (--anzahl);
 			}
 		}
-		((HE_ACTION_RECORD*) action_record)->action_state = -1;
+		((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 		return;
 	case 5:
-		searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-		pb = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0);
-		if (pb != 0) {
-			pc = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
-															*(unsigned short*) (pb + 0x27) * 0x21c));
+		durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+		zeiger_b = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0);
+		if (zeiger_b != 0) {
+			zeiger_c = (char*) gm_LookupEntityRecordById(*(int*) ((char*) gm_EntityIdField +
+																  *(unsigned short*) (zeiger_b + 0x27) * 0x21c));
 		}
-		if (searched_building == 0 || pc == 0) {
+		if (durchsuchtes_gebaeude == 0 || zeiger_c == 0) {
 			goto fail;
 		}
-		px = (char*) ((char*) &gm_EntitySlotTable + searched_building->slot_index.u16 * 0x21c);
-		if (px == 0) {
-			((HE_ACTION_RECORD*) action_record)->action_state = -1;
+		zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
+		if (zeiger_x == 0) {
+			((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 			return;
 		}
-		if (pb != 0) {
-			q = (char*) gm_SetupEntityQuery(pb);
-			hits = gm_QueryEntities(*(int*) (pb + 0x5d), 2, 6, 0, 0x116);
+		if (zeiger_b != 0) {
+			zeiger_q = (char*) gm_SetupEntityQuery(zeiger_b);
+			treffer_zahl = gm_QueryEntities(*(int*) (zeiger_b + 0x5d), 2, 6, 0, 0x116);
 			{
-				int* character_id_cursor;
+				int* charakter_id_cursor;
 
-				character_id_cursor = (int*) (action_record + 0x8c);
-				n = 8;
+				charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+				anzahl = 8;
 				do {
-					if (*character_id_cursor != -1) {
-						entity = gm_LookupEntityRecordById(*character_id_cursor);
-						if (entity != 0) {
-							cm_SendCancelCharacterActions(*character_id_cursor);
-							ch_StartMovement(*character_id_cursor, *(int*) (pb + 1), *(int*) (q + 2), 0, 0, "Einbruch");
-							hits++;
-							gm_GetScaledEntitySkill((char*) entity, 2);
-							((void (*)(char*, int, int, int)) he_AssignActionSlot)(pb, 0, entity->entity_index.u16, 0);
+					if (*charakter_id_cursor != -1) {
+						einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+						if (einbrecher != 0) {
+							cm_SendCancelCharacterActions(*charakter_id_cursor);
+							ch_StartMovement(
+								*charakter_id_cursor,
+								*(int*) (zeiger_b + 1),
+								*(int*) (zeiger_q + 2),
+								0,
+								0,
+								"Einbruch"
+							);
+							treffer_zahl++;
+							gm_GetScaledEntitySkill((char*) einbrecher, 2);
+							((void (*)(char*, int, int, int))
+								 he_AssignActionSlot)(zeiger_b, 0, einbrecher->entity_index.u16, 0);
 						}
 					}
-					character_id_cursor++;
-				} while (--n);
+					charakter_id_cursor++;
+				} while (--anzahl);
 			}
-			loot_container = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (pb + 0x5d), 1, 0, 0xca);
+			loot_container = (OBJECT_INSTANCE*) gm_QueryEntities(*(int*) (zeiger_b + 0x5d), 1, 0, 0xca);
 			if (loot_container != 0) {
 				OBJECT_INSTANCE* it;
 
 				it = loot_container;
 				do {
-					if (*(int*) (((char*) it) + 0x2a) == searched_building->entity_id.s32) {
+					if (*(int*) (((char*) it) + 0x2a) == durchsuchtes_gebaeude->entity_id.s32) {
 						break;
 					}
 					it = gm_NextEntityQueryMatch();
@@ -356,87 +383,87 @@ void he_RunEinbruch(char* action_record)
 				} while (it != 0);
 			}
 			if (loot_container != 0) {
-				n = loot_container->f_37;
-				fv = (float) n * 0.01;
-				if (0.001f > fv) {
-					fv = 0.001f;
+				anzahl = loot_container->f_37;
+				zufalls_float = (float) anzahl * 0.01;
+				if (0.001f > zufalls_float) {
+					zufalls_float = 0.001f;
 				}
 			}
 			else {
-				fv = 0.001f;
+				zufalls_float = 0.001f;
 			}
-			px = (char*) ((char*) &gm_EntitySlotTable + searched_building->slot_index.u16 * 0x21c);
-			num = gm_GetBuildingTechEffect((char*) searched_building, 7, 1);
-			*(float*) &num = (float) num * flt_0_01;
-			flag = gm_RandomFloat01() < (fv - *(float*) &num * dbl_0_35);
+			zeiger_x = (char*) ((char*) &gm_EntitySlotTable + durchsuchtes_gebaeude->slot_index.u16 * 0x21c);
+			menge = gm_GetBuildingTechEffect((char*) durchsuchtes_gebaeude, 7, 1);
+			*(float*) &menge = (float) menge * flt_0_01;
+			erfolg_flag = gm_RandomFloat01() < (zufalls_float - *(float*) &menge * dbl_0_35);
 		}
 		else {
-			flag = 0;
+			erfolg_flag = 0;
 		}
-		if (he_HasNoActiveAction0x62((char*) searched_building) == 0) {
-			flag = 0;
+		if (he_HasNoActiveAction0x62((char*) durchsuchtes_gebaeude) == 0) {
+			erfolg_flag = 0;
 		}
 		gm_TryRecordCrime(
 			0x17,
 			1,
-			*(int*) ((char*) gm_EntityIdField + *(unsigned short*) (pb + 0x27) * 0x21c),
-			*(int*) (px + 4),
-			searched_building->entity_id.s32
+			*(int*) ((char*) gm_EntityIdField + *(unsigned short*) (zeiger_b + 0x27) * 0x21c),
+			*(int*) (zeiger_x + 4),
+			durchsuchtes_gebaeude->entity_id.s32
 		);
-		if (flag != 0) {
-			loot_summary_buffer[0] = str_empty;
-			memset(loot_summary_buffer + 1, 0, 0x3ff);
-			searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-			if (searched_building == 0) {
+		if (erfolg_flag != 0) {
+			beute_summe_buf[0] = str_empty;
+			memset(beute_summe_buf + 1, 0, 0x3ff);
+			durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+			if (durchsuchtes_gebaeude == 0) {
 				goto loot;
 			}
-			num = gm_QueryEntities(searched_building->object_list_head.s32, 2, 6, 0, 0x2a);
-			gm_EvalEntityInventoryValue((char*) searched_building, &c0);
-			hits = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) c0);
-			num =
+			menge = gm_QueryEntities(durchsuchtes_gebaeude->object_list_head.s32, 2, 6, 0, 0x2a);
+			gm_EvalEntityInventoryValue((char*) durchsuchtes_gebaeude, &zustand_c0);
+			treffer_zahl = (((float) (gm_RandomMod(0x32) & 0xffff) * 0.001f + 1.0) * (float) zustand_c0);
+			menge =
 				(((float) gm_GetBuildingTechEffect(
-					  (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0),
+					  (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0),
 					  1,
 					  1
 				  ) * 0.0025f +
 				  1.0f) *
-				 (float) hits);
-			num = num < 0 ? 0 : num;
-			io_FormatTextBuffer(loot_summary_buffer, EINBRUCH_AMOUNT_FORMAT, num);
-			strcat(loot_summary_buffer, loot_line_buffer);
-			cm_RequestTransferCurrencyNoKill(*(int*) (pc + 4), *(int*) (px + 4), gm_ActiveTownIndex, num);
-			cm_BeginPacketFieldDelta(pb, *(int*) (pb + 1));
-			cm_AppendPacketFieldValue(4, 1, 0x69, &flag);
+				 (float) treffer_zahl);
+			menge = menge < 0 ? 0 : menge;
+			io_FormatTextBuffer(beute_summe_buf, EINBRUCH_AMOUNT_FORMAT, menge);
+			strcat(beute_summe_buf, beute_zeile_buf);
+			cm_RequestTransferCurrencyNoKill(*(int*) (zeiger_c + 4), *(int*) (zeiger_x + 4), gm_ActiveTownIndex, menge);
+			cm_BeginPacketFieldDelta(zeiger_b, *(int*) (zeiger_b + 1));
+			cm_AppendPacketFieldValue(4, 1, 0x69, &erfolg_flag);
 			cm_RequestChangeAttribute();
 		}
 		else {
-			searched_building = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
-			if (searched_building == 0) {
+			durchsuchtes_gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_ac.s32);
+			if (durchsuchtes_gebaeude == 0) {
 				goto after;
 			}
-			if (pc[2] == 6 || pc[2] == 7) {
-				io_FormatTextBuffer(message_buffer, 0x19e7, 0x19c1, *(unsigned short*) px, searched_building);
+			if (zeiger_c[2] == 6 || zeiger_c[2] == 7) {
+				io_FormatTextBuffer(nachricht_buf, 0x19e7, 0x19c1, *(unsigned short*) zeiger_x, durchsuchtes_gebaeude);
 				he_MessageBoxQuickjump(
-					*(int*) (pc + 4),
-					*(int*) (pc + 4),
-					message_buffer,
+					*(int*) (zeiger_c + 4),
+					*(int*) (zeiger_c + 4),
+					nachricht_buf,
 					1,
 					0x5f0,
-					searched_building->entity_id.s32,
+					durchsuchtes_gebaeude->entity_id.s32,
 					-1,
 					0,
 					"_NACHRICHTEN_HS_75"
 				);
 			}
-			if (px[2] == 6 || px[2] == 7) {
-				io_FormatTextBuffer(message_buffer, 0x19e9, searched_building);
+			if (zeiger_x[2] == 6 || zeiger_x[2] == 7) {
+				io_FormatTextBuffer(nachricht_buf, 0x19e9, durchsuchtes_gebaeude);
 				he_MessageBoxQuickjump(
-					*(int*) (px + 4),
-					*(int*) (px + 4),
-					message_buffer,
+					*(int*) (zeiger_x + 4),
+					*(int*) (zeiger_x + 4),
+					nachricht_buf,
 					1,
 					0x5f0,
-					searched_building->entity_id.s32,
+					durchsuchtes_gebaeude->entity_id.s32,
 					-1,
 					0,
 					0
@@ -446,85 +473,85 @@ void he_RunEinbruch(char* action_record)
 		}
 	loot:
 		if (loot_container != 0) {
-			if (num != 0) {
-				entity = (ENTITY_SLOT*) gm_QueryEntities(loot_container->children, 1, 5);
-				if (entity != 0) {
+			if (menge != 0) {
+				einbrecher = (ENTITY_SLOT*) gm_QueryEntities(loot_container->children, 1, 5);
+				if (einbrecher != 0) {
 					do {
 						unsigned short r;
 
 						r = gm_RandomMod(0x64) & 0xffff;
-						if (r > 0x32 && ((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c7 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c4 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c5 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c6 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x2af &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x2b0 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c1 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c2 &&
-							((OBJECT_INSTANCE*) entity)->type.u16 != 0x1c3) {
-							num = (int) ((float) hits * 0.1 *
-										 (float) gm_GetMsgField((char*) searched_building, (char*) entity));
-							if (num < 1) {
-								num = 1;
+						if (r > 0x32 && ((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c7 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c4 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c5 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c6 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x2af &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x2b0 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c1 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c2 &&
+							((OBJECT_INSTANCE*) einbrecher)->type.u16 != 0x1c3) {
+							menge = (int) ((float) treffer_zahl * 0.1 *
+										   (float) gm_GetMsgField((char*) durchsuchtes_gebaeude, (char*) einbrecher));
+							if (menge < 1) {
+								menge = 1;
 							}
 							sprintf(
-								loot_line_buffer,
+								beute_zeile_buf,
 								"%i %s$A",
-								num,
-								*(char**) (((OBJECT_INSTANCE*) entity)->type.u16 * 8 + (int) d2_ObjektNameTable)
+								menge,
+								*(char**) (((OBJECT_INSTANCE*) einbrecher)->type.u16 * 8 + (int) d2_ObjektNameTable)
 							);
-							strcat(loot_summary_buffer, loot_line_buffer);
+							strcat(beute_summe_buf, beute_zeile_buf);
 							cm_SendSellObjekt(
-								*(int*) (pb + 2),
-								*(int*) (q + 2),
-								((OBJECT_INSTANCE*) entity)->type.u16,
-								((OBJECT_INSTANCE*) entity)->entity_id.s32,
+								*(int*) (zeiger_b + 2),
+								*(int*) (zeiger_q + 2),
+								((OBJECT_INSTANCE*) einbrecher)->type.u16,
+								((OBJECT_INSTANCE*) einbrecher)->entity_id.s32,
 								(unsigned char) gm_ActiveTownIndex
 							);
-							flag =
+							erfolg_flag =
 								(gm_GetSeasonPrice(
-									 ((OBJECT_INSTANCE*) entity)->type.u16,
+									 ((OBJECT_INSTANCE*) einbrecher)->type.u16,
 									 (unsigned char) gm_ActiveTownIndex
-								 ) * (float) num +
-								 (float) flag);
+								 ) * (float) menge +
+								 (float) erfolg_flag);
 						}
-						entity = (ENTITY_SLOT*) gm_NextEntityQueryMatch();
-					} while (entity != 0);
+						einbrecher = (ENTITY_SLOT*) gm_NextEntityQueryMatch();
+					} while (einbrecher != 0);
 				}
 			}
 			else {
-				strcpy(loot_summary_buffer, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
+				strcpy(beute_summe_buf, *(char**) EINBRUCH_EMPTY_LOOT_TEXT);
 			}
 		}
-		q = (char*) gm_GetEntityTableEntry(q);
-		if (q != 0) {
-			*(int*) (q + 0x14) += flag;
+		zeiger_q = (char*) gm_GetEntityTableEntry(zeiger_q);
+		if (zeiger_q != 0) {
+			*(int*) (zeiger_q + 0x14) += erfolg_flag;
 		}
-		*(int*) (pb + 0x4d) += flag;
-		if (pc[2] == 6 || pc[2] == 7) {
-			io_FormatTextBuffer(message_buffer, 0x19e6, 0x19c1, *(unsigned short*) px, searched_building);
-			strcat(message_buffer, loot_summary_buffer);
+		*(int*) (zeiger_b + 0x4d) += erfolg_flag;
+		if (zeiger_c[2] == 6 || zeiger_c[2] == 7) {
+			io_FormatTextBuffer(nachricht_buf, 0x19e6, 0x19c1, *(unsigned short*) zeiger_x, durchsuchtes_gebaeude);
+			strcat(nachricht_buf, beute_summe_buf);
 			he_MessageBoxQuickjump(
-				*(int*) (pc + 4),
-				*(int*) (pc + 4),
-				message_buffer,
+				*(int*) (zeiger_c + 4),
+				*(int*) (zeiger_c + 4),
+				nachricht_buf,
 				1,
 				0x5f0,
-				searched_building->entity_id.s32,
+				durchsuchtes_gebaeude->entity_id.s32,
 				-1,
 				0,
 				"_NACHRICHTEN_HS_74"
 			);
 		}
-		if (px[2] == 6 || px[2] == 7) {
-			io_FormatTextBuffer(message_buffer, 0x19e8, searched_building, flag);
+		if (zeiger_x[2] == 6 || zeiger_x[2] == 7) {
+			io_FormatTextBuffer(nachricht_buf, 0x19e8, durchsuchtes_gebaeude, erfolg_flag);
 			he_MessageBoxQuickjump(
-				*(int*) (px + 4),
-				*(int*) (px + 4),
-				message_buffer,
+				*(int*) (zeiger_x + 4),
+				*(int*) (zeiger_x + 4),
+				nachricht_buf,
 				0,
 				0x5f0,
-				searched_building->entity_id.s32,
+				durchsuchtes_gebaeude->entity_id.s32,
 				-1,
 				0,
 				"_NACHRICHTEN_HS_27"
@@ -532,56 +559,56 @@ void he_RunEinbruch(char* action_record)
 		}
 	after:
 		if (loot_container != 0) {
-			q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0);
-			if (q != 0) {
-				cm_SendRemoveLinkedObject(*(int*) (q + 1), -1, loot_container->entity_id.s32);
-				he_FreeAction(action_record);
+			zeiger_q = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0);
+			if (zeiger_q != 0) {
+				cm_SendRemoveLinkedObject(*(int*) (zeiger_q + 1), -1, loot_container->entity_id.s32);
+				he_FreeAction(aktions_rec);
 				return;
 			}
 		}
-		he_FreeAction(action_record);
+		he_FreeAction(aktions_rec);
 		return;
 	case -2:
 	case -1:
-		pb = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_b0);
-		if (pb != 0) {
-			px = (char*) gm_SetupEntityQuery(pb);
+		zeiger_b = (char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) aktions_rec)->f_b0);
+		if (zeiger_b != 0) {
+			zeiger_x = (char*) gm_SetupEntityQuery(zeiger_b);
 		}
 		{
-			int* character_id_cursor;
+			int* charakter_id_cursor;
 
-			character_id_cursor = (int*) (action_record + 0x8c);
-			n = 8;
+			charakter_id_cursor = (int*) (aktions_rec + 0x8c);
+			anzahl = 8;
 			do {
-				if (*character_id_cursor != -1) {
-					entity = gm_LookupEntityRecordById(*character_id_cursor);
-					if (entity != 0) {
-						cm_SendCancelCharacterActions(*character_id_cursor);
-						if (pb != 0 && px != 0) {
+				if (*charakter_id_cursor != -1) {
+					einbrecher = gm_LookupEntityRecordById(*charakter_id_cursor);
+					if (einbrecher != 0) {
+						cm_SendCancelCharacterActions(*charakter_id_cursor);
+						if (zeiger_b != 0 && zeiger_x != 0) {
 							ch_StartMovement(
-								*character_id_cursor,
-								*(int*) (pb + 1),
-								*(int*) (px + 2),
+								*charakter_id_cursor,
+								*(int*) (zeiger_b + 1),
+								*(int*) (zeiger_x + 2),
 								0,
 								0,
 								"Einbruch"
 							);
 						}
 						else {
-							ch_StartMovement(*character_id_cursor, -1, -1, 0, 0, "Einbruch");
+							ch_StartMovement(*charakter_id_cursor, -1, -1, 0, 0, "Einbruch");
 						}
-						((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, entity->entity_index.u16, 0);
+						((void (*)(char*, int, int, int)) he_AssignActionSlot)(0, 0, einbrecher->entity_index.u16, 0);
 					}
 				}
-				character_id_cursor++;
-			} while (--n);
+				charakter_id_cursor++;
+			} while (--anzahl);
 		}
-		he_FreeAction(action_record);
+		he_FreeAction(aktions_rec);
 		return;
 	default:
 		return;
 	}
 fail:
-	((HE_ACTION_RECORD*) action_record)->action_state = -1;
+	((HE_ACTION_RECORD*) aktions_rec)->action_state = -1;
 	return;
 }

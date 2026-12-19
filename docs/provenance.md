@@ -41857,9 +41857,24 @@ Renamed opaque locals in
 (`fade_overlay`/`befehl_wartend`/`objekt`/`kandidat`/`verbleibend`/
 `zusammenfassung`/`alters_bits`/`ereignisse`/`timer_msg`/`uhr_pos`/…). Ev
 unrecovered offset fields (`f10`/`f58`) left as-is. Register-rank wall
-unchanged (NEAR 3899/4393).
+unchanged (NEAR 3899/4393). Daylight schedule call cast to `(int)&uhr_pos`
+for clang-tidy without match change.
 
 Verification: `rebrew test --no-promote` still NEAR 3899/4393; lint clean for
 the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — he_RunEinbruch gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/he_RunEinbruch.c` (`px`/`pb`/`pc`/`q`/`fv`/
+`num`/`hits`/`flag`/`entity`/`action_record`/…) to role names (`zeiger_*`/
+`zufalls_float`/`menge`/`treffer_zahl`/`erfolg_flag`/`einbrecher`/
+`aktions_rec`/…). Float-compare / flag-store wall unchanged
+(SIZE_MISMATCH 276/3800).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 276/3800; lint
+clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
