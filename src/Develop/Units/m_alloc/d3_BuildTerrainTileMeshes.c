@@ -1,11 +1,11 @@
 /*
  * Reconstructed from the native body at 0x0043c640.
  *
- * Per-tile material mesh builder: edge flags from the material map, a
+ * Per-tile material mesh builder: edge flags from the material map_ptr, a
  * 256-mask overdraw search per 8x8 region, then for every material slot of
  * every region the cell classification, index list and vertex emission.
  *
- * Tile layout: +0x000 W, +0x004 H, +0x014 material map, +0x020 vertex array,
+ * Tile layout: +0x000 W, +0x004 H, +0x014 material map_ptr, +0x020 vertex array,
  * +0x024 edge flags, +0x030 material slot table, +0x0a0 region table
  * (64 regions of 500 bytes, each holding 8 records of 0x34), +0x802c jitter
  * step, +0x8030 vertex step.
@@ -29,7 +29,7 @@ typedef struct Region Region;
 typedef struct Tile Tile;
 
 struct RegionRecord {
-	void* p00;           /* +0x00 */
+	void* base_ptr;      /* +0x00 */
 	int* p04;            /* +0x04 */
 	int* p08;            /* +0x08 */
 	unsigned short* p0c; /* +0x0c */
@@ -53,7 +53,7 @@ struct Tile {
 	int W; /* +0x000 */
 	int H; /* +0x004 */
 	unsigned char gap08[0x0c];
-	unsigned char* mat; /* +0x014 */
+	unsigned char* material_ptr; /* +0x014 */
 	unsigned char gap18[8];
 	float* verts;         /* +0x020 */
 	unsigned char* flags; /* +0x024 */
@@ -66,7 +66,7 @@ struct Tile {
 	float vstep;  /* +0x8030 */
 };
 
-#pragma optimize("y", off)
+#pragma optimize("y", byte_offset)
 extern char str_d3fl_BestOverDrawSubMap[24];
 extern char str_d3fl_BlendAttributes[21];
 extern char str_d3fl_BlendIndices[18];
@@ -88,57 +88,57 @@ extern char str_d3fl_VertexSubMap[18];
 
 /* ADDRESS: GOLDTL 0x0043c640 */
 /* ADDRESS: GOLDDETL 0x00435210 */
-void d3_BuildTerrainTileMeshes(Tile* t)
+void d3_BuildTerrainTileMeshes(Tile* tile)
 {
 	int x;
 	int y;
-	RegionRecord* r;
-	int* idx;
-	int nextRowVertex;
-	int v0;
-	float jx;
-	float jy;
-	float jx2;
-	float jy2;
+	RegionRecord* region;
+	int* index_ptr;
+	int next_row_vertex;
+	int vertex0;
+	float jitter_x;
+	float jitter_y;
+	float jitter_x2;
+	float jitter_y2;
 	int i;
-	unsigned char* map;
-	int count;
-	unsigned char* cand;
-	int count2;
-	int y1;
-	unsigned short* out;
-	int* p00;
-	unsigned char* bestmap;
-	int n;
-	int off;
-	int* mat;
-	int cells;
-	int fill;
-	int len;
-	float f;
-	int hh;
+	unsigned char* map_ptr;
+	int vert_count;
+	unsigned char* candidate;
+	int count_b;
+	int row_end;
+	unsigned short* out_indices;
+	int* base_ptr;
+	unsigned char* best_map;
+	int adj_count;
+	int byte_offset;
+	int* material_ptr;
+	int cell_count;
+	int fill_value;
+	int nbytes;
+	float scale;
+	int half_height;
 	int hx;
 	int hy;
 
-	for (y = 0; y < t->W - 1; y++) {
-		y1 = y + 1;
-		for (x = 0; x < t->W - 1; x++) {
-			if (t->mat[y * t->W + x] != t->mat[y1 * t->W + x + 1]) {
-				t->flags[y * t->W + x] |= 0x80;
+	for (y = 0; y < tile->W - 1; y++) {
+		row_end = y + 1;
+		for (x = 0; x < tile->W - 1; x++) {
+			if (tile->material_ptr[y * tile->W + x] != tile->material_ptr[row_end * tile->W + x + 1]) {
+				tile->flags[y * tile->W + x] |= 0x80;
 			}
-			else if (t->mat[y * t->W + x + 1] != t->mat[y1 * t->W + x]) {
-				t->flags[y * t->W + x] &= 0x7f;
+			else if (tile->material_ptr[y * tile->W + x + 1] != tile->material_ptr[row_end * tile->W + x]) {
+				tile->flags[y * tile->W + x] &= 0x7f;
 			}
 		}
 	}
 
-	map = m_alloc(t->H * t->H, MESH_STR_67A694);
-	cand = m_alloc(t->H * t->H, MESH_STR_67A680);
-	bestmap = m_alloc(t->H * t->H, MESH_STR_67A668);
-	idx = m_alloc((t->H + 1) * (t->H + 1) * 4, MESH_STR_67A654);
+	map_ptr = m_alloc(tile->H * tile->H, MESH_STR_67A694);
+	candidate = m_alloc(tile->H * tile->H, MESH_STR_67A680);
+	best_map = m_alloc(tile->H * tile->H, MESH_STR_67A668);
+	index_ptr = m_alloc((tile->H + 1) * (tile->H + 1) * 4, MESH_STR_67A654);
 
 	for (y = 0; y < MATERIALS; y++) {
-		y1 = y + 1;
+		row_end = y + 1;
 		for (x = 0; x < MATERIALS; x++) {
 			int m;
 			int bit;
@@ -149,15 +149,15 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 			int limitX;
 			unsigned char* p;
 
-			v0 = -1;
-			count2 = SCORE_LIMIT;
-			count = 1;
-			for (; count < MASK_LIMIT; count++) {
-				if (count2 <= 0) {
+			vertex0 = -1;
+			count_b = SCORE_LIMIT;
+			vert_count = 1;
+			for (; vert_count < MASK_LIMIT; vert_count++) {
+				if (count_b <= 0) {
 					break;
 				}
-				m = count;
-				slot = t->slot;
+				m = vert_count;
+				slot = tile->slot;
 				while (m > 0) {
 					if ((m & 1) == 1 && *slot == 0) {
 						break;
@@ -168,67 +168,70 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				if (m != 0) {
 					continue;
 				}
-				cells = t->H * t->H;
-				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+				cell_count = tile->H * tile->H;
+				/* align-up zero fill_value, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 				{
-					char* fill_dst_ = (char*) (cand);
-					int fill_len_ = (int) (cells);
+					char* fill_dst_ = (char*) (candidate);
+					int fill_len_ = (int) (cell_count);
 
 					while (fill_len_-- > 0) {
 						*fill_dst_++ = 0;
 					}
 				}
 #else
-				/* Block fill: zero (or, for the value variant, fill with the
+				/* Block fill_value: zero (or, for the value variant, fill_value with the
 				 * low byte of eax) the ebx bytes at edi: bytewise up to a
 				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
-				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * destination, ebx byte vert_count. Clobbers eax, ebx, ecx and edi;
 				 * the compiler saves the ebx and edi it sees used. Asm because
-				 * the original likely used an inline asm fill macro, and no
+				 * the original likely used an inline asm fill_value macro, and no
 				 * MSVC 6 memset spelling emits this sequence
 				 * (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
-					mov edi, cand        ; edi = destination
-					mov ebx, cells       ; ebx = byte count
-					xor eax, eax         ; fill value 0
+					mov edi, candidate        ; edi = destination
+					mov ebx, cell_count       ; ebx = byte vert_count
+					xor eax, eax         ; fill_value value 0
 					lea ecx, [edi+edi*2] ; ecx = 3 * destination
 					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 					sub ebx, ecx         ; bytes left after the head
 					jle short L1         ; too short for the aligned path: do it all bytewise
-					rep stosb            ; fill one byte at a time
+					rep stosb            ; fill_value one byte at a time
 					mov ecx, ebx         ; ecx = bytes after the head
 					and ebx, 3           ; ebx = tail bytes
 					shr ecx, 2           ; ecx = whole dwords
-					rep stosd            ; fill four bytes at a time
+					rep stosd            ; fill_value four bytes at a time
 				L1:
 					add ecx, ebx         ; ecx = remaining bytes
-					rep stosb            ; fill one byte at a time
+					rep stosb            ; fill_value one byte at a time
 				}
 				/* clang-format on */
 #endif
-				limitY = t->H * y1;
-				if (limitY > t->W - 1) {
-					limitY = t->W - 1;
+				limitY = tile->H * row_end;
+				if (limitY > tile->W - 1) {
+					limitY = tile->W - 1;
 				}
-				for (row = t->H * y; row < limitY; row++) {
-					limitX = t->H * (x + 1);
-					if (limitX > t->W - 1) {
-						limitX = t->W - 1;
+				for (row = tile->H * y; row < limitY; row++) {
+					limitX = tile->H * (x + 1);
+					if (limitX > tile->W - 1) {
+						limitX = tile->W - 1;
 					}
-					for (col = t->H * x; col < limitX; col++) {
-						m = count;
+					for (col = tile->H * x; col < limitX; col++) {
+						m = vert_count;
 						for (bit = 0; bit < 8; bit++) {
-							if (t->mat[row * t->W + col] == bit || t->mat[row * t->W + col + 1] == bit ||
-								t->mat[(row + 1) * t->W + col] == bit || t->mat[(row + 1) * t->W + col + 1] == bit) {
-								if (t->mat[row * t->W + col] != bit || t->mat[row * t->W + col + 1] != bit ||
-									t->mat[(row + 1) * t->W + col] != bit ||
-									t->mat[(row + 1) * t->W + col + 1] != bit) {
-									n = (row - t->H * y) * t->H + (col - t->H * x);
-									cand[n] |= 0x10;
+							if (tile->material_ptr[row * tile->W + col] == bit ||
+								tile->material_ptr[row * tile->W + col + 1] == bit ||
+								tile->material_ptr[(row + 1) * tile->W + col] == bit ||
+								tile->material_ptr[(row + 1) * tile->W + col + 1] == bit) {
+								if (tile->material_ptr[row * tile->W + col] != bit ||
+									tile->material_ptr[row * tile->W + col + 1] != bit ||
+									tile->material_ptr[(row + 1) * tile->W + col] != bit ||
+									tile->material_ptr[(row + 1) * tile->W + col + 1] != bit) {
+									adj_count = (row - tile->H * y) * tile->H + (col - tile->H * x);
+									candidate[adj_count] |= 0x10;
 									if ((m & 1) == 1) {
-										cand[n]++;
+										candidate[adj_count]++;
 									}
 								}
 							}
@@ -236,34 +239,34 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 						}
 					}
 				}
-				n = 0;
-				p = cand;
-				for (row = 0; row < t->H; row++) {
-					if (n >= SCORE_LIMIT) {
+				adj_count = 0;
+				p = candidate;
+				for (row = 0; row < tile->H; row++) {
+					if (adj_count >= SCORE_LIMIT) {
 						break;
 					}
-					for (col = 0; col < t->H; col++) {
+					for (col = 0; col < tile->H; col++) {
 						m = *p;
 						if ((m & 0x10) == 0x10) {
 							if ((m & 0xf) == 0) {
-								n = SCORE_LIMIT;
+								adj_count = SCORE_LIMIT;
 								break;
 							}
-							n += (m & 0xf) - 1;
+							adj_count += (m & 0xf) - 1;
 						}
 						p++;
 					}
 				}
-				if (n < count2) {
-					count2 = n;
-					v0 = count;
-					cells = t->H * t->H;
+				if (adj_count < count_b) {
+					count_b = adj_count;
+					vertex0 = vert_count;
+					cell_count = tile->H * tile->H;
 					/* align-up copy prelude, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 					{
-						char* copy_dst_ = (char*) (bestmap);
-						const char* copy_src_ = (const char*) (cand);
-						int copy_len_ = (int) (cells);
+						char* copy_dst_ = (char*) (best_map);
+						const char* copy_src_ = (const char*) (candidate);
+						int copy_len_ = (int) (cell_count);
 
 						while (copy_len_-- > 0) {
 							*copy_dst_++ = *copy_src_++;
@@ -273,16 +276,16 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 					/* Block copy: copy ebx bytes from esi to edi: bytewise up
 					 * to a 4-byte destination boundary, then dwords, then the
 					 * tail. Inputs: edi destination, esi source, ebx byte
-					 * count. Clobbers ebx, ecx, esi and edi; the compiler
+					 * vert_count. Clobbers ebx, ecx, esi and edi; the compiler
 					 * saves the ebx, esi and edi it sees used. Asm because the
 					 * original likely used an inline asm copy macro, and no
 					 * MSVC 6 memcpy spelling emits this sequence
 					 * (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, bestmap     ; edi = destination
-						mov esi, cand        ; esi = source
-						mov ebx, cells       ; ebx = byte count
+						mov edi, best_map     ; edi = destination
+						mov esi, candidate        ; esi = source
+						mov ebx, cell_count       ; ebx = byte vert_count
 						lea ecx, [edi+edi*2] ; ecx = 3 * destination
 						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 						sub ebx, ecx         ; bytes left after the head
@@ -300,18 +303,18 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 #endif
 				}
 			}
-			off = (x + y * MATERIALS) * REGION_STRIDE;
-			mat = (int*) ((char*) t + off + 0xbc);
+			byte_offset = (x + y * MATERIALS) * REGION_STRIDE;
+			material_ptr = (int*) ((char*) tile + byte_offset + 0xbc);
 			for (i = MATERIALS; i != 0; i--) {
-				*mat = 2;
-				mat = (int*) ((char*) mat + 0x34);
+				*material_ptr = 2;
+				material_ptr = (int*) ((char*) material_ptr + 0x34);
 			}
-			if (count2 < SCORE_LIMIT) {
-				m = v0;
-				mat = (int*) ((char*) t + off + 0xbc);
+			if (count_b < SCORE_LIMIT) {
+				m = vertex0;
+				material_ptr = (int*) ((char*) tile + byte_offset + 0xbc);
 				for (; m > 0; m >>= 1) {
-					*mat = (m & 1) == 1 ? 1 : 2;
-					mat = (int*) ((char*) mat + 0x34);
+					*material_ptr = (m & 1) == 1 ? 1 : 2;
+					material_ptr = (int*) ((char*) material_ptr + 0x34);
 				}
 			}
 			for (i = 0; i < MATERIALS; i++) {
@@ -319,486 +322,511 @@ void d3_BuildTerrainTileMeshes(Tile* t)
 				int limitY2;
 				int limitX2;
 
-				r = &((Region*) ((char*) t + off + 0xa0))->rec[i];
-				count2 = 0;
+				region = &((Region*) ((char*) tile + byte_offset + 0xa0))->rec[i];
+				count_b = 0;
 				count1 = 0;
-				r->n24 = 0;
-				r->n20 = 0;
-				r->n30 = 0;
-				r->n2c = 0;
-				if (r->p04 != 0) {
-					m_FreeTracked(r->p04);
-					r->p04 = 0;
+				region->n24 = 0;
+				region->n20 = 0;
+				region->n30 = 0;
+				region->n2c = 0;
+				if (region->p04 != 0) {
+					m_FreeTracked(region->p04);
+					region->p04 = 0;
 				}
-				if (r->p08 != 0) {
-					m_FreeTracked(r->p08);
-					r->p08 = 0;
+				if (region->p08 != 0) {
+					m_FreeTracked(region->p08);
+					region->p08 = 0;
 				}
-				if (r->p08 != 0) {
-					m_FreeTracked(r->p08);
-					r->p08 = 0;
+				if (region->p08 != 0) {
+					m_FreeTracked(region->p08);
+					region->p08 = 0;
 				}
-				if (r->p0c != 0) {
-					m_FreeTracked(r->p0c);
-					r->p0c = 0;
+				if (region->p0c != 0) {
+					m_FreeTracked(region->p0c);
+					region->p0c = 0;
 				}
-				if (r->p10 != 0) {
-					m_FreeTracked(r->p10);
-					r->p10 = 0;
+				if (region->p10 != 0) {
+					m_FreeTracked(region->p10);
+					region->p10 = 0;
 				}
-				if (r->p00 != 0) {
-					m_FreeTracked(r->p00);
-					r->p00 = 0;
+				if (region->base_ptr != 0) {
+					m_FreeTracked(region->base_ptr);
+					region->base_ptr = 0;
 				}
-				cells = t->H * t->H;
-				/* align-up zero fill, see archived docs/codegen-walls.md section 6b */
+				cell_count = tile->H * tile->H;
+				/* align-up zero fill_value, see archived docs/codegen-walls.md section 6b */
 #ifdef NOASM
 				{
-					char* fill_dst_ = (char*) (map);
-					int fill_len_ = (int) (cells);
+					char* fill_dst_ = (char*) (map_ptr);
+					int fill_len_ = (int) (cell_count);
 
 					while (fill_len_-- > 0) {
 						*fill_dst_++ = 0;
 					}
 				}
 #else
-				/* Block fill: zero (or, for the value variant, fill with the
+				/* Block fill_value: zero (or, for the value variant, fill_value with the
 				 * low byte of eax) the ebx bytes at edi: bytewise up to a
 				 * 4-byte boundary, then dwords, then the tail. Inputs: edi
-				 * destination, ebx byte count. Clobbers eax, ebx, ecx and edi;
+				 * destination, ebx byte vert_count. Clobbers eax, ebx, ecx and edi;
 				 * the compiler saves the ebx and edi it sees used. Asm because
-				 * the original likely used an inline asm fill macro, and no
+				 * the original likely used an inline asm fill_value macro, and no
 				 * MSVC 6 memset spelling emits this sequence
 				 * (docs/handwritten-asm.md). */
 				/* clang-format off */
 				__asm {
-					mov edi, map         ; edi = destination
-					mov ebx, cells       ; ebx = byte count
-					xor eax, eax         ; fill value 0
+					mov edi, map_ptr         ; edi = destination
+					mov ebx, cell_count       ; ebx = byte vert_count
+					xor eax, eax         ; fill_value value 0
 					lea ecx, [edi+edi*2] ; ecx = 3 * destination
 					and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 					sub ebx, ecx         ; bytes left after the head
 					jle short L3         ; too short for the aligned path: do it all bytewise
-					rep stosb            ; fill one byte at a time
+					rep stosb            ; fill_value one byte at a time
 					mov ecx, ebx         ; ecx = bytes after the head
 					and ebx, 3           ; ebx = tail bytes
 					shr ecx, 2           ; ecx = whole dwords
-					rep stosd            ; fill four bytes at a time
+					rep stosd            ; fill_value four bytes at a time
 				L3:
 					add ecx, ebx         ; ecx = remaining bytes
-					rep stosb            ; fill one byte at a time
+					rep stosb            ; fill_value one byte at a time
 				}
 				/* clang-format on */
 #endif
-				limitY2 = t->H * y1;
-				if (limitY2 > t->W - 1) {
-					limitY2 = t->W - 1;
+				limitY2 = tile->H * row_end;
+				if (limitY2 > tile->W - 1) {
+					limitY2 = tile->W - 1;
 				}
-				for (row = t->H * y; row < limitY2; row++) {
-					limitX2 = t->H * (x + 1);
-					if (limitX2 > t->W - 1) {
-						limitX2 = t->W - 1;
+				for (row = tile->H * y; row < limitY2; row++) {
+					limitX2 = tile->H * (x + 1);
+					if (limitX2 > tile->W - 1) {
+						limitX2 = tile->W - 1;
 					}
-					for (col = t->H * x; col < limitX2; col++) {
-						p = &t->mat[row * t->W + col];
-						if (p[0] == i && p[1] == i && t->mat[(row + 1) * t->W + col] == i &&
-							t->mat[(row + 1) * t->W + col + 1] == i) {
-							map[(row - t->H * y) * t->H + (col - t->H * x)] = 1;
+					for (col = tile->H * x; col < limitX2; col++) {
+						p = &tile->material_ptr[row * tile->W + col];
+						if (p[0] == i && p[1] == i && tile->material_ptr[(row + 1) * tile->W + col] == i &&
+							tile->material_ptr[(row + 1) * tile->W + col + 1] == i) {
+							map_ptr[(row - tile->H * y) * tile->H + (col - tile->H * x)] = 1;
 							count1++;
 						}
 						else if (
-							p[0] == i || p[1] == i || t->mat[(row + 1) * t->W + col] == i ||
-							t->mat[(row + 1) * t->W + col + 1] == i
+							p[0] == i || p[1] == i || tile->material_ptr[(row + 1) * tile->W + col] == i ||
+							tile->material_ptr[(row + 1) * tile->W + col + 1] == i
 						) {
-							map[(row - t->H * y) * t->H + (col - t->H * x)] = 2;
-							count2++;
+							map_ptr[(row - tile->H * y) * tile->H + (col - tile->H * x)] = 2;
+							count_b++;
 						}
 					}
 				}
 				if (count1 > 0) {
-					n = count1 * 4;
-					fill = -1;
-					len = (t->H + 1) * (t->H + 1) * 4;
+					adj_count = count1 * 4;
+					fill_value = -1;
+					nbytes = (tile->H + 1) * (tile->H + 1) * 4;
 #ifdef NOASM
 					{
-						char* fill_dst_ = (char*) (idx);
-						int fill_len_ = (int) (len);
+						char* fill_dst_ = (char*) (index_ptr);
+						int fill_len_ = (int) (nbytes);
 
 						while (fill_len_-- > 0) {
-							*fill_dst_++ = (char) (fill);
+							*fill_dst_++ = (char) (fill_value);
 						}
 					}
 #else
-					/* Block fill: zero (or, for the value variant, fill with
+					/* Block fill_value: zero (or, for the value variant, fill_value with
 					 * the low byte of eax) the ebx bytes at edi: bytewise up
 					 * to a 4-byte boundary, then dwords, then the tail.
-					 * Inputs: edi destination, ebx byte count. Clobbers eax,
+					 * Inputs: edi destination, ebx byte vert_count. Clobbers eax,
 					 * ebx, ecx and edi; the compiler saves the ebx and edi it
 					 * sees used. Asm because the original likely used an
-					 * inline asm fill macro, and no MSVC 6 memset spelling
+					 * inline asm fill_value macro, and no MSVC 6 memset spelling
 					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, idx         ; edi = destination
-						mov eax, fill        ; eax = fill value
-						mov ebx, len         ; ebx = byte count
-						mov ah, al           ; replicate the fill byte into ah
-						shl eax, 0x10        ; move the two fill bytes to the high word
+						mov edi, index_ptr         ; edi = destination
+						mov eax, fill_value        ; eax = fill_value value
+						mov ebx, nbytes         ; ebx = byte vert_count
+						mov ah, al           ; replicate the fill_value byte into ah
+						shl eax, 0x10        ; move the two fill_value bytes to the high word
 						mov ecx, eax         ; copy them
 						shr ecx, 0x10        ; back down to the low word
-						add eax, ecx         ; eax = fill byte in all four bytes
+						add eax, ecx         ; eax = fill_value byte in all four bytes
 						lea ecx, [edi+edi*2] ; ecx = 3 * destination
 						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 						sub ebx, ecx         ; bytes left after the head
 						jle short L4         ; too short for the aligned path: do it all bytewise
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill_value one byte at a time
 						mov ecx, ebx         ; ecx = bytes after the head
 						and ebx, 3           ; ebx = tail bytes
 						shr ecx, 2           ; ecx = whole dwords
-						rep stosd            ; fill four bytes at a time
+						rep stosd            ; fill_value four bytes at a time
 					L4:
 						add ecx, ebx         ; ecx = remaining bytes
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill_value one byte at a time
 					}
 					/* clang-format on */
 #endif
-					for (row = 0; row < t->H; row++)
-					{
-						for (col = 0; col < t->H; col++) {
-							p = &map[row * t->H + col];
+					for (row = 0; row < tile->H; row++) {
+						for (col = 0; col < tile->H; col++) {
+							p = &map_ptr[row * tile->H + col];
 							if (p[0] == 1) {
-								if (col < t->H - 1 && row < t->H - 1 && p[1] == 1 && map[(row + 1) * t->H + col] == 1) {
-									n -= 3;
+								/* NOLINTBEGIN(bugprone-branch-clone): native shared decrement bodies. */
+								if (col < tile->H - 1 && row < tile->H - 1 && p[1] == 1 &&
+									map_ptr[(row + 1) * tile->H + col] == 1) {
+									adj_count -= 3;
 								}
-								else if (col < t->H - 1 && p[1] == 1) {
-									n -= 2;
+								else if (col < tile->H - 1 && p[1] == 1) {
+									adj_count -= 2;
 								}
-								else if (row < t->H - 1 && map[(row + 1) * t->H + col] == 1) {
-									n -= 2;
+								else if (row < tile->H - 1 && map_ptr[(row + 1) * tile->H + col] == 1) {
+									adj_count -= 2;
 								}
-								else if (col < t->H - 1 && row < t->H - 1 && map[(row + 1) * t->H + col + 1] == 1) {
-									n -= 1;
+								else if (
+									col < tile->H - 1 && row < tile->H - 1 &&
+									map_ptr[(row + 1) * tile->H + col + 1] == 1
+								) {
+									adj_count -= 1;
 								}
+								/* NOLINTEND(bugprone-branch-clone) */
 							}
 						}
 					}
-					r->n20 = n;
-					r->p04 = m_alloc(n * 4, MESH_STR_67A638);
-					r->n2c = count1 * 2;
-					r->p0c = m_alloc(r->n2c * 6, MESH_STR_67A624);
-					out = r->p0c;
-					limitX2 = x == 7 ? t->H - 4 : t->H;
-					limitY2 = y == 7 ? t->H - 4 : t->H;
-					count = 0;
-					r->n2c = 0;
+					region->n20 = adj_count;
+					region->p04 = m_alloc(adj_count * 4, MESH_STR_67A638);
+					region->n2c = count1 * 2;
+					region->p0c = m_alloc(region->n2c * 6, MESH_STR_67A624);
+					out_indices = region->p0c;
+					limitX2 = x == 7 ? tile->H - 4 : tile->H;
+					limitY2 = y == 7 ? tile->H - 4 : tile->H;
+					vert_count = 0;
+					region->n2c = 0;
 					for (row = 0; row < limitY2; row++) {
 						for (col = 0; col < limitX2; col++) {
-							if (map[row * t->H + col] != 1) {
+							if (map_ptr[row * tile->H + col] != 1) {
 								continue;
 							}
-							v0 = (t->H + 1) * row + col;
-							nextRowVertex = (row + 1) * (t->H + 1) + col;
-							if (idx[v0] == -1) {
-								r->p04[count] = t->H * x + (row + t->H * y) * t->W + col - 0x1000000;
-								idx[v0] = count;
-								count++;
-								jx = col != 0 ? t->jitter : 0;
-								jy = row != 0 ? t->jitter : 0;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx;
-								t->verts[2 * (t->W * (row + hh * y) + hx + col)] =
-									((float) (hx + col) * t->vstep + f + f) - jx;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row;
-								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] = (hy * t->vstep + f + f) - jy;
+							vertex0 = (tile->H + 1) * row + col;
+							next_row_vertex = (row + 1) * (tile->H + 1) + col;
+							if (index_ptr[vertex0] == -1) {
+								region->p04[vert_count] = tile->H * x + (row + tile->H * y) * tile->W + col - 0x1000000;
+								index_ptr[vertex0] = vert_count;
+								vert_count++;
+								jitter_x = col != 0 ? tile->jitter : 0;
+								jitter_y = row != 0 ? tile->jitter : 0;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col)] =
+									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row;
+								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 1] =
+									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
-							if (idx[v0 + 1] == -1) {
-								r->p04[count] = t->H * x + (row + t->H * y) * t->W + col + 1 - 0x1000000;
-								idx[v0 + 1] = count;
-								count++;
-								jx = col == t->H - 1 ? 0 : t->jitter;
-								jy = row != 0 ? t->jitter : 0;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx;
-								t->verts[2 * (t->W * (row + hh * y) + hx + col) + 2] =
-									((float) (hx + col + 1) * t->vstep + f + f) - jx;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row;
-								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] = (hy * t->vstep + f + f) - jy;
+							if (index_ptr[vertex0 + 1] == -1) {
+								region->p04[vert_count] =
+									tile->H * x + (row + tile->H * y) * tile->W + col + 1 - 0x1000000;
+								index_ptr[vertex0 + 1] = vert_count;
+								vert_count++;
+								jitter_x = col == tile->H - 1 ? 0 : tile->jitter;
+								jitter_y = row != 0 ? tile->jitter : 0;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col) + 2] =
+									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row;
+								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 3] =
+									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
-							if (idx[nextRowVertex] == -1) {
-								r->p04[count] = t->H * x + (row + 1 + t->H * y) * t->W + col - 0x1000000;
-								idx[nextRowVertex] = count;
-								count++;
-								jx = col != 0 ? t->jitter : 0;
-								jy = row == t->H - 1 ? 0 : t->jitter;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx;
-								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col)] =
-									((float) (hx + col) * t->vstep + f + f) - jx;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row + 1;
-								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 1] =
-									(hy * t->vstep + f + f) - jy;
+							if (index_ptr[next_row_vertex] == -1) {
+								region->p04[vert_count] =
+									tile->H * x + (row + 1 + tile->H * y) * tile->W + col - 0x1000000;
+								index_ptr[next_row_vertex] = vert_count;
+								vert_count++;
+								jitter_x = col != 0 ? tile->jitter : 0;
+								jitter_y = row == tile->H - 1 ? 0 : tile->jitter;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col)] =
+									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row + 1;
+								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 1] =
+									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
-							if (idx[nextRowVertex + 1] == -1) {
-								r->p04[count] = t->H * x + (row + 1 + t->H * y) * t->W + col + 1 - 0x1000000;
-								idx[nextRowVertex + 1] = count;
-								count++;
-								jx = col == t->H - 1 ? 0 : t->jitter;
-								jy = row == t->H - 1 ? 0 : t->jitter;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx;
-								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col) + 2] =
-									((float) (hx + col + 1) * t->vstep + f + f) - jx;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row + 1;
-								f = (float) rand() * flt_inv_32767 * jy;
-								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 3] =
-									(hy * t->vstep + f + f) - jy;
+							if (index_ptr[next_row_vertex + 1] == -1) {
+								region->p04[vert_count] =
+									tile->H * x + (row + 1 + tile->H * y) * tile->W + col + 1 - 0x1000000;
+								index_ptr[next_row_vertex + 1] = vert_count;
+								vert_count++;
+								jitter_x = col == tile->H - 1 ? 0 : tile->jitter;
+								jitter_y = row == tile->H - 1 ? 0 : tile->jitter;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x;
+								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col) + 2] =
+									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row + 1;
+								scale = (float) rand() * flt_inv_32767 * jitter_y;
+								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 3] =
+									(hy * tile->vstep + scale + scale) - jitter_y;
 							}
-							if ((signed char) t->flags[t->W * (row + t->H * y) + t->H * x + col] < 0) {
-								out[0] = idx[v0];
-								out[1] = idx[v0 + 1];
-								out[2] = idx[nextRowVertex];
-								out[3] = idx[nextRowVertex];
-								out[4] = idx[v0 + 1];
-								out[5] = idx[nextRowVertex + 1];
+							if ((signed char) tile->flags[tile->W * (row + tile->H * y) + tile->H * x + col] < 0) {
+								out_indices[0] = index_ptr[vertex0];
+								out_indices[1] = index_ptr[vertex0 + 1];
+								out_indices[2] = index_ptr[next_row_vertex];
+								out_indices[3] = index_ptr[next_row_vertex];
+								out_indices[4] = index_ptr[vertex0 + 1];
+								out_indices[5] = index_ptr[next_row_vertex + 1];
 							}
 							else {
-								out[0] = idx[nextRowVertex];
-								out[1] = idx[v0];
-								out[2] = idx[nextRowVertex + 1];
-								out[3] = idx[nextRowVertex + 1];
-								out[4] = idx[v0];
-								out[5] = idx[v0 + 1];
+								out_indices[0] = index_ptr[next_row_vertex];
+								out_indices[1] = index_ptr[vertex0];
+								out_indices[2] = index_ptr[next_row_vertex + 1];
+								out_indices[3] = index_ptr[next_row_vertex + 1];
+								out_indices[4] = index_ptr[vertex0];
+								out_indices[5] = index_ptr[vertex0 + 1];
 							}
-							out += 6;
-							r->n2c += 2;
+							out_indices += 6;
+							region->n2c += 2;
 						}
 					}
-					r->n20 = count;
+					region->n20 = vert_count;
 				}
-				if (count2 > 0) {
+				if (count_b > 0) {
 					int nn;
 					unsigned char* v;
 
-					r->n28 = 0;
-					nn = count2 * 4;
-					fill = -1;
-					len = (t->H + 1) * (t->H + 1) * 4;
+					region->n28 = 0;
+					nn = count_b * 4;
+					fill_value = -1;
+					nbytes = (tile->H + 1) * (tile->H + 1) * 4;
 #ifdef NOASM
 					{
-						char* fill_dst_ = (char*) (idx);
-						int fill_len_ = (int) (len);
+						char* fill_dst_ = (char*) (index_ptr);
+						int fill_len_ = (int) (nbytes);
 
 						while (fill_len_-- > 0) {
-							*fill_dst_++ = (char) (fill);
+							*fill_dst_++ = (char) (fill_value);
 						}
 					}
 #else
-					/* Block fill: zero (or, for the value variant, fill with
+					/* Block fill_value: zero (or, for the value variant, fill_value with
 					 * the low byte of eax) the ebx bytes at edi: bytewise up
 					 * to a 4-byte boundary, then dwords, then the tail.
-					 * Inputs: edi destination, ebx byte count. Clobbers eax,
+					 * Inputs: edi destination, ebx byte vert_count. Clobbers eax,
 					 * ebx, ecx and edi; the compiler saves the ebx and edi it
 					 * sees used. Asm because the original likely used an
-					 * inline asm fill macro, and no MSVC 6 memset spelling
+					 * inline asm fill_value macro, and no MSVC 6 memset spelling
 					 * emits this sequence (docs/handwritten-asm.md). */
 					/* clang-format off */
 					__asm {
-						mov edi, idx         ; edi = destination
-						mov eax, fill        ; eax = fill value
-						mov ebx, len         ; ebx = byte count
-						mov ah, al           ; replicate the fill byte into ah
-						shl eax, 0x10        ; move the two fill bytes to the high word
+						mov edi, index_ptr         ; edi = destination
+						mov eax, fill_value        ; eax = fill_value value
+						mov ebx, nbytes         ; ebx = byte vert_count
+						mov ah, al           ; replicate the fill_value byte into ah
+						shl eax, 0x10        ; move the two fill_value bytes to the high word
 						mov ecx, eax         ; copy them
 						shr ecx, 0x10        ; back down to the low word
-						add eax, ecx         ; eax = fill byte in all four bytes
+						add eax, ecx         ; eax = fill_value byte in all four bytes
 						lea ecx, [edi+edi*2] ; ecx = 3 * destination
 						and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
 						sub ebx, ecx         ; bytes left after the head
 						jle short L5         ; too short for the aligned path: do it all bytewise
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill_value one byte at a time
 						mov ecx, ebx         ; ecx = bytes after the head
 						and ebx, 3           ; ebx = tail bytes
 						shr ecx, 2           ; ecx = whole dwords
-						rep stosd            ; fill four bytes at a time
+						rep stosd            ; fill_value four bytes at a time
 					L5:
 						add ecx, ebx         ; ecx = remaining bytes
-						rep stosb            ; fill one byte at a time
+						rep stosb            ; fill_value one byte at a time
 					}
 					/* clang-format on */
 #endif
-					for (row = 0; row < t->H; row++)
-					{
-						for (col = 0; col < t->H; col++) {
-							p = &map[row * t->H + col];
+					for (row = 0; row < tile->H; row++) {
+						for (col = 0; col < tile->H; col++) {
+							p = &map_ptr[row * tile->H + col];
 							if (p[0] == 2) {
-								if (col < t->H - 1 && row < t->H - 1 && p[1] == 2 && map[(row + 1) * t->H + col] == 2) {
+								/* NOLINTBEGIN(bugprone-branch-clone): native shared decrement bodies. */
+								if (col < tile->H - 1 && row < tile->H - 1 && p[1] == 2 &&
+									map_ptr[(row + 1) * tile->H + col] == 2) {
 									nn -= 3;
 								}
-								else if (col < t->H - 1 && p[1] == 2) {
+								else if (col < tile->H - 1 && p[1] == 2) {
 									nn -= 2;
 								}
-								else if (row < t->H - 1 && map[(row + 1) * t->H + col] == 2) {
+								else if (row < tile->H - 1 && map_ptr[(row + 1) * tile->H + col] == 2) {
 									nn -= 2;
 								}
-								else if (col < t->H - 1 && row < t->H - 1 && map[(row + 1) * t->H + col + 1] == 2) {
+								else if (
+									col < tile->H - 1 && row < tile->H - 1 &&
+									map_ptr[(row + 1) * tile->H + col + 1] == 2
+								) {
 									nn -= 1;
 								}
+								/* NOLINTEND(bugprone-branch-clone) */
 							}
 						}
 					}
-					r->n24 = nn;
-					r->p08 = m_alloc(nn * 4, MESH_STR_67A60C);
-					r->n30 = count2 * 2;
-					r->p10 = m_alloc(r->n30 * 6, MESH_STR_67A5F8);
-					r->p00 = m_alloc(r->n30 * 4, MESH_STR_67A5E0);
-					p00 = r->p00;
-					out = r->p10;
-					limitX2 = x == 7 ? t->H - 4 : t->H;
-					limitY2 = y == 7 ? t->H - 4 : t->H;
-					count = 0;
-					r->n30 = 0;
+					region->n24 = nn;
+					region->p08 = m_alloc(nn * 4, MESH_STR_67A60C);
+					region->n30 = count_b * 2;
+					region->p10 = m_alloc(region->n30 * 6, MESH_STR_67A5F8);
+					region->base_ptr = m_alloc(region->n30 * 4, MESH_STR_67A5E0);
+					base_ptr = region->base_ptr;
+					out_indices = region->p10;
+					limitX2 = x == 7 ? tile->H - 4 : tile->H;
+					limitY2 = y == 7 ? tile->H - 4 : tile->H;
+					vert_count = 0;
+					region->n30 = 0;
 					for (row = 0; row < limitY2; row++) {
 						for (col = 0; col < limitX2; col++) {
-							if (map[row * t->H + col] != 2) {
+							if (map_ptr[row * tile->H + col] != 2) {
 								continue;
 							}
-							v0 = (t->H + 1) * row + col;
-							nextRowVertex = (row + 1) * (t->H + 1) + col;
-							if (idx[v0] == -1) {
-								r->p08[count] =
-									(t->mat[(row + t->H * y) * t->W + t->H * x + col] == i ? 0xFF000000 : 0) +
-									(row + t->H * y) * t->W + t->H * x + col;
-								idx[v0] = count;
-								count++;
-								jx2 = col != 0 ? t->jitter : 0;
-								jy2 = row != 0 ? t->jitter : 0;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx2;
-								t->verts[2 * (t->W * (row + hh * y) + hx + col)] =
-									((float) (hx + col) * t->vstep + f + f) - jx2;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row;
-								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 1] = (hy * t->vstep + f + f) - jy2;
+							vertex0 = (tile->H + 1) * row + col;
+							next_row_vertex = (row + 1) * (tile->H + 1) + col;
+							if (index_ptr[vertex0] == -1) {
+								region->p08[vert_count] =
+									(tile->material_ptr[(row + tile->H * y) * tile->W + tile->H * x + col] == i
+										 ? 0xFF000000
+										 : 0) +
+									(row + tile->H * y) * tile->W + tile->H * x + col;
+								index_ptr[vertex0] = vert_count;
+								vert_count++;
+								jitter_x2 = col != 0 ? tile->jitter : 0;
+								jitter_y2 = row != 0 ? tile->jitter : 0;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col)] =
+									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x2;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row;
+								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 1] =
+									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
-							if (idx[v0 + 1] == -1) {
-								r->p08[count] =
-									(t->mat[(row + t->H * y) * t->W + t->H * x + col + 1] == i ? 0xFF000000 : 0) +
-									(row + t->H * y) * t->W + t->H * x + col + 1;
-								idx[v0 + 1] = count;
-								count++;
-								jx2 = col == t->H - 1 ? 0 : t->jitter;
-								jy2 = row != 0 ? t->jitter : 0;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx2;
-								t->verts[2 * (t->W * (row + hh * y) + hx + col) + 2] =
-									((float) (hx + col + 1) * t->vstep + f + f) - jx2;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row;
-								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + t->H * y) + hx + col) + 3] = (hy * t->vstep + f + f) - jy2;
+							if (index_ptr[vertex0 + 1] == -1) {
+								region->p08[vert_count] =
+									(tile->material_ptr[(row + tile->H * y) * tile->W + tile->H * x + col + 1] == i
+										 ? 0xFF000000
+										 : 0) +
+									(row + tile->H * y) * tile->W + tile->H * x + col + 1;
+								index_ptr[vertex0 + 1] = vert_count;
+								vert_count++;
+								jitter_x2 = col == tile->H - 1 ? 0 : tile->jitter;
+								jitter_y2 = row != 0 ? tile->jitter : 0;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								tile->verts[2 * (tile->W * (row + half_height * y) + hx + col) + 2] =
+									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x2;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row;
+								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								tile->verts[2 * (tile->W * (row + tile->H * y) + hx + col) + 3] =
+									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
-							if (idx[nextRowVertex] == -1) {
-								r->p08[count] =
-									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col] == i ? 0xFF000000 : 0) +
-									(row + 1 + t->H * y) * t->W + t->H * x + col;
-								idx[nextRowVertex] = count;
-								count++;
-								jx2 = col != 0 ? t->jitter : 0;
-								jy2 = row == t->H - 1 ? 0 : t->jitter;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx2;
-								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col)] =
-									((float) (hx + col) * t->vstep + f + f) - jx2;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row + 1;
-								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 1] =
-									(hy * t->vstep + f + f) - jy2;
+							if (index_ptr[next_row_vertex] == -1) {
+								region->p08[vert_count] =
+									(tile->material_ptr[(row + 1 + tile->H * y) * tile->W + tile->H * x + col] == i
+										 ? 0xFF000000
+										 : 0) +
+									(row + 1 + tile->H * y) * tile->W + tile->H * x + col;
+								index_ptr[next_row_vertex] = vert_count;
+								vert_count++;
+								jitter_x2 = col != 0 ? tile->jitter : 0;
+								jitter_y2 = row == tile->H - 1 ? 0 : tile->jitter;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col)] =
+									((float) (hx + col) * tile->vstep + scale + scale) - jitter_x2;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row + 1;
+								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 1] =
+									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
-							if (idx[nextRowVertex + 1] == -1) {
-								r->p08[count] =
-									(t->mat[(row + 1 + t->H * y) * t->W + t->H * x + col + 1] == i ? 0xFF000000 : 0) +
-									(row + 1 + t->H * y) * t->W + t->H * x + col + 1;
-								idx[nextRowVertex + 1] = count;
-								count++;
-								jx2 = col == t->H - 1 ? 0 : t->jitter;
-								jy2 = row == t->H - 1 ? 0 : t->jitter;
-								hh = t->H;
-								hx = hh * x;
-								f = (float) rand() * flt_inv_32767 * jx2;
-								t->verts[2 * (t->W * (row + 1 + hh * y) + hx + col) + 2] =
-									((float) (hx + col + 1) * t->vstep + f + f) - jx2;
-								hh = t->H;
-								hx = hh * x;
-								hy = hh * y + row + 1;
-								f = (float) rand() * flt_inv_32767 * jy2;
-								t->verts[2 * (t->W * (row + 1 + t->H * y) + hx + col) + 3] =
-									(hy * t->vstep + f + f) - jy2;
+							if (index_ptr[next_row_vertex + 1] == -1) {
+								region->p08[vert_count] =
+									(tile->material_ptr[(row + 1 + tile->H * y) * tile->W + tile->H * x + col + 1] == i
+										 ? 0xFF000000
+										 : 0) +
+									(row + 1 + tile->H * y) * tile->W + tile->H * x + col + 1;
+								index_ptr[next_row_vertex + 1] = vert_count;
+								vert_count++;
+								jitter_x2 = col == tile->H - 1 ? 0 : tile->jitter;
+								jitter_y2 = row == tile->H - 1 ? 0 : tile->jitter;
+								half_height = tile->H;
+								hx = half_height * x;
+								scale = (float) rand() * flt_inv_32767 * jitter_x2;
+								tile->verts[2 * (tile->W * (row + 1 + half_height * y) + hx + col) + 2] =
+									((float) (hx + col + 1) * tile->vstep + scale + scale) - jitter_x2;
+								half_height = tile->H;
+								hx = half_height * x;
+								hy = half_height * y + row + 1;
+								scale = (float) rand() * flt_inv_32767 * jitter_y2;
+								tile->verts[2 * (tile->W * (row + 1 + tile->H * y) + hx + col) + 3] =
+									(hy * tile->vstep + scale + scale) - jitter_y2;
 							}
-							if (r->material == 1) {
-								v = &bestmap[row * t->H + col];
+							if (region->material == 1) {
+								v = &best_map[row * tile->H + col];
 								if ((*v & 0xf) > 1) {
 									(*v)--;
-									p00[0] = 1;
-									p00[1] = 1;
-									r->n28 = 1;
+									base_ptr[0] = 1;
+									base_ptr[1] = 1;
+									region->n28 = 1;
 								}
 							}
-							p00 += 2;
-							if ((signed char) t->flags[t->W * (row + t->H * y) + t->H * x + col] < 0) {
-								out[0] = idx[v0];
-								out[1] = idx[v0 + 1];
-								out[2] = idx[nextRowVertex];
-								out[3] = idx[nextRowVertex];
-								out[4] = idx[v0 + 1];
-								out[5] = idx[nextRowVertex + 1];
+							base_ptr += 2;
+							if ((signed char) tile->flags[tile->W * (row + tile->H * y) + tile->H * x + col] < 0) {
+								out_indices[0] = index_ptr[vertex0];
+								out_indices[1] = index_ptr[vertex0 + 1];
+								out_indices[2] = index_ptr[next_row_vertex];
+								out_indices[3] = index_ptr[next_row_vertex];
+								out_indices[4] = index_ptr[vertex0 + 1];
+								out_indices[5] = index_ptr[next_row_vertex + 1];
 							}
 							else {
-								out[0] = idx[nextRowVertex];
-								out[1] = idx[v0];
-								out[2] = idx[nextRowVertex + 1];
-								out[3] = idx[nextRowVertex + 1];
-								out[4] = idx[v0];
-								out[5] = idx[v0 + 1];
+								out_indices[0] = index_ptr[next_row_vertex];
+								out_indices[1] = index_ptr[vertex0];
+								out_indices[2] = index_ptr[next_row_vertex + 1];
+								out_indices[3] = index_ptr[next_row_vertex + 1];
+								out_indices[4] = index_ptr[vertex0];
+								out_indices[5] = index_ptr[vertex0 + 1];
 							}
-							out += 6;
-							r->n30 += 2;
+							out_indices += 6;
+							region->n30 += 2;
 						}
 					}
-					if (r->n28 == 0) {
-						m_FreeTracked(r->p00);
-						r->p00 = 0;
+					if (region->n28 == 0) {
+						m_FreeTracked(region->base_ptr);
+						region->base_ptr = 0;
 					}
-					r->n24 = count;
+					region->n24 = vert_count;
 				}
 			}
 		}
 	}
-	m_FreeTracked(idx);
-	m_FreeTracked(cand);
-	m_FreeTracked(bestmap);
-	m_FreeTracked(map);
+	m_FreeTracked(index_ptr);
+	m_FreeTracked(candidate);
+	m_FreeTracked(best_map);
+	m_FreeTracked(map_ptr);
 }
 #pragma optimize("", on)

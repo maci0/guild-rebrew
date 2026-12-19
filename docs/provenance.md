@@ -42027,3 +42027,20 @@ Verification: `rebrew test --no-promote` on each; lint clean. No semantic
 change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d3_BuildTerrainTileMeshes gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c` (`t`/`r`/`idx`/`map`/
+`cand`/`jx`/`count`/`hh`/`len`/…) to English role names (`tile`/`region`/
+`index_ptr`/`map_ptr`/`candidate`/`jitter_x`/`vert_count`/`half_height`/
+`nbytes`/…). Avoided MASM reserved `length` in asm operands. Tile/Region
+offset labels left as-is. Cleared stale W031 assembly provenance
+(`document-assembly --clear` GOLDTL/GOLDDETL). Match unchanged
+(SIZE_MISMATCH 250/5542).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 250/5542; lint
+0/0. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch; English
+role names preferred over translating everything to German).
