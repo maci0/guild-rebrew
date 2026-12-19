@@ -41665,3 +41665,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1252/7066
 (sim 64.78); lint `--warnings-as-errors` clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — ai_SpawnRoundImmigrants gauntlet naming
+
+Renamed opaque single-letter and short locals in
+`src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c` to German/role names
+(`typ_zaehler`/`stadt_zaehler`, `kommando_wahl`, `knappe_maske`, `schwelle`,
+`befehl_id`, `gebaeude_rec`, …) per naming-and-types-review. FIND_REC macro
+updated with the same names.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1562/5595
+(sim 92.04); lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
