@@ -656613,10 +656613,10 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_SyncAllOfficeSlots"
 name = "amt_SyncAllOfficeSlots"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T05:54:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T00:01:43+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 257/259: after cm_BeginPacketFieldDelta in the entity-table loop, native lea ecx,[esp+..] for &v then push ecx; compile uses eax. Same-size; pv temp probes unchanged. First loop matches."
 similarity = 97.802197
 
 ["GOLDTL.0x004ea350".verification]
@@ -669461,9 +669461,9 @@ symbol = "_gm_CalcWorkMinutesBetween"
 name = "gm_CalcWorkMinutesBetween"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:33+00:00"
+updated_at = "2026-12-19T00:02:39+00:00"
 status = "NEAR_MATCHING"
-blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x11f (native `mov dword ptr [esp + 0x24], edx`, ours `mov dword ptr [esp + 0x28], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 495/497: int-to-float of endTime minute-of-day stores to [esp+0x28] then fild; native reuses minutes spill [esp+0x24] (minutes live in ebp). Decl reorder, stage-via-clamped, redef_minutes probes leave 495/497."
 similarity = 98.75
 
 ["GOLDTL.0x0050cad0".verification]
@@ -767287,14 +767287,15 @@ symbol = "_d3_ReloadFloorTextureMipmaps"
 kind = "FUNCTION"
 ["GOLD.0x004e85d0"]
 size = 259
-updated_by = "test"
-updated_at = "2026-12-01T10:14:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T00:01:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/aemter.c"
 name = "amt_SyncAllOfficeSlots"
 symbol = "_amt_SyncAllOfficeSlots"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 97.802197
+blocker = "NEAR: same post-BeginPacket &v lea ecx-vs-eax wall as GoldTL twin (GOLDTL 0x4ea350)."
 
 ["GOLD.0x004e85d0".verification]
 source_hash = "cc39127e5b20d75dc076a249413527292e0ea9e3a246379656523f06c7fe5f37"
@@ -969875,8 +969876,9 @@ symbol = "_amt_SyncAllOfficeSlots"
 size = 259
 status = "NEAR_MATCHING"
 similarity = 97.802197
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T00:01:53+00:00"
+blocker = "NEAR: same post-BeginPacket &v lea ecx-vs-eax wall as GoldTL twin (GOLDTL 0x4ea350)."
 
 ["GOLDDETL.0x004d67a0".verification]
 source_hash = "cc39127e5b20d75dc076a249413527292e0ea9e3a246379656523f06c7fe5f37"
@@ -1003705,8 +1003707,8 @@ size = 497
 status = "NEAR_MATCHING"
 similarity = 98.75
 updated_by = "blocker"
-updated_at = "2026-12-18T02:48:54+00:00"
-blocker = "Stack slot layout: same size, locals at different frame offsets (2 structural, 0 register differences), first at +0x11f (native `mov dword ptr [esp + 0x24], edx`, ours `mov dword ptr [esp + 0x28], edx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+updated_at = "2026-12-19T00:02:44+00:00"
+blocker = "NEAR: same minutes-spill reuse wall as GoldTL twin (GOLDTL 0x50cad0)."
 
 ["GOLDDETL.0x004f7870".verification]
 source_hash = "0d7af9be67fc37397235c499647da3afa42cee78021e373dd9cbbcd231ced59a"

@@ -41556,3 +41556,4 @@ The maintainer requested a minor release and repository cleanup. Main carries th
 
 - 2026-12-19. Blocker metadata only for d2_ComputeShapeSheetSizes (GoldTL 0x47a570, GoldDETL 0x469560). NEAR 407/410 register-only: after the recursive call native loads the out-param shapeCount into eax then copies to ecx for `rep movsd`; the compile loads into ecx then copies to eax. Add-before-memcpy and dropping `extraSheets` worsen; rebrew-sr `--reg-wall` (1011 compiles) no win. No source change. Decision owner: maintainer.
 
+- 2026-12-19. Blocker metadata only for amt_SyncAllOfficeSlots (GoldTL 0x4ea350, Gold 0x4e85d0, GoldDETL 0x4d67a0) and gm_CalcWorkMinutesBetween (GoldTL 0x50cad0, GoldDETL 0x4f7870). Sync: NEAR 257/259 lea ecx vs eax for &v after BeginPacket. Work-minutes: NEAR 495/497 native reuses the minutes spill for the endTime int-to-float. Probes unchanged. No source change. Decision owner: maintainer.
