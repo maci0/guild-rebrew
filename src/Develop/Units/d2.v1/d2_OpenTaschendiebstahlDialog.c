@@ -53,6 +53,7 @@ int d2_ShowModalMessageBox(int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLD 0x005a4a20 */
 /* ADDRESS: GOLDDETL 0x00592850 */
 int d2_OpenTaschendiebstahlDialog(int unused, char* e)
 {

@@ -128,6 +128,34 @@ if(REBREW_BUILD_GOLD)
   # d3 slot, before d3_InflateObject.c.
   rebrew_gold_source_before(src/Develop/Units/m_alloc/PrepareFloorWater.c
     src/Develop/Units/d3/d3_InflateObject.c)
+  # Identical GOLD.* edition twins folded into shared files; keep each
+  # contribution at the former GOLD.* slot (apply later slots first).
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c
+    src/Develop/Units/m_alloc/GOLD.d3_CreateGoldParticleSystem.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
+    src/Develop/Units/d2.v1/GOLD.d2_RunMissionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c
+    src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c
+    src/Develop/Units/d2.v1/GOLD.d2_PopulateSaveSlotList.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c
+    src/Develop/Units/d2.v1/GOLD.d2_DrawProduktionSlotGrid.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c
+    src/Develop/Units/d2.v1/GOLD.d2_CreateRadioGroup.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c
+    src/Develop/DieGildeAddOn/game/GOLD.he_RunSkillDuelEvent.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHeimsuchung.c
+    src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c
+    src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CanFireCannonShot.c
+    src/Develop/DieGildeAddOn/game/GOLD.gm_FindEntityCandidatesInRange.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartWohnsitzUpgraden.c
+    src/Develop/DieGildeAddOn/game/GOLD.ch_SpawnEntityCharacter.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c
+    src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c
+    src/Develop/DieGildeAddOn/auxillary/plant.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

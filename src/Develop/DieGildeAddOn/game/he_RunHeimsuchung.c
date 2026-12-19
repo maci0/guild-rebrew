@@ -14,8 +14,17 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 void he_FreeAction(char*);
 
+int cm_GetCommandStatus(int);
+int cm_SendSetHE(int, char*);
+int ch_StartMovement(unsigned int, unsigned int, int, int, int, char*);
+void gm_AddTime(char*, int, int, int);
+BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
+ENTITY_SLOT* gm_LookupEntityRecordById(int);
+void he_FreeAction(char*);
+
 /* Runs the plague-heimsuchung action message through its states and updates
  * the action duration it reports back to the caller. */
+/* ADDRESS: GOLD 0x00570030 */
 /* ADDRESS: GOLDTL 0x005784d0 */
 /* ADDRESS: GOLDDETL 0x0055e3a0 */
 void he_RunHeimsuchung(char* obj)

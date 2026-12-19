@@ -17,6 +17,7 @@ unsigned int ai_FindMissingBuildingUpgrade(unsigned int* outItem, unsigned int* 
 #include "Develop/DieGildeAddOn/game/client_method_selector.h"
 /* clang-format on */
 
+/* ADDRESS: GOLD 0x00498b70 */
 /* ADDRESS: GOLDTL 0x00498570 */
 /* ADDRESS: GOLDDETL 0x00486ff0 */
 int ai_StartWohnsitzUpgraden(int unused, char* e, int y, Msg* out1, Msg* out2)

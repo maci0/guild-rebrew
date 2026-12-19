@@ -19,6 +19,40 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_GetControlValue(int a);
 int gm_QueryEntitySum(int a, unsigned char b);
 int gm_AccumulateTyped2(int a);
+void d2_CreateGuiWindow(int a, ...);
+void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
+void cm_BeginPacketFieldDelta(void* a, int b);
+void cm_AppendPacketFieldDelta(int a, int b, int c, void* d);
+void cm_RequestChangeAttribute(void);
+void d2_DestroyForm(int a);
+
+#if defined(REBREW_GOLD)
+#define FREIGABE_FORM ((char*) 0x62babc)
+#define FREIGABE_REGIONS 0x7e3f94
+#define FREIGABE_PENDING d2_PendingTradeCartCostDelta
+#define FREIGABE_ACCEPT 0
+#define FREIGABE_CONTROL d2_SetElementValue
+#define FREIGABE_ENTITIES 0x770b80
+#else
+#define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
+#define FREIGABE_REGIONS ((int) &gm_TownRegionTable)
+#define FREIGABE_PENDING d2_PendingTradeCartCostDelta
+#define FREIGABE_ACCEPT 2
+#define FREIGABE_CONTROL d2_CreateGuiWindow
+#define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
+#endif
+void* d2_LoadForm(short a, short b, char* c);
+void d2_CenterDialogWindows(int a);
+void d2_SetForm(int a, int b);
+int io_AppendText(char*, ...);
+int d2_GetWindowListItem(int a, int b, int c);
+int gm_AmountToUnits(int a, unsigned char b);
+int gm_ConvertUnitsToAmount(int a, unsigned char index);
+void d2_SetOverlayAnimation(int a, int b);
+int main_RunFrameLoop(void* handler_fn, int flags);
+int d2_GetControlValue(int a);
+int gm_QueryEntitySum(int a, unsigned char b);
+int gm_AccumulateTyped2(int a);
 void d2_SetElementValue(int a, ...);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_BeginPacketFieldDelta(void* a, int b);
@@ -42,6 +76,7 @@ void d2_DestroyForm(int a);
 #define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
 #endif
 
+/* ADDRESS: GOLD 0x0059b9d0 */
 /* ADDRESS: GOLDTL 0x005a4bb0 */
 /* ADDRESS: GOLDDETL 0x005898c0 */
 void d2_RunKreditFreigabeDialog(char* o)

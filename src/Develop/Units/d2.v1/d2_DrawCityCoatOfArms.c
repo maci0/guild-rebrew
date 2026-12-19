@@ -41,6 +41,7 @@ int d2_AddElementToWindow(int, int, int, int);
 #define ADDR_6A9BB8 0x6a9bb8
 #define D2_CTRL_ARR ((D2_CONTROL_TL*) (d2_Controls))
 #endif
+/* ADDRESS: GOLD 0x0058ad00 */
 /* ADDRESS: GOLDTL 0x00593200 */
 /* ADDRESS: GOLDDETL 0x00578eb0 */
 void d2_DrawCityCoatOfArms(void)

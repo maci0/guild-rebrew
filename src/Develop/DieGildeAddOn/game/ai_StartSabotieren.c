@@ -51,6 +51,7 @@ int he_HasNoActiveEvent04b(char* obj, char* e);
 int he_HasNoActiveAction0x2e(char* obj, char* e);
 int he_HasNoActiveAction0x62(int* p);
 
+/* ADDRESS: GOLD 0x00499650 */
 /* ADDRESS: GOLDTL 0x00499090 */
 /* ADDRESS: GOLDDETL 0x00487ad0 */
 int ai_StartSabotieren(int who, char* entity, int busy, Msg* out1, Msg* out2)

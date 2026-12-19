@@ -11,14 +11,27 @@ extern char str_tmp[4];
 #include <string.h>
 
 #if defined(REBREW_SERVERDE)
-/* This body is included in command.c, which uses the integer declaration. */
 int gm_LookupEntityRecordById(int value);
 #else
 ENTITY_SLOT* gm_LookupEntityRecordById(int value);
 #endif
 #include "Develop/DieGildeAddOn/command/client_packet_queue.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+#if !defined(REBREW_SERVERDE)
+#endif
+#if defined(REBREW_SERVERDE)
+#define RAW_PACKET_ALLOC_TAG "tmp"
+#else
+#define RAW_PACKET_ALLOC_TAG str_tmp
+#endif
 
+#if defined(REBREW_SERVERDE)
+int gm_LookupEntityRecordById(int value);
+#else
+ENTITY_SLOT* gm_LookupEntityRecordById(int value);
+#endif
+
+/* ADDRESS: GOLD 0x004c4bc0 */
 /* ADDRESS: GOLDTL 0x004c5580 */
 /* ADDRESS: GOLDDETL 0x004b2f40 */
 int cm_SendRawEntityPacket(char* rec, int size, char* src)
