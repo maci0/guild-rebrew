@@ -24,24 +24,22 @@ void cm_SendCopyEntityData(int);
 
 /* Entity event handler: state 0 builds and posts the event message, state -1
  * clears the entity's event flag and frees its track. */
-/* Entity event handler: state 0 builds and posts the event message, state -1
- * clears the entity's event flag and frees its track. */
 /* ADDRESS: GOLDTL 0x00569760 */
 /* ADDRESS: GOLDDETL 0x0054f7a0 */
 void he_RunEntfuehrungHostage(char* eventTrack)
 {
-	float f;
-	ENTITY_SLOT* p;
-	int n;
-	ENTITY_SLOT* e;
-	BUILDING_RECORD* rec;
-	char* pl;
-	int eid;
-	int award;
+	float anteil;
+	ENTITY_SLOT* gebaeude_slot;
+	int vermoegen;
+	ENTITY_SLOT* geisel;
+	BUILDING_RECORD* gebaeude;
+	char* besitzer;
+	int geisel_id;
+	int loesegeld;
 	struct {
-		char msg[0xf8];
+		char nachricht[0xf8];
 		char text[0x200];
-	} b;
+	} buf;
 
 	if (((HE_ACTION_RECORD*) eventTrack)->action_state < -2) {
 		return;
@@ -51,79 +49,84 @@ void he_RunEntfuehrungHostage(char* eventTrack)
 			return;
 		}
 
-		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
-		rec = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) eventTrack)->f_b0);
-		if (rec == 0 || e == 0) {
+		geisel = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
+		gebaeude = gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) eventTrack)->f_b0);
+		if (gebaeude == 0 || geisel == 0) {
 			((HE_ACTION_RECORD*) eventTrack)->action_state = -1;
 			return;
 		}
-		p = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[rec->slot_index.u16];
-		if (rec->f_65.s32 == -1) {
-			rec->f_65.s32 = e->entity_id.s32;
+		gebaeude_slot = (ENTITY_SLOT*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gebaeude->slot_index.u16];
+		if (gebaeude->f_65.s32 == -1) {
+			gebaeude->f_65.s32 = geisel->entity_id.s32;
 		}
-		if (e->f_1b1.u8 <= 0) {
-			int idx;
-			idx = -1;
+		if (geisel->f_1b1.u8 <= 0) {
+			int kein_halter;
+			kein_halter = -1;
 			if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) != 0) {
-				io_FormatTextBuffer(b.text, (char*) 0x19da);
-				he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5fb, 0);
-				if (e->character_instance.s32 != 0) {
-					int x;
-					int y;
-					if (he_GetEntityHomeTarget((char*) e, &x, &y, 0) != 0) {
-						ch_StartMovement(e->entity_id.s32, x, y, 0, 0, (int) str_Loesegeld);
+				io_FormatTextBuffer(buf.text, (char*) 0x19da);
+				he_PostEntityMessage(geisel->entity_id.s32, geisel->entity_id.s32, buf.text, 0, 0x5fb, 0);
+				if (geisel->character_instance.s32 != 0) {
+					int heim_x;
+					int heim_y;
+					if (he_GetEntityHomeTarget((char*) geisel, &heim_x, &heim_y, 0) != 0) {
+						ch_StartMovement(geisel->entity_id.s32, heim_x, heim_y, 0, 0, (int) str_Loesegeld);
 					}
 				}
-				cm_BeginPacketFieldDelta((char*) rec, rec->entity_id.s32);
-				cm_AppendPacketFieldDelta(4, 1, ((int) rec - (int) cm_PacketDeltaBase + 0x65), (char*) &idx);
+				cm_BeginPacketFieldDelta((char*) gebaeude, gebaeude->entity_id.s32);
+				cm_AppendPacketFieldDelta(
+					4,
+					1,
+					((int) gebaeude - (int) cm_PacketDeltaBase + 0x65),
+					(char*) &kein_halter
+				);
 				cm_RequestChangeAttribute();
 			}
 			he_FreeAction(eventTrack);
 			return;
 		}
 
-		pl = gm_FindBuildingOwner((int) rec);
+		besitzer = gm_FindBuildingOwner((int) gebaeude);
 		if ((((HE_ACTION_RECORD*) eventTrack)->flags.u8 & 2) == 0) {
 			return;
 		}
-		he_RegisterApEvent(p->entity_index.u16, (char*) g_14b5280, -2, 0);
-		io_FormatTextBuffer(b.text, (char*) 0x19c2, eventTrack + 0xb4);
-		he_PostEntityMessage(e->entity_id.s32, e->entity_id.s32, b.text, 0, 0x5f0, 0);
-		if (pl == 0) {
+		he_RegisterApEvent(gebaeude_slot->entity_index.u16, (char*) g_14b5280, -2, 0);
+		io_FormatTextBuffer(buf.text, (char*) 0x19c2, eventTrack + 0xb4);
+		he_PostEntityMessage(geisel->entity_id.s32, geisel->entity_id.s32, buf.text, 0, 0x5f0, 0);
+		if (besitzer == 0) {
 			return;
 		}
-		if ((pl[0x1b4] & 1) == 0) {
+		if ((besitzer[0x1b4] & 1) == 0) {
 			return;
 		}
-		if (e->f_1b1.u8 >= 4) {
-			f = 0.1f;
+		if (geisel->f_1b1.u8 >= 4) {
+			anteil = 0.1f;
 		}
-		else if (e->f_1b1.u8 == 3) {
-			f = 0.06f;
+		else if (geisel->f_1b1.u8 == 3) {
+			anteil = 0.06f;
 		}
-		else if (e->f_1b1.u8 == 2) {
-			f = 0.04f;
+		else if (geisel->f_1b1.u8 == 2) {
+			anteil = 0.04f;
 		}
-		else if (e->f_1b1.u8 == 1) {
-			f = 0.02f;
+		else if (geisel->f_1b1.u8 == 1) {
+			anteil = 0.02f;
 		}
-		n = gm_CalcPersonWealth(e->entity_index.u16);
-		award = ((flt_665ecc < (float) n ? flt_665ecc : (float) n) * f);
-		eid = e->entity_id.s32;
-		*(int*) (b.msg + 0xc) = rec->entity_id.s32;
-		*(unsigned char*) (b.msg + 4) = 0x3e;
-		*(int*) (b.msg + 8) = eid;
-		*(unsigned char*) (b.msg + 0x36) = 9;
-		*(int*) (b.msg + 0x58) = eid;
-		*(int*) (b.msg + 0x60) = award;
-		*(int*) (b.msg + 0x5c) =
+		vermoegen = gm_CalcPersonWealth(geisel->entity_index.u16);
+		loesegeld = ((flt_665ecc < (float) vermoegen ? flt_665ecc : (float) vermoegen) * anteil);
+		geisel_id = geisel->entity_id.s32;
+		*(int*) (buf.nachricht + 0xc) = gebaeude->entity_id.s32;
+		*(unsigned char*) (buf.nachricht + 4) = 0x3e;
+		*(int*) (buf.nachricht + 8) = geisel_id;
+		*(unsigned char*) (buf.nachricht + 0x36) = 9;
+		*(int*) (buf.nachricht + 0x58) = geisel_id;
+		*(int*) (buf.nachricht + 0x60) = loesegeld;
+		*(int*) (buf.nachricht + 0x5c) =
 			((ENTITY_RECORD*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) eventTrack)->house].entity_id;
-		cm_SendCopyEntityData((int) b.msg);
+		cm_SendCopyEntityData((int) buf.nachricht);
 	}
 	else {
-		e = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
-		if (e != 0) {
-			e->f_1b1.c = 0;
+		geisel = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) eventTrack)->f_ac.s32);
+		if (geisel != 0) {
+			geisel->f_1b1.c = 0;
 		}
 		he_FreeAction(eventTrack);
 	}

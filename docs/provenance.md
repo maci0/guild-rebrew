@@ -41776,3 +41776,17 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 648/5004
 (sim 68.44); lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — he_RunEntfuehrungHostage gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c` (`f`/`p`/`n`/`e`/
+`rec`/`pl`/`eid`/`award`/`b.msg`) to role names (`anteil`/`gebaeude_slot`/
+`vermoegen`/`geisel`/`gebaeude`/`besitzer`/`geisel_id`/`loesegeld`/
+`buf.nachricht`). Msg field store order left as rid-then-type-then-eid;
+reordering to native type-first dropped matched bytes (713→704).
+
+Verification: `rebrew test --source-targets --no-promote` still NEAR 713/723
+on GoldTL/Gold/GoldDETL; lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
