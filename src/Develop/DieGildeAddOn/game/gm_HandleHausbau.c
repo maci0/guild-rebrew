@@ -286,7 +286,7 @@ void gm_HandleHausbau(char* action_record)
 		candidate_distance = 0.0f;
 		stage_count_or_loop_cursor = 0;
 		do {
-			neighbor_building_or_anchor = lpGebaeudeINST + stage_count_or_loop_cursor;
+			neighbor_building_or_anchor = &lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
 			if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
 				(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
 				d3_TransformPoint(
@@ -307,17 +307,17 @@ void gm_HandleHausbau(char* action_record)
 				);
 				if (candidate_distance < nearest_distance_or_sphere_radius &&
 					d3_FindSceneObject(
-						*(int*) (stage_count_or_loop_cursor + (int) lpGebaeudeINST + 0x61),
+						*(int*) (&lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9] + 0x61),
 						0x100,
 						0,
 						ADDR_68149C
 					)) {
-					command_id_or_scene_selection = (int) lpGebaeudeINST + stage_count_or_loop_cursor;
+					command_id_or_scene_selection = (int) &lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
 					nearest_distance_or_sphere_radius = candidate_distance;
 				}
 			}
-			stage_count_or_loop_cursor += 0xa9;
-		} while (stage_count_or_loop_cursor < 0xa900);
+			stage_count_or_loop_cursor++;
+		} while (stage_count_or_loop_cursor < 0x100);
 		if (!command_id_or_scene_selection) {
 			((HE_ACTION_RECORD*) buildAction)->pending_command_id = cm_SendSetHE(-1, (void*) buildAction);
 			d3_SelectSceneContext(savedContext, 1);
@@ -416,7 +416,7 @@ void gm_HandleHausbau(char* action_record)
 			nearest_distance_or_sphere_radius = 1e+35f;
 			stage_count_or_loop_cursor = 0;
 			do {
-				neighbor_building_or_anchor = lpGebaeudeINST + stage_count_or_loop_cursor;
+				neighbor_building_or_anchor = &lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9];
 				if (neighbor_building_or_anchor != construction_building && *neighbor_building_or_anchor &&
 					(object_or_script_handle = *(int*) (neighbor_building_or_anchor + 0x61)) != 0) {
 					d3_TransformPoint(
@@ -437,7 +437,7 @@ void gm_HandleHausbau(char* action_record)
 					);
 					if (candidate_distance < nearest_distance_or_sphere_radius &&
 						(object_or_script_handle = d3_FindSceneObject(
-							 *(int*) (stage_count_or_loop_cursor + (int) lpGebaeudeINST + 0x61),
+							 *(int*) (&lpGebaeudeINST[stage_count_or_loop_cursor * 0xa9] + 0x61),
 							 0x100,
 							 0,
 							 ADDR_68149C
@@ -446,8 +446,8 @@ void gm_HandleHausbau(char* action_record)
 						nearest_distance_or_sphere_radius = candidate_distance;
 					}
 				}
-				stage_count_or_loop_cursor += 0xa9;
-			} while (stage_count_or_loop_cursor < 0xa900);
+				stage_count_or_loop_cursor++;
+			} while (stage_count_or_loop_cursor < 0x100);
 			if (command_id_or_scene_selection && state_or_stage_result &&
 				(object_or_script_handle = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_B)) != 0) {
 				evt_CallScriptFunction(
@@ -481,6 +481,7 @@ void gm_HandleHausbau(char* action_record)
 			}
 		}
 		if (((HE_ACTION_RECORD*) buildAction)->f_c8.s32 > ((HE_ACTION_RECORD*) buildAction)->f_c4.s32) {
+			float sphere_radius;
 			d3_SelectSceneContext(0, 1);
 			if (((HE_ACTION_RECORD*) buildAction)->f_bc != -1) {
 				state_or_stage_result = evt_FindScriptById(((HE_ACTION_RECORD*) buildAction)->f_bc);
@@ -538,9 +539,9 @@ void gm_HandleHausbau(char* action_record)
 						((BUILDING_RECORD*) construction_building)->scene_object.s32,
 						(int) d3_ActiveCamera,
 						position_delta_or_sphere_center,
-						&nearest_distance_or_sphere_radius
+						&sphere_radius
 					)) {
-					expanded_sphere_radius = (nearest_distance_or_sphere_radius * 1.8);
+					expanded_sphere_radius = (sphere_radius * 1.8);
 					state_or_stage_result = evt_LoadGfxScript((char*) HAUSBAU_SCRIPT_C);
 					if (state_or_stage_result) {
 						evt_CallScriptFunction(
@@ -549,7 +550,7 @@ void gm_HandleHausbau(char* action_record)
 							(int) position_delta_or_sphere_center[0],
 							(int) position_delta_or_sphere_center[1],
 							(int) position_delta_or_sphere_center[2],
-							(int) nearest_distance_or_sphere_radius,
+							(int) sphere_radius,
 							expanded_sphere_radius,
 							((BUILDING_RECORD*) construction_building)->scene_object.s32
 						);

@@ -19,10 +19,10 @@ void he_StartDeathPact(char* action)
 
 	flag = 4;
 	zero = 0;
+	rec = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house]);
 	if ((((HE_ACTION_RECORD*) action)->flags.u8 & flag) != 0) {
 		return;
 	}
-	rec = ((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[((HE_ACTION_RECORD*) action)->house]);
 	n = ai_CollectMatchingBuildings(rec, 5, flag, zero, zero, zero, 5, (int*) (action + 0xb4));
 	if (n == 0) {
 		he_FreeAction(action);

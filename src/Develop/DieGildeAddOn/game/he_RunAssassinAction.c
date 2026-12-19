@@ -47,6 +47,8 @@ void he_FreeAction(char*);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x55cbc0: str_Spy_Killer at 0x55d324/0x55d3cc */
 #define ADDR_6A7E3C 0x6520ac
+#elif defined(REBREW_GOLD)
+#define ADDR_6A7E3C 0x628dec
 #else
 #define ADDR_6A7E3C 0x6a7e3c
 #endif
