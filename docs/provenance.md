@@ -41559,3 +41559,5 @@ The maintainer requested a minor release and repository cleanup. Main carries th
 - 2026-12-19. Blocker metadata only for amt_SyncAllOfficeSlots (GoldTL 0x4ea350, Gold 0x4e85d0, GoldDETL 0x4d67a0) and gm_CalcWorkMinutesBetween (GoldTL 0x50cad0, GoldDETL 0x4f7870). Sync: NEAR 257/259 lea ecx vs eax for &v after BeginPacket. Work-minutes: NEAR 495/497 native reuses the minutes spill for the endTime int-to-float. Probes unchanged. No source change. Decision owner: maintainer.
 
 - 2026-12-19. Blocker metadata only for he_RunEntfuehrungHostage (GoldTL 0x569760). NEAR 713/723: independent `b.msg` field stores (+4/+8/+0xc) emit in different order than native. Reorder and rid-temp probes drop matched bytes; rebrew-sr unblock (504) no win. No source change. Decision owner: maintainer.
+
+- 2026-12-19. Blocker metadata only for d2_BlitRgb24ShapeToSurface (GoldTL 0x47a990, GoldDETL 0x469980). NEAR 554/563: post-loop loads of rowIndex and shape into eax/edx are swapped vs native. Probes and rebrew-sr --reg-wall no win. No source change. Decision owner: maintainer.

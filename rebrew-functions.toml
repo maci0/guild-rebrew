@@ -673122,9 +673122,9 @@ symbol = "_d2_BlitRgb24ShapeToSurface"
 name = "d2_BlitRgb24ShapeToSurface"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:48+00:00"
+updated_at = "2026-12-19T00:06:37+00:00"
 status = "NEAR_MATCHING"
-blocker = "Instruction scheduling: same instructions and size, 2 in a different order, first at +0x13f (native `mov eax, dword ptr [esp + 0x10]`, ours `mov edx, dword ptr [esp + 0x92c]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 554/563: after inner run loop, independent loads of rowIndex [esp+0x10] and shape [esp+0x92c] into eax/edx are swapped vs native. cmp-rev/height-local/ri-temp probes no win; rebrew-sr --reg-wall 764 compiles no win."
 similarity = 99.453551
 
 ["GOLDTL.0x0047a990".verification]
@@ -1052519,8 +1052519,8 @@ size = 563
 status = "NEAR_MATCHING"
 similarity = 99.453551
 updated_by = "blocker"
-updated_at = "2026-12-18T02:49:16+00:00"
-blocker = "Instruction scheduling: same instructions and size, 2 in a different order, first at +0x13f (native `mov eax, dword ptr [esp + 0x10]`, ours `mov edx, dword ptr [esp + 0x92c]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+updated_at = "2026-12-19T00:06:41+00:00"
+blocker = "NEAR: same rowIndex/shape load-order wall as GoldTL twin (GOLDTL 0x47a990)."
 
 ["GOLDDETL.0x00469980".verification]
 source_hash = "b3e3c1a2e90201271f7e2c201b4096afb7f84ac12ba2f7bdcb02d4199b26339f"
