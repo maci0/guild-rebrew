@@ -400,15 +400,15 @@ void d2_RenderMarkupText(int a0, int a1)
 	content_top = MARKUP_POS(slot, 0x14, 0x20) + MARKUP_POS(slot, 0x6, 0x8);
 	maxW = MARKUP_POS(slot, 0x8, 0xc);
 	content_bottom = (MARKUP_POS(slot, 0xa, 0x10) - MARKUP_POS(slot, 0x16, 0x24)) + content_top;
-	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 8) {
-		content_top = MARKUP_POS(slot, 0x6, 0x8) + 0xc;
-	}
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x20) {
 		yr = (MARKUP_POS(slot, 0x8, 0xc) + MARKUP_POS(slot, 0x4, 0x4)) - 0xc;
 	}
-	saved_clip_top = d2_ClipTop;
+	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 8) {
+		content_top = MARKUP_POS(slot, 0x6, 0x8) + 0xc;
+	}
 	saved_clip_right = d2_ClipRight;
 	saved_clip_left = d2_ClipLeft;
+	saved_clip_top = d2_ClipTop;
 #endif
 	MARKUP_Y = content_top - *(int*) (slot + MARKUP_SCROLL_OFFSET);
 #if !defined(REBREW_GOLD)
@@ -1201,6 +1201,7 @@ void d2_RenderMarkupText(int a0, int a1)
 		}
 	}
 	DRAW_RUN(1, MARKUP_X);
+	MARKUP_Y += MARKUP_HEIGHT;
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x4000) {
 		if (MARKUP_SCREEN_HEIGHT < ((MARKUP_HEIGHT - 8) + MARKUP_Y)) {
 			tmp = *(int*) (slot + MARKUP_CONTROL_ID_OFFSET);
@@ -1222,11 +1223,10 @@ void d2_RenderMarkupText(int a0, int a1)
 			a1
 		);
 	}
-	MARKUP_Y += MARKUP_HEIGHT;
+	tmp = MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8);
 	if (*(int*) (slot + MARKUP_FLAGS_OFFSET) & 0x2000) {
 		MARKUP_RESIZE((short) maxW, *(short*) (slot + MARKUP_SHORT_10), a1);
 	}
-	tmp = MARKUP_Y - MARKUP_POS(slot, 0x6, 0x8);
 	if (*(int*) (slot + MARKUP_LIMIT_OFFSET) < tmp) {
 		*(int*) (slot + MARKUP_LIMIT_OFFSET) = tmp;
 	}

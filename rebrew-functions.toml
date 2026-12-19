@@ -633828,9 +633828,9 @@ file = "src/Develop/Units/d2.v1/d2_RenderMarkupText.c"
 symbol = "_d2_RenderMarkupText"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T05:27:44+00:00"
+updated_at = "2026-12-19T01:46:39+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Full body reconstructed from the native listing (frame 0x6f8, saved esi/edi at entry with ebx sunk to its first use): bounds and pen setup, the %/$ markup loop with all 20 switch cases plus default, the plain-text wrap path (bufA/bufC/bufE staging, backward '~'/'-' break search, run-table append), the object overlap scan and the closing box/measure tail. Instruction-level alignment is 1:1 (1884 vs 1884, 1859 structural), but only 21 instructions are byte-exact: 389/6080 bytes equal, object 6176 vs 6080 (rebrew test 2026-12-18; the 943/6016 figures were from an earlier build). Residual is register allocation and stack-slot assignment, not statement order - the reference keeps slot in esi, the zero constant in edi and penX in a late-pushed ebx, while this source gets slot in ebx and the zero in esi, and its scalar slots sit 4 bytes high (frame 0x6f4 before locals are forced). Evidence: .scratch/g46c5a0/ (asm.json, blocks.txt, listing.txt, t5.json, rebrew diff d.json)."
+blocker = "SIZE_MISMATCH 416/6080 obj 6160 sim 41.52 aligned 794. Safe reorders: flag 0x20 before 0x8, clip save right/left/top, MARKUP_Y+= before 0x4000 block + tmp before 0x2000. Residual: frame+regs (ebx early vs sunk; zero in esi vs edi). Full climb crosses GOLD ifdefs and was reverted."
 blocker_delta = 943
 similarity = 41.06583
 
