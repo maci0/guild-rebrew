@@ -110,10 +110,10 @@
         "0": "none",
         "1": "looted",
         "2": "repelled or no home building",
-        "3": "caught and fined",
+        "3": "caught and released",
         "4": "aborted"
       },
-      "doc": "How the raid ended: the raiders took loot, were repelled, were caught by a patrol and fined, or the target no longer existed."
+      "doc": "How the raid ended: the raiders took loot, were repelled, were caught and released by a patrol, or the target no longer existed."
     },
     {
       "name": "crime_recorded",
@@ -350,7 +350,7 @@
         "ch_StartMovement",
         "he_FreeAction"
       ],
-      "doc": "If the target still exists: fine of gm_ConvertUnitsToAmount(gm_RandomMod(200) + 0x226) paid by the raiding house to the patrol's house with texts 0x19ea and 0x19eb, and attribute 0x65 of building +0xbc raised by the fine. Every actor takes a health delta of -(100 + gm_RandomMod(100)). Actors walk home and the record is freed.",
+      "doc": "If the target exists and the raiding house resolves, the game requests a fine transfer and sends texts 0x19ea and 0x19eb. If building +0xbc resolves, it sends the fine as a delta to attribute 0x65; when the raiding house does not resolve, that delta comes from an uninitialized local. Every actor takes a health delta of -(100 + gm_RandomMod(100)). Actors walk home and the record is freed.",
       "src": "0x0056f5a2"
     },
     {
@@ -365,7 +365,7 @@
         "gm_ApplyEntityHealthDelta",
         "he_FreeAction"
       ],
-      "doc": "Same fine and health loss, but no home building: freed without sending the actors home.",
+      "doc": "The same conditional fine and health loss apply, but the missing home building leaves the actors without a walk home.",
       "src": "0x0056f54b"
     },
     {

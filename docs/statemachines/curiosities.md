@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (110)
+## Bugs (111)
 
 ### Loans the computer can never get
 
@@ -681,6 +681,12 @@ Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · 
 A party sends invitations to its selected guests, including player houses. If the player invitation reaches its first popup and the popup slot is created, GoldTL reads the unresolved host building at address 0x27 while preparing the message. The game faults when that address is unmapped.
 
 Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_CreateEventFromRequest.c:113` · Basis: read in the shipped program's code
+
+### A missing raider can leave a patrol building with a stale fine
+
+When a patrol releases a caught raid, GoldTL calculates the fine only if it can resolve the raiding house. If that lookup fails but the target and patrol building still resolve, the game sends an uninitialized stack value as a delta to the patrol building’s field at +0x65. The game can therefore change the field by an unrelated amount.
+
+Machine: [Raubzug (robbery raid) action](machines/actions/action-raubzug.md) · Evidence: `GOLDTL 0x0056f3ce`, `GOLDTL 0x0056f3f6`, `GOLDTL 0x0056f42d`, `GOLDTL 0x0056f4b1`, `GOLDTL 0x0056f4d2`, `cm_ApplyFieldDeltaPacket.c:68-74` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

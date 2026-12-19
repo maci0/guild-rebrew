@@ -2352,5 +2352,20 @@
       "he_CreateEventFromRequest.c:113"
     ],
     "basis": "native"
+  },
+  {
+    "title": "A missing raider can leave a patrol building with a stale fine",
+    "category": "bug",
+    "machine": "action-raubzug",
+    "text": "When a patrol releases a caught raid, GoldTL calculates the fine only if it can resolve the raiding house. If that lookup fails but the target and patrol building still resolve, the game sends an uninitialized stack value as a delta to the patrol building’s field at +0x65. The game can therefore change the field by an unrelated amount.",
+    "evidence": [
+      "GOLDTL 0x0056f3ce",
+      "GOLDTL 0x0056f3f6",
+      "GOLDTL 0x0056f42d",
+      "GOLDTL 0x0056f4b1",
+      "GOLDTL 0x0056f4d2",
+      "cm_ApplyFieldDeltaPacket.c:68-74"
+    ],
+    "basis": "native"
   }
 ]
