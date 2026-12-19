@@ -1,8 +1,7 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
-
+/* clang-format off */
 #include <stdlib.h>
-
-int gm_SumQueryEntryValues(int, unsigned char);
+#include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 
 int gm_SumQueryEntryValues(int, unsigned char);
 

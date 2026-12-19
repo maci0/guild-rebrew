@@ -112,6 +112,7 @@ void io_FormatTextBuffer(char*, int, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 void cm_RequestCopyEntityData(int, int, int, int);
 
+/* ADDRESS: GOLD 0x0055ea20 */
 /* ADDRESS: GOLDTL 0x00566d00 */
 /* ADDRESS: GOLDDETL 0x0054cd40 */
 void he_RunCaptiveReleaseOffer(int action)
@@ -153,7 +154,11 @@ void he_RunCaptiveReleaseOffer(int action)
 		if (selection == -1) {
 			return;
 		}
+#if defined(REBREW_GOLD)
+		if (selection == 0) {
+#else
 		if (selection == 2) {
+#endif
 			io_FormatTextBuffer(buf, 0x19b3, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, buf, 0, 0x5fa, 0);
 			cm_SendBlockCharacter(a->entity_id.s32, -(unsigned int) a->f_1b1.u8, 0);

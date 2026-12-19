@@ -1,3 +1,6 @@
+/* Resident-capacity message job.  A four-state machine: wait for the clock,
+   book the move-in, wait for the booking to be accepted, then take one
+   resident out of the house counters and report the result. */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
@@ -9,25 +12,6 @@ extern pos14_7f4c00 gm_GameTime;
 extern char s_675908[];
 extern char s_6a625c[];
 extern char s_6a5b54[];
-
-int gm_CompareGameTime(void* first_time, void* second_time);
-void gm_AddTime(void*, int, int, int);
-BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
-float gm_GetHireWage(unsigned char*, int, int, int);
-int gm_AccumulateTyped2(char*);
-int gm_GetSeasonTreasury(char*, int);
-void io_FormatTextBuffer(char*, int, ...);
-void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
-void he_PostEntityMessage(int, int, char*, int, int, char*);
-void he_FreeAction(void*);
-char* cm_GetCommandResult(int);
-int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
-void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
-char* gm_FindBuildingPrimarySlot(char*);
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
-char* gm_FindBuildingOwner(char*);
-char* gm_GetEntityTableEntry(char*);
-int gm_RandomMod(int);
 
 int gm_CompareGameTime(void* first_time, void* second_time);
 void gm_AddTime(void*, int, int, int);

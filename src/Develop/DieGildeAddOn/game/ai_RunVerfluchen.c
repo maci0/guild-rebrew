@@ -40,11 +40,15 @@ int ai_RunVerfluchen(char* actor, char* action)
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 
 void cm_RequestChangeBits(int, int, int, int, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 void cm_SendCopyEntityData(char* msg);
 
+/* ADDRESS: GOLD 0x004ab9f0 */
 /* ADDRESS: GOLDTL 0x004abb10 */
 /* ADDRESS: GOLDDETL 0x00499e50 */
 int ai_RunVerfluchen(char* actor, char* action)

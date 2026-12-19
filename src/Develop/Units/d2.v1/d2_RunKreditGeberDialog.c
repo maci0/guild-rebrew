@@ -1,51 +1,14 @@
-#include "Develop/DieGildeAddOn/game/entity_record.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
+/* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
-#include "Develop/Units/m_alloc/m_alloc.h"
-extern int d2_KreditButtonText;
-int d2_SetOverlayAnimation(int, int);
-int d2_LoadForm(int, int, char*);
-void d2_CenterDialogWindows(int);
-void d2_SetForm(int, int);
-void d2_DrawPanelFrame(int, int, int);
-int d2_GetFormWindow(int, int);
-void d2_CreateWindowScrollbar(int, int, int, int, int, int*, int*, int*);
-int io_AppendText(char*, ...);
-int d2_CreateButtonRow(int, int, int*, int, int);
-int main_RunFrameLoop(void*, int);
-void d2_CloseWindow(int);
-ENTITY_SLOT* gm_LookupEntityRecordById(int);
-int d2_GetWindowListItem(int, int, int);
-void d2_DestroyForm(int);
-
-#if defined(REBREW_GOLD)
-void d2_DrawWindowFrame(int, int, int);
-int d2_GetWindowChildByIndex(int, int);
-int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
-#define KREDIT_FRAME d2_DrawWindowFrame
-#define KREDIT_WINDOW d2_GetWindowChildByIndex
-#define KREDIT_SCROLL d2_AddSpinControl
-#define KREDIT_FORM ((char*) 0x62baec)
-#define KREDIT_MARGIN(offset) (*(int*) (0xf8f4b8 + v + (offset)))
-#define KREDIT_BUTTON (*(int*) 0x1440534)
-#define KREDIT_ENTITIES ((char*) 0x770b80)
-#define KREDIT_REGIONS ((char*) 0x7e3f94)
-#define KREDIT_ACCEPT 0
-#else
-#define KREDIT_FRAME d2_DrawPanelFrame
-#define KREDIT_WINDOW d2_GetFormWindow
-#define KREDIT_SCROLL d2_CreateWindowScrollbar
-#define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
-#define KREDIT_MARGIN(offset) (*(int*) &((D2_WIN*) d2_Windows)[d2_CurrentWindowId].pad3a8[offset])
-#define KREDIT_BUTTON d2_KreditButtonText
-#define KREDIT_ENTITIES gm_EntitySlotTable
-#define KREDIT_REGIONS gm_TownRegionTable
-#define KREDIT_ACCEPT 2
-#endif
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
+#include "Develop/Units/m_alloc/m_alloc.h"
+/* clang-format on */
+extern int d2_KreditButtonText;
 int d2_SetOverlayAnimation(int, int);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
