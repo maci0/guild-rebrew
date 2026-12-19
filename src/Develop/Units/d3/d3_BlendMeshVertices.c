@@ -1,10 +1,10 @@
 /*
  * Terrain route vertex builder.
  *
- * Walks the three 0x7c-byte route layers that hang off the entity at +0x32c,
+ * Walks the three 0x7c-byte route schicht_zahl that hang off the entity at +0x32c,
  * blends both frame records of every visible layer into per-layer weights,
- * then expands a per-cell vertex count from a1: the six blended floats per
- * vertex plus two ids per vertex, and widens the layer height bound through a3.
+ * then expands a per-cell vertex vertex_zahl from a1: the six blended floats per
+ * vertex plus two id_paare per vertex, and widens the layer height bound through a3.
  *
  * Reconstructed from the native range 0x435910..0x43692e. Hex offsets are
  * native field offsets; the names are local to this file.
@@ -14,14 +14,14 @@
  *     `sub esp,0x154` before the four callee-saved pushes;
  *   - every visible layer with a non-zero blend index bumps the layer counter,
  *     and the counter selects one of three unrolled emission blocks, so the
- *     source duplicates the emission per layer count as well;
+ *     source duplicates the emission per layer vertex_zahl as well;
  *   - each 0xc0-byte frame record carries two 3-float vectors (+0x08, +0x14)
  *     and two byte-grid taps (+0xb4, +0xb8). The first record's weights are
- *     scaled by m[ei][0], the second record's by m[ei][1];
+ *     scaled by m[ei][0], the second record's by m[entity_i][1];
  *   - the byte taps are lane grids: the three vertex components read bytes
  *     o+0, o+1 and o+2 with o = 3 * cell;
- *   - the ids come from layout+0x294, two ints per vertex; the per-cell vertex
- *     count comes from the int array at a1, one int per cell;
+ *   - the id_paare come from layout+0x294, two ints per vertex; the per-cell vertex
+ *     vertex_zahl comes from the int array at a1, one int per cell;
  *   - the heights come from layout+0x27c, three floats per cell.
  *
  * Native facts: the layer walk compares the layer against local slot
@@ -61,7 +61,7 @@ typedef struct Rec {
 	unsigned char padbc[4];
 } Rec;
 
-/* 0x20-byte output vertex: six floats plus two ids. */
+/* 0x20-byte output vertex: six floats plus two id_paare. */
 typedef struct Vertex {
 	float f[6];
 	int id[2];
@@ -76,7 +76,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 {
 	unsigned char* first;
 	D3_MESH* layout;
-	int* ids;
+	int* id_paare;
 	unsigned char* layer;
 	Rec* r0;
 	Rec* r1;
@@ -85,10 +85,10 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	float m[3][2];
 	float wC[3][2][3];
 	float wA[3][2][3];
-	int count;
-	int layers;
-	int ei;
-	int item;
+	int vertex_zahl;
+	int schicht_zahl;
+	int entity_i;
+	int element;
 	int k;
 	int o;
 	int o1;
@@ -100,91 +100,91 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 
 	first = (unsigned char*) d3_SelectBaseMorphSlot(entity);
 	layout = (D3_MESH*) *(int*) ((unsigned char*) entity + 0x318);
-	ids = (int*) layout->vertexIdPairs;
-	count = 1;
+	id_paare = (int*) layout->vertexIdPairs;
+	vertex_zahl = 1;
 	layer = (unsigned char*) entity + LAYER_BASE;
-	layers = 3;
+	schicht_zahl = 3;
 
 	/* ---- layer walk: blend both records of every visible layer ---- */
 	do {
 		if (*(unsigned char**) (layer + 0x64) != 0 && *(float*) (layer + 0x3c) != 0.0f) {
-			ei = first != (unsigned char*) (layer - 4) ? count : 0;
+			entity_i = first != (unsigned char*) (layer - 4) ? vertex_zahl : 0;
 			r0 = (Rec*) ((unsigned char*) *(int*) (*(int*) (layer + 0x64) + 0x15c) + *(int*) (layer - 4) * REC_STRIDE);
 
 			t0 = *(float*) (layer + 0x3c);
 			t0 *= r0->a[0];
-			wA[ei][0][0] = t0;
+			wA[entity_i][0][0] = t0;
 			t1 = *(float*) (layer + 0x3c);
 			t1 *= r0->a[1];
-			wA[ei][0][1] = t1;
+			wA[entity_i][0][1] = t1;
 			t2 = *(float*) (layer + 0x3c);
 			t2 *= r0->a[2];
-			wA[ei][0][2] = t2;
+			wA[entity_i][0][2] = t2;
 			t3 = *(float*) (layer + 0x3c);
 			t3 *= r0->b[0];
-			wC[ei][0][0] = t3;
+			wC[entity_i][0][0] = t3;
 			t4 = *(float*) (layer + 0x3c);
 			t4 *= r0->b[1];
-			wC[ei][0][1] = t4;
+			wC[entity_i][0][1] = t4;
 			t5 = *(float*) (layer + 0x3c);
 			t5 *= r0->b[2];
-			wC[ei][0][2] = t5;
+			wC[entity_i][0][2] = t5;
 			r1 = (Rec*) ((unsigned char*) *(int*) (*(int*) (layer + 0x64) + 0x15c) + *(int*) (layer) *REC_STRIDE);
 			t6 = *(float*) (layer + 0x3c);
 			t6 *= r1->a[0];
-			wA[ei][1][0] = t6;
+			wA[entity_i][1][0] = t6;
 			t7 = *(float*) (layer + 0x3c);
 			t7 *= r1->a[1];
-			wA[ei][1][1] = t7;
+			wA[entity_i][1][1] = t7;
 			t8 = *(float*) (layer + 0x3c);
 			t8 *= r1->a[2];
-			wA[ei][1][2] = t8;
+			wA[entity_i][1][2] = t8;
 			t9 = *(float*) (layer + 0x3c);
 			t9 *= r1->b[0];
-			wC[ei][1][0] = t9;
+			wC[entity_i][1][0] = t9;
 			t10 = *(float*) (layer + 0x3c);
 			t10 *= r1->b[1];
-			wC[ei][1][1] = t10;
+			wC[entity_i][1][1] = t10;
 			t11 = *(float*) (layer + 0x3c);
 			t11 *= r1->b[2];
-			wC[ei][1][2] = t11;
+			wC[entity_i][1][2] = t11;
 
-			d3_CalcMorphFrameWeights(layer - 4, &m[ei][1], &m[ei][0]);
+			d3_CalcMorphFrameWeights(layer - 4, &m[entity_i][1], &m[entity_i][0]);
 
-			wA[ei][0][0] = m[ei][0] * t0;
-			wA[ei][0][1] = m[ei][0] * t1;
-			wA[ei][0][2] = m[ei][0] * t2;
-			wC[ei][0][0] = m[ei][0] * t3;
-			wC[ei][0][1] = m[ei][0] * t4;
-			wC[ei][0][2] = m[ei][0] * t5;
-			wA[ei][1][0] = m[ei][1] * t6;
-			wA[ei][1][1] = m[ei][1] * t7;
-			wA[ei][1][2] = m[ei][1] * t8;
-			wC[ei][1][0] = m[ei][1] * t9;
-			wC[ei][1][1] = m[ei][1] * t10;
-			wC[ei][1][2] = m[ei][1] * t11;
+			wA[entity_i][0][0] = m[entity_i][0] * t0;
+			wA[entity_i][0][1] = m[entity_i][0] * t1;
+			wA[entity_i][0][2] = m[entity_i][0] * t2;
+			wC[entity_i][0][0] = m[entity_i][0] * t3;
+			wC[entity_i][0][1] = m[entity_i][0] * t4;
+			wC[entity_i][0][2] = m[entity_i][0] * t5;
+			wA[entity_i][1][0] = m[entity_i][1] * t6;
+			wA[entity_i][1][1] = m[entity_i][1] * t7;
+			wA[entity_i][1][2] = m[entity_i][1] * t8;
+			wC[entity_i][1][0] = m[entity_i][1] * t9;
+			wC[entity_i][1][1] = m[entity_i][1] * t10;
+			wC[entity_i][1][2] = m[entity_i][1] * t11;
 
-			tapA[ei][1] = r1->p0;
-			tapA[ei][0] = r0->p0;
-			tapB[ei][1] = r1->p1;
-			tapB[ei][0] = r0->p1;
+			tapA[entity_i][1] = r1->p0;
+			tapA[entity_i][0] = r0->p0;
+			tapB[entity_i][1] = r1->p1;
+			tapB[entity_i][0] = r0->p1;
 
 			if (bounds != 0) {
 				*bounds = MAX(*bounds, MAX(*(float*) ((char*) r0 + 0x38), *(float*) ((char*) r1 + 0x38)));
 			}
-			if (ei > 0) {
-				count++;
+			if (entity_i > 0) {
+				vertex_zahl++;
 			}
 		}
 		layer += LAYER_STRIDE;
-	} while (--layers);
+	} while (--schicht_zahl);
 
-	/* ---- emission: one unrolled block per visible layer count ---- */
-	switch (count) {
+	/* ---- emission: one unrolled block per visible layer vertex_zahl ---- */
+	switch (vertex_zahl) {
 	case 3:
 		v = vertices;
 		o = 0;
-		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -217,9 +217,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
 				  F_STEP_K;
 			if (*vertexCounts > 0) {
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 			}
 			v++;
 			for (k = 1; k < *vertexCounts; k++) {
@@ -229,9 +229,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v->f[3] = *p3;
 				v->f[4] = *p4;
 				v->f[5] = *p5;
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 				v++;
 			}
 			vertexCounts++;
@@ -242,7 +242,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	case 2:
 		v = vertices;
 		o = 0;
-		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -269,9 +269,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
 				  F_STEP_K;
 			if (*vertexCounts > 0) {
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 			}
 			v++;
 			for (k = 1; k < *vertexCounts; k++) {
@@ -281,9 +281,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v->f[3] = *p3;
 				v->f[4] = *p4;
 				v->f[5] = *p5;
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 				v++;
 			}
 			vertexCounts++;
@@ -294,7 +294,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 	case 1:
 		v = vertices;
 		o = 0;
-		for (item = 0; item < *(int*) ((unsigned char*) entity + 0x310); item++) {
+		for (element = 0; element < *(int*) ((unsigned char*) entity + 0x310); element++) {
 			o2 = o + 2;
 			o1 = o + 1;
 			p0 = &v->f[0];
@@ -318,9 +318,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				   ((float) tapB[0][1][o + 2] - F_STEP_BIAS) * m[0][1]) *
 				  F_STEP_K;
 			if (*vertexCounts > 0) {
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 			}
 			v++;
 			for (k = 1; k < *vertexCounts; k++) {
@@ -330,9 +330,9 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				v->f[3] = *p3;
 				v->f[4] = *p4;
 				v->f[5] = *p5;
-				v->id[0] = ids[0];
-				v->id[1] = ids[1];
-				ids += 2;
+				v->id[0] = id_paare[0];
+				v->id[1] = id_paare[1];
+				id_paare += 2;
 				v++;
 			}
 			vertexCounts++;

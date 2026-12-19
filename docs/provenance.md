@@ -42011,3 +42011,19 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 885/6487; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — BlendMesh / FloorWater / SceneAnim naming
+
+Gauntlet-renamed opaque locals (match held):
+
+- `d3_BlendMeshVertices.c`: `count`/`layers`/`ids`/`ei`/`item` →
+  `vertex_zahl`/`schicht_zahl`/`id_paare`/`entity_i`/`element` (480/4137).
+- `PrepareFloorWater.c`: `rec`/`step`/`v`/`texture_name`/`diagnostic_text`
+  → `datensatz`/`schritt`/`wert`/`textur_name`/`diagnose_text` (245/4322).
+- `d3_UpdateSceneObjectAnimCallback.c`: `slot`/`st` → `objekt_slot`/
+  `anim_zustand` (241/4850). Unrecovered offset fields left as-is.
+
+Verification: `rebrew test --no-promote` on each; lint clean. No semantic
+change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
