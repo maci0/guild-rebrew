@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (108)
+## Bugs (109)
 
 ### Loans the computer can never get
 
@@ -669,6 +669,12 @@ Machine: [Selecting fighters with the mouse](machines/cutscenes/cut-combat-selec
 When a construction reaches exactly stage 2, the authoritative side requests system message 0xc, which rebuilds the outdoor scene map on every client. GoldTL makes that request only while the main scene context is active. If the host is looking into a room on that tick, the request is skipped and is not retried. The next rebuild comes from the completion message.
 
 Machine: [Hausbau construction action](machines/game-rules/hausbau-action.md) · Evidence: `GOLDTL 0x00574e7b`, `GOLDTL 0x00574ec9`, `GOLDTL 0x005752ee`, `command.c:5762-5770` · Basis: read in the shipped program's code
+
+### A terrain height scan can miss part of an object footprint
+
+For a triangle with three different row coordinates, GoldTL starts the lower edge at the middle vertex minus one slope step even though the first lower scanline is one row after the vertex. The scan can include cells outside the triangle and miss cells inside it. Object alignment uses the resulting height range, so the chosen height can differ on uneven terrain.
+
+Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00413b8c`, `GOLDTL 0x00413bb4`, `GOLDTL 0x00413bd6`, `d3_ComputeQuadHeightRange.c:22-23`, `d3_AlignObjectToTerrain.c:119-145` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

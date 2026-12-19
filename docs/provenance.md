@@ -41577,3 +41577,5 @@ v0.77.6). Same wall on Gold 0x42b7c0 and GoldDETL 0x424ab0. Decision owner: main
 Evidence: rebrew test/diff 0x42a120; `.scratch/opendig-jl/`; cg-misc §4b.
 Verified: production source restored at 422/423; lint not re-run (no source edit).
 
+
+- 2026-12-19. Documented the GoldTL terrain triangle scan's shifted lower edge because it can change object alignment on uneven ground. Evidence: native 0x00413b8c-0x00413bd6 and object alignment at 0x0041447b. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
