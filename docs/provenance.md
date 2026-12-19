@@ -41848,3 +41848,18 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 965/4648; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — gm_BeginPlayerTurn gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c` (`hp`/`wait`/`obj`/
+`cand`/`left`/`arr`/`agebits`/`evs`/`tm`/`pos`/…) to role names
+(`fade_overlay`/`befehl_wartend`/`objekt`/`kandidat`/`verbleibend`/
+`zusammenfassung`/`alters_bits`/`ereignisse`/`timer_msg`/`uhr_pos`/…). Ev
+unrecovered offset fields (`f10`/`f58`) left as-is. Register-rank wall
+unchanged (NEAR 3899/4393).
+
+Verification: `rebrew test --no-promote` still NEAR 3899/4393; lint clean for
+the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
