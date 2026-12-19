@@ -23616,8 +23616,31 @@
   },
   {
     "va": 5297488,
-    "size": 384,
-    "name": "fcn.0050d550"
+    "size": 336,
+    "name": "fcn.0050d550",
+    "extent_history": [
+      {
+        "old_size": 384,
+        "new_size": 336,
+        "reason": "Gold 0x50d550 ret at 0x50d667 ends a 336-byte body matching TL 0x5109f0; 0x50d6a0 is the 47-byte parent-walk twin of TL 0x510b40 (offsets +0x1f8/+0x200), ret 0x50d6ce, next inventory start 0x50d6d0",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:28:39.787530+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5297824,
+    "size": 47,
+    "name": "fcn.0050d6a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "Gold 0x50d550 ret at 0x50d667 ends a 336-byte body matching TL 0x5109f0; 0x50d6a0 is the 47-byte parent-walk twin of TL 0x510b40 (offsets +0x1f8/+0x200), ret 0x50d6ce, next inventory start 0x50d6d0",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:28:39.787530+00:00"
+      }
+    ]
   },
   {
     "va": 5297872,

@@ -39,7 +39,7 @@ void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind)
 		break;
 	}
 	d3_ResolveSceneObjectProtoId(obj);
-	*(unsigned char**) (obj + 0x204) = ent;
+	*(unsigned char**) ((D3_OBJECT*) obj)->unbekannt_nach_kinder = ent;
 	p = *(void***) (obj + 0x1ec);
 	if (p != 0) {
 		*p = (void*) d3_DetachEntitySceneSubtree;
