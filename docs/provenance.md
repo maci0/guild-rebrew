@@ -41952,3 +41952,17 @@ Verification: `rebrew test --no-promote` on each file; lint clean. No semantic
 change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — ai_BuildActionCandidates gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c` (`subjectEnt`/
+`candidate_count`/`e`/`cls`/`cnt`/`arr`/`flag`/…) to role names (`subjekt`/
+`kandidaten_zahl`/`entity_zeiger`/`klasse`/`zaehler`/`kandidaten`/
+`erfolg_flag`/…). ChooseCharacter second `f_8c|=8` before flag-clear probe
+regressed 3662→3635; restored. Match unchanged (SIZE_MISMATCH 182/2951).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 182/2951; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
