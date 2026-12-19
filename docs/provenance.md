@@ -42059,3 +42059,5 @@ clean for the file. No semantic change.
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
 - 2026-12-19. Documented the GoldTL party invitation's null host read and reconciled atlas coverage after shared-source consolidation. Evidence: 0x0054b8cb, 0x0054b8f7, 0x0054b911, 0x0054bcab, 0x0054c1ad and the event payload copy. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build; existing line-reference warnings remain.
+
+- 2026-12-19. Refreshed reconstruction graphs from current project metadata for the push hook. Reason: keep published statistics current. Decision owner: maintainer. Verification: `scripts/refresh_readme_status.py` via pre-push.
