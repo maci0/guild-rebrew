@@ -677632,9 +677632,9 @@ symbol = "_he_RunEntfuehrungHostage"
 name = "he_RunEntfuehrungHostage"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:58+00:00"
+updated_at = "2026-12-19T00:05:18+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 713/723: three independent msg field stores emitted in different order (native byte msg+4, dword msg+8/eid, dword msg+0xc/rec-id; compile stores msg+0xc first). Statement reorder and rid-temp probes drop to 700-708. rebrew-sr 504 compiles no win."
 similarity = 99.553571
 
 ["GOLDTL.0x00569760".verification]
@@ -830689,14 +830689,14 @@ kind = "FUNCTION"
 ["GOLD.0x00561480"]
 size = 723
 updated_by = "blocker"
-updated_at = "2026-12-18T02:47:14+00:00"
+updated_at = "2026-12-19T00:05:32+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c"
 name = "he_RunEntfuehrungHostage"
 symbol = "_he_RunEntfuehrungHostage"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 99.553571
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR: same b.msg store-order wall as GoldTL twin (GOLDTL 0x569760)."
 
 ["GOLD.0x00561480".verification]
 source_hash = "43528ca14809c4d54e840b59f9825b5bed1d5c458834ce9f4a98dd4bf3cea070"
@@ -1028921,8 +1028921,8 @@ size = 723
 status = "NEAR_MATCHING"
 similarity = 99.553571
 updated_by = "blocker"
-updated_at = "2026-12-18T02:49:08+00:00"
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x242 (native `mov byte ptr [esp + 0x20], 0x3e`, ours `mov dword ptr [esp + 0x28], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+updated_at = "2026-12-19T00:05:37+00:00"
+blocker = "NEAR: same b.msg store-order wall as GoldTL twin (GOLDTL 0x569760)."
 
 ["GOLDDETL.0x0054f7a0".verification]
 source_hash = "43528ca14809c4d54e840b59f9825b5bed1d5c458834ce9f4a98dd4bf3cea070"
