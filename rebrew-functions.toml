@@ -646970,9 +646970,9 @@ symbol = "_cm_SendSetObjektRoute"
 name = "cm_SendSetObjektRoute"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T04:05:59+00:00"
+updated_at = "2026-12-19T00:19:28+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR kept at 113/123 same-offset bytes (delta 10; was 107). Remaining delta is one 10-byte block: reference expands the 0x40-byte memcpy as mov edi,edx / mov ecx,0x10 / mov esi,ebx / mov ebx,[ebx+0x3c] / add edx,0x40 / dec ebp / rep movsd, while the compiled body orders it mov edi,edx / mov esi,ebx / mov ebx,[ebx+0x3c] / mov ecx,0x10 / add / dec / rep; same instruction set, only the loop-invariant mov ecx,0x10 placement differs (the three reloc call sites are masked). Source shape now advances the list pointer before the copy through a saved src pointer, which matches the reference's load-before-rep order; all other statement orders, struct-temp copies, do/while, unsigned and pointer-type variants reproduce the same or worse bytes. No C-level form found that moves the rep count setup ahead of the src setup under MSVC 6 PP. PP compiles (cg-misc): copy before the next-pointer load gives mov ecx,0x10 first (ecx, esi, edi, rep, then the load); next-pointer load before the copy gives edi, esi, load, ecx. The native edi, ecx, esi order appeared only when the copy source was a register other than the list pointer, so it likely needs a separate source-pointer variable that c2 does not coalesce with the list pointer."
+blocker = "NEAR 113/123: memcpy intrinsic emits mov esi/ebx then mov ecx,0x10; native sets ecx first. sizeof/struct-assign/outer-words probes unchanged."
 blocker_delta = 10
 similarity = 97.560975
 
@@ -664376,9 +664376,9 @@ symbol = "_d2_ComputeShapeSheetSizes"
 name = "d2_ComputeShapeSheetSizes"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T23:57:47+00:00"
+updated_at = "2026-12-19T00:19:24+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 407/410 register-only after recursive call: native loads post-call shapeCount into eax then mov ecx,eax for rep movsd; compile loads into ecx then mov eax,ecx. add-before-memcpy and drop-extraSheets probes worsen; rebrew-sr --reg-wall 1011 compiles no win."
+blocker = "NEAR 407/410: POST_CALL_OUTPARAM_REG. After recursive call native mov eax,[esp+K]; test eax; mov ecx,eax before rep movsd; compile uses ecx then mov eax,ecx. Climb/temp/out-param probes stay at 407 or worse."
 similarity = 98.0
 
 ["GOLDTL.0x0047a570".verification]
@@ -677632,9 +677632,9 @@ symbol = "_he_RunEntfuehrungHostage"
 name = "he_RunEntfuehrungHostage"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T00:05:18+00:00"
+updated_at = "2026-12-19T00:19:20+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 713/723: three independent msg field stores emitted in different order (native byte msg+4, dword msg+8/eid, dword msg+0xc/rec-id; compile stores msg+0xc first). Statement reorder and rid-temp probes drop to 700-708. rebrew-sr 504 compiles no win."
+blocker = "NEAR 713/723: DUAL_LOAD_STORE_ORDER. Loads eid/rid match after fmul; stores must be msg+4,+8,+0xc. Reorder/temp/volatile/asm probes drop match or shift fmul (see .scratch/sr-patterns/cg-epilogue-sum.md §4)."
 similarity = 99.553571
 
 ["GOLDTL.0x00569760".verification]

@@ -41561,3 +41561,5 @@ The maintainer requested a minor release and repository cleanup. Main carries th
 - 2026-12-19. Blocker metadata only for he_RunEntfuehrungHostage (GoldTL 0x569760). NEAR 713/723: independent `b.msg` field stores (+4/+8/+0xc) emit in different order than native. Reorder and rid-temp probes drop matched bytes; rebrew-sr unblock (504) no win. No source change. Decision owner: maintainer.
 
 - 2026-12-19. Blocker metadata only for d2_BlitRgb24ShapeToSurface (GoldTL 0x47a990, GoldDETL 0x469980). NEAR 554/563: post-loop loads of rowIndex and shape into eax/edx are swapped vs native. Probes and rebrew-sr --reg-wall no win. No source change. Decision owner: maintainer.
+
+- 2026-12-19. Sharpened blockers for he_RunEntfuehrungHostage (GoldTL 0x569760), d2_ComputeShapeSheetSizes (GoldTL 0x47a570) and cm_SendSetObjektRoute (GoldTL 0x4c6e20). Hostage is DUAL_LOAD_STORE_ORDER after matched eid/rid loads (fmul scheduling blocks reorder). Shape is POST_CALL_OUTPARAM_REG (eax vs ecx out-param reload). Route is memcpy intrinsic ecx-before-esi/ebx order. Probes and rebrew-sr unblock confirm; no source change. Decision owner: maintainer.
