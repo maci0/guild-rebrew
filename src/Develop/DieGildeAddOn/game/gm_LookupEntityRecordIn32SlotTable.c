@@ -74,12 +74,12 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 	g = *(void**) ((char*) d3_ActiveScene + 0xb0);
 	best = 0.0f;
 	if (*(int*) (self + 0x16c) == (int) cut_CombatDefenderEntity) {
-		listB = (int*) (cut_ActiveBattleContext + 0xc0);
-		listA = (int*) (cut_ActiveBattleContext + 0x80);
+		listB = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
+		listA = (int*) ((char*) cut_ActiveBattleContext + 0x80);
 	}
 	else {
-		listB = (int*) (cut_ActiveBattleContext + 0x80);
-		listA = (int*) (cut_ActiveBattleContext + 0xc0);
+		listB = (int*) ((char*) cut_ActiveBattleContext + 0x80);
+		listA = (int*) ((char*) cut_ActiveBattleContext + 0xc0);
 	}
 	d3_GridPointToWorld(g, x, z, pos);
 	for (i = 0; i < 16; i++) {
@@ -148,7 +148,7 @@ int cut_GetCombatActionWeights(int id)
 	int cnt;
 	int ent;
 
-	flags = *(unsigned char*) (cut_ActiveBattleContext + 0x7c);
+	flags = *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x7c);
 	mode = 6;
 	if ((flags & 1) != 0 && (int) cut_CombatDefenderEntity == id) {
 		mode = 0;
@@ -170,7 +170,7 @@ int cut_GetCombatActionWeights(int id)
 	}
 	sum_lo = 0.0f;
 	for (i = 0x20; i < 0x30; i++) {
-		ent = *(int*) (cut_ActiveBattleContext + i * 4);
+		ent = *(int*) ((char*) cut_ActiveBattleContext + i * 4);
 		if (ent != -1) {
 			e = (char*) gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {
@@ -180,7 +180,7 @@ int cut_GetCombatActionWeights(int id)
 	}
 	sum_hi = 0.0f;
 	for (i = 0x30; i < 0x40; i++) {
-		ent = *(int*) (cut_ActiveBattleContext + i * 4);
+		ent = *(int*) ((char*) cut_ActiveBattleContext + i * 4);
 		if (ent != -1) {
 			e = (char*) gm_LookupEntityRecordIn32SlotTable(ent);
 			if (e[8] != 0 && e[8] != 4) {

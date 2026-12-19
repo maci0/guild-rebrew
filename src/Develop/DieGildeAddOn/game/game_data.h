@@ -99,8 +99,7 @@ extern int evt_ActiveContextId;
 
 extern int evt_LastGfxScriptId;
 
-#include "Develop/Units/d3/d3_camera.h"
-#include "Develop/Units/d3/client_lighting.h"
+extern char* d3_ActiveCamera;
 
 extern char* d2_VisitedBuilding;
 
@@ -108,11 +107,29 @@ extern char* sv_SelectedBuilding;
 
 extern int d2_InsideBuildingActive;
 
+extern float d3_SavedCameraPos[3];
+
+extern float d3_SavedCameraPosY;
+
+extern float d3_SavedCameraPosZ;
+
+extern float d3_CameraTargetRotation[3];
+
+extern float d3_CameraTargetRotY;
+
+extern float d3_CameraTargetRotZ;
+
 extern int d2_SelectedPerson;
 
 extern char init_SceneContextIndices[];
 
+extern int d3_CurrentFloor;
+
 extern unsigned char* d2_InteriorBuilding;
+
+extern float d3_CameraTargetPos[3];
+
+extern int d3_ActiveCameraAnimation;
 
 extern int d2_CurrentWindowId;
 

@@ -48,6 +48,7 @@ EXPECTED = {
     },
     "d3_SetSnowEffectOptions.c": {
         "d3_SetSnowEffectOptions": [
+            ("GOLD", "0x00414c60"),
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),
         ]
@@ -284,6 +285,8 @@ def _stack_lines(text: str, func: str) -> list[str]:
     lines = text.splitlines()
     # Definition: the func( line whose anchor stack sits directly above it
     # (prototypes/calls above a stack from another definition are skipped).
+    # #if branches can split one shared name across edition-specific bodies.
+    stacks: list[str] = []
     for idx, line in enumerate(lines):
         if f"{func}(" not in line:
             continue
@@ -293,8 +296,8 @@ def _stack_lines(text: str, func: str) -> list[str]:
             stack.append(lines[j].strip())
             j -= 1
         if stack:
-            return list(reversed(stack))
-    return []
+            stacks.extend(reversed(stack))
+    return stacks
 
 
 def test_scoped_m_alloc_definitions_stack_edition_anchors() -> None:

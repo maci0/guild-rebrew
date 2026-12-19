@@ -106,9 +106,9 @@ char* cut_ResolveCombatWinner(COMBAT_WORLD* world)
 	if (result != 0) {
 		i = 0;
 		i = 0;
-		n = *(unsigned char*) (cut_ActiveBattleContext + 0x30);
+		n = *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x30);
 		if (n > 0) {
-			p = (int*) (cut_ActiveBattleContext + 0x34);
+			p = (int*) ((char*) cut_ActiveBattleContext + 0x34);
 			do {
 				if (*p != -1) {
 					break;

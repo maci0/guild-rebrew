@@ -56,6 +56,7 @@ int io_FormatTextBuffer(char*, int, int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
+/* ADDRESS: GOLD 0x005942a0 */
 /* ADDRESS: GOLDTL 0x0059d060 */
 /* ADDRESS: GOLDDETL 0x00582300 */
 int d2_RunTaschendiebstahlDialog(int unused, char* param)

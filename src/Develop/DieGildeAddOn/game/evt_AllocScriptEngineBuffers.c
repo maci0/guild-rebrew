@@ -399,6 +399,7 @@ int evt_AllocScriptEngineBuffers(void)
 	*(unsigned char*) EVT_KEYWORD_SLOT_ELSE_NUL = *(unsigned char*) EVT_LITERAL_ELSE_KEYWORD_NUL;
 	ba = *(unsigned char*) EVT_LITERAL_INCLUDE_DIRECTIVE_NUL;
 	*(unsigned long*) EVT_KEYWORD_SLOT_INCLUDE_DIRECTIVE = *(unsigned long*) EVT_LITERAL_INCLUDE_DIRECTIVE;
+	la = 0;
 	single_head = *(unsigned long*) EVT_LITERAL_SINGLESTEP_DIRECTIVE;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE_BYTES_4_TO_7 = la;
 	la = *(unsigned long*) EVT_LITERAL_MULTISTEP_DIRECTIVE_BYTES_4_TO_7;
@@ -411,7 +412,6 @@ int evt_AllocScriptEngineBuffers(void)
 	single_tail = *(unsigned long*) EVT_LITERAL_NORMALSTEP_DIRECTIVE_BYTES_8_TO_11;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE = single_head;
 	single_head = *(unsigned long*) EVT_LITERAL_MULTISTEP_DIRECTIVE;
-	la = 0;
 	*(unsigned long*) &evt_GlobalVariables = la;
 	*(unsigned long*) EVT_KEYWORD_SLOT_NORMALSTEP_DIRECTIVE_BYTES_8_TO_11 = single_tail;
 	wa = *(unsigned short*) EVT_LITERAL_MULTISTEP_DIRECTIVE_BYTES_8_TO_9;

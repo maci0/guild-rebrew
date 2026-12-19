@@ -17,6 +17,7 @@ void cm_SendCopyEntityData(int packet);
 void cm_SendSetHE(int mode, char* e);
 ENTITY_SLOT* gm_LookupEntityRecordById(int entityId);
 
+/* ADDRESS: GOLD 0x005438f0 */
 /* ADDRESS: GOLDTL 0x0054b820 */
 /* ADDRESS: GOLDDETL 0x00531cc0 */
 void he_StartFest(char* e)

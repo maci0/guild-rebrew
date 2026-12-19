@@ -39807,7 +39807,7 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Evidence: the config's arguments in the sweep's fleet launcher, the user's microagent configuration (model and provider endpoint only), and the scorer's constants (`MAX_PROMPT_SIMILARITY`, `MIN_GAIN`, output budget per byte).
 - Verification: each value checked against those sources; docs only.
 
-## 2026-12-13 — clear all-target lint warnings
+## 2026-12-13 -- clear all-target lint warnings
 
 - Decision owner: user. Admitted 14 missing Gold entries at existing source anchors and corrected the extents of 11 preceding rows. Gold reference disassembly establishes the boundaries. All 14 new extents agree with their Gold TL twins.
 - Refreshed four assembly evidence records against the native fills and breakpoint. Rebound five type records after confirming reference hashes and compiling their size and offset assertions.
@@ -39815,11 +39815,11 @@ Releases the de-targets-r14 round two merge, the client link fix and the Rebrew 
 - Removed eight Gold scaffold symbols after LNK2005 identified their source providers. The rebuilt English server matches its reference byte for byte.
 - Both English clients relinked without unresolved or duplicate symbols. Their import lists match the preceding builds.
 
-## 2026-12-13 — refresh coverage graphics
+## 2026-12-13 -- refresh coverage graphics
 
 - Decision owner: user. Regenerated six tracked SVGs from current Rebrew metadata after the Gold inventory fix. All six parse as SVG and the diff passes whitespace checks.
 
-## 2026-12-13 — integrate loop shard rebuild gains
+## 2026-12-13 -- integrate loop shard rebuild gains
 
 - Decision owner: user. Reviewed 462 function rewrites from 50 shard branches against `bfc33a8ae`. Kept 232 rewrites in 227 files. Preserved existing names and bindings and excluded conflicting, regressing, unlinked, or unverified operand changes.
 - Evidence: 772 native comparisons per pass across Gold, Gold TL, and German Gold. Retained files gained 155,049 matching bytes in aggregate. 153 stored verdicts rose and none fell.
@@ -41653,7 +41653,7 @@ unchanged at 1710/8798; hnd[6]-before-[7] probe dropped to 1708 and was reverted
 
 Evidence: `.scratch/cut-names-only.json`. Decision owner: reconstruction goal.
 
-## 2026-12-19 — cut_RunOfficeSessions gauntlet naming
+## 2026-12-19 -- cut_RunOfficeSessions gauntlet naming
 
 Renamed opaque stack-slot locals (`s00`/`s0C`/`v1`/`numSel`/…) and blk field
 labels in `src/Develop/Units/d2.v1/cut_RunOfficeSessions.c` to German/role names
@@ -41666,7 +41666,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1252/7066
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ai_SpawnRoundImmigrants gauntlet naming
+## 2026-12-19 -- ai_SpawnRoundImmigrants gauntlet naming
 
 Renamed opaque single-letter and short locals in
 `src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c` to German/role names
@@ -41679,7 +41679,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1562/5595
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — txt_OpenText gauntlet naming
+## 2026-12-19 -- txt_OpenText gauntlet naming
 
 Renamed opaque `v10`/`v14`/`buf250`/`p`/`q`/`r` and camelCase file helpers in
 `src/Develop/Units/vfs/txt_OpenText.c` to role names (`zeilen_pos`,
@@ -41692,7 +41692,7 @@ home and ebp-vs-/Oy frame difference remain the match wall.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_RenderMarkupText gauntlet naming
+## 2026-12-19 -- d2_RenderMarkupText gauntlet naming
 
 Renamed `a0`/`a1`/`tmp` and `bufs.{a,b,c,d,e,sp}` in
 `src/Develop/Units/d2.v1/d2_RenderMarkupText.c` to `run_arg`/`fenster`/
@@ -41704,7 +41704,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 416/6160
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ai_MeisterTrade gauntlet naming
+## 2026-12-19 -- ai_MeisterTrade gauntlet naming
 
 Renamed opaque parameters and locals in
 `src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c` (`o`/`bld` →
@@ -41716,7 +41716,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 467/6355
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ch_Move2Universe gauntlet naming
+## 2026-12-19 -- ch_Move2Universe gauntlet naming
 
 Renamed parameter `a0` to `handlung_rec` in
 `src/Develop/DieGildeAddOn/game/ch_Move2Universe.c`. Post-call
@@ -41729,7 +41729,7 @@ after `d3_SelectSceneContext`.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_AppendPlaceholderMarkup gauntlet naming
+## 2026-12-19 -- d2_AppendPlaceholderMarkup gauntlet naming
 
 Renamed opaque stack buffers and cursors in
 `src/Develop/Units/d2.v1/d2_AppendPlaceholderMarkup.c` (`z42`/`dt`/`s98`/
@@ -41741,7 +41741,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 877/6048
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_DrawValueGauge gauntlet naming
+## 2026-12-19 -- d2_DrawValueGauge gauntlet naming
 
 Renamed bank-entry handles in `src/Develop/Units/d2.v1/d2_DrawValueGauge.c`:
 Gold `e0`/`e1`/`e3`/`e6` → `ende_form`/`fuell_kachel`/`rahmen_form`/
@@ -41754,7 +41754,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 447/4699
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_ShowCombatEndCutscene gauntlet naming
+## 2026-12-19 -- d2_ShowCombatEndCutscene gauntlet naming
 
 Renamed opaque locals in `src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c`
 (`qhi`/`qlo`/`fhi`/`flo`/`pay`/`cat`/`ent`/`cur`/…) to role names
@@ -41765,7 +41765,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 724/4923
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ai_MeisterTradeAllgemein gauntlet naming
+## 2026-12-19 -- ai_MeisterTradeAllgemein gauntlet naming
 
 Renamed opaque parameters and locals in
 `src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c` (`o`/`bld`/`tmp`/
@@ -41777,7 +41777,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 648/5004
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — he_RunEntfuehrungHostage gauntlet naming
+## 2026-12-19 -- he_RunEntfuehrungHostage gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/he_RunEntfuehrungHostage.c` (`f`/`p`/`n`/`e`/
@@ -41791,7 +41791,7 @@ on GoldTL/Gold/GoldDETL; lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — cut_RunProzess gauntlet naming
+## 2026-12-19 -- cut_RunProzess gauntlet naming
 
 Renamed remaining opaque locals in
 `src/Develop/DieGildeAddOn/game/cut_RunProzess.c` (`tbl`/`rec`/`list`/`sel`/
@@ -41806,7 +41806,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_ShowPersonalbuch gauntlet naming
+## 2026-12-19 -- d2_ShowPersonalbuch gauntlet naming
 
 Renamed FRAME slot locals and opaque temporaries in
 `src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c` (`v10`/`v18`/`v2c`/`v30`/
@@ -41821,7 +41821,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_RunStammbaumDialog gauntlet naming
+## 2026-12-19 -- d2_RunStammbaumDialog gauntlet naming
 
 Renamed opaque locals and generation tables in
 `src/Develop/Units/d2.v1/d2_RunStammbaumDialog.c` (`tabA`/`tabB`/`tabC`/
@@ -41835,7 +41835,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — gm_UpdateTaskProgress gauntlet naming
+## 2026-12-19 -- gm_UpdateTaskProgress gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c` (`p`/`obj`/`msg`/
@@ -41849,7 +41849,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — gm_BeginPlayerTurn gauntlet naming
+## 2026-12-19 -- gm_BeginPlayerTurn gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c` (`hp`/`wait`/`obj`/
@@ -41865,7 +41865,7 @@ the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — he_RunEinbruch gauntlet naming
+## 2026-12-19 -- he_RunEinbruch gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/he_RunEinbruch.c` (`px`/`pb`/`pc`/`q`/`fv`/
@@ -41879,7 +41879,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ai_CalcMeisterDiebe gauntlet naming
+## 2026-12-19 -- ai_CalcMeisterDiebe gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/ai_CalcMeisterDiebe.c` (`rec`/`msg`/`factor`/
@@ -41894,7 +41894,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_RunPersonalbuchDialog gauntlet naming
+## 2026-12-19 -- d2_RunPersonalbuchDialog gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c` (`hA`..`hF`/`tv*`/
@@ -41908,7 +41908,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d2_RunSoeldnerbuchDialog gauntlet naming
+## 2026-12-19 -- d2_RunSoeldnerbuchDialog gauntlet naming
 
 Renamed FRAME slots and locals in
 `src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c` (`hA`..`hE`/`tv*`/
@@ -41921,7 +41921,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — he_RunRaubzug gauntlet naming
+## 2026-12-19 -- he_RunRaubzug gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/he_RunRaubzug.c` (`msg`/`str`/`buf`/`req`/
@@ -41935,7 +41935,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — OwnerBuildings / Courtship / MarktSupervisor naming
+## 2026-12-19 -- OwnerBuildings / Courtship / MarktSupervisor naming
 
 Gauntlet-renamed opaque locals (match held):
 
@@ -41953,7 +41953,7 @@ change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — ai_BuildActionCandidates gauntlet naming
+## 2026-12-19 -- ai_BuildActionCandidates gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c` (`subjectEnt`/
@@ -41967,7 +41967,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — CardGameDialog / AllocClientSpieler naming
+## 2026-12-19 -- CardGameDialog / AllocClientSpieler naming
 
 Gauntlet-renamed opaque locals (match held):
 
@@ -41983,7 +41983,7 @@ change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — InitStartingEntities / Sabotage naming
+## 2026-12-19 -- InitStartingEntities / Sabotage naming
 
 Gauntlet-renamed opaque locals (match held):
 
@@ -41998,7 +41998,7 @@ change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — io_FormatTextBuffer gauntlet naming
+## 2026-12-19 -- io_FormatTextBuffer gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c` (`p`/`buf`/`tmp`/
@@ -42012,7 +42012,7 @@ clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — BlendMesh / FloorWater / SceneAnim naming
+## 2026-12-19 -- BlendMesh / FloorWater / SceneAnim naming
 
 Gauntlet-renamed opaque locals (match held):
 
@@ -42028,7 +42028,7 @@ change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
 
-## 2026-12-19 — d3_BuildTerrainTileMeshes gauntlet naming
+## 2026-12-19 -- d3_BuildTerrainTileMeshes gauntlet naming
 
 Renamed opaque locals in
 `src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c` (`t`/`r`/`idx`/`map`/
@@ -42045,7 +42045,7 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 250/5542; lint
 Decision owner: reconstruction goal (gauntlet naming on every touch; English
 role names preferred over translating everything to German).
 
-## 2026-12-19 — io_AppendText English role naming
+## 2026-12-19 -- io_AppendText English role naming
 
 Renamed opaque/or-name locals in
 `src/Develop/DieGildeAddOn/game/io_AppendText.c` (`abuf`/`rbuf`/`ap`/
@@ -42065,3 +42065,5 @@ Decision owner: reconstruction goal (gauntlet naming on every touch).
 - 2026-12-19. Documented the raid fine's uninitialized delta when the raiding house lookup fails, and corrected the raid diagram. Evidence: GoldTL 0x0056f3ce-0x0056f4dd and cm_ApplyFieldDeltaPacket.c:65-72. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
 
 - 2026-12-19. Diagrammed the GoldTL graveyard worker handler's false success and invalid result pointer. Evidence: allocator returns at 0x004f332b, 0x004f33a6, 0x004f33ba, 0x004f33d8 and 0x004f36e6; handler at 0x004cdae0-0x004cdb0e. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
+
+- 2026-12-19. Recorded reviewed checkpoint exceptions for five client rows whose stored EXACT verdicts were measured on absolute-address sources. Current sources name the symbols and `rebrew test --no-promote` measures object RELOC with every byte matched: GOLDTL 0x00420200 and GOLDDETL 0x0041d160 `msx_SetFadeDuration` 10/10, GOLDTL 0x004c44b0 and GOLDDETL 0x004b1ec0 `cm_EndCommandSync` 12/12, GOLDTL 0x004f5910 `cm_HasStraftatEntry` 45/45. Stored verification hashes match the pre-symbolization bodies at ce3b69e23, d9ac0a40c and 72ade77ab. Client raw-link images are absent, so linked EXACT was not remeasured. Decision owner: reconstruction goal. Verification: scoped `rebrew test --no-promote --json` on each row.

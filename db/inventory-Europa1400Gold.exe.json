@@ -12430,7 +12430,7 @@
   },
   {
     "va": 4810144,
-    "size": 1280,
+    "size": 96,
     "name": "fcn.004965a0",
     "extent_history": [
       {
@@ -12439,6 +12439,27 @@
         "reason": "Gold reference disassembly shows independent entries at the existing C anchors and terminal returns or tail jumps before alignment padding. Same-name Gold TL extents match all 14 entries. Preserve preceding jump tables through the split.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-12-12T17:40:21.291896+00:00"
+      },
+      {
+        "old_size": 1280,
+        "new_size": 96,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4810240,
+    "size": 1184,
+    "name": "fcn.00496600",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 1184,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
       }
     ]
   },
@@ -26515,8 +26536,31 @@
   },
   {
     "va": 5519584,
-    "size": 304,
-    "name": "fcn.005438e0"
+    "size": 16,
+    "name": "fcn.005438e0",
+    "extent_history": [
+      {
+        "old_size": 304,
+        "new_size": 16,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5519600,
+    "size": 288,
+    "name": "fcn.005438f0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 288,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
+      }
+    ]
   },
   {
     "va": 5519888,
@@ -30581,8 +30625,38 @@
   },
   {
     "va": 5849696,
-    "size": 752,
-    "name": "fcn.00594260"
+    "size": 64,
+    "name": "fcn.00594260",
+    "extent_history": [
+      {
+        "old_size": 752,
+        "new_size": 64,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5849760,
+    "size": 676,
+    "name": "fcn.005942a0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 688,
+        "reason": "Gold disassembly shows a terminal return or tail jump and alignment padding before the next independent entry. The following body matches the GoldTL and GoldDETL twin prologue and size; the current inventory row starts at the preceding function.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T07:58:03.848956+00:00"
+      },
+      {
+        "old_size": 688,
+        "new_size": 676,
+        "reason": "Gold 0x5942a0 body returns at 0x594543; bytes 0x594544-0x59454f are alignment nops before d2_SelectPickpocketTarget at 0x594550. GoldTL and GoldDETL twins measure size 676.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-19T08:01:14.152855+00:00"
+      }
+    ]
   },
   {
     "va": 5850448,
