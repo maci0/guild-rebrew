@@ -5,6 +5,7 @@
 // GOLD 0x005de5f0 n/a _strrchr
 // GOLD 0x005de62f 56 __cfltcvt_init
 // GOLD 0x005de668 39 __ftol
+// GOLD 0x005de68f 50 _fprintf
 // GOLD 0x005de77a 10 _srand
 // GOLD 0x005de784 30 _rand
 // GOLD 0x005de7a2 82 _sprintf
@@ -210,6 +211,7 @@
 // GOLD 0x005e7309 153 __setargv
 // GOLD 0x005e73a2 436 _parse_cmdline
 // GOLD 0x005e7556 306 ___crtGetEnvironmentStringsA
+// GOLD 0x005e7688 32 __global_unwind2
 // GOLD 0x005e76ca 148 __local_unwind2
 // GOLD 0x005e775e 19 __NLG_Notify
 // GOLD 0x005e7780 n/a __except_handler3
@@ -231,6 +233,7 @@
 // GOLD 0x005e7f11 22 __ld12tod
 // GOLD 0x005e7f27 22 __ld12tof
 // GOLD 0x005e7f3d 45 __atodbl
+// GOLD 0x005e7f6a 45 __atoflt
 // GOLD 0x005e7f97 119 __fptostr
 // GOLD 0x005e800e 100 __fltout
 // GOLD 0x005e8072 191 ___dtold
@@ -282,6 +285,7 @@
 // GOLD 0x005ea7e1 391 ___crtsetenv
 // GOLD 0x005ea968 88 _findenv
 // GOLD 0x005ea9c0 103 _copy_environ
+// GOLD 0x005eaa27 115 __mbschr
 // GOLD 0x005eaa9a 43 __mbsdup
 // GOLD 0x005eaad6 158 __strupr
 // GOLD 0x005eab80 n/a __strcmpi

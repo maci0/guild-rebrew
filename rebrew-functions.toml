@@ -19,11 +19,31 @@ kind = "LIBRARY"
 name = "?c_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
 ["D3DX8.0x005ead2d"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec2CatmullRom@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec2CatmullRom_YGPAUD3DXVECTOR2_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:16:00+00:00"
+
+[["D3DX8.0x005ead2d".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5ead2d masked-matches seven 42-byte Hermite/CatmullRom/Squad init aliases; fast-table slot 0x6ad638+0xbc holds 0x5ead2d and d3dxmath.obj section 22 addend is 0xbc for init_D3DXVec2CatmullRom"
+changed_at = "2026-12-19T06:16:00.048284+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005ead2d".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
+["D3DX8.0x005ead2d".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec2CatmullRom@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec2CatmullRom_YGPAUD3DXVECTOR2_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005ead5d"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXVec2CatmullRom@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
@@ -43,11 +63,31 @@ kind = "LIBRARY"
 name = "?c_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
 
 ["D3DX8.0x005eaeda"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Hermite@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3Hermite_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:22:21+00:00"
+
+[["D3DX8.0x005eaeda".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eaeda masked-matches seven 42-byte Hermite/CatmullRom/Squad init aliases; fast-table slot 0x6ad638+0xc4 holds 0x5eaeda and d3dxmath.obj section 56 addend is 0xc4 for init_D3DXVec3Hermite"
+changed_at = "2026-12-19T06:22:21.142529+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005eaeda".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
+["D3DX8.0x005eaeda".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Hermite@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3Hermite_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005eaf15"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
@@ -67,11 +107,31 @@ kind = "LIBRARY"
 name = "?c_D3DXVec2CatmullRom@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
 ["D3DX8.0x005eb0d9"]
+size = 47
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "init_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:12:24+00:00"
+
+[["D3DX8.0x005eb0d9".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eb0d9 masked-matches four 47-byte BaryCentric init aliases; fast-table slot 0x6ad638+0xcc holds 0x5eb0d9 and d3dxmath.obj section 76 addend is 0xcc for init_D3DXVec3BaryCentric"
+changed_at = "2026-12-19T06:12:24.494973+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005eb0d9".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
 
+["D3DX8.0x005eb0d9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "init_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005eb111"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
@@ -115,11 +175,31 @@ kind = "LIBRARY"
 name = "?c_D3DXVec4Hermite@@YGPAUD3DXVECTOR4@@PAU1@PBU1@111M@Z"
 
 ["D3DX8.0x005eb5d8"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec4CatmullRom@@YGPAUD3DXVECTOR4@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec4CatmullRom_YGPAUD3DXVECTOR4_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:23:21+00:00"
+
+[["D3DX8.0x005eb5d8".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eb5d8 masked-matches seven 42-byte Hermite/CatmullRom/Squad init aliases; fast-table slot 0x6ad638+0xd4 holds 0x5eb5d8 and d3dxmath.obj section 152 addend is 0xd4 for init_D3DXVec4CatmullRom"
+changed_at = "2026-12-19T06:23:21.896394+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005eb5d8".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
+["D3DX8.0x005eb5d8".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec4CatmullRom@@YGPAUD3DXVECTOR4@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec4CatmullRom_YGPAUD3DXVECTOR4_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005eb608"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXVec4CatmullRom@@YGPAUD3DXVECTOR4@@PAU1@PBU1@111M@Z"
@@ -409,11 +489,31 @@ kind = "LIBRARY"
 name = "?c_D3DXQuaternionSlerp@@YGPAUD3DXQUATERNION@@PAU1@PBU1@1M@Z"
 
 ["D3DX8.0x005edc73"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z"
+name = "init_D3DXQuaternionSquad_YGPAUD3DXQUATERNION_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:16:43+00:00"
+
+[["D3DX8.0x005edc73".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5edc73 masked-matches seven 42-byte Hermite/CatmullRom/Squad init aliases; fast-table slot 0x6ad638+0xac holds 0x5edc73 and d3dxmath.obj section 400 addend is 0xac for init_D3DXQuaternionSquad"
+changed_at = "2026-12-19T06:16:43.731615+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005edc73".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
 
+["D3DX8.0x005edc73".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z"
+name = "init_D3DXQuaternionSquad_YGPAUD3DXQUATERNION_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005edca3"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z"
@@ -421,11 +521,31 @@ kind = "LIBRARY"
 name = "?c_D3DXQuaternionSquad@@YGPAUD3DXQUATERNION@@PAU1@PBU1@111M@Z"
 
 ["D3DX8.0x005edd11"]
+size = 47
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionBaryCentric@@YGPAUD3DXQUATERNION@@PAU1@PBU1@11MM@Z"
+name = "init_D3DXQuaternionBaryCentric_YGPAUD3DXQUATERNION_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:17:29+00:00"
+
+[["D3DX8.0x005edd11".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5edd11 masked-matches four 47-byte BaryCentric init aliases; fast-table slot 0x6ad638+0x90 holds 0x5edd11 and d3dxmath.obj section 410 addend is 0x90 for init_D3DXQuaternionBaryCentric"
+changed_at = "2026-12-19T06:17:29.813387+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005edd11".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?init_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
 kind = "LIBRARY"
 name = "?init_D3DXVec2BaryCentric@@YGPAUD3DXVECTOR2@@PAU1@PBU1@11MM@Z"
 
+["D3DX8.0x005edd11".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXQuaternionBaryCentric@@YGPAUD3DXQUATERNION@@PAU1@PBU1@11MM@Z"
+name = "init_D3DXQuaternionBaryCentric_YGPAUD3DXQUATERNION_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005edd46"]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXQuaternionBaryCentric@@YGPAUD3DXQUATERNION@@PAU1@PBU1@11MM@Z"
@@ -523,11 +643,31 @@ kind = "LIBRARY"
 name = "?c_D3DXVec3Unproject@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@PBUD3DXMATRIX@@33@Z"
 
 ["D3DX8.0x005ee8a4"]
+size = 185
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec4Normalize@@YGPAUD3DXVECTOR4@@PAU1@PBU1@@Z"
+name = "c_D3DXVec4Normalize_YGPAUD3DXVECTOR4_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "rehome"
+updated_at = "2026-12-19T06:04:47+00:00"
+
+[["D3DX8.0x005ee8a4".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5ee8a4 masked-matches d3dxmath.obj c_D3DXVec4Normalize and c_D3DXQuaternionNormalize; g_D3DXFastTableC slot 0x6ad720+0x20 holds 0x5ee8a4, the Vec4Normalize index, while the stored D3DX8 symbol names the Quaternion alias"
+changed_at = "2026-12-19T06:04:47.614374+00:00"
+counterpart_va = 0
+
+["D3DX8.0x005ee8a4".binding_history.previous]
 file = "src/library_d3dx8.h"
 symbol = "?c_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
 kind = "LIBRARY"
 name = "?c_D3DXQuaternionNormalize@@YGPAUD3DXQUATERNION@@PAU1@PBU1@@Z"
 
+["D3DX8.0x005ee8a4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec4Normalize@@YGPAUD3DXVECTOR4@@PAU1@PBU1@@Z"
+name = "c_D3DXVec4Normalize_YGPAUD3DXVECTOR4_PAU1_PBU1_Z"
+kind = "LIBRARY"
 ["D3DX8.0x005ee95d"]
 file = "src/library_d3dx8.h"
 symbol = "??DD3DXQUATERNION@@QBE?AU0@ABU0@@Z"
@@ -639253,26 +639393,13 @@ symbol = "_D3DXPlaneFromPointNormal@12"
 name = "D3DXPlaneFromPointNormal"
 kind = "LIBRARY"
 ["GOLDTL.0x005eb108"]
-size = 9
-updated_by = "rehome"
-updated_at = "2026-10-24T10:21:17+00:00"
-
-["GOLDTL.0x005eb108".verification]
-source_hash = "fcbebf8cc99465978c7ab9d4e95e022baa66a4ce5689beaa68cf88eac8d77589"
-reference_hash = "0892cb6be7922f3b9ef35cd6c3053e819555ac3468bd3993bcc52231c32ab046"
-reference_size = "9"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLDTL"
-va = "0x5eb108"
-context_hash = ""
-defines = "[]"
-input_hash = "5525f04568de0fe2eb250919279038c3fa9a52bff469d065d10eda0963083d9b"
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-10-23T09:43:41+00:00"
+size = 6
+updated_by = "match"
+updated_at = "2026-12-19T06:13:27+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb108"
+name = "d3dx8_sections_005eb108"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eb108".binding_history]]
 action = "retire"
@@ -639306,6 +639433,45 @@ status = "SIZE_MISMATCH"
 measured_at = "2026-10-23T09:43:41+00:00"
 
 ["GOLDTL.0x005eb108".binding_history.replacement]
+
+[["GOLDTL.0x005eb108".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eb108 is the 6-byte d3dxmath.obj section 78 _D3DXVec3BaryCentric@24 thunk; fast-table slot 0x6ad638+0xcc and masked section bytes agree"
+changed_at = "2026-12-19T06:13:20.521341+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb108".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eb108".binding_history.previous.verification]
+source_hash = "fcbebf8cc99465978c7ab9d4e95e022baa66a4ce5689beaa68cf88eac8d77589"
+reference_hash = "0892cb6be7922f3b9ef35cd6c3053e819555ac3468bd3993bcc52231c32ab046"
+reference_size = "9"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "7d55524e27535e03d5622e874501f84943b3c375a4a823d25534befb1928d1d7"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLDTL"
+va = "0x5eb108"
+context_hash = ""
+defines = "[]"
+input_hash = "5525f04568de0fe2eb250919279038c3fa9a52bff469d065d10eda0963083d9b"
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-10-23T09:43:41+00:00"
+
+["GOLDTL.0x005eb108".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb108"
+name = "d3dx8_sections_005eb108"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eb108".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 78
+name = ".text"
 ["GOLDTL.0x0062ce8f"]
 size = 10
 updated_by = "rename"
@@ -639488,9 +639654,9 @@ kind = "LIBRARY"
 name = "DirectDrawCreateEx"
 symbol = "DirectDrawCreateEx"
 ["GOLDTL.0x005eaeca"]
-size = 16
+size = 6
 updated_by = "match"
-updated_at = "2026-12-19T03:21:24+00:00"
+updated_at = "2026-12-19T06:21:43+00:00"
 file = "src/library_d3dx8.h"
 symbol = "d3dx8_sections_005eaeca"
 name = "d3dx8_sections_005eaeca"
@@ -639530,6 +639696,8 @@ measured_at = "2026-10-23T19:02:28+00:00"
 
 ["GOLDTL.0x005eaeca".binding_history.replacement]
 
+
+
 [["GOLDTL.0x005eaeca".binding_history]]
 action = "rebind"
 reason = "Auto-tile linked archive sections for retired body in configured external range"
@@ -639562,18 +639730,42 @@ symbol = "d3dx8_sections_005eaeca"
 name = "d3dx8_sections_005eaeca"
 kind = "LIBRARY"
 
+
+
+[["GOLDTL.0x005eaeca".binding_history]]
+action = "retire"
+reason = "GOLDTL 0x5eaeca LIBRARY tile names d3dxmath section 12 and swallows _acosf; the 6-byte body is section 52 _D3DXVec3Normalize@8 and the following 10 bytes are section 54 _acosf"
+changed_at = "2026-12-19T06:21:26.797906+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaeca".binding_history.previous]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeca"
+name = "d3dx8_sections_005eaeca"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eaeca".binding_history.replacement]
+
+[["GOLDTL.0x005eaeca".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eaeca is the 6-byte d3dxmath.obj section 52 _D3DXVec3Normalize@8 thunk; fast-table slot 0x6ad638+0x1c and masked section bytes agree"
+changed_at = "2026-12-19T06:21:40.043634+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaeca".binding_history.previous]
+size = 6
+
+["GOLDTL.0x005eaeca".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeca"
+name = "d3dx8_sections_005eaeca"
+kind = "LIBRARY"
 [["GOLDTL.0x005eaeca".library_sections]]
 offset = 0
 size = 6
 object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 12
-name = ".text"
-
-[["GOLDTL.0x005eaeca".library_sections]]
-offset = 6
-size = 10
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 54
+section = 52
 name = ".text"
 ["GOLDTL.0x0062a1ee"]
 size = 5
@@ -704258,9 +704450,9 @@ kind = "LIBRARY"
 name = "fcn_00638a14"
 symbol = "fcn_00638a14"
 ["GOLD.0x005df0f0"]
-size = 16
-updated_by = "rehome"
-updated_at = "2026-10-22T10:17:40+00:00"
+size = 5
+updated_by = "fix-sizes"
+updated_at = "2026-12-19T05:51:18+00:00"
 
 ["GOLD.0x005df0f0".verification]
 source_hash = "630dc906f8c936e0438749d588b5b7e17ab0567a22d2f76985d2a004b786b23c"
@@ -708031,24 +708223,11 @@ kind = "LIBRARY"
 ["GOLD.0x005e7f6a"]
 size = 45
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005e7f6a".verification]
-source_hash = "0b083bacc1740deeff80768125d0a2f419377bd7d161a670e9ff19f127ea4380"
-reference_hash = "ac833b9eb4668da8fe0b8fbdd831a7f2684ce4a3cdeb2139d14f2a7c500055ce"
-reference_size = "45"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5e7f6a"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "6c9b8652d447fafb42a439c95c0139eae0fd7f10540eca6a7e1f604bc9d919ab"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+updated_at = "2026-12-19T05:48:01+00:00"
+file = "src/library_libc.h"
+symbol = "__atoflt"
+name = "_atoflt"
+kind = "LIBRARY"
 
 [["GOLD.0x005e7f6a".binding_history]]
 action = "retire"
@@ -708083,6 +708262,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005e7f6a".binding_history.replacement]
+
+[["GOLD.0x005e7f6a".binding_history]]
+action = "rebind"
+reason = "LIBC intrncvt.obj masked body matches __atodbl and __atoflt; the second call at 0x5e7f8d targets GOLD 0x5e7f27 LIBRARY __ld12tof, and intrncvt.obj __atoflt relocates to __ld12tof while __atodbl relocates to __ld12tod. GOLD __atodbl is already at 0x5e7f3d and calls __ld12tod at 0x5e7f11"
+changed_at = "2026-12-19T05:48:01.718946+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e7f6a".binding_history.previous]
+size = 45
+
+["GOLD.0x005e7f6a".binding_history.previous.verification]
+source_hash = "0b083bacc1740deeff80768125d0a2f419377bd7d161a670e9ff19f127ea4380"
+reference_hash = "ac833b9eb4668da8fe0b8fbdd831a7f2684ce4a3cdeb2139d14f2a7c500055ce"
+reference_size = "45"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e7f6a"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "6c9b8652d447fafb42a439c95c0139eae0fd7f10540eca6a7e1f604bc9d919ab"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005e7f6a".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__atoflt"
+name = "_atoflt"
+kind = "LIBRARY"
 ["GOLD.0x005e8952"]
 size = 40
 updated_by = "fix-sizes"
@@ -716681,26 +716892,13 @@ name = "io_SetMouseCursorPos"
 symbol = "_io_SetMouseCursorPos"
 kind = "FUNCTION"
 ["GOLD.0x005e7688"]
-size = 66
+size = 32
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005e7688".verification]
-source_hash = "f109b24b9a241c6522a06f1fe02f0dd5312f58c39791f4f6212477378e675776"
-reference_hash = "1261bc537ac9428861b5cd3d863bd1af5682b11daf88f728c3418e101d039128"
-reference_size = "66"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5e7688"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "c3f5fe5d91651d43e658b6208320a71bbffcc62aae339666da733bc299d5226a"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+updated_at = "2026-12-19T05:50:55+00:00"
+file = "src/library_libc.h"
+symbol = "__global_unwind2"
+name = "_global_unwind2"
+kind = "LIBRARY"
 
 [["GOLD.0x005e7688".binding_history]]
 action = "retire"
@@ -716735,6 +716933,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005e7688".binding_history.replacement]
+
+[["GOLD.0x005e7688".binding_history]]
+action = "rebind"
+reason = "unique LIBC exsup.obj whole-body match __global_unwind2 at GOLD 0x5e7688 size 32; the RtlUnwind call is an import and stays unresolved"
+changed_at = "2026-12-19T05:50:55.501217+00:00"
+counterpart_va = 0
+
+["GOLD.0x005e7688".binding_history.previous]
+size = 32
+
+["GOLD.0x005e7688".binding_history.previous.verification]
+source_hash = "f109b24b9a241c6522a06f1fe02f0dd5312f58c39791f4f6212477378e675776"
+reference_hash = "1261bc537ac9428861b5cd3d863bd1af5682b11daf88f728c3418e101d039128"
+reference_size = "66"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5e7688"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "c3f5fe5d91651d43e658b6208320a71bbffcc62aae339666da733bc299d5226a"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005e7688".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__global_unwind2"
+name = "_global_unwind2"
+kind = "LIBRARY"
 ["GOLD.0x0044f680"]
 size = 66
 updated_by = "rehome"
@@ -733521,24 +733751,11 @@ measured_at = "2026-10-22T08:35:52+00:00"
 ["GOLD.0x005eaa27"]
 size = 115
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005eaa27".verification]
-source_hash = "b6e72e0a76e2af786ac09732fe476303134f67696a764252344ff18bd8e76155"
-reference_hash = "bf7965b9a4646b685a4e8c42fadf21535624ff0f130706057d0f75195fc1f92d"
-reference_size = "115"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5eaa27"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "fcf2a4bb38f43397a676e348455a8f7519d48ff5a399486265da5b787e0b9930"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:04+00:00"
+updated_at = "2026-12-19T05:48:30+00:00"
+file = "src/library_libc.h"
+symbol = "__mbschr"
+name = "_mbschr"
+kind = "LIBRARY"
 
 [["GOLD.0x005eaa27".binding_history]]
 action = "retire"
@@ -733573,6 +733790,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:04+00:00"
 
 ["GOLD.0x005eaa27".binding_history.replacement]
+
+[["GOLD.0x005eaa27".binding_history]]
+action = "rebind"
+reason = "LIBC mbschr.obj whole-body match at GOLD 0x5eaa27 size 115; __tcschr is only a tcmap alias of that same mbschr.obj body, not a second definition. The SBCS path calls 0x5df100, the GOLD strchr body"
+changed_at = "2026-12-19T05:48:30.263724+00:00"
+counterpart_va = 0
+
+["GOLD.0x005eaa27".binding_history.previous]
+size = 115
+
+["GOLD.0x005eaa27".binding_history.previous.verification]
+source_hash = "b6e72e0a76e2af786ac09732fe476303134f67696a764252344ff18bd8e76155"
+reference_hash = "bf7965b9a4646b685a4e8c42fadf21535624ff0f130706057d0f75195fc1f92d"
+reference_size = "115"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5eaa27"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "fcf2a4bb38f43397a676e348455a8f7519d48ff5a399486265da5b787e0b9930"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:04+00:00"
+
+["GOLD.0x005eaa27".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "__mbschr"
+name = "_mbschr"
+kind = "LIBRARY"
 ["GOLD.0x00468c60"]
 size = 115
 updated_by = "rehome"
@@ -761958,26 +762207,13 @@ new_status = "RELOC"
 changed_at = "2026-12-13T21:26:25.056371+00:00"
 updated_by = "test"
 ["GOLD.0x005de68f"]
-size = 235
+size = 50
 updated_by = "rehome"
-updated_at = "2026-10-24T13:58:54+00:00"
-
-["GOLD.0x005de68f".verification]
-source_hash = "a8e36d12f06b9591b42a3b4a250e4d745eb32e665affc44ccb310e823ec53db5"
-reference_hash = "4ee6673c537671e314a1bcb3f07f698ed5c3dbfcb66b1fa2dd4537ac8bce52b7"
-reference_size = "235"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
-toolchain = "(default)"
-cflags = "/O2 /Gd"
-module = "GOLD"
-va = "0x5de68f"
-context_hash = ""
-defines = "[\"REBREW_GOLD\"]"
-input_hash = "e0e7c480b4a8ce3e835acd9cd70020e5d6031f1628cf697c6a3eaa9e223527ad"
-writer = "verify"
-status = "STUB"
-measured_at = "2026-10-22T08:36:01+00:00"
+updated_at = "2026-12-19T05:51:39+00:00"
+file = "src/library_libc.h"
+symbol = "_fprintf"
+name = "fprintf"
+kind = "LIBRARY"
 
 [["GOLD.0x005de68f".binding_history]]
 action = "retire"
@@ -762012,6 +762248,38 @@ status = "STUB"
 measured_at = "2026-10-22T08:36:01+00:00"
 
 ["GOLD.0x005de68f".binding_history.replacement]
+
+[["GOLD.0x005de68f".binding_history]]
+action = "rebind"
+reason = "LIBC fprintf.obj whole-body match _fprintf at GOLD 0x5de68f size 50; fwprintf is contradicted because the output callee is __output at 0x5e1210, not __woutput"
+changed_at = "2026-12-19T05:51:39.966944+00:00"
+counterpart_va = 0
+
+["GOLD.0x005de68f".binding_history.previous]
+size = 50
+
+["GOLD.0x005de68f".binding_history.previous.verification]
+source_hash = "a8e36d12f06b9591b42a3b4a250e4d745eb32e665affc44ccb310e823ec53db5"
+reference_hash = "4ee6673c537671e314a1bcb3f07f698ed5c3dbfcb66b1fa2dd4537ac8bce52b7"
+reference_size = "235"
+headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+compiler_hash = "e3394f8c63a7abb27f03679999ab75cf99e9de888ef53217d8bb69cbde8215cd"
+toolchain = "(default)"
+cflags = "/O2 /Gd"
+module = "GOLD"
+va = "0x5de68f"
+context_hash = ""
+defines = "[\"REBREW_GOLD\"]"
+input_hash = "e0e7c480b4a8ce3e835acd9cd70020e5d6031f1628cf697c6a3eaa9e223527ad"
+writer = "verify"
+status = "STUB"
+measured_at = "2026-10-22T08:36:01+00:00"
+
+["GOLD.0x005de68f".binding_history.replacement]
+file = "src/library_libc.h"
+symbol = "_fprintf"
+name = "fprintf"
+kind = "LIBRARY"
 ["GOLD.0x0043f180"]
 size = 239
 updated_by = "verify"
@@ -912589,7 +912857,11 @@ measured_at = "2026-12-12T00:56:32+00:00"
 ["GOLDTL.0x005eaed0"]
 size = 10
 updated_by = "rehome"
-updated_at = "2026-10-23T19:22:42+00:00"
+updated_at = "2026-12-19T06:22:04+00:00"
+file = "src/library_d3dx8.h"
+symbol = "_acosf"
+name = "acosf"
+kind = "LIBRARY"
 
 [["GOLDTL.0x005eaed0".binding_history]]
 action = "retire"
@@ -912605,6 +912877,21 @@ name = "fcn_005eaed0"
 kind = "FUNCTION"
 
 ["GOLDTL.0x005eaed0".binding_history.replacement]
+
+[["GOLDTL.0x005eaed0".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eaed0 unique whole-body match of d3dxmath.obj _acosf; the body calls __CIacos at 0x64f6f0 and d3dx8.lib defines _acosf only in d3dxmath.obj"
+changed_at = "2026-12-19T06:22:04.296886+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaed0".binding_history.previous]
+size = 10
+
+["GOLDTL.0x005eaed0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "_acosf"
+name = "acosf"
+kind = "LIBRARY"
 ["GOLDTL.0x005ed452"]
 size = 13
 updated_by = "rehome"
@@ -948423,9 +948710,9 @@ symbol = "__rtindfnpop"
 name = "_rtindfnpop"
 kind = "LIBRARY"
 ["GOLD.0x005e2153"]
-size = 13
+size = 7
 updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:38:47+00:00"
+updated_at = "2026-12-19T05:51:05+00:00"
 
 ["GOLD.0x005e273c"]
 size = 76
@@ -948750,9 +949037,9 @@ symbol = "__check_range_exit"
 name = "_check_range_exit"
 kind = "LIBRARY"
 ["GOLD.0x005e7771"]
-size = 15
+size = 5
 updated_by = "fix-sizes"
-updated_at = "2026-11-21T08:40:54+00:00"
+updated_at = "2026-12-19T05:51:11+00:00"
 
 ["GOLDTL.0x005eac49"]
 size = 19
@@ -1140763,10 +1141050,28 @@ symbol = "?c_D3DXVec3Hermite@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
 name = "c_D3DXVec3Hermite_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cb64b"]
-size = 7
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:04:52+00:00"
+size = 42
+updated_by = "rehome"
+updated_at = "2026-12-19T05:43:39+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cb64b".binding_history]]
+action = "rebind"
+reason = "d3dx8.lib d3dxmath.obj init aliases match GOLDDETL 0x5cb64b size 42; call operand [0x657208] is g_D3DXFastTable+0xc8, equal only to the object addend of ?init_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z among the seven Hermite/CatmullRom/Squad candidates"
+changed_at = "2026-12-19T05:43:39.163421+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cb64b".binding_history.previous]
+size = 42
+
+["GOLDDETL.0x005cb64b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
 ["GOLDDETL.0x005cb92b"]
 size = 240
 updated_by = "rehome"
@@ -1140792,9 +1141097,34 @@ name = "c_D3DXVec4Cross_YGPAUD3DXVECTOR4_PAU1_PBU1_11_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cba1b"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:05:26+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:45:28+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cba1b"
+name = "d3dx8_sections_005cba1b"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cba1b".binding_history]]
+action = "rebind"
+reason = "13-byte d3dx8 init thunk at 0x5cba1b: whole-body match rejects the relocation-heavy body; jmp [0x657160] is g_D3DXFastTable+0x20, equal to d3dxmath.obj section 140 addend 0x20 for ?init_D3DXVec4Normalize@@YGPAUD3DXVECTOR4@@PAU1@PBU1@@Z"
+changed_at = "2026-12-19T05:45:25.103154+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cba1b".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cba1b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cba1b"
+name = "d3dx8_sections_005cba1b"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cba1b".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 140
+name = ".text"
 ["GOLDDETL.0x005cbc6f"]
 size = 119
 updated_by = "rehome"
@@ -1140820,9 +1141150,34 @@ name = "c_D3DXVec4BaryCentric_YGPAUD3DXVECTOR4_PAU1_PBU1_11MM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cbce6"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:06:00+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:45:50+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbce6"
+name = "d3dx8_sections_005cbce6"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cbce6".binding_history]]
+action = "rebind"
+reason = "13-byte d3dx8 init thunk at 0x5cbce6: whole-body match rejects the relocation-heavy body; jmp [0x657148] is g_D3DXFastTable+0x8, equal to d3dxmath.obj section 166 addend 0x8 for ?init_D3DXVec4Transform@@YGPAUD3DXVECTOR4@@PAU1@PBU1@PBUD3DXMATRIX@@@Z"
+changed_at = "2026-12-19T05:45:47.510530+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cbce6".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cbce6".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbce6"
+name = "d3dx8_sections_005cbce6"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cbce6".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 166
+name = ".text"
 ["GOLDDETL.0x005cbcf3"]
 size = 159
 updated_by = "rehome"
@@ -1140848,9 +1141203,34 @@ name = "c_D3DXVec4Transform_YGPAUD3DXVECTOR4_PAU1_PBU1_PBUD3DXMATRIX_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cbd92"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:06:35+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:46:10+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbd92"
+name = "d3dx8_sections_005cbd92"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cbd92".binding_history]]
+action = "rebind"
+reason = "13-byte d3dx8 init thunk at 0x5cbd92: whole-body match rejects the relocation-heavy body; jmp [0x65716c] is g_D3DXFastTable+0x2c, equal to d3dxmath.obj section 172 addend 0x2c for ?init_D3DXMatrixfDeterminant@@YGMPBUD3DXMATRIX@@@Z"
+changed_at = "2026-12-19T05:46:07.831779+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cbd92".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cbd92".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbd92"
+name = "d3dx8_sections_005cbd92"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cbd92".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 172
+name = ".text"
 ["GOLDDETL.0x005cbd9f"]
 size = 202
 updated_by = "rehome"
@@ -1140876,9 +1141256,34 @@ name = "c_D3DXMatrixfDeterminant_YGMPBUD3DXMATRIX_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cbe69"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:07:10+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:46:32+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbe69"
+name = "d3dx8_sections_005cbe69"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cbe69".binding_history]]
+action = "rebind"
+reason = "13-byte d3dx8 init thunk at 0x5cbe69: whole-body match rejects the relocation-heavy body; jmp [0x65714c] is g_D3DXFastTable+0xc, equal to d3dxmath.obj section 178 addend 0xc for ?init_D3DXMatrixMultiply@@YGPAUD3DXMATRIX@@PAU1@PBU1@1@Z"
+changed_at = "2026-12-19T05:46:28.223990+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cbe69".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cbe69".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbe69"
+name = "d3dx8_sections_005cbe69"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cbe69".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 178
+name = ".text"
 ["GOLDDETL.0x005cbe7c"]
 size = 566
 updated_by = "rehome"
@@ -1140904,14 +1141309,64 @@ name = "c_D3DXMatrixMultiply_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc0b2"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:07:43+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:56:30+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc0b2"
+name = "d3dx8_sections_005cc0b2"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc0b2".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cc0b2 is the 13-byte d3dxmath.obj section 184 init_D3DXMatrixTranspose thunk; fast-table slot 0x657140+0x94 holds 0x5cc0b2 and the object addend is 0x94"
+changed_at = "2026-12-19T05:56:27.756928+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc0b2".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cc0b2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc0b2"
+name = "d3dx8_sections_005cc0b2"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc0b2".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 184
+name = ".text"
 ["GOLDDETL.0x005cc0bf"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:08:17+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:56:50+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc0bf"
+name = "d3dx8_sections_005cc0bf"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc0bf".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cc0bf is the 6-byte d3dxmath.obj section 186 _D3DXMatrixTranspose@8 thunk; fast-table slot 0x657140+0x94 holds init 0x5cc0b2 and the public thunk jumps through the same slot"
+changed_at = "2026-12-19T05:56:48.095994+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc0bf".binding_history.previous]
+size = 6
+
+["GOLDDETL.0x005cc0bf".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc0bf"
+name = "d3dx8_sections_005cc0bf"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc0bf".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 186
+name = ".text"
 ["GOLDDETL.0x005cc0c5"]
 size = 109
 updated_by = "rehome"
@@ -1140937,9 +1141392,34 @@ name = "c_D3DXMatrixTranspose_YGPAUD3DXMATRIX_PAU1_PBU1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc132"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:08:17+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:57:31+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc132"
+name = "d3dx8_sections_005cc132"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc132".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cc132 is the 13-byte d3dxmath.obj section 190 init_D3DXMatrixMultiplyTranspose thunk; fast-table slot 0x657140+0x10 and masked section bytes agree"
+changed_at = "2026-12-19T05:57:28.893057+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc132".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cc132".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc132"
+name = "d3dx8_sections_005cc132"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc132".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 190
+name = ".text"
 ["GOLDDETL.0x005cc13f"]
 size = 566
 updated_by = "rehome"
@@ -1140965,9 +1141445,34 @@ name = "c_D3DXMatrixMultiplyTranspose_YGPAUD3DXMATRIX_PAU1_PBU1_1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cc375"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:08:51+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:57:43+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc375"
+name = "d3dx8_sections_005cc375"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc375".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cc375 is the 13-byte d3dxmath.obj section 198 init_D3DXMatrixInverse thunk; fast-table slot 0x657140+0x48 and masked section bytes agree"
+changed_at = "2026-12-19T05:57:40.380952+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc375".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cc375".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc375"
+name = "d3dx8_sections_005cc375"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc375".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 198
+name = ".text"
 ["GOLDDETL.0x005cc388"]
 size = 909
 updated_by = "rehome"
@@ -1141069,9 +1141574,34 @@ section = 216
 name = ".text"
 ["GOLDDETL.0x005cc7cd"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:10:39+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:57:55+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc7cd"
+name = "d3dx8_sections_005cc7cd"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cc7cd".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cc7cd is the 6-byte d3dxmath.obj section 226 _D3DXMatrixTranslation@16 thunk; fast-table slot 0x657140+0x68 and masked section bytes agree"
+changed_at = "2026-12-19T05:57:52.184165+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cc7cd".binding_history.previous]
+size = 6
+
+["GOLDDETL.0x005cc7cd".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cc7cd"
+name = "d3dx8_sections_005cc7cd"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cc7cd".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 226
+name = ".text"
 ["GOLDDETL.0x005cc7d3"]
 size = 92
 updated_by = "rehome"
@@ -1141295,9 +1141825,34 @@ name = "c_D3DXMatrixRotationAxis_YGPAUD3DXMATRIX_PAU1_PBUD3DXVECTOR3_M_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005ccb1c"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:12:56+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:58:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccb1c"
+name = "d3dx8_sections_005ccb1c"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ccb1c".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5ccb1c is the 13-byte d3dxmath.obj section 256 init_D3DXMatrixRotationQuaternion thunk; fast-table slot 0x657140+0x98 and masked section bytes agree"
+changed_at = "2026-12-19T05:58:04.324480+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ccb1c".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005ccb1c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccb1c"
+name = "d3dx8_sections_005ccb1c"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005ccb1c".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 256
+name = ".text"
 ["GOLDDETL.0x005ccb2f"]
 size = 226
 updated_by = "rehome"
@@ -1141376,9 +1141931,34 @@ name = "c_D3DXQuaternionToAxisAngle_YGXPBUD3DXQUATERNION_PAUD3DXVECTOR3_PAM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005ccf6b"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:14:04+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:58:29+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccf6b"
+name = "d3dx8_sections_005ccf6b"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005ccf6b".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5ccf6b is the 13-byte d3dxmath.obj section 343 init_D3DXQuaternionRotationMatrix thunk; fast-table slot 0x657140+0x60 and masked section bytes agree"
+changed_at = "2026-12-19T05:58:26.899197+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005ccf6b".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005ccf6b".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccf6b"
+name = "d3dx8_sections_005ccf6b"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005ccf6b".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 343
+name = ".text"
 ["GOLDDETL.0x005ccf78"]
 size = 308
 updated_by = "rehome"
@@ -1141496,14 +1142076,64 @@ name = "c_D3DXQuaternionRotationYawPitchRoll_YGPAUD3DXQUATERNION_PAU1_MMM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd235"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:15:45+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:58:41+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd235"
+name = "d3dx8_sections_005cd235"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd235".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd235 is the 13-byte d3dxmath.obj section 363 init_D3DXQuaternionMultiply thunk; fast-table slot 0x657140+0x4c and masked section bytes agree"
+changed_at = "2026-12-19T05:58:38.904582+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd235".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd235".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd235"
+name = "d3dx8_sections_005cd235"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd235".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 363
+name = ".text"
 ["GOLDDETL.0x005cd242"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:16:20+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:58:53+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd242"
+name = "d3dx8_sections_005cd242"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd242".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd242 is the 6-byte d3dxmath.obj section 365 _D3DXQuaternionMultiply@12 thunk; fast-table slot 0x657140+0x4c and masked section bytes agree"
+changed_at = "2026-12-19T05:58:50.757478+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd242".binding_history.previous]
+size = 6
+
+["GOLDDETL.0x005cd242".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd242"
+name = "d3dx8_sections_005cd242"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd242".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 365
+name = ".text"
 ["GOLDDETL.0x005cd248"]
 size = 150
 updated_by = "rehome"
@@ -1141529,9 +1142159,34 @@ name = "c_D3DXQuaternionMultiply_YGPAUD3DXQUATERNION_PAU1_PBU1_1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd2de"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:16:20+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:59:06+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd2de"
+name = "d3dx8_sections_005cd2de"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd2de".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd2de is the 13-byte d3dxmath.obj section 369 init_D3DXQuaternionNormalize thunk; fast-table slot 0x657140+0x50 and masked section bytes agree"
+changed_at = "2026-12-19T05:59:03.481134+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd2de".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd2de".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd2de"
+name = "d3dx8_sections_005cd2de"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd2de".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 369
+name = ".text"
 ["GOLDDETL.0x005cd2eb"]
 size = 185
 updated_by = "match"
@@ -1141564,9 +1142219,34 @@ section = 373
 name = ".text"
 ["GOLDDETL.0x005cd3a4"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:16:55+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:59:19+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd3a4"
+name = "d3dx8_sections_005cd3a4"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd3a4".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd3a4 is the 13-byte d3dxmath.obj section 375 init_D3DXQuaternionInverse thunk; fast-table slot 0x657140+0xb0 and masked section bytes agree"
+changed_at = "2026-12-19T05:59:16.039283+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd3a4".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd3a4".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd3a4"
+name = "d3dx8_sections_005cd3a4"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd3a4".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 375
+name = ".text"
 ["GOLDDETL.0x005cd4f5"]
 size = 155
 updated_by = "rehome"
@@ -1141638,9 +1142318,34 @@ name = "c_D3DXQuaternionBaryCentric_YGPAUD3DXQUATERNION_PAU1_PBU1_11MM_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd7e9"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:17:47+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:59:44+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd7e9"
+name = "d3dx8_sections_005cd7e9"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd7e9".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd7e9 is the 13-byte d3dxmath.obj section 416 init_D3DXPlaneNormalize thunk; fast-table slot 0x657140+0x54 and masked section bytes agree"
+changed_at = "2026-12-19T05:59:41.036693+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd7e9".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd7e9".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd7e9"
+name = "d3dx8_sections_005cd7e9"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd7e9".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 416
+name = ".text"
 ["GOLDDETL.0x005cd7fc"]
 size = 164
 updated_by = "rehome"
@@ -1141666,9 +1142371,34 @@ name = "c_D3DXPlaneNormalize_YGPAUD3DXPLANE_PAU1_PBU1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd8a0"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:18:21+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T05:59:56+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd8a0"
+name = "d3dx8_sections_005cd8a0"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd8a0".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd8a0 is the 13-byte d3dxmath.obj section 422 init_D3DXPlaneIntersectLine thunk; fast-table slot 0x657140+0x58 and masked section bytes agree"
+changed_at = "2026-12-19T05:59:53.384372+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd8a0".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd8a0".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd8a0"
+name = "d3dx8_sections_005cd8a0"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd8a0".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 422
+name = ".text"
 ["GOLDDETL.0x005cd8ad"]
 size = 162
 updated_by = "rehome"
@@ -1141694,14 +1142424,64 @@ name = "c_D3DXPlaneIntersectLine_YGPAUD3DXVECTOR3_PAU1_PBUD3DXPLANE_PBU1_2_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd94f"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:18:54+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T06:00:09+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd94f"
+name = "d3dx8_sections_005cd94f"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd94f".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd94f is the 13-byte d3dxmath.obj section 428 init_D3DXPlaneFromPointNormal thunk; fast-table slot 0x657140+0x30 and masked section bytes agree"
+changed_at = "2026-12-19T06:00:05.840091+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd94f".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd94f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd94f"
+name = "d3dx8_sections_005cd94f"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd94f".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 428
+name = ".text"
 ["GOLDDETL.0x005cd95c"]
 size = 6
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:19:29+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T06:00:21+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd95c"
+name = "d3dx8_sections_005cd95c"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd95c".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd95c is the 6-byte d3dxmath.obj section 430 _D3DXPlaneFromPointNormal@12 thunk; fast-table slot 0x657140+0x30 and masked section bytes agree"
+changed_at = "2026-12-19T06:00:18.248595+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd95c".binding_history.previous]
+size = 6
+
+["GOLDDETL.0x005cd95c".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd95c"
+name = "d3dx8_sections_005cd95c"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd95c".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 430
+name = ".text"
 ["GOLDDETL.0x005cd962"]
 size = 56
 updated_by = "rehome"
@@ -1141727,9 +1142507,34 @@ name = "c_D3DXPlaneFromPointNormal_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_1_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cd99a"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:19:29+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T06:00:34+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd99a"
+name = "d3dx8_sections_005cd99a"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cd99a".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cd99a is the 13-byte d3dxmath.obj section 434 init_D3DXPlaneFromPoints thunk; fast-table slot 0x657140+0x34 and masked section bytes agree"
+changed_at = "2026-12-19T06:00:31.079593+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cd99a".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cd99a".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd99a"
+name = "d3dx8_sections_005cd99a"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cd99a".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 434
+name = ".text"
 ["GOLDDETL.0x005cd9ad"]
 size = 162
 updated_by = "rehome"
@@ -1141755,9 +1142560,34 @@ name = "c_D3DXPlaneFromPoints_YGPAUD3DXPLANE_PAU1_PBUD3DXVECTOR3_11_Z"
 kind = "LIBRARY"
 ["GOLDDETL.0x005cda4f"]
 size = 13
-updated_by = "fix-sizes"
-updated_at = "2026-12-06T23:20:04+00:00"
+updated_by = "match"
+updated_at = "2026-12-19T06:00:47+00:00"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cda4f"
+name = "d3dx8_sections_005cda4f"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x005cda4f".binding_history]]
+action = "rebind"
+reason = "GOLDDETL 0x5cda4f is the 13-byte d3dxmath.obj section 440 init_D3DXPlaneTransform thunk; fast-table slot 0x657140+0x88 and masked section bytes agree"
+changed_at = "2026-12-19T06:00:43.943335+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x005cda4f".binding_history.previous]
+size = 13
+
+["GOLDDETL.0x005cda4f".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cda4f"
+name = "d3dx8_sections_005cda4f"
+kind = "LIBRARY"
+
+[["GOLDDETL.0x005cda4f".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 440
+name = ".text"
 ["GOLDDETL.0x005ce5c7"]
 size = 191
 updated_by = "rehome"
@@ -1145318,9 +1146148,27 @@ kind = "LIBRARY"
 
 ["GOLDDETL.0x0060563f"]
 size = 60
-updated_by = "fix-sizes"
-updated_at = "2026-12-07T00:33:08+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-19T05:54:15+00:00"
+file = "src/library_libcmt.h"
+symbol = "_fprintf"
+name = "fprintf"
+kind = "LIBRARY"
 
+[["GOLDDETL.0x0060563f".binding_history]]
+action = "rebind"
+reason = "LIBCMT fprintf.obj whole-body match _fprintf at GOLDDETL 0x60563f; callee resolution supports __output at 0x609315 and contradicts fwprintf __woutput"
+changed_at = "2026-12-19T05:54:15.275245+00:00"
+counterpart_va = 0
+
+["GOLDDETL.0x0060563f".binding_history.previous]
+size = 60
+
+["GOLDDETL.0x0060563f".binding_history.replacement]
+file = "src/library_libcmt.h"
+symbol = "_fprintf"
+name = "fprintf"
+kind = "LIBRARY"
 ["GOLDDETL.0x0060567b"]
 size = 168
 updated_by = "rehome"
@@ -1149322,12 +1150170,12 @@ name = "GetAttributeTable_GXTri3Mesh_I_0A_0_0_UAGJPAU_D3DXATTRIBUTERANGE_PAK_Z"
 kind = "LIBRARY"
 
 ["GOLDTL.0x005eb111"]
-size = 124
-updated_by = "match"
-updated_at = "2026-12-19T03:09:55+00:00"
+size = 93
+updated_by = "rehome"
+updated_at = "2026-12-19T06:14:10+00:00"
 file = "src/library_d3dx8.h"
-symbol = "d3dx8_sections_005eb111"
-name = "d3dx8_sections_005eb111"
+symbol = "?c_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "c_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
 kind = "LIBRARY"
 
 [["GOLDTL.0x005eb111".binding_history]]
@@ -1149345,54 +1150193,25 @@ symbol = "d3dx8_sections_005eb111"
 name = "d3dx8_sections_005eb111"
 kind = "LIBRARY"
 
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 0
+
+[["GOLDTL.0x005eb111".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eb111 unique whole-body match of d3dxmath.obj c_D3DXVec3BaryCentric after extent repair to 93; g_D3DXFastTableC slot 0x6ad720+0xcc holds this VA"
+changed_at = "2026-12-19T06:14:10.059750+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eb111".binding_history.previous]
 size = 93
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 82
-name = ".text"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb111"
+name = "d3dx8_sections_005eb111"
+kind = "LIBRARY"
 
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 93
-size = 3
-object = "d3dx8.lib:obj\\i386\\btri.obj"
-section = 8
-name = ".text"
-
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 96
-size = 3
-object = "d3dx8.lib:obj\\i386\\btri.obj"
-section = 10
-name = ".text"
-
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 99
-size = 3
-object = "d3dx8.lib:obj\\i386\\btri.obj"
-section = 14
-name = ".text"
-
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 102
-size = 3
-object = "d3dx8.lib:obj\\i386\\cd3dxassembler.obj"
-section = 13
-name = ".text"
-
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 105
-size = 13
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 10
-name = ".text"
-
-[["GOLDTL.0x005eb111".library_sections]]
-offset = 118
-size = 6
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 12
-name = ".text"
+["GOLDTL.0x005eb111".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "c_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005eb47c"]
 size = 59
 updated_by = "match"
@@ -1149746,12 +1150565,12 @@ object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
 section = 12
 name = ".text"
 ["GOLDTL.0x005ec5f2"]
-size = 162
-updated_by = "match"
-updated_at = "2026-12-19T03:12:53+00:00"
+size = 124
+updated_by = "rehome"
+updated_at = "2026-12-19T06:05:34+00:00"
 file = "src/library_d3dx8.h"
-symbol = "d3dx8_sections_005ec5f2"
-name = "d3dx8_sections_005ec5f2"
+symbol = "?c_D3DXMatrixRotationZ@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "c_D3DXMatrixRotationZ_YGPAUD3DXMATRIX_PAU1_M_Z"
 kind = "LIBRARY"
 
 [["GOLDTL.0x005ec5f2".binding_history]]
@@ -1149769,26 +1150588,25 @@ symbol = "d3dx8_sections_005ec5f2"
 name = "d3dx8_sections_005ec5f2"
 kind = "LIBRARY"
 
-[["GOLDTL.0x005ec5f2".library_sections]]
-offset = 0
+
+[["GOLDTL.0x005ec5f2".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5ec5f2 unique whole-body match of d3dxmath.obj c_D3DXMatrixRotationZ after extent repair to 124; g_D3DXFastTableC slot 0x6ad720+0x80 holds this VA"
+changed_at = "2026-12-19T06:05:34.976956+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005ec5f2".binding_history.previous]
 size = 124
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 248
-name = ".text"
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ec5f2"
+name = "d3dx8_sections_005ec5f2"
+kind = "LIBRARY"
 
-[["GOLDTL.0x005ec5f2".library_sections]]
-offset = 124
-size = 32
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 250
-name = ".text"
-
-[["GOLDTL.0x005ec5f2".library_sections]]
-offset = 156
-size = 6
-object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
-section = 12
-name = ".text"
+["GOLDTL.0x005ec5f2".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXMatrixRotationZ@@YGPAUD3DXMATRIX@@PAU1@M@Z"
+name = "c_D3DXMatrixRotationZ_YGPAUD3DXMATRIX_PAU1_M_Z"
+kind = "LIBRARY"
 ["GOLDTL.0x005ec694"]
 size = 271
 updated_by = "match"
@@ -1152940,3 +1153758,665 @@ file = "src/library_libcmt.h"
 symbol = "?terminate@@YAXXZ"
 name = "terminate_YAXXZ"
 kind = "LIBRARY"
+
+["GOLDDETL.0x005cb2fc"]
+size = 45
+file = "src/library_d3dx8.h"
+symbol = "?WithinEpsilon@@YAHMM@Z"
+name = "WithinEpsilon_YAHMM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:32:47+00:00"
+
+["GOLDDETL.0x005cb336"]
+size = 42
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec2Hermite@@YGPAUD3DXVECTOR2@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec2Hermite_YGPAUD3DXVECTOR2_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:34:09+00:00"
+
+["GOLDDETL.0x005cb329"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb329"
+name = "d3dx8_sections_005cb329"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:35:23+00:00"
+
+[["GOLDDETL.0x005cb329".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 10
+name = ".text"
+
+["GOLDDETL.0x005cb746"]
+size = 47
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "init_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:39:31+00:00"
+
+["GOLDDETL.0x005cb775"]
+size = 93
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z"
+name = "c_D3DXVec3BaryCentric_YGPAUD3DXVECTOR3_PAU1_PBU1_11MM_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:40:18+00:00"
+
+["GOLDDETL.0x005cb7d2"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb7d2"
+name = "d3dx8_sections_005cb7d2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:41:21+00:00"
+
+[["GOLDDETL.0x005cb7d2".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 92
+name = ".text"
+
+["GOLDDETL.0x005cb7df"]
+size = 139
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3Transform@@YGPAUD3DXVECTOR4@@PAU1@PBUD3DXVECTOR3@@PBUD3DXMATRIX@@@Z"
+name = "c_D3DXVec3Transform_YGPAUD3DXVECTOR4_PAU1_PBUD3DXVECTOR3_PBUD3DXMATRIX_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:41:50+00:00"
+
+["GOLDDETL.0x005cb86a"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb86a"
+name = "d3dx8_sections_005cb86a"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:42:17+00:00"
+
+[["GOLDDETL.0x005cb86a".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 98
+name = ".text"
+
+["GOLDDETL.0x005cb877"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb877"
+name = "d3dx8_sections_005cb877"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:42:34+00:00"
+
+[["GOLDDETL.0x005cb877".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 100
+name = ".text"
+
+["GOLDDETL.0x005cb87d"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb87d"
+name = "d3dx8_sections_005cb87d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:42:50+00:00"
+
+[["GOLDDETL.0x005cb87d".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 106
+name = ".text"
+
+["GOLDDETL.0x005cb88a"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb88a"
+name = "d3dx8_sections_005cb88a"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:43:05+00:00"
+
+[["GOLDDETL.0x005cb88a".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 110
+name = ".text"
+
+["GOLDDETL.0x005cb8f6"]
+size = 17
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Project@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@PBUD3DXMATRIX@@33@Z"
+name = "init_D3DXVec3Project_YGPAUD3DXVECTOR3_PAU1_PBU1_PBU_D3DVIEWPORT8_PBUD3DXMATRIX_33_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:43:57+00:00"
+
+["GOLDDETL.0x005cb907"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb907"
+name = "d3dx8_sections_005cb907"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:44:17+00:00"
+
+[["GOLDDETL.0x005cb907".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 118
+name = ".text"
+
+["GOLDDETL.0x005cb90d"]
+size = 17
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3Unproject@@YGPAUD3DXVECTOR3@@PAU1@PBU1@PBU_D3DVIEWPORT8@@PBUD3DXMATRIX@@33@Z"
+name = "init_D3DXVec3Unproject_YGPAUD3DXVECTOR3_PAU1_PBU1_PBU_D3DVIEWPORT8_PBUD3DXMATRIX_33_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:44:34+00:00"
+
+["GOLDDETL.0x005cb91e"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cb91e"
+name = "d3dx8_sections_005cb91e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:44:56+00:00"
+
+[["GOLDDETL.0x005cb91e".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 128
+name = ".text"
+
+["GOLDDETL.0x005cbe76"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cbe76"
+name = "d3dx8_sections_005cbe76"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:46:52+00:00"
+
+[["GOLDDETL.0x005cbe76".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 180
+name = ".text"
+
+["GOLDDETL.0x00611245"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__ld12tod"
+name = "_ld12tod"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:52:42+00:00"
+
+["GOLDDETL.0x0061125b"]
+size = 22
+file = "src/library_libcmt.h"
+symbol = "__ld12tof"
+name = "_ld12tof"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:52:53+00:00"
+
+["GOLDDETL.0x00611271"]
+size = 45
+file = "src/library_libcmt.h"
+symbol = "__atodbl"
+name = "_atodbl"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:53:11+00:00"
+
+["GOLDDETL.0x0061129e"]
+size = 45
+file = "src/library_libcmt.h"
+symbol = "__atoflt"
+name = "_atoflt"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:53:23+00:00"
+
+["GOLDDETL.0x006070cb"]
+size = 47
+file = "src/library_libcmt.h"
+symbol = "_fwrite"
+name = "fwrite"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:54:39+00:00"
+
+["GOLDDETL.0x005ccc3f"]
+size = 17
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ccc3f"
+name = "d3dx8_sections_005ccc3f"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:58:16+00:00"
+
+[["GOLDDETL.0x005ccc3f".library_sections]]
+offset = 0
+size = 17
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 266
+name = ".text"
+
+["GOLDDETL.0x005cd71e"]
+size = 17
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005cd71e"
+name = "d3dx8_sections_005cd71e"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T05:59:30+00:00"
+
+[["GOLDDETL.0x005cd71e".library_sections]]
+offset = 0
+size = 17
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 406
+name = ".text"
+
+["GOLDDETL.0x005ce147"]
+size = 185
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec4Normalize@@YGPAUD3DXVECTOR4@@PAU1@PBU1@@Z"
+name = "c_D3DXVec4Normalize_YGPAUD3DXVECTOR4_PAU1_PBU1_Z"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:03:57+00:00"
+
+["GOLDTL.0x005eaf15"]
+size = 174
+updated_by = "rehome"
+updated_at = "2026-12-19T06:07:16+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3Hermite@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "c_D3DXVec3Hermite_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eaf15".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eaf15 unique whole-body match of d3dxmath.obj c_D3DXVec3Hermite after extent repair to 174; g_D3DXFastTableC slot 0x6ad720+0xc4 holds this VA"
+changed_at = "2026-12-19T06:07:16.438247+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaf15".binding_history.previous]
+size = 174
+
+["GOLDTL.0x005eaf15".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3Hermite@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "c_D3DXVec3Hermite_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eafc3"]
+size = 7
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eafc3"
+name = "d3dx8_sections_005eafc3"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:07:55+00:00"
+
+[["GOLDTL.0x005eafc3".library_sections]]
+offset = 0
+size = 7
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 64
+name = ".text"
+
+["GOLDTL.0x005eafca"]
+size = 42
+updated_by = "rehome"
+updated_at = "2026-12-19T06:08:23+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eafca".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eafca masked-matches seven 42-byte D3DX init aliases; fast-table slot 0x6ad638+0xc8 holds 0x5eafca and d3dxmath.obj section 66 addend is 0xc8 for init_D3DXVec3CatmullRom"
+changed_at = "2026-12-19T06:08:23.923559+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eafca".binding_history.previous]
+size = 42
+
+["GOLDTL.0x005eafca".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?init_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "init_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eaff4"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaff4"
+name = "d3dx8_sections_005eaff4"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:09:34+00:00"
+
+[["GOLDTL.0x005eaff4".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 68
+name = ".text"
+
+["GOLDTL.0x005eaffa"]
+size = 209
+updated_by = "rehome"
+updated_at = "2026-12-19T06:10:18+00:00"
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "c_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+[["GOLDTL.0x005eaffa".binding_history]]
+action = "rebind"
+reason = "GOLDTL 0x5eaffa unique whole-body match of d3dxmath.obj c_D3DXVec3CatmullRom after extent repair to 209; g_D3DXFastTableC slot 0x6ad720+0xc8 holds this VA"
+changed_at = "2026-12-19T06:10:18.870725+00:00"
+counterpart_va = 0
+
+["GOLDTL.0x005eaffa".binding_history.previous]
+size = 209
+
+["GOLDTL.0x005eaffa".binding_history.replacement]
+file = "src/library_d3dx8.h"
+symbol = "?c_D3DXVec3CatmullRom@@YGPAUD3DXVECTOR3@@PAU1@PBU1@111M@Z"
+name = "c_D3DXVec3CatmullRom_YGPAUD3DXVECTOR3_PAU1_PBU1_111M_Z"
+kind = "LIBRARY"
+
+["GOLDTL.0x005eb0cb"]
+size = 7
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb0cb"
+name = "d3dx8_sections_005eb0cb"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:11:25+00:00"
+
+[["GOLDTL.0x005eb0cb".library_sections]]
+offset = 0
+size = 7
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 72
+name = ".text"
+
+["GOLDTL.0x005eb0d2"]
+size = 7
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb0d2"
+name = "d3dx8_sections_005eb0d2"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:11:50+00:00"
+
+[["GOLDTL.0x005eb0d2".library_sections]]
+offset = 0
+size = 7
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 74
+name = ".text"
+
+["GOLDTL.0x005eb17a"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb17a"
+name = "d3dx8_sections_005eb17a"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:14:55+00:00"
+
+[["GOLDTL.0x005eb17a".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 92
+name = ".text"
+
+["GOLDTL.0x005eb187"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb187"
+name = "d3dx8_sections_005eb187"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:15:17+00:00"
+
+[["GOLDTL.0x005eb187".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 94
+name = ".text"
+
+["GOLDTL.0x005ead57"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005ead57"
+name = "d3dx8_sections_005ead57"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:16:24+00:00"
+
+[["GOLDTL.0x005ead57".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 24
+name = ".text"
+
+["GOLDTL.0x005edc9d"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edc9d"
+name = "d3dx8_sections_005edc9d"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:17:06+00:00"
+
+[["GOLDTL.0x005edc9d".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 402
+name = ".text"
+
+["GOLDTL.0x005edd40"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005edd40"
+name = "d3dx8_sections_005edd40"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:17:48+00:00"
+
+[["GOLDTL.0x005edd40".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 412
+name = ".text"
+
+["GOLDTL.0x005eae84"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eae84"
+name = "d3dx8_sections_005eae84"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:18:37+00:00"
+
+[["GOLDTL.0x005eae84".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 38
+name = ".text"
+
+["GOLDTL.0x005eae91"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eae91"
+name = "d3dx8_sections_005eae91"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:18:53+00:00"
+
+[["GOLDTL.0x005eae91".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 40
+name = ".text"
+
+["GOLDTL.0x005eae97"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eae97"
+name = "d3dx8_sections_005eae97"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:19:23+00:00"
+
+[["GOLDTL.0x005eae97".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 42
+name = ".text"
+
+["GOLDTL.0x005eaea4"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaea4"
+name = "d3dx8_sections_005eaea4"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:19:42+00:00"
+
+[["GOLDTL.0x005eaea4".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 44
+name = ".text"
+
+["GOLDTL.0x005eaeaa"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeaa"
+name = "d3dx8_sections_005eaeaa"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:19:59+00:00"
+
+[["GOLDTL.0x005eaeaa".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 46
+name = ".text"
+
+["GOLDTL.0x005eaeb7"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaeb7"
+name = "d3dx8_sections_005eaeb7"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:20:15+00:00"
+
+[["GOLDTL.0x005eaeb7".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 48
+name = ".text"
+
+["GOLDTL.0x005eaebd"]
+size = 13
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaebd"
+name = "d3dx8_sections_005eaebd"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:20:34+00:00"
+
+[["GOLDTL.0x005eaebd".library_sections]]
+offset = 0
+size = 13
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 50
+name = ".text"
+
+["GOLDTL.0x005eaf04"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eaf04"
+name = "d3dx8_sections_005eaf04"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:22:41+00:00"
+
+[["GOLDTL.0x005eaf04".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 58
+name = ".text"
+
+["GOLDTL.0x005eaf0a"]
+size = 11
+file = "src/library_d3dx8.h"
+symbol = "_atan2f"
+name = "atan2f"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:23:00+00:00"
+
+["GOLDTL.0x005eb602"]
+size = 6
+file = "src/library_d3dx8.h"
+symbol = "d3dx8_sections_005eb602"
+name = "d3dx8_sections_005eb602"
+kind = "LIBRARY"
+updated_by = "match"
+updated_at = "2026-12-19T06:23:42+00:00"
+
+[["GOLDTL.0x005eb602".library_sections]]
+offset = 0
+size = 6
+object = "d3dx8.lib:obj\\i386\\d3dxmath.obj"
+section = 154
+name = ".text"

@@ -103822,8 +103822,31 @@
   },
   {
     "va": 6204717,
-    "size": 48,
-    "name": "fcn.005ead2d"
+    "size": 42,
+    "name": "fcn.005ead2d",
+    "extent_history": [
+      {
+        "old_size": 48,
+        "new_size": 42,
+        "reason": "GOLDTL 0x5ead2d masked bytes equal d3dxmath.obj section 22 init_D3DXVec2CatmullRom size 42; fast-table slot 0x6ad638+0xbc holds this VA and the following 6 bytes are the public thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:15:50.355418+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6204759,
+    "size": 6,
+    "name": "fcn.005ead57",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5ead57 is the 6-byte public thunk ff25 through g_D3DXFastTable+0xbc, immediately after init_D3DXVec2CatmullRom and before 0x5ead5d",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:16:13.561529+00:00"
+      }
+    ]
   },
   {
     "va": 6204765,
@@ -103837,7 +103860,7 @@
   },
   {
     "va": 6204993,
-    "size": 212,
+    "size": 67,
     "name": "fcn.005eae41",
     "extent_history": [
       {
@@ -104144,12 +104167,187 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 212,
+        "new_size": 67,
+        "reason": "GOLDTL 0x5eae41 bytes equal d3dxmath.obj section 36 c_D3DXVec2BaryCentric size 67 with no relocations; g_D3DXFastTableC slot 0x6ad720+0xc0 holds this VA and the following bytes are a 13-byte init thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:18:06.725369+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205060,
+    "size": 13,
+    "name": "fcn.005eae84",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "GOLDTL 0x5eae84 masked bytes equal d3dxmath.obj section 38 init_D3DXVec2Transform size 13; call target 0x613478 is _D3DXCpuOptimizations@4 and fast-table slot 0x6ad638+0x00 holds 0x5eae84",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:18:26.649873+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205073,
+    "size": 6,
+    "name": "fcn.005eae91",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eae91 is the 6-byte public thunk ff25 through g_D3DXFastTable+0x00, immediately after init_D3DXVec2Transform",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:18:43.968549+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205079,
+    "size": 13,
+    "name": "fcn.005eae97",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "GOLDTL 0x5eae97 masked bytes equal d3dxmath.obj section 42 init_D3DXVec2TransformCoord size 13; fast-table slot 0x6ad638+0x24 holds 0x5eae97",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:19:12.054195+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205092,
+    "size": 6,
+    "name": "fcn.005eaea4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eaea4 is the 6-byte public thunk ff25 through g_D3DXFastTable+0x24, immediately after init_D3DXVec2TransformCoord",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:19:31.871892+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205098,
+    "size": 13,
+    "name": "fcn.005eaeaa",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "GOLDTL 0x5eaeaa masked bytes equal d3dxmath.obj section 46 init_D3DXVec2TransformNormal size 13; fast-table slot 0x6ad638+0x14 holds 0x5eaeaa",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:19:48.820669+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205111,
+    "size": 6,
+    "name": "fcn.005eaeb7",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eaeb7 is the 6-byte public thunk ff25 through g_D3DXFastTable+0x14, immediately after init_D3DXVec2TransformNormal",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:20:04.532691+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205117,
+    "size": 13,
+    "name": "fcn.005eaebd",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "GOLDTL 0x5eaebd masked bytes equal d3dxmath.obj section 50 init_D3DXVec3Normalize size 13; fast-table slot 0x6ad638+0x1c holds 0x5eaebd",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:20:23.622741+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205130,
+    "size": 6,
+    "name": "fcn.005eaeca",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eaeca is the 6-byte public thunk ff25 through g_D3DXFastTable+0x1c, immediately after init_D3DXVec3Normalize",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:20:41.236028+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205136,
+    "size": 10,
+    "name": "fcn.005eaed0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 10,
+        "reason": "GOLDTL 0x5eaed0 masked bytes equal d3dxmath.obj section 54 _acosf size 10; the body calls GOLDTL __CIacos at 0x64f6f0 and sits between the Vec3Normalize thunk and init_D3DXVec3Hermite",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:21:54.208027+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205146,
+    "size": 42,
+    "name": "fcn.005eaeda",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "GOLDTL 0x5eaeda masked bytes equal d3dxmath.obj section 56 init_D3DXVec3Hermite size 42; fast-table slot 0x6ad638+0xc4 holds this VA and the following 6 bytes are the public thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:22:12.928210+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205188,
+    "size": 6,
+    "name": "fcn.005eaf04",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eaf04 is the 6-byte public thunk ff25 through g_D3DXFastTable+0xc4, immediately after init_D3DXVec3Hermite",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:22:30.469459+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205194,
+    "size": 11,
+    "name": "fcn.005eaf0a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 11,
+        "reason": "GOLDTL 0x5eaf0a bytes d9442404d9442408d9f3c3 equal d3dxmath.obj section 60 _atan2f size 11 and sit between the Vec3Hermite thunk and c_D3DXVec3Hermite",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:22:51.587432+00:00"
       }
     ]
   },
   {
     "va": 6205205,
-    "size": 228,
+    "size": 174,
     "name": "fcn.005eaf15",
     "extent_history": [
       {
@@ -104158,12 +104356,61 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 228,
+        "new_size": 174,
+        "reason": "GOLDTL 0x5eaf15 inventory size 228 merges later bodies; 174 bytes masked-match d3dxmath.obj section 62 c_D3DXVec3Hermite, and g_D3DXFastTableC slot 0x6ad720+0xc4 holds 0x5eaf15",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:07:03.445895+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205379,
+    "size": 7,
+    "name": "fcn.005eafc3",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "GOLDTL 0x5eafc3 is the 7-byte d3dxmath.obj _fabsf body immediately after c_D3DXVec3Hermite; native bytes d9442404d9e1c3 equal section 64",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:07:39.351239+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205386,
+    "size": 42,
+    "name": "fcn.005eafca",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "GOLDTL 0x5eafca is the 42-byte d3dxmath.obj section 66 init_D3DXVec3CatmullRom; masked bytes match, fast-table slot 0x6ad638+0xc8 holds 0x5eafca, and the public thunk starts at 0x5eaff4",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:08:09.723213+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205428,
+    "size": 6,
+    "name": "fcn.005eaff4",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eaff4 is the 6-byte public thunk ff25 through g_D3DXFastTable+0xc8, immediately after init_D3DXVec3CatmullRom and before the c_ body at 0x5eaffa",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:08:39.846754+00:00"
       }
     ]
   },
   {
     "va": 6205434,
-    "size": 279,
+    "size": 209,
     "name": "fcn.005eaffa",
     "extent_history": [
       {
@@ -104172,12 +104419,75 @@
         "reason": "d3dx8.lib (DirectX 8 SDK) objects placed in the GoldTL band by masked exact byte match of each code section; extents follow the object's function boundaries, edited extents keep previously covered code (.scratch/libcov/place_band.py, plan.py)",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-11-21T13:10:46.671204+00:00"
+      },
+      {
+        "old_size": 279,
+        "new_size": 209,
+        "reason": "GOLDTL 0x5eaffa masked bytes equal d3dxmath.obj section 70 c_D3DXVec3CatmullRom size 209 and ret 18h; g_D3DXFastTableC slot 0x6ad720+0xc8 holds 0x5eaffa; the following bytes are _sinf",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:10:02.904268+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205643,
+    "size": 7,
+    "name": "fcn.005eb0cb",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "GOLDTL 0x5eb0cb bytes d9442404d9fec3 equal d3dxmath.obj section 72 _sinf size 7 and sit between c_D3DXVec3CatmullRom and _sqrtf",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:10:41.498330+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205650,
+    "size": 7,
+    "name": "fcn.005eb0d2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 7,
+        "reason": "GOLDTL 0x5eb0d2 bytes d9442404d9fac3 equal d3dxmath.obj section 74 _sqrtf size 7 and sit between _sinf and init_D3DXVec3BaryCentric",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:11:34.944804+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205657,
+    "size": 47,
+    "name": "fcn.005eb0d9",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 47,
+        "reason": "GOLDTL 0x5eb0d9 masked bytes equal d3dxmath.obj section 76 init_D3DXVec3BaryCentric size 47; call target 0x613478 is _D3DXCpuOptimizations@4 and fast-table slot 0x6ad638+0xcc holds 0x5eb0d9",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:12:12.388022+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205704,
+    "size": 6,
+    "name": "fcn.005eb108",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eb108 is the 6-byte public thunk ff25 through g_D3DXFastTable+0xcc, after init_D3DXVec3BaryCentric and before the 3-byte align pad at 0x5eb10e",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:12:38.027877+00:00"
       }
     ]
   },
   {
     "va": 6205713,
-    "size": 124,
+    "size": 93,
     "name": "fcn.005eb111",
     "extent_history": [
       {
@@ -104193,6 +104503,41 @@
         "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-17T09:39:09.354175+00:00"
+      },
+      {
+        "old_size": 124,
+        "new_size": 93,
+        "reason": "GOLDTL 0x5eb111 bytes equal d3dxmath.obj section 82 c_D3DXVec3BaryCentric size 93 with no relocations; g_D3DXFastTableC slot 0x6ad720+0xcc holds this VA and the following bytes are four 8bc1c3 constructors",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:13:52.571283+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205818,
+    "size": 13,
+    "name": "fcn.005eb17a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "GOLDTL 0x5eb17a masked bytes equal d3dxmath.obj section 92 init_D3DXVec3Transform size 13; call target 0x613478 is _D3DXCpuOptimizations@4 and fast-table slot 0x6ad638+0x04 holds 0x5eb17a",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:14:41.761869+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6205831,
+    "size": 6,
+    "name": "fcn.005eb187",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eb187 is the 6-byte public thunk ff25 through g_D3DXFastTable+0x04, immediately after init_D3DXVec3Transform and before 0x5eb18d",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:15:04.811325+00:00"
       }
     ]
   },
@@ -104565,8 +104910,31 @@
   },
   {
     "va": 6206936,
-    "size": 48,
-    "name": "fcn.005eb5d8"
+    "size": 42,
+    "name": "fcn.005eb5d8",
+    "extent_history": [
+      {
+        "old_size": 48,
+        "new_size": 42,
+        "reason": "GOLDTL 0x5eb5d8 masked bytes equal d3dxmath.obj section 152 init_D3DXVec4CatmullRom size 42; fast-table slot 0x6ad638+0xd4 holds this VA and the following 6 bytes are the public thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:23:10.446439+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6206978,
+    "size": 6,
+    "name": "fcn.005eb602",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5eb602 is the 6-byte public thunk ff25 through g_D3DXFastTable+0xd4, immediately after init_D3DXVec4CatmullRom and before 0x5eb608",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:23:30.820061+00:00"
+      }
+    ]
   },
   {
     "va": 6206984,
@@ -105061,7 +105429,7 @@
   },
   {
     "va": 6211058,
-    "size": 162,
+    "size": 124,
     "name": "fcn.005ec5f2",
     "extent_history": [
       {
@@ -105077,6 +105445,13 @@
         "reason": "Each extent ended one byte short, inside its own final instruction: the uncovered byte is the 0x00 high byte of the closing jmp dword ptr [0x6ad6xx] (ff 25 xx d6 6a 00, the D3DX8 g_D3DXFastTable dispatch tail) or of ret imm16 (c2 nn 00). Extending by one byte ends each owner at its instruction boundary, which is where the next inventory function starts (.scratch/nofn_fix.py).",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-12-17T09:39:09.354175+00:00"
+      },
+      {
+        "old_size": 162,
+        "new_size": 124,
+        "reason": "GOLDTL 0x5ec5f2 inventory size 162 overruns the next init at 0x5ec66e; the first 124 bytes masked-match d3dxmath.obj section 248 c_D3DXMatrixRotationZ, and g_D3DXFastTableC slot 0x6ad720+0x80 holds 0x5ec5f2",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:05:20.509810+00:00"
       }
     ]
   },
@@ -105841,8 +106216,31 @@
   },
   {
     "va": 6216819,
-    "size": 48,
-    "name": "fcn.005edc73"
+    "size": 42,
+    "name": "fcn.005edc73",
+    "extent_history": [
+      {
+        "old_size": 48,
+        "new_size": 42,
+        "reason": "GOLDTL 0x5edc73 masked bytes equal d3dxmath.obj section 400 init_D3DXQuaternionSquad size 42; fast-table slot 0x6ad638+0xac holds this VA and the following 6 bytes are the public thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:16:35.555870+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6216861,
+    "size": 6,
+    "name": "fcn.005edc9d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5edc9d is the 6-byte public thunk ff25 through g_D3DXFastTable+0xac, immediately after init_D3DXQuaternionSquad and before 0x5edca3",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:16:55.515652+00:00"
+      }
+    ]
   },
   {
     "va": 6216867,
@@ -105893,8 +106291,31 @@
   },
   {
     "va": 6216977,
-    "size": 53,
-    "name": "fcn.005edd11"
+    "size": 47,
+    "name": "fcn.005edd11",
+    "extent_history": [
+      {
+        "old_size": 53,
+        "new_size": 47,
+        "reason": "GOLDTL 0x5edd11 masked bytes equal d3dxmath.obj section 410 init_D3DXQuaternionBaryCentric size 47; fast-table slot 0x6ad638+0x90 holds this VA and the following 6 bytes are the public thunk",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:17:19.881220+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6217024,
+    "size": 6,
+    "name": "fcn.005edd40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "GOLDTL 0x5edd40 is the 6-byte public thunk ff25 through g_D3DXFastTable+0x90, immediately after init_D3DXQuaternionBaryCentric and before 0x5edd46",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-19T06:17:39.121681+00:00"
+      }
+    ]
   },
   {
     "va": 6217030,

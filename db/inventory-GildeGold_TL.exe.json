@@ -27119,8 +27119,45 @@
   },
   {
     "va": 6075132,
-    "size": 83,
-    "name": "fcn.005cb2fc"
+    "size": 45,
+    "name": "fcn.005cb2fc",
+    "extent_history": [
+      {
+        "old_size": 83,
+        "new_size": 45,
+        "reason": "GOLDDETL body matches GOLDTL WithinEpsilon: 45 bytes ending at ret 0x5cb323/0x5cb328; inventory 83 merged the following CPU-dispatch thunk and stdcall wrapper",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:32:02.917975+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6075177,
+    "size": 13,
+    "name": "fcn.005cb329",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "13-byte stdcall thunk after WithinEpsilon ret; GOLDTL twin 0x5eac5c size 13",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:32:08.248372+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6075190,
+    "size": 42,
+    "name": "fcn.005cb336",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 42,
+        "reason": "42-byte stdcall wrapper ending ret 0x18 at 0x5cb35d, immediately before LIBRARY c_D3DXVec2Hermite at 0x5cb360",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:32:08.903038+00:00"
+      }
+    ]
   },
   {
     "va": 6075232,
@@ -27191,7 +27228,7 @@
   },
   {
     "va": 6075979,
-    "size": 7,
+    "size": 42,
     "name": "fcn.005cb64b",
     "extent_history": [
       {
@@ -27200,6 +27237,13 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:04:49.894208+00:00"
+      },
+      {
+        "old_size": 7,
+        "new_size": 42,
+        "reason": "Inventory 0x5cb64b size 7 is stale; the stdcall body runs to ret 0x18 at 0x5cb672 and the next inventory row starts at 0x5cb675. Call operand [0x657208] is g_D3DXFastTable+0xc8",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:43:21.780256+00:00"
       }
     ]
   },
@@ -27215,13 +27259,101 @@
   },
   {
     "va": 6076277,
-    "size": 118,
-    "name": "fcn.005cb775"
+    "size": 93,
+    "name": "fcn.005cb775",
+    "extent_history": [
+      {
+        "old_size": 118,
+        "new_size": 93,
+        "reason": "Inventory 0x5cb775 size 118 runs past the ret 0x18 at 0x5cb7cf; the next code is the 13-byte init thunk at 0x5cb7d2 (push 1; call 0x5da00a; jmp [0x657144]). d3dxmath.obj has one 93-byte body, ?c_D3DXVec3BaryCentric@@YGPAUD3DXVECTOR3@@PAU1@PBU1@11MM@Z",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:40:06.927304+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076370,
+    "size": 13,
+    "name": "fcn.005cb7d2",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Gap after repaired 0x5cb775 ends at 0x5cb7d2: 13-byte thunk push 1; call 0x5da00a; jmp [0x657144], the g_D3DXFastTable+4 slot whose table entry is this VA",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:40:43.293995+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076383,
+    "size": 139,
+    "name": "fcn.005cb7df",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 139,
+        "reason": "Uninventoried body at 0x5cb7df ends with leave; ret 0xc at 0x5cb867; next code is the 13-byte thunk at 0x5cb86a. g_D3DXFastTable+0xec holds 0x5cb7df, the c_ slot paired with init_D3DXVec3Transform",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:41:43.555939+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076522,
+    "size": 13,
+    "name": "fcn.005cb86a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Uninventoried 13-byte thunk at 0x5cb86a: push 1; call 0x5da00a; jmp [0x657168], g_D3DXFastTable+0x28, table entry equals this VA",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:42:01.254796+00:00"
+      }
+    ]
   },
   {
     "va": 6076535,
-    "size": 19,
-    "name": "fcn.005cb877"
+    "size": 6,
+    "name": "fcn.005cb877",
+    "extent_history": [
+      {
+        "old_size": 19,
+        "new_size": 6,
+        "reason": "Inventory 0x5cb877 size 19 merges a 6-byte jmp [0x657168] public thunk and the following 13-byte init thunk at 0x5cb87d",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:42:24.531394+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076541,
+    "size": 13,
+    "name": "fcn.005cb87d",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Uninventoried 13-byte thunk at 0x5cb87d after split of 0x5cb877: push 1; call 0x5da00a; jmp [0x657158], g_D3DXFastTable+0x18",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:42:40.969736+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076554,
+    "size": 6,
+    "name": "fcn.005cb88a",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Uninventoried 6-byte thunk at 0x5cb88a: jmp [0x657158], g_D3DXFastTable+0x18, between adopted 0x5cb87d and inventory 0x5cb890",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:42:55.881989+00:00"
+      }
+    ]
   },
   {
     "va": 6076560,
@@ -27234,9 +27366,46 @@
     "name": "fcn.005cb8f6"
   },
   {
+    "va": 6076679,
+    "size": 6,
+    "name": "fcn.005cb907",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Uninventoried 6-byte thunk at 0x5cb907: jmp [0x657178], g_D3DXFastTable+0x38, immediately after init_D3DXVec3Project at 0x5cb8f6",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:44:06.086509+00:00"
+      }
+    ]
+  },
+  {
     "va": 6076685,
-    "size": 30,
-    "name": "fcn.005cb90d"
+    "size": 17,
+    "name": "fcn.005cb90d",
+    "extent_history": [
+      {
+        "old_size": 30,
+        "new_size": 17,
+        "reason": "Inventory 0x5cb90d size 30 merges a 17-byte init thunk ending in jmp [0x65717c] and the following 13-byte thunk at 0x5cb91e",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:44:26.031079+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6076702,
+    "size": 13,
+    "name": "fcn.005cb91e",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 13,
+        "reason": "Uninventoried 13-byte thunk at 0x5cb91e split from 0x5cb90d: push 1; call 0x5da00a; jmp [0x657180], g_D3DXFastTable+0x40",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:44:43.075527+00:00"
+      }
+    ]
   },
   {
     "va": 6076715,
@@ -27372,6 +27541,20 @@
         "reason": "German d3dx8 band inventory extent held several functions; `rebrew library presence` over the extracted d3dx8.lib objects places each stock function body at its own start (plan .scratch/de/r9/presence_plan.py); remaining non-fill bytes keep their own extents",
         "binary_hash": "4e5545c7e24460ad75f8f0c135d5121dd85dd7ec511f212838840090e06efc69",
         "changed_at": "2026-12-06T23:07:07.574053+00:00"
+      }
+    ]
+  },
+  {
+    "va": 6078070,
+    "size": 6,
+    "name": "fcn.005cbe76",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 6,
+        "reason": "Uninventoried 6-byte thunk at 0x5cbe76: jmp [0x65714c], g_D3DXFastTable+0xc, immediately after the MatrixMultiply init thunk at 0x5cbe69",
+        "binary_hash": "cd40c06ee82db8e240a32d50f24481dfa980594a6faebd5c55989ef08cb2f6d0",
+        "changed_at": "2026-12-19T05:46:41.695828+00:00"
       }
     ]
   },
