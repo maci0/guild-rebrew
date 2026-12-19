@@ -41604,3 +41604,17 @@ Rebuilt the pinned VC6 images from toolchain release v1.21.0 in AMD64 Podman. Al
 - 2026-12-19. gm_HandleHausbau (GoldTL 0x5744c0) remapped: NEAR 3938/3976, savedContext spill [esp+0x18] vs native [esp+0x1c]. FRAME_OWNERS wants stage_count/nearest and candidate/command_id shared; prescribed unions collapse to 395. Decl reorder inert. Decision owner: maintainer.
 
 - 2026-12-19. d2_ChooseCharacterModel (GoldTL 0x53b6b0, GoldDETL 0x522eb0): copy destination is `d2_MenuPlayerSetup + 0x55` (not a raw absolute); remove the redundant post-loop NUL store. Match 3568/3785 -> 3662/3766 (DETL 3663/3766). Residual +7 bytes: the second `f_8c |= 8` after the flag `&=` emits load/or/store against native `or byte ptr [ebp+0x8c], 8` (the earlier `if (obj) f_8c |= 8` site already matches). GOLD keeps the cast form plus trailing NUL (3117/3812 unchanged). Decision owner: maintainer.
+
+## 2026-12-19 -- he_RunProduktion anzahl/letzte_zeit stack union
+
+Change: Shared the favor-worker count and last-time pointer in one stack word
+via `anzahl_oder_letzte_zeit` (native FRAME_OWNERS overlap). Renamed the action
+parameter from `e` to `action`. No macros.
+
+Reason: slot colouring; match rose 3677/3816 to 3703/3816 (GoldTL/GOLD) and
+3707/3816 (DETL); frame slots now match. Residual first fault is GetEntitySkill
+vs `arbeiter[0x1b4]` interleave before the x87 +0.5/mul.
+
+Evidence: `.scratch/prod-restored.json`, `.scratch/prod-twins.json`. Skill-split
+and ST0-reuse probes did not close +1649 (ST0-reuse dropped to 1825). Blockers
+updated on GoldTL/GOLD/DETL. Decision owner: reconstruction goal.
