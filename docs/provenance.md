@@ -41618,3 +41618,16 @@ vs `arbeiter[0x1b4]` interleave before the x87 +0.5/mul.
 Evidence: `.scratch/prod-restored.json`, `.scratch/prod-twins.json`. Skill-split
 and ST0-reuse probes did not close +1649 (ST0-reuse dropped to 1825). Blockers
 updated on GoldTL/GOLD/DETL. Decision owner: reconstruction goal.
+
+## 2026-12-19 -- ChooseCharacterModel local names
+
+Change: Renamed opaque locals in `d2_ChooseCharacterModel` (`id1`/`id2`/`id3` to
+`next_btn`/`prev_btn`/`confirm_btn`, `obj` to `character`, `view` to `gfx_script`,
+`dev` to `dummy_spieler`, `prev`/`count`/`count2` to `prev_idx`/`maenner_count`/
+`frauen_count`) and used the `f_8c` field form for both flag ors.
+
+Reason: gauntlet naming while probing the residual memory-or at the second
+`f_8c|=8`. Match unchanged (GoldTL 3662/3766, DETL 3663, GOLD 3117).
+
+Evidence: `.scratch/choose-fmt2.json`, `.scratch/choose-named.json`. Decision
+owner: reconstruction goal.

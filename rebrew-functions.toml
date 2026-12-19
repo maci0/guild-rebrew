@@ -702789,13 +702789,13 @@ symbol = "_d2_ChooseCharacterModel"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T02:10:08+00:00"
+updated_at = "2026-12-19T02:21:05+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 3662/3766 (was 3568/3785): copy to d2_MenuPlayerSetup+0x55 emits native index form; dropped redundant post-loop NUL. Residual +7: after flag &=, second f_8c|=8 is load/or/store vs native memory-or (first site at +0xced already memory-or). GOLD kept cast+trailing NUL (3117/3812). DETL 3663/3766."
+blocker = "SIZE 3662/3766: second f_8c|=8 is load/or/store after eax holds f_34 mask pointer; native memory-or. Field form, typed ch, guarded or, and or-before-mask probes held or dropped (3635). Do not climb."
 similarity = 99.735099
 
 ["GOLDTL.0x0053b6b0".verification]
-source_hash = "9a44622c68de431a413eaf3b83ea5998c5015c4056357803cbc866384f42dc41"
+source_hash = "9f52e727504bdae4695f27d7b5b62e0905c2df4c768eb198841063db9e8d7c78"
 reference_hash = "b12fbfc68ff3f86b2c0f0d4d8c74f33c2a7a9f2846d59946680e912ffe8f56ee"
 reference_size = "3759"
 headers_hash = "03e414a8481142968e0228dccd13eb821ce0883f8ccd17ce7f6d443019aa7821"
@@ -702806,7 +702806,7 @@ module = "GOLDTL"
 va = "0x53b6b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "f5858eafb65ec00da38c28129bdbe215f6af248efefe055c534db9cf8886e4af"
+input_hash = "417da20886a022b82bcfdabdc7af1d65a2a71ae151aefbe8e0b2b83ba60d49e3"
 aligned_pairs = 753
 target_instructions = 754
 candidate_instructions = 756
@@ -702814,7 +702814,7 @@ hunks = 1
 similarity = 99.735099
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T02:10:47+00:00"
+measured_at = "2026-12-19T02:21:11+00:00"
 
 [["GOLDTL.0x0053b6b0".status_history]]
 old_status = "STUB"
@@ -887756,7 +887756,7 @@ status = "SIZE_MISMATCH"
 similarity = 89.020381
 
 ["GOLD.0x00534ba0".verification]
-source_hash = "9a44622c68de431a413eaf3b83ea5998c5015c4056357803cbc866384f42dc41"
+source_hash = "9f52e727504bdae4695f27d7b5b62e0905c2df4c768eb198841063db9e8d7c78"
 reference_hash = "86a091ad5e01a721c0547c873b8325d443a7b7b29123e44a81860e221f1c6787"
 reference_size = "3768"
 headers_hash = "03e414a8481142968e0228dccd13eb821ce0883f8ccd17ce7f6d443019aa7821"
@@ -887767,7 +887767,7 @@ module = "GOLD"
 va = "0x534ba0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bfffdcefb1d435fa65d282fd85fffe04bfed3d75f576394f76e0e4afed31f21f"
+input_hash = "7a01c9204bfd42c0dd590fcd8f82e0525e3cb5159d14651bcb0323454ea208ea"
 aligned_pairs = 677
 target_instructions = 757
 candidate_instructions = 764
@@ -887775,7 +887775,7 @@ hunks = 63
 similarity = 89.020381
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T02:10:51+00:00"
+measured_at = "2026-12-19T02:21:17+00:00"
 
 [["GOLD.0x00534ba0".binding_history]]
 action = "retire"
@@ -990744,7 +990744,7 @@ updated_at = "2026-12-19T02:10:12+00:00"
 blocker = "SIZE_MISMATCH 3663/3766: same MenuPlayerSetup+0x55 copy + no trailing NUL as GoldTL; residual f_8c|=8 load/or/store vs memory-or."
 
 ["GOLDDETL.0x00522eb0".verification]
-source_hash = "9a44622c68de431a413eaf3b83ea5998c5015c4056357803cbc866384f42dc41"
+source_hash = "9f52e727504bdae4695f27d7b5b62e0905c2df4c768eb198841063db9e8d7c78"
 reference_hash = "34ea1450e2e41676d83951ede8b0245c7e4f4bbd0a1f1ee534b23b1fc646e38f"
 reference_size = "3759"
 headers_hash = "03e414a8481142968e0228dccd13eb821ce0883f8ccd17ce7f6d443019aa7821"
@@ -990755,7 +990755,7 @@ module = "GOLDDETL"
 va = "0x522eb0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "09af4224bed4e4b9e8bcb3fe073b679462c00d44dc6b685f5763b738f6aef64f"
+input_hash = "252f3194454f5096c2301386f313f1c99cabbcb6469d2abb28b752b634333265"
 aligned_pairs = 753
 target_instructions = 754
 candidate_instructions = 756
@@ -990763,7 +990763,7 @@ hunks = 1
 similarity = 99.735099
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T02:10:55+00:00"
+measured_at = "2026-12-19T02:21:24+00:00"
 ["GOLDDETL.0x0052bfe0"]
 file = "src/Develop/Units/d2.v1/d2_ClearActionPopupSlots.c"
 name = "d2_ClearActionPopupSlots"
