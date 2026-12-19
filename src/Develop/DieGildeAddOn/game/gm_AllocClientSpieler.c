@@ -18,7 +18,7 @@ extern int gm_CurrentHumanFamilyCount;
 /* clang-format on */
 extern int g_773d68;
 
-unsigned short gm_RandomMod(int n);
+unsigned short gm_RandomMod(int anzahl);
 double gm_RandomFloat01(void);
 char* gm_LookupEntityRecordById(int id);
 short* gm_GetEntityTableEntry(char* rec);
@@ -27,10 +27,10 @@ void ch_AssignHeadIcon(char* rec);
 int gm_FindHeadIconIndex(char* name);
 void amt_InitRulerEntity(int type, int a, int b, char* rec);
 
-#define B(p, o) (*(unsigned char*) ((char*) (p) + (o)))
-#define W(p, o) (*(unsigned short*) ((char*) (p) + (o)))
-#define D(p, o) (*(int*) ((char*) (p) + (o)))
-#define F(p, o) (*(float*) ((char*) (p) + (o)))
+#define B(zeiger, o) (*(unsigned char*) ((char*) (zeiger) + (o)))
+#define W(zeiger, o) (*(unsigned short*) ((char*) (zeiger) + (o)))
+#define D(zeiger, o) (*(int*) ((char*) (zeiger) + (o)))
+#define F(zeiger, o) (*(float*) ((char*) (zeiger) + (o)))
 
 /* ADDRESS: GOLDTL 0x0050a7e0 */
 /* ADDRESS: GOLDDETL 0x004f5860 */
@@ -78,133 +78,133 @@ short gm_AllocClientSpieler(
 #define GM_ALLOC_VA_14A60D0 0x14a60d0
 #define GM_ALLOC_VA_14A62D8 0x14a62d8
 #endif
-	char work[0x400];
-	int iv;
-	int best_father;
-	int best_mother;
-	int idx;
-	int cnt;
-	int rnd;
-	int n;
-	char* father;
-	int t;
-	char* slot;
-	char* mother;
-	char* p;
-	float weight;
+	char arbeits_buf[0x400];
+	int init_wert;
+	int bester_vater;
+	int beste_mutter;
+	int index;
+	int zaehler;
+	int zufall;
+	int anzahl;
+	char* vater;
+	int zwischen;
+	char* slot_zeiger;
+	char* mutter;
+	char* zeiger;
+	float gewicht;
 
-	for (idx = 0; idx < 0x300; idx++) {
-		if (W((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 0) == 0xffff) {
+	for (index = 0; index < 0x300; index++) {
+		if (W((char*) GM_ALLOC_VA_7F4CA0 + index * 0x21c, 0) == 0xffff) {
 			break;
 		}
 	}
-	if (idx == 0x300) {
-		for (idx = 0; idx < 0x300; idx++) {
-			if (B((char*) GM_ALLOC_VA_7F4CA2 + idx * 0x21c, 0) == 0xf) {
+	if (index == 0x300) {
+		for (index = 0; index < 0x300; index++) {
+			if (B((char*) GM_ALLOC_VA_7F4CA2 + index * 0x21c, 0) == 0xf) {
 				break;
 			}
 		}
 	}
-	if (B((char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c, 2) == 0xf) {
+	if (B((char*) GM_ALLOC_VA_7F4CA0 + index * 0x21c, 2) == 0xf) {
 		(gm_EntityCount)--;
 	}
-	if (idx == 0x300) {
+	if (index == 0x300) {
 		return -1;
 	}
-	slot = (char*) GM_ALLOC_VA_7F4CA0 + idx * 0x21c;
-	memset(slot, 0, 0x21c);
-	D(slot, 4) = -1;
-	W(slot, 0) = 0xffff;
-	for (n = 0; n < 8; n++) {
-		D(slot, 0x5c + n * 4) = -1;
+	slot_zeiger = (char*) GM_ALLOC_VA_7F4CA0 + index * 0x21c;
+	memset(slot_zeiger, 0, 0x21c);
+	D(slot_zeiger, 4) = -1;
+	W(slot_zeiger, 0) = 0xffff;
+	for (anzahl = 0; anzahl < 8; anzahl++) {
+		D(slot_zeiger, 0x5c + anzahl * 4) = -1;
 	}
 	(gm_EntityCount)++;
-	W(slot, 0) = idx;
-	B(slot, 2) = type;
-	D(slot, 0x170) = 0;
-	D(slot, 0x16c) = 0;
-	D(slot, 0x1f0) = 0;
-	D(slot, 0x210) = -1;
-	B(slot, 0x215) = 0;
-	B(slot, 0x216) = 0;
-	B(slot, 0x217) = 0;
-	B(slot, 0x218) = 1;
-	sprintf(work, (char*) GM_ALLOC_VA_6999FC, gm_NextEntityId, type);
-	D(slot, 4) = gm_NextEntityId;
+	W(slot_zeiger, 0) = index;
+	B(slot_zeiger, 2) = type;
+	D(slot_zeiger, 0x170) = 0;
+	D(slot_zeiger, 0x16c) = 0;
+	D(slot_zeiger, 0x1f0) = 0;
+	D(slot_zeiger, 0x210) = -1;
+	B(slot_zeiger, 0x215) = 0;
+	B(slot_zeiger, 0x216) = 0;
+	B(slot_zeiger, 0x217) = 0;
+	B(slot_zeiger, 0x218) = 1;
+	sprintf(arbeits_buf, (char*) GM_ALLOC_VA_6999FC, gm_NextEntityId, type);
+	D(slot_zeiger, 4) = gm_NextEntityId;
 	(gm_NextEntityId)++;
-	B(slot, 0x165) = arg7;
-	D(slot, 0x18c) = -1;
-	D(slot, 0x20c) = -1;
-	B(slot, 0x164) = arg6;
-	D(slot, 0x1e4) = 0x3f800000;
-	B(slot, 8) = 0x64;
-	W(slot, 0xa) = arg4;
-	B(slot, 0x166) = 0;
-	D(slot, 0x190) = 4;
-	B(slot, 0xd) = 1;
-	B(slot, 0x1f4) = 0;
-	D(slot, 0x194) = 0;
+	B(slot_zeiger, 0x165) = arg7;
+	D(slot_zeiger, 0x18c) = -1;
+	D(slot_zeiger, 0x20c) = -1;
+	B(slot_zeiger, 0x164) = arg6;
+	D(slot_zeiger, 0x1e4) = 0x3f800000;
+	B(slot_zeiger, 8) = 0x64;
+	W(slot_zeiger, 0xa) = arg4;
+	B(slot_zeiger, 0x166) = 0;
+	D(slot_zeiger, 0x190) = 4;
+	B(slot_zeiger, 0xd) = 1;
+	B(slot_zeiger, 0x1f4) = 0;
+	D(slot_zeiger, 0x194) = 0;
 	if (type == 3 || type == 0x10 || type == 0x13) {
-		D(slot, 0x1e8) = 1;
-		B(slot, 0xd) = 2;
+		D(slot_zeiger, 0x1e8) = 1;
+		B(slot_zeiger, 0xd) = 2;
 	}
 	if (type == 0x10) {
-		char* ent;
+		char* entity_zeiger;
 
-		ent = gm_PickUnusedPresetCharacter();
-		B(slot, 2) = 3;
-		if (ent != 0) {
-			rnd = gm_RandomMod(8) & 0xffff;
-			D(slot, 0x54) = 0x59a;
-			D(slot, 0x1f0) = ((PRESET_CHARACTER_VIEW*) ent)->f_0;
-			B(slot, 0x164) = ((PRESET_CHARACTER_VIEW*) ent)->f_d4;
-			B(slot, 9) = ((PRESET_CHARACTER_VIEW*) ent)->f_d5;
-			B(slot, 0xc) = ((PRESET_CHARACTER_VIEW*) ent)->f_d6;
-			strcpy(slot + 0x30, ent + 4);
-			strcpy(slot + 0x40, ent + 0x14);
-			strcpy(slot + 0x1f4, ent + 0xd7);
-			D(slot, 0x80) = ((PRESET_CHARACTER_VIEW*) ent)->f_24;
-			B(slot, 0x84) = ((PRESET_CHARACTER_VIEW*) ent)->f_28;
-			memcpy(slot + 0x88, ent + 0x2c, 0xa8);
-			F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
-			D(slot, 0x18c) = gm_FindHeadIconIndex(ent + 0xd7) + 0x639;
-			D(slot, 0x1c) = 0x447a0000;
-			W(slot, 0x50) = (unsigned short) g_773d68;
-			D(slot, 0x18) = D(slot, 0x1c);
+		entity_zeiger = gm_PickUnusedPresetCharacter();
+		B(slot_zeiger, 2) = 3;
+		if (entity_zeiger != 0) {
+			zufall = gm_RandomMod(8) & 0xffff;
+			D(slot_zeiger, 0x54) = 0x59a;
+			D(slot_zeiger, 0x1f0) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_0;
+			B(slot_zeiger, 0x164) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_d4;
+			B(slot_zeiger, 9) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_d5;
+			B(slot_zeiger, 0xc) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_d6;
+			strcpy(slot_zeiger + 0x30, entity_zeiger + 4);
+			strcpy(slot_zeiger + 0x40, entity_zeiger + 0x14);
+			strcpy(slot_zeiger + 0x1f4, entity_zeiger + 0xd7);
+			D(slot_zeiger, 0x80) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_24;
+			B(slot_zeiger, 0x84) = ((PRESET_CHARACTER_VIEW*) entity_zeiger)->f_28;
+			memcpy(slot_zeiger + 0x88, entity_zeiger + 0x2c, 0xa8);
+			F(slot_zeiger, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
+			D(slot_zeiger, 0x18c) = gm_FindHeadIconIndex(entity_zeiger + 0xd7) + 0x639;
+			D(slot_zeiger, 0x1c) = 0x447a0000;
+			W(slot_zeiger, 0x50) = (unsigned short) g_773d68;
+			D(slot_zeiger, 0x18) = D(slot_zeiger, 0x1c);
 			(g_773d68)++;
-			D(slot, 0x20) = 0x41400000;
-			F(slot, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
-			F(slot, 0x10) =
-				((double) (F(slot, 0x1c) * 0.33f) + (double) gm_RandomMod((F(slot, 0x1c) * 0.2)) -
-				 (double) (F(slot, 0x1c) * 0.1f));
-			if (rnd < 2) {
-				B(slot, 0x217) = 0x58;
+			D(slot_zeiger, 0x20) = 0x41400000;
+			F(slot_zeiger, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
+			F(slot_zeiger, 0x10) =
+				((double) (F(slot_zeiger, 0x1c) * 0.33f) + (double) gm_RandomMod((F(slot_zeiger, 0x1c) * 0.2)) -
+				 (double) (F(slot_zeiger, 0x1c) * 0.1f));
+			if (zufall < 2) {
+				B(slot_zeiger, 0x217) = 0x58;
 			}
-			else if (rnd < 4) {
-				B(slot, 0x217) = 0x5c;
+			else if (zufall < 4) {
+				B(slot_zeiger, 0x217) = 0x5c;
 			}
-			B(slot, 0x217) = rnd < 6 ? 0xc2 : 0x3c;
-			if ((float) W(slot, 0xa) > F(slot, 0x20)) {
-				float acc;
+			B(slot_zeiger, 0x217) = zufall < 6 ? 0xc2 : 0x3c;
+			if ((float) W(slot_zeiger, 0xa) > F(slot_zeiger, 0x20)) {
+				float akkumulator;
 				float decay;
 
-				acc = F(slot, 0x14);
-				decay = F(slot, 0x1c);
-				for (n = (int) ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
-					decay = decay - acc + acc / decay;
+				akkumulator = F(slot_zeiger, 0x14);
+				decay = F(slot_zeiger, 0x1c);
+				for (anzahl = (int) ((float) W(slot_zeiger, 0xa) - F(slot_zeiger, 0x20)); anzahl > 0; anzahl--) {
+					decay = decay - akkumulator + akkumulator / decay;
 				}
 				if (decay <= 1.0f) {
 					decay = 1.0f;
 				}
-				F(slot, 0x1c) = decay;
-				return W(slot, 0);
+				F(slot_zeiger, 0x1c) = decay;
+				return W(slot_zeiger, 0);
 			}
-			return W(slot, 0);
+			return W(slot_zeiger, 0);
 		}
 	}
-	if (B(slot, 2) == 0x15 || B(slot, 2) == 0x16) {
-		amt_InitRulerEntity(type & 0xff, mother_id, arg4, slot);
-		return W(slot, 0);
+	if (B(slot_zeiger, 2) == 0x15 || B(slot_zeiger, 2) == 0x16) {
+		amt_InitRulerEntity(type & 0xff, mother_id, arg4, slot_zeiger);
+		return W(slot_zeiger, 0);
 	}
 	if (location != 0) {
 		unsigned char* type_entry;
@@ -213,123 +213,126 @@ short gm_AllocClientSpieler(
 		if (*type_entry != 1) {
 			if (*type_entry > 3 && *type_entry < 0x17 && *type_entry != 0xa && *type_entry != 0xf &&
 				*type_entry != 0x11) {
-				D(slot, 0x16c) = (int) location;
+				D(slot_zeiger, 0x16c) = (int) location;
 			}
 		}
 		else {
-			D(slot, 0x170) = (int) location;
+			D(slot_zeiger, 0x170) = (int) location;
 		}
 	}
-	B(slot, 0xd) = B(slot, 0x166) != 0 ? 2 : 1;
+	B(slot_zeiger, 0xd) = B(slot_zeiger, 0x166) != 0 ? 2 : 1;
 	if (type != 6 && type != 7 && type < 0xa) {
-		B(slot, 0x1b0) = (char) gm_RandomMod(8);
+		B(slot_zeiger, 0x1b0) = (char) gm_RandomMod(8);
 	}
 	if (arg8 == 2) {
-		B(slot, 9) = (char) gm_RandomMod(arg8);
+		B(slot_zeiger, 9) = (char) gm_RandomMod(arg8);
 	}
 	else {
-		B(slot, 9) = (char) arg8;
+		B(slot_zeiger, 9) = (char) arg8;
 	}
 	if (type < 4 || type == 0xb) {
 		if (arg7 != 0) {
-			t = gm_EntityClassCheck(arg7);
-			if (t != 2) {
-				B(slot, 9) = (char) t;
+			zwischen = gm_EntityClassCheck(arg7);
+			if (zwischen != 2) {
+				B(slot_zeiger, 9) = (char) zwischen;
 			}
 		}
 		else if (arg6 != 0) {
-			t = gm_IsInRange(arg6);
-			if (t != 2) {
-				B(slot, 9) = (char) t;
+			zwischen = gm_IsInRange(arg6);
+			if (zwischen != 2) {
+				B(slot_zeiger, 9) = (char) zwischen;
 			}
 		}
 	}
 	if (gm_AllEntitiesControllable) {
-		D(slot, 0x194) = 0xa;
-		D(slot, 0x190) = 0xa;
+		D(slot_zeiger, 0x194) = 0xa;
+		D(slot_zeiger, 0x190) = 0xa;
 	}
-	D(slot, 0x54) = 0x59a;
-	mother = gm_LookupEntityRecordById(mother_id);
-	father = gm_LookupEntityRecordById(father_id);
-	if (mother == 0 || father == 0) {
+	D(slot_zeiger, 0x54) = 0x59a;
+	mutter = gm_LookupEntityRecordById(mother_id);
+	vater = gm_LookupEntityRecordById(father_id);
+	if (mutter == 0 || vater == 0) {
 		char* dst;
 
-		B(slot, 0x164) = arg6;
-		B(slot, 0x166) = 0;
-		B(slot, 0x165) = arg7;
-		n = gm_MapEntityStatRange(arg6 & 0xff);
-		rnd = gm_RandomMod(8) & 0xffff;
-		if (B(slot, 2) != 3) {
-			if (n == 0xb || n == 0xc) {
-				B(slot, 0x217) = rnd < 4 ? 0x4e : 0x56;
+		B(slot_zeiger, 0x164) = arg6;
+		B(slot_zeiger, 0x166) = 0;
+		B(slot_zeiger, 0x165) = arg7;
+		anzahl = gm_MapEntityStatRange(arg6 & 0xff);
+		zufall = gm_RandomMod(8) & 0xffff;
+		if (B(slot_zeiger, 2) != 3) {
+			if (anzahl == 0xb || anzahl == 0xc) {
+				B(slot_zeiger, 0x217) = zufall < 4 ? 0x4e : 0x56;
 			}
 			else {
-				if (rnd < 3) {
-					B(slot, 0x217) = 0x3e;
+				if (zufall < 3) {
+					B(slot_zeiger, 0x217) = 0x3e;
 				}
 				else {
-					B(slot, 0x217) = rnd < 6 ? 0x56 : 0x4e;
+					B(slot_zeiger, 0x217) = zufall < 6 ? 0x56 : 0x4e;
 				}
 			}
 		}
 		else {
-			if (n == 0xb || n == 0xc) {
-				if (rnd < 3) {
-					B(slot, 0x217) = 0x58;
+			if (anzahl == 0xb || anzahl == 0xc) {
+				if (zufall < 3) {
+					B(slot_zeiger, 0x217) = 0x58;
 				}
 				else {
-					B(slot, 0x217) = rnd < 6 ? 0x5c : 0xc2;
+					B(slot_zeiger, 0x217) = zufall < 6 ? 0x5c : 0xc2;
 				}
 			}
 			else {
-				if (rnd < 3) {
-					B(slot, 0x217) = 0x3c;
+				if (zufall < 3) {
+					B(slot_zeiger, 0x217) = 0x3c;
 				}
 				else {
-					B(slot, 0x217) = rnd < 6 ? 0x5c : 0x58;
+					B(slot_zeiger, 0x217) = zufall < 6 ? 0x5c : 0x58;
 				}
 			}
 		}
-		dst = slot + 0x88;
-		p = (char*) GM_ALLOC_VA_665408 + n * 0x70;
-		for (n = 0xe; n != 0; n--) {
-			F(dst, 0) = (gm_RandomFloat01() * (double) (F(p, 4) - F(p, 0)) + F(p, 0));
+		dst = slot_zeiger + 0x88;
+		zeiger = (char*) GM_ALLOC_VA_665408 + anzahl * 0x70;
+		for (anzahl = 0xe; anzahl != 0; anzahl--) {
+			F(dst, 0) = (gm_RandomFloat01() * (double) (F(zeiger, 4) - F(zeiger, 0)) + F(zeiger, 0));
 			F(dst, 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
 			F(dst, 4) = ((double) F(dst, 0) * 0.001);
-			p += 8;
+			zeiger += 8;
 			dst += 0xc;
 		}
-		F(slot, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
-		F(slot, 0x128) = ((double) F(slot, 0x124) * 0.001);
-		for (cnt = 0, n = 0; cnt < 0x90000; cnt += 0x300, n++) {
-			B((char*) GM_ALLOC_VA_90E0A0 + W(slot, 0) + cnt, 0) = 0;
-			B((char*) GM_ALLOC_VA_869480 + W(slot, 0) + cnt, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
+		F(slot_zeiger, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
+		F(slot_zeiger, 0x128) = ((double) F(slot_zeiger, 0x124) * 0.001);
+		for (zaehler = 0, anzahl = 0; zaehler < 0x90000; zaehler += 0x300, anzahl++) {
+			B((char*) GM_ALLOC_VA_90E0A0 + W(slot_zeiger, 0) + zaehler, 0) = 0;
+			B((char*) GM_ALLOC_VA_869480 + W(slot_zeiger, 0) + zaehler, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) GM_ALLOC_VA_869480 + ((W(slot_zeiger, 0) * 3) << 8) + anzahl, 0) =
+				(char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot_zeiger, 0) * 3) << 8) + anzahl, 0) = 0;
 		}
-		B(slot, 0xc) = (char) gm_RandomMod(2);
-		F(slot, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
+		B(slot_zeiger, 0xc) = (char) gm_RandomMod(2);
+		F(slot_zeiger, 0x1d0) = (float) gm_RandomFloat01() * 0.5f + 0.25f;
 		if (arg7 != 0 && arg6 == 0) {
-			for (n = 0; n < 5; n++) {
-				B(slot, 0x80 + n) = gm_RandomStatModifier(B((char*) gm_CategoryStatTemplates + B(slot, 0x165) * 6, n));
+			for (anzahl = 0; anzahl < 5; anzahl++) {
+				B(slot_zeiger, 0x80 + anzahl) =
+					gm_RandomStatModifier(B((char*) gm_CategoryStatTemplates + B(slot_zeiger, 0x165) * 6, anzahl));
 			}
 		}
 		else {
-			for (n = 0; n < 5; n++) {
-				B(slot, 0x80 + n) = gm_RandomStatModifier(B((char*) gm_CharacterStatRecords + B(slot, 0x164) * 6, n));
+			for (anzahl = 0; anzahl < 5; anzahl++) {
+				B(slot_zeiger, 0x80 + anzahl) =
+					gm_RandomStatModifier(B((char*) gm_CharacterStatRecords + B(slot_zeiger, 0x164) * 6, anzahl));
 			}
 		}
 		if (type != 6 && type != 7) {
-			B(slot, 0xd) = B((char*) GM_ALLOC_VA_69939D, B(slot, 0x164) * 6);
+			B(slot_zeiger, 0xd) = B((char*) GM_ALLOC_VA_69939D, B(slot_zeiger, 0x164) * 6);
 		}
-		memset(slot + 0x5c, 0xff, 0x20);
-		D(slot, 0x64) = father_id;
-		B(slot, 0x58) = 1;
-		if (father != 0) {
-			B(slot, 0x58) = (char) (B(father, 0x58) + 1);
-			for (n = 3; n < 8; n++) {
-				if (D(father, 0x5c + n * 4) == -1) {
-					D(father, 0x5c + n * 4) = D(slot, 4);
+		memset(slot_zeiger + 0x5c, 0xff, 0x20);
+		D(slot_zeiger, 0x64) = father_id;
+		B(slot_zeiger, 0x58) = 1;
+		if (vater != 0) {
+			B(slot_zeiger, 0x58) = (char) (B(vater, 0x58) + 1);
+			for (anzahl = 3; anzahl < 8; anzahl++) {
+				if (D(vater, 0x5c + anzahl * 4) == -1) {
+					D(vater, 0x5c + anzahl * 4) = D(slot_zeiger, 4);
 					break;
 				}
 			}
@@ -341,11 +344,11 @@ short gm_AllocClientSpieler(
 			if (count >= 0x10) {
 				return -1;
 			}
-			W(slot, 0x50) = (count | 0x8000);
-			p = (char*) gm_GetEntityTableEntry(slot);
-			if (p != 0) {
-				D(p, 0x88) = 0xbf800000;
-				W(p, 0) = *(unsigned short*) (slot + 0x50);
+			W(slot_zeiger, 0x50) = (count | 0x8000);
+			zeiger = (char*) gm_GetEntityTableEntry(slot_zeiger);
+			if (zeiger != 0) {
+				D(zeiger, 0x88) = 0xbf800000;
+				W(zeiger, 0) = *(unsigned short*) (slot_zeiger + 0x50);
 			}
 			if (type == 7 || type == 5) {
 				int id;
@@ -359,7 +362,7 @@ short gm_AllocClientSpieler(
 						}
 					}
 					if (q >= (char*) GM_ALLOC_VA_85A0F4) {
-						D(slot, 0x54) = id;
+						D(slot_zeiger, 0x54) = id;
 						break;
 					}
 				}
@@ -367,178 +370,185 @@ short gm_AllocClientSpieler(
 			gm_CurrentHumanFamilyCount++;
 		}
 		else if (type < 0xa) {
-			W(slot, 0x50) = (unsigned short) g_773d68;
+			W(slot_zeiger, 0x50) = (unsigned short) g_773d68;
 			(g_773d68)++;
 		}
 		else {
-			W(slot, 0x50) = 0x7fff;
+			W(slot_zeiger, 0x50) = 0x7fff;
 		}
-		F(slot, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
-		D(slot, 0x1c) = 0x447a0000;
-		D(slot, 0x20) = 0x41400000;
-		F(slot, 0x10) =
-			((double) (F(slot, 0x1c) * 0.33f) - (double) (F(slot, 0x1c) * 0.1f) +
-			 (double) gm_RandomMod((F(slot, 0x1c) * 0.2)));
-		strncpy(slot + 0x40, *(char**) ((char*) GM_ALLOC_VA_14A62D8 + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
-		D(slot, 0x18) = D(slot, 0x1c);
+		F(slot_zeiger, 0x14) = gm_RandomQuadratic() * 7.0f + 30.0f;
+		D(slot_zeiger, 0x1c) = 0x447a0000;
+		D(slot_zeiger, 0x20) = 0x41400000;
+		F(slot_zeiger, 0x10) =
+			((double) (F(slot_zeiger, 0x1c) * 0.33f) - (double) (F(slot_zeiger, 0x1c) * 0.1f) +
+			 (double) gm_RandomMod((F(slot_zeiger, 0x1c) * 0.2)));
+		strncpy(slot_zeiger + 0x40, *(char**) ((char*) GM_ALLOC_VA_14A62D8 + (gm_RandomMod(0x95) & 0xffff) * 4), 0xf);
+		D(slot_zeiger, 0x18) = D(slot_zeiger, 0x1c);
 	}
 	else {
 		char* dst;
 
-		B(slot, 0xd) = 1;
-		if (B(mother, 2) == 6 || B(mother, 2) == 7 || B(mother, 2) == 5) {
-			B(slot, 0xc) = B(mother, 0xc);
-			B(slot, 0x217) = B(mother, 0x217);
-			D(slot, 0x1d0) = D(mother, 0x1d0);
+		B(slot_zeiger, 0xd) = 1;
+		if (B(mutter, 2) == 6 || B(mutter, 2) == 7 || B(mutter, 2) == 5) {
+			B(slot_zeiger, 0xc) = B(mutter, 0xc);
+			B(slot_zeiger, 0x217) = B(mutter, 0x217);
+			D(slot_zeiger, 0x1d0) = D(mutter, 0x1d0);
 		}
-		else if (B(father, 2) == 6 || B(father, 2) == 7 || B(father, 2) == 5) {
-			B(slot, 0xc) = B(father, 0xc);
-			D(slot, 0x1d0) = D(father, 0x1d0);
-			B(slot, 0x217) = B(father, 0x217);
+		else if (B(vater, 2) == 6 || B(vater, 2) == 7 || B(vater, 2) == 5) {
+			B(slot_zeiger, 0xc) = B(vater, 0xc);
+			D(slot_zeiger, 0x1d0) = D(vater, 0x1d0);
+			B(slot_zeiger, 0x217) = B(vater, 0x217);
 		}
-		else if (B(father, 0xd) > B(mother, 0xd)) {
-			D(slot, 0x1d0) = D(father, 0x1d0);
-			B(slot, 0xc) = B(father, 0xc);
-			B(slot, 0x217) = B(father, 0x217);
+		else if (B(vater, 0xd) > B(mutter, 0xd)) {
+			D(slot_zeiger, 0x1d0) = D(vater, 0x1d0);
+			B(slot_zeiger, 0xc) = B(vater, 0xc);
+			B(slot_zeiger, 0x217) = B(vater, 0x217);
 		}
 		else {
-			B(slot, 0x217) = B(mother, 0x217);
-			B(slot, 0xc) = B(mother, 0xc);
-			D(slot, 0x1d0) = D(mother, 0x1d0);
+			B(slot_zeiger, 0x217) = B(mutter, 0x217);
+			B(slot_zeiger, 0xc) = B(mutter, 0xc);
+			D(slot_zeiger, 0x1d0) = D(mutter, 0x1d0);
 		}
-		dst = slot + 0x88;
-		for (n = 0; n < 0xe; n++) {
+		dst = slot_zeiger + 0x88;
+		for (anzahl = 0; anzahl < 0xe; anzahl++) {
 			double r;
 
 			r = gm_RandomFloat01();
-			F(dst, 0) = ((1.0 - r) * F(father, 0x88 + n * 0xc) + r * F(mother, 0x88 + n * 0xc));
+			F(dst, 0) = ((1.0 - r) * F(vater, 0x88 + anzahl * 0xc) + r * F(mutter, 0x88 + anzahl * 0xc));
 			F(dst, 8) = ((double) (gm_RandomMod(0xa) & 0xffff) + 900.0);
 			F(dst, 4) = ((double) F(dst, 0) * 0.001);
 			dst += 0xc;
 		}
-		F(slot, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
-		F(slot, 0x128) = ((double) F(slot, 0x124) * 0.001);
-		best_mother = 0;
-		best_father = 0;
-		for (n = 1; n < 5; n++) {
-			if (B(mother, 0x80 + n) > B(mother, 0x80 + best_mother)) {
-				best_mother = n;
+		F(slot_zeiger, 0x124) = ((gm_RandomFloat01() + 2.0) * 8.0);
+		F(slot_zeiger, 0x128) = ((double) F(slot_zeiger, 0x124) * 0.001);
+		beste_mutter = 0;
+		bester_vater = 0;
+		for (anzahl = 1; anzahl < 5; anzahl++) {
+			if (B(mutter, 0x80 + anzahl) > B(mutter, 0x80 + beste_mutter)) {
+				beste_mutter = anzahl;
 			}
-			if (B(father, 0x80 + n) > B(father, 0x80 + best_father)) {
-				best_father = n;
+			if (B(vater, 0x80 + anzahl) > B(vater, 0x80 + bester_vater)) {
+				bester_vater = anzahl;
 			}
 		}
-		for (n = 0; n < 5; n++) {
-			weight = gm_RandomFloat01();
-			if (n == best_father) {
-				B(slot, 0x80 + n) = (char) (B(father, 0x80 + n) * 0.5f);
+		for (anzahl = 0; anzahl < 5; anzahl++) {
+			gewicht = gm_RandomFloat01();
+			if (anzahl == bester_vater) {
+				B(slot_zeiger, 0x80 + anzahl) = (char) (B(vater, 0x80 + anzahl) * 0.5f);
 			}
-			else if (n == best_mother) {
-				B(slot, 0x80 + n) = (char) (B(mother, 0x80 + n) * 0.5f);
+			else if (anzahl == beste_mutter) {
+				B(slot_zeiger, 0x80 + anzahl) = (char) (B(mutter, 0x80 + anzahl) * 0.5f);
 			}
 			else {
-				iv = B(father, 0x80 + n);
-				B(slot, 0x80 + n) = (char) ((float) ((1.0 - weight) * iv + B(mother, 0x80 + n) * weight) * 0.5f);
+				init_wert = B(vater, 0x80 + anzahl);
+				B(slot_zeiger, 0x80 + anzahl) =
+					(char) ((float) ((1.0 - gewicht) * init_wert + B(mutter, 0x80 + anzahl) * gewicht) * 0.5f);
 			}
 		}
-		D(slot, 0x60) = mother_id;
-		D(slot, 0x64) = father_id;
-		for (n = 3; n < 8; n++) {
-			D(slot, 0x5c + n * 4) = -1;
+		D(slot_zeiger, 0x60) = mother_id;
+		D(slot_zeiger, 0x64) = father_id;
+		for (anzahl = 3; anzahl < 8; anzahl++) {
+			D(slot_zeiger, 0x5c + anzahl * 4) = -1;
 		}
-		for (n = 3; n < 8; n++) {
+		for (anzahl = 3; anzahl < 8; anzahl++) {
 			int ref;
 
-			ref = D(mother, 0x5c + n * 4);
+			ref = D(mutter, 0x5c + anzahl * 4);
 			if (ref == -1) {
-				D(mother, 0x5c + n * 4) = D(slot, 4);
+				D(mutter, 0x5c + anzahl * 4) = D(slot_zeiger, 4);
 				break;
 			}
 			if (B(gm_LookupEntityRecordById(ref), 2) == 0xf) {
-				D(mother, 0x5c + n * 4) = D(slot, 4);
+				D(mutter, 0x5c + anzahl * 4) = D(slot_zeiger, 4);
 				break;
 			}
 		}
-		for (n = 3; n < 8; n++) {
+		for (anzahl = 3; anzahl < 8; anzahl++) {
 			int ref;
 
-			ref = D(father, 0x5c + n * 4);
+			ref = D(vater, 0x5c + anzahl * 4);
 			if (ref == -1) {
-				D(father, 0x5c + n * 4) = D(slot, 4);
+				D(vater, 0x5c + anzahl * 4) = D(slot_zeiger, 4);
 				break;
 			}
 			if (B(gm_LookupEntityRecordById(ref), 2) == 0xf) {
-				D(father, 0x5c + n * 4) = D(slot, 4);
+				D(vater, 0x5c + anzahl * 4) = D(slot_zeiger, 4);
 				break;
 			}
 		}
-		D(slot, 0x7c) = 0;
-		if (B(father, 2) == 6 || B(father, 2) == 7 || B(father, 2) == 5) {
-			W(slot, 0x50) = W(father, 0x50);
-			B(slot, 0x58) = (char) (B(father, 0x58) + 1);
-			D(slot, 0x54) = D(father, 0x54);
+		D(slot_zeiger, 0x7c) = 0;
+		if (B(vater, 2) == 6 || B(vater, 2) == 7 || B(vater, 2) == 5) {
+			W(slot_zeiger, 0x50) = W(vater, 0x50);
+			B(slot_zeiger, 0x58) = (char) (B(vater, 0x58) + 1);
+			D(slot_zeiger, 0x54) = D(vater, 0x54);
 		}
 		else {
-			W(slot, 0x50) = W(mother, 0x50);
-			B(slot, 0x58) = (char) (B(mother, 0x58) + 1);
-			D(slot, 0x54) = D(mother, 0x54);
+			W(slot_zeiger, 0x50) = W(mutter, 0x50);
+			B(slot_zeiger, 0x58) = (char) (B(mutter, 0x58) + 1);
+			D(slot_zeiger, 0x54) = D(mutter, 0x54);
 		}
-		D(slot, 0x1c) = 0x447a0000;
-		F(slot, 0x14) = ((gm_RandomQuadratic() * 7.0f + 30.0f) * 0.6f + (F(father, 0x14) + F(mother, 0x14)) * 0.2);
-		D(slot, 0x20) = 0x41400000;
-		D(slot, 0x18) = D(slot, 0x1c);
-		F(slot, 0x10) =
-			((double) (F(slot, 0x1c) * 0.33f) + (double) gm_RandomMod((F(slot, 0x1c) * 0.2)) -
-			 (double) (F(slot, 0x1c) * 0.1f));
-		for (cnt = 0, n = 0; cnt < 0x90000; cnt += 0x300, n++) {
-			B((char*) GM_ALLOC_VA_90E0A0 + W(slot, 0) + cnt, 0) = 0;
-			B((char*) GM_ALLOC_VA_869480 + W(slot, 0) + cnt, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + n, 0) = (char) (gm_RandomMod(0x40) - 0x20);
-			B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot, 0) * 3) << 8) + n, 0) = 0;
+		D(slot_zeiger, 0x1c) = 0x447a0000;
+		F(slot_zeiger, 0x14) =
+			((gm_RandomQuadratic() * 7.0f + 30.0f) * 0.6f + (F(vater, 0x14) + F(mutter, 0x14)) * 0.2);
+		D(slot_zeiger, 0x20) = 0x41400000;
+		D(slot_zeiger, 0x18) = D(slot_zeiger, 0x1c);
+		F(slot_zeiger, 0x10) =
+			((double) (F(slot_zeiger, 0x1c) * 0.33f) + (double) gm_RandomMod((F(slot_zeiger, 0x1c) * 0.2)) -
+			 (double) (F(slot_zeiger, 0x1c) * 0.1f));
+		for (zaehler = 0, anzahl = 0; zaehler < 0x90000; zaehler += 0x300, anzahl++) {
+			B((char*) GM_ALLOC_VA_90E0A0 + W(slot_zeiger, 0) + zaehler, 0) = 0;
+			B((char*) GM_ALLOC_VA_869480 + W(slot_zeiger, 0) + zaehler, 0) = (char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) GM_ALLOC_VA_869480 + ((W(slot_zeiger, 0) * 3) << 8) + anzahl, 0) =
+				(char) (gm_RandomMod(0x40) - 0x20);
+			B((char*) GM_ALLOC_VA_90E0A0 + ((W(slot_zeiger, 0) * 3) << 8) + anzahl, 0) = 0;
 		}
-		B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + W(father, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));
-		B((char*) GM_ALLOC_VA_869480 + ((W(mother, 0) * 3) << 8) + W(slot, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));
-		B((char*) GM_ALLOC_VA_869480 + ((W(slot, 0) * 3) << 8) + W(mother, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));
-		B((char*) GM_ALLOC_VA_869480 + ((W(father, 0) * 3) << 8) + W(slot, 0), 0) = (char) (0x7f - gm_RandomMod(0x20));
-		if (B(father, 2) != 6 && B(father, 2) != 7 && B(father, 2) != 5) {
-			strcpy(slot + 0x40, mother + 0x40);
+		B((char*) GM_ALLOC_VA_869480 + ((W(slot_zeiger, 0) * 3) << 8) + W(vater, 0), 0) =
+			(char) (0x7f - gm_RandomMod(0x20));
+		B((char*) GM_ALLOC_VA_869480 + ((W(mutter, 0) * 3) << 8) + W(slot_zeiger, 0), 0) =
+			(char) (0x7f - gm_RandomMod(0x20));
+		B((char*) GM_ALLOC_VA_869480 + ((W(slot_zeiger, 0) * 3) << 8) + W(mutter, 0), 0) =
+			(char) (0x7f - gm_RandomMod(0x20));
+		B((char*) GM_ALLOC_VA_869480 + ((W(vater, 0) * 3) << 8) + W(slot_zeiger, 0), 0) =
+			(char) (0x7f - gm_RandomMod(0x20));
+		if (B(vater, 2) != 6 && B(vater, 2) != 7 && B(vater, 2) != 5) {
+			strcpy(slot_zeiger + 0x40, mutter + 0x40);
 		}
 		else {
-			strcpy(slot + 0x40, father + 0x40);
+			strcpy(slot_zeiger + 0x40, vater + 0x40);
 		}
 	}
-	if (B(slot, 9) == 0) {
-		strncpy(slot + 0x30, *(char**) ((char*) GM_ALLOC_VA_14A5DBC + (gm_RandomMod(0xbf) & 0xffff) * 4), 0xf);
+	if (B(slot_zeiger, 9) == 0) {
+		strncpy(slot_zeiger + 0x30, *(char**) ((char*) GM_ALLOC_VA_14A5DBC + (gm_RandomMod(0xbf) & 0xffff) * 4), 0xf);
 	}
 	else {
-		strncpy(slot + 0x30, *(char**) ((char*) GM_ALLOC_VA_14A60D0 + (gm_RandomMod(0x70) & 0xffff) * 4), 0xf);
+		strncpy(slot_zeiger + 0x30, *(char**) ((char*) GM_ALLOC_VA_14A60D0 + (gm_RandomMod(0x70) & 0xffff) * 4), 0xf);
 	}
-	if ((float) W(slot, 0xa) > F(slot, 0x20)) {
-		float acc;
+	if ((float) W(slot_zeiger, 0xa) > F(slot_zeiger, 0x20)) {
+		float akkumulator;
 		float decay;
 
-		acc = F(slot, 0x14);
-		decay = F(slot, 0x1c);
-		for (n = (int) ((float) W(slot, 0xa) - F(slot, 0x20)); n > 0; n--) {
-			decay = decay - acc + acc / decay;
+		akkumulator = F(slot_zeiger, 0x14);
+		decay = F(slot_zeiger, 0x1c);
+		for (anzahl = (int) ((float) W(slot_zeiger, 0xa) - F(slot_zeiger, 0x20)); anzahl > 0; anzahl--) {
+			decay = decay - akkumulator + akkumulator / decay;
 		}
 		if (decay <= 1.0f) {
 			decay = 1.0f;
 		}
-		F(slot, 0x1c) = decay;
+		F(slot_zeiger, 0x1c) = decay;
 	}
-	ch_AssignHeadIcon(slot);
-	D(slot, 0x1b4) = 0;
-	D(slot, 0x1b8) = 0;
-	D(slot, 0x1bc) = 0;
-	D(slot, 0x1c0) = 0;
-	ahm_ResetEntityState(slot);
-	if (B(slot, 2) == 3 || B(slot, 2) == 4 || B(slot, 2) == 2 || B(slot, 2) == 0x13) {
-		rnd = gm_RandomMod(3) & 0xffff;
-		B(slot, 0x82 + rnd) = (char) (B(slot, 0x82 + rnd) + 0x2a);
+	ch_AssignHeadIcon(slot_zeiger);
+	D(slot_zeiger, 0x1b4) = 0;
+	D(slot_zeiger, 0x1b8) = 0;
+	D(slot_zeiger, 0x1bc) = 0;
+	D(slot_zeiger, 0x1c0) = 0;
+	ahm_ResetEntityState(slot_zeiger);
+	if (B(slot_zeiger, 2) == 3 || B(slot_zeiger, 2) == 4 || B(slot_zeiger, 2) == 2 || B(slot_zeiger, 2) == 0x13) {
+		zufall = gm_RandomMod(3) & 0xffff;
+		B(slot_zeiger, 0x82 + zufall) = (char) (B(slot_zeiger, 0x82 + zufall) + 0x2a);
 	}
-	sprintf(work, (char*) GM_ALLOC_VA_6999D8, gm_NextEntityId, slot + 0x30);
-	return idx;
+	sprintf(arbeits_buf, (char*) GM_ALLOC_VA_6999D8, gm_NextEntityId, slot_zeiger + 0x30);
+	return index;
 #undef GM_ALLOC_VA_665408
 #undef GM_ALLOC_VA_69939D
 #undef GM_ALLOC_VA_6999D8

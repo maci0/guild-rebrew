@@ -41966,3 +41966,19 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 182/2951; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — CardGameDialog / AllocClientSpieler naming
+
+Gauntlet-renamed opaque locals (match held):
+
+- `d2_RunCardGameDialog.c`: `previous`/`control`/`choice`/`entry`/`text`/…
+  → `vorherige`/`steuerung`/`auswahl`/`spieler_eintrag`/`text_buf`/…
+  (565/3436).
+- `gm_AllocClientSpieler.c`: `father`/`mother`/`slot`/`p`/`rnd`/`cnt`/…
+  → `vater`/`mutter`/`slot_zeiger`/`zeiger`/`zufall`/`zaehler`/…
+  (440/3872).
+
+Verification: `rebrew test --no-promote` on each; lint clean. No semantic
+change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

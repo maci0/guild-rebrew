@@ -60,19 +60,19 @@ int d2_GetControlValue(int);
 /* ADDRESS: GOLDDETL 0x005c80b0 */
 int d2_RunCardGameDialog(void)
 {
-	char text[256], prompt[256];
-	ENTITY_TABLE_ENTRY* entry;
-	int money, dialog, previous, choice, control;
+	char text_buf[256], hinweis[256];
+	ENTITY_TABLE_ENTRY* spieler_eintrag;
+	int geld, dialog_id, vorherige, auswahl, steuerung;
 	unsigned short flags;
 
-	previous = -1;
-	entry = gm_GetEntityTableEntry(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c);
-	if (!entry) {
+	vorherige = -1;
+	spieler_eintrag = gm_GetEntityTableEntry(gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c);
+	if (!spieler_eintrag) {
 		return 0;
 	}
-	money = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
-	if (gm_RandomFloat01() < entry->f_60 && W(CARDGAME_TIME) > 11 && money >= 10000) {
-		entry->f_60 = entry->f_60 * F(CARDGAME_CHANCE_SCALE) - flt_0_1;
+	geld = gm_AmountToUnits(gm_CalcPersonWealth(gm_LocalPlayerSlot), gm_ActiveTownIndex);
+	if (gm_RandomFloat01() < spieler_eintrag->f_60 && W(CARDGAME_TIME) > 11 && geld >= 10000) {
+		spieler_eintrag->f_60 = spieler_eintrag->f_60 * F(CARDGAME_CHANCE_SCALE) - flt_0_1;
 		B(CARDGAME_A_KEY_DOWN) = 0;
 		if (!d2_OpenPokerDialog()) {
 			return 0;
@@ -93,8 +93,8 @@ int d2_RunCardGameDialog(void)
 			d2_UpdateCardGameBetGauge((flags & 1) && (flags & 0x20));
 			if (d2_DialogButtonAction != -1) {
 				if (D((CARDGAME_CONTROLS + 0x8)) == D(CARDGAME_SELECTED_ACTION)) {
-					io_FormatTextBuffer(prompt, 0x4263);
-					if (d2_ShowModalMessageBox(prompt, 0x101)) {
+					io_FormatTextBuffer(hinweis, 0x4263);
+					if (d2_ShowModalMessageBox(hinweis, 0x101)) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -104,20 +104,20 @@ int d2_RunCardGameDialog(void)
 					d2_SetFormVisibility(D(CARDGAME_CONTROLS), 1);
 				}
 			}
-			choice = D(CARDGAME_SELECTED_ACTION);
+			auswahl = D(CARDGAME_SELECTED_ACTION);
 			switch (D(CARDGAME_ROUND)) {
 			case 1:
-				if (previous != 1) {
-					previous = 1;
+				if (vorherige != 1) {
+					vorherige = 1;
 					d2_LayoutCardGameRow(1, 0, 0);
 					d2_LayoutCardGameRow(2, 0, 0);
 					d2_LayoutCardGameRow(0, 0, 0);
 				}
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				choice = D((CARDGAME_ROUND + 0xb0));
-				if (!choice) {
-					strcpy(text, (char*) D((CARDGAME_TEXT + 0x4)));
-					io_AppendText(text);
+				auswahl = D((CARDGAME_ROUND + 0xb0));
+				if (!auswahl) {
+					strcpy(text_buf, (char*) D((CARDGAME_TEXT + 0x4)));
+					io_AppendText(text_buf);
 					if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x4)) == D(CARDGAME_SELECTED_ACTION)) {
 						D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
 							d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
@@ -127,11 +127,11 @@ int d2_RunCardGameDialog(void)
 					}
 				}
 				else {
-					choice = ((int*) (CARDGAME_ROUND + 4))[choice * 13];
-					sprintf(text, (char*) D(CARDGAME_TEXT), choice + 0x30, choice + 0x40);
-					io_AppendText(text);
-					io_FormatTextBuffer(text, 0x4251, D((CARDGAME_ROUND + 0xa4)));
-					io_AppendText(text);
+					auswahl = ((int*) (CARDGAME_ROUND + 4))[auswahl * 13];
+					sprintf(text_buf, (char*) D(CARDGAME_TEXT), auswahl + 0x30, auswahl + 0x40);
+					io_AppendText(text_buf);
+					io_FormatTextBuffer(text_buf, 0x4251, D((CARDGAME_ROUND + 0xa4)));
+					io_AppendText(text_buf);
 					if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
 						flags = gm_StepCardGameRound();
 					}
@@ -139,13 +139,13 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 2:
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
-				io_AppendText(text);
-				io_FormatTextBuffer(text, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4256);
-				io_AppendText(text);
+				io_FormatTextBuffer(text_buf, 0x4252, D((CARDGAME_ROUND + 0xa0)));
+				io_AppendText(text_buf);
+				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4256);
+				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0xb0))) {
-					io_FormatTextBuffer(text, 0x425a, D((CARDGAME_ROUND + 0xac)));
-					io_AppendText(text);
+					io_FormatTextBuffer(text_buf, 0x425a, D((CARDGAME_ROUND + 0xac)));
+					io_AppendText(text_buf);
 				}
 				else {
 					io_AppendText((char*) D((CARDGAME_TEXT + 0x28)));
@@ -157,7 +157,7 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 3:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == auswahl) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
 							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
 								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
@@ -169,26 +169,26 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == auswahl) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
 				break;
 			case 4:
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
-				io_AppendText(text);
-				io_FormatTextBuffer(text, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4257);
-				io_AppendText(text);
+				io_FormatTextBuffer(text_buf, 0x4252, D((CARDGAME_ROUND + 0xa0)));
+				io_AppendText(text_buf);
+				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4257);
+				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0xb0))) {
-					io_FormatTextBuffer(text, 0x425a, D((CARDGAME_ROUND + 0xac)));
-					io_AppendText(text);
+					io_FormatTextBuffer(text_buf, 0x425a, D((CARDGAME_ROUND + 0xac)));
+					io_AppendText(text_buf);
 				}
 				else {
 					io_AppendText((char*) D((CARDGAME_TEXT + 0x28)));
 				}
-				if (previous != 4) {
-					previous = 4;
+				if (vorherige != 4) {
+					vorherige = 4;
 					d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 					d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					d2_LayoutCardGameRow(0, 4, (void*) (CARDGAME_ROUND + 0xc));
@@ -197,7 +197,7 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 5:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == auswahl) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
 							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
 								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
@@ -209,15 +209,15 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == auswahl) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
 				break;
 			case 6:
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
-				io_AppendText(text);
+				io_FormatTextBuffer(text_buf, 0x4252, D((CARDGAME_ROUND + 0xa0)));
+				io_AppendText(text_buf);
 				io_AppendText((char*) D((CARDGAME_TEXT + 0x30)));
 				D(D(CARDGAME_CONTROL_TABLE) + 0x60 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4) = 0;
 				D(D(CARDGAME_CONTROL_TABLE) + 0x60 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;
@@ -228,27 +228,27 @@ int d2_RunCardGameDialog(void)
 				D(D(CARDGAME_CONTROL_TABLE) + 0x5c + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 1;
 				D(D(CARDGAME_CONTROL_TABLE) + 0x1d0 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 3;
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x20)) == choice) {
-						control = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4;
-						D(control) = !D(control);
+					if (D((CARDGAME_CONTROLS + 0x20)) == auswahl) {
+						steuerung = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4;
+						D(steuerung) = !D(steuerung);
 						D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;
-						control = D((CARDGAME_CONTROLS + 0x20));
+						steuerung = D((CARDGAME_CONTROLS + 0x20));
 						goto set_btn;
 					}
-					else if (D((CARDGAME_CONTROLS + 0x24)) == choice) {
-						control = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4;
-						D(control) = !D(control);
+					else if (D((CARDGAME_CONTROLS + 0x24)) == auswahl) {
+						steuerung = D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4;
+						D(steuerung) = !D(steuerung);
 						D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4) = 0;
-						control = D((CARDGAME_CONTROLS + 0x24));
+						steuerung = D((CARDGAME_CONTROLS + 0x24));
 					set_btn:
-						if (D(D(CARDGAME_CONTROL_TABLE) + 0x38 + control * 0x2f4) != 0) {
+						if (D(D(CARDGAME_CONTROL_TABLE) + 0x38 + steuerung * 0x2f4) != 0) {
 							d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 1);
 						}
 						else {
 							d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						}
 					}
-					else if (D((CARDGAME_CONTROLS + 0xc)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0xc)) == auswahl) {
 						d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						if (D(D(CARDGAME_CONTROL_TABLE) + 0x38 + D((CARDGAME_CONTROLS + 0x20)) * 0x2f4)) {
 							gm_ReplaceActivePlayerCardSlot(0);
@@ -261,14 +261,14 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x10)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0x10)) == auswahl) {
 						d2_SetElementEnabled(D((CARDGAME_CONTROLS + 0xc)), 0);
 						flags = gm_StepCardGameRound();
 						d2_LayoutCardGameRow(0, 4, (void*) (CARDGAME_ROUND + 0xc));
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == auswahl) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -283,39 +283,39 @@ int d2_RunCardGameDialog(void)
 				D(D(CARDGAME_CONTROL_TABLE) + 0x5c + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;
 				D(D(CARDGAME_CONTROL_TABLE) + 0x1d0 + D((CARDGAME_CONTROLS + 0x24)) * 0x2f4) = 0;
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
-				io_AppendText(text);
+				io_FormatTextBuffer(text_buf, 0x4252, D((CARDGAME_ROUND + 0xa0)));
+				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0x5c)) != -1) {
-					choice = D((CARDGAME_ROUND + 0x38));
-					sprintf(text, (char*) D((CARDGAME_TEXT + 0x34)), choice + 0x30, choice + 0x40);
+					auswahl = D((CARDGAME_ROUND + 0x38));
+					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x34)), auswahl + 0x30, auswahl + 0x40);
 				}
 				else {
-					choice = D((CARDGAME_ROUND + 0x38));
-					sprintf(text, (char*) D((CARDGAME_TEXT + 0x38)), choice + 0x30, choice + 0x40);
+					auswahl = D((CARDGAME_ROUND + 0x38));
+					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x38)), auswahl + 0x30, auswahl + 0x40);
 				}
-				io_AppendText(text);
+				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0x90)) != -1) {
-					choice = D((CARDGAME_ROUND + 0x6c));
-					sprintf(text, (char*) D((CARDGAME_TEXT + 0x34)), choice + 0x30, choice + 0x40);
+					auswahl = D((CARDGAME_ROUND + 0x6c));
+					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x34)), auswahl + 0x30, auswahl + 0x40);
 				}
 				else {
-					choice = D((CARDGAME_ROUND + 0x6c));
-					sprintf(text, (char*) D((CARDGAME_TEXT + 0x38)), choice + 0x30, choice + 0x40);
+					auswahl = D((CARDGAME_ROUND + 0x6c));
+					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x38)), auswahl + 0x30, auswahl + 0x40);
 				}
-				io_AppendText(text);
+				io_AppendText(text_buf);
 				if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
 					flags = gm_StepCardGameRound();
 				}
 				break;
 			case 8:
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				io_FormatTextBuffer(text, 0x4252, D((CARDGAME_ROUND + 0xa0)));
-				io_AppendText(text);
-				io_FormatTextBuffer(text, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4258);
-				io_AppendText(text);
+				io_FormatTextBuffer(text_buf, 0x4252, D((CARDGAME_ROUND + 0xa0)));
+				io_AppendText(text_buf);
+				io_FormatTextBuffer(text_buf, (unsigned short) gm_RandomMod(3) + 0x4253, 0x4258);
+				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0xb0))) {
-					io_FormatTextBuffer(text, 0x425a, D((CARDGAME_ROUND + 0xac)));
-					io_AppendText(text);
+					io_FormatTextBuffer(text_buf, 0x425a, D((CARDGAME_ROUND + 0xac)));
+					io_AppendText(text_buf);
 				}
 				else {
 					io_AppendText((char*) D((CARDGAME_TEXT + 0x28)));
@@ -327,7 +327,7 @@ int d2_RunCardGameDialog(void)
 				break;
 			case 9:
 				if (d2_DialogButtonAction != -1) {
-					if (D((CARDGAME_CONTROLS + 0x4)) == choice) {
+					if (D((CARDGAME_CONTROLS + 0x4)) == auswahl) {
 						if (!D((CARDGAME_ROUND + 0xb0))) {
 							D((CARDGAME_ROUND + 0xac)) = ((int (*)(int, unsigned char)) gm_ConvertUnitsToAmount)(
 								d2_GetControlValue(D((CARDGAME_CONTROLS + 0x18))),
@@ -339,7 +339,7 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 5, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 5, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == choice) {
+					else if (D((CARDGAME_CONTROLS + 0x8)) == auswahl) {
 						d2_DialogCloseRequested = 1;
 					}
 				}
@@ -350,22 +350,27 @@ int d2_RunCardGameDialog(void)
 				d2_LayoutCardGameRow(1, 5, (void*) (CARDGAME_ROUND + 0x40));
 				d2_LayoutCardGameRow(2, 5, (void*) (CARDGAME_ROUND + 0x74));
 				d2_SetForm(D(CARDGAME_CONTROLS), 4);
-				choice = D((CARDGAME_ROUND + 0xb8));
+				auswahl = D((CARDGAME_ROUND + 0xb8));
 				if (!W((CARDGAME_ROUND + 0xb8))) {
-					io_FormatTextBuffer(text, 0x4265, D((CARDGAME_ROUND + 0xbc)) + 0x4266, D((CARDGAME_ROUND + 0xa0)));
-				}
-				else {
-					choice = ((int*) (CARDGAME_ROUND + 4))[(choice & 0xffff) * 13];
 					io_FormatTextBuffer(
-						text,
-						0x4264,
-						choice + 0x30,
-						choice + 0x40,
+						text_buf,
+						0x4265,
 						D((CARDGAME_ROUND + 0xbc)) + 0x4266,
 						D((CARDGAME_ROUND + 0xa0))
 					);
 				}
-				io_AppendText(text);
+				else {
+					auswahl = ((int*) (CARDGAME_ROUND + 4))[(auswahl & 0xffff) * 13];
+					io_FormatTextBuffer(
+						text_buf,
+						0x4264,
+						auswahl + 0x30,
+						auswahl + 0x40,
+						D((CARDGAME_ROUND + 0xbc)) + 0x4266,
+						D((CARDGAME_ROUND + 0xa0))
+					);
+				}
+				io_AppendText(text_buf);
 				break;
 			case 11:
 				if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
@@ -377,18 +382,18 @@ int d2_RunCardGameDialog(void)
 		d2_DestroyCardGameForm();
 		return 1;
 	}
-	dialog = d2_LoadForm(0, 0, (char*) CARDGAME_FORM);
-	if (!dialog) {
+	dialog_id = d2_LoadForm(0, 0, (char*) CARDGAME_FORM);
+	if (!dialog_id) {
 		return 0;
 	}
 	d2_CenterDialogWindows(D(CARDGAME_CONTROLS));
-	io_FormatTextBuffer(text, 0x4239, 0x4238);
-	io_AppendText(text);
+	io_FormatTextBuffer(text_buf, 0x4239, 0x4238);
+	io_AppendText(text_buf);
 	while (main_RunFrameLoop((void*) d2_RunCardGameDialog, 0x777c7)) {
 		if (io_RightButtonReleased || B(CARDGAME_ESCAPE_KEY_DOWN)) {
 			d2_DialogCloseRequested = 1;
 		}
 	}
-	d2_DestroyForm(dialog);
+	d2_DestroyForm(dialog_id);
 	return 0;
 }
