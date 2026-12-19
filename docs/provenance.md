@@ -41595,3 +41595,5 @@ Reviewed 313 recovered gauntlet candidates against current source. Removed nine 
 Rebuilt the pinned VC6 images from toolchain release v1.21.0 in AMD64 Podman. All 14 affected function comparisons across the nine files preserved verdicts, match counts, object sizes, relocations and mismatch reports. All five lint targets passed after scaffold regeneration. The raw English server matched its reference byte for byte. Client links and the full checkpoint remain pending.
 
 - 2026-12-19. Documented the GoldTL terrain triangle scan's shifted lower edge because it can change object alignment on uneven ground. Evidence: native 0x00413b8c-0x00413bd6 and object alignment at 0x0041447b. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
+
+- 2026-12-19. GOLDTL 0x00547770 ai_SpawnRoundImmigrants still 1562/5595 (obj 5594, sim 92.04). rebrew-sr diagnose shared slots (n7a/sel/msk, a/r, v/p1) and ebx-zero; union and clamp probes drop positional match; aligned climb moves tb init past its loop (reverted). Decision owner: maintainer. Verification: `rebrew test 0x00547770 --json --no-promote`, rebrew-sr unblock diag.
