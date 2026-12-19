@@ -57,7 +57,7 @@ void d2_AddDisplayCounter(int key, int amt);
 int d2_CanCloseWindowDuringTutorial(void);
 void d3_EndCameraAndUiMode(void);
 float gm_GetSeasonPrice(int, int);
-double gm_RandomFloat01(void);
+float gm_RandomFloat01(void);
 int ob_TransportFromLager(int, int, int, int, int, float, int, int);
 int d2_ShowModalMessageBox(int, int);
 int gm_CheckInventoryCapacity(char*, int, int);
@@ -256,24 +256,29 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 	int j;
 	OBJECT_INSTANCE* h;
 	int slot_value;
+	float repair_price;
 	TRADE_INVENTORY_ENTITY_SLOT* e;
 
+	/* Match 1429 / prefix 56: or edi,-1; mov ecx,0x93; and eax,8. Climb
+	   reordered inits below. ecx vs edx for 0x93: second buildingArg use
+	   emits mov edx,esi. Search uses break+flag. */
 	f.inventory_slot_count = 0;
 	memset(f.inventory_stats_body, 0, 0xb4);
-	f.original_building = buildingArg;
+	f.previous_option_value = -1;
+	f.item_x_offsets[8] = 0x93;
+	i = modeFlags & 8;
 	f.storage_object = 0;
 	f.item_filter_object = 0;
+	f.original_building = buildingArg;
 	f.storage_prototype = 0;
-	f.v88 = 0;
-	f.item_x_offsets[0] = 0x51;
 	f.item_x_offsets[1] = 0;
-	f.item_x_offsets[2] = 0;
+	f.v88 = 0;
 	f.item_x_offsets[3] = 0x30;
+	f.item_x_offsets[0] = 0x51;
+	f.item_x_offsets[2] = 0;
+	f.item_x_offsets[6] = 0x11;
 	f.item_x_offsets[4] = 0x71;
 	f.item_x_offsets[5] = 0;
-	f.item_x_offsets[6] = 0x11;
-	f.item_x_offsets[7] = 0x52;
-	f.item_x_offsets[8] = 0x93;
 	f.v38 = 0;
 	f.is_building_kind_10 = 0;
 	f.v40 = 0;
@@ -281,26 +286,26 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 	f.v4c = 0;
 	f.has_active_item_slots = 0;
 	f.production_bonus = 1.0f;
-	f.previous_option_value = -1;
-	f.building_button_ids[0] = -1;
 	f.building_button_ids[1] = -1;
-	f.building_button_ids[2] = -1;
+	f.building_button_ids[0] = -1;
 	f.building_button_ids[3] = -1;
-	f.building_button_ids[4] = -1;
+	f.building_button_ids[2] = -1;
 	f.building_button_ids[5] = -1;
-	f.building_button_ids[6] = -1;
-	f.building_type_ids[0] = 0x95;
-	f.building_type_ids[1] = 0x92;
+	f.building_button_ids[4] = -1;
 	f.building_type_ids[2] = 0x93;
-	f.building_type_ids[3] = 0x94;
-	f.building_type_ids[4] = 0x97;
-	f.building_type_ids[5] = 0x96;
-	f.building_type_ids[6] = 0x2db;
+	f.building_button_ids[6] = -1;
+	f.item_x_offsets[7] = 0x52;
+	f.building_type_ids[1] = 0x92;
 	f.vA4 = -1;
+	f.building_type_ids[0] = 0x95;
+	f.building_type_ids[4] = 0x97;
+	f.building_type_ids[3] = 0x94;
+	f.building_type_ids[6] = 0x2db;
+	f.building_type_ids[5] = 0x96;
+	f.market_stall_mode = i;
 	f.trade_building = buildingArg;
-	f.market_stall_mode = modeFlags & 8;
-
-	if (f.market_stall_mode != 0) {
+	idx = *(unsigned char*) f.original_building;
+	if (i != 0) {
 		f.vA4 = d2_LoadForm(*(int*) ((int) &d2_ViewportWidth) + -0x68, 0x106, str_panel_infopanel_marktstand);
 		for (j = 0xc, i = 0; j < 0xb4; j += 0x18, i += 4) {
 			int d;
@@ -318,9 +323,10 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 		f.trade_building = *(int*) TRADE_MARKET_ENTITY;
 	}
 
-	/* 0x5bab17: table-row pointer for the first selected entity */
 	*(char*) ((int) &cm_LastCartEscortCount) = 0;
-	idx = *(unsigned char*) buildingArg;
+	if (f.market_stall_mode != 0) {
+		idx = *(unsigned char*) f.trade_building;
+	}
 	f.building_prototype = *(int*) ((int) &lpGebaeudePROT) + idx + idx * 0x24c;
 
 	if (*(int*) ((int) &sv_SelectedBuilding) != 0) {
@@ -341,26 +347,17 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 			if (f.storage_object == 0) {
 				f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), 2, 0, 0x116, 6);
 			}
-			if (f.storage_object != 0) {
-				goto l_packet;
-			}
+		}
+		else if (modeFlags == 2) {
+			/* 0x5babe5: the a2 == 2 / a2 == 4 rows, nothing otherwise */
+			f.storage_object =
+				(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), modeFlags, 0, 0x1db, 6);
+		}
+		else if (modeFlags == 4) {
+			f.storage_object =
+				(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0x1dc, 6);
 		}
 		else {
-			/* 0x5babe5: the a2 == 2 / a2 == 4 rows, nothing otherwise */
-			if (modeFlags == 2) {
-				f.storage_object = (int)
-					gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), modeFlags, 0, 0x1db, 6);
-			}
-			else if (modeFlags == 4) {
-				f.storage_object =
-					(int) gm_QueryEntities(*(int*) (*(int*) ((int) &sv_SelectedBuilding) + 0x14), 2, 0, 0x1dc, 6);
-			}
-			else {
-				goto l_after;
-			}
-			if (f.storage_object != 0) {
-				goto l_packet;
-			}
 			goto l_after;
 		}
 	}
@@ -373,26 +370,19 @@ int d2_RunTradeInventoryPanel(int buildingArg, int modeFlags)
 				goto l_packet;
 			}
 			f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), 2, 0, 0x116, 6);
-			if (f.storage_object != 0) {
-				goto l_packet;
-			}
-			goto l_after;
+		}
+		else if (modeFlags == 2) {
+			f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), modeFlags, 0, 0x1db, 6);
+		}
+		else if (modeFlags == 4) {
+			f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), 2, 0, 0x1dc, 6);
 		}
 		else {
-			if (modeFlags == 2) {
-				f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), modeFlags, 0, 0x1db, 6);
-			}
-			else if (modeFlags == 4) {
-				f.storage_object = (int) gm_QueryEntities(*(int*) (buildingArg + 0x5d), 2, 0, 0x1dc, 6);
-			}
-			else {
-				goto l_after;
-			}
-			if (f.storage_object != 0) {
-				goto l_packet;
-			}
 			goto l_after;
 		}
+	}
+	if (f.storage_object == 0) {
+		goto l_after;
 	}
 
 l_packet:
@@ -423,10 +413,10 @@ l_after:
 	}
 
 	/* 0x5bacd6: open the panel window and select its fourth page */
-	d2_DispatchTutorialInput(0x23, (char*) buildingArg, 0, 0);
 	slot_value = d2_LoadForm(0, 0, str_Handel_Handel_Transport);
-	f.panel_form_id = slot_value;
+	d2_DispatchTutorialInput(0x23, (char*) buildingArg, 0, 0);
 	d2_CenterDialogWindows(slot_value);
+	f.panel_form_id = slot_value;
 	d2_SetForm(slot_value, 4);
 
 	if (f.cart_management_mode != 0) {
@@ -462,9 +452,9 @@ l_after:
 	}
 
 	/* 0x5bada3: page zero, then the transport-entity branch */
-	f.destination_button_id = f.destination_row_id;
 	d2_SetForm(f.panel_form_id, 0);
 
+	f.destination_button_id = f.destination_row_id;
 	if (modeFlags == 2) {
 		f.v40 = 1;
 		f.production_bonus = gm_CalcLevelProductionBonus(*(unsigned short*) ((int) &gm_LocalPlayerSlot));
@@ -551,14 +541,14 @@ l_after:
 	if (modeFlags == 2) {
 		io_AppendText((char*) (0xd0), (char*) (((int) gm_TownTable) + *(int*) (f.trade_building + 0x65) * 0x2f4));
 	}
-	else if (modeFlags == 4) {
-		io_AppendText((char*) (0xcf), (char*) (((int) gm_TownTable) + *(int*) (f.trade_building + 0x65) * 0x2f4));
-	}
 	else if (
 		*(int*) ((int) &sv_SelectedBuilding) != 0 && *(int*) ((int) &d2_VisitedBuilding) == 0 &&
 		*(int*) ((int) &d2_InteriorBuilding) == 0
 	) {
 		io_AppendText((char*) (0x9a8 + *(unsigned short*) (*(int*) ((int) &sv_SelectedBuilding)) * 2));
+	}
+	else if (modeFlags == 4) {
+		io_AppendText((char*) (0xcf), (char*) (((int) gm_TownTable) + *(int*) (f.trade_building + 0x65) * 0x2f4));
 	}
 	else {
 		if (f.v3c != 0) {
@@ -571,10 +561,8 @@ l_after:
 
 	d2_SetForm(f.panel_form_id, 2);
 	d2_ResetBuildingUiSlots();
-	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(f.panel_form_id, 0);
 
-	/* 0x5bb0ab: the two scroll-bar rows and the item table entry */
 	d2_OpenEntityQuickSlots(
 		*(int*) ((int) &d2_CurrentWindowId),
 		0x172,
@@ -582,6 +570,7 @@ l_after:
 		*(unsigned short*) ((int) &gm_LocalPlayerSlot),
 		0x1f3c
 	);
+	d2_SetOverlayAnimation(0, 0);
 	d2_SetForm(f.panel_form_id, 0);
 	f.option_control_id = d2_AddElementToWindow(0x261, 0xd2, 0x528, *(int*) ((int) &d2_CurrentWindowId));
 	{
@@ -895,15 +884,15 @@ l_sel:
 		if (*(int*) ((int) &d2_CurrentElementId) != e->entity_icon_id) {
 			goto l_slot_handles;
 		}
-		if ((*(char*) (idx + 0x20) & 1) != 0) {
-			d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
-		}
-		else {
+		if ((*(char*) (idx + 0x20) & 1) == 0) {
 			*(signed char*) (idx + 0x28) = (((int) (*(signed char*) (idx + 0x28)) + 1) % 3);
 			((char*) &f.escort_sync_storage)[3] = *(signed char*) (idx + 0x28);
 			cm_BeginPacketFieldDelta((char*) idx, *(int*) (idx + 2));
 			cm_AppendCommandSyncField(1, 1, 0x28, (((char*) &f.escort_sync_storage) + 3));
 			cm_SendSetAttribute();
+		}
+		else {
+			d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
 		}
 	l_slot_handles:
 		/* 0x5bb937: item handle, selection frame and the list of owned rows */
@@ -1168,6 +1157,33 @@ l_sel:
 	}
 
 	/* 0x5bc052: tear the display counters down before the panel reloads */
+	if (*(int*) ((int) &d2_DialogButtonAction) != -1 && f.has_cart_selection == 0) {
+		if (f.v38 != 0) {
+			/* 0x5bc1a9: walk control_id at slot+0xc; entity_ptr is at -0xc.
+			   break+flag keeps the goto outside the loop so not-found can
+			   fall into mov ebp,[esp+0x14] instead of jmp to a sunk join. */
+			{
+				char* p;
+				int found;
+
+				idx = *(int*) ((int) &d2_CurrentElementId);
+				p = (char*) &f.entity_slots[0].entity_control_id;
+				found = 0;
+				for (j = 0; j < 16; j++, p += 0xf0) {
+					if (*(int*) (p - 0xc) != 0 && *(int*) p == idx) {
+						found = 1;
+						break;
+					}
+				}
+				if (found != 0) {
+					goto l_5bc2f8;
+				}
+			}
+		}
+		else {
+			goto l_5bc3fa;
+		}
+	}
 	if (*(int*) ((int) &io_RightButtonReleased) != 0) {
 		if (CountDisplayCounters() != 0) {
 			d2_ClearSelectedControl();
@@ -1222,44 +1238,34 @@ l_sel:
 		}
 	}
 
-	/* 0x5bc182: the selected container row drives one slot of the panel */
-	if (*(int*) ((int) &d2_DialogButtonAction) == -1 || f.has_cart_selection != 0) {
+	else {
 		goto l_5bc453;
 	}
-	if (f.v38 == 0) {
-		goto l_5bc3fa;
-	}
-	/* 0x5bc1a9: locate the slot bound to the current row id */
-	e = f.entity_slots;
-	for (j = 0; j < 16; j++, e++) {
-		if (e->entity_ptr != 0 && e->entity_control_id == *(int*) ((int) &d2_CurrentElementId)) {
-			goto l_5bc2f8;
-		}
-	}
 l_5bc1d3:
+	/* native 0x5bc1d3: mov ebp,[esp+0x14] (trade_building), not modeFlags. */
+	i = f.trade_building;
 l_5bc1d7:
 	/* 0x5bc1d7: the selection table decides between layout and overlay */
 	if (*(int*) ((int) &d2_HoveredWindow) != ((int*) ADDR_1038148)[f.panel_form_word_offset] ||
 		f.has_cart_selection == 0 || *(int*) ((int) &io_LeftButtonPressed) == 0) {
 		goto l_5bcb2a;
 	}
+	*&f.sale_multiplier = 1.0f;
 	if (f.v40 == 0 && f.v4c == 0) {
 		goto l_5bcacf;
 	}
-	*&f.sale_multiplier = 1.0f;
+	f.v1c = 0x10;
 	if (gm_RandomFloat01() < 0.25f) {
 		*&f.sale_multiplier = f.production_bonus;
 	}
 
-	/* 0x5bc240: lay out every filled slot from its three owned rows */
-	f.v1c = 0x10;
-	f.v24 = (int) f.entity_slots;
 l_5bc253:
 	idx = *(int*) f.v24;
-	if (idx == 0) {
+	if ((*(char*) (idx + 0x20) & 1) != 0) {
 		goto l_5bcab6;
 	}
-	if ((*(char*) (idx + 0x20) & 1) != 0) {
+	f.v24 = (int) f.entity_slots;
+	if (idx == 0) {
 		goto l_5bcab6;
 	}
 	f.v98 = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
@@ -1282,29 +1288,30 @@ l_5bc295:
 	goto l_5bc89d;
 
 l_5bc2f8:
-	if ((*(char*) (e->entity_ptr + 0x20) & 1) != 0) {
+	i = f.trade_building;
+	if ((*(char*) (f.entity_slots[j].entity_ptr + 0x20) & 1) != 0) {
 		d2_ShowStatusBanner(*(int*) ((int) &txt_TradeInventoryBannerText));
 		goto l_5bc1d3;
 	}
-	idx = e->entity_ptr;
-	e->is_selected = 1;
+	idx = f.entity_slots[j].entity_ptr;
 	if (idx == 0) {
 		goto l_5bc1d3;
 	}
 	if (f.v3c != 0 || f.v4c != 0) {
 		goto l_5bc370;
 	}
-	io_FormatTextBuffer((int) f.first_status_buffer, 0xee, f.trade_building);
+	io_FormatTextBuffer((int) f.first_status_buffer, 0xee, i);
 	d2_ShowStatusBanner((int) (f.first_status_buffer + 0xc));
-	goto l_5bc1d7;
+	f.entity_slots[j].is_selected = 1;
+	goto l_5bc1d3;
 l_5bc370:
-	i = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
+	idx = (int) gm_QueryEntities(*(int*) (idx + 0x14), 1, 0, 0x1dd);
 	d2_ClearSelectedControl();
 	if (gm_RandomFloat01() < 0.25f) {
 		ob_TransportFromLager(
-			*(int*) (i + 2),
+			*(int*) (idx + 2),
 			f.storage_object,
-			f.trade_building,
+			i,
 			f.v3c,
 			0,
 			f.production_bonus,
@@ -1313,18 +1320,9 @@ l_5bc370:
 		);
 	}
 	else {
-		ob_TransportFromLager(
-			*(int*) (i + 2),
-			f.storage_object,
-			f.trade_building,
-			f.v3c,
-			0,
-			1.0f,
-			f.trade_town_index,
-			modeFlags
-		);
+		ob_TransportFromLager(*(int*) (idx + 2), f.storage_object, i, f.v3c, 0, 1.0f, f.trade_town_index, modeFlags);
 	}
-	goto l_5bc1d7;
+	goto l_5bc1d3;
 
 l_5bc3fa:
 	/* 0x5bc3fa: without a container the slot flags are only toggled */
@@ -1365,15 +1363,17 @@ l_5bc453:
 			if (j == 0) {
 				continue;
 			}
-			if (f.v40 == 0) {
-				*&f.storage_sale_price = 0.0f;
-			}
-			else if (f.is_building_kind_10 == 0) {
-				*&f.storage_sale_price =
-					gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
+			if (f.v40 != 0) {
+				if (f.is_building_kind_10 != 0) {
+					*&f.storage_sale_price = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
+				}
+				else {
+					*&f.storage_sale_price =
+						gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
+				}
 			}
 			else {
-				*&f.storage_sale_price = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
+				*&f.storage_sale_price = 0.0f;
 			}
 			idx = 1;
 			if (f.item_filter_object != 0 && gm_QueryEntities(*(int*) (f.item_filter_object + 0x14), 1, 0, slot) == 0) {
@@ -1396,8 +1396,8 @@ l_5bc453:
 		goto l_5bc1d3;
 	}
 	/* 0x5bc5a2: no trade entry, refresh the pick slot text */
-	io_FormatTextBuffer((int) (f.dialog_workspace + 0x348), 0xef);
 	d2_ShowModalMessageBox((int) (f.dialog_workspace + 0x348), 0x100);
+	io_FormatTextBuffer((int) (f.dialog_workspace + 0x348), 0xef);
 	goto l_5bc1d3;
 
 l_5bc5ce:
@@ -1408,8 +1408,8 @@ l_5bc5ce:
 	if (f.v3c != 0 || f.v4c != 0) {
 		goto l_5bc632;
 	}
-	io_FormatTextBuffer((int) f.second_status_buffer, 0xee, f.trade_building);
 	d2_ShowStatusBanner((int) (f.second_status_buffer + 0xc));
+	io_FormatTextBuffer((int) f.second_status_buffer, 0xee, f.trade_building);
 	goto l_5bc1d7;
 
 l_5bc632:
@@ -1438,13 +1438,13 @@ l_5bc632:
 			modeFlags
 		);
 	}
+	io_ClearInputState();
 	for (idx = ((int) d2_InventoryItemButtons); idx < ((int) &d2_ScrollbarDownButtonId); idx += 8) {
 		if (*(int*) (idx + 4) == 0) {
 			continue;
 		}
 		d2_SetElementValue(*(int*) idx, 0, 0, 0);
 	}
-	io_ClearInputState();
 	goto l_5bc1d7;
 
 l_5bc700:
@@ -1454,7 +1454,6 @@ l_5bc700:
 		goto l_5bc1d3;
 	}
 	f.v20 = 0;
-	e = f.entity_slots;
 	for (i = 0; i < 16; i++, e++) {
 		if (e->entity_ptr != 0 && e->entity_control_id == *(int*) ((int) &d2_CurrentElementId)) {
 			if ((*(char*) (f.entity_slots[i].entity_ptr + 0x20) & 1) != 0) {
@@ -1467,9 +1466,7 @@ l_5bc700:
 			break;
 		}
 	}
-	if (f.v20 == 0) {
-		goto l_5bc1d3;
-	}
+	e = f.entity_slots;
 	for (idx = ((int) d2_InventoryItemButtons); idx < ((int) &d2_ScrollbarDownButtonId); idx += 8) {
 		int slot;
 
@@ -1482,14 +1479,16 @@ l_5bc700:
 		if (j == 0) {
 			continue;
 		}
-		if (f.v40 == 0) {
-			*&f.v84 = 0.0f;
-		}
-		else if (f.is_building_kind_10 == 0) {
-			*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
+		if (f.v40 != 0) {
+			if (f.is_building_kind_10 != 0) {
+				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
+			}
+			else {
+				*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * *(float*) (f.trade_building + 0x49);
+			}
 		}
 		else {
-			*&f.v84 = gm_GetSeasonPrice(slot, f.trade_town_index) * 0.9;
+			*&f.v84 = 0.0f;
 		}
 		j = gm_eval_SlotVoll((int) h, slot, j);
 		if (j == 0) {
@@ -1497,6 +1496,9 @@ l_5bc700:
 		}
 		cm_SendSellObjekt(h->entity_id.s32, *(int*) (*(int*) ADDR_775318 + 4), slot, j, f.trade_town_index, (*&f.v84));
 		d2_SetElementValue(*(int*) idx, 0, 0x64, 0);
+	}
+	if (f.v20 == 0) {
+		goto l_5bc1d3;
 	}
 	goto l_5bc1d7;
 
@@ -1509,10 +1511,10 @@ l_5bc89d:
 		goto l_5bc8cc;
 	}
 	goto l_5bc8d0;
-l_5bc8ca:
-	i = 0;
 l_5bc8cc:
 	f.v10 = i;
+l_5bc8ca:
+	i = 0;
 l_5bc8d0:
 	if (f.item_filter_object != 0 && gm_QueryEntities(*(int*) (f.item_filter_object + 0x14), 1, 0, slot_value) == 0) {
 		idx = 0;
@@ -1591,12 +1593,12 @@ l_5bcacf:
 			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
+	io_ClearInputState();
 	for (idx = ADDR_778DB0; idx < ADDR_779130; idx += 0x38) {
 		if (*(int*) idx != -1) {
 			d2_SetElementValue(*(int*) idx, 0, 0, 0);
 		}
 	}
-	io_ClearInputState();
 	goto l_5bcd16;
 
 l_5bcb2a:
@@ -1617,9 +1619,9 @@ l_5bcb2a:
 		goto l_5bcd16;
 	}
 	f.v10 = (int) f.entity_slots;
-	f.v28 = 0x10;
 l_5bcb82:
 	idx = *(int*) f.v10;
+	f.v28 = 0x10;
 	if (idx == 0) {
 		goto l_5bcc9f;
 	}
@@ -1894,13 +1896,13 @@ l_5bcd9a:
 			f.v1c = 0x10;
 			do {
 				if (e->entity_ptr != 0 && e->is_selected != 0) {
-					*(float*) &f.v84 =
+					repair_price =
 						eval_ObjektPreis2Credits(*(unsigned short*) (e->entity_ptr), 0x64) * *(float*) ADDR_665EE8;
 					f.v98 = 0x64 - *(unsigned char*) (e->entity_ptr + 0x12);
 					if (f.v98 > f.max_condition_loss) {
 						f.max_condition_loss = f.v98;
 					}
-					f.v20 = ((float) f.v98 * *(float*) &f.v84 + (float) f.v20);
+					f.v20 = ((float) f.v98 * repair_price + (float) f.v20);
 					f.v24++;
 				}
 				e++;
@@ -2033,14 +2035,14 @@ l_5bd632:
 	if (f.v3c != 0 && f.v38 != 0) {
 		d2_CalcTradeCartCost(f.trade_building, f.production_bonus, modeFlags);
 	}
-	else {
-		*(int*) ADDR_774698 = 0;
-	}
 	if (main_RunFrameLoop((int) d2_RunTradeInventoryPanel, 0x657c7) != 0) {
 		goto l_5bb193;
 	}
-	d2_CloseInventoryPanel();
+	else {
+		*(int*) ADDR_774698 = 0;
+	}
 	ResetDisplayCounters();
+	d2_CloseInventoryPanel();
 	d2_DestroyForm(f.panel_form_id);
 	*(int*) ADDR_774698 = 0;
 	if (f.market_stall_mode != 0) {

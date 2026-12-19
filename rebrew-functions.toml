@@ -633001,9 +633001,9 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeInventoryPanel.c"
 symbol = "_d2_RunTradeInventoryPanel"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-05T18:56:52+00:00"
+updated_at = "2026-12-19T01:43:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Native frame is 0x1848; the current body also allocates 0x1848 but differs in register assignment and instruction order. Current object is 12085 bytes against 11948 native, with 1882 aligned instruction pairs. The former f.v9c clobber is fixed: slot_value holds per-slot values while f.v9c retains the scaled control offset. See docs/provenance.md for earlier experiments."
+blocker = "SIZE_MISMATCH 1429/11948 obj 11944 prefix56: native mov edx,0x93 + or edi,-1 + trade_building from esi; candidate mov ecx,0x93 + mov edx,esi + xor ebx,ebx for early mov bl,[esi]. Sink byte-load into if/else frees edx/ebx but emits or edx,-1 (match 771). Aligned climb 33 moves regresses to 1107. Positional climb stuck."
 similarity = 60.52517
 
 ["GOLDTL.0x005ba910".verification]
@@ -893897,9 +893897,9 @@ name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:04:18+00:00"
+updated_at = "2026-12-19T01:43:33+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Current source compiles to 8776 of 8798 bytes (frame 0x760, 91.0 aligned). Native also zeroes two head slots (esp+0x2c, esp+0x1c) and places the i = 4 clamp block out of line after the cut_RandMod jump; a nested-if clamp gives the native jge but keeps the block inline. Earlier measurement (2026-11): adding the head stores makes a thirteenth live stack value that shifts the message/table/record aggregates by 4 (table 0xb4, record 0x244 against native 0xb0, 0x240), and ebx stays a loop counter in the selection, filter, float and copy loops, so p38 never gets a register."
+blocker = "SIZE_MISMATCH 1710/8798 obj 8776 sim 91.08 aligned 2129. Nested i-clamp (short jge) + hnd[7] before hnd[6]. Missing early [esp+0x1c]/[esp+0x2c] zeros (p3c/p48; DSE). Cold i=4 in RandMod music gap. Climb 2974 false (frame 0x75c, sim 77.7) reverted."
 similarity = 91.080213
 
 ["GOLDTL.0x004dcf50".verification]
@@ -994578,8 +994578,9 @@ symbol = "_d2_RunTradeInventoryPanel"
 size = 11948
 status = "SIZE_MISMATCH"
 similarity = 60.031916
-updated_by = "rehome"
-updated_at = "2026-12-02T08:39:33+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T01:43:29+00:00"
+blocker = "SIZE_MISMATCH 1454/11948: same ecx-vs-edx 0x93 dual wall as GoldTL twin 0x5ba910 (climb 1429)."
 
 ["GOLDDETL.0x0059d110".verification]
 source_hash = "d53f50d7626b84b5a11ca6a334edebb579ca112fd6bc3d7c1b161bdee48af67a"
@@ -1137392,12 +1137393,13 @@ status = "RELOC"
 measured_at = "2026-12-12T00:57:39+00:00"
 ["GOLDDETL.0x004c9a20"]
 size = 8798
-updated_by = "rehome"
-updated_at = "2026-12-18T00:02:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T01:43:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_RunProzess.c"
 name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
+blocker = "SIZE_MISMATCH 1745/8798: same early-zero and cold i=4 walls as GoldTL twin 0x4dcf50 (1710)."
 
 [["GOLDDETL.0x004c9a20".binding_history]]
 action = "rebind"

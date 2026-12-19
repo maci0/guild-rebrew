@@ -120,8 +120,8 @@ int cut_RunProzess(int event)
 	char* pent;
 	char c1c;
 
-	msg.hnd[6] = -1;
 	msg.hnd[7] = 0;
+	msg.hnd[6] = -1;
 	msg.hnd[4] = 0;
 	msg.hnd[3] = 0;
 	msg.hnd[1] = 0;
@@ -135,11 +135,13 @@ int cut_RunProzess(int event)
 	tbl.f[4] = 0.6f;
 	gm_GetLawEntry(0, rec.i);
 	i = rec.i[6];
-	if (i >= 4) {
-		i = 4;
+	if (i < 4) {
+		if (i <= 0) {
+			i = 0;
+		}
 	}
-	else if (i <= 0) {
-		i = 0;
+	else {
+		i = 4;
 	}
 	f = tbl.f[i];
 	d2_SetFormVisibilityIfAllowed(cut_DuelHudFormId, 0);
