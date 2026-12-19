@@ -41691,3 +41691,15 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1300/5840
 home and ebp-vs-/Oy frame difference remain the match wall.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_RenderMarkupText gauntlet naming
+
+Renamed `a0`/`a1`/`tmp` and `bufs.{a,b,c,d,e,sp}` in
+`src/Develop/Units/d2.v1/d2_RenderMarkupText.c` to `run_arg`/`fenster`/
+`zwischen` and descriptive bufs field names. DRAW_RUN and MARKUP_CHILD_INDEX
+updated. Other APIs' forward-decl `a0`/`a1` left untouched.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 416/6160
+(sim 41.52); lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
