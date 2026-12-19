@@ -41997,3 +41997,17 @@ Verification: `rebrew test --no-promote` on each; lint clean. No semantic
 change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — io_FormatTextBuffer gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/io_FormatTextBuffer.c` (`p`/`buf`/`tmp`/
+`num`/`res`/`flag`/`kind`/`grammar_state`/…) to role names
+(`eingabe_zeiger`/`haupt_buf`/`zwischen_buf`/`zahl_buf`/`ergebnis`/
+`erfolg_flag`/`art`/`grammatik_zustand`/…). Offset-named slot buffers
+(`slot98`…) left as-is. Shared-tail wall unchanged (SIZE_MISMATCH 885/6487).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 885/6487; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).

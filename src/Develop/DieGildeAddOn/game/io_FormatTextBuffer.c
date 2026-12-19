@@ -12,17 +12,17 @@
  * with a throwaway frame probe: 0x17e0 locals and four pushes produced
  * 0x17d0).  With text.unrecovered at 0xfc this TU now emits the native
  * prologue: push ebx/esi/edi, immediate 0x332c, loop index in ebx and the
- * directive digit in esi.  The 0xf8 size kept buf at the native 0x398 but
+ * directive digit in esi.  The 0xf8 size kept haupt_buf at the native 0x398 but
  * collapsed to two pushes and carried an extra spill slot for the index.
- * The 0xfc size adds 4 bytes of aggregate tail padding and leaves buf/tmp at
+ * The 0xfc size adds 4 bytes of aggregate tail padding and leaves haupt_buf/zwischen_buf at
  * 0x394/0x1b64, four below native.  The small locals occupy 0x10..0x28; the
- * kind slot is 0x20 here where the native one is 0x24.
+ * art slot is 0x20 here where the native one is 0x24.
  *
  * Native locals, offsets from the post-push esp:
- *   0x10 res, 0x14 k, 0x18 vararg walker, 0x1c grammar_state,
- *   0x20 p, 0x24 kind, 0x28 flag, 0x2c num[0x14], 0x40 format scratch,
+ *   0x10 ergebnis, 0x14 k, 0x18 vararg walker, 0x1c grammatik_zustand,
+ *   0x20 eingabe_zeiger, 0x24 art, 0x28 erfolg_flag, 0x2c zahl_buf[0x14], 0x40 format scratch,
  *   0x78 tab78[8], 0x98/0x118/0x158/0x198/0x1d8/0x218/0x258/0x298
- *   per-branch scratch, 0x398 buf[0x17d0], 0x1b68 tmp[0x17d0].
+ *   per-branch scratch, 0x398 haupt_buf[0x17d0], 0x1b68 zwischen_buf[0x17d0].
  *   The smaller scratch arrays move when the spill set changes (this build:
  *   format scratch 0x48, tab78 0xc0, per-branch bases from 0x40), so their
  *   displacements are not held yet.  text.unrecovered stands in for the
@@ -39,7 +39,7 @@
  * 72 bytes of native code are still unrecovered; the earlier 0xf8 build only
  * reached 6455 by spilling the loop index.  Gap trace shows the object
  * running 180 bytes ahead by native offset 819 (extra spill traffic in the
- * S/s grammar_state 1..4 blocks) and short by a few hundred bytes from
+ * S/s grammatik_zustand 1..4 blocks) and short by a few hundred bytes from
  * native 1021 onward.  The copy bursts after each memmove use
  * memcpy(dst, src, strlen(src)), which folds into the reference's shared
  * strlen+rep-movs tails.  The 'I' and 'f' itoa paths, the 'G' index (*14) and
@@ -102,8 +102,8 @@ int sprintf(char*, const char*, ...);
 /* ADDRESS: GOLDDETL 0x00505970 */
 void io_FormatTextBuffer(char* output, int format_selector, ...)
 {
-	char num[0x14];
-	char fmt_scratch[0x38];
+	char zahl_buf[0x14];
+	char format_scratch[0x38];
 	struct {
 		int tab78[8];
 		char slot98[0x40];
@@ -119,46 +119,46 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 	struct {
 		/* native scratch 0x2a0..0x397; its users are not yet identified.
 		 * 0xfc makes the allocator save ebx/esi/edi and emit the native
-		 * 0x332c chkstk immediate; it puts buf/tmp at 0x394/0x1b64. */
+		 * 0x332c chkstk immediate; it puts haupt_buf/zwischen_buf at 0x394/0x1b64. */
 		char unrecovered[0xc0];
-		char buf[0x17d0];
-		char tmp[0x17d0];
+		char haupt_buf[0x17d0];
+		char zwischen_buf[0x17d0];
 	} text;
 	register int i = 0;
-	int flag;
-	int kind;
-	int grammar_state;
-	char* p;
+	int erfolg_flag;
+	int art;
+	int grammatik_zustand;
+	char* eingabe_zeiger;
 	char* cursor;
 	int k;
-	int res;
+	int ergebnis;
 	register int e;
 	register int r;
 	int j;
 	char c;
 
-	grammar_state = 0;
-	kind = 0;
-	flag = 0;
+	grammatik_zustand = 0;
+	art = 0;
+	erfolg_flag = 0;
 	if (hst_CommandlineErrorFlag == 0) {
 		return;
 	}
 	cursor = (char*) &format_selector + 4;
-	memset(text.buf, 0, 0x17d0);
+	memset(text.haupt_buf, 0, 0x17d0);
 	if (format_selector < 0x4800) {
-		p = txt_TextEntries[format_selector];
-		if (p == 0) {
+		eingabe_zeiger = txt_TextEntries[format_selector];
+		if (eingabe_zeiger == 0) {
 			return;
 		}
-		if (strlen(p) > 0x17c0) {
+		if (strlen(eingabe_zeiger) > 0x17c0) {
 			return;
 		}
-		strncpy(text.buf, p, 0x17c0);
+		strncpy(text.haupt_buf, eingabe_zeiger, 0x17c0);
 	}
 	else {
-		strcpy(text.buf, (char*) format_selector);
+		strcpy(text.haupt_buf, (char*) format_selector);
 	}
-	if (strlen(text.buf) == 0) {
+	if (strlen(text.haupt_buf) == 0) {
 		goto done;
 	}
 	for (;;) {
@@ -166,18 +166,18 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			break;
 		}
 		for (;;) {
-			c = text.buf[i];
+			c = text.haupt_buf[i];
 			if (c != '%' && c != '$' && c != '{') {
 				break;
 			}
-			r = text.buf[++i] - '0';
+			r = text.haupt_buf[++i] - '0';
 			if (r < 0 || r > 9) {
 				r = -1;
 			}
 			else {
 				i++;
 			}
-			switch (text.buf[i]) {
+			switch (text.haupt_buf[i]) {
 			case 'C':
 				i++;
 				memset(output, 0, 0x80);
@@ -186,127 +186,135 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 			case 's':
 				i++;
 				cursor += 4;
-				p = *(char**) (cursor - 4);
-				j = (int) p;
+				eingabe_zeiger = *(char**) (cursor - 4);
+				j = (int) eingabe_zeiger;
 				if (j > 0x4800) {
 					j = j;
 				}
 				else {
-					kind = txt_EntryVariantKinds[j];
+					art = txt_EntryVariantKinds[j];
 					j = (int) txt_TextEntries[j];
 				}
 				k = (r != -1) + 2;
-				p = (char*) j;
-				if (kind != 0xff) {
+				eingabe_zeiger = (char*) j;
+				if (art != 0xff) {
 					if (r == -1) {
 						r = 1;
 					}
-					if (text.buf[i - 1] == 's' && flag == 0) {
-						p = (char*) io_SelectDelimitedString(p, r, 4);
+					if (text.haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
+						eingabe_zeiger = (char*) io_SelectDelimitedString(eingabe_zeiger, r, 4);
 					}
 					else {
-						p = (char*) io_SelectDelimitedString(p, r, 8);
+						eingabe_zeiger = (char*) io_SelectDelimitedString(eingabe_zeiger, r, 8);
 					}
 				}
-				else if (p == 0) {
-					p = txt_TextEntries[j];
+				else if (eingabe_zeiger == 0) {
+					eingabe_zeiger = txt_TextEntries[j];
 				}
-				if (grammar_state == 0) {
-					if (strlen(p) + i > 0x17cb) {
+				if (grammatik_zustand == 0) {
+					if (strlen(eingabe_zeiger) + i > 0x17cb) {
 						return;
 					}
 					e = i - k;
-					memmove(text.buf + e + strlen(p), text.buf + i, strlen(text.buf) + 2 - i);
-					memcpy(text.buf + e, p, strlen(p));
+					memmove(
+						text.haupt_buf + e + strlen(eingabe_zeiger),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 2 - i
+					);
+					memcpy(text.haupt_buf + e, eingabe_zeiger, strlen(eingabe_zeiger));
 					i = e;
 					break;
 				}
 				e = i - k - 1;
 				while (e >= 0) {
 					if (crt_MbCurMax > 1) {
-						res = _isctype(text.buf[e], 4);
+						ergebnis = _isctype(text.haupt_buf[e], 4);
 					}
 					else {
-						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
+						ergebnis = ((unsigned char*) crt_CtypeTablePtr)[text.haupt_buf[e] * 2] & 4;
 					}
-					if (res != 0) {
+					if (ergebnis != 0) {
 						break;
 					}
-					if (text.buf[e] != 0x20) {
+					if (text.haupt_buf[e] != 0x20) {
 						e = -1;
 						break;
 					}
 					e--;
 				}
-				if (grammar_state == 1 || grammar_state == 2) {
-					if (text.buf[i - 1] == 's' && flag == 0) {
-						res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 4);
+				if (grammatik_zustand == 1 || grammatik_zustand == 2) {
+					if (text.haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
 					}
 					else {
-						res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 8);
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 8);
 					}
 					if (e > -1) {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot258);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot258, p);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot258);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot258, eingabe_zeiger);
 						k = i - k;
 					}
 					else {
-						sprintf(text.tmp, str_s_s, res, p);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 2) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (grammar_state == 3 || grammar_state == 4) {
-					if (text.buf[i - 1] == 's' && flag == 0) {
-						res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
+				if (grammatik_zustand == 3 || grammatik_zustand == 4) {
+					if (text.haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
 					}
 					else {
-						res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 8);
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 8);
 					}
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, p);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot198);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot198, p);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot198);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot198, eingabe_zeiger);
 						k = i - k;
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 4) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (grammar_state == 5 || grammar_state == 6) {
-					if (text.buf[i - 1] == 's' && flag == 0) {
-						res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
+				if (grammatik_zustand == 5 || grammatik_zustand == 6) {
+					if (text.haupt_buf[i - 1] == 's' && erfolg_flag == 0) {
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
 					}
 					else {
-						res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 8);
+						ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 8);
 					}
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, p);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot218);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot218, p);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot218);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot218, eingabe_zeiger);
 						k = i - k;
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 6) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (strlen(text.tmp) + i > 0x17cb) {
+				if (strlen(text.zwischen_buf) + i > 0x17cb) {
 					return;
 				}
 				e = i - k;
-				memmove(text.buf + e + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
-				memcpy(text.buf + e, text.tmp, strlen(text.tmp));
+				memmove(
+					text.haupt_buf + e + strlen(text.zwischen_buf),
+					text.haupt_buf + i,
+					strlen(text.haupt_buf) + 2 - i
+				);
+				memcpy(text.haupt_buf + e, text.zwischen_buf, strlen(text.zwischen_buf));
 				i = e;
-				grammar_state = 0;
-				flag = 0;
+				grammatik_zustand = 0;
+				erfolg_flag = 0;
 				break;
 			case 'i':
-				c = text.buf[i + 1];
+				c = text.haupt_buf[i + 1];
 				if (c == 'i' || c == 'c' || c == 'b' || c == 'a' || c == 'n') {
 					i += 2;
 					break;
@@ -315,162 +323,194 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (r != -1) {
 					j = *(int*) (cursor - 4);
 					if (j > 1 || j == 0) {
-						flag = 1;
+						erfolg_flag = 1;
 					}
-					sprintf(num, str_0_ii_2, r);
-					sprintf(text.tmp, num, j);
-					memmove(text.buf + i - 2 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 2, text.tmp, strlen(text.tmp));
+					sprintf(zahl_buf, str_0_ii_2, r);
+					sprintf(text.zwischen_buf, zahl_buf, j);
+					memmove(
+						text.haupt_buf + i - 2 + strlen(text.zwischen_buf),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + i - 2, text.zwischen_buf, strlen(text.zwischen_buf));
 				}
 				else {
 					j = *(int*) (cursor - 4);
 					if (j > 1 || j == 0) {
-						flag = 1;
+						erfolg_flag = 1;
 					}
-					sprintf(text.tmp, "%i", j);
+					sprintf(text.zwischen_buf, "%i", j);
 					e = i - 1;
-					memmove(text.buf + e + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + e, text.tmp, strlen(text.tmp));
+					memmove(
+						text.haupt_buf + e + strlen(text.zwischen_buf),
+						text.haupt_buf + i + 1,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + e, text.zwischen_buf, strlen(text.zwischen_buf));
 				}
 				break;
 			case 'I':
 				if (r != -1) {
-					itoa(r, fmt_scratch + 0x18, 10);
-					strcpy(num, "%0");
-					strcat(num, fmt_scratch + 0x18);
-					strcat(num, "i");
+					itoa(r, format_scratch + 0x18, 10);
+					strcpy(zahl_buf, "%0");
+					strcat(zahl_buf, format_scratch + 0x18);
+					strcat(zahl_buf, "i");
 					cursor += 4;
 					j = *(int*) (cursor - 4);
 					if (j > 1 || j == 0) {
-						flag = 1;
+						erfolg_flag = 1;
 					}
-					sprintf(text.tmp, num, j);
-					e = (strlen(text.tmp) + strlen(text.tmp) / 3);
-					k = strlen(text.tmp);
-					res = -1;
+					sprintf(text.zwischen_buf, zahl_buf, j);
+					e = (strlen(text.zwischen_buf) + strlen(text.zwischen_buf) / 3);
+					k = strlen(text.zwischen_buf);
+					ergebnis = -1;
 					j = e;
 					while (k >= 0) {
-						num[e] = text.tmp[k];
+						zahl_buf[e] = text.zwischen_buf[k];
 						e--;
-						if (k != 0 && res > 0 && (res + 1) % 3 == 0) {
-							num[e] = '.';
+						if (k != 0 && ergebnis > 0 && (ergebnis + 1) % 3 == 0) {
+							zahl_buf[e] = '.';
 							e--;
 						}
-						res++;
+						ergebnis++;
 						k--;
 					}
-					num[j] = 0;
-					memmove(text.buf + i - 2 + strlen(num), text.buf + i, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 2, num, strlen(num));
+					zahl_buf[j] = 0;
+					memmove(
+						text.haupt_buf + i - 2 + strlen(zahl_buf),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + i - 2, zahl_buf, strlen(zahl_buf));
 				}
 				else {
 					cursor += 4;
 					j = *(int*) (cursor - 4);
 					if (j > 1 || j == 0) {
-						flag = 1;
+						erfolg_flag = 1;
 					}
 					if (j < 0) {
-						sprintf(num, "%i", -j);
+						sprintf(zahl_buf, "%i", -j);
 					}
 					else {
-						sprintf(num, "%i", j);
+						sprintf(zahl_buf, "%i", j);
 					}
-					e = (strlen(num) + (strlen(num) - 1) / 3);
-					k = strlen(num);
-					res = -1;
+					e = (strlen(zahl_buf) + (strlen(zahl_buf) - 1) / 3);
+					k = strlen(zahl_buf);
+					ergebnis = -1;
 					j = e;
 					while (k >= 0) {
-						text.tmp[e] = num[k];
+						text.zwischen_buf[e] = zahl_buf[k];
 						e--;
-						if (k != 0 && res > 0 && (res + 1) % 3 == 0) {
-							text.tmp[e] = '.';
+						if (k != 0 && ergebnis > 0 && (ergebnis + 1) % 3 == 0) {
+							text.zwischen_buf[e] = '.';
 							e--;
 						}
-						res++;
+						ergebnis++;
 						k--;
 					}
-					text.tmp[j] = 0;
+					text.zwischen_buf[j] = 0;
 					if (j >= 0) {
-						strcpy(scratch.slot298, text.tmp);
+						strcpy(scratch.slot298, text.zwischen_buf);
 					}
 					else {
 						scratch.slot298[0] = '-';
-						strcpy(scratch.slot298 + 1, text.tmp);
+						strcpy(scratch.slot298 + 1, text.zwischen_buf);
 					}
-					memmove(text.buf + i - 1 + strlen(scratch.slot298), text.buf + i + 1, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 1, scratch.slot298, strlen(scratch.slot298));
+					memmove(
+						text.haupt_buf + i - 1 + strlen(scratch.slot298),
+						text.haupt_buf + i + 1,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + i - 1, scratch.slot298, strlen(scratch.slot298));
 				}
 				break;
 			case 'T':
-				if (text.buf[i - 1] != '%') {
+				if (text.haupt_buf[i - 1] != '%') {
 					break;
 				}
 				cursor += 4;
-				res = *(int*) (cursor - 4);
-				d2_FormatCurrencyString(res, gm_ActiveTownIndex[0], text.tmp);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
-				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
+				ergebnis = *(int*) (cursor - 4);
+				d2_FormatCurrencyString(ergebnis, gm_ActiveTownIndex[0], text.zwischen_buf);
+				memmove(
+					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
+					text.haupt_buf + i + 1,
+					strlen(text.haupt_buf) - i + 1
+				);
+				memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 				break;
 			case 'w':
 				cursor += 4;
-				res = *(int*) (cursor - 4);
-				res = io_SelectDelimitedString(
-					d2_ObjektNameTable[*(unsigned short*) (IO_FORMAT_ENTITY_BASE + res * 189 * 4) * 2],
+				ergebnis = *(int*) (cursor - 4);
+				ergebnis = io_SelectDelimitedString(
+					d2_ObjektNameTable[*(unsigned short*) (IO_FORMAT_ENTITY_BASE + ergebnis * 189 * 4) * 2],
 					1,
 					8
 				);
-				strcpy(text.tmp, (char*) res);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
-				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
+				strcpy(text.zwischen_buf, (char*) ergebnis);
+				memmove(
+					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
+					text.haupt_buf + i + 1,
+					strlen(text.haupt_buf) - i + 1
+				);
+				memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 				break;
 			case 'f':
-				res = text.buf[i + 1] - '0';
-				if (res > 0 && res < 9) {
+				ergebnis = text.haupt_buf[i + 1] - '0';
+				if (ergebnis > 0 && ergebnis < 9) {
 					i++;
 				}
 				else {
-					res = 0;
+					ergebnis = 0;
 				}
 				if (r != -1) {
-					itoa(r, fmt_scratch + 0x18, 10);
-					strcpy(num, "%0");
-					strcat(num, fmt_scratch + 0x18);
-					itoa(res, fmt_scratch + 0x18, 10);
-					strcat(num, ".");
-					strcat(num, fmt_scratch + 0x18);
-					strcat(num, "f");
+					itoa(r, format_scratch + 0x18, 10);
+					strcpy(zahl_buf, "%0");
+					strcat(zahl_buf, format_scratch + 0x18);
+					itoa(ergebnis, format_scratch + 0x18, 10);
+					strcat(zahl_buf, ".");
+					strcat(zahl_buf, format_scratch + 0x18);
+					strcat(zahl_buf, "f");
 					cursor += 8;
 					{
 						double d = *(double*) (cursor - 8);
-						sprintf(text.tmp, num, d);
+						sprintf(text.zwischen_buf, zahl_buf, d);
 					}
-					if (strlen(text.tmp) + i > 0x17cb) {
+					if (strlen(text.zwischen_buf) + i > 0x17cb) {
 						return;
 					}
 					i++;
-					memmove(text.buf + i - 4 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 4, text.tmp, strlen(text.tmp));
+					memmove(
+						text.haupt_buf + i - 4 + strlen(text.zwischen_buf),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + i - 4, text.zwischen_buf, strlen(text.zwischen_buf));
 				}
 				else {
-					itoa(res, fmt_scratch + 0x18, 10);
-					strcpy(num, "%.");
-					strcat(num, fmt_scratch + 0x18);
-					strcat(num, "f");
+					itoa(ergebnis, format_scratch + 0x18, 10);
+					strcpy(zahl_buf, "%.");
+					strcat(zahl_buf, format_scratch + 0x18);
+					strcat(zahl_buf, "f");
 					cursor += 8;
 					{
 						double d = *(double*) (cursor - 8);
-						sprintf(text.tmp, num, d);
+						sprintf(text.zwischen_buf, zahl_buf, d);
 					}
-					if (strlen(text.tmp) + i > 0x17cb) {
+					if (strlen(text.zwischen_buf) + i > 0x17cb) {
 						return;
 					}
 					i++;
-					memmove(text.buf + i - 3 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 1 - i);
-					memcpy(text.buf + i - 3, text.tmp, strlen(text.tmp));
+					memmove(
+						text.haupt_buf + i - 3 + strlen(text.zwischen_buf),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 1 - i
+					);
+					memcpy(text.haupt_buf + i - 3, text.zwischen_buf, strlen(text.zwischen_buf));
 				}
 				break;
 			case 'v':
-				c = text.buf[i + 1];
+				c = text.haupt_buf[i + 1];
 				i++;
 				if (c != 'v') {
 					break;
@@ -482,27 +522,27 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				break;
 			case 'u':
 				e = i - (r != -1) - 1;
-				grammar_state = 1;
-				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				grammatik_zustand = 1;
+				memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 				i = e - 1;
 				break;
 			case 'U':
 				e = i - (r != -1) - 1;
-				grammar_state = 2;
-				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				grammatik_zustand = 2;
+				memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 				i = e - 1;
 				break;
 			case 'b':
 				e = i - (r != -1) - 1;
-				grammar_state = 3;
-				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				grammatik_zustand = 3;
+				memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 				i = e - 1;
 				break;
 			case 'B':
 				e = i - (r != -1) - 1;
-				if (text.buf[e] == '%') {
-					grammar_state = 4;
-					memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				if (text.haupt_buf[e] == '%') {
+					grammatik_zustand = 4;
+					memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 					i = e - 1;
 					break;
 				}
@@ -510,14 +550,14 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				break;
 			case 'e':
 				e = i - (r != -1) - 1;
-				grammar_state = 5;
-				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				grammatik_zustand = 5;
+				memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 				i = e - 1;
 				break;
 			case 'E':
 				e = i - (r != -1) - 1;
-				grammar_state = 6;
-				memmove(text.buf + e, text.buf + i + 1, strlen(text.buf) - i);
+				grammatik_zustand = 6;
+				memmove(text.haupt_buf + e, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i);
 				i = e - 1;
 				break;
 			case 'N':
@@ -525,49 +565,65 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				if (r == -1) {
 					break;
 				}
-				if (text.buf[i - 3] != '%' || text.buf[i - 2] == '$') {
+				if (text.haupt_buf[i - 3] != '%' || text.haupt_buf[i - 2] == '$') {
 					break;
 				}
 				cursor += 4;
-				gm_FormatEntityTitleAndName(*(int*) (cursor - 4), r, (text.buf[i] - '0'), text.tmp);
-				memmove(text.buf + i - 3 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
-				memcpy(text.buf + i - 3, text.tmp, strlen(text.tmp));
+				gm_FormatEntityTitleAndName(*(int*) (cursor - 4), r, (text.haupt_buf[i] - '0'), text.zwischen_buf);
+				memmove(
+					text.haupt_buf + i - 3 + strlen(text.zwischen_buf),
+					text.haupt_buf + i,
+					strlen(text.haupt_buf) + 2 - i
+				);
+				memcpy(text.haupt_buf + i - 3, text.zwischen_buf, strlen(text.zwischen_buf));
 				break;
 			case 'a':
-				if (text.buf[i - 1] == '%') {
+				if (text.haupt_buf[i - 1] == '%') {
 					cursor += 4;
-					res = *(int*) (cursor - 4);
-					sprintf(text.tmp, str_i_c, res, 0x14);
-					memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
-					memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
+					ergebnis = *(int*) (cursor - 4);
+					sprintf(text.zwischen_buf, str_i_c, ergebnis, 0x14);
+					memmove(
+						text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
+						text.haupt_buf + i + 1,
+						strlen(text.haupt_buf) - i + 1
+					);
+					memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 					break;
 				}
-				sprintf(text.tmp, str_c, 0x14);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i + 1, strlen(text.buf) - i + 1);
-				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
+				sprintf(text.zwischen_buf, str_c, 0x14);
+				memmove(
+					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
+					text.haupt_buf + i + 1,
+					strlen(text.haupt_buf) - i + 1
+				);
+				memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 				break;
 			case 'D':
 				cursor += 4;
-				res = *(int*) (cursor - 4);
-				gm_PackGameTime(fmt_scratch + 0xc, (void*) res);
-				res = gm_GetSeasonFromDate(fmt_scratch + 0xc, *(short*) (fmt_scratch + 0xe));
-				sprintf(text.tmp, str_s_i, g_14a5450[res]);
-				memmove(text.buf + i - 1 + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
-				memcpy(text.buf + i - 1, text.tmp, strlen(text.tmp));
+				ergebnis = *(int*) (cursor - 4);
+				gm_PackGameTime(format_scratch + 0xc, (void*) ergebnis);
+				ergebnis = gm_GetSeasonFromDate(format_scratch + 0xc, *(short*) (format_scratch + 0xe));
+				sprintf(text.zwischen_buf, str_s_i, g_14a5450[ergebnis]);
+				memmove(
+					text.haupt_buf + i - 1 + strlen(text.zwischen_buf),
+					text.haupt_buf + i,
+					strlen(text.haupt_buf) + 2 - i
+				);
+				memcpy(text.haupt_buf + i - 1, text.zwischen_buf, strlen(text.zwischen_buf));
 				break;
 			case 'G':
 				i++;
 				cursor += 4;
-				p = *(char**) (cursor - 4);
-				res = (int) p;
-				j = *(unsigned char*) p;
+				eingabe_zeiger = *(char**) (cursor - 4);
+				ergebnis = (int) eingabe_zeiger;
+				j = *(unsigned char*) eingabe_zeiger;
 				j = j * 14 + 0x48e;
 				if (j > 0x4800) {
-					p = (char*) j;
+					eingabe_zeiger = (char*) j;
 				}
 				else {
-					p = txt_TextEntries[j];
-					kind = txt_EntryVariantKinds[j];
+					eingabe_zeiger = txt_TextEntries[j];
+					art = txt_EntryVariantKinds[j];
 				}
 				if (r == -1) {
 					k = 2;
@@ -576,115 +632,123 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 				else {
 					k = 3;
 				}
-				p = (char*) io_SelectDelimitedString(p, r, 4);
-				if (p == 0) {
-					p = txt_TextEntries[j];
+				eingabe_zeiger = (char*) io_SelectDelimitedString(eingabe_zeiger, r, 4);
+				if (eingabe_zeiger == 0) {
+					eingabe_zeiger = txt_TextEntries[j];
 				}
-				if (((char*) res)[5] != 0) {
-					sprintf(scratch.slot98, str_s_s_3, p, (char*) res + 5);
+				if (((char*) ergebnis)[5] != 0) {
+					sprintf(scratch.slot98, str_s_s_3, eingabe_zeiger, (char*) ergebnis + 5);
 				}
 				else {
-					strcpy(scratch.slot98, p);
+					strcpy(scratch.slot98, eingabe_zeiger);
 				}
-				if (grammar_state == 0) {
+				if (grammatik_zustand == 0) {
 					if (strlen(scratch.slot98) + i > 0x17cb) {
 						return;
 					}
 					e = i - k;
-					memmove(text.buf + e + strlen(scratch.slot98), text.buf + i, strlen(text.buf) + 2 - i);
-					memcpy(text.buf + e, scratch.slot98, strlen(scratch.slot98));
+					memmove(
+						text.haupt_buf + e + strlen(scratch.slot98),
+						text.haupt_buf + i,
+						strlen(text.haupt_buf) + 2 - i
+					);
+					memcpy(text.haupt_buf + e, scratch.slot98, strlen(scratch.slot98));
 					i = e;
 					break;
 				}
 				e = i - k - 1;
 				while (e >= 0) {
 					if (crt_MbCurMax > 1) {
-						res = _isctype(text.buf[e], 4);
+						ergebnis = _isctype(text.haupt_buf[e], 4);
 					}
 					else {
-						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e] * 2] & 4;
+						ergebnis = ((unsigned char*) crt_CtypeTablePtr)[text.haupt_buf[e] * 2] & 4;
 					}
-					if (res != 0) {
+					if (ergebnis != 0) {
 						break;
 					}
-					if (text.buf[e] != 0x20) {
+					if (text.haupt_buf[e] != 0x20) {
 						e = -1;
 						break;
 					}
 					e--;
 				}
-				if (grammar_state == 1 || grammar_state == 2) {
-					res = io_SelectDelimitedString(io_DirectivePrefixU[kind], r, 4);
+				if (grammatik_zustand == 1 || grammatik_zustand == 2) {
+					ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, scratch.slot98);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot1d8);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot1d8, scratch.slot98);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot1d8);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot1d8, scratch.slot98);
 						k = i - k;
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 2) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (grammar_state == 3 || grammar_state == 4) {
-					res = io_SelectDelimitedString(io_DirectivePrefixB[kind], r, 4);
+				if (grammatik_zustand == 3 || grammatik_zustand == 4) {
+					ergebnis = io_SelectDelimitedString(io_DirectivePrefixB[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, scratch.slot98);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot118);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot118, scratch.slot98);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot118);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot118, scratch.slot98);
 						k = i - k;
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 4) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 4) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (grammar_state == 5 || grammar_state == 6) {
-					res = io_SelectDelimitedString(io_DirectivePrefixE[kind], r, 4);
+				if (grammatik_zustand == 5 || grammatik_zustand == 6) {
+					ergebnis = io_SelectDelimitedString(io_DirectivePrefixE[art], r, 4);
 					if (e <= -1) {
-						sprintf(text.tmp, str_s_s, res, scratch.slot98);
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, scratch.slot98);
 					}
 					else {
-						k = io_CopyTrailingDigits(text.buf, e, scratch.slot158);
-						sprintf(text.tmp, str_s_s_s, res, scratch.slot158, scratch.slot98);
+						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot158);
+						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot158, scratch.slot98);
 						k = i - k;
 					}
-					if (main_GetLanguage() == 0 && grammar_state == 6) {
-						text.tmp[0] = toupper(text.tmp[0]);
+					if (main_GetLanguage() == 0 && grammatik_zustand == 6) {
+						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
 					}
 				}
-				if (strlen(text.tmp) + i > 0x17cb) {
+				if (strlen(text.zwischen_buf) + i > 0x17cb) {
 					return;
 				}
 				e = i - k;
-				memmove(text.buf + e + strlen(text.tmp), text.buf + i, strlen(text.buf) + 2 - i);
-				memcpy(text.buf + e, text.tmp, strlen(text.tmp));
+				memmove(
+					text.haupt_buf + e + strlen(text.zwischen_buf),
+					text.haupt_buf + i,
+					strlen(text.haupt_buf) + 2 - i
+				);
+				memcpy(text.haupt_buf + e, text.zwischen_buf, strlen(text.zwischen_buf));
 				i = e;
-				grammar_state = 0;
+				grammatik_zustand = 0;
 				break;
 			case 'r':
 				memset(scratch.tab78, 0, 0x20);
-				res = 0;
-				j = text.buf[i + 1] - '1';
+				ergebnis = 0;
+				j = text.haupt_buf[i + 1] - '1';
 				if (j >= 0 && j <= 9) {
-					res = j;
-					res += 9;
+					ergebnis = j;
+					ergebnis += 9;
 				}
 				e = i + 3;
 				do {
 					if (crt_MbCurMax > 1) {
-						res = _isctype(text.buf[e++], 4);
+						ergebnis = _isctype(text.haupt_buf[e++], 4);
 					}
 					else {
-						res = ((unsigned char*) crt_CtypeTablePtr)[text.buf[e++] * 2] & 4;
+						ergebnis = ((unsigned char*) crt_CtypeTablePtr)[text.haupt_buf[e++] * 2] & 4;
 					}
-				} while (res == 0);
-				strncpy((char*) scratch.tab78, text.buf + i + 3, e - i - 4);
+				} while (ergebnis == 0);
+				strncpy((char*) scratch.tab78, text.haupt_buf + i + 3, e - i - 4);
 				j = atoi((char*) scratch.tab78);
 				for (r = format_selector; r < txt_EntryCount; r++) {
-					if (txt_EntryVariantKinds[r] == res) {
+					if (txt_EntryVariantKinds[r] == ergebnis) {
 						break;
 					}
 				}
@@ -693,30 +757,34 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					break;
 				}
 				j = gm_RandomMod(j) & 0xffff;
-				res = (int) txt_TextEntries[j + r];
-				if (res == 0) {
+				ergebnis = (int) txt_TextEntries[j + r];
+				if (ergebnis == 0) {
 					break;
 				}
-				p = (char*) res;
-				memmove(text.buf + i - 1 + strlen(p), text.buf + i, strlen(text.buf) - (i - e) + 5);
-				memcpy(text.buf + i - 1, p, strlen(p));
+				eingabe_zeiger = (char*) ergebnis;
+				memmove(
+					text.haupt_buf + i - 1 + strlen(eingabe_zeiger),
+					text.haupt_buf + i,
+					strlen(text.haupt_buf) - (i - e) + 5
+				);
+				memcpy(text.haupt_buf + i - 1, eingabe_zeiger, strlen(eingabe_zeiger));
 				break;
 			case '%':
-				text.buf[i - 1] = 0x16;
-				memmove(text.buf + i, text.buf + i + 1, strlen(text.buf) - i + 1);
+				text.haupt_buf[i - 1] = 0x16;
+				memmove(text.haupt_buf + i, text.haupt_buf + i + 1, strlen(text.haupt_buf) - i + 1);
 				break;
 			default:
 				break;
 			}
 		}
 		i++;
-		if (i < strlen(text.buf)) {
+		if (i < strlen(text.haupt_buf)) {
 			continue;
 		}
 		break;
 	}
 done:
-	strcpy(output, text.buf);
+	strcpy(output, text.haupt_buf);
 }
 
 #undef IO_FORMAT_ENTITY_BASE
