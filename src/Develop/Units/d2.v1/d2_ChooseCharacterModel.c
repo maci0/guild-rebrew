@@ -4,6 +4,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
+extern char d2_MenuPlayerSetup[];
 extern int io_RightButtonReleased, d2_CurrentElementId, d2_PlayerHeadIcon;
 extern char str_empty[], d2_PlayerGender;
 void ch_SetVisible(void* obj, int value);
@@ -46,11 +47,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #else
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_TL*) d2_Controls)[id].value_05c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_TL*) d2_Controls)[id].flags_1d0)
-#if defined(REBREW_GOLDDETL)
-#define MODEL_SELECTION_NAME ((char*) 0x78a7b5)
-#else
-#define MODEL_SELECTION_NAME ((char*) 0x7e2435)
-#endif
+#define MODEL_SELECTION_NAME (d2_MenuPlayerSetup + 0x55)
 #define MODEL_SELECTION_FLAG_OFFSET 0x215
 #define MODEL_SELECTION_FLAG_MASK 0xfe
 #endif
@@ -214,7 +211,9 @@ unsigned int d2_ChooseCharacterModel(int jobCode)
 				MODEL_SELECTION_NAME[i] = c;
 				i++;
 			} while (c != 0);
+#if defined(REBREW_GOLD)
 			MODEL_SELECTION_NAME[i] = 0;
+#endif
 			d2_PlayerHeadIcon = gm_FindHeadIconIndex(name) + 0x639;
 			obj = ch_CreateAtPosition(name, pos);
 			ch_SetToDummy(obj, dev);
