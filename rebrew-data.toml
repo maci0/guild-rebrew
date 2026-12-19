@@ -362,11 +362,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_Crc32Table"
 kind = "GLOBAL"
-type = "unsigned int[]"
+type = "unsigned int[256]"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:39:50+00:00"
+size = 1024
 
 ["GOLD.0x005eb380".verification]
 status = "DISPLACED"
@@ -673,11 +673,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c"
 name = "dbl_0_006"
 kind = "GLOBAL"
-type = "char[]"
+type = "double"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:39:13+00:00"
+storage_kind = "literal"
+size = 8
 
 ["GOLD.0x005ece40".verification]
 status = "DISPLACED"
@@ -710,11 +711,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 name = "gm_ValidDiceStages"
 kind = "GLOBAL"
-type = "char[]"
+type = "int"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:34+00:00"
+storage_kind = "alias"
+backing = "gm_ValidDiceStageTable"
+size = 4
 
 ["GOLD.0x005ecf1c".verification]
 status = "DISPLACED"
@@ -766,11 +769,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
-type = "char[]"
+type = "double"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:39:21+00:00"
+storage_kind = "literal"
+size = 8
 
 ["GOLD.0x005ee8e0".verification]
 status = "DISPLACED"
@@ -803,11 +807,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyStorageTransfer.c"
 name = "he_GraveSlotTextIds"
 kind = "GLOBAL"
-type = "int[]"
+type = "int[4]"
 section = ".rdata"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:02:48+00:00"
+storage_kind = "object"
+size = 16
 
 ["GOLD.0x005eecd0".verification]
 status = "DISPLACED"
@@ -899,11 +904,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_ReleaseMorphAnimation.c"
 name = "ch_MorphAnimFmt"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[9]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:59:07+00:00"
+size = 9
 
 ["GOLD.0x005f14c4".verification]
 status = "DISPLACED"
@@ -917,11 +922,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ecmd_user_functions.c"
 name = "str_CallUserFunction_Invalid_userfunction"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[41]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:52:51+00:00"
+size = 41
 
 ["GOLD.0x005f1b3c".verification]
 status = "DISPLACED"
@@ -935,11 +940,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ecmd_user_functions.c"
 name = "str_CallUserFunctionExtended_Invalid_userfunction"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[49]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:52:54+00:00"
+size = 49
 
 ["GOLD.0x005f1b68".verification]
 status = "DISPLACED"
@@ -953,11 +958,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/GetCharacterHandle.c"
 name = "str_GetCharacterHandle_not_found"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[47]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:52:58+00:00"
+size = 47
 
 ["GOLD.0x005f1f00".verification]
 status = "DISPLACED"
@@ -971,11 +976,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/PreloadAnimation.c"
 name = "str_PreloadAnimation_Invalid_character"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[38]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:02+00:00"
+size = 38
 
 ["GOLD.0x005f20fc".verification]
 status = "DISPLACED"
@@ -989,11 +994,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/CharacterIdle.c"
 name = "str_CharacterIdle_Invalid_character"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[35]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:06+00:00"
+size = 35
 
 ["GOLD.0x005f2124".verification]
 status = "DISPLACED"
@@ -1007,11 +1012,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/KillCharacterAnimations.c"
 name = "str_DeleteCharacterAnimations_Invalid"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[47]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:10+00:00"
+size = 47
 
 ["GOLD.0x005f216c".verification]
 status = "DISPLACED"
@@ -1045,11 +1050,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/m_alloc/ecmd_SetPos.c"
 name = "str_ecmd_SetPos_Could_not_find"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[49]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:17+00:00"
+size = 49
 
 ["GOLD.0x005f26a4".verification]
 status = "DISPLACED"
@@ -1063,11 +1068,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/CameraFlight.c"
 name = "evt_CameraFlightErrStr"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[50]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:59:04+00:00"
+size = 50
 
 ["GOLD.0x005f28a4".verification]
 status = "DISPLACED"
@@ -1102,11 +1107,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/m_alloc/evt_SetEmitterRebirthFill.c"
 name = "str_SetEmitterRebirthFill_invalid_handle"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[41]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:21+00:00"
+size = 41
 
 ["GOLD.0x005f2ba4".verification]
 status = "DISPLACED"
@@ -1120,12 +1125,12 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/m_alloc/d3_TriggerEmitter.c"
 name = "str_TriggerEmitter_invalid_handle"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[34]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:24+00:00"
 moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterInitFill.c"
-status = "DISPLACED"
+size = 34
 
 ["GOLD.0x005f2c78".verification]
 status = "DISPLACED"
@@ -1139,11 +1144,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_FormatInputError.c"
 name = "str_Error_hex"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[15]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:28+00:00"
+size = 15
 
 ["GOLD.0x005f3244".verification]
 status = "DISPLACED"
@@ -1278,11 +1283,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = ""
 name = "str_fmt_s"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:31+00:00"
+size = 3
 
 ["GOLD.0x005f8318".verification]
 status = "DISPLACED"
@@ -1535,13 +1540,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c"
 name = "str_d2_fadeinfo"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[12]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:35+00:00"
 link_symbol = "_str_d2_fadeinfo"
 note = "Native bytes spell d2:fadeinfo. The xref at 0x4767e2 pushes this allocation tag."
-status = "DISPLACED"
+size = 12
 
 ["GOLD.0x005feb8c".verification]
 status = "DISPLACED"
@@ -1555,11 +1560,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c"
 name = "str_NACHRICHTEN_HS_22"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[19]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:39+00:00"
+size = 19
 
 ["GOLD.0x005ffe48".verification]
 status = "DISPLACED"
@@ -1653,11 +1658,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = ""
 name = "str_dollar_C"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[3]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:42+00:00"
+size = 3
 
 ["GOLD.0x00602548".verification]
 status = "DISPLACED"
@@ -1813,11 +1818,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 name = "str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[43]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:57+00:00"
+size = 43
 
 ["GOLD.0x0060e340".verification]
 status = "DISPLACED"
@@ -1831,11 +1836,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 name = "str_PA_WERBUNG_EVENT_ZUSAGE_M1_00"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[31]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:00+00:00"
+size = 31
 
 ["GOLD.0x0060e36c".verification]
 status = "DISPLACED"
@@ -1849,11 +1854,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c"
 name = "str_cut_getrandseed_i"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[20]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:03+00:00"
+size = 20
 
 ["GOLD.0x0060ea00".verification]
 status = "DISPLACED"
@@ -1954,11 +1959,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 name = "str_fmt_s_dollar_A"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[5]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:11+00:00"
+size = 5
 
 ["GOLD.0x0060f188".verification]
 status = "DISPLACED"
@@ -1990,11 +1995,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextLow.c"
 name = "str_Hm_das_ist_doch_nicht_verboten"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[32]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:15+00:00"
+size = 32
 
 ["GOLD.0x0061164c".verification]
 status = "DISPLACED"
@@ -5279,10 +5284,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/vfs/vfs_low.c"
 name = "vfs_Crc32Table"
 kind = "GLOBAL"
-type = "unsigned int[]"
+type = "unsigned int[256]"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:19:24+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:39:55+00:00"
+size = 1024
 
 ["GOLDTL.0x006624a0".verification]
 status = "DISPLACED"
@@ -5485,10 +5491,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_GetMaxActiveTradeActions.c"
 name = "dbl_0_006"
 kind = "GLOBAL"
-type = "char[]"
+type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:39:26+00:00"
+storage_kind = "literal"
+size = 8
 
 ["GOLDTL.0x006640c0".verification]
 status = "DISPLACED"
@@ -5560,10 +5568,13 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_IsDiceStageValid.c"
 name = "gm_ValidDiceStages"
 kind = "GLOBAL"
-type = "char[]"
+type = "int"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T06:00:47+00:00"
+storage_kind = "alias"
+backing = "gm_ValidDiceStageTable"
+size = 4
 
 ["GOLDTL.0x006641a4".verification]
 status = "DISPLACED"
@@ -5595,10 +5606,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_GetTileDistance.c"
 name = "dbl_2_9081633"
 kind = "GLOBAL"
-type = "char[]"
+type = "double"
 section = ".rdata"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:39:31+00:00"
+storage_kind = "literal"
+size = 8
 
 ["GOLDTL.0x00665b88".verification]
 status = "DISPLACED"
@@ -5630,10 +5643,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyStorageTransfer.c"
 name = "he_GraveSlotTextIds"
 kind = "GLOBAL"
-type = "int[]"
+type = "int[4]"
 section = ".rdata"
-updated_by = "rename"
-updated_at = "2026-11-28T12:14:53+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:02:46+00:00"
+storage_kind = "object"
+size = 16
 
 ["GOLDTL.0x00665f78".verification]
 status = "DISPLACED"
@@ -5647,10 +5662,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/m_alloc/ch_Create.c"
 name = "str_ch_Create_Too_many_characters"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[31]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:54:30+00:00"
+size = 31
 
 ["GOLDTL.0x0067534c".verification]
 status = "DISPLACED"
@@ -5682,10 +5698,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/CharacterIdle.c"
 name = "str_CharacterIdle_Invalid_character"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[35]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:30:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:46+00:00"
+size = 35
 
 ["GOLDTL.0x006761a4".verification]
 status = "DISPLACED"
@@ -5699,10 +5716,11 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/DieGildeAddOn/game/StopCharacter.c"
 name = "evt_StopCharacterErrStr"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[35]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:59:10+00:00"
+size = 35
 
 ["GOLDTL.0x006761c8".verification]
 status = "DISPLACED"
@@ -5735,10 +5753,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/io_WriteRegistryFloat.c"
 name = "str_fmt_float"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[3]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:54:58+00:00"
+size = 3
 
 ["GOLDTL.0x006772b4".verification]
 status = "DISPLACED"
@@ -5926,10 +5945,11 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunAlchemistryWorkshopDialog.c"
 name = "str_fmt_s"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[3]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:32:11+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:03+00:00"
+size = 3
 
 ["GOLDTL.0x00679060".verification]
 status = "DISPLACED"
@@ -6037,10 +6057,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d2.v1/d2_AllocShapeBuffer.c"
 name = "d2_ShapeUCoordsTag"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[15]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:59:18+00:00"
+size = 15
 
 ["GOLDTL.0x0067dac4".verification]
 status = "DISPLACED"
@@ -6054,10 +6075,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d2.v1/d2_AllocShapeBuffer.c"
 name = "d2_ShapeSurfTag"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[11]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:59:20+00:00"
+size = 11
 
 ["GOLDTL.0x0067dad4".verification]
 status = "DISPLACED"
@@ -6071,10 +6093,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/Units/d2.v1/d2_AllocShapeBuffer.c"
 name = "d2_ShapeTag"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[6]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:59:23+00:00"
+size = 6
 
 ["GOLDTL.0x0067dae0".verification]
 status = "DISPLACED"
@@ -6124,10 +6147,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_RunBestechung.c"
 name = "str_NACHRICHTEN_HS_22"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[19]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:50+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:06+00:00"
+size = 19
 
 ["GOLDTL.0x0067eab0".verification]
 status = "DISPLACED"
@@ -6179,10 +6203,11 @@ measured_at = "2026-11-03T19:50:03+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunChurchSermonDialog.c"
 name = "str_dollar_C"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[3]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:37:36+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:09+00:00"
+size = 3
 
 ["GOLDTL.0x006811b0".verification]
 status = "DISPLACED"
@@ -6217,10 +6242,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_RequestChrMoveToUniverse.c"
 name = "str_cm_RequestChrMoveToUniverse_dummyname"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[56]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:11:40+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:15+00:00"
+size = 56
 
 ["GOLDTL.0x0068ae64".verification]
 status = "DISPLACED"
@@ -6234,11 +6260,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/command/cm_AllocateLoadBuffer.c"
 name = "str_cm_LoadBuf"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[11]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T13:33:39+00:00"
+updated_at = "2026-12-19T05:55:17+00:00"
 storage_kind = "literal"
+size = 11
 
 ["GOLDTL.0x0068aec4".verification]
 status = "DISPLACED"
@@ -6252,10 +6279,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 name = "str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[43]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:29:05+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:20+00:00"
+size = 43
 
 ["GOLDTL.0x0068cfc0".verification]
 status = "DISPLACED"
@@ -6269,10 +6297,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_NotifyHochzeit.c"
 name = "str_PA_WERBUNG_EVENT_ZUSAGE_M1_00"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[31]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:29:09+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:23+00:00"
+size = 31
 
 ["GOLDTL.0x0068cfec".verification]
 status = "DISPLACED"
@@ -6305,10 +6334,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_GetRandSeed.c"
 name = "str_cut_getrandseed_i"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[20]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:19:37+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:26+00:00"
+size = 20
 
 ["GOLDTL.0x0068d6bc".verification]
 status = "DISPLACED"
@@ -6451,10 +6481,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/amt_NotifyLowRankEligibility.c"
 name = "str_fmt_s_dollar_A"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[5]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:30:38+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:31+00:00"
+size = 5
 
 ["GOLDTL.0x0068deb8".verification]
 status = "DISPLACED"
@@ -6468,10 +6499,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gs_FormatStraftatTextLow.c"
 name = "str_Hm_das_ist_doch_nicht_verboten"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[32]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:36:13+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:33+00:00"
+size = 32
 
 ["GOLDTL.0x0069037c".verification]
 status = "DISPLACED"
@@ -6682,10 +6714,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_AllocNone.c"
 name = "str_he_AllocNone_Invalid_HE_Type"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[53]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:55:36+00:00"
+size = 53
 
 ["GOLDTL.0x006a56d0".verification]
 status = "DISPLACED"
@@ -6699,10 +6732,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunNone.c"
 name = "str_he_RunNone_invalid"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[51]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-07T14:01:20+00:00"
+updated_at = "2026-12-19T05:55:38+00:00"
+size = 51
 
 ["GOLDTL.0x006a5708".verification]
 status = "DISPLACED"
@@ -6734,10 +6768,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyCrimeRecorded.c"
 name = "str_NACHRICHTEN_HS_46"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[19]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:26:23+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:41+00:00"
+size = 19
 
 ["GOLDTL.0x006ab41c".verification]
 status = "DISPLACED"
@@ -6751,10 +6786,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof12.c"
 name = "str_NACHRICHTEN_FRIEDHOF_12"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[25]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:32:16+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:43+00:00"
+size = 25
 
 ["GOLDTL.0x006ab4d4".verification]
 status = "DISPLACED"
@@ -6768,10 +6804,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyFriedhof13.c"
 name = "str_NACHRICHTEN_FRIEDHOF_13"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[25]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:37:40+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:46+00:00"
+size = 25
 
 ["GOLDTL.0x006ab4f0".verification]
 status = "DISPLACED"
@@ -6785,10 +6822,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyHauchDesVerfalls.c"
 name = "str_NACHRICHTEN_FRIEDHOF_00"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[25]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:11:46+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:49+00:00"
+size = 25
 
 ["GOLDTL.0x006ab50c".verification]
 status = "DISPLACED"
@@ -6802,10 +6840,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyDomizilAccident.c"
 name = "he_DomizilNotifyKey"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[24]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:16:26+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:49:52+00:00"
+storage_kind = "object"
+size = 24
 
 ["GOLDTL.0x006ab558".verification]
 status = "DISPLACED"
@@ -6819,10 +6859,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_NotifyDomizilStatus.c"
 name = "str_NACHRICHTEN_DOMIZIL_12"
 kind = "GLOBAL"
-type = "char[]"
+type = "char[24]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:21:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:51+00:00"
+size = 24
 
 ["GOLDTL.0x006ab570".verification]
 status = "DISPLACED"
@@ -24848,13 +24889,14 @@ built_va = "0x9a4e6c"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0068149c"]
-type = "char[]"
+type = "char[11]"
 name = "str_dummy_TUER"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/gm_PickRandomBuildingPoint.c"
 note = "Type conflict canonicalized: majority .c declaration 'char[]' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:37:52+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:12+00:00"
+size = 11
 
 ["GOLDTL.0x0068149c".verification]
 status = "DISPLACED"
@@ -28698,10 +28740,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x0067553c"]
 kind = "GLOBAL"
 name = "ch_MorphAnimFmt"
-type = "char[]"
+type = "char[9]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:13:48+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:59:15+00:00"
+size = 9
 
 ["GOLD.0x00631058"]
 kind = "GLOBAL"
@@ -29310,12 +29353,13 @@ updated_by = "rename"
 updated_at = "2026-11-28T12:18:10+00:00"
 
 ["GOLDTL.0x0068d6dc"]
-type = "char[]"
+type = "char[17]"
 name = "str_cut_rndfloat_f"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "rename"
-updated_at = "2026-11-28T12:18:13+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:55:28+00:00"
+size = 17
 
 ["GOLDTL.0x006a3bb4"]
 type = "char[]"
@@ -29383,14 +29427,14 @@ built_va = "0x61f278"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x0060ea20"]
-type = "char[]"
+type = "char[17]"
 name = "str_cut_rndfloat_f"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:07+00:00"
 note = "Reviewed name ledger GOLDTL.0x0068d6dc: .data format string \"cut_rndfloat: %f\" adjacent to str_cut_getrandseed_i."
-status = "DISPLACED"
+size = 17
 
 ["GOLD.0x0060ea20".verification]
 status = "DISPLACED"
@@ -30727,29 +30771,38 @@ section = ".data"
 ["GOLDTL.0x00675bbc"]
 kind = "GLOBAL"
 name = "str_CallUserFunction_Invalid_userfunction"
-type = "char[]"
+type = "char[41]"
 section = ".data"
+size = 41
+updated_by = "data"
+updated_at = "2026-12-19T05:54:34+00:00"
 
 ["GOLDTL.0x00675be8"]
 kind = "GLOBAL"
 name = "str_CallUserFunctionExtended_Invalid_userfunction"
-type = "char[]"
+type = "char[49]"
 section = ".data"
+size = 49
+updated_by = "data"
+updated_at = "2026-12-19T05:54:37+00:00"
 
 ["GOLDTL.0x00675f80"]
 kind = "GLOBAL"
 name = "str_GetCharacterHandle_not_found"
-type = "char[]"
+type = "char[47]"
 section = ".data"
+size = 47
+updated_by = "data"
+updated_at = "2026-12-19T05:54:40+00:00"
 
 ["GOLD.0x005f2148"]
 kind = "GLOBAL"
 name = "evt_StopCharacterErrStr"
-type = "char[]"
+type = "char[35]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:59:01+00:00"
+size = 35
 
 ["GOLD.0x005f2148".verification]
 status = "DISPLACED"
@@ -30762,29 +30815,38 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x0067617c"]
 kind = "GLOBAL"
 name = "str_PreloadAnimation_Invalid_character"
-type = "char[]"
+type = "char[38]"
 section = ".data"
+size = 38
+updated_by = "data"
+updated_at = "2026-12-19T05:54:44+00:00"
 
 ["GOLDTL.0x006761ec"]
 kind = "GLOBAL"
 name = "str_DeleteCharacterAnimations_Invalid"
-type = "char[]"
+type = "char[47]"
 section = ".data"
+size = 47
+updated_by = "data"
+updated_at = "2026-12-19T05:54:49+00:00"
 
 ["GOLDTL.0x00676694"]
 kind = "GLOBAL"
 name = "str_GetObjectHandle_not_found"
-type = "char[]"
+type = "char[44]"
 section = ".data"
+size = 44
+updated_by = "data"
+updated_at = "2026-12-19T05:54:52+00:00"
 
 ["GOLD.0x005f2670"]
 kind = "GLOBAL"
 name = "str_ecmd_KillObject_not_found"
-type = "char[]"
+type = "char[50]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:13+00:00"
+size = 50
 
 ["GOLD.0x005f2670".verification]
 status = "DISPLACED"
@@ -30797,8 +30859,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLDTL.0x00676724"]
 kind = "GLOBAL"
 name = "str_ecmd_SetPos_Could_not_find"
-type = "char[]"
+type = "char[49]"
 section = ".data"
+size = 49
+updated_by = "data"
+updated_at = "2026-12-19T05:54:55+00:00"
 
 ["GOLDTL.0x0067bbe0"]
 kind = "GLOBAL"
@@ -30825,8 +30890,11 @@ updated_at = "2026-12-08T07:20:17+00:00"
 ["GOLDTL.0x00676924"]
 kind = "GLOBAL"
 name = "evt_CameraFlightErrStr"
-type = "char[]"
+type = "char[50]"
 section = ".data"
+size = 50
+updated_by = "data"
+updated_at = "2026-12-19T05:59:12+00:00"
 
 ["GOLD.0x005ebb94"]
 kind = "GLOBAL"
@@ -30890,8 +30958,11 @@ section = ".data"
 ["GOLDTL.0x006772c8"]
 kind = "GLOBAL"
 name = "str_Error_hex"
-type = "char[]"
+type = "char[15]"
 section = ".data"
+size = 15
+updated_by = "data"
+updated_at = "2026-12-19T05:55:00+00:00"
 
 ["GOLDTL.0x014ce90c"]
 kind = "GLOBAL"
@@ -31375,8 +31446,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x00602834"]
 kind = "GLOBAL"
 name = "str_dummy_TUER"
-type = "char[]"
+type = "char[11]"
 section = ".data"
+size = 11
+updated_by = "data"
+updated_at = "2026-12-19T05:53:46+00:00"
 
 ["GOLDTL.0x00aed324"]
 kind = "GLOBAL"
@@ -31457,8 +31531,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0060c200"]
 kind = "GLOBAL"
 name = "str_cm_RequestChrMoveToUniverse_dummyname"
-type = "char[]"
+type = "char[56]"
 section = ".data"
+size = 56
+updated_by = "data"
+updated_at = "2026-12-19T05:53:50+00:00"
 
 ["GOLD.0x006f0d90"]
 kind = "GLOBAL"
@@ -31520,12 +31597,12 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0060c260"]
 kind = "GLOBAL"
 name = "str_cm_LoadBuf"
-type = "char[]"
+type = "char[11]"
 section = ".data"
 storage_kind = "literal"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T05:53:53+00:00"
+size = 11
 
 ["GOLD.0x0060c260".verification]
 status = "DISPLACED"
@@ -32354,11 +32431,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062c2ac"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_HS_46"
-type = "char[]"
+type = "char[19]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:19+00:00"
+size = 19
 
 ["GOLD.0x0062c2ac".verification]
 status = "DISPLACED"
@@ -32371,11 +32448,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062c39c"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_FRIEDHOF_00"
-type = "char[]"
+type = "char[25]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:23+00:00"
+size = 25
 
 ["GOLD.0x0062c39c".verification]
 status = "DISPLACED"
@@ -32388,11 +32465,13 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062c3e8"]
 kind = "GLOBAL"
 name = "he_DomizilNotifyKey"
-type = "char[]"
+type = "char[24]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:49:58+00:00"
+storage_kind = "object"
+size = 24
+file = "src/Develop/DieGildeAddOn/game/he_NotifyDomizilAccident.c"
 
 ["GOLD.0x0062c3e8".verification]
 status = "DISPLACED"
@@ -32405,11 +32484,11 @@ measured_at = "2026-12-17T23:57:08+00:00"
 ["GOLD.0x0062c400"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_DOMIZIL_12"
-type = "char[]"
+type = "char[24]"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T05:54:26+00:00"
+size = 24
 
 ["GOLD.0x0062c400".verification]
 status = "DISPLACED"
@@ -32690,8 +32769,11 @@ updated_at = "2026-12-14T07:11:16+00:00"
 ["GOLDDETL.0x006204b4"]
 kind = "GLOBAL"
 name = "ch_MorphAnimFmt"
-type = "char[]"
+type = "char[9]"
 section = ".data"
+size = 9
+updated_by = "data"
+updated_at = "2026-12-19T05:59:32+00:00"
 
 ["GOLDDETL.0x0065efdc"]
 kind = "GLOBAL"
@@ -32811,8 +32893,11 @@ storage_kind = "object"
 ["GOLDDETL.0x00620b2c"]
 kind = "GLOBAL"
 name = "str_CallUserFunction_Invalid_userfunction"
-type = "char[]"
+type = "char[41]"
 section = ".data"
+size = 41
+updated_by = "data"
+updated_at = "2026-12-19T05:55:57+00:00"
 
 ["GOLDDETL.0x006611b4"]
 kind = "GLOBAL"
@@ -32826,56 +32911,83 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00620b58"]
 kind = "GLOBAL"
 name = "str_CallUserFunctionExtended_Invalid_userfunction"
-type = "char[]"
+type = "char[49]"
 section = ".data"
+size = 49
+updated_by = "data"
+updated_at = "2026-12-19T05:56:00+00:00"
 
 ["GOLDDETL.0x00620ef0"]
 kind = "GLOBAL"
 name = "str_GetCharacterHandle_not_found"
-type = "char[]"
+type = "char[47]"
 section = ".data"
+size = 47
+updated_by = "data"
+updated_at = "2026-12-19T05:56:02+00:00"
 
 ["GOLDDETL.0x006210ec"]
 kind = "GLOBAL"
 name = "str_PreloadAnimation_Invalid_character"
-type = "char[]"
+type = "char[38]"
 section = ".data"
+size = 38
+updated_by = "data"
+updated_at = "2026-12-19T05:56:05+00:00"
 
 ["GOLDDETL.0x00621114"]
 kind = "GLOBAL"
 name = "str_CharacterIdle_Invalid_character"
-type = "char[]"
+type = "char[35]"
 section = ".data"
+size = 35
+updated_by = "data"
+updated_at = "2026-12-19T05:56:08+00:00"
 
 ["GOLDDETL.0x00621138"]
 kind = "GLOBAL"
 name = "evt_StopCharacterErrStr"
-type = "char[]"
+type = "char[35]"
 section = ".data"
+size = 35
+updated_by = "data"
+updated_at = "2026-12-19T05:59:26+00:00"
 
 ["GOLDDETL.0x0062115c"]
 kind = "GLOBAL"
 name = "str_DeleteCharacterAnimations_Invalid"
-type = "char[]"
+type = "char[47]"
 section = ".data"
+size = 47
+updated_by = "data"
+updated_at = "2026-12-19T05:56:10+00:00"
 
 ["GOLDDETL.0x00621604"]
 kind = "GLOBAL"
 name = "str_GetObjectHandle_not_found"
-type = "char[]"
+type = "char[44]"
 section = ".data"
+size = 44
+updated_by = "data"
+updated_at = "2026-12-19T05:56:13+00:00"
 
 ["GOLDDETL.0x00621694"]
 kind = "GLOBAL"
 name = "str_ecmd_SetPos_Could_not_find"
-type = "char[]"
+type = "char[49]"
 section = ".data"
+size = 49
+updated_by = "data"
+updated_at = "2026-12-19T05:56:18+00:00"
 
 ["GOLDDETL.0x00621660"]
 kind = "GLOBAL"
 name = "str_ecmd_KillObject_not_found"
-type = "char[]"
+type = "char[50]"
 section = ".data"
+size = 50
+updated_by = "data"
+updated_at = "2026-12-19T05:56:15+00:00"
 
 ["GOLDDETL.0x00626494"]
 kind = "GLOBAL"
@@ -32912,8 +33024,11 @@ updated_at = "2026-12-08T07:20:01+00:00"
 ["GOLDDETL.0x00621894"]
 kind = "GLOBAL"
 name = "evt_CameraFlightErrStr"
-type = "char[]"
+type = "char[50]"
 section = ".data"
+size = 50
+updated_by = "data"
+updated_at = "2026-12-19T05:59:29+00:00"
 
 ["GOLDDETL.0x00615928"]
 kind = "GLOBAL"
@@ -33452,8 +33567,11 @@ updated_at = "2026-12-11T18:29:07+00:00"
 ["GOLDDETL.0x00623dd8"]
 kind = "GLOBAL"
 name = "str_fmt_s"
-type = "char[]"
+type = "char[3]"
 section = ".data"
+size = 3
+updated_by = "data"
+updated_at = "2026-12-19T05:56:20+00:00"
 
 ["GOLDDETL.0x01470870"]
 kind = "GLOBAL"
@@ -33823,14 +33941,20 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00615c18"]
 kind = "GLOBAL"
 name = "str_space"
-type = "char[]"
+type = "char[2]"
 section = ".rdata"
+size = 2
+updated_by = "data"
+updated_at = "2026-12-19T05:55:55+00:00"
 
 ["GOLDDETL.0x00625ec0"]
 kind = "GLOBAL"
 name = "str_d3_io_a_AGIMaterialBuffer"
-type = "char[]"
+type = "char[26]"
 section = ".data"
+size = 26
+updated_by = "data"
+updated_at = "2026-12-19T05:56:23+00:00"
 
 ["GOLDDETL.0x00625edc"]
 kind = "GLOBAL"
@@ -34128,20 +34252,29 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00628130"]
 kind = "GLOBAL"
 name = "d2_ShapeTag"
-type = "char[]"
+type = "char[6]"
 section = ".data"
+size = 6
+updated_by = "data"
+updated_at = "2026-12-19T05:59:40+00:00"
 
 ["GOLDDETL.0x00628124"]
 kind = "GLOBAL"
 name = "d2_ShapeSurfTag"
-type = "char[]"
+type = "char[11]"
 section = ".data"
+size = 11
+updated_by = "data"
+updated_at = "2026-12-19T05:59:37+00:00"
 
 ["GOLDDETL.0x00628114"]
 kind = "GLOBAL"
 name = "d2_ShapeUCoordsTag"
-type = "char[]"
+type = "char[15]"
 section = ".data"
+size = 15
+updated_by = "data"
+updated_at = "2026-12-19T05:59:34+00:00"
 
 ["GOLDDETL.0x0071b934"]
 kind = "GLOBAL"
@@ -34212,8 +34345,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00616fb0"]
 kind = "GLOBAL"
 name = "dbl_0_006"
-type = "char[]"
+type = "double"
 section = ".rdata"
+storage_kind = "literal"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-19T05:39:37+00:00"
 
 ["GOLDDETL.0x0064db2c"]
 kind = "GLOBAL"
@@ -34380,8 +34517,13 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00617094"]
 kind = "GLOBAL"
 name = "gm_ValidDiceStages"
-type = "char[]"
+type = "int"
 section = ".rdata"
+storage_kind = "alias"
+backing = "gm_ValidDiceStageTable"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:00:56+00:00"
 
 ["GOLDDETL.0x008b6134"]
 kind = "GLOBAL"
@@ -34432,8 +34574,11 @@ note = "Interior view of gm_EntitySlotTable (0x0079cd40) at offset 4; char[], 4 
 ["GOLDDETL.0x00629100"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_HS_22"
-type = "char[]"
+type = "char[19]"
 section = ".data"
+size = 19
+updated_by = "data"
+updated_at = "2026-12-19T05:56:25+00:00"
 
 ["GOLDDETL.0x008100f0"]
 kind = "GLOBAL"
@@ -34582,8 +34727,11 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x0062baec"]
 kind = "GLOBAL"
 name = "str_dummy_TUER"
-type = "char[]"
+type = "char[11]"
 section = ".data"
+size = 11
+updated_by = "data"
+updated_at = "2026-12-19T05:56:31+00:00"
 
 ["GOLDDETL.0x00fad4a0"]
 kind = "GLOBAL"
@@ -34777,8 +34925,11 @@ storage_kind = "object"
 ["GOLDDETL.0x006354b4"]
 kind = "GLOBAL"
 name = "str_cm_RequestChrMoveToUniverse_dummyname"
-type = "char[]"
+type = "char[56]"
 section = ".data"
+size = 56
+updated_by = "data"
+updated_at = "2026-12-19T05:56:34+00:00"
 
 ["GOLDDETL.0x0071c260"]
 kind = "GLOBAL"
@@ -34813,11 +34964,12 @@ storage_kind = "object"
 ["GOLDDETL.0x00635514"]
 kind = "GLOBAL"
 name = "str_cm_LoadBuf"
-type = "char[]"
+type = "char[11]"
 section = ".data"
 storage_kind = "literal"
 updated_by = "data"
-updated_at = "2026-12-14T13:38:01+00:00"
+updated_at = "2026-12-19T05:56:36+00:00"
+size = 11
 
 ["GOLDDETL.0x00a94ee8"]
 kind = "GLOBAL"
@@ -35129,14 +35281,20 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x0063761c"]
 kind = "GLOBAL"
 name = "str_PA_WERBUNG_EVENT_ZUSAGE_M1_00"
-type = "char[]"
+type = "char[31]"
 section = ".data"
+size = 31
+updated_by = "data"
+updated_at = "2026-12-19T05:56:41+00:00"
 
 ["GOLDDETL.0x006375f0"]
 kind = "GLOBAL"
 name = "str_PA_WERBUNG_EVENT_NACHRICHT_HOCHZEIT_M1_00"
-type = "char[]"
+type = "char[43]"
 section = ".data"
+size = 43
+updated_by = "data"
+updated_at = "2026-12-19T05:56:39+00:00"
 
 ["GOLDDETL.0x006365f0"]
 kind = "GLOBAL"
@@ -35181,14 +35339,20 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x00637cb0"]
 kind = "GLOBAL"
 name = "str_cut_getrandseed_i"
-type = "char[]"
+type = "char[20]"
 section = ".data"
+size = 20
+updated_by = "data"
+updated_at = "2026-12-19T05:56:44+00:00"
 
 ["GOLDDETL.0x00637cd0"]
 kind = "GLOBAL"
 name = "str_cut_rndfloat_f"
-type = "char[]"
+type = "char[17]"
 section = ".data"
+size = 17
+updated_by = "data"
+updated_at = "2026-12-19T05:56:46+00:00"
 
 ["GOLDDETL.0x009512e0"]
 kind = "GLOBAL"
@@ -35209,8 +35373,11 @@ section = ".data"
 ["GOLDDETL.0x00638438"]
 kind = "GLOBAL"
 name = "str_fmt_s_dollar_A"
-type = "char[]"
+type = "char[5]"
 section = ".data"
+size = 5
+updated_by = "data"
+updated_at = "2026-12-19T05:56:49+00:00"
 
 ["GOLDDETL.0x0071c2b0"]
 kind = "GLOBAL"
@@ -35261,8 +35428,11 @@ updated_at = "2026-12-08T16:00:25+00:00"
 ["GOLDDETL.0x0063a8fc"]
 kind = "GLOBAL"
 name = "str_Hm_das_ist_doch_nicht_verboten"
-type = "char[]"
+type = "char[32]"
 section = ".data"
+size = 32
+updated_by = "data"
+updated_at = "2026-12-19T05:56:52+00:00"
 
 ["GOLDDETL.0x00947640"]
 kind = "GLOBAL"
@@ -35366,8 +35536,12 @@ updated_at = "2026-12-19T03:10:36+00:00"
 ["GOLDDETL.0x00618a70"]
 kind = "GLOBAL"
 name = "dbl_2_9081633"
-type = "char[]"
+type = "double"
 section = ".rdata"
+storage_kind = "literal"
+size = 8
+updated_by = "data"
+updated_at = "2026-12-19T05:39:42+00:00"
 
 ["GOLDDETL.0x0071d0a8"]
 kind = "GLOBAL"
@@ -35492,8 +35666,11 @@ updated_at = "2026-12-08T01:17:43+00:00"
 ["GOLDDETL.0x0062b800"]
 kind = "GLOBAL"
 name = "str_dollar_C"
-type = "char[]"
+type = "char[3]"
 section = ".data"
+size = 3
+updated_by = "data"
+updated_at = "2026-12-19T05:56:28+00:00"
 
 ["GOLDDETL.0x0071d0f4"]
 kind = "GLOBAL"
@@ -35940,38 +36117,58 @@ section = ".data"
 ["GOLDDETL.0x00655564"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_HS_46"
-type = "char[]"
+type = "char[19]"
 section = ".data"
+size = 19
+updated_by = "data"
+updated_at = "2026-12-19T05:56:54+00:00"
 
 ["GOLDDETL.0x00655638"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_FRIEDHOF_13"
-type = "char[]"
+type = "char[25]"
 section = ".data"
+size = 25
+updated_by = "data"
+updated_at = "2026-12-19T05:56:59+00:00"
 
 ["GOLDDETL.0x0065561c"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_FRIEDHOF_12"
-type = "char[]"
+type = "char[25]"
 section = ".data"
+size = 25
+updated_by = "data"
+updated_at = "2026-12-19T05:56:57+00:00"
 
 ["GOLDDETL.0x00655654"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_FRIEDHOF_00"
-type = "char[]"
+type = "char[25]"
 section = ".data"
+size = 25
+updated_by = "data"
+updated_at = "2026-12-19T05:57:02+00:00"
 
 ["GOLDDETL.0x006556a0"]
 kind = "GLOBAL"
 name = "he_DomizilNotifyKey"
-type = "char[]"
+type = "char[24]"
 section = ".data"
+storage_kind = "object"
+size = 24
+file = "src/Develop/DieGildeAddOn/game/he_NotifyDomizilAccident.c"
+updated_by = "data"
+updated_at = "2026-12-19T05:50:04+00:00"
 
 ["GOLDDETL.0x006556b8"]
 kind = "GLOBAL"
 name = "str_NACHRICHTEN_DOMIZIL_12"
-type = "char[]"
+type = "char[24]"
 section = ".data"
+size = 24
+updated_by = "data"
+updated_at = "2026-12-19T05:57:04+00:00"
 
 ["GOLDDETL.0x01450b88"]
 kind = "GLOBAL"
@@ -41977,9 +42174,9 @@ storage_kind = "object"
 type = "int"
 name = "ai_MeisterDebugProdCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:41+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -45122,9 +45319,9 @@ storage_kind = "object"
 type = "unsigned char[352]"
 name = "ai_MeisterDebugProdRecords"
 size = 352
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:47+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97714,9 +97911,9 @@ updated_at = "2026-12-04T15:20:32+00:00"
 type = "int"
 name = "ai_MeisterAssignedEntityId"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:24+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97724,9 +97921,9 @@ backing = "ai_MeisterDebugState"
 type = "Master47de *"
 name = "ai_EvaluatedMeister"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:27+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97734,9 +97931,9 @@ backing = "ai_MeisterDebugState"
 type = "Ent47de *"
 name = "ai_EvaluatedMeisterOwner"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:30+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97744,9 +97941,9 @@ backing = "ai_MeisterDebugState"
 type = "int"
 name = "ai_EvaluatedMeisterBudget"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:33+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97754,9 +97951,9 @@ backing = "ai_MeisterDebugState"
 type = "int"
 name = "ai_MeisterHelperCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:36+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97764,9 +97961,9 @@ backing = "ai_MeisterDebugState"
 type = "int"
 name = "ai_TrackedGoodPlanCount"
 size = 4
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:39+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -97774,9 +97971,9 @@ backing = "ai_MeisterDebugState"
 type = "PRODUCTION_GOODS_RECORD[4]"
 name = "ai_TrackedMeisterGoodsPlans"
 size = 352
-section = ".data"
+section = ".bss"
 updated_by = "data"
-updated_at = "2026-12-14T06:58:35+00:00"
+updated_at = "2026-12-19T05:35:44+00:00"
 storage_kind = "alias"
 backing = "ai_MeisterDebugState"
 
@@ -127966,8 +128163,11 @@ updated_at = "2026-12-08T11:20:30+00:00"
 type = "char[16]"
 name = "str_gfx_tGetBMPData"
 updated_by = "data"
-updated_at = "2026-12-14T07:19:56+00:00"
+updated_at = "2026-12-19T05:40:02+00:00"
 size = 16
+storage_kind = "literal"
+section = ".data"
+kind = "STRING"
 
 ["GOLD.0x0062c284"]
 file = "src/Develop/Units/m_alloc/hp_prod_settings.c"
@@ -137786,3 +137986,333 @@ size = 4
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-18T00:06:10+00:00"
+
+["SERVERDE.0x10032480"]
+storage_kind = "object"
+type = "unsigned char[414720]"
+name = "g_slot_table"
+size = 414720
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "SERVERDE entity slot table: native base 0x10032480, scan end 0x10097880 (0x65400), 768 records of 0x21c. Source tiles the allocation in bss_late.c; metadata extent is the full table."
+updated_by = "data"
+updated_at = "2026-12-19T05:33:51+00:00"
+
+["SERVERDE.0x10032482"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_gm_EntitySlotKind"
+type = "char[2]"
+name = "gm_EntitySlotKind"
+size = 2
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+note = "Kind field at byte 2 of the first ordinary entity slot. Native scans step 0x21c bytes between the fields."
+updated_by = "data"
+updated_at = "2026-12-19T05:33:58+00:00"
+
+["SERVERDE.0x10032484"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_entity_id_field"
+type = "int"
+name = "g_entity_id_field"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+note = "Legacy extern retained for VC6 symbol order; field view of g_slot_table + 4, no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:01+00:00"
+
+["SERVERDE.0x10032488"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_8"
+type = "char[84]"
+name = "g_slot_table_layout_at_8"
+size = 84
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +8 (char[84], 84 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:04+00:00"
+
+["SERVERDE.0x100324dc"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_entity_ref_table"
+type = "int"
+name = "g_entity_ref_table"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+note = "Legacy extern retained for VC6 symbol order; field view of g_slot_table + 0x5c, no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:06+00:00"
+
+["SERVERDE.0x100324e0"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_96"
+type = "char[260]"
+name = "g_slot_table_layout_at_96"
+size = 260
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +96 (char[260], 260 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:09+00:00"
+
+["SERVERDE.0x100325e5"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_357"
+type = "char[1]"
+name = "g_slot_table_layout_at_357"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +357 (char[1], 1 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:16+00:00"
+
+["SERVERDE.0x100325e6"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_358"
+type = "char[1]"
+name = "g_slot_table_layout_at_358"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +358 (char[1], 1 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:18+00:00"
+
+["SERVERDE.0x100325e7"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_359"
+type = "char[1]"
+name = "g_slot_table_layout_at_359"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +359 (char[1], 1 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:21+00:00"
+
+["SERVERDE.0x100325e8"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_360"
+type = "char[4]"
+name = "g_slot_table_layout_at_360"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +360 (char[4], 4 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:24+00:00"
+
+["SERVERDE.0x100325ec"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_entity_records"
+type = "unsigned int[1]"
+name = "g_entity_records"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+note = "Legacy extern retained for VC6 symbol order; view of g_slot_table + 0x16c, one building pointer per 0x21c-byte record, not a contiguous 768-element array."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:28+00:00"
+
+["SERVERDE.0x100325f0"]
+storage_kind = "alias"
+backing = "g_slot_table"
+link_symbol = "_g_slot_table_layout_at_368"
+type = "char[414352]"
+name = "g_slot_table_layout_at_368"
+size = 414352
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+note = "Layout piece of g_slot_table at +368 (char[414352], 414352 B); no separate allocation."
+updated_by = "data"
+updated_at = "2026-12-19T05:34:30+00:00"
+
+["GOLDDETL.0x006153c0"]
+type = "unsigned int[256]"
+name = "vfs_Crc32Table"
+size = 1024
+section = ".rdata"
+file = "src/Develop/Units/vfs/vfs_low.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T05:40:08+00:00"
+
+["SERVERDE.0x10097880"]
+storage_kind = "object"
+link_symbol = "_g_entity_base"
+type = "unsigned char[2752]"
+name = "g_entity_base"
+size = 2752
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:12+00:00"
+
+["SERVERDE.0x10097882"]
+storage_kind = "alias"
+backing = "g_entity_base"
+link_symbol = "_gm_EntityKindScanEnd"
+type = "unsigned char"
+name = "gm_EntityKindScanEnd"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:18+00:00"
+
+["SERVERDE.0x10097883"]
+storage_kind = "alias"
+backing = "g_entity_base"
+link_symbol = "_g_entity_base_layout_at_3"
+type = "char[1]"
+name = "g_entity_base_layout_at_3"
+size = 1
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:23+00:00"
+
+["SERVERDE.0x10097884"]
+storage_kind = "alias"
+backing = "g_entity_base"
+link_symbol = "_g_entity_base_layout_at_4"
+type = "char[88]"
+name = "g_entity_base_layout_at_4"
+size = 88
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:27+00:00"
+
+["SERVERDE.0x100978dc"]
+storage_kind = "alias"
+backing = "g_entity_base"
+link_symbol = "_g_entity_base_layout_dword_at_96"
+type = "int"
+name = "g_entity_base_layout_dword_at_96"
+size = 4
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:33+00:00"
+
+["SERVERDE.0x100978e0"]
+storage_kind = "alias"
+backing = "g_entity_base"
+link_symbol = "_g_gap_100978e8"
+type = "char[2656]"
+name = "g_gap_100978e8"
+size = 2656
+section = ".bss"
+file = "src/bss_layout/bss_late.c"
+kind = "DATA"
+updated_by = "data"
+updated_at = "2026-12-19T05:46:39+00:00"
+
+["GOLD.0x005ecf14"]
+storage_kind = "literal"
+type = "float"
+name = "flt_1_3"
+size = 4
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:23+00:00"
+
+["GOLD.0x005ecf18"]
+storage_kind = "object"
+type = "int[18]"
+name = "gm_ValidDiceStageTable"
+size = 72
+section = ".rdata"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:28+00:00"
+
+["GOLDTL.0x0066419c"]
+storage_kind = "literal"
+type = "float"
+name = "flt_1_3"
+size = 4
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:42+00:00"
+
+["GOLDTL.0x006641a0"]
+storage_kind = "object"
+type = "int[18]"
+name = "gm_ValidDiceStageTable"
+size = 72
+section = ".rdata"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:44+00:00"
+
+["GOLDDETL.0x0061708c"]
+storage_kind = "literal"
+type = "float"
+name = "flt_1_3"
+size = 4
+section = ".rdata"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:50+00:00"
+
+["GOLDDETL.0x00617090"]
+storage_kind = "object"
+type = "int[18]"
+name = "gm_ValidDiceStageTable"
+size = 72
+section = ".rdata"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:00:53+00:00"
+
+["GOLD.0x005eece0"]
+storage_kind = "object"
+type = "int[4]"
+name = "d2_GraveSlotObjektIds"
+size = 16
+section = ".rdata"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:02:51+00:00"
+
+["GOLDDETL.0x00618e50"]
+storage_kind = "object"
+type = "int[4]"
+name = "he_GraveSlotTextIds"
+size = 16
+section = ".rdata"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:02:54+00:00"

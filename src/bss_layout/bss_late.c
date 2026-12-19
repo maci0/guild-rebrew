@@ -34,10 +34,17 @@ char g_slot_table_layout_at_368[414352] = {0};
 unsigned char g_entity_base[2] = {0};
 unsigned char gm_EntityKindScanEnd = 0;
 char g_entity_base_layout_at_3 = 0;
+#if defined(REBREW_SERVERDE)
+/* PP 8-aligns arrays of 64 bytes or more; native tiles sit at +4 and +0x5c. */
+__declspec(align(4))
+#endif
 char g_entity_base_layout_at_4[88] = {0};
 #if defined(REBREW_SERVERDE)
 int g_entity_base_layout_dword_at_96 = 0;
-char g_gap_100978e8[2648] = {0};
+__declspec(align(4))
+#endif
+#if defined(REBREW_SERVERDE)
+char g_gap_100978e8[2656] = {0};
 #else
 int gm_EntityReferenceScanEnd = 0;
 char g_entity_base_layout_at_96[2656] = {0};
