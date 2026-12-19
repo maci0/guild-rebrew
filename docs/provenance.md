@@ -42090,3 +42090,5 @@ Decision owner: reconstruction goal (gauntlet naming on every touch).
 
 ## 2026-12-19 Release 1.56.0
 The maintainer requested a minor release and repository cleanup. Main carries the issue #43 compile fixes, the server camera-extern fix for gm_Open and gm_AllocSpieler, every branch of gauntlet run 20261219T030552Z-2a9d78, PR #44 and PR #45. The l4-lane0 merge also clang-formatted the 57 merged sources the commit hook checks; a client verify before and after showed no row change. Merged local branches, four merged worktrees and `.gauntlet.lock` were removed. The last gate on this content passed (316/316, 302 tests), server.dll and server_de.dll are byte-identical to their references, Gold, GoldTL and GoldDETL link with 0 errors, and lint is clean on all five targets.
+
+- 2026-12-19. Refreshed reconstruction graphs from current project metadata for the push hook. Reason: keep published statistics current. Decision owner: maintainer. Verification: `scripts/refresh_readme_status.py` via pre-push.
