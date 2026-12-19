@@ -41753,3 +41753,14 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 447/4699
 (sim 64.70); lint clean for both touched files. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_ShowCombatEndCutscene gauntlet naming
+
+Renamed opaque locals in `src/Develop/Units/d2.v1/d2_ShowCombatEndCutscene.c`
+(`qhi`/`qlo`/`fhi`/`flo`/`pay`/`cat`/`ent`/`cur`/…) to role names
+(`beute_hi`/`beute_lo`, `vermoegen`, `text_teil`, `entity`, `aktuell`, …).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 724/4923
+(sim 82.93); lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
