@@ -30,6 +30,7 @@ void d3_FreeEventGfxSlot(int);
 
 extern pos14_7f4c00 gm_GameTime;
 
+/* ADDRESS: GOLD 0x0054dcd0 */
 /* ADDRESS: GOLDTL 0x00555d30 */
 /* ADDRESS: GOLDDETL 0x0053c0e0 */
 void he_RunBardeEvent(char* obj)

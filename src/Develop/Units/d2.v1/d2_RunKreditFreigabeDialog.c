@@ -42,6 +42,7 @@ void d2_DestroyForm(int a);
 #define FREIGABE_ENTITIES ((int) &gm_EntitySlotTable)
 #endif
 
+/* ADDRESS: GOLD 0x0059b9d0 */
 /* ADDRESS: GOLDTL 0x005a4bb0 */
 /* ADDRESS: GOLDDETL 0x005898c0 */
 void d2_RunKreditFreigabeDialog(char* o)

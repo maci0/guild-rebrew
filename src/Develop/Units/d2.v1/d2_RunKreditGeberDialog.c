@@ -49,6 +49,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_ACCEPT 2
 #endif
 
+/* ADDRESS: GOLD 0x0059bc20 */
 /* ADDRESS: GOLDTL 0x005a4e00 */
 /* ADDRESS: GOLDDETL 0x00589b10 */
 void d2_RunKreditGeberDialog(char* building)

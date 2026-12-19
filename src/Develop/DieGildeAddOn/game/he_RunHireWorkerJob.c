@@ -32,6 +32,7 @@ char* gm_FindBuildingOwner(char*);
 char* gm_GetEntityTableEntry(char*);
 int gm_RandomMod(int);
 
+/* ADDRESS: GOLD 0x00554570 */
 /* ADDRESS: GOLDTL 0x0055c740 */
 /* ADDRESS: GOLDDETL 0x00542990 */
 void he_RunHireWorkerJob(char* ctx)
