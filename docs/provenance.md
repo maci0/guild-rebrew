@@ -41641,3 +41641,14 @@ Reason: gauntlet naming while probing the esi-before-stos prologue wall. Match
 unchanged at 481/5643.
 
 Evidence: `.scratch/pbuch-reorder.json`. Decision owner: reconstruction goal.
+
+## 2026-12-19 -- cut_RunProzess court-role local names
+
+Change: Renamed offset-shaped entity locals `p34`/`p38`/`p3c`/`p40`/`p44`/`p48`
+to `anklaeger`/`angeklagter`/`richter`/`zeuge_a`/`zeuge_b`/`beisitzer` (inferred
+from Prozess cutscene/script usage).
+
+Reason: gauntlet naming while probing early-zero and hnd-order walls. Match
+unchanged at 1710/8798; hnd[6]-before-[7] probe dropped to 1708 and was reverted.
+
+Evidence: `.scratch/cut-names-only.json`. Decision owner: reconstruction goal.

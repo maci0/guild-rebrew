@@ -893904,18 +893904,18 @@ blocker = "SIZE_MISMATCH 1710/8798 obj 8776 sim 91.08 aligned 2129. Nested i-cla
 similarity = 91.080213
 
 ["GOLDTL.0x004dcf50".verification]
-source_hash = "ae4c0e9e6d6d7c7b03e8f226d3dbbb376941396c28bc5e9ff20503df90e1803d"
+source_hash = "f4f6ed87393759d461620c25199bbfb125df2807298172bbc77ff7a68a3ed3ad"
 reference_hash = "de5919be9c5674c24e6f180f5ed469ce11ffc23f5f03f1697c4d3e4d9550ef64"
 reference_size = "8798"
-headers_hash = "9a7bec7cfd16bcfacc0149b47a2ec060968f3eafdff00656cf5c59e2d61424c6"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "41db304b6d026d9e671e4f54c5f380d95c0305803d353739f49dd533ebe5cb51"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4dcf50"
 context_hash = ""
 defines = "(none)"
-input_hash = "e94a364bee843ceb96105e4f4f89dc5f1a83769e47ed36c3de22022507ff8b6b"
+input_hash = "b201bf1653bb5529a8d7af61671be91ae813b9dc80a25a9b7fd071bc15126b96"
 aligned_pairs = 2129
 target_instructions = 2340
 candidate_instructions = 2335
@@ -893923,7 +893923,7 @@ hunks = 180
 similarity = 91.080213
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:04:37+00:00"
+measured_at = "2026-12-19T02:25:07+00:00"
 
 [["GOLDTL.0x004dcf50".status_history]]
 old_status = "STUB"
