@@ -633177,25 +633177,25 @@ name = "d2_ShowPersonalbuch"
 file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 symbol = "_d2_ShowPersonalbuch"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-19T02:22:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 481/5643: prologue wants entity in esi before push edi/stos (native mov esi,[esp+arg] then stos); rebuilt rematerializes into edi after stos. Null-check probe dropped to 296. *entity-after-clear reorder inert. Do not climb."
 similarity = 63.131152
 
 ["GOLDTL.0x005b6300".verification]
-source_hash = "6181c1c7c145c6aedbbf9af1ba90fdac70ffe319e666f0e4f4bf6db4353bb3d1"
+source_hash = "e39d6f63e966baf988515b7264c06d077a8d6002d9de16ac9e8722404ab9b040"
 reference_hash = "05c27e1cb379fe3c2985c6425c599eaec9e29353b53ca8f223826984176a77c5"
 reference_size = "5499"
-headers_hash = "a2bc4005c75abc3e3e535c422dd83598d90322719080f473cdb3664ee6fe53b2"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "50517f826470b154151b1d628c06e1ccf0228eae8f590ee8e04ef7a0660ecc7b"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5b6300"
 context_hash = ""
 defines = "(none)"
-input_hash = "a4e6b2ea3d653447449a5b06da747b79c920a100302ede20ca38b6f1fe9117d1"
+input_hash = "b0ceb3fd539ccc7bfce377625a6f1226bedf8f97d3b5d33db3b1d6bfd3520697"
 aligned_pairs = 994
 target_instructions = 1561
 candidate_instructions = 1588
@@ -633203,7 +633203,7 @@ hunks = 340
 similarity = 63.131152
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:18:24+00:00"
+measured_at = "2026-12-19T02:22:56+00:00"
 
 [["GOLDTL.0x005b6300".status_history]]
 old_status = "STUB"

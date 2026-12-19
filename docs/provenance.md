@@ -41631,3 +41631,13 @@ Reason: gauntlet naming while probing the residual memory-or at the second
 
 Evidence: `.scratch/choose-fmt2.json`, `.scratch/choose-named.json`. Decision
 owner: reconstruction goal.
+
+## 2026-12-19 -- ShowPersonalbuch parameter names
+
+Change: Renamed `a1`/`a2`/`a3` to `entity`/`page`/`unused_arg` and moved
+`*entity` after the selection-record stos clear to match native order.
+
+Reason: gauntlet naming while probing the esi-before-stos prologue wall. Match
+unchanged at 481/5643.
+
+Evidence: `.scratch/pbuch-reorder.json`. Decision owner: reconstruction goal.
