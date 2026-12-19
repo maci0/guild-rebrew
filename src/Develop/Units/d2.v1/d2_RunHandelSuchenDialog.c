@@ -54,12 +54,12 @@ typedef struct {
 extern int d2_CurrentWindowId;
 extern unsigned char g_f8f128[];
 extern D2_CONTROL* d2_Controls;
-extern char* g_143c860[];
+extern char* d2_ObjektNameTable[];
 extern int d2_DialogButtonAction;
 extern int g_5fe710;
 extern unsigned char g_770b84[];
 extern POS14 g_770ae0;
-extern int g_14401c4;
+extern char* txt_TextEntries[];
 extern int g_14673a0;
 extern int d2_DialogCloseRequested;
 
@@ -79,10 +79,10 @@ void d2_SetControlText(int id, char* text);
 void d2_SetElementEnabledVisibility(int idx, int flag);
 void d2_SetOverlayAnimation(int unused_arg, int resource_id);
 void d2_SyncWareProduktionSlotGrid(int a0, int a1);
-void fcn_0058dde0(int a0, int a1, int a2, int a3);
+void d2_RefreshWorkshopInventoryGrids(int a0, int a1, int a2, int a3);
 int main_RunFrameLoop(int handler_fn, unsigned int flags);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
-void fcn_004c2d20(void);
+void d3snd_PlayWorkerOrderVoice(void);
 void sv_ClearObjectSelection(void);
 int cm_SendCopyEntityData(void* packet);
 int cm_GetCommandStatus(int i);
@@ -146,17 +146,17 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		d2_Controls[h].f1cc = 100;
 		d2_Controls[h].f1d0 = 0x10;
 		d2_Controls[h].f74 = 0x54;
-		d2_SetControlText(h, g_143c860[(int) ids[i] * 2]);
+		d2_SetControlText(h, d2_ObjektNameTable[(int) ids[i] * 2]);
 		handles[i] = h;
 		d2_SetElementEnabledVisibility(h, 1);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-	fcn_0058dde0(total, 1, 0, gebaeude);
+	d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 	sel = main_RunFrameLoop((int) d2_RunHandelSuchenDialog, 0x677c7);
 	while (sel) {
 		d2_SyncWareProduktionSlotGrid(gebaeude, ids[6]);
-		fcn_0058dde0(total, 1, 0, gebaeude);
+		d2_RefreshWorkshopInventoryGrids(total, 1, 0, gebaeude);
 		for (i = 3; i < 6; i++) {
 			ids[i] = 0;
 		}
@@ -223,7 +223,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 				}
 				req.f58 = cnt;
 				if (cnt != 0) {
-					fcn_004c2d20();
+					d3snd_PlayWorkerOrderVoice();
 					sv_ClearObjectSelection();
 					sel = cm_SendCopyEntityData(&req);
 					while (!cm_GetCommandStatus(sel)) {
@@ -232,7 +232,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 					cm_GetCommandResult(sel);
 				}
 				else {
-					d2_ShowModalMessageBox(g_14401c4, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6145], 4);
 				}
 			}
 		skip_req:;
@@ -317,7 +317,6 @@ void d2_OpenPlayerBar(int, int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_FreeWindowSlot(int);
 #define ADDR_6A9750 0x62a634
-#define ADDR_14AB324 0x14401c4
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
 #define D2_DRAW_FRAME d2_DrawWindowFrame
 #define D2_INIT_PBAR d2_OpenPlayerBar
@@ -335,7 +334,6 @@ void d2_FreeWindowSlot(int);
 #else
 #define ADDR_6A9750 0x6a9750
 #endif
-#define ADDR_14AB324 0x14ab324
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_DRAW_FRAME d2_DrawPanelFrame
 #define D2_INIT_PBAR d2_InitPlayerBar
@@ -492,7 +490,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 					cm_GetCommandResult(sel);
 				}
 				else {
-					d2_ShowModalMessageBox(*(int*) ADDR_14AB324, 4);
+					d2_ShowModalMessageBox((int) txt_TextEntries[6145], 4);
 				}
 			}
 		skip_req:;

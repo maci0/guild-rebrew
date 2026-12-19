@@ -12,8 +12,8 @@ typedef struct {
 extern char *g_6f2f60;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_InfoPanelChildWindowId;
-extern int g_143c860[];
-extern char *g_144a164;
+extern int d2_ObjektNameTable[];
+extern char* txt_TextEntries[];
 
 unsigned short *gm_QueryEntities(int container_id, int arg_count, ...);
 void d2_DestroyGuiElement(int slot);
@@ -57,9 +57,9 @@ unsigned int d2_UpdateActiveItemSlots(void)
 				sprintf(
 					(char *)(&((D2_CTRL_2EC *)d2_Controls)[slot[-1]]) + 0xbc,
 					"%s~ %li %s",
-					g_143c860[*(unsigned short *)(*slot) * 2],
+					d2_ObjektNameTable[*(unsigned short *)(*slot) * 2],
 					*(unsigned int *)(*slot + 0xe),
-					g_144a164
+					txt_TextEntries[16361]
 				);
 				special = (float *)gm_LookupSpecialObject((int)*(unsigned short *)(*slot));
 				if (special != 0) {
@@ -108,7 +108,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 						sprintf(
 							(char *)(&((D2_CTRL_2EC *)d2_Controls)[d2_InventoryItemButtons[i].btn]) + 0xbc,
 							"%s~ %li St\374ck",
-							g_143c860[*(unsigned short *)(d2_InventoryItemButtons[i].item) * 2],
+							d2_ObjektNameTable[*(unsigned short *)(d2_InventoryItemButtons[i].item) * 2],
 							*(unsigned int *)(d2_InventoryItemButtons[i].item + 0xe)
 						);
 						special = (float *)gm_LookupSpecialObject((int)*(unsigned short *)(d2_InventoryItemButtons[i].item));
@@ -142,7 +142,6 @@ extern char *d2_InventoryPanelEntity;
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_InventoryPanelWindowId;
 extern int d2_ObjektNameTable[];
-extern char *g_14b52c4;
 
 unsigned short *gm_QueryEntities(int container_id, int arg_count, ...);
 void d2_DestroyElement(int id);
@@ -189,7 +188,7 @@ unsigned int d2_UpdateActiveItemSlots(void)
 					"%s~ %li %s",
 					d2_ObjektNameTable[*(unsigned short *)(*slot) * 2],
 					*(unsigned int *)(*slot + 0xe),
-					g_14b52c4
+					txt_TextEntries[16361]
 				);
 				special = (float *)gm_LookupSpecialObject((int)*(unsigned short *)(*slot));
 				if (special != 0) {

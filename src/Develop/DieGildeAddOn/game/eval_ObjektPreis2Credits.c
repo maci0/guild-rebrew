@@ -20,7 +20,7 @@ typedef struct GOLD_PRICE_RECORD {
 	char unknown3c[5];
 } GOLD_PRICE_RECORD;
 #pragma pack(pop)
-extern char* g_143c860[];
+extern int d2_ObjektNameTable[];
 typedef struct GOLD_PRICE_PROTO {
 	unsigned char unknown00[0x233];
 	unsigned char costs[2];
@@ -77,7 +77,7 @@ float eval_ObjektPreis2Credits(int id, int percentage)
 			price = eval_ObjektPreis2Credits(child, percentage) * children[-4] / record->divisor + price;
 		}
 		else {
-			sprintf(error, "eval_ObjektPreis2Credits:Unterobjekt f\xfcr '%s' nicht vorhanden!!!", g_143c860[id * 2]);
+			sprintf(error, "eval_ObjektPreis2Credits:Unterobjekt f\xfcr '%s' nicht vorhanden!!!", d2_ObjektNameTable[id * 2]);
 		}
 	}
 	record->cache = (price * 0.06875f);

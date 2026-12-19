@@ -8,7 +8,7 @@ extern short g_770aec;
 extern char g_770b80[];
 extern short g_a68d2c;
 extern float g_5eb94c;
-char* fcn_005b22d0(int a, int* b, char* c, int d, int e);
+char* d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
 void cm_SendCopyEntityData(char* msg);
 void cm_BeginPacketFieldDelta(char* src, int id);
@@ -63,7 +63,7 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		dlg[1] = -1;
 		dlg[4] = 6;
 		dlg[2] = 4;
-		esi = fcn_005b22d0(1, dlg, txt, 0, 0);
+		esi = d2_RunCityScrollMapDialog(1, dlg, txt, 0, 0);
 		if (esi == 0 || *(short*) (esi + 0x27) == 0) {
 			return 0;
 		}

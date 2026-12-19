@@ -76,6 +76,7 @@ extern int d2_DirtyMinX;
 extern int d3_ViewportZFar;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZNear;
+extern char* txt_TextEntries[];
 
 /* Frame pointer kept, as in the GoldTL body in main_Menue.c. */
 #pragma optimize("y", off)
@@ -194,16 +195,16 @@ void main_Menue(void)
 	d2_CenterForm(dialog_id_or_music_track, 3);
 	d2_SetForm(dialog_id_or_music_track, 0);
 	menu_window_id = d2_CurrentWindowId;
-	menu_button_ids[4] = d2_AddStatusTextButton(0, *(int*) 0x144134c, menu_window_id);
-	menu_button_ids[7] = d2_AddStatusTextButton(1, *(int*) 0x1441330, menu_window_id);
-	menu_button_ids[10] = d2_AddStatusTextButton(2, *(int*) 0x1449e24, menu_window_id);
-	menu_button_ids[3] = d2_AddStatusTextButton(3, *(int*) 0x1441350, menu_window_id);
-	menu_button_ids[8] = d2_AddStatusTextButton(4, (*(int*) 0x1441338), menu_window_id);
-	menu_button_ids[11] = d2_AddStatusTextButton(7, *(int*) 0x1441354, menu_window_id);
-	menu_button_ids[6] = d2_AddStatusTextButton(8, *(int*) 0x1441358, menu_window_id);
+	menu_button_ids[4] = d2_AddStatusTextButton(0, (int) txt_TextEntries[7267], menu_window_id);
+	menu_button_ids[7] = d2_AddStatusTextButton(1, (int) txt_TextEntries[7260], menu_window_id);
+	menu_button_ids[10] = d2_AddStatusTextButton(2, (int) txt_TextEntries[16153], menu_window_id);
+	menu_button_ids[3] = d2_AddStatusTextButton(3, (int) txt_TextEntries[7268], menu_window_id);
+	menu_button_ids[8] = d2_AddStatusTextButton(4, (int) txt_TextEntries[7262], menu_window_id);
+	menu_button_ids[11] = d2_AddStatusTextButton(7, (int) txt_TextEntries[7269], menu_window_id);
+	menu_button_ids[6] = d2_AddStatusTextButton(8, (int) txt_TextEntries[7270], menu_window_id);
 	if (*(int*) 0x6f245c == 0) {
-		menu_button_ids[9] = d2_AddStatusTextButton(5, (*(int*) 0x144133c), menu_window_id);
-		menu_button_ids[1] = d2_AddStatusTextButton(6, (*(int*) 0x1441340), menu_window_id);
+		menu_button_ids[9] = d2_AddStatusTextButton(5, (int) txt_TextEntries[7263], menu_window_id);
+		menu_button_ids[1] = d2_AddStatusTextButton(6, (int) txt_TextEntries[7264], menu_window_id);
 		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(9, menu_button_ids[4], menu_button_ids[7], menu_button_ids[10], menu_button_ids[3], menu_button_ids[8], menu_button_ids[9], menu_button_ids[1], menu_button_ids[11], menu_button_ids[6]);
 	}
 	else {
@@ -405,9 +406,6 @@ void main_Menue(void)
 extern int d3_ViewportZFar;
 extern int d3_ProjectionDist;
 extern int d3_ViewportZNear;
-extern int g_14ac498;
-extern int g_14ac49c;
-extern int g_14ac4a0;
 extern int d2_DialogCloseRequested;
 extern char str_scenes_spielerauswahl_ed3[27];
 extern char main_GfxPath[260];
@@ -476,20 +474,8 @@ void msx_StopTrack(int, int);
 #pragma optimize("y", off)
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x521c00: addresses read from its body */
-#define MENU_NEW_GAME_LABEL 0x145140c
-#define MENU_LOAD_GAME_LABEL 0x14513f0
-#define MENU_TUTORIAL_LABEL 0x1459ee4
-#define MENU_NETWORK_LABEL 0x1451410
-#define MENU_CREDITS_LABEL 0x1451414
-#define MENU_QUIT_LABEL 0x1451418
 #define MENU_SAVE_TOOL_MODE 0x71d934
 #else
-#define MENU_NEW_GAME_LABEL 0x14ac4ac
-#define MENU_LOAD_GAME_LABEL 0x14ac490
-#define MENU_TUTORIAL_LABEL 0x14b4f84
-#define MENU_NETWORK_LABEL 0x14ac4b0
-#define MENU_CREDITS_LABEL 0x14ac4b4
-#define MENU_QUIT_LABEL 0x14ac4b8
 #define MENU_SAVE_TOOL_MODE 0x774814
 #endif
 enum {
@@ -615,16 +601,16 @@ void main_Menue(void)
 	d2_CenterForm(dialog_id_or_music_track, 3);
 	d2_SetForm(dialog_id_or_music_track, 0);
 	menu_window_id = d2_CurrentWindowId;
-	menu_button_ids[MENU_BUTTON_NEW_GAME] = d2_AddMainMenuButton(0, *(int*) MENU_NEW_GAME_LABEL, menu_window_id);
-	menu_button_ids[MENU_BUTTON_LOAD_GAME] = d2_AddMainMenuButton(1, *(int*) MENU_LOAD_GAME_LABEL, menu_window_id);
-	menu_button_ids[MENU_BUTTON_TUTORIAL] = d2_AddMainMenuButton(2, *(int*) MENU_TUTORIAL_LABEL, menu_window_id);
-	menu_button_ids[MENU_BUTTON_NETWORK] = d2_AddMainMenuButton(3, *(int*) MENU_NETWORK_LABEL, menu_window_id);
-	menu_button_ids[MENU_BUTTON_GAME_OPTIONS] = d2_AddMainMenuButton(4, g_14ac498, menu_window_id);
-	menu_button_ids[MENU_BUTTON_CREDITS] = d2_AddMainMenuButton(7, *(int*) MENU_CREDITS_LABEL, menu_window_id);
-	menu_button_ids[MENU_BUTTON_QUIT] = d2_AddMainMenuButton(8, *(int*) MENU_QUIT_LABEL, menu_window_id);
+	menu_button_ids[MENU_BUTTON_NEW_GAME] = d2_AddMainMenuButton(0, (int) txt_TextEntries[7267], menu_window_id);
+	menu_button_ids[MENU_BUTTON_LOAD_GAME] = d2_AddMainMenuButton(1, (int) txt_TextEntries[7260], menu_window_id);
+	menu_button_ids[MENU_BUTTON_TUTORIAL] = d2_AddMainMenuButton(2, (int) txt_TextEntries[16153], menu_window_id);
+	menu_button_ids[MENU_BUTTON_NETWORK] = d2_AddMainMenuButton(3, (int) txt_TextEntries[7268], menu_window_id);
+	menu_button_ids[MENU_BUTTON_GAME_OPTIONS] = d2_AddMainMenuButton(4, (int) txt_TextEntries[7262], menu_window_id);
+	menu_button_ids[MENU_BUTTON_CREDITS] = d2_AddMainMenuButton(7, (int) txt_TextEntries[7269], menu_window_id);
+	menu_button_ids[MENU_BUTTON_QUIT] = d2_AddMainMenuButton(8, (int) txt_TextEntries[7270], menu_window_id);
 	if (*(int*) MENU_SAVE_TOOL_MODE == 0) {
-		menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS] = d2_AddMainMenuButton(5, g_14ac49c, menu_window_id);
-		menu_button_ids[MENU_BUTTON_SOUND_OPTIONS] = d2_AddMainMenuButton(6, g_14ac4a0, menu_window_id);
+		menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS] = d2_AddMainMenuButton(5, (int) txt_TextEntries[7263], menu_window_id);
+		menu_button_ids[MENU_BUTTON_SOUND_OPTIONS] = d2_AddMainMenuButton(6, (int) txt_TextEntries[7264], menu_window_id);
 		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
 			9,
 			menu_button_ids[MENU_BUTTON_NEW_GAME],

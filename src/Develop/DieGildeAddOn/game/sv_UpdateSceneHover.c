@@ -15,6 +15,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 extern int d2_ObjektNameTable[];
+extern char* txt_TextEntries[];
 extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
 extern char* sv_PrevHoveredSceneObject;
@@ -44,18 +45,12 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x623dd8
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x144a48c
-#define ADDR_14A5530 0x144a490
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x143a3cc
-#define ADDR_14A5530 0x143a3d0
 #define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 0x679060
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x14a552c
-#define ADDR_14A5530 0x14a5530
 #define ADDR_7E46C0 0x7e46c0
 #endif
 typedef struct SV_STATUS_TEXT_CACHE {
@@ -158,7 +153,7 @@ void sv_UpdateSceneHover(void)
 					d2_HoverTextBuffer,
 					s_68b3f8,
 					d2_ObjektNameTable[v * 2],
-					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+					txt_TextEntries[131]
 				);
 				d2_CursorStateId = (short) eleven;
 			}
@@ -253,7 +248,7 @@ void sv_UpdateSceneHover(void)
 									d2_HoverTextBuffer,
 									s_68b3f8,
 									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
-									*(char**) ADDR_14A5530
+									txt_TextEntries[132]
 								);
 							}
 							else {
@@ -262,7 +257,7 @@ void sv_UpdateSceneHover(void)
 									d2_HoverTextBuffer,
 									s_68b3f8,
 									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
-									*(char**) ADDR_14A5530
+									txt_TextEntries[132]
 								);
 							}
 						}
@@ -271,7 +266,7 @@ void sv_UpdateSceneHover(void)
 								d2_HoverTextBuffer,
 								s_68b3f8,
 								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
-								*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+								txt_TextEntries[131]
 							);
 						}
 					}
@@ -292,7 +287,7 @@ void sv_UpdateSceneHover(void)
 					s_6a2ff8,
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5,
-					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+					txt_TextEntries[131]
 				);
 				goto done;
 			}
@@ -301,7 +296,7 @@ void sv_UpdateSceneHover(void)
 				d2_HoverTextBuffer,
 				s_68b3f8,
 				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
-				*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+				txt_TextEntries[131]
 			);
 		}
 		else {
@@ -362,6 +357,7 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 extern int d2_ObjektNameTable[];
+extern char* txt_TextEntries[];
 extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
 extern char* sv_PrevHoveredSceneObject;
@@ -391,18 +387,12 @@ int io_FormatTextBuffer(char* buf, int a, int b);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x518760: addresses read from its body (D18) */
 #define ADDR_679060 0x623dd8
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x144a48c
-#define ADDR_14A5530 0x144a490
 #define ADDR_7E46C0 0x78c800
 #elif defined(REBREW_GOLD)
 #define ADDR_679060 0x5f8318
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x143a3cc
-#define ADDR_14A5530 0x143a3d0
 #define ADDR_7E46C0 0x760640
 #else
 #define ADDR_679060 0x679060
-#define HOVER_ENTER_BUILDING_HINT_ADDR 0x14a552c
-#define ADDR_14A5530 0x14a5530
 #define ADDR_7E46C0 0x7e46c0
 #endif
 typedef struct SV_STATUS_TEXT_CACHE {
@@ -508,7 +498,7 @@ void sv_UpdateSceneHover(void)
 					d2_HoverTextBuffer,
 					s_68b3f8,
 					d2_ObjektNameTable[v * 2],
-					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+					txt_TextEntries[131]
 				);
 				d2_CursorStateId = (short) eleven;
 			}
@@ -603,7 +593,7 @@ void sv_UpdateSceneHover(void)
 									d2_HoverTextBuffer,
 									s_68b3f8,
 									d2_ObjektNameTable[*(unsigned short*) sv_SelectedBuilding * 2],
-									*(char**) ADDR_14A5530
+									txt_TextEntries[132]
 								);
 							}
 							else {
@@ -612,7 +602,7 @@ void sv_UpdateSceneHover(void)
 									d2_HoverTextBuffer,
 									s_68b3f8,
 									*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
-									*(char**) ADDR_14A5530
+									txt_TextEntries[132]
 								);
 							}
 						}
@@ -621,7 +611,7 @@ void sv_UpdateSceneHover(void)
 								d2_HoverTextBuffer,
 								s_68b3f8,
 								d2_ObjektNameTable[*sv_HoveredInteriorItem * 2],
-								*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+								txt_TextEntries[131]
 							);
 						}
 					}
@@ -642,7 +632,7 @@ void sv_UpdateSceneHover(void)
 					s_6a2ff8,
 					*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
 					target + 5,
-					*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+					txt_TextEntries[131]
 				);
 				goto done;
 			}
@@ -651,7 +641,7 @@ void sv_UpdateSceneHover(void)
 				d2_HoverTextBuffer,
 				s_68b3f8,
 				*(unsigned int*) (idx * 0x38 + (int) gm_BuildingNameTable),
-				*(char**) HOVER_ENTER_BUILDING_HINT_ADDR
+				txt_TextEntries[131]
 			);
 		}
 		else {
