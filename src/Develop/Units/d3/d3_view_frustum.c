@@ -246,6 +246,7 @@ void d3_UpdateViewFrustum(void)
 	double angle_y;
 	double s;
 	double c;
+	float fc;
 	float a[3];
 	float m[16];
 
@@ -253,11 +254,12 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumHalfFovX = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
-	d3_FrustumPlanes[0] = c;
+	fc = c;
+	d3_FrustumPlanes[0] = fc;
 	d3_FrustumPlanes[1] = 0.0f;
 	d3_FrustumPlanes[2] = s;
 	d3_FrustumPlanes[3] = -1e-7f;
-	d3_FrustumPlanes[4] = (-c);
+	d3_FrustumPlanes[4] = -c;
 	d3_FrustumPlanes[5] = 0.0f;
 	d3_FrustumPlanes[6] = s;
 	d3_FrustumPlanes[7] = 1e-7f;
@@ -266,11 +268,12 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
+	fc = c;
+	d3_FrustumPlanes[9] = fc;
 	d3_FrustumPlanes[10] = s;
-	d3_FrustumPlanes[9] = c;
 	d3_FrustumPlanes[11] = 1e-7f;
 	d3_FrustumPlanes[12] = 0.0f;
-	d3_FrustumPlanes[13] = (-c);
+	d3_FrustumPlanes[13] = -c;
 	d3_FrustumPlanes[14] = s;
 	d3_FrustumPlanes[15] = -1e-7f;
 	a[0] = -angle_y;
@@ -309,9 +312,9 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumCornerRays[12] = (m[0] + m[4]) * flt_0_0 + m[8];
 	d3_FrustumCornerRays[13] = (m[1] + m[5]) * flt_0_0 + m[9];
 	d3_FrustumCornerRays[14] = (m[2] + m[6]) * flt_0_0 + m[10];
+	d3_FrustumPlanes[23] = -d3_ViewportZFar;
 	d3_FrustumPlanes[21] = 0.0f;
 	d3_FrustumPlanes[22] = -1.0f;
-	d3_FrustumPlanes[23] = -d3_ViewportZFar;
 }
 
 /* Tests the eight corner rays against the four side planes and the near/far

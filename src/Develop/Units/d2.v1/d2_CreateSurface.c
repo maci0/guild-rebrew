@@ -82,21 +82,9 @@ int d2_CreateSurface(int* src, int flags)
 	}
 	width = tex[1];
 	height = tex[2];
-	rh = height;
 	rw = width;
+	rh = height;
 	if (d2_CreateSurfFlagBit1 != 0) {
-		n = 0;
-		do {
-			if (rh <= 0) {
-				break;
-			}
-			rh >>= 1;
-			n++;
-		} while (n < 0x18);
-		rh = (1U << (n - 1));
-		if (rh < height) {
-			rh = ((unsigned int) rh * 2U);
-		}
 		n = 0;
 		do {
 			if (rw <= 0) {
@@ -109,18 +97,32 @@ int d2_CreateSurface(int* src, int flags)
 		if (rw < width) {
 			rw = ((unsigned int) rw * 2U);
 		}
+		n = 0;
+		do {
+			if (rh <= 0) {
+				break;
+			}
+			rh >>= 1;
+			n++;
+		} while (n < 0x18);
+		rh = (1U << (n - 1));
+		if (rh < height) {
+			rh = ((unsigned int) rh * 2U);
+		}
 	}
 	if (d2_CreateSurfFlagBit5 != 0 || (flags & 0x10) != 0) {
-		if (rw <= rh) {
-			rw = rh;
+		if (rh <= rw) {
+			rh = rw;
 		}
-		rh = rw;
+		rw = rh;
 	}
 	if (tex[0x10] != 0) {
 		if (tex[9] != 0) {
 			(*(int(__stdcall**)(void*, TexDesc*))(*(int*) tex[9] + 0x20))((void*) tex[9], &desc);
-			tex[2] = desc.height;
-			tex[1] = desc.width;
+			height = desc.height;
+			width = desc.width;
+			tex[2] = height;
+			tex[1] = width;
 			if (desc.format == 0x16) {
 				((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 			}

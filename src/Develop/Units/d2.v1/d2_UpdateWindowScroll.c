@@ -154,8 +154,8 @@ y_axis:
 	}
 #endif
 	if (SCROLL_X(w) != SCROLL_PREVIOUS_X(w) || SCROLL_Y(w) != SCROLL_PREVIOUS_Y(w)) {
-		i = (SCROLL_FLAGS(w) >> 3) & 1;
-		if ((char) SCROLL_FLAGS(w) & 0x20) {
+		i = ((char) SCROLL_FLAGS(w) & 8u) >> 3;
+		if (SCROLL_FLAGS(w) & 0x20) {
 			i += 2;
 		}
 		while (i < w->count) {

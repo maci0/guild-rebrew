@@ -37,6 +37,9 @@ void he_FreeAction(char* e);
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5611f0: addresses read from its body (D18) */
 #define ADDR_7F4CA0 0x79cd40
 #define ADDR_85A0A0 0x802140
+#elif defined(REBREW_GOLD)
+#define ADDR_7F4CA0 0x770b80
+#define ADDR_85A0A0 0x7d5f80
 #else
 #define ADDR_7F4CA0 0x7f4ca0
 #define ADDR_85A0A0 0x85a0a0

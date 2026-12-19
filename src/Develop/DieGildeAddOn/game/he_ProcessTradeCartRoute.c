@@ -131,18 +131,22 @@ void he_ProcessTradeCartRoute(int action, OBJECT_INSTANCE* rec)
 		}
 		found = gm_EntityAccumulate(rec);
 		if (found != 0) {
+			unsigned int eid;
+			unsigned int destination;
 			memset(&job, 0, sizeof(job));
-			job.f08 = ((ENTITY_SLOT*) entity)->entity_id.u32;
-			job.timestamp.c = gm_GameTimeSliceDword;
+			eid = ((ENTITY_SLOT*) entity)->entity_id.u32;
 			job.timestamp.a = gm_GameTime;
-			job.f58 = rec->entity_id.u32;
+			job.timestamp.c = gm_GameTimeSliceDword;
+			job.f08 = eid;
 			job.timestamp.b = *(int*) &gm_GameTimeHour;
+			job.f58 = rec->entity_id.u32;
 			job.f04 = 0x0f;
 			job.f0c = -1;
 			job.e36 = 2;
 			job.timestamp.d = gm_GameTimeTailWord;
+			destination = *(unsigned int*) (target_building + 1);
 			job.f5c = *(unsigned int*) (found + 1);
-			job.f60 = *(unsigned int*) (target_building + 1);
+			job.f60 = destination;
 			job.f9e = 1;
 			cm_SendCopyEntityData((int) &job);
 		}
