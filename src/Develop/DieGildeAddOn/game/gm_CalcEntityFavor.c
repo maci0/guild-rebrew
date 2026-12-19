@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* g_entity_ptr;
-extern float flt_0_0;
 int gm_GetBuildingTechEffect(void*, int, int);
 int amt_GetRoleTemplate(int, void*);
 int gm_GetGuildHall(int);

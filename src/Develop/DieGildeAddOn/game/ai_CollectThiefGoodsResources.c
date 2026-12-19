@@ -47,9 +47,8 @@ typedef struct {
 } AI_THIEF_SELL_ENTRY;
 /* SIZE 0x58 */
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
-extern char* gm_MarketEntity;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_FindNextFilteredEntity(void);

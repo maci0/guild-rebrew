@@ -6,7 +6,6 @@
 extern char str_8A[4];
 extern char str_s_i[6];
 extern char str_pay_worker[11];
-extern int gm_GameTimeSliceDword;
 /* Personnel/mercenary book controller. Native extent 0x005b6300..0x005b787b
  * (5499 bytes, chkstk frame 0x1a4c, no frame pointer).
  *

@@ -14,7 +14,6 @@ typedef struct {
 	unsigned char x;
 } V402950;
 
-extern int ch_FadeSlots[0x30];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

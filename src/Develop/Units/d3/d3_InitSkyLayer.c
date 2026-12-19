@@ -6,8 +6,8 @@ typedef struct {
 	unsigned char a;
 } D3_SKY_COLOR;
 
-extern int cut_SkipMode;
 extern int d3_CutsceneSkyDome;
+extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d3_CutsceneSkyLayer;
 

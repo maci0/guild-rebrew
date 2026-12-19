@@ -1,12 +1,5 @@
 __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
-extern int ahm_DrawSlotYCursor;
-extern int ahm_DrawSlotYStep;
-extern int ahm_DrawSlotXCursor;
-extern int ahm_DrawSlotXStep;
-extern int ahm_PlayerPrototypeDrawIdx;
-extern int ahm_AlchemyRngSeed;
-extern int ahm_DrawStepCandidates[];
 
 void srand(unsigned int seed);
 unsigned short gm_RandomMod(unsigned short n);
@@ -15,7 +8,6 @@ void ahm_ShufflePlayerPrototypes(void);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 
-extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 int ahm_HasRecipeSlotCapacity(int p);

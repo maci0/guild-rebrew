@@ -19,7 +19,6 @@ extern int d3_TopViewCamera;
 extern int d3_FrontViewCamera;
 extern int d3_SideViewCamera;
 extern int d3_MegaCamera;
-extern float flt_0_0;
 
 int d3_SelectDebugLightAxis(int a);
 int d3_StepObjectBasisTransform(int self, float* dir, float* view, int pos, float* outA, float* outB);

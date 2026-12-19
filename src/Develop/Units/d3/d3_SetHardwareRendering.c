@@ -4,7 +4,6 @@
 /* clang-format on */
 
 extern char g_63345c;
-extern int d3_ActiveSky;
 extern char d3_Initialized;
 
 char d3_VisitSceneNodes(char*, char*, unsigned int, void (*)(char*));

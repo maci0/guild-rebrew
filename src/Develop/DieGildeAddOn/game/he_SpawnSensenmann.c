@@ -3,7 +3,6 @@
 extern char str_Sensenmann[11];
 extern char str_sensenmann_baf[16];
 extern float d3_UnitAxisVectors[3];
-extern volatile int gm_GameTicks;
 
 extern int gm_ResolveEntityById(void** dynamic, int existing, int static_ptr, int entity_id);
 extern void d3_SelectSceneContext(int context_index, int force);

@@ -7,8 +7,6 @@ extern char str_upgr_rathaus[];
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_FindPublicTreasury(int k);

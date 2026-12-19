@@ -1,12 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int io_SwapMouseButtonsFlag;
-extern int io_LeftButtonClicked;
-extern int io_LeftButtonHeld;
-extern int io_LeftButtonPressed;
-extern int io_RightButtonHeld;
-extern int io_RightButtonPressed;
 extern int io_PolledLeftButtonClicked;
 extern int io_PolledLeftButtonHeld;
 extern int io_PolledLeftButtonPressed;

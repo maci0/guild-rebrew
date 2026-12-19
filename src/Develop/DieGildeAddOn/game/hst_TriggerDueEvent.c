@@ -13,7 +13,6 @@ typedef struct Val {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int hst_DueEventEndOffset;
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */

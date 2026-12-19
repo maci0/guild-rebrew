@@ -37,19 +37,15 @@ typedef struct {
 	int x20;                   /* +0x20 */
 } Req;                         /* 0x24 */
 
-extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 
-extern int ai_ProductionGoodsCount; /* building count */
 extern LightState ai_MeisterDebugState;
+extern char* lpObjektePROT; /* +0x41 stride goods records: type byte, name */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern int ai_MeisterDebugProdCount;
 extern char ai_TrackedGoodPlanCounts[];
-extern char ai_TrackedMeisterGoodsPlans[];
-extern char ai_MeisterDebugProdRecords[];
 extern char ai_TrackedGoodPlanEntries[];
 
 int gm_QueryEntities(int, int, int, int, int);

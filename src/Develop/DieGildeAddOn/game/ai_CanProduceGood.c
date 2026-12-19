@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-extern int gm_ItemSupplierCount;
 
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 

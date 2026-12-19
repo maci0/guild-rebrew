@@ -14,9 +14,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
-extern float flt_6;
-extern float flt_4;
-extern char str_NACHRICHTEN_HS_22[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

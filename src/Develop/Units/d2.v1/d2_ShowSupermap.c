@@ -23,7 +23,6 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int ch_UpdateCharactersEnabled;
 extern char str_misc_ShowSupermap[];
 
 int d2_LoadForm(int, int, char*);

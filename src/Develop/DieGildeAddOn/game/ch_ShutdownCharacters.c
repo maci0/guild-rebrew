@@ -7,7 +7,6 @@ typedef struct {
 	char padf8[0x194 - 0xf8];
 } Slot;
 
-extern void* ch_PathGridMap;
 char* ch_ActionQueuePool = 0;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

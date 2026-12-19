@@ -14,7 +14,6 @@ typedef struct {
 
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char sv_SelectionGuardFlag;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 unsigned char* d2_RunCityScrollMapDialog(int, Query*, int, int, int);

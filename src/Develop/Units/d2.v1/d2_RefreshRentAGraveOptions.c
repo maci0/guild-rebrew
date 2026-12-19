@@ -21,9 +21,9 @@ struct icon {
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
-extern char* lpObjektePROT;
 extern int d2_GraveSlotIconIds[4];
 extern int d2_GraveSlotObjektIds[4];
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d2_SetForm(int, int);

@@ -1,9 +1,6 @@
-extern int io_SwapMouseButtonsFlag;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float ch_GameWalkSpeedScale;
-extern unsigned int io_OptMouseSpeed;
 
 /* ADDRESS: GOLDDETL 0x005c3a70 */
 void gm_ApplyGameSettings(void)

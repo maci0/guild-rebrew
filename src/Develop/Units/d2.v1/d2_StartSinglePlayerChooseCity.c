@@ -1,8 +1,8 @@
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern unsigned char gm_PlayerCount;
 
 void d2_SetOverlayAnimation(int, int);
 void d2_ClearSurface(int);

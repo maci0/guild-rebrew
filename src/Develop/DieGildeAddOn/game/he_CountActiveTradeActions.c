@@ -1,7 +1,7 @@
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern unsigned char gm_PlayerCount;
 
 char* he_StartHandlungSearch(int, int, int);
 char* he_fn_Handlung(void);

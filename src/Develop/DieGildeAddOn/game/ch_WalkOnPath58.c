@@ -12,7 +12,6 @@ extern int sprintf(char* buf, const char* fmt, ...);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char ch_SceneDebugSwitch;
 extern int d3snd_FootstepSampleBank;
-extern int ch_FootstepVoicesThisFrame;
 
 extern int d3sm_GetObjectSuperMap(char*);
 extern void d3_RemoveObjectAnim(char*);

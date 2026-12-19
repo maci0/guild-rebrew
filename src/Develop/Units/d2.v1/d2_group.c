@@ -1,6 +1,5 @@
 #include "Develop/Units/d2.v1/control_kinds.h"
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
-extern volatile int gm_GameTicks;
 extern unsigned int d2_ProgressBarStartTick;
 extern int d2_ProgressBarTotalDuration;
 void d2_SetElementEnabled(int, int);
@@ -25,9 +24,9 @@ extern char d2_MessageBoxActiveLock;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD
 #endif
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern List8c_102cbc8 d2_RadioGroupItems[];
-extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);

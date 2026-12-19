@@ -45,9 +45,9 @@ typedef struct {
 
 extern char d2_MenuPlayerSetup[];
 /* clang-format off */
+extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern signed char gm_SelectedMissionIndex;
 
 #ifdef REBREW_GOLD
 void gm_ClearMissionJobs(void);

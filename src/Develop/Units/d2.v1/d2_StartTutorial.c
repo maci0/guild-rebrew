@@ -6,7 +6,6 @@ extern char* d2_TutorialNodeList;
 extern int d2_CompletedTutorialFlags[5];
 extern pagefn d2_TutorialChapterInitFns[5];
 extern int* d2_TutorialState;
-extern volatile int gm_GameTicks;
 
 char* d2_InitTutorialMainIntro(void);
 char* d2_InitTutorialMainOutro(void);

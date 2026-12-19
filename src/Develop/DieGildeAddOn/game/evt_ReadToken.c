@@ -4,11 +4,8 @@
 
 #include <stdlib.h>
 #include <string.h>
-extern char evt_KeywordWhile[];
 extern int crt_MbCurMax, crt_CtypeTablePtr;
 extern char* evt_CurrentScript;
-extern int evt_LastTokenKind;
-extern int evt_BraceDepth;
 #define LEX_426680 (((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.p)
 
 /* SIZE 0x64 */
@@ -208,7 +205,6 @@ struct frame_427280 {
 };
 /* SIZE 0xb0 */
 
-extern char evt_KeywordIf[];
 
 int evt_EvaluateExpression(int a);
 int evt_SeekSemicolon(void);

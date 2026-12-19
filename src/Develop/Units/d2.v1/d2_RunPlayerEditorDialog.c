@@ -8,8 +8,8 @@
 extern char io_GameIniPath[];      /* ini file path */
 extern char d2_PlayerFirstName[];  /* first name buffer (0x20) */
 extern char d2_PlayerFamilyName[]; /* family name buffer (0x20) */
-extern char io_LastKeyScancode;    /* last pressed key */
 /* clang-format off */
+extern char io_LastKeyScancode;    /* last pressed key */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

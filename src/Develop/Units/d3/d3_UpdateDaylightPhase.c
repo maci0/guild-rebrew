@@ -39,7 +39,6 @@ extern unsigned char* d3_CloudSkyLayer;
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
 extern int g_7e4468;
 extern int g_7e446c;
-extern volatile int gm_GameTicks;
 extern int d3_DaylightLightingFrozen;
 extern float d3_DaylightCloudFactor;
 extern int d3_LastDaylightTimelinePos;

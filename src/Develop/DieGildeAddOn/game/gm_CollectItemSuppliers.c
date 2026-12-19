@@ -2,7 +2,6 @@
 
 #include <string.h>
 extern unsigned char* g_entity_ptr;
-extern char* gm_MarketEntity;
 int gm_QueryEntities(int, ...);
 int gm_FindCityItemHolder(int);
 int gm_GetStorageSlotCapacity(int, int);

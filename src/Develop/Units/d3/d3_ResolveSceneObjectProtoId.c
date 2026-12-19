@@ -1,13 +1,13 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 
 #include <string.h>
 /* clang-format on */
 
-extern char* lpObjektePROT;
 
 int _strcmpi(const char* a, const char* b);
 

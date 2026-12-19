@@ -5,8 +5,8 @@ extern char s_6ad2f8[];
 extern char s_6ad2e8[];
 extern unsigned char msx_AudioVolumeSettings[4];
 extern unsigned char msx_AudioExtraSettings[4];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern char* d3snd_SystemSampleBank;

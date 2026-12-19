@@ -23,10 +23,10 @@ struct NT_PUBLISHED_SESSION_SLOT {
 };
 
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_s_slash_s_dot_net[];
 extern char main_CitiesDataPath[];
-extern unsigned char gm_PlayerCount;
 extern short nt_ServerPort;
 extern float d3_ViewportZFar;
 /* SIZE 4 */

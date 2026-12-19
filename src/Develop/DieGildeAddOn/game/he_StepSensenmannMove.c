@@ -5,7 +5,6 @@
 #include <math.h>
 extern int tp_ch_PathGrid;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern volatile int gm_GameTicks;
 
 int d3_SelectSceneContext(int, int);
 void d3_TransformPoint(char*, char*, float*);

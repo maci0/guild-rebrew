@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 /* clang-format on */
-extern char gm_EntitySlotTableEnd[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 #include <string.h>

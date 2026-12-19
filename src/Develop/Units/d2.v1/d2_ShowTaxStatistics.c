@@ -3,7 +3,6 @@ extern char str_misc_statistics_taxes[];
 extern char str_Runde_i_T_N[];
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern char gm_RoundTaxStatHistory[];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int a, int b, char* s);

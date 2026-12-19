@@ -4,6 +4,7 @@
 
 #include <string.h>
 extern char* g_entity_type_table;
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_InventoryPanelWindowId;
 extern int gm_GameTimeHour;
@@ -14,13 +15,11 @@ extern GOLD_GUI_WINDOW d2_Windows[];
 #endif
 extern GuiObj d2_Forms[];
 extern int d2_SelectedEntityUiFlags;
-extern char* lpObjektePROT;
 extern char* d2_SelectedBuilding;
 #include "Develop/client_types.h"
 extern D2_ITEM_BUTTON d2_InventoryItemButtons[6];
 extern int d2_PendingTradeCartCostDelta;
 extern int d2_ObjektNameTable[];
-extern char* gm_MarketEntity;
 
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int d2_LoadForm(int, int, char*);

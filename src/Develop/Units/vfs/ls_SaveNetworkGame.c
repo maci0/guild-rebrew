@@ -10,6 +10,7 @@ typedef struct {
 /* SIZE 0x21c */
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 
@@ -21,7 +22,6 @@ typedef struct {
 } Hello;
 
 extern Peer ls_NetSavePeerChecksums[8];
-extern unsigned char gm_PlayerCount;
 
 extern char ls_CurrentSaveTitle[];
 extern char ls_SaveSlotIndex;

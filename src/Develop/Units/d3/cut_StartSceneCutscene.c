@@ -5,9 +5,6 @@
 extern char d3_TerrainDetailSetting;
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int cut_SceneCutsceneDepth;
-extern int cut_SceneScriptId;
-extern unsigned char* cut_BlackFadeOverlay;
 
 typedef void (*CutsceneUiCallback)(char*, int, char*, int);
 

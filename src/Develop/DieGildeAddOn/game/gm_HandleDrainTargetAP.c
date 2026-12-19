@@ -13,7 +13,6 @@ typedef struct {
 	int pad14[15];
 } Req;
 
-extern __int64 gm_TargetPersonTypeMask;
 extern char s_6acd74[];
 extern char s_6a59fc[];
 /* clang-format off */

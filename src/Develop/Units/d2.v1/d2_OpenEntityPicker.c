@@ -12,7 +12,6 @@ typedef struct {
 	int rest[15];
 } Desc;
 
-extern __int64 gm_TargetPersonTypeMask;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

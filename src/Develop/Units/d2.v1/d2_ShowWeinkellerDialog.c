@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char* txt_TextEntries[];
 
 int d2_LoadForm(int a, int b, char* name);
 void d2_CenterDialogWindows(int k);

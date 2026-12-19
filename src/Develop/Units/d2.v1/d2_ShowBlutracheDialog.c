@@ -49,7 +49,6 @@ typedef struct {
 extern char s_6ad434[];
 extern char s_6811b0[];
 extern char* d2_CurrentWindow;
-extern volatile int gm_GameTicks;
 extern int g_14b5af8;
 extern int g_14b5afc;
 

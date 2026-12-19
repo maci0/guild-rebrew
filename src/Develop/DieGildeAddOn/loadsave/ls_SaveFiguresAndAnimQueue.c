@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
@@ -7,7 +8,6 @@
 extern unsigned short* lpObjekteINST;
 #endif
 
-extern char* lpObjektePROT;
 
 int vfs_WriteFigure(int a, int b, unsigned int handle);
 int ch_GetQueueEntryIndex(int a);

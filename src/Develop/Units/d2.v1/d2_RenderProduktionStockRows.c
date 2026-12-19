@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/client_game_tables.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* lpObjektePROT;
 extern int d2_ProduktionCategoryFilter;
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

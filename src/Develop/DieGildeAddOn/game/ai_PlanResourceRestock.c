@@ -12,7 +12,6 @@ typedef struct Ware {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* gm_MarketEntity;
 
 int gm_GetStorageSlotCapacity(char* pkt, int item_id);
 int gm_GetMsgField(char* pkt, Ware* q);

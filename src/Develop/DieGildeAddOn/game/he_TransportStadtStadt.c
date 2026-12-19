@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_he_TransportStadtStadt_character_action_not_atta[90];
-extern int main_FrameHandlerStack[];
 #define VISITED_BUILDING_ADDRESS ((int) &d2_VisitedBuilding)
 #define SELECTED_BUILDING_ADDRESS ((int) &sv_SelectedBuilding)
 #if defined(REBREW_GOLD)

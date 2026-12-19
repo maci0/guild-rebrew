@@ -20,7 +20,6 @@ void cm_SendTraceEnd(char*);
 int d2_GetControlValue(int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
-extern int io_RightButtonReleased;
 #define SHP_REC (((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot]))
 #define SHP_ID (*(unsigned short*) SHP_REC)
 #include "Develop/DieGildeAddOn/game/game_data.h"

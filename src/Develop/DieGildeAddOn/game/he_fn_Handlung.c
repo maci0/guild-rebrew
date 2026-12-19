@@ -1,13 +1,8 @@
 #include "Develop/DieGildeAddOn/game/he_action.h"
 #include "Develop/client_types.h"
 extern HE_ACTION* he_HandlungSearchCursor;
-extern char he_HandlungSearchInitFlag;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_he_fn_Handlung_invalid_Handlungen_LAST[42];
-extern unsigned char he_HandlungFilterKind[4];
-extern int he_HandlungFilterId;
-extern unsigned short he_HandlungFilterHouse;
-extern int he_HandlungFilterTarget;
 
 void ReportClientMessage(const char* msg);
 

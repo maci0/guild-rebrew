@@ -8,7 +8,6 @@ typedef struct {
 } MAP_TABLE_MARKER;
 /* SIZE 0x2f4 */
 
-extern char gm_TownTable[];
 extern char str_dummy_Kartentisch_LINKS_OBEN[];
 extern char str_dummy_Kartentisch_RECHTS_UNTEN[];
 extern char str_sp_STADTTURM[];

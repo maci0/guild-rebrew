@@ -35,8 +35,6 @@ typedef struct Ent {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
 
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_AddObjekt(void);

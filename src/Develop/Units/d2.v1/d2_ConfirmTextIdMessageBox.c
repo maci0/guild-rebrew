@@ -12,7 +12,6 @@ typedef struct Obj2f4 {
 } Obj2f4;
 /* SIZE 0x2f4 */
 
-extern volatile int gm_GameTicks;
 extern char d2_ConfirmTextMsgBoxLock;
 extern char* d2_CurrentWindow;
 #include "Develop/DieGildeAddOn/game/game_data.h"

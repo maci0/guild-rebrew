@@ -1,7 +1,7 @@
 /* clang-format off */
+extern int io_ActiveInputState[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int io_ActiveInputState[];
 
 /* ADDRESS: GOLDDETL 0x00410330 */
 void io_ClearInputState(void)

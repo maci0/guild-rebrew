@@ -30,11 +30,7 @@ void d2_DestroyForm(void*);
 int d2_DispatchAlchemyOrder(char*, ALCHEMY_DRAW_SLOT*, int);
 void d2_ShowGreenMessageBox(void*, char*, int);
 
-extern int d2_CurrentElementId;
-extern char str_fmt_s[];
-extern char str_s_s[];
 extern char str_Locations_Domizil_Alchemistry1[];
-extern char gm_TownTable[];
 #define ADDR_67D370 ((int) &d2_CurrentElementId)
 #define ADDR_679060 ((int) str_fmt_s)
 #define ADDR_68B3F8 ((int) str_s_s)

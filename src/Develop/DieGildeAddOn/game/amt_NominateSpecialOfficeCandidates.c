@@ -4,7 +4,6 @@
 
 #include <string.h>
 extern unsigned char g_entity_base[];
-extern const int amt_SpecialOfficeFlagMasks[3];
 
 typedef struct OfficeCandidateHit {
 	ENTITY_RECORD* p;

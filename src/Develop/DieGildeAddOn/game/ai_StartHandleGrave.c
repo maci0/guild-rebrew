@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -10,7 +11,6 @@ GV_SLOT_ENTRY* FindSlotEntryFiltered(char* filter_arg, char* entity, int cursor,
 int gm_GetSeasonTreasury(int a, char b);
 int gm_GetEntitySlotIndex(int a, int* b);
 int gm_RandomMod(int a);
-extern unsigned char* lpGebaeudeINST;
 extern float flt_0_22;
 /* ADDRESS: GOLDTL 0x0048fe70 */
 /* ADDRESS: GOLDDETL 0x0047ed40 */

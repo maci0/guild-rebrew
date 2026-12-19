@@ -3,10 +3,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern char str_empty[];
-/* ADDRESS: GOLD 0x005f3240 */
-extern int io_MouseTopBound;
-extern int io_MouseRightBound;
-extern int io_MouseBottomBound;
 void d2_SetOverlayAnimation(int a, int b);
 void d2_SetMouseTooltip(char* text);
 extern void d2_ShowStatusBanner(char*);

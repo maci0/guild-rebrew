@@ -16,7 +16,6 @@ typedef struct D2_CONTROL_TL {
 #endif
 
 #include "Develop/DieGildeAddOn/game/game_player.h"
-extern float flt_100_0;
 
 int d2_SetForm(int win, int layer);
 #if defined(REBREW_GOLD)

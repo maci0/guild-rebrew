@@ -6,7 +6,6 @@
 extern char str_AUFTRAEGE_ALLGEMEIN[20];
 extern char str_AUFTRAEGE_ERFOLG_HS_2d[26];
 extern char str_special_mission[16];
-extern volatile int gm_GameTicks;
 
 extern void* d2_LoadForm(int a, int b, const char* name);
 extern void d2_CenterDialogWindows(void* obj);

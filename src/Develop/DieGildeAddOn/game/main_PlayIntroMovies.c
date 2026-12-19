@@ -1,9 +1,7 @@
 #include <stdio.h>
 #include <windows.h>
 
-extern char main_MoviePath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int main_IntroMovieHandle;
 
 void main_InitComMovieState(void);
 int OpenMovieWindow(char*, int, int, int, int, int, int, int);

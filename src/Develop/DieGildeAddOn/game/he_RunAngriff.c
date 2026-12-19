@@ -8,10 +8,10 @@
 #define gm_SetupEntityQuery gm_SetupEntityQuery
 #endif
 #include "Develop/DieGildeAddOn/command/command.h"
+extern int gm_AllEntitiesControllable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern unsigned char g_entity_base[];
-extern int gm_AllEntitiesControllable;
 char* gm_StartFilteredEntitySearch(int arg_count, int filter_kind, int filter_argument);
 char* gm_LookupEntityRecordById(int id);
 void ch_StartMovement(int a, int b, int c, int d, int e, char* label);

@@ -1,4 +1,5 @@
 /* clang-format off */
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
@@ -13,7 +14,6 @@ extern char str_ob_KERKERPLAN[];
 
 int main_RunFrameLoop(void*, int);
 int RegisterStatusText(char*, int, int);
-extern char io_LastKeyScancode;
 extern char str_Pause[];
 extern char str_empty[];
 

@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 extern char str_wb[3];
 extern char* d3_MegaCamera;
-extern char* d3_ObjectListHead;
 #include "Develop/client_types.h"
 extern void* vfs_RootDir;
 int vfs_Tfopen(char*, const char*, int);

@@ -51,7 +51,6 @@ extern int cut_BombSampleBank;
 extern unsigned short* cut_CombatDefenderEntity;
 #endif
 extern double dbl_1_1;
-extern int d3_ActiveSky;
 extern char cut_CameraUpdateEnabled[];
 typedef struct BuildingRow4d1ff0 {
 	unsigned char kind;
@@ -63,7 +62,6 @@ extern char cut_BombThrowSlots[];
 extern int cut_BootMarkerModel;
 extern float cut_BattleArenaScale;
 extern float d3_CameraPanSpeedScale;
-extern unsigned short* cut_CombatAttackerEntity;
 extern float cut_CombatDamageScale;
 void cut_ClearBuildingPickMask(void);
 #if defined(REBREW_GOLD)

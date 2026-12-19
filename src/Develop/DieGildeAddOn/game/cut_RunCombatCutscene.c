@@ -1,4 +1,3 @@
-extern unsigned short* cut_CombatAttackerEntity;
 extern char g_9b4908[];
 #ifdef REBREW_GOLD
 extern unsigned short* cut_CombatDefenderEntity;

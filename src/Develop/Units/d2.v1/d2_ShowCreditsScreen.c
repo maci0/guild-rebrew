@@ -2,6 +2,7 @@
 #include "Develop/Units/d2.v1/gold_window.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/client_types.h"
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -9,7 +10,6 @@
 
 extern char s_67d67c[];
 extern char* d2_CurrentWindow;
-extern char io_LastKeyScancode;
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);
 int main_RunFrameLoop(void*, int);

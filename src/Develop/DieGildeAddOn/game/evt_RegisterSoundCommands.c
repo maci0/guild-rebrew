@@ -1,14 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int evt_SoundVarW2;
-extern int evt_SoundVarW1;
-extern int evt_SoundVarM3;
-extern int evt_SoundVarM2;
-extern int evt_SoundVarM1;
-extern int evt_SoundVarHS;
-extern int evt_SoundVarNone;
-extern int evt_SoundVarVar;
 
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/spiel.h"

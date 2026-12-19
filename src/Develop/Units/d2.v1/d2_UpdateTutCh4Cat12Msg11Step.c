@@ -29,7 +29,6 @@ struct item {
 #pragma pack()
 
 extern int* d2_TutorialState;
-extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */

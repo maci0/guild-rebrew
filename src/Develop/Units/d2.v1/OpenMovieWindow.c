@@ -58,8 +58,6 @@ __declspec(dllimport) int __stdcall ShowCursor(int);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 #endif
 
-extern short main_MovieWindowClassAtom;
-extern int main_NextVideoId;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

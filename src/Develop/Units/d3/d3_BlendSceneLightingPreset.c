@@ -3,7 +3,6 @@
  * entries of the slot into d3_ActiveFogPalette. */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
-extern float flt_0_0;
 extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern VECTOR3 d3_SceneLightingVec;

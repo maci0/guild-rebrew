@@ -12,9 +12,9 @@ typedef struct VfsEntry {
 } VfsEntry;
 /* SIZE 0x54 */
 
-extern char* d2_FileObjTable;
 extern char* d2_CurrentFontBank;
 /* clang-format off */
+extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_DefaultFontSpacing;

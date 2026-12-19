@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* game_data.h declares ahm_PlayerPrototypeCount/ahm_RecipePrototypeCount
  * only under !REBREW_SERVER; keep the local extern for other targets. */
-extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 

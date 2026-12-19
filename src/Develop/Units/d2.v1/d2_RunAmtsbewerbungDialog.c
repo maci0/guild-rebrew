@@ -3,6 +3,7 @@
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
@@ -19,7 +20,6 @@ typedef struct {
 
 #define HOUSES 768
 
-extern char* d2_FileObjTable;
 extern char* d2_CurrentWindow;
 extern int d2_AmtButton1Text;
 extern int d2_AmtButton2Text;

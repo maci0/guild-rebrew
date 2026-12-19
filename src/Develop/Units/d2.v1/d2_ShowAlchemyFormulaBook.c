@@ -9,6 +9,7 @@ typedef struct {
 	char pad70[0x280];
 	int x2f0;
 } Ctl;
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -19,13 +20,11 @@ typedef struct {
 	char pad10[0x3cc - 0x10];
 } Screen;
 
-extern volatile int gm_GameTicks;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int g_14b546c;
 extern int g_14b5470;
 extern int g_14b59e0;
-extern char* lpObjektePROT;
 extern float flt_252_0;
 
 #include "Develop/Units/d2.v1/d2_window_view.h"

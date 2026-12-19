@@ -9,7 +9,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeMinute;
 
 int sprintf(char*, const char*, ...);
 void d3_SelectSceneContext(int, int);

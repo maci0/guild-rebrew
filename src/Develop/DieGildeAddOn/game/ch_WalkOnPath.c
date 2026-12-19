@@ -6,7 +6,6 @@
 /* clang-format on */
 
 /* Character task fields used by this body. */
-extern int ch_UpdateTime;        /* game tick counter */
 extern char ch_SceneDebugSwitch; /* scene debug switch */
 
 /* Shared float pool reached through raw .rdata addresses. */
@@ -19,7 +18,6 @@ extern float flt_1_7;
 extern float flt_1_9;
 extern float g_6629b4;
 extern float flt_2_5;
-extern float ch_GameWalkSpeedScale;
 
 extern char str_s_s_4[];          /* "%s_%s" */
 extern char str_bewegung_gehen[]; /* "bewegung/gehen" */

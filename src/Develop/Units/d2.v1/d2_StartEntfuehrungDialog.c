@@ -15,7 +15,6 @@ typedef struct {
 } Req;
 /* SIZE 0x50 */
 
-extern __int64 gm_TargetPersonTypeMask;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_14aba0c;
 

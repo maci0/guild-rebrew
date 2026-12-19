@@ -1,7 +1,7 @@
 /* clang-format off */
+extern float flt_0_01;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float flt_0_01;
 extern char str_SetEmitterRndVelocity_invalid_handle[];
 int m_is_tracked(void*);
 void evt_LogScriptError(void*, int, char*);

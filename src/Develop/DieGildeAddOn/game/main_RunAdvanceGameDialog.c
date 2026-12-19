@@ -1,7 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int io_OptGameSpeed;
-extern char main_AdvanceDialogActive;
-extern float ch_GameWalkSpeedScale;
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

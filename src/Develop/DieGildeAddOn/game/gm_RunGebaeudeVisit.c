@@ -73,7 +73,6 @@ void d2_RunSchneiderMenu(int, void*);
 void d2_RunDomizilKabinettMenu(int, void*);
 void d2_RunDomizilKanoneMenu(int, void*);
 extern unsigned int d3_LastSceneScriptTick;
-extern char ch_StepSampleName[];
 char* strcpy(char*, const char*);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

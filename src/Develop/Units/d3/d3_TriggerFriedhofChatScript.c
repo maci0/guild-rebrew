@@ -5,7 +5,6 @@
 extern int gm_AllEntitiesControllable;
 #endif
 extern unsigned int d3_FriedhofChatLastTick;
-extern volatile int gm_GameTicks;
 extern float flt_0_9;
 extern char s_6a99c4[];
 

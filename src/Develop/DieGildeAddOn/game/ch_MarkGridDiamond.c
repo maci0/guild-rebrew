@@ -15,10 +15,6 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int ch_DirtyGridMinX;
-extern int ch_DirtyGridMinY;
-extern int ch_DirtyGridMaxX;
-extern int ch_DirtyGridMaxY;
 
 #if defined(REBREW_GOLD)
 /* Gold404fd2..404fe3 select a 992-byte scene record, TL uses988. */

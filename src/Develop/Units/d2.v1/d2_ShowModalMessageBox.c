@@ -16,7 +16,6 @@ typedef struct Screen {
 } Screen;
 /* SIZE 0x30 */
 
-extern volatile int gm_GameTicks;
 extern char d2_ModalMsgBoxActiveLock;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD

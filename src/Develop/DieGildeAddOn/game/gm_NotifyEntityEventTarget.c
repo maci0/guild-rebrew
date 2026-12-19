@@ -2,8 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern double dbl_5_0;
-extern float flt_100_0;
 /* Owned (both targets) by src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c. */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

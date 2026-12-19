@@ -5,8 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_timestamp.h"
 
 #include <string.h>
-extern int gm_QueuedCommandCount;
-extern float gm_PregnancyAgeWeights[];
 
 char* gm_LookupEntityRecordById(int);
 float gm_RandomFloat01(void);

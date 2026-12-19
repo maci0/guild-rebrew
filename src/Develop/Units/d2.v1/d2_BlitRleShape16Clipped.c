@@ -1,11 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int d2_ClipTop;
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
-extern int d2_ClipBottom;
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
 extern int d2_RenderSurfaceWidth;
 extern int d2_RleClipCurX;
 extern int d2_RleClipStartX;

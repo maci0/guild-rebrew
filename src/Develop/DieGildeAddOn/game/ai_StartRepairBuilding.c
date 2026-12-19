@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 unsigned short gm_RandomMod(int);
 int gm_GetSeasonTreasury(char*, unsigned char);

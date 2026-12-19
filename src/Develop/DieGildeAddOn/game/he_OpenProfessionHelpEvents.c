@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern char he_HelpEvents[];
 extern short g_77e0a4;
 extern int g_77e0a8;
 

@@ -1,10 +1,10 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/client_town.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern char* lpObjektePROT;
 extern float eval_ObjektPreis2Credits(int a, int b);
 
 #if defined(REBREW_GOLDDETL)

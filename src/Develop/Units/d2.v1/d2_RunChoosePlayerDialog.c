@@ -10,8 +10,8 @@ extern int g_14abe80;
 extern int g_14abe84;
 #ifndef REBREW_GOLD
 #endif
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/vfs/vfs.h"
 /* Absolute-address store: it may alias d2_DialogButtonAction, so the dialog loop

@@ -23,8 +23,6 @@ typedef struct Entry {
 } Entry;
 
 extern AM_METHOD am_Methods[];
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
 extern char* ai_FeudTargetEntity;
 
 char* gm_LookupEntityRecordById(int id);

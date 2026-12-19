@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern float flt_0_0;
 extern float flt_2048000_0;
 extern float flt_0_07;
 extern float flt_0_03;

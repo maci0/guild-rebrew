@@ -12,7 +12,6 @@ struct var_425d90 {
 	void* ptr;
 };
 
-extern unsigned int evt_GlobalVariableCapacity;
 
 void* m_alloc(int size, const char* tag);
 void m_FreeTracked(void*);

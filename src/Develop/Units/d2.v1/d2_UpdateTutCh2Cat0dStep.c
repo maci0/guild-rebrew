@@ -4,7 +4,6 @@
 /* clang-format on */
 
 extern int* d2_TutorialState;
-extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564ff0 */
 int d2_UpdateTutCh2Cat0dStep(int* m)

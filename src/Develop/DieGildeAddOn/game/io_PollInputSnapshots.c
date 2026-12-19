@@ -2,7 +2,6 @@
 #include "Develop/Units/d2.v1/client_cursor.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int io_LeftButtonDragLock;
 /* Inferred 0x4c queued snapshot view; remaining storage ownership is unknown. */
 typedef struct GOLD_INPUT_SNAPSHOT {
 	short coordinate[6];

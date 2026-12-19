@@ -2,6 +2,7 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 extern int d2_SelectedEntityUiFlags;
 #include "Develop/client_types.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -29,7 +30,6 @@ int cm_BeginPacketFieldDelta(int, int);
 int cm_AppendCommandSyncField(int, int, int, int*);
 int d2_GetControlValue(int);
 
-extern char* lpObjektePROT;
 
 /* ADDRESS: GOLD 0x0058d800 */
 int d2_SyncWareProduktionSlotGrid(char* building, char* a1)

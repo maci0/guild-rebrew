@@ -5,8 +5,6 @@
 extern char* d2_Controls;
 #endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern unsigned short gm_CollectedTradeItemCount;
-extern int gm_CollectedTradeItemIds[];
 extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 int d2_LoadForm(int, int, char*);

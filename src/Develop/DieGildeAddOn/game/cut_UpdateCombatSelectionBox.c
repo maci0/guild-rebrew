@@ -1,8 +1,6 @@
+extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned short* cut_CombatDefenderEntity;
-extern int cut_AttackerOrderSampleBank;
-extern int cut_DefenderOrderSampleBank;
 extern char str_K_C2C_BEFEHL_ERHALTEN[];
 
 int gm_GetEntityControlMask(int, char*);

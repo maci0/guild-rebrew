@@ -3,11 +3,11 @@
  * retries until the session exists, then hands the session to the game and
  * tears the scene down. Returns 1 when the city path check fails, 2 when the
  * network scene check fails, 0 after a completed startup. */
+extern signed char gm_SelectedMissionIndex;
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
-extern signed char gm_SelectedMissionIndex;
-extern unsigned char gm_PlayerCount;
 #pragma intrinsic(strcpy)
 
 int sprintf(char* buf, const char* fmt, ...);

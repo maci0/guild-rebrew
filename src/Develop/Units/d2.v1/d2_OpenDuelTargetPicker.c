@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern __int64 gm_TargetPersonTypeMask;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

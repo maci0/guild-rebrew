@@ -13,7 +13,6 @@ typedef struct {
 } ListRow;
 /* SIZE 0x1c */
 
-extern char gm_TownTable[];
 extern char str_locations_geldleihe_Wechsel[];
 #ifndef REBREW_GOLD
 extern char* d2_Controls;

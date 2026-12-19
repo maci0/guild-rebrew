@@ -11,8 +11,6 @@ typedef struct Cmd {
 } Cmd;
 
 extern unsigned char* g_entity_ptr;
-extern int gm_ResidenceBuildingMaskLo;
-extern int gm_ResidenceBuildingMaskHi;
 
 /* SIZE 0x24d: building prototype row of lpGebaeudePROT (0x868050) */
 typedef struct {

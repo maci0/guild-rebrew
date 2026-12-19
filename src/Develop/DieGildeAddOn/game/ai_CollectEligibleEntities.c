@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char ai_SlotSearchStepTable[];
 extern char g_7f4e06[];
 extern char dbl_0_0[];
 /* clang-format off */

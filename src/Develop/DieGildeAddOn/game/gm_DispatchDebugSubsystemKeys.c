@@ -24,12 +24,6 @@ unsigned short* gm_QueryEntities(int, int, ...);
 void cm_RequestSysMessage(char, char*);
 
 extern int* d2_SelectedItem;
-extern int he_ActionsTickEnabled;
-extern int gm_PopulationTickEnabled;
-extern int ai_TickEnabled;
-extern int ch_UpdateCharactersEnabled;
-extern int main_RenderSceneLayerFlag;
-extern int main_RenderHudLayerFlag;
 /* ADDRESS: GOLDTL 0x00535bd0 */
 void gm_DispatchDebugSubsystemKeys(void)
 {

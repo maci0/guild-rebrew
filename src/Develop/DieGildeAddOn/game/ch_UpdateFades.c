@@ -30,7 +30,6 @@ typedef struct {
 } Fade_4027b0;
 /* SIZE 0xc */
 
-extern int ch_FadeSlots[0x30];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

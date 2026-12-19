@@ -8,7 +8,6 @@ typedef struct {
 } S0c;
 /* SIZE 0xc */
 
-extern float flt_0_0;
 
 int gm_GetKindRecord(int k, S0c* s);
 unsigned short gm_RandomMod(unsigned short n);

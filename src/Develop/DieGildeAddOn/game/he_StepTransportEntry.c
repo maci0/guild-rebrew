@@ -16,7 +16,6 @@ extern char s_6a6340[];
 extern char s_6a6354[];
 extern char s_6a6368[];
 extern char s_68b1e0[];
-extern int main_FrameHandlerStack[];
 /* building prototype row (0x24d bytes); only the leading type byte is read here. */
 typedef struct {
 	unsigned char type;

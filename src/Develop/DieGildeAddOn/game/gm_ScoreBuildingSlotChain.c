@@ -5,7 +5,6 @@
 extern int gm_QueryEntities(int handle, ...);
 extern int gm_MatchCraftedItemKind(void* link);
 extern void* gm_NextEntityQueryMatch(void);
-extern float flt_100_0;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

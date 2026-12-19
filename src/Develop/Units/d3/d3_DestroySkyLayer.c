@@ -1,6 +1,6 @@
-extern int cut_SkipMode;
 extern int d3_CutsceneSkyLayer;
 extern int d3_CutsceneSkyDome;
+extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_RemoveSkyLayer(int, int);

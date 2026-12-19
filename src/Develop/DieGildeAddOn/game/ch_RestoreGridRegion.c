@@ -12,12 +12,6 @@ typedef struct {
 } Grid;
 
 extern char tp_ch_PathGrid[];
-extern int ch_GridBackupLayerA[];
-extern int ch_GridBackupLayerB[];
-extern int ch_DirtyGridMinX;
-extern int ch_DirtyGridMinY;
-extern int ch_DirtyGridMaxX;
-extern int ch_DirtyGridMaxY;
 
 /* ADDRESS: GOLDDETL 0x00404c00 */
 void ch_RestoreGridRegion(Grid* grid_view)

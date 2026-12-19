@@ -33,7 +33,6 @@ typedef union {
 	unsigned char msg[0x114];
 } MsgBuf;
 #include "Develop/DieGildeAddOn/game/client_data.h"
-extern float flt_inv_42;
 extern char* gm_LookupEntityRecordById(int);
 #include "Develop/DieGildeAddOn/game/he_action.h"
 extern int ch_StartMovement(int, int, int, char*, int, char*);

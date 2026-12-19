@@ -8,9 +8,6 @@ extern char str_evt_console[12];
 extern char str_evt_errorline[14];
 extern char str_evt_script[11];
 extern char str_space_lit[2];
-extern char evt_KeywordWhile[];
-extern char evt_KeywordIf[];
-extern void* evt_ScriptErrorLog;
 extern char str_and[3];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x424340: addresses read from its body (D18) */

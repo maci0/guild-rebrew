@@ -1,4 +1,5 @@
 /* clang-format off */
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char str_Z_s_2[];
@@ -6,7 +7,6 @@ extern char str_ia_s_N[];
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 extern int d2_CompletedTutorialFlags[5];
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"

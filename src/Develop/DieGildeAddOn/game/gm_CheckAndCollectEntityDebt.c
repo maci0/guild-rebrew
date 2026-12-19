@@ -8,7 +8,6 @@ typedef struct {
 	int id;
 } Entity;
 
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_0_07;
 extern double dbl_0_07;

@@ -5,7 +5,6 @@
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
-extern char* gm_MarketEntity;
 /* SIZE 0x80 */
 typedef struct {
 	unsigned short id;

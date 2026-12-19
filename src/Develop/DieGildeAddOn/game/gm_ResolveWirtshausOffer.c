@@ -23,7 +23,6 @@ typedef struct Deal {
 	int x54;
 } Deal;
 
-extern unsigned char gm_WirtshausGuestScratch[];
 
 double log10(double x);
 

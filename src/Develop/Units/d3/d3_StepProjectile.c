@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_projectile_entry.h"
 extern char* tp_ch_PathGrid[];
-extern float flt_0_0;
 extern float flt_inv_148;
 extern float flt_1_2;
 extern float flt_9_81;

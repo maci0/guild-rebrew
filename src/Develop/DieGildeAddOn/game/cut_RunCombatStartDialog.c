@@ -1,10 +1,9 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int cut_CombatResolved;
-extern unsigned short* cut_CombatAttackerEntity;
-extern unsigned short* cut_CombatDefenderEntity;
 /* clang-format off */
+extern int cut_CombatResolved;
+extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)

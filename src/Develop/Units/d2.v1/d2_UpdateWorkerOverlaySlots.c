@@ -2,7 +2,6 @@
 #ifndef REBREW_GOLD
 extern char* d2_Controls; /* 0x1015ea0, GUI pool, stride 0x2f4 */
 #endif
-extern char* gm_MarketEntity; /* 0x773d78 */
 extern int g_14abc14;         /* 0x14abc14 */
 
 typedef struct {

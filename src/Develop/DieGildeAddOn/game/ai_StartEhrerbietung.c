@@ -5,8 +5,8 @@ typedef struct Kind {
 } Kind;
 /* SIZE 0x24d */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char* lpGebaeudeINST;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_QueryEntities(int, int, int, int, int);
 unsigned short gm_RandomMod(unsigned short);

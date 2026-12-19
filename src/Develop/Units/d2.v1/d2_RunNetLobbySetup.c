@@ -1,4 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char io_LastKeyScancode;
+extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -39,9 +41,7 @@ extern int main_RunFrameLoop(void*, int);
 extern int d2_InitNetLobbyScrollbar(void);
 extern int d3_FlushLoadAndPreloadQueue(void);
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char io_LastKeyScancode;
 extern char str_empty[];
-extern int tp_d2_SelectedControl;
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5783a0: addresses read from its body (D18) */
 #define ADDR_779C60 0x721fe0

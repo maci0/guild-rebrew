@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char ai_SlotSearchStepTable[];
 typedef unsigned char u8;
 typedef unsigned short u16;
 typedef unsigned int u32;

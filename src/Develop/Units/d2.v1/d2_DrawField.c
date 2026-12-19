@@ -18,13 +18,12 @@ typedef struct {
 extern UI_FIELD d2_UiFields[];
 #ifndef REBREW_GOLD
 #endif
+extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_HitControlId;
 extern int d2_ButtonPulldownResourceId;
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
-extern int tp_d2_SelectedControl;
-extern float flt_0_0;
 
 int d2_MeasureTextWidth(char* s, int font);
 void d2_DrawDefaultFontText(int x, int y, int surf, char* text, int flags);

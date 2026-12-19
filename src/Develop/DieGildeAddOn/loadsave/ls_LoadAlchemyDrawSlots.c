@@ -1,12 +1,6 @@
 #include "Develop/DieGildeAddOn/game/alchemy_player_prototype.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern int ahm_DrawSlotYCursor;
-extern int ahm_DrawSlotYStep;
-extern int ahm_DrawSlotXCursor;
-extern int ahm_DrawSlotXStep;
-extern int ahm_PlayerPrototypeDrawIdx;
-extern int ahm_AlchemyRngSeed;
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 

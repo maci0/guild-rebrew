@@ -10,8 +10,8 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x21c */
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned char gm_PlayerCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x0047dd60 */
 /* ADDRESS: GOLDDETL 0x0046cd20 */

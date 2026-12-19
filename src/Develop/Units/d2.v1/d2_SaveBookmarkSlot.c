@@ -9,7 +9,6 @@ typedef struct {
 /* SIZE 0xc */
 
 extern char* d2_SelectedBuilding;
-extern char* gm_MarketEntity;
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */

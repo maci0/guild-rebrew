@@ -1,5 +1,5 @@
-extern int cut_SkipMode;
 /* clang-format off */
+extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

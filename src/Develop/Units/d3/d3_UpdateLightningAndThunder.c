@@ -1,16 +1,11 @@
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
-extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeMinute;
 extern int g_7e4408[];
 extern int gm_SnowProbability[];
 extern int g_7e4468;
 extern int g_7e446c;
-extern volatile int gm_GameTicks;
 /* clang-format off */
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* SonnenstrahlenObjekt;
 extern int d3_LastStormHour;
 extern int d3snd_ThunderSampleBank;
 extern float d3snd_AmbientVolumeScale;

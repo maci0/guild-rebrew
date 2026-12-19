@@ -1,4 +1,5 @@
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/client_sound.h"
 #include "Develop/Units/Msx/msx.h"
@@ -37,7 +38,6 @@ struct pos14 {
 #pragma pack(pop)
 
 extern struct pos14 gm_GameTime;
-extern unsigned char* lpGebaeudeINST;
 
 void he_FreeAction(char* e);
 void msx_StartMusicIfAllowed(char* name);

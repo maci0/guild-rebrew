@@ -26,11 +26,8 @@ typedef struct {
 } Script;
 /* SIZE 0xc98 */
 
-extern int evt_LoadedScriptLen;
 extern int evt_NormalizeDebugOffsets[0x800];
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int evt_NextScriptId;
-extern char evt_ScriptPath[];
 
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/vfs/vfs.h"

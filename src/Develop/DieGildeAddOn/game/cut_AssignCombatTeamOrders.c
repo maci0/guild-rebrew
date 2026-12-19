@@ -1,9 +1,9 @@
 /* clang-format off */
+extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 /* clang-format on */
-extern unsigned short* cut_CombatDefenderEntity;
 
 char* gm_LookupEntityRecordIn32SlotTable(int);
 double gm_RandomFloat01(void);

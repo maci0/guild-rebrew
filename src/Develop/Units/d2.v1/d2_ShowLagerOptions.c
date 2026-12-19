@@ -1,3 +1,4 @@
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 /* Reconstructed from native disassembly; stack slots bound to the native frame offsets. */
@@ -86,9 +87,6 @@ int d2_RunRoomSlotDialog();
    begins at 0x324. Keep the full 0x724-byte extent addressable. */
 
 extern int gm_GameTime;
-extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a05a0: addresses read from its body (D18) */
 #define LAGER_ADDR(tl, de) (de)
 #else

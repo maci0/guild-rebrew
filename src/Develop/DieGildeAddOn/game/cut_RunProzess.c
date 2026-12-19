@@ -3,13 +3,10 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int cut_SkipMode;
-extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern float flt_0_002;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-extern char cut_TrialVoteRecord1Field84[];
-extern char cut_TrialVoteRecord2Field84[];
 
 #include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int id);

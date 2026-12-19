@@ -9,12 +9,6 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int cut_DuelHudFormId;
-extern char* cut_DuelFighterB;
-extern char cut_DuelAccuracyBoostA;
-extern char cut_DuelAccuracyBoostB;
-extern char cut_DuelDamageReductionA;
-extern char cut_DuelDamageReductionB;
 extern DuelActionAnim str_kampf_schiessen_pistole;
 
 unsigned char* gm_FindPlayerById(int);

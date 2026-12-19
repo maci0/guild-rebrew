@@ -13,7 +13,6 @@ typedef struct {
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
 extern int g_99f5e4;
 extern int g_99f5e8;
-extern int gm_MissingResidenceRate;
 extern int g_99f604;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLD 0x4f88c0 */

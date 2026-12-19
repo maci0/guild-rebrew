@@ -1,10 +1,9 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern unsigned char* lpGebaeudeINST;
-extern float flt_0_0;
 
 /* ADDRESS: GOLDDETL 0x004e7990 */
 float gm_GetBuildingLevelRatio(void)

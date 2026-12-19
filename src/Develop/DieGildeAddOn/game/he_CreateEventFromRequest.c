@@ -39,10 +39,6 @@ extern void (*he_EventCreateHandlers[])(HE_ACTION*);
 extern char he_EventDispatchHandlers[];
 #include "Develop/client_types.h"
 
-extern unsigned char* he_ActiveActions[];
-extern int he_NextEventSerial;
-extern int he_MaxActiveEventIndex;
-extern int he_ActiveActionCount;
 
 ENTITY_SLOT* gm_LookupEntityRecordById(int);
 

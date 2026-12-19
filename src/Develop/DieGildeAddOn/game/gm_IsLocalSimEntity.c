@@ -1,8 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/net/net.h"
 /* clang-format on */
-extern unsigned char gm_PlayerCount;
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

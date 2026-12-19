@@ -17,8 +17,6 @@ extern Blob14 gm_LastCityPopTime;
 #include "Develop/client_types.h"
 /* clang-format on */
 extern pos14_7f4c00 gm_GameTime;
-extern float gm_CityPopulationSlope;
-extern float flt_0_0;
 
 int gm_GetElapsedMinutes(Blob14* a, Blob14* b);
 

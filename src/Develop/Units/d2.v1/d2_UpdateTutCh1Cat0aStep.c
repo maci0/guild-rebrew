@@ -20,7 +20,6 @@ struct good {
 #pragma pack()
 
 extern int* d2_TutorialState;
-extern volatile int gm_GameTicks;
 
 /* ADDRESS: GOLDDETL 0x00564e00 */
 int d2_UpdateTutCh1Cat0aStep(int* ev)

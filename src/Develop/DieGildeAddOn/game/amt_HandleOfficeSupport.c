@@ -12,7 +12,6 @@ typedef struct {
 } Query;
 /* SIZE 0x50 */
 
-extern __int64 gm_TargetPersonTypeMask;
 extern int g_14ac6a0;
 extern int g_14acb40;
 /* clang-format off */

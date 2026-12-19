@@ -21,7 +21,6 @@ typedef struct {
 	char pad280[0x3cc - 0x280];
 } Window;
 
-extern unsigned char main_ResolutionIndex;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"

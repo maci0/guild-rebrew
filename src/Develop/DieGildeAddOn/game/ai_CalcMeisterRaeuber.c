@@ -16,11 +16,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char gm_SlotTableKindView[];
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudeINST;
 extern char* gm_CityEntity;
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern LightState ai_MeisterDebugState;
-extern int ai_MeisterAssignedEntityId;
 
 unsigned short gm_RandomMod(int);
 double gm_RandomFloat01(void);

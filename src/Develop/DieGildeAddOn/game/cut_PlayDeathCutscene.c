@@ -5,8 +5,6 @@ extern char str_Sky_Schoen_02[14];
 extern char str__TOD_HS[8];
 extern char str_Tod_ed3[8];
 extern char str_cd2_AmKuehlenGrabe_mp3[23];
-extern int d2_SuppressOverlay;
-extern volatile int gm_GameTicks;
 extern int g_6b5c60;
 #if defined(REBREW_GOLDDETL)
 #define DEATH_TIME_WORD 0x79cca4

@@ -43,7 +43,6 @@ typedef struct {
 	char pad170[0xac];
 } House;
 
-extern char* txt_TargetBuildingPrompt;
 extern char* g_14a5590;
 
 Unit* d2_RunCityScrollMapDialog(int, Req*, char*, int, int);

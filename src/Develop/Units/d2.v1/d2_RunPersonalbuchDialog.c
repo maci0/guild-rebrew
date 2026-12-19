@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -95,9 +96,6 @@ int gm_CheckEntityType(int);
 int d2_CreateRadioGroup(int, ...);
 
 extern char str_pay_worker[];
-extern unsigned short gm_GameTimeHour;
-extern int d2_CurrentElementId;
-extern char str_dollar_C[];
 extern char str_7A[];
 extern char str_s_i[];
 extern char str_6A[];
@@ -105,14 +103,10 @@ extern char str_empty[];
 extern char* d2_CurrentWindow;
 extern int d2_DialogCloseRequested;
 extern int gm_GameTime;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern unsigned char gm_EntityOccupationCode[];
 extern char d2_WindowMetricsView[];
 extern char d2_WindowVerticalMetricsView[];
 extern char* txt_FireWorkerConfirmMsg;
-extern char* txt_NoEntityName;
-extern int io_RightButtonReleased;
 void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext);
 #define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
 #if defined(REBREW_GOLDDETL)

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
 
 /* ADDRESS: GOLDDETL 0x00405420 */

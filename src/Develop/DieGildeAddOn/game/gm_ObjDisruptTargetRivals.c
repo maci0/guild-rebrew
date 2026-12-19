@@ -20,7 +20,6 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern __int64 gm_TargetPersonTypeMask;
 extern char* g_14a5590;
 
 /* clang-format off */

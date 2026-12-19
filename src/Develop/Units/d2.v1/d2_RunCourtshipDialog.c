@@ -25,7 +25,6 @@ int gm_CheckEntityStock(char*, int, char);
 int d2_ShowModalMessageBox(char*, int);
 int d2_RunWerbungSelectDialog(char* a0);
 
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

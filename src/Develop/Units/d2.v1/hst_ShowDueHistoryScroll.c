@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int hst_DueHistoryScrollActive;
 extern char hst_HistoryTextActive;
 
 __declspec(dllimport) unsigned long __stdcall GetTickCount(void);

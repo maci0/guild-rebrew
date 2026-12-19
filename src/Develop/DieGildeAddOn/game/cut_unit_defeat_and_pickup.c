@@ -6,6 +6,7 @@ typedef D3_OBJECT_VIEW_GOLD COMBAT_OBJECT_VIEW;
 typedef D3_OBJECT_VIEW_TL COMBAT_OBJECT_VIEW;
 #endif
 
+extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include <string.h>
@@ -24,7 +25,6 @@ int d3_GetObjectEntity(char* p)
  * in edx across that call: msvc6 does that only for a callee compiled earlier in
  * the same translation unit, whose register use it has already seen. */
 
-extern unsigned short* cut_CombatAttackerEntity;
 
 void* gm_GetEquippedCombatGear(char*);
 void d3_SpawnBlutEffect(int, int, float, float, float, float);
@@ -88,7 +88,6 @@ int cut_HandleUnitDefeat(char* e)
 	return 0;
 }
 
-extern unsigned short* cut_CombatDefenderEntity;
 
 char d3_SetSubtreeVisible(int, unsigned char);
 

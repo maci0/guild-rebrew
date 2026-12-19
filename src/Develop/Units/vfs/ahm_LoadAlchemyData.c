@@ -9,7 +9,6 @@ struct VFS_DIR;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern ALCHEMY_PLAYER_PROTOTYPE* ahm_PlayerPrototypes;
-extern int ahm_RecipePrototypeCount;
 extern ALCHEMY_RECIPE_PROTOTYPE* ahm_RecipePrototypes;
 
 unsigned int vfs_ReadData(char* buf, unsigned int size, unsigned int count, void* f);

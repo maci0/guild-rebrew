@@ -23,13 +23,6 @@ extern unsigned char d3_OptFloorMipmapping;
 extern unsigned char d3_OptCameraLimits;
 extern unsigned char d3_OptCharacterDetail;
 extern int d3_FogDensitySetting;
-extern float io_OptGfxOffsetChannels[3];
-extern float io_OptGfxOffsetMaster;
-extern float io_OptGfxScaleChannels[3];
-extern float io_OptGfxScaleMaster;
-extern float io_OptGfxGammaChannels[3];
-extern float io_OptGfxGammaMaster;
-extern unsigned char ch_DefaultMirrorFlag;
 extern int rd_SupermapSceneSource;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_FogDistanceScale;

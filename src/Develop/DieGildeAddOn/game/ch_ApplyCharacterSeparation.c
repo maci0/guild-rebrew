@@ -5,7 +5,6 @@
 #include <stdlib.h>
 /* clang-format on */
 
-extern float flt_0_0;
 
 char d3sm_3D2SuperMap(float* tex, float* pt, int* col, int* row, float* out);
 

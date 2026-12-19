@@ -6,7 +6,6 @@
 
 #include <string.h>
 
-extern char* txt_TargetBuildingPrompt;
 
 int d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int gm_QueryEntities(int container_id, int arg_count, ...);

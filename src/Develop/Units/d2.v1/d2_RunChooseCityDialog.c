@@ -4,8 +4,9 @@
 extern int d3_ProjectionDist;
 extern int d3_ViewportZFar;
 extern int d3_ViewportZNear;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
+extern unsigned char gm_PlayerCount;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_STADTAUSWAHL_s_INFO_0[24];
 extern char str_dollar_A[3];
@@ -22,7 +23,6 @@ extern char* sv_ClickedObjekt;
 #define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
 
-extern unsigned char gm_PlayerCount;
 extern int vfs_RootDir;
 extern int g_14b5e50;
 extern int g_14b5e54;

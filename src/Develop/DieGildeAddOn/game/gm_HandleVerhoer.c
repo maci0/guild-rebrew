@@ -18,13 +18,12 @@ typedef struct {
 	char pad4[0x14];
 } Info;
 
-extern __int64 gm_TargetPersonTypeMask;
-extern unsigned short gm_GameTimeHour;
 extern char* g_14acb58;
 extern int g_14ac6a0;
 extern char s_6acd74[];
 extern char s_6ace58[];
 /* clang-format off */
+extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

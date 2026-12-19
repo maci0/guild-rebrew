@@ -30,7 +30,6 @@ typedef struct AM_METHOD_DATA {
 
 extern VFS_DIR* vfs_RootDir;
 extern AM_METHOD_DATA am_Methods[];
-extern char* am_MethodInitScriptBuffer;
 
 void* vfs_Tfopen(const char* name, const char* mode, VFS_DIR* root);
 unsigned int vfs_fwrite(void* data, int size, int count, char* f);

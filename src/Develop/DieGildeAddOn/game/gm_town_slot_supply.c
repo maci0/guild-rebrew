@@ -10,8 +10,8 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x41 */
 
-extern char* lpObjektePROT;
 /* clang-format off */
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern double dbl_0_0025;
@@ -35,7 +35,6 @@ int gm_CalcTownSlotTargetStock(int a, int b)
 	return (gm_SeasonTable[a].unk_00 * gm_SeasonTable[a].slots[b].unk_08 * dbl_0_0005);
 }
 
-extern float flt_0_0;
 
 unsigned char* gm_StartFilteredEntitySearch(int, ...);
 unsigned char* gm_FindNextFilteredEntity(void);

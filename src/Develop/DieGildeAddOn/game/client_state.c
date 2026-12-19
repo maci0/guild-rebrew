@@ -1,17 +1,6 @@
 __declspec(dllimport) void __stdcall SetCursorPos(int, int);
-extern int io_LeftButtonDragLock;
-extern int io_RightButtonPressed;
-extern char io_NetSyncMouseState0[];
-extern char io_NetSyncMouseState1[];
-extern char io_NetSyncMouseState2[];
-extern char io_NetSyncMouseState3[];
-extern int io_MouseWheelDown;
-extern int io_MouseWheelUp;
-extern char io_NetSyncStateShort0[];
-extern char io_NetSyncStateShort2[];
-extern char io_NetSyncStateShort4[];
-extern int io_ActiveInputState[];
 /* clang-format off */
+extern int io_ActiveInputState[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

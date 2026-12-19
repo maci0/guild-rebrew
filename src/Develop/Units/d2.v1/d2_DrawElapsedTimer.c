@@ -1,4 +1,3 @@
-extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

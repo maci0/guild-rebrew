@@ -1,8 +1,8 @@
 /* clang-format off */
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-extern int cut_SkipMode;
 /* clang-format off */
+extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

@@ -1,3 +1,4 @@
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_win.h"
@@ -28,7 +29,6 @@ extern int d2_InfoPanelTradeRouteBtnId;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char* d2_SelectedBuilding;
 extern int* d2_SelectedItem;
-extern char* lpObjektePROT;
 #ifndef REBREW_GOLD
 #endif
 

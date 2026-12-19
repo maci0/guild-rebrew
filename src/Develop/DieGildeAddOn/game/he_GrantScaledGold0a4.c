@@ -1,8 +1,8 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float flt_1_0;
 
 float gm_GetSeasonPrice(int, unsigned char);
 double gm_RandomFloat01(void);

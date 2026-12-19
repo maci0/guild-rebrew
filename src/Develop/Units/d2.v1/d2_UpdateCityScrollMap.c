@@ -4,14 +4,9 @@ extern int d2_HoverLatchedFlag;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern char d3_Universes[];
 extern char tp_ch_PathGrid[];
-extern char io_UpKeyDown;
-extern char io_LeftKeyDown;
-extern char io_RightKeyDown;
-extern char io_DownKeyDown;
 extern int d2_SceneTooltipFormId;
 extern int d2_CityScrollMapDragEnabled;
 extern float flt_5_33;
-extern volatile int gm_GameTicks;
 extern char* d2_CurrentWindow;
 
 int d2_UpdateWindowDrag(char*);

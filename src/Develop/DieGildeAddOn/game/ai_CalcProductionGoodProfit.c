@@ -16,10 +16,10 @@ typedef struct Rec {
 
 
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern char* lpObjektePROT;
 
 float gm_GetSeasonPrice(int id, unsigned char k);
 

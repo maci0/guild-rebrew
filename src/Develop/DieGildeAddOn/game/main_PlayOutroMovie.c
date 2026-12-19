@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern char main_MoviePath[];
 #include <stdio.h>
 
 int main_InitComMovieState(void);
@@ -14,7 +13,6 @@ void d2_ReleaseOverlaySprite(unsigned char*);
 
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 extern void(__stdcall* imp_SetFocus)(int);
-extern int main_IntroMovieHandle;
 typedef void* HWND;
 extern HWND main_GameWindow;
 extern float msx_MasterFadeTarget;

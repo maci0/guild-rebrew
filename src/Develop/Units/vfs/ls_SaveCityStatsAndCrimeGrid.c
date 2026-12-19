@@ -1,14 +1,11 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_99f5e4;
 extern int g_99f5e8;
-extern int gm_MissingResidenceRate;
 extern int g_99f604;
-extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
 #include "Develop/DieGildeAddOn/game/crime_grid_fields.h"
 #include "Develop/client_types.h"
 extern Rec24_99f5a0 gm_DisasterState;
-extern char gm_RoundTaxStatHistory[];
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 
 #include "Develop/client_types.h"

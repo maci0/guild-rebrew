@@ -29,8 +29,6 @@ typedef struct Stats {
 #define VA_100E760 0x100e760
 #endif
 
-extern int ai_ArmorGoodsIds[];
-extern int ai_WeaponGoodsIds[];
 
 float gm_GetSeasonPrice(int id, unsigned char k);
 int gm_GetMsgObjektField(char* b, int id);

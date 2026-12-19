@@ -15,7 +15,6 @@ typedef struct Screen {
 } Screen;
 /* SIZE 0x30 */
 
-extern volatile int gm_GameTicks;
 extern char d2_RunMsgBoxActiveLock;
 extern Screen* d2_CurrentWindow;
 extern char* d2_Controls;

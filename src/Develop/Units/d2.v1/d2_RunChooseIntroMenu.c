@@ -1,10 +1,9 @@
 /* clang-format off */
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern char str_menu_choosecharacter_intro[];
-extern unsigned char io_OptDifficultyLevel;
-extern char io_LastKeyScancode;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

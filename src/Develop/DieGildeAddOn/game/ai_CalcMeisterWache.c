@@ -8,7 +8,6 @@
 
 #include <string.h>
 extern LightState ai_MeisterDebugState;
-extern int ai_MeisterAssignedEntityId;
 extern pos14_7f4c00 gm_GameTime;
 void* gm_QueryEntities(int, int, int, int, int);
 void ai_CollectGoodsResources(char*, char*);

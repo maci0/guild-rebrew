@@ -4,7 +4,6 @@
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* gm_MarketEntity;
 
 void d3_SelectSceneContext(int, int);
 /* clang-format off */

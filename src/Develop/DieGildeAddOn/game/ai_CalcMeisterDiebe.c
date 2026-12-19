@@ -31,15 +31,13 @@ typedef struct GOLDTL_Msg481 {
 	char pad84[0x74];
 } GOLDTL_Msg481; /* SIZE 0xf8 */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern unsigned short gm_GameTimeHour;
 extern int gm_GameTime;
-extern int gm_GameTimeSliceDword;
-extern char* lpObjektePROT;
-extern unsigned char* lpGebaeudeINST;
 extern unsigned char gm_CrimeGrid[];
 extern LightState ai_MeisterDebugState;
+extern unsigned short gm_GameTimeHour;
+extern char* lpObjektePROT;
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int ai_MeisterAssignedEntityId;
 extern char* ai_TrackedGoodPlanEntries;
 extern unsigned short* gm_CityEntity;
 
@@ -75,9 +73,7 @@ float gm_RandomFloat01(void);
 
 typedef struct Master47de Master47de;
 
-extern short gm_GameTimeTailWord;
 extern char gm_SlotTableKindView[];
-extern char gm_EntityNameField[];
 extern char g_entity_base[];
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x470360: paired native operands (D18) */
 #define ADDR_7F4E05 0x79cea5

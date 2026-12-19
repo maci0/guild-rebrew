@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/client_actions.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 
 #include <stdio.h>
 #include <string.h>
-extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 extern char str_empty[];
 char* txt_GetPackedStringEntry(char*, int, int);

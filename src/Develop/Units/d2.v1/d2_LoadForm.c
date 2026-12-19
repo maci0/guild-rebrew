@@ -8,7 +8,6 @@
 
 #ifdef REBREW_GOLD
 #endif
-extern float flt_0_0;
 extern char str_empty[];
 extern int d2_LoadFormDirectFlag;
 extern int g_1038580;

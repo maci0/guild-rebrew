@@ -35,7 +35,6 @@ typedef struct {
 	char p68[0x90];
 } Msg;
 
-extern __int64 gm_TargetPersonTypeMask;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

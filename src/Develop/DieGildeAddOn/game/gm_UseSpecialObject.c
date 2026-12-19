@@ -27,7 +27,6 @@ extern unsigned short gm_GameTimeHour;
 #endif
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern pos14_7f4c00 gm_GameTime;
-extern int gm_GameTimeMinute;
 extern int g_7f4c0a;
 
 char* gm_LookupSpecialObject(int);

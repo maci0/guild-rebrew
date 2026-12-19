@@ -4,21 +4,19 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern unsigned short* sv_SelectedObjekt;
 typedef struct {
 	char type;
 	char pad1[64];
 } Rec65;
 /* SIZE 0x41 */
 
-extern char* lpObjektePROT;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_EnteredBuildingObjekt;
 extern unsigned char* d2_EnteredBuildingEntity;
-extern int sv_SelectedInteriorItem;
 int gm_GetEntityUiFlags(int playerIndex, unsigned char* building, unsigned short* object, int actor);
 int gm_QueryEntities(int, int, int, int, int);
 /* clang-format off */

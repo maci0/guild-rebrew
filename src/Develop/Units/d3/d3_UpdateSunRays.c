@@ -5,8 +5,6 @@
 #include "Develop/Units/d3/d3_object_view_gold.h"
 #include "Develop/Units/d3/d3_object_view_tl.h"
 /* Sun-ray state shared with sonnenstrahlen.c. */
-extern char* SonnenstrahlenObjekt;
-extern volatile int gm_GameTicks;
 int CompareVector3WithinTolerance(float*, float*, float);
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);

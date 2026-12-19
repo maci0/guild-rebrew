@@ -3,7 +3,6 @@
 unsigned short gm_RandomMod(int n);
 double gm_RandomFloat01(void);
 
-extern unsigned char gm_WirtshausGuestScratch[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x00492590 */

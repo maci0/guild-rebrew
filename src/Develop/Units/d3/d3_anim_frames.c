@@ -9,7 +9,6 @@
 #include "Develop/Units/d3/d3_animation.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern volatile int gm_GameTicks;
 
 void d3_CalculateAnimNormals(char* anim, char* mesh);
 int d3_CreateObjectMesh(char* e);

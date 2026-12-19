@@ -42,7 +42,6 @@ typedef struct {
 extern pos14_7f4c00 gm_GameTime;
 extern unsigned short* lpObjekteINST;
 extern char* lpObjektePROT;
-extern int ai_TradeCartCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_100b0f4;
 extern float g_100b0e0;

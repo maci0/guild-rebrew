@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern volatile int gm_GameTicks;
 
 /* SIZE 0x10c */
 struct s_7e6060 {

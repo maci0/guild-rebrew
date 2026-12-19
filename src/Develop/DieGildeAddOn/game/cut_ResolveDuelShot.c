@@ -1,12 +1,3 @@
-extern int cut_DuelHudFormId;
-extern char* cut_DuelFighterB;
-extern char* cut_DuelFighterA;
-extern char cut_DuelAccuracyBoostA;
-extern char cut_DuelAccuracyBoostB;
-extern char cut_DuelDamageReductionA;
-extern char cut_DuelDamageReductionB;
-extern unsigned char cut_DuelHitPointsDeltaB;
-extern unsigned char cut_DuelHitPointsDeltaA;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_Schuss[7];
 extern char str_kampf_taumeln[14];

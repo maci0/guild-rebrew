@@ -10,8 +10,8 @@ extern int g_14b5e44;
 extern int g_14b5e48;
 extern int g_14b5e4c;
 extern int cm_StartingBonusChoices[];
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern float flt_10_0;
 extern float flt_24_0;

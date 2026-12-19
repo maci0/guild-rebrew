@@ -4,12 +4,10 @@
 #include <stdio.h>
 #include <string.h>
 
-extern char ch_MorphAnimFmt[];                                      /* morph_%i */
 extern char str_character_s_s_baf[];                                /* character/%s/%s.baf */
 extern char str_ch_CheckAniMorph_Could_not_attach_CurrentAnimStr[]; /* could not attach CurrentAnimStream */
 extern char str_ch_CheckAniMorph_huston_we_got_a_problem[];         /* huston we got a problem */
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int ch_MorphFrameValue;
 
 int d3_GetContextIndex(char*);
 int d3_CreateMorphAnimation(char*, char*, int, int, int, int, char*, int);

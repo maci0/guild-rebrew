@@ -10,8 +10,6 @@ typedef struct {
 	char name[0x2f4];
 } Variant;
 
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
 extern char* gm_DuelistEquippedItems[];
 
 void d3_SelectSceneContext(int, int);

@@ -33,20 +33,11 @@ typedef struct {
 } Chunk24;
 
 extern int cut_SkipMode;
-extern unsigned char cut_DuelHitPointsDeltaB;
-extern unsigned char cut_DuelHitPointsDeltaA;
-extern char cut_DuelAccuracyBoostA;
-extern char cut_DuelAccuracyBoostB;
-extern char cut_DuelDamageReductionA;
-extern char cut_DuelDamageReductionB;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int cut_DuelHudFormId;
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char* cut_DuelFighterA;
-extern char* cut_DuelFighterB;
 extern int gm_GameTime;
 extern int gm_SlotTableKindView[768];
 extern char str_empty[];

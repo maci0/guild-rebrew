@@ -10,9 +10,9 @@ typedef struct Slot {
 /* SIZE 0x44 */
 
 /* clang-format off */
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* txt_TextEntries[];
 
 int sprintf(char* buf, const char* fmt, ...);
 int atoi(const char* s);
@@ -299,7 +299,6 @@ Slot* hst_ParseCommandline_1st_Pass(int id)
 #include "client_table_names.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 /* clang-format on */
-extern int hst_CommandTagFourcc;
 extern char str_SET_cmd[5];
 
 /* Inferred helper name; the operand-homed fill is the reviewed original

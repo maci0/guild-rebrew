@@ -1,3 +1,4 @@
+extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int mission_id;
@@ -11,7 +12,6 @@ typedef struct {
 } rec24;
 /* SIZE 0x24 */
 
-extern signed char gm_SelectedMissionIndex;
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 

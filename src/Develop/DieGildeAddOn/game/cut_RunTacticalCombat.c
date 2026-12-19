@@ -36,16 +36,15 @@ typedef struct Game {
 /* clang-format off */
 #include "Develop/Units/Msx/client_sound.h"
 /* clang-format on */
-extern int cut_TacticalCombatPaused;
-extern int cut_CombatCancelledEntity;
-extern int cut_CombatResolved;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 extern char str_empty[];
 extern char* g_14a97d4;
 /* clang-format off */
+extern int cut_CombatCancelledEntity;
+extern int cut_CombatResolved;
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

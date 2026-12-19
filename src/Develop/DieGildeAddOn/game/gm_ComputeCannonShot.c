@@ -1,26 +1,11 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern int gm_CachedCannonActorId;
-extern int gm_CachedCannonBuildingId;
-extern int gm_CannonTrajectoryPtr;
-extern int gm_CannonAmmoKind;
-extern int gm_CannonShotPower;
-extern int gm_CannonFxIndex;
-extern int gm_CannonShotCost;
-extern int gm_CannonShotDamage;
-extern float gm_CannonOriginX;
-extern float gm_CannonOriginY;
-extern float gm_CannonOriginZ;
 extern float gm_CannonShotVelocityY;
 extern float gm_CannonShotVelocityZ;
-extern float gm_CannonSpreadAxisX;
-extern float gm_CannonSpreadAxisY;
-extern float gm_CannonSpreadAxisZ;
 extern float gm_CannonShotDirectionY;
 extern float gm_CannonShotDirectionZ;
 extern float flt_7874_0;
-extern unsigned char gm_ActiveTownIndex;
 
 int gm_LookupSlot170ByKey(int);
 void gm_GetArtilleryLimits(char*, int*, int*);

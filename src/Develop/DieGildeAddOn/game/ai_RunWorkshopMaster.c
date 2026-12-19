@@ -35,23 +35,20 @@ typedef struct {
 	int entry; /* +0x08 */
 } AI_MEISTER_PLAN;
 
-extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 
-extern int ai_ProductionGoodsCount; /* production entry count */
 extern char g_100b0c4[];            /* resource entry table, stride 0x40 */
-extern int ai_ResourceCount;        /* resource entry count */
 extern char g_100b0e8[];
 extern LightState ai_MeisterDebugState; /* owner production building */
 /* clang-format off */
+extern char* lpObjektePROT; /* entity type table, entry stride 0x41 */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern int ai_MeisterDebugProdCount;
 extern int ai_TrackedGoodPlanCounts[];
 
 void* gm_QueryEntities(int, int, int, int, int);

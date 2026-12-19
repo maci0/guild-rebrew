@@ -12,7 +12,6 @@ extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;
 extern int d2_DialogCloseRequested;
-extern int main_QuitRequested;
 extern char str_scenes_spielerauswahl_ed3[27];
 extern char main_GfxPath[260];
 extern char str_main_Menue_Could_not_load_3D_scene[38];

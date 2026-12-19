@@ -7,6 +7,7 @@ typedef struct BUILDING_SLOT_PROTO {
 } BUILDING_SLOT_PROTO;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 typedef struct {
@@ -16,7 +17,6 @@ typedef struct {
 #pragma pack(pop)
 /* SIZE 0x24d, 0x41 */
 
-extern char* lpObjektePROT;
 
 /* ADDRESS: GOLDTL 0x0050bec0 */
 int gm_CollectBuildingSlotObjects(unsigned char* s, int* out)

@@ -13,7 +13,6 @@ typedef struct {
 } Rec18;
 /* SIZE 0x18 */
 
-extern int ai_SmallPrimeSteps[];
 extern int g_664440[];
 extern unsigned int gm_EntityCandidateCount;
 

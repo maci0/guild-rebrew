@@ -3,7 +3,6 @@ extern char d2_StatusBannerText[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_StatusBannerStartTick;
-extern volatile int gm_GameTicks;
 
 void d2_SelectFont(int);
 void d2_DrawWordWrappedText(int, int, int, int, int, char*, int);

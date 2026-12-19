@@ -13,10 +13,9 @@ char* gm_LookupEntityRecordById(int);
 void io_FormatTextBuffer(char*, int, ...);
 void he_SendCmdMessage(char*, char*, char*, char*);
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
-extern int he_Event0x85Enabled;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/Units/d2.v1/d2_gui.h"

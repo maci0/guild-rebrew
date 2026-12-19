@@ -20,7 +20,6 @@ typedef struct {
 typedef List8c_102cbc8 List8c;
 /* SIZE 0x8c */
 
-extern volatile int gm_GameTicks;
 extern char d2_GreenMsgBoxActiveLock;
 extern char* d2_CurrentWindow;
 #ifndef REBREW_GOLD

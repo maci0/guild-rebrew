@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
@@ -12,7 +13,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 extern int d2_SoeldnerMessageText;
 extern char s_68d704[];
 

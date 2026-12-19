@@ -35,8 +35,8 @@ typedef struct {
 	int pad4;
 } WareName;
 
-extern char* lpObjektePROT;
 /* clang-format off */
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_ObjektNameTable[];

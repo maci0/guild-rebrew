@@ -14,10 +14,9 @@ typedef struct {
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/cutscene_clock.h"
 /* clang-format on */
-extern int cut_TurnDurationTicks;
 extern int d2_CombatTurnTimerGaugeId;
-extern int cut_CombatCancelledEntity;
 /* clang-format off */
+extern int cut_CombatCancelledEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_CombatSpecialActionBtnId;

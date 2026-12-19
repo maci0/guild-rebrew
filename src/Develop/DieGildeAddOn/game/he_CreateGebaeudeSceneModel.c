@@ -15,7 +15,6 @@ struct vec3 {
 	float z;
 };
 
-extern struct modelent he_BuildingSceneModels[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 

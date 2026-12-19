@@ -2,7 +2,6 @@
 #include <string.h>
 /* clang-format on */
 
-extern char* ch_ActionQueuePool;
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/ch_queue.h"
@@ -10,8 +9,6 @@ extern char* ch_ActionQueuePool;
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 /* clang-format on */
-extern int ch_FadeSlots[0x30];
-extern void* ch_PathGridMap;
 extern char str_empty[];
 
 int ch_ExecPlayAnimation();

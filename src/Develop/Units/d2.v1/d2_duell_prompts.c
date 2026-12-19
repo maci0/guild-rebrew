@@ -5,7 +5,6 @@
 extern char str_cutscenes_duell[];
 extern char str_empty[];
 extern char* d2_CurrentWindow;
-extern int cut_TurnDurationTicks;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(int, int, char*);
@@ -15,7 +14,6 @@ int io_AppendText(char*, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
-extern int cut_DuelTurnCounter;
 
 char* gm_LookupEntityRecordById(int);
 int d2_GetWindowListItem(int, int, int);

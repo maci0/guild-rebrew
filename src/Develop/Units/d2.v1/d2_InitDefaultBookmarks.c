@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern char* gm_MarketEntity;
 
 unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);

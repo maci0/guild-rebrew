@@ -4,14 +4,6 @@
 #include <string.h>
 
 extern int* rd_SupermapSceneSource;
-extern int* rd_SupermapScenePtr;
-extern char* rd_SupermapPathMap;
-extern int rd_SupermapNodeKindB;
-extern int rd_SupermapNodeKindA;
-extern int rd_SupermapPathLength;
-extern int rd_SupermapSubpathLength;
-extern unsigned char rd_SupermapScratchBuf[];
-extern unsigned char rd_SupermapPathOutputBuf[];
 extern int g_1043698;
 extern int d3_FloorGeometryDirty;
 #include "Develop/DieGildeAddOn/game/game_data.h"

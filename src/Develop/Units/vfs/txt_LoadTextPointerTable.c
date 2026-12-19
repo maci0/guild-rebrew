@@ -1,4 +1,5 @@
 /* clang-format off */
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include <stdio.h>
@@ -13,7 +14,6 @@ int vfs_fseek(char* stream, int offset, int origin);
 int CloseVfsStream(void* stream);
 extern struct VFS_DIR* vfs_RootDir;
 extern char txt_TextRecords[][0x50];
-extern char* txt_TextEntries[];
 
 typedef struct TEXT_BANK_ENTRY {
 	char name[0x60];

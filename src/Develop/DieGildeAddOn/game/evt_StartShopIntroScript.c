@@ -2,9 +2,7 @@
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char str_slocations_s_Einkauf_s_esc[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern int evt_ShopIntroScriptId;
 extern void* vfs_RootDir;
-extern char evt_ScriptPath[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 int gm_FindBuildingOwner(void*);

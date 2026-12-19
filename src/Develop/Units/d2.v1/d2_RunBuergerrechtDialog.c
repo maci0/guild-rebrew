@@ -24,9 +24,9 @@ typedef struct {
 
 extern pos14_7f4c00 gm_GameTime;
 extern trade_868080 gm_CityDisplayNames[];
-extern unsigned char gm_PlayerCount;
 extern char str_Locations_Rathaus_Buergerrecht[];
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

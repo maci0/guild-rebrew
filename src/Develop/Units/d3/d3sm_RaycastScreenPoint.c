@@ -4,7 +4,6 @@
 
 #include <math.h>
 
-extern float flt_0_0;
 extern double dbl_0_0001f;
 
 float* __stdcall D3DXMatrixTranspose(float* out, const float* in);

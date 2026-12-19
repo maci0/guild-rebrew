@@ -9,7 +9,6 @@ extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern LightState ai_MeisterDebugState;
-extern int ai_MeisterDebugProdCount;
 int gm_QueryEntities(int, int, int, int, int);
 void ai_CollectBuildingGoodsPlan(int, int, int);
 void ai_TryHireWorker(int);

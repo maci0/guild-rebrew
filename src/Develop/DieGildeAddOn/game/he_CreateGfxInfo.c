@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
-extern unsigned char io_OptShowGebInfo;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "he_tables.h"
 

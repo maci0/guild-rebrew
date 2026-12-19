@@ -13,12 +13,6 @@ extern char str_menu_options_advance_gfx[25];
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 
-extern float io_OptGfxOffsetChannels[3];
-extern float io_OptGfxOffsetMaster;
-extern float io_OptGfxScaleChannels[3];
-extern float io_OptGfxScaleMaster;
-extern float io_OptGfxGammaChannels[3];
-extern float io_OptGfxGammaMaster;
 
 #define GFX_ADV_OFFSET_CHANNELS io_OptGfxOffsetChannels
 #define GFX_ADV_SCALE_CHANNELS io_OptGfxScaleChannels

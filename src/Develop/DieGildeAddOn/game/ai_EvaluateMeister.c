@@ -47,11 +47,9 @@ typedef struct {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* ai_CurrentMeisterBuilding;
 extern LightState ai_MeisterDebugState;
 extern Master47de* ai_EvaluatedMeister;
 extern Ent47de* ai_EvaluatedMeisterOwner;
-extern int ai_EvaluatedMeisterBudget;
 
 int gm_CanEvaluateMaster(char*);
 int gm_AccumulateTyped2(void*);

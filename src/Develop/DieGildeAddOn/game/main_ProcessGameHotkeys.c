@@ -4,10 +4,10 @@
 /* clang-format on */
 extern Slot_779d00 main_CameraBookmarks[];
 /* clang-format off */
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char io_ShiftKeyDown[];
-extern char io_LastKeyScancode;
 
 /* ADDRESS: GOLDDETL 0x00578120 */
 void main_ProcessGameHotkeys(void)

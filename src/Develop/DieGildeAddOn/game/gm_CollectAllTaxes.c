@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int gm_QueuedCommandCount;
 
 void cm_StepCommandQueue(void);
 

@@ -2,14 +2,6 @@
 
 #include <string.h>
 
-extern void* evt_CommandEntryTable;
-extern void* evt_CommandLineArgs;
-extern void* evt_ConsoleBuffer;
-extern void* evt_ScriptErrorLog;
-extern char* evt_ScriptSlots;
-extern void* evt_GlobalVariables;
-extern int evt_GlobalVariableCount;
-extern unsigned int evt_GlobalVariableCapacity;
 /* Operator spellings, 5-byte slots at GOLD 0x1460705. */
 extern char evt_OperatorText[][5];
 /* Keyword and directive spellings, 16-byte slots at GOLD 0x1460260. */

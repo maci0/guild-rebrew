@@ -3,9 +3,9 @@
 /* clang-format on */
 extern char str_Menu_CHOOSEHISTORY[];
 extern char str_it_s[];
-extern unsigned char gm_PlayerCount;
 signed char gm_SelectedMissionIndex = 254;
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

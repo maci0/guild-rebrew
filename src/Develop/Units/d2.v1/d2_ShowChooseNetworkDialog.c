@@ -3,13 +3,13 @@
 /* clang-format on */
 extern char str_Menu_CHOOSENETWORK[];
 /* clang-format off */
+extern char io_LastKeyScancode;
+extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-extern signed char gm_SelectedMissionIndex;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

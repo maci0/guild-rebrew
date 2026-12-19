@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
-extern volatile int gm_GameTicks;
 /* Load the eight 0x170-byte render-object records from a save stream.  Older
    versions (before 0x10055) carry no rotation block, so the two rotation
    floats are forced to 1.0f. */

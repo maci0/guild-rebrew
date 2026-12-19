@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 /* clang-format on */
-extern int he_StreifeTargetGroup;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */

@@ -7,9 +7,9 @@ typedef struct Kind {
 } Kind;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern unsigned char* lpGebaeudeINST;
 
 char* gm_QueryEntities(int, int, int, int, int);
 int he_HasActiveAction0xa0(unsigned char*);

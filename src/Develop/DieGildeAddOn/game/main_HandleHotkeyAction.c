@@ -2,12 +2,11 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
-extern int io_OptGameSpeed;
 /* clang-format off */
-#include "Develop/DieGildeAddOn/game/game_data.h"
-/* clang-format on */
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
+#include "Develop/DieGildeAddOn/game/game_data.h"
+/* clang-format on */
 extern int g_14a5538;
 
 void d2_ShowStatusBanner(char* a);

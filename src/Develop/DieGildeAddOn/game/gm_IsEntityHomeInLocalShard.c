@@ -11,9 +11,9 @@ typedef struct Ent {
 /* SIZE 0x21c */
 
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern unsigned char gm_PlayerCount;
 
 /* ADDRESS: GOLDTL 0x0047dcf0 */
 /* ADDRESS: GOLDDETL 0x0046ccb0 */

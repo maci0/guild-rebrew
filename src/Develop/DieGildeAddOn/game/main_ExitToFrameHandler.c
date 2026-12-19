@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int main_FrameHandlerStack[];
 
 /* ADDRESS: GOLDTL 0x005356b0 */
 /* ADDRESS: GOLDDETL 0x0051df10 */

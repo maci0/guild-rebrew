@@ -8,8 +8,6 @@
 
 extern char g_7e25a0[];
 extern HWND main_GameWindow;
-extern int main_ScreenWidth;
-extern int main_ScreenHeight;
 
 LRESULT CALLBACK main_WindowProc(HWND, UINT, WPARAM, LPARAM);
 

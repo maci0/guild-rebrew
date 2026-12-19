@@ -31,8 +31,6 @@ typedef struct {
 /* SIZE 0xf8 */
 
 extern char* gm_CityEntity;
-extern int gm_ResidenceBuildingMaskLo;
-extern int gm_ResidenceBuildingMaskHi;
 extern char* cm_PacketDeltaBase;
 extern char s_6999a8[];
 /* clang-format off */

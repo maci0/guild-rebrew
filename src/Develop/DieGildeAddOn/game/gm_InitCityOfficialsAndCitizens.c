@@ -10,8 +10,6 @@ typedef struct {
 	int owner;
 } Figure;
 
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 #include "Develop/DieGildeAddOn/command/command.h"

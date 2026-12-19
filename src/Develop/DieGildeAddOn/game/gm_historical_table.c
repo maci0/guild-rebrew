@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
 /* clang-format on */
 
-extern int hst_HistoricalEntryCount;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 /* clang-format off */
@@ -11,7 +10,6 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 
 int ai_LoadHistoricalDfn(int*);
 
-extern int hst_HistoricalRulerEntryCount;
 
 /* ADDRESS: GOLDTL 0x004acbb0 */
 /* ADDRESS: GOLDDETL 0x0049aef0 */

@@ -5,8 +5,6 @@
 #if defined(REBREW_GOLD)
 extern unsigned short gm_GameTimeHour;
 #endif
-extern unsigned short gm_LastGameTimeHour;
-extern int gm_BaseGameSpeedStep;
 extern pos14_7f4c00 gm_SyncGameTime;
 
 void gm_AddTime(char*, int, int, int);

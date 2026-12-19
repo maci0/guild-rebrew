@@ -1,7 +1,7 @@
 /* clang-format off */
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern unsigned char* lpGebaeudeINST;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* clang-format on */

@@ -1,11 +1,9 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int cut_SkipMode;
-extern int cut_SceneCutsceneDepth;
-extern int cut_SceneScriptId;
 int evt_LastGfxScriptId = 0xffffffff;
 /* clang-format off */
+extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/DieGildeAddOn/game/event_callbacks.h"

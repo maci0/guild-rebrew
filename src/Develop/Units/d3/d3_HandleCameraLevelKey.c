@@ -7,12 +7,11 @@ typedef struct {
 	int arg;
 } Mode59a2;
 
-extern char io_LastKeyScancode;
 /* clang-format off */
 #include "Develop/Units/d3/d3_camera.h"
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int main_FrameHandlerStack[];
 
 void d2_DispatchTutorialInput(int, int, int, int);
 /* clang-format off */

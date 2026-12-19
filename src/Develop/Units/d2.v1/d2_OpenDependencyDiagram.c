@@ -36,7 +36,6 @@ typedef struct {
 /* clang-format on */
 
 extern int d2_DependencyDiagramFormId;
-extern volatile int gm_GameTicks;
 extern int d2_DepDiagramOpenTick;
 extern Item g_1038150[];
 /* clang-format off */

@@ -13,7 +13,6 @@ typedef struct OfficeRecord {
 /* SIZE 0x18 */
 int ai_FindEntityInFavorRange(void *, int, F8, float, float, int *); int gm_ResolveEntityById(void *, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
-extern char gm_TownTable[];
 unsigned short gm_RandomMod(int);
 int gm_CalcPersonWealth(unsigned short);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);

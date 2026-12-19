@@ -46,8 +46,8 @@ typedef struct {
 } Order_551f90;
 
 extern pos14_7f4c00 gm_GameTime;
-extern unsigned char* lpGebaeudeINST;
 /* clang-format off */
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

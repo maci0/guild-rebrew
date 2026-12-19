@@ -14,10 +14,10 @@ int gm_CheckBuildingCategoryForItem(void*, int);
 void cm_SendSellObjekt(int, int, int, int, char, int);
 int sprintf(char*, char*, ...);
 
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int g_100e724;
 extern int g_100e764;
-extern char* lpObjektePROT;
 /* ADDRESS: GOLDTL 0x00489010 */
 /* ADDRESS: GOLDDETL 0x00477ee0 */
 void ai_ArmMeisterWorkers(char* meister_entity, char* supply_slot)

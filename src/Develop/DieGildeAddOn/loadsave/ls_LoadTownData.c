@@ -1,8 +1,8 @@
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 
 #include <string.h>
-extern char* txt_TextEntries[];
 
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 int sprintf(char* buf, const char* fmt, ...);

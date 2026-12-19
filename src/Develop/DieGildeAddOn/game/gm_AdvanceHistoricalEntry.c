@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/hst_historical_entry.h"
 /* clang-format on */
 
-extern int hst_HistoricalEntryCount;
 extern HST_HISTORICAL_ENTRY* hst_HistoricalOfficeEntries;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

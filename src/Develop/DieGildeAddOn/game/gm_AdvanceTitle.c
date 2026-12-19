@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char g_85a0a2[];
-extern char gm_TitleWealthThresholds[];
 extern char gm_SlotTableKindView[];
 #ifdef REBREW_GOLD
 extern unsigned char gm_PlayerCount;

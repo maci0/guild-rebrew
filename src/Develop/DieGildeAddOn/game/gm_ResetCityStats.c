@@ -8,11 +8,8 @@
 #include "Develop/client_types.h"
 /* clang-format on */
 extern Rec24_99f5a0 gm_DisasterState;
-extern char gm_RoundTaxStatHistory[];
-extern char gm_SimCityStatsRecord[];
 extern CRIME_GRID_CELL gm_CrimeGrid[9][8];
 extern GRAPH_SAMPLE gm_CityHistorySamples[16];
-extern char gm_CityStatsBuffer[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

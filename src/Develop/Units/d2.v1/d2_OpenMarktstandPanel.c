@@ -4,7 +4,6 @@ extern int d2_BuildingUiRefreshNeeded;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* gm_MarketEntity;
 
 void d2_DestroySelectionPanel(void);
 void d2_SetFormVisibility(int, int);

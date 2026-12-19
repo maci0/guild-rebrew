@@ -12,6 +12,7 @@
 #pragma intrinsic(memcpy, memset)
 
 void gm_KillAllSpieler(void);
+extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "spiel.h"
 
@@ -50,7 +51,6 @@ int gm_LookupEntityRecordIn32SlotTable(int search_id)
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 
 #include <math.h>
-extern unsigned short* cut_CombatDefenderEntity;
 char d3_GridPointToWorld(void*, int, int, float*);
 
 /* ADDRESS: GOLD 0x004d2010 */
@@ -120,11 +120,7 @@ float gm_ScorePositionBalance(char* self, int x, int z, float range)
 	return best;
 }
 
-extern char* cut_ActiveBattleContext;
-extern unsigned short* cut_CombatAttackerEntity;
-extern int cut_CombatUnitCount;
 extern int d3_CombatFlagObjects[];
-extern int cut_CombatActionWeights[];
 
 #ifdef REBREW_GOLD
 #define COMBAT_FLAG_OWNER_OFF 0x200

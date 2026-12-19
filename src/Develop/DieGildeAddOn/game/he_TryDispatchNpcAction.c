@@ -21,14 +21,12 @@ typedef struct F8 {
 	int b;
 } F8;
 
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
-extern unsigned short gm_GameTimeHour;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern unsigned char* lpGebaeudeINST;
 /* clang-format off */
+extern unsigned short gm_GameTimeHour;
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 

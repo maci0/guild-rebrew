@@ -36,12 +36,10 @@ typedef struct {
 	char pad3c[0x44];
 } MarktSlot;
 
-extern char* gm_MarketEntity;
 extern char* gm_CityEntity;
 extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-extern float flt_0_0;
 extern float flt_0_8;
 
 extern double dbl_1_0_alt;

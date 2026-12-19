@@ -1,10 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char gm_CityStatsBuffer[];
-extern float gm_CityPopulationSlope;
 extern char gm_LastCityPopTime[];
-extern unsigned char gm_CitySkillAverages[16];
 #define ECO_STATS_BASE ((int) gm_CityStatsBuffer)
 #define ECO_FIELD_EC14 ((int) &gm_CityPopulationSlope)
 #define ECO_TIME_BASE ((int) gm_LastCityPopTime)

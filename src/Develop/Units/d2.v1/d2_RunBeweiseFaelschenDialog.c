@@ -3,13 +3,10 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern char* txt_TextEntries[];
 #include "Develop/Units/d3/d3_object.h"
 extern pos14_7f4c00 gm_GameTime;
 extern int d2_CurrentWindowId, d2_DialogButtonAction, io_RightButtonReleased, d2_DialogCloseRequested,
 	d2_CurrentElementId;
-extern unsigned short gm_LocalPlayerSlot;
-extern unsigned char gm_ActiveTownIndex;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_WindowMetricsView[1];
 #ifdef REBREW_GOLD
@@ -21,6 +18,7 @@ typedef struct D2_CONTROL_TL {
 	char pad60[0x2ec - 0x60];
 } D2_CONTROL_TL;
 #endif
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 typedef struct {
 	int mask;

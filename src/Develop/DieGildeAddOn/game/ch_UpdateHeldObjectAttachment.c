@@ -1,8 +1,8 @@
 /* clang-format off */
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include <string.h>
 /* clang-format on */
-extern char* lpObjektePROT;
 extern char str_ob_s[];
 
 int* gm_GetEquippedCombatGear(char*);

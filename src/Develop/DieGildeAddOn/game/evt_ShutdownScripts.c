@@ -13,10 +13,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-extern void* evt_CommandEntryTable;
-extern void* evt_CommandLineArgs;
-extern void* evt_ConsoleBuffer;
-extern void* evt_ScriptErrorLog;
 
 /* ADDRESS: GOLDDETL 0x00424220 */
 void evt_ShutdownScripts(void)

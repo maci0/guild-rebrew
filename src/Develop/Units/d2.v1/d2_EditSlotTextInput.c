@@ -3,12 +3,12 @@
 #ifndef REBREW_GOLD
 extern char* d2_Controls;
 #endif
+extern char io_LastKeyScancode;
+extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char d2_SlotInputArg1[];
 extern char d2_SlotInputArg2[];
-extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int tp_d2_SelectedControl;
 
 void d2_SetElementFont(int, int);
 #include "Develop/Units/d2.v1/d2_gui.h"

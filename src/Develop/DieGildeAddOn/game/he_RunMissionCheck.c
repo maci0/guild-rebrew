@@ -19,11 +19,10 @@ struct req {
 	char pad4[0x78];
 };
 
-extern signed char gm_SelectedMissionIndex;
-extern char gm_MissionJobs[];
 
 #include "Develop/client_types.h"
 extern pos14_7f4c00 gm_GameTime;
+extern signed char gm_SelectedMissionIndex;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

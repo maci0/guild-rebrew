@@ -6,6 +6,7 @@
 /* SIZE 0x21c */
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
@@ -26,7 +27,6 @@ typedef struct {
 } Office;
 #pragma pack(pop)
 
-extern unsigned char* lpGebaeudeINST;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 /* clang-format on */

@@ -9,7 +9,6 @@ extern void d3_BuildEulerRotationMatrix(float*, float*);
 extern float* __stdcall D3DXMatrixMultiply(float*, const float*, const float*);
 extern void d3_MatrixToEulerAngles(float*, float*);
 extern char d3_QuadViewEnabled;
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern const float d3_UnitAxisVectors[3];
 

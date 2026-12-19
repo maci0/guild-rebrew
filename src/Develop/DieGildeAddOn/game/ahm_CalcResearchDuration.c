@@ -1,7 +1,7 @@
 /* clang-format off */
+extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float flt_1_0;
 extern float flt_neg_14400_0;
 
 /* ADDRESS: GOLDDETL 0x004d9120 */

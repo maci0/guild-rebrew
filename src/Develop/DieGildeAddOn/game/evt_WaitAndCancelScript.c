@@ -1,8 +1,8 @@
-extern int cut_SkipMode;
 /* clang-format off */
+extern int cut_SkipMode;
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 
 int main_RunFrameLoop(int, int);
 int evt_FindScriptById(int);

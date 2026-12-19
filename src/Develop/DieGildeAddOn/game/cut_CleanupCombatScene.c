@@ -4,28 +4,12 @@
 /* clang-format on */
 extern char g_9b8f44[];
 extern char g_1043378[];
-extern char cut_CombatMoveMarkerObject[];
-extern char cut_CombatSampleBank[];
-extern char cut_CrossbowSampleBank[];
-extern int cut_BombSampleBank;
-extern char cut_DaggerSampleBank[];
-extern char cut_PistolSampleBank[];
-extern char cut_SwordSampleBank[];
-extern int cut_AttackerClickSampleBank;
-extern int cut_AttackerAttackSampleBank;
-extern int cut_AttackerOrderSampleBank;
-extern char cut_AttackerTauntSampleBank[];
-extern char cut_AttackerCombatType[];
-extern char cut_DefenderCombatType[];
-extern int cut_DefenderClickSampleBank;
-extern int cut_DefenderAttackSampleBank;
-extern int cut_DefenderOrderSampleBank;
-extern char cut_DefenderTauntSampleBank[];
 extern char g_9b4bc4[];
 extern char d3_CameraPanSpeedScale[];
 extern char cut_CameraUpdateEnabled[];
 extern char str_empty[];
 /* clang-format off */
+extern int cut_BombSampleBank;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* Release the client path/mode tables and reset the scene clock state. */

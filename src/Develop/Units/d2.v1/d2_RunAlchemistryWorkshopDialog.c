@@ -17,7 +17,6 @@ typedef struct {
 	char pad70[0x2f4 - 0x70];
 } Ctl;
 
-extern volatile int gm_GameTicks;
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

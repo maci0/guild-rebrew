@@ -6,7 +6,6 @@
 
 /* Compiler float/double pools and lighting constants. */
 extern float flt_1_0; /* 1.0f */
-extern float flt_0_0; /* 0.0f */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_neg_4_0;
 extern double dbl_neg_1023_0;

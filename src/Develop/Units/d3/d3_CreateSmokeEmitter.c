@@ -12,7 +12,6 @@ typedef struct {
 int* d3_CreateParticleSystem(int n, const char* name, Bytes4 f, int a, int b, void (*cb)(void));
 void d3_SetEffectPosition(int* s, float* pos);
 void d3_UpdateSmokeParticles(void);
-extern volatile int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 #if defined(REBREW_GOLD)

@@ -2,7 +2,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 extern char d3_SceneRootSentinel[];
-extern char* d3_SceneRootSentinelTail;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

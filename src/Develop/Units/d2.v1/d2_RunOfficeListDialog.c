@@ -42,7 +42,6 @@ void d2_SetFormVisibility(int, int);
 int main_RunFrameLoop(int, int);
 void d2_DestroyForm(int);
 
-extern char str_dollar_C[];
 extern char str_Z_s[];
 extern char gm_SlotTableKindView[];
 

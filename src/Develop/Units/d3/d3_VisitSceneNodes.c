@@ -1,6 +1,4 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char* d3_SceneRenderListHead;
-extern char* d3_ObjectListHead;
 extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];

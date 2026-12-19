@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/d3/d3_object.h"
 void main_RunGameLoop();
-extern char gm_EntitySlotTableEnd[];
 __declspec(dllimport) void __stdcall Sleep(unsigned long);
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
@@ -74,11 +73,6 @@ typedef struct ResetProto {
 	unsigned char kind;
 	unsigned char rest[0x24c];
 } ResetProto;
-extern int cut_PendingCutscenesReady;
-extern int main_ExitGameLoopFlag;
-extern char gm_RoundSkipPromptFlag;
-extern int nt_ClientSocket;
-extern int d2_SuppressOverlay;
 extern double dbl_2_5;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"

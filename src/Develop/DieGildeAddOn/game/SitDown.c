@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/ch_script.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
-extern char* evt_WaitingScriptTask;
 extern char* evt_CurrentScript;
 void evt_LogScriptError(char* g, int h, const char* msg);
 

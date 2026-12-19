@@ -4,8 +4,6 @@
 #include <string.h>
 /* clang-format on */
 
-extern double dbl_2_0;
-extern double dbl_0_01;
 extern void* gm_LookupEntityRecordById(unsigned int);
 extern int gm_HasActiveSpecialObject(void*, int);
 extern void* gm_StartFilteredEntitySearch(int, int, int);

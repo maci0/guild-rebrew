@@ -1,4 +1,3 @@
-extern float flt_0_0;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 

@@ -15,13 +15,10 @@ struct slot {
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
 
-extern unsigned char* he_ActiveActions[];
 /* clang-format off */
 #include "Develop/client_types.h"
 /* clang-format on */
 
-extern int he_MaxActiveEventIndex;
-extern int he_ActiveActionCount;
 
 void d2_CloseActionPopup(HE_ACTION*);
 

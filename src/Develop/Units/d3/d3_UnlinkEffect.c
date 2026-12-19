@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char* d3_SceneRenderListHead;
 extern int g_fb9598;
 
 /* ADDRESS: GOLD 0x004556d0 */

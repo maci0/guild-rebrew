@@ -14,8 +14,6 @@ struct log_428230 {
 	char text[0x80];
 };
 
-extern int evt_ScriptErrorCount;
-extern void* evt_ScriptErrorLog;
 
 int evt_FindDefinition(char*, const char*);
 void evt_LogScriptError(char*, int, const char*);

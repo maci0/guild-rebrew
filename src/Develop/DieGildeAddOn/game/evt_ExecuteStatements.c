@@ -32,7 +32,6 @@ struct stack_4291c0 {
 	struct frame_4291c0 f[1];
 };
 
-extern int evt_BraceDepth;
 
 void evt_LogScriptError(char* g, int h, const char* msg);
 void evt_RequestScriptExit(char* g);

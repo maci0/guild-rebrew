@@ -41,10 +41,6 @@ typedef struct {
 } SELECTION_ENTITY_SLOT;
 
 extern int sv_ClickedObjekt;
-extern int sv_SelectedInteriorItem;
-extern char sv_EntityGreyTintFlags[];
-extern int he_StreifeTargetGroup;
-extern unsigned short* sv_SelectedObjekt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_dummy_s[9];

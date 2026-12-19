@@ -9,7 +9,6 @@ extern int d3_CameraDragActive;
 
 extern double dbl_2_5;
 extern double dbl_neg_1_0;
-extern float flt_0_0;
 extern char io_TabKeyDown;
 extern float flt_0_0025;
 

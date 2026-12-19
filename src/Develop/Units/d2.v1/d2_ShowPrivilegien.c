@@ -41,7 +41,6 @@ extern char str_dollar_A[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern volatile int gm_GameTicks;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

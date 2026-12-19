@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/command/command.h"
+extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/sound/sound.h"
 #include <string.h>
 
-extern char io_LastKeyScancode;
 extern unsigned char msx_AudioVolumeSettings[];
 extern unsigned char g_766320[];
 extern int g_1441330;

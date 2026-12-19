@@ -5,11 +5,6 @@ int d3_ActiveScene = 17052352;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern volatile int gm_GameTicks;
-extern int ch_FootstepVoicesThisFrame;
-extern int ch_SkipUpdateFlag;
-extern char* ch_PathGridSceneCache;
-extern char* ch_RenderContextSceneCache;
 extern char tp_ch_PathGrid[];
 extern char str_sitzend_sitz_newnoise[];
 extern char str_stehen_stehen_newnoise[];

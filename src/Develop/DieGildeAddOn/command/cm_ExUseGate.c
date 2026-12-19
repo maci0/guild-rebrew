@@ -1,5 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/ch_character_record.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
@@ -7,7 +8,6 @@
 #include <string.h>
 extern char str_dummy_gate_ob_AUSSEN_RAUM[];
 extern char str_dummy_gate_ob_fmt_s[];
-extern char* lpObjektePROT;
 char* ch_FindCharacterByName(char*);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int, ...);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, ...);

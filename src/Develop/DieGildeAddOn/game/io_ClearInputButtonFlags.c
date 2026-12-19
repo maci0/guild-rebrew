@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int io_SwapMouseButtonsFlag;
 
 /* ADDRESS: GOLDDETL 0x004112d0 */
 void io_ClearInputButtonFlags(unsigned char mask)

@@ -2,7 +2,6 @@
 
 #include <string.h>
 extern int d3snd_VoiceQueuePaused;
-extern volatile int gm_GameTicks;
 extern int d3snd_FanfareActive;
 extern unsigned int d3snd_VoiceQueueLastTick;
 

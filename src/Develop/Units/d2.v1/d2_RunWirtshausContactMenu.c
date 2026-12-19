@@ -31,7 +31,6 @@ extern char* g_14ab4ec;
 extern char* g_14ab54c;
 extern char* g_14ab5cc;
 extern char* sv_ClickedObjekt;
-extern int main_DebugHotkeysEnabled;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */

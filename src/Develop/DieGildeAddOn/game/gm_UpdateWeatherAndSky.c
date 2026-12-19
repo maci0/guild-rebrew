@@ -37,12 +37,7 @@ typedef struct {
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 
-extern char gm_TownTable[];
-extern int gm_TownWeatherChance;
 extern int gm_SnowProbability;
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
-extern int d3_SkyLayers[6];
 extern int g_7e4468;
 extern int g_7e446c;
 extern int d3_LastDaylightTimelinePos;

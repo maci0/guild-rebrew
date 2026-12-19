@@ -1161,8 +1161,6 @@ typedef struct Msg {
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
-extern char* gm_RichterKatholisch;
-extern char* gm_RichterEvangelisch;
 
 void gm_AddTime(GAME_TIMESTAMP*, int, int, int);
 void cm_EnqueueStagedPacket(Msg*);

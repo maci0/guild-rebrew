@@ -10,9 +10,8 @@ typedef struct Spin {
 } Spin;
 /* SIZE 0x130 */
 
-extern int tp_d2_SelectedControl;
-extern int io_LeftButtonDragLock;
 /* clang-format off */
+extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_ActiveDragState;

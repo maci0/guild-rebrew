@@ -30,12 +30,11 @@ typedef struct {
 #pragma pack(pop)
 
 /* clang-format off */
+extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/command/command.h"
 /* clang-format on */
-extern int gm_TradeRouteInitGateFlag;
 
-extern unsigned char gm_PlayerCount;
 
 void gm_InitCityOfficialsAndCitizens(int);
 Player* gm_GetGuildHall(int);

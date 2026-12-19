@@ -9,9 +9,9 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern unsigned char* lpGebaeudeINST;
 extern unsigned short* gm_CityEntity;
 extern pos14_7f4c00 gm_GameTime;
+extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 

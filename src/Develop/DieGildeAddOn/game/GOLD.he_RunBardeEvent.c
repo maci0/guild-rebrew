@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/evt_script_record.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 extern char str_empty[];
-extern char str_fmt_i[];
 
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"

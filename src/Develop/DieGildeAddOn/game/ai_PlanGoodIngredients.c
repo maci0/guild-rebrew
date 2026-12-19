@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/production_goods.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 
-extern int gm_ItemSupplierCount;
 
 int ai_PlanGoodIngredients(char* actor, int* goodsPlan);
 

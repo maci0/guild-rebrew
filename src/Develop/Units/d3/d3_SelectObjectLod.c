@@ -7,7 +7,6 @@
 
 #include <math.h>
 #include <stdlib.h>
-extern float flt_0_0;
 extern float d3_InvViewportZFar;
 
 #if defined(REBREW_GOLD)

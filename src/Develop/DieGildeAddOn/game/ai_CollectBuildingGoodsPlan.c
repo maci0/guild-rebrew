@@ -34,8 +34,8 @@ typedef struct Lvl {
 } Lvl;
 #pragma pack(pop)
 
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* lpObjektePROT;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char* lpGebaeudePROT;
 extern float flt_7_5;
 

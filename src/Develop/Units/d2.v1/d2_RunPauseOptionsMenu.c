@@ -7,7 +7,6 @@
 #include <string.h>
 extern char str_menu_options[13];
 
-extern char main_PauseMenuOpen;
 extern int g_14ac498;
 extern int g_14ac49c;
 extern int g_14ac4a0;

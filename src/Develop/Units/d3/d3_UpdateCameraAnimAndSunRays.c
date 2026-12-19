@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_camera.h"
 /* clang-format on */
-extern char* SonnenstrahlenObjekt;
 #ifdef REBREW_GOLD
 #define OBJ_SND_OFF 0x208
 #else

@@ -3,9 +3,6 @@
 extern char gm_GameTime[];
 extern unsigned char d3_GfxDetails;
 extern volatile unsigned int gm_GameTicks;
-extern unsigned int gm_AmbientAnimalSpawnTick;
-extern int gm_ActiveAmbientAnimalCount;
-extern int gm_AmbientAnimalRetireCursor;
 
 int gm_GetSeason(char*);
 void d3_SelectSceneContext(int, int);

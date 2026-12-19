@@ -3,7 +3,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-extern float flt_0_0;
 
 /* ADDRESS: GOLDDETL 0x004f6910 */
 float gm_GetTypeWageBase(unsigned char* p, int k, int a, int b)

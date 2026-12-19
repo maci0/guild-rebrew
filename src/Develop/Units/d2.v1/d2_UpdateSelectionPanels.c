@@ -24,7 +24,6 @@ extern int* d2_SelectedItem;
 extern char* d3_FocusedEntityObject;
 extern int d2_SelectedEntityUiFlags;
 extern int d2_ScratchEntityUiFlags;
-extern char sv_SelectionGuardFlag;
 extern char str_empty[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 void* gm_QueryEntities(int, int, int, ...);

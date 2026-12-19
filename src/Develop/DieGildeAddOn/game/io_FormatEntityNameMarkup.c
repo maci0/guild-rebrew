@@ -1,8 +1,8 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+extern char* txt_TextEntries[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOnServer/server_internal.h"
 extern char str_empty[];
-extern char* txt_TextEntries[];
 extern char* gm_CityEntity;
 
 #include <string.h>

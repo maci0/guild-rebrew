@@ -1,9 +1,6 @@
 extern char g_14aad40[];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned int d2_SelectionDialogActiveTab;
-extern int d2_CurrentElementId;
-extern int io_RightButtonReleased;
-extern int io_MiddleButtonHeld;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern volatile unsigned int gm_GameTicks;
 #include "Develop/DieGildeAddOn/game/entity_record.h"

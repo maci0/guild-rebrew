@@ -7,10 +7,8 @@ typedef D3_OBJECT_VIEW_TL SCENE_OBJECT_VIEW;
 #endif
 
 extern int sv_ClickedObjekt;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short* cut_CombatDefenderEntity;
-extern int cut_AttackerClickSampleBank;
-extern int cut_DefenderClickSampleBank;
+#include "Develop/DieGildeAddOn/game/game_data.h"
 
 int gm_GetEntityControlMask(int, char*);
 int* d3snd_QueueSound(int, int, char*, int, int);

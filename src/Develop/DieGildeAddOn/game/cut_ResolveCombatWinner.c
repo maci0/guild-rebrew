@@ -1,5 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
+extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
@@ -21,8 +22,6 @@ typedef struct CUTSCENE_ENTITY_SLOT {
 	char pad8[0x24];
 } CUTSCENE_ENTITY_SLOT; /* SIZE 0x2c */
 
-extern unsigned short* cut_CombatAttackerEntity; /* 0x772e98, entity pointer */
-extern unsigned short* cut_CombatDefenderEntity; /* 0x772e9c, entity pointer */
 extern char* d3_CombatFlagObjects[];             /* 0x9b9e40, object pointer table */
 
 int gm_LookupEntityRecordIn32SlotTable(int search_id);

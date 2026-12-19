@@ -1,9 +1,9 @@
 /* Draws one minimap/office slot: resolves the slot record from the global
  * table, picks the frame colour, draws the glyph runs and finally the label. */
 
+extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int tp_d2_SelectedControl;
 
 typedef struct Glyph {
 	unsigned short id;

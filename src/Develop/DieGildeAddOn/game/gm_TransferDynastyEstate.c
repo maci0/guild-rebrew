@@ -1,11 +1,11 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 
 #include <string.h>
 extern char* gm_CityEntity;
-extern char* lpObjektePROT;
 extern unsigned char* g_entity_ptr;
 
 extern void* gm_LookupEntityRecordById(int id);

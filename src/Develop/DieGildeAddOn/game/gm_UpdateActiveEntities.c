@@ -4,7 +4,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int gm_QueuedCommandCount;
 #pragma pack(2)
 typedef struct {
 	unsigned char kind;

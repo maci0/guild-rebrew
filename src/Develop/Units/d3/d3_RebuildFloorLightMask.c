@@ -6,7 +6,6 @@
 #include <math.h>
 #include <string.h>
 extern float d3_UnitAxisVectors[3];
-extern float flt_0_0;
 extern float flt_1;
 
 void d3_TransformDirection(char* node, float* input, float* output);

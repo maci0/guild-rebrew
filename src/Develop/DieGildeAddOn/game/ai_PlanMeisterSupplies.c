@@ -4,9 +4,6 @@
 #include "Develop/DieGildeAddOn/game/goods_plan.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #define MAX(a, b) ((a) < (b) ? (b) : (a))
-extern int ai_ArmorGoodsIds[];
-extern int ai_WeaponGoodsIds[];
-extern int gm_ItemSupplierCount;
 
 OBJECT_INSTANCE* gm_QueryEntities(void* id, int arg_count, int filter_kind, int filter_word_2);
 

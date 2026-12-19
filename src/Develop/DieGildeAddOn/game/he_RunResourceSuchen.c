@@ -1,11 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
+extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 extern char gm_GameTime[];
-extern char* lpObjektePROT;
-extern unsigned short gm_CollectedTradeItemCount;
-extern int gm_CollectedTradeItemIds[];
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 unsigned short gm_RandomMod(unsigned short);
 int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
