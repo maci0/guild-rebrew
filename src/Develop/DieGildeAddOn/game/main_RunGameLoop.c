@@ -15,7 +15,6 @@ __declspec(dllimport) void* __stdcall GetProcAddress(void*, const char*);
 __declspec(dllimport) int __stdcall FreeLibrary(void*);
 
 extern unsigned char gm_ClientModeFlags;    /* 0x007747b0 */
-extern int nt_ServerDllHandle;              /* 0x007e2500 */
 extern int main_LoopFlags;                  /* 0x007e46ac */
 extern char* g_14ac5cc;                     /* 0x014ac5cc */
 extern char* g_14ac5d0;                     /* 0x014ac5d0 */
@@ -60,7 +59,6 @@ extern int ai_SysMessageRoundFlag;                    /* 0x00fb5744 */
 extern int cm_SessionQuitEntityId;                    /* 0x0068a9dc */
 extern int d2_LoadingScreenFormId;                    /* 0x007e1d40 */
 
-extern char nt_ServerDllPath[];                  /* 0x007e1be0 */
 extern char str_misc_Messagebox_NONE_PERGA[];    /* 0x0068d714 */
 extern char str_Init[];                          /* 0x006a44f4 */
 extern char nt_LocalSessionInfo[];               /* 0x007e2520 */
@@ -80,7 +78,6 @@ extern char str_empty[];                         /* 0x006b5c60 */
 extern char str_player_left_terminated[];        /* 0x006a4420 */
 extern char str_network_error_terminated[];      /* 0x006a43d0 */
 extern char g_7e254a[];                          /* 0x007e254a */
-extern char ls_NetworkSavePath[];                /* 0x007e21a0 */
 extern char nt_IniHostName[];                    /* 0x007e2000 */
 extern char str_AUTOSAVE[];                      /* 0x006a33dc */
 extern char gm_GameTime[];                       /* 0x007f4c00 */

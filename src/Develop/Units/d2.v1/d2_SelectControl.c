@@ -186,7 +186,6 @@ typedef struct Slot0474cf0 {
 	char pad44[0x2b0];
 } Slot0474cf0;
 
-extern int tp_d2_SelectedControl;
 extern char* d2_Controls;
 extern int d2_ComboCycleIndex;
 extern int d2_EditCursorPosX;
@@ -256,8 +255,11 @@ void d2_SelectControl(int slot)
 		SELECT_TEXT_X = SELECT_MEASURE(p->text, p->font) + SELECT_CURRENT->x;
 		SELECT_TEXT_Y = SELECT_CURRENT->y;
 		if (SELECT_CURSOR_SLOT == -1) {
-			SELECT_CURSOR_SLOT =
-				SELECT_CREATE((short) SELECT_TEXT_X, (short) (SELECT_TEXT_Y - SELECT_CURSOR_OFFSET), SELECT_CURSOR_IMAGE);
+			SELECT_CURSOR_SLOT = SELECT_CREATE(
+				(short) SELECT_TEXT_X,
+				(short) (SELECT_TEXT_Y - SELECT_CURSOR_OFFSET),
+				SELECT_CURSOR_IMAGE
+			);
 			return;
 		}
 		SELECT_MOVE(SELECT_TEXT_X, SELECT_TEXT_Y - SELECT_CURSOR_OFFSET, SELECT_CURSOR_SLOT);

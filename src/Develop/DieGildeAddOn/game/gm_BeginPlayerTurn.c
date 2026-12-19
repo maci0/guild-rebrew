@@ -148,7 +148,6 @@ int gm_NextEntityQueryMatch(void);
 int gm_IsLocalSimEntity(void*);
 void ch_SetVisible(int, int);
 void* gm_FindNextFilteredEntity(void);
-int gm_GetBuildingTypeCategory(int);
 int ai_IsEntityTurnActive(void*);
 unsigned short gm_RandomMod(int);
 int gm_GetEntityMood(void*);

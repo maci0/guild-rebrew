@@ -31,7 +31,6 @@ int d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*) 0x62be34)
 #define ZUNFT_ERROR ((int) txt_TextEntries[5766])

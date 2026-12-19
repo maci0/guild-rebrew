@@ -40,19 +40,8 @@ typedef struct {
 extern int gm_SnowProbability;
 extern int g_7e4468;
 extern int g_7e446c;
-extern int d3_LastDaylightTimelinePos;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern char d3_DaylightLampStage;
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern float d3_SkyLayer0ParamU;
-extern float d3_SkyLayer0ParamV;
-extern float d3_SkyLayer0ParamBlend;
-extern float d3_SkyLayer1ParamU;
-extern float d3_SkyLayer1ParamV;
-extern float d3_SkyLayer1ParamBlend;
-extern float d3_SkyLayer2ParamU;
-extern float d3_SkyLayer2ParamV;
-extern float d3_SkyLayer2ParamBlend;
 
 void gm_PackGameTime(int*, char*);
 unsigned short gm_RandomMod(int);

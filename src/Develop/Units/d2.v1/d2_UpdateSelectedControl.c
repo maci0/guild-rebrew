@@ -75,14 +75,11 @@ extern int io_RightButtonReleased;
 #define ACTIVE_REPEAT (io_LeftButtonPressed)
 #define ACTIVE_RELEASE (io_RightButtonReleased)
 #else
-extern void d2_ClearSelectedControl(void);
 extern void d2_DestroyElement(int a);
 extern void d2_PositionControl(int x, int y, int slot);
 extern int d2_CreateElement(short a, short b, int c);
-extern int d2_UpdateSelectedControlDrag(void);
 extern void d2_SetFieldTextId(int a, int b);
 extern void d2_SetMouseTooltip(void* p);
-extern int d2_GetValueStep(char* p);
 extern void io_ClearInputButtonFlags(int a);
 extern int d2_MeasureTextWidth(void* p, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -94,7 +91,6 @@ extern int d2_EditCursorPosX;
 extern int d2_EditCursorPosY;
 extern int d2_ActiveControlMaxLen;
 extern int d2_ActiveControlIdleState;
-extern int io_LeftButtonDragLock;
 extern int d2_ExtraSymbolsResourceId;
 extern int d2_TextCaretElementId;
 extern int d2_ActiveButtonLatch;

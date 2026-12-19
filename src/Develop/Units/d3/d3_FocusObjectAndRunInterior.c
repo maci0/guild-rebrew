@@ -8,7 +8,6 @@ extern int main_BaseFrameLoopDepth;
 extern float d3_SavedCameraPosY;
 extern float d3_CameraTargetRotY;
 extern int evt_ActiveContextId;
-extern int d3_CameraAnimDuration;
 extern double g_dbl_665fb8;
 
 void d3_SetObjectVisible(char* object, int flag);

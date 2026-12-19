@@ -24,7 +24,6 @@ void d3_SetNodePosition(char*, struct vec3*);
 void d3_SetObjectRotation(char*, float*);
 void d3_SetSubtreeVisible(char*, int);
 #if defined(REBREW_GOLD)
-void d3_UpdateObjectHierarchyLighting(char*);
 #endif
 void d3_UpdateBuildStageMeshes(char*);
 

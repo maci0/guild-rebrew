@@ -205,9 +205,7 @@ struct frame_427280 {
 };
 /* SIZE 0xb0 */
 
-
 int evt_EvaluateExpression(int a);
-int evt_SeekSemicolon(void);
 
 #define FRAME_427280 (*(struct frame_427280**) (evt_CurrentScript + 0xc28))
 #define LEX_427280 ((((EVT_SCRIPT_RECORD*) (evt_CurrentScript))->skript_text_zeiger.s32))

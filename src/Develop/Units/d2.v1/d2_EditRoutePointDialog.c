@@ -38,7 +38,6 @@ int d2_CreateRouteWareSlot(unsigned short*, int, int, int, int, int, int, int*);
 void d2_DestroyElementTriple(int*);
 void d2_ResetElementTriple(char*);
 int m_UnlinkAndFreeNode(char*);
-int rt_CountRoutePoints(char*);
 void d2_ResetRouteRadioGroup(void);
 void d2_BuildRadioGroupFromSlots(void);
 void d2_AddRoutePointMarker(int*, char*, int, int);
@@ -48,9 +47,6 @@ unsigned int d2_ChooseRoutingGood(char*, int, unsigned int);
 void d2_ClearRoutePointSlot(int);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-int d2_GetWindowChildByIndex(int, int);
-void d2_SetFormVisible(int, int);
-void d2_ClearRouteMarkerSlot(int);
 #define POINT_FORM_WINDOW d2_GetWindowChildByIndex
 #define POINT_VISIBILITY d2_SetFormVisible
 #define POINT_CLEAR_SLOT d2_ClearRouteMarkerSlot

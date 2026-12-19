@@ -84,7 +84,6 @@ extern void* cut_ActiveBattleContext;
 extern char cut_ParticipantSlots[];
 extern int d2_SharedTempX;
 extern int d2_SharedTempY;
-extern unsigned short* cut_CombatDefenderEntity;
 extern char str_dummy_sp_OFF_WARENSAVE[23];
 extern char str_dummy_sp_DEF_WARENSAVE[23];
 extern int gm_TaskProgressCounter;

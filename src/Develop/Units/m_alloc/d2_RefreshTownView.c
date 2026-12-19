@@ -34,9 +34,6 @@ extern unsigned char main_ResolutionIndex;
 extern unsigned char io_OptPanelHelp;
 extern unsigned char gm_ActiveTownIndex;
 extern char str_empty[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int d2_HudFamilyTreeButtonId;
 extern int d2_HudRankingButtonId;
 extern int d2_HudCityStatsButtonId;
@@ -59,9 +56,6 @@ extern int d2_HudTreasuryCitySlot;
 extern int d2_PendingTradeCartCostDelta;
 extern int d2_EventBarExpanded;
 extern int sv_ActiveSceneDialogId;
-extern int d2_CurrentElementId;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentWindowId;
 extern int d2_LastTextWidth;
 extern int d2_ActionPopupFormId;
 extern int d3_ActiveCamera;

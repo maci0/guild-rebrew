@@ -1,13 +1,8 @@
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_RasterVertexX[];
-extern int d3_RasterVertexY[];
-extern int d3_RasterVertexZ[];
 #ifdef REBREW_GOLD
 #define STEP_X (*(int*) 0xfc2de4)
 #define STEP_Z (*(int*) 0xfc2dd0)
 #else
-extern int d3_RasterLeftZStep;
-extern int d3_RasterLeftXStep;
 #define STEP_X d3_RasterLeftXStep
 #define STEP_Z d3_RasterLeftZStep
 #endif

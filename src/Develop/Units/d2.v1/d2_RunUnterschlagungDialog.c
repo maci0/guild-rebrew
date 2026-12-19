@@ -5,7 +5,6 @@
 typedef unsigned char u8;
 typedef unsigned short u16;
 
-extern int d2_DialogButtonAction;
 extern float flt_0_005;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"

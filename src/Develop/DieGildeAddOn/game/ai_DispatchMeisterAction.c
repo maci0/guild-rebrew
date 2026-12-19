@@ -3,8 +3,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern unsigned char g_entity_base[];
-
 extern pos14_7f4c00 gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;

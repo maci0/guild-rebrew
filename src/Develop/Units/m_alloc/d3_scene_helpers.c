@@ -8,8 +8,6 @@
 
 typedef int (*D3_EVENT_HANDLER_FN)(char*, int, char*);
 
-extern int d3e_EventHandlerResolver;
-
 #ifdef REBREW_GOLD
 int vfs_ReadDword(void* a, void* b);
 #else

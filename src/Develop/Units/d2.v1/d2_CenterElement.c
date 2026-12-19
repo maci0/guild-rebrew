@@ -21,9 +21,6 @@ typedef struct D2_CENTER_ELEMENT_SLOT {
 /* SIZE 0x2f4 */
 
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-#ifndef REBREW_GOLD
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */

@@ -22,9 +22,6 @@ typedef struct {
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/Units/d2.v1/d2_win.h"

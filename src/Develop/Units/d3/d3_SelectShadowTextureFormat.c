@@ -3,16 +3,11 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* clang-format on */
-extern int d3_RenderPixelFormat;
 extern int d3_ShadowSupermapDepth, d3_ShadowTextureFormat;
 /* Chooses a display mode through the device vtable, stores the accepted mode
    and the flag bytes, then lets d3_AllocShadowTextures build the surfaces. */
 
 extern unsigned int d3_MaxTextureWidth, d3_ShadowMaxTextureSize;
-extern unsigned char d3_ShadowRenderEnabled;
-extern void* d3_Direct3D8;
-extern unsigned char d3_ShadowFormatHasAlpha;
-extern char d3_ShadowFormatSupported;
 
 #define SET_MODE(f)                                                                                                    \
 	(*(int(__stdcall**)(int, int, int, int, int, int, int))(*(int*) d3_Direct3D8 + 0x28))(                             \

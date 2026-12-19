@@ -57,7 +57,6 @@ char str_dollar_C[] = "$C";
 extern volatile int gm_GameTicks;
 extern int gm_TargetPersonTypeMask;
 extern int gm_TargetPersonFilter;
-extern char str_dollar_C[];
 
 unsigned short* gm_QueryEntities(int container, int count, int arg, int arg2);
 char* cm_GetCommandResult(int rc);
@@ -91,8 +90,6 @@ int gm_RandomMod(unsigned short range);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void d2_UpdateWindowSpriteBounds(int);
-void d2_SetElementEnabledVisibility(int, int);
 #define SERMON_FORM ((char*) 0x62bf4c)
 #define SERMON_BOUNDS d2_UpdateWindowSpriteBounds
 #define SERMON_ENABLED d2_SetElementEnabledVisibility

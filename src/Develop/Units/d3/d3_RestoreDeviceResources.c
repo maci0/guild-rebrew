@@ -37,7 +37,6 @@ struct Device {
 	DeviceVtbl* vtbl;
 };
 
-extern void* d3_OverlayFont;
 long __stdcall D3DXCreateFont(Device* dev, HFONT font, Font** out);
 
 /* ADDRESS: GOLDDETL 0x004196e0 */

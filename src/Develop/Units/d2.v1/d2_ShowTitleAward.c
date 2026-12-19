@@ -16,11 +16,9 @@ extern char d2_UiActionModalActive;
 extern int tp_d2_ActiveHudSlot;
 
 int d2_CreateActionPopupSlot(char*, short, short, char*, int);
-void d2_CloseActionPopup(char*);
 void he_FreeAction(char*);
 char* gm_LookupEntityRecordById(int);
 int* d3snd_QueueSound(int, int, char*, int, int);
-void d2_CenterTopLevelWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int gm_CompareGameTime(void* first_time, void* second_time);

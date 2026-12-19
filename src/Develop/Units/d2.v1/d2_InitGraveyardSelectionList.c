@@ -30,9 +30,6 @@ struct seldlg {
 	int sel;
 };
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int d2_GraveSlotIconIds[4];
 extern int d2_GraveSlotObjektIds[4];
 /* clang-format off */

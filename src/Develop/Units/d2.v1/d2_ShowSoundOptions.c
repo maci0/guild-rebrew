@@ -4,7 +4,6 @@
 extern char s_6ad2f8[];
 extern char s_6ad2e8[];
 extern unsigned char msx_AudioVolumeSettings[4];
-extern unsigned char msx_AudioExtraSettings[4];
 extern char io_LastKeyScancode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
@@ -29,7 +28,6 @@ void d2_SetValueGaugeStepLabels(int slot, int labelCount, int label1, int label2
 void d2_CreateButtonRow(int, int, int*, int, ...);
 int main_RunFrameLoop(void*, int);
 int d2_GetControlValue(int);
-void SetMasterVolume(int);
 int sb_PlayVoice(char*, char*, int, int, int, int, int);
 void d2_DestroyForm(int);
 

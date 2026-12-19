@@ -13,7 +13,6 @@ extern char* sv_HoveredBuilding;
 extern char* sv_HoveredCharacter;
 extern int sv_SelectedInteriorItem;
 extern unsigned short* sv_HoveredInteriorItem;
-extern char* d3_FocusedEntityObject;
 extern char* d2_VisitedBuilding;
 extern char* d2_InteriorBuilding;
 extern char* sv_SelectedBuilding;
@@ -30,10 +29,6 @@ extern char* d2_SelectedItem;
 extern char* d2_SelectedBuilding;
 extern int io_LeftButtonClicked;
 extern short io_ActiveCursorX;
-extern int d3_ViewportLeft_2;
-extern int d3_ViewportRight_2;
-extern int d3_ViewportTop_2;
-extern int d3_ViewportBottom_2;
 extern int sv_ActiveSceneDialogId;
 extern char* lpObjektePROT;
 extern char* sv_SelectedCharacter;
@@ -45,7 +40,6 @@ extern int g_6b5c48;
 /* clang-format on */
 extern char s_6a3004[];
 extern char s_6a301c[];
-extern int d3_CameraAnimDuration;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */

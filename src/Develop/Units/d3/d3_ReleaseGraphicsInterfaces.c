@@ -16,8 +16,6 @@ struct D3DComObject {
 	struct D3DComObjectVtbl* vtbl;
 };
 
-extern void* d3_OverlayFont;
-extern void* d3_Direct3D8;
 extern unsigned long d3_LastReleaseRefCount;
 
 /* Releases the Direct3D sprite, device and interface objects. */

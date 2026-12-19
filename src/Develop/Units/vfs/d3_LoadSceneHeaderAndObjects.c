@@ -21,7 +21,6 @@ typedef struct {
 } Slot;
 
 extern VECTOR3 d3_SceneLightingVec;
-extern char d3_CurrentLightingPreset[];
 
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int vfs_ReadDwordTL(void* stream, void* dst);

@@ -1,7 +1,7 @@
 #if defined(REBREW_GOLD)
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d2.v1/d2_training_rows.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -22,7 +22,7 @@ typedef struct D2_CONTROL_TL {
 	char pad50[0x1c0 - 0x50];
 	int flags_1d0;
 	char pad1c4[0x2e8 - 0x1c4];
-	void *associated_object;
+	void* associated_object;
 } D2_CONTROL_TL;
 
 void d2_SetForm(int, int);
@@ -30,16 +30,12 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int io_AppendText(char*, ...);
 int d2_AddWindowField(int, int, int, int, int);
 int d2_GetControlValue(int);
-void d2_DestroyGuiElement(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 void d2_AssignElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
-float gm_GetEntityHealthRatio(char*);
-void d2_DrawSegmentedBar(int, int, int, int);
-void d2_SetElementValue(int, ...);
 /* ADDRESS: GOLD 0x005bafa0 */
 unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {

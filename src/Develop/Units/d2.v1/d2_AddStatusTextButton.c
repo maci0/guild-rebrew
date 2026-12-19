@@ -33,18 +33,12 @@ int main_RunFrameLoop(int, unsigned int);
 char d3_SelectSceneContext(int, char);
 void d3_ClearScene(void);
 void ReportClientMessage(const char*);
-void d2_DrawSpritesWithSurfaceRestore(int);
 int d2_LoadForm(short, short, char*);
 int d2_SetForm(int, int);
-void msx_SetAudioFadeDuration(int);
 void d2_UpdateRadioGroup(int);
-void d2_ApplyElementEnabled(int, int);
 void gm_ResetHistoricalCursors(void);
-int d2_OpenFileSelector(int, int, int, int, int, char*);
 void main_LoadCitySelectionScene(char*, int);
 void d2_ShowCreditsScreen(void);
-void d2_ClearRadioGroup(int);
-void d2_FreeWindowSlot(int);
 int main_GetLanguageId(void);
 void d3_SetViewportProjectionParams(float, float, int, int, int, int, int, int, int);
 void d2_CenterForm(int, int);
@@ -205,13 +199,35 @@ void main_Menue(void)
 	if (*(int*) 0x6f245c == 0) {
 		menu_button_ids[9] = d2_AddStatusTextButton(5, (int) txt_TextEntries[7263], menu_window_id);
 		menu_button_ids[1] = d2_AddStatusTextButton(6, (int) txt_TextEntries[7264], menu_window_id);
-		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(9, menu_button_ids[4], menu_button_ids[7], menu_button_ids[10], menu_button_ids[3], menu_button_ids[8], menu_button_ids[9], menu_button_ids[1], menu_button_ids[11], menu_button_ids[6]);
+		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
+			9,
+			menu_button_ids[4],
+			menu_button_ids[7],
+			menu_button_ids[10],
+			menu_button_ids[3],
+			menu_button_ids[8],
+			menu_button_ids[9],
+			menu_button_ids[1],
+			menu_button_ids[11],
+			menu_button_ids[6]
+		);
 	}
 	else {
 		menu_button_ids[2] = d2_AddStatusTextButton(4, (int) "Create Save with INI", menu_window_id);
 		menu_button_ids[5] = d2_AddStatusTextButton(5, (int) "Create Save for Network", menu_window_id);
 		menu_button_ids[0] = d2_AddStatusTextButton(6, (int) "Check Textfile", menu_window_id);
-		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(9, menu_button_ids[4], menu_button_ids[7], menu_button_ids[10], menu_button_ids[3], menu_button_ids[8], menu_button_ids[2], menu_button_ids[5], menu_button_ids[11], menu_button_ids[6]);
+		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
+			9,
+			menu_button_ids[4],
+			menu_button_ids[7],
+			menu_button_ids[10],
+			menu_button_ids[3],
+			menu_button_ids[8],
+			menu_button_ids[2],
+			menu_button_ids[5],
+			menu_button_ids[11],
+			menu_button_ids[6]
+		);
 	}
 	if (msx_MusicEnabled != 0) {
 		switch (rand() % 3) {
@@ -283,7 +299,14 @@ void main_Menue(void)
 						selected_single_player_ini
 					)) {
 					sprintf(single_player_ini_path, str_s_s_2, main_GfxPath, selected_single_player_ini);
-					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, city_names[0], 0x60, single_player_ini_path);
+					read_profile(
+						str_A_ALLGEMEIN,
+						str_Stadtname,
+						str_Unknown,
+						city_names[0],
+						0x60,
+						single_player_ini_path
+					);
 					main_LoadCitySelectionScene(city_names[0], 0);
 				}
 				goto reenable_menu_window;
@@ -299,14 +322,7 @@ void main_Menue(void)
 						selected_network_ini
 					)) {
 					sprintf(network_ini_path, str_s_s_2, main_GfxPath, selected_network_ini);
-					read_profile(
-						str_A_ALLGEMEIN,
-						str_Stadtname,
-						str_Unknown,
-						city_names[1],
-						0x60,
-						network_ini_path
-					);
+					read_profile(str_A_ALLGEMEIN, str_Stadtname, str_Unknown, city_names[1], 0x60, network_ini_path);
 					main_LoadCitySelectionScene(city_names[1], 1);
 				}
 				d2_ApplyElementEnabled(menu_window_id, 1);
@@ -609,8 +625,10 @@ void main_Menue(void)
 	menu_button_ids[MENU_BUTTON_CREDITS] = d2_AddMainMenuButton(7, (int) txt_TextEntries[7269], menu_window_id);
 	menu_button_ids[MENU_BUTTON_QUIT] = d2_AddMainMenuButton(8, (int) txt_TextEntries[7270], menu_window_id);
 	if (*(int*) MENU_SAVE_TOOL_MODE == 0) {
-		menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS] = d2_AddMainMenuButton(5, (int) txt_TextEntries[7263], menu_window_id);
-		menu_button_ids[MENU_BUTTON_SOUND_OPTIONS] = d2_AddMainMenuButton(6, (int) txt_TextEntries[7264], menu_window_id);
+		menu_button_ids[MENU_BUTTON_GRAPHICS_OPTIONS] =
+			d2_AddMainMenuButton(5, (int) txt_TextEntries[7263], menu_window_id);
+		menu_button_ids[MENU_BUTTON_SOUND_OPTIONS] =
+			d2_AddMainMenuButton(6, (int) txt_TextEntries[7264], menu_window_id);
 		setup_bytes_or_radio_group_id = d2_CreateRadioGroup(
 			9,
 			menu_button_ids[MENU_BUTTON_NEW_GAME],

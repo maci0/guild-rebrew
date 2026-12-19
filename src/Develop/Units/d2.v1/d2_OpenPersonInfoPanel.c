@@ -20,9 +20,6 @@ extern int g_14b5f10;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/client_types.h"
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char str_panel_infopanel_personen[];
 extern char str_s_i_pct[];
 

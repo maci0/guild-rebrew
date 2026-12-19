@@ -12,9 +12,7 @@ extern int d2_DialogButtonAction, d2_DirtyMaxX, d2_DirtyMaxY, d2_DirtyMinX, d2_D
 	d3_CurrentContextIndex, d3_ActiveCamera, d3_ActiveSky, d2_ScreenSurface, d2_DialogCloseRequested,
 	d2_InsideBuildingActive, main_LoopFlags;
 extern int d2_ActiveCannonUiState[8];
-extern char d2_KanoneHitTable[];
 extern char* d3_CurrentFloor;
-extern char d2_HoverTextBuffer[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern float d3_ProjectionDist;
 extern float d3_ViewportZFar;

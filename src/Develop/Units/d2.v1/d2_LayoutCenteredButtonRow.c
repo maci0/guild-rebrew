@@ -5,9 +5,6 @@
 #include <string.h>
 
 extern Win_1015f40 d2_Windows[0x60];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 
 int d2_MeasureTextWidth(char* s, int font);
 int d2_AddWindowTextButton(int x, int y, int resource_id, int text, int window_id);

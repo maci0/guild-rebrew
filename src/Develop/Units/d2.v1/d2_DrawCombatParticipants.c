@@ -19,9 +19,6 @@ extern char* d2_CurrentWindow;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char str_empty[];
 
 char* gm_LookupEntityRecordIn32SlotTable(int);

@@ -3,7 +3,6 @@
 #include "Develop/Units/m_alloc/m_alloc.h"
 typedef int (*SCENE_EVENT_HANDLER)(char*, int, char*);
 
-extern int d3e_EventHandlerResolver;
 #ifdef REBREW_GOLD
 int vfs_ReadDword(void* stream, void* dst);
 #else

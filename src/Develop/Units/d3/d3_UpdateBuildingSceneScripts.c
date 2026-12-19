@@ -8,7 +8,6 @@
 #include "../../DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 #ifdef REBREW_GOLD
-extern volatile int gm_GameTicks;
 extern char* lpObjektePROT;
 #endif
 typedef struct JobProto {

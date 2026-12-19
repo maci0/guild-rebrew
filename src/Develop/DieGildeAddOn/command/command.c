@@ -5,7 +5,6 @@
 #include "../game/he_action.h"
 #include "../game/he_action_record.h"
 #include "client_packet_queue.h"
-extern char* gm_CityEntity;
 #endif
 extern const float g_const_0_0;
 extern int gm_NextObjectId;
@@ -2280,8 +2279,6 @@ __declspec(dllimport) unsigned long __stdcall timeGetTime(void);
 
 #include "../auxillary/plant.h"
 
-extern int plt_NextDynamicMapEntryId;
-
 #ifdef __clang__
 #pragma clang diagnostic push
 #pragma clang diagnostic ignored "-Wint-to-pointer-cast"
@@ -3365,7 +3362,6 @@ int cm_ExChangePlayerIdentity(int cmd, char* result)
 #endif
 
 #if !defined(REBREW_SERVER)
-int gm_LookupEntityRecordById(int h);
 int gv_FindEntityGraveyardSlot(int h, char** obj, int** val);
 unsigned char gm_GetEntitySlotIndex(int a, int* b);
 void gv_RequestAddCandidateToOfficePool(int h, char* obj, int v, int flag);
@@ -3979,7 +3975,6 @@ write_sale_result:
 	}
 	return 0;
 #else
-	extern unsigned char gm_ActiveTownIndex;
 	extern int nt_ClientSocket;
 	extern int gm_NextEntityId;
 	extern unsigned short gm_LocalPlayerSlot;
@@ -5614,19 +5609,14 @@ typedef struct {
 	unsigned short hour;
 } Stamp;
 #pragma pack()
-void gm_AdvanceGameClock(void);
 int tb_IsCallbackPaused(void* fn);
 int tb_SetCallbackPaused(void* fn, int flag);
 void d3_SelectSceneContext(int a, int b);
 void d3sm_Rebuild(int a, int b);
-void amt_SetSpecialOfficeIndex(int v);
-void gm_SetFirstMissionJob(int a, int b);
 unsigned short* gm_QueryEntities(int, int, ...);
 void d3_UpdateBuildingView(unsigned char* building, int queryId);
-void gm_UpdateWeatherAndSky(void* t, int flag);
 void d3_UpdateBuildingWimpelTextures(int idx);
 void d2_ShowStatusBanner(char* a);
-void gm_ApplyGameSettings(void);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4b6d30: addresses read from its body (D18) */
 #define ADDR_79CCAA 0x79ccaa
@@ -5903,7 +5893,6 @@ typedef struct Area {
 } Area;
 
 void gm_IncrementMissionActionCount(char*, int);
-int gs_AddBeweis(int, int);
 int cm_FindFreeCrimeSlot(void);
 void gm_AddNeighborhoodLawEffect(int, char, unsigned int*, unsigned int*);
 void cm_CrimeGridCellToWorld(unsigned int, unsigned int, Area*);
@@ -6035,7 +6024,6 @@ int cm_ExAllocCutscene(int cmd, char* result)
 #if !defined(REBREW_SERVER)
 
 int cut_NextCutsceneId = 1;
-char* cut_AllocCutscene(void* src);
 
 /* ADDRESS: GOLDTL 0x004c9e20 */
 /* ADDRESS: GOLDDETL 0x004b7600 */
@@ -6540,15 +6528,12 @@ int cm_ExSetGebUpgrade(int cmd, char* result)
 #ifndef REBREW_SERVER
 
 extern char* d2_SelectedBuilding;
-void sv_ResetSelectionState(void);
 unsigned short* gm_QueryEntities(int, int, ...);
-void gm_RemoveClientEntityLink(char*);
 void d3_SelectSceneContext(int, int);
 void d3_RemoveSubTreeFromCellTree(int, int*);
 #include "../../Units/d3/d3_object.h"
 void* evt_FindScriptById(int);
 int evt_RequestScriptExit(char*);
-int gm_FreeGebaeude(unsigned char*);
 #endif
 
 /* ADDRESS: GOLDDETL 0x004b9470 */
@@ -6960,12 +6945,9 @@ int vfs_ResolvePath(char* path, int a, int b, char* out);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_SetNodePosition(int h, void* p);
 void d3_SetObjectRotation(int h, void* p);
-void d3_SetObjectGroundPosition(char* obj, float* pos);
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 void lc_GetBauplatzPrefix(int id, char* dst);
 int lc_GetGebaeudeBauplatz(char* name, void* p);
 void d3_VisitSceneObjects(int a, int b, int c, int d, void* out);
-char lc_CollectVegetationObjects(char* obj, void* list);
 void ReportClientMessage(char* msg);
 void d3_CreateEntityFlagPennant(void* p);
 int rd_ConnectBuildingToSupermap(int sceneObjectArg, int typeIdArg);

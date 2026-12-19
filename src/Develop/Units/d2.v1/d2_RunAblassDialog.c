@@ -33,7 +33,6 @@ void cm_StepCommandQueue(void);
 
 #define ABLASS_FORM "Locations\\Kirche\\Ablass2"
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
 #define ABLASS_ENTITY(n) (&((ENTITY_SLOT*) gm_EntitySlotTable)[n])
 #define ABLASS_ID(n) (ABLASS_ENTITY(n)->entity_id.s32)
 #define ABLASS_BOUNDS d2_UpdateWindowSpriteBounds

@@ -46,7 +46,6 @@ extern int d2_CursorHotspotOffsetY;
 extern int d2_TooltipTargetElemId;
 extern int d2_TooltipTargetElement;
 extern void* d2_BackdropSurface;
-extern float flt_0_0;
 extern double dbl_1_0_alt;
 extern float d2_SpriteQuadScaleTable[];
 
@@ -54,16 +53,11 @@ void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int surf, char* font, int c);
 void d2_DrawDimmedSpriteFrame(int x, int y, int surf, char* font, int c);
 void d2_DrawHighlightSprite(int x, int y, int surf, char* font, int c);
-int d2_DrawScaledSpriteQuad(int x, int y, int surf, void* s, int idx, float scale, int tint);
 int d2_FindResourceByName(const char* name);
-int d2_DrawMouseCursor(int x, int y);
 void d2_FlushQueuedQuads(int a, int b, int c);
-void d2_UpdateAllScreenFades(void);
 void d2_SelectFont(int font);
 void d2_DrawWordWrappedText(int x, int y, int w, int h, int surf, char* text, int flags);
-void d2_SetSurfaceClipRect(int a, int b, int c, int d, char* e);
 void d2_DrawWindow(int a0, int a1);
-void d2_DrawAnimationSlot(int i, int tex);
 void d2_GetElementResourceSize(int a, int* w, int* h);
 #endif
 

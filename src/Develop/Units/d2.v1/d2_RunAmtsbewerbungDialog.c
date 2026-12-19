@@ -42,7 +42,6 @@ void d2_ClearWindowChildren(int, int);
 int d2_BuildPersonStatusDesc(Item5a96* s);
 void d2_DrawPersonCard(int, int, int, int, Item5a96*, int);
 void d2_SetElementEnabled(int i, int flag);
-int amt_ApplyForOffice(char*, int);
 void cm_StepCommandQueue(void);
 void d2_DispatchTutorialInput(int, int, int, int);
 void d2_RunOfficeListDialog(int, int, int, int, void*);
@@ -56,7 +55,6 @@ void d2_DestroyForm(int);
 #include "Develop/Units/d2.v1/gold_window.h"
 /* clang-format on */
 void d2_SetElementEnabledVisibility(int, int);
-int amt_SubmitOfficeApplication(char*, int);
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
 #define amt_ApplyForOffice amt_SubmitOfficeApplication
 #define AMT_ENTITIES ((ENTITY_RECORD*) g_slot_table)

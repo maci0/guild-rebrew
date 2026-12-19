@@ -1,5 +1,4 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
-extern unsigned char* lpGebaeudeINST;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

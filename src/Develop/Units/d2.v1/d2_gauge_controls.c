@@ -25,9 +25,6 @@ typedef struct {
 	int x58;
 } Gauge;
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char str_empty[];
 
 #ifdef REBREW_GOLD

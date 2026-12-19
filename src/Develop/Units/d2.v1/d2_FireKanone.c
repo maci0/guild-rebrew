@@ -63,7 +63,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned char g_slot_table[];
 
 int d2_GetControlValue(int slot);
 int gm_CanFireCannonShot(char* a0, int a1, int a2, int a3, int* o1, int* o2);

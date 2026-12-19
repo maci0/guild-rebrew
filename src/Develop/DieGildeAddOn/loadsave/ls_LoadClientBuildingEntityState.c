@@ -13,7 +13,6 @@ void* memset(void* dst, int value, unsigned int count);
 
 extern unsigned char* g_entity_ptr;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int g_aux_entity_count;
 
 /* ADDRESS: GOLD 0x0051d580 */
 /* ADDRESS: GOLDTL 0x00522510 */

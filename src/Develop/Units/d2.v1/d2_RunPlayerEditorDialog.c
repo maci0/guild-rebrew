@@ -9,14 +9,12 @@ extern char io_GameIniPath[];      /* ini file path */
 extern char d2_PlayerFirstName[];  /* first name buffer (0x20) */
 extern char d2_PlayerFamilyName[]; /* family name buffer (0x20) */
 /* clang-format off */
-extern char io_LastKeyScancode;    /* last pressed key */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
 extern int* lb_LobbyPlayerList;       /* entity list head */
 extern int* d2_LobbyLocalPlayerEntry; /* rejected entity */
-extern int* tp_d3_SceneState;
-extern char* tp_d2_HoveredControl; /* element of the current player */
+extern char* tp_d2_HoveredControl;    /* element of the current player */
 extern int d2_RadioGroupItems[];
 extern int g_102cbcc[];
 extern char d2_WindowMetricsView[];
@@ -50,9 +48,7 @@ int main_RunFrameLoop(int (*)(void), int);
 char* itoa(int, char*, int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
 int d2_ApplyElementEnabled(int, int);
-void d2_FreeWindowSlot(int);
 #define D2_CENTER_DIALOG_WINDOWS d2_CenterTopLevelWindows
 #define D2_SET_SLOT_VISIBILITY d2_ApplyElementEnabled
 #define D2_DESTROY_FORM d2_FreeWindowSlot

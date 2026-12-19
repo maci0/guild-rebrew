@@ -1,5 +1,4 @@
 /* clang-format off */
-extern float flt_0_01;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern char str_SetEmitterRndVelocity_invalid_handle[];

@@ -14,9 +14,6 @@ typedef struct Slot {
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)

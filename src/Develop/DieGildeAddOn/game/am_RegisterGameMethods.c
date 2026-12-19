@@ -9,9 +9,7 @@ int am_StartDummyRechtschaffenheit(int a1, int a2, int a3);
 int am_RunDummyRechtschaffenheit(void);
 int am_RunDummySicherheit(void);
 int am_RunDummyFortpflanzung(void);
-int cm_RunDummyUnversehrtheit(void);
 int ai_StartDummyBeruf(int action_kind, int unused_entity, int busy);
-int cm_RunDummyBeruf(void);
 int ai_StartDummyVergnuegen(int mode, int unused, int flag);
 int ai_RunDummyVergnuegen(void);
 int am_StartBuyObjektAP(void);
@@ -25,7 +23,6 @@ int ai_RunBetriebUpgradenAP(void);
 int ai_RunBetriebUpgraden(void);
 int ai_StartBeatUp(void);
 int PrepareBuergerrecht(void*, char*, int, char*);
-int cm_RunApsSparen(void);
 int ai_StartUseObjectMilitary(int methodKindArg, char* e, int busy, void* target, void* destination);
 int ai_RunUseObjectMilitary(char* e, int* p, int* q);
 int ai_RunUseDynastyObject(char* entity, int* itemReq, int* targetReq);
@@ -41,7 +38,6 @@ int ai_ScoreUseTrank(
 	int* firstResult,
 	int* secondResult
 );
-int cm_StartUseTrank(int unused1, int unused2, int action_type, unsigned char* state);
 int ai_StartObjektKaufen(int a1, int a2, int k, char* it, char* out);
 int ai_RunObjektKaufen(int* a, char* e, int* b);
 int ai_ScorePamphlete(

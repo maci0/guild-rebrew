@@ -8,7 +8,6 @@ extern char s_5fb698[];
 extern char s_5fb67c[];
 
 char* m_alloc(int size, char* tag);
-void d3_InitSceneObject(char* o);
 void strncpy(char* dst, char* src, int n);
 
 /* ADDRESS: GOLD 0x0043c570 */

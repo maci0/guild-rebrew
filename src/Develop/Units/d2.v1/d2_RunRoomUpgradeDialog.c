@@ -10,18 +10,12 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char* g_entity_type_table;
 extern char* g_item_def_table;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
-extern int d2_CurrentWindowId;
 extern int gm_DifficultyLevel;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Panel_Gebaeude_Raum_Erweitern[];
 extern char str_room_upgrade[];
@@ -177,7 +171,12 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		float price_multiplier;
 		price_multiplier = ((double) gm_DifficultyLevel * 0.25 + 0.5);
 		room_price = (eval_ObjektPreis2Credits(room_slots[room_index * 3], 100) * price_multiplier);
-		room_button_id = d2_AddElementToWindow(0x10, room_index * 0x3c, (char*) (room_slots[room_index * 3] + 0xdf), d2_CurrentWindowId);
+		room_button_id = d2_AddElementToWindow(
+			0x10,
+			room_index * 0x3c,
+			(char*) (room_slots[room_index * 3] + 0xdf),
+			d2_CurrentWindowId
+		);
 		room_slots[room_index * 3 + 1] = room_button_id;
 		((D2_CONTROL_TL*) d2_Controls)[room_button_id].value_05c = 1;
 		((D2_CONTROL_TL*) d2_Controls)[room_button_id].flags_1d0 = 3;

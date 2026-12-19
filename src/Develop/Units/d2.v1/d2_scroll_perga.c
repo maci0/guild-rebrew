@@ -1,8 +1,6 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int d2_ScrollPergaTopElem;
-extern int d2_ScrollPergaBottomElem;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -10,9 +8,6 @@ void d2_SetForm(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 extern int d2_ScrollPergaForm;
 extern char* d2_CurrentWindow;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 
 #if !defined(REBREW_GOLD)
 int d2_ScrollPergaForm = 0xffffffff;
@@ -114,7 +109,6 @@ unsigned char _dpad_6a2be8[4] = {0xff, 0xff, 0xff, 0xff};
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
 #define SCROLL_CREATE_FORM d2_ScrollPergaForm
 #define SCROLL_CREATE_TOP d2_ScrollPergaTopElem
 #define SCROLL_CREATE_BOTTOM d2_ScrollPergaBottomElem

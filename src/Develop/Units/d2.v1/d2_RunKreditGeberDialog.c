@@ -25,8 +25,6 @@ int d2_GetWindowListItem(int, int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_DrawWindowFrame(int, int, int);
-int d2_GetWindowChildByIndex(int, int);
 int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FRAME d2_DrawWindowFrame
 #define KREDIT_WINDOW d2_GetWindowChildByIndex

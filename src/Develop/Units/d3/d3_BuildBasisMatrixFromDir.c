@@ -5,10 +5,10 @@ extern float d3_BasisUpZ;
 extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
 
-void __cdecl d3_NormalizeVector(float* v);
-void __cdecl d3_SetIdentityMatrix4x4(float* m);
+void d3_NormalizeVector(float* v);
+void d3_SetIdentityMatrix4x4(float* m);
 /* ADDRESS: GOLD 0x00453b60 */
-void __cdecl d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
+void d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 {
 	float* dir = (float*) dirArg;
 	float s;
@@ -61,7 +61,6 @@ void __cdecl d3_BuildBasisMatrixFromDir(int dirArg, int angleArg, float* mat)
 #include <math.h>
 /* clang-format on */
 
-extern float d3_BasisUpY;
 extern float flt_1em7;
 extern float d3_UnitAxisVectors[3];
 

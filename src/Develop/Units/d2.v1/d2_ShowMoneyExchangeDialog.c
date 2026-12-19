@@ -33,9 +33,7 @@ int d2_GetWindowListItem(int, int, int);
 void d2_SetForm(int, int);
 void d2_DrawPanelFrame(int, int, int);
 #if defined(REBREW_GOLD)
-int d2_ShowTxt(short, short, char*, int);
 #else
-int d2_ShowTxt(int, int, char*, int);
 #endif
 void d2_SetOverlayAnimation(int, int);
 void d2_SetMouseTooltip(char*);
@@ -66,8 +64,6 @@ char* itoa(int, char*, int);
 #endif
 #define ADDR_7F4E18 ((int) (gm_EntitySlotTable + 0x178))
 #if defined(REBREW_GOLD)
-void d2_DrawWindowFrame(int, int, int);
-void d2_ApplyElementEnabled(int, int);
 #define EXCH_FRAME d2_DrawWindowFrame
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl

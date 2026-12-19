@@ -22,8 +22,6 @@ int gm_FindHeadIconIndex(char* name);
 int main_RunFrameLoop(int handler_fn, int flags);
 
 #if defined(REBREW_GOLD)
-int d2_CreateElementAt(short, short, int);
-void d2_DestroyGuiElement(int);
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt

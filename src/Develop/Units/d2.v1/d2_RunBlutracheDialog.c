@@ -1,11 +1,12 @@
-#include <string.h>
-#include <stdio.h>
-#include "Develop/client_types.h"
+#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/DieGildeAddOn/game/entity_slot.h"
-#include "Develop/DieGildeAddOn/game/entity_record.h"
+#include "Develop/client_types.h"
+
+#include <stdio.h>
+#include <string.h>
 
 /* Text-ID / picker globals referenced by the dialog. */
 extern int g_14b5a24;
@@ -28,23 +29,22 @@ extern int gm_TargetPersonFilter;
 extern char str_Locations_zigeuner_blutrache[];
 extern char str_RAUSWURF[];
 extern char str_WAHRSAGERIN_FLUCH_0_d[];
-extern char str_dollar_C[];
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {
-	int f0;                     /* 0x00 */
-	unsigned char b4;           /* 0x04 */
+	int f0;           /* 0x00 */
+	unsigned char b4; /* 0x04 */
 	char pad5[3];
-	int f8;                     /* 0x08 */
-	int fc;                     /* 0x0c */
-	char pad10[0x18];           /* 0x10 */
-	pos14_7f4c00 pos;           /* 0x28 */
-	unsigned char b36;          /* 0x36 */
-	char pad37[0x21];           /* 0x37 */
-	int val;                    /* 0x58 */
-	int target_id;              /* 0x5c */
-	char pad60[0x98];           /* 0x60 */
-} BLUTRACHE_PACKET_F8;          /* SIZE 0xf8 */
+	int f8;            /* 0x08 */
+	int fc;            /* 0x0c */
+	char pad10[0x18];  /* 0x10 */
+	pos14_7f4c00 pos;  /* 0x28 */
+	unsigned char b36; /* 0x36 */
+	char pad37[0x21];  /* 0x37 */
+	int val;           /* 0x58 */
+	int target_id;     /* 0x5c */
+	char pad60[0x98];  /* 0x60 */
+} BLUTRACHE_PACKET_F8; /* SIZE 0xf8 */
 
 int d3snd_PlaySoundEffect(int, int, char*, int);
 void d2_ShowGreenMessageBox(int, int, int);
@@ -108,8 +108,7 @@ void d2_RunBlutracheDialog(char* entity)
 	d2_SetForm(dialog, 2);
 	control = d2_AddWindowValueGauge(0x57, 7, 200, 0, 100, 0x7b, 2, d2_CurrentWindowId);
 	d2_SetElementValue(control, 0, 5, 0, 1);
-	d2_SetValueGaugeStepLabels(control, 6, g_14b5a48, g_14b5a4c,
-	             g_14b5a50, g_14b5a54, g_14b5a58, g_14b5a5c);
+	d2_SetValueGaugeStepLabels(control, 6, g_14b5a48, g_14b5a4c, g_14b5a50, g_14b5a54, g_14b5a58, g_14b5a5c);
 	d2_SetForm(dialog, 3);
 	d2_CreateButtonRow(d2_CurrentWindowId, 0, ids, 2, g_14b5a80, g_14b5a84);
 	do {
@@ -128,16 +127,31 @@ void d2_RunBlutracheDialog(char* entity)
 		}
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction != -1) {
+		}
+		else if (d2_DialogButtonAction != -1) {
 			int clicked = d2_CurrentElementId;
 			if (clicked == ids[0]) {
-				if (gm_CheckEntityStock((char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot], val, gm_ActiveTownIndex) != 0) {
+				if (gm_CheckEntityStock(
+						(char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot],
+						val,
+						gm_ActiveTownIndex
+					) != 0) {
 					BLUTRACHE_PACKET_F8 pkt;
 
-					cm_RequestChangeBits(((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id, 0x1cc, 4, 0x10, 0);
+					cm_RequestChangeBits(
+						((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+						0x1cc,
+						4,
+						0x10,
+						0
+					);
 					if (gm_LocalPlayerSlot != *(unsigned short*) (entity + 0x27)) {
-						cm_RequestTransferCurrencyNoKill(-1, ((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
-						             gm_ActiveTownIndex, (val > 1 ? val : 1) * 32000);
+						cm_RequestTransferCurrencyNoKill(
+							-1,
+							((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot].entity_id,
+							gm_ActiveTownIndex,
+							(val > 1 ? val : 1) * 32000
+						);
 					}
 					tid = ((ENTITY_SLOT*) target)->entity_id.s32;
 					memset(&pkt, 0, sizeof(pkt));
@@ -155,7 +169,8 @@ void d2_RunBlutracheDialog(char* entity)
 					d2_ShowModalMessageBox(text, 0);
 					d2_DialogCloseRequested = 1;
 				}
-			} else if (clicked == ids[1]) {
+			}
+			else if (clicked == ids[1]) {
 				d2_DialogCloseRequested = 1;
 			}
 		}

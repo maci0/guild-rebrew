@@ -78,7 +78,6 @@ extern Win_1015f40 d2_Windows[0x60];
 extern char str_d2_ShowTxt[];
 extern char s_67d420[];
 
-int d2_AllocateElement(void);
 int d2_MeasureTextWidth(char* text, int font);
 void d2_InsertControlAfterWindow(int slot, D2_TEXT_WINDOW* parent);
 

@@ -6,8 +6,6 @@
 #include "Develop/DieGildeAddOn/game/gv_slot_entry.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern char* gm_CityEntity;
-extern unsigned char* lpGebaeudePROT;
-extern int gm_PowerOfTwoMasks[];
 extern float gv_GraveOwnerShare[];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"

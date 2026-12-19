@@ -1,13 +1,11 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int cut_SkipMode;
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/DieGildeAddOn/game/game_player.h"
 extern float flt_0_002;
 #include "Develop/DieGildeAddOn/game/client_straftat.h"
-
 #include "Develop/DieGildeAddOn/game/game_law.h"
 char* gm_LookupEntityRecordById(int id);
 int evt_StartGfxScript(int a1, int a2);

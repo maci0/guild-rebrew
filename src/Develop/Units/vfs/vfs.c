@@ -70,8 +70,6 @@ extern int gzread(void* handle, char* buf, unsigned int total);
 
 #include <ctype.h>
 
-extern void m_pool_free(void* pool, void* item);
-
 typedef struct {
 	unsigned char read : 1;
 	unsigned char b1 : 1;
@@ -150,8 +148,6 @@ typedef struct VFS_DIR {
 
 #if defined(REBREW_SERVER)
 extern VFS_DIR* g_vfs_root;
-#else
-extern void* vfs_RootDir;
 #endif
 extern char vfs_ServerItemPool[];
 
@@ -1870,7 +1866,8 @@ void* vfs_Tfopen(char* path, char* mode, struct VFS_DIR* root)
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->b1 = binary;
 		((VFS_MODE_BITS_42ff50*) (stream + 0x13c))->compressed = packed;
 		vfs_OpenStreamCount = vfs_OpenStreamCount + 1;
-	} else {
+	}
+	else {
 		for (p = path; *p && (*p == '\\' || *p == '/'); p++) {
 		}
 		strcpy(name, p);

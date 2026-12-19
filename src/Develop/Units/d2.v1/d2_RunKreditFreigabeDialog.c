@@ -53,7 +53,6 @@ int main_RunFrameLoop(void* handler_fn, int flags);
 int d2_GetControlValue(int a);
 int gm_QueryEntitySum(int a, unsigned char b);
 int gm_AccumulateTyped2(int a);
-void d2_SetElementValue(int a, ...);
 void cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 void cm_BeginPacketFieldDelta(void* a, int b);
 void cm_AppendPacketFieldDelta(int a, int b, int c, void* d);

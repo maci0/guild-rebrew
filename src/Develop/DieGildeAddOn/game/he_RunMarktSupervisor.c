@@ -42,7 +42,6 @@ extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 extern float flt_0_8;
 
-extern double dbl_1_0_alt;
 extern double dbl_0_75;
 extern double dbl_0_33;
 extern double dbl_inv_60;

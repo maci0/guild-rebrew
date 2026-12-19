@@ -111,7 +111,6 @@ void m_FreeTracked(int);
 void sb_StopVoice(void*, int);
 
 #include <stdio.h>
-extern char sb_LogBuffer[256];
 #define SB_LOG_BUF sb_LogBuffer
 
 #ifdef REBREW_GOLD

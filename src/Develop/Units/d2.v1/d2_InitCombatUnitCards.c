@@ -48,9 +48,6 @@ typedef struct Game {
 
 extern GUI_ENTRY d2_CombatUnitCards[6];
 extern char str_empty[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/client_types.h"
 #ifdef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];

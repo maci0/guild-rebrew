@@ -1,9 +1,10 @@
 #if defined(REBREW_GOLD)
-#include <string.h>
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
+#include "Develop/Units/d2.v1/d2_gui.h"
+
+#include <string.h>
 
 typedef struct {
 	char pad0[4];
@@ -24,13 +25,11 @@ extern double g_5eb8e8;
 extern int g_14400d8;
 
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
 int gm_CalculateGebaeudeValue(unsigned char*, int);
 int gm_AmountToUnits(int, unsigned char);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-void d2_SetElementValue(int, ...);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(int, unsigned int);
 void* gm_SearchTable67(int);
@@ -38,7 +37,6 @@ int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_SendCopyEntityData(char*);
 void d2_ShowModalMessageBox(int, int);
-void d2_FreeWindowSlot(int);
 
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 /* ADDRESS: GOLD 0x005b6aa0 */
@@ -61,13 +59,13 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 	h = d2_GetWindowListItem(
 		win,
 		2,
-		io_AppendText((char*) 0x17c5, e,
-			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8));
-	d2_SetElementValue(
-		h,
-		(int) (v * dbl_0_5),
-		(int) (v * g_5eb8e8),
-		v);
+		io_AppendText(
+			(char*) 0x17c5,
+			e,
+			*(unsigned short*) ((char*) &g_7e3f94 + gm_ActiveTownIndex * 0x2f4) * 2 + 0x9a8
+		)
+	);
+	d2_SetElementValue(h, (int) (v * dbl_0_5), (int) (v * g_5eb8e8), v);
 	d2_SetOverlayAnimation(0, 0);
 	main_RunFrameLoop(0, 0x677c7);
 	do {
@@ -89,7 +87,8 @@ void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e)
 			cm_SendCopyEntityData((char*) &m);
 			d2_ShowModalMessageBox(g_14400d8, 0);
 			d2_DialogCloseRequested = 1;
-		} else if (d2_DialogButtonAction == 1) {
+		}
+		else if (d2_DialogButtonAction == 1) {
 			d2_DialogCloseRequested = 1;
 		}
 	} while (main_RunFrameLoop((int) (void*) d2_ShowSellGebaeudeDialog, 0x677c7) != 0);

@@ -4095,11 +4095,6 @@ int __cdecl ai_RunBetriebUpgradenAP(void)
 	return 0;
 }
 
-int __cdecl ai_RunBildung(int* actor, int* req)
-{
-	return 0;
-}
-
 int __cdecl ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {
 	return 0;
@@ -4601,10 +4596,6 @@ int __cdecl d2_OpenTargetPicker(char* a, int b, int c, void* d)
 	return 0;
 }
 
-void __cdecl d2_OpenUeberfallDialog(char* a)
-{
-}
-
 void __cdecl d2_PopulateInventoryGrid(int a, char* b, int c, int d, int e)
 {
 }
@@ -4775,7 +4766,7 @@ int __cdecl d2_RunPaymentTargetDialog(char* entity)
 	return 0;
 }
 
-void __cdecl d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
+void __cdecl d2_RunPersonalbuchDialog(char* building, char* winCtx)
 {
 }
 
@@ -5863,10 +5854,6 @@ void __cdecl he_RunEvent053(void)
 }
 
 void __cdecl he_RunEventMessagebox(void)
-{
-}
-
-void __cdecl he_RunFreeAction(char* u)
 {
 }
 

@@ -40,7 +40,6 @@ int d2_CreateChildWindow(int, int, int, int, int, int);
 int d2_SetElementFont(int, int);
 int he_fn_Handlung(void);
 int gm_NextEntityQueryMatch(void);
-void d2_SetElementValue(int, ...);
 void io_FormatTextBuffer(int, int, ...);
 int cm_BeginPacketFieldDelta(char*, int);
 int cm_AppendCommandSyncField(int, int, int, void*);

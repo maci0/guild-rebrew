@@ -10,7 +10,6 @@ extern unsigned char gm_ActiveTownIndex;
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 extern char ls_SaveSlotIndex;
 extern char gm_DifficultyLevel[];
-extern char ls_CurrentSaveTitle[];
 typedef struct {
 	int id;
 	int pad;

@@ -1,9 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int d2_ObjektNameTable[];
 #include "Develop/DieGildeAddOn/game/building_prototype.h"

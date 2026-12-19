@@ -158,9 +158,6 @@ typedef struct {
 extern char s_6acf98[];
 extern char s_6acf90[];
 extern char* g_14ac654;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char* d2_CurrentWindow;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

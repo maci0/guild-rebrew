@@ -77,7 +77,11 @@ float eval_ObjektPreis2Credits(int id, int percentage)
 			price = eval_ObjektPreis2Credits(child, percentage) * children[-4] / record->divisor + price;
 		}
 		else {
-			sprintf(error, "eval_ObjektPreis2Credits:Unterobjekt f\xfcr '%s' nicht vorhanden!!!", d2_ObjektNameTable[id * 2]);
+			sprintf(
+				error,
+				"eval_ObjektPreis2Credits:Unterobjekt f\xfcr '%s' nicht vorhanden!!!",
+				d2_ObjektNameTable[id * 2]
+			);
 		}
 	}
 	record->cache = (price * 0.06875f);
@@ -107,14 +111,11 @@ typedef struct BUILDING_PRICE_ROW {
 	unsigned char unknown235[0x18];
 } BUILDING_PRICE_ROW;
 
-extern float flt_0_0;
-
 extern double g_665bd8;
 extern float g_665be0;
 
 extern char* g_entity_type_table; /* 0x868050 */
 extern int g_99e0a0[];
-extern char* lpObjektePROT;
 extern int d2_ObjektNameTable[];
 
 #pragma optimize("l", off)

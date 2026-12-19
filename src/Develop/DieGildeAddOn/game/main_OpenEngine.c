@@ -23,16 +23,12 @@ typedef struct {
 #include "Develop/Units/d2.v1/client_sprites.h"
 #include "Develop/Units/d2.v1/gold_window.h"
 
-extern int main_SoundEnabledInitFlag;
 extern char str_project_game[];
 extern Screen g_fb1024[];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern char g_75e760[];
 extern int d3snd_SystemSampleBank;
-extern char main_IniDirPath[];
-extern int ahm_ReloadProtoParam_2;
-extern int ahm_ReloadProtoFlag;
 extern char d2_MenuPlayerSetup[];
 extern unsigned char main_WindowActivated;
 extern int d3e_EventHandlerResolver;
@@ -55,7 +51,6 @@ void d3snd_InitSoundSources(int);
 void d3sndw_Init(int);
 int sb_LoadSampleBankFromFile(char*, int);
 void msx_InitDrivers(int, int, int);
-void main_InitFrameRateTimer(void);
 void d3_ResetSceneContextIndices(void);
 void ch_InitActionQueue(void);
 void d3_InitSnowMipMaps(void);
@@ -217,7 +212,6 @@ typedef struct {
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d2.v1/d2_win.h"
 
-extern int main_SoundEnabledInitFlag;
 extern char str_project_game[];
 extern Page_1038144 d2_FormPageWindows[];
 extern Win_1015f40 d2_Windows[0x60];
@@ -225,9 +219,6 @@ extern Win_1015f40 d2_Windows[0x60];
 
 extern char g_7e25a0[];
 extern char* d3snd_SystemSampleBank;
-extern char main_IniDirPath[];
-extern int ahm_ReloadProtoParam;
-extern int ahm_ReloadProtoFlag;
 extern char d2_MenuPlayerSetup[];
 extern char main_WindowActivated;
 extern int d3e_EventHandlerResolver;
@@ -249,7 +240,6 @@ void d3snd_InitSources(int);
 void d3sndw_Init(int);
 int sb_LoadSampleBank(char*, int);
 void msx_InitDrivers(int, int, int);
-void main_InitFrameProfile(void);
 void d3_ResetSceneContextIndices(void);
 int ch_InitActionQueue(void);
 void d3_InitRenderVertexBuffers(void);

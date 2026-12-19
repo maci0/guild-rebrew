@@ -3,8 +3,6 @@
 /* clang-format on */
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern signed char gm_SelectedMissionIndex;
-extern unsigned char gm_PlayerCount;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int g_7e242c;

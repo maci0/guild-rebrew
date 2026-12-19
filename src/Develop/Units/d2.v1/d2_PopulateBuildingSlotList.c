@@ -139,7 +139,6 @@ int he_HasActiveGrabpflege(char*, int, int);
 void d2_UpdateWindowScroll(int);
 
 extern char* d2_Controls;
-extern char g_1016198[];
 extern int d2_GraveyardActiveSlotIcons[4];
 extern int d2_GraveSlotIconIds[4];
 extern char str_dollar_C[];

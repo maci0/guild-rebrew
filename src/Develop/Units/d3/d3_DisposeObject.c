@@ -18,7 +18,6 @@ void d3_VisitSceneObjects(char* scene, int node, int flags, void (*cb)(void), ch
 void d3snd_StopSourceVoiceSafe(int a);
 
 #if defined(REBREW_GOLD)
-void d3_DestroyEffect(char* object);
 char d3_FreeObjectLightNodes(char* obj, int id);
 char d3_VisitSceneObjectsUntilStopped(char* scene, char* node, unsigned int flags, char (*cb)(char*, void*), void* ctx);
 

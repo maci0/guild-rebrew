@@ -14,17 +14,13 @@ void d2_RunPersonDialog(char*);
 void d3_TransformPoint(char*, char*, float*);
 int d2_CreateElement(int, int, int);
 void d2_PositionControl(int, int, int);
-short* gm_ResolveParentEntity(short*);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 
 #include <math.h>
-int d2_ScrollMinimapViewport(char*);
 void ShowPersonTooltip(char*);
-int d2_CreateElementAt(short, short, int);
 void d2_MoveElement(short, short, int);
-void d2_DestroyGuiElement(int);
 #define ADDR_86834C 0x7e422c
 #define ADDR_868350 0x7e4230
 #define ADDR_1015F40 0xf8f120

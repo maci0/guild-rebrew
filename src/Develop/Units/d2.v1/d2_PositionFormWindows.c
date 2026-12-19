@@ -13,7 +13,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 extern char d2_Forms[];
-extern char* d2_Controls;
 void d2_PositionWindow(int, int);
 
 #define FORM_WINDOWS(i) ((char*) ((int) &d2_Forms + (i) * 0x2bc))

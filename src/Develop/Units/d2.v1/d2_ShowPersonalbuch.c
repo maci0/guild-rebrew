@@ -161,7 +161,6 @@ int he_fn_Handlung(void);
 int gm_CheckEntityType(void*);
 int _ftol(void);
 int d3_CloseBookPagerDialog(int);
-void he_RunInvitation(char* action);
 int d3_EndCameraAndUiMode(void);
 
 #define G(p) (*(int*) (p))

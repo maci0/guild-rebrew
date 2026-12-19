@@ -38,12 +38,8 @@ char dd_EnumerateDisplayModes(int, int, HWND, int);
 void main_DrainWindowMessages(void);
 void d3_CreateSceneCameras(void);
 void io_InitDirectInputMouse(HWND, int, int);
-void io_SetMouseSensitivity(int);
-void gm_ApplyGameSettings(void);
 void d3_SetTextureDir(int);
 void d3_SetAnimDir(int);
-int d2_Open(int, int, int, char*, char*);
-void d2_InitOverlayState(void);
 
 /* Inferred: initialize the Gold renderer, display window and 2D overlay. */
 /* ADDRESS: GOLD 0x00531cb0 */
@@ -83,21 +79,12 @@ int main_InitGraphicsAndUi(int mode)
 	config.far_z = 512.0f;
 	config.scaled_width = 0.0f;
 	{
-		extern int main_ScreenWidth;
-		extern int main_ScreenHeight;
-		extern int d3_ViewportLeft_2;
-		extern int d3_ViewportTop_2;
-		extern int d3_ViewportRight_2;
-		extern int d3_ViewportBottom_2;
 		extern HWND main_GameWindow;
-		extern int main_IniTextureDivider;
 		extern unsigned int d3_ModelDetailMode;
 		extern char d2_FormsPath[];
 		extern char main_IniLanguage[];
 		extern char str_project_game[];
 		extern HWND d2_MainHwnd;
-		extern int io_MouseRightBound;
-		extern int io_MouseBottomBound;
 		((void (*)(void)) 0x5d5790)();
 		if (!dd_EnumerateDisplayModes(mode, 16, main_GameWindow, *(int*) main_AppInstance)) {
 			goto fail;

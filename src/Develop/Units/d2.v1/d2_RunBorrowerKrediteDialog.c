@@ -15,7 +15,6 @@ int d2_AddElementToWindow(int a, int b, int c, int d);
 int d2_CreateChildWindow(int a, int b, int c, int d, int e, int f);
 void d2_DestroyForm(int a);
 extern char d2_Windows[];
-void d2_RunBorrowerKrediteDialog(char* owner, int id);
 #define BORROWER_WINDOW_STYLE ((int) (d2_Windows + 0x18))
 #define BORROWER_DIALOG_FRAME ((void*) d2_RunBorrowerKrediteDialog)
 

@@ -21,9 +21,6 @@ typedef struct {
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern Tex_102d278 g_102d278[];
 extern Tex_102d278 g_fa6158[];
 extern char s_67d420[];

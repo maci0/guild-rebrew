@@ -45,9 +45,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char str_menu_loadgame_new[];
 extern char str_gamedata_network[];
 extern char str_Gamedata_network_s_SAV[];
@@ -83,8 +80,6 @@ void d2_DestroyForm(int);
 #define NETWORK_SAVE_WINDOW(id) (&((GuiWin*) d2_Windows)[id])
 #define NETWORK_SAVE_CONTROL_X(id) (d2_Controls[id].x)
 #define NETWORK_SAVE_CONTROL_Y(id) (d2_Controls[id].y)
-void d2_FreeWindowSlot(int);
-void d2_ApplyElementEnabled(int, int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #else

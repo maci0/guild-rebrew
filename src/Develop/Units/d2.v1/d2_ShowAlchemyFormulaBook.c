@@ -9,7 +9,6 @@ typedef struct {
 	char pad70[0x280];
 	int x2f0;
 } Ctl;
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d3/d3_object.h"
@@ -82,7 +81,6 @@ typedef struct D2_WIN {
 #else
 #define d2_DialogCloseRequested (*(int*) 0x00774654)
 #endif
-
 
 /* ADDRESS: GOLDTL 0x00585030 */
 /* ADDRESS: GOLDDETL 0x0056acf0 */

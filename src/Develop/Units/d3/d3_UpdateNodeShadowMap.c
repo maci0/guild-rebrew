@@ -130,8 +130,7 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 
 	rec = 0;
 	if (d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
-		(other->flags & NODE_CASTS_SHADOW) != 0 &&
-		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < g_633dc4 * 2 - 2 &&
+		(other->flags & NODE_CASTS_SHADOW) != 0 && ((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < g_633dc4 * 2 - 2 &&
 		other->f94 != dbl_0_0) {
 		m = node->p1ec;
 		i = 0;
@@ -281,10 +280,6 @@ end:
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char d3_ShadowSizeThresholds[];
-extern unsigned int d3_ShadowMaxTextureSize;
-extern char d3_ShadowMapEnabled[];
-extern char d3_ShadowFormatFlag[];
 extern char dbl_0_0[];
 extern char d3_UnitAxisVectors[];
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;
@@ -500,8 +495,8 @@ char d3_UpdateNodeShadowMap(D3_SHADOW_MAP_NODE* node, D3_SHADOW_MAP_NODE* other,
 	int r;
 
 	rec = 0;
-	if (*(int*) &d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 && node->p1ec != 0 &&
-		(other->flags & NODE_CASTS_SHADOW) != 0 &&
+	if (*(int*) &d3_ShadowTextureSize != 0 && node->f218 < 5 && (node->flags & NODE_CASTS_SHADOW) != 0 &&
+		node->p1ec != 0 && (other->flags & NODE_CASTS_SHADOW) != 0 &&
 #if defined(REBREW_GOLD)
 		((D3_SHADOW_MAP_NODE*) g_633448)->p1ec->f100 < g_633dc4 * 2 - 2 &&
 #endif

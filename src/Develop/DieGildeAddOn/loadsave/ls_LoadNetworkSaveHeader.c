@@ -29,7 +29,6 @@ struct NT_PUBLISHED_SESSION_SLOT {
 extern struct NT_SESSION_INFO nt_LocalSessionInfo;
 extern struct NT_PUBLISHED_SESSION_SLOT nt_PublishedSessionSlot;
 
-extern char ls_NetworkSavePath[];
 extern char nt_IniHostName[];
 extern char str_gamedata_network_s_SAV[];
 extern char str_127_0_0_1[];

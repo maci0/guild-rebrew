@@ -7,7 +7,6 @@
 #include "Develop/DieGildeAddOn/game/game_matrices.h"
 
 #include <stdlib.h>
-extern unsigned char g_entity_base[];
 extern int gm_DifficultyLevel;
 
 int gm_IsNpcEntityState(void*);

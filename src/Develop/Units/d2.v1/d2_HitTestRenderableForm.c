@@ -5,7 +5,6 @@
 /* clang-format on */
 #ifndef REBREW_GOLD
 extern int d2_SliderCaptureX, d2_SliderCaptureY, d2_HitWindowResult, d2_CurrentElementId;
-extern char* d2_Controls;
 #endif
 char* d3_FindTextureByName(char*);
 /* clang-format off */

@@ -55,7 +55,6 @@ void d3_AddRefTexture(D3_TEXTURE_REFERENCE_RECORD* texture, char include_animati
 void* m_alloc(int, char*);
 void m_FreeTracked(void*);
 char vfs_LoadBmpBuffer(const char* name, char* buf, char* palbuf, int flags);
-unsigned int d3_AllocateTexturePalette(unsigned char* colors, unsigned int colorCount, unsigned char* remap);
 
 void d3_LoadTexturePaletteBmp(const char* name, void* tex)
 {

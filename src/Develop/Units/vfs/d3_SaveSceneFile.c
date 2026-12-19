@@ -16,9 +16,6 @@ extern char s_6790b0[];
 #include "Develop/client_types.h"
 extern VECTOR3 d3_SceneLightingVec;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_SceneFogStart;
-extern float d3_SceneFogEnd;
-extern char d3_CurrentLightingPreset[];
 
 void vfs_WriteInt(void* s, int v);
 void vfs_WriteInt32(void* s, int v);

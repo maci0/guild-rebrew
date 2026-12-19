@@ -84,7 +84,6 @@ typedef struct D3_MESH_HEIGHT_BOUNDS {
 } D3_MESH_HEIGHT_BOUNDS;
 
 #if defined(REBREW_GOLD)
-void d3_UpdateObjectLodMesh(void*);
 void d3_InvalidateSubTreeFlags(int, int);
 
 /* ADDRESS: GOLD 0x00412800 */

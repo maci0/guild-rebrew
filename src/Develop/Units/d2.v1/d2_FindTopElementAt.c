@@ -26,9 +26,6 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern void** d2_ZOrderStack;
 extern int d2_HitWindowResult;
 /* clang-format off */

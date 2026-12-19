@@ -23,12 +23,10 @@ typedef struct D2_PROGRESS_SURF {
 	int height;
 } D2_PROGRESS_SURF;
 
-void d2_DestroyGuiElement(int h);
 void d2_BlitSurfaceToSurface(int src_x, int src_y, int width, int height, int src, int dst_x, int dst_y, int dst);
 int d2_ClearSurface(char* surface);
 int d2_LockSurface(char* s);
 void d3_UnlockSurfaceHandle(void* s);
-void d2_DrawValueGauge(int slotIndex, int surface);
 void dd_PresentDrawingBuffer(void);
 #else
 void d2_DestroyElement(int h);
@@ -41,7 +39,6 @@ void d2_StartScreenFade(
 	int duration_ticks,
 	int fade_flags
 );
-void d2_RenderAllElements(int v);
 void d3_PresentFrame(void);
 #endif
 

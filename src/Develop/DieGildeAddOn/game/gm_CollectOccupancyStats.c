@@ -11,7 +11,6 @@ typedef struct StatsProto {
 	char tail[4];
 } StatsProto;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned char g_entity_base[];
 #if defined(REBREW_GOLD)
 #define g_7f4e0c ((int*) 0x770cec)
 #define lpGebaeudeINST (*(char**) 0x889f74)

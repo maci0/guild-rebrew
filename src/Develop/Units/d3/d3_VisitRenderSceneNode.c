@@ -38,10 +38,6 @@ typedef struct AlphaRenderNode {
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 
-extern void* d3_AlphaRenderListHead;
-extern float d3_ReflectionNormalMatrix[16];
-extern float d3_ReflectionMatrix[16];
-
 D3MeshObject* d3_GetObjectMesh(char* o, float* r);
 void d3_UpdateObjectCameraTransform(char* e, char* cam, int force);
 unsigned char d3_TestObjectFrustum(char* e, char* o, char* world);

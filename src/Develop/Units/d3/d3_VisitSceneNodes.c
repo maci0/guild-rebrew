@@ -2,7 +2,6 @@
 extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
-extern float flt_1;
 extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 
@@ -85,8 +84,8 @@ void d3_ProjectObjectVertices(char* object)
 				*(int*) (vertex + 0x40) = *(int*) (vertex + 0x44);
 				*(float*) (vertex + 0x1c) = inverse;
 				fog = *(float*) (vertex + 8);
-				*(volatile float*) 0xfc294c = *(float*) (vertex + 4) * *(float*) (vertex + 4) +
-					  *(float*) vertex * *(float*) vertex + fog * fog;
+				*(volatile float*) 0xfc294c =
+					*(float*) (vertex + 4) * *(float*) (vertex + 4) + *(float*) vertex * *(float*) vertex + fog * fog;
 				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
 					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
 					if (255.0 < fog) {

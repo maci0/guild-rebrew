@@ -60,7 +60,6 @@ char* d2_GetControlValue(int);
 #endif
 void d2_SetSlotVisibility(int, int);
 int d2_GetWindowListItem(int, int, int);
-void d2_SetElementValue(int, ...);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 #if defined(REBREW_GOLD)
@@ -71,16 +70,9 @@ int d2_CreateButtonRow(int, int, int*, int, int, int);
 int main_RunFrameLoop(int (*)(void), int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
-void d2_ApplyElementEnabled(int, int);
-void d2_SetBildArgument(int, int);
-void d2_SelectControl(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
-extern char io_GameIniPath[];
-extern char d2_MenuPlayerSetup[];
 extern char str_Network[8];
 extern char str_Name[5];
 extern char str_Familienname[13];

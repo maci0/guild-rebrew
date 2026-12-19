@@ -34,7 +34,6 @@ void d2_ShowAmtInfo(int k)
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/vfs/txt_text_entries.h"
-void d2_RunAmtChamberMenu(void*, int, int);
 void d3_EndCameraAndUiMode(void);
 void d2_RunAmtCandidatesDialog(int office);
 

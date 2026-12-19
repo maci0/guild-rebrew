@@ -1,12 +1,9 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
-#if defined(REBREW_GOLD)
-extern unsigned char gm_ActiveTownIndex;
-#endif
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_s_s_2[];
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[414720];
@@ -47,8 +44,6 @@ int main_RunFrameLoop(void*, int);
 extern char g_62beb8[];
 extern char g_5f320c[];
 extern char g_7e3f94[];
-void d2_UpdateWindowSpriteBounds(int);
-void d2_SetElementValue(int, ...);
 #define SPEND_FORM g_62beb8
 #define SPEND_FORMAT g_5f320c
 #define SPEND_BOUNDS d2_UpdateWindowSpriteBounds

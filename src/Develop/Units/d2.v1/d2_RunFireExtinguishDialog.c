@@ -8,7 +8,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
@@ -23,7 +22,6 @@ HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 int cm_SendSetHE(int, int);
 void d2_ShowModalMessageBox(int, int);
-void d2_FreeWindowSlot(int);
 
 extern int g_144019c;
 extern int g_14401a0;

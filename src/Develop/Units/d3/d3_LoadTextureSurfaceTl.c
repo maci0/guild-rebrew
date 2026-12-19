@@ -24,9 +24,7 @@ typedef struct D3_TEXTURE_LOAD_RECORD {
 	int pad6c;
 } D3_TEXTURE_LOAD_RECORD;
 
-extern unsigned char d3_TextureMipSkip;
 extern char* d3_TextureBank;
-extern int d3_DefaultMipLevels;
 
 int d3_ResolveTexturePath(char* name);
 void d3_SyncClonedTextureHandles(D3_TEXTURE_LOAD_RECORD* texture);

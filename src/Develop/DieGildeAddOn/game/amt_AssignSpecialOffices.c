@@ -38,8 +38,6 @@ extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
-extern int gm_CurrentYear;
-extern unsigned char g_slot_table[];
 
 int amt_FindOfficeSlotByType(int id, int* out);
 char* amt_GetOfficeOverlord(int kind);

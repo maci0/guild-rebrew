@@ -17,10 +17,7 @@ extern char str_sgebaeude_s_c_ogr[22];
 extern char str_sgebaeude_s_ogr[19];
 extern int str_gb_prefix;
 extern int vfs_RootDir;
-extern int d3_SceneCellTree;
 extern unsigned char d3_CurrentSeason;
-extern int d3_DaylightPhaseIndex;
-extern float d3_DaylightPhaseFraction;
 extern int gm_CurrentYear;
 extern unsigned char g_slot_table[];
 extern char d3_GroupsPath[];
@@ -42,11 +39,9 @@ void d3_SelectSceneContext(int, int);
 int d3_TransformPoint(char*, char*, int*);
 int d3_LoadObjectFile(char* path, void* stream, char* parent);
 void d3_TransformDirection(char*, float*, float*);
-float d3_SignedPlanarAngle(float*, float*);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 void d3_RemoveSubTreeFromCellTree(int, int);
-char d3_CalcObjectBoundingSphere(char*, char*, float*, float*);
 EVT_SCRIPT_RECORD* evt_LoadGfxScript(int);
 void evt_CallScriptFunction(char*, int, ...);
 void d3_CreateEntityFlagPennant(void*);
@@ -66,8 +61,6 @@ int evt_RequestScriptExit(int);
 void gm_ObjectsAvailble(int);
 
 /* Inferred command name; Gold additionally inflates and relights the replacement object. */
-void d3_InflateObject(char*);
-void d3_UpdateObjectHierarchyLighting(char*);
 
 /* ADDRESS: GOLD 0x004cac40 */
 int cm_ExUpgradeBuilding(char* upgradeCmd, char* replyData)

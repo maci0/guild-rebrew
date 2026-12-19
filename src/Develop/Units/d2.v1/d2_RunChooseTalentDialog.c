@@ -7,8 +7,8 @@ extern char d2_MenuPlayerSetup[140];
 extern int g_75e180[11];
 extern int g_75e198[6];
 
-#include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/d2.v1/client_dialog_state.h"
 
 int d2_LoadForm(short x, short y, char* name);
 void d2_CenterTopLevelWindows(int k);
@@ -87,18 +87,12 @@ int d2_RunChooseTalentDialog(void)
 					io_AppendText("%s:$N", i + 0x16b7);
 					d2_DrawSegmentedBar(0xd2, y, st[6 + i], 0x4d9);
 
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c,
-					                           i * 0x25 + 0x1c,
-					                           0x519,
-					                           d2_CurrentWindowId);
+					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x2c, i * 0x25 + 0x1c, 0x519, d2_CurrentWindowId);
 					ids[2 * i] = id;
 					TALENT_CONTROL_VALUE(id) = 1;
 					TALENT_CONTROL_FLAGS(id) = 3;
 
-					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18,
-					                           i * 0x25 + 0x1c,
-					                           0x51a,
-					                           d2_CurrentWindowId);
+					id = d2_AddElementToWindow(TALENT_WINDOW_WIDTH - 0x18, i * 0x25 + 0x1c, 0x51a, d2_CurrentWindowId);
 					ids[2 * i + 1] = id;
 					TALENT_CONTROL_VALUE(id) = 1;
 					TALENT_CONTROL_FLAGS(id) = 3;
@@ -106,8 +100,7 @@ int d2_RunChooseTalentDialog(void)
 
 				io_AppendText((char*) 0x1ae3);
 				d2_DrawSegmentedBar(0xd2, 0xec, v_len, 0x4d9);
-				v_id = d2_GetWindowListItem(dlg, 1,
-				                            io_AppendText((char*) 0x1ae4));
+				v_id = d2_GetWindowListItem(dlg, 1, io_AppendText((char*) 0x1ae4));
 
 				for (i = 0; i < 5; i++) {
 					if (st[6 + i] > g_75e198[i]) {
@@ -229,14 +222,10 @@ int d2_RunChooseTalentDialog(void)
 /* clang-format on */
 
 extern char* d2_CurrentWindow;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 
 extern char s_6a3bd4[];
 extern char s_6a3bcc[];

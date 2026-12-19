@@ -1,11 +1,10 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/d2.v1/client_dialog_helpers.h"
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern short gm_GameTimeTailWord;
-#include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_NACHRICHTEN_HS_11[19];
 extern char str_NACHRICHTEN_HS_12[19];
 extern char str_NACHRICHTEN_HS_15[19];

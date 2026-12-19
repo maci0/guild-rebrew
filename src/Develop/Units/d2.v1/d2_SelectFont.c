@@ -14,7 +14,6 @@ typedef struct VfsEntry {
 
 extern char* d2_CurrentFontBank;
 /* clang-format off */
-extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_DefaultFontSpacing;

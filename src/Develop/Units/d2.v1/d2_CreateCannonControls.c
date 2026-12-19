@@ -41,7 +41,6 @@ void d2_SetValueGaugeStepLabels(int slot, int n, ...);
 int d2_AddWindowValueGauge(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int win);
 float gm_GetNormalizedWeatherStrength(int a0);
 extern int gm_GameTicks;
-extern int d2_CurrentWindowId;
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56f090: addresses read from its body (D18) */
 #define ADDR_9A9214 0xb08689
 #define ADDR_9A9218 0xb48689

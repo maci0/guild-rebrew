@@ -9,14 +9,11 @@
 struct VFS_DIR;
 
 extern struct VFS_DIR* vfs_RootDir;
-extern unsigned char d3_MissingLodFlag;
 extern VECTOR3 d3_SceneLightingVec;
 extern int d3_ActiveScene;
-extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern int d3_CurrentFloor;
 extern int* d3_InteriorSupermap;
-extern int d3_ShadowSupermapDepth;
 
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 int CloseVfsStream(void* stream);

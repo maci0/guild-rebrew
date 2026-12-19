@@ -1,6 +1,5 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/command/command.h"
-extern float flt_0_01;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 /* clang-format off */

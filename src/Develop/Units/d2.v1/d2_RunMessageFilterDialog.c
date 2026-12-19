@@ -1,6 +1,3 @@
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int g_14ac660[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"

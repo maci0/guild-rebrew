@@ -1,14 +1,14 @@
-#include <stdio.h>
-#include <string.h>
-#include <windows.h>
-
+#include "Develop/DieGildeAddOn/game/game_data.h"
+#include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/client_d3_dialog.h"
 #include "Develop/Units/d3/d3_d3d.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/dd_vesa/dd_vesa.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-#include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/Error/error_message.h"
+
+#include <stdio.h>
+#include <string.h>
+#include <windows.h>
 
 typedef struct IDirectDraw IDirectDraw;
 typedef struct IDirectDraw4 IDirectDraw4;
@@ -121,38 +121,38 @@ int __stdcall DirectDrawEnumerateExA(
 	unsigned int flags
 );
 
-void dd_BuildGlyphIndexTable(unsigned char* table);
-unsigned char dd_RestoreAllSurfacesIfActive(void);
-void dd_ReleaseDisplayResources(void);
 int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, void* context, void* monitor);
 void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device);
 int dd_GetBitDepthFlag(int bits_per_pixel);
-int __stdcall dd_EnumDevicesCallback( void* guid, char* description, char* name, unsigned char* capsA, unsigned char* capsB, int depth );
+int __stdcall dd_EnumDevicesCallback(
+	void* guid,
+	char* description,
+	char* name,
+	unsigned char* capsA,
+	unsigned char* capsB,
+	int depth
+);
 char* d3_FormatGuid(Guid* guid, char* out);
 char d3_ParseGuid(const char* s, Guid* g);
-BOOL CALLBACK dd_SelectDeviceDialogProc(HWND hwnd, UINT msg, WPARAM wParam, LPARAM lParam);
-void dd_ShowDeviceSelectionDialog(int a, int unused, HWND owner, char flag, int context);
 char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int dialog_option);
 void dd_SetSoftwareClipRect(int left, int top, int right, int bottom);
-int __stdcall dd_EnumVideoModesCallback(int surface_desc, int requested_bpp);
 char dd_EnumerateDisplayModes(int mode, int bpp, HWND owner, int dialogOption);
-void* dd_LockPrimarySurface(void* surface);
 void* d3_LockSurface(void* surface, unsigned int flags);
-char dd_LockDrawingBuffer(void);
 char dd_LockDrawingBufferWithWait(void);
-void dd_UnlockDrawingBuffer(void);
 char dd_FillSurfaceRect(void* surface, void* rect, unsigned int color);
 int d3_ClearSoftwareViewport(void);
-void dd_PresentDrawingBuffer(void);
-unsigned int d3_PackSurfaceRgb(unsigned int r, unsigned int g, unsigned int b);
-void d3_UnpackSurfaceRgb(int wert, unsigned char* ziel_0, unsigned char* ziel_1, unsigned char* ziel_2);
-void dd_ReleaseSurface(void* a);
-int d3_UnlockSurface(void* surface);
 void dd_DrawLine16(int x, int y, int endX, int endY, int color);
-void dd_DrawLine(int a, int b, int c, int d, int e);
-void dd_GetPixelMaskShifts( unsigned int red, unsigned int green, unsigned int blue, unsigned char* redLoss, unsigned char* redShift, unsigned char* greenLoss, unsigned char* greenShift, unsigned char* blueLoss, unsigned char* blueShift );
-void dd_BuildPixelChannelTables(unsigned int red, unsigned int green, unsigned int blue, unsigned int* table);
-char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag);
+void dd_GetPixelMaskShifts(
+	unsigned int red,
+	unsigned int green,
+	unsigned int blue,
+	unsigned char* redLoss,
+	unsigned char* redShift,
+	unsigned char* greenLoss,
+	unsigned char* greenShift,
+	unsigned char* blueLoss,
+	unsigned char* blueShift
+);
 #pragma intrinsic(memset, memcpy, strcpy)
 #pragma optimize("y", off)
 
@@ -1539,7 +1539,7 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 {
 	int dx, dy, stepX, stepY, incDiag, increment, error;
 	int idx, stride;
-	unsigned short *base;
+	unsigned short* base;
 
 	if (y == endY) {
 		stride = g_14661a0;
@@ -1575,7 +1575,7 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 		if (dy > 0) {
 			do {
 				base = (unsigned short*) g_1463590;
-				*(unsigned short *)((int)base + idx * 2) = color;
+				*(unsigned short*) ((int) base + idx * 2) = color;
 				stride = g_14661a0;
 				idx += stride;
 				--dy;
@@ -1602,7 +1602,7 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 	stride = g_14661a0;
 	base = (unsigned short*) g_1463590;
 	stride = g_14661a0;
-	*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
+	*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
 	if (dx > dy) {
 		incDiag = (dy - dx) * 2;
 		increment = dy * 2;
@@ -1618,7 +1618,7 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 			}
 			stride = g_14661a0;
 			base = (unsigned short*) g_1463590;
-			*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
+			*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
 			if (x == endX) {
 				break;
 			}
@@ -1639,7 +1639,7 @@ void dd_DrawLine16(int x, int y, int endX, int endY, int color)
 			}
 			stride = g_14661a0;
 			base = (unsigned short*) g_1463590;
-			*(unsigned short *)((char *)base + (stride * y + x) * 2) = color;
+			*(unsigned short*) ((char*) base + (stride * y + x) * 2) = color;
 			if (y == endY) {
 				break;
 			}

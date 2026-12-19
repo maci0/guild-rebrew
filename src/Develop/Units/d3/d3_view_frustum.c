@@ -207,14 +207,7 @@ double atan2(double, double);
 double sin(double);
 double cos(double);
 
-extern float d3_ViewportHalfWidth;
-extern float d3_ViewportHalfHeight;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern float d3_FrustumHalfFovX;
-extern float d3_FrustumHalfFovY;
-extern float d3_ViewportZFar;
-extern float flt_0_0;
-extern float d3_FrustumPlanes[24];
 extern float d3_FrustumCornerRays[19];
 
 typedef struct {
@@ -232,9 +225,6 @@ typedef union {
 	unsigned char b;
 	MaskBits s;
 } Mask;
-
-extern float d3_FrameMinDepth;
-extern float d3_FrameMaxDepth;
 
 /* Rebuilds the view frustum: the four side planes from the half-angles of the
  * viewport, the four corner rays and the near and far planes. */

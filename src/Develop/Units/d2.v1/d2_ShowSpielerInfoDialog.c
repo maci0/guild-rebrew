@@ -2,9 +2,6 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 extern int main_LoopFlags;
 #include "Develop/DieGildeAddOn/game/game_player.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 
 extern int d2_PlayerInfoPartnerLabel;
 extern int io_RightButtonReleased;

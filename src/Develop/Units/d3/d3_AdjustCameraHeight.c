@@ -25,7 +25,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern float d3_CameraHeightStep;
 
 void d3_SetNodePosition(View* v, Vec4* p);
 

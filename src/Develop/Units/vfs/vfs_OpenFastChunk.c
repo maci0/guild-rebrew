@@ -9,7 +9,6 @@ extern char str_rb[3];
 
 #if defined(REBREW_GOLD)
 /* GOLD 0x4507dc/0x4507e7/0x45081a call 0x4011d0 (vfs_ReadDword), not 0x4011f0. */
-int vfs_ReadDword(void*, void*);
 #define vfs_ReadDwordTL vfs_ReadDword
 #endif
 #define FAST_CHUNK_MODE str_rb

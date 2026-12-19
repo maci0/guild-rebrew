@@ -11,13 +11,9 @@
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLD)
-extern char d2_RadioGroups[];
-#endif
 extern int d2_ScrollbarUpButtonId;
 extern int d2_ScrollbarDownButtonId;
 extern int d2_PlayerStatsBuildingCount;
-extern int d2_DialogCloseRequested;
 int d2_TutorialAllowsFlag(int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_LoadForm(int, int, char*);

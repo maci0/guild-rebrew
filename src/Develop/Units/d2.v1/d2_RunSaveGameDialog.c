@@ -37,9 +37,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char s_6acfdc[];
 extern char s_6acfcc[];
 extern char s_6acfb4[];
@@ -92,8 +89,6 @@ extern Blob g_766320;
 #define s_6ad004 ((char*) 0x62d854)
 #define g_14ac64c (*(char**) 0x14414ec)
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
-void d2_FreeWindowSlot(int);
-void d2_ApplyElementEnabled(int, int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #else

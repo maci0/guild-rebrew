@@ -13,7 +13,6 @@ void msx_StartSample(int handle);
 int msx_SetSampleData(int handle, char* flag, void* data, int size);
 int sbs_GetFileSize(char* path);
 int sbs_GetAudioFormat(char* name);
-int sbs_CountSetEntries(char* name);
 SBS_SET_RECORD* sbs_FindSet(char* name);
 void* m_alloc(int size, char* tag);
 void m_FreeTracked(void* pointer);

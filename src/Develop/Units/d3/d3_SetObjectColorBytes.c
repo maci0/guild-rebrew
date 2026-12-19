@@ -4,7 +4,6 @@
 
 #if defined(REBREW_GOLD)
 /* Native Gold callback413634 calls color setter413550. */
-void d3_SetObjectColor(char*, char, char, char);
 #define d3_SetObjectColorRgb d3_SetObjectColor
 #endif
 

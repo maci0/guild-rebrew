@@ -1,11 +1,7 @@
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int g_67d8e8;
 extern int d2_SavedMouseBottomBound;
 extern int d2_SavedMouseTopBound;
 /* clang-format off */
-extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */

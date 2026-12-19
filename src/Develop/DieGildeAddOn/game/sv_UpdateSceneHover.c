@@ -1,12 +1,8 @@
 #if defined(REBREW_GOLD)
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-
-extern short d2_CursorStateId;
-extern int sv_HoverCursorX;
-extern int sv_HoverCursorY;
-#include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x1d0];
@@ -18,18 +14,10 @@ extern int d2_ObjektNameTable[];
 extern char* txt_TextEntries[];
 extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
-extern char* sv_PrevHoveredSceneObject;
 extern char* sv_HoveredObjekt;
-extern char* sv_HoveredBuilding;
 extern char* d2_InteriorBuilding;
-extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
-extern int sv_HoverHighlightEnabled;
 extern int d2_ScratchEntityUiFlags;
-extern int sv_HoverBuildingSubstate;
-extern int sv_HoverCategoryFlag;
-extern int sv_HoverCharacterSubstate;
-extern int sv_SceneHoverTimer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
 extern char s_6a2308[];
@@ -149,12 +137,7 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(
-					d2_HoverTextBuffer,
-					s_68b3f8,
-					d2_ObjektNameTable[v * 2],
-					txt_TextEntries[131]
-				);
+				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
@@ -239,7 +222,8 @@ void sv_UpdateSceneHover(void)
 						(unsigned short*) gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
 				}
 				if (sv_HoveredInteriorItem) {
-					d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, sv_HoveredInteriorItem, 0);
+					d2_ScratchEntityUiFlags =
+						gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, sv_HoveredInteriorItem, 0);
 					if (d2_ScratchEntityUiFlags & 1) {
 						d2_CursorStateId = (short) eleven;
 						if (*sv_HoveredInteriorItem == 0xfd) {
@@ -341,14 +325,10 @@ done:
 }
 unsigned char _dpad_100f1e4[1756];
 #else
+#include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-
-extern short d2_CursorStateId;
-extern int sv_HoverCursorX;
-extern int sv_HoverCursorY;
-#include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
 	char pad00[0x1d0];
@@ -360,18 +340,9 @@ extern int d2_ObjektNameTable[];
 extern char* txt_TextEntries[];
 extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
-extern char* sv_PrevHoveredSceneObject;
-extern char* sv_HoveredObjekt;
-extern char* sv_HoveredBuilding;
 extern char* d2_InteriorBuilding;
-extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
-extern int sv_HoverHighlightEnabled;
 extern int d2_ScratchEntityUiFlags;
-extern int sv_HoverBuildingSubstate;
-extern int sv_HoverCategoryFlag;
-extern int sv_HoverCharacterSubstate;
-extern int sv_SceneHoverTimer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
 extern char s_6a2308[];
@@ -494,12 +465,7 @@ void sv_UpdateSceneHover(void)
 			v = *(unsigned short*) sv_HoveredObjekt;
 			name = g_item_def_table + (v << 6) + v;
 			if ((*name == 6 || *name == 2) && (d2_ScratchEntityUiFlags & 0x4000)) {
-				sprintf(
-					d2_HoverTextBuffer,
-					s_68b3f8,
-					d2_ObjektNameTable[v * 2],
-					txt_TextEntries[131]
-				);
+				sprintf(d2_HoverTextBuffer, s_68b3f8, d2_ObjektNameTable[v * 2], txt_TextEntries[131]);
 				d2_CursorStateId = (short) eleven;
 			}
 			else {
@@ -584,7 +550,8 @@ void sv_UpdateSceneHover(void)
 						(unsigned short*) gm_QueryEntities(*(unsigned int*) (target + 0x5d), 1, 0, 0xfd);
 				}
 				if (sv_HoveredInteriorItem) {
-					d2_ScratchEntityUiFlags = gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, sv_HoveredInteriorItem, 0);
+					d2_ScratchEntityUiFlags =
+						gm_GetEntityUiFlags(gm_LocalPlayerSlot, target, sv_HoveredInteriorItem, 0);
 					if (d2_ScratchEntityUiFlags & 1) {
 						d2_CursorStateId = (short) eleven;
 						if (*sv_HoveredInteriorItem == 0xfd) {

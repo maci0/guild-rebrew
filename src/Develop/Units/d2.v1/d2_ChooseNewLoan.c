@@ -31,22 +31,11 @@ struct line {
 #include "Develop/client_types.h"
 
 extern unsigned char g_slot_table[];
-extern unsigned short gm_LocalPlayerSlot;
-extern int io_RightButtonReleased;
-extern int d2_DialogCloseRequested;
-extern int d2_DialogButtonAction;
-extern int d2_CurrentElementId;
-extern unsigned char gm_ActiveTownIndex;
-extern char gm_EntityIdField[];
-extern int gm_CurrentYear;
 extern unsigned short gm_GameTimeHour;
-extern int gm_GameTimeSliceDword;
-extern short gm_GameTimeTailWord;
 extern int g_1440510;
 
 void gm_GenerateLoanOffers(char*, ENTITY_RECORD*, int, struct want*);
 int d2_LoadForm(int, int, char*);
-void d2_CenterTopLevelWindows(int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
@@ -54,10 +43,7 @@ void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(void*, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int cm_SendCopyEntityData(char*);
-int cm_GetCommandStatus(int);
-void d2_SetFormVisible(int, int);
 int d2_ShowModalMessageBox(int, int);
-void d2_FreeWindowSlot(int);
 /* ADDRESS: GOLD 0x0059aeb0 */
 void d2_ChooseNewLoan(char* p)
 {
@@ -109,8 +95,7 @@ void d2_ChooseNewLoan(char* p)
 		found:
 			memset(ev, 0, sizeof(ev));
 			ev[4] = 0x23;
-			((HE_MESSAGE_HEADER*) ev)->f_8.s32 =
-				*(int*) (gm_EntityIdField + *(unsigned short*) (p + 0x27) * 0x21c);
+			((HE_MESSAGE_HEADER*) ev)->f_8.s32 = *(int*) (gm_EntityIdField + *(unsigned short*) (p + 0x27) * 0x21c);
 			((HE_MESSAGE_HEADER*) ev)->f_c.s32 = *(int*) (p + 1);
 			((HE_MESSAGE_HEADER*) ev)->game_time = (*(int*) &gm_CurrentYear);
 			((HE_MESSAGE_HEADER*) ev)->game_time_hour.s32 = (*(int*) &gm_GameTimeHour);

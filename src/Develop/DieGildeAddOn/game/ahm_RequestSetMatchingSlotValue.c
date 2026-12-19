@@ -18,7 +18,6 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-int ahm_CheckFlag(void* p);
 int ahm_FindRecipeSlot(void* p, int id);
 int cm_RequestAhmCommand(void* m);
 /* ADDRESS: GOLDDETL 0x004dae00 */

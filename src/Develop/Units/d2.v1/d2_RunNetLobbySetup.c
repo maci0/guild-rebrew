@@ -14,7 +14,6 @@ extern int tp_d2_SelectedControl;
 extern unsigned* lb_LobbyPlayerList;
 extern int d2_NetLobbySelectedPlayerId;
 extern char* d2_LobbyLocalPlayerEntry;
-extern int* tp_d3_SceneState;
 extern void* d2_NetLobbyForm;
 
 extern void* d2_LoadForm(int, int, char*);

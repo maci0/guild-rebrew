@@ -21,7 +21,6 @@ void d3_ChangeObjectTransparency(char*, char*, SUNRAY_COLOR);
 
 /* Gold and TL name the scene lookup, the sun-ray teardown and the state flag differently. */
 #if defined(REBREW_GOLD)
-extern int SonnenstrahlenAktiv;
 D3_OBJECT_VIEW_GOLD* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 void d3_DestroySonnenstrahlen(char*);
 
@@ -106,7 +105,6 @@ void d3_UpdateSunRays(char* object)
 }
 #else
 extern float flt_1;
-extern float flt_0_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float flt_128_0;
 extern float flt_0_002;

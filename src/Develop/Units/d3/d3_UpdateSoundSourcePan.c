@@ -7,7 +7,6 @@
 extern float d3_UnitAxisVectors[3];
 
 #if defined(REBREW_GOLD)
-void d3_TransposeMatrix4x4(int*, int*);
 #else
 float* __stdcall D3DXMatrixTranspose(float*, const float*);
 #endif

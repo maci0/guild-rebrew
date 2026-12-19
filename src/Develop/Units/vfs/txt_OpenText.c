@@ -13,7 +13,6 @@ typedef struct {
 extern char txt_ResourceOutputDir[];
 extern char txt_TextSourceDir[];
 extern char txt_HeaderFileName[];
-extern char txt_TextRecords[][0x50];
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/vfs/txt_text_entries.h"
 extern char str_empty[];

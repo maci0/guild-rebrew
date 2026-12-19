@@ -43,8 +43,6 @@ extern int g_7e242c;
 extern int d2_PlayerHeadIcon;
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
 void hst_SetHistoryScrollMode(unsigned char);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
@@ -88,7 +86,6 @@ extern int d2_HistorySpeedMode;
 extern char d2_MenuPlayerSetup[];
 extern char str_patrizier_MANN2[16];
 extern char str_Menu_CHOOSEHISTORY[19];
-int d2_RunChooseHistoryDialog(void);
 #define HISTORY_MODE_ADDRESS ((int) &d2_HistorySpeedMode)
 #define HISTORY_FLAGS_ADDRESS ((int) &gm_ClientModeFlags)
 #define HISTORY_PROFESSION_ADDRESS ((int) (d2_MenuPlayerSetup + 3))

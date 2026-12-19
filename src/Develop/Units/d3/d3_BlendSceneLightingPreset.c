@@ -1,10 +1,9 @@
 /* Morphs the colour/position tables between animation slots a0 and a0+1 by
  * factor t, scales the first vector by scale, and blends the six palette
  * entries of the slot into d3_ActiveFogPalette. */
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
-extern float flt_1_0;
-#include "Develop/DieGildeAddOn/game/game_data.h"
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
 typedef struct {
@@ -12,8 +11,6 @@ typedef struct {
 	VECTOR3 b;
 	Pal_1041d20 pal[6];
 } Slot445f50;
-
-extern char d3_CurrentLightingPreset[];
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
 void UpdateSceneLighting(int a);
@@ -82,15 +79,12 @@ char d3_BlendSceneLightingPreset(unsigned int slot, float t, float scale, int up
 	rows = (unsigned char*) d3_ActiveSky;
 	*(int*) 0x67a95c = slot;
 	if (rows != 0) {
-		rows[0x0a] =
-			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv +
-				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
-		rows[0x09] =
-			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv +
-				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
-		rows[0x08] =
-			(int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv +
-				   ((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
+		rows[0x0a] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 2] * inv +
+							((unsigned char*) d3_SceneLightingColors)[n * 4 + 2] * t);
+		rows[0x09] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 1] * inv +
+							((unsigned char*) d3_SceneLightingColors)[n * 4 + 1] * t);
+		rows[0x08] = (int) (((unsigned char*) d3_SceneLightingColors)[slot * 4 + 0] * inv +
+							((unsigned char*) d3_SceneLightingColors)[n * 4 + 0] * t);
 	}
 	return 1;
 }

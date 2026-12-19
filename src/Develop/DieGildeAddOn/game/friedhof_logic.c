@@ -846,7 +846,6 @@ fail:
 }
 #endif
 #if !defined(REBREW_SERVER)
-void gv_FreeFieldAllocs(int* slot);
 
 /* Client (GOLDTL/GOLD) twin: same shape as the server build, but the old field
  * allocation is released by gv_FreeFieldAllocs (0x4f2290, frees +0x1c/+0x20),

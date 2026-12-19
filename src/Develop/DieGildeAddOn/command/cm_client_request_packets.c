@@ -23,7 +23,6 @@ typedef struct {
 #pragma pack(pop)
 
 #if defined(REBREW_SERVERDE) && !defined(nt_SendBuffer)
-extern unsigned char* nt_SendCmd;
 #define nt_SendBuffer nt_SendCmd
 #endif
 

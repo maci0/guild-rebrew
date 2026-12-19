@@ -37,7 +37,6 @@ int d3_ComputeQuadHeightRange(char*, float*, float*, float*, float*, float*, flo
 int d3_AccumulateMeshHeightRange(S143b0Box*, char*);
 
 #if defined(REBREW_GOLD)
-void d3_SetNodePositionXYZ(int, int, int, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
 #define D3_ALIGN_PARENT 0x1f8

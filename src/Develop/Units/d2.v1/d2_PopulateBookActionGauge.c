@@ -24,9 +24,6 @@ typedef struct {
 	unsigned char state;
 } Gauge;
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char* g_14abbb0;
 
 char* he_StartHandlungSearch(int, int, int, int, int);

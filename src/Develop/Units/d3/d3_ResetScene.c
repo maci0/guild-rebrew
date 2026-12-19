@@ -7,7 +7,6 @@
 
 typedef void (*D3_NODE_CLEANUP_FN)(char* node);
 
-extern char d3_Initialized;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

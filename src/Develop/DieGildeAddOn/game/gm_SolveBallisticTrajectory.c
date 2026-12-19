@@ -7,7 +7,6 @@ extern float flt_2_5;
 extern float flt_9_81;
 extern float flt_neg_2_5;
 extern float d3_UnitAxisVectors[3];
-extern float d3_BasisUpY;
 
 /* ADDRESS: GOLDTL 0x005ea4d0 */
 /* ADDRESS: GOLD 0x005dd250 */

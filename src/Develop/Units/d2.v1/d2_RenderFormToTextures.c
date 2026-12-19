@@ -4,9 +4,6 @@
 extern D2_FORM_RECORD d2_Forms[];
 extern Win_1015f40 d2_Windows[0x60];
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-#ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD

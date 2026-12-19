@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
-extern char* d3_CollectedNodes[];
 extern double dbl_15_0;
 extern double dbl_25_0;
 

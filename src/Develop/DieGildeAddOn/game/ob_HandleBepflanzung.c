@@ -6,17 +6,12 @@ extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_InfoPanelFormId;
-extern int d2_CurrentWindowId;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern char* d3_ActiveCamera;
 extern int io_LeftButtonClicked;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 #include "game_player.h"
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;
@@ -143,8 +138,7 @@ void ob_HandleBepflanzung(char* building)
 	if (!query_item_or_plant_info) {
 		return;
 	}
-	query_item_or_plant_info =
-		gm_QueryEntities(*(unsigned int*) ((char*) query_item_or_plant_info + 0x14), 1, 4, 0x17);
+	query_item_or_plant_info = gm_QueryEntities(*(unsigned int*) ((char*) query_item_or_plant_info + 0x14), 1, 4, 0x17);
 	if (query_item_or_plant_info) {
 		do {
 			plant_type_ids[plant_count_or_control_id] = *query_item_or_plant_info;
@@ -163,8 +157,7 @@ void ob_HandleBepflanzung(char* building)
 	v17 = 0;
 	if (plant_count_or_control_id > 0) {
 		do {
-			control_id =
-				d2_AddElementToWindow(0x1a, v17 * 0x32, plant_type_ids[v17] + 0xdf, d2_CurrentWindowId);
+			control_id = d2_AddElementToWindow(0x1a, v17 * 0x32, plant_type_ids[v17] + 0xdf, d2_CurrentWindowId);
 			plant_control_ids[v17] = control_id;
 			if (plant_radio_group_id == -1) {
 				plant_radio_group_id = d2_CreateRadioGroup(1, control_id);

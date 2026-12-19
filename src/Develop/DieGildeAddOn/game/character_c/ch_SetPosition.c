@@ -29,7 +29,6 @@ void d3_UpdateObjectLighting(char*);
 #endif
 
 int d3_GetContextIndex(void*);
-void ch_EnsureCharacterMeshes(char*);
 char* ch_CreateQueuedAction(char*, void (*)(), unsigned char, int, ...);
 void evt_LogScriptError(char*, int, const char*);
 

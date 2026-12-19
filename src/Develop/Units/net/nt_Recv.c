@@ -9,8 +9,6 @@ extern char str_nt_Recv_Lost_a_Command_cmd_Count_is_li_nt_LastRe[70];
 extern char str_nt_Recv_Received_Sync_cmd_Count_is_li_LastRequCn[64];
 extern char str_nt_Recv_Received_a_Command_with_Count_cm_LastSyn[100];
 
-void nt_CloseClientConnection(void);
-void nt_LogWinsockError(int err);
 int sprintf(char* buf, char* fmt, ...);
 void nt_RecordPacketStats(char* buf, int len, int flag);
 

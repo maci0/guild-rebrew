@@ -15,9 +15,7 @@ typedef struct Flags {
 
 #include "Develop/client_types.h"
 extern D3_SCENE_CONTEXT_SLOT d3_SceneContextSlots[64];
-extern unsigned int d3_ShadowMaxTextureSize;
 extern Flags d3_RenderQualityFlags;
-extern unsigned char d3_TextureMipSkip;
 
 void d3_SelectSceneContext(int, int);
 #include "Develop/Units/d3/client_scene_loader.h"

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/Msx/msx_dig_driver.h"
-int msx_CountActiveWaveDrivers(void);
 typedef void(__stdcall* MSX_SET_PREFERENCE_FN)(int, int);
 extern MSX_SET_PREFERENCE_FN imp_AIL_set_preference;
 

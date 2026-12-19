@@ -3,11 +3,6 @@
 double atan2(double, double);
 #pragma intrinsic(atan2)
 
-extern char d3_EditorModeEnabled;
-extern char d3_Initialized;
-extern float d3_ViewportHalfWidth;
-extern float d3_ViewportHalfHeight;
-
 /* Gold renderer configuration block (0x60 bytes at 0xfe73e0). */
 typedef struct {
 	unsigned int w;
@@ -46,7 +41,6 @@ typedef struct {
 #define GOLD_SHADOW_OBJECT (*(char**) 0x633448)
 #define GOLD_NOISE ((unsigned char*) 0xfc7b80)
 
-extern int d3_DefaultEffectMaterial;
 void d2_NoOp(void);
 int rand(void);
 char dd_SelectDirectDrawDriver(int mode, int driver, int a2, int a3);
@@ -54,7 +48,6 @@ char d3d_SelectRenderDevice(int driver, int a2, int a3);
 char dd_InitDisplayMode(unsigned int w, unsigned int h, int driver, int mode, int a2, int a3, unsigned char flags);
 void dd_SetSoftwareClipRect(int x0, int y0, int x1, int y1);
 void* m_alloc(int size, char* tag);
-void d3_InitSceneObject(char* object);
 void d3_InitSineTable(int count, int lights);
 void d3_InitTextureStorage(int textures, int hicol, int flags, int mode);
 char d3d_CreateRenderDevice(int bits, int a, int b, int c);
@@ -62,8 +55,6 @@ void d3d_ApplyRenderOptions(void* options);
 void d3_SetZEnable(int on);
 void d3_InitFloorTileRenderer(int a, int b, unsigned char c, unsigned char d);
 void d3_InitShadowSystem(int bpp, int a, int b, int c, int d, int e, int f);
-void InitColorTable(void);
-char* d3_SpawnObject(int kind, char* name);
 void d3_AddObjectDrawData(char* object);
 void d3_AllocObjectGeometry(char* geometry);
 void d3_SetHardwareRendering(int on);

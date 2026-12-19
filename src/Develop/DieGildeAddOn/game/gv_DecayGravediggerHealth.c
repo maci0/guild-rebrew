@@ -6,7 +6,6 @@
 #else
 extern char* gm_CityEntity;
 extern float flt_50_0;
-extern float flt_0_0;
 #endif
 
 void cm_RequestChangeFloat(int id, int kind, float v);

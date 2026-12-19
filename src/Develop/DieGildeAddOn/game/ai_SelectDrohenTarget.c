@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 unsigned short gm_RandomMod(unsigned short n);
-int gm_CollectFrequentCrimeTargets(int* ids, int* d, unsigned short k);
 ENTITY_SLOT* gm_LookupEntityRecordById(int id);
 int he_HasNoActiveAction0x2e(char* a, char* b);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);

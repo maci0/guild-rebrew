@@ -11,10 +11,6 @@ extern char str_dollar_A[3];
 unsigned short* gm_LookupEntityRecordById(int);
 void ch_AssignHeadIcon(unsigned short*);
 
-#if defined(REBREW_GOLD)
-extern volatile int gm_GameTicks;
-#endif
-
 /* ADDRESS: GOLD 0x004cb9b0 */
 /* ADDRESS: GOLDTL 0x004cc530 */
 /* ADDRESS: GOLDDETL 0x004b9d10 */

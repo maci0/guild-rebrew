@@ -36,7 +36,6 @@ BUILDING_RECORD* gm_SearchTable67(int);
 extern unsigned char g_slot_table[];
 #define ENTITY_TABLE_BASE ((int) g_slot_table)
 #else
-extern char gm_EntitySlotTable[];
 #define ENTITY_TABLE_BASE ((int) gm_EntitySlotTable)
 #endif
 extern unsigned char g_entity_base[];

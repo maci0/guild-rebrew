@@ -5,6 +5,7 @@ extern char io_LastKeyScancode;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/sound/sound.h"
+
 #include <string.h>
 
 extern unsigned char msx_AudioVolumeSettings[];
@@ -18,34 +19,22 @@ void d2_UpdateViewportCenter(int);
 void d2_PositionFormWindows(int, int);
 void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
-void d2_UpdateWindowSpriteBounds(int);
 void d2_ResetScreenInputState(void);
 int d2_AddDialogChoiceButton(int, int, int);
-void d2_SetElementEnabledVisibility(int, int);
 void d2_ClearFlag0x6f2660(void);
 int d2_CreateRadioGroup(int, ...);
 void msx_SetAmbientVolumeImpl(int);
-void snd_StopMarketAmbient(void);
 int main_RunFrameLoop(int, unsigned int);
 void d2_UpdateRadioGroup(int);
 void d2_SetFormVisibility(int, int);
-int d2_ShowLoadGameMenu(void);
 void main_ExitToFrameHandler(int);
 int d2_RunSaveGameDialog(void*);
-int d2_ShowNetworkLoadGame(const char*);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ConfirmTextIdMessageBox(int, unsigned int);
 int cm_SendQuitGameCommand(void);
-int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
-void d2_ShowGameOptions(void);
-void d2_ShowGraphicsOptions(void);
-void d2_ShowSoundOptions(void);
 void d2_RunTownViewReturn(void);
-void d2_ClearRadioGroup(int);
-void d2_FreeWindowSlot(int);
 void d2_SetFlag0x6f2660(void);
-void snd_PlayMarketAmbient(void);
 /* ADDRESS: GOLD 0x005d78c0 */
 void d2_RunPauseOptionsMenu(void)
 {
@@ -88,8 +77,15 @@ void d2_RunPauseOptionsMenu(void)
 	}
 	resume_button = d2_AddDialogChoiceButton(7, (int) txt_TextEntries[7266], d2_CurrentWindowId);
 	radio_group_id = d2_CreateRadioGroup(
-		7, load_button, save_button, game_options_button,
-		graphics_options_button, sound_options_button, quit_button, resume_button);
+		7,
+		load_button,
+		save_button,
+		game_options_button,
+		graphics_options_button,
+		sound_options_button,
+		quit_button,
+		resume_button
+	);
 	msx_SetAmbientVolumeImpl(0);
 	ambient_was_enabled = d3snd_AmbientEnabled;
 	d3snd_AmbientEnabled = 0;

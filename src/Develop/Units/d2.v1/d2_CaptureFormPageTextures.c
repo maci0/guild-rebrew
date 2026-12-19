@@ -18,7 +18,6 @@ typedef struct Obj {
 /* SIZE 0x2bc */
 
 extern D2_FORM_RECORD d2_Forms[];
-extern int d3_RenderPixelFormat;
 
 char* d3_FindTextureByName(const char* name);
 void d2_BlitBufferToSurface(int a, int b, int c, int d, int e, int f, int g, int h);

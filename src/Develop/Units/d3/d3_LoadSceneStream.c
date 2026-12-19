@@ -6,10 +6,8 @@
 extern void* vfs_RootDir;
 extern unsigned char g_6339e4;
 extern int d3_ActiveScene;
-extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern int d3_CurrentFloor;
-extern char* d3_ObjectListHead;
 extern float g_5fcc74;
 extern float g_633b1c;
 extern float g_633b20;

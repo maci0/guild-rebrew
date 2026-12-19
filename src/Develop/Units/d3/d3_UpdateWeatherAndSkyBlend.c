@@ -7,11 +7,6 @@
  * slot limit and pushes the blended positions to the scene object 0x6b89c0. */
 
 extern int gm_GameTimeHour;
-extern int d3_RainEffect;
-extern int d3_SnowEffect;
-extern int gm_HourlyWeatherSlots[0x18];
-extern float g_7e4470[];
-extern float g_7e44d0[];
 extern unsigned char* d3_SkyLayers;
 extern unsigned char* d3_WeatherSkyLayer;
 extern unsigned char* d3_CloudSkyLayer;
