@@ -41790,3 +41790,18 @@ Verification: `rebrew test --source-targets --no-promote` still NEAR 713/723
 on GoldTL/Gold/GoldDETL; lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — cut_RunProzess gauntlet naming
+
+Renamed remaining opaque locals in
+`src/Develop/DieGildeAddOn/game/cut_RunProzess.c` (`tbl`/`rec`/`list`/`sel`/
+`cnt`/`f`/`fsum`/`h*`/`st`/`rnd`/`buf`/`str`/…) to role names
+(`gesetz_stufen`/`gesetz_daten`/`straftat_liste`/`straftat_auswahl`/
+`gesetz_faktor`/`anklage_summe`/`prozess_bank`/`stimme_wartend`/`urteil`/
+`zufall`/`namen_buf`/…). Court role pointers already named; unrecovered
+CMsg offset fields left as-is. Nested clamp / early-zero match wall unchanged.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 1710/8798; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
