@@ -41,6 +41,15 @@ extern unsigned int d3s_ShadowCacheSlotSize;
 
 int d3_BindShadowMapTexture(D3_SHADOW_TEX_CACHE_SLOT* s, int a, char b, unsigned int key, unsigned int stamp);
 
+extern int g_633dc4;
+extern int g_633dc8;
+extern void* g_633df8;
+extern int g_fb91dc;
+extern void* g_fb9218;
+extern int g_fb9220;
+extern void* g_fb9258;
+extern int g_fb925c;
+extern int g_fb9260;
 /* ADDRESS: GOLD 0x0045abb0 */
 /* ADDRESS: GOLDTL 0x00456590 */
 /* ADDRESS: GOLDDETL 0x0044bd50 */
@@ -186,22 +195,23 @@ void m_FreeTracked(void*);
 void d3s_FreeCache(void);
 void d3sm_Destroy(void*);
 
+/* ADDRESS: GOLD 0x0045aed0 */
 void d3_ShutdownShadowSystem(void)
 {
-	*(int*) 0xfb925c = 0;
-	*(int*) 0xfb91dc = 0;
-	*(int*) 0xfb9260 = 0;
-	*(int*) 0x633dc8 = 0;
-	*(int*) 0x633dc4 = 0;
-	m_FreeTracked(*(void**) 0xfb9218);
-	*(int*) 0xfb9220 = 0;
-	*(int*) 0xfb9218 = 0;
-	m_FreeTracked(*(void**) 0xfb9258);
-	*(int*) 0xfb9258 = 0;
+	g_fb91dc = 0;
+	g_fb9260 = 0;
+	g_633dc8 = 0;
+	g_633dc4 = 0;
+	g_fb925c = 0;
+	m_FreeTracked(g_fb9218);
+	g_fb9218 = 0;
+	g_fb9220 = 0;
+	m_FreeTracked(g_fb9258);
+	g_fb9258 = 0;
 	d3s_FreeCache();
-	if (*(void**) 0x633df8 != 0) {
-		d3sm_Destroy(*(void**) 0x633df8);
-		*(int*) 0x633df8 = 0;
+	if (g_633df8 != 0) {
+		d3sm_Destroy(g_633df8);
+		g_633df8 = 0;
 	}
 }
 

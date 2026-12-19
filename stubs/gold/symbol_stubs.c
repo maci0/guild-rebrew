@@ -164,6 +164,7 @@ char cut_CombatSampleBank[1] = {0};
 int cut_CombatUnitCount = 0;
 char cut_CrossbowSampleBank[1] = {0};
 int cut_CurrentTick = 0;
+char* cut_CutsceneSpectators[1] = {0};
 char cut_Cutscenes[1] = {0};
 char cut_DaggerSampleBank[1] = {0};
 int cut_DefaultStamp14 = 0;
@@ -235,6 +236,7 @@ int d2_ClipBottom = 0;
 int d2_ClipLeft = 0;
 int d2_ClipRight = 0;
 int d2_ClipTop = 0;
+int d2_CombatCommandFormId = 0;
 int d2_CombatSpecialActionBtnId = 0;
 int d2_CombatTurnTimerGaugeId = 0;
 char d2_CombatUnitCardFormId[1] = {0};
@@ -566,9 +568,9 @@ float d3_CameraMinPitch = 0;
 int d3_CameraPanActive = 0;
 float d3_CameraPanSpeedScale = 0;
 float d3_CameraPitchFraction = 0;
-float d3_CameraTargetPos = 0;
+float d3_CameraTargetPos[3] = {0};
 float d3_CameraTargetRotY = 0;
-int d3_CameraTargetRotZ = 0;
+float d3_CameraTargetRotZ = 0;
 float d3_CameraTargetRotation[3] = {0};
 int d3_CameraVerticalStep = 0;
 unsigned char* d3_CloudSkyLayer = 0;
@@ -685,7 +687,7 @@ char d3_ResolvedAssetPath[1] = {0};
 char d3_ResolvedTexturePathBuf[1] = {0};
 float d3_SavedCameraPos[3] = {0};
 float d3_SavedCameraPosY = 0;
-int d3_SavedCameraPosZ = 0;
+float d3_SavedCameraPosZ = 0;
 int d3_SceneAmbientColor = 0;
 int d3_SceneAmbientColorB = 0;
 int d3_SceneAmbientColorG = 0;
@@ -711,6 +713,7 @@ char d3_ShadowFormatFlag[1] = {0};
 char d3_ShadowMapEnabled[1] = {0};
 unsigned int d3_ShadowMaxTextureSize = 0;
 const char d3_ShadowSizeThresholds[1] = {0};
+int d3_ShadowSupermapDepth = 0;
 unsigned int d3_ShadowTextureSize = 0;
 char* d3_SideViewCamera = 0;
 float d3_SkyLayer0ParamBlend = 0;
@@ -932,6 +935,7 @@ char evt_StringResult[1] = {0};
 char* evt_WaitingScriptTask = 0;
 const float flt_0_0 = 0;
 const float flt_0_0002 = 0;
+const float flt_0_001 = 0;
 const float flt_0_0015 = 0;
 const float flt_0_003 = 0;
 const float flt_0_0035 = 0;
@@ -1192,6 +1196,11 @@ int g_1467488 = 0;
 int g_1467dbc = 0;
 short g_14683c0 = 0;
 short g_14683c2 = 0;
+int g_14686e0 = 0;
+void* g_1468ae0[1] = {0};
+unsigned int g_14696e0 = 0;
+unsigned int g_14696e4 = 0;
+int* g_14696e8 = 0;
 char* g_14a5310[1] = {0};
 char* g_14a5398 = 0;
 char* g_14a5450[1] = {0};
@@ -1365,8 +1374,6 @@ int g_14ad318 = 0;
 char* g_14ad474 = 0;
 char* g_14ad590[1] = {0};
 char* g_14ad660 = 0;
-char* g_14b4fa8 = 0;
-char* g_14b4fac = 0;
 int g_14b5280 = 0;
 int g_14b5290 = 0;
 char* g_14b52c0 = 0;
@@ -1464,7 +1471,6 @@ double g_5eb8e8 = 0;
 int g_5eb8f0 = 0;
 int g_5eb8f8 = 0;
 float g_5eb910 = 0;
-float g_5eb94c = 0;
 float g_5ebaa0 = 0;
 float g_5ebb94 = 0;
 float g_5ebb98 = 0;
@@ -1501,7 +1507,9 @@ char g_5f33b8[1] = {0};
 char g_5f33d8[1] = {0};
 char g_5f33f8[1] = {0};
 char* g_5f35ec = 0;
+char g_5f6bd8[1] = {0};
 char g_5f88c8[1] = {0};
+int g_5f8b10 = 0;
 unsigned char g_5f9448 = 0;
 char* g_5fb5b0 = 0;
 int g_5fb970 = 0;
@@ -1522,10 +1530,18 @@ int g_5fed5c = 0;
 int g_5fed60 = 0;
 const char g_5fed80[1] = {0};
 int g_602548 = 0;
+int g_60bd6c = 0;
+char g_60c3c4[1] = {0};
+char g_60c4b0[1] = {0};
 int g_61a634 = 0;
+char g_622eec[1] = {0};
+char g_622f00[1] = {0};
 char g_62359c[1] = {0};
 int g_623658 = 0;
 int g_623870 = 0;
+char g_6238b0[1] = {0};
+char g_6239e0[1] = {0};
+char g_623ac8[1] = {0};
 char g_6250b4[1] = {0};
 char g_625274[1] = {0};
 char g_625288[1] = {0};
@@ -1546,7 +1562,6 @@ int g_62c1c4 = 0;
 char g_62cd9c[1] = {0};
 char g_62cda8[1] = {0};
 char g_62dbc8[1] = {0};
-int g_62e110 = 0;
 int g_631208 = 0;
 int g_63120c = 0;
 unsigned char g_631220 = 0;
@@ -1577,7 +1592,7 @@ int g_633498 = 0;
 unsigned int g_6334a0 = 0;
 int g_6334a4 = 0;
 int g_6334a5 = 0;
-char* g_633738 = 0;
+int g_633738 = 0;
 int g_63373c = 0;
 unsigned char g_63373d = 0;
 float g_633740 = 0;
@@ -1592,6 +1607,7 @@ unsigned char g_633b14 = 0;
 float g_633b1c = 0;
 float g_633b20 = 0;
 float g_633b24 = 0;
+int g_633dc8 = 0;
 void* g_633dd4 = 0;
 int g_633df8 = 0;
 void* g_633f08 = 0;
@@ -1671,9 +1687,12 @@ int g_6f1bf8 = 0;
 int g_6f1bfc = 0;
 int g_6f1c00 = 0;
 int g_6f22a0 = 0;
+int g_6f22bc = 0;
 unsigned int g_6f231c = 0;
+unsigned char g_6f23f8 = 0;
 int g_6f23fc = 0;
 int g_6f2448 = 0;
+char g_6f25ac = 0;
 unsigned short g_6f25b8 = 0;
 int g_6f2618 = 0;
 int g_6f261c = 0;
@@ -1715,6 +1734,7 @@ void* g_74db40[1] = {0};
 int g_74e1e0[1] = {0};
 int g_7585e4 = 0;
 int g_758ca4[1] = {0};
+char g_75dca0[1] = {0};
 int g_75e130 = 0;
 int g_75e134 = 0;
 int g_75e138 = 0;
@@ -1725,12 +1745,14 @@ char g_75e360[1] = {0};
 unsigned char g_75e5a3 = 0;
 char g_75e640[1] = {0};
 char g_75e760[1] = {0};
+unsigned int g_760638 = 0;
 short g_766320[1] = {0};
 int g_76f920 = 0;
 unsigned char g_76f924 = 0;
 int g_76f9b8 = 0;
 char g_76f9bc[1] = {0};
 signed char g_76fa60[1] = {0};
+signed char g_76faa0[1] = {0};
 int g_770ae0 = 0;
 int g_770ae4 = 0;
 int g_770ae6 = 0;
@@ -1772,9 +1794,6 @@ short g_77e0a4 = 0;
 int g_77e0a8 = 0;
 char g_7d5f82[1] = {0};
 int g_7d6118 = 0;
-unsigned char g_7e23e1 = 0;
-unsigned char g_7e23e2 = 0;
-char g_7e2430[5] = {0};
 char g_7e254a[1] = {0};
 char* g_7e3f30 = 0;
 int g_7e3f60[1] = {0};
@@ -1805,6 +1824,7 @@ void* g_868050 = 0;
 char g_86834c[1] = {0};
 char g_868354[1] = {0};
 char* g_889f74 = 0;
+char* g_91aaf0 = 0;
 float g_91aaf4 = 0;
 int g_91b470 = 0;
 int g_91b474 = 0;
@@ -1868,7 +1888,7 @@ int g_9baa08 = 0;
 int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
-short g_a68d2c = 0;
+int g_a68d2c = 0;
 int g_active_player_count = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -1946,6 +1966,8 @@ int g_fb9060 = 0;
 int g_fb9064 = 0;
 int g_fb9068 = 0;
 int g_fb906c = 0;
+short g_fb9070 = 0;
+short g_fb9072 = 0;
 int g_fb9074 = 0;
 int g_fb907c = 0;
 unsigned int g_fb9080 = 0;
@@ -1956,8 +1978,12 @@ int g_fb91a8 = 0;
 int g_fb91ac = 0;
 int g_fb91b4 = 0;
 int g_fb91b8 = 0;
+int g_fb91dc = 0;
+void* g_fb9218 = 0;
 unsigned int g_fb9220 = 0;
+void* g_fb9258 = 0;
 unsigned int g_fb925c = 0;
+int g_fb9260 = 0;
 char g_fb9280[1] = {0};
 int g_fb9594 = 0;
 int g_fb9598 = 0;
@@ -2017,6 +2043,7 @@ int g_fc5338 = 0;
 int g_fc5340 = 0;
 int g_fc5344 = 0;
 int g_fc7b60 = 0;
+char g_fd7ba0[1] = {0};
 unsigned char g_fd7c4c[1] = {0};
 int g_fd7c50[64] = {0};
 int g_fe73a4 = 0;
@@ -2205,6 +2232,7 @@ int gm_PopulationTickEnabled = 0;
 const int gm_PowerOfTwoMasks[1] = {0};
 float gm_PregnancyAgeWeights[1] = {0};
 char gm_PrivilegeHandlers[1] = {0};
+unsigned int gm_ProducerInitDataTable[2720] = {0};
 char gm_QueryActive = 0;
 unsigned short* gm_QueryCursor = 0;
 unsigned char gm_QueryFilterFlag1 = 0;
@@ -2904,6 +2932,7 @@ char str_Menu_CHOOSECITY_HEADER[1] = {0};
 char str_Menu_CHOOSEHISTORY[1] = {0};
 char str_Menu_CHOOSENETWORK[1] = {0};
 char str_Menu_CHOOSENETWORK_IP[1] = {0};
+char str_Menu_CHOOSE_PLAYERCOUNT[1] = {0};
 char str_Misc_PlayerBar[1] = {0};
 char str_Misc_PlayerBar_1[1] = {0};
 char str_Missing_operand[17] = {0};
@@ -2955,6 +2984,7 @@ char str_NewCameraFlight[16] = {0};
 char str_Notverkauf_von_li_Einheiten_s[32] = {0};
 char str_Notverkauf_von_li_Einheiten_s_wegen_ueberfuellte[56] = {0};
 char str_ObjectFlight[13] = {0};
+char str_ObjectFlight_Could_not_find_object[1] = {0};
 char str_Outdoortrack_s_stopped_because_of_seasonchange[1] = {0};
 char str_PAKT_MIT_DEM_TOD[17] = {0};
 char str_PFLANZBAR[10] = {0};
@@ -2997,6 +3027,7 @@ char str_SetAngle[9] = {0};
 char str_SetBlocked[11] = {0};
 char str_SetCameraToDummy[17] = {0};
 char str_SetEmitterAcceleration[23] = {0};
+char str_SetEmitterAcceleration_invalid_handle[1] = {0};
 char str_SetEmitterAmplitude[20] = {0};
 char str_SetEmitterColor[16] = {0};
 char str_SetEmitterDirection[20] = {0};
@@ -3007,9 +3038,11 @@ char str_SetEmitterIsTrigger[20] = {0};
 char str_SetEmitterMaxTrigger[21] = {0};
 char str_SetEmitterPhasespeed[21] = {0};
 char str_SetEmitterPlane[16] = {0};
+char str_SetEmitterPlane_invalid_handle[1] = {0};
 char str_SetEmitterRebirthFill[22] = {0};
 char str_SetEmitterRebirthFill_invalid_handle[1] = {0};
 char str_SetEmitterRndVelocity[22] = {0};
+char str_SetEmitterRndVelocity_invalid_handle[1] = {0};
 char str_SetEmitterSize[15] = {0};
 char str_SetEmitterTextureMode[22] = {0};
 char str_SetEmitterTimeAndAlpha[23] = {0};
@@ -3230,10 +3263,18 @@ char str_gm_ChangeObjektZustand_Could_not_find_Object[1] = {0};
 char str_gs_AddBeweis_Executed_owner_i_st_id_i_slot_i[1] = {0};
 char str_handwerker_MANN[16] = {0};
 char str_hash_include[9] = {0};
+char str_he_AllocNone_Invalid_HE_Type[1] = {0};
 char str_he_RunKredit_Could_not_find_GebaeudeId_i[1] = {0};
 char str_he_RunNone_invalid[1] = {0};
 char str_he_TransportStadtStadt_character_action_not_atta[90] = {0};
+char str_he_ausrufezeichen[1] = {0};
+char str_he_fernglas[1] = {0};
 char str_he_fn_Handlung_invalid_Handlungen_LAST[42] = {0};
+char str_he_hammer_gold[1] = {0};
+char str_he_muenze[1] = {0};
+char str_he_plus_hammer[1] = {0};
+char str_he_saege_hammer_gold[1] = {0};
+char str_he_schlaege[1] = {0};
 char str_historie_prefix[1] = {0};
 char str_historie_text_H_s[1] = {0};
 char str_hp_AddProdSetting[1] = {0};
@@ -3310,6 +3351,8 @@ char str_line_comment[3] = {0};
 char str_locations_Wirtshaus_WS_regeln[1] = {0};
 char str_locations_friedhof_schlag_FRIEDHOF_esc[1] = {0};
 char str_locations_geldleihe_Wechsel[1] = {0};
+char str_locations_geldleihe_geldleihe_WechselGeldbote[1] = {0};
+char str_locations_rathaus_amtsbewerbung2[1] = {0};
 char str_locations_wirtshaus_WS[23] = {0};
 char str_locations_wirtshaus_WSIntro[28] = {0};
 char str_locations_zirkuszelt_theaterauffuehrung_esc[1] = {0};
@@ -3317,6 +3360,7 @@ char str_locations_zunfthaus_gildenkasse[1] = {0};
 char str_ls_tmp[1] = {0};
 char str_main[5] = {0};
 char str_menu_choose_opponents[1] = {0};
+char str_menu_choosecharacter_intro[1] = {0};
 char str_menu_loadgame_new[1] = {0};
 char str_menu_options_game[18] = {0};
 char str_menu_options_gfx[17] = {0};
@@ -3338,10 +3382,12 @@ char str_ob_MEISTERBRIEF[1] = {0};
 char str_ob_NULL[1] = {0};
 char str_ob_PERSONALBUCH[1] = {0};
 char str_ob_PISTOLE[11] = {0};
+char str_ob_SCHWARZES_BRETT[1] = {0};
 char str_ob_SOELDNERBUCH[1] = {0};
 char str_ob_STADTKASSE[1] = {0};
 char str_ob_TEICH[1] = {0};
 char str_ob_TERRARIUM[1] = {0};
+char str_ob_TRIBUENE[1] = {0};
 char str_ob_ZIELSCHEIBE[1] = {0};
 char str_ob_s[1] = {0};
 char str_panel_infopanel_gebaeude[1] = {0};
@@ -3378,6 +3424,7 @@ char str_rt_point[9] = {0};
 char str_s[1] = {0};
 char str_sCharacter_Names_dat[1] = {0};
 char str_s_1N7[8] = {0};
+char str_s_A_s[1] = {0};
 char str_s_HEAD_i_ICON_bmp[1] = {0};
 char str_s_HEAD_i_s_ICON_bmp[1] = {0};
 char str_s_gamedata_saves_autosave_bak[1] = {0};
@@ -3414,6 +3461,7 @@ char str_sp_CONQUER[1] = {0};
 char str_sp_ESCAPE[1] = {0};
 char str_sp_fmt_i[1] = {0};
 const char str_space[1] = {0};
+char str_special_CHOOSE_MISSION[1] = {0};
 char str_special_amtinfo[1] = {0};
 char str_special_mission[16] = {0};
 char str_spezial_meckern[1] = {0};
@@ -3591,7 +3639,6 @@ char s_68a124[1] = "";
 char s_68a130[1] = "";
 char s_68a14c[1] = "";
 char s_68b0d8[1] = "";
-char s_68b0f4[1] = "";
 char s_68b1e0[1] = "";
 char s_68b300[1] = "";
 char s_68b3f8[1] = "";
@@ -3603,8 +3650,6 @@ char s_6903e8[1] = "";
 char s_699760[1] = "";
 char s_699770[1] = "";
 char s_699784[1] = "";
-char s_6a1c1c[1] = "";
-char s_6a1c30[1] = "";
 char s_6a1fdc[1] = "";
 char s_6a2308[1] = "";
 char s_6a23e0[1] = "";
@@ -4021,11 +4066,6 @@ int __cdecl ahm_fio_SaveAlchemyData(void)
 	return 0;
 }
 
-int __cdecl ai_FindEntityInFavorRange(void* a, int b, int c, float d, float e, int* f)
-{
-	return 0;
-}
-
 int __cdecl ai_GatherEligibleEntities(char* a, int b, char* c, float d, float e, int f, unsigned short* g)
 {
 	return 0;
@@ -4292,11 +4332,6 @@ int __cdecl cm_RunDummyBeruf(void)
 }
 
 int __cdecl cm_RunDummyUnversehrtheit(void)
-{
-	return 0;
-}
-
-int __fastcall ctrandisp2(int id, int* out)
 {
 	return 0;
 }
@@ -5129,10 +5164,6 @@ void* __cdecl d3_CreateParticleSystem(int a, const char* b, int c, float d, int 
 	return (void*) 0;
 }
 
-void __cdecl d3_CreateSceneRain(int count)
-{
-}
-
 int __cdecl d3_CreateSkyLayer(int a, int b, int c, int d, float e, int f, float g, float h)
 {
 	return 0;
@@ -5144,10 +5175,6 @@ int* __cdecl d3_CreateSnowEffect(int a)
 }
 
 void __cdecl d3_DeinitUniverse(int a)
-{
-}
-
-void __cdecl d3_DestroySceneRain(void)
 {
 }
 
@@ -5205,10 +5232,6 @@ void* __cdecl d3_GetSceneEntry(int a)
 void* __cdecl d3_GetSceneState(void)
 {
 	return (void*) 0;
-}
-
-void __cdecl d3_InheritSceneNodeData(void)
-{
 }
 
 void __cdecl d3_InitGateNodeFlags(void)
@@ -5483,6 +5506,10 @@ void __cdecl evt_RunScriptLine(char* a, int b)
 {
 }
 
+void __cdecl fcn_004e2e60(char* a)
+{
+}
+
 void __cdecl gfx_UnpackPixelRgb(int a, unsigned char* b, unsigned char* c, unsigned char* d)
 {
 }
@@ -5523,10 +5550,6 @@ float __cdecl gm_CalcMarketSlotPrice(int season, int slot)
 int __cdecl gm_CalcWerbungSteps(int sourceId, int targetId)
 {
 	return 0;
-}
-
-void __cdecl gm_CollectBuildingObjectSlots(char* obj, void* out)
-{
 }
 
 int __cdecl gm_CollectEntityCrimesByGroup(int* ids, int* b, int* c, short kind)

@@ -11,7 +11,7 @@ typedef struct OfficeRecord {
 	int v[6];
 } OfficeRecord;
 /* SIZE 0x18 */
-int ai_FindEntityInFavorRange(void *, int, F8, float, float, int *); int gm_ResolveEntityById(void *, int, int, int);
+int ai_FindEntityInFavorRange( unsigned short* entity, int kind, int filterLo, int filterHi, float minimum, float maximum, int* resultId ); int gm_ResolveEntityById(void *, int, int, int);
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 unsigned short gm_RandomMod(int);
 int gm_CalcPersonWealth(unsigned short);
@@ -54,7 +54,7 @@ void gm_ApplyMiracleEffect(char *actor, int mode)
 
 		f.mask = 0x80;
 		f.b = 0;
-		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
+		if (((int (*)(void *, int, F8, float, float, int *)) ai_FindEntityInFavorRange)(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
 		gm_ResolveEntityById(&ent, 0, 0, found);
 		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
@@ -100,7 +100,7 @@ void gm_ApplyMiracleEffect(char *actor, int mode)
 
 		f.mask = 0xa07c43b0;
 		f.b = 1;
-		if (ai_FindEntityInFavorRange(e, 2, f, 0.0f, 100.0f, &found) == 0)
+		if (((int (*)(void *, int, F8, float, float, int *)) ai_FindEntityInFavorRange)(e, 2, f, 0.0f, 100.0f, &found) == 0)
 			return;
 		gm_ResolveEntityById(&ent, 0, 0, found);
 		best = &((ENTITY_RECORD*)gm_EntitySlotTable)[((BUILDING_RECORD*) ent)->slot_index.u16];
@@ -182,7 +182,7 @@ void gm_ApplyMiracleEffect(char *actor, int mode)
 		}
 		f.mask = 0xb07d43b4;
 		f.b = 1;
-		if (ai_FindEntityInFavorRange(best, 4, f, 0.0f, 100.0f, &id) == 0)
+		if (((int (*)(void *, int, F8, float, float, int *)) ai_FindEntityInFavorRange)(best, 4, f, 0.0f, 100.0f, &id) == 0)
 			return;
 		v = gm_RandomMod(5) + 3;
 		score = ((float) v * bv * 0.01f);

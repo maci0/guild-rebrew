@@ -75,7 +75,8 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 		unsigned int now;
 		unsigned int elapsed;
 		unsigned int frames;
-		unsigned int scale;
+		unsigned int elapsed2;
+		unsigned int frames2;
 		unsigned int fl;
 		int i;
 		D3_SCENE_CTX_ENTRY* entry;
@@ -108,20 +109,22 @@ void d3_UpdateScene(unsigned int flags, char force, unsigned int mode, char deep
 				entry++;
 			} while ((int) entry < (int) SCENE_CONTEXT_END);
 		}
-		scale = tb_TimerDelay;
+		frames = *(unsigned int*) SCENE_FRAME_COUNT + 1;
 		elapsed = now - *(unsigned int*) SCENE_LAST_FRAME_TICK;
-		frames = ++*(unsigned int*) SCENE_FRAME_COUNT;
+		node = (char*) tb_TimerDelay;
+		*(unsigned int*) SCENE_FRAME_COUNT = frames;
 		if (elapsed > 60 && elapsed > 0) {
 			*(unsigned int*) SCENE_FRAME_COUNT = 0;
 			*(unsigned int*) SCENE_LAST_FRAME_TICK = now;
-			*(unsigned int*) SCENE_FRAME_RATE = frames * 1000 / (elapsed * scale);
+			*(unsigned int*) SCENE_FRAME_RATE = frames * 1000 / (elapsed * (unsigned int) node);
 		}
-		elapsed = now - *(unsigned int*) SCENE_LAST_SHORT_TICK;
-		frames = ++*(unsigned int*) SCENE_SHORT_COUNT;
-		if (elapsed > 10 && elapsed > 0) {
+		frames2 = *(unsigned int*) SCENE_SHORT_COUNT + 1;
+		elapsed2 = now - *(unsigned int*) SCENE_LAST_SHORT_TICK;
+		*(unsigned int*) SCENE_SHORT_COUNT = frames2;
+		if (elapsed2 > 10 && elapsed2 > 0) {
 			*(unsigned int*) SCENE_SHORT_COUNT = 0;
 			*(unsigned int*) SCENE_LAST_SHORT_TICK = now;
-			*(unsigned int*) SCENE_SHORT_RATE = frames * 1000 / (elapsed * scale);
+			*(unsigned int*) SCENE_SHORT_RATE = frames2 * 1000 / (elapsed2 * (unsigned int) node);
 		}
 	}
 	d3_IncrementScenePass(mode);

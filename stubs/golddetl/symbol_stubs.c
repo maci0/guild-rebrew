@@ -150,7 +150,7 @@ int cm_SessionQuitEntityId = 0;
 int cm_StartingBonusChoices[1] = {0};
 int crt_CtypeTablePtr = 0;
 int crt_MbCurMax = 0;
-char* cut_ActiveBattleContext = 0;
+void* cut_ActiveBattleContext = 0;
 int* cut_ActiveCutscene = 0;
 int cut_ActivePlayerEntity = 0;
 int cut_AttackerAttackSampleBank = 0;
@@ -162,7 +162,7 @@ char cut_AttackerTauntSampleBank[1] = {0};
 float cut_BattleArenaScale = 0;
 unsigned char* cut_BlackFadeOverlay = 0;
 int cut_BombSampleBank = 0;
-char cut_BombThrowSlots[1] = {0};
+int cut_BombThrowSlots[32] = {0};
 int cut_BootMarkerModel = 0;
 char cut_CameraUpdateEnabled[1] = {0};
 int cut_ClockDeadline = 0;
@@ -683,7 +683,7 @@ float d3_CameraMinHeight = 0;
 float d3_CameraMinPitch = 0;
 int d3_CameraPanActive = 0;
 int d3_CameraPanLastTick = 0;
-char d3_CameraPanSpeedScale[1] = {0};
+float d3_CameraPanSpeedScale = 0;
 float d3_CameraPanVelX = 0;
 float d3_CameraPanVelY = 0;
 float d3_CameraPitchFraction = 0;
@@ -700,7 +700,7 @@ char* d3_CombatFlagObjects[1] = {0};
 unsigned char d3_CullDisabled = 0;
 char* d3_CulledObjectListHead = 0;
 int d3_CurrentContextIndex = 0;
-char* d3_CurrentFloor = 0;
+int d3_CurrentFloor = 0;
 char d3_CurrentLightingPreset[1] = {0};
 char d3_CurrentSeason = 0;
 int d3_CurrentTick = 0;
@@ -869,7 +869,7 @@ int d3_RasterVertexZ[1] = {0};
 float d3_ReflectionMatrix[16] = {0};
 float d3_ReflectionNormalMatrix[16] = {0};
 char d3_ReflectionPassActive = 0;
-char d3_RenderAmbientOnly = 0;
+unsigned char d3_RenderAmbientOnly = 0;
 void* d3_RenderNodePool = 0;
 int d3_RenderPixelFormat = 0;
 int d3_RenderQualityFlags = 0;
@@ -885,8 +885,8 @@ char d3_ResolvedTexturePathBuf[1] = {0};
 float d3_SavedCameraPos[3] = {0};
 float d3_SavedCameraPosY = 0;
 float d3_SavedCameraPosZ = 0;
-float d3_SceneAmbientColorB = 0;
-float d3_SceneAmbientColorG = 0;
+int d3_SceneAmbientColorB = 0;
+int d3_SceneAmbientColorG = 0;
 int d3_SceneCellTree = 0;
 int d3_SceneContextSlots[64] = {0};
 char d3_SceneContextSwitched = 0;
@@ -1129,7 +1129,7 @@ int evt_ActiveContextId = 0;
 int evt_BraceDepth = 0;
 char evt_CameraFlightErrStr[1] = {0};
 void* evt_CommandEntryTable = 0;
-void* evt_CommandLineArgs = 0;
+int* evt_CommandLineArgs = 0;
 void* evt_ConsoleBuffer = 0;
 char* evt_CurrentScript = 0;
 int evt_DefaultEmitterConfig = 0;
@@ -1148,7 +1148,7 @@ int evt_NextScriptId = 0;
 int evt_NormalizeDebugOffsets[2048] = {0};
 int evt_ReturnValue = 0;
 int evt_ScriptErrorCount = 0;
-void* evt_ScriptErrorLog = 0;
+int* evt_ScriptErrorLog = 0;
 char evt_ScriptPath[1] = {0};
 char evt_ScriptSlots[1] = {0};
 int evt_ShopIntroScriptId = 0;
@@ -1393,10 +1393,13 @@ int g_1052ba0 = 0;
 char* g_1052ba4 = 0;
 unsigned g_1052be4 = 0;
 unsigned g_1052bec = 0;
-int g_145aa9c = 0;
 int g_1460ae0 = 0;
 int g_147362c = 0;
 int g_1473644 = 0;
+int g_1474b20 = 0;
+unsigned int g_1475b20 = 0;
+unsigned int g_1475b24 = 0;
+int* g_1475b28 = 0;
 char* g_14a5310[1] = {0};
 char* g_14a5398 = 0;
 int g_14a54d0 = 0;
@@ -1550,10 +1553,6 @@ int g_14abe74 = 0;
 int g_14abe78 = 0;
 int g_14abe80 = 0;
 int g_14abe84 = 0;
-int g_14abee0[1] = {0};
-int g_14ac498 = 0;
-int g_14ac49c = 0;
-int g_14ac4a0 = 0;
 char* g_14ac5cc = 0;
 char* g_14ac5d0 = 0;
 int g_14ac5d4 = 0;
@@ -1624,12 +1623,9 @@ int g_14ad318 = 0;
 char* g_14ad474 = 0;
 char* g_14ad590[1] = {0};
 char* g_14ad660 = 0;
-char* g_14b4fa8 = 0;
-char* g_14b4fac = 0;
 int g_14b5280 = 0;
 int g_14b5290 = 0;
 char* g_14b52c0 = 0;
-char* g_14b52c4 = 0;
 char* g_14b5304 = 0;
 int g_14b5308 = 0;
 int g_14b534c = 0;
@@ -1761,22 +1757,25 @@ int g_5eb8e0 = 0;
 double g_5eb8e8 = 0;
 int g_5eb8f0 = 0;
 int g_5eb8f8 = 0;
-float g_5eb94c = 0;
 unsigned int g_5eed78 = 0;
 unsigned int g_5eed7c = 0;
 char g_5f1084[1] = {0};
 const char g_5f2900[1] = {0};
 int g_61a634 = 0;
 int g_623658 = 0;
+char g_6238b0[1] = {0};
+char g_6239e0[1] = {0};
+char g_623ac8[1] = {0};
 void* g_6333fc = 0;
 int g_633444 = 0;
-char* g_633738 = 0;
+int g_633738 = 0;
 float g_661628 = 0;
 float g_6628a0 = 0;
 float g_6628ac = 0;
 float g_662918 = 0;
 float g_662924 = 0;
 float g_6629b4 = 0;
+double g_6629c8 = 0;
 const double g_662a08 = 0;
 const double g_662a20 = 0;
 float g_662a94 = 0;
@@ -1838,7 +1837,7 @@ int g_6f1b98 = 0;
 int g_6f1bb8 = 0;
 int g_6f1bbc = 0;
 int g_6f1bc0 = 0;
-char g_6f1bc5 = 0;
+unsigned char g_6f1bc5 = 0;
 int g_6f1bcc = 0;
 int g_6f1bf8 = 0;
 int g_6f1bfc = 0;
@@ -1879,7 +1878,7 @@ int g_770b84 = 0;
 int g_770cf8 = 0;
 int g_770d18 = 0;
 int g_773d68 = 0;
-char g_773d75 = 0;
+unsigned char g_773d75 = 0;
 int g_773d7c = 0;
 int g_773d8c = 0;
 int g_773da8 = 0;
@@ -1920,7 +1919,6 @@ unsigned char g_7e23e1 = 0;
 unsigned char g_7e23e2 = 0;
 char g_7e23e3 = 0;
 int g_7e242c = 0;
-char g_7e2430[5] = {0};
 char g_7e254a[1] = {0};
 char g_7e25a0[1] = {0};
 char* g_7e3f30 = 0;
@@ -1946,7 +1944,7 @@ void* g_7f4e1c[1] = {0};
 char g_7f4e28[1] = {0};
 int g_7f4e68[1] = {0};
 unsigned char g_85a0a0[1] = {0};
-char g_85a0a2[1] = {0};
+unsigned char g_85a0a2[1] = {0};
 char g_85a210[1] = {0};
 char g_85a224[1] = {0};
 unsigned int g_85ab84 = 0;
@@ -2024,7 +2022,6 @@ int g_9baa08 = 0;
 int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
-short g_a68d2c = 0;
 int g_active_player_count = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -2305,7 +2302,7 @@ char he_EventCallbacks[1] = {0};
 void* he_EventCreateHandlers[1] = {0};
 int he_EventDeals[256] = {0};
 char he_EventDispatchHandlers[1] = {0};
-char he_GraveSlotTextIds[1] = {0};
+const char he_GraveSlotTextIds[1] = {0};
 unsigned short he_HandlungFilterHouse = 0;
 int he_HandlungFilterId = 0;
 unsigned char he_HandlungFilterKind[4] = {0};
@@ -2887,7 +2884,6 @@ char str_GetObjectHandle_not_found[1] = {0};
 char str_Getier[1] = {0};
 char str_Gfx[4] = {0};
 char str_HANDEL_HANDEL_SUCHEN[21] = {0};
-char str_HAUCH_DES_VERFALLS[19] = {0};
 char str_HILFE_s_0[1] = {0};
 char str_Handel_Handel_Lageroptionen[28] = {0};
 char str_Handel_Handel_PRODUKTION[25] = {0};
@@ -2923,7 +2919,7 @@ char str_Locations_Friedhof_RentAGrave[1] = {0};
 char str_Locations_Friedhof_RentAGrave2[1] = {0};
 char str_Locations_Friedhof_Seance2[1] = {0};
 char str_Locations_Rathaus_Buergerrecht[1] = {0};
-char str_Locations_zigeuner_blutrache[29] = {0};
+char str_Locations_zigeuner_blutrache[1] = {0};
 char str_Locations_zigeuner_poker2[26] = {0};
 char str_Loesegeld[9] = {0};
 char str_MAIN_PLAYER_SPECS[1] = {0};
@@ -3286,7 +3282,7 @@ char str_d3l_LightList[1] = {0};
 char str_d3snd_Init[1] = {0};
 char str_d3sndw_Init[1] = {0};
 char str_d3t_RainDropList[17] = {0};
-char str_d3t_SnowFlakeList[18] = {0};
+char str_d3t_SnowFlakeList[1] = {0};
 char str_d3t_SnowInfo[1] = {0};
 char str_d8_vesa[8] = {0};
 char str_dieb_MANN2[11] = {0};
@@ -3675,7 +3671,7 @@ char* txt_TradeInventoryBannerText = 0;
 const char vfs_ArchiveExtensions[1] = {0};
 char vfs_CaseSensitive = 0;
 char vfs_ConfigLineBuffer[1] = {0};
-unsigned int vfs_Crc32Table[1] = {0};
+const unsigned int vfs_Crc32Table[1] = {0};
 char vfs_ItemPool[1] = {0};
 int vfs_OpenStreamCount = 0;
 void* vfs_RootDir = 0;
@@ -4090,6 +4086,10 @@ void __cdecl cut_NoopTobyCutsceneStep(void)
 {
 }
 
+void __cdecl cut_WaitForBlackOverlay(void)
+{
+}
+
 int __cdecl d2_AppendShapeToBank(void* shape, void* bank)
 {
 	return 0;
@@ -4111,6 +4111,19 @@ int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
 int __cdecl d2_ReturnEmptyLawTargetSelection(char* s)
 {
 	return 0;
+}
+
+int __cdecl d3_BlendLightSet(int a, int b, float c, int d)
+{
+	return 0;
+}
+
+void __cdecl d3_CreateRainIfAllowed(int a)
+{
+}
+
+void __cdecl d3_DestroyRainIfAllowed(void)
+{
 }
 
 void* __cdecl d3_GetSceneState(void)
@@ -4167,13 +4180,8 @@ int __cdecl evt_PrintStub(void)
 	return 0;
 }
 
-void __cdecl fcn_00505230(char* slot, int a, int b)
+void __cdecl fcn_004e2e60(char* a)
 {
-}
-
-char* __cdecl fcn_005b22d0(int a, int* b, char* c, int d, int e)
-{
-	return (void*) 0;
 }
 
 void __cdecl gm_ClearMissionJobs(void)
@@ -4181,6 +4189,11 @@ void __cdecl gm_ClearMissionJobs(void)
 }
 
 int __cdecl gm_GetGameSpeedSetting(void)
+{
+	return 0;
+}
+
+int __cdecl gm_LookupPortraitSpec(unsigned int a)
 {
 	return 0;
 }

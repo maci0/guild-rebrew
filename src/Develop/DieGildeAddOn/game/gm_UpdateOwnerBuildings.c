@@ -38,7 +38,7 @@ unsigned short gm_RandomMod(int);
 void gm_HasGuildHall(int);
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int, ...);
 BUILDING_RECORD* gm_FindNextFilteredEntity(void);
-int gm_CollectBuildingObjectSlots(char*, int*);
+int gm_CollectBuildingObjectSlots(unsigned char* building, void* outArg);
 void* sim_StartEntityQueryByType(unsigned char*);
 unsigned char* gm_FindBuildingPrimarySlot(unsigned char*);
 int init_SpawnBuildingCharacter(int, int, int, int, int);

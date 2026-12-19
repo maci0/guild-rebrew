@@ -106,7 +106,6 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 	unsigned short* p;
 	int* slot_cursor;
 	int duration_minutes;
-	int row_y;
 	int room_index;
 	int room_type;
 	int room_button_id;
@@ -174,28 +173,19 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 		((D2_CONTROL_TL*) (d2_Controls))[count_label_id].font = 0x56;
 	}
 	d2_SetForm(form_id, 2);
-	if (room_count > 0) {
-		row_y = 0;
-		room_index = 0;
-		i = room_count;
-		do {
-			float price_multiplier;
-			room_type = room_slots[room_index * 3];
-			price_multiplier = ((double) gm_DifficultyLevel * 0.25 + 0.5);
-			room_price = (eval_ObjektPreis2Credits(room_type, 100) * price_multiplier);
-			room_button_id = d2_AddElementToWindow(0x10, row_y, (char*) (room_type + 0xdf), d2_CurrentWindowId);
-			room_slots[room_index * 3 + 1] = room_button_id;
-			((D2_CONTROL_TL*) d2_Controls)[room_button_id].value_05c = 1;
-			((D2_CONTROL_TL*) d2_Controls)[room_button_id].flags_1d0 = 3;
-			((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_resource_id = 0x520;
-			((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_x = -2;
-			((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_y = -2;
-			io_FormatTextBuffer(msg, 0x17d3, *(int*) (room_type * 8 + UPGRADE_TYPE_NAMES), room_price);
-			room_slots[room_index * 3 + 2] = d2_ShowTxt(0x60, row_y + 10, msg, d2_CurrentWindowId);
-			row_y += 0x3c;
-			room_index++;
-			i--;
-		} while (i != 0);
+	for (room_index = 0; room_index < room_count; room_index++) {
+		float price_multiplier;
+		price_multiplier = ((double) gm_DifficultyLevel * 0.25 + 0.5);
+		room_price = (eval_ObjektPreis2Credits(room_slots[room_index * 3], 100) * price_multiplier);
+		room_button_id = d2_AddElementToWindow(0x10, room_index * 0x3c, (char*) (room_slots[room_index * 3] + 0xdf), d2_CurrentWindowId);
+		room_slots[room_index * 3 + 1] = room_button_id;
+		((D2_CONTROL_TL*) d2_Controls)[room_button_id].value_05c = 1;
+		((D2_CONTROL_TL*) d2_Controls)[room_button_id].flags_1d0 = 3;
+		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_resource_id = 0x520;
+		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_x = -2;
+		((D2_CONTROL_TL*) d2_Controls)[room_button_id].overlay_sprite_offset_y = -2;
+		io_FormatTextBuffer(msg, 0x17d3, *(int*) (room_slots[room_index * 3] * 8 + UPGRADE_TYPE_NAMES), room_price);
+		room_slots[room_index * 3 + 2] = d2_ShowTxt(0x60, room_index * 0x3c + 10, msg, d2_CurrentWindowId);
 	}
 	d2_SetOverlayAnimation(0, 0);
 	d2_ResetSelectionAndInput();
@@ -279,18 +269,12 @@ void d2_RunRoomUpgradeDialog(unsigned char* productionBuilding)
 			r = (char*) he_fn_Handlung();
 		}
 		installed_room_count = 0;
-		if (room_count > 0) {
-			room_index = 0;
-			i = room_count;
-			do {
-				if (gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 0, room_slots[room_index * 3]) != 0) {
-					((D2_CONTROL_TL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_05c = 0;
-					d2_SetLabelText(room_slots[room_index * 3 + 2], *(int*) ROOM_INSTALLED_LABEL);
-					installed_room_count++;
-				}
-				room_index++;
-				i--;
-			} while (i != 0);
+		for (room_index = 0; room_index < room_count; room_index++) {
+			if (gm_QueryEntities(*(int*) (productionBuilding + 0x5d), 1, 0, room_slots[room_index * 3]) != 0) {
+				((D2_CONTROL_TL*) (d2_Controls))[room_slots[room_index * 3 + 1]].value_05c = 0;
+				d2_SetLabelText(room_slots[room_index * 3 + 2], *(int*) ROOM_INSTALLED_LABEL);
+				installed_room_count++;
+			}
 		}
 		d2_SetForm(form_id, 3);
 		io_AppendText(

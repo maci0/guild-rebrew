@@ -1193,8 +1193,6 @@ char evt_StopCharacterErrStr[1] = {0};
 char evt_StringArguments[1] = {0};
 char evt_StringResult[1] = {0};
 char* evt_WaitingScriptTask = 0;
-int fcn_00505230 = 0;
-int fcn_005b22d0 = 0;
 const float flt_0_0 = 0;
 const float flt_0_0002 = 0;
 const float flt_0_0005 = 0;
@@ -1581,10 +1579,6 @@ int g_14abe74 = 0;
 int g_14abe78 = 0;
 int g_14abe80 = 0;
 int g_14abe84 = 0;
-int g_14abee0 = 0;
-int g_14ac498 = 0;
-int g_14ac49c = 0;
-int g_14ac4a0 = 0;
 char* g_14ac5cc = 0;
 char* g_14ac5d0 = 0;
 int g_14ac5d4 = 0;
@@ -1655,12 +1649,9 @@ int g_14ad318 = 0;
 char* g_14ad474 = 0;
 char* g_14ad590[1] = {0};
 char* g_14ad660 = 0;
-int g_14b4fa8 = 0;
-int g_14b4fac = 0;
 int g_14b5280 = 0;
 int g_14b5290 = 0;
 char* g_14b52c0 = 0;
-int g_14b52c4 = 0;
 char* g_14b5304 = 0;
 int g_14b5308 = 0;
 int g_14b534c = 0;
@@ -1722,7 +1713,6 @@ int g_14b5ac8 = 0;
 int g_14b5aec = 0;
 int g_14b5af8 = 0;
 int g_14b5afc = 0;
-int g_14b5b3c = 0;
 int g_14b5b94 = 0;
 int g_14b5bb8 = 0;
 int g_14b5bc0 = 0;
@@ -1777,6 +1767,10 @@ int g_14ce9c8 = 0;
 int g_14cf2fc = 0;
 short g_14cf900 = 0;
 short g_14cf902 = 0;
+int g_14cfc20 = 0;
+unsigned int g_14d0c20 = 0;
+unsigned int g_14d0c24 = 0;
+int* g_14d0c28 = 0;
 int g_538060 = 0;
 char g_5438c0[1] = {0};
 char g_5c0d90[1] = {0};
@@ -1788,16 +1782,18 @@ int g_5eb8e0 = 0;
 double g_5eb8e8 = 0;
 int g_5eb8f0 = 0;
 int g_5eb8f8 = 0;
-int g_5eb94c = 0;
 unsigned int g_5eed78 = 0;
 unsigned int g_5eed7c = 0;
 char g_5f1084[1] = {0};
 const char g_5f2900[1] = {0};
 int g_61a634 = 0;
 int g_623658 = 0;
+char g_6238b0[1] = {0};
+char g_6239e0[1] = {0};
+char g_623ac8[1] = {0};
 void* g_6333fc = 0;
 int g_633444 = 0;
-char* g_633738 = 0;
+int g_633738 = 0;
 void* g_662300 = 0;
 void* g_662304 = 0;
 float g_6628a0 = 0;
@@ -1805,6 +1801,7 @@ float g_6628ac = 0;
 float g_662918 = 0;
 float g_662924 = 0;
 float g_6629b4 = 0;
+double g_6629c8 = 0;
 const double g_662a08 = 0;
 const double g_662a20 = 0;
 float g_662a94 = 0;
@@ -1841,6 +1838,7 @@ int g_67d388 = 0;
 int g_67d38c = 0;
 int g_67d8e8 = 0;
 char g_681820[1] = {0};
+int g_68a9d4 = 0;
 char g_68de84[1] = {0};
 int g_68ff80[29] = {0};
 int g_6995bc[1] = {0};
@@ -1955,14 +1953,13 @@ char g_779c82[1] = {0};
 char g_77df20[1] = {0};
 short g_77e0a4 = 0;
 int g_77e0a8 = 0;
-int g_7d4190 = 0;
 char g_7d5f82[1] = {0};
 int g_7d6118 = 0;
+char g_7e1ae0[1] = {0};
 unsigned char g_7e23e1 = 0;
 unsigned char g_7e23e2 = 0;
 char g_7e23e3 = 0;
 int g_7e242c = 0;
-int g_7e2430 = 0;
 char g_7e254a[1] = {0};
 char g_7e25a0[1] = {0};
 char* g_7e3f30 = 0;
@@ -2065,7 +2062,6 @@ int g_9baa08 = 0;
 int g_9baa24[8] = {0};
 unsigned char g_9baa96 = 0;
 int g_9baadc = 0;
-int g_a68d2c = 0;
 int g_active_player_count = 0;
 int g_aed32c = 0;
 int g_alloc_root_count = 0;
@@ -2992,7 +2988,6 @@ char str_GetCharacterHandle_not_found[1] = {0};
 char str_GetObjectHandle_not_found[1] = {0};
 char str_Getier[1] = {0};
 char str_HANDEL_HANDEL_SUCHEN[21] = {0};
-char str_HAUCH_DES_VERFALLS[19] = {0};
 char str_HILFE_s_0[1] = {0};
 char str_Handel_Handel_Lageroptionen[28] = {0};
 char str_Handel_Handel_PRODUKTION[25] = {0};
@@ -3178,7 +3173,6 @@ char str_Syntax_Error_Wrong_braces_count[1] = {0};
 char str_Syntax_Error_too_many[1] = {0};
 char str_TITEL_MAENNLICH[1] = {0};
 char str_TITEL_WEIBLICH[1] = {0};
-int str_TOD_HS = 0;
 char str_TUTORIAL_CHAPTER_1_sbf[1] = {0};
 char str_TUTORIAL_CHAPTER_2_sbf[1] = {0};
 char str_TUTORIAL_CHAPTER_4_sbf[1] = {0};
@@ -4353,6 +4347,32 @@ float* __stdcall D3DXMatrixTranslationDispatch(float* a, float b, float c, float
 float* __stdcall D3DXVec3ProjectDispatch(float* a, float* b, void* c, float* d, float* e, float* f)
 {
 	return (void*) 0;
+}
+
+void __cdecl cut_WaitForBlackOverlay(void)
+{
+}
+
+int __cdecl d3_BlendLightSet(int a, int b, float c, int d)
+{
+	return 0;
+}
+
+void __cdecl d3_CreateRainIfAllowed(int a)
+{
+}
+
+void __cdecl d3_DestroyRainIfAllowed(void)
+{
+}
+
+void __cdecl fcn_004e2e60(char* a)
+{
+}
+
+int __cdecl gm_LookupPortraitSpec(unsigned int a)
+{
+	return 0;
 }
 
 /* Comparison scaffold only. Placeholder storage and functions so one

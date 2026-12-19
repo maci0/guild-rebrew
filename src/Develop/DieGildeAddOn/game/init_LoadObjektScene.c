@@ -1,4 +1,164 @@
 #if defined(REBREW_GOLD)
+typedef struct ObjektPrototype65 {
+	char bytes[65];
+} ObjektPrototype65;
+
+extern int g_633444;
+extern char* g_91aaf0;
+extern char g_6f25ac;
+extern int g_6f22bc;
+extern short g_fb9070;
+extern short g_fb9072;
+extern unsigned int g_760638;
+extern unsigned char g_6f23f8;
+extern signed char g_76faa0[];
+extern char g_fd7ba0[];
+extern float g_5ebba4[];
+extern void* g_1468ae0[];
+extern int g_633738;
+extern char* g_5fb5b0;
+extern char g_622eec[];
+extern char g_622f00[];
+extern char g_60c3c4[];
+extern char g_5f6bd8[];
+extern char g_60c4b0[];
+extern char ch_WalkPathState[];
+
+int main_RunFrameLoop(int, int);
+unsigned char* d2_CreateOverlaySprite(int, int, int, int, int, int, int);
+void d2_FreeOverlaySprite(unsigned char*);
+void d2_ResetDisplaySurface(void);
+int tb_IsCallbackPaused(int);
+void tb_SetCallbackPaused(int, int);
+int d3_FindFreeSceneContext(void);
+void ReportClientMessage(char*);
+void d3_SelectSceneContext(int, int);
+char d3_LoadScene(char*, int, int);
+char d3_TraverseSceneObjects(char*, int, int, int);
+void gv_Free3Fields(int*);
+int d3sm_GetSceneSuperMap(char*);
+void d3sm_Rebuild(char*, int);
+int CompareVector3WithinTolerance(float*, float*, float);
+char* d3_FindSceneObject(char*, int, char*, char*);
+char* ch_SelectRandomDummy(void);
+void d3_TransformPoint(char*, float*, float*);
+void ch_SetPosition(char*, float*, int);
+void ch_PlaceOnGround(char*, int);
+int sprintf(char*, const char*, ...);
+char* strupr(char*);
+
+#define OBJ_SCENE_CHARACTER_END ((int) ch_WalkPathState)
+/* ADDRESS: GOLD 0x0050d7f0 */
+void init_LoadObjektScene(int objectTypeIndex)
+{
+	char path[0x100];
+	char placementPosition[0x10];
+	int savedContext;
+	int progressCallback;
+	int clockPausedHere;
+	int contextIndex;
+	char* name;
+	char* character;
+	char* placementNode;
+	void** characterSlot;
+
+	savedContext = g_633444;
+	name = (char*) &((ObjektPrototype65*) g_91aaf0)[objectTypeIndex];
+	progressCallback = 0;
+	clockPausedHere = 0;
+	if (g_6f25ac && g_6f22bc <= 0) {
+		unsigned int flags;
+		unsigned char* fadeSprite;
+
+		flags = (g_760638 & 0xfffffff7) | 0x100080;
+		fadeSprite =
+			d2_CreateOverlaySprite(0, 0, g_fb9072, g_fb9070, 0x5fea18, 0x32, 1);
+		while ((*fadeSprite & 4) == 0) {
+			main_RunFrameLoop(0, flags);
+		}
+		d2_FreeOverlaySprite(fadeSprite);
+		d2_ResetDisplaySurface();
+		progressCallback = 0x521c50;
+	}
+	if ((g_6f23f8 & 8) && !tb_IsCallbackPaused(0x5315f0)) {
+		tb_SetCallbackPaused(0x5315f0, 1);
+		clockPausedHere = 1;
+	}
+	if (g_76faa0[objectTypeIndex] == -1) {
+		contextIndex = d3_FindFreeSceneContext();
+		if (contextIndex == -1) {
+			ReportClientMessage(g_622f00);
+		}
+		d3_SelectSceneContext(contextIndex, 0);
+		sprintf(path, g_622eec, name + 1);
+		strupr(path);
+		if (d3_LoadScene(path, 0, progressCallback)) {
+			d3_SelectSceneContext(g_633444, 0);
+			d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, 0x50d100);
+			d3_TraverseSceneObjects(g_5fb5b0, 0, 6, 0x50d730);
+			g_76faa0[objectTypeIndex] = (signed char) contextIndex;
+			d3_SelectSceneContext(savedContext, 0);
+		}
+		if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
+			tb_SetCallbackPaused(0x5315f0, 0);
+		}
+		return;
+	}
+	else {
+		if (g_fd7ba0[(signed char) g_76faa0[objectTypeIndex] * 0xf8 * 4 + 0x3d5] != 0) {
+			contextIndex = (signed char) g_76faa0[objectTypeIndex];
+			d3_SelectSceneContext(contextIndex, 0);
+			sprintf(path, g_622eec, name + 1);
+			strupr(path);
+			if (d3_LoadScene(path, 0, progressCallback)) {
+				d3_SelectSceneContext(g_633444, 0);
+				gv_Free3Fields((int*) *(int*) (g_5fb5b0 + 0xb0));
+				*(int*) (g_5fb5b0 + 0xb0) = 0;
+				d3sm_GetSceneSuperMap(g_5fb5b0);
+				d3sm_Rebuild((char*) *(int*) (g_5fb5b0 + 0xb0), g_633738);
+				d3_TraverseSceneObjects(g_5fb5b0, 0, 0x1e0, 0x50d100);
+				d3_TraverseSceneObjects(g_5fb5b0, 0, 6, 0x50d730);
+				characterSlot = g_1468ae0;
+				do {
+					character = *characterSlot;
+					if (character != 0 &&
+						*(int*) (character + 0x88) == (int) (g_fd7ba0 + contextIndex * 0xf8 * 4)) {
+						if (CompareVector3WithinTolerance((float*) (character + 0x38), g_5ebba4, 0.5f) != 0) {
+							if ((*(int*) (character + 0x124) != 0 &&
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, g_60c3c4)) != 0) ||
+								(placementNode = ch_SelectRandomDummy()) != 0 ||
+								((placementNode = d3_FindSceneObject(0, 0x100, 0, g_5f6bd8)) != 0 ||
+								 (placementNode = d3_FindSceneObject(0, 0x100, 0, g_60c4b0)) != 0)) {
+								{
+									float* dst;
+									float* src;
+
+									dst = (float*) placementPosition;
+									src = (float*) (placementNode + 0x4c);
+									d3_TransformPoint(placementNode, src, dst);
+								}
+								ch_SetPosition(character, (float*) placementPosition, 1);
+							}
+						}
+						else {
+							ch_SetPosition(character, (float*) (character + 0x38), 1);
+							ch_PlaceOnGround(character, 1);
+						}
+					}
+					characterSlot++;
+				} while ((int) characterSlot < OBJ_SCENE_CHARACTER_END);
+				contextIndex = (signed char) g_76faa0[objectTypeIndex];
+				g_fd7ba0[contextIndex * 0xf8 * 4 + 0x3d5] = 0;
+				d3_SelectSceneContext(savedContext, 0);
+			}
+		}
+	}
+	if ((g_6f23f8 & 8) != 0 && clockPausedHere != 0) {
+		tb_SetCallbackPaused(0x5315f0, 0);
+	}
+}
+#else
+#if defined(REBREW_GOLD)
 #include "Develop/Units/d3/client_scene_loader.h"
 
 /* Timer callbacks for conditional clock suspension. */
@@ -302,4 +462,5 @@ void init_LoadObjektScene(int objectTypeIndex)
 		tb_SetCallbackPaused((TIMER_CALLBACK) gm_AdvanceGameClock, 0);
 	}
 }
+#endif
 #endif
