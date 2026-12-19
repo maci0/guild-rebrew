@@ -665059,24 +665059,24 @@ symbol = "_msx_OpenDigOutput"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T23:48:24+00:00"
+updated_at = "2026-12-19T00:31:26+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 422/423: after test ebx,ebx on msx_FindFreeWaveDriver result, native jl fail vs compiled js fail (equivalent after test). ((unsigned)index)>>31, index&0x80000000, and (int)index>>31 all keep 422/423 with js; index<0 family drops to 408/423 via regalloc (ebx->edi). Flag sweep and rebrew-sr --reg-wall no win. Gold/GoldDETL same 422/423."
+blocker = "NEAR 422/423: after test ebx,ebx native jl vs compile js. Signed index<0 emits jl but recolors ebx to edi (408/423). Sign-bit forms keep ebx. No C89 spelling found for ebx+jl. See cg-misc 4b / provenance 2026-12-19."
 similarity = 99.285714
 
 ["GOLDTL.0x0042a120".verification]
-source_hash = "e99fac4ff843ebf504751ea06828cd0af225e847bbd462c36835a00c93e3cc0d"
+source_hash = "4638656b5a5d0a4ecc4448b6cafef8c2e8f4abffb103f08f48dba2f0719e5190"
 reference_hash = "1ec3530bfb701934da30802336643afb7c05dc9ae420c0885acbe59790e3b4ac"
 reference_size = "423"
 headers_hash = "f2df4b1267edad37f1a2e8e9a0e92981c1f296cf42de459777275404a92dffdf"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "44f553de98cb2c2ff827dbf2913a5d72d6619c66cb0a1228906034045eade182"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x42a120"
 context_hash = ""
 defines = "(none)"
-input_hash = "9676df637b773d444240dbd5112016bfca9d7b3ddb520d507f7430178056e519"
+input_hash = "8bdaaec5d7dc670754c9a779afc9f1a15c6567553b3abbe27883567eb61a5031"
 aligned_pairs = 139
 target_instructions = 140
 candidate_instructions = 140
@@ -665084,7 +665084,7 @@ hunks = 1
 similarity = 99.285714
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:00:03+00:00"
+measured_at = "2026-12-19T00:23:20+00:00"
 
 [["GOLDTL.0x0042a120".status_history]]
 old_status = "STUB"

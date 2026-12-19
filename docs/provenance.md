@@ -41563,3 +41563,17 @@ The maintainer requested a minor release and repository cleanup. Main carries th
 - 2026-12-19. Blocker metadata only for d2_BlitRgb24ShapeToSurface (GoldTL 0x47a990, GoldDETL 0x469980). NEAR 554/563: post-loop loads of rowIndex and shape into eax/edx are swapped vs native. Probes and rebrew-sr --reg-wall no win. No source change. Decision owner: maintainer.
 
 - 2026-12-19. Sharpened blockers for he_RunEntfuehrungHostage (GoldTL 0x569760), d2_ComputeShapeSheetSizes (GoldTL 0x47a570) and cm_SendSetObjektRoute (GoldTL 0x4c6e20). Hostage is DUAL_LOAD_STORE_ORDER after matched eid/rid loads (fmul scheduling blocks reorder). Shape is POST_CALL_OUTPARAM_REG (eax vs ecx out-param reload). Route is memcpy intrinsic ecx-before-esi/ebx order. Probes and rebrew-sr unblock confirm; no source change. Decision owner: maintainer.
+
+## 2026-12-19: OpenDig jl/js wall (MSVC6 PP)
+
+Change: no source change. Measured msx_OpenDigOutput GoldTL 0x42a120 at NEAR 422/423;
+sole structural byte is `jl` (native) vs `js` (compile) after `test ebx,ebx`. PP probes
+under cg-regalloc `pp.sh` show signed `index < 0` emits `jl` and sign-bit
+`((unsigned)index)>>31` emits `js`; under this function's register pressure the signed
+form also recolors index ebx→edi (408/423). Weight boosts (cg-regalloc R2), NOASM,
+assignment-in-condition, helpers, and match climb did not yield ebx+jl together.
+rebrew-sr gains `[DIAG: JL_VS_JS_AFTER_TEST]` and expanded M20/M88 (in rebrew-sr-bench
+v0.77.6). Same wall on Gold 0x42b7c0 and GoldDETL 0x424ab0. Decision owner: maintainer.
+Evidence: rebrew test/diff 0x42a120; `.scratch/opendig-jl/`; cg-misc §4b.
+Verified: production source restored at 422/423; lint not re-run (no source edit).
+
