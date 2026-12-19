@@ -41703,3 +41703,15 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 416/6160
 (sim 41.52); lint clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — ai_MeisterTrade gauntlet naming
+
+Renamed opaque parameters and locals in
+`src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c` (`o`/`bld` →
+`besitzer`/`anfrage`, `oc`/`pr`/`t`/`tmp`/… → role names). Unrecovered
+struct offset fields (`f0c`, …) left as offset labels per naming conventions.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 467/6355
+(sim 42.94); lint clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
