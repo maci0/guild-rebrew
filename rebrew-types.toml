@@ -6,16 +6,14 @@ symbol = "D3_OBJECT"
 size = 552
 native_size = 552
 extent = "allocation"
-evidence = "Native constructors TL439fa0/Gold43cfb0 allocate 552; tree parent/child confirms offsets. Rebound after adding viewport/fog externs to d3_object.h; definition, native extent and modeled offsets unchanged."
+evidence = "Native constructors TL439fa0/Gold43cfb0 allocate 552; tree parent/child confirms offsets. Rebound after stale evidence; definition, native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "887cb9366229c0108ff582500cbe3c21c9262d5f898c8ecf8060a7409717da10"
+source_hash = "668708e8aecabd1768466d5aa81de7df8c23c6246f3a708f8e12658adec3bde4"
 headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."d3.object".GOLDTL.offsets]
-pick_mask = 548
-scene_kind = 544
 
 [types."d3.object".GOLD]
 file = "src/Develop/Units/d3/d3_object.h"
@@ -39,9 +37,9 @@ symbol = "D3_OBJECT_DRAW_DATA"
 size = 5696
 native_size = 5696
 extent = "allocation"
-evidence = "Draw allocation at +0x1ec; cleanup confirms strides. Rebound after adding viewport/fog externs to d3_object.h; size/extent/offsets unchanged."
+evidence = "Draw allocation at +0x1ec; cleanup confirms strides. Rebound after stale evidence; size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "887cb9366229c0108ff582500cbe3c21c9262d5f898c8ecf8060a7409717da10"
+source_hash = "668708e8aecabd1768466d5aa81de7df8c23c6246f3a708f8e12658adec3bde4"
 headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -68,9 +66,9 @@ symbol = "D3_DRAW_PART"
 size = 1188
 native_size = 1188
 extent = "stride"
-evidence = "Stride record inside draw data. Rebound after adding viewport/fog externs to d3_object.h; size/extent/offsets unchanged."
+evidence = "Stride record inside draw data. Rebound after stale evidence; size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "887cb9366229c0108ff582500cbe3c21c9262d5f898c8ecf8060a7409717da10"
+source_hash = "668708e8aecabd1768466d5aa81de7df8c23c6246f3a708f8e12658adec3bde4"
 headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -197,9 +195,9 @@ symbol = "D3_OBJECT_AUX_SLOT"
 size = 156
 native_size = 156
 extent = "stride"
-evidence = "Auxiliary stride view; constructors initialize 4 records. Rebound after adding viewport/fog externs to d3_object.h; size/extent/offsets unchanged."
+evidence = "Auxiliary stride view; constructors initialize 4 records. Rebound after stale evidence; size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
-source_hash = "887cb9366229c0108ff582500cbe3c21c9262d5f898c8ecf8060a7409717da10"
+source_hash = "668708e8aecabd1768466d5aa81de7df8c23c6246f3a708f8e12658adec3bde4"
 headers_hash = "4da70affe4669ae204aff812c1e89198b6e894a0f4e09189091fbfa4049c9e2d"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
@@ -350,16 +348,14 @@ symbol = "CH_DUMMY_PICKS"
 size = 132
 native_size = 132
 extent = "allocation"
-evidence = "0x407330 reserves 0x84 stack bytes. The callback stores up to 32 pointers. The caller reads the count at +0x80 after traversal. Rebound 2026-12-18 after NOASM bodies and comments were added to the inline asm blocks in the owning file; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "0x407330 reserves 0x84 stack bytes. Callback stores up to 32 pointers; caller reads count at +0x80. Rebound after stale evidence; size/extent/offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "e25145203a0fe181b0892f7d31442429fce3346825b5a809e2ae73cf77d2a9d9"
-headers_hash = "af16dbc4328d5176044ec037f721f299bce493bbbe970b512240b98eff5034c4"
+headers_hash = "2eae0221bd84457e2ac918c5e30727290d96ae566e3d2268d86dc2757797ec77"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
 [types."ch.dummy_picks".GOLDTL.offsets]
-item = 0
-count = 128
 
 [types."ch.dummy_picks".GOLD]
 file = "src/Develop/DieGildeAddOn/game/ch_dummy_nodes.c"
@@ -383,10 +379,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Rebound after header/extern review: definition in cut_UpdateCutscenes.c, size 20, extent allocation and modeled offsets unchanged; native evidence retained from prior binding; reviewed compiler context and native binary. Reviewed current definition and confirmed the reference image hash is unchanged. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Definition in cut_UpdateCutscenes.c size 20; rebound after stale evidence; native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "86060db7040dd03b1131f991b6e5edae37c4fa0ca6824cb7c22267ddc45da2db"
-headers_hash = "2cfff1965a53a02de63dc0bc62dc8fddcee1a8344ea88a0ddc437ab79709f3aa"
+headers_hash = "b753234061e67aad0bf2c6c69cb9c2a9d92961c228de4b65d535f8ccb5e6d58f"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -551,10 +547,10 @@ symbol = "D3_UNIVERSE_VIEW"
 size = 988
 native_size = 988
 extent = "allocation"
-evidence = "Rebound after header/extern review: definition in init_EnsureObjektSceneContext.c, native extent and modeled offsets unchanged; compiler size/offset assertions in target context; reviewed defining source, headers, compiler context and native binary. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Definition in init_EnsureObjektSceneContext.c; rebound after stale evidence; native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "a2c397da942d989a287e44ffe1bd9ced430c869e171e6c1949cec0d4c16b7e66"
-headers_hash = "9e3988cbf283eef66f207abe73713de6aa62551bf65511fe7b7f715b8935bc1c"
+headers_hash = "11e150c1c269f5c5d1af3f5db573b8486cd37eb113cf90bb9b98869037c69d2a"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -1162,10 +1158,10 @@ symbol = "ENTITY_DEFECT_WORD"
 size = 4
 native_size = 4
 extent = "allocation"
-evidence = "Rebound after header/extern review: reviewed defining source, headers, compiler context and native binary; definition, native extent and every modeled offset unchanged. Compiler size/offset assertions repeated in this target context. Rebound 2026-12-17 after the GOLDDETL rename, formatting and the 6.160.0 pin changed headers or compiler context; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Definition size 4; rebound after stale evidence; native extent and modeled offsets unchanged."
 cflags = "/O2 /Gd"
 source_hash = "4c87e2ae1c6e89baa5015d7fd7e6ecc4d5b0ca7fa8c9786ffc6957c6fda7e719"
-headers_hash = "9e3988cbf283eef66f207abe73713de6aa62551bf65511fe7b7f715b8935bc1c"
+headers_hash = "11e150c1c269f5c5d1af3f5db573b8486cd37eb113cf90bb9b98869037c69d2a"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 

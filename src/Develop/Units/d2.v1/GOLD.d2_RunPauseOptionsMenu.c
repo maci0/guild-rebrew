@@ -16,12 +16,12 @@ extern int g_1441340;
 extern int g_1441344;
 extern int g_1441348;
 
-void fcn_005d72b0(void);
+void ls_CaptureSavePreview(void);
 void d2_RunTownViewFadeIn(void);
 int d2_LoadForm(short, short, char*);
 void d2_UpdateViewportCenter(int);
 void d2_PositionFormWindows(int, int);
-void fcn_00475840(int, int);
+void d2_CenterForm(int, int);
 int d2_SetForm(int, int);
 void d2_UpdateWindowSpriteBounds(int);
 void d2_ResetScreenInputState(void);
@@ -59,13 +59,13 @@ void d2_RunPauseOptionsMenu(void)
 		quit_button, resume_button, radio_group_id, clicked_element_id, quit_command;
 	int ambient_was_enabled;
 
-	fcn_005d72b0();
+	ls_CaptureSavePreview();
 	memcpy(preview, g_766320, 0x9600);
 	d2_RunTownViewFadeIn();
 	dialog = d2_LoadForm(0, 0, "menu\\options");
 	d2_UpdateViewportCenter(0x24087);
 	d2_PositionFormWindows(dialog, 1);
-	fcn_00475840(dialog, 2);
+	d2_CenterForm(dialog, 2);
 	d2_SetForm(dialog, 0);
 	d2_UpdateWindowSpriteBounds(d2_CurrentWindowId);
 	d2_ResetScreenInputState();

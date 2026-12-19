@@ -9,7 +9,7 @@ char* ch_CreateAtPosition(char*, float*);
 int sprintf(char*, const char*, ...);
 void d3_SetObjectRotation(char*, int*);
 void d3_UpdateEntityTextureVariant(int*);
-void fcn_004fb890(int*);
+void ch_AssignHeadIcon(int*);
 char* strcpy(char*, const char*);
 /* ADDRESS: GOLD 0x004fbb80 */
 int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr, int parentObj, int* dummyName)
@@ -69,7 +69,7 @@ int ch_SpawnEntityCharacter(char* entity, int sceneCtx, int* posPtr, int* rotPtr
 				}
 				strcpy(entity + 0x1f4, character_asset_name);
 				d3_UpdateEntityTextureVariant((int*) entity);
-				fcn_004fb890((int*) entity);
+				ch_AssignHeadIcon((int*) entity);
 			}
 		}
 	}

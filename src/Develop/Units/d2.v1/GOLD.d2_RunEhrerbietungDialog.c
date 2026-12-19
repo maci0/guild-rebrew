@@ -6,14 +6,14 @@ extern int d2_CurrentWindowId;
 extern int io_RightButtonReleased;
 extern int d2_DialogButtonAction;
 extern int d2_CurrentElementId;
-extern unsigned char g_slot_table[];
+extern unsigned char gm_EntitySlotTable[];
 extern char str_dollar_C[];
 extern char str_Locations_zigeuner_blutrache[29];
 extern int d2_DialogCloseRequested;
 extern int g_144a9dc[];
 
-void fcn_00521440(int, int, int);
-char* fcn_005c1280(void*, int, int, int);
+void d2_ShowGreenMessageBox(int, int, int);
+char* d2_OpenTargetPicker(void*, int, int, int);
 void d3_EndCameraAndUiMode(void);
 int d2_LoadForm(short, short, char*);
 void d2_SetOverlayAnimation(int, int);
@@ -57,8 +57,8 @@ void d2_RunEhrerbietungDialog(char* entity)
 		d3_EndCameraAndUiMode();
 		return;
 	}
-	if (*(unsigned char*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c + 0x1cc) & 0x20) {
-		fcn_00521440(g_144a9dc[0], g_144a9dc[1], 0);
+	if (*(unsigned char*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 0x1cc) & 0x20) {
+		d2_ShowGreenMessageBox(g_144a9dc[0], g_144a9dc[1], 0);
 		return;
 	}
 	memset(&query, 0, sizeof(query));
@@ -68,7 +68,7 @@ void d2_RunEhrerbietungDialog(char* entity)
 	query.flags = 0x400;
 	query.type = 6;
 	query.filter = ((int*) &gm_TargetPersonTypeMask)[1];
-	target = fcn_005c1280(&query, g_144a9dc[2], 0, 0);
+	target = d2_OpenTargetPicker(&query, g_144a9dc[2], 0, 0);
 	if (target == 0) {
 		d3_EndCameraAndUiMode();
 		return;
@@ -93,17 +93,17 @@ void d2_RunEhrerbietungDialog(char* entity)
 		}
 		else if (d2_DialogButtonAction != -1) {
 			if (d2_CurrentElementId == ids[0]) {
-				if (d2_CheckActionBlocker((void*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c), amount) == 1) {
+				if (d2_CheckActionBlocker((void*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c), amount) == 1) {
 					cm_RequestChangeBits(
-						*(int*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c + 4),
+						*(int*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 4),
 						0x1cc,
 						4,
 						0x20,
 						0
 					);
-					gm_ModifyHealth(*(int*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c + 4), -amount);
+					gm_ModifyHealth(*(int*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 4), -amount);
 					cm_RequestCopyEntityData(
-						*(int*) (g_slot_table + (int) gm_LocalPlayerSlot * 0x21c + 4),
+						*(int*) (gm_EntitySlotTable + (int) gm_LocalPlayerSlot * 0x21c + 4),
 						*(int*) (target + 4),
 						amount * 5,
 						1
