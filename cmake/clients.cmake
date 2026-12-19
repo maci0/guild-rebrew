@@ -115,6 +115,15 @@ if(REBREW_BUILD_GOLD)
   # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
   rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
     src/Develop/Units/net/nt_FormatPacketStats.c)
+  # Gold winsock reporter moved from nt_ReportWinsockError.c into net.c.
+  rebrew_gold_source_before(src/Develop/Units/net/net.c
+    src/Develop/Units/net/nt_SendBroadcast.c)
+  # Gold history dialog left hst_ParseTextPasses.c; keep it after that TU.
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowHistoryScrollDialog.c
+    src/Develop/DieGildeAddOn/game/hst_ParseText_Real.c)
+  # Gold fake second pass left the commandline TU; keep it before parse passes.
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/hst_ParseText_Fake_2nd_Pass.c
+    src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c)
   # d3_model_lifecycle merged GOLD 0x44c5d0, 0x44cbb0, 0x44cd40; keep it at
   # the former d3_FindModelByName slot.
   rebrew_gold_source_before(src/Develop/Units/d3/d3_model_lifecycle.c
@@ -128,34 +137,112 @@ if(REBREW_BUILD_GOLD)
   # d3 slot, before d3_InflateObject.c.
   rebrew_gold_source_before(src/Develop/Units/m_alloc/PrepareFloorWater.c
     src/Develop/Units/d3/d3_InflateObject.c)
-  # Identical GOLD.* edition twins folded into shared files; keep each
-  # contribution at the former GOLD.* slot (apply later slots first).
+  # GOLD.* edition twins folded into shared files; keep each contribution
+  # at the former GOLD.* slot (apply later slots first).
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_CreateParticleSystem.c
+    src/Develop/Units/m_alloc/GetRndSubObjectHandle.c)
   rebrew_gold_source_before(src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c
-    src/Develop/Units/m_alloc/GOLD.d3_CreateGoldParticleSystem.c)
+    src/Develop/Units/m_alloc/d3_CreateParticleSystem.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
-    src/Develop/Units/d2.v1/GOLD.d2_RunMissionDialog.c)
+    src/Develop/Units/d2.v1/d2_RunMissionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c
     src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c
-    src/Develop/Units/d2.v1/GOLD.d2_PopulateSaveSlotList.c)
+    src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c
-    src/Develop/Units/d2.v1/GOLD.d2_DrawProduktionSlotGrid.c)
+    src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c
-    src/Develop/Units/d2.v1/GOLD.d2_CreateRadioGroup.c)
+    src/Develop/Units/d2.v1/d2_CreateRadioGroup.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c
-    src/Develop/DieGildeAddOn/game/GOLD.he_RunSkillDuelEvent.c)
+    src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunHeimsuchung.c
     src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c
-    src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c)
+    src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_CanFireCannonShot.c
-    src/Develop/DieGildeAddOn/game/GOLD.gm_FindEntityCandidatesInRange.c)
+    src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartWohnsitzUpgraden.c
-    src/Develop/DieGildeAddOn/game/GOLD.ch_SpawnEntityCharacter.c)
+    src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartSabotieren.c
-    src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c)
+    src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c)
   rebrew_gold_source_before(src/Develop/DieGildeAddOn/auxillary/plt_SetPlantMapSlot.c
     src/Develop/DieGildeAddOn/auxillary/plant.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c
+    src/Develop/Units/d3/GetObjectHandle.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/GOLD.d3_Init.c
+    src/Develop/Units/d3/d3_ShowPflanzenMapEntries.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c
+    src/Develop/Units/d3/GOLD.d3_Init.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c
+    src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c
+    src/Develop/Unassigned/ahm_SaveAlchemyData.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
+    src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c)
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c
+    src/Develop/Units/m_alloc/GetRndSubObjectHandle.c)
+  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c
+    src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c)
+  # d2 GOLD cluster, later slots first, ending at PlayVideo.
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c
+    src/Develop/Units/d2.v1/PlayVideo.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c
+    src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c
+    src/Develop/Units/d2.v1/d2_UpdateActiveItemSlots.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c
+    src/Develop/Units/d2.v1/d2_SyncWareProduktionSlotGrid.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSellGebaeudeDialog.c
+    src/Develop/Units/d2.v1/d2_SyncProduktionSlotGrid.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowPokerHandsDialog.c
+    src/Develop/Units/d2.v1/d2_ShowSellGebaeudeDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c
+    src/Develop/Units/d2.v1/d2_ShowPokerHandsDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunStammtischDialog.c
+    src/Develop/Units/d2.v1/d2_RunTagesordnungDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c
+    src/Develop/Units/d2.v1/d2_RunStammtischDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunMissionDialog.c
+    src/Develop/Units/d2.v1/d2_RunPauseOptionsMenu.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c
+    src/Develop/Units/d2.v1/d2_RunMissionDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunEhrerbietungDialog.c
+    src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c
+    src/Develop/Units/d2.v1/d2_RunEhrerbietungDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c
+    src/Develop/Units/d2.v1/d2_RunChooseHistoryLevelDialog.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c
+    src/Develop/Units/d2.v1/d2_PopulateSaveSlotList.c)
+  rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_CreateRadioGroup.c
+    src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c)
+  # game GOLD cluster, later slots first, ending at GetCharacterHandle.
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunTransport.c
+    src/Develop/DieGildeAddOn/game/GetCharacterHandle.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c
+    src/Develop/DieGildeAddOn/game/he_RunTransport.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c
+    src/Develop/DieGildeAddOn/game/he_RunSkillDuelEvent.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c
+    src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_RankPlayers.c
+    src/Develop/DieGildeAddOn/game/he_AllocTalentBoost.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c
+    src/Develop/DieGildeAddOn/game/gm_RankPlayers.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c
+    src/Develop/DieGildeAddOn/game/gm_HandleAllianceCommand.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c
+    src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c
+    src/Develop/DieGildeAddOn/game/gm_FindEntityCandidatesInRange.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c
+    src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c)
+  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/ai_RunVerfluchen.c
+    src/Develop/DieGildeAddOn/game/ai_StartUseObjectMilitary.c)
+  # Gold Dd_vesa functions left Units/d3 fragments; keep the merged TU at the
+  # former d3_ClearSoftwareViewport slot.
+  rebrew_gold_source_before(src/Develop/Units/dd_vesa/dd_Dd_vesa.c
+    src/Develop/Units/d3/d3_CloneObject.c)
 
   if(GOLD_SOURCES)
     rebrew_add_client(europa1400gold Europa1400Gold GOLD_SOURCES)

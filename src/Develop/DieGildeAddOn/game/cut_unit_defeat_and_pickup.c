@@ -12,6 +12,12 @@ extern unsigned short* cut_CombatDefenderEntity;
 #include <string.h>
 
 #if defined(REBREW_GOLD)
+/* ADDRESS: GOLD 0x004ceb70 */
+int d3_GetObjectEntity(int param)
+{
+	int* ptr = (int*) (param + 0x200);
+	return *ptr;
+}
 #define d3_GetObjectEntity cut_GetObjectEntity
 #endif
 /* ADDRESS: GOLDTL 0x004cf9f0 */

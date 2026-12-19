@@ -1,3 +1,4 @@
+#if !defined(REBREW_GOLD)
 /* clang-format off */
 #include <stdio.h>
 /* clang-format on */
@@ -10,49 +11,6 @@ typedef struct {
 	unsigned char d4[8];
 } Guid;
 
-#if defined(REBREW_GOLD)
-/* ADDRESS: GOLD 0x0041c760 */
-char d3_ParseGuid(const char* s, Guid* g)
-{
-	int d1;
-	int d2;
-	int d3;
-	int b[8];
-	char r;
-
-	r = 0;
-	if (s != 0 && *s != 0 && g != 0) {
-		sscanf(
-			s,
-			"%08x-%04x-%04x-%02x%02x%02x%02x%02x%02x%02x%02x",
-			&d1,
-			&d2,
-			&d3,
-			&b[0],
-			&b[1],
-			&b[2],
-			&b[3],
-			&b[4],
-			&b[5],
-			&b[6],
-			&b[7]
-		);
-		g->d1 = d1;
-		g->d2 = d2;
-		g->d3 = d3;
-		g->d4[0] = b[0];
-		g->d4[1] = b[1];
-		g->d4[2] = b[2];
-		g->d4[3] = b[3];
-		g->d4[4] = b[4];
-		g->d4[5] = b[5];
-		g->d4[6] = b[6];
-		g->d4[7] = b[7];
-		r = 1;
-	}
-	return r;
-}
-#else
 /* ADDRESS: GOLDTL 0x0041b3a0 */
 /* ADDRESS: GOLDDETL 0x004190e0 */
 char d3_ParseGuid(const char* str, Guid* out_guid)

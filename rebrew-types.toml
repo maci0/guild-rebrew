@@ -633,15 +633,15 @@ binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
 [types."d3.object-selection-list32".GOLD.offsets]
 [types."dd.device_record".GOLD]
-file = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 symbol = "DD_DEVICE"
 size = 824
 native_size = 824
 extent = "allocation"
-evidence = "Reviewed current DD definitions after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current DD definitions after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after Gold Dd_vesa TU merge moved DD_DEVICE from dd_SelectDeviceDialogProc.c; layout unchanged."
 cflags = "/O2 /Gd"
-source_hash = "c9b333926c6fe27ab9a11f2144d9e8092d5667a585e44d79eb2325b00a22c518"
-headers_hash = "5a322379512c702d692c5fb9609270c4bd4fd381711e8ce98270e7dd737377ab"
+source_hash = "d519bfdec1bbea632ade9f96130b03192e38e7d0ec358134fdc467fdb8a9b411"
+headers_hash = "cd15792cc62a0b4ffa417187aeb45a3eba25443d8a1302667b9af745d6cbdbff"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
@@ -651,15 +651,15 @@ description = 16
 name = 272
 flag = 781
 [types."dd.driver_record".GOLD]
-file = "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c"
+file = "src/Develop/Units/dd_vesa/dd_Dd_vesa.c"
 symbol = "DD_DRIVER"
 size = 532
 native_size = 532
 extent = "allocation"
-evidence = "Reviewed current DD definitions after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current DD definitions after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound after Gold Dd_vesa TU merge moved DD_DRIVER from dd_SelectDeviceDialogProc.c; layout unchanged."
 cflags = "/O2 /Gd"
-source_hash = "c9b333926c6fe27ab9a11f2144d9e8092d5667a585e44d79eb2325b00a22c518"
-headers_hash = "5a322379512c702d692c5fb9609270c4bd4fd381711e8ce98270e7dd737377ab"
+source_hash = "d519bfdec1bbea632ade9f96130b03192e38e7d0ec358134fdc467fdb8a9b411"
+headers_hash = "cd15792cc62a0b4ffa417187aeb45a3eba25443d8a1302667b9af745d6cbdbff"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

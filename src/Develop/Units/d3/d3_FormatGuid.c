@@ -1,3 +1,4 @@
+#if !defined(REBREW_GOLD)
 /* clang-format off */
 #include <stdio.h>
 /* clang-format on */
@@ -10,6 +11,7 @@ typedef struct {
 	unsigned char d4[8];
 } Guid;
 
+/* ADDRESS: GOLDTL 0x0041b1e0 */
 /* ADDRESS: GOLDDETL 0x00418f20 */
 char* d3_FormatGuid(Guid* guid, char* out)
 {
@@ -36,3 +38,4 @@ char* d3_FormatGuid(Guid* guid, char* out)
 	}
 	return r;
 }
+#endif
