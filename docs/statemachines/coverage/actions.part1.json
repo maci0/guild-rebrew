@@ -18,22 +18,10 @@
     "reason": "Sends the SetHE state change packet 0x1d whose execution writes action_state. Also a source of action-razzia."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunBardeEvent.c",
-    "verdict": "part-of",
-    "machine": "action-barde-event",
-    "reason": "GOLD edition of he_RunBardeEvent; same body, different includes."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c",
     "verdict": "part-of",
     "machine": "action-captive-release-offer",
     "reason": "GOLD edition; differs in one button value (selection 0 instead of 2)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHireWorkerJob.c",
-    "verdict": "part-of",
-    "machine": "action-hire-worker-job",
-    "reason": "GOLD edition copy of he_RunHireWorkerJob.c. The two files differ only in the ADDRESS annotation (GOLD 0x00554570)."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunTransport.c",

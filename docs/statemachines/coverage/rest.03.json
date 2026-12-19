@@ -675,12 +675,6 @@
     "reason": "Decides whether a dead person's record may be removed: not while a player character still refers to him as spouse, parent or one of fewer than five children, and not while an open crime record names him unless entity slots are nearly exhausted."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_CanFireCannonShot.c",
-    "verdict": "part-of",
-    "machine": "cannon-shot-solution",
-    "reason": "GOLD copy of gm_CanFireCannonShot with the same body."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanFireCannonShot.c",
     "verdict": "part-of",
     "machine": "cannon-shot-solution",

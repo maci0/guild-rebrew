@@ -20,7 +20,7 @@ In a game with several human players, the building monopoly mission goal counts 
 
 Machine: [Mission condition check](machines/game-rules/mission-condition-check.md) · Evidence: `gm_HasBuildingGroupMonopoly.c:12`, `gm_SummarizeBuildingOwnership.c:36` · Basis: byte-verified C source
 
-## Bugs (109)
+## Bugs (110)
 
 ### Loans the computer can never get
 
@@ -675,6 +675,12 @@ Machine: [Hausbau construction action](machines/game-rules/hausbau-action.md) ·
 For a triangle with three different row coordinates, GoldTL starts the lower edge at the middle vertex minus one slope step even though the first lower scanline is one row after the vertex. The scan can include cells outside the triangle and miss cells inside it. Object alignment uses the resulting height range, so the chosen height can differ on uneven terrain.
 
 Machine: [Terrain, sky and light](machines/engine3d/map-engine3d-terrain.md) · Evidence: `GOLDTL 0x00413b8c`, `GOLDTL 0x00413bb4`, `GOLDTL 0x00413bd6`, `d3_ComputeQuadHeightRange.c:22-23`, `d3_AlignObjectToTerrain.c:119-145` · Basis: read in the shipped program's code
+
+### A party invitation to a player can stop the game
+
+A party sends invitations to its selected guests, including player houses. If the player invitation reaches its first popup and the popup slot is created, GoldTL reads the unresolved host building at address 0x27 while preparing the message. The game faults when that address is unmapped.
+
+Machine: [Invitation (Fest guest invitation) event](machines/actions/action-invitation.md) · Evidence: `GOLDTL 0x0054b8cb`, `GOLDTL 0x0054b8f7`, `GOLDTL 0x0054b911`, `GOLDTL 0x0054bcab`, `GOLDTL 0x0054c1ad`, `he_CreateEventFromRequest.c:113` · Basis: read in the shipped program's code
 
 ## Dead code and content (18)
 

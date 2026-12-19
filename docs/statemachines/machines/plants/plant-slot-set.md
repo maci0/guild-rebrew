@@ -99,4 +99,4 @@ stateDiagram-v2
 
 ## Notes
 
-- GOLD.plt_SetPlantMapSlot.c is the same body at GOLD 0x004bc7c0.
+- plt_SetPlantMapSlot.c also binds GOLD 0x004bc7c0.

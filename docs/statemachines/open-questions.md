@@ -221,7 +221,7 @@ instruction, and edition differences.
 
 - On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5567). The simulator shows that as no change.
 - State 3 is entered by a direct write (he_RunBardeEvent.c:115), not by cm_SendSetHE, so each peer reaches it from its own clock.
-- GOLD.he_RunBardeEvent.c (GOLD 0x0054dcd0) differs from the GoldTL file only in includes and one extern; the body is the same.
+- he_RunBardeEvent.c (GOLD 0x0054dcd0) now shares the GoldTL body.
 - The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers.
 
 ### [Befoerdern (promote worker) action (kind 0x32)](machines/actions/action-befoerdern.md)
@@ -661,7 +661,7 @@ instruction, and edition differences.
 - State 0 calls cm_GetCommandStatus(-1) and returns when it is 0 (he_RunHeimsuchung.c:50). cm_GetCommandStatus (RELOC, GOLDTL 0x004c4450) returns -1 for any id outside 0..0x7fff, so the test never returns and state 0 always goes on.
 - he_StartAction0x88 returns without doing anything when bit 4 of flags is set.
 - In the ending state he_AssignActionSlot(0, 0, haunter, action) is called with the action pointer, as in state 0, before the free (line 35).
-- GOLD has no he_RunHeimsuchung entry in functions.tsv; GOLDDETL 0x0055e3a0 and GOLDTL 0x005784d0 are RELOC.
+- The shared body also binds GOLD 0x00570030; its behavior has not been compared with this machine. GOLDDETL 0x0055e3a0 and GOLDTL 0x005784d0 are RELOC.
 
 ### [Heimsuchung: create decision (kind 0x88)](machines/actions/he-start-action0x88.md)
 
@@ -677,7 +677,7 @@ instruction, and edition differences.
 
 ### [Hire worker (kind 6) action](machines/actions/action-hire-worker-job.md)
 
-- GOLD.he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) has the same body; the only difference from he_RunHireWorkerJob.c is the address annotation.
+- he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) now shares the GoldTL body.
 - State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob.c:101); nothing in this function writes -1 there.
 - The twelve counters are folded into one to_hire total; which counter is decremented does not change the control flow.
 - GOLDDETL 0x00542990 is the same function, status RELOC.
@@ -692,7 +692,7 @@ instruction, and edition differences.
 
 - he_RunInvitation is SIZE_MISMATCH in GOLDTL and GOLDDETL; transitions were read from the GOLDTL disassembly at 0x0054bc90 (state test chain at 0x0054bdb4). The C body in he_RunInvitation.c shows the same control flow.
 - The state 2 paths that free the record do not close a popup; after a deadline expiry the popup was already closed at 0x0054bf80.
-- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is only set for variant 0 and is still 0, so a player guest of a variant 1 invitation makes the game read address 0x27. he_RunInvitation.c:255 does the same. Whether variant 1 ever reaches a player guest was not checked.
+- In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is only set for variant 0 and is still 0, so a player guest of a variant 1 invitation makes the game read address 0x27. he_RunInvitation.c:255 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest.c:35-54); the request payload is copied to the new action (he_CreateEventFromRequest.c:113).
 - The host of variant 1 is found with he_StartHandlungSearch(2, 1, +0xc0, 0, 0x37); kind 0x37 is the Fest action, modeled outside this file set.
 - d2_ShowFestInvitation (SIZE_MISMATCH, GOLDTL 0x005c18e0) is the player's feast planning dialog and creates the variant 0 invitations; it does not read them. On commit it sends a kind 0x37 Fest request (0x005c2001), then for each chosen guest writes the guest entity id into guest list entry +0x1c + 4 * i of the venue object and sends a kind 0x36 request (0x005c208c-0x005c2103, matching d2_ShowFestInvitation.c:353-394): +8 = guest, +0xc = venue building, +0x58 = next day at 20:00 (gm_AddTime 24 hours, hour word 0x14), +0x68 = 0 (variant +0xbc = 0), flags byte +0x36 = 9 for a guest house of slot kind 6 or 7, else 1. Unused list entries are set to -1.
 - GOLD has no he_RunInvitation entry in functions.tsv.
@@ -1345,7 +1345,7 @@ instruction, and edition differences.
 
 - ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.
 - The condition (y || out1->type == 0) at line 29 is implied by the later out1->type == 0 test.
-- GOLD.ai_StartWohnsitzUpgraden.c is the GOLD edition variant.
+- ai_StartWohnsitzUpgraden.c also binds GOLD.
 
 ### [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md)
 
@@ -1361,7 +1361,7 @@ instruction, and edition differences.
 
 ### [AI method 0x17 Sabotieren (pick)](machines/ai/ai-start-sabotieren.md)
 
-- The C file annotates GOLDTL and GOLDDETL. GOLD.ai_StartSabotieren.c is the GOLD edition variant (GOLD 0x00499650).
+- The shared C file also binds GOLD 0x00499650.
 
 ### [AI method 0x1a ApsSparen (pick)](machines/ai/ai-start-aps-sparen.md)
 
@@ -5765,7 +5765,7 @@ instruction, and edition differences.
 
 ### [plt_SetPlantMapSlot slot search and write](machines/plants/plant-slot-set.md)
 
-- GOLD.plt_SetPlantMapSlot.c is the same body at GOLD 0x004bc7c0.
+- plt_SetPlantMapSlot.c also binds GOLD 0x004bc7c0.
 
 ### [2D line batch](machines/runtime/runtime-dd-line-batch.md)
 

@@ -2337,5 +2337,20 @@
       "d3_AlignObjectToTerrain.c:119-145"
     ],
     "basis": "native"
+  },
+  {
+    "title": "A party invitation to a player can stop the game",
+    "category": "bug",
+    "machine": "action-invitation",
+    "text": "A party sends invitations to its selected guests, including player houses. If the player invitation reaches its first popup and the popup slot is created, GoldTL reads the unresolved host building at address 0x27 while preparing the message. The game faults when that address is unmapped.",
+    "evidence": [
+      "GOLDTL 0x0054b8cb",
+      "GOLDTL 0x0054b8f7",
+      "GOLDTL 0x0054b911",
+      "GOLDTL 0x0054bcab",
+      "GOLDTL 0x0054c1ad",
+      "he_CreateEventFromRequest.c:113"
+    ],
+    "basis": "native"
   }
 ]

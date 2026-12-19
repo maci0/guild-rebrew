@@ -114,11 +114,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunBardeEvent` | C source | RELOC | GOLDTL `0x00555d30` | [`he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c) |
 | `he_InitAction0x6bGedicht` | C source | RELOC | GOLDTL `0x00555cd0` | [`he_InitAction0x6bGedicht.c`](../../../../src/Develop/DieGildeAddOn/game/he_InitAction0x6bGedicht.c) |
-| `he_RunBardeEvent` | C source | RELOC | GOLD `0x0054dcd0` | [`GOLD.he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/GOLD.he_RunBardeEvent.c) |
+| `he_RunBardeEvent` | C source | RELOC | GOLD `0x0054dcd0` | [`he_RunBardeEvent.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunBardeEvent.c) |
 
 ## Notes
 
 - On a replica (flags & 4) states 0 and 1 do nothing; the state advances when the cm_ExSetHE packet of the driving peer arrives (command.c:5567). The simulator shows that as no change.
 - State 3 is entered by a direct write (he_RunBardeEvent.c:115), not by cm_SendSetHE, so each peer reaches it from its own clock.
-- GOLD.he_RunBardeEvent.c (GOLD 0x0054dcd0) differs from the GoldTL file only in includes and one extern; the body is the same.
+- he_RunBardeEvent.c (GOLD 0x0054dcd0) now shares the GoldTL body.
 - The first field of the 14-byte time (+0x52) is treated as a day count and +0x56 as the hour because of the values written (10, 6, 0x14). The field names are not in the headers.

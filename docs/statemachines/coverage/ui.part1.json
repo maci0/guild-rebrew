@@ -52,12 +52,6 @@
   "reason": "Secondary source of ui-d2-town-view-fade."
  },
  {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_OpenTaschendiebstahlDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-taschendiebstahl-order-dialog",
-  "reason": "GOLD edition variant of the function modelled by this machine; differences belong in that machine's notes."
- },
- {
   "file": "src/Develop/Units/d2.v1/GOLD.d2_PopulateSaveSlotList.c",
   "verdict": "stateless",
   "reason": "Fills the save slot list windows (two loops over 16 slots, texts and thumbnails). Layout only."
@@ -66,18 +60,6 @@
   "file": "src/Develop/Units/d2.v1/GOLD.d2_RunEhrerbietungDialog.c",
   "verdict": "part-of",
   "machine": "ui-d2-ehrerbietung-dialog",
-  "reason": "GOLD edition variant of the function modelled by this machine; differences belong in that machine's notes."
- },
- {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunKreditFreigabeDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-kredit-freigabe-dialog",
-  "reason": "GOLD edition variant of the function modelled by this machine; differences belong in that machine's notes."
- },
- {
-  "file": "src/Develop/Units/d2.v1/GOLD.d2_RunKreditGeberDialog.c",
-  "verdict": "part-of",
-  "machine": "ui-d2-kredit-geber-dialog",
   "reason": "GOLD edition variant of the function modelled by this machine; differences belong in that machine's notes."
  },
  {

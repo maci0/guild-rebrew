@@ -6,21 +6,9 @@
     "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartSabotieren.c",
-    "verdict": "part-of",
-    "machine": "ai-start-sabotieren",
-    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c",
     "verdict": "part-of",
     "machine": "ai-start-use-object-military",
-    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartWohnsitzUpgraden.c",
-    "verdict": "part-of",
-    "machine": "ai-method-wohnsitz-upgraden",
     "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
   },
   {

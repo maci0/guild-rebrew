@@ -1371,12 +1371,6 @@
     "reason": "Debug check that breaks into the debugger when the actor or any of its object pointers (+0x34, +0x70..+0x80 and their +0x68 links) is not a tracked allocation."
   },
   {
-    "file": "src/Develop/Units/m_alloc/GOLD.cm_SendRawEntityPacket.c",
-    "verdict": "part-of",
-    "machine": "cm-raw-payload-staging",
-    "reason": "Gold body: returns -1 for an unknown entity id, otherwise copies the 0xf8 byte record plus the payload into a temporary block, stages it as raw payload and enqueues packet 0x1c."
-  },
-  {
     "file": "src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c",
     "verdict": "part-of",
     "machine": "cm-raw-payload-staging",

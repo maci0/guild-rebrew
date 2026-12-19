@@ -140,4 +140,4 @@ stateDiagram-v2
 - State 0 calls cm_GetCommandStatus(-1) and returns when it is 0 (he_RunHeimsuchung.c:50). cm_GetCommandStatus (RELOC, GOLDTL 0x004c4450) returns -1 for any id outside 0..0x7fff, so the test never returns and state 0 always goes on.
 - he_StartAction0x88 returns without doing anything when bit 4 of flags is set.
 - In the ending state he_AssignActionSlot(0, 0, haunter, action) is called with the action pointer, as in state 0, before the free (line 35).
-- GOLD has no he_RunHeimsuchung entry in functions.tsv; GOLDDETL 0x0055e3a0 and GOLDTL 0x005784d0 are RELOC.
+- The shared body also binds GOLD 0x00570030; its behavior has not been compared with this machine. GOLDDETL 0x0055e3a0 and GOLDTL 0x005784d0 are RELOC.

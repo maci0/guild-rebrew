@@ -1,11 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHeimsuchung.c",
-    "verdict": "part-of",
-    "machine": "action-heimsuchung",
-    "reason": "GOLD edition body of he_RunHeimsuchung, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunSkillDuelEvent.c",
     "verdict": "part-of",
     "machine": "he-run-skill-duel-event",

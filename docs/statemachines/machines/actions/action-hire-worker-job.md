@@ -111,11 +111,11 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c740` | [`he_RunHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c) |
 | `he_StartHireWorkerJob` | C source | RELOC | GOLDTL `0x0055c700` | [`he_StartHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHireWorkerJob.c) |
-| `he_RunHireWorkerJob` | C source | RELOC | GOLD `0x00554570` | [`GOLD.he_RunHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/GOLD.he_RunHireWorkerJob.c) |
+| `he_RunHireWorkerJob` | C source | RELOC | GOLD `0x00554570` | [`he_RunHireWorkerJob.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c) |
 
 ## Notes
 
-- GOLD.he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) has the same body; the only difference from he_RunHireWorkerJob.c is the address annotation.
+- he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) now shares the GoldTL body.
 - State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob.c:101); nothing in this function writes -1 there.
 - The twelve counters are folded into one to_hire total; which counter is decremented does not change the control flow.
 - GOLDDETL 0x00542990 is the same function, status RELOC.

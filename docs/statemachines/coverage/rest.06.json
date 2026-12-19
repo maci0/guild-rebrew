@@ -964,11 +964,6 @@
     "reason": "Lists the office candidates for the person's office and up to three persons holding the same office, with status text and filter result."
   },
   {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_CollectPromotionPeers.c",
-    "verdict": "lookup",
-    "reason": "GOLD copy: counts or lists persons holding the offices the person can be promoted to, with status text and filter result."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_CollectPromotionPeers.c",
     "verdict": "lookup",
     "reason": "Counts or lists persons holding the offices the person can be promoted to, with status text and filter result."
@@ -1383,12 +1378,6 @@
     "reason": "Draws the cached status text of each of the 32 status text slots above its visible object, then lets the scene draw the building upgrade labels."
   },
   {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_DrawCityCoatOfArms.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-net-lobby-setup",
-    "reason": "GOLD copy: fills the net lobby form with the published session's coat of arms, host name and player count."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawCityCoatOfArms.c",
     "verdict": "part-of",
     "machine": "ui-d2-net-lobby-setup",
@@ -1444,11 +1433,5 @@
     "verdict": "part-of",
     "machine": "ui-radio-group-update",
     "reason": "Gold allocates a radio group and marks its controls with the group initially unselected."
-  },
-  {
-    "file": "src/Develop/Unassigned/GOLD.fcn_00461690.c",
-    "verdict": "part-of",
-    "machine": "d3-object-transparency-mode",
-    "reason": "Gold checks the texture flags and requested alpha before cloning the texture."
   }
 ]

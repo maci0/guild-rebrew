@@ -249,6 +249,6 @@
   "notes": [
     "ai_RunWohnsitzUpgraden (GOLDTL 0x00498660, 3 bytes) returns 0, so method 0x12 itself never executes. Only the sub-method id returned by ai_SelectBestMethod is stored and run.",
     "The condition (y || out1->type == 0) at line 29 is implied by the later out1->type == 0 test.",
-    "GOLD.ai_StartWohnsitzUpgraden.c is the GOLD edition variant."
+    "ai_StartWohnsitzUpgraden.c also binds GOLD."
   ]
 }

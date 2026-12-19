@@ -132,4 +132,4 @@ stateDiagram-v2
 
 ## Notes
 
-- The C file annotates GOLDTL and GOLDDETL. GOLD.ai_StartSabotieren.c is the GOLD edition variant (GOLD 0x00499650).
+- The shared C file also binds GOLD 0x00499650.

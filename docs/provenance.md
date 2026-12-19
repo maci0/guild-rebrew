@@ -42057,3 +42057,5 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 616/7527; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+- 2026-12-19. Documented the GoldTL party invitation's null host read and reconciled atlas coverage after shared-source consolidation. Evidence: 0x0054b8cb, 0x0054b8f7, 0x0054b911, 0x0054bcab, 0x0054c1ad and the event payload copy. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build; existing line-reference warnings remain.

@@ -162,6 +162,12 @@
       "doc": "The invitation was withdrawn. The value -1 or -2 is set from outside this function; the next call closes an open popup and frees the record."
     },
     {
+      "id": "fault",
+      "label": "Invitation faults",
+      "doc": "A player guest's party invitation reads address 0x27 while building the popup text, stopping the game when that address is unmapped.",
+      "kind": "final"
+    },
+    {
       "id": "freed",
       "label": "Freed",
       "doc": "The invitation was answered or dropped. he_FreeAction released the record.",
@@ -282,9 +288,21 @@
     },
     {
       "from": "s0",
+      "to": "fault",
+      "event": "tick",
+      "guard": "variant == 1 && popup_created",
+      "calls": [
+        "d2_CreateActionPopupSlot",
+        "d2_SetForm"
+      ],
+      "doc": "The party invitation tries to read a building that was never resolved for this variant. The popup text cannot be built when address 0x27 is unmapped.",
+      "src": "0x0054c1ad"
+    },
+    {
+      "from": "s0",
       "to": "s1",
       "event": "tick",
-      "guard": "popup_created",
+      "guard": "variant == 0 && popup_created",
       "calls": [
         "d2_CreateActionPopupSlot",
         "d2_SetForm",
@@ -292,7 +310,7 @@
         "gm_AddTime",
         "d3snd_PlaySoundEffect"
       ],
-      "doc": "Popup with template \"Berufe\\Messagebox_Meisterpruefung\", message class 0x5ec, text 0x1770 (variant 0) or 0x1771 (variant 1). +0x44 = now, +0x52 = now + 24 hours, sound _NACHRICHTEN_HS_28, action_state++.",
+      "doc": "Popup with template \"Berufe\\Messagebox_Meisterpruefung\", message class 0x5ec, text 0x1770 (variant 0). +0x44 = now, +0x52 = now + 24 hours, sound _NACHRICHTEN_HS_28, action_state++.",
       "src": "0x0054c232"
     },
     {
@@ -461,7 +479,7 @@
   "notes": [
     "he_RunInvitation is SIZE_MISMATCH in GOLDTL and GOLDDETL; transitions were read from the GOLDTL disassembly at 0x0054bc90 (state test chain at 0x0054bdb4). The C body in he_RunInvitation.c shows the same control flow.",
     "The state 2 paths that free the record do not close a popup; after a deadline expiry the popup was already closed at 0x0054bf80.",
-    "In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is only set for variant 0 and is still 0, so a player guest of a variant 1 invitation makes the game read address 0x27. he_RunInvitation.c:255 does the same. Whether variant 1 ever reaches a player guest was not checked.",
+    "In state 0 with variant 1 the first argument of text 0x1771 is read from host building +0x27 (0x0054c1a9), but the host building pointer is only set for variant 0 and is still 0, so a player guest of a variant 1 invitation makes the game read address 0x27. he_RunInvitation.c:255 does the same. he_StartFest sends variant 1 to each found guest, including player slots 6 and 7 (he_StartFest.c:35-54); the request payload is copied to the new action (he_CreateEventFromRequest.c:113).",
     "The host of variant 1 is found with he_StartHandlungSearch(2, 1, +0xc0, 0, 0x37); kind 0x37 is the Fest action, modeled outside this file set.",
     "d2_ShowFestInvitation (SIZE_MISMATCH, GOLDTL 0x005c18e0) is the player's feast planning dialog and creates the variant 0 invitations; it does not read them. On commit it sends a kind 0x37 Fest request (0x005c2001), then for each chosen guest writes the guest entity id into guest list entry +0x1c + 4 * i of the venue object and sends a kind 0x36 request (0x005c208c-0x005c2103, matching d2_ShowFestInvitation.c:353-394): +8 = guest, +0xc = venue building, +0x58 = next day at 20:00 (gm_AddTime 24 hours, hour word 0x14), +0x68 = 0 (variant +0xbc = 0), flags byte +0x36 = 9 for a guest house of slot kind 6 or 7, else 1. Unused list entries are set to -1.",
     "GOLD has no he_RunInvitation entry in functions.tsv."

@@ -1,10 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/GOLD.plt_SetPlantMapSlot.c",
-    "verdict": "part-of",
-    "machine": "plant-slot-lifecycle"
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c",
     "verdict": "machine",
     "machine": "plant-model-select"

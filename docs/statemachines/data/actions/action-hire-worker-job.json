@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunHireWorkerJob.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunHireWorkerJob.c",
       "function": "he_RunHireWorkerJob",
       "module": "GOLD",
       "va": "0x00554570",
@@ -389,7 +389,7 @@
     }
   ],
   "notes": [
-    "GOLD.he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) has the same body; the only difference from he_RunHireWorkerJob.c is the address annotation.",
+    "he_RunHireWorkerJob.c (GOLD 0x00554570, RELOC) now shares the GoldTL body.",
     "State 2 returns without waiting when +0xe4 is -1 (he_RunHireWorkerJob.c:101); nothing in this function writes -1 there.",
     "The twelve counters are folded into one to_hire total; which counter is decremented does not change the control flow.",
     "GOLDDETL 0x00542990 is the same function, status RELOC."
