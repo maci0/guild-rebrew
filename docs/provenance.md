@@ -41907,3 +41907,16 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 997/4297; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_RunSoeldnerbuchDialog gauntlet naming
+
+Renamed FRAME slots and locals in
+`src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c` (`hA`..`hE`/`tv*`/
+`pIt`/`win`/`ent`/`p`/`r`/…) to role names (`handle_*`/`steuerwert_*`/
+`iterator`/`fenster`/`typ_datensatz`/`zeiger`/`zeile`/…). MSG/Row
+unrecovered offset fields left as-is. SIZE_MISMATCH 368/3979 unchanged.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 368/3979; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
