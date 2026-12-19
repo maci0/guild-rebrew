@@ -41593,3 +41593,5 @@ Reviewed 313 recovered gauntlet candidates against current source. Removed nine 
 ## 2026-12-18 D3 declaration verification
 
 Rebuilt the pinned VC6 images from toolchain release v1.21.0 in AMD64 Podman. All 14 affected function comparisons across the nine files preserved verdicts, match counts, object sizes, relocations and mismatch reports. All five lint targets passed after scaffold regeneration. The raw English server matched its reference byte for byte. Client links and the full checkpoint remain pending.
+
+- 2026-12-19. Documented the GoldTL terrain triangle scan's shifted lower edge because it can change object alignment on uneven ground. Evidence: native 0x00413b8c-0x00413bd6 and object alignment at 0x0041447b. Decision owner: maintainer. Verification: atlas typecheck, lint, 16 tests, check and build.
