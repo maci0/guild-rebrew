@@ -1,13 +1,17 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
+#include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
-extern int g_770ae0;
-extern int g_770ae4;
-extern int g_770ae8;
-extern short g_770aec;
-extern char g_770b80[];
-extern short g_a68d2c;
-extern float g_5eb94c;
+#include "Develop/client_types.h"
+
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+extern int gm_CurrentYear;
+#else
+extern pos14_7f4c00 gm_GameTime;
+#endif
+extern char* cm_PacketDeltaBase;
+
 char* d2_RunCityScrollMapDialog(int a, int* b, char* c, int d, int e);
 void io_FormatTextBuffer(char* buf, int fmt, ...);
 void cm_SendCopyEntityData(char* msg);
@@ -71,12 +75,16 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 			Msg msg;
 
 			msg.id = *(int*) (cmd + 4);
-			msg.y28 = g_770ae0;
-			msg.y2c = g_770ae4;
-			msg.y30 = g_770ae8;
+#if defined(REBREW_GOLD)
+			msg.y28 = gm_CurrentYear;
+#else
+			msg.y28 = (*(int*) &gm_GameTime);
+#endif
+			msg.y2c = (*(int*) &gm_GameTimeHour);
+			msg.y30 = gm_GameTimeSliceDword;
 			msg.type = 0x76;
 			msg.target = -1;
-			msg.s34 = g_770aec;
+			msg.s34 = gm_GameTimeTailWord;
 			msg.x36 = 0xa;
 			msg.i58 = *(int*) (esi + 1);
 			msg.s6e = 0x177;
@@ -84,13 +92,20 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		}
 		cm_BeginPacketFieldDelta(*(char**) action, *(int*) ((char*) *(char**) action + 2));
 		h = *(short*) action;
-		cm_AppendPacketFieldDelta(4, 1, h - g_a68d2c + 0x25, esi + 1);
+		cm_AppendPacketFieldDelta(4, 1, h - (short) (int) cm_PacketDeltaBase + 0x25, esi + 1);
 		cm_RequestChangeAttribute();
-		gm_ApplyRandomDisease(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
-		if ((g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
-			(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {
+		gm_ApplyRandomDisease(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
+		if ((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
+			(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {
 			io_FormatTextBuffer(line, 0xff1);
-			he_PostEntityMessage(*(int*) (g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c + 4), -1, line, 0, 0x5fb, 0);
+			he_PostEntityMessage(
+				*(int*) (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c + 4),
+				-1,
+				line,
+				0,
+				0x5fb,
+				0
+			);
 		}
 		return 1;
 	}
@@ -102,12 +117,16 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 		Msg msg;
 
 		msg.id = *(int*) (cmd + 4);
-		msg.y28 = g_770ae0;
-		msg.y2c = g_770ae4;
-		msg.y30 = g_770ae8;
+#if defined(REBREW_GOLD)
+		msg.y28 = gm_CurrentYear;
+#else
+		msg.y28 = (*(int*) &gm_GameTime);
+#endif
+		msg.y2c = (*(int*) &gm_GameTimeHour);
+		msg.y30 = gm_GameTimeSliceDword;
 		msg.type = 0x76;
 		msg.target = -1;
-		msg.s34 = g_770aec;
+		msg.s34 = gm_GameTimeTailWord;
 		msg.x36 = 0xa;
 		msg.i58 = *(int*) (esi + 1);
 		msg.s6e = 0x177;
@@ -115,16 +134,23 @@ int gm_ObjInflictTargetAffliction(char* cmd, char* action)
 	}
 	cm_BeginPacketFieldDelta(*(char**) action, *(int*) ((char*) *(char**) action + 2));
 	h = *(short*) action;
-	cm_AppendPacketFieldDelta(4, 1, h - g_a68d2c + 0x25, esi + 1);
+	cm_AppendPacketFieldDelta(4, 1, h - (short) (int) cm_PacketDeltaBase + 0x25, esi + 1);
 	cm_RequestChangeAttribute();
-	if (gm_HasActiveSpecialObject(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0x2c4) == 0 ||
-		g_5eb94c < (float) gm_RandomFloat01()) {
-		gm_ApplyRandomDisease(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
+	if (gm_HasActiveSpecialObject(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c, 0x2c4) == 0 ||
+		flt_0_75 < (float) gm_RandomFloat01()) {
+		gm_ApplyRandomDisease(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c, 0, 0);
 	}
-	if ((g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
-		(g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {
+	if ((gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 6 ||
+		(gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c)[2] == 7) {
 		io_FormatTextBuffer(line, 0xff1);
-		he_PostEntityMessage(*(int*) (g_770b80 + *(unsigned short*) (esi + 0x27) * 0x21c + 4), -1, line, 0, 0x5fb, 0);
+		he_PostEntityMessage(
+			*(int*) (gm_EntitySlotTable + *(unsigned short*) (esi + 0x27) * 0x21c + 4),
+			-1,
+			line,
+			0,
+			0x5fb,
+			0
+		);
 	}
 	return 1;
 }

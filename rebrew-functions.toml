@@ -939641,18 +939641,18 @@ new_status = "RELOC"
 changed_at = "2026-12-19T03:33:24.859641+00:00"
 updated_by = "test"
 ["GOLDTL.0x005dc270".verification]
-source_hash = "058cb6ee78944e701f7caf000936d662c6d7f9bf28a884a5cc7ab94d95c245c2"
+source_hash = "07aa1cbe11803f43ab971768a9e941b3c5c7dbedb65322a265a00c5195592142"
 reference_hash = "33df1bc6303b2568200f40e702a8bec3b94086c46366ba15c69e457dac194a66"
 reference_size = "869"
-headers_hash = "19179d0a3ddebe63e6b671548b754afb715fc9225e51ca51a3981785b3a56ff5"
-compiler_hash = "04df55a1bd84b96220980b51f4081de1c2d63666b414818c0690ad52e25bb8d7"
+headers_hash = "c46c9092f881e5564e814945bb9e64dcb9234e739c636d6b0ac8bddf5c3458ed"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5dc270"
 context_hash = ""
 defines = "(none)"
-input_hash = "87f043579daf8ab0ece309a6262afb4cfcbadaac9d602d0984a8e8e2bb6b42a0"
+input_hash = "3bd6bba594600b28e479ac9bd6a346775615bed77fe7cd45d4ab130f41c1e706"
 aligned_pairs = 239
 target_instructions = 239
 candidate_instructions = 239
@@ -939660,7 +939660,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-19T05:54:21+00:00"
+measured_at = "2026-12-19T08:56:41+00:00"
 ["GOLDTL.0x005dd2f0"]
 note = "Inferred address-only identity for an inventory start admitted by the coverage repair; the stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
@@ -1015626,18 +1015626,18 @@ updated_by = "test"
 updated_at = "2026-12-19T03:33:40+00:00"
 
 ["GOLDDETL.0x005bd810".verification]
-source_hash = "058cb6ee78944e701f7caf000936d662c6d7f9bf28a884a5cc7ab94d95c245c2"
+source_hash = "07aa1cbe11803f43ab971768a9e941b3c5c7dbedb65322a265a00c5195592142"
 reference_hash = "6b13b463e8a8599442e90fdd39e7fbc333683ff014c5abe16162058a2a5e3502"
 reference_size = "869"
-headers_hash = "19179d0a3ddebe63e6b671548b754afb715fc9225e51ca51a3981785b3a56ff5"
-compiler_hash = "04df55a1bd84b96220980b51f4081de1c2d63666b414818c0690ad52e25bb8d7"
+headers_hash = "c46c9092f881e5564e814945bb9e64dcb9234e739c636d6b0ac8bddf5c3458ed"
+compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5bd810"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "eb6589b55416ddd4310b30e344193307af67a1ff01e1bd757cf57580abf135e2"
+input_hash = "6e2174ebd02f6a1d9c2a8bf3630d21ed5a849b044474691c626baea0ee9feaa9"
 aligned_pairs = 239
 target_instructions = 239
 candidate_instructions = 239
@@ -1015645,7 +1015645,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-19T05:54:33+00:00"
+measured_at = "2026-12-19T08:56:50+00:00"
 
 [["GOLDDETL.0x005bd810".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1118577,18 +1118577,18 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x005cfd50".verification]
-source_hash = "058cb6ee78944e701f7caf000936d662c6d7f9bf28a884a5cc7ab94d95c245c2"
+source_hash = "07aa1cbe11803f43ab971768a9e941b3c5c7dbedb65322a265a00c5195592142"
 reference_hash = "68ed1737c594a0d34876bbbfe7fd8a874d88d48263cbf5dad98847d24f7bc08a"
 reference_size = "869"
-headers_hash = "19179d0a3ddebe63e6b671548b754afb715fc9225e51ca51a3981785b3a56ff5"
-compiler_hash = "381dc7aeb49f8aa193474d75ae27dffa1aa7e028a3a3342b862cd79cc5ec456e"
+headers_hash = "c46c9092f881e5564e814945bb9e64dcb9234e739c636d6b0ac8bddf5c3458ed"
+compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5cfd50"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "ec2b1141c1bb74422772695dc66db6871b9fa08cf7687de4a953d3a59998be56"
+input_hash = "cc136fc7e0604ad2ee39fa0827ba31422c1fed10479d7dd621f47dff7645b795"
 aligned_pairs = 239
 target_instructions = 239
 candidate_instructions = 239
@@ -1118596,7 +1118596,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-19T05:54:27+00:00"
+measured_at = "2026-12-19T08:56:46+00:00"
 
 [["GOLD.0x005cfd50".status_history]]
 old_status = "SIZE_MISMATCH"

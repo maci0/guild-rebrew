@@ -3683,16 +3683,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x00770b80"]
 file = "src/Develop/DieGildeAddOn/game/entity.h"
-name = "g_slot_table"
+name = "gm_EntitySlotTable"
 kind = "GLOBAL"
 type = "unsigned char[414720]"
 size = 414720
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T04:04:48+00:00"
 storage_kind = "object"
 note = "Declaration-only client view; storage owner and backing unresolved. Native allocation/access evidence: .scratch/goal-tl-callee-identities/resolver-native-witness.json."
-status = "DISPLACED"
 
 ["GOLD.0x00770b80".verification]
 status = "DISPLACED"
