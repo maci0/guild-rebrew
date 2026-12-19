@@ -41834,3 +41834,17 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 402/4402; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — gm_UpdateTaskProgress gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c` (`p`/`obj`/`msg`/
+`b88`/`tgt`/`base`/`ent`/or-names) to role names (`aufgabe`/`ziel_objekt`/
+`nachricht`/`talk_buf_*`/`ziel`/`szenen_basis`/`waffe`/
+`kampf_slot_oder_spalte`/…). TaskRec/MsgRec unrecovered offset fields left
+as-is. Prologue scheduling wall unchanged.
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 965/4648; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
