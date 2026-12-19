@@ -41893,3 +41893,17 @@ Verification: `rebrew test --no-promote` still SIZE_MISMATCH 489/4100; lint
 clean for the file. No semantic change.
 
 Decision owner: reconstruction goal (gauntlet naming on every touch).
+
+## 2026-12-19 — d2_RunPersonalbuchDialog gauntlet naming
+
+Renamed opaque locals in
+`src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c` (`hA`..`hF`/`tv*`/
+`pIt`/`sel`/`win`/`pkt`/`rows`/`gage`/`p`/`r`/…) to role names
+(`handle_*`/`steuerwert_*`/`iterator`/`auswahl`/`fenster`/`paket`/
+`zeilen`/`zeile_vorlage`/`zeiger`/`zeile`/…). Prologue register-cascade wall
+unchanged (SIZE_MISMATCH 997/4297).
+
+Verification: `rebrew test --no-promote` still SIZE_MISMATCH 997/4297; lint
+clean for the file. No semantic change.
+
+Decision owner: reconstruction goal (gauntlet naming on every touch).
