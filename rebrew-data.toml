@@ -1402,11 +1402,10 @@ name = "str_d3_io_a_AGIMaterialBuffer"
 kind = "GLOBAL"
 type = "char[26]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "literal"
+updated_by = "data"
+updated_at = "2026-12-19T06:28:28+00:00"
+storage_kind = "object"
 size = 26
-status = "DISPLACED"
 
 ["GOLD.0x005fc698".verification]
 status = "DISPLACED"
@@ -1422,11 +1421,10 @@ name = "str_d3_io_a_AGIPointBuffer"
 kind = "GLOBAL"
 type = "char[23]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-storage_kind = "literal"
+updated_by = "data"
+updated_at = "2026-12-19T06:28:34+00:00"
+storage_kind = "object"
 size = 23
-status = "DISPLACED"
 
 ["GOLD.0x005fc6b4".verification]
 status = "DISPLACED"
@@ -2031,11 +2029,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
-type = "char[]"
+type = "unsigned short[352]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:37:01+00:00"
+size = 704
 
 ["GOLD.0x00617448".verification]
 status = "DISPLACED"
@@ -4942,9 +4940,10 @@ name = "io_ShiftKeyDown"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:44:45+00:00"
+size = 1
+note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 
 ["GOLD.0x014681ea".verification]
 status = "DISPLACED"
@@ -6002,8 +6001,8 @@ kind = "GLOBAL"
 type = "char[26]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T07:12:16+00:00"
-storage_kind = "literal"
+updated_at = "2026-12-19T06:28:40+00:00"
+storage_kind = "object"
 size = 26
 
 ["GOLDTL.0x0067b608".verification]
@@ -6021,8 +6020,8 @@ kind = "GLOBAL"
 type = "char[23]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-14T12:19:37+00:00"
-storage_kind = "literal"
+updated_at = "2026-12-19T06:28:43+00:00"
+storage_kind = "object"
 size = 23
 
 ["GOLDTL.0x0067b624".verification]
@@ -6263,8 +6262,8 @@ kind = "GLOBAL"
 type = "char[11]"
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-19T05:55:17+00:00"
-storage_kind = "literal"
+updated_at = "2026-12-19T06:28:46+00:00"
+storage_kind = "object"
 size = 11
 
 ["GOLDTL.0x0068aec4".verification]
@@ -6517,10 +6516,11 @@ measured_at = "2026-11-03T20:26:48+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_GetBuildingSlotLimits.c"
 name = "gm_BuildingSlotLimits"
 kind = "GLOBAL"
-type = "char[]"
+type = "unsigned short[352]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:10:10+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:36:54+00:00"
+size = 704
 
 ["GOLDTL.0x00696178".verification]
 status = "DISPLACED"
@@ -8916,8 +8916,10 @@ name = "io_ShiftKeyDown"
 kind = "GLOBAL"
 type = "char[]"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-11-28T12:27:32+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:44:51+00:00"
+size = 1
+note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
 
 ["GOLDTL.0x014cf72a".verification]
 status = "DISPLACED"
@@ -23144,15 +23146,15 @@ built_va = "0x61f710"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLDTL.0x01008420"]
-type = "char[]"
+type = "char[260]"
 name = "am_MethodIniPath"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 kind = "GLOBAL"
-note = "Native initializer passes capacity 0x104 at 0x49485c; linked placeholder has one byte, and complete native extent and owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-05T20:56:49+00:00"
-status = "DISPLACED"
+note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
+updated_by = "data"
+updated_at = "2026-12-19T06:42:58+00:00"
+size = 260
 
 ["GOLDTL.0x01008420".verification]
 status = "DISPLACED"
@@ -23183,15 +23185,15 @@ built_va = "0xc2baf8"
 placement_method = "link-symbol"
 measured_at = "2026-12-05T20:34:07+00:00"
 ["GOLD.0x00f83da0"]
-type = "char[]"
+type = "char[260]"
 name = "am_MethodIniPath"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/am_RegisterMethod.c"
 kind = "GLOBAL"
-note = "Native initializer passes capacity 0x104 at 0x494e9c; linked placeholder has one byte, and complete native extent and owner remain unresolved."
-updated_by = "verify"
-updated_at = "2026-12-05T20:56:49+00:00"
-status = "DISPLACED"
+note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved; the linked placeholder is one byte."
+updated_by = "data"
+updated_at = "2026-12-19T06:42:51+00:00"
+size = 260
 
 ["GOLD.0x00f83da0".verification]
 status = "DISPLACED"
@@ -23384,15 +23386,15 @@ placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014683c0"]
 storage_kind = "object"
-type = "short"
+type = "int[19]"
 name = "io_PolledCursorX"
-size = 2
+size = 76
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
-note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
+note = "76-byte polled input block copied as 0x13 dwords from io_ActiveInputCursorX. The C name is the first short field. Next named row io_MouseEventHandle starts at +76. Interior views are aliases. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:17:44+00:00"
+updated_at = "2026-12-19T06:50:59+00:00"
 
 ["GOLD.0x014683c0".verification]
 status = "DISPLACED"
@@ -23403,16 +23405,17 @@ built_va = "0x748c58"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014683c2"]
-storage_kind = "object"
+storage_kind = "alias"
 type = "short"
 name = "CursorY1"
 size = 2
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
-note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
+note = "2-byte interior view at offset 2 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:17:47+00:00"
+updated_at = "2026-12-19T06:51:02+00:00"
+backing = "io_PolledCursorX"
 
 ["GOLD.0x014683c2".verification]
 status = "VERIFIED"
@@ -23422,15 +23425,15 @@ definition_hash = "59464b8e03c8aaefe73d30c6d72ec6c994d7ce5de020941e97c7690038be5
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014673e0"]
 storage_kind = "object"
-type = "short"
+type = "int[19]"
 name = "io_ActiveInputCursorX"
-size = 2
+size = 76
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
-note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
+note = "76-byte input block copied as 0x13 dwords to io_PolledCursorX. The C name is the first short field. Interior views CursorY2 at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:17:50+00:00"
+updated_at = "2026-12-19T06:50:51+00:00"
 
 ["GOLD.0x014673e0".verification]
 status = "DISPLACED"
@@ -23441,16 +23444,17 @@ built_va = "0x748896"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x014673e2"]
-storage_kind = "object"
+storage_kind = "alias"
 type = "short"
 name = "CursorY2"
 size = 2
 section = ".data"
 file = "src/Develop/Units/d2.v1/client_cursor.h"
 kind = "GLOBAL"
-note = "Inferred cursor access view from complete native Gold4113f0 SetCursorPos wrapper. Size is only the C access width; backing allocation, original identifier and storage owner unknown. Extern only; no storage or data verdict. PE .data zero-filled virtual tail; position number follows native write order, not an attested role. Existing g_ names remain unchanged."
+note = "2-byte interior view at offset 2 of io_ActiveInputCursorX. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-19T03:17:53+00:00"
+updated_at = "2026-12-19T06:50:54+00:00"
+backing = "io_ActiveInputCursorX"
 
 ["GOLD.0x014673e2".verification]
 status = "DISPLACED"
@@ -23896,9 +23900,10 @@ name = "io_RightButtonReleased"
 section = ".data"
 kind = "GLOBAL"
 note = "Image identity of existing C symbol g_14ce8e0. 64 current RELOC Gold bodies, DIR32 addend 0, dword operands, catalogued controls agree. Address is in the .data virtual tail. Neighbor g_01467382 ends at 0x1467384 and g_14ce90c starts at 0x14673cc. storage_kind, size, type, file, link_symbol and backing stay unset: a dword access does not prove interiority or an allocation, and this row is not a storage owner."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:38:11+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x014673a0".verification]
 status = "DISPLACED"
@@ -23913,9 +23918,10 @@ name = "d2_CurrentElementId"
 section = ".data"
 kind = "GLOBAL"
 note = "Image identity of existing C symbol g_67d370. 58 current RELOC Gold bodies, DIR32 addend 0, dword operands; 55 sites also match another catalogued operand. Address is in raw .data and the first 8 file bytes are ff. Rows at 0x5fcfa0 and 0x5feb8c do not close an allocation. storage_kind, size, type, file, link_symbol and backing stay unset: a dword access does not prove interiority or an allocation, and this row is not a storage owner."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:37:56+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x005fe710".verification]
 status = "DISPLACED"
@@ -24059,10 +24065,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "msx_MasterFadeScale"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+note = "Four-byte float. Initializer 1.0f and dword floating accesses. Next named slot msx_MasterFadeStart at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:43:50+00:00"
+type = "float"
+size = 4
 
 ["GOLD.0x005f74a8".verification]
 status = "DISPLACED"
@@ -24076,10 +24083,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "msx_MasterFadeStart"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:43:57+00:00"
+type = "float"
+size = 4
 
 ["GOLD.0x005f74ac".verification]
 status = "DISPLACED"
@@ -24093,10 +24101,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "msx_MasterFadeTarget"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:44:04+00:00"
+type = "float"
+size = 4
 
 ["GOLD.0x005f74b0".verification]
 status = "DISPLACED"
@@ -24110,10 +24119,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "msx_MasterFadeDuration"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:44:09+00:00"
+type = "unsigned int"
+size = 4
 
 ["GOLD.0x005f74b4".verification]
 status = "DISPLACED"
@@ -24128,9 +24138,10 @@ name = "msx_MasterVolume"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:37:53+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x005f74b8".verification]
 status = "DISPLACED"
@@ -24145,9 +24156,10 @@ name = "msx_MasterFadeStartTime"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred MSX spelling. Complete 175-byte shared fade function and native operand correspondence: .scratch/goal91-sound-wrapper/callee-proof.json. Allocation extent and storage owner remain unknown; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:38:05+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x006325b0".verification]
 status = "DISPLACED"
@@ -24161,10 +24173,11 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "d3snd_AmbientEnabled"
 section = ".data"
 kind = "GLOBAL"
-note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added. Reviewed name ledger GOLDTL.0x00772d10: src/Develop/Units/d3/d3snd_UpdateAmbientSources.c: Unsigned char flag enabling d3snd_UpdateRainSoundTier and d3snd_UpdateAmbientSources, temporarily saved/disabled by msx_OverrideMusicTrack."
-updated_by = "verify"
-updated_at = "2026-12-08T03:42:05+00:00"
-status = "DISPLACED"
+note = "Byte flag. One dword load is masked with and eax, 0xff and paired with a byte store. Next named slot msx_SavedTrackState at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:44:28+00:00"
+type = "unsigned char"
+size = 1
 
 ["GOLD.0x006f0b60".verification]
 status = "DISPLACED"
@@ -24197,9 +24210,10 @@ name = "msx_MusicOverrideActive"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:38:08+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x006f0b78".verification]
 status = "DISPLACED"
@@ -24214,9 +24228,10 @@ name = "msx_MusicEnabled"
 section = ".data"
 kind = "GLOBAL"
 note = "Existing inferred sound-control spelling. Complete shared 63-byte body and seven native operands match independently on each image: .scratch/goal91-sound-wrapper/caller-shared-controls.json. Storage owner and allocation extent unknown. Identity only; no C storage added."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:35:21+00:00"
+type = "int"
+size = 4
 
 ["GOLD.0x006f2578".verification]
 status = "DISPLACED"
@@ -24248,10 +24263,13 @@ measured_at = "2026-12-17T23:57:07+00:00"
 name = "ch_ActionQueuePool"
 section = ".data"
 kind = "GLOBAL"
-note = "Goal104 inferred queue-pointer identity from the native30-byte inverse helper0x51ad90 and39-byte pointer-to-index helper0x51ad60. Same C declaration name used by shared action-queue users; this is a separate Gold address, not an alias onto the TL slot. No size, type, owner, file, storage kind or backing is claimed. Evidence .scratch/goal104-queue-pointer/proof.json."
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+note = "Four-byte queue pointer defined in ch_ShutdownCharacters.c. Native accesses are dword loads and stores; the next named slot is ch_UpdateTime at +4."
+updated_by = "data"
+updated_at = "2026-12-19T06:34:54+00:00"
+storage_kind = "object"
+type = "char *"
+size = 4
+file = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLD.0x00631050".verification]
 status = "DISPLACED"
@@ -25068,14 +25086,14 @@ built_va = "0x877a08"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014ce8c0"]
-type = "short"
+type = "int[19]"
 name = "io_ActiveCursorX"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
-note = "Type conflict canonicalized: majority .c declaration 'short' (22 of 24 .c files)."
+note = "76-byte live input block copied as 0x13 dwords from io_PolledCursorState. The C name is the first short field. Next named row io_KeyboardDevice starts at +76. Interior views are aliases. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
-size = 2
+updated_at = "2026-12-19T06:51:26+00:00"
+size = 76
 
 ["GOLDTL.0x014ce8c0".verification]
 status = "DISPLACED"
@@ -25086,13 +25104,14 @@ built_va = "0x876648"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014cf900"]
-type = "int[]"
+type = "int[19]"
 name = "io_PolledCursorState"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
-note = "Type conflict canonicalized: majority .c declaration 'int[]' (4 of 8 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:24:26+00:00"
+note = "76-byte polled input block copied as 0x13 dwords from io_ActiveInputState and onward to io_ActiveCursorX. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:49:58+00:00"
+size = 76
 
 ["GOLDTL.0x014cf900".verification]
 status = "DISPLACED"
@@ -25103,13 +25122,14 @@ built_va = "0x876694"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x014ce920"]
-type = "int[]"
+type = "int[19]"
 name = "io_ActiveInputState"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/io_ClearInputState.c"
-note = "Type conflict canonicalized: majority .c declaration 'int[]' (4 of 5 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:24:30+00:00"
+note = "76-byte input block copied as 0x13 dwords to io_PolledCursorState. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:49:26+00:00"
+size = 76
 
 ["GOLDTL.0x014ce920".verification]
 status = "DISPLACED"
@@ -25596,10 +25616,12 @@ type = "short"
 name = "io_ActiveCursorY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c"
-note = "Type conflict canonicalized: majority .c declaration 'short' (19 of 21 .c files)."
+note = "2-byte interior view at offset 2 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T06:51:29+00:00"
 size = 2
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
 
 ["GOLDTL.0x014ce8c2".verification]
 status = "DISPLACED"
@@ -25614,10 +25636,12 @@ type = "short"
 name = "io_PolledCursorY"
 section = ".bss"
 file = "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c"
-note = "Type conflict canonicalized: majority .c declaration 'short' (3 of 4 .c files)."
+note = "Two-byte interior view at offset 2 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T06:49:33+00:00"
 size = 2
+storage_kind = "alias"
+backing = "io_PolledCursorState"
 
 ["GOLDTL.0x014cf902".verification]
 status = "DISPLACED"
@@ -26567,8 +26591,10 @@ name = "ch_PickupAnimName"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 note = "Type conflict canonicalized: majority .c declaration 'blk24' (3 of 4 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:16:54+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:35:45+00:00"
+storage_kind = "object"
+size = 36
 
 ["GOLDTL.0x0068bef4".verification]
 status = "DISPLACED"
@@ -26584,8 +26610,10 @@ name = "str_bewegung_zu_boden_sinken"
 section = ".data"
 file = "src/Develop/DieGildeAddOn/game/cut_TriggerUnitCollapse.c"
 note = "Type conflict canonicalized: majority .c declaration 'blk19' (2 of 3 .c files)."
-updated_by = "rename"
-updated_at = "2026-11-28T12:21:47+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:36:01+00:00"
+storage_kind = "object"
+size = 25
 
 ["GOLDTL.0x0068cb58".verification]
 status = "DISPLACED"
@@ -27786,9 +27814,10 @@ type = "Blob14"
 name = "gm_LastCityPopTime"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/gm_StepCityPopulation.c"
-note = "Type conflict resolved from source usage evidence: assigned *(Blob14*)&g_7f4c00 struct value."
-updated_by = "rename"
-updated_at = "2026-11-28T12:38:46+00:00"
+note = "Save and load access 14 bytes (4+2+4+4). Next named row gm_DisasterState starts at +0x10. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:43:10+00:00"
+size = 14
 
 ["GOLDTL.0x0099f590".verification]
 status = "DISPLACED"
@@ -27933,10 +27962,12 @@ type = "short"
 name = "io_MouseY"
 section = ".bss"
 file = "src/Develop/DieGildeAddOn/game/io_InitDirectInputMouse.c"
-note = "Type conflict resolved from source usage evidence: dereferenced *(short*)&g_14ce922; =200 fits short."
+note = "Two-byte interior view at offset 2 of io_ActiveInputState. Native word accesses. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_at = "2026-12-19T06:49:16+00:00"
 size = 2
+storage_kind = "alias"
+backing = "io_ActiveInputState"
 
 ["GOLDTL.0x014ce922".verification]
 status = "DISPLACED"
@@ -28635,17 +28666,20 @@ type = "Rec24_99f5a0"
 name = "gm_DisasterState"
 section = ".bss"
 kind = "GLOBAL"
-updated_by = "rename"
-updated_at = "2026-11-28T12:13:34+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:43:27+00:00"
+size = 36
+note = "memset and save/load cover nine dwords through +0x20, 36 bytes. No references in +0x24..+0x3f before gm_CityStatsBuffer. Owner remains unresolved."
 
 ["GOLD.0x0091b480"]
 type = "Rec24_99f5a0"
 name = "gm_DisasterState"
 section = ".data"
 kind = "GLOBAL"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:07+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:43:21+00:00"
+size = 36
+note = "memset and save/load cover nine dwords through +0x20, 36 bytes. No references in +0x24..+0x3f before gm_CityStatsBuffer. Owner remains unresolved."
 
 ["GOLD.0x0091b480".verification]
 status = "DISPLACED"
@@ -29679,6 +29713,10 @@ storage_kind = "object"
 kind = "GLOBAL"
 name = "msx_MusicEnabled"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:35:27+00:00"
 
 ["GOLDTL.0x0068e020"]
 name = "gm_PresetCharacterSlots"
@@ -30706,8 +30744,12 @@ updated_at = "2026-12-08T08:04:40+00:00"
 kind = "GLOBAL"
 name = "ch_ActionQueuePool"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-04T01:34:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:34:16+00:00"
+storage_kind = "object"
+type = "char *"
+size = 4
+file = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLD.0x006310e4"]
 kind = "GLOBAL"
@@ -30954,6 +30996,13 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "io_RightButtonReleased"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:51:52+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 32 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x006772c8"]
 kind = "GLOBAL"
@@ -31599,9 +31648,9 @@ kind = "GLOBAL"
 name = "str_cm_LoadBuf"
 type = "char[11]"
 section = ".data"
-storage_kind = "literal"
+storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-19T05:53:53+00:00"
+updated_at = "2026-12-19T06:28:37+00:00"
 size = 11
 
 ["GOLD.0x0060c260".verification]
@@ -31789,6 +31838,10 @@ measured_at = "2026-12-17T23:57:08+00:00"
 kind = "GLOBAL"
 name = "d2_CurrentElementId"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:37:59+00:00"
 
 ["GOLDTL.0x00774654"]
 kind = "GLOBAL"
@@ -31804,9 +31857,11 @@ kind = "GLOBAL"
 name = "ch_PickupAnimName"
 type = "blk24"
 section = ".data"
-status = "DISPLACED"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:35:50+00:00"
+storage_kind = "object"
+size = 36
+file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
 
 ["GOLD.0x0060d27c".verification]
 status = "DISPLACED"
@@ -32868,8 +32923,12 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "GLOBAL"
 name = "ch_ActionQueuePool"
 section = ".data"
-updated_by = "rename"
-updated_at = "2026-12-04T01:34:18+00:00"
+updated_by = "data"
+updated_at = "2026-12-19T06:34:31+00:00"
+storage_kind = "object"
+type = "char *"
+size = 4
+file = "src/Develop/DieGildeAddOn/game/ch_ShutdownCharacters.c"
 
 ["GOLDDETL.0x00ff7b50"]
 kind = "GLOBAL"
@@ -33113,8 +33172,12 @@ updated_at = "2026-12-08T13:08:44+00:00"
 ["GOLDDETL.0x01473820"]
 kind = "GLOBAL"
 name = "io_ActiveInputState"
-type = "int[]"
+type = "int[19]"
 section = ".data"
+size = 76
+note = "76-byte input block copied as 0x13 dwords to io_PolledCursorState. Interior views io_MouseY at +2 and io_MouseWheelDelta at +4. Next named row io_KeyTranslateTable is not adjacent. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:50:11+00:00"
 
 ["GOLDDETL.0x01473822"]
 kind = "GLOBAL"
@@ -33123,7 +33186,10 @@ type = "short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-19T06:50:06+00:00"
+storage_kind = "alias"
+backing = "io_ActiveInputState"
+note = "2-byte interior view at offset 2 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLDDETL.0x0147380c"]
 kind = "GLOBAL"
@@ -33146,8 +33212,12 @@ updated_at = "2026-12-08T13:08:44+00:00"
 ["GOLDDETL.0x01474800"]
 kind = "GLOBAL"
 name = "io_PolledCursorState"
-type = "int[]"
+type = "int[19]"
 section = ".data"
+size = 76
+note = "76-byte polled input block copied as 0x13 dwords from io_ActiveInputState. Next named row io_MouseEventHandle starts at +76. Interior button and Y views are aliases. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:50:31+00:00"
 
 ["GOLDDETL.0x01474802"]
 kind = "GLOBAL"
@@ -33156,7 +33226,10 @@ type = "short"
 section = ".data"
 size = 2
 updated_by = "data"
-updated_at = "2026-12-08T01:17:43+00:00"
+updated_at = "2026-12-19T06:50:13+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "2-byte interior view at offset 2 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x014737c0"]
 kind = "GLOBAL"
@@ -33954,17 +34027,18 @@ type = "char[26]"
 section = ".data"
 size = 26
 updated_by = "data"
-updated_at = "2026-12-19T05:56:23+00:00"
+updated_at = "2026-12-19T06:28:54+00:00"
+storage_kind = "object"
 
 ["GOLDDETL.0x00625edc"]
 kind = "GLOBAL"
 name = "str_d3_io_a_AGIPointBuffer"
 type = "char[23]"
 section = ".data"
-storage_kind = "literal"
+storage_kind = "object"
 size = 23
 updated_by = "data"
-updated_at = "2026-12-14T12:21:00+00:00"
+updated_at = "2026-12-19T06:28:49+00:00"
 
 ["GOLDDETL.0x00625ef4"]
 kind = "GLOBAL"
@@ -34127,6 +34201,10 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "GLOBAL"
 name = "d2_CurrentElementId"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:38:02+00:00"
 
 ["GOLDDETL.0x0071b85c"]
 kind = "GLOBAL"
@@ -34807,6 +34885,10 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "GLOBAL"
 name = "msx_MusicEnabled"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:35:31+00:00"
 
 ["GOLDDETL.0x0071c03c"]
 kind = "GLOBAL"
@@ -34966,9 +35048,9 @@ kind = "GLOBAL"
 name = "str_cm_LoadBuf"
 type = "char[11]"
 section = ".data"
-storage_kind = "literal"
+storage_kind = "object"
 updated_by = "data"
-updated_at = "2026-12-19T05:56:36+00:00"
+updated_at = "2026-12-19T06:28:51+00:00"
 size = 11
 
 ["GOLDDETL.0x00a94ee8"]
@@ -35060,6 +35142,10 @@ updated_at = "2026-12-08T01:17:43+00:00"
 kind = "GLOBAL"
 name = "io_RightButtonReleased"
 section = ".data"
+type = "int"
+size = 4
+updated_by = "data"
+updated_at = "2026-12-19T06:38:17+00:00"
 
 ["GOLDDETL.0x009592ec"]
 kind = "GLOBAL"
@@ -35243,6 +35329,11 @@ kind = "GLOBAL"
 name = "ch_PickupAnimName"
 type = "blk24"
 section = ".data"
+storage_kind = "object"
+size = 36
+file = "src/Develop/DieGildeAddOn/game/cut_StartCombatAttack.c"
+updated_by = "data"
+updated_at = "2026-12-19T06:35:55+00:00"
 
 ["GOLDDETL.0x0071c274"]
 kind = "GLOBAL"
@@ -35439,6 +35530,10 @@ kind = "GLOBAL"
 name = "gm_DisasterState"
 type = "Rec24_99f5a0"
 section = ".data"
+size = 36
+note = "memset and save/load cover nine dwords through +0x20, 36 bytes. No references in +0x24..+0x3f before gm_CityStatsBuffer. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:43:33+00:00"
 
 ["GOLDDETL.0x00947020"]
 kind = "GLOBAL"
@@ -35470,6 +35565,10 @@ kind = "GLOBAL"
 name = "gm_LastCityPopTime"
 type = "Blob14"
 section = ".data"
+size = 14
+note = "Save and load access 14 bytes (4+2+4+4). Next named row gm_DisasterState starts at +0x10. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:43:15+00:00"
 
 ["GOLDDETL.0x0071d068"]
 kind = "GLOBAL"
@@ -36061,6 +36160,10 @@ kind = "GLOBAL"
 name = "io_ShiftKeyDown"
 type = "char[]"
 section = ".data"
+size = 1
+note = "Byte flag. Native accesses are byte loads at the base. A separate byte store at +5 is outside this object. Next named slot d2_KanoneFireKeyPending at +8. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:44:57+00:00"
 
 ["GOLDDETL.0x00653d40"]
 kind = "GLOBAL"
@@ -38974,7 +39077,10 @@ name = "io_LeftButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-19T06:51:47+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 24 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x006b7d80"]
 type = "void *"
@@ -39234,7 +39340,10 @@ name = "io_RightButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-19T06:51:55+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 36 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014cf918"]
 type = "int"
@@ -39242,7 +39351,10 @@ name = "io_PolledLeftButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:23+00:00"
+updated_at = "2026-12-19T06:49:45+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 24 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x006a1e4c"]
 type = "char[8]"
@@ -42031,7 +42143,10 @@ name = "io_LeftButtonClicked"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-19T06:51:39+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 12 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce900"]
 type = "int"
@@ -42039,7 +42154,10 @@ name = "io_MouseWheelUp"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-19T06:52:13+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 64 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x006b7d68"]
 type = "void *"
@@ -42379,7 +42497,10 @@ name = "io_MiddleButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-19T06:51:57+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 40 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014cf90c"]
 type = "int"
@@ -42387,7 +42508,10 @@ name = "io_PolledLeftButtonClicked"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-19T06:49:40+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 12 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x014cf924"]
 type = "int"
@@ -42395,7 +42519,10 @@ name = "io_PolledRightButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:27+00:00"
+updated_at = "2026-12-19T06:49:50+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 36 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x00662a18"]
 type = "float"
@@ -45171,7 +45298,10 @@ name = "io_LeftButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:51:42+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 16 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce904"]
 type = "int"
@@ -45179,7 +45309,10 @@ name = "io_MouseWheelDown"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:52:15+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 68 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014cf920"]
 type = "int"
@@ -45187,7 +45320,10 @@ name = "io_PolledRightButtonReleased"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:49:47+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 32 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x006b7d74"]
 type = "int"
@@ -45515,7 +45651,10 @@ name = "io_LeftButtonDoubleClicked"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:51:44+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 20 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8ec"]
 type = "int"
@@ -45523,7 +45662,10 @@ name = "io_RightButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:52:00+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 44 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014cf910"]
 type = "int"
@@ -45531,7 +45673,10 @@ name = "io_PolledLeftButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:49:42+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 16 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x014cf92c"]
 type = "int"
@@ -45539,7 +45684,10 @@ name = "io_PolledRightButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:32+00:00"
+updated_at = "2026-12-19T06:49:52+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 44 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x005ff6f0"]
 type = "char[45]"
@@ -48879,9 +49027,11 @@ type = "int"
 name = "io_PolledLeftButtonPressed"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:09+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 24 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683d8".verification]
 status = "VERIFIED"
@@ -52828,9 +52978,11 @@ type = "int"
 name = "io_PolledLeftButtonClicked"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:04+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 12 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683cc".verification]
 status = "VERIFIED"
@@ -52843,9 +52995,11 @@ type = "int"
 name = "io_PolledRightButtonHeld"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:14+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 36 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683e4".verification]
 status = "VERIFIED"
@@ -56300,9 +56454,11 @@ type = "int"
 name = "io_PolledRightButtonReleased"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "DISPLACED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:12+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 32 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683e0".verification]
 status = "DISPLACED"
@@ -56769,9 +56925,11 @@ type = "int"
 name = "io_PolledLeftButtonHeld"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:07+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 16 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683d0".verification]
 status = "VERIFIED"
@@ -56784,9 +56942,11 @@ type = "int"
 name = "io_PolledRightButtonPressed"
 size = 4
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:51:17+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorX"
+note = "4-byte interior view at offset 44 of io_PolledCursorX. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLD.0x014683ec".verification]
 status = "VERIFIED"
@@ -59483,7 +59643,10 @@ name = "io_PolledLeftButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:44+00:00"
+updated_at = "2026-12-19T06:50:21+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 24 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x0064c398"]
 type = "char[8]"
@@ -62370,7 +62533,10 @@ name = "io_PolledLeftButtonClicked"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-19T06:50:16+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 12 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x01474824"]
 type = "int"
@@ -62378,7 +62544,10 @@ name = "io_PolledRightButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:48+00:00"
+updated_at = "2026-12-19T06:50:26+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 36 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x00615938"]
 type = "float"
@@ -64926,7 +65095,10 @@ name = "io_PolledRightButtonReleased"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-19T06:50:24+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 32 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x00661094"]
 type = "int"
@@ -65260,7 +65432,10 @@ name = "io_PolledLeftButtonHeld"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-19T06:50:19+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 16 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDDETL.0x0147482c"]
 type = "int"
@@ -65268,7 +65443,10 @@ name = "io_PolledRightButtonPressed"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-03T15:56:52+00:00"
+updated_at = "2026-12-19T06:50:29+00:00"
+storage_kind = "alias"
+backing = "io_PolledCursorState"
+note = "4-byte interior view at offset 44 of io_PolledCursorState. The backing block is copied as 0x13 dwords and ends at io_MouseEventHandle. Owner remains unresolved."
 
 ["GOLDTL.0x00772880"]
 type = "float[3]"
@@ -86477,9 +86655,11 @@ type = "short"
 name = "io_MouseWheelDelta"
 size = 2
 section = ".data"
-updated_by = "verify"
-updated_at = "2026-12-17T23:57:08+00:00"
-status = "VERIFIED"
+updated_by = "data"
+updated_at = "2026-12-19T06:50:57+00:00"
+storage_kind = "alias"
+backing = "io_ActiveInputCursorX"
+note = "2-byte interior view at offset 4 of io_ActiveInputCursorX. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLD.0x014673e4".verification]
 status = "VERIFIED"
@@ -99101,7 +99281,10 @@ name = "io_NetSyncStateShort0"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:51:31+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "2-byte interior view at offset 6 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8c8"]
 type = "short"
@@ -99109,7 +99292,10 @@ name = "io_NetSyncStateShort2"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:51:34+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "2-byte interior view at offset 8 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8ca"]
 type = "short"
@@ -99117,7 +99303,10 @@ name = "io_NetSyncStateShort4"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:51:36+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "2-byte interior view at offset 10 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8dc"]
 type = "int"
@@ -99125,7 +99314,10 @@ name = "io_LeftButtonDragLock"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:31+00:00"
+updated_at = "2026-12-19T06:51:50+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 28 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8f0"]
 type = "int"
@@ -99133,7 +99325,10 @@ name = "io_NetSyncMouseState0"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:52:03+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 48 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8f4"]
 type = "int"
@@ -99141,7 +99336,10 @@ name = "io_NetSyncMouseState1"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:52:05+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 52 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8f8"]
 type = "int"
@@ -99149,7 +99347,10 @@ name = "io_NetSyncMouseState2"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:52:08+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 56 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce8fc"]
 type = "int"
@@ -99157,7 +99358,10 @@ name = "io_NetSyncMouseState3"
 size = 4
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:52:10+00:00"
+storage_kind = "alias"
+backing = "io_ActiveCursorX"
+note = "4-byte interior view at offset 60 of io_ActiveCursorX. The backing block is copied as 0x13 dwords and ends at io_KeyboardDevice. Owner remains unresolved."
 
 ["GOLDTL.0x014ce924"]
 type = "short"
@@ -99165,7 +99369,10 @@ name = "io_MouseWheelDelta"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:49:21+00:00"
+storage_kind = "alias"
+backing = "io_ActiveInputState"
+note = "Two-byte interior view at offset 4 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLDTL.0x014cf300"]
 type = "unsigned short[256]"
@@ -111329,7 +111536,10 @@ name = "io_MouseWheelDelta"
 size = 2
 section = ".data"
 updated_by = "data"
-updated_at = "2026-12-04T15:20:32+00:00"
+updated_at = "2026-12-19T06:50:08+00:00"
+storage_kind = "alias"
+backing = "io_ActiveInputState"
+note = "2-byte interior view at offset 4 of io_ActiveInputState. The backing block is copied as 0x13 dwords. Owner remains unresolved."
 
 ["GOLDDETL.0x01474200"]
 type = "unsigned short[256]"
@@ -127972,13 +128182,14 @@ updated_by = "data"
 updated_at = "2026-12-05T20:33:31+00:00"
 
 ["GOLDDETL.0x00faff60"]
-type = "char[]"
+type = "char[260]"
 name = "am_MethodIniPath"
 section = ".data"
 kind = "GLOBAL"
-note = "Native initializer passes capacity 0x104 at 0x48331c; complete extent and native owner remain unresolved."
+note = "Native GetModuleFileNameA capacity 0x104 and next slot ai_ActiveMethodCount at +0x104 bound a 260-byte buffer. Owner remains unresolved."
 updated_by = "data"
-updated_at = "2026-12-05T20:55:01+00:00"
+updated_at = "2026-12-19T06:43:04+00:00"
+size = 260
 
 ["GOLDTL.0x00681758"]
 storage_kind = "object"
@@ -138316,3 +138527,121 @@ section = ".rdata"
 kind = "GLOBAL"
 updated_by = "data"
 updated_at = "2026-12-19T06:02:54+00:00"
+
+["GOLD.0x0060ded8"]
+type = "char[25]"
+name = "str_bewegung_zu_boden_sinken"
+size = 25
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:36:32+00:00"
+
+["GOLDDETL.0x00637188"]
+type = "char[25]"
+name = "str_bewegung_zu_boden_sinken"
+size = 25
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-19T06:36:47+00:00"
+
+["GOLDTL.0x00678150"]
+type = "float"
+name = "msx_MasterFadeScale"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer 1.0f and dword floating accesses. Previous string ends at this address; next fade slot at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:09+00:00"
+
+["GOLDTL.0x00678154"]
+type = "float"
+name = "msx_MasterFadeStart"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:14+00:00"
+
+["GOLDTL.0x00678158"]
+type = "float"
+name = "msx_MasterFadeTarget"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:20+00:00"
+
+["GOLDTL.0x0067815c"]
+type = "unsigned int"
+name = "msx_MasterFadeDuration"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:26+00:00"
+
+["GOLDTL.0x00678160"]
+type = "int"
+name = "msx_MasterVolume"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:33+00:00"
+
+["GOLDDETL.0x00622f68"]
+type = "float"
+name = "msx_MasterFadeScale"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer 1.0f and dword floating accesses. Next fade slot at +4. Preceding unnamed bytes are outside this row. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:39+00:00"
+
+["GOLDDETL.0x00622f6c"]
+type = "float"
+name = "msx_MasterFadeStart"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer -1.0f and dword floating accesses. Next named slot msx_MasterFadeTarget at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:44+00:00"
+
+["GOLDDETL.0x00622f70"]
+type = "float"
+name = "msx_MasterFadeTarget"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte float. Initializer -1.0f and dword accesses. Next named slot msx_MasterFadeDuration at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:50+00:00"
+
+["GOLDDETL.0x00622f74"]
+type = "unsigned int"
+name = "msx_MasterFadeDuration"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte unsigned int. Initializer 5000 and dword load/store. Next named slot msx_MasterVolume at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:46:57+00:00"
+
+["GOLDDETL.0x00622f78"]
+type = "int"
+name = "msx_MasterVolume"
+size = 4
+section = ".data"
+kind = "GLOBAL"
+note = "Four-byte volume. Initializer 127 and dword load/store. Next named slot msx_AmbientVolume at +4. Owner remains unresolved."
+updated_by = "data"
+updated_at = "2026-12-19T06:47:03+00:00"
