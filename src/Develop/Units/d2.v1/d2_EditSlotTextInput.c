@@ -1,8 +1,5 @@
 #include <string.h>
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char io_LastKeyScancode;
 extern int tp_d2_SelectedControl;
 #include "Develop/DieGildeAddOn/game/game_data.h"
@@ -22,7 +19,6 @@ void d2_DestroyElement(int);
 #define SLOT_INPUT_ARG1 ((char*) 0xfa6030)
 #define SLOT_INPUT_ARG2 ((char*) 0xfa617c)
 void d2_AssignElementFont(int, int);
-void d2_DestroyGuiElement(int);
 #define d2_SetElementFont d2_AssignElementFont
 #define d2_DestroyElement d2_DestroyGuiElement
 #else

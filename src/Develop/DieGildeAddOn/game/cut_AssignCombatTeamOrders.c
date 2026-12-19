@@ -32,16 +32,16 @@ void cut_AssignCombatTeamOrders(char* teamActor)
 	rec = 0;
 	w = cut_GetCombatActionWeights(teamActor);
 	for (i = 0; i < ((unsigned char*) cut_ActiveBattleContext)[0x30]; i++) {
-		if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) == ((ENTITY_SLOT*) teamActor)->entity_id.s32) {
+		if (*(int*) (((unsigned char*) cut_ActiveBattleContext) + 0x34 + i * 4) == ((ENTITY_SLOT*) teamActor)->entity_id.s32) {
 			rec = cut_ParticipantSlots + i * 0x35c;
 			break;
 		}
 	}
 	if (teamActor == (char*) cut_CombatDefenderEntity) {
-		base = cut_ActiveBattleContext + 0xc0;
+		base = (char*) cut_ActiveBattleContext + 0xc0;
 	}
 	else {
-		base = cut_ActiveBattleContext + 0x80;
+		base = (char*) cut_ActiveBattleContext + 0x80;
 	}
 	for (i = 0; i < 16; i++) {
 		if (*(int*) (base + i * 4) != -1) {

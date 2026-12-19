@@ -30,16 +30,12 @@ OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
 int io_AppendText(char*, ...);
 int d2_AddWindowField(int, int, int, int, int);
 int d2_GetControlValue(int);
-void d2_DestroyGuiElement(int);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 int d2_AddElementToWindow(int, int, int, int);
 int d2_CreateChildWindow(int, int, int, int, int, int);
 void d2_AssignElementFont(int, int);
 int gm_MapEntityToCategorySlot(int);
 void d2_AddDisplayCounter(int key, int amt);
-float gm_GetEntityHealthRatio(char*);
-void d2_DrawSegmentedBar(int, int, int, int);
-void d2_SetElementValue(int, ...);
 /* ADDRESS: GOLD 0x005bafa0 */
 unsigned int d2_UpdateTrainingRows(unsigned int dialog, unsigned int form)
 {

@@ -3,9 +3,6 @@
 
 #include <string.h>
 
-extern short d2_CursorStateId;
-extern int sv_HoverCursorX;
-extern int sv_HoverCursorY;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -15,20 +12,11 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 extern int d2_ObjektNameTable[];
-extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
-extern char* sv_PrevHoveredSceneObject;
 extern char* sv_HoveredObjekt;
-extern char* sv_HoveredBuilding;
 extern char* d2_InteriorBuilding;
-extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
-extern int sv_HoverHighlightEnabled;
 extern int d2_ScratchEntityUiFlags;
-extern int sv_HoverBuildingSubstate;
-extern int sv_HoverCategoryFlag;
-extern int sv_HoverCharacterSubstate;
-extern int sv_SceneHoverTimer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
 extern char s_6a2308[];
@@ -350,9 +338,6 @@ unsigned char _dpad_100f1e4[1756];
 
 #include <string.h>
 
-extern short d2_CursorStateId;
-extern int sv_HoverCursorX;
-extern int sv_HoverCursorY;
 #include "Develop/Units/d2.v1/d2_gui.h"
 #ifdef REBREW_GOLD
 typedef struct D2_CONTROL_TL {
@@ -362,20 +347,10 @@ typedef struct D2_CONTROL_TL {
 } D2_CONTROL_TL;
 #endif
 extern int d2_ObjektNameTable[];
-extern char gm_BuildingNameTable[];
 extern int d2_OverlayAnimSlotId;
-extern char* sv_PrevHoveredSceneObject;
-extern char* sv_HoveredObjekt;
-extern char* sv_HoveredBuilding;
 extern char* d2_InteriorBuilding;
-extern unsigned short* sv_HoveredInteriorItem;
 extern char* d2_SelectedBuilding;
-extern int sv_HoverHighlightEnabled;
 extern int d2_ScratchEntityUiFlags;
-extern int sv_HoverBuildingSubstate;
-extern int sv_HoverCategoryFlag;
-extern int sv_HoverCharacterSubstate;
-extern int sv_SceneHoverTimer;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "game_player.h"
 extern char s_6a2308[];

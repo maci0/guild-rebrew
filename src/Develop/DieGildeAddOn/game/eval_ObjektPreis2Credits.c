@@ -107,14 +107,12 @@ typedef struct BUILDING_PRICE_ROW {
 	unsigned char unknown235[0x18];
 } BUILDING_PRICE_ROW;
 
-extern float flt_0_0;
 
 extern double g_665bd8;
 extern float g_665be0;
 
 extern char* g_entity_type_table; /* 0x868050 */
 extern int g_99e0a0[];
-extern char* lpObjektePROT;
 extern int d2_ObjektNameTable[];
 
 #pragma optimize("l", off)

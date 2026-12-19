@@ -280,7 +280,6 @@ int ch_ExecuteAction(char* e)
 	return 1;
 }
 
-int ch_QueueStandUpAnimation(char* p, char* s);
 
 /* ADDRESS: GOLDDETL 0x00405350 */
 int ch_CancelActionQueue(char* e)

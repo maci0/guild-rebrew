@@ -133,18 +133,11 @@ unsigned char _dpad_779c83[53];
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern int d2_CurrentWindowId;
 extern char* lpObjektePROT;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-extern int d2_DialogButtonAction;
 extern int he_ActivePromptActorId;
-extern int d2_CurrentElementId;
 extern int sv_SelectedBuilding;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
-extern int d2_ProduktionCategoryFilter;
 extern int gm_GameTime;
 extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;

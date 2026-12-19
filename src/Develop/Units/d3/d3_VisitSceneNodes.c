@@ -2,7 +2,6 @@
 extern int g_fb9598;
 extern float d3_ProjectionDist;
 extern char d3_SceneRootSentinel[];
-extern float flt_1;
 extern float d3_ViewportCenterY;
 char d3_MatchObjectTypeMask(int, unsigned int);
 

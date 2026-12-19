@@ -35,7 +35,6 @@ int d2_CalcTextWidth(const char*, int);
 
 extern char str_d2_ShowTxt[];
 
-int d2_AllocateElement(void);
 int m_alloc(int, char*);
 int d2_MeasureTextWidth(char*, int);
 

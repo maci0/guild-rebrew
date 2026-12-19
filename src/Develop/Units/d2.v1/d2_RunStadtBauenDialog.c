@@ -30,16 +30,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern short gm_GameTimeTailWord;
 extern char* gm_CityEntity;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern int d2_HudTreasuryCitySlot;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int str_empty;
-extern int d2_CurrentElementId;
 
 int gm_GetGuildHall(int a);
 int gm_QueryEntities(int, int, ...);

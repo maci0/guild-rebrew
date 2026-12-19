@@ -64,8 +64,6 @@ extern char* gm_DuelistEquippedItems[8];
  * single `id` variable), bounds the loop with `header_field`, and allocates
  * header_field to the dead ctx arg slot (sub esp,0xc -- 3 frame dwords). */
 
-extern int g_aux_entity_count; /* 0x101de454 */
-
 extern int g_save_info[2];
 
 int amt_fio_LoadAemter(void* stream, int version);

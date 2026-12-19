@@ -35,9 +35,7 @@ extern unsigned char* gm_FilterCursor;
 
 #define Record LinkedNode
 
-void m_FreeTracked(void*);
 void* gm_FindNextFilteredEntity(void);
-int gm_CleanupBuildingEntity(unsigned char*);
 unsigned short* gm_StartFilteredEntitySearch(int, ...);
 
 int compute_size(char*, int);
@@ -2113,14 +2111,12 @@ char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchNa
 void d3_TransformPoint(char*, float*, float*);
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
 void ch_PreloadCharacterMotions(char*, int, ...);
-void d3_BindEntitySceneObject(char* obj, unsigned char* ent, int kind);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void* ch_AttachTransport(char*, D3_OBJECT*);
 char SelectTextureSet(D3_OBJECT*, void*, unsigned char, char);
 void ch_SetVisible(char*, int);
 #endif
 #if defined(REBREW_GOLD)
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 char* d3_SpawnModelObject(char*, float*, float*, char*);
 #define OBJ_NEXT_ID gm_NextEntityId
 #define OBJ_ENTITY_ID_FIELD (*(int*) ((char*) g_slot_table + 4))
@@ -3673,8 +3669,6 @@ void hp_AddProdSetting(Estate*);
 void gm_UpdateResidenceOwnerDecor(Estate*);
 Figure* gm_FindBuildingOwner(Estate*);
 int d3_GetContextIndex(int);
-void ch_EnsureCharacterMeshes(char*);
-void d3_DestroyEntityWimpelNodes(char* e);
 void d3_CreateEntityFlagPennant(Estate*);
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
@@ -4043,7 +4037,6 @@ void gm_KillSpieler(unsigned int index, int removeMode)
 extern Rec2d_9a3800 cm_CrimeRecords[512];
 extern Pair_99f800 cm_CrimeEvidenceLinks[0x800];
 void gm_CleanupPlayerActions(void*);
-void he_NotifyStraftatExpired(void*, void*);
 
 /* ADDRESS: GOLDTL 0x00506ab0 */
 /* ADDRESS: GOLDDETL 0x004f1e30 */

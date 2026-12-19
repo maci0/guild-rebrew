@@ -7,7 +7,6 @@ int d2_UpdateWindowDrag(void* win);
 void d2_CloseWindow(int);
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/season_slots.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"

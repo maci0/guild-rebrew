@@ -218,11 +218,8 @@ extern int d2_HoverPreviousX;
 extern int d2_HoverPreviousY;
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-extern int tp_d2_SelectedControl;
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_HoverWheelWindow;
-extern int io_MouseWheelUp;
-extern int io_MouseWheelDown;
 
 void io_ClearInputButtonFlags(unsigned char mask);
 char* d2_SelectFont(int idx);

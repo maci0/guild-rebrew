@@ -4,7 +4,6 @@
 
 #include <stdio.h>
 #include <string.h>
-extern char* d3_CombatFlagObjects[];
 
 void d3_ApplyObjectAnimation(char* obj, char* name, int k);
 char* d3_CreateSceneModelObject(int parent, float* pos, float* dir, char* name);

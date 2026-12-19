@@ -12,7 +12,6 @@ struct D3_FLOOR_HEADER {
 };
 
 extern char tp_ch_PathGrid[];
-extern char d3_FloorDetailStep;
 
 void d3_SelectSceneContext(int, int);
 /* clang-format off */

@@ -38,7 +38,6 @@ void vfs_WriteByte(void* s, char v);
 void vfs_WriteDword(int, unsigned int);
 void vfs_WriteInt32(void* s, int v);
 void vfs_WriteInt(void* s, int v);
-int vfs_WriteArray(int stream, int size, int count, int buffer);
 
 #define PART(i) ((*(FLOOR_PART_REC**) (o + 0x7da0))[i])
 

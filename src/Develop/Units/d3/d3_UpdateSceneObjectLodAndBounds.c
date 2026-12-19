@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_draw_part_tl.h"
 /* clang-format on */
-extern int d3_FrameUpdatedObjectCount;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

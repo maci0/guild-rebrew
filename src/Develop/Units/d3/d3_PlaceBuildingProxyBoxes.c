@@ -26,7 +26,6 @@ void d3_RegisterSceneObjectTl(char* o);
 void d3_SetNodePosition(char* o, float* pos);
 void d3_SetObjectRotation(char* o, float* rot);
 #if defined(REBREW_GOLD)
-void d3_SetIdentityMatrix4x4(float* m);
 #define D3_OBJ_PARENT_OFF 0x1f8
 #define D3_OBJ_CHILD_OFF 0x1fc
 #define D3_OBJ_NEXT_OFF 0x1f0

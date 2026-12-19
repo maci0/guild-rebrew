@@ -140,8 +140,8 @@ melee:
 	if (*(int*) (cut_ActivePlayerEntity + 4) == cut_CombatActive && p->f_58 == 0) {
 		found = 0;
 		i = 0;
-		while (i < *(unsigned char*) (cut_ActiveBattleContext + 0x30)) {
-			if (*(int*) (cut_ActiveBattleContext + 0x34 + i * 4) != -1 &&
+		while (i < *(unsigned char*) ((char*) cut_ActiveBattleContext + 0x30)) {
+			if (*(int*) ((char*) cut_ActiveBattleContext + 0x34 + i * 4) != -1 &&
 				ctx != (int) (cut_ParticipantSlots + i * 0x35c)) {
 				found = (int) (cut_ParticipantSlots + i * 0x35c);
 				break;

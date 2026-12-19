@@ -2,8 +2,6 @@
 #include "Develop/Units/d3/d3_floor_gold.h"
 #include "Develop/Units/d3/d3_floor_tl.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char d3_TerrainDetailSetting;
-extern char d3_FloorDetailStep;
 
 #if defined(REBREW_GOLD)
 extern unsigned char g_633751;

@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_mesh.h"
 
 #include <math.h>
-extern float flt_1;
 
 /* SIZE 0x10 */
 typedef struct {

@@ -6,7 +6,6 @@ void cm_BeginPacketFieldDelta(void*, int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_StepCommandQueue(void);
-extern unsigned char g_entity_base[];
 typedef struct FAITH_SLOT {
 	unsigned short id;
 	unsigned char kind;

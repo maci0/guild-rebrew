@@ -255,7 +255,6 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
-extern int d2_DialogCloseRequested;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern unsigned char g_entity_base[];
@@ -304,7 +303,6 @@ int d2_SyncWareProduktionSlotGrid(char* building, char* a1);
 void d2_RefreshWorkshopInventoryGrids(int, int, int, int);
 int main_RunFrameLoop(int, int);
 void io_FormatTextBuffer(void*, int, ...);
-extern char str_fmt_s[];
 int cm_SendCopyEntityData(void*);
 int cm_GetCommandResult(int);
 void d2_ShowModalMessageBox(int, int);

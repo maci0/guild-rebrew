@@ -52,12 +52,8 @@ extern char io_RightShiftKeyDown;
 extern unsigned char io_ShiftKeyDown;
 extern int tp_d2_SelectedControl;
 extern int d2_ActiveButtonLatch;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int d2_TextCaretElementId;
 extern int d2_ExtraSymbolsResourceId;
-extern int d2_MouseBottomBoundary;
 extern int d2_ComboCycleIndex;
 extern int d2_ActiveSliderOffsetY;
 extern int d2_EditCursorPosX;

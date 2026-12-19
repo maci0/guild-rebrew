@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
-extern unsigned short gm_GameTimeHour;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/he_message_header.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -101,13 +100,10 @@ extern char str_s_i[];
 extern char str_6A[];
 extern char str_empty[];
 extern char* d2_CurrentWindow;
-extern int d2_DialogCloseRequested;
 extern int gm_GameTime;
 extern unsigned char gm_EntityOccupationCode[];
 extern char d2_WindowMetricsView[];
-extern char d2_WindowVerticalMetricsView[];
 extern char* txt_FireWorkerConfirmMsg;
-void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext);
 #define PERSONAL_CALLBACK ((int) d2_RunPersonalbuchDialog)
 #if defined(REBREW_GOLDDETL)
 #define ADDR_14ABBB0 0x1450b10

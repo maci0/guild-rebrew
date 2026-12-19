@@ -8,7 +8,6 @@
 #if defined(REBREW_GOLD)
 int d2_GetResourceBankEntry(int, unsigned int);
 int d2_CalcTextWidth(const char*, int);
-int d2_QueryElementResourceSize(int, int*, int*);
 /* clang-format off */
 #include <string.h>
 /* clang-format on */

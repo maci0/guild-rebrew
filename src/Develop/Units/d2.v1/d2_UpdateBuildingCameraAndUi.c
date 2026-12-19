@@ -1,11 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int io_RightButtonReleased;
 extern char io_LastKeyScancode;
 extern float d3_CameraTargetPos;
-extern int d2_CurrentElementId;
 int d3_ActiveCameraAnimation = 0;
 extern char* d3_ActiveCamera;
 extern float d3_SavedCameraPos[3];
@@ -13,7 +9,6 @@ extern float d3_CameraTargetRotation[3];
 extern int* d2_SelectedItem;
 extern char* d2_SelectedBuilding;
 extern int d2_SelectedPerson;
-extern unsigned char gm_EntityBlockedField[];
 extern char* g_item_def_table;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int main_FrameLoopDepth;
@@ -32,8 +27,6 @@ extern int sv_SelectedPersonCount;
 extern char sv_SelectionGuardFlag;
 extern char* d2_BldgUiCachedTargetEntity;
 extern char* d2_BldgUiCachedSelectedBldg;
-extern char* d3snd_SystemSampleBank;
-extern int d3snd_DoorRoomSampleBank;
 extern unsigned char** tp_d2_ActiveHudSlot;
 extern char d2_UiActionModalActive;
 #include "Develop/Units/d2.v1/d2_gui.h"

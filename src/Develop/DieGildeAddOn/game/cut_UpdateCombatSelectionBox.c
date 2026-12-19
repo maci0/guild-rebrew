@@ -1,4 +1,3 @@
-extern unsigned short* cut_CombatDefenderEntity;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
 extern char str_K_C2C_BEFEHL_ERHALTEN[];

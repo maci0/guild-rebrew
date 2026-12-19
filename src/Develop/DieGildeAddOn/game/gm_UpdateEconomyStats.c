@@ -44,10 +44,10 @@ extern int g_91b474;
 extern int g_91b478;
 extern short g_91b47c;
 
-void __cdecl gm_CollectOccupancyStats(CityStats *stats);
-void __cdecl cm_RequestUpdateEconomyStats(CityUpdate *update);
+void gm_CollectOccupancyStats(CityStats *stats);
+void cm_RequestUpdateEconomyStats(CityUpdate *update);
 /* ADDRESS: GOLD 0x004f8ed0 */
-void __cdecl gm_UpdateEconomyStats(void)
+void gm_UpdateEconomyStats(void)
 {
     CityUpdate update;
     CityStats occ;

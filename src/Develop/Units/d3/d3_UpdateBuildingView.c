@@ -8,16 +8,12 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 extern pos14_7f4c00 gm_GameTime;
 extern char* g_7f3b24;
-extern char* d3_ViewedBuildingRecord;
 extern char s_6a1fdc[];
 extern char* d2_InteriorBuilding;
 extern unsigned char d3_GfxDetails;
 extern char d3_CurrentSeason;
-extern char d3_FloorFogClampEnabled;
 #include "Develop/DieGildeAddOn/game/ch_action.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern int d3_MaxLightingUpdateVerts;
-extern float d3_FogDistanceScale;
 
 int gm_GetSeason(char*);
 int gm_GetBuildingTypeCategory(int);

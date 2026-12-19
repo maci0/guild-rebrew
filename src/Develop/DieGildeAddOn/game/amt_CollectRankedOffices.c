@@ -10,7 +10,6 @@ typedef struct {
 	char pad9[3];
 } OFFICE_PICK;
 
-int amt_GetOfficeAffinity(unsigned char*, int, float*);
 
 /* Inferred name; Gold4e733d..4e7369 clears n*4 bytes before initializing the 12-byte entries. */
 /* ADDRESS: GOLD 0x004e7320 */

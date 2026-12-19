@@ -1,5 +1,4 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
-extern int cut_SkipMode;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 unsigned char* d2_StartScreenFade(int, int, int, int, char*, int, int);

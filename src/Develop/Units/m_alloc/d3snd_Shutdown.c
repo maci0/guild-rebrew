@@ -1,6 +1,5 @@
 #include "Develop/Units/Msx/msx.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern char* sb_Voices;
 
 /* ADDRESS: GOLDDETL 0x0041efd0 */
 void d3snd_Shutdown(void)

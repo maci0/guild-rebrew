@@ -69,8 +69,6 @@ extern const char str_MausclickLinks_s_01[];
 #include "Develop/DieGildeAddOn/game/client_data.h"
 #include "Develop/Units/d2.v1/d2_hud_rect_slot.h"
 #include "Develop/Units/d2.v1/d2_win.h"
-extern int io_PolledCursorState[];
-extern short io_PolledCursorY;
 extern char str_MausclickLinks_s_01[];
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/client_types.h"
@@ -82,7 +80,6 @@ extern D2_HUD_RECT_SLOT d2_HudRectSlots[];
 extern int d2_HoveredControlId;
 extern int d2_MouseChildIndex;
 extern int d2_HitWindowResult;
-extern int io_MessageBoxClickPending;
 extern int d2_MouseSoundBank;
 extern int d2_MousePreviousButton;
 extern int d2_MousePressedChildId;

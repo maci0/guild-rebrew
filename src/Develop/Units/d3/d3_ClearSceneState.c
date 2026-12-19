@@ -34,11 +34,9 @@ typedef struct {
 	int x3c8;
 } Cfg;
 
-extern char d3_SceneObjectHeadSentinel;
 extern VECTOR3 d3_SceneLightingVec;
 VECTOR3 d3_SceneAmbientColor = {200.0f};
 extern Pal_1041d20 d3_ActiveFogPalette[6];
-extern char d3_CurrentLightingPreset[];
 extern char* d3_MegaCamera;
 extern char* d3_SideViewCamera;
 extern char* d3_FrontViewCamera;

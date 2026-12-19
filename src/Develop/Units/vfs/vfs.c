@@ -70,8 +70,6 @@ extern int gzread(void* handle, char* buf, unsigned int total);
 
 #include <ctype.h>
 
-extern void m_pool_free(void* pool, void* item);
-
 typedef struct {
 	unsigned char read : 1;
 	unsigned char b1 : 1;
@@ -150,8 +148,6 @@ typedef struct VFS_DIR {
 
 #if defined(REBREW_SERVER)
 extern VFS_DIR* g_vfs_root;
-#else
-extern void* vfs_RootDir;
 #endif
 extern char vfs_ServerItemPool[];
 

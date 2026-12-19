@@ -14,7 +14,6 @@ typedef struct Ctx {
 	float y;
 } Ctx;
 
-extern char d3_QuadViewEnabled;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* callback, void* context);

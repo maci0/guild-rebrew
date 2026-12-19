@@ -2,7 +2,6 @@
 
 extern volatile int gm_GameTicks;
 
-int msx_SetStreamVolume(int h, int v);
 
 #if defined(REBREW_GOLD)
 /* Gold uses independently bound stream wrappers and its native fade-duration global. */

@@ -1,6 +1,3 @@
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int tp_d2_HoveredControl;
 extern char d2_WindowMetricsView[];
 extern char d2_MenuPlayerSetup[];

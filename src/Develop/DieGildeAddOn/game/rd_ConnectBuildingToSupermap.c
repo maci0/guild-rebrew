@@ -5,7 +5,6 @@
 
 extern int* rd_SupermapSceneSource;
 extern int g_1043698;
-extern int d3_FloorGeometryDirty;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char s_681664[];
 extern char s_681658[];

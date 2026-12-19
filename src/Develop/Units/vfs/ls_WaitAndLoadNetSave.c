@@ -12,7 +12,6 @@
 /* clang-format on */
 
 extern unsigned int cm_LoadBufSize;
-extern int ls_SaveVersion;
 extern int gm_NextEntityId;
 extern int he_NextEventSerial;
 extern pos14_7f4c00 gm_GameTime;

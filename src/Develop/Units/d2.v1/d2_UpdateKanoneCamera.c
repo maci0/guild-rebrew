@@ -9,8 +9,6 @@ extern char d2_KanoneShiftSpeedKey;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 /* clang-format on */
 
-extern float flt_0_8;
-
 extern float flt_quarter_pi;
 extern float flt_neg_twelfth_pi;
 extern float flt_inv_90_0;

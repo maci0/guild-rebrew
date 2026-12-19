@@ -27,7 +27,6 @@ int d2_AddElementToWindow(int, int, int, int);
 #define D2_CTRL_HEIGHT(idx) (((D2_CONTROL_GOLD*) d2_Controls)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_ShowTxt
 #else
-int d2_ShowTxt(int, int, char*, int);
 #define D2_CTRL_WIDTH(idx) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[(idx)].width)
 #define D2_CTRL_HEIGHT(idx) (*(int*) &((D2_CONTROL_TL*) d2_Controls)[(idx)].height)
 #define D2_SHOW_TXT_CALL d2_ShowTxt

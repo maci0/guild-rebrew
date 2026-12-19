@@ -38,7 +38,6 @@ extern int d3_CamPanDragActive;
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern int io_MouseLeftBound;
-extern int CursorOsBypass;
 extern int d3_CamDragRestoreCursorX;
 extern int d3_CamDragLastMouseX;
 extern int d3_CamDragRestoreCursorY;

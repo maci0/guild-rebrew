@@ -9,7 +9,6 @@ void d2_ClearWindowChildren(int, int);
 #if defined(REBREW_GOLD)
 /* Selects form stage `stage` and clears its window. With a text stage other than -1, fills it,
  * adds scroll buttons and returns 0; otherwise returns the window's previous scroll limit. */
-void d2_AddWindowScrollButtons(int, int, int, int, int);
 extern char g_f8f368[];
 /* ADDRESS: GOLD 0x005c0020 */
 int d2_ClearAndScrollSubform(int form, int stage, int textStage)

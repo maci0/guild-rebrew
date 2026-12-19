@@ -50,7 +50,6 @@ int he_GetActiveKrediteByBorrower(int, char*, int*);
 int gm_AccumulateTyped2(int);
 int amt_ProcessPrivilegeIncome(unsigned short, int, int*);
 int gm_CalcEntityTaxSlots(unsigned short, int*, int);
-void d2_ToggleActionPopupBar(int);
 void d2_ClearSurface(int);
 void d2_SetBackdropResource(int);
 void sb_PlayVoice(char*, char*, int, int, int, int, int);

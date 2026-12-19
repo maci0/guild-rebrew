@@ -5,7 +5,6 @@
 
 #include "Develop/DieGildeAddOn/game/building_record.h"
 extern unsigned char* g_entity_ptr;
-extern int g_aux_entity_count;
 
 unsigned int vfs_fwrite(void* buf, int size, int count, char* stream);
 void* realloc(void* p, unsigned int size);

@@ -1,4 +1,3 @@
-extern int d2_CurrentWindowId;
 extern int d2_VoteRow0Count;
 extern int d2_VoteRow1Count;
 extern int d2_VoteRow2Count;

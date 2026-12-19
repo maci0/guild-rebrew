@@ -6,7 +6,6 @@ extern char str_6A[4];
 extern char str_s_i[6];
 extern char str_empty[];
 extern unsigned short gm_LocalPlayerSlot;
-extern char str_dollar_C[];
 
 /*
  * Personnel book window controller.  Native extent 0x005b7880..0x005b8752
@@ -183,8 +182,6 @@ extern int gm_GameTimeHour;
 extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern int sv_SelectedBuilding;
-extern int d2_DialogCloseRequested;
-extern int d2_DialogButtonAction;
 extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native operands (D18) */

@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
-extern int d2_DialogCloseRequested;
 
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);

@@ -7,7 +7,6 @@
 
 #include <string.h>
 extern char* g_7f3b24;
-extern char* d3_ViewedBuildingRecord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"
 extern unsigned char d3_CurrentSeason;

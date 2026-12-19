@@ -281,10 +281,6 @@ end:
 #else
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char d3_ShadowSizeThresholds[];
-extern unsigned int d3_ShadowMaxTextureSize;
-extern char d3_ShadowMapEnabled[];
-extern char d3_ShadowFormatFlag[];
 extern char dbl_0_0[];
 extern char d3_UnitAxisVectors[];
 typedef struct D3_SHADOW_MAP_ITEM D3_SHADOW_MAP_ITEM;

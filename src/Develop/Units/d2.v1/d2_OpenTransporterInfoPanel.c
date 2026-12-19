@@ -14,16 +14,11 @@ extern int d2_InfoPanelFormId;
 #endif
 extern char str_panel_infopanel_transporter[];
 extern char str_Z_2N1_A_s[];
-extern int d2_CurrentWindowId;
 #include "Develop/client_types.h"
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern int g_14b5e84;
 extern int d2_InfoPanelTradeRouteBtnId;
-extern int d2_CurrentValueBar;
 extern int d2_TransporterPanelWinId;
 extern int g_6b5c48;
 

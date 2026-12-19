@@ -26,9 +26,6 @@ typedef struct {
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern float d3_CameraPitchFraction;
-extern float d3_CameraMinPitch;
-extern float d3_CameraMaxPitch;
 
 void d3_SetNodePosition(View* v, Vec4* p);
 void d3_SetObjectRotation(View* v, Vec3* r);

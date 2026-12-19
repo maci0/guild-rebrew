@@ -1,6 +1,5 @@
 extern char g_9b4908[];
 #ifdef REBREW_GOLD
-extern unsigned short* cut_CombatDefenderEntity;
 extern int cut_CombatCancelledEntity;
 extern int cut_CombatResolved;
 extern int cut_PlunderedAmount;

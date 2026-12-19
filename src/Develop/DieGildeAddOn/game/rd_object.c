@@ -31,7 +31,6 @@ void d3_AttachCachedModelParts(char* object, void* part, char* name);
 int d3_LoadModel(char* a, char* b);
 void d3_LoadTextureSurfaceTl(void* resource);
 
-extern unsigned char d3_MissingLodFlag;
 
 #define RD_DRAW(o) (*(char**) ((o) + 0x1ec))
 #define RD_LIGHTS(o) (*(char**) ((o) + 0x1e8))

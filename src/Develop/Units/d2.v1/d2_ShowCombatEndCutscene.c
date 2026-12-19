@@ -13,11 +13,9 @@ extern unsigned short* cut_CombatAttackerEntity;
 extern char* cut_CombatDefenderEntity;
 extern int cut_CombatCancelledEntity;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern unsigned char* lpGebaeudePROT;
 extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentWindowId;
 extern int cm_PacketDeltaBase;
 extern char* d2_ObjektNameTable[];
 typedef struct {

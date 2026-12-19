@@ -24,7 +24,6 @@ extern unsigned char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
 extern unsigned char* cut_BlackFadeOverlay;
 extern unsigned char* lpGebaeudePROT;
-extern int d3_UniverseStateFlags;
 extern int he_SalonSceneFlags;
 extern char ch_SceneBusyTable[];
 extern char str_BLACK[];

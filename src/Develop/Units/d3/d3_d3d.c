@@ -11,13 +11,10 @@
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/Error/error_message.h"
 
-extern char str_D_develop_Units_d3_d3_d3d_c[];
-extern float flt_1;
 extern char g_631222;
 extern char g_631223;
 extern int g_631208;
 extern void* g_633420;
-extern int d3_ViewportRect[4];
 extern void* g_63341c;
 extern unsigned int g_6334a0;
 extern int g_14661a4;
@@ -233,14 +230,6 @@ typedef struct Vec4Words {
 
 typedef int(__stdcall* ObjFn)(void*, int, Vec4Words*, int, int, float, int);
 
-extern char g_631222;
-extern char g_631223;
-extern int g_631208;
-extern void* g_633420;
-extern int d3_ViewportRect[4];
-extern void* g_63341c;
-extern unsigned int g_6334a0;
-extern int g_14661a4;
 /* ADDRESS: GOLD 0x00435fb0 */
 void d3_ClearViewport(void)
 {
@@ -795,11 +784,8 @@ void d3d_ReleaseRenderDevice(void)
 	*(unsigned char*) 0x63342d = 0;
 }
 
-extern int dd_ComResult;
-void d3_ConvertSurfaceFormat(void*, void*, void*, void*);
 #include "Develop/Units/Error/error_message.h"
 #include "Develop/Units/d3/d3_d3d.h"
-extern char str_D_develop_Units_d3_d3_d3d_c[];
 
 void d3_ScaleSurface(unsigned int*, unsigned int*);
 #define TEX_VTBL(t) (*(int**) (t))
@@ -1649,7 +1635,6 @@ typedef int(__stdcall* D3D_BEGIN_METHOD)(void*);
 typedef int(__stdcall* D3D_STATE_METHOD)(void*, int, int);
 
 extern void* g_633418;
-extern int g_14661a4;
 extern int g_fe79a0;
 extern unsigned char g_63342e;
 extern unsigned char g_5f9448;

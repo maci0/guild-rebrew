@@ -72,7 +72,6 @@ void cm_RequestPlayAnimation(int, char*, int);
 #define str_Brand_Betroffen ((char*) 0x627ad8)
 #define str_Stichflamme_s ((char*) 0x627ae8)
 #define str_Brand_l ((char*) 0x627af8)
-char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 

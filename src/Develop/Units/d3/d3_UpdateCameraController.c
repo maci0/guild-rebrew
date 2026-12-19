@@ -21,12 +21,10 @@ typedef struct {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 extern int d2_SceneTooltipFormId;
-extern int d3_CameraPanActive;
 extern char cut_CameraUpdateEnabled[4];
 extern char io_TabKeyDown;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/Units/d3/d3_object.h"
-extern float d3_CameraPitchFraction;
 
 #include "Develop/DieGildeAddOn/game/spiel.h"
 void io_SetMouseCursorPos(int a, int b);

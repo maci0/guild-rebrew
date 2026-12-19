@@ -6,11 +6,9 @@
 #include "Develop/client_types.h"
 
 unsigned short* gm_LookupEntityRecordById(int);
-float gm_CalcSkillDuelScore(char* attacker, char* defender, int skill_index);
 float gm_RandomFloat01(void);
 void he_FreeAction(char*);
 void d2_CreateActionPopupSlot(char*, int, int, char*, int);
-void d2_CloseActionPopup(char*);
 int he_PostEntityMessage(int, int, char*, unsigned char, int, char*);
 void io_FormatTextBuffer(char*, int, ...);
 int io_AppendText(char*, ...);

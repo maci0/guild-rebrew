@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 extern int d2_ActionPopupSelectedIndex;
-extern volatile int tb_TimerPaused;
 
 /* SIZE 0xc */
 struct D2_ACTIVE_HUD_SLOT {

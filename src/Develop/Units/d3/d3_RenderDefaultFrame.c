@@ -1,7 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 
-extern char d3_Initialized;
-
 void d3_RenderFrame(int, int, int);
 
 #if defined(REBREW_GOLD)

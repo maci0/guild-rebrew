@@ -41,9 +41,6 @@ typedef struct {
 /* clang-format on */
 typedef int(__stdcall* D3D8_ENABLE_LIGHT_FN)(D3D_DEVICE_VIEW*, int, int);
 
-extern float d3_DirLightPowerScale;
-extern float d3_PointLightPowerScale;
-extern char d3_DynamicLightSortEnabled;
 
 extern void* d3_DirectionalLightList;
 extern void* d3_SceneLightListHead;

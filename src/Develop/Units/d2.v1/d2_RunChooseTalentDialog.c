@@ -229,14 +229,10 @@ int d2_RunChooseTalentDialog(void)
 /* clang-format on */
 
 extern char* d2_CurrentWindow;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern char io_LastKeyScancode;
 
 extern char s_6a3bd4[];
 extern char s_6a3bcc[];

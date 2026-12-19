@@ -50,7 +50,6 @@ extern char str_NACHRICHTEN_HS_72[19];
 #define ENTFUEHREN_PLAYER_ID_BASE ((int) gm_EntityIdField)
 #define ENTFUEHREN_PLAYER_ID_END ((int) (gm_EntityIdField + 0x65400))
 #if defined(REBREW_GOLD)
-extern float flt_0_5;
 extern float flt_1_0;
 #endif
 

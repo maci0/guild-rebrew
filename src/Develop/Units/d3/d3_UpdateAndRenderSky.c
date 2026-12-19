@@ -54,7 +54,6 @@ struct D3_SKY_DEV {
 
 extern void* d3_Direct3DDevice8;
 extern unsigned char d3_LightingEnabled;
-extern unsigned char d3_WBufferEnabled;
 int d3_RebuildSkyDomeMesh(D3_SKY_DOME_STATE*);
 void d3_RenderSkyLayer(D3_SKY_DOME_STATE*, D3_SKY_LAYER_NODE*);
 

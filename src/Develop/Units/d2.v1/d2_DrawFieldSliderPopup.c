@@ -13,9 +13,6 @@ typedef struct {
 } D2_POPUP_ELEMENT;
 /* SIZE 0x2f4 */
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern int d2_SliderInputResourceId;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern int d2_SliderCaptureX;

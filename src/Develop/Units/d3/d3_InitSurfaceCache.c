@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 void* m_alloc(int, int);
 void m_FreeTracked(void*);
-int d3d_LogResultError(char*, int, char*);
 
 extern unsigned int g_fb9080;
 extern int g_fb91b4;

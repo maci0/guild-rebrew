@@ -163,7 +163,6 @@ void d3_ReleaseRenderVertexBuffer(void);
 struct M_POOL_BLOCK;
 void m_pool_free_all(struct M_POOL_BLOCK** head);
 void d3_DestroySkySystem(void);
-void d3s_ReleaseCache(void);
 void d3_ShutdownNoop(void);
 void d3_ReleaseAllRenderTextures(void);
 void d3_ResetLightBuffers(void);

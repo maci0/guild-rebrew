@@ -20,38 +20,24 @@ extern int g_1441348;
 void fcn_005d72b0(void);
 void d2_RunTownViewFadeIn(void);
 int d2_LoadForm(short, short, char*);
-void d2_UpdateViewportCenter(int);
-void d2_PositionFormWindows(int, int);
 void fcn_00475840(int, int);
 int d2_SetForm(int, int);
-void d2_UpdateWindowSpriteBounds(int);
 void d2_ResetScreenInputState(void);
 int d2_AddDialogChoiceButton(int, int, int);
-void d2_SetElementEnabledVisibility(int, int);
 void d2_ClearFlag0x6f2660(void);
 int d2_CreateRadioGroup(int, ...);
 void msx_SetAmbientVolumeImpl(int);
-void snd_StopMarketAmbient(void);
 int main_RunFrameLoop(int, unsigned int);
 void d2_UpdateRadioGroup(int);
 void d2_SetFormVisibility(int, int);
-int d2_ShowLoadGameMenu(void);
 void main_ExitToFrameHandler(int);
 int d2_RunSaveGameDialog(void*);
-int d2_ShowNetworkLoadGame(const char*);
 void io_FormatTextBuffer(char*, int, ...);
 int d2_ConfirmTextIdMessageBox(int, unsigned int);
 int cm_SendQuitGameCommand(void);
-int cm_GetCommandStatus(int);
 void cm_StepCommandQueue(void);
-void d2_ShowGameOptions(void);
-void d2_ShowGraphicsOptions(void);
-void d2_ShowSoundOptions(void);
 void d2_RunTownViewReturn(void);
-void d2_ClearRadioGroup(int);
-void d2_FreeWindowSlot(int);
 void d2_SetFlag0x6f2660(void);
-void snd_PlayMarketAmbient(void);
 /* ADDRESS: GOLD 0x005d78c0 */
 void d2_RunPauseOptionsMenu(void)
 {

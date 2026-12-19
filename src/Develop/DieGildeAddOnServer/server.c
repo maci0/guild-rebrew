@@ -174,7 +174,6 @@ void srv_FormatStatFamily(char* x, char* out);
 #include "Develop/client_types.h"
 /* clang-format on */
 
-int amt_GetOfficeGroup(int);
 int amt_GetRoleTemplate(int, Rec18_68da68*);
 #include "Develop/DieGildeAddOn/game/game_law.h"
 #endif

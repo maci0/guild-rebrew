@@ -40,7 +40,6 @@ typedef struct {
 } D2_BG_WINDOW;
 
 extern char* d2_BlackTexture;
-extern char* d2_FileObjTable;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void* d2_QueueTexturedQuad(int x, int y, int w, int h, int texture, void* r);

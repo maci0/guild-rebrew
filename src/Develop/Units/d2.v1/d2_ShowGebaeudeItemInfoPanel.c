@@ -22,14 +22,12 @@ extern char str_Z_s_A_s[];
 extern char str_Z_s_2[];
 extern char* d2_VisitedBuilding;
 extern unsigned char* d2_InteriorBuilding;
-extern int d2_CurrentWindowId;
 /* clang-format off */
 #include "Develop/client_types.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
 /* clang-format on */
 
-extern char* lpObjektePROT;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

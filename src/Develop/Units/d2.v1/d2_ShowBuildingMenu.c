@@ -46,7 +46,6 @@ extern char gm_EntitySlotTable[];
 extern char* g_14a7898[];
 extern char str_empty[];
 
-int d2_TutorialAllowsFlag(int);
 void d2_DispatchTutorialInput(int, int, int, int);
 int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
@@ -58,7 +57,6 @@ int d2_AddElementToWindow(int, int, int, int);
 int gm_GetBuildingTypeCategory(int);
 unsigned int gm_CanBuildBuildingType(int, int);
 #ifndef REBREW_GOLD
-int d2_ShowTxt(int, int, char*, int);
 #endif
 int gm_CalcBuildingCost(unsigned char*, int);
 void d2_FormatCurrencyString(int value, unsigned char mode, char* dst);
@@ -79,12 +77,9 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-int d2_GetWindowChildByIndex(int, int);
 void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 unsigned int gm_IsBuildingTypeAllowed(int, int);
 int d2_AssignElementFont(int, int);
-void d2_FreeWindowSlot(int);
 #define ADDR_6AA298 0x62b188
 #define ADDR_10162E8 0xf8f4b8
 #define ADDR_10162EC 0xf8f4bc

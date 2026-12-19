@@ -45,35 +45,17 @@
 #include "Develop/Units/d2.v1/d2_radio_slot.h"
 #include "Develop/client_types.h"
 
-/* Graph value passed by value to the graph drawers, SIZE 0x28.
- * Matched siblings 0x005d3980, 0x005d3ad0 and 0x005d3c20. */
-typedef struct {
-	int id;
-	float a;
-	float b;
-	float c;
-	char pad10[0x18];
-} GRAPH_VALUE;
+#define REBREW_D2_GRAPH_PART 1
+#include "Develop/Units/d2.v1/d2_history_graph.h"
+#undef REBREW_D2_GRAPH_PART
 
-/* Action packet passed between the AI selectors and the action runners,
- * SIZE 0x18. Same layout in GOLDTL.ai_StartWohnsitzBauen.c, GOLDTL.ai_StartKreditNehmen.c (0x0049e900)
- * and GOLDTL.ai_PrepareBuildSite.c (there called Blk24). */
-typedef struct Cmd {
-	char kind;
-	int f1;
-	int f2;
-	int f3;
-	int f4;
-	int f5;
-} Cmd;
+#define REBREW_AI_CMD_PART 1
+#include "Develop/DieGildeAddOn/game/ai_action_cmd.h"
+#undef REBREW_AI_CMD_PART
 
-/* Lowest value drawn by the graph helpers, CLAMP0 bound.
- * Matched siblings 0x005d3ad0 and 0x005d3c20. */
-extern double dbl_0_0;
-
-/* Initial maximum for the graph scaling loop.
- * Matched sibling 0x005d3c20. */
-extern float g_662a94;
+#define REBREW_D2_GRAPH_PART 2
+#include "Develop/Units/d2.v1/d2_history_graph.h"
+#undef REBREW_D2_GRAPH_PART
 
 /* Current screen or menu mode, compared against 0x15..0x18. */
 extern int d3_RenderPixelFormat;
@@ -101,14 +83,9 @@ extern unsigned char* lpGebaeudePROT;
  * GOLDTL.ai_StartWohnsitzKaufen.c and row 0x00498670. */
 extern unsigned char* lpGebaeudeINST;
 
-/* Graph and frame drawing. d2_DrawLine draws one line segment.
- * Matched sibling 0x005d3c20. */
-void d2_DrawLine(int x0, int y0, int x1, int y1, int r, int g, int b);
-
-/* Graph drawers, all matched RELOC. */
-void d2_DrawYellowHistoryGraph(GRAPH_VALUE cur, int w, int h);
-void d2_DrawMagentaHistoryGraph(GRAPH_VALUE cur, int w, int h);
-void d2_DrawRedHistoryGraph(GRAPH_VALUE cur, int w, int h);
+#define REBREW_D2_GRAPH_PART 3
+#include "Develop/Units/d2.v1/d2_history_graph.h"
+#undef REBREW_D2_GRAPH_PART
 
 /* Panel begin and window selection. */
 void d2_ClearPaintbox(void);
@@ -119,23 +96,19 @@ void* d2_LoadForm(short a, short b, char* name);
 void d2_SetForm(int dlg, int stage);
 int d2_GetWindowListItem(int dlg, int a, int b);
 void d2_CreateGuiWindow(int a, int b, int c, int d, int e);
-int io_AppendText(char*, ...);
-int main_RunFrameLoop(void* handler_fn, int flags);
+#define REBREW_CLIENT_IO_PART 1
+#include "Develop/client_io.h"
+#undef REBREW_CLIENT_IO_PART
+#include "Develop/main_frame.h"
 void d2_DestroyForm(int handle);
 /* inferred: two-argument form from d2_RunKreditFreigabeDialog */
 int d2_GetControlValue(int handle, int player);
 
-/* Entity value accessors. cm_RequestTransferCurrencyNoKill additionally returns int. */
-void cm_BeginPacketFieldDelta(char* base, int entity_id);
-void cm_AppendPacketFieldDelta(int a, int b, int off, void* value);
-void cm_AppendPacketFieldValue(int a, int b, int off, void* value);
-void cm_RequestChangeAttribute(void);
-void cm_RequestCopyEntityData(int a, int b, int value, int flag);
-int cm_RequestTransferCurrencyNoKill(int a, int b, unsigned char kind, int amount);
+#include "Develop/DieGildeAddOn/command/client_packet_delta.h"
 
-/* Dialog text output. Variadic at every TL call site; see the conflict
- * note above. */
-void io_FormatTextBuffer(char* out, int id, ...);
+#define REBREW_CLIENT_IO_PART 2
+#include "Develop/client_io.h"
+#undef REBREW_CLIENT_IO_PART
 
 /* inferred: seven stack arguments counted at row 0x00549c50 */
 void he_MessageBoxQuickjump(int handle, int arg, char* text, int a, int b, int c, int d);
@@ -146,13 +119,9 @@ int he_PostEntityMessage(int id, int arg, char* text1, int flags, int value, cha
 /* Entity float value. */
 float gm_GetSeasonPrice(int id, unsigned char kind);
 
-/* AI action selection and scoring. ai_StartWohnsitzBauen picks the records for one
- * action code; ai_StartKreditNehmen (GoldTL 0x0049e900) rates them and fills the two action packets;
- * ai_PrepareBuildSite checks whether the unit can start the action. Types and
- * argument shapes come from their own definitions; see conflicts above. */
-int ai_StartWohnsitzBauen(int action, short* target, int a2, Cmd* out1, Cmd* out2);
-int ai_StartKreditNehmen(int code, short* target, char* ent, char* out1, char* out2);
-int ai_PrepareBuildSite(int action, short* ent, int mode, Cmd* cmd, Cmd* out, int want);
+#define REBREW_AI_CMD_PART 2
+#include "Develop/DieGildeAddOn/game/ai_action_cmd.h"
+#undef REBREW_AI_CMD_PART
 
 /* Entity season/kind value. The entity is a short* record and the second
  * argument is the active player byte. */

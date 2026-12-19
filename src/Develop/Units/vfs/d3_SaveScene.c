@@ -33,9 +33,6 @@ extern VECTOR3 d3_SceneLightingVec;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern float d3_SceneFogStart;
-extern float d3_SceneFogEnd;
-extern char d3_CurrentLightingPreset[];
 
 void* vfs_Tfopen(const char* name, const char* mode, struct VFS_DIR* root);
 void vfs_WriteInt(void*, int);

@@ -10,7 +10,6 @@ void ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 int gfx_CreateSurface(int* descriptor, int flags);
-int d2_QuerySurfaceDesc(char* surface, int* out);
 int d2_LockSurface(char* surface);
 int d2_ClearSurface(char* surface);
 int d3_UnlockSurfaceHandle(void* surface);
@@ -43,7 +42,6 @@ extern signed char d2_CreateSurfFlagBit1;
 extern signed char d2_CreateSurfFlagBit5;
 extern int d2_MaxBmpTextureSize;
 #include "Develop/Units/d2.v1/d2_window_view.h"
-extern char* d2_OverlaySprites[];
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern int d2_Forms[];

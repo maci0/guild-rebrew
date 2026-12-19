@@ -13,11 +13,6 @@ extern pos14_7f4c00 gm_GameTime;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern int d3snd_RainSampleBank;
-extern int d3snd_WindSampleBank;
-extern int d3snd_ThunderSampleBank;
-extern int d3snd_CartSampleBank;
-extern int d3snd_FootstepSampleBank;
 extern char* d2_SelectedBuilding;
 
 /* clang-format off */

@@ -43,9 +43,6 @@ extern char d2_PlayerBarEntityFilterMode;
 extern unsigned char main_ResolutionIndex;
 extern char str_Misc_PlayerBar_1[];
 extern char str_Misc_PlayerBar[];
-extern int d2_CurrentWindowId;
-#ifndef REBREW_GOLD
-#endif
 extern Row d2_PlayerBarWorkerSlots[32];
 extern Obj gm_EntitySlotTable[];
 

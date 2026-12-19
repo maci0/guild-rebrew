@@ -34,9 +34,6 @@ typedef struct Slot {
 } Slot;
 /* SIZE 0x2f4 */
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char str_dollar_A[];
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_player.h"

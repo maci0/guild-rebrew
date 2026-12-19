@@ -18,8 +18,6 @@ void d2_UpdateRadioGroup(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define str_menu_choosecharacter_intro ((char*) 0x6251d4)

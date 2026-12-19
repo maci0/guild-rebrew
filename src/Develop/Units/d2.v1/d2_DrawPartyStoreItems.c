@@ -34,9 +34,6 @@ typedef struct Slot {
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char* g_14b52c0;
 
 Group* gm_QueryEntities(int container_id, int arg_count, int filter_kind, ...);

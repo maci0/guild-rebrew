@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int d2_ProduktionCategoryFilter;
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
@@ -41,7 +40,6 @@ typedef struct Stock {
 /* 16 building rows at STOCK_ADDR(0x779160, 0x7214e0) (GOLD: 0x6f5320), stride 0x58. */
 #if defined(REBREW_GOLD)
 extern int gm_GameTimeHour;
-void d2_DestroyGuiElement(int);
 #define g_row(i) ((char*) (0x6f5320 + (i) * 0x58))
 #define D2_WIN_FONT(idx) (*(short*) ((idx) * 0x3c4 + 0xf8f39c))
 #define D2_CTL_V008(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].resource_id)

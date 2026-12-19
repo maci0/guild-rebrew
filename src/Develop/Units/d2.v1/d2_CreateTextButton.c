@@ -30,12 +30,6 @@ extern D2_RES_DEF* d2_FileObjTable; /* 0x006ed918 */
 extern int d2_DefaultFontId; /* 0x005fe73c */
 
 #ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-#ifndef REBREW_GOLD
-extern char* d2_FileObjTable;
-#endif
-#ifndef REBREW_GOLD
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 #ifndef REBREW_GOLD

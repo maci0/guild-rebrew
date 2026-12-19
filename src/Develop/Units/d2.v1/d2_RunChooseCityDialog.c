@@ -28,7 +28,6 @@ extern int g_14b5e50;
 extern int g_14b5e54;
 
 void d3_ClearSceneObjectCache(void);
-void d2_ClearStatusTextSlots(void);
 void d3_SelectSceneContext(int, int);
 void d3_SetNodePosition(char*, int*);
 void d3_SetObjectRotation(char*, int*);
@@ -85,7 +84,6 @@ extern char str_NET[5];
 #define cut_PlayEventScript ((int (*)(char*)) 0x4e2bf0)
 #define d2_CenterForm ((void (*)(int, int)) 0x475840)
 #define d3_SetViewport ((void (*)(float, float, float, float, int, int, int, int, int)) 0x43b950)
-void d2_FreeWindowSlot(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_ScreenHeight (*(short*) 0xfb9070)
 #define d2_ViewportWidth (*(short*) 0xfb9072)
@@ -104,7 +102,6 @@ extern char str_sp_STADTTURM[];
 #define CITY_ANIMATION_SLOT 0x625210
 #else
 extern char str_sp_STADTTURM[];
-extern char str_dollar_C[];
 extern char str_sonstiges_wimpel_STADTTURM_baf[];
 extern char str_Startmenu_A_Stadtwahl_esc[];
 extern char str_Menu_CHOOSECITY_HEADER[];

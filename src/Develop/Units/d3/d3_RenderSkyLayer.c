@@ -1,8 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 /* clang-format on */
-extern void* d3d_Device;
-extern int d3d_LastResult;
 extern void *g_633418;
 extern int g_14661a4;
 extern float g_5ebbf8;

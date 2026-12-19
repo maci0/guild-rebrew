@@ -3,7 +3,6 @@
  * entries of the slot into d3_ActiveFogPalette. */
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/client_types.h"
-extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern VECTOR3 d3_SceneLightingVec;
 extern Pal_1041d20 d3_ActiveFogPalette[6];
@@ -13,7 +12,6 @@ typedef struct {
 	Pal_1041d20 pal[6];
 } Slot445f50;
 
-extern char d3_CurrentLightingPreset[];
 
 void d3_VisitSceneObjects(int scene, int node, int flags, void* cb, void* context);
 void UpdateSceneLighting(int a);

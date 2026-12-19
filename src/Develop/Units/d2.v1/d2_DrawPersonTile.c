@@ -33,12 +33,6 @@ typedef struct {
 	int f30;
 } D2_PERSON_TILE_SEL;
 
-#ifndef REBREW_GOLD
-#endif
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
-
 #include "Develop/DieGildeAddOn/game/game_player.h"
 
 #if defined(REBREW_GOLD)

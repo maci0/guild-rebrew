@@ -811,7 +811,6 @@ tiles:
 }
 #else
 #include "Develop/Units/d3/d3_floor_gold.h"
-extern volatile int gm_GameTicks;
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/d3/d3_floor.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
@@ -821,7 +820,6 @@ extern volatile int gm_GameTicks;
 
 char* d3_FindTextureByName(const char* name);
 void d3_AddRefTexture(void* texture, char all);
-int d3_FindMappedVertex(char* mesh, int x, int y, unsigned char tag);
 
 /* Attested name; Gold's tiles own raw geometry rather than TL's COM buffers. */
 /* ADDRESS: GOLD 0x00440360 */

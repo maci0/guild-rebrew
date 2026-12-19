@@ -14,9 +14,6 @@ typedef struct {
 /* SIZE 0x1c */
 
 extern char str_locations_geldleihe_Wechsel[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char* d2_CurrentWindow;
@@ -32,7 +29,6 @@ int io_AppendText(char*, ...);
 int main_RunFrameLoop(void*, int);
 int d2_DrawPanelFrame(int, int, int);
 void d2_CreateButtonRow(int, int, int*, int, ...);
-int gm_SumContainerCredits(int);
 void d2_PopulateGeldleiheRows(void*, int, int, int);
 void d2_SetElementEnabled(int, int);
 void d2_DestroyForm(int);
@@ -52,13 +48,7 @@ void d2_ShowMoneyExchangeDialog(char*);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-void d2_DrawWindowFrame(int, int, int);
-int d2_ShowTxt(short, short, char*, int);
-void d2_ApplyElementEnabled(int, int);
-void d2_SetElementValue(int, ...);
-int gm_SumContainerGold(int);
 void d2_BuildItemList(void*, int, int, int);
-void d2_SetElementEnabledVisibility(int, int);
 #define gm_SumContainerCredits gm_SumContainerGold
 #define d2_PopulateGeldleiheRows d2_BuildItemList
 #define d2_SetElementEnabled d2_SetElementEnabledVisibility
@@ -102,7 +92,6 @@ void d2_SetElementEnabledVisibility(int, int);
 #define WECHSEL_MARGIN(n) (*(int*) (0x10162e8 + i * 0x3cc + (n) * 4))
 #endif
 #endif
-void d2_RunGeldleiheWechselDialog(char* obj);
 #define WECHSEL_SELF ((void*) d2_RunGeldleiheWechselDialog)
 /* ADDRESS: GOLD 0x0059d730 */
 /* ADDRESS: GOLDTL 0x005a6880 */

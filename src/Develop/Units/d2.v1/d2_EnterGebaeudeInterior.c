@@ -28,8 +28,6 @@ void d3_HideSubtreeEntries(int slots);
 void d2_RunSteinbruchInteriorHud(int building);
 void d2_RunRaeuberInteriorHud(int building);
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int d3_LastSceneScriptTick;
-extern char d3_TerrainDetailSetting;
 #define STEP_NAME_START ((int) ch_StepSampleName)
 #define STEP_NAME_SUFFIX ((int) (ch_StepSampleName + 4))
 #define STEP_NAME_TERMINATOR ((int) (ch_StepSampleName + 8))

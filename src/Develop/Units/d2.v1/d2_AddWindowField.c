@@ -19,9 +19,6 @@ typedef Tex_102d278 D2_WIN_FIELD_TEX;
 #ifndef REBREW_GOLD
 extern Win_1015f40 d2_Windows[0x60];
 #endif
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern Tex_102d278 g_102d278[];
 extern char s_67d420[];
 

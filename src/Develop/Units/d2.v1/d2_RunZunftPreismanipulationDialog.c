@@ -6,7 +6,6 @@ extern char g_14aac34[];
 extern char g_14aac38[];
 extern char g_14aac3c[];
 extern int d2_ActionFailedMessage;
-extern int d2_DialogCloseRequested;
 extern unsigned char g_slot_table[];
 #if defined(REBREW_GOLD)
 int d2_AddElementToWindow(short, short, int, int);
@@ -30,7 +29,6 @@ int d2_CreateButtonRow(int, int, int*, int, ...);
 void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
 #if defined(REBREW_GOLD)
-void d2_UpdateWindowSpriteBounds(int);
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
 #define ZUNFT_FORM ((char*) 0x62be34)
 #define ZUNFT_ERROR (*(int*) 0x143fbd8)

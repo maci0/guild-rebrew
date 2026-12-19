@@ -5,7 +5,6 @@
 
 void d3_UpdateObjectCameraTransform(char*, char*, int);
 #if defined(REBREW_GOLD)
-void d3_UpdateObjectLodMesh(void*);
 #endif
 
 /* ADDRESS: GOLDTL 0x00413480 */

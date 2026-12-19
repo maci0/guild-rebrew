@@ -4,7 +4,6 @@ extern int d2_ShowCenteredText(char* text, int x, int y, int color, int flags);
 extern int d2_AddWindowValueGauge(int x, int y, int w, int a, int b, int c, int d, int ctx);
 extern float gm_CalcEntityFavor(unsigned int, unsigned int, unsigned int);
 #include "d2_gui.h"
-extern void d2_SetElementValue(int id, ...);
 extern int d2_SetElementEnabled(int element, int a);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* ADDRESS: GOLDTL 0x005ca740 */

@@ -476,12 +476,9 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 	elem[0x19] = 0;
 }
 #else
-extern char* d2_Controls;       /* 0x01015ea0 element table */
 extern float flt_0_0;           /* 0x006628a8 */
 extern float flt_1_0;           /* 0x006628a0 */
 extern float flt_100_0;         /* 0x00662cf8 */
-extern int d2_FontHeight;       /* 0x01015ea4 */
-extern int d2_CurrentElementId; /* 0x0067d370 */
 extern int d2_CurrentFont;      /* 0x0067d378 */
 extern int d2_DefaultFont;      /* 0x0067d398 */
 extern int d2_SharedTempX;      /* 0x0102d020 */

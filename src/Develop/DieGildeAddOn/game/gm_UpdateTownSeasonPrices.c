@@ -27,8 +27,6 @@ typedef struct {
 	short x8;
 } Stamp;
 
-extern CurveRow gm_SeasonCurveTable[];
-extern char* lpObjektePROT;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void gm_PackGameTime(char*, Stamp*);

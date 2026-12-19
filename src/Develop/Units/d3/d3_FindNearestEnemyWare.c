@@ -3,7 +3,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <math.h>
-extern char* d3_CollectedNodes[];
 
 void d3_VisitSceneObjects(char* scene, int node, int flags, char (*callback)(char*, char*), ENTITY_SLOT* context);
 #include "Develop/Units/d3/d3_gold_scene_visit.h"

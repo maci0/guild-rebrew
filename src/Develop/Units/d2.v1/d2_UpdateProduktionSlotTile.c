@@ -1,11 +1,7 @@
 #include "Develop/DieGildeAddOn/game/he_action_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int d2_CurrentWindowId;
 extern unsigned int d2_SelectedEntityUiFlags;
 extern unsigned char gm_ActiveTownIndex;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char* lpGebaeudePROT;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 /* Private layout views inferred from native accesses; they allocate no
@@ -60,7 +56,6 @@ int sprintf(char*, const char*, ...);
 int d2_AddWindowSlider(int x, int y, int barLength, int value, int maxValue, int resourceId, int flags, int windowId);
 void d2_AssignElementFont(int, int);
 void d2_MoveElement(int, int, int);
-void d2_DestroyGuiElement(int);
 #define D2_WIN_TYPE GuiWin
 #define D2_WIN_LEFT(w) ((w)->x)
 #define D2_WIN_TOP(w) ((w)->y)

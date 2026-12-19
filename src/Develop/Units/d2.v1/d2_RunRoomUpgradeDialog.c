@@ -10,18 +10,12 @@ extern int gm_GameTimeSliceDword;
 extern short gm_GameTimeTailWord;
 extern char* g_entity_type_table;
 extern char* g_item_def_table;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char gm_EntitySlotTable[];
 extern char gm_EntityIdField[];
-extern int d2_CurrentWindowId;
 extern int gm_DifficultyLevel;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern unsigned char gm_ActiveTownIndex;
-extern int d2_CurrentElementId;
 extern int io_RightButtonReleased;
-extern int d2_DialogButtonAction;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern char str_Panel_Gebaeude_Raum_Erweitern[];
 extern char str_room_upgrade[];

@@ -40,19 +40,6 @@ __declspec(dllimport) int __stdcall MultiByteToWideChar(
 extern long __stdcall DirectDrawCreateEx(void*, void**, void*, void*);
 extern __declspec(dllimport) long __stdcall CoCreateInstance(void*, void*, unsigned long, void*, void**);
 
-extern char IID_IDirectDrawSurface[];
-extern char IID_IDirectDraw7[];
-extern char IID_IDirectDraw[];
-extern char IID_IDDrawExclModeVideo[];
-extern const GUID IID_IGraphBuilder;
-extern const GUID IID_IBasicVideo;
-extern const GUID IID_IVideoWindow;
-extern const GUID IID_IBasicAudio;
-extern const GUID IID_IMediaEventEx;
-extern const GUID IID_IMediaControl;
-extern char CLSID_OverlayMixer[];
-extern const GUID CLSID_FilterGraph;
-
 char* AllocVideoListNode(void);
 void FreeVideoListNode(char*);
 

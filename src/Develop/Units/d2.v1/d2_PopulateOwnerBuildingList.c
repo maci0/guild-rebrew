@@ -14,9 +14,6 @@ typedef struct {
 } Slot;
 /* SIZE 0x2f4 */
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char s_6ac948[];
 extern char s_68be7c[];
 

@@ -27,19 +27,12 @@ unsigned short* gm_ff_Objekt(int, int, int, ...);
 #if defined(REBREW_GOLD)
 extern unsigned char* lpGebaeudeINST;
 #endif
-extern int gm_HeadIconAllocCursor;
-extern int gm_ShapeBankIndex;
 extern char str_dot_BMP_upper[];
 extern char str_dot_bmp_lower[];
 extern RGB_COLOR shp_KeyColor;
 extern char d2_ResourceBaseDir[];
 extern char str_sCharacter_Names_dat[];
 extern char str_tmp[];
-extern char gm_SimCityStatsRecord[];
-extern int g_99f624[9];
-extern float g_99f644;
-extern float g_99f648[8];
-extern float g_99f668[8];
 
 typedef struct {
 	int word[2];
@@ -77,12 +70,9 @@ typedef struct {
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
 #define MAX(a, b) ((a) > (b) ? (a) : (b))
 
-int gm_CheckEntityAgeLimit(int index);
 char* gm_StartFilteredEntitySearch(int, int, int);
 char* gm_FindNextFilteredEntity(void);
 void d3_TransformPoint(int, int, float*);
-int gm_EntityClassCheck(int kind);
-int gm_IsInRange(int cls);
 int gm_GetEntityRelation(int a, int i);
 int gm_AllocClientSpieler(int a, int b, int c, int d, int e, int f, int g, int h);
 int init_SpawnBuildingCharacter(int, int, int, int, int);
@@ -499,8 +489,6 @@ void sim_PriorityUpdate(char* ctx, char* entity)
  * gets on with `who`'s household (discarded). */
 unsigned char* sim_ClaimResident(char* who, int kind, int group)
 {
-	int gm_EntityClassCheck(int kind);
-	int gm_IsInRange(int group);
 	int gm_GetRelationship(int a, int b);
 	unsigned char* candidate;
 	int slot_index;

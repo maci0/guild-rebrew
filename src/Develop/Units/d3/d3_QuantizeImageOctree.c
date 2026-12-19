@@ -2,7 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern int d3_OctreeTablesInitialized;
 int d3_QuantizeImagePixels(void* dst, void* src, int w, int h, int pitch);
 
 /* ADDRESS: GOLDDETL 0x00419970 */

@@ -24,13 +24,11 @@ extern double g_5eb8e8;
 extern int g_14400d8;
 
 int d2_LoadForm(short, short, char*);
-void d2_CenterTopLevelWindows(int);
 int gm_CalculateGebaeudeValue(unsigned char*, int);
 int gm_AmountToUnits(int, unsigned char);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
 int d2_GetWindowListItem(int, int, int);
-void d2_SetElementValue(int, ...);
 void d2_SetOverlayAnimation(int, int);
 int main_RunFrameLoop(int, unsigned int);
 void* gm_SearchTable67(int);
@@ -38,7 +36,6 @@ int d2_GetControlValue(int);
 int gm_ConvertUnitsToAmount(int, unsigned char);
 void cm_SendCopyEntityData(char*);
 void d2_ShowModalMessageBox(int, int);
-void d2_FreeWindowSlot(int);
 
 void d2_ShowSellGebaeudeDialog(BUILDING_RECORD* e);
 /* ADDRESS: GOLD 0x005b6aa0 */

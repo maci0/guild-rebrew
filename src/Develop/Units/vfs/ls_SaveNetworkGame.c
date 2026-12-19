@@ -23,7 +23,6 @@ typedef struct {
 
 extern Peer ls_NetSavePeerChecksums[8];
 
-extern char ls_CurrentSaveTitle[];
 extern char ls_SaveSlotIndex;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_empty[];

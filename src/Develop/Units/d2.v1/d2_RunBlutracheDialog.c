@@ -28,7 +28,6 @@ extern int gm_TargetPersonFilter;
 extern char str_Locations_zigeuner_blutrache[];
 extern char str_RAUSWURF[];
 extern char str_WAHRSAGERIN_FLUCH_0_d[];
-extern char str_dollar_C[];
 
 /* 0xf8-byte message panel record handed to cm_SendCopyEntityData. */
 typedef struct {

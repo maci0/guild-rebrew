@@ -71,9 +71,6 @@ void d2_RunGraveyardPickerDialog(PickResult*, char*, int, int, void (*)(char*, P
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */
-#if defined(REBREW_GOLD)
-extern volatile int gm_GameTicks;
-#endif
 extern char str_Locations_Friedhof_Graves[];
 
 int d2_LoadForm(int, int, char*);

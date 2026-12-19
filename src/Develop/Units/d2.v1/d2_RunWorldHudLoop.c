@@ -26,8 +26,6 @@ extern int d2_SelectedBuilding;
 extern int io_LeftButtonDragLock;
 extern int io_LeftButtonClicked;
 extern unsigned short d2_CursorStateId;
-extern int CursorOsBypass;
-extern char* gm_MarketEntity;
 extern int d2_InsideBuildingActive;
 extern int d2_EnteredBuildingEntity;
 extern int d2_EnteredBuildingObjekt;

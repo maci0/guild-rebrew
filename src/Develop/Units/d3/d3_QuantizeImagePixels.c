@@ -6,9 +6,6 @@
 /* clang-format on */
 
 extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
-extern unsigned short d3_OctreeMortonG[256];
-extern unsigned short d3_OctreeMortonB[256];
-extern unsigned short d3_OctreeMortonR[256];
 
 /* ADDRESS: GOLDTL 0x0041c470 */
 /* ADDRESS: GOLDDETL 0x0041a110 */

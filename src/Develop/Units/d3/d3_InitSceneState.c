@@ -5,7 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-extern int d3_LobbySceneState;
 extern int g_9baa08;
 extern LB_LOBBY_PLAYER_ID_TABLE lb_LobbyPlayerIdTable;
 /* clang-format off */

@@ -7,7 +7,6 @@ typedef struct Link {
 	struct Link* next;
 } Link;
 
-void m_pool_free(void*, void*);
 
 /* ADDRESS: GOLDDETL 0x00449ee0 */
 /* ADDRESS: GOLD 0x00457cf0 */

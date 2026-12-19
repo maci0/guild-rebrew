@@ -4,7 +4,6 @@
 
 #include <stdio.h>
 #include <string.h>
-char* sb_GetLastBank(void);
 void* m_alloc(unsigned int, char*);
 void m_FreeTracked(void*);
 void sb_LoadEntry(char*, char*);

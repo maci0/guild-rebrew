@@ -1,9 +1,6 @@
 #include "Develop/Units/d3/d3_mesh.h"
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
-extern float flt_1_0;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern float d3_ProjectionMatrix[];
 

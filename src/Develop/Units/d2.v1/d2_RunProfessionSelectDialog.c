@@ -30,10 +30,8 @@ int d2_LoadForm(int, int, char*);
 void d2_CenterDialogWindows(int);
 void d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-int gm_CheckStatLevel(int, int);
 int d2_AddElementToWindow(int, int, int, int);
 void d2_SetElementFont(int, int);
-int gm_GetOppositeStatIndex(int);
 void d2_SetControlText(int, int);
 void d2_SetElementEnabled(int, int);
 int main_RunFrameLoop(void*, int);
@@ -43,7 +41,6 @@ int d2_ShowModalMessageBox(int, int);
 void d2_SetGroupVisibility(int, int);
 int d2_CheckActionBlocker(char*, int);
 int gm_GetRangeStatId(int, int);
-void cm_RequestModifyHealth(int, int);
 void d2_DestroyForm(int);
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"

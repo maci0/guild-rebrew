@@ -3,8 +3,6 @@
 #include <math.h>
 /* clang-format on */
 
-extern int d3_ScreenWidth;
-extern int d3_ScreenHeight;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

@@ -257,15 +257,10 @@ void d2_ShowHistoryScrollDialog(int arg)
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include <string.h>
 
-int hst_ReadNextChronicleEntry(int, char*, int);
-int d2_CreateScrollPerga(void);
 void d2_SetOverlayAnimation(int, int);
 int d2_SetForm(int, int);
 int io_AppendText(char*, ...);
-void d2_AddWindowScrollButtons(int, int, int, int, int);
-void d2_UpdateScrollPerga(void);
 int main_RunFrameLoop(int, unsigned int);
-void d2_DestroyScrollPerga(void);
 
 /* Corresponding TL routine is d2_ShowHistoryScrollDialog. */
 /* ADDRESS: GOLD 0x004b36d0 */

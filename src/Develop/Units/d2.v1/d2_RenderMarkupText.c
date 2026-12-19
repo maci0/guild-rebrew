@@ -1,21 +1,16 @@
 #include <stdio.h>
 #include <string.h>
-extern int d2_ClipLeft;
-extern int d2_ClipRight;
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 int d2_FindResourceByName(const char* name);
 int d2_SetCurrentFont(int font);
 int d2_CalcTextWidth(const char* text, int font);
-void d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color, int xr, int yr);
 void d2_MoveElement(short x, short y, int slot);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_EqualizeWindowButtonWidths(int a1);
-void d2_SetFieldEntryText(int a, int b);
 int d2_AddElementToWindow(short x, short y, int image, int window);
 void d2_SetControlText(int img, char* text);
-void d2_SetEditControlText(int img, char* text);
 int d2_AddWindowTextButton(int x, int y, int image, int table, int win);
 int d2_DrawShapeFrame(int x, int y, int surf, void* bank, int index);
 int _isctype(int c, int type);
@@ -118,10 +113,8 @@ int _isctype(int c, int type);
 #undef d2_GetResourceData
 #undef d2_FileObjTable
 extern char* d2_Controls;
-extern int d2_FontHeight;
 extern int d2_SharedTempX;
 extern int d2_SharedTempY;
-extern int d2_CurrentFont;
 extern int d2_DefaultFontSpaceWidth;
 extern int d2_WinIconsResourceId;
 extern int d2_MiscResourceId;
@@ -137,13 +130,9 @@ extern int d2_MarkupTextColor;
 int d2_FindResourceByName(char* name);
 void d2_SelectFont(int font);
 int d2_MeasureTextWidth(char* text, int font);
-void d2_RenderMarkupLine(int x, int y, int a0, int a1, int last, int color, int xr, int yr);
-void d2_ResizeWindow(int x, int y, int a1);
 void d2_PositionControl(int x, int y, int slot);
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawSpriteFromSet(int x, int y, int a0, int text);
-void d2_NormalizeWindowButtonWidths(int a1);
-int d2_AddWindowInputIcon(int x, int y, int a, int b, int c, int d);
 int d2_SetFieldTextId(int a, int b);
 int d2_AddElementToWindow(int x, int y, int img, int a1);
 void d2_SetControlText(int img, char* text);

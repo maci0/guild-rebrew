@@ -14,10 +14,6 @@ struct cut_4c9d10 {
 #include "Develop/client_types.h"
 
 #include <stdio.h>
-#if defined(REBREW_GOLD)
-extern volatile int gm_GameTicks;
-#endif
-
 /* ADDRESS: GOLD 0x004c9170 */
 /* ADDRESS: GOLDTL 0x004c9d10 */
 /* ADDRESS: GOLDDETL 0x004b74f0 */

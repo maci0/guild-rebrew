@@ -79,10 +79,8 @@ void gm_RefreshEntityChainStats(void)
 /* Per-tick refresh of the visible entity rows: sends the three slot amounts
  * and the averaged fill level, then updates the row's animation values. */
 
-extern int gm_QueuedCommandCount;
 extern unsigned char g_slot_table[];
 extern char* cm_PacketDeltaBase;
-extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/spiel.h"

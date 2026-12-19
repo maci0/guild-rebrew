@@ -26,9 +26,6 @@ typedef struct {
 
 extern Lane g_778d4c[4];
 extern Slot_778da0 d2_StockUiSlots[16];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 
 unsigned short* gm_QueryEntities(int, int, int, ...);
 unsigned short* gm_NextEntityQueryMatch(void);

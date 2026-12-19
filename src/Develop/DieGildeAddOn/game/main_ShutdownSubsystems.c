@@ -14,7 +14,6 @@ void d3_SelectSceneContext(int, int);
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
-void d3_FreeSlotBufferTables(void);
 #define SHUTDOWN_ACTIVE_FLAG (*(char*) 0x6f258c)
 #define SHUTDOWN_FREE_BUFFERS d3_FreeSlotBufferTables
 #else

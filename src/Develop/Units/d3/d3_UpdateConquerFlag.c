@@ -2,7 +2,6 @@
 #include "Develop/DieGildeAddOn/game/entity_slot.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-extern char* d3_CombatFlagObjects[];
 extern char str_empty[];
 
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);

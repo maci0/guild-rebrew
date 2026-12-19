@@ -17,10 +17,6 @@ extern int cm_SessionQuitEntityId;
 #include "Develop/DieGildeAddOn/command/client_queued_packet.h"
 #include "Develop/DieGildeAddOn/command/command_status_queue.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
-/* game_data.h declares this for the other clients only. */
-#if defined(REBREW_GOLD)
-extern volatile int gm_GameTicks;
-#endif
 extern unsigned int cm_NextLocalTickDeadline;
 
 /* ADDRESS: GOLD 0x004c3480 */

@@ -43,7 +43,6 @@ typedef struct VFS_DIR {
 extern const char str_dot_BIN5[];
 VFS_FILE* vfs_FindFile(const char*, VFS_DIR*, VFS_DIR**, char);
 char* vfs_GetDirPath(VFS_DIR*, VFS_DIR*, char*);
-void* m_PoolAlloc(void*, int, int);
 
 /* Inferred name: inserts or updates sorted/pending directory file records. */
 void vfs_InsertDirectoryFile(

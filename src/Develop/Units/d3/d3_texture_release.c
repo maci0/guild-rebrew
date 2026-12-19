@@ -15,11 +15,9 @@ extern unsigned long d3_LastReleaseRefCount;
 
 typedef int(__stdcall* Fn1)(void* self);
 
-extern unsigned int d3_ShadowMaxTextureSize;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-extern void** d3_ShadowRenderToSurfaces[];
 
 /* ADDRESS: GOLDTL 0x00456b10 */
 /* ADDRESS: GOLDDETL 0x0044c2d0 */

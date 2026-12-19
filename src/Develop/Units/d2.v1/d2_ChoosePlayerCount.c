@@ -24,8 +24,6 @@ void d2_SetFormVisibility(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
 #define str_Menu_CHOOSE_PLAYERCOUNT ((char*) 0x624b2c)
 #define str_s_A_s ((char*) 0x6235c4)
 #define COUNT_CENTER d2_CenterTopLevelWindows

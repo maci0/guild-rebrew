@@ -14,11 +14,7 @@ extern float flt_240000_0;
 extern float flt_1_0;
 #endif
 
-int msx_FindActiveGroup(void);
-int msx_FindGroupByKey(int);
 int gm_GetSeason(int*);
-void msx_StartLocationTrack(void);
-void msx_SelectOutdoorTrack(void);
 unsigned short gm_RandomMod(int);
 
 typedef struct {

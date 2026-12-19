@@ -6,7 +6,6 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 extern double dbl_0_0;
-extern float flt_1;
 void d3_TransformPointToView(char*, char*, float*, float*);
 
 /* Inferred: collect lit mesh vertices into the light's contribution list. */

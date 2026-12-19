@@ -15,13 +15,6 @@ extern int g_14aba9c;              /* 0x014aba9c */
 extern int g_14abaa0;              /* 0x014abaa0 */
 extern int io_LeftButtonClicked;   /* 0x014ce8cc */
 extern int io_RightButtonReleased; /* 0x014ce8e0 */
-extern int d2_HoveredWindow;       /* 0x0100f894 */
-extern int d2_DialogButtonAction;  /* 0x0100f1dc */
-#ifndef REBREW_GOLD
-extern char* d2_Controls; /* 0x01015ea0 */
-#endif
-extern int d2_CurrentElementId;                      /* 0x0067d370 */
-extern int d2_CurrentWindowId;                       /* 0x00772514 */
 extern unsigned char gm_ActiveTownIndex;             /* 0x00773d75 */
 #include "Develop/Units/d2.v1/client_dialog_state.h" /* 0x00774654 */
 extern int d2_TrainingRowCount;                      /* 0x00775334 */

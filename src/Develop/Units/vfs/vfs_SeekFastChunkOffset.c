@@ -4,7 +4,6 @@
 
 extern char str_rb[3];
 int vfs_ReadData(char* buf, int size, int count, char* stream);
-int vfs_ReadStreamToken(void* h);
 int vfs_ReadDwordTL(void* a, void* x);
 int vfs_fseek(char* s, int off, int whence);
 

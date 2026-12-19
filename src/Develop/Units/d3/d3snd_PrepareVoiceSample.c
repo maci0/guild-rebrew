@@ -13,7 +13,6 @@ typedef struct {
 	char remaining_slot_fields[0x21c - 10];
 } VOICE_ENTITY_RECORD;
 
-extern VOICE_ENTITY_RECORD gm_EntitySlotTable[];
 extern char str_empty;
 extern char str_voice_suffix_HS[];                 /* "_HS" */
 extern char str_voice_suffix_M3[];                 /* "_M3" */

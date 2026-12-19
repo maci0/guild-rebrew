@@ -24,8 +24,6 @@ extern int txt_LabelCount;
 char* m_alloc(int size, char* tag);
 void m_FreeTracked(void* p);
 void ReportClientMessage(char* msg);
-int txt_ParseTextVariants(char* text, int index);
-void txt_ParseRandomText(char* s);
 
 char* fgets(char* buf, int n, FILE* f);
 

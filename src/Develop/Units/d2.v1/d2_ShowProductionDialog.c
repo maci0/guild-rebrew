@@ -4,14 +4,8 @@
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_window_scrollbar.h"
 extern char d2_ProductionPanels[];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern char* g_item_def_table;
-extern int d2_CurrentWindowId;
-extern int d2_DialogButtonAction;
 extern int he_ActivePromptActorId;
-extern int d2_CurrentElementId;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 extern int io_RightButtonReleased;
 #include "Develop/DieGildeAddOn/game/game_player.h"
@@ -34,7 +28,6 @@ int d2_SetLabelText(int, char*);
 int d2_SetOverlayAnimation(int, int);
 int io_AppendText(char*, ...);
 void d2_InitPlayerBar(int, int);
-void d2_RestoreHudAfterDialog(void);
 void d3_EndCameraAndUiMode(void);
 void d2_DrawPanelFrame(int, int, int);
 void d2_ResetBuildingUiSlots(void);
@@ -77,10 +70,7 @@ typedef struct Msg59b {
 } Msg59b;
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
 void d2_OpenPlayerBar(int, int);
-void d2_DrawWindowFrame(int, int, int);
-void d2_FreeWindowSlot(int);
 #define PRODUCTION_FORM_PATH 0x62b038
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_MARGIN(k, off) (*(int*) (0xf8f4b8 + (k) + (off)))

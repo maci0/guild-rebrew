@@ -34,8 +34,6 @@ unsigned char gm_GetRangeStatId(int, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-void d2_CenterTopLevelWindows(int);
-void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_CurrentElementId (*(int*) 0x5fe710)
@@ -69,8 +67,6 @@ extern char* g_143a978[];
 extern int g_5fe710;
 extern unsigned char g_75e5a3;
 
-void d2_AddToRadioGroup(int, int);
-void d2_ClearRadioGroup(int);
 #endif
 /* ADDRESS: GOLDDETL 0x00524540 */
 /* ADDRESS: GOLD 0x00536240 */

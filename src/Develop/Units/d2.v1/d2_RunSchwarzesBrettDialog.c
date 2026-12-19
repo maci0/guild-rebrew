@@ -40,7 +40,6 @@ extern char str_misc_pamphlet_brett[20];
 #define BLACKBOARD_ENTRY_ACTION_TEXT_ID 0x1914
 #define BLACKBOARD_TEXT_VARIANT_BASE 0x1916
 #ifdef REBREW_GOLD
-extern volatile int gm_GameTicks;
 extern unsigned char d2_WindowElementIdView[];
 #endif
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a3550: addresses read from its body (D18) */

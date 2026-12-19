@@ -4,7 +4,6 @@
 #include "Develop/client_types.h"
 
 #include <string.h>
-extern short gm_GameTimeTailWord;
 #include "Develop/DieGildeAddOn/game/game_player.h"
 extern char str_NACHRICHTEN_HS_11[19];
 extern char str_NACHRICHTEN_HS_12[19];

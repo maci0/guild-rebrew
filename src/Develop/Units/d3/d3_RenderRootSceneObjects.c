@@ -5,7 +5,6 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 extern int d3_RenderedVertexCount, d3_RenderedFaceCount;
-extern void* d3_AlphaRenderListHead;
 typedef struct {
 	char pad0[0x1dc];
 	float f1dc;

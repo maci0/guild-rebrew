@@ -33,7 +33,6 @@ typedef struct {
 
 extern int d2_InfoPanelFormId;
 extern int d2_InfoPanelBuildingIconId;
-extern int d2_CurrentValueBar;
 extern int d2_InfoPanelSlotIconIds[4];
 extern int d2_InfoPanelInventoryBtnId;
 extern int d2_InfoPanelTopButtonId;
@@ -44,7 +43,6 @@ extern char str_panel_infopanel_gebaeude[];
 extern char str_Z_s_A_s_A_s[];
 extern char str_Z_s_A_s[];
 extern char str_Transport[];
-extern int d2_CurrentWindowId;
 #include "Develop/DieGildeAddOn/game/building_prototype.h"
 
 extern ENTITY_REC_VIEW gm_EntitySlotTable[];

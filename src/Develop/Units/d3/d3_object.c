@@ -4,7 +4,6 @@
 #include "d3_camera.h"
 
 #ifdef REBREW_GOLD
-void d3_ClearObjectDrawRecord(char*);
 #else
 typedef struct D3_RELEASE_COL {
 	unsigned char a;
@@ -275,7 +274,6 @@ char d3_DestroyObject(D3_OBJECT* object)
 #ifdef REBREW_GOLD
 void d3_ReleaseResourceSlot(char*);
 #else
-void d3_ReleaseMeshSlotTextures(char*);
 #endif
 /* ADDRESS: GOLDDETL 0x0044c340 */
 void d3_CleanupObjectAuxSlots(D3_OBJECT* object)

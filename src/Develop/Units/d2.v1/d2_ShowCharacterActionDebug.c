@@ -19,9 +19,6 @@ typedef struct {
 
 #include "Develop/client_types.h"
 extern Win_1015f40 d2_Windows[0x60];
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 

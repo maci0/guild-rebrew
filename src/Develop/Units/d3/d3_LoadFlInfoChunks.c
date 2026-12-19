@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/vfs/vfs.h"
-extern char d3_FlInfoChunkTable[];
 int vfs_ReadData(char* buf, int size, int count, char* stream);
 int vfs_ReadDwordTL(void* a, void* b);
 

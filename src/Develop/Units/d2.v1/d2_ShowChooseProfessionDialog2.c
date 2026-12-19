@@ -46,14 +46,12 @@ typedef struct ProfessionLayoutView {
 extern char* g_143a97c[];
 
 int d2_LoadForm(int x, int y, char* form_name);
-void d2_CenterTopLevelWindows(int k);
 int d2_SetForm(int form_index, int window_index);
 int io_AppendText(char* format_selector, ...);
 int d2_AddElementToWindow(int x, int y, int id, int win);
 int main_RunFrameLoop(void* handler_fn, int flags);
 int gm_GetRangeStatId(int range, int level);
 void cm_SendCopyEntityData(struct ProfessionChoiceMessage* packet);
-void d2_FreeWindowSlot(int index);
 
 #define PROFESSION_FORM "privillegien\\CHOOSEPROFESSION2"
 #define PROFESSION_WIDTH (d2_Windows[d2_CurrentWindowId].width)

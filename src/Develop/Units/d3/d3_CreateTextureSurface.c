@@ -1,6 +1,5 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/d3/d3_texture_tl.h"
-extern int d3_DefaultMipLevels;
 
 /* ADDRESS: GOLDTL 0x0045bda0 */
 /* ADDRESS: GOLDDETL 0x00450e60 */

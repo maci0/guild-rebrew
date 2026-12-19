@@ -69,7 +69,6 @@ int amt_IsNextRoleStep(unsigned char* entity, int role);
 #if !defined(REBREW_SERVER)
 extern char g_68de84[];
 extern char str_empty[];
-extern float flt_0_0;
 extern float flt_1_0;
 extern char* gm_CityEntity;
 
@@ -143,7 +142,6 @@ void amt_NotifyOfficeSwap(char*, char*, char*);
 int amt_FindOfficeSlotByType(int type, Rec18_68da68* out);
 int amt_FindOfficeSlotByKey(unsigned char key, void* dst);
 int amt_CollectOfficeSlotsByGroup(int group, int max, OFFICE_SLOT* out);
-int amt_GetRoleLevel(int office_id);
 void amt_NotifyOfficeAppointed(void*, int);
 void amt_NotifyOfficeLost(void*, int);
 int cm_GetCommandStatus(int);
@@ -166,7 +164,6 @@ char* gm_AddObjekt(void);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
 #undef MIN
 #define MIN(a, b) ((a) < (b) ? (a) : (b))
-int amt_IsNextOfficeStep(void* rec, int role);
 typedef struct {
 	unsigned char c0;
 	char pad1[3];
@@ -244,7 +241,6 @@ void lc_GetBauplatzPrefix(int, char*);
 int d3_CollectUnusedSceneObjects(char*, int*);
 char* strupr(char*);
 void ReportClientMessage(const char*);
-int ai_CompareOfficeCandidates(unsigned short*, unsigned short*, unsigned short*, int*);
 int ai_SelectOfficeCandidate(int, unsigned short*, int*, int*);
 void amt_ResolveOfficeApplications(int, int, OFFICE_SLOT*);
 int gm_GetRangeStatId(int, int);
@@ -252,7 +248,6 @@ int cm_RequestAllocSpieler(char, int, int, short, int, char, char, char);
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
-extern int amt_RoleCountsByLevel[10];
 extern char str_sgebaeude_s_ogr[];
 extern char str_amt_calc_zuenfte_could_not_find_a_free_place[];
 
@@ -279,9 +274,6 @@ typedef struct Rec_4eafe0 {
 int amt_VacateOfficeSlot(unsigned char id);
 int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out);
 int amt_CollectOfficeGroup7_4eafe0(int all, int max, Rec_4eafe0* out);
-int amt_ApplyForOffice(char* entityRecord, int officeKind);
-void amt_FillOffice0x1c0x1dFromRichest(void);
-void amt_FillOffice0x22FromRichest(void);
 int he_StartHandlungSearch(int, int, int);
 void amt_calc_zuenfte(unsigned int);
 int vfs_ResolvePath(char* a, int b, int c, char* out);
@@ -308,10 +300,8 @@ typedef struct {
 	char pad3c[0x44];
 } slot80;
 
-int gm_MapZunftToBuildingCategory(int k);
 void gm_GenerateShuffledIndices(int count, int* arr);
 char* gm_FindSlotById(int market_table_index, int item_id);
-float gm_CalcMarketSlotPriceByObjektId(int market_index, int id);
 int cm_SendMarktSlotDelta(slot80* e, unsigned char kind);
 int d2_ShowModalMessageBox(char* text, int arg);
 #endif
@@ -1945,7 +1935,6 @@ int amt_CollectOfficeGroup7(int all, int max, Rec18_68da68* out)
 #if defined(REBREW_SERVER)
 int amt_RankOpenOffices(unsigned char* who, int n, OFFICE_PICK* picks)
 {
-	int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out);
 	float score;
 	int count;
 	int i;
@@ -2132,7 +2121,6 @@ int amt_SelectOfficeCandidates(char* who, int n, OFFICE_PICK* picks)
 #if defined(REBREW_SERVER)
 int amt_RankAllOffices(unsigned char* who, int n, OFFICE_PICK* picks, int* full_out)
 {
-	int amt_GetOfficeAffinity(unsigned char* entity, int role, float* out);
 	float score;
 	int count;
 	int i;
@@ -2875,7 +2863,6 @@ unsigned int amt_SpawnOfficeCandidate(unsigned int role)
 #if !defined(REBREW_SERVER)
 /* Gold call 4e7c2a targets the recovered application body at 4e6180. */
 #if defined(REBREW_GOLD)
-int amt_SubmitOfficeApplication(char*, int);
 #define OFFICE_PURCHASE_APPLY amt_SubmitOfficeApplication
 #else
 #define OFFICE_PURCHASE_APPLY amt_ApplyForOffice

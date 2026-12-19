@@ -1,10 +1,6 @@
 #include "Develop/Units/d3/d3_camera.h"
 #include "Develop/Units/d3/d3_object.h"
-extern int d3_RenderVertexBufferCapacity;
-extern int d3_RenderVertexBufferCursor;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-extern unsigned int d3_RenderVertexFvf;
-extern unsigned int d3_RenderVertexStride;
 #include "Develop/Units/d8_vesa/d3d_device_view.h"
 void d3_FreeMeshObject(void*);
 int d3_FindTextureVariant(int, char);

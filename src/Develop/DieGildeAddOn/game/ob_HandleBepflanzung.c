@@ -6,17 +6,12 @@ extern char* d3_CurrentFloor;
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 #endif
 extern int d2_InfoPanelFormId;
-extern int d2_CurrentWindowId;
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 extern short io_ActiveCursorX;
 extern short io_ActiveCursorY;
 extern char* d3_ActiveCamera;
 extern int io_LeftButtonClicked;
 extern int io_RightButtonReleased;
 #include "Develop/Units/d2.v1/client_dialog_state.h"
-extern int d2_CurrentElementId;
 #include "game_player.h"
 extern char gm_ActiveTownIndex;
 extern char io_LastKeyScancode;

@@ -18,7 +18,6 @@ extern float d3_UnitAxisVectors[3];
 #include "Develop/DieGildeAddOn/game/entity_record.h"
 /* clang-format on */
 extern char* d2_SelectedBuilding;
-extern char* d3_FocusedEntityObject;
 
 typedef struct {
 	char pad0[0x8c];

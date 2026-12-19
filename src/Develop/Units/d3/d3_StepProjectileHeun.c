@@ -3,9 +3,6 @@ extern float d3_ProjectileTimeScale;
 extern float flt_inv_148;
 extern float flt_9_81;
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#if defined(REBREW_GOLD)
-extern volatile int gm_GameTicks;
-#endif
 extern int tp_ch_PathGrid;
 
 char d3sm_3D2SuperMap(int, float*, int*, int*, float*);

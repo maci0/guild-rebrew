@@ -1,8 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-extern int d3_MaxLightingUpdateVerts;
-extern int d3_MaxGeometryUpdateVerts;
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */

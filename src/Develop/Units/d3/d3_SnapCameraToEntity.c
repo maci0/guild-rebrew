@@ -55,10 +55,8 @@ extern float d3_UnitAxisVectors[3];
 #include "Develop/DieGildeAddOn/game/game_player.h"
 /* clang-format on */
 extern char* d2_SelectedBuilding;
-extern char* d3_FocusedEntityObject;
 
 #ifdef REBREW_GOLD
-void d3_TransposeMatrix4x4(int* src, int* dst);
 #else
 float* __stdcall D3DXMatrixTranspose(float* out, float* in);
 #endif

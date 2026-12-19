@@ -1,7 +1,6 @@
 /* clang-format off */
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
-void d3_BuildFloorTileAtlasCoordinates(float* output);
 /* ADDRESS: GOLD 0x0043f8a0 */
 void d3_SetFloorTextureResolution(unsigned int n)
 {

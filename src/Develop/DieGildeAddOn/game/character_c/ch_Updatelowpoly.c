@@ -215,7 +215,6 @@ char* d3sm_GetObjectSuperMap(char*);
 /* clang-format off */
 #include "Develop/Units/d3/client_scene_transform.h"
 /* clang-format on */
-float d3_ComputeYawToTarget(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 char d3sm_3D2SuperMap(char*, float*, int*, int*, float*);
 void d3_GetFloorHeight(char*, float*, int, int*, int*, float*);
@@ -233,7 +232,6 @@ int d3_RemoveObjectAnim(char*);
 D3_OBJECT* d3_CreateSceneModelObject(D3_OBJECT*, float*, float*, char*);
 void d3_InvalidateSubTreeFlags(char*, int);
 void ch_PreloadCharacterMotions(char*, int, ...);
-void d3_PreloadLowPolyAnims(char*, int, ...);
 
 /* clang-format off */
 #include <stdarg.h>

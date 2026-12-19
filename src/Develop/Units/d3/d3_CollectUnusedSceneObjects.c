@@ -2,8 +2,6 @@
 #include "Develop/Units/d3/d3_object.h"
 
 #include <string.h>
-extern int d3_PrefixObjectCount;
-extern char** d3_PrefixObjectList;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 void d3_VisitSceneObjectsUntilStopped(int scene, int node, int flags, void* callback, int context);

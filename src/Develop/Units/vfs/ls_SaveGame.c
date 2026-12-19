@@ -1,7 +1,6 @@
 #include "Develop/DieGildeAddOn/command/command.h"
 #include "Develop/DieGildeAddOn/loadsave/loadsave.h"
 extern int gm_ActiveCharacterCount;
-extern char ls_CurrentSaveTitle[];
 extern int gm_NextEntityId;
 extern int he_NextEventSerial;
 extern char gm_GameTime[];

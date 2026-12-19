@@ -28,7 +28,6 @@ void d3sm_Rebuild(char*, int);
 char d3_TraverseSceneObjects(int, void*, int, void (*)(void));
 int CompareVector3WithinTolerance(float*, float*, float);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-char* ch_SelectRandomDummy(void);
 void d3_TransformPoint(char*, float*, float*);
 void ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
@@ -38,7 +37,6 @@ void ch_SetPosition(char*, float*, int);
 extern char gm_InWorldHud;
 #endif
 void ReportClientMessage(const char*);
-void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
 struct path_421350;
@@ -163,7 +161,6 @@ void init_LoadObjektScene(int objectTypeIndex)
 #include <stdio.h>
 #include <string.h>
 
-extern char* lpObjektePROT;
 extern char d3_Universes[];
 extern char s_67d67c[];
 extern char s_6a1c1c[];
@@ -180,13 +177,11 @@ void d3sm_Rebuild(char*, int);
 char d3_TraverseSceneObjects(int, void*, int, void (*)(void));
 int CompareVector3WithinTolerance(float*, float*, float);
 char* d3_FindSceneObject(char* rootObj, int flags, char* matchPtr, char* matchName);
-char* ch_SelectRandomDummy(void);
 void d3_TransformPoint(char*, float*, float*);
 void ch_SetPosition(char*, float*, int);
 #include "Develop/DieGildeAddOn/game/ch_ground.h"
 #include "Develop/Units/d3/d3_object.h"
 void ReportClientMessage(const char*);
-void gm_AdvanceGameClock(void);
 char* d2_StartScreenFade(int left, int top, int width, int height, int textureName, int duration_ticks, int fade_flags);
 
 struct path_421350;

@@ -36,7 +36,6 @@ typedef struct Player {
 	int handle;
 } Player;
 
-extern int d2_DialogButtonAction;
 /* clang-format off */
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 /* clang-format on */

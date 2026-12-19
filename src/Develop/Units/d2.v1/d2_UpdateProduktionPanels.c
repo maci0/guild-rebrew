@@ -32,7 +32,6 @@ HE_ACTION_RECORD* he_fn_Handlung(void);
 int io_AppendText(char*, ...);
 #include "Develop/Units/d2.v1/d2_gui.h"
 #if defined(REBREW_GOLD)
-void d2_DestroyGuiElement(int id);
 #define D2_WIN_FONT(w) (*(short*) (0xf8f39c + (w) * 0x3c4))
 #define D2_CTL_V05C(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].value_04c)
 #define D2_CTL_OVERLAY_SPRITE_RESOURCE_ID(i) (((D2_CONTROL_GOLD*) (d2_Controls))[(i)].overlay_sprite_resource_id)

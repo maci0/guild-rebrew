@@ -185,9 +185,6 @@ typedef struct Ent {
 } Ent;
 /* SIZE 0x2f4 */
 
-#ifndef REBREW_GOLD
-extern char* d2_Controls;
-#endif
 #include "Develop/Units/d2.v1/d2_win.h"
 #include "Develop/Units/d2.v1/d2_window_view.h"
 extern unsigned short d2_CityStatsSeriesMask;

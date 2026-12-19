@@ -1,17 +1,13 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include <string.h>
-extern int d2_ClipTop;
 extern short d2_LastDrawnShapeWidth;
 extern short d2_LastDrawnShapeHeight;
-extern int d2_ClipBottom;
-extern int d2_RenderSurfaceWidth;
 extern int d2_RleSpriteDataOffset;
 extern int d2_RleSpriteRowSkip;
 extern int d2_RleSpriteRows;
 extern unsigned short* shp_ColorRemapTable16;
 extern unsigned int shp_FillColor32;
-extern unsigned short shp_HalfPixelMask16;
 extern unsigned int shp_HalfPixelMask32;
 
 /* Draws an RLE shape on a 16-bit surface, clipped to d2_ClipTop and

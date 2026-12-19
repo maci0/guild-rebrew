@@ -1,6 +1,4 @@
 #include "Develop/Units/d3/d3_object.h"
-extern unsigned int d3_OctreeHeapSize;
-extern unsigned int* d3_OctreeSqDiffTable;
 
 /* ADDRESS: GOLDDETL 0x0041a6b0 */
 int d3_FindNearestPaletteColor(int r, int g, int b)

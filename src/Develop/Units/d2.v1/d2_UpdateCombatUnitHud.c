@@ -23,17 +23,10 @@ extern int cut_CombatSelectedUnitCount;
 
 #include "Develop/Units/d2.v1/d2_gui.h"
 
-void ResetDisplayCounters(void);
-void d2_ApplyElementEnabled(int id, int flag);
 void d2_AddDisplayCounter(int key, int amt);
-void d2_SetElementValue(int id, ...);
-float gm_GetEntityHealthRatio(char* ent);
 void io_FormatTextBuffer(char* output, int format_selector, ...);
 void d2_SetControlTextByIndex(int index, char *text);
-int gm_GetUnitWeaponSpec(char* obj);
-void d2_DestroyGuiElement(int slot);
 int d2_AddElementToWindow(short x, short y, int image, int window);
-void d2_SetElementScale(int id, int scale);
 unsigned short* gm_FindEntityActiveItem(char* entity);
 
 #define HUD_CARD_END 0x9304c0
@@ -329,7 +322,6 @@ extern char str_fmt_i[];
 extern char str_1N1_i[];
 extern char str_empty[];
 
-void ResetDisplayCounters(void);
 void d2_SetSlotVisibility(int slot, int flag);
 void d2_AddDisplayCounter(int key, int amt);
 float gm_GetEntityHealthRatio(char* ent);
@@ -338,7 +330,6 @@ void d2_SetLabelText(int i, const char* s);
 int gm_GetUnitWeaponSpec(char* obj);
 void d2_DestroyElement(int id);
 int d2_AddElementToWindow(int x, int y, int a3, int win);
-void d2_SetElementScale(int id, int scale);
 unsigned short* gm_FindEntityActiveItem(char* entity);
 int sprintf(char* buffer, const char* format, ...);
 long _ftol(double);
