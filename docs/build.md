@@ -55,7 +55,7 @@ loader check only when Wine is the configured runner.
 ## Project environment
 
 Clone the repository and create its pinned environment. Python-only work
-(`make test`/`make lint`) needs only the project-local sync — run
+(`make test`/`make lint`) needs only the project-local sync -- run
 `make setup-python` and skip the native probes below; the full
 `make setup` additionally requires Crane, `unshare`, CMake 3.21+, and native tools.
 [Authenticate to GHCR](#prepare-compiler-images) before native setup:

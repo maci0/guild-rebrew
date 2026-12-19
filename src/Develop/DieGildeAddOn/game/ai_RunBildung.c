@@ -17,6 +17,7 @@ typedef struct tagS495F80 {
 	unsigned char gap_5b[0x9d];
 } AI_BILDUNG_MSG;
 
+/* ADDRESS: GOLD 0x004965a0 */
 /* ADDRESS: GOLDTL 0x00495f80 */
 /* ADDRESS: GOLDDETL 0x00484a20 */
 int ai_RunBildung(int* actor, int* req)

@@ -24,6 +24,7 @@ extern float flt_0_0;
 extern float flt_252_0;
 int gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
 
+/* ADDRESS: GOLD 0x00496600 */
 /* ADDRESS: GOLDTL 0x00495fe0 */
 /* ADDRESS: GOLDDETL 0x00484a80 */
 int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, int* secondary_request)

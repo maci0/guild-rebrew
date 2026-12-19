@@ -82,3 +82,10 @@ GOLDDETL 0x005c15f0 Reviewed 2026-12-18: ls_AssignSavegameSlot NEAR_MATCHING -> 
 GOLDTL 0x0041bb70 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> RELOC 317/317 after the _emit transcription became C with its original inline __asm blocks
 GOLDDETL 0x00419810 Reviewed 2026-12-18: gfx_UnpackPixelRgb EXACT -> RELOC 317/317 after the _emit transcription became C with its original inline __asm blocks
 GOLDTL 0x0047a320 Reviewed 2026-12-18: d2_BlitRleSprite EXACT -> RELOC 586/586 after the _emit transcription became C with its original inline __asm block, unreachable blend loops included
+
+# 2026-12-19: stored EXACT was measured on absolute-address sources. Current sources name the symbols and measure object RELOC with every byte matched. Client raw-link images are absent, so linked EXACT is not remeasured.
+GOLDTL 0x00420200 Reviewed 2026-12-19: msx_SetFadeDuration stored EXACT measures RELOC 10/10 after the absolute fade-duration address became msx_TrackFadeDuration
+GOLDDETL 0x0041d160 Reviewed 2026-12-19: msx_SetFadeDuration stored EXACT measures RELOC 10/10 after the absolute fade-duration address became msx_TrackFadeDuration
+GOLDTL 0x004c44b0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
+GOLDDETL 0x004b1ec0 Reviewed 2026-12-19: cm_EndCommandSync stored EXACT measures RELOC 12/12 after the absolute command-sync addresses became symbols
+GOLDTL 0x004f5910 Reviewed 2026-12-19: cm_HasStraftatEntry stored EXACT measures RELOC 45/45 after the absolute evidence-link addresses became cm_CrimeEvidenceLinks
