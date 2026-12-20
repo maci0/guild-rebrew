@@ -794,7 +794,7 @@ Game functions cited as the source of a machine.
 | `d2_AddDisplayCounter` | [Trade and inventory dialogs](machines/ui/map-ui-goods.md) | source | RELOC |
 | `d2_AddDisplayCounter` | [User interface overview](machines/ui/ui-overview.md) | source | RELOC |
 | `d2_AddRefcount` | [2D resource reference count](machines/ui/ui-d2-resource-refcount.md) | source | RELOC |
-| `d2_AddSlotDirtyRect` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | UNKNOWN |
+| `d2_AddSlotDirtyRect` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | source | UNKNOWN |
 | `d2_AddSlotDirtyRect` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | UNKNOWN |
 | `d2_AllocHudRectSlot` | [HUD click rectangle slots](machines/ui/ui-d2-hud-rect-slots.md) | source | RELOC |
 | `d2_AllocHudRectSlot` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
@@ -871,7 +871,7 @@ Game functions cited as the source of a machine.
 | `d2_EnterObjektInterior` | [Room visit inside a building](machines/ui/ui-d2-enter-objekt-interior.md) | source | RELOC |
 | `d2_FindLinkedRecordIndex` | [Stop number on the trade route map](machines/ui/ui-d2-trade-route-stop-number.md) | source | EXACT |
 | `d2_FinishHistoryMissionDialog` | [History mission wrap up](machines/ui/ui-d2-finish-history-mission-dialog.md) | native | SIZE_MISMATCH |
-| `d2_FlushDirtyRects` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | native | RELOC |
+| `d2_FlushDirtyRects` | [Interface repair list per screen page (GOLD)](machines/ui/ui-d2-gold-dirty-rect-pages.md) | source | RELOC |
 | `d2_FlushQueuedQuads` | [2D textured quad queue](machines/ui/ui-d2-quad-queue.md) | native | NEAR_MATCHING |
 | `d2_FrameTimerCallback` | [Rendered frame counter](machines/ui/ui-d2-frame-rate-counter.md) | source | EXACT |
 | `d2_FrameTimerCallback` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | source | EXACT |
@@ -1598,7 +1598,7 @@ Game functions cited as the source of a machine.
 | `d3_FinalizeMeshSection` | [Text model block parser](machines/engine3d/d3-text-block-parser.md) | source | EXACT |
 | `d3_FindFloorTileCacheEntry` | [GOLD floor tile texture cache](machines/engine3d/d3-gold-floor-tile-cache.md) | native | SIZE_MISMATCH |
 | `d3_FindFreeSceneContext` | [Scene context (universe) slot lifecycle](machines/engine3d/d3-scene-context.md) | source | EXACT |
-| `d3_FlushRenderQueues` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | native | RELOC |
+| `d3_FlushRenderQueues` | [Textured face batches (GOLD)](machines/engine3d/d3-gold-face-batch-render.md) | source | RELOC |
 | `d3_FreeEventGfxSlot` | [Action info marker over a building (event_gfx_slot)](machines/actions/action-event-gfx-marker.md) | source | RELOC |
 | `d3_GetAnimMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_GetMeshMemorySize` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
@@ -1652,7 +1652,7 @@ Game functions cited as the source of a machine.
 | `d3_PrecacheAllSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
 | `d3_PrecacheObjectTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | EXACT |
 | `d3_PrecacheSceneTextures` | [Resource visit marks for memory count and precache](machines/engine3d/d3-resource-visit-marks.md) | source | RELOC |
-| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | native | RELOC |
+| `d3_PreloadLowPolyAnims` | [Animation stream preload and attach](machines/engine3d/d3-anim-stream-preload.md) | source | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_PrepareObjectMaterialClipPlane` | [Per-frame clip plane object (GOLD)](machines/engine3d/d3-gold-material-clip-plane.md) | source | RELOC |
 | `d3_ProjectObjectToSupermap` | [Scene object supermap flags (GOLD)](machines/engine3d/d3-object-supermap-flags.md) | native | SIZE_MISMATCH |
@@ -1743,7 +1743,7 @@ Game functions cited as the source of a machine.
 | `d3_ShowDisplaySetupDialog` | [Direct3D device creation with fallbacks](machines/engine3d/d3-graphics-device-create.md) | source | RELOC |
 | `d3_ShowPflanzenMapEntries` | [Plant slot lifecycle (Pflanzen map)](machines/plants/plant-slot-lifecycle.md) | source | RELOC |
 | `d3_Shutdown` | [3D engine initialized flag](machines/engine3d/d3-engine-init.md) | source | RELOC |
-| `d3_ShutdownShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | native | RELOC |
+| `d3_ShutdownShadowSystem` | [Shadow system start and stop (Gold)](machines/engine3d/d3-shadow-system-lifecycle.md) | source | RELOC |
 | `d3_ShutdownSurfaceCache` | [GOLD render surface cache](machines/engine3d/d3-gold-surface-cache.md) | source | RELOC |
 | `d3_ShutdownTextures` | [Texture bank reload and shutdown](machines/engine3d/d3-texture-bank-reload.md) | native | SIZE_MISMATCH |
 | `d3_SpawnBombObject` | [Thrown bomb slot](machines/engine3d/cut-active-bombs.md) | source | RELOC |
@@ -1754,7 +1754,7 @@ Game functions cited as the source of a machine.
 | `d3_SpawnRockDebrisEffect` | [Particle effect object lifecycle](machines/engine3d/d3-particle-effect-lifecycle.md) | source | RELOC |
 | `d3_StartAnimWeightBlend` | [Animation weight blend start](machines/engine3d/d3-anim-weight-blend-start.md) | source | RELOC |
 | `d3_StartCameraAnimation` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | RELOC |
-| `d3_StartCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | native | RELOC |
+| `d3_StartCameraFlight` | [Scripted camera animation](machines/engine3d/d3-camera-animation.md) | source | RELOC |
 | `d3_StartChildAnimByName` | [Attach point binding and child pose](machines/engine3d/d3-child-anim-pose.md) | source | RELOC |
 | `d3_StepAnimFrame` | [Model animation slot playback](machines/engine3d/d3-anim-slot-playback.md) | source | EXACT |
 | `d3_StepAnimFrame` | [Object path animation playback](machines/engine3d/d3-path-anim-playback.md) | source | EXACT |
@@ -1848,7 +1848,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateParticleTimeAndAlpha` | [Emitter particle life phases](machines/engine3d/d3-emitter-particle-life.md) | source | RELOC |
 | `d3_UpdateRockDebrisParticles` | [Effects and battle objects](machines/engine3d/map-engine3d-effects.md) | source | RELOC |
 | `d3_UpdateRockDebrisParticles` | [Rock debris particles](machines/engine3d/d3-rock-debris-particles.md) | source | RELOC |
-| `d3_UpdateScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | native | RELOC |
+| `d3_UpdateScene` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_UpdateScene` | [Scene frame rate counters](machines/engine3d/d3-scene-frame-rate-counters.md) | native | RELOC |
 | `d3_UpdateScene` | [Scene update cycle (d3_UpdateScene)](machines/engine3d/d3-scene-update-cycle.md) | native | RELOC |
 | `d3_UpdateSceneDetailLevel` | [Terrain mesh detail step](machines/engine3d/d3-floor-detail-level.md) | source | RELOC |
@@ -1863,7 +1863,7 @@ Game functions cited as the source of a machine.
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD and bounds refresh](machines/engine3d/d3-object-lod-bounds-refresh.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSceneObjectLodAndBounds` | [Object LOD page selection](machines/engine3d/d3-object-lod-select.md) | native | SIZE_MISMATCH |
 | `d3_UpdateSceneObjectLodAndBounds` | [Scene objects](machines/engine3d/map-engine3d-objects.md) | native | SIZE_MISMATCH |
-| `d3_UpdateSceneOverlayObjects` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | native | RELOC |
+| `d3_UpdateSceneOverlayObjects` | [Flickering lights](machines/engine3d/d3-light-flicker.md) | source | RELOC |
 | `d3_UpdateSeasonTextures` | [Terrain textures by season](machines/engine3d/d3-terrain-season-textures.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Frame and scene rendering](machines/engine3d/map-engine3d-frame.md) | source | RELOC |
 | `d3_UpdateSelectionBoxCharacters` | [Selection box character flag](machines/engine3d/d3-selection-box-character-flag.md) | source | RELOC |
@@ -2956,7 +2956,7 @@ Game functions cited as the source of a machine.
 | `io_UpdateMouseClickState` | [Left button click, double click and drag detector](machines/app/app-io-mouse-left-click.md) | native | RELOC |
 | `io_UpdateMouseClickState` | [Per-frame input polling order](machines/app/app-io-input-frame-poll.md) | native | RELOC |
 | `io_UpdateMouseClickState` | [Queued mouse snapshots](machines/app/app-io-input-snapshot-queue.md) | native | RELOC |
-| `io_UpdateMouseClickState` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | native | RELOC |
+| `io_UpdateMouseClickState` | [Right and middle button click or drag detector](machines/app/app-io-mouse-secondary-button.md) | source | RELOC |
 | `IsRandomSecondChoice` | [Computer decisions in court](machines/cutscenes/cut-prozess-ai-choice.md) | source | RELOC |
 | `lb_AppendChatLog` | [Lobby chat routing](machines/lobby/lb-route-command.md) | source | RELOC |
 | `lb_AppendChatLog` | [Network lobby chat log ring](machines/ui/ui-d2-lobby-chat-log.md) | source | RELOC |
@@ -3158,7 +3158,7 @@ Game functions cited as the source of a machine.
 | `nt_SendBroadcast` | [Client UDP broadcast socket](machines/network/net-broadcast-socket.md) | source | RELOC |
 | `ob_HandleBepflanzung` | [All systems of the game](machines/app/game-systems.md) | native | RELOC |
 | `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | native | RELOC |
-| `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | native | RELOC |
+| `ob_HandleBepflanzung` | [Bepflanzung (planting) placement loop](machines/characters/ob-bepflanzung-dialog.md) | source | RELOC |
 | `ob_HandleBepflanzung` | [Characters overview](machines/characters/characters-overview.md) | native | RELOC |
 | `OpenMovieWindow` | [Movie playback client](machines/ui/ui-video-client-lifecycle.md) | native | SIZE_MISMATCH |
 | `OpenMovieWindow` | [Surfaces, shapes and start-up](machines/ui/map-ui-drawing.md) | native | SIZE_MISMATCH |

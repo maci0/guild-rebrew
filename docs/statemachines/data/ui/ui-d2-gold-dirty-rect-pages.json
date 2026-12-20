@@ -13,14 +13,16 @@
       "function": "d2_AddSlotDirtyRect",
       "module": "GOLD",
       "va": "0x00468ea0",
-      "basis": "native"
+      "basis": "source",
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_FlushDirtyRects.c",
       "function": "d2_FlushDirtyRects",
       "module": "GOLD",
       "va": "0x00468e20",
-      "basis": "native"
+      "basis": "source",
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
@@ -117,7 +119,7 @@
       "event": "note",
       "guard": "count_a >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "0x00468ec2"
+      "src": "d2_AddSlotDirtyRect.c:17"
     },
     {
       "from": "page-a",
@@ -127,7 +129,7 @@
         "count_a++"
       ],
       "doc": "The rectangle is cut to the screen, its left edge is moved to an even pixel and it is stored for later repair.",
-      "src": "0x00468f5f"
+      "src": "d2_AddSlotDirtyRect.c:69"
     },
     {
       "from": "page-b",
@@ -135,7 +137,7 @@
       "event": "note",
       "guard": "count_b >= 768 || empty_rect || inside_view",
       "doc": "The list is full, the part is empty, or it lies in the area that is redrawn anyway. Nothing is noted.",
-      "src": "0x00468ec2"
+      "src": "d2_AddSlotDirtyRect.c:17"
     },
     {
       "from": "page-b",
@@ -145,7 +147,7 @@
         "count_b++"
       ],
       "doc": "The rectangle is stored for the second page.",
-      "src": "0x00468f5f"
+      "src": "d2_AddSlotDirtyRect.c:69"
     },
     {
       "from": "page-a",
@@ -159,7 +161,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "Every noted rectangle is copied from the clean interface picture to the screen and the list starts empty.",
-      "src": "0x00468e31"
+      "src": "d2_FlushDirtyRects.c:29"
     },
     {
       "from": "page-b",
@@ -173,7 +175,7 @@
         "d2_BlitSurfaceToSurface"
       ],
       "doc": "The second page is repaired from the same clean picture and its list starts empty.",
-      "src": "0x00468e31"
+      "src": "d2_FlushDirtyRects.c:29"
     },
     {
       "from": "page-a",

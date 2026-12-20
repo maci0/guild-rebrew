@@ -12,8 +12,8 @@
       "function": "io_UpdateMouseClickState",
       "module": "GOLDTL",
       "va": "0x00411b80",
-      "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "basis": "source",
+      "status": "RELOC"
     }
   ],
   "variables": [
@@ -98,7 +98,7 @@
         "released = 0"
       ],
       "doc": "The press point and time are remembered.",
-      "src": "0x00411ce3"
+      "src": "io_UpdateMouseClickState.c:95"
     },
     {
       "from": "pressed",
@@ -110,14 +110,14 @@
         "t0 = 0"
       ],
       "doc": "Held too long or moved: this is a drag, not a click.",
-      "src": "0x00411d1f"
+      "src": "io_UpdateMouseClickState.c:102"
     },
     {
       "from": "pressed",
       "to": "pressed",
       "event": "tick",
       "doc": "Still within the click limits.",
-      "src": "0x00411d16"
+      "src": "io_UpdateMouseClickState.c:99"
     },
     {
       "from": "pressed",
@@ -128,14 +128,14 @@
         "t0 = 0"
       ],
       "doc": "Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag.",
-      "src": "0x00411da3"
+      "src": "io_UpdateMouseClickState.c:120"
     },
     {
       "from": "dragging",
       "to": "dragging",
       "event": "tick",
       "doc": "The player still holds the button; the drag goes on.",
-      "src": "0x00411d08"
+      "src": "io_UpdateMouseClickState.c:99"
     },
     {
       "from": "dragging",
@@ -147,7 +147,7 @@
         "t0 = 0"
       ],
       "doc": "The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it.",
-      "src": "0x00411d87"
+      "src": "io_UpdateMouseClickState.c:115"
     }
   ],
   "notes": [

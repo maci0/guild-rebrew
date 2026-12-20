@@ -19,7 +19,8 @@
       "function": "d3_FlushRenderQueues",
       "module": "GOLD",
       "va": "0x0043b600",
-      "basis": "native"
+      "basis": "source",
+      "status": "RELOC"
     }
   ],
   "variables": [

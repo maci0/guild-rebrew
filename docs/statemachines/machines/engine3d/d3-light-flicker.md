@@ -81,7 +81,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `GOLD 0x00451f00 (flicker and apply, no source file)` | native disassembly | UNKNOWN | GOLD `0x00451f00` |  |
-| `d3_UpdateSceneOverlayObjects` | native disassembly | RELOC | GOLD `0x00452e00` | [`d3_UpdateSceneOverlayObjects.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c) |
+| `d3_UpdateSceneOverlayObjects` | C source | RELOC | GOLD `0x00452e00` | [`d3_UpdateSceneOverlayObjects.c`](../../../../src/Develop/Units/d3/d3_UpdateSceneOverlayObjects.c) |
 | `d3_UpdateLightFlicker` | C source | RELOC | GOLDTL `0x004508a0` | [`d3_light_flicker.c`](../../../../src/Develop/Units/d3/d3_light_flicker.c) |
 | `d3_UpdateSceneLightFlickers` | C source | RELOC | GOLDTL `0x004509c0` | [`d3_light_flicker.c`](../../../../src/Develop/Units/d3/d3_light_flicker.c) |
 

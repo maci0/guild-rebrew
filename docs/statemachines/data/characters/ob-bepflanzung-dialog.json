@@ -19,7 +19,8 @@
       "function": "ob_HandleBepflanzung",
       "module": "GOLDDETL",
       "va": "0x005a7590",
-      "basis": "native"
+      "basis": "source",
+      "status": "RELOC"
     }
   ],
   "variables": [

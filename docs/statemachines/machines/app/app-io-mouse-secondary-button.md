@@ -42,12 +42,12 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Button up | down |  | Down, timing a click | The press point and time are remembered. | `t0 = now`<br>`released = 0` |  | `0x00411ce3` |
-| 1 | Down, timing a click | tick | `now - t0 > 0xf \|\| moved` | Drag latch set | Held too long or moved: this is a drag, not a click. | `drag = 1`<br>`t0 = 0` |  | `0x00411d1f` |
-| 2 | Down, timing a click | tick |  | Down, timing a click | Still within the click limits. |  |  | `0x00411d16` |
-| 3 | Down, timing a click | up |  | Button up | Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag. | `released = 1`<br>`t0 = 0` |  | `0x00411da3` |
-| 4 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `0x00411d08` |
-| 5 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `0x00411d87` |
+| 0 | Button up | down |  | Down, timing a click | The press point and time are remembered. | `t0 = now`<br>`released = 0` |  | `io_UpdateMouseClickState.c:95` |
+| 1 | Down, timing a click | tick | `now - t0 > 0xf \|\| moved` | Drag latch set | Held too long or moved: this is a drag, not a click. | `drag = 1`<br>`t0 = 0` |  | `io_UpdateMouseClickState.c:102` |
+| 2 | Down, timing a click | tick |  | Down, timing a click | Still within the click limits. |  |  | `io_UpdateMouseClickState.c:99` |
+| 3 | Down, timing a click | up |  | Button up | Without the drag latch the release is reported as a right click. Time and distance are not checked on the release itself (the held flag is already clear), so only an earlier update while the button was down can turn a press into a drag. | `released = 1`<br>`t0 = 0` |  | `io_UpdateMouseClickState.c:120` |
+| 4 | Drag latch set | tick |  | Drag latch set | The player still holds the button; the drag goes on. |  |  | `io_UpdateMouseClickState.c:99` |
+| 5 | Drag latch set | up |  | Button up | The drag ends. The release is swallowed, and the left held and left drag fields are cleared with it. | `released = 0`<br>`drag = 0`<br>`t0 = 0` |  | `io_UpdateMouseClickState.c:115` |
 
 ## Events
 
@@ -71,7 +71,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `io_UpdateMouseClickState` | native disassembly | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
+| `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
 
 ## Notes
 

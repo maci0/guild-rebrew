@@ -28,8 +28,8 @@
       "function": "d3_PreloadLowPolyAnims",
       "module": "GOLDTL",
       "va": "0x00404b60",
-      "status": "NEAR_MATCHING",
-      "basis": "native"
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [
@@ -138,7 +138,7 @@
       "to": "idle",
       "event": "preload",
       "doc": "The low poly preload skips a name whose file cannot be loaded and goes on with the next name.",
-      "src": "0x00404c25"
+      "src": "d3_PreloadLowPolyAnims.c:38"
     },
     {
       "from": "ready",
@@ -170,7 +170,7 @@
   ],
   "notes": [
     "PreloadAnim and d3_AttachMatchingAnimation do not check the result of d3_LoadAnimStream; only d3_PreloadLowPolyAnims does (native 0x00404c23). The load_ok branch therefore describes the low poly variant.",
-    "d3_PreloadLowPolyAnims (NEAR_MATCHING in all editions) was read from GOLDTL 0x00404b60: per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
+    "d3_PreloadLowPolyAnims (GOLDTL 0x00404b60 is now RELOC; matches d3_PreloadLowPolyAnims.c): per name it builds 'lowpolycharacter/<model>/<name>_<model>_LOW.baf', skips empty names and attaches to the low poly object's first mesh group.",
     "d3_AttachMatchingAnimation only acts when the motion record's name is a substring of the object name (line 65).",
     "d3_PreloadLowPolyAnims loops over a counted list of names (count in its second argument, 0x00404b72-0x00404c80) and runs this cycle once per name; it loads with d3_LoadAnimStream(path, name, 1), the two C helpers pass 0."
   ]
