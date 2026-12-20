@@ -59,28 +59,28 @@ void d2_DispatchTutorialInput(int, int, int, int);
 void cut_RunOfficeSessions(char* event)
 {
 #if defined(REBREW_GOLDDETL)
-#define CUT_OFFICE_VA_68C010 0x636640
-#define CUT_OFFICE_VA_68C038 0x636668
-#define CUT_OFFICE_VA_68C044 0x636674
-#define CUT_OFFICE_VA_68C050 0x636680
-#define CUT_OFFICE_VA_68C058 0x636688
-#define CUT_OFFICE_VA_68C074 0x6366a4
-#define CUT_OFFICE_VA_68C098 0x6366c8
-#define CUT_OFFICE_VA_68C0B8 0x6366e8
-#define CUT_OFFICE_VA_68C0D0 0x636700
-#define CUT_OFFICE_VA_68C0E0 0x636710
-#define CUT_OFFICE_VA_68C0F0 0x636720
-#define CUT_OFFICE_VA_68C104 0x636734
-#define CUT_OFFICE_VA_68C124 0x636754
-#define CUT_OFFICE_VA_68C140 0x636770
-#define CUT_OFFICE_VA_68C158 0x636788
-#define CUT_OFFICE_VA_68C184 0x6367b4
-#define CUT_OFFICE_VA_68C1B0 0x6367e0
-#define CUT_OFFICE_VA_68C1C8 0x6367f8
-#define CUT_OFFICE_VA_68C1D0 0x636800
-#define CUT_OFFICE_VA_68C1EC 0x63681c
-#define CUT_OFFICE_VA_68C204 0x636834
-#define CUT_OFFICE_VA_68C214 0x636844
+#define CUT_OFFICE_VA_68C010 "cutscenes\\sitzungen\\sitzungen_exit.esc"
+#define CUT_OFFICE_VA_68C038 "_ERGEBNIS"
+#define CUT_OFFICE_VA_68C044 "_BEWERBER"
+#define CUT_OFFICE_VA_68C050 "_INTRO"
+#define CUT_OFFICE_VA_68C058 "cutscenes\\sitzung_left_wahl"
+#define CUT_OFFICE_VA_68C074 "_ABSETZEN_ERGEBNIS_NICHT_ABGESETZT"
+#define CUT_OFFICE_VA_68C098 "_ABSETZEN_ERGEBNIS_ABGESETZT"
+#define CUT_OFFICE_VA_68C0B8 "_ABSETZEN_ENTHALTUNG"
+#define CUT_OFFICE_VA_68C0D0 "_ABSETZEN_NEIN"
+#define CUT_OFFICE_VA_68C0E0 "_ABSETZEN_JA"
+#define CUT_OFFICE_VA_68C0F0 "_ABSETZEN_KAMMERN"
+#define CUT_OFFICE_VA_68C104 "cutscenes\\sitzung_top_absetzen"
+#define CUT_OFFICE_VA_68C124 "cutscenes\\sitzung_bottom"
+#define CUT_OFFICE_VA_68C140 "cutscenes\\sitzungen\\%s"
+#define CUT_OFFICE_VA_68C158 "cutscenes\\sitzungen\\sitzungen_create_2.esc"
+#define CUT_OFFICE_VA_68C184 "cutscenes\\sitzungen\\sitzungen_create.esc"
+#define CUT_OFFICE_VA_68C1B0 "%i stallbursche_MANN"
+#define CUT_OFFICE_VA_68C1C8 "%i %s"
+#define CUT_OFFICE_VA_68C1D0 "Athmos\\Athmo_sitzung.mp3"
+#define CUT_OFFICE_VA_68C1EC "cutscenes\\sitzung_main"
+#define CUT_OFFICE_VA_68C204 "AMTSWAHL.sbf"
+#define CUT_OFFICE_VA_68C214 "ABSETZUNG.sbf"
 #define CUT_OFFICE_VA_9B0AC8 0x958948
 #define CUT_OFFICE_VA_9B0ACC 0x95894c
 #define CUT_OFFICE_VA_9B0AD4 0x958954
@@ -95,33 +95,33 @@ void cut_RunOfficeSessions(char* event)
 #define msx_RestoreMusicIfAllowed msx_RestoreMusicIfAllowed
 #define io_FormatTextBuffer(output, selector, value) io_FormatTextBuffer((output), (int) (selector), (value))
 #elif defined(REBREW_GOLD)
-#define CUT_OFFICE_VA_68C010 0x60d390
-#define CUT_OFFICE_VA_68C038 0x60d3b8
-#define CUT_OFFICE_VA_68C044 0x60d3c4
-#define CUT_OFFICE_VA_68C050 0x60d3d0
-#define CUT_OFFICE_VA_68C058 0x60d3d8
-#define CUT_OFFICE_VA_68C074 0x60d3f4
-#define CUT_OFFICE_VA_68C098 0x60d418
-#define CUT_OFFICE_VA_68C0B8 0x60d438
-#define CUT_OFFICE_VA_68C0D0 0x60d450
-#define CUT_OFFICE_VA_68C0F0 0x60d470
-#define CUT_OFFICE_VA_68C104 0x60d484
-#define CUT_OFFICE_VA_68C124 0x60d4a4
-#define CUT_OFFICE_VA_68C158 0x60d4d8
-#define CUT_OFFICE_VA_68C184 0x60d504
-#define CUT_OFFICE_VA_68C1B0 0x60d530
-#define CUT_OFFICE_VA_68C1C8 0x60d548
-#define CUT_OFFICE_VA_68C1D0 0x60d550
-#define CUT_OFFICE_VA_68C1EC 0x60d56c
-#define CUT_OFFICE_VA_68C204 0x60d584
-#define CUT_OFFICE_VA_68C214 0x60d594
+#define CUT_OFFICE_VA_68C010 "cutscenes\\sitzungen\\sitzungen_exit.esc"
+#define CUT_OFFICE_VA_68C038 "_ERGEBNIS"
+#define CUT_OFFICE_VA_68C044 "_BEWERBER"
+#define CUT_OFFICE_VA_68C050 "_INTRO"
+#define CUT_OFFICE_VA_68C058 "cutscenes\\sitzung_left_wahl"
+#define CUT_OFFICE_VA_68C074 "_ABSETZEN_ERGEBNIS_NICHT_ABGESETZT"
+#define CUT_OFFICE_VA_68C098 "_ABSETZEN_ERGEBNIS_ABGESETZT"
+#define CUT_OFFICE_VA_68C0B8 "_ABSETZEN_ENTHALTUNG"
+#define CUT_OFFICE_VA_68C0D0 "_ABSETZEN_NEIN"
+#define CUT_OFFICE_VA_68C0F0 "_ABSETZEN_KAMMERN"
+#define CUT_OFFICE_VA_68C104 "cutscenes\\sitzung_top_absetzen"
+#define CUT_OFFICE_VA_68C124 "cutscenes\\sitzung_bottom"
+#define CUT_OFFICE_VA_68C158 "cutscenes\\sitzungen\\sitzungen_create_2.esc"
+#define CUT_OFFICE_VA_68C184 "cutscenes\\sitzungen\\sitzungen_create.esc"
+#define CUT_OFFICE_VA_68C1B0 "%i stallbursche_MANN"
+#define CUT_OFFICE_VA_68C1C8 "%i %s"
+#define CUT_OFFICE_VA_68C1D0 "Athmos\\Athmo_sitzung.mp3"
+#define CUT_OFFICE_VA_68C1EC "cutscenes\\sitzung_main"
+#define CUT_OFFICE_VA_68C204 "AMTSWAHL.sbf"
+#define CUT_OFFICE_VA_68C214 "ABSETZUNG.sbf"
 #define CUT_OFFICE_VA_9B0E24 0x92cae4
 #define CUT_OFFICE_VA_9B0E30 0x92caf0
 #define CUT_OFFICE_VA_9B0EB4 0x92cb74
 #define CUT_OFFICE_VA_9B43F0 0x9300b0
 #define CUT_OFFICE_VA_1015EA0 0xf8f080
-#define CUT_OFFICE_VA_68C0E0 0x60d460
-#define CUT_OFFICE_VA_68C140 0x60d4c0
+#define CUT_OFFICE_VA_68C0E0 "_ABSETZEN_JA"
+#define CUT_OFFICE_VA_68C140 "cutscenes\\sitzungen\\%s"
 #define CUT_OFFICE_VA_9B0AD4 0x92caf0
 #define CUT_OFFICE_VA_9B0B60 0x92cb7c
 #define CUT_OFFICE_VA_9B0AC8 0x92cae4
