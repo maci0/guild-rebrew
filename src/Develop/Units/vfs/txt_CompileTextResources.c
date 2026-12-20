@@ -508,7 +508,7 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 					break;
 				}
 			}
-		} while ((STREAM_FLAG(fp) & 0x10) == 0);
+		} while (0 == (STREAM_FLAG(fp) & 0x10));
 		fclose(fp);
 		p = m_alloc(txt_TextBufferSize, "txt_txt:txt_textbuffer");
 		BANK(source_file_index).text = p;

@@ -98,6 +98,8 @@ typedef struct {
 	char txt164c[0x400];
 } FRAME;
 
+extern unsigned int g_entity_type_table;
+
 /* ADDRESS: GOLD 0x005aacd0 */
 int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 {
@@ -124,7 +126,7 @@ int d2_OpenWorkerRosterBook(unsigned char* buildingRec, int modelId, int a3)
 	f.sel.type = 0;
 	memset(&f.sel.a04, 0, 0x58);
 	f.v28 = 0;
-	rowp = (char*) (t + *(unsigned int*) 0x7e3f30 + t * 0x24c);
+	rowp = (char*) (t + g_entity_type_table + t * 0x24c);
 	f.v24 = -1;
 	f.v38 = -1;
 	f.v18 = -1;

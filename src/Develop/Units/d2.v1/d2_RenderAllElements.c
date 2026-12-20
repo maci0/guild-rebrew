@@ -316,7 +316,7 @@ void d2_RenderAllElements(int clearAll)
 						((D2_CONTROL_VIEW_GOLD*) ent)->f_78.s32
 					);
 					d2_SetClipRect(left, top, right, bottom);
-					if (d2_CurrentElementId != ((D2_CONTROL_VIEW_GOLD*) ent)->id) {
+					if (((D2_CONTROL_VIEW_GOLD*) ent)->id != d2_CurrentElementId) {
 						f = ((D2_CONTROL_VIEW_GOLD*) ent)->f_1e4;
 						if (f > 0.99f) {
 							f = 0.99f;

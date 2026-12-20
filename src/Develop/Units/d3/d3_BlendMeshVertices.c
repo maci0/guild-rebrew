@@ -192,7 +192,7 @@ void d3_BlendMeshVertices(int entity, int* vertexCounts, Vertex* vertices, float
 				  (float) tapA[0][0][o] * wA[0][0][0] + (float) tapA[0][1][o] * wA[0][1][0] +
 				  (float) tapA[2][0][o] * wA[2][0][0] + (float) tapA[1][1][o] * wA[1][1][0] +
 				  ((float*) layout->vertexPositions)[o] + wC[2][1][0] + wC[2][0][0] + wC[1][1][0] + wC[1][0][0] +
-				  wC[0][1][0] + wC[0][0][0];
+				  wC[0][0][0] + wC[0][1][0];
 			p1 = &v->f[1];
 			*p1 = (float) tapA[2][1][o1] * wA[2][1][1] + (float) tapA[1][0][o1] * wA[1][0][1] +
 				  (float) tapA[0][0][o1] * wA[0][0][1] + (float) tapA[0][1][o1] * wA[0][1][1] +

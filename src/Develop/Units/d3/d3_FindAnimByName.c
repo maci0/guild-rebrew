@@ -41,6 +41,8 @@ char* d3_FindAnimByName(const char* name)
 
 #include <string.h>
 
+extern char* d3_AnimListTail;
+
 /* Inferred name; C-only recovery of the native morph transition builder. */
 /* ADDRESS: GOLD 0x00433f80 */
 char* d3_CreateMorphTransition(
@@ -318,8 +320,8 @@ char* d3_CreateMorphTransition(
 			*(int*) (((D3_ANIM*) animation)->frame_data + 0xdc) = *(int*) (target_frame + 0x1c);
 		}
 	}
-	((D3_ANIM*) animation)->previous = (*(char**) 0xfe75a4);
-	(*(char**) 0xfe75a4) = animation;
+	((D3_ANIM*) animation)->previous = d3_AnimListTail;
+	d3_AnimListTail = animation;
 	((D3_ANIM*) animation)->next = d3_AnimListSentinel;
 	*(char**) (((D3_ANIM*) animation)->previous + 0x160) = animation;
 	return animation;

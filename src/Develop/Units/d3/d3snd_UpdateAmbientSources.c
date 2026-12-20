@@ -169,9 +169,9 @@ void d3snd_UpdateAmbientSources(void)
 	if (!d3_GetFloorHeight(d3_CurrentFloor, center, 1, &raw_x, &raw_y, &height)) {
 		return;
 	}
-	count = 0;
-	radius = 39.37f;
 	entries[0].id = entries[0].volume = entries[0].pan = 0;
+	radius = 39.37f;
+	count = 0;
 	entries[1].id = entries[1].volume = entries[1].pan = 0;
 	D3DXMatrixTranspose((float*) matrix, (float*) (d3_ActiveCamera + 0x18c));
 	dir[1] = 0.0f;

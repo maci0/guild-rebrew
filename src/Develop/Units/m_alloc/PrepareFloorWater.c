@@ -552,7 +552,7 @@ void PrepareFloorWater(char* floor)
 				}
 				*(int*) (floor_cell_address + 0x1ac) = neighbor_or_vertex_count;
 				scan_limit_or_buffer = *(int*) (floor_cell_address + 0x1a0);
-				if (scan_limit_or_buffer != 0 && *(int*) (floor_cell_address + 0x1b0) != column_or_index_count) {
+				if (scan_limit_or_buffer != 0 && column_or_index_count != *(int*) (floor_cell_address + 0x1b0)) {
 					d3_LastReleaseRefCount =
 						(*(int(__stdcall**)(int))(*(int*) scan_limit_or_buffer + 8))(scan_limit_or_buffer);
 					*(int*) (floor_cell_address + 0x1a0) = 0;
@@ -1046,9 +1046,10 @@ void PrepareFloorWater(char* floor)
 											neighbor_or_vertex_count) == ((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8);
 					mask_or_region_value =
 						(mask_or_region_value << 1) |
-						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap +
+						(((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 ==
+						 *(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap +
 											span_end_value_or_grid_size * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-											neighbor_or_vertex_count) == ((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8);
+											neighbor_or_vertex_count));
 					switch (mask_or_region_value) {
 					case 1:
 					case 7:

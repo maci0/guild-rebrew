@@ -473,8 +473,8 @@ void d2_BuildCityScrollMap(char* town)
 	g_cur_dir = g_town_dir(town);
 	g_cur_building = CITY_WINDOW(g_town_dir(town));
 	bld_x = (int) tmp.fx - *(int*) (win + 0xc) / 2;
-	bld_y = (int) tmp.fy - *(int*) (win + 0x10) / 2;
 	bld_x = bld_x < 0 ? 0 : bld_x;
+	bld_y = (int) tmp.fy - *(int*) (win + 0x10) / 2;
 	if (CITY_MAP_WIDTH - 0x200 < bld_x) {
 		bld_x = CITY_MAP_WIDTH - 0x200;
 	}

@@ -136,10 +136,10 @@ int d3_UpdateCameraFromMouse(void)
 		}
 		if (d3_CamOrbitDragActive == 0) {
 			d3_CamOrbitDragActive = 1;
-			d3_CamOrbitAnchorX = io_PolledCursorState;
+			d3_CamOrbitStartPitchFrac = d3_CameraPitchFraction;
 			d3_CamOrbitStartHeightFrac = d3_CameraHeightFraction;
 			d3_CamOrbitAnchorY = s902;
-			d3_CamOrbitStartPitchFrac = d3_CameraPitchFraction;
+			d3_CamOrbitAnchorX = io_PolledCursorState;
 			d3_CamOrbitBaseY =
 				cam->position.y -
 				(d3_CamOrbitStartHeightFrac * (d3_CameraMaxHeight - d3_CameraMinHeight) + d3_CameraMinPitch);
