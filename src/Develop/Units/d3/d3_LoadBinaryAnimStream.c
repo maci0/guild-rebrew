@@ -83,10 +83,10 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	first_frame_override = -1;
 	last_frame_override = -1;
 	vertex_count_override = -1;
-	uv_face_count_override = -1;
+	animation = 0;
 	frameCount = 0;
 	mesh_chunk_count = 1;
-	animation = 0;
+	uv_face_count_override = -1;
 	has_uv_face_chunks = 0;
 	has_vertex_chunks = 1;
 	attachment_count = 0;

@@ -102,10 +102,10 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	first_source_entry = 0;
 	block_comment_depth = 0;
 	header_directive_count = 0;
-	label_end_or_pending_text = 0;
+	scan_index = 0x80;
 	source_file_count = 0;
 	txt_EntryCount = 0;
-	scan_index = 0x80;
+	label_end_or_pending_text = 0;
 	p = (char*) txt_TextBanks + 0x68;
 	do {
 		*(int*) p = 0;
