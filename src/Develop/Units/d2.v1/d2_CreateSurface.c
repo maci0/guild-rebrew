@@ -121,8 +121,8 @@ int d2_CreateSurface(int* src, int flags)
 			(*(int(__stdcall**)(void*, TexDesc*))(*(int*) tex[9] + 0x20))((void*) tex[9], &desc);
 			height = desc.height;
 			width = desc.width;
-			tex[2] = height;
 			tex[1] = width;
+			tex[2] = height;
 			if (desc.format == 0x16) {
 				((D2_SURFACE_RECORD*) tex)->f_14 = 0x20;
 			}
