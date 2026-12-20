@@ -6,6 +6,7 @@ extern volatile int gm_GameTicks;
 
 void d3_FreeObjectAnimation(void* object);
 int d3_StepAnimFrame(D3_ANIMATION_OPTIONS, int, int, int, int);
+void d3_BuildAnimSplineTangents(void* animation);
 
 /* Inferred name and placement; Gold also accepts object kind at +0x21c. */
 /* ADDRESS: GOLD 0x00433d70 */
@@ -94,7 +95,7 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 			animation[3] = 0;
 			animation[2] = 1;
 		}
-		((void (*)(void*)) 0x00433b50)(animation);
+		d3_BuildAnimSplineTangents(animation);
 	}
 	*(int**) (object + 0x1d0) = animation;
 	*(int*) (object + 0x40) = gm_GameTicks;
