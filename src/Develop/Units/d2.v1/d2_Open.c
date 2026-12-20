@@ -25,7 +25,7 @@ SCENE_RESOURCE* d3_CreateSceneResource(const char* name, unsigned char flag);
 #define OPEN_SCREEN_HEIGHT (*(int*) 0x1463598)
 #define OPEN_MAIN_SURFACE (*(char**) 0x6ed924)
 #define OPEN_TEMP_SURFACE (*(char**) 0x6ed92c)
-#define OPEN_FONT ((const char*) 0x5fe800)
+#define OPEN_FONT "_FONT"
 #else
 extern int d2_MainHwnd;
 extern void** d2_ZOrderStack;
@@ -130,9 +130,9 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	char c;
 
 	*(int*) 0xf8eee0 = 0;
-	OPEN_Z_ORDER = m_alloc(0xc00, (const char*) 0x5feabc);
-	d2_Controls = m_alloc(0x8c400, (const char*) 0x5feab4);
-	OPEN_RESOURCES = m_alloc(0x2a000, (const char*) 0x5feaa8);
+	OPEN_Z_ORDER = m_alloc(0xc00, "d2:zorder");
+	d2_Controls = m_alloc(0x8c400, "d2:obj");
+	OPEN_RESOURCES = m_alloc(0x2a000, "d2:fileobj");
 	*(void**) 0x6ed994 = m_alloc(0x3000, (const char*) 0x5fea94);
 	*(void**) 0x6ed998 = m_alloc(0x3000, (const char*) 0x5fea80);
 	*(void**) 0x6ed99c = m_alloc(0x3000, (const char*) 0x5fea6c);
@@ -159,7 +159,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (OPEN_RESOURCE_FILE) {
 		return 0;
 	}
-	sprintf(path, (const char*) 0x5fea48, projectName, resourceSubpath);
+	sprintf(path, "%sgfx\\%s", projectName, resourceSubpath);
 	i = 0;
 	do {
 		c = path[i];
@@ -176,14 +176,14 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	if (separator) {
 		separator[1] = 0;
 	}
-	OPEN_RESOURCE_FILE = fopen(path, (const char*) 0x5f1084);
+	OPEN_RESOURCE_FILE = fopen(path, "rb");
 	if (OPEN_RESOURCE_FILE == 0) {
 		return 0;
 	}
 	fread(&OPEN_RESOURCE_COUNT, 4, 1, OPEN_RESOURCE_FILE);
 	if (OPEN_RESOURCE_COUNT > 0x800) {
 		fclose(OPEN_RESOURCE_FILE);
-		ReportClientMessage((const char*) 0x5fea20);
+		ReportClientMessage("d2_Open:Too many Objects in GFX-File...");
 		return 0;
 	}
 	for (i = 0; i < OPEN_RESOURCE_COUNT; i++) {
@@ -253,7 +253,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	d2_SetCurrentFont(d2_FindResourceByName(OPEN_FONT));
 	*(SCENE_RESOURCE**) 0x6ed960 = d3_CreateSceneResource((const char*) 0x5fea18, 0);
 	if (*(SCENE_RESOURCE**) 0x6ed960 == 0) {
-		ReportClientMessage((const char*) 0x5fe9f0);
+		ReportClientMessage("d2_Open: Could not init transparency...");
 	}
 	*(int*) 0x5fe734 = d2_FindResourceByName((const char*) 0x5fe9e4);
 	*(int*) 0x5fe738 = d2_FindResourceByName((const char*) 0x5fe9d4);

@@ -154,21 +154,21 @@ void d2_DrawField(int idx, int surf)
 		if (flags & 4) {
 			v = f->f140 * f->f12c;
 			if (v < 1000) {
-				sprintf(buf, (char*) 0x5fe7f0, v);
+				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, (char*) 0x5fe7e8, (double) v * *(double*) 0x5eb900);
+				sprintf(buf, "%.1f kg", (double) v * *(double*) 0x5eb900);
 			}
 			else {
-				sprintf(buf, (char*) 0x5fe7e0, (double) v * *(double*) 0x5ece18);
+				sprintf(buf, "%.1f t", (double) v * *(double*) 0x5ece18);
 			}
 		}
 		else if (flags & 8) {
-			sprintf(buf2, (char*) 0x5fe7d4, f->digits);
+			sprintf(buf2, "%%0%ii Stk.", f->digits);
 			sprintf(buf, buf2, f->f140 * f->f12c);
 		}
 		else {
-			sprintf(buf, (char*) 0x5fe7d0, f->f12c);
+			sprintf(buf, "%i", f->f12c);
 		}
 		e = &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 		if (f->def == -1) {
@@ -222,7 +222,7 @@ void d2_DrawField(int idx, int surf)
 							  ? *(double*) 0x5eb8a8
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
 						 *(double*) 0x5eba38);
-					sprintf(buf3, (char*) 0x5fe7c8, width);
+					sprintf(buf3, "%i%%", width);
 					d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
 					d2_RenderWrappedText(
 						f->x,

@@ -37,14 +37,14 @@ void CloseVfsStream(void*);
 #define ANIM_PACKED_VERTICES_ALLOC_TAG str_d3_io_b_d3_LoadBinaryAnimation_tp_veranimstream_2
 #else
 #define ANIM_STR_RB str_rb
-#define ANIM_RECORD_ALLOC_TAG ((char*) 0x67ba68)
-#define ANIM_FRAME_TABLE_ALLOC_TAG ((char*) 0x67ba2c)
-#define ANIM_VERTEX_COUNT_ERROR ((char*) 0x67b9ec)
-#define ANIM_VERTEX_DELTAS_ALLOC_TAG ((char*) 0x67b9a8)
-#define ANIM_VERTEX_END_TOKEN_ERROR ((char*) 0x67b968)
-#define ANIM_UV_END_TOKEN_ERROR ((char*) 0x67b92c)
-#define ANIM_CHUNK_END_TOKEN_ERROR ((char*) 0x67b8e8)
-#define ANIM_PACKED_VERTICES_ALLOC_TAG ((char*) 0x67b8a0)
+#define ANIM_RECORD_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream)")
+#define ANIM_FRAME_TABLE_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata)")
+#define ANIM_VERTEX_COUNT_ERROR ("Inconsistent number of vertices in d3_LoadBinaryAnimStream()")
+#define ANIM_VERTEX_DELTAS_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->points)")
+#define ANIM_VERTEX_END_TOKEN_ERROR ("Expected EXP_DONE in d3_LoadBinaryAnimStream(): ReadVertices")
+#define ANIM_UV_END_TOKEN_ERROR ("Expected EXP_DONE in d3_LoadBinaryAnimStream(): ReadUVFaces")
+#define ANIM_CHUNK_END_TOKEN_ERROR ("Expected EXP_EOCHUNK in d3_LoadBinaryAnimStream(): EndOfFrameLoop")
+#define ANIM_PACKED_VERTICES_ALLOC_TAG ("d3_io_b:d3_LoadBinaryAnimation(tp_veranimstream->framedata->wpoints)")
 #endif
 
 /* Chunked binary animation-stream loader.  The returned record is 0x16c

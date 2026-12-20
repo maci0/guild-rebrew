@@ -9,5 +9,5 @@ void cut_SetCutsceneRandSeed(int a)
 {
 	char buf[0x40];
 	*(int*) &cut_RandomSeed = a;
-	sprintf(buf, (const char*) 0x60e9ec, a);
+	sprintf(buf, "cut_randseed: %i", a);
 }

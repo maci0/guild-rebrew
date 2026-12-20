@@ -449,7 +449,7 @@ int hst_ParseText_Fake_2nd_Pass(int outRef, int id)
 	}
 	if (in_label != 0 && dashes < 2) {
 	syntax_error:
-		sprintf(msg, (char*) 0x601e78, id - *(int*) 0x601038 - 1, label);
+		sprintf(msg, "hst_ParseText_Fake_2nd_Pass() failed: Syntax Error in Label %i < %s >", id - *(int*) 0x601038 - 1, label);
 		return 0;
 	}
 	if (in_label == 1 && dashes == 2) {

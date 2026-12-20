@@ -161,25 +161,25 @@ int d2_RunNetLobbySetup(void)
 	GetPrivateProfileStringA(
 		(char*) ADDR_6A1E4C,
 		(char*) ADDR_6A1E54,
-		(char*) 0x6a401c,
+		"Vorname",
 		(char*) 0x779c72,
 		0x20,
 		(char*) ADDR_7E22C0
 	);
 	GetPrivateProfileStringA(
 		(char*) ADDR_6A1E4C,
-		(char*) 0x6a1e3c,
-		(char*) 0x6a4010,
+		"Familienname",
+		"Nachname",
 		(char*) 0x779c82,
 		0x20,
 		(char*) ADDR_7E22C0
 	);
-	*(int*) 0x779c6c = GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) 0x6a4008, 0, (char*) ADDR_7E22C0);
-	*(unsigned char*) 0x779c70 = GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) 0x6a3ffc, 0, (char*) ADDR_7E22C0);
+	*(int*) 0x779c6c = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Wappen", 0, (char*) ADDR_7E22C0);
+	*(unsigned char*) 0x779c70 = GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Geschlecht", 0, (char*) ADDR_7E22C0);
 	*(unsigned char*) 0x779c71 =
 		GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, 0, (char*) ADDR_7E22C0);
 	*(unsigned char*) ADDR_779C6B =
-		GetPrivateProfileIntA((char*) ADDR_6A1E4C, (char*) 0x6a9bb0, 0, (char*) ADDR_7E22C0);
+		GetPrivateProfileIntA((char*) ADDR_6A1E4C, "Beruf", 0, (char*) ADDR_7E22C0);
 	d = gm_MapEntityStatRange(*(unsigned char*) ADDR_779C6B);
 	*(unsigned char*) ADDR_779C6B = gm_GetRangeStatId(d, 1);
 
@@ -237,7 +237,7 @@ int d2_RunNetLobbySetup(void)
 		return 0;
 	}
 
-	d2_NetLobbyForm = d2_LoadForm(0x3c, 0, (char*) 0x6a9ba0);
+	d2_NetLobbyForm = d2_LoadForm(0x3c, 0, "menu\\netlobby");
 	d2_CenterDialogWindows(d2_NetLobbyForm);
 	d2_InitNetLobbyScrollbar();
 	d2_InitNetLobbyButtons();
@@ -399,15 +399,15 @@ int d2_RunNetLobbySetup(void)
 	strcpy((char*) ADDR_7E240A, (d2_LobbyLocalPlayerEntry + 0x22));
 	strcpy((char*) ADDR_7E23EA, (d2_LobbyLocalPlayerEntry + 0x12));
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A1E54, (char*) ADDR_7E23EA, (char*) ADDR_7E22C0);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) 0x6a1e3c, (char*) ADDR_7E240A, (char*) ADDR_7E22C0);
+	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Familienname", (char*) ADDR_7E240A, (char*) ADDR_7E22C0);
 	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e4);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) 0x6a4008, profileText, (char*) ADDR_7E22C0);
+	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Wappen", profileText, (char*) ADDR_7E22C0);
 	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e8 & 0xff);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) 0x6a3ffc, profileText, (char*) ADDR_7E22C0);
+	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Geschlecht", profileText, (char*) ADDR_7E22C0);
 	sprintf(profileText, (char*) ADDR_6A81D8, *(int*) 0x7e23e8 >> 8 & 0xff);
 	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) ADDR_6A3FF4, profileText, (char*) ADDR_7E22C0);
 	sprintf(profileText, (char*) ADDR_6A81D8, *(unsigned char*) 0x7e23e3);
-	WritePrivateProfileStringA((char*) ADDR_6A1E4C, (char*) 0x6a9bb0, profileText, (char*) ADDR_7E22C0);
+	WritePrivateProfileStringA((char*) ADDR_6A1E4C, "Beruf", profileText, (char*) ADDR_7E22C0);
 	d2_ClearBackdropResource();
 	return ret;
 }

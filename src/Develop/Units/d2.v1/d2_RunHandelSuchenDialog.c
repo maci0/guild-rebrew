@@ -128,7 +128,7 @@ void d2_RunHandelSuchenDialog(int gebaeude, int a1)
 		} while (i < 3);
 		h = (int) he_fn_Handlung();
 	}
-	total = d2_LoadForm(0, 0, (char*) 0x62a634);
+	total = d2_LoadForm(0, 0, "HANDEL\\HANDEL_SUCHEN");
 	d2_CenterTopLevelWindows(total);
 	d2_SetForm(total, 0);
 	d2_DrawWindowFrame(d2_CurrentWindowId, 0x70f, 0x741);

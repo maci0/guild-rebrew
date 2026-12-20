@@ -373,9 +373,9 @@ void d2_ShowHistoryScrollDialog(int arg)
 		q = (int*) (0xf8f384 + w * 0x3c4);
 		*q = 0x18;
 		d2_SetForm(h, 1);
-		io_AppendText((char*) 0x601f5c, text);
+		io_AppendText("$C%s", text);
 		d2_SetForm(h, 3);
-		io_AppendText((char*) 0x601f50, name);
+		io_AppendText("$C$Z$[%s$]", name);
 		d2_DialogButtonAction = -1;
 		do {
 			d2_UpdateScrollPerga();
@@ -481,14 +481,14 @@ void d2_ShowHistoryScrollDialog(int arg)
 					d2_AddWindowScrollButtons(-1, -1, d2_CurrentWindowId, w, 0x767);
 					*q = 0x18;
 					d2_SetForm(h, 1);
-					io_AppendText((char*) 0x601f5c, text);
+					io_AppendText("$C%s", text);
 					{
 						extern char* d2_CurrentWindow;
 						*(int*) (d2_CurrentWindow + 0x248) = 0;
 						*(unsigned char*) (d2_CurrentWindow + 0x260) = 2;
 					}
 					d2_SetForm(h, 3);
-					io_AppendText((char*) 0x601f50, name);
+					io_AppendText("$C$Z$[%s$]", name);
 				}
 			}
 		} while (main_RunFrameLoop((int) d2_ShowHistoryScrollDialog, 0x66087) != 0);

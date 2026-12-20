@@ -86,7 +86,7 @@ int d3_BindShadowMapTexture(Tex* t, int* owner, char flag, unsigned int id, int 
 		c.a = 0x7f;
 #endif
 #if defined(REBREW_GOLD)
-		t->h = d3_CreateSceneTexture((char*) 0x5fcdec, id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
+		t->h = d3_CreateSceneTexture("*shadow", id, 1, *(int*) &c, 0, 0, 2, 0x5ebbe0, flag);
 #else
 		t->h =
 			d3_CreateTexture(str_shadow_star, id, d3_ShadowTextureFormat, d3_ShadowFormatSupported != 0, c, 0, 0, flag);

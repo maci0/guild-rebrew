@@ -99,7 +99,7 @@ int d2_CreateValueGauge(int x, int y, int barLength, int value, int maxValue, in
 	desc[2] = surfH * 3;
 	*(void**) ((char*) &d2_Controls[id] + 0x98) = gfx_CreateSurface(desc, 0xb);
 	if (*(void**) ((char*) &d2_Controls[id] + 0x98) == 0) {
-		ReportClientMessage((char*) 0x5fe83c);
+		ReportClientMessage("d2_OpenSlider:Could not create surface...");
 		return -1;
 	}
 	res = d2_GetResourceData(resourceId);

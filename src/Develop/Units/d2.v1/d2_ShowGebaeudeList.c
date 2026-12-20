@@ -39,7 +39,7 @@ void d2_ShowGebaeudeList(void)
 	int j;
 
 	table = (char*) &((ENTITY_RECORD*) gm_EntitySlotTable)[gm_LocalPlayerSlot];
-	obj = d2_LoadForm(0, 0, (char*) 0x6ac94c);
+	obj = d2_LoadForm(0, 0, "panel\\geb_liste");
 	d2_CenterDialogWindows(obj);
 	d2_SetForm(obj, 0);
 	d2_InitWindowBounds(d2_CurrentWindowId);

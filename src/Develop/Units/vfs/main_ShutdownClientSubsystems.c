@@ -231,9 +231,9 @@ int main_InitGraphicsAndUi(int mode)
 		*(int*) 0x5f8330 = width;
 		*(int*) 0x5f8334 = height;
 		*(char*) 0x5f8338 = selected;
-		sprintf(d2_FormsPath, (char*) 0x6249fc);
+		sprintf(d2_FormsPath, "forms\\");
 		((void (*)(void)) 0x5d5d90)();
-		sprintf(text, (char*) 0x6249e8, main_IniLanguage);
+		sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
 		if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {
 			goto fail;
 		}
