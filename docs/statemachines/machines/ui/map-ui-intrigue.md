@@ -137,7 +137,7 @@ stateDiagram-v2
 | `d2_RunAction0x35Dialog` | C source | RELOC | GOLDTL `0x005c0d90` | [`d2_RunAction0x35Dialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunAction0x35Dialog.c) |
 | `d2_RunGegenspionageDialog` | C source | RELOC | GOLDTL `0x005d7640` | [`d2_RunGegenspionageDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunGegenspionageDialog.c) |
 | `d2_OpenVerhoerDialog` | C source | RELOC | GOLDTL `0x005db460` | [`d2_OpenVerhoerDialog.c`](../../../../src/Develop/Units/d2.v1/d2_OpenVerhoerDialog.c) |
-| `d2_RunBlutracheDialog` | native disassembly | RELOC | GOLDTL `0x005e5a50` | [`d2_RunBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c) |
+| `d2_RunBlutracheDialog` | C source | RELOC | GOLDTL `0x005e5a50` | [`d2_RunBlutracheDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunBlutracheDialog.c) |
 
 ## Sub-machines
 

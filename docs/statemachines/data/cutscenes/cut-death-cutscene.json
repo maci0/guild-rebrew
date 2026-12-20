@@ -12,7 +12,7 @@
       "function": "cut_PlayDeathCutscene",
       "module": "GOLDTL",
       "va": "0x004e2b70",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

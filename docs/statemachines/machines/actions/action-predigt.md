@@ -118,7 +118,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunPredigt` | native disassembly | RELOC | GOLDTL `0x0054a6a0` | [`he_RunPredigt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPredigt.c) |
+| `he_RunPredigt` | C source | RELOC | GOLDTL `0x0054a6a0` | [`he_RunPredigt.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunPredigt.c) |
 | `he_AllocPredigt` | C source | RELOC | GOLDTL `0x0054a5a0` | [`he_AllocPredigt.c`](../../../../src/Develop/DieGildeAddOn/game/he_AllocPredigt.c) |
 
 ## Notes

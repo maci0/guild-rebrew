@@ -12,7 +12,7 @@
       "function": "d2_ShowSupermap",
       "module": "GOLDTL",
       "va": "0x005b5290",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

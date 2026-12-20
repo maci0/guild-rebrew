@@ -12,7 +12,7 @@
       "function": "d2_ShowGesetzDialog",
       "module": "GOLDTL",
       "va": "0x005d6540",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

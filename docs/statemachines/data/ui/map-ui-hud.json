@@ -91,7 +91,7 @@
       "function": "d2_UpdateActiveItemSlots",
       "module": "GOLDTL",
       "va": "0x005c5e70",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c",

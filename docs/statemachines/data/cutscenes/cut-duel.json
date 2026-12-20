@@ -12,7 +12,7 @@
       "function": "cut_MainDuell",
       "module": "GOLDTL",
       "va": "0x004e0620",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c",

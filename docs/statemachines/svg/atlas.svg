@@ -13,7 +13,7 @@
 <rect x="205.4" y="180" width="5.4" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 7</title></rect>
 <rect x="212.3" y="180" width="24.2" height="8" rx="2" fill="#7fa2ff"><title>lifecycle: 26</title></rect>
 <rect x="238.0" y="180" width="1.0" height="8" rx="2" fill="#98a2c6"><title>flags: 2</title></rect>
-<text class="s" x="46" y="204">56 with native evidence</text>
+<text class="s" x="46" y="204">54 with native evidence</text>
 <rect x="268" y="118" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="282" y="144">ai</text>
 <text class="n" x="476" y="147" text-anchor="end">152</text>
@@ -32,7 +32,7 @@
 <rect x="586.2" y="180" width="24.7" height="8" rx="2" fill="#f0d48a"><title>sequence: 5</title></rect>
 <rect x="612.4" y="180" width="56.2" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 11</title></rect>
 <rect x="670.1" y="180" width="40.4" height="8" rx="2" fill="#7fa2ff"><title>lifecycle: 8</title></rect>
-<text class="s" x="518" y="204">16 with native evidence</text>
+<text class="s" x="518" y="204">14 with native evidence</text>
 <rect x="740" y="118" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="754" y="144">audio</text>
 <text class="n" x="948" y="147" text-anchor="end">20</text>
@@ -84,7 +84,7 @@
 <rect x="923.2" y="290" width="6.8" height="8" rx="2" fill="#7fa2ff"><title>lifecycle: 2</title></rect>
 <rect x="931.5" y="290" width="6.8" height="8" rx="2" fill="#c58cff"><title>protocol: 2</title></rect>
 <rect x="939.7" y="290" width="6.8" height="8" rx="2" fill="#98a2c6"><title>flags: 2</title></rect>
-<text class="s" x="754" y="314">12 with native evidence</text>
+<text class="s" x="754" y="314">10 with native evidence</text>
 <rect x="32" y="338" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="46" y="364">engine3d</text>
 <text class="n" x="240" y="367" text-anchor="end">160</text>
@@ -135,7 +135,7 @@
 <rect x="175.3" y="510" width="14.7" height="8" rx="2" fill="#3fbf68"><title>dispatcher: 1</title></rect>
 <rect x="191.5" y="510" width="30.8" height="8" rx="2" fill="#c58cff"><title>protocol: 2</title></rect>
 <rect x="223.8" y="510" width="14.7" height="8" rx="2" fill="#98a2c6"><title>flags: 1</title></rect>
-<text class="s" x="46" y="534">2 with native evidence</text>
+<text class="s" x="46" y="534">1 with native evidence</text>
 <rect x="268" y="448" width="222" height="96" rx="8" fill="#121c46" stroke="#5a669a" stroke-width="1"/>
 <text class="h" x="282" y="474">lobby</text>
 <text class="n" x="476" y="477" text-anchor="end">12</text>
@@ -205,7 +205,7 @@
 <rect x="918.1" y="620" width="23.1" height="8" rx="2" fill="#7fa2ff"><title>lifecycle: 56</title></rect>
 <rect x="942.7" y="620" width="1.0" height="8" rx="2" fill="#c58cff"><title>protocol: 2</title></rect>
 <rect x="943.6" y="620" width="2.9" height="8" rx="2" fill="#98a2c6"><title>flags: 10</title></rect>
-<text class="s" x="754" y="644">126 with native evidence</text>
+<text class="s" x="754" y="644">115 with native evidence</text>
 <rect x="32" y="684" width="10" height="10" rx="2" fill="#e3b44b"/><text class="s" x="47" y="693">fsm</text>
 <rect x="136" y="684" width="10" height="10" rx="2" fill="#f0d48a"/><text class="s" x="151" y="693">sequence</text>
 <rect x="240" y="684" width="10" height="10" rx="2" fill="#3fbf68"/><text class="s" x="255" y="693">dispatcher</text>

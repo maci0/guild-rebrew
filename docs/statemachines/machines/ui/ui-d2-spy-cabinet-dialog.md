@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunSpyCabinetDialog` | native disassembly | RELOC | GOLDTL `0x0058a250` | [`d2_RunSpyCabinetDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSpyCabinetDialog.c) |
+| `d2_RunSpyCabinetDialog` | C source | RELOC | GOLDTL `0x0058a250` | [`d2_RunSpyCabinetDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunSpyCabinetDialog.c) |
 
 ## Notes
 

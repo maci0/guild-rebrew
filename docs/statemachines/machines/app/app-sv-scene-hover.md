@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `sv_UpdateSceneHover` | native disassembly | RELOC | GOLDTL `0x0052fde0` | [`sv_UpdateSceneHover.c`](../../../../src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c) |
+| `sv_UpdateSceneHover` | C source | RELOC | GOLDTL `0x0052fde0` | [`sv_UpdateSceneHover.c`](../../../../src/Develop/DieGildeAddOn/game/sv_UpdateSceneHover.c) |
 
 ## Sub-machines
 

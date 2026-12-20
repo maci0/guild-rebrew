@@ -47,14 +47,14 @@
       "function": "cut_PlayDeathCutscene",
       "module": "GOLDTL",
       "va": "0x004e2b70",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_MainDuell.c",
       "function": "cut_MainDuell",
       "module": "GOLDTL",
       "va": "0x004e0620",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c",

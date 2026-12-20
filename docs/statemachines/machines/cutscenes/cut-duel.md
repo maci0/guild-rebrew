@@ -119,7 +119,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cut_MainDuell` | native disassembly | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
+| `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
 | `cut_SelectDuellResponse` | C source | RELOC | GOLDTL `0x004e1890` | [`cut_SelectDuellResponse.c`](../../../../src/Develop/DieGildeAddOn/game/cut_SelectDuellResponse.c) |
 
 ## Sub-machines

@@ -12,7 +12,8 @@
       "function": "d2_ShowWirtshausDialog",
       "module": "GOLDTL",
       "va": "0x005a1430",
-      "basis": "native"
+      "basis": "source",
+      "file": "src/Develop/Units/d2.v1/d2_ShowWirtshausDialog.c"
     },
     {
       "function": "gm_KillAllSpieler",

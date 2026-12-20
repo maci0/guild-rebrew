@@ -13,7 +13,7 @@
       "function": "he_RunPredigt",
       "module": "GOLDTL",
       "va": "0x0054a6a0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/he_AllocPredigt.c",

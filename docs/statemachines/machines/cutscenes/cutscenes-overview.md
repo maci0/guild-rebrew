@@ -110,8 +110,8 @@ stateDiagram-v2
 | `cut_RunCombatCutscene` | C source | RELOC | GOLDTL `0x004d77e0` | [`cut_RunCombatCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunCombatCutscene.c) |
 | `cut_RunProzess` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004dcf50` | [`cut_RunProzess.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunProzess.c) |
 | `cut_UpdateCutscenes` | C source | RELOC | GOLDTL `0x004e6650` | [`cut_UpdateCutscenes.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateCutscenes.c) |
-| `cut_PlayDeathCutscene` | native disassembly | RELOC | GOLDTL `0x004e2b70` | [`cut_PlayDeathCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c) |
-| `cut_MainDuell` | native disassembly | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
+| `cut_PlayDeathCutscene` | C source | RELOC | GOLDTL `0x004e2b70` | [`cut_PlayDeathCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PlayDeathCutscene.c) |
+| `cut_MainDuell` | C source | RELOC | GOLDTL `0x004e0620` | [`cut_MainDuell.c`](../../../../src/Develop/DieGildeAddOn/game/cut_MainDuell.c) |
 | `cut_PlayHinrichtung` | C source | RELOC | GOLDTL `0x004e1b00` | [`cut_PlayHinrichtung.c`](../../../../src/Develop/DieGildeAddOn/game/cut_PlayHinrichtung.c) |
 | `cut_RunTobyCutscene` | C source | RELOC | GOLDTL `0x004e1920` | [`cut_RunTobyCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunTobyCutscene.c) |
 

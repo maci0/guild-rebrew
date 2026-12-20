@@ -13,7 +13,7 @@
       "function": "he_RunHauchDesVerfalls",
       "module": "GOLDTL",
       "va": "0x00578a10",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c",

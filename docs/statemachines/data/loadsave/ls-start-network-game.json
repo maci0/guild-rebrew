@@ -20,8 +20,8 @@
       "function": "ls_StartNetworkGame",
       "module": "GOLDTL",
       "va": "0x005145a0",
-      "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "basis": "source",
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/sv_WaitForNetworkSync.c",

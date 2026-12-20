@@ -62,7 +62,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowSupermap` | native disassembly | RELOC | GOLDTL `0x005b5290` | [`d2_ShowSupermap.c`](../../../../src/Develop/Units/d2.v1/d2_ShowSupermap.c) |
+| `d2_ShowSupermap` | C source | RELOC | GOLDTL `0x005b5290` | [`d2_ShowSupermap.c`](../../../../src/Develop/Units/d2.v1/d2_ShowSupermap.c) |
 
 ## Notes
 

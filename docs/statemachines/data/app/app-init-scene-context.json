@@ -20,8 +20,8 @@
       "function": "init_LoadObjektScene",
       "module": "GOLDTL",
       "va": "0x00510c90",
-      "basis": "native",
-      "status": "NEAR_MATCHING"
+      "basis": "source",
+      "status": "RELOC"
     }
   ],
   "variables": [

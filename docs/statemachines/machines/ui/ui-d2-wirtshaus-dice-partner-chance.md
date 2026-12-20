@@ -85,7 +85,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_ShowWirtshausDialog` | native disassembly | RELOC | GOLDTL `0x005a1430` |  |
+| `d2_ShowWirtshausDialog` | C source | RELOC | GOLDTL `0x005a1430` | [`d2_ShowWirtshausDialog.c`](../../../../src/Develop/Units/d2.v1/d2_ShowWirtshausDialog.c) |
 | `gm_KillAllSpieler` | C source | RELOC | GOLDTL `0x00506cd0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocClientSpieler` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050a7e0` |  |
 | `ls_LoadDynamicEntities` | C source | RELOC | GOLDTL `0x00522ac0` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |

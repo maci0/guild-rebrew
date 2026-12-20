@@ -13,8 +13,8 @@
       "file": "src/Develop/Units/d2.v1/d2_RunPlayerStammtischDialog.c",
       "module": "GOLDTL",
       "va": "0x005a2080",
-      "status": "NEAR_MATCHING",
-      "basis": "native"
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [
