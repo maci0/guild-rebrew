@@ -100,8 +100,8 @@ void d3_RebuildSkyDomeMesh(int self)
 				ind[2] = (short) (c + 8 + r * 8);
 				ind[3] = (short) (c + 1 + r * 8);
 				ind[4] = (short) (c + 9 + r * 8);
-				ind[5] = (short) (c + 8 + r * 8);
 				count += 6;
+				ind[5] = (short) (c + 8 + r * 8);
 				ind += 6;
 			}
 		}

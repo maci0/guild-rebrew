@@ -36,8 +36,8 @@ int d3_CreateSceneTexture(
 		n = 4;
 		memset((void*) outIdx, 0, n);
 		strncpy((char*) p, name, 0x3f);
-		p[0x1d] = texSize;
 		p[0x1e] = texSize;
+		p[0x1d] = texSize;
 		p[0x1b] = colorKey;
 		p[0x13] = (texSize * texSize - 1) | (texSize - 1);
 		d = ((unsigned char*) p)[0x6a];

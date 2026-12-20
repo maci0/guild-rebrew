@@ -254,8 +254,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 						output[-2] = (unsigned char) (left_r + xr / width);
 						output[-1] = (unsigned char) (left_g + xg / width);
 						output[0] = (unsigned char) (left_b + xb / width);
-						output += 3;
 						xr += dxr;
+						output += 3;
 						xg += dxg;
 						xb += dxb;
 						x--;
