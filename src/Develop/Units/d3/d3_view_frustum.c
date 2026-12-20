@@ -158,10 +158,10 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 8; i != 0; --i) {
-		f.b = (q[0] * d3_FrustumPlanes[2] + q[-1] * d3_FrustumPlanes[1] + q[-2] * d3_FrustumPlanes[0] <
+		f.b = (q[0] * d3_FrustumPlanes[2] + q[-2] * d3_FrustumPlanes[0] + q[-1] * d3_FrustumPlanes[1] <
 			   d3_FrustumPlanes[3]) &
 			  1;
-		f.s.b1 = q[0] * d3_FrustumPlanes[6] + q[-1] * d3_FrustumPlanes[5] + q[-2] * d3_FrustumPlanes[4] <
+		f.s.b1 = q[0] * d3_FrustumPlanes[6] + q[-2] * d3_FrustumPlanes[4] + q[-1] * d3_FrustumPlanes[5] <
 				 d3_FrustumPlanes[7];
 		f.s.b2 = q[0] * d3_FrustumPlanes[10] + q[-1] * d3_FrustumPlanes[9] + q[-2] * d3_FrustumPlanes[8] <
 				 d3_FrustumPlanes[11];

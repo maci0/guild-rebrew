@@ -64,9 +64,9 @@ void d3_RebuildSkyDomeMesh(int self)
 	br[2] = c970[0] * m[2] + c970[1] * m[6] + c970[2] * m[10];
 	ar[0] = c960[0] * m[0] + c960[1] * m[4] + c960[2] * m[8];
 	ar[1] = c960[0] * m[1] + c960[1] * m[5] + c960[2] * m[9];
-	ar[2] = c960[0] * m[2] + c960[1] * m[6] + c960[2] * m[10];
-	vp = (float*) (p + 0x604);
 	cell = p + 0x17;
+	vp = (float*) (p + 0x604);
+	ar[2] = c960[0] * m[2] + c960[1] * m[6] + c960[2] * m[10];
 	for (r = 0; r < 6; r++) {
 		u = (float) r * 0.2f;
 		d3_LerpVec3(dr, br, u, o1);
