@@ -86,10 +86,10 @@ char* d3_LoadBinaryAnimStream(char* path, char* name, char loop)
 	animation = 0;
 	frameCount = 0;
 	mesh_chunk_count = 1;
-	uv_face_count_override = -1;
+	attachment_count = 0;
 	has_uv_face_chunks = 0;
 	has_vertex_chunks = 1;
-	attachment_count = 0;
+	uv_face_count_override = -1;
 	stream = vfs_Tfopen(path, ANIM_STR_RB, vfs_RootDir);
 	saved_stream_handle = (int) stream;
 	if (stream != 0) {

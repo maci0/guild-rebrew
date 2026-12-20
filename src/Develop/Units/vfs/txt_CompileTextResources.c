@@ -98,11 +98,11 @@ int txt_CompileTextResources(char* definitionPath, char* writeHeader)
 	indentation_limits[7] = 0x8c;
 	indentation_limits[8] = 0xa0;
 	indentation_limits[9] = 0xb4;
-	label_count = 0;
+	scan_index = 0x80;
 	first_source_entry = 0;
 	block_comment_depth = 0;
 	header_directive_count = 0;
-	scan_index = 0x80;
+	label_count = 0;
 	source_file_count = 0;
 	txt_EntryCount = 0;
 	label_end_or_pending_text = 0;

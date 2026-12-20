@@ -131,8 +131,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 			vert = (float*) mesh[0] + 12;
 			for (j = 0; j < mesh[2]; j++, vert += 20) {
 				normSrc = *(float**) (vert + 6);
-				vec[0] = normSrc[0];
 				vec[1] = normSrc[1];
+				vec[0] = normSrc[0];
 				vec[2] = normSrc[2];
 				vec[1] = (vec[1] - minY) * invScale;
 				delta[0] = mat[0] * vec[0] + mat[4] * vec[1] + mat[8] * vec[2];

@@ -91,8 +91,8 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 			*(int*) (d2_Controls + scale + 0x1d0) = 0;
 		}
 		else {
-			*(int*) (d2_Controls + scale + 0x5c) = 1;
 			*(int*) (d2_Controls + scale + 0x1d0) = 3;
+			*(int*) (d2_Controls + scale + 0x5c) = 1;
 		}
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = 1;

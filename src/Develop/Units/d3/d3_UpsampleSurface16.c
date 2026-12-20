@@ -223,8 +223,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 				goto L_503;
 			}
 			drr = dr - br;
-			drb = db - bb;
 			drg = dg - bg;
+			drb = db - bb;
 			rb = 0;
 			rg = 0;
 			dlb = cb - ab;
@@ -444,8 +444,8 @@ L_495:
 		goto L_330;
 	}
 L_503:
-	first_x = end_x;
 	column++;
+	first_x = end_x;
 	if (column < source[3]) {
 		goto L_d6;
 	}

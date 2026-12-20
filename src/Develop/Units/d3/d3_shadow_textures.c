@@ -139,6 +139,12 @@ int d3_AcquireCachedShadowTexture(int a, char b, unsigned int key, unsigned int 
 void* m_alloc(int, int);
 void d3s_CreateCache(int, int);
 
+extern char d3_ShadowFormatFlag;
+extern unsigned char d3_ShadowMapEnabled;
+extern unsigned int d3_ShadowMaxTextureSize;
+extern int d3_ShadowSupermapDepth;
+extern unsigned int d3_ShadowTextureSize;
+
 /* ADDRESS: GOLD 0x0045ad70 */
 void d3_InitShadowSystem(
 	unsigned int minSize,
@@ -156,22 +162,22 @@ void d3_InitShadowSystem(
 	if (maxSize_local >= *(unsigned int*) 0xfe7998) {
 		maxSize_local = *(unsigned int*) 0xfe7998;
 	}
-	*(unsigned int*) 0xfb91dc = maxSize_local;
-	*(unsigned int*) 0xfb9260 = minSize;
+	d3_ShadowMaxTextureSize = maxSize_local;
+	d3_ShadowTextureSize = minSize;
 	if (minSize >= maxSize_local) {
-		*(unsigned int*) 0xfb9260 = maxSize_local;
+		d3_ShadowTextureSize = maxSize_local;
 	}
 	*(unsigned int*) 0x633dc8 = gridSize;
 	{
 		cells = gridSize * gridSize;
 		*(unsigned int*) 0x633dc4 = cells;
 	}
-	*(int*) 0x633dcc = gridParam;
+	d3_ShadowSupermapDepth = gridParam;
 	*(void**) 0xfb9218 = m_alloc((cells * 48), 0x5fce14);
 	*(int*) 0xfb925c = 0;
 	*(void**) 0xfb9258 = m_alloc(((*(unsigned int*) 0x633dc4 >> 4) * 600), 0x5fcdf4);
 	*(unsigned char*) 0xfb91f0 = 1;
-	*(unsigned char*) 0xfb91d8 = 1;
+	d3_ShadowMapEnabled = 1;
 	*(int*) 0xfb9220 = 0;
 	*(float*) &d3_RasterHeightParam = 0.0f;
 	*(float*) 0xfb9204 = 1.0f;
@@ -185,7 +191,7 @@ void d3_InitShadowSystem(
 	*(float*) 0xfb924c = 0.0f;
 	*(float*) 0xfb9250 = 0.0f;
 	*(float*) 0xfb9254 = 0.0f;
-	*(char*) 0xfb921c = flag;
+	d3_ShadowFormatFlag = flag;
 	d3s_CreateCache(cacheCount, cacheAge);
 	*(int*) 0xfb91e0 = 0;
 	*(int*) 0xfb9264 = 0;
@@ -548,8 +554,8 @@ char d3_BuildShadowGridMesh(
 					uvOut[2] = curU + uv[1];
 					uvOut[3] = curV + uv[3];
 					uvOut[4] = curU;
-					uvOut[5] = curV + uv[3];
 					(*(int*) 0xfb925c)++;
+					uvOut[5] = curV + uv[3];
 					outMesh[3]++;
 					curU += uv[1];
 					cVert0 += 0x50;
@@ -641,8 +647,8 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		if (y1 >= gridW) {
 			y1 = gridW - 1;
 		}
-		dy = y1 - y0;
 		dx = x1 - x0;
+		dy = y1 - y0;
 		cells = *(unsigned int*) 0x633dc4;
 		dy2 = dy + dy;
 		if ((unsigned int) (dy2 * dx + *(int*) (drawData + 0xc)) >= cells + cells) {
