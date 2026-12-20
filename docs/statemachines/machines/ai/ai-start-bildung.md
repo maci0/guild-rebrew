@@ -114,7 +114,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ai_StartBildung` | native disassembly | NEAR_MATCHING | GOLDTL `0x00495a80` | [`ai_StartBildung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildung.c) |
+| `ai_StartBildung` | C source | RELOC | GOLDTL `0x00495a80` | [`ai_StartBildung.c`](../../../../src/Develop/DieGildeAddOn/game/ai_StartBildung.c) |
 
 ## Notes
 

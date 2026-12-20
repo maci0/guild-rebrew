@@ -34,7 +34,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_RollWirtshausDice.c",
       "module": "GOLDTL",
       "va": "0x004929e0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "function": "ai_UpdateEntityDrives",

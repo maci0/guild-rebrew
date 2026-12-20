@@ -19,7 +19,7 @@
       "function": "sb_InitializeVoicePlayback",
       "module": "GOLD",
       "va": "0x00427110",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

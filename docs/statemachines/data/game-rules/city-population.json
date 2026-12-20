@@ -27,7 +27,7 @@
       "file": "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c",
       "module": "GOLDTL",
       "va": "0x004fb390",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "function": "gm_UpdateCityEconomyStats",

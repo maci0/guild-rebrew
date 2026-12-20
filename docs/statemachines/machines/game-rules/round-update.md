@@ -138,7 +138,7 @@ stateDiagram-v2
 | `gm_RunRoundUpdate` | C source | RELOC | GOLDTL `0x00543080` | [`gm_RunRoundUpdate.c`](../../../../src/Develop/DieGildeAddOn/game/gm_RunRoundUpdate.c) |
 | `gm_UpdateOwnerBuildings` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005422c0` | [`gm_UpdateOwnerBuildings.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateOwnerBuildings.c) |
 | `gm_UpdateActiveEntities` | native disassembly | NEAR_MATCHING | GOLDTL `0x004ff0f0` | [`gm_UpdateActiveEntities.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateActiveEntities.c) |
-| `gm_UpdateEconomyStats` | native disassembly | NEAR_MATCHING | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
+| `gm_UpdateEconomyStats` | C source | RELOC | GOLDTL `0x004fb390` | [`gm_UpdateEconomyStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c) |
 | `gm_UpdateBuildingSubsidies` | C source | RELOC | GOLDTL `0x004fcc20` | [`gm_UpdateBuildingSubsidies.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingSubsidies.c) |
 | `gm_UpdateBuildingGridStats` | C source | RELOC | GOLDTL `0x004fa750` | [`gm_UpdateBuildingGridStats.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateBuildingGridStats.c) |
 | `gm_UpdateAllTownSeasonPrices` | C source | RELOC | GOLDTL `0x005016c0` | [`gm_UpdateAllTownSeasonPrices.c`](../../../../src/Develop/DieGildeAddOn/game/gm_UpdateAllTownSeasonPrices.c) |

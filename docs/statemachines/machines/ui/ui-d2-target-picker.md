@@ -88,7 +88,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenTargetPicker` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005cd440` | [`d2_OpenTargetPicker.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTargetPicker.c) |
+| `d2_OpenTargetPicker` | C source | RELOC | GOLDTL `0x005cd440` | [`d2_OpenTargetPicker.c`](../../../../src/Develop/Units/d2.v1/d2_OpenTargetPicker.c) |
 
 ## Notes
 

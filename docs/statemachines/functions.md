@@ -133,8 +133,8 @@ Game functions cited as the source of a machine.
 | `ai_RebalanceCityStock` | [Lager Meister city stock rebalance](machines/ai/ai-rebalance-city-stock.md) | native | NEAR_MATCHING |
 | `ai_RebalanceCityStock` | [Trade message gate and per tick counter](machines/ai/ai-meister-trade-dispatch-counter.md) | native | NEAR_MATCHING |
 | `ai_RequestAusbauUpgrade` | [Meister requests a capacity upgrade (Ausbau)](machines/ai/ai-ausbau-upgrade-request.md) | source | RELOC |
-| `ai_RollWirtshausDice` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | native | SIZE_MISMATCH |
-| `ai_RollWirtshausDice` | [Computer players overview](machines/ai/ai-overview.md) | native | SIZE_MISMATCH |
+| `ai_RollWirtshausDice` | [AI dice roll in the Wirtshaus dice game](machines/ai/ai-wirtshaus-dice.md) | source | RELOC |
+| `ai_RollWirtshausDice` | [Computer players overview](machines/ai/ai-overview.md) | source | RELOC |
 | `ai_RunAblassKaufen` | [Run: Ablass kaufen (buy indulgence, confess)](machines/ai/ai-run-ablass-kaufen.md) | source | RELOC |
 | `ai_RunAlchemistryItems` | [Run: alchemy items (buy or use)](machines/ai/ai-run-alchemistry-items.md) | source | RELOC |
 | `ai_RunAmtsbewerbung` | [Run: Amtsbewerbung (apply for office)](machines/ai/ai-run-amtsbewerbung.md) | source | RELOC |
@@ -244,10 +244,10 @@ Game functions cited as the source of a machine.
 | `ai_StartBestechung` | [Social deed cooldown bits (+0x1e8)](machines/ai/ai-social-cooldown-flags.md) | source | RELOC |
 | `ai_StartBetriebBauen` | [AI method 0x13 Betrieb bauen (pick)](machines/ai/ai-start-betrieb-bauen.md) | native | SIZE_MISMATCH |
 | `ai_StartBetriebUpgraden` | [AI method 0x15 Betrieb upgraden (Credits) (pick)](machines/ai/ai-start-betrieb-upgraden.md) | source | RELOC |
-| `ai_StartBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | native | NEAR_MATCHING |
+| `ai_StartBildung` | [AI method 4 Bildung (pick)](machines/ai/ai-start-bildung.md) | source | RELOC |
 | `ai_StartBildungBeruf` | [AI method 5 Bildung (Beruf) (pick)](machines/ai/ai-start-bildung-beruf.md) | native | SIZE_MISMATCH |
 | `ai_StartBlutrache` | [AI method 0x44 Blutrache (pick)](machines/ai/ai-start-blutrache.md) | source | RELOC |
-| `ai_StartBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | native | SIZE_MISMATCH |
+| `ai_StartBuergermeister` | [AI method 0x2e Buergermeister (pick)](machines/ai/ai-start-buergermeister.md) | source | RELOC |
 | `ai_StartBuergermeisterKerker` | [AI method 0x3c Buergermeister Kerker (pick)](machines/ai/ai-start-buergermeister-kerker.md) | source | RELOC |
 | `ai_StartBuergermeisterRathaus` | [AI method 0x31 Buergermeister Rathaus (pick)](machines/ai/ai-start-buergermeister-rathaus.md) | source | RELOC |
 | `ai_StartBuergermeisterUpgrade` | [AI method 0x30 Buergermeister upgrade (pick)](machines/ai/ai-start-buergermeister-upgrade.md) | source | RELOC |
@@ -894,7 +894,7 @@ Game functions cited as the source of a machine.
 | `d2_HandleSliderInput` | [Slider control input](machines/ui/ui-d2-slider-input.md) | source | RELOC |
 | `d2_HandleSliderInput` | [Windows and controls](machines/ui/map-ui-widgets.md) | source | RELOC |
 | `d2_HandleTalentLevelDialog` | [Talent level popup](machines/ui/ui-d2-talent-level-dialog.md) | source | RELOC |
-| `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | native | SIZE_MISMATCH |
+| `d2_HandleTextInput` | [Input field key handling](machines/ui/ui-d2-text-input-keys.md) | source | RELOC |
 | `d2_HostNetworkGame` | [Host a network game (GOLD)](machines/ui/ui-d2-host-network-game.md) | source | RELOC |
 | `d2_InitOverlayState` | [Mouse cursor shape bank](machines/ui/ui-d2-cursor-shape-bank.md) | source | RELOC |
 | `d2_InitPlayerBar` | [Player bar form for person pick dialogs](machines/ui/ui-d2-player-bar-form.md) | source | RELOC |
@@ -950,7 +950,7 @@ Game functions cited as the source of a machine.
 | `d2_OpenSeanceDialog` | [Seance price dialog](machines/ui/ui-d2-seance-price-dialog.md) | source | RELOC |
 | `d2_OpenStammtischDialog` | [Stammtisch (regulars' table) entry](machines/ui/ui-d2-stammtisch-open.md) | source | RELOC |
 | `d2_OpenTagesordnungDialog` | [Amt (office) chamber overview menu](machines/ui/ui-d2-amt-chamber-menu.md) | source | RELOC |
-| `d2_OpenTargetPicker` | [Office overview target picker](machines/ui/ui-d2-target-picker.md) | native | SIZE_MISMATCH |
+| `d2_OpenTargetPicker` | [Office overview target picker](machines/ui/ui-d2-target-picker.md) | source | RELOC |
 | `d2_OpenTaschendiebstahlDialog` | [Angriff (attack) order dialog from the city map](machines/ui/ui-d2-taschendiebstahl-order-dialog.md) | source | RELOC |
 | `d2_OpenTradeSearch` | [Handel suchen (raw material search) dialog](machines/ui/ui-d2-trade-search.md) | source | RELOC |
 | `d2_OpenTransporterInfoPanel` | [Info panel slot (right side panel)](machines/ui/ui-d2-info-panel-open.md) | source | RELOC |
@@ -1144,7 +1144,7 @@ Game functions cited as the source of a machine.
 | `d2_RunKanoneUI` | [Kanone (cannon) aiming screen](machines/ui/ui-d2-kanone-ui.md) | source | RELOC |
 | `d2_RunKerkermeisterBribeDialog` | [Kerkermeister bribe dialog](machines/ui/ui-d2-kerkermeister-bribe-dialog.md) | source | RELOC |
 | `d2_RunKerkermeisterMenu` | [Kerkermeister menu loop](machines/ui/ui-d2-kerkermeister-menu.md) | source | RELOC |
-| `d2_RunKerkerplanDialog` | [Kerkerplan dialog](machines/ui/ui-d2-kerkerplan-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunKerkerplanDialog` | [Kerkerplan dialog](machines/ui/ui-d2-kerkerplan-dialog.md) | source | RELOC |
 | `d2_RunKerkerplanHotspot` | [Crafts overview](machines/crafts/crafts-overview.md) | source | RELOC |
 | `d2_RunKerkerplanHotspot` | [Kerkerplan (dungeon plan) hotspot loop](machines/crafts/kerkerplan-hotspot-loop.md) | source | RELOC |
 | `d2_RunKerkerZelleMenu` | [Kerker cell menu loop](machines/ui/ui-d2-kerker-zelle-menu.md) | source | RELOC |
@@ -1234,7 +1234,7 @@ Game functions cited as the source of a machine.
 | `d2_RunSpyCabinetDialog` | [Spy cabinet dialog](machines/ui/ui-d2-spy-cabinet-dialog.md) | source | RELOC |
 | `d2_RunStadtBauenDialog` | [Stadt bauen dialog](machines/ui/ui-d2-stadt-bauen-dialog.md) | native | NEAR_MATCHING |
 | `d2_RunStadtkasseMenu` | [Stadtkasse menu loop](machines/ui/ui-d2-stadtkasse-menu.md) | source | RELOC |
-| `d2_RunStadtStatistikDialog` | [Stadt statistik dialog](machines/ui/ui-d2-stadt-statistik-dialog.md) | native | SIZE_MISMATCH |
+| `d2_RunStadtStatistikDialog` | [Stadt statistik dialog](machines/ui/ui-d2-stadt-statistik-dialog.md) | source | RELOC |
 | `d2_RunStadtwacheDispatchDialog` | [Stadtwache dispatch dialog](machines/ui/ui-d2-stadtwache-dispatch-dialog.md) | source | RELOC |
 | `d2_RunStammbaumDialog` | [Stammbaum dialog](machines/ui/ui-d2-stammbaum-dialog.md) | native | SIZE_MISMATCH |
 | `d2_RunStammbaumDialog` | [Stammbaum portrait click enable](machines/ui/ui-d2-stammbaum-dialog-clickable.md) | native | SIZE_MISMATCH |
@@ -1441,8 +1441,8 @@ Game functions cited as the source of a machine.
 | `d2_UpdateHoverTooltip` | [What a clicked person says](machines/ui/ui-d2-person-speech-click.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [HUD visibility switch](machines/ui/ui-d2-hud-visible-flag.md) | source | RELOC |
 | `d2_UpdateHudVisibility` | [Town view and HUD](machines/ui/map-ui-hud.md) | source | RELOC |
-| `d2_UpdateKanoneCamera` | [Kanone camera mouse drag latch](machines/ui/ui-d2-kanone-camera-drag.md) | native | SIZE_MISMATCH |
-| `d2_UpdateKanoneCamera` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | native | SIZE_MISMATCH |
+| `d2_UpdateKanoneCamera` | [Kanone camera mouse drag latch](machines/ui/ui-d2-kanone-camera-drag.md) | source | RELOC |
+| `d2_UpdateKanoneCamera` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | RELOC |
 | `d2_UpdateKanoneDialog` | [Kanone dialog control gates](machines/ui/ui-d2-kanone-dialog-controls.md) | source | RELOC |
 | `d2_UpdateKanoneDialog` | [Kanone view pull-back key ramp](machines/ui/ui-d2-kanone-shift-ramp.md) | source | RELOC |
 | `d2_UpdateMarktplatzInteractions` | [Market square object clicks](machines/ui/ui-d2-marktplatz-click-dispatch.md) | source | RELOC |
@@ -2402,8 +2402,8 @@ Game functions cited as the source of a machine.
 | `gm_UpdateDiceGameState` | [Tavern dice game state](machines/game-rules/dice-game-state.md) | source | EXACT |
 | `gm_UpdateDiceGameState` | [Tavern games](machines/game-rules/map-game-rules-games.md) | source | EXACT |
 | `gm_UpdateDisasterState` | [Random disaster scheduler](machines/game-rules/disaster-scheduler.md) | native | SIZE_MISMATCH |
-| `gm_UpdateEconomyStats` | [City population drift](machines/game-rules/city-population.md) | native | NEAR_MATCHING |
-| `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | native | NEAR_MATCHING |
+| `gm_UpdateEconomyStats` | [City population drift](machines/game-rules/city-population.md) | source | RELOC |
+| `gm_UpdateEconomyStats` | [Round change update](machines/game-rules/round-update.md) | source | RELOC |
 | `gm_UpdateEntityAgingAndTraining` | [Meisterpruefung (master exam) trigger](machines/game-rules/meisterpruefung-trigger.md) | source | RELOC |
 | `gm_UpdateEntityAgingAndTraining` | [People and dynasties](machines/game-rules/map-game-rules-people.md) | source | RELOC |
 | `gm_UpdateEntityPregnancy` | [Character kind changes](machines/game-rules/entity-kind-lifecycle.md) | source | RELOC |
@@ -2627,7 +2627,7 @@ Game functions cited as the source of a machine.
 | `he_RunDunkleEcke` | [Dunkle Ecke (dark corner informant) action 0x74](machines/actions/action-dunkle-ecke.md) | native | SIZE_MISMATCH |
 | `he_RunDunkleEcke` | [Dunkle Ecke evidence and visit counters](machines/actions/action-dunkle-ecke-evidence.md) | native | SIZE_MISMATCH |
 | `he_RunEinbruch` | [Einbruch (burglary) action, kind 0x3f (HE_EINBRUCH)](machines/actions/action-einbruch.md) | native | SIZE_MISMATCH |
-| `he_RunElectionCampaign` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | native | SIZE_MISMATCH |
+| `he_RunElectionCampaign` | [Stammtisch (regulars' table) campaign meeting, kind 42](machines/actions/action-election-campaign.md) | source | RELOC |
 | `he_RunEntfuehren` | [Entfuehren (kidnapping) action, kind 0x3c](machines/actions/action-entfuehren.md) | source | RELOC |
 | `he_RunEntfuehrungHostage` | [Entfuehrung hostage (held kidnap victim) action, kind 0x3d](machines/actions/action-entfuehrung-hostage.md) | native | NEAR_MATCHING |
 | `he_RunEntityFatigue` | [Watch for Meisterpruefung (master's exam) readiness, kind 0x7c](machines/actions/action-entity-fatigue.md) | source | RELOC |
@@ -3008,7 +3008,7 @@ Game functions cited as the source of a machine.
 | `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | RELOC |
 | `ls_LoadSavegameHeader` | [ls_LoadSavegameHeader](machines/loadsave/ls-load-savegame-header.md) | source | RELOC |
 | `ls_LoadSavegameHeader` | [srv_RecvGame: server loads the uploaded savegame](machines/loadsave/ls-server-recv-game.md) | source | RELOC |
-| `ls_SaveEntities` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | SIZE_MISMATCH |
+| `ls_SaveEntities` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | RELOC |
 | `ls_SaveGame` | [ls_SaveGame write sequence](machines/loadsave/ls-save-game.md) | source | RELOC |
 | `ls_SaveGame` | [ls_SaveNetworkGame: saving a network game](machines/loadsave/ls-save-network-game.md) | source | RELOC |
 | `ls_SaveGame` | [Saving and loading overview](machines/loadsave/loadsave-overview.md) | source | RELOC |
@@ -3205,7 +3205,7 @@ Game functions cited as the source of a machine.
 | `sb_CheckVoicePlaying` | [Sample voice playback](machines/audio/voice-playback.md) | source | RELOC |
 | `sb_EnsureSampleMemory` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_FindOldestUnusedSample` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
-| `sb_InitializeVoicePlayback` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | native | SIZE_MISMATCH |
+| `sb_InitializeVoicePlayback` | [sb_StartVoice start sequence](machines/audio/voice-start.md) | source | RELOC |
 | `sb_LoadEntry` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound and music overview](machines/audio/audio-overview.md) | source | RELOC |
 | `sb_LoadSampleBank` | [Sound effect sample bank](machines/audio/sb-sample-bank.md) | source | RELOC |

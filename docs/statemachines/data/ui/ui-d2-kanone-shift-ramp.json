@@ -13,7 +13,7 @@
       "function": "d2_UpdateKanoneCamera",
       "module": "GOLDTL",
       "va": "0x005875c0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_UpdateKanoneDialog.c",

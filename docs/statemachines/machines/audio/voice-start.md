@@ -121,7 +121,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `sb_StartVoice` | C source | RELOC | GOLDTL `0x00423670` | [`sb_StartVoice.c`](../../../../src/Develop/Units/Msx/sb_StartVoice.c) |
-| `sb_InitializeVoicePlayback` | native disassembly | SIZE_MISMATCH | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
+| `sb_InitializeVoicePlayback` | C source | RELOC | GOLD `0x00427110` | [`sb_InitializeVoicePlayback.c`](../../../../src/Develop/Units/Msx/sb_InitializeVoicePlayback.c) |
 
 ## Notes
 
