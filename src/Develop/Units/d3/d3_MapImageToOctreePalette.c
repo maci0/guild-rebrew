@@ -6,6 +6,8 @@
 /* clang-format on */
 
 /* Inferred Gold name; full native twin is GoldTL 41c470. */
+extern COLOR_OCTREE_NODE* d3_OctreeLevels[6];
+
 /* ADDRESS: GOLD 0x00420e70 */
 unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int width, int height, int dither)
 {
@@ -42,7 +44,7 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 			return 0;
 		}
 		for (; i < 32768; i++) {
-			if (((COLOR_OCTREE_NODE**) 0x00632340)[5][i].count) {
+			if (d3_OctreeLevels[5][i].count) {
 				map[i] = d3_FindNearestPaletteColor(
 					(unsigned char) ((i >> 7) & 128) | (unsigned char) ((unsigned char) (i & 4) * 2) |
 						((unsigned char) (i >> 1) & 16) | ((unsigned char) (i >> 3) & 32) |

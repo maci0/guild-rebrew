@@ -1,5 +1,6 @@
 #include "Develop/Units/d3/d3_anim.h"
 #if defined(REBREW_GOLD)
+extern char d3_AnimListSentinel[356];
 #include <string.h>
 
 /* ADDRESS: GOLD 0x00433f40 */
@@ -319,7 +320,7 @@ char* d3_CreateMorphTransition(
 	}
 	((D3_ANIM*) animation)->previous = (*(char**) 0xfe75a4);
 	(*(char**) 0xfe75a4) = animation;
-	((D3_ANIM*) animation)->next = ((char*) 0xfe7440);
+	((D3_ANIM*) animation)->next = d3_AnimListSentinel;
 	*(char**) (((D3_ANIM*) animation)->previous + 0x160) = animation;
 	return animation;
 }

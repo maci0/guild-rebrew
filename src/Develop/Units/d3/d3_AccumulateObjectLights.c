@@ -10,6 +10,8 @@ typedef struct D3_LIGHT_ACCUM_QUERY {
 
 void d3_BuildViewMatrix(char* source, char* view, int flags, float* out);
 
+extern float d3_FloorLightFalloffTable[1024];
+
 /* ADDRESS: GOLD 0x004522a0 */
 char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 {
@@ -68,7 +70,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 						pIdx = (volatile int*) &idx;
 						*pIdx = conv;
 						att = (1.0f / (distSq * falloff)) * intensity;
-						att = att * ((float*) 0xfb9940)[idx];
+						att = att * d3_FloorLightFalloffTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);
@@ -142,7 +144,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 					conv = dot * -1023.0f;
 					pIdx = (volatile int*) &idx;
 					*pIdx = conv;
-					att = intensity * ((float*) 0xfb9940)[idx];
+					att = intensity * d3_FloorLightFalloffTable[idx];
 					delta[0] = att * *(float*) (light + 0x5c);
 					delta[1] = att * *(float*) (light + 0x60);
 					{
@@ -175,7 +177,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 						conv = dot * -1023.0f;
 						pIdx = (volatile int*) &idx;
 						*pIdx = conv;
-						att = intensity * ((float*) 0xfb9940)[idx];
+						att = intensity * d3_FloorLightFalloffTable[idx];
 						delta[0] = att * *(float*) (light + 0x5c);
 						delta[1] = att * *(float*) (light + 0x60);
 						delta[2] = att * *(float*) (light + 0x64);

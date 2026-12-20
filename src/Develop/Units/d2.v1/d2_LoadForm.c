@@ -50,6 +50,7 @@ void d2_PositionControl(int x, int y, int slot);
 #define F32(p) (*(float*) (p))
 
 #if defined(REBREW_GOLD)
+extern char* txt_TextEntries[18432];
 /* ADDRESS: GOLD 0x004741e0 */
 int d2_LoadForm(short x, short y, char* name)
 {
@@ -244,7 +245,7 @@ int d2_LoadForm(short x, short y, char* name)
 						resource = txt_FindEntryIndex(imageName);
 						if (resource != -1) {
 							element =
-								d2_ShowTxt(S16(coords), S16(coords + 0x60), ((char**) 0x143a1c0)[resource], windowID);
+								d2_ShowTxt(S16(coords), S16(coords + 0x60), txt_TextEntries[resource], windowID);
 							d2_Controls[element].f08 = txt_FindEntryIndex(imageName);
 							d2_Controls[element].f40 = dialogOff + 0xfb1020;
 						}
@@ -281,7 +282,7 @@ int d2_LoadForm(short x, short y, char* name)
 			if (record[0xe50]) {
 				resource = txt_FindEntryIndex(record + 0xe50);
 				if (resource != -1) {
-					strcpy(*(char**) (window + 0x2c), ((char**) 0x143a1c0)[resource]);
+					strcpy(*(char**) (window + 0x2c), txt_TextEntries[resource]);
 				}
 				I32(window + 0x240) = resource;
 			}

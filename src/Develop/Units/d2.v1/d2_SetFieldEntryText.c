@@ -4,6 +4,10 @@
 /* clang-format on */
 int d2_CalcTextWidth(const char*, int);
 
+#if defined(REBREW_GOLD)
+extern char* txt_TextEntries[18432];
+#endif
+
 /* ADDRESS: GOLD 0x00469fd0 */
 void d2_SetFieldEntryText(int index, int text_index)
 {
@@ -28,14 +32,14 @@ void d2_SetFieldEntryText(int index, int text_index)
 			strlen(*(char**) (window + 0x2c)) - (cursor - *(char**) (window + 0x2c)) + 1
 		);
 	}
-	length = strlen(((char**) 0x143a1c0)[text_index]);
+	length = strlen(txt_TextEntries[text_index]);
 	*(int*) (record + 0x158) = length;
 	memmove(
 		*(char**) (record + 0x154) + length,
 		*(char**) (record + 0x154),
 		strlen(*(char**) (window + 0x2c)) - (*(char**) (record + 0x154) - *(char**) (window + 0x2c)) + 1
 	);
-	memcpy(*(char**) (record + 0x154), ((char**) 0x143a1c0)[text_index], *(int*) (record + 0x158));
-	*(int*) (record + 0x10) = d2_CalcTextWidth(((char**) 0x143a1c0)[text_index], *(int*) (record + 0x138));
+	memcpy(*(char**) (record + 0x154), txt_TextEntries[text_index], *(int*) (record + 0x158));
+	*(int*) (record + 0x10) = d2_CalcTextWidth(txt_TextEntries[text_index], *(int*) (record + 0x138));
 	d2_Controls[*(int*) (record + 0x134)].w = *(short*) (record + 0x10);
 }

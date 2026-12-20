@@ -17,6 +17,8 @@ typedef struct {
 	char text[0x100];
 } MessageSlot;
 
+extern char* txt_TextEntries[18432];
+
 /* ADDRESS: GOLD 0x0052cf20 */
 void d2_RenderFloatingMessages(void)
 {
@@ -58,7 +60,7 @@ void d2_RenderFloatingMessages(void)
 			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, slots[i].text, 0x28);
 		}
 		else {
-			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, ((char**) 0x143a1c0)[slots[i].textId], 0x28);
+			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, txt_TextEntries[slots[i].textId], 0x28);
 		}
 		d2_AddSlotDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 	}

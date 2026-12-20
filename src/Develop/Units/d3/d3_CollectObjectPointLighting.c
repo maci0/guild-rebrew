@@ -9,6 +9,8 @@ extern double dbl_0_0;
 void d3_TransformPointToView(char*, char*, float*, float*);
 
 /* Inferred: collect lit mesh vertices into the light's contribution list. */
+extern float d3_FloorLightFalloffTable[1024];
+
 /* ADDRESS: GOLD 0x00452930 */
 char d3_CollectObjectPointLighting(char* object, char* context)
 {
@@ -66,7 +68,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			factor = 1.0f / (distance_squared * attenuation);
 			factor *= strength;
 			factor *= 10.0f;
-			factor *= ((float*) 0xfb9940)[index];
+			factor *= d3_FloorLightFalloffTable[index];
 			++count;
 			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
 			*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
