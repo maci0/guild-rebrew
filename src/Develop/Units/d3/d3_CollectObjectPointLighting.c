@@ -59,8 +59,8 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			if (!(dot < dbl_0_0)) {
 				continue;
 			}
-			scaled = dot * *(float*) 0x5ebb64;
 			index_ptr = (char*) &index;
+			scaled = dot * *(float*) 0x5ebb64;
 			vertex[0x4c] |= 0x80;
 			*(int*) index_ptr = scaled;
 			factor = 1.0f / (distance_squared * attenuation);

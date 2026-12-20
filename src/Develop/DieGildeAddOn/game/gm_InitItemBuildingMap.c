@@ -50,6 +50,7 @@ void gm_InitItemBuildingMap(void)
 	KIND_BUILDING[12] = 0x35;
 	KIND_BUILDING[9] = 0x14;
 	last = BUILDING_COUNT;
+	pos = 0;
 	for (i = 0; i < BUILDING_COUNT; i++, p += BUILDING_STRIDE) {
 		key = p[0];
 		if (key != last) {

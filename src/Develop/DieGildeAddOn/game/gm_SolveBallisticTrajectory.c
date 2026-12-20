@@ -21,10 +21,10 @@ int gm_SolveBallisticTrajectory(void* a, void* b, void* c, void* d, void* e, voi
 	target = b;
 	bounds = c;
 	angle = d;
-	bearing = e;
+	direction = h;
 	speed = f;
 	velocity = g;
-	direction = h;
+	bearing = e;
 	normal = i;
 	gravity = flt_9_81;
 	dt = (bounds[1] - bounds[0]) * 0.5f;
