@@ -13,7 +13,7 @@
       "function": "he_RunGebaeudeKaufangebot",
       "module": "GOLDTL",
       "va": "0x00564460",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/he_StartGebaeudeKaufangebot.c",

@@ -11,7 +11,7 @@
       "function": "cm_ExUpdateRelationMatrix",
       "module": "GOLDTL",
       "va": "0x004c8de0",
-      "basis": "native",
+      "basis": "source",
       "file": "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
     },
     {

@@ -112,7 +112,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `cm_ExUpdateRelationMatrix` | native disassembly | NEAR_MATCHING | GOLDTL `0x004c8de0` | [`cm_ExUpdateRelationMatrix.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c) |
+| `cm_ExUpdateRelationMatrix` | C source | RELOC | GOLDTL `0x004c8de0` | [`cm_ExUpdateRelationMatrix.c`](../../../../src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c) |
 | `cm_ExCopyEntityData` | C source | EXACT | SERVER `0x1000ec00` | [`command.c`](../../../../src/Develop/DieGildeAddOn/command/command.c) |
 
 ## Notes

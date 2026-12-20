@@ -632,7 +632,7 @@ Game functions cited as the source of a machine.
 | `cm_ExSysMessage` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | SIZE_MISMATCH |
 | `cm_ExSysMessage` | [System message dispatch (command 0x20)](machines/commands/cm-ex-sysmessage.md) | native | SIZE_MISMATCH |
 | `cm_ExSysMessage` | [System message dispatch (command 0x20)](machines/commands/cm-ex-sysmessage.md) | source | SIZE_MISMATCH |
-| `cm_ExUpdateRelationMatrix` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | native | NEAR_MATCHING |
+| `cm_ExUpdateRelationMatrix` | [Relation matrix update (command 0x1b)](machines/commands/cm-relation-matrix-update.md) | source | RELOC |
 | `cm_ExUpdateStraftatState` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | RELOC |
 | `cm_ExUpdateWarEvent` | [War event record create or update (command 0x5e)](machines/commands/cm-war-event-upsert.md) | source | RELOC |
 | `cm_FindFreeCrimeSlot` | [Straftat (crime) record state](machines/commands/cm-straftat-record-state.md) | source | RELOC |
@@ -2639,7 +2639,7 @@ Game functions cited as the source of a machine.
 | `he_RunFireEvent` | [Fire event (Brand) spread controller, kind 0x4e](machines/actions/action-fire-event.md) | native | NEAR_MATCHING |
 | `he_RunFriedhofStealAction` | [Friedhof (graveyard) theft action](machines/actions/action-friedhof-steal.md) | source | RELOC |
 | `he_RunGambleBet` | [Beteiligung (share in a venture): payout, kind 0x56 (HE_EVT_BETEILIGUNG)](machines/actions/action-gamble-bet.md) | source | RELOC |
-| `he_RunGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | native | SIZE_MISMATCH |
+| `he_RunGebaeudeKaufangebot` | [Gebaeude Kaufangebot (building purchase offer) action, kind 0x21 (HE_GEB_KAUFANGEBOT)](machines/actions/action-gebaeude-kaufangebot.md) | source | RELOC |
 | `he_RunGebaeudeReparieren` | [Gebaeude renovieren (renovate a building) action](machines/actions/action-gebaeude-reparieren.md) | source | RELOC |
 | `he_RunGebSpionage` | [GebSpionage (building espionage) action, kind 0x40](machines/actions/action-geb-spionage.md) | native | NEAR_MATCHING |
 | `he_RunGetier` | [Getier fangen (catch small animals) action](machines/actions/action-getier.md) | source | RELOC |
