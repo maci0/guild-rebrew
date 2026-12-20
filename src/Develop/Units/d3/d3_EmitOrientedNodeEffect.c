@@ -3,6 +3,7 @@
 extern const float d3_UnitAxisVectors[3];
 extern void d3_TransformPoint(char*, char*, float*);
 #include <math.h>
+extern int d3_CameraAnimDuration;
 extern void d3_AnimateObjectTransform(int, float*, float*, int, int);
 
 /* Emit one oriented effect for a node.  The anchor offset of the node is
@@ -71,5 +72,5 @@ void d3_EmitOrientedNodeEffect(char* effectNode)
 		angles[0] = -angles[0];
 	}
 	pos[1] = pos[1] + *(float*) 0x6652cc;
-	d3_AnimateObjectTransform(*(int*) 0x6b8014, pos, angles, *(int*) 0x6a256c, 0x28);
+	d3_AnimateObjectTransform(*(int*) 0x6b8014, pos, angles, d3_CameraAnimDuration, 0x28);
 }

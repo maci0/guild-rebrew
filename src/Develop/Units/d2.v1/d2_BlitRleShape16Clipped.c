@@ -51,7 +51,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	sh16 = (unsigned short*) shape;
 	sh = sh16[5];
 	clipTop = sh16[5];
-	if (y + clipTop <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + clipTop <= d2_ClipTop || y >= d2_ClipBottom) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -67,23 +67,23 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 		curY = d2_ClipTop;
 	}
 	over = y + sh16[5];
-	over -= *(int*) 0x5fed60;
+	over -= d2_ClipBottom;
 	if (over > 0) {
 		*(int*) 0xf8a118 -= over;
-		if (*(int*) 0xf8a118 <= 0) {
+		if (d2_RleSpriteRows <= 0) {
 			return;
 		}
 	}
 	over = pitch << 1;
 	dst = (unsigned int*) (dstBase + x * 2);
 	dst = (unsigned int*) ((char*) dst + over * (unsigned int) curY);
-	rows = *(int*) 0xf8a118;
+	rows = d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
 	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
 	*(unsigned short*) 0x6f044e = sh;
-	src = (unsigned int*) ((char*) shape + *(int*) 0x5feee0);
+	src = (unsigned int*) ((char*) shape + d2_RleSpriteDataOffset);
 	mode = ((unsigned char*) shape)[0xd];
 	if (mode != 0) {
 		if (mode == 1) {
@@ -111,12 +111,12 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
+					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
 						*(unsigned short*) dst = *(unsigned short*) src;
 					}
 					dst = (unsigned int*) ((char*) dst + 2);
 					src = (unsigned int*) ((char*) src + 2);
-					(*(int*) 0xf8a108)++;
+					(d2_RleClipCurX)++;
 				}
 			} while (--spans != 0);
 			dst = (unsigned int*) ((char*) dst + rowStep);
@@ -135,15 +135,15 @@ mode1:
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
+					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
 						*(unsigned short*) dst = ((unsigned short*) mask)[*(unsigned short*) dst];
 					}
-					(*(int*) 0xf8a108)++;
+					(d2_RleClipCurX)++;
 					dst = (unsigned int*) ((char*) dst + 2);
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) ((char*) src - 4)) * 2);
 			} while (--spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			*(int*) 0xf8a108 = *(int*) 0xf8a110;
 		} while (--rows != 0);
 	}
@@ -162,17 +162,17 @@ mode2:
 						dst = (unsigned int*) ((char*) dst + 2);
 					}
 					for (cnt >>= 1; cnt != 0; cnt--) {
-						if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
+						if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
 							*dst = *dst >> 1 & *(unsigned int*) 0xf8a640;
 						}
 						dst++;
-						(*(int*) 0xf8a108)++;
+						(d2_RleClipCurX)++;
 					}
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2 + 8);
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			*(int*) 0xf8a108 = *(int*) 0xf8a110;
 			rows--;
 		}
@@ -239,15 +239,15 @@ mode5:
 				cnt = src[1];
 				src += 2;
 				for (; cnt != 0; cnt--) {
-					if (*(int*) 0xf8a108 > d2_ClipLeft && *(int*) 0xf8a108 < d2_ClipRight) {
+					if (d2_RleClipCurX > d2_ClipLeft && d2_RleClipCurX < d2_ClipRight) {
 						*(unsigned short*) dst = *sh16;
 					}
-					(*(int*) 0xf8a108)++;
+					(d2_RleClipCurX)++;
 					dst = (unsigned int*) ((char*) dst + 2);
 				}
 				src = (unsigned int*) ((char*) src + (unsigned int) (*(unsigned short*) &src[1]) * 2);
 			} while (--spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			*(int*) 0xf8a108 = *(int*) 0xf8a110;
 		} while (--rows != 0);
 	}

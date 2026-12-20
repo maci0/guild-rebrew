@@ -52,6 +52,7 @@ typedef struct {
 
 char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 {
+	D3_TEXTURE_CORNER_BOUNDS* out_local = out;
 	char* obj;
 	char* mesh;
 	int* texs;
@@ -72,7 +73,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 	mesh = *(char**) (obj + 0x10);
 	texs = *(int**) (obj + 0x14);
 	count = *(int*) (mesh + 0x1e0);
-	target = out->target_tex;
+	target = out_local->target_tex;
 	saved = target;
 	for (i = 0; i < count; i++) {
 		if (texs[i] == target) {
@@ -89,46 +90,46 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 	}
 	for (; n != 0; n--, poly++) {
 		if ((poly->flags24 & 0x80) != 0 && (poly->flags26 & 2) == 0 && poly->tex == target) {
-			out->found = 1;
+			out_local->found = 1;
 			for (k = 0; k < 3; k++) {
 				x = poly->verts[k]->sx;
 				y = poly->verts[k]->sy;
-				if (x + y < out->tl_y + out->tl_x) {
-					out->tl_x = x;
-					out->tl_y = y;
-					out->topLeftUv[0] = poly->uv[k].u;
-					out->topLeftUv[1] = poly->uv[k].v;
-					out->topLeftVertex[0] = poly->verts[k]->p0;
-					out->topLeftVertex[1] = poly->verts[k]->p1;
-					out->topLeftVertex[2] = poly->verts[k]->p2;
+				if (x + y < out_local->tl_y + out_local->tl_x) {
+					out_local->tl_x = x;
+					out_local->tl_y = y;
+					out_local->topLeftUv[0] = poly->uv[k].u;
+					out_local->topLeftUv[1] = poly->uv[k].v;
+					out_local->topLeftVertex[0] = poly->verts[k]->p0;
+					out_local->topLeftVertex[1] = poly->verts[k]->p1;
+					out_local->topLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if ((*(int*) 0x1463598 - 1 - x) + y < (*(int*) 0x1463598 - 1 - out->tr_x) + out->tr_y) {
-					out->tr_x = x;
-					out->tr_y = y;
-					out->topRightUv[0] = poly->uv[k].u;
-					out->topRightUv[1] = poly->uv[k].v;
-					out->topRightVertex[0] = poly->verts[k]->p0;
-					out->topRightVertex[1] = poly->verts[k]->p1;
-					out->topRightVertex[2] = poly->verts[k]->p2;
+				if ((*(int*) 0x1463598 - 1 - x) + y < (*(int*) 0x1463598 - 1 - out_local->tr_x) + out_local->tr_y) {
+					out_local->tr_x = x;
+					out_local->tr_y = y;
+					out_local->topRightUv[0] = poly->uv[k].u;
+					out_local->topRightUv[1] = poly->uv[k].v;
+					out_local->topRightVertex[0] = poly->verts[k]->p0;
+					out_local->topRightVertex[1] = poly->verts[k]->p1;
+					out_local->topRightVertex[2] = poly->verts[k]->p2;
 				}
-				if (*(int*) 0x1463594 - y + x - 1 < out->bl_x - out->bl_y + *(int*) 0x1463594 - 1) {
-					out->bl_x = x;
-					out->bottomLeftUv[1] = poly->uv[k].v;
-					out->bottomLeftUv[0] = poly->uv[k].u;
-					out->bl_y = y;
-					out->bottomLeftVertex[0] = poly->verts[k]->p0;
-					out->bottomLeftVertex[1] = poly->verts[k]->p1;
-					out->bottomLeftVertex[2] = poly->verts[k]->p2;
+				if (*(int*) 0x1463594 - y + x - 1 < out_local->bl_x - out_local->bl_y + *(int*) 0x1463594 - 1) {
+					out_local->bl_x = x;
+					out_local->bottomLeftUv[1] = poly->uv[k].v;
+					out_local->bottomLeftUv[0] = poly->uv[k].u;
+					out_local->bl_y = y;
+					out_local->bottomLeftVertex[0] = poly->verts[k]->p0;
+					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
+					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
 				if (*(int*) 0x1463594 - y - x + *(int*) 0x1463598 - 2 <
 					*(int*) 0x1463594 - y - x + *(int*) 0x1463598 - 2) {
-					out->br_x = x;
-					out->br_y = y;
-					out->bottomRightUv[0] = poly->uv[k].u;
-					out->bottomRightUv[1] = poly->uv[k].v;
-					out->bottomRightVertex[0] = poly->verts[k]->p0;
-					out->bottomRightVertex[1] = poly->verts[k]->p1;
-					out->bottomRightVertex[2] = poly->verts[k]->p2;
+					out_local->br_x = x;
+					out_local->br_y = y;
+					out_local->bottomRightUv[0] = poly->uv[k].u;
+					out_local->bottomRightUv[1] = poly->uv[k].v;
+					out_local->bottomRightVertex[0] = poly->verts[k]->p0;
+					out_local->bottomRightVertex[1] = poly->verts[k]->p1;
+					out_local->bottomRightVertex[2] = poly->verts[k]->p2;
 				}
 			}
 			target = saved;

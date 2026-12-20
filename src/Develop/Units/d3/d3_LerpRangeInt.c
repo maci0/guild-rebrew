@@ -32,7 +32,7 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	if (used != 0) {
 		rgb = (unsigned char*) entry + 5;
 		while (idx < used) {
-			if (rgb[-1] == r && rgb[0] == g && rgb[1] == b) {
+			if (rgb[-1] == r && rgb[0] == g && b == rgb[1]) {
 				break;
 			}
 			idx++;

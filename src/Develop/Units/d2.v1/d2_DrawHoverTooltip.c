@@ -1,5 +1,7 @@
 /* clang-format off */
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
 /* clang-format on */
 void d2_SetCurrentFont(int);
 void d2_RenderWrappedText(int, int, int, int, int, char*, int);
@@ -19,6 +21,6 @@ void d2_DrawHoverTooltip(void)
 			d2_HoverTextBuffer,
 			0xa8
 		);
-		d2_AddDirtyRect(*(int*) 0x6ed970, *(int*) 0x6ed974, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+		d2_AddDirtyRect(*(int*) 0x6ed970, *(int*) 0x6ed974, d2_LastTextWidth, d2_LastTextHeight);
 	}
 }

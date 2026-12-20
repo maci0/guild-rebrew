@@ -35,7 +35,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	src = (char*) shape;
 	curY = y;
 	bottom = curY + ((unsigned short*) src)[5];
-	if (bottom <= d2_ClipTop || curY >= *(int*) 0x5fed60) {
+	if (bottom <= d2_ClipTop || curY >= d2_ClipBottom) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -50,7 +50,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 		curY = d2_ClipTop;
 	}
 	bottom = curY + ((unsigned short*) src)[5];
-	over = bottom - *(int*) 0x5fed60;
+	over = bottom - d2_ClipBottom;
 	if (over > 0) {
 		*(unsigned int*) 0xf8a118 -= (unsigned int) over;
 	}
@@ -61,7 +61,7 @@ void d2_BlitRleShape8(int x, int y, int dstBase, void* shape)
 	}
 	d2_LastDrawnShapeWidth = ((unsigned short*) src)[3];
 	d2_LastDrawnShapeHeight = ((unsigned short*) src)[5];
-	src += *(int*) 0x5feee0;
+	src += d2_RleSpriteDataOffset;
 	do {
 		spans = *(int*) src;
 		src += 4;

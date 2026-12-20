@@ -77,9 +77,9 @@ char d3_DrawRotatedTextureQuad(
 		return 0;
 	}
 
-	oldHeight = *(float*) 0x5f9434;
-	oldX = *(float*) 0x5f9438;
 	++d3_SceneRenderLock;
+	oldX = *(float*) 0x5f9438;
+	oldHeight = *(float*) 0x5f9434;
 	oldWidth = *(float*) 0x5f9430;
 	oldY = *(float*) 0x5f943c;
 

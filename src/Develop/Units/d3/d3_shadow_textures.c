@@ -150,19 +150,22 @@ void d3_InitShadowSystem(
 	int gridParam
 )
 {
+	unsigned int maxSize_local = maxSize;
 	unsigned int cells;
 
-	if (maxSize >= *(unsigned int*) 0xfe7998) {
-		maxSize = *(unsigned int*) 0xfe7998;
+	if (maxSize_local >= *(unsigned int*) 0xfe7998) {
+		maxSize_local = *(unsigned int*) 0xfe7998;
 	}
-	*(unsigned int*) 0xfb91dc = maxSize;
+	*(unsigned int*) 0xfb91dc = maxSize_local;
 	*(unsigned int*) 0xfb9260 = minSize;
-	if (minSize >= maxSize) {
-		*(unsigned int*) 0xfb9260 = maxSize;
+	if (minSize >= maxSize_local) {
+		*(unsigned int*) 0xfb9260 = maxSize_local;
 	}
 	*(unsigned int*) 0x633dc8 = gridSize;
-	cells = gridSize * gridSize;
-	*(unsigned int*) 0x633dc4 = cells;
+	{
+		cells = gridSize * gridSize;
+		*(unsigned int*) 0x633dc4 = cells;
+	}
 	*(int*) 0x633dcc = gridParam;
 	*(void**) 0xfb9218 = m_alloc((cells * 48), 0x5fce14);
 	*(int*) 0xfb925c = 0;
@@ -173,8 +176,8 @@ void d3_InitShadowSystem(
 	*(float*) &d3_RasterHeightParam = 0.0f;
 	*(float*) 0xfb9204 = 1.0f;
 	*(float*) 0xfb9208 = 1.0f;
-	*(float*) 0xfb920c = 1.0f;
 	*(float*) 0xfb9210 = 0.0f;
+	*(float*) 0xfb920c = 1.0f;
 	*(float*) 0xfb9214 = 0.0f;
 	*(float*) 0xfb9240 = 1.0f;
 	*(float*) 0xfb9244 = 1.0f;

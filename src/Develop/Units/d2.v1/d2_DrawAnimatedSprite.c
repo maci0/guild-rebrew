@@ -1,3 +1,8 @@
+extern int d2_DirtyMaxY;
+extern int d2_DirtyMinX;
+extern int d2_DirtyMinY;
+extern int tb_TimerTicks;
+
 /* ADDRESS: GOLD 0x00476890 */
 int d2_DrawAnimatedSprite(void)
 {
@@ -14,7 +19,7 @@ int d2_DrawAnimatedSprite(void)
 	int ticks;
 
 	ticks = *(volatile int*) 0x6333d8;
-	sprite = (int*) *(int*) 0x6333d8;
+	sprite = (int*) tb_TimerTicks;
 	anim = sprite;
 	has_frame = 0;
 	tmp = (unsigned int) (ticks - *(int*) ((char*) sprite + 0x58));
@@ -59,30 +64,30 @@ int d2_DrawAnimatedSprite(void)
 	if ((flags & 4) && (flags & 8)) {
 		frame = *(int*) ((char*) sprite + 0x4c);
 		frame += *(int*) ((char*) sprite + 0x44);
-		if (frame > *(int*) 0xfb9068) {
+		if (frame > d2_DirtyMinX) {
 			((
 				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
-			cx = *(int*) 0xfb9068;
+			) 0x468ea0)(d2_DirtyMinX, 0, (short) *(short*) 0xfb9072 - d2_DirtyMinX, (short) *(short*) 0xfb9070);
+			cx = d2_DirtyMinX;
 		}
 		else {
-			cx = *(int*) 0xfb9068;
+			cx = d2_DirtyMinX;
 		}
-		if (*(int*) ((char*) sprite + 0x48) < *(int*) 0xfb9064) {
+		if (*(int*) ((char*) sprite + 0x48) < d2_DirtyMaxY) {
 			((void (*)(int, int, int, int)) 0x468ea0)(
 				cx,
 				*(int*) ((char*) sprite + 0x48),
 				(short) *(short*) 0xfb9072 - cx,
 				*(int*) 0xfb9064 - *(int*) ((char*) sprite + 0x48)
 			);
-			cx = *(int*) 0xfb9068;
+			cx = d2_DirtyMinX;
 		}
 		frame = *(int*) ((char*) sprite + 0x50);
 		frame += *(int*) ((char*) sprite + 0x48);
-		if (frame > *(int*) 0xfb906c) {
+		if (frame > d2_DirtyMinY) {
 			((
 				void (*)(int, int, int, int)
-			) 0x468ea0)(cx, *(int*) 0xfb906c, (short) *(short*) 0xfb9072 - cx, frame - *(int*) 0xfb906c);
+			) 0x468ea0)(cx, d2_DirtyMinY, (short) *(short*) 0xfb9072 - cx, frame - d2_DirtyMinY);
 		}
 		((void (*)(int*)) 0x476850)(sprite);
 	}
@@ -93,12 +98,12 @@ int d2_DrawAnimatedSprite(void)
 		else if ((flags & 2) && alpha == 0.0) {
 			*sprite = flags | 4;
 		}
-		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > *(int*) 0xfb9068) {
+		if (*(int*) ((char*) sprite + 0x4c) + *(int*) ((char*) sprite + 0x44) > d2_DirtyMinX) {
 			((
 				void (*)(int, int, int, int)
-			) 0x468ea0)(*(int*) 0xfb9068, 0, (short) *(short*) 0xfb9072 - *(int*) 0xfb9068, (short) *(short*) 0xfb9070);
+			) 0x468ea0)(d2_DirtyMinX, 0, (short) *(short*) 0xfb9072 - d2_DirtyMinX, (short) *(short*) 0xfb9070);
 		}
-		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > *(int*) 0xfb906c) {
+		if (*(int*) ((char*) sprite + 0x48) + *(int*) ((char*) sprite + 0x50) > d2_DirtyMinY) {
 			((void (*)(int, int, int, int)) 0x468ea0)(
 				0,
 				*(int*) 0xfb906c,

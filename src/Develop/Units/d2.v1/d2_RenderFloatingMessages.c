@@ -7,6 +7,8 @@ unsigned char d3_GetObjectScreenRect(char*, int*);
 void d2_RenderWrappedText(int, int, int, int, int, char*, int);
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/ch_motion.h"
+extern int d2_LastTextHeight;
+extern int d2_LastTextWidth;
 /* clang-format on */
 typedef struct {
 	int textId;
@@ -58,6 +60,6 @@ void d2_RenderFloatingMessages(void)
 		else {
 			d2_RenderWrappedText(x, y, 0xa0, 0x60, d2_ScreenSurface, ((char**) 0x143a1c0)[slots[i].textId], 0x28);
 		}
-		d2_AddSlotDirtyRect(x, y, *(int*) 0x6ed968, *(int*) 0x6ed96c);
+		d2_AddSlotDirtyRect(x, y, d2_LastTextWidth, d2_LastTextHeight);
 	}
 }

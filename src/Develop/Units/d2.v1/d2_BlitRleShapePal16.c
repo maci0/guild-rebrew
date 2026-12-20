@@ -38,7 +38,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	unsigned short* pal;
 
 	sh = ((unsigned short*) shape)[5];
-	if (y + (int) sh <= *(int*) 0x6f045c || y >= *(int*) 0x5fed60) {
+	if (y + (int) sh <= d2_ClipTop || y >= d2_ClipBottom) {
 		return;
 	}
 	pitch = d2_RenderSurfaceWidth;
@@ -46,13 +46,13 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	*(unsigned int*) 0xf8a118 = sh;
 	*(int*) 0x5feee0 = 0x32;
 	dst = (unsigned int*) (dstBase + (x << 1));
-	clipTop = *(int*) 0x6f045c - y;
+	clipTop = d2_ClipTop - y;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
 		*(unsigned int*) 0xf8a118 -= clipTop;
-		y = *(int*) 0x6f045c;
+		y = d2_ClipTop;
 	}
-	over = y + sh - *(int*) 0x5fed60;
+	over = y + sh - d2_ClipBottom;
 	if (over > 0) {
 		*(int*) 0xf8a118 -= over;
 	}
@@ -63,7 +63,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	dst = (unsigned int*) ((char*) dst + d2_RenderSurfaceWidth * 2 * y);
 	*(unsigned short*) 0x6f044c = ((unsigned short*) shape)[3];
 	*(unsigned short*) 0x6f044e = sh;
-	src = (unsigned char*) shape + *(int*) 0x5feee0;
+	src = (unsigned char*) shape + d2_RleSpriteDataOffset;
 	switch (((char*) shape)[0xd]) {
 	case 1:
 		pal = *(unsigned short**) 0x6f0460;
@@ -83,7 +83,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
@@ -109,7 +109,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
@@ -136,7 +136,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			rows--;
 		}
 		break;
@@ -154,7 +154,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				}
 				spans--;
 			} while (spans != 0);
-			dst = (unsigned int*) ((char*) dst + *(int*) 0xf8a114);
+			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
 			(*(unsigned int*) 0xf8a118)--;
 		}
 		break;

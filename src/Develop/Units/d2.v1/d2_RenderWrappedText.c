@@ -1,3 +1,7 @@
+extern int d2_ClipBottom;
+extern int d2_ResourceCount;
+extern int d2_SuppressTextOutput;
+
 /* ADDRESS: GOLD 0x0046f190 */
 int d2_RenderWrappedText(void)
 {
@@ -62,15 +66,15 @@ int d2_RenderWrappedText(void)
 		if (!(drawy + h >= *(int*) 0x6ed908)) {
 			mode = 0;
 		}
-		if (!(drawy <= *(int*) 0x5fed60)) {
+		if (!(drawy <= d2_ClipBottom)) {
 			mode = 0;
 		}
 		if (drawy < *(int*) 0x6ed908) {
 			h -= *(int*) 0x6ed908 - drawy;
 			drawy = *(int*) 0x6ed908;
 		}
-		if (drawy + h > *(int*) 0x5fed60) {
-			h = *(int*) 0x5fed60 - drawy;
+		if (drawy + h > d2_ClipBottom) {
+			h = d2_ClipBottom - drawy;
 		}
 		if (mode) {
 			(*(void(__cdecl*)(int)) 0x4650a0)(args[5]);
@@ -155,7 +159,7 @@ int d2_RenderWrappedText(void)
 				gw = (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, cp + q);
 				adv = gw;
 				if (gw) {
-					adv += *(short*) ((char*) gw + 0x1a) + *(int*) 0x6ed91c;
+					adv += *(short*) ((char*) gw + 0x1a) + d2_ResourceCount;
 				}
 				if (cp[q] == 0x20) {
 					dx += adv;
@@ -174,14 +178,14 @@ int d2_RenderWrappedText(void)
 					(*(void(__cdecl*)(int, int, int, int, int)) 0x45a000)(*(int*) 0x6ed8f0, dx, dy, tmp, 0);
 				}
 				dx += adv;
-				if (dx > x + w + *(int*) 0x6ed91c) {
-					while (dx > x + w + *(int*) 0x6ed91c) {
+				if (dx > x + w + d2_ResourceCount) {
+					while (dx > x + w + d2_ResourceCount) {
 						dx = x;
-						dy += *(int*) 0x6ed978;
+						dy += d2_SuppressTextOutput;
 					}
 				}
 			}
-			dy += *(int*) 0x6ed978;
+			dy += d2_SuppressTextOutput;
 			if (dx - x > *(int*) 0x6ed8f4) {
 				*(int*) 0x6ed8f4 = dx - x;
 			}

@@ -1,4 +1,6 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
+extern int d2_HudThemeResourceId;
+extern int d2_HudTopBarWindowId;
 
 typedef struct D2_SURFACE_DIM {
 	int pad0;
@@ -20,7 +22,7 @@ void d2_ShowTownOverviewOverlay(void)
 	D2_SURFACE_DIM* dst;
 
 	d2_ClearSurface(*(char**) &d2_ScreenSurface);
-	d2_DrawResource(0, 0, *(int*) 0x62385c, d2_ScreenSurface);
+	d2_DrawResource(0, 0, d2_HudThemeResourceId, d2_ScreenSurface);
 	if (d2_LockSurface(*(char**) &d2_ScreenSurface) != 0) {
 		d2_RefreshTownView(1, 0);
 		d3_UnlockSurfaceHandle(*(void**) &d2_ScreenSurface);
@@ -30,7 +32,7 @@ void d2_ShowTownOverviewOverlay(void)
 	sprite = d2_CreateOverlaySprite(0, 0, d2_ViewportWidth, d2_ScreenHeight, "BLACK", 0, 1);
 	main_RunFrameLoop(0, 0x1c6);
 	d2_FreeOverlaySprite(sprite);
-	d2_CenterWindowAxes(*(int*) 0x623848, 1);
+	d2_CenterWindowAxes(d2_HudTopBarWindowId, 1);
 	d2_BlitSurfaceToSurface(
 		0,
 		0,

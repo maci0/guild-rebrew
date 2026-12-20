@@ -60,10 +60,10 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	cam = d3_ActiveCamera;
 	px = (*(float*) ((char*) cam + 0x4c) - smap[0]) / smap[4];
-	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
+	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
 	pz = (*(float*) ((char*) cam + 0x54) - smap[2]) / smap[6];
 	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
-	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
+	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
 	d3_TransposeMatrix4x4((float*) ((char*) cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
 	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
