@@ -108,7 +108,7 @@ int d3_StepProjectileHeun(D3_PROJECTILE_ENTRY* obj)
 		obj->velocityZ = a[2] + obj->velocityZ;
 		d[2] = obj->velocityZ;
 		pf[0] += (d[0] * 39.37008f) * flt_inv_148;
-		pf[1] += (d[1] * 39.37008f) * flt_inv_148;
+		pf[1] = ((d[1] * 39.37008f) * flt_inv_148) + pf[1];
 		pf[2] += (d[2] * 39.37008f) * flt_inv_148;
 		if (d3_TraceTerrainSegment(map, (float*) (((char*) obj) + 0x30), pf, ox, oy, &nx, &ny) == 0 ||
 			obj->f_64.u32 <= 0x32) {

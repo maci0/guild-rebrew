@@ -32,7 +32,7 @@ void gm_EvaluateCardGameBoard(void)
 	int g;
 	int j;
 	int c;
-	unsigned char* state;
+	unsigned char* state = 0;
 	int stateByte;
 	int value;
 

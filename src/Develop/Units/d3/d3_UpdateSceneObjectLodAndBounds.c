@@ -28,9 +28,9 @@ unsigned char d3_UpdateSceneObjectLodAndBounds(char* o)
 	d3_FrameUpdatedObjectCount = d3_FrameUpdatedObjectCount + 1;
 	transformObject = d3_SelectObjectLod((unsigned int) o);
 	if (transformObject != 0) {
-		p = *(int*) (o + 0x1ec);
 		d3_FrameFaceCount = d3_FrameFaceCount + ((D3_DRAW_PART_TL*) transformObject)->f_314;
 		d3_FrameVertexCount = d3_FrameVertexCount + ((D3_DRAW_PART_TL*) transformObject)->f_310;
+		p = *(int*) (o + 0x1ec);
 		sel = (*(unsigned char*) (o + 0x214) >> 2) & 1;
 		*(int*) (o + 0x1cc) = transformObject;
 		flags = (((sel & 1) << 3) ^ (*(unsigned char*) (o + 0x214) & 0xf3));

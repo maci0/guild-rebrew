@@ -51,7 +51,6 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 	int newState;
 
 	cnt = 0;
-	flag = 0;
 	if (gv_FindEntityGraveyardSlot(fromEntity, (void**) &ent, &found)) {
 		gv_RequestAddCandidateToOfficePool(fromEntity, ent, *(int*) found, gm_GetEntitySlotIndex(ent->f_65.vp, found));
 		if (toEntity != 0 && toEntity != (void*) gm_CityEntity &&
@@ -60,6 +59,7 @@ void gm_TransferEntityBuildings(void* fromEntity, void* toEntity)
 		}
 	}
 	ent = gm_StartFilteredEntitySearch(1, 4, *(unsigned short*) fromEntity);
+	flag = 0;
 	while (ent != 0) {
 		type = gm_GetBuildingTypeCategory(ent->type.u8);
 		if (type == 2) {

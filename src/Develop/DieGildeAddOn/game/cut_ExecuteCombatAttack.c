@@ -66,8 +66,8 @@ unsigned int cut_ExecuteCombatAttack(int ctx, unsigned int actorArg, int targetE
 	scene_supermap = *(unsigned int*) (d3_ActiveScene + 0xb0);
 	memset(&ev, 0, sizeof(ev));
 	ev.ent = *(unsigned int*) (w + 4);
-	ev.kind = 2;
 	ev.target = *(unsigned int*) (target_or_actor_building + 4);
+	ev.kind = 2;
 	actor_order_kind = *(char*) (actorArg + 0x1c4);
 	if (actor_order_kind == 1) { /* NOLINT(bugprone-branch-clone): preserve the native order-kind tests. */
 		ev.busy = 1;

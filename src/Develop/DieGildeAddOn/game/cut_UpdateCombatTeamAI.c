@@ -126,9 +126,9 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			if (status == 0) {
 				continue;
 			}
-			tmp[1] = 2;
-			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
 			tmp[4] = *(int*) (status + 4);
+			tmp[0] = ((ENTITY_SLOT*) s)->entity_id.s32;
+			tmp[1] = 2;
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
 		}
 	}

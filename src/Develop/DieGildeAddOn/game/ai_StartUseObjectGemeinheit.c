@@ -127,9 +127,9 @@ occagain:
 		goto occagain;
 	}
 occdone:
-	a.type = 1;
-	a.b = 1;
 	a.f = 0.05f;
+	a.b = 1;
+	a.type = 1;
 	a.object = slot[i].object_entity_id;
 	sv = &slot[i];
 	if (sv->special_object_id != 0x169 && sv->special_object_id != 0x16d) {

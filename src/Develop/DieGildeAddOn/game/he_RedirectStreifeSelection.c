@@ -62,12 +62,12 @@ void he_RedirectStreifeSelection(void)
 
 	g = he_StreifeTargetGroup;
 	count = 0;
-	done = 0;
 	state = 0;
 	hit = 0;
 	first = 0;
 	msg.kind = 0;
 	cursor = msg.ids;
+	done = 0;
 	row = (char*) STREIFE_SELECTION_BEGIN;
 	for (;;) {
 		if (done != 0) {

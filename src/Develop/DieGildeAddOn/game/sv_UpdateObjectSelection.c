@@ -85,9 +85,9 @@ void sv_UpdateObjectSelection(void)
 	double fx;
 	double fz;
 
-	ent = 0;
-	a = -1;
 	b = -1;
+	a = -1;
+	ent = 0;
 	one = 1;
 	map = *(SELECTION_SCENE_MAP**) ((char*) d3_ActiveScene + 0xb0);
 	if (d2_VisitedBuilding != 0) {
