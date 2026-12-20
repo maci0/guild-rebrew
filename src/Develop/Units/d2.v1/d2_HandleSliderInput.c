@@ -209,7 +209,7 @@ keyboard:;
 		}
 		else if (SLIDER_DOWN(s) != 0) {
 #if defined(REBREW_GOLD)
-			if ((flags & 2) != 0) {
+			if (0 != (flags & 2)) {
 				pos++;
 			}
 			else {
