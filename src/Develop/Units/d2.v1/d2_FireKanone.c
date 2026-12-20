@@ -217,8 +217,8 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		ey = 40;
 	}
 	else if (emitter->mode == 2) {
-		px = dir1.x * 40.0f + emitter->pos.x;
 		py = dir1.y * 40.0f + emitter->pos.y;
+		px = dir1.x * 40.0f + emitter->pos.x;
 		pz = dir1.z * 40.0f + emitter->pos.z;
 		pos2.x = dir2.x * 5.0f;
 		pos2.x += dir3.x * (-3.0f);

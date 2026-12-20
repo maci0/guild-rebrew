@@ -115,8 +115,8 @@ char* d2_BuildShapeBank(char* list)
 
 	flag = 0;
 	bank = m_alloc(0x20, "plyshpbank");
-	((D2_SHAPE_BANK*) bank)->count = 0;
 	((D2_SHAPE_BANK*) bank)->kind = ((D2_SHAPE_LIST*) list)->kind;
+	((D2_SHAPE_BANK*) bank)->count = 0;
 	((D2_SHAPE_BANK*) bank)->width = ((D2_SHAPE_LIST*) list)->width;
 	((D2_SHAPE_BANK*) bank)->height = ((D2_SHAPE_LIST*) list)->height;
 	((D2_SHAPE_BANK*) bank)->f_14 = ((D2_SHAPE_LIST*) list)->f_42;

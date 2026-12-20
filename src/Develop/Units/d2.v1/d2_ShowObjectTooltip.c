@@ -187,14 +187,14 @@ int d2_ShowObjectTooltip(int itemId)
 		}
 		else if (itemId == 0x293 || itemId == 0x294 || itemId == 0x295) {
 			arr[0] = 0x4e;
-			arr[1] = 0x4f;
 			arr[2] = 0x50;
+			arr[1] = 0x4f;
 			i = 3;
 		}
 		else if (itemId == 0x1c1 || itemId == 0x1c2 || itemId == 0x1c3) {
 			arr[0] = 0x18;
-			arr[1] = 0x19;
 			i = 2;
+			arr[1] = 0x19;
 		}
 		else if (itemId != 0x1c7) {
 			if (itemId == 0x1c4 || itemId == 0x1c5 || itemId == 0x1c6 || itemId == 0x2af || itemId == 0x2b0) {

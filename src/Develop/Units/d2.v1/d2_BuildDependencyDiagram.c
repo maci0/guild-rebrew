@@ -85,8 +85,8 @@ int d2_BuildDependencyDiagram(unsigned char* a0, unsigned short* a1, int width, 
 		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].extra_icon_id = flag;
 		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].label_window_id = flag;
 		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[d2_DependencyNodeCount].state = 0xff;
-		d2_DependencyNodeCount++;
 		i++;
+		d2_DependencyNodeCount++;
 		pItem += 2;
 		pParent += 4;
 	} while (i < *(unsigned char*) (rec + 0x22));

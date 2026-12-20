@@ -188,8 +188,8 @@ unsigned char d3_PickObjectSurfaceUV(float x, float y, int obj, int index, float
 		fr.e2z = az - fr.ctx.pos[fr.ic][2];
 		n1 = fr.e2z * fr.e1y - fr.e2y * fr.e1z;
 		n2 = fr.e2x * fr.e1z - fr.e2z * fr.e1x;
-		fr.t1 = fr.e2y * fr.e1x;
 		fr.w1 = fr.e2x * fr.e1y;
+		fr.t1 = fr.e2y * fr.e1x;
 		n3 = fr.t1 - fr.w1;
 		den = fr.dz * n3 + fr.dy * n2 + fr.dx * n1;
 		if (!(fabs(den) > 1e-7)) {

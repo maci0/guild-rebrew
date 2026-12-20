@@ -118,8 +118,8 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	cell_normal[2] = *(float*) FLOOR_CELL_AXIS_Z_Z_VA;
 	d3_NormalizeVector(cell_normal);
 	height_map_stride = *(int*) floor;
-	height_map = *(char**) (floor + 0x18);
 	height_map_mask = *(int*) (floor + 0xc);
+	height_map = *(char**) (floor + 0x18);
 	d = 0.5f - (float) fabs(
 				   *(float*) UNIT_AXIS_Z_VA * cell_normal[2] + *(float*) UNIT_AXIS_Y_VA * cell_normal[1] +
 				   *(float*) UNIT_AXIS_X_VA * cell_normal[0]
