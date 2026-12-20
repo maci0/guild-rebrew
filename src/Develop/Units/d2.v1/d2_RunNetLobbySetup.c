@@ -47,7 +47,7 @@ extern char str_empty[];
 #define ADDR_6A3FF4 0x64c398
 #define ADDR_6A1E4C 0x721ff0
 #define ADDR_779C6B 0x78a762
-#define ADDR_68D714 0x637d08
+#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0xfd25c8
 #define ADDR_14CBCA0 0x71d770
 #define ADDR_7E240A 0x78a768
@@ -59,32 +59,32 @@ extern char str_empty[];
 #elif defined(REBREW_GOLD)
 #define d2_Controls ((char*) d2_Controls)
 #define ADDR_779C60 0x6f5e20
-#define ADDR_6A3FF4 0x6250e0
-#define ADDR_6A1E4C 0x623110
+#define ADDR_6A3FF4 "Glauben"
+#define ADDR_6A1E4C "Network"
 #define ADDR_779C6B 0x6f5e2b
-#define ADDR_68D714 0x60ea58
+#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0x102d168
 #define ADDR_14CBCA0 0x14cbca0
 #define ADDR_7E240A 0x75e5ca
 #define ADDR_100F1DC 0xf8a668
 #define ADDR_7E22C0 0x75e480
 #define ADDR_7E23EA 0x75e5aa
-#define ADDR_6A1E54 0x623118
+#define ADDR_6A1E54 "Name"
 #define ADDR_6A81D8 0x6a81d8
 #else
 #define ADDR_779C60 0x779c60
-#define ADDR_6A3FF4 0x6a3ff4
-#define ADDR_6A1E4C 0x6a1e4c
+#define ADDR_6A3FF4 "Glauben"
+#define ADDR_6A1E4C "Network"
 #define ADDR_779C6B 0x779c6b
-#define ADDR_68D714 0x68d714
+#define ADDR_68D714 "misc\\Messagebox_NONE_PERGA"
 #define ADDR_102D168 0x102d168
 #define ADDR_14CBCA0 0x14cbca0
 #define ADDR_7E240A 0x7e240a
 #define ADDR_100F1DC 0x100f1dc
 #define ADDR_7E22C0 0x7e22c0
 #define ADDR_7E23EA 0x7e23ea
-#define ADDR_6A1E54 0x6a1e54
-#define ADDR_6A81D8 0x6a81d8
+#define ADDR_6A1E54 "Name"
+#define ADDR_6A81D8 "%d"
 #endif
 extern int d2_LobbyPlayerSlotButtons[];
 extern int d2_NetLobbyLeaveBtnId;
