@@ -68,9 +68,9 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
 	d3_TransposeMatrix4x4((float*) ((char*) cam + 0x18c), m);
 	dx = (m[0] * nx + m[4] * ny + m[8]) / smap[4];
-	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
-	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
 	mapSize = ((int*) smap)[8];
+	dz = (m[2] * nx + m[6] * ny + m[10]) / smap[6];
+	dy = (m[1] * nx + m[5] * ny + m[9]) / smap[5];
 	adx = dx < 0.0 ? -dx : dx;
 	adz = dz < 0.0 ? -dz : dz;
 	if (adx < 0.0001 && adz < 0.0001) {

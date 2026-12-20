@@ -27,9 +27,9 @@ int* d3_CreateHardwareTexture(
 		memset((char*) outIdx, 0, name != 0 ? len : len);
 		bl = ((unsigned char*) p)[0x6a];
 		strncpy((char*) p, name, 0x3f);
-		p[0x1e] = texSize;
-		p[0x1d] = texSize;
 		p[0x13] = texSize * texSize - 1 | (texSize - 1);
+		p[0x1d] = texSize;
+		p[0x1e] = texSize;
 		p[0x1b] = colorKey;
 		dl = bl;
 		bl = bl ^ frameDelay;

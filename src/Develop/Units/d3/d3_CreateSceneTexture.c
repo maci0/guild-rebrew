@@ -52,8 +52,8 @@ int d3_CreateSceneTexture(
 		p[0x16] = 0;
 		p[0x15] = 0;
 		((unsigned char*) p)[0x6a] = d;
-		((unsigned char*) p)[0x68] = b;
 		g = (mipFlag != 0 && *(int*) 0xfe79c4 == 0) ? 0 : 1;
+		((unsigned char*) p)[0x68] = b;
 		f = (unsigned char) ((g << 2) ^ c);
 		f &= 4;
 		f ^= c;

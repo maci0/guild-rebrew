@@ -109,8 +109,8 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	steps[2] = 4;
 	for (level = 0; level < 3; ++level) {
 		step = steps[level];
-		size = self->heightGridSide.s32 / step;
 		output = ((unsigned char**) &self->fullResolutionSubdivision)[level];
+		size = self->heightGridSide.s32 / step;
 		for (y = 0; y < size - 1; ++y) {
 			out_cell = output;
 			for (x = 0; x < size - 1; ++x) {

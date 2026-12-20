@@ -225,11 +225,11 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 			drr = dr - br;
 			drg = dg - bg;
 			drb = db - bb;
-			rb = 0;
+			lb = 0;
 			rg = 0;
 			dlb = cb - ab;
 			rr = 0;
-			lb = 0;
+			rb = 0;
 			dlg = cg - ag;
 			lg = 0;
 			lr = 0;
@@ -395,14 +395,14 @@ L_e6:
 	rb = 0;
 	drg = dg - bg;
 	drr = dr - br;
-	rg = 0;
+	dlr = cr - ar;
 	rr = 0;
 	dlb = cb - ab;
-	lb = 0;
+	rg = 0;
 	dlg = cg - ag;
 	lg = 0;
 	lr = 0;
-	dlr = cr - ar;
+	lb = 0;
 L_330:
 	left_r = ar + lr / height;
 	left_g = ag + lg / height;

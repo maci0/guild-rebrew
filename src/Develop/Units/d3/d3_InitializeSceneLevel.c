@@ -71,8 +71,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 0xc) = *(int*) (((char*) level) + 0xcc);
 		*(int*) (slot + 0x10) = *(int*) (((char*) level) + 0xd0);
 		dst = slot + 0x14;
-		memcpy(dst, (char*) src, n);
 		slot += 0x60;
+		memcpy(dst, (char*) src, n);
 	}
 	level->f_3cc = 4;
 	level->f_3d0 = 15;
