@@ -751,25 +751,20 @@ int ls_SaveDynamicEntities(void* f)
 /* ADDRESS: GOLD 0x0051a4e0 */
 /* ADDRESS: GOLDTL 0x0051f480 */
 /* ADDRESS: GOLDDETL 0x00508750 */
-int ls_SaveEntities(void* file)
+int ls_SaveEntities(void* s)
 {
 #if defined(REBREW_SERVER)
-	char* s;
 	char* slot;
 #else
-	register char* s;
 	register char* slot;
 #endif
 	int i;
-	int none;
-	int id;
-	int tmp;
 	int count;
+	struct { int none, tmp, id; } ids;
 
-	s = (char*) file;
-	none = -1;
+	ids.none = -1;
 #if defined(REBREW_SERVER)
-	if (vfs_fwrite(&none, 2, 1, s) <= 0) {
+	if (vfs_fwrite(&ids.none, 2, 1, s) <= 0) {
 		return 0;
 	}
 #else
@@ -781,7 +776,7 @@ int ls_SaveEntities(void* file)
 #if defined(REBREW_SERVER)
 	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
 #else
-	for (slot = (char*) g_slot_table; (int) slot < (int) g_entity_base; slot += 0x21c) {
+	for (slot = (char*) g_slot_table; (int) slot < (int) g_slot_table + 0x65400; slot += 0x21c) {
 #endif
 		if (*(unsigned short*) slot != 0xffff) {
 			count++;
@@ -791,16 +786,16 @@ int ls_SaveEntities(void* file)
 		return 0;
 	}
 #if defined(REBREW_SERVER)
-	if (vfs_fwrite(gm_RichterKatholisch ? (char*) gm_RichterKatholisch + 4 : (char*) &none, 4, 1, s) <= 0) {
+	if (vfs_fwrite(gm_RichterKatholisch ? (char*) gm_RichterKatholisch + 4 : (char*) &ids.none, 4, 1, s) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite(gm_RichterEvangelisch ? (char*) gm_RichterEvangelisch + 4 : (char*) &none, 4, 1, s) <= 0) {
+	if (vfs_fwrite(gm_RichterEvangelisch ? (char*) gm_RichterEvangelisch + 4 : (char*) &ids.none, 4, 1, s) <= 0) {
 		return 0;
 	}
 	for (i = 0; i < 8; i++) {
-		id = -1;
+		ids.id = -1;
 		if (vfs_fwrite(
-				(&gm_DuelistEquippedItems)[i] ? (char*) (&gm_DuelistEquippedItems)[i] + 4 : (char*) &id,
+				(&gm_DuelistEquippedItems)[i] ? (char*) (&gm_DuelistEquippedItems)[i] + 4 : (char*) &ids.id,
 				4,
 				1,
 				s
@@ -816,7 +811,7 @@ int ls_SaveEntities(void* file)
 		}
 	}
 	else {
-		if (vfs_fwrite((char*) &none, 4, 1, s) <= 0) {
+		if (vfs_fwrite((char*) &ids.none, 4, 1, s) <= 0) {
 			return 0;
 		}
 	}
@@ -826,18 +821,27 @@ int ls_SaveEntities(void* file)
 		}
 	}
 	else {
-		if (vfs_fwrite((char*) &none, 4, 1, s) <= 0) {
+		if (vfs_fwrite((char*) &ids.none, 4, 1, s) <= 0) {
 			return 0;
 		}
 	}
 	slot = (char*) &gm_DuelistEquippedItems;
 	while ((int) slot < (int) &gm_DuelistEquippedItems + 0x20) {
-		if (vfs_fwrite(*(char**) slot ? *(char**) slot + 4 : (char*) &none, 4, 1, s) <= 0) {
-			return 0;
+		ids.id = -1;
+		if (*(char**) slot) {
+			if (vfs_fwrite(*(char**) slot + 4, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		else {
+			if (vfs_fwrite((char*) &ids.id, 4, 1, s) <= 0) {
+				return 0;
+			}
 		}
 		slot += 4;
 	}
-	for (slot = (char*) g_slot_table; (int) slot < (int) g_entity_base; slot += 0x21c) {
+	for (i = 0; i < 0x300; i++) {
+		slot = (char*) g_slot_table + i * 0x21c;
 #endif
 		if (*(unsigned short*) slot == 0xffff) {
 			continue;
@@ -907,8 +911,8 @@ int ls_SaveEntities(void* file)
 			return 0;
 		}
 #else
-		tmp = *(int*) (slot + 0x54) - 0x59a;
-		if (vfs_fwrite(&tmp, 4, 1, s) <= 0) {
+		count = *(int*) (slot + 0x54) - 0x59a;
+		if (vfs_fwrite(&count, 4, 1, s) <= 0) {
 			return 0;
 		}
 #endif
@@ -946,26 +950,59 @@ int ls_SaveEntities(void* file)
 			return 0;
 		}
 #if defined(REBREW_SERVER)
-		none = -1;
-#endif
-		if (vfs_fwrite(*(char**) (slot + 0x16c) ? *(char**) (slot + 0x16c) + 1 : (char*) &none, 4, 1, s) <= 0) {
+		ids.none = -1;
+		if (vfs_fwrite(*(char**) (slot + 0x16c) ? *(char**) (slot + 0x16c) + 1 : (char*) &ids.none, 4, 1, s) <= 0) {
 			return 0;
 		}
-#if defined(REBREW_SERVER)
-		none = -1;
-#endif
-		if (vfs_fwrite(*(char**) (slot + 0x170) ? *(char**) (slot + 0x170) + 1 : (char*) &none, 4, 1, s) <= 0) {
+		ids.none = -1;
+		if (vfs_fwrite(*(char**) (slot + 0x170) ? *(char**) (slot + 0x170) + 1 : (char*) &ids.none, 4, 1, s) <= 0) {
 			return 0;
 		}
 		if (vfs_fwrite(slot + 0x174, 4, 1, s) <= 0) {
 			return 0;
 		}
-#if defined(REBREW_SERVER)
-		none = -1;
-#endif
-		if (vfs_fwrite(*(char**) (slot + 0x17c) ? *(char**) (slot + 0x17c) + 4 : (char*) &none, 4, 1, s) <= 0) {
+		ids.none = -1;
+		if (vfs_fwrite(*(char**) (slot + 0x17c) ? *(char**) (slot + 0x17c) + 4 : (char*) &ids.none, 4, 1, s) <= 0) {
 			return 0;
 		}
+#else
+		if (*(char**) (slot + 0x16c)) {
+			if (vfs_fwrite(*(char**) (slot + 0x16c) + 1, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		else {
+			ids.id = -1;
+			if (vfs_fwrite((char*) &ids.id, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		if (*(char**) (slot + 0x170)) {
+			if (vfs_fwrite(*(char**) (slot + 0x170) + 1, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		else {
+			ids.id = -1;
+			if (vfs_fwrite((char*) &ids.id, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		if (vfs_fwrite(slot + 0x174, 4, 1, s) <= 0) {
+			return 0;
+		}
+		if (*(char**) (slot + 0x17c)) {
+			if (vfs_fwrite(*(char**) (slot + 0x17c) + 4, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+		else {
+			ids.id = -1;
+			if (vfs_fwrite((char*) &ids.id, 4, 1, s) <= 0) {
+				return 0;
+			}
+		}
+#endif
 		if (vfs_fwrite(slot + 0x180, 1, 1, s) <= 0) {
 			return 0;
 		}
@@ -974,8 +1011,8 @@ int ls_SaveEntities(void* file)
 			return 0;
 		}
 #else
-		tmp = *(int*) (slot + 0x18c) - 0x639;
-		if (vfs_fwrite(&tmp, 4, 1, s) <= 0) {
+		count = *(int*) (slot + 0x18c) - 0x639;
+		if (vfs_fwrite(&count, 4, 1, s) <= 0) {
 			return 0;
 		}
 #endif
@@ -1039,8 +1076,13 @@ int ls_SaveEntities(void* file)
 		if (vfs_fwrite(slot + 0x1c5, 1, 1, s) <= 0) {
 			return 0;
 		}
-		id = *(int**) (slot + 0x184) ? **(int**) (slot + 0x184) : -1;
-		if (vfs_fwrite(&id, 4, 1, s) <= 0) {
+#if defined(REBREW_SERVER)
+		ids.id = *(int**) (slot + 0x184) ? **(int**) (slot + 0x184) : -1;
+		if (vfs_fwrite(&ids.id, 4, 1, s) <= 0) {
+#else
+		ids.tmp = *(int**) (slot + 0x184) ? **(int**) (slot + 0x184) : -1;
+		if (vfs_fwrite(&ids.tmp, 4, 1, s) <= 0) {
+#endif
 			return 0;
 		}
 		if (vfs_fwrite(slot + 0x1f4, 0x18, 1, s) <= 0) {

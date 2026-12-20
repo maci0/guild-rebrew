@@ -16,15 +16,15 @@ void d2_DestroyForm(int);
 extern unsigned char g_entity_base[];
 #define KERKERPLAN_END ((int) g_entity_base)
 #if defined(REBREW_GOLD)
-#define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
+#define KERKERPLAN_FORM ((char*) 0x62bffc)
 #define KERKERPLAN_TABLE ((char*) g_slot_table)
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
 #define KERKERPLAN_TABLE gm_EntitySlotTable
 #endif
-/* ADDRESS: GOLD 0x005a3b90 */
 /* ADDRESS: GOLDTL 0x005aceb0 */
 /* ADDRESS: GOLDDETL 0x005919c0 */
+/* ADDRESS: GOLD 0x005a3b90 */
 void d2_RunKerkerplanDialog(int obj)
 {
 	char* entry;
@@ -43,8 +43,7 @@ void d2_RunKerkerplanDialog(int obj)
 	entry = KERKERPLAN_TABLE;
 	do {
 		if (gm_IsActiveWithoutThievesGuild(entry) != 0) {
-			io_AppendText((char*) (0x19ae), count + 1, ((ENTITY_SLOT*) entry)->entity_index.u16);
-			count++;
+			io_AppendText((char*) (0x19ae), count++ + 1, ((ENTITY_SLOT*) entry)->entity_index.u16);
 		}
 		entry += 0x21c;
 	} while ((int) entry < KERKERPLAN_END);

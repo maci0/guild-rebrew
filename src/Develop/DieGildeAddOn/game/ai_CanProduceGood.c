@@ -12,11 +12,10 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only);
 /* ADDRESS: GOLDDETL 0x004755f0 */
 int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 {
-	int* request_index_ptr;
 	int ingredient_index;
 	int found;
 	int supplier_index;
-	int prototype_amount_offset;
+
 	int required_amount;
 	int supplier_limit;
 	int requested_quantity;
@@ -26,16 +25,14 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 	int available_quantity;
 	float requested_quantity_float;
 	float affordable_quantity;
-	AI_SUPPLY_CANDIDATE* supplier_candidate;
 	GOODS_PLAN_ENTRY* resource_request;
 
 	ingredient_index = 0;
-	request_index_ptr = goods_plan + 1;
 	do {
-		if (*request_index_ptr < 0) {
+		if (goods_plan[ingredient_index + 1] < 0) {
 			goto next;
 		}
-		resource_request = &ai_ResourceRequests[*request_index_ptr];
+		resource_request = &ai_ResourceRequests[goods_plan[ingredient_index + 1]];
 		required_amount = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goods_plan[0]].ingredient_amounts[ingredient_index];
 		if (resource_request->stock < required_amount) {
 			if (stock_only != 0) {
@@ -50,30 +47,26 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 				resource_request->goods_id != 0x2b0 && resource_request->goods_id != 0x1c1 &&
 				resource_request->goods_id != 0x1c2 && resource_request->goods_id != 0x1c3) {
 				if (resource_request->parent_index != -1) {
-					found = ai_CanProduceGood(
+					if (!ai_CanProduceGood(
 						building,
 						(int*) (ai_ProductionGoodsPlans + resource_request->parent_index),
 						0
-					);
+					)) {
+						return 0;
+					}
 				}
 				else {
 					gm_CollectItemSuppliers(resource_request->goods_id);
 					found = 0;
-					supplier_index = 0;
-					prototype_amount_offset = 0x26;
-					supplier_candidate = ai_SupplyCandidates;
-					while (1) {
-						if (supplier_index >= gm_ItemSupplierCount) {
-							goto check_found;
-						}
-						if (supplier_candidate->entity != *(char**) (building + 0x16c) &&
-							gm_GetBuildingTypeCategory((unsigned char) *supplier_candidate->entity) != 2 &&
-							supplier_candidate->holder_slot != 0) {
-							supplier_limit = supplier_candidate->limit;
+					for (supplier_index = 0; !found && supplier_index < gm_ItemSupplierCount; supplier_index++) {
+						if (ai_SupplyCandidates[supplier_index].entity != *(char**) (building + 0x16c) &&
+							gm_GetBuildingTypeCategory((unsigned char) *ai_SupplyCandidates[supplier_index].entity) != 2 &&
+							ai_SupplyCandidates[supplier_index].holder_slot != 0) {
+							supplier_limit = ai_SupplyCandidates[supplier_index].limit;
 							required_amount =
 								((OBJECT_PROTOTYPE*) lpObjektePROT)[goods_plan[0]].ingredient_amounts[ingredient_index];
 							if (supplier_limit >= required_amount) {
-								if (*(short*) (supplier_candidate->entity + 0x27) ==
+								if (*(short*) (ai_SupplyCandidates[supplier_index].entity + 0x27) ==
 									*(short*) (*(int*) (building + 0x16c) + 0x27)) {
 									found = 1;
 								}
@@ -82,13 +75,9 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 									if (batch_multiplier < 1) {
 										batch_multiplier = 1;
 									}
-									prototype_amount = *(unsigned short*) ((char*) &(
-																			   (OBJECT_PROTOTYPE*) lpObjektePROT
-																		   )[goods_plan[0]] +
-																		   prototype_amount_offset);
+									prototype_amount = ((OBJECT_PROTOTYPE*) lpObjektePROT)[goods_plan[0]].ingredient_amounts[supplier_index];
 									requested_quantity = prototype_amount * batch_multiplier;
-									requested_quantity -= resource_request->stock;
-									requested_quantity -= resource_request->allocated;
+									requested_quantity -= resource_request->allocated + resource_request->stock;
 
 									half_capacity_remaining =
 										(resource_request->capacity >> 1) - resource_request->allocated;
@@ -114,23 +103,14 @@ int ai_CanProduceGood(char* building, int* goods_plan, int stock_only)
 								}
 							}
 						}
-						prototype_amount_offset += 2;
-						supplier_index++;
-						supplier_candidate++;
-						if (!found) {
-							continue;
-						}
-						goto next;
 					}
-				}
-			check_found:
-				if (!found) {
-					return 0;
+					if (!found) {
+						return 0;
+					}
 				}
 			}
 		}
 	next:
-		request_index_ptr++;
 		ingredient_index++;
 	} while (ingredient_index < 4);
 	return 1;

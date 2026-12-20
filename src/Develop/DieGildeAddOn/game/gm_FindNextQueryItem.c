@@ -6,94 +6,73 @@ extern char gm_QueryActive;
 extern unsigned char gm_QueryFilterFlag1, gm_QueryFilterFlag2, gm_QueryFilterFlag3;
 extern unsigned short* gm_QueryCursor;
 #include "Develop/DieGildeAddOn/game/object_prototype.h"
+extern int g_8f9500[], g_8f94fc[];
 /* ADDRESS: GOLDTL 0x00502a20 */
 int* gm_FindNextQueryItem(void)
 {
 	register char hit;
-	char* p;
-	register int limit;
-	register unsigned char flag2;
-	register int count;
+	unsigned short* next;
 
 	hit = 0;
 	if (!lpObjektePROT) {
 		return 0;
 	}
-	p = (char*) gm_QueryCursor;
-	if (!p) {
-		return 0;
+	if (!gm_QueryCursor) {
+		return (int*) gm_QueryCursor;
 	}
-	limit = g_773d8c;
-	flag2 = gm_QueryFilterFlag2;
 	if (gm_QueryActive) {
 		gm_QueryActive = 0;
-		if (flag2 && *(int*) (p + 0x14)) {
-			count = gm_QueryMatchCount;
-			*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			count++;
-			gm_QueryMatchCount = count;
+		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+			gm_QueryMatchCount++;
 		}
-		else {
-			count = gm_QueryMatchCount;
-		}
-		if (*(unsigned short*) p) {
+		if (*gm_QueryCursor) {
 			gm_QueryResultCount = 1;
 		}
 		goto match;
 	}
 	if (gm_QueryFilterFlag1) {
-		p += 0x43;
-		gm_QueryCursor = (unsigned short*) p;
-		if (*(unsigned short*) p) {
+		gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+		if (*gm_QueryCursor) {
 			(gm_QueryResultCount)++;
 		}
-		if (gm_QueryResultCount < limit) {
+		if (gm_QueryResultCount < g_773d8c) {
 			while (1) {
-				if (*(unsigned short*) p) {
+				if (*gm_QueryCursor) {
 					break;
 				}
-				p += 0x43;
-				gm_QueryCursor = (unsigned short*) p;
+				gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
 			}
 		}
 	}
-	if (gm_QueryResultCount >= limit) {
+	if (gm_QueryResultCount >= g_773d8c) {
 		return 0;
 	}
 	if (!gm_QueryFilterFlag1) {
-		p = (char*) *(int*) (p + 0x3f);
-		gm_QueryCursor = (unsigned short*) p;
-		if (p) {
-			if (flag2 && *(int*) (p + 0x14)) {
-				count = gm_QueryMatchCount;
-				*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
-				count++;
-				gm_QueryMatchCount = count;
+		gm_QueryCursor = *(unsigned short**) ((char*) gm_QueryCursor + 0x3f);
+		if (gm_QueryCursor) {
+			if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+				g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				gm_QueryMatchCount++;
 				goto match;
 			}
 		}
 		else {
-			if (!flag2) {
+			if (!gm_QueryFilterFlag2 || !gm_QueryMatchCount) {
 				return 0;
 			}
-			count = gm_QueryMatchCount;
-			if (!count) {
-				return 0;
-			}
-			p = (char*) *(int*) ((count--) * 4 + 0x8f94fc);
-			gm_QueryMatchCount = count;
-			gm_QueryCursor = (unsigned short*) p;
-			if (*(int*) (p + 0x14)) {
-				*(int*) (count * 4 + 0x8f9500) = *(int*) (p + 0x14);
-				count++;
-				gm_QueryMatchCount = count;
+			next = (unsigned short*) g_8f94fc[gm_QueryMatchCount];
+			gm_QueryMatchCount--;
+			gm_QueryCursor = next;
+			if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
+				g_8f9500[gm_QueryMatchCount] = *(int*) ((char*) gm_QueryCursor + 0x14);
+				gm_QueryMatchCount++;
 			}
 			goto match;
 		}
 	}
-	count = gm_QueryMatchCount;
 match:
-	if (gm_QueryResultCount >= limit) {
+	if (gm_QueryResultCount >= g_773d8c) {
 		return 0;
 	}
 	while (1) {
@@ -102,99 +81,89 @@ match:
 			hit = 1;
 		}
 		if (gm_QueryFilterMaxId != 0x7fff) {
-			if (*(unsigned short*) p != gm_QueryFilterMaxId) {
+			if (*gm_QueryCursor != gm_QueryFilterMaxId) {
 				goto fail;
 			}
 			hit = 1;
 		}
 		if (gm_QueryFilterOwner != -1) {
-			if (*(int*) (p + 2) != gm_QueryFilterOwner) {
+			if (*(int*) ((char*) gm_QueryCursor + 2) != gm_QueryFilterOwner) {
 				goto fail;
 			}
 			hit = 1;
 		}
 		if (gm_QueryFilterType != 0xffff) {
-			if (gm_GetEntityType((short*) p) != gm_QueryFilterType) {
-				p = (char*) gm_QueryCursor;
-				goto fail;
-			}
-			limit = g_773d8c;
-			count = gm_QueryMatchCount;
-			flag2 = gm_QueryFilterFlag2;
-			p = (char*) gm_QueryCursor;
-			hit = 1;
-		}
-		if (*(char*) &gm_QueryFilterState != -1) {
-			if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[*(unsigned short*) p])) !=
-				*(char*) &gm_QueryFilterState) {
+			if (gm_GetEntityType((short*) gm_QueryCursor) != gm_QueryFilterType) {
 				goto fail;
 			}
 			hit = 1;
-			goto decide;
 		}
-		if (!hit) {
+		if (gm_QueryFilterState != 0xff) {
+			if ((unsigned char) lpObjektePROT[*gm_QueryCursor * 65] == gm_QueryFilterState) {
+				hit = 1;
+				goto decide;
+			}
 			goto fail;
 		}
-		goto decide;
+		goto check;
 	fail:
 		hit = 0;
+	check:
+		if (hit) {
+			goto decide;
+		}
 		if (gm_QueryFilterFlag1) {
-			p += 0x43;
-			gm_QueryCursor = (unsigned short*) p;
-			if (*(unsigned short*) p) {
+			gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
+			if (*gm_QueryCursor) {
 				(gm_QueryResultCount)++;
 			}
-			if (gm_QueryResultCount < limit) {
+			if (gm_QueryResultCount < g_773d8c) {
 				while (1) {
-					if (*(unsigned short*) p) {
+					if (*gm_QueryCursor) {
 						break;
 					}
-					p += 0x43;
-					gm_QueryCursor = (unsigned short*) p;
+					gm_QueryCursor = (unsigned short*) ((char*) gm_QueryCursor + 0x43);
 				}
 			}
 			goto decide;
 		}
-		p = (char*) *(int*) (p + 0x3f);
-		gm_QueryCursor = (unsigned short*) p;
-		if (!p) {
+		gm_QueryCursor = *(unsigned short**) ((char*) gm_QueryCursor + 0x3f);
+		if (!gm_QueryCursor) {
 			goto unlink;
 		}
-		if (flag2 && *(int*) (p + 0x14)) {
-			*(int*) ((count++) * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			gm_QueryMatchCount = count;
+		if (gm_QueryFilterFlag2 && *(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount++] = *(int*) ((char*) gm_QueryCursor + 0x14);
 		}
 	decide:
-		if (p) {
+		if (gm_QueryCursor) {
 			goto checkhit;
 		}
 	unlink:
-		if (!flag2) {
+		if (!gm_QueryFilterFlag2) {
 			return 0;
 		}
-		if (!count) {
+		if (!gm_QueryMatchCount) {
 			return 0;
 		}
-		p = (char*) *(int*) ((count--) * 4 + 0x8f94fc);
-		gm_QueryMatchCount = count;
-		gm_QueryCursor = (unsigned short*) p;
-		if (*(int*) (p + 0x14)) {
-			*(int*) ((count++) * 4 + 0x8f9500) = *(int*) (p + 0x14);
-			gm_QueryMatchCount = count;
+		next = (unsigned short*) g_8f94fc[gm_QueryMatchCount];
+		gm_QueryMatchCount--;
+		gm_QueryCursor = next;
+		if (*(int*) ((char*) gm_QueryCursor + 0x14)) {
+			g_8f9500[gm_QueryMatchCount++] = *(int*) ((char*) gm_QueryCursor + 0x14);
 		}
 	checkhit:
 		if (hit) {
-			return (int*) p;
+			break;
 		}
-		if (gm_QueryResultCount > limit) {
+		if (gm_QueryResultCount > g_773d8c) {
 			goto out;
 		}
-		if ((unsigned int) p < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
+		if ((unsigned int) gm_QueryCursor < (unsigned int) ((char*) lpObjekteINST + 0x14f218)) {
 			goto matchloop;
 		}
 	out:
 		gm_QueryCursor = 0;
-		return 0;
+		break;
 	}
-	return 0;
+	return (int*) gm_QueryCursor;
 }
