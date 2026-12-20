@@ -52,9 +52,9 @@ extern int gm_GameTimeHour;
 #define D2_CTL_OVERLAY_SPRITE_OFFSET_Y(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].overlay_sprite_offset_y)
 #define D2_CTL_V1F4(i) (*&((D2_CONTROL_GOLD*) d2_Controls)[(i)].value_1e4.real)
 #define D2_DESTROY_ELEM d2_DestroyGuiElement
-#define ADDR_6AA164 0x62b054
-#define ADDR_6AA17C 0x62b06c
-#define ADDR_6AA194 0x62b084
+#define ADDR_6AA164 "$C %i %ii %s zu$A %1S"
+#define ADDR_6AA17C "$C %i %ii %1s$A %1S ab"
+#define ADDR_6AA194 "$C %i %ii %1s$A %1S"
 #else
 #define g_row(i) ((char*) (STOCK_ADDR(0x779160, 0x7214e0) + (i) * 0x58))
 #define D2_WIN_FONT(idx) (*(int*) ((idx) * 0x3cc + STOCK_ADDR(0x10161cc, 0xfbb62c)))

@@ -45,7 +45,7 @@ extern unsigned char d2_WindowElementIdView[];
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5a3550: addresses read from its body (D18) */
 #define ADDR_6811B0 0x68ffec
 #else
-#define ADDR_6811B0 0x6811b0
+#define ADDR_6811B0 "$C"
 #endif
 extern int d2_CurrentElementId;
 /* ADDRESS: GOLDTL 0x005c1110 */

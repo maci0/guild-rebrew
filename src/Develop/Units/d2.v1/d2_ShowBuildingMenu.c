@@ -80,7 +80,7 @@ void d2_DestroyForm(int);
 void d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 unsigned int gm_IsBuildingTypeAllowed(int, int);
 int d2_AssignElementFont(int, int);
-#define ADDR_6AA298 0x62b188
+#define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 0xf8f4b8
 #define ADDR_10162EC 0xf8f4bc
 #define ADDR_10162F0 0xf8f4c0
@@ -109,7 +109,7 @@ int d2_AssignElementFont(int, int);
 #define D2_CTL_V1E0(id) (((D2_CONTROL_GOLD*) d2_Controls)[(id)].value_1d0)
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x57eb00: addresses read from its body (D18) */
-#define ADDR_6AA298 0x654440
+#define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 0xfbb748
 #define ADDR_10162EC 0xfbb74c
 #define ADDR_10162F0 0xfbb750
@@ -118,7 +118,7 @@ int d2_AssignElementFont(int, int);
 #define BUILD_MENU_NAMES 0x144b4b8
 #define BUILD_MENU_NAMES_END 0x144c7f8
 #else
-#define ADDR_6AA298 0x6aa298
+#define ADDR_6AA298 "BAUEN\\GEB_BAUEN"
 #define ADDR_10162E8 0x10162e8
 #define ADDR_10162EC 0x10162ec
 #define ADDR_10162F0 0x10162f0

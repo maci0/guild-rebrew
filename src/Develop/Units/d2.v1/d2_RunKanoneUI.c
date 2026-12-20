@@ -69,7 +69,7 @@ void d3_PrecacheAllSceneTextures(int);
 
 #if defined(REBREW_GOLD)
 #define ADDR_662D80 0x5ebbb4
-#define ADDR_6A93F8 0x62a2dc
+#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x14681ef
 #define KANONE_CB_FN 0x57e4f0
 #define KANONE_CB_ARG 0x6fa020
@@ -85,7 +85,7 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_VEC_9C 0x5eec80
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x56c8d0: addresses read from its body */
 #define ADDR_662D80 0x615c80
-#define ADDR_6A93F8 0x65359c
+#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x147462f
 #define KANONE_CB_FN 0x56c890
 #define KANONE_CB_ARG 0x7261e0
@@ -101,7 +101,7 @@ void d3_PrecacheAllSceneTextures(int);
 #define KANONE_VEC_9C 0x618e00
 #else
 #define ADDR_662D80 0x662d80
-#define ADDR_6A93F8 0x6a93f8
+#define ADDR_6A93F8 "_ADDON\\AO_KANONE_WIMPEL_Aa.baf"
 #define KANONE_FLAG_BYTE 0x14cf72f
 #define KANONE_CB_FN 0x586bd0
 #define KANONE_CB_ARG 0x77de60

@@ -314,7 +314,7 @@ void d2_DrawWindowFrame(int, int, int);
 void d2_OpenPlayerBar(int, int);
 void d2_SetElementEnabledVisibility(int, int);
 void d2_FreeWindowSlot(int);
-#define ADDR_6A9750 0x62a634
+#define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
 #define D2_CENTER_DLG d2_CenterTopLevelWindows
 #define D2_DRAW_FRAME d2_DrawWindowFrame
 #define D2_INIT_PBAR d2_OpenPlayerBar
@@ -328,9 +328,9 @@ void d2_FreeWindowSlot(int);
 #define D2_CTL_FONT(h) (((D2_CONTROL_GOLD*) d2_Controls)[(h)].font)
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x583b40: addresses read from its body (D18) */
-#define ADDR_6A9750 0x6538f4
+#define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
 #else
-#define ADDR_6A9750 0x6a9750
+#define ADDR_6A9750 "HANDEL\\HANDEL_SUCHEN"
 #endif
 #define D2_CENTER_DLG d2_CenterDialogWindows
 #define D2_DRAW_FRAME d2_DrawPanelFrame

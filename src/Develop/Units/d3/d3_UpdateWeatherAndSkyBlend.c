@@ -36,20 +36,20 @@ void d3_SetSkyLayerTransition(void*, void*, unsigned char, float);
 void d3_SetSkyLayerScrollSpeed(void*, void*, float);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x51e570: addresses read from its body (D18) */
-#define ADDR_6A2600 0x64cb38
-#define ADDR_6A2730 0x64cc68
-#define ADDR_6A2818 0x64cd50
+#define ADDR_6A2600 "Sky_Schoen_01"
+#define ADDR_6A2730 "Sky_Mittel_01"
+#define ADDR_6A2818 "sky_schwer_01"
 #define SKY_STATE 0x2a
 #elif defined(REBREW_GOLD)
-#define ADDR_6A2600 0x6238b0
-#define ADDR_6A2730 0x6239e0
-#define ADDR_6A2818 0x623ac8
+#define ADDR_6A2600 "Sky_Schoen_01"
+#define ADDR_6A2730 "Sky_Mittel_01"
+#define ADDR_6A2818 "sky_schwer_01"
 #define SKY_STATE 0x26
 #else
 #define SKY_STATE 0x2a
-#define ADDR_6A2600 0x6a2600
-#define ADDR_6A2730 0x6a2730
-#define ADDR_6A2818 0x6a2818
+#define ADDR_6A2600 "Sky_Schoen_01"
+#define ADDR_6A2730 "Sky_Mittel_01"
+#define ADDR_6A2818 "sky_schwer_01"
 #endif
 /* ADDRESS: GOLDTL 0x00536bb0 */
 /* ADDRESS: GOLD 0x005301d0 */

@@ -67,8 +67,8 @@ void d3_AnimateObjectTransform(char*, float*, float*, int, int);
 
 /* Local frame layout; the 0x8984-byte frame is mostly the city name table. */
 #if defined(REBREW_GOLD)
-#define ADDR_6A41B8 0x62526c
-#define ADDR_6A41B0 0x625264
+#define ADDR_6A41B8 ".CTY"
+#define ADDR_6A41B0 ".NET"
 #else
 extern char str_CTY[5];
 extern char str_NET[5];

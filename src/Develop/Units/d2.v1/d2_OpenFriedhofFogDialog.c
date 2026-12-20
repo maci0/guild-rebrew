@@ -34,14 +34,14 @@ extern int g_14b55f8;
 /* The reference frame keeps EBP; /O2 /Gd omits the frame pointer, so restore
  * it here instead of overriding the locked CFLAGS. */
 #if defined(REBREW_GOLD)
-#define ADDR_6A9780 0x62a664
-#define ADDR_6A9768 0x62a64c
+#define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
+#define ADDR_6A9768 "Locations\\Friedhof\\Fog"
 #elif defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x5738a0: addresses read from its body (D18) */
-#define ADDR_6A9780 0x653924
-#define ADDR_6A9768 0x65390c
+#define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
+#define ADDR_6A9768 "Locations\\Friedhof\\Fog"
 #else
-#define ADDR_6A9780 0x6a9780
-#define ADDR_6A9768 0x6a9768
+#define ADDR_6A9780 "_NACHRICHTEN_FRIEDHOF_14"
+#define ADDR_6A9768 "Locations\\Friedhof\\Fog"
 #endif
 #if defined(REBREW_GOLD)
 #define FOG_14B55F8 0x144a498

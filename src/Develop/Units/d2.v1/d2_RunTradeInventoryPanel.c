@@ -198,7 +198,7 @@ extern char* d2_TradeRouteDefaultName;
 #define ADDR_772500 0x71b820
 #define ADDR_779130 0x7214b0
 #define ADDR_665EE8 0x618dc0
-#define ADDR_68AED0 0x635520
+#define ADDR_68AED0 "RollenKurz_s_01"
 #define TRADE_ITEM_FORMAT 0x654350
 #define ADDR_6ABB00 0x6556d0
 #define TRADE_MARKET_ENTITY 0x71d098
@@ -223,7 +223,7 @@ extern char* d2_TradeRouteDefaultName;
 #define ADDR_772500 0x772500
 #define ADDR_779130 0x779130
 #define ADDR_665EE8 0x665ee8
-#define ADDR_68AED0 0x68aed0
+#define ADDR_68AED0 "RollenKurz_s_01"
 #define TRADE_ITEM_FORMAT 0x6aa1a8
 #define ADDR_6ABB00 0x6abb00
 #define TRADE_MARKET_ENTITY 0x773d78
