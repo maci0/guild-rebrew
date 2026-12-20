@@ -12,8 +12,8 @@
       "function": "io_UpdateMouseClickState",
       "module": "GOLDTL",
       "va": "0x00411b80",
-      "basis": "native",
-      "status": "SIZE_MISMATCH"
+      "basis": "source",
+      "status": "RELOC"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/client_state.c",

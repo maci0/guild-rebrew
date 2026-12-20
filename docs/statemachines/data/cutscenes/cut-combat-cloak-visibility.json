@@ -12,7 +12,7 @@
       "function": "cut_UpdateCombatEffects",
       "module": "GOLDTL",
       "va": "0x004d0070",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

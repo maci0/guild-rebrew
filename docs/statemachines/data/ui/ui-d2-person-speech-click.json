@@ -12,7 +12,7 @@
       "function": "d2_UpdateHoverTooltip",
       "module": "GOLDTL",
       "va": "0x00531d20",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

@@ -97,7 +97,7 @@ stateDiagram-v2
 | `io_PopQueuedInputState` | C source | RELOC | GOLDTL `0x00412630` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
 | `io_PollKeyboardInput` | C source | RELOC | GOLDTL `0x004124b0` | [`io_PollKeyboardInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollKeyboardInput.c) |
 | `io_PollMouseInput` | C source | RELOC | GOLDTL `0x00411fe0` | [`io_PollMouseInput.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollMouseInput.c) |
-| `io_UpdateMouseClickState` | native disassembly | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
+| `io_UpdateMouseClickState` | C source | RELOC | GOLDTL `0x00411b80` | [`io_UpdateMouseClickState.c`](../../../../src/Develop/DieGildeAddOn/game/io_UpdateMouseClickState.c) |
 | `io_ResetInputToCursor` | C source | RELOC | GOLDTL `0x00412610` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
 | `io_SetMouseCursorPos` | C source | RELOC | GOLDTL `0x004125c0` | [`client_state.c`](../../../../src/Develop/DieGildeAddOn/game/client_state.c) |
 | `io_PollDirectInputMouse` | C source | RELOC | GOLDTL `0x004123a0` | [`io_PollDirectInputMouse.c`](../../../../src/Develop/DieGildeAddOn/game/io_PollDirectInputMouse.c) |

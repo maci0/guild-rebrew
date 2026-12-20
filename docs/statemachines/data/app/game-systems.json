@@ -63,7 +63,7 @@
       "function": "ob_HandleBepflanzung",
       "module": "GOLDTL",
       "va": "0x005c5310",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "function": "gs_RemoveStraftat",

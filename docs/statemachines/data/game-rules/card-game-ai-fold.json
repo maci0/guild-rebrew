@@ -13,7 +13,7 @@
       "function": "ai_EvaluateCardGameFold",
       "module": "GOLDTL",
       "va": "0x004a7d40",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_FindCardRankGroup.c",

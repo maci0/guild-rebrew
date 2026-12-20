@@ -34,7 +34,7 @@
       "function": "hst_ReadDueText",
       "module": "GOLDTL",
       "va": "0x004b33c0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/hst_ParseTextPasses.c",

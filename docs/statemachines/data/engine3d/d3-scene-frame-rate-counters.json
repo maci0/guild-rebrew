@@ -12,8 +12,8 @@
       "file": "src/Develop/Units/d3/d3_UpdateScene.c",
       "module": "GOLDTL",
       "va": "0x0043b170",
-      "status": "NEAR_MATCHING",
-      "basis": "native"
+      "status": "RELOC",
+      "basis": "source"
     }
   ],
   "variables": [

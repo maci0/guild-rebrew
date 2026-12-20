@@ -63,7 +63,7 @@
       "function": "gm_BindBuildingSceneObjects",
       "module": "GOLDTL",
       "va": "0x005109f0",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c",

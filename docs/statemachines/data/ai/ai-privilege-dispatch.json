@@ -12,7 +12,7 @@
       "file": "src/Develop/DieGildeAddOn/game/ai_DispatchPrivilege.c",
       "module": "GOLDTL",
       "va": "0x004aa550",
-      "basis": "native"
+      "basis": "source"
     }
   ],
   "variables": [

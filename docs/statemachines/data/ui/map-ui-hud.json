@@ -176,7 +176,7 @@
       "function": "d2_UpdateHoverTooltip",
       "module": "GOLDTL",
       "va": "0x00531d20",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/Units/d2.v1/d2_RunWorldHudLoop.c",

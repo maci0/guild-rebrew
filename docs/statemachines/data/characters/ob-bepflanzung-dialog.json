@@ -12,7 +12,7 @@
       "function": "ob_HandleBepflanzung",
       "module": "GOLDTL",
       "va": "0x005c5310",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c",

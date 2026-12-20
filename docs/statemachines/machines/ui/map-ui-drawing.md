@@ -189,7 +189,7 @@ stateDiagram-v2
 | `d2_GetBMPData` | C source | RELOC | GOLDTL `0x004754b0` | [`d2_GetBMPData.c`](../../../../src/Develop/Units/m_alloc/d2_GetBMPData.c) |
 | `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/m_alloc/d2_StartScreenFade.c) |
 | `d2_StepFadeOverlay` | C source | RELOC | GOLD `0x00476100` | [`d2_StepFadeOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_StepFadeOverlay.c) |
-| `d2_AddSlotDirtyRect` | native disassembly | UNKNOWN | GOLD `0x00468ea0` | [`d2_AddSlotDirtyRect.c`](../../../../src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c) |
+| `d2_AddSlotDirtyRect` | C source | UNKNOWN | GOLD `0x00468ea0` | [`d2_AddSlotDirtyRect.c`](../../../../src/Develop/Units/d2.v1/d2_AddSlotDirtyRect.c) |
 | `OpenMovieWindow` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041e680` | [`OpenMovieWindow.c`](../../../../src/Develop/Units/d2.v1/OpenMovieWindow.c) |
 | `d2_Plot` | C source | RELOC | GOLDTL `0x00472960` | [`d2_Plot.c`](../../../../src/Develop/Units/d2.v1/d2_Plot.c) |
 | `d2_FrameTimerCallback` | C source | EXACT | GOLDTL `0x00470080` | [`d2_FrameTimerCallback.c`](../../../../src/Develop/Units/d2.v1/d2_FrameTimerCallback.c) |

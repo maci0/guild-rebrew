@@ -12,7 +12,7 @@
       "function": "cm_ExAllocGraveyardWorker",
       "module": "GOLDTL",
       "va": "0x004cda90",
-      "basis": "native"
+      "basis": "source"
     },
     {
       "file": "src/Develop/DieGildeAddOn/game/friedhof_logic.c",
@@ -102,7 +102,10 @@
       "from": "request",
       "to": "check",
       "event": "execute",
-      "calls": ["srv_SeedRandom", "gv_ExAllocGraveyardWorker"],
+      "calls": [
+        "srv_SeedRandom",
+        "gv_ExAllocGraveyardWorker"
+      ],
       "doc": "The handler seeds the random generator and requests a worker.",
       "src": "0x004cdad2"
     },
@@ -110,7 +113,9 @@
       "from": "check",
       "to": "failed",
       "guard": "allocation == 1",
-      "actions": ["reported = 1"],
+      "actions": [
+        "reported = 1"
+      ],
       "doc": "Only the special 0xffff value is rejected.",
       "src": "0x004cdae0"
     },
@@ -118,7 +123,9 @@
       "from": "check",
       "to": "false-success",
       "guard": "allocation == 2 && has_result",
-      "actions": ["reported = 3"],
+      "actions": [
+        "reported = 3"
+      ],
       "doc": "A negative error is multiplied by the slot stride and returned as a pointer before the table.",
       "src": "0x004cdaf1"
     },
@@ -126,7 +133,9 @@
       "from": "check",
       "to": "false-success",
       "guard": "allocation == 2 && !has_result",
-      "actions": ["reported = 2"],
+      "actions": [
+        "reported = 2"
+      ],
       "doc": "Without a result buffer, the same error still returns success.",
       "src": "0x004cdb0b"
     },
@@ -134,7 +143,9 @@
       "from": "check",
       "to": "allocated",
       "guard": "allocation == 0",
-      "actions": ["reported = 2"],
+      "actions": [
+        "reported = 2"
+      ],
       "doc": "A valid slot is reported as a successful hire.",
       "src": "0x004cdb01"
     }

@@ -100,7 +100,7 @@ stateDiagram-v2
 | `gm_CleanupBuildingEntity` | C source | RELOC | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ResetAllEntities` | C source | RELOC | GOLDTL `0x005012b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_CreateBuildingEntity` | native disassembly | SIZE_MISMATCH | GOLD `0x00501580` | [`gm_CreateBuildingEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CreateBuildingEntity.c) |
-| `gm_BindBuildingSceneObjects` | native disassembly | RELOC | GOLDTL `0x005109f0` | [`gm_BindBuildingSceneObjects.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c) |
+| `gm_BindBuildingSceneObjects` | C source | RELOC | GOLDTL `0x005109f0` | [`gm_BindBuildingSceneObjects.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c) |
 | `gm_FreeGebaeude` | C source | RELOC | GOLDTL `0x00504130` | [`gm_FreeGebaeude.c`](../../../../src/Develop/DieGildeAddOn/game/gm_FreeGebaeude.c) |
 
 ## Sub-machines
