@@ -103,8 +103,8 @@ int d3_UpdateMineExplosions(void)
 				position[2] = 190.0f;
 				*(int*) &position[3] = 0;
 				v7[0] = -50.0f;
-				v7[2] = 38.0f;
 				v7[1] = 0.0f;
+				v7[2] = 38.0f;
 				*(int*) &v7[3] = 0;
 				position[0] = *(float*) (p0 + 0x4c);
 				color[2] = 0xc0;

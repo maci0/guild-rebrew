@@ -579,11 +579,11 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 				if (*(volatile float*) 0xfc294c > d3_FogStartSquared) {
 					fog = (sqrt(*(volatile float*) 0xfc294c) - d3_FogStart) * d3_FogInvRange;
-					if (fog <= *(double*) 0x5eb978) {
-						fog = *(double*) 0x5eb978 - fog;
+					if (fog > *(double*) 0x5eb978) {
+						fog = 0.0;
 					}
 					else {
-						fog = 0.0;
+						fog = *(double*) 0x5eb978 - fog;
 					}
 				}
 				else {

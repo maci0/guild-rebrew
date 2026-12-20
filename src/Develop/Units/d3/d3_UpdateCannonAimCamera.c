@@ -97,9 +97,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	f = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
 	d1 = (v[0] - flt_neg_twelfth_pi) / (*(float*) 0x665f20 - flt_neg_twelfth_pi);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
-	c = d3_ActiveCamera;
-	z = o->f_2c;
 	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
+	z = o->f_2c;
+	c = d3_ActiveCamera;
 	u = 1.0f - o->f_20;
 	u = (float) sqrt(u) * 0.3f + u * 0.7f;
 	u = u + iv_scale * o->f_20 * 0.5f;

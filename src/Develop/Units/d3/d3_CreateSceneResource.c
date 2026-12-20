@@ -129,9 +129,9 @@ char d3_DrawRotatedTextureQuad(
 	corners[2][2] = 0;
 	corners[2][3] = 0;
 	corners[3][0] = halfWidth;
-	corners[3][1] = -halfHeight;
-	corners[3][2] = 1;
 	corners[3][3] = 0;
+	corners[3][2] = 1;
+	corners[3][1] = -halfHeight;
 
 	color = ((unsigned int) opacity << 24) | 0xffffff;
 	sine = sin(angle);
