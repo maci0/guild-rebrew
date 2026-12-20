@@ -8,6 +8,10 @@ float d3_SignedPlanarAngle(float*, float*);
 void d3_NormalizeVector(float*);
 void d3_TransposeMatrix4x4(float*, float*);
 
+extern char* d3_ActiveCamera;
+extern float d3_UnitAxisVectors[3];
+extern float d3_FrustumCornerRays[20];
+
 /* ADDRESS: GOLD 0x0045d020 */
 void d3_RebuildSkyDomeMesh(int self)
 {
@@ -37,18 +41,18 @@ void d3_RebuildSkyDomeMesh(int self)
 	if (p == 0) {
 		return;
 	}
-	src = (float*) (*(char**) 0xfc2dec + 0x18c);
-	axis = (float*) 0x5ebb74;
+	src = (float*) (d3_ActiveCamera + 0x18c);
+	axis = d3_UnitAxisVectors;
 	v[0] = axis[0] * src[0] + axis[1] * src[4] + axis[2] * src[8];
 	v[1] = axis[0] * src[1] + axis[1] * src[5] + axis[2] * src[9];
 	v[2] = axis[0] * src[2] + axis[1] * src[6] + axis[2] * src[10];
 	*(float*) (p + 0xab0) = (float) fmod(d3_SignedPlanarAngle(axis, v), 6.2831854820251465);
 	*(unsigned int*) (p + 0xaa8) = 0x30;
 	d3_TransposeMatrix4x4(src, m);
-	c990 = (float*) 0xfc2990;
-	c980 = (float*) 0xfc2980;
-	c970 = (float*) 0xfc2970;
-	c960 = (float*) 0xfc2960;
+	c990 = d3_FrustumCornerRays + 12;
+	c980 = d3_FrustumCornerRays + 8;
+	c970 = d3_FrustumCornerRays + 4;
+	c960 = d3_FrustumCornerRays;
 	dr[0] = c990[0] * m[0] + c990[1] * m[4] + c990[2] * m[8];
 	dr[1] = c990[0] * m[1] + c990[1] * m[5] + c990[2] * m[9];
 	dr[2] = c990[0] * m[2] + c990[1] * m[6] + c990[2] * m[10];

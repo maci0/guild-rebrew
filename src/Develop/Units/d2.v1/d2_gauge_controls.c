@@ -90,7 +90,7 @@ int gm_GetEntityRelation(int row, int column);
 #if defined(REBREW_GOLD)
 #define GAUGE_LABEL (*(char**) 0x1440ac8)
 #define GAUGE_EMPTY str_empty
-#define GAUGE_SAVED_WINDOW (*(int*) 0x6ed958)
+#define GAUGE_SAVED_WINDOW d2_CurrentFormIndex
 #define GAUGE_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_04c
 #define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_05c
@@ -101,6 +101,10 @@ int gm_GetEntityRelation(int row, int column);
 #define GAUGE_CONTROL(i) (((D2_CONTROL_TL*) d2_Controls)[i])
 #define GAUGE_VISIBLE(i) GAUGE_CONTROL(i).value_05c
 #define GAUGE_TEXT_FLAG(i) GAUGE_CONTROL(i).value_06c
+#endif
+
+#if defined(REBREW_GOLD)
+extern int d2_CurrentFormIndex;
 #endif
 
 /* ADDRESS: GOLDTL 0x005b58a0 */

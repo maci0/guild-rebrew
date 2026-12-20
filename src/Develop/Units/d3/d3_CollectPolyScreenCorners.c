@@ -305,7 +305,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	n[2] = nz;
 
 	d[0] = screenX - d3_ViewportCenterX;
-	d[1] = -(screenY - *(float*) 0xfe7604);
+	d[1] = -(screenY - d3_ViewportCenterY);
 	d[2] = d3_ProjectionDist;
 
 	if (!(1.0000000116860974e-07 < fabs((nz * d[2] + ny * d[1]) + nx * d[0]))) {

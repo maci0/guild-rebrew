@@ -28,9 +28,6 @@ int d3_TraceTerrainSegment(int, float*, float*, int, int, int*, int*);
 /* Native Gold5dc5f0/TL5e9870 use identical fields and integration steps. */
 char d3_SampleHeightmap(float*, float*, int*, int*, float*);
 #define d3sm_3D2SuperMap(map, pos, x, y, height) d3_SampleHeightmap((float*) (map), pos, x, y, height)
-#define gm_GameTicks (*(int*) 0x6333cc)
-#define d3_ProjectileTimeScale (*(float*) 0x62de58)
-#define flt_9_81 (*(float*) 0x5eedfc)
 #endif
 
 /* ADDRESS: GOLDTL 0x005e9870 */

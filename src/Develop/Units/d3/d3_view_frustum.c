@@ -2,6 +2,7 @@
 #if defined(REBREW_GOLD)
 extern float d3_FrustumCornerRays[20];
 extern float d3_FrustumPlanes[24];
+extern float d3_FrameMinDepth;
 #include <math.h>
 
 /* ADDRESS: GOLD 0x004391d0 */
@@ -189,7 +190,7 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 		if (pmin) {
 			*pmin = lo;
 			if (!(d3_FrameMinDepth < lo)) {
-				*(float*) 0xfc5344 = lo;
+				d3_FrameMinDepth = lo;
 			}
 		}
 		if (pmax) {

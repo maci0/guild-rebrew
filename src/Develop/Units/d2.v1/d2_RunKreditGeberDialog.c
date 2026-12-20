@@ -32,7 +32,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
 #define KREDIT_MARGIN(offset) (*(int*) (0xf8f4b8 + v + (offset)))
 #define KREDIT_BUTTON (*(int*) 0x1440534)
-#define KREDIT_ENTITIES ((char*) 0x770b80)
+#define KREDIT_ENTITIES ((char*) gm_EntitySlotTable)
 #define KREDIT_REGIONS ((char*) 0x7e3f94)
 #define KREDIT_ACCEPT 0
 #else
@@ -45,6 +45,10 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_ENTITIES gm_EntitySlotTable
 #define KREDIT_REGIONS gm_TownRegionTable
 #define KREDIT_ACCEPT 2
+#endif
+
+#if defined(REBREW_GOLD)
+extern unsigned char gm_EntitySlotTable[414720];
 #endif
 
 /* ADDRESS: GOLD 0x0059bc20 */

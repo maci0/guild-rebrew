@@ -68,7 +68,7 @@ char* itoa(int, char*, int);
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl
 #define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
-#define EXCH_EMPTY ((char*) 0x631090)
+#define EXCH_EMPTY ""
 #define EXCH_TOOLTIP (*(char**) 0x144059c)
 #define EXCH_SAME_CURRENCY (*(char**) 0x14405b0)
 #define EXCH_SUCCESS (*(char**) 0x14405b8)

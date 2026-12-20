@@ -6,9 +6,9 @@ void d2_DrawSpriteGridSlot(int a, int x, int y, int w, int h);
 
 #define CURSOR_X (*(short*) 0xf8a674)
 #define CURSOR_Y (*(short*) 0xf8a676)
-#define CURSOR_BANK (*(char**) 0x6ed9cc)
+#define CURSOR_BANK ((char*) d2_CursorShapeBank)
 #define CURSOR_BANK_NAME "_MOUSE_CURSOR"
-#define CURSOR_MODE (*(int*) 0x1467390)
+#define CURSOR_MODE io_LeftButtonHeld
 #define CURSOR_SURFACE d2_ScreenSurface
 #define CURSOR_DRAW d2_DrawSpriteGridSlot
 #else
@@ -26,6 +26,11 @@ void d2_DrawCursorAndCounters(int a, int x, int y, int w, int h);
 #define CURSOR_MODE io_LeftButtonHeld
 #define CURSOR_SURFACE d2_ScreenSurface
 #define CURSOR_DRAW d2_DrawCursorAndCounters
+#endif
+
+#if defined(REBREW_GOLD)
+extern void* d2_CursorShapeBank;
+extern int io_LeftButtonHeld;
 #endif
 
 /* ADDRESS: GOLDTL 0x00473a10 */

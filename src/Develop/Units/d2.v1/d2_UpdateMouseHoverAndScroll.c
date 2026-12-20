@@ -52,6 +52,13 @@ extern Win d2_Windows[];
 void io_ClearInputAxes(unsigned char flags);
 int d2_SetCurrentFont(int index);
 void d2_ScrollWindow(int delta, int step, int k);
+#if defined(REBREW_GOLD)
+extern int io_MiddleButtonHeld;
+extern int d2_HoveredControlId;
+extern int d2_HoverPreviousControlId;
+extern int io_LeftButtonHeld;
+#endif
+
 /* ADDRESS: GOLD 0x00476ff0 */
 void d2_UpdateMouseHoverAndScroll(void)
 {
@@ -154,14 +161,14 @@ int d2_SetCurrentFont(int idx);
 #define HOVER_SCROLL(w) (*(int*) ((char*) (w) + 0x250))
 #define HOVER_SCROLL_LIMIT(w) (*((unsigned char*) (w) + 0x260))
 #define HOVER_CONTROL_WINDOW(i) (((D2_CONTROL_GOLD*) d2_Controls)[i].value_1e0)
-#define HOVER_BUTTON (*(int*) 0x14673a8)
-#define HOVER_CURRENT (*(int*) 0xf8aacc)
-#define HOVER_PREVIOUS (*(int*) 0xf8ab64)
+#define HOVER_BUTTON io_MiddleButtonHeld
+#define HOVER_CURRENT d2_HoveredControlId
+#define HOVER_PREVIOUS d2_HoverPreviousControlId
 #define HOVER_MOUSE_X (*(short*) 0xf8a674)
 #define HOVER_MOUSE_Y (*(short*) 0xf8a676)
 #define HOVER_ANCHOR_X (*(int*) 0x5febbc)
 #define HOVER_ANCHOR_Y (*(int*) 0x5febc0)
-#define HOVER_MODE (*(int*) 0x1467390)
+#define HOVER_MODE io_LeftButtonHeld
 #define HOVER_LATCHED (*(int*) 0xf8aac8)
 #define HOVER_TIME (*(int*) 0xf8a654)
 #define HOVER_TICK (*(int*) 0x6333d0)

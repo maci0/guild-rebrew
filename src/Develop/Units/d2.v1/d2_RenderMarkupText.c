@@ -34,15 +34,15 @@ int _isctype(int c, int type);
 #define MARKUP_COORD(p, gold, tl) (*(short*) ((p) + (gold)))
 #define MARKUP_RECORD_WIDTH *(short*)
 #define MARKUP_DECORATION(y, x, surface) d2_DrawShapeFrame((y), (x), (surface), d2_GetResourceData(*(int*) 0x5fe734), 5)
-#define MARKUP_X (*(int*) 0xfa5f00)
-#define MARKUP_Y (*(int*) 0xfa5f04)
-#define MARKUP_HEIGHT (*(int*) 0xf8f084)
-#define MARKUP_BANK (*(char**) 0x6ed948)
+#define MARKUP_X d2_SharedTempX
+#define MARKUP_Y d2_SharedTempY
+#define MARKUP_HEIGHT d2_FontHeight
+#define MARKUP_BANK d2_CurrentFontBank
 #define MARKUP_SCREEN_HEIGHT d2_ScreenHeight
 #define MARKUP_SCREEN_WIDTH d2_ViewportWidth
-#define MARKUP_GAP (*(int*) 0x5fe724)
-#define MARKUP_DEFAULT_FONT (*(int*) 0x5fe73c)
-#define MARKUP_ICON_ID (*(int*) 0x5fe74c)
+#define MARKUP_GAP d2_DefaultFontSpaceWidth
+#define MARKUP_DEFAULT_FONT d2_DefaultFontId
+#define MARKUP_ICON_ID d2_MiscResourceId
 #define MARKUP_CTYPE (*(int*) 0x62e194)
 #define MARKUP_MB_CUR_MAX (*(int*) 0x62e3a0)
 #define MARKUP_FILE_TABLE (*(int*) &d2_FileObjTable)
@@ -299,6 +299,16 @@ int d2_GetResourceData(int table, int index);
 #define MARKUP_FIELD_CURSOR 0xfd26f4
 #undef MARKUP_TEXT_IDS
 #define MARKUP_TEXT_IDS 0x144a280
+#endif
+
+#if defined(REBREW_GOLD)
+extern int d2_SharedTempX;
+extern int d2_SharedTempY;
+extern int d2_FontHeight;
+extern char* d2_CurrentFontBank;
+extern int d2_DefaultFontSpaceWidth;
+extern int d2_DefaultFontId;
+extern int d2_MiscResourceId;
 #endif
 
 /* ADDRESS: GOLDTL 0x0046c5a0 */
