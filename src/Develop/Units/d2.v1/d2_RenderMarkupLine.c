@@ -188,9 +188,9 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 #endif
 	sum = 0;
 	step = d2_DefaultFontSpaceWidth;
-	lastc = 0;
-	rem = 0;
 	hflag = 0;
+	rem = 0;
+	lastc = 0;
 #if !defined(REBREW_GOLD)
 	back = -1;
 #endif
