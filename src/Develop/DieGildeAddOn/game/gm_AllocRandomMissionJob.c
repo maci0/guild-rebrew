@@ -1,7 +1,7 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
-int gm_AllocMissionJob(int, int, int);
+void * gm_AllocMissionJob(int entityId, int missionId);
 
 /* ADDRESS: GOLD 0x004b3c10 */
 /* ADDRESS: GOLDTL 0x004b3d80 */

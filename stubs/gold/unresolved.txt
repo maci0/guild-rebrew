@@ -7956,8 +7956,6 @@ gm_AllocAmbientAnimalSlot.c.obj : error LNK2001: unresolved external symbol _gm_
 gm_FreeAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimals
 gm_UpdateAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimals
 gm_AllocAmbientAnimals.c.obj : error LNK2001: unresolved external symbol _gm_AmbientAnimals
-gm_AllocRandomMissionJob.c.obj : error LNK2001: unresolved external symbol _gm_AllocMissionJob
-gm_CreateSetupFamily.c.obj : error LNK2001: unresolved external symbol _gm_AllocMissionJob
 gm_AmountToUnits.c.obj : error LNK2001: unresolved external symbol _g_6995bc
 gm_ApplyCannonImpact.c.obj : error LNK2001: unresolved external symbol _str_Explosion
 gm_ApplyCannonImpact.c.obj : error LNK2001: unresolved external symbol _flt_0_2
@@ -9038,7 +9036,6 @@ gm_consolidated.c.obj : error LNK2001: unresolved external symbol _str_aip_ExecD
 gm_consolidated.c.obj : error LNK2001: unresolved external symbol _s_67fb50
 gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_EntityTurnEventHandlers
 gm_entity_turn_events.c.obj : error LNK2001: unresolved external symbol _gm_LocalPrngState
-gm_historical_table.c.obj : error LNK2001: unresolved external symbol _ai_LoadHistoricalDfn
 gm_law_entries.c.obj : error LNK2001: unresolved external symbol _g_9a3825
 gs_CollectStraftatenByState.c.obj : error LNK2001: unresolved external symbol _g_9a3825
 gm_town_slot_supply.c.obj : error LNK2001: unresolved external symbol _dbl_0_0005
@@ -14144,3 +14141,15 @@ vfs_OpenMemoryStream.c.obj : error LNK2001: unresolved external symbol _vfs_Stre
 vfs_InsertDirectoryFile.c.obj : error LNK2001: unresolved external symbol _str_dot_BIN5
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_Crc32Table
 vfs_low.c.obj : error LNK2001: unresolved external symbol _vfs_ConfigLineBuffer
+GOLD.ai_LoadHistoricalDfn.c.obj : error LNK2001: unresolved external symbol _str_hmt_CreateBinaryFile
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5eb1b0
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5eb1bc
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5eb1c8
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5eb1cc
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5f3234
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5f3238
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5f323c
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_5f3240
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_6310b0
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_6310b4
+io_PollMouseInput.c.obj : error LNK2001: unresolved external symbol _g_6310b8

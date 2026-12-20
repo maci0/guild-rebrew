@@ -1,4 +1,211 @@
 #if defined(REBREW_GOLD)
+typedef unsigned long DWORD;
+
+typedef struct Pt410F20 {
+    long x;
+    long y;
+} Pt410F20;
+
+typedef struct DI_OBJDATA_410F20 {
+    int dwOfs;
+    int dwData;
+    int dwTimeStamp;
+    int dwSequence;
+} DI_OBJDATA_410F20;
+
+typedef int (__stdcall *GetDeviceDataFn410F20)(void *, unsigned long, void *, unsigned long *, unsigned long);
+
+typedef struct MouseVtbl410F20 {
+    void *dummy[10];
+    GetDeviceDataFn410F20 GetDeviceData;
+} MouseVtbl410F20;
+
+typedef struct MouseDevice410F20 {
+    MouseVtbl410F20 *vtbl;
+} MouseDevice410F20;
+
+typedef int (__stdcall *GetCursorPosFn410F20)(Pt410F20 *);
+typedef int (__stdcall *ScreenToClientFn410F20)(void *, Pt410F20 *);
+typedef int (__stdcall *ClientToScreenFn410F20)(void *, Pt410F20 *);
+typedef int (__stdcall *SetCursorPosFn410F20)(int, int);
+
+extern MouseDevice410F20 *g_1467360;
+extern int g_146735c;
+extern short g_1467380;
+extern short g_1467382;
+extern int g_14673a8;
+extern int g_14673a8_as_int;
+extern short g_14673e0;
+extern short g_14673e2;
+extern short g_14673e4;
+extern short g_14673e6;
+extern short g_14673e8;
+extern short g_14673ea;
+extern int g_14673ec;
+extern int g_14673f0;
+extern int g_14673f8;
+extern int g_14673fc;
+extern int g_1467400;
+extern int g_1467404;
+extern int g_146740c;
+extern int g_1467410;
+extern int g_1467414;
+extern int g_146741c;
+extern int g_1467420;
+extern int g_1467424;
+extern int g_5f3234;
+extern int g_5f3238;
+extern int g_5f323c;
+extern int g_5f3240;
+extern int g_6310b0;
+extern int g_6310b4;
+extern int g_6310b8;
+
+extern int (__stdcall *g_5eb1bc)(Pt410F20 *);
+extern int (__stdcall *g_5eb1b0)(void *, Pt410F20 *);
+extern int (__stdcall *g_5eb1c8)(void *, Pt410F20 *);
+extern int (__stdcall *g_5eb1cc)(int, int);
+
+void io_SwapMouseButtons(void);
+void io_UpdateMouseClickState(void);
+
+#define MIN410F20(a, b) ((a) < (b) ? (a) : (b))
+#define MAX410F20(a, b) ((a) > (b) ? (a) : (b))
+/* ADDRESS: GOLD 0x00410f20 */
+void io_PollMouseInput(void)
+{
+    DWORD count;
+    DI_OBJDATA_410F20 ev;
+    int v;
+
+    count = 1;
+    g_14673e6 = 0;
+    g_14673e8 = 0;
+    g_14673ea = 0;
+    if (g_1467360 == 0) {
+        return;
+    }
+    while (1) {
+        g_14673f8 = 0;
+        g_14673ec = 0;
+        g_14673fc = 0;
+        g_146740c = 0;
+        g_1467400 = 0;
+        g_146741c = 0;
+        g_1467410 = 0;
+        g_1467420 = 0;
+        g_1467424 = 0;
+        if (g_1467360->vtbl->GetDeviceData(g_1467360, sizeof(ev), &ev, &count, 0) < 0 || count == 0) {
+            break;
+        }
+        switch (ev.dwOfs) {
+        case 0:
+            v = (int)(((float)g_5f3234 / 256.0f) * ev.dwData);
+            g_14673e0 += (short)v;
+            g_14673e6 = (short)v;
+            break;
+        case 4:
+            v = (int)(((float)g_5f3234 / 256.0f) * ev.dwData);
+            g_14673e2 += (short)v;
+            g_14673e8 = (short)v;
+            break;
+        case 8:
+            v = (g_5f3234 * ev.dwData) >> 8;
+            if (v > 0) {
+                g_1467424 = 1;
+            } else if (v < 0) {
+                g_1467420 = 1;
+            }
+            g_14673e4 += (short)v;
+            g_14673ea = (short)v;
+            io_UpdateMouseClickState();
+            break;
+        case 12:
+            v = ev.dwData;
+            if (v & 0x80) {
+                g_14673f0 = 1;
+                g_14673ec = 0;
+                if (g_14673a8 == 0) {
+                    g_14673f8 = 1;
+                }
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            if (!(v & 0x80)) {
+                g_14673ec = 1;
+                g_14673f0 = 0;
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            break;
+        case 13:
+            v = ev.dwData;
+            if (v & 0x80) {
+                g_1467404 = 1;
+                g_1467400 = 0;
+                g_146740c = 1;
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            if (!(v & 0x80)) {
+                g_1467400 = 1;
+                g_1467404 = 0;
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            break;
+        case 14:
+            v = ev.dwData;
+            if (v & 0x80) {
+                g_1467414 = 1;
+                g_1467410 = 0;
+                g_146741c = 1;
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            if (!(v & 0x80)) {
+                g_1467410 = 1;
+                g_1467414 = 0;
+                io_SwapMouseButtons();
+                io_UpdateMouseClickState();
+            }
+            break;
+        }
+    }
+    if ((int)g_14673e0 < g_6310b0) {
+        g_14673e0 = (short)g_6310b0;
+    }
+    if ((int)g_14673e0 > g_5f3238) {
+        g_14673e0 = (short)g_5f3238;
+    }
+    if ((int)g_14673e2 < g_6310b4) {
+        g_14673e2 = (short)g_6310b4;
+    }
+    if ((int)g_14673e2 > g_5f323c) {
+        g_14673e2 = (short)g_5f323c;
+    }
+    if (g_6310b8 & 4) {
+        Pt410F20 pt;
+
+        g_5eb1bc(&pt);
+        g_5eb1b0((void *)g_146735c, &pt);
+        if (g_5f3240 == 0) {
+            g_14673e0 = (short)(g_14673e0 + pt.x - *(int *)&g_1467380);
+            g_14673e2 = (short)(g_14673e2 + (short)pt.y - g_1467382);
+            pt.x = (short)*(int *)&g_1467380;
+            pt.y = g_1467382;
+            g_5eb1c8((void *)g_146735c, &pt);
+            g_5eb1cc(pt.x, pt.y);
+            io_UpdateMouseClickState();
+            return;
+        }
+        g_14673e0 = (short)MAX410F20(g_6310b0, MIN410F20(pt.x, g_5f3238));
+        g_14673e2 = (short)MAX410F20(g_6310b4, MIN410F20(pt.y, g_5f323c));
+    }
+    io_UpdateMouseClickState();
+}
+#else
+#if defined(REBREW_GOLD)
 typedef struct MouseEvent {
 	int offset, data, timestamp, sequence;
 } MouseEvent;
@@ -79,7 +286,6 @@ typedef struct {
 
 /* ADDRESS: GOLDTL 0x00411fe0 */
 /* ADDRESS: GOLDDETL 0x00410c40 */
-/* ADDRESS: GOLD 0x00410f20 */
 void io_PollMouseInput(void)
 {
 #if defined(REBREW_GOLD)
@@ -370,3 +576,4 @@ void io_PollMouseInput(void)
 	io_UpdateMouseClickState();
 #endif
 }
+#endif

@@ -8,7 +8,7 @@ extern HST_HISTORICAL_ENTRY* hst_HistoricalRulerEntries;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 /* clang-format on */
 
-int ai_LoadHistoricalDfn(int*);
+int ai_LoadHistoricalDfn(void* tArg);
 
 
 /* ADDRESS: GOLDTL 0x004acbb0 */
