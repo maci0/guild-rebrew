@@ -263,9 +263,9 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	*(int*) 0x5fe748 = d2_FindResourceByName((const char*) 0x5fe9a0);
 	*(int*) 0x5fe74c = d2_FindResourceByName((const char*) 0x5fe998);
 	*(int*) 0x5fe750 = d2_FindResourceByName((const char*) 0x5fe988);
-	*(int*) 0x5fe754 = d2_FindResourceByName((const char*) 0x5fe978);
+	*(int*) 0x5fe754 = d2_FindResourceByName("_EXTRA_SYMBOLS");
 	j = *(int*) 0x5fe754;
-	*(int*) 0x5fe758 = d2_FindResourceByName((const char*) 0x5fe968);
+	*(int*) 0x5fe758 = d2_FindResourceByName("_TEXT_CURSOR");
 	if (*(int*) 0x5fe758 == -1) {
 		*(int*) 0x5fe758 = j + 8;
 	}

@@ -288,7 +288,7 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		fu = cb * ay - sb * az;
 		fv = cb * az + sb * ay;
 		fw = ca * fv - ax * sa;
-		ft = (sa * fv + ca * ax) * *(float*) 0x662a94;
+		ft = (sa * fv + ca * ax) * (-1.0f);
 		obj->punkte[i * 6] = ca * ft + fw * sa;
 		obj->punkte[i * 6 + 1] = fu;
 		obj->punkte[i * 6 + 2] = fw * ca - ft * sa;
@@ -510,11 +510,11 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 		for (m = 0; m < 3; m++) {
 			ax = obj->polys[i].uv[m * 2];
 			ay = obj->polys[i].uv[m * 2 + 1];
-			fu = ax * tex->u_scale + *(float*) 0x6628cc - tex->u_scale * *(float*) 0x6628cc;
-			uv_v = (double) ay * tex->v_scale + *(float*) 0x6628cc - tex->v_scale * *(float*) 0x6628cc;
+			fu = ax * tex->u_scale + 0.5f - tex->u_scale * 0.5f;
+			uv_v = (double) ay * tex->v_scale + 0.5f - tex->v_scale * 0.5f;
 			fw = tex->uv_rotation;
 			obj->polys[i].uv[m * 2] = cos(fw) * fu - sin(fw) * uv_v + tex->u_offset;
-			fk = (double) tex->uv_rotation + *(float*) 0x6628fc;
+			fk = (double) tex->uv_rotation + 3.1415927f;
 			obj->polys[i].uv[m * 2 + 1] = cos(fk) * uv_v + sin(fk) * fu + tex->v_offset;
 		}
 	}
