@@ -58,7 +58,7 @@ stateDiagram-v2
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
 | 0 | Between polls | frame-start |  | Take queued mouse snapshot | A new frame begins and fixes the mouse state it will work with. |  | `main_PumpWindowMessages` `io_PopQueuedInputState` | `main_RunFrameLoop.c:219` |
-| 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `io_PollKeyboardInput` | `client_state.c:99` |
+| 1 | Take queued mouse snapshot | step |  | Drain keyboard buffer | The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found. |  | `io_PollKeyboardInput` | `client_state.c:88` |
 | 2 | Drain keyboard buffer | step |  | Frame runs | Input for this frame is complete. |  |  | `main_RunFrameLoop.c:220` |
 | 3 | Frame runs | step |  | Drain mouse buffer | After drawing, the mouse device is read so the next frame has fresh data. |  | `io_PollMouseInput` | `main_RunFrameLoop.c:474` |
 | 4 | Drain mouse buffer | step | `!mouse_device` | Between polls | Without a DirectInput mouse the poll only clears the movement deltas and returns: no clamping, no Windows cursor and no click update. | `frames++` |  | `io_PollMouseInput.c:249` |

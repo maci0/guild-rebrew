@@ -139,7 +139,7 @@
       "event": "set-fog",
       "guard": "gold_hw && !start_lt_end",
       "doc": "An empty range while fog is off only records the scene fog values and colour.",
-      "src": "d3_fog.c:138"
+      "src": "d3_fog.c:120"
     },
     {
       "from": "*",

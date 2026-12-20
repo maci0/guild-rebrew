@@ -193,7 +193,7 @@
         "io_PollKeyboardInput"
       ],
       "doc": "The keys pressed since the last frame are read next. io_PopQueuedInputState always ends by polling the keyboard, whether or not a mouse snapshot was found.",
-      "src": "client_state.c:99"
+      "src": "client_state.c:88"
     },
     {
       "from": "keyboard",

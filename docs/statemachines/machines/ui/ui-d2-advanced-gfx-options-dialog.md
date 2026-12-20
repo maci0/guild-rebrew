@@ -52,7 +52,7 @@ stateDiagram-v2
 | 4 | Dialog open | cancel |  | Dialog open | The player presses the cancel button. The slider changes are discarded and the dialog closes at the end of this frame. | `close_requested = 1` |  | `d2_RunAdvancedGfxOptionsDialog.c:102` |
 | 5 | Dialog open | drag |  | Dialog open | While the left button is held, every frame recomputes the ramp from all twelve sliders, so the screen colors follow a dragged slider at once. | `preview = 1` | `d2_GetControlValue` `d3_SetGammaParams` | `d2_RunAdvancedGfxOptionsDialog.c:106` |
 | 6 | Dialog open | automatic | `close_requested && accepted` | Closed | The dialog closes after OK. The twelve values are stored, written to the ini file and applied to the display. | `saved = 1` | `io_SaveIniSettings` `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:117` |
-| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:128` |
+| 7 | Dialog open | automatic | `close_requested` | Closed | The dialog closes without OK. The stored graphics options are applied again, which undoes the preview. |  | `d3_ApplyGraphicsOptions` `d2_DestroyForm` | `d2_RunAdvancedGfxOptionsDialog.c:122` |
 
 ## Events
 

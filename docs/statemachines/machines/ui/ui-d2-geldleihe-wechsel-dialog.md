@@ -76,12 +76,12 @@ stateDiagram-v2
 | 5 | Item picked | pick-town |  | d2_ConfirmExchangeGoods | The player ticks the target town. |  | `d2_FindSelectedListRow` `ResetDisplayCounters` `d2_ConfirmExchangeGoods` | `d2_RunGeldleiheWechselDialog.c:222` |
 | 6 | d2_ConfirmExchangeGoods | sub-closed | `confirmed` | Transfer running? | The transfer was confirmed; all ticks are cleared. | `started++` |  | `d2_RunGeldleiheWechselDialog.c:228` |
 | 7 | d2_ConfirmExchangeGoods | sub-closed |  | Item picked | The player backed out; the ticks stay. |  |  | `d2_RunGeldleiheWechselDialog.c:222` |
-| 8 | No item picked | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:294` |
-| 9 | Item picked | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:294` |
-| 10 | Transfer under way | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:294` |
-| 11 | No item picked | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange from the desk before picking any money to send. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:297` |
-| 12 | Item picked | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange while money to send is picked. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:297` |
-| 13 | Transfer under way | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange while a transfer is still under way. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:297` |
+| 8 | No item picked | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:282` |
+| 9 | Item picked | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:282` |
+| 10 | Transfer under way | click-fees |  | d2_RunWechselGebuehrenDialog | The owner opens the fee settings. |  | `d2_RunWechselGebuehrenDialog` | `d2_RunGeldleiheWechselDialog.c:282` |
+| 11 | No item picked | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange from the desk before picking any money to send. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:285` |
+| 12 | Item picked | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange while money to send is picked. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:285` |
+| 13 | Transfer under way | click-exchange |  | d2_ShowMoneyExchangeDialog | The player opens the money exchange while a transfer is still under way. |  | `d2_ShowMoneyExchangeDialog` | `d2_RunGeldleiheWechselDialog.c:285` |
 | 14 | d2_RunWechselGebuehrenDialog | sub-closed |  | Transfer running? | Back at the desk; the running transfer is looked up again. |  |  | `d2_RunGeldleiheWechselDialog.c:193` |
 | 15 | d2_ShowMoneyExchangeDialog | sub-closed |  | Transfer running? | Back at the desk; the running transfer is looked up again. |  |  | `d2_RunGeldleiheWechselDialog.c:193` |
 | 16 | No item picked | right-click |  | Closed | The player right clicks, which dismisses the dialog. |  |  | `d2_RunGeldleiheWechselDialog.c:212` |

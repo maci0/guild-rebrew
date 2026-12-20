@@ -244,7 +244,7 @@
     {
       "from": "route",
       "to": "pause",
-      "src": "cut_PlayDuelIntroMove.c:126",
+      "src": "cut_PlayDuelIntroMove.c:120",
       "doc": "He made no choice and stands still."
     },
     {
@@ -268,7 +268,7 @@
       "calls": [
         "gm_CheckDuelKnockout"
       ],
-      "src": "cut_ResolveDuelShot.c:117",
+      "src": "cut_ResolveDuelShot.c:108",
       "doc": "The opponent was already below a fifth of his health, so he sinks to the ground and the duel is decided, after a hit or a miss alike. A hit is only added to the doctor's counter; its damage is not taken from his health."
     },
     {
@@ -297,21 +297,21 @@
       "from": "taunt",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove.c:126",
+      "src": "cut_PlayDuelIntroMove.c:120",
       "doc": "The words have been said."
     },
     {
       "from": "dodge",
       "to": "pause",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove.c:126",
+      "src": "cut_PlayDuelIntroMove.c:120",
       "doc": "He stands still again."
     },
     {
       "from": "pause",
       "to": "done",
       "event": "end",
-      "src": "cut_PlayDuelIntroMove.c:126",
+      "src": "cut_PlayDuelIntroMove.c:120",
       "doc": "Four ticks later the next action may begin."
     }
   ],

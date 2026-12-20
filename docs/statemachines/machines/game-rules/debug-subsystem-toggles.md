@@ -61,7 +61,7 @@ stateDiagram-v2
 | 10 | Key dispatch | automatic | `scancode == 19` | Waiting for key | Key R opens the trade route editor for the selected object, or for the first matching object when nothing is selected. |  | `d2_RunTradeRouteEditor` `gm_QueryEntities` | `gm_DispatchDebugSubsystemKeys.c:58` |
 | 11 | Key dispatch | automatic | `scancode == 20` | Waiting for key | Key T takes 1000 health from the local player's character, which kills it. Used to test death and inheritance. |  | `gm_ApplyEntityHealthDelta` | `gm_DispatchDebugSubsystemKeys.c:97` |
 | 12 | Key dispatch | automatic | `scancode == 21 && net_host` | Waiting for key | In a network game key Y sends system message 0x11 with a 31 dword record whose first dword is -1 and the rest 0. Its effect on the host was not read. |  | `cm_RequestSysMessage` | `gm_DispatchDebugSubsystemKeys.c:105` |
-| 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys.c:133` |
+| 13 | Key dispatch | automatic |  | Waiting for key | Other keys do nothing in this set. |  |  | `gm_DispatchDebugSubsystemKeys.c:126` |
 
 ## Events
 

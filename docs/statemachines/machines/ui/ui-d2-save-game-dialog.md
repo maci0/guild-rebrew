@@ -59,7 +59,7 @@ stateDiagram-v2
 | 5 | Editing slot name | name-entered |  | Slot list loop | The slot was empty: a wait box appears, the game is written to the slot with the typed name, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `d2_OpenMessageBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:180` |
 | 6 | Overwrite question | overwrite-yes |  | Slot list loop | The player accepted the overwrite: a wait box appears, the old save is replaced, and the screen is marked to close. | `saved_slot = slot`<br>`close_requested = 1` | `d2_OpenMessageBox` `ls_SaveGame` `d2_DestroyForm` `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:180` |
 | 7 | Overwrite question | overwrite-no |  | Slot list loop | The player kept the old save. The row is shown again and the list stays open. |  | `d2_SetSlotVisibility` | `d2_RunSaveGameDialog.c:188` |
-| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSaveGameDialog.c:192` |
+| 8 | Slot list loop | frame | `close_requested` | Closed | The close request takes effect: the form is removed and the caller continues. |  | `d2_DestroyForm` | `d2_RunSaveGameDialog.c:187` |
 | 9 | Slot list loop | frame |  | Slot list loop | Nothing was decided in this frame, so the dialog stays open. |  |  | `d2_RunSaveGameDialog.c:151` |
 
 ## Events

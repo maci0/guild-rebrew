@@ -137,7 +137,7 @@
         "d3_BlendSceneLightingPreset"
       ],
       "doc": "The flash has ended and the normal daylight is blended back in.",
-      "src": "d3_UpdateDaylightPhase.c:144"
+      "src": "d3_UpdateDaylightPhase.c:133"
     },
     {
       "from": "tracking",
@@ -163,7 +163,7 @@
         "d3_InterpolateSceneFog"
       ],
       "doc": "The clock moved far enough: the lighting preset for the current phase is blended with the next one by the phase fraction.",
-      "src": "d3_UpdateDaylightPhase.c:144"
+      "src": "d3_UpdateDaylightPhase.c:133"
     }
   ],
   "notes": [

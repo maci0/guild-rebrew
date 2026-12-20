@@ -174,7 +174,7 @@
       "from": "precheck",
       "to": "rejected",
       "guard": "!type_is_6",
-      "src": "d2_RunProfessionSelectDialog.c:199",
+      "src": "d2_RunProfessionSelectDialog.c:196",
       "doc": "The character is not of the required type, so no dialog appears."
     },
     {

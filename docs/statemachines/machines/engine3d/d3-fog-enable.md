@@ -43,7 +43,7 @@ stateDiagram-v2
 | 0 | Fog off | set-fog | `gold_hw && start_lt_end` | Fog on | Fog is switched on. The current far plane is saved as the cutoff, the far plane is moved to the fog end when that is nearer, the scene cache is dropped and (TL) render states 0x24 and 0x25 get the fog start and end. | `fog = 1` | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_fog.c:113` |
 | 1 | Fog on | set-fog | `gold_hw && start_lt_end` | Fog on | A new fog range while fog is on: when it changed, the far plane is compared with the saved cutoff (not the current far plane) and moved to the new fog end when that is nearer. |  | `d3_SetFogRange` `d3_SetViewport` `d3_InvalidateSceneRenderCache` | `d3_fog.c:43` |
 | 2 | Fog on | set-fog | `gold_hw && !start_lt_end` | Fog off | Fog is switched off and the far plane is restored to the saved cutoff. | `fog = 0` | `d3_SetViewport` | `d3_fog.c:125` |
-| 3 | Fog off | set-fog | `gold_hw && !start_lt_end` | Fog off | An empty range while fog is off only records the scene fog values and colour. |  |  | `d3_fog.c:138` |
+| 3 | Fog off | set-fog | `gold_hw && !start_lt_end` | Fog off | An empty range while fog is off only records the scene fog values and colour. |  |  | `d3_fog.c:120` |
 | 4 | any state | set-fog | `!gold_hw` | same state | Gold without hardware rendering or fog caps ignores the request. |  |  | `d3_fog.c:75` |
 
 ## Events

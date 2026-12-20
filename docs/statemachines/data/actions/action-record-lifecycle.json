@@ -372,7 +372,7 @@
       "from": "creating",
       "to": "scheduled",
       "doc": "The create handler accepted the action and set its first due time. The live action counter goes up by one.",
-      "src": "he_CreateEventFromRequest.c:119"
+      "src": "he_CreateEventFromRequest.c:116"
     },
     {
       "from": "scheduled",

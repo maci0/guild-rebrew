@@ -189,7 +189,7 @@
         "d2_CreateActionPopupSlot",
         "he_FreeAction"
       ],
-      "src": "he_RunDuellIntro.c:152"
+      "src": "he_RunDuellIntro.c:149"
     },
     {
       "from": "s1",
