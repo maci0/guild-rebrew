@@ -108,6 +108,11 @@ unsigned int g_gzip_magic_8b = 0x8b;
 /* clang-format off */
 #include <io.h>
 #include <direct.h>
+#if defined(REBREW_GOLD)
+extern int vfs_GzipMagic1f;
+extern int vfs_GzipMagic8b;
+#endif
+
 /* clang-format on */
 
 extern char g_vfs_case_sensitive;
@@ -2447,7 +2452,7 @@ int vfs_ReadData(char* buffer, int size, int count, char* file)
 		result = unzReadCurrentFile(*(int*) (file + 0x100), buffer, bytes);
 		if ((file[0x13c] & 4) && result >= 2) {
 			file[0x13c] &= 0xfb;
-			if (((unsigned char*) buffer)[0] == *(int*) 0x5f9004 && ((unsigned char*) buffer)[1] == *(int*) 0x5f9008) {
+			if (((unsigned char*) buffer)[0] == vfs_GzipMagic1f && ((unsigned char*) buffer)[1] == vfs_GzipMagic8b) {
 				sprintf(text, "vfs: gz-compressed file (\"%s\") in zip found!", file);
 			}
 		}
