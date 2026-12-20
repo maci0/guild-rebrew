@@ -71,7 +71,7 @@ typedef struct Msg59b {
 
 #if defined(REBREW_GOLD)
 void d2_OpenPlayerBar(int, int);
-#define PRODUCTION_FORM_PATH 0x62b038
+#define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #define D2_WIN_STRIDE 0x3c4
 #define D2_WIN_MARGIN(k, off) (*(int*) (0xf8f4b8 + (k) + (off)))
 #define D2_CTL_FONT(item) (((D2_CONTROL_GOLD*) d2_Controls)[(item)].font)
@@ -81,9 +81,9 @@ void d2_OpenPlayerBar(int, int);
 #define D2_DESTROY_FORM d2_FreeWindowSlot
 #else
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x580500: addresses read from its body (D18) */
-#define PRODUCTION_FORM_PATH 0x6542f0
+#define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #else
-#define PRODUCTION_FORM_PATH 0x6aa148
+#define PRODUCTION_FORM_PATH "Handel\\Handel_PRODUKTION"
 #endif
 #define D2_WIN_STRIDE 0x3cc
 #define D2_WIN_MARGIN(k, off) (*(int*) &((D2_WIN*) ((char*) d2_Windows + (k)))->pad3a8[(off)])

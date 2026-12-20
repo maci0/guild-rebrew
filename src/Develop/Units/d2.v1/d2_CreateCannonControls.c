@@ -52,9 +52,9 @@ extern int gm_GameTicks;
 #define ADDR_9A9218 0x9a9218
 #endif
 #if defined(REBREW_GOLD)
-#define CANNON_MAIN_FORM 0x62a3cc
-#define CANNON_WEATHER_FORM 0x62a3ac
-#define CANNON_AIM_FORM 0x62a38c
+#define CANNON_MAIN_FORM "Locations\\domizil\\cannon_bottom"
+#define CANNON_WEATHER_FORM "Locations\\domizil\\cannon_top"
+#define CANNON_AIM_FORM "Locations\\domizil\\cannon_res"
 #define CANNON_LABEL_14B5498 0x144a338
 #define CANNON_LABEL_14B549C 0x144a33c
 #define CANNON_LABEL_14B54A0 0x144a340
@@ -66,9 +66,9 @@ extern int gm_GameTicks;
 #define CANNON_LABEL_14B54B8 0x144a358
 #define CANNON_LABEL_14B54BC 0x144a35c
 #else
-#define CANNON_MAIN_FORM 0x6a94e8
-#define CANNON_WEATHER_FORM 0x6a94c8
-#define CANNON_AIM_FORM 0x6a94a8
+#define CANNON_MAIN_FORM "Locations\\domizil\\cannon_bottom"
+#define CANNON_WEATHER_FORM "Locations\\domizil\\cannon_top"
+#define CANNON_AIM_FORM "Locations\\domizil\\cannon_res"
 #define CANNON_LABEL_14B5498 0x14b5498
 #define CANNON_LABEL_14B549C 0x14b549c
 #define CANNON_LABEL_14B54A0 0x14b54a0

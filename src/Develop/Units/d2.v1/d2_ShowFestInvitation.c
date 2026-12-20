@@ -2,11 +2,11 @@
 #if defined(REBREW_GOLD)
 extern unsigned char g_slot_table[];
 #define FEST_PLAYER_TABLE ((int) g_slot_table)
-#define FEST_FORM 0x62ce70
-#define FEST_LIST_LABEL 0x62ce64
-#define FEST_LAST_LABEL 0x62ce58
-#define FEST_GUEST_FORM 0x62ce40
-#define FEST_PICKER_LABEL 0x62ce2c
+#define FEST_FORM "locations\\wohnsitz\\fest2"
+#define FEST_LIST_LABEL "$L%ia[%s]$A"
+#define FEST_LAST_LABEL "$L%in[%s]"
+#define FEST_GUEST_FORM "locations\\wohnsitz\\fest"
+#define FEST_PICKER_LABEL "$ZZum Fest einladen"
 #else
 extern char gm_EntitySlotTable[];
 extern char str_locations_wohnsitz_fest2[25];

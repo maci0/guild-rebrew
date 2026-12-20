@@ -193,7 +193,7 @@ int d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14CF950 0x1474850
 #define PERSONAL_ADDR_7F4CA0 0x79cd40
 #define PERSONAL_ADDR_7747B0 0x71d8d0
-#define PERSONAL_ADDR_6AC2B0 0x655e80
+#define PERSONAL_ADDR_6AC2B0 "pay_meister"
 #define PERSONAL_ADDR_7F4C0C 0x79ccac
 #else
 #define PERSONAL_ADDR_868050 0x868050
@@ -208,7 +208,7 @@ int d3_EndCameraAndUiMode(void);
 #define PERSONAL_ADDR_14CF950 0x14cf950
 #define PERSONAL_ADDR_7F4CA0 0x7f4ca0
 #define PERSONAL_ADDR_7747B0 0x7747b0
-#define PERSONAL_ADDR_6AC2B0 0x6ac2b0
+#define PERSONAL_ADDR_6AC2B0 "pay_meister"
 #define PERSONAL_ADDR_7F4C0C 0x7f4c0c
 #endif
 #if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x598b00: paired native operands (D18) */

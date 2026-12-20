@@ -86,16 +86,16 @@ extern int d2_HistoryMessageBoxForm;
 
 #if defined(REBREW_GOLDDETL)
 #define PARENT_PROFESSION_SLOTS 0x78a340
-#define PARENT_MODEL_NN_FRAU 0x64dffc
-#define PARENT_MODEL_HW_FRAU 0x64e094
-#define PARENT_MODEL_KAMPF_MANN 0x64e144
-#define PARENT_MODEL_RH_FRAU 0x64e040
+#define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
+#define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
+#define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
+#define PARENT_MODEL_RH_FRAU "buergerin_FRAU"
 #else
 #define PARENT_PROFESSION_SLOTS 0x7e1fc0
-#define PARENT_MODEL_NN_FRAU 0x6a3c34
-#define PARENT_MODEL_HW_FRAU 0x6a3ccc
-#define PARENT_MODEL_KAMPF_MANN 0x6a3d7c
-#define PARENT_MODEL_RH_FRAU 0x6a3c78
+#define PARENT_MODEL_NN_FRAU "zigeunerin_FRAU"
+#define PARENT_MODEL_HW_FRAU "handwerkerin2_FRAU"
+#define PARENT_MODEL_KAMPF_MANN "offizier_SOLDAT"
+#define PARENT_MODEL_RH_FRAU "buergerin_FRAU"
 #endif
 /* ADDRESS: GOLDTL 0x0053c560 */
 /* ADDRESS: GOLDDETL 0x00523d60 */

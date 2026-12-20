@@ -8,7 +8,7 @@
 
 #define TRAINING_ENTITY_LIST 0x7603a0
 #define TRAINING_ENTITY_LIST_END 0x760420
-#define TRAINING_HEALTH_FORMAT 0x62d034
+#define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
 
 extern unsigned char d2_WindowElementIdView[];
 extern int d2_TrainingRowCount;
@@ -210,11 +210,11 @@ unsigned char _dpad_779150[16];
 #if defined(REBREW_GOLDDETL)
 #define TRAINING_ENTITY_LIST 0x78c560
 #define TRAINING_ENTITY_LIST_END 0x78c5e0
-#define TRAINING_HEALTH_FORMAT 0x6562ec
+#define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
 #else
 #define TRAINING_ENTITY_LIST 0x7e4260
 #define TRAINING_ENTITY_LIST_END 0x7e42e0
-#define TRAINING_HEALTH_FORMAT 0x6ac790
+#define TRAINING_HEALTH_FORMAT "$C%1N2 %i%%"
 #endif
 
 #include "Develop/DieGildeAddOn/game/object_prototype.h"

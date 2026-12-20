@@ -33,11 +33,11 @@ extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amou
 extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59c180: addresses read from its body (D18) */
-#define NEW_CART_FORM_NAME_ADDRESS 0x655f24
+#define NEW_CART_FORM_NAME_ADDRESS "Handel\\Handel_Transport_neuer_Karren"
 #elif defined(REBREW_GOLD)
-#define NEW_CART_FORM_NAME_ADDRESS 0x62cc6c
+#define NEW_CART_FORM_NAME_ADDRESS "Handel\\Handel_Transport_neuer_Karren"
 #else
-#define NEW_CART_FORM_NAME_ADDRESS 0x6ac354
+#define NEW_CART_FORM_NAME_ADDRESS "Handel\\Handel_Transport_neuer_Karren"
 #endif
 /* ADDRESS: GOLDTL 0x005b9980 */
 /* ADDRESS: GOLDDETL 0x0059c180 */

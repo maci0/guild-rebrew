@@ -14,10 +14,10 @@ extern char str_d2_shp_NewShape[16];
 
 #define SHP_KEY_RGB shp_KeyColor
 #if defined(REBREW_GOLD)
-#define SHP_TAG_TMP_ADDR 0x5fedc4
+#define SHP_TAG_TMP_ADDR "shp_t:GrabBit24:ShapeHeader"
 #define SHP_PITCH(p) ((unsigned short) (p))
 #else
-#define SHP_TAG_TMP_ADDR 0x67d984
+#define SHP_TAG_TMP_ADDR "shp_t:GrabBit24:ShapeHeader"
 #define SHP_PITCH(p) (p)
 #endif
 
