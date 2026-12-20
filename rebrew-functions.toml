@@ -694992,34 +694992,32 @@ file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 symbol = "_he_RunGebaeudeKaufangebot"
 name = "he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-17T08:07:24+00:00"
-status = "SIZE_MISMATCH"
-blocker = "4 bytes short (1384/1388): native flushes the 0x14-byte cm_RequestChangeBits pop (add esp,0x14) before the accepted-offer he_FreeAction call at 0x56472c; the candidate merges both into add esp,0x18. if/else, goto, label and inline-helper shapes all compile to the merged form; every other instruction matches"
-similarity = 97.844827
-blocker_delta = 4
+updated_by = "test"
+updated_at = "2026-12-20T16:02:20+00:00"
+status = "RELOC"
+similarity = 98.38536
 
 ["GOLDTL.0x00564460".verification]
-source_hash = "a275121ca31b836f57cf12f5147c877ea85c7c1508c44627f9b49bfde6400b62"
+source_hash = "d994671df2f2173bc4dd5299fa76928591ab88b3cd0833ccde13087dcf180004"
 reference_hash = "7be0af124b1d42ce02942ddc0b60be1917fa8063d930abea86a72be360417907"
 reference_size = "1388"
-headers_hash = "97780c7fb4edaa39877182343761653581ede87ccb58ba03dc305b223236ce3d"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "f8cb1c7bd78b18587491ae8479108fdedf46f5053dea7096a90fa8a2a9cbd87e"
+compiler_hash = "4f0d45d62527a7323ac1aad6102cb65a544bc9e9ae7334b64fc7161bb991344f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x564460"
 context_hash = ""
 defines = "(none)"
-input_hash = "4ed577fea820551415fedd76f9c79e5c784fd173345de6125f75589db1a8d8a8"
-aligned_pairs = 454
+input_hash = "afefdd0a2585a405a11900f5965c4056e4a6278e010f09e44e0f67b506223fbe"
+aligned_pairs = 457
 target_instructions = 464
-candidate_instructions = 464
-hunks = 3
-similarity = 97.844827
-status = "SIZE_MISMATCH"
+candidate_instructions = 465
+hunks = 1
+similarity = 98.38536
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T03:30:56+00:00"
+measured_at = "2026-12-20T16:02:20+00:00"
 
 [["GOLDTL.0x00564460".status_history]]
 old_status = "STUB"
@@ -695037,6 +695035,12 @@ updated_by = "test"
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T08:06:59.462130+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00564460".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-20T16:02:20.765673+00:00"
 updated_by = "test"
 ["GOLDTL.0x005c99a0"]
 size = 1384
@@ -869665,39 +869669,37 @@ new_status = "RELOC"
 changed_at = "2026-12-17T18:40:51.981373+00:00"
 updated_by = "test"
 ["GOLD.0x0055c220"]
-size = 1392
-updated_by = "blocker"
-updated_at = "2026-12-17T08:07:51+00:00"
+size = 1388
+updated_by = "test"
+updated_at = "2026-12-20T16:01:32+00:00"
 file = "src/Develop/DieGildeAddOn/game/he_RunGebaeudeKaufangebot.c"
 name = "he_RunGebaeudeKaufangebot"
 symbol = "_he_RunGebaeudeKaufangebot"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 98.58849
-blocker = "shares the GoldTL body; 1384/1392 bytes. The only instruction difference is the cm_RequestChangeBits pop that native flushes (add esp,0x14) before the accepted-offer he_FreeAction call, as at GoldTL 0x564460; the rest is jump-table alignment padding"
-blocker_delta = 8
+status = "RELOC"
+similarity = 99.132321
 
 ["GOLD.0x0055c220".verification]
-source_hash = "a275121ca31b836f57cf12f5147c877ea85c7c1508c44627f9b49bfde6400b62"
-reference_hash = "cca5b4857102ca0c0e4077a605c9203f836b5c191e1aa1ecf5c0254ac5bbf74e"
-reference_size = "1392"
-headers_hash = "97780c7fb4edaa39877182343761653581ede87ccb58ba03dc305b223236ce3d"
-compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
+source_hash = "d994671df2f2173bc4dd5299fa76928591ab88b3cd0833ccde13087dcf180004"
+reference_hash = "ed5c50081c3dfad59223b7a6c7b979152c9790edbe1bf36f096943e487b994b5"
+reference_size = "1388"
+headers_hash = "f8cb1c7bd78b18587491ae8479108fdedf46f5053dea7096a90fa8a2a9cbd87e"
+compiler_hash = "acec421fab7d779cbb4aa36cdbbc0f1de5c916a4e1a5131217df6b7cd68dfa80"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x55c220"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "1b57d3ec3aefbd7c00d1c0b3db660c104ad3169748760b3e7f5dd71a0cb500ba"
-aligned_pairs = 454
+input_hash = "52e6f815a01020052bd823d7303c9cba32189624df7d3d4694a20e1250518f94"
+aligned_pairs = 457
 target_instructions = 457
-candidate_instructions = 464
-hunks = 3
-similarity = 98.58849
-status = "SIZE_MISMATCH"
+candidate_instructions = 465
+hunks = 1
+similarity = 99.132321
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T03:31:01+00:00"
+measured_at = "2026-12-20T16:01:32+00:00"
 
 [["GOLD.0x0055c220".binding_history]]
 action = "retire"
@@ -869769,6 +869771,12 @@ kind = "FUNCTION"
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T08:07:08.585630+00:00"
+updated_by = "test"
+
+[["GOLD.0x0055c220".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-20T16:01:32.017250+00:00"
 updated_by = "test"
 ["GOLD.0x005a4710"]
 size = 783
@@ -943178,12 +943186,11 @@ kind = "FUNCTION"
 file = "src/Develop/DieGildeAddOn/command/cm_ExUpdateRelationMatrix.c"
 name = "cm_ExUpdateRelationMatrix"
 symbol = "_cm_ExUpdateRelationMatrix"
-updated_by = "blocker"
-updated_at = "2026-12-18T03:39:26+00:00"
-status = "NEAR_MATCHING"
+updated_by = "test"
+updated_at = "2026-12-20T16:02:11+00:00"
+status = "RELOC"
 size = 889
-blocker = "NEAR 677/889. Kind4 clamp now nests as if (v > -0x7f) {...} else v = -0x7f, giving native jle, but native puts the else block (mov eax,-0x7f; jmp store) after the outer loop exit, and the kind1/kind0 -0x7f blocks after their code or after the final ret; MSVC6 places every else arm inline before the store. Nested, flat, ternary and two-if spellings of each clamp leave the placement unchanged."
-similarity = 93.548387
+similarity = 100.0
 
 [["GOLDTL.0x004c8de0".status_history]]
 old_status = "MISSING_SIZE"
@@ -943202,27 +943209,33 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-14T14:21:55.491695+00:00"
 updated_by = "test"
+
+[["GOLDTL.0x004c8de0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-20T16:02:11.286608+00:00"
+updated_by = "test"
 ["GOLDTL.0x004c8de0".verification]
-source_hash = "b83181e05c50fd64d9d0c9f20dac222649ff38f0c27432ad2e98f1cdafef5e02"
+source_hash = "dcb8ad5ec6446a2264b0bf7122c08a4245cc7756752e533d5de640db08636662"
 reference_hash = "28aa740df0103cbe151815be078690ce9071d8c40c3ea09cc16cfdf80516c7d4"
 reference_size = "889"
-headers_hash = "c90df077ec93b5fe68172ccd5784825ce32770ad6d5352e4d8030c559da1c8d2"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "923530670981e90dc14f8c7039cb2f7d3f1d6a9103c8845c2017ebeff507866b"
+compiler_hash = "4f0d45d62527a7323ac1aad6102cb65a544bc9e9ae7334b64fc7161bb991344f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4c8de0"
 context_hash = ""
 defines = "(none)"
-input_hash = "827c67bdcc0447106d9098e4b88291977760370118a8ce9880a075f5308f55f4"
-aligned_pairs = 232
+input_hash = "93a01649b656d535bac70a0c26cb4706fea6baf8a16be1c17e90bc6c51472d3b"
+aligned_pairs = 246
 target_instructions = 246
-candidate_instructions = 250
-hunks = 12
-similarity = 93.548387
-status = "NEAR_MATCHING"
+candidate_instructions = 246
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-18T04:17:37+00:00"
+measured_at = "2026-12-20T16:02:11+00:00"
 ["GOLDTL.0x004c9340"]
 note = "Inferred address-only GOLDTL identity for a native inventory start whose only row was the GOLD target's row at the same VA; stub body is an unreconstructed work item, not a match."
 kind = "FUNCTION"
