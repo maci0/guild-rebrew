@@ -34,6 +34,9 @@ extern float* d3snd_ProbeSinTable;
 #if !defined(REBREW_GOLD)
 char* d3sndw_SlotWaterIds = 0;
 char* d3sndw_SlotStates = 0;
+#else
+extern char* d3sndw_SlotWaterIds;
+extern char* d3sndw_SlotStates;
 #endif
 extern unsigned short d3sndw_SlotCount;
 extern int d3_ActiveScene;
@@ -83,24 +86,8 @@ void* d3snd_GetObjectVoiceStatus(char* voice);
 
 #if defined(REBREW_GOLD)
 /* Gold native loads4183d0 onward and cell lookups418586/4187a5. */
-#define d3_CurrentFloor (*(int**) 0x633738)
-#define d3_ActiveCamera (*(char**) 0xfc2dec)
-#define d3snd_AmbientEnabled (*(unsigned char*) 0x6f0b60)
-#define d3snd_ProbeSinTable (*(float**) 0x631134)
-#define d3sndw_SlotWaterIds (*(char**) 0x631138)
-#define d3sndw_SlotStates (*(char**) 0x63113c)
-#define d3sndw_SlotCount (*(unsigned short*) 0x631140)
-#define d3_ActiveScene (*(int*) 0x5fb5b0)
-#define d3snd_AmbientLastScene (*(int*) 0x6311f4)
-#define d3snd_AmbientVoiceSlotA (*(int*) 0x63117c)
-#define d3snd_AmbientVoiceSlotB (*(int*) 0x6311d0)
-#define d3snd_AmbientLastUpdateTick (*(int*) 0x6311f0)
 extern float flt_1;
 #define flt_1_0 flt_1
-#define flt_0_0005 (*(float*) 0x5eb960)
-#define flt_63_0 (*(float*) 0x5eba30)
-#define d3_TwoPi (*(float*) 0x5eb7a8)
-#define d3_UnitAxisVectors ((float*) 0x5ebb74)
 #define flt_677688 (*(float*) 0x5f38a8)
 #define flt_677684 ((float*) 0x5f38a4)
 #define int_67769c ((int*) 0x5f38bc)

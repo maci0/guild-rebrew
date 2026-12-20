@@ -43,20 +43,20 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	}
 	pitch = d2_RenderSurfaceWidth;
 	*(int*) 0xf8a114 = (pitch - ((short*) shape)[3]) << 1;
-	*(unsigned int*) 0xf8a118 = sh;
+	d2_RleSpriteRows = sh;
 	*(int*) 0x5feee0 = 0x32;
 	dst = (unsigned int*) (dstBase + (x << 1));
 	clipTop = d2_ClipTop - y;
 	if (clipTop > 0) {
 		*(int*) 0x5feee0 = *(int*) ((char*) shape + clipTop * 4 + *(int*) ((char*) shape + 0x2a));
-		*(unsigned int*) 0xf8a118 -= clipTop;
+		d2_RleSpriteRows -= clipTop;
 		y = d2_ClipTop;
 	}
 	over = y + sh - d2_ClipBottom;
 	if (over > 0) {
 		*(int*) 0xf8a118 -= over;
 	}
-	rows = *(unsigned int*) 0xf8a118;
+	rows = d2_RleSpriteRows;
 	if (rows == 0) {
 		return;
 	}
@@ -141,7 +141,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 		}
 		break;
 	default:
-		while (*(unsigned int*) 0xf8a118 != 0) {
+		while (d2_RleSpriteRows != 0) {
 			spans = *(int*) src;
 			src += 4;
 			do {
@@ -155,7 +155,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 				spans--;
 			} while (spans != 0);
 			dst = (unsigned int*) ((char*) dst + d2_RleSpriteRowSkip);
-			(*(unsigned int*) 0xf8a118)--;
+			(d2_RleSpriteRows)--;
 		}
 		break;
 	}

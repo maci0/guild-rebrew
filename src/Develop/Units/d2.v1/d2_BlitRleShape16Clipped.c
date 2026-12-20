@@ -126,7 +126,7 @@ void d2_BlitRleShape16Clipped(int x, int y, int dstBase, void* shape)
 	return;
 mode1:
 	{
-		mask = *(unsigned int**) 0x6f0460;
+		mask = (unsigned int*) shp_ColorRemapTable16;
 		do {
 			spans = *src++;
 			do {
@@ -230,7 +230,7 @@ mode4:
 	return;
 mode5:
 	{
-		sh16 = (unsigned short*) *(int*) 0xf8a638;
+		sh16 = (unsigned short*) shp_FillColor32;
 		do {
 			spans = *src++;
 			do {
