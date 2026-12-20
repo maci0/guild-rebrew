@@ -62,9 +62,9 @@ int d2_DrawOfficeCandidateGrid(
 	}
 	else if (layout_mode == 8) {
 		*(int*) (candidate_grid_address + 0x10) = 0x12f;
-		*(int*) (candidate_grid_address + 0xb8) = 0x12f;
-		*(int*) (candidate_grid_address + 0x48) = 0x65;
 		*(int*) (candidate_grid_address + 0x14) = 0;
+		*(int*) (candidate_grid_address + 0x48) = 0x65;
+		*(int*) (candidate_grid_address + 0xb8) = 0x12f;
 		*(int*) (candidate_grid_address + 0x4c) = 0;
 		*(int*) (candidate_grid_address + 0x80) = 0xca;
 		*(int*) (candidate_grid_address + 0xf0) = 0x65;

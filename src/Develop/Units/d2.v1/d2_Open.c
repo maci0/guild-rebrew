@@ -5,6 +5,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 #include "Develop/Units/d3/client_scene_resources.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
+extern int d2_DefaultFontId;
 
 void ReportClientMessage(const char* text);
 int d2_FindResourceByName(const char* name);
@@ -257,7 +258,7 @@ int d2_Open(int windowHandle, int screenWidth, int screenHeight, char* projectNa
 	}
 	*(int*) 0x5fe734 = d2_FindResourceByName((const char*) 0x5fe9e4);
 	*(int*) 0x5fe738 = d2_FindResourceByName((const char*) 0x5fe9d4);
-	*(int*) 0x5fe73c = d2_FindResourceByName(OPEN_FONT);
+	d2_DefaultFontId = d2_FindResourceByName(OPEN_FONT);
 	*(int*) 0x5fe740 = d2_FindResourceByName((const char*) 0x5fe9c0);
 	*(int*) 0x5fe744 = d2_FindResourceByName((const char*) 0x5fe9b4);
 	*(int*) 0x5fe748 = d2_FindResourceByName((const char*) 0x5fe9a0);
