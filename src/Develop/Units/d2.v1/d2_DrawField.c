@@ -93,6 +93,11 @@ extern char str_li_g[6];
 #if defined(REBREW_GOLD)
 extern double dbl_0_001;
 #endif
+#if defined(REBREW_GOLD)
+extern double dbl_1_0_alt;
+extern double dbl_1e_6;
+#endif
+
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
@@ -163,7 +168,7 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%.1f kg", (double) v * dbl_0_001);
 			}
 			else {
-				sprintf(buf, "%.1f t", (double) v * *(double*) 0x5ece18);
+				sprintf(buf, "%.1f t", (double) v * dbl_1e_6);
 			}
 		}
 		else if (flags & 8) {
@@ -210,7 +215,7 @@ void d2_DrawField(int idx, int surf)
 				d2_DrawShapeFrame(f->x, f->y, surf, font, *(unsigned char*) 0x6ed98c);
 			}
 			if (e->progress != flt_0_0) {
-				y = ((*(double*) 0x5eb8a8 - e->progress) * e->h + f->y);
+				y = ((dbl_1_0_alt - e->progress) * e->h + f->y);
 				if (y > d2_ClipBottom) {
 					y = d2_ClipBottom;
 				}
@@ -221,8 +226,8 @@ void d2_DrawField(int idx, int surf)
 				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
 				if (d2_CurrentElementId != e->id) {
 					width =
-						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > *(double*) 0x5eb8a8)
-							  ? *(double*) 0x5eb8a8
+						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > dbl_1_0_alt)
+							  ? dbl_1_0_alt
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
 						 *(double*) 0x5eba38);
 					sprintf(buf3, "%i%%", width);
