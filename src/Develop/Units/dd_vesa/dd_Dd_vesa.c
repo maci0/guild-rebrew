@@ -9,6 +9,9 @@
 #include <stdio.h>
 #include <string.h>
 #include <windows.h>
+extern int d3_ScreenHeight;
+extern int d3_ScreenWidth;
+
 
 typedef struct IDirectDraw IDirectDraw;
 typedef struct IDirectDraw4 IDirectDraw4;
@@ -1463,8 +1466,8 @@ void dd_PresentDrawingBuffer(void)
 		ClientToScreen(*(HWND*) 0x1463574, &origin);
 		OffsetRect(&destination, origin.x, origin.y);
 		source.left = source.top = flags;
-		source.bottom = *(int*) 0x1463594;
-		source.right = *(int*) 0x1463598;
+		source.bottom = d3_ScreenHeight;
+		source.right = d3_ScreenWidth;
 		primary = *(void**) 0x631210;
 		((DD_PRESENT_BLT) (*(void***)
 							   primary)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
@@ -1473,7 +1476,7 @@ void dd_PresentDrawingBuffer(void)
 		dc = GetDC(*(HWND*) 0x1463574);
 		memoryDC = CreateCompatibleDC(dc);
 		buffer = (void*) SelectObject(memoryDC, *(HGDIOBJ*) 0x14650e0);
-		BitBlt(dc, 0, 0, *(int*) 0x1463598, *(int*) 0x1463594, memoryDC, 0, 0, 0xcc0020);
+		BitBlt(dc, 0, 0, d3_ScreenWidth, d3_ScreenHeight, memoryDC, 0, 0, 0xcc0020);
 		ReleaseDC(*(HWND*) 0x1463574, dc);
 		SelectObject(memoryDC, (HGDIOBJ) buffer);
 		DeleteDC(memoryDC);

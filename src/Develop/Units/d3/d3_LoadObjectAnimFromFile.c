@@ -3,6 +3,8 @@
 #include "Develop/Units/vfs/vfs.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 #include "Develop/Units/Error/error_message.h"
+extern void* vfs_RootDir;
+
 /* clang-format on */
 
 void d3_FreeObjectAnimation(void*);
@@ -26,7 +28,7 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 	}
 	p = d3_AppendVfsAssetPath(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
-		h = vfs_Tfopen(p, "rb", *(void**) 0x6333fc);
+		h = vfs_Tfopen(p, "rb", vfs_RootDir);
 		vfs_ReadDword(h, &hdr);
 		if (hdr == 0x3a610001) {
 			r = m_alloc(0x44, "d3_io:ObjAnim");

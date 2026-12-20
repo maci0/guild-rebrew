@@ -1,4 +1,6 @@
 #include "Develop/Units/d3/d3_object.h"
+extern char* d3_ActiveCamera;
+
 typedef struct D3_LIGHT_ACCUM_QUERY {
 	char* ref;
 	unsigned int count;
@@ -107,7 +109,7 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 	if (((D3_OBJECT*) o)->scene_kind == 1) {
 		d3_BuildViewMatrix(
 			o,
-			(char*) ((unsigned int) *(char**) 0xfc2dec & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
+			(char*) ((unsigned int) d3_ActiveCamera & ~((*(unsigned char*) (o + 0x210) & 0x80) ? -1 : 0)),
 			1,
 			mat
 		);
