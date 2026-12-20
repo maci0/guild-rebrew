@@ -178,9 +178,9 @@ void d2_RunGraveyardPickerDialog(
 			}
 			for (i = 0, ep = st.entries; !found && i < 16; i++, ep++) {
 				if (ep->btn == d2_CurrentElementId && i != selft) {
-					selft = i;
-					st.selected = i;
 					flags |= 3;
+					st.selected = i;
+					selft = i;
 					found = 1;
 				}
 			}

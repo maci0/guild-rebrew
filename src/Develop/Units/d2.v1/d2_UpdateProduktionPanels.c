@@ -176,7 +176,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 				row = he_fn_Handlung();
 			}
 		}
-		if (row != (HE_ACTION_RECORD*) status && (row->f_14 != status || row->f_18 != status)) {
+		if ((HE_ACTION_RECORD*) status != row && (row->f_14 != status || row->f_18 != status)) {
 			if (((Panel*) d2_ProductionPanels)[i].element_ids[3] < 0) {
 				((Panel*) d2_ProductionPanels)[i].element_ids[3] =
 					d2_AddElementToWindow(0xd, 5, 0x4fd, ((Panel*) d2_ProductionPanels)[i].element_ids[1]);
