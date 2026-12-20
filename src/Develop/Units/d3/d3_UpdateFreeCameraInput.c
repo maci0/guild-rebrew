@@ -64,8 +64,8 @@ int d3_UpdateFreeCameraInput(void)
 	rotate[1] = 0.0f;
 	rotate[2] = 0.0f;
 	alternate_axis_modifier = io_LeftControlKeyDown;
-	horizontal_orbit_delta = 0.0f;
 	horizontal_drag_delta = 0.0f;
+	horizontal_orbit_delta = 0.0f;
 	vertical_orbit_delta = 0.0f;
 	vertical_drag_delta = 0.0f;
 	if (io_LeftButtonPressed != 0) {
