@@ -90,6 +90,9 @@ extern char str_li_g[6];
 #define ADDR_662C38 0x662c38
 #define ADDR_664060 0x664060
 #endif
+#if defined(REBREW_GOLD)
+extern double dbl_0_001;
+#endif
 /* ADDRESS: GOLDTL 0x00466550 */
 /* ADDRESS: GOLDDETL 0x0045a0d0 */
 /* ADDRESS: GOLD 0x004694b0 */
@@ -157,7 +160,7 @@ void d2_DrawField(int idx, int surf)
 				sprintf(buf, "%li g", v);
 			}
 			else if (v < 1000000) {
-				sprintf(buf, "%.1f kg", (double) v * *(double*) 0x5eb900);
+				sprintf(buf, "%.1f kg", (double) v * dbl_0_001);
 			}
 			else {
 				sprintf(buf, "%.1f t", (double) v * *(double*) 0x5ece18);

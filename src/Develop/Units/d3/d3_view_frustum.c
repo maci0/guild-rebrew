@@ -26,9 +26,9 @@ void d3_UpdateViewFrustum(void)
 	((float*) 0xfc5068)[1] = 0.0f;
 	((float*) 0xfc5068)[2] = s;
 	((float*) 0xfc5068)[3] = (-2e-6f);
-	((float*) 0xfc5068)[4] = -c;
-	((float*) 0xfc5068)[5] = 0.0f;
 	((float*) 0xfc5068)[6] = s;
+	((float*) 0xfc5068)[5] = 0.0f;
+	((float*) 0xfc5068)[4] = -c;
 	((float*) 0xfc5068)[7] = 2e-6f;
 	angle_y = atan2((d3_ViewportHalfHeight), -(d3_ProjectionScaleY));
 	(d3_FrustumHalfFovY) = angle_y;

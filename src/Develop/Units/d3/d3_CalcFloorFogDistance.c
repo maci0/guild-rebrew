@@ -106,6 +106,7 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 /* ADDRESS: GOLDDETL 0x0043a910 */
 float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 {
+	float* camPos_local = camPos;
 	float* tp;
 	float t[4];
 	float u[4];
@@ -124,9 +125,9 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	int i;
 	int j;
 
-	u[0] = floor[20] - camPos[0];
-	u[1] = floor[21] - camPos[1];
-	u[2] = floor[22] - camPos[2];
+	u[0] = floor[20] - camPos_local[0];
+	u[1] = floor[21] - camPos_local[1];
+	u[2] = floor[22] - camPos_local[2];
 	t[0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
 	t[1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
 	t[2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];
@@ -151,9 +152,9 @@ float d3_CalcFloorFogDistance(float* floor, float* camPos, float* camRot)
 	u[0] += k * floor[28];
 	u[1] += k * floor[29];
 	u[2] += k * floor[30];
-	u[0] -= camPos[0];
-	u[1] -= camPos[1];
-	u[2] -= camPos[2];
+	u[0] -= camPos_local[0];
+	u[1] -= camPos_local[1];
+	u[2] -= camPos_local[2];
 	t[0] = u[0] * camRot[0] + u[2] * camRot[8] + u[1] * camRot[4];
 	t[1] = u[0] * camRot[1] + u[2] * camRot[9] + u[1] * camRot[5];
 	t[2] = u[2] * camRot[10] + u[1] * camRot[6] + u[0] * camRot[2];

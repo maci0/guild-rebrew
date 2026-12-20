@@ -73,8 +73,8 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 	}
 	else {
 		for (row = 0; row < clipped_height; row++) {
-			emit = row % divisor == 0;
 			output = row_output;
+			emit = row % divisor == 0;
 			for (i = 0; i < *line_count; i++) {
 				output += ((run[0] >> 1) + carry) / (unsigned int) divisor;
 				carry = (run[0] >> ((carry + 1) & 0x1f)) % (unsigned int) divisor;
@@ -180,8 +180,8 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 		return 1;
 	}
 	while (row < (int) h) {
-		first = (row % (int) zoom) == 0;
 		d = dst;
+		first = (row % (int) zoom) == 0;
 		k = 0;
 		if (*line > 0) {
 			do {

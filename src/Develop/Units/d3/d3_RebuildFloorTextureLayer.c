@@ -71,6 +71,8 @@ void d3_ReloadFloorTextureMipmaps(char* floor)
 char* vfs_BuildDirPath(void* directory, void* root, char* path);
 void d3_InitializeFloorGrid(char* floor);
 
+extern char str_empty;
+
 /* Inferred: construct a Gold floor patch from supplied maps or bitmap paths. */
 /* ADDRESS: GOLD 0x00442390 */
 int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
@@ -197,7 +199,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		count = *floor_patch * *floor_patch * 4;
 		memcpy(dst, name, count);
 	}
-	if (floor_patch[5] == width || floor_patch[4] == width) {
+	if (floor_patch[5] == width || width == floor_patch[4]) {
 		d3_DestroyFloor((char*) floor_patch);
 		return 0;
 	}
@@ -221,7 +223,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	name = ((char*) floorSpec) + 0xa4;
 	count = 8;
 	do {
-		*texture_basename_or_layer_cursor = *(char*) 0x631090;
+		*texture_basename_or_layer_cursor = str_empty;
 		if (name && *name) {
 			d3_LoadFloorTextureMipmaps((char*) floor_patch, name, -1);
 		}
@@ -332,8 +334,8 @@ float* d3_BuildFloorChunkBounds(char* floor, char* chunk, int gridX, int gridY)
 	*(float*) 0x6335fc = zv[1] + t[1];
 	q[0] = *(float*) 0xfc0d50 * fx1 + *(float*) 0xfbbd30;
 	*(float*) 0x633600 = zv[2] + t[2];
-	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
 	q[2] = *(float*) 0xfc0d58 * fx1 + *(float*) 0xfbbd38;
+	q[1] = *(float*) 0xfc0d54 * fx1 + *(float*) 0xfbbd34;
 	t[0] = *(float*) 0xfbb8e0 * fy0 + q[0];
 	t[1] = *(float*) 0xfbb8e4 * fy0 + q[1];
 	t[2] = *(float*) 0xfbb8e8 * fy0 + q[2];
@@ -386,6 +388,8 @@ static int d3_RoundWaterChannel(float value)
 	}
 	return result;
 }
+
+extern float d3_ProjectionDist;
 
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
@@ -564,7 +568,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		for (i = 0; i < count; ++i) {
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = *(float*) vertex * *(float*) 0xfc5348 * inverse + *(float*) 0xfe75fc;
+				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
 				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + *(float*) 0xfe7604;
 				*(float*) (vertex + 0x1c) = inverse;
 
@@ -594,7 +598,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 		for (i = 0; i < count; ++i) {
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
-				*(float*) (vertex + 0x10) = *(float*) vertex * *(float*) 0xfc5348 * inverse + *(float*) 0xfe75fc;
+				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
 				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + *(float*) 0xfe7604;
 				*(float*) (vertex + 0x1c) = inverse;
 			}

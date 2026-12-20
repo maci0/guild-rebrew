@@ -50,8 +50,8 @@ char d3_AccumulateObjectLights(char* o, D3_LIGHT_ACCUM_QUERY* q)
 		if (*(int*) (light + 0x218) == 7) {
 			continue;
 		}
-		falloff = *(float*) (light + 0x98);
 		intensity = *(float*) (*(char**) (o + 0x1ec) + 0x958) * *(float*) (light + 0x94) * 10.0f;
+		falloff = *(float*) (light + 0x98);
 		radiusSq = *(float*) (light + 0x90) * *(float*) (light + 0x90);
 		if (q->flag != 0) {
 			vert = (float*) mesh[0];
