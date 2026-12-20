@@ -36,7 +36,6 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define d2_CurrentElementId (*(int*) 0x5fe710)
 #define g_14a5ad8 ((char**) 0x143a978)
 #define str_Menu_CHOOSEPROFESSION "Menu\\CHOOSEPROFESSION"
 #define g_7e23e3 (*(char*) 0x75e5a3)

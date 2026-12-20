@@ -20,7 +20,6 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define io_OptDifficultyLevel (*(unsigned char*) 0x6f366a)
 #define INTRO_MENU_ACCEPT_ACTION 0
 #else
 #define INTRO_MENU_ACCEPT_ACTION 2

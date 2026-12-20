@@ -154,7 +154,6 @@ int d2_GetControlValue(int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define d2_DialogButtonAction (*(int*) 0xf8a668)
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_SetSlotVisibility d2_ApplyElementEnabled
 #define d2_SetValueGaugeStepLabels d2_SetElementPipeStrings

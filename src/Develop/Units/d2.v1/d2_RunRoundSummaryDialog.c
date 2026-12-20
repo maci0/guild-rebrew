@@ -69,8 +69,6 @@ void d2_CenterTopLevelWindows(int);
 #define d2_ToggleActionPopupBar ((void (*)(int)) 0x53dc50)
 #define d2_SetBackdropResource ((void (*)(int)) 0x46cfc0)
 #define d2_UpdateScrollPerga ((void (*)(void)) 0x52fb00)
-#define d2_ScreenHeight (*(short*) 0xfb9070)
-#define d2_ViewportWidth (*(short*) 0xfb9072)
 #define gm_GameTime ((char*) 0x770ae0)
 extern char str_BLACK[6];
 extern char str_RollenKurz_s_01[16];

@@ -49,9 +49,7 @@ void d2_DestroyForm(int);
 #define d2_Controls ((char*) d2_Controls)
 #define LOAD_MENU_HOVER_PARENT ((char*) ((GuiEnt*) d2_Controls)[((GuiWin*) 0xf8f120)[d2_HoveredWindow].id].parent)
 #define LOAD_MENU_WINDOW(slot) ((char*) &((GuiWin*) 0xf8f120)[slot])
-#define io_LeftButtonPressed (*(int*) 0x1467398)
 #define g_14ac644 (*(int*) 0x14414e4)
-#define ls_NetworkSavePath ((char*) 0x75e360)
 #else
 #define LOAD_MENU_HOVER_PARENT                                                                                         \
 	(*(char**) (&((D2_CONTROL_TL*) d2_Controls)[((D2_WIN*) d2_Windows)[d2_HoveredWindow].slot].parent))
