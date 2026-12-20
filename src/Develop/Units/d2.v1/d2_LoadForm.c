@@ -89,7 +89,7 @@ int d2_LoadForm(short x, short y, char* name)
 		strcat(path, name);
 		strcat(path, ".form");
 	}
-	file = vfs_Tfopen(path, "rb", *(void**) 0x6333fc);
+	file = vfs_Tfopen(path, "rb", vfs_RootDir);
 	if (!file) {
 		sprintf(message, "Konnte die Form\n %s\nnicht laden...", name);
 		return -1;

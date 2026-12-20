@@ -18,8 +18,8 @@ void d3_UpdateViewFrustum(void)
 	unsigned int i;
 	char* entry;
 
-	angle_x = atan2((*(float*) 0xfe75f8), (*(float*) 0xfc5348));
-	(*(float*) 0xfc4a20) = angle_x;
+	angle_x = atan2((d3_ViewportHalfWidth), (d3_ProjectionDist));
+	(d3_FrustumHalfFovX) = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
 	((float*) 0xfc5068)[0] = c;
@@ -30,8 +30,8 @@ void d3_UpdateViewFrustum(void)
 	((float*) 0xfc5068)[5] = 0.0f;
 	((float*) 0xfc5068)[6] = s;
 	((float*) 0xfc5068)[7] = 2e-6f;
-	angle_y = atan2((*(float*) 0xfe75b8), -(*(float*) 0xfc2944));
-	(*(float*) 0xfc4c4c) = angle_y;
+	angle_y = atan2((d3_ViewportHalfHeight), -(d3_ProjectionScaleY));
+	(d3_FrustumHalfFovY) = angle_y;
 	((float*) 0xfc5068)[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
@@ -73,14 +73,14 @@ void d3_UpdateViewFrustum(void)
 	((float*) 0xfc5068)[16] = 0.0f;
 	((float*) 0xfc5068)[17] = 0.0f;
 	((float*) 0xfc5068)[18] = 1.0f;
-	((float*) 0xfc5068)[19] = (*(float*) 0xfe73b4);
+	((float*) 0xfc5068)[19] = (d3_ViewportZNear);
 	((float*) 0xfc5068)[20] = 0.0f;
 	((float*) 0xfc2960)[12] = (m[0] + m[4]) * (0.0f) + m[8];
 	((float*) 0xfc2960)[13] = (m[1] + m[5]) * (0.0f) + m[9];
 	((float*) 0xfc2960)[14] = (m[2] + m[6]) * (0.0f) + m[10];
 	((float*) 0xfc5068)[21] = 0.0f;
 	((float*) 0xfc5068)[22] = -1.0f;
-	((float*) 0xfc5068)[23] = -(*(float*) 0xfc2564);
+	((float*) 0xfc5068)[23] = -(d3_ViewportZFar);
 
 	for (mask = 0; mask < 64; ++mask) {
 		entry = (char*) 0xfc3020 + mask * 0x68;
@@ -164,8 +164,8 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 				 ((float*) 0xfc5068)[11];
 		f.s.b3 = q[0] * ((float*) 0xfc5068)[14] + q[-1] * ((float*) 0xfc5068)[13] + q[-2] * ((float*) 0xfc5068)[12] <
 				 ((float*) 0xfc5068)[15];
-		f.s.b4 = (q[0] < *(float*) 0xfe73b4);
-		f.s.b5 = (q[0] > *(float*) 0xfc2564);
+		f.s.b4 = (q[0] < d3_ViewportZNear);
+		f.s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
 		common.b &= f.b;
 		q += 0x14;
@@ -186,7 +186,7 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 		}
 		if (pmin) {
 			*pmin = lo;
-			if (!(*(float*) 0xfc5344 < lo)) {
+			if (!(d3_FrameMinDepth < lo)) {
 				*(float*) 0xfc5344 = lo;
 			}
 		}

@@ -74,7 +74,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	char buf[24];
 
 	e = &((D2_POPUP_ELEMENT_GOLD*) d2_Controls)[*(int*) (f + 0x134)];
-	font = d2_GetResourceData(*(int*) 0x5fe738);
+	font = d2_GetResourceData(d2_SliderInputResourceId);
 	g0 = d2_GetResourceBankEntry(font, 0);
 	g1 = d2_GetResourceBankEntry(font, 1);
 	g2 = d2_GetResourceBankEntry(font, 2);
@@ -94,7 +94,7 @@ void d2_DrawFieldSliderPopup(char* f, int surf)
 	if (*(int*) (f + 0x12c) < 100000 && *(int*) (f + 0x12c) > -100000) {
 		d2_SetCurrentFont(d2_DefaultFontId + 1);
 		_itoa(*(int*) (f + 0x12c), buf, 10);
-		d2_RenderWrappedText(*(int*) 0xfa5f08, *(int*) 0xfa5f0c, g3->w, g3->h, surf, buf, 8);
+		d2_RenderWrappedText(d2_SliderCaptureX, d2_SliderCaptureY, g3->w, g3->h, surf, buf, 8);
 	}
 #else
 	D2_POPUP_ELEMENT* e;

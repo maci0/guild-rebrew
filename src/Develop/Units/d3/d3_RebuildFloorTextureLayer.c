@@ -4,6 +4,13 @@
 #include "Develop/Units/d3/d3_object.h"
 #include "Develop/Units/m_alloc/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
+extern unsigned char d3_FogEnabled;
+extern float d3_FogInvRange;
+extern float d3_FogStart;
+extern float d3_FogStartSquared;
+extern void * d3_ObjectBasePathDir;
+extern void* vfs_RootDir;
+
 void m_FreeTracked(void*);
 int d3_LoadFloorTextureMipmaps(char* p, int a, int b);
 /* ADDRESS: GOLD 0x00442210 */
@@ -100,7 +107,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		memcpy(dst, name, count);
 	}
 	else {
-		vfs_BuildDirPath(*(void**) 0xfba940, *(void**) 0x6333fc, path);
+		vfs_BuildDirPath(d3_ObjectBasePathDir, vfs_RootDir, path);
 		strcat(path, "floor\\");
 		{
 			int j = 0;
@@ -552,7 +559,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 
 	state = (char*) 0xfc3020 + ((unsigned char) chunk[0x62] & 0x3f) * 0x68;
 
-	if (*(unsigned char*) 0x6334a4) {
+	if (d3_FogEnabled) {
 		vertex = *(char**) (chunk + 0x1c);
 		for (i = 0; i < count; ++i) {
 			if ((unsigned char) vertex[0x4c] & 0x80) {
@@ -565,8 +572,8 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 											  *(float*) (vertex + 4) * *(float*) (vertex + 4) +
 											  *(float*) (vertex + 8) * *(float*) (vertex + 8);
 
-				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
-					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
+				if (*(volatile float*) 0xfc294c > d3_FogStartSquared) {
+					fog = (sqrt(*(volatile float*) 0xfc294c) - d3_FogStart) * d3_FogInvRange;
 					if (fog <= *(double*) 0x5eb978) {
 						fog = *(double*) 0x5eb978 - fog;
 					}

@@ -153,7 +153,7 @@ void d2_UpdateScrollPerga(void)
 	if (SCROLL_CREATE_FORM != -1) {
 		d2_SetForm(SCROLL_CREATE_FORM, 1);
 #if defined(REBREW_GOLD)
-		v = *(int*) (*(char**) 0x6ed980 + 0x248) / 6 % 12;
+		v = *(int*) (d2_CurrentWindow + 0x248) / 6 % 12;
 #else
 		v = *(int*) (d2_CurrentWindow + 0x258) / 6 % 12;
 #endif

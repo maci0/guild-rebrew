@@ -1,5 +1,9 @@
 /* clang-format off */
 #include "Develop/DieGildeAddOn/game/game_data.h"
+#if defined(REBREW_GOLD)
+extern int d2_ClipBottom;
+#endif
+
 /* clang-format on */
 
 #if defined(REBREW_GOLD)
@@ -24,7 +28,7 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 	run = (unsigned int*) (sprite + 0x36);
 	row_output = (unsigned short*) surface[7] + surface[4] * y + x;
 	height = *(unsigned short*) (sprite + 0xa);
-	if (height + y < *(int*) 0x6f045c) {
+	if (height + y < d2_ClipTop) {
 		return 0;
 	}
 	divisor = factor & 0xff;
@@ -35,14 +39,14 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 	if (width + x < d2_ClipLeft) {
 		return 0;
 	}
-	if (height / divisor + y > *(int*) 0x5fed60) {
-		clipped_height = (*(int*) 0x5fed60 - y) * divisor;
+	if (height / divisor + y > d2_ClipBottom) {
+		clipped_height = (d2_ClipBottom - y) * divisor;
 	}
 	else {
 		clipped_height = height;
 	}
 	carry = 0;
-	if (y >= *(int*) 0x6f045c) {
+	if (y >= d2_ClipTop) {
 		for (row = 0; row < clipped_height; row++) {
 			emit = row % divisor == 0;
 			output = row_output;
@@ -78,7 +82,7 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {
 						screen_y = row / divisor + y;
-						if (screen_y >= *(int*) 0x6f045c) {
+						if (screen_y >= d2_ClipTop) {
 							*output = *pixels;
 						}
 						pixels += divisor;

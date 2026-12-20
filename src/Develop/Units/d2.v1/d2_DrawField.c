@@ -183,7 +183,7 @@ void d2_DrawField(int idx, int surf)
 			d2_DrawShapeFrame(f->x, e->y, surf, font, 0);
 			d2_DrawShapeFrame(f->x + e->w - g1->w, e->y, surf, font, 1);
 			w0 = e->x + g0->w;
-			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, *(int*) 0x5fed60);
+			d2_SetClipRect(w0 - 1, d2_ClipTop, w0 + v, d2_ClipBottom);
 			i = 0;
 			if (0.0 < (double) (v / g2->w) + 0.5) {
 				do {
@@ -208,22 +208,22 @@ void d2_DrawField(int idx, int surf)
 			}
 			if (e->progress != flt_0_0) {
 				y = ((*(double*) 0x5eb8a8 - e->progress) * e->h + f->y);
-				if (y > *(int*) 0x5fed60) {
-					y = *(int*) 0x5fed60;
+				if (y > d2_ClipBottom) {
+					y = d2_ClipBottom;
 				}
-				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, y);
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, y);
 				((
 					void (*)(int, int, int, char*, int)
 				) 0x47c960)(f->x, f->y, d2_ScreenSurface, font, *(unsigned char*) 0x6ed98c);
-				d2_SetClipRect(*(int*) 0x6f0458, *(int*) 0x6f045c, *(int*) 0x5fed5c, *(int*) 0x5fed60);
-				if (*(int*) 0x5fe710 != e->id) {
+				d2_SetClipRect(d2_ClipLeft, d2_ClipTop, d2_ClipRight, d2_ClipBottom);
+				if (d2_CurrentElementId != e->id) {
 					width =
 						(((((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress > *(double*) 0x5eb8a8)
 							  ? *(double*) 0x5eb8a8
 							  : ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].progress) *
 						 *(double*) 0x5eba38);
 					sprintf(buf3, "%i%%", width);
-					d2_SetCurrentFont(*(int*) 0x5fe73c + 1);
+					d2_SetCurrentFont(d2_DefaultFontId + 1);
 					d2_RenderWrappedText(
 						f->x,
 						e->y + e->h - 0xf,
@@ -248,8 +248,8 @@ void d2_DrawField(int idx, int surf)
 			strcpy(((char*) f + 0x2c), buf);
 		}
 	}
-	if (*(int*) 0x5fe714 != -1 && ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].tooltip != 0 &&
-		&((D2_FIELD_ENT_GOLD*) d2_Controls)[*(int*) 0x5fe714] == &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] &&
+	if (d2_HitControlId != -1 && ((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent].tooltip != 0 &&
+		&((D2_FIELD_ENT_GOLD*) d2_Controls)[d2_HitControlId] == &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] &&
 		*(int*) 0x6ed9dc == 0) {
 		*(int*) 0x6ed9bc = (int) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent];
 		*(int*) 0x6ed9b8 = *(int*) ((char*) &((D2_FIELD_ENT_GOLD*) d2_Controls)[f->ent] + 0x18);
