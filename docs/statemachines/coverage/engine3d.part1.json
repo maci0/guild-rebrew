@@ -5,11 +5,6 @@
     "machine": "d3-scene-context"
   },
   {
-    "file": "src/Develop/Unassigned/GOLD.d3_UpdateSceneLighting.c",
-    "verdict": "machine",
-    "machine": "d3-gold-scene-lighting-update"
-  },
-  {
     "file": "src/Develop/Unassigned/d3_RefreshSceneForFlags.c",
     "verdict": "part-of",
     "machine": "d3-universe-state-flags"
@@ -127,11 +122,6 @@
     "machine": "d3-gold-floor-tile-texture-build"
   },
   {
-    "file": "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",
-    "verdict": "machine",
-    "machine": "d3-gold-mip-chain-build"
-  },
-  {
     "file": "src/Develop/Units/d3/d3_CalcMorphFrameWeights.c",
     "verdict": "stateless",
     "reason": "Computes interpolation weights between morph frames from a time value; pure calculation."
@@ -145,11 +135,6 @@
     "file": "src/Develop/Units/d3/d3_ClearSceneState.c",
     "verdict": "part-of",
     "machine": "d3-scene-context"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
-    "verdict": "machine",
-    "machine": "dd-gold-frame-present"
   },
   {
     "file": "src/Develop/Units/d3/d3_CloseBookPagerDialog.c",
@@ -304,11 +289,6 @@
     "file": "src/Develop/Units/d3/d3_LoadSceneAndTerrain.c",
     "verdict": "machine",
     "machine": "d3-load-scene-and-terrain"
-  },
-  {
-    "file": "src/Develop/Units/d3/d3_LockSurface.c",
-    "verdict": "machine",
-    "machine": "dd-gold-drawing-buffer"
   },
   {
     "file": "src/Develop/Units/d3/d3_MapImageToOctreePalette.c",

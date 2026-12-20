@@ -8,7 +8,7 @@
   "summary": "d3_LockSurface locks a DirectDraw surface and, when DirectDraw reports the surface memory as lost (for example after Alt+Tab), restores the surface and tries again.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_LockSurface.c",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "function": "d3_LockSurface",
       "module": "GOLD",
       "va": "0x0041de30",

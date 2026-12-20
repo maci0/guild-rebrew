@@ -8,7 +8,7 @@
   "summary": "dd_PresentDrawingBuffer shows the frame in the way the display mode needs: GDI BitBlt, a windowed Blt, a copy into the back surface followed by Blt or Flip, or a plain Flip. The DirectDraw calls are repeated after a lost surface was restored.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "function": "dd_PresentDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041e390",

@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3d_BeginScene.c`](../../../../src/Develop/Units/d3/d3d_BeginScene.c) |
+| `d3d_BeginScene` | C source | RELOC | GOLD `0x004385a0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Notes
 

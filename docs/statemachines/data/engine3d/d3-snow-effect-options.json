@@ -16,7 +16,7 @@
     },
     {
       "function": "d3_SetSnowEffectOptions",
-      "file": "src/Develop/Units/m_alloc/GOLD.d3_SetSnowEffectOptions.c",
+      "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
       "module": "GOLD",
       "va": "0x00414c60",
       "basis": "source"

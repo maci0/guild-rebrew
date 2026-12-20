@@ -128,8 +128,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ob_HandleBepflanzung` | native disassembly | NEAR_MATCHING | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
-| `ob_HandleBepflanzung` | native disassembly | NEAR_MATCHING | GOLDDETL `0x005a7590` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
+| `ob_HandleBepflanzung` | native disassembly | RELOC | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
+| `ob_HandleBepflanzung` | native disassembly | RELOC | GOLDDETL `0x005a7590` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
 
 ## Notes
 

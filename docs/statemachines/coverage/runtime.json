@@ -135,11 +135,6 @@
     "machine": "runtime-dd-line-batch"
   },
   {
-    "file": "src/Develop/Units/d3/dd_EnumVideoModesCallback.c",
-    "verdict": "part-of",
-    "machine": "runtime-dd-display-mode-enum"
-  },
-  {
     "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
     "verdict": "part-of",
     "machine": "runtime-err-context-stack"

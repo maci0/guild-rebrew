@@ -177,11 +177,6 @@
     "reason": "Terrain hit test that produces the terrain_hit input of the flight machine."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UnlockSurface.c",
-    "verdict": "stateless",
-    "reason": "d3_UnlockSurface calls the surface Unlock method; dd_DrawLine16 in the same file is a Bresenham line into the locked surface. Native GOLD 0x0041e760 checked: no global writes. Neither keeps state between calls."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpdateAllObjectLods.c",
     "verdict": "part-of",
     "machine": "d3-object-lod-select",

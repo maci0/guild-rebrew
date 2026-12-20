@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Notes
 

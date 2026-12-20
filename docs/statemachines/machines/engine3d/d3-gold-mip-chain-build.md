@@ -76,7 +76,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_BuildTextureMipMaps` | native disassembly | SIZE_MISMATCH | GOLD `0x004371d0` | [`d3_BuildTextureMipMaps.c`](../../../../src/Develop/Units/d3/d3_BuildTextureMipMaps.c) |
+| `d3_BuildTextureMipMaps` | native disassembly | SIZE_MISMATCH | GOLD `0x004371d0` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 
 ## Notes
 

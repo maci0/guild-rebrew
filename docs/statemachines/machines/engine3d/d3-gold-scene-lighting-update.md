@@ -69,7 +69,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`GOLD.d3_UpdateSceneLighting.c`](../../../../src/Develop/Unassigned/GOLD.d3_UpdateSceneLighting.c) |
+| `d3_UpdateSceneLighting` | C source | RELOC | GOLD `0x00453890` | [`UpdateSceneLighting.c`](../../../../src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c) |
 | `d3_RebuildFloorLightMask` | C source | SIZE_MISMATCH | GOLD `0x00441860` | [`d3_RebuildFloorLightMask.c`](../../../../src/Develop/Units/d3/d3_RebuildFloorLightMask.c) |
 | `d3_ResetSceneState` | C source | RELOC | GOLD `0x0043e1b0` | [`d3_ResetSceneState.c`](../../../../src/Develop/Units/d3/d3_ResetSceneState.c) |
 

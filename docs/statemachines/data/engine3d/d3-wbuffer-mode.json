@@ -17,21 +17,21 @@
     },
     {
       "function": "d3_SetZEnable",
-      "file": "src/Develop/Units/d3/d3_SetZEnable.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x00437060",
       "basis": "source"
     },
     {
       "function": "d3d_ReleaseRenderDevice",
-      "file": "src/Develop/Units/d3/d3_SetZEnable.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x004370e0",
       "basis": "source"
     },
     {
       "function": "d3d_CreateRenderDevice",
-      "file": "src/Develop/Units/d3/d3d_CreateRenderDevice.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x00436160",
       "basis": "native"

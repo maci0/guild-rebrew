@@ -12,7 +12,7 @@ GoldTL command 0x62 calls the graveyard worker allocator and interprets its retu
 | --- | --- | ---: | ---: | --- |
 | sequence | 4 (Micro) | 5 | 5 |  |
 
-Not yet reviewed by a second reader.
+Reviewed: a second reader compared every transition with the code.
 
 ![Graveyard worker allocation result](../../svg/commands/cm-graveyard-worker-allocation.svg)
 

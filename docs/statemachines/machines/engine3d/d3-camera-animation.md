@@ -80,7 +80,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_StartCameraAnimation` | C source | RELOC | GOLDTL `0x00412900` | [`d3_StartCameraAnimation.c`](../../../../src/Develop/Units/d3/d3_StartCameraAnimation.c) |
-| `d3_StartCameraFlight` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00414d20` | [`d3_StartCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StartCameraFlight.c) |
+| `d3_StartCameraFlight` | native disassembly | RELOC | GOLDTL `0x00414d20` | [`d3_StartCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StartCameraFlight.c) |
 | `d3_UpdateCameraAnimAndSunRays` | C source | RELOC | GOLDTL `0x00413380` | [`d3_UpdateCameraAnimAndSunRays.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraAnimAndSunRays.c) |
 | `d3_StopCameraFlight` | C source | RELOC | GOLD `0x0040eea0` | [`d3_StopCameraFlight.c`](../../../../src/Develop/Units/d3/d3_StopCameraFlight.c) |
 | `d3_RemoveCameraAnim` | C source | RELOC | GOLDTL `0x0040fdb0` | [`d3_RemoveCameraAnim.c`](../../../../src/Develop/Units/d3/d3_RemoveCameraAnim.c) |

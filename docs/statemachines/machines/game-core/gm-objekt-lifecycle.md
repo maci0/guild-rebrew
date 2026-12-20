@@ -102,7 +102,7 @@ stateDiagram-v2
 | `gm_AllocObjekt` | native disassembly | NEAR_MATCHING | GOLDTL `0x00502fe0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocateObjectSlot` | C source | RELOC | GOLDTL `0x00502e00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AddObjekt` | C source | RELOC | GOLDTL `0x005037c0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_SubObjekt` | C source | EXACT | SERVER `0x10016de0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_SubObjekt` | C source | RELOC | SERVER `0x10016de0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_SubObjectNoKill` | C source | RELOC | GOLDTL `0x00503930` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_RemoveObjectByType` | C source | RELOC | GOLDTL `0x00502e30` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_RemoveLinkedNodeById` | C source | RELOC | GOLDTL `0x00502f00` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |

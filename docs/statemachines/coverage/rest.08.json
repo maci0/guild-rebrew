@@ -807,12 +807,6 @@
     "reason": "Workshop Personalbuch book opened from the workshop menus: shows the manager gauge, wage and working time controls and up to twelve worker rows, refreshes them from the building's object slots every frame, and the row buttons send hire (6), hire manager (7), fire (0x31) or promote (0x32) commands or pay a bonus; on close it sends the wage and time values. Status SIZE_MISMATCH, native not compared beyond the source comment."
   },
   {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_ShowPokerHandsDialog.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-card-game-dialog",
-    "reason": "GOLD build of the poker hand ranking help page: loads Locations\\zigeuner\\poker2, lays out eight rows of five card images with a description text each, and runs a modal loop that closes on right click or the close button."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_ShowPokerHandsDialog.c",
     "verdict": "part-of",
     "machine": "ui-d2-card-game-dialog",
@@ -865,12 +859,6 @@
     "verdict": "part-of",
     "machine": "ui-d2-gebaeude-optionen-dialog",
     "reason": "Sell-building offer: a price slider from half to one and a half times the building value, and button 2 sends message type 0x1b with the chosen price and shows a confirmation; closes when the building is gone or flagged 0x400."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_ShowSellGebaeudeDialog.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-gebaeude-optionen-dialog",
-    "reason": "Gold edition of the sell-building offer, same flow as d2_ShowSellGebaeudeDialog.c except the confirm button is action 0, not 2."
   },
   {
     "file": "src/Develop/Units/d2.v1/d2_ShowSmapDiagnostics.c",

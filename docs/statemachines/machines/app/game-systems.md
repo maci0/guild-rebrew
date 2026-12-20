@@ -182,7 +182,7 @@ stateDiagram-v2
 | `gm_AddTime` | C source | EXACT | GOLDTL `0x00500bb0` | [`sim.c`](../../../../src/Develop/DieGildeAddOn/game/sim.c) |
 | `he_CreateEventFromRequest` | C source | RELOC | GOLDTL `0x00545fe0` | [`he_CreateEventFromRequest.c`](../../../../src/Develop/DieGildeAddOn/game/he_CreateEventFromRequest.c) |
 | `ai_MeisterTrade` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00489a70` | [`ai_MeisterTrade.c`](../../../../src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c) |
-| `ob_HandleBepflanzung` | native disassembly | NEAR_MATCHING | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
+| `ob_HandleBepflanzung` | native disassembly | RELOC | GOLDTL `0x005c5310` | [`ob_HandleBepflanzung.c`](../../../../src/Develop/DieGildeAddOn/game/ob_HandleBepflanzung.c) |
 | `gs_RemoveStraftat` | C source | RELOC | GOLDTL `0x004f5940` | [`gs_RemoveStraftat.c`](../../../../src/Develop/DieGildeAddOn/game/gs_RemoveStraftat.c) |
 | `evt_AllocScriptEngineBuffers` | native disassembly | NEAR_MATCHING | GOLDTL `0x00429920` | [`evt_AllocScriptEngineBuffers.c`](../../../../src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c) |
 | `cut_RunAuction` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e33a0` | [`cut_RunAuction.c`](../../../../src/Develop/DieGildeAddOn/game/cut_RunAuction.c) |

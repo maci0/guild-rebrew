@@ -1,17 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_RunVerfluchen.c",
-    "verdict": "part-of",
-    "machine": "ai-method-verfluchen",
-    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_StartUseObjectMilitary.c",
-    "verdict": "part-of",
-    "machine": "ai-start-use-object-military",
-    "reason": "GOLD edition variant. The logic is the same as in the TL file, only global addresses and parameter types differ."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c",
     "verdict": "machine",
     "machine": "ai-action-candidates"
@@ -522,5 +510,10 @@
     "verdict": "part-of",
     "machine": "ai-collect-goods-resources",
     "reason": "Caller. Only the call site 0x00482407 was read natively. The rest of the function is not covered by this machine."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_FindEntityInFavorRange.c",
+    "verdict": "part-of",
+    "machine": "ai-building-filter"
   }
 ]

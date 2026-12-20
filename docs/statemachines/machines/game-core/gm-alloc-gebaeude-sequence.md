@@ -93,7 +93,7 @@ stateDiagram-v2
 | `gm_AllocGebaeude` | C source | SIZE_MISMATCH | SERVER `0x100174d0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AllocGebaeude` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005043d0` | [`gm_AllocGebaeude.c`](../../../../src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c) |
 | `gm_SetBuildingWorkerLimits` | C source | RELOC | GOLDTL `0x00504300` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_AllocBuildingDefaults` | C source | EXACT | SERVER `0x10017330` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_AllocBuildingDefaults` | C source | RELOC | SERVER `0x10017330` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_SetupEntityQuery` | C source | RELOC | GOLDTL `0x00504b30` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Sub-machines

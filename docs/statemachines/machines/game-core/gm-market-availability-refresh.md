@@ -83,8 +83,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_ObjectsAvailble` | C source | EXACT | SERVER `0x10015f70` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_ObjectsAvailble` | C source | EXACT | GOLD `0x004ff190` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ObjectsAvailble` | C source | RELOC | SERVER `0x10015f70` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_ObjectsAvailble` | C source | RELOC | GOLD `0x004ff190` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 
 ## Notes
 

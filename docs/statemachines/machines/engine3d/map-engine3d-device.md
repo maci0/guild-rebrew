@@ -122,12 +122,12 @@ stateDiagram-v2
 | `d3_Init` | C source | RELOC | GOLDTL `0x00439020` | [`d3_Init.c`](../../../../src/Develop/Units/d3/d3_Init.c) |
 | `d3_ApplyGraphicsOptions` | C source | RELOC | GOLDTL `0x005e22a0` | [`d3_ApplyGraphicsOptions.c`](../../../../src/Develop/Units/d3/d3_ApplyGraphicsOptions.c) |
 | `d3_CreateGraphicsDevice` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a970` | [`d3_CreateGraphicsDevice.c`](../../../../src/Develop/Units/d3/d3_CreateGraphicsDevice.c) |
-| `dd_SelectDeviceDialogProc` | C source | RELOC | GOLD `0x0041c830` | [`dd_SelectDeviceDialogProc.c`](../../../../src/Develop/Units/d3/dd_SelectDeviceDialogProc.c) |
+| `dd_SelectDeviceDialogProc` | C source | RELOC | GOLD `0x0041c830` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
 | `GOLD 0x0041d2e0 (display mode setup, no source file)` | native disassembly | UNKNOWN | GOLD `0x0041d2e0` |  |
-| `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`dd_RestoreAllSurfacesIfActive.c`](../../../../src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c) |
+| `dd_ReleaseDisplayResources` | C source | RELOC | GOLD `0x0041be00` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `d3_SetHardwareRendering` | C source | RELOC | GOLD `0x0043bb70` | [`d3_SetHardwareRendering.c`](../../../../src/Develop/Units/d3/d3_SetHardwareRendering.c) |
-| `d3d_ApplyRenderOptions` | native disassembly | SIZE_MISMATCH | GOLD `0x00436560` | [`d3d_DrawTriangleList.c`](../../../../src/Develop/Units/d3/d3d_DrawTriangleList.c) |
+| `d3d_ApplyRenderOptions` | native disassembly | SIZE_MISMATCH | GOLD `0x00436560` | [`d3_d3d.c`](../../../../src/Develop/Units/d3/d3_d3d.c) |
 | `d3_ApplyLobbySceneUpdate` | C source | RELOC | GOLDTL `0x004ce430` | [`d3_ApplyLobbySceneUpdate.c`](../../../../src/Develop/Units/d3/d3_ApplyLobbySceneUpdate.c) |
 | `d3_SetFogEnabled` | C source | RELOC | GOLDTL `0x00436f70` | [`d3_viewport_fog.c`](../../../../src/Develop/Units/d3/d3_viewport_fog.c) |
 

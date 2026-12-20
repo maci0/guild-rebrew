@@ -18,18 +18,6 @@
     "reason": "Sends the SetHE state change packet 0x1d whose execution writes action_state. Also a source of action-razzia."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c",
-    "verdict": "part-of",
-    "machine": "action-captive-release-offer",
-    "reason": "GOLD edition; differs in one button value (selection 0 instead of 2)."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunTransport.c",
-    "verdict": "part-of",
-    "machine": "he-run-transport",
-    "reason": "GOLD edition copy of he_RunTransport (status STUB in GOLD); the machine he-run-transport covers the function."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CanCourtEntity.c",
     "verdict": "part-of",
     "machine": "action-courtship",

@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c",
+      "file": "src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c",
       "function": "he_RunCaptiveReleaseOffer",
       "module": "GOLD",
       "va": "0x0055ea20",

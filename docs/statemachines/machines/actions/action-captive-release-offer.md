@@ -110,7 +110,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566d00` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
 | `he_StartCaptiveReleaseOffer` | C source | RELOC | GOLDTL `0x00566cb0` | [`he_StartCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartCaptiveReleaseOffer.c) |
-| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLD `0x0055ea20` | [`GOLD.he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/GOLD.he_RunCaptiveReleaseOffer.c) |
+| `he_RunCaptiveReleaseOffer` | C source | RELOC | GOLD `0x0055ea20` | [`he_RunCaptiveReleaseOffer.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunCaptiveReleaseOffer.c) |
 
 ## Notes
 

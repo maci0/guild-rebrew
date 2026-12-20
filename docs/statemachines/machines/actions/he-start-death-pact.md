@@ -67,7 +67,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_StartDeathPact` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
+| `he_StartDeathPact` | native disassembly | NEAR_MATCHING | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
 
 ## Notes
 

@@ -4550,6 +4550,7 @@ instruction, and edition differences.
 
 ### [Character home building link](machines/game-core/gm-spieler-residence-link.md)
 
+- When gm_AssignBuildingOwner (GoldTL 0x005059b0) moves a residence to another slot, it clears the old owner's home pointer if it names that building (0x00505a54-0x00505a5d) and does not search the old owner's remaining residences. A dynasty that owns a second residence, for example after the head changes identity and a house changes hands, stays without a home pointer until it is assigned another residence.
 - gm_ChangePlayerIdentityImpl copies the old head's +0x170 into the heir's record (spiel.c:5329).
 - ahm_ExAllocAlchemist sets +0x170 and +0x16c of a new alchemist to its building (alchemistry_logic.c:407), gm_AllocSpieler clears both when a slot is taken (spiel.c:5525), and loading a game clears the field (loadsave.c:416, 2146, 2710).
 - gm_CleanupBuildingEntity clears the pointer through g_entity_records (spiel.c:2965). In the server binary that loop reads [0x10035a0c + 4 + n * 0x21c] (SERVER 0x100172ae to 0x100172cb), which is slot +0x170 because g_slot_table starts at 0x100358a0, so it is the home pointer modelled here.
@@ -4831,6 +4832,7 @@ instruction, and edition differences.
 
 ### [City population drift](machines/game-rules/city-population.md)
 
+- gm_PostPeriodicCityReport (GoldTL 0x004fbdd0) fills only four message ids (0x1bf5, 0x1bfb, 0x1c01, 0x1c07, at esp+0x28..0x34) but indexes the list with index, index + 2 or index + 4. The middle tier reads uninitialized stack for index 2 and 3, and the top tier reads it for every index, because the slots from esp+0x38 on are the output text buffer that io_FormatTextBuffer fills afterwards. The message id passed to the formatter is then whatever the stack held.
 - gm_UpdateEconomyStats (GoldTL 0x004fb390, NEAR_MATCHING) was checked against native code: with population 0 it sets target = stat and population = stat * 0.95, otherwise target += (stat - target) * 0.5. gm_UpdateCityEconomyStats (GoldTL 0x004fb4e0, SIZE_MISMATCH) copies target, population, slope and the clock mark from the command packet.
 - gm_UpdateCityStats (GoldTL 0x004fb2c0) has no references in the GoldTL program (rebrew binary xrefs finds none), so its 0.75 start factor and ratio based projection never run.
 - The constant 0.0007336182331406322 is the slope factor per game minute.

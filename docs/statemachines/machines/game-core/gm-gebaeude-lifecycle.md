@@ -97,7 +97,7 @@ stateDiagram-v2
 | `gm_AllocGebaeude` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005043d0` | [`gm_AllocGebaeude.c`](../../../../src/Develop/DieGildeAddOn/game/spiel_c/gm_AllocGebaeude.c) |
 | `gm_SearchStruct` | C source | RELOC | GOLDTL `0x00504100` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_AssignBuildingOwner` | C source | RELOC | GOLDTL `0x005059b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
-| `gm_CleanupBuildingEntity` | C source | EXACT | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
+| `gm_CleanupBuildingEntity` | C source | RELOC | SERVER `0x10017240` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_ResetAllEntities` | C source | RELOC | GOLDTL `0x005012b0` | [`spiel.c`](../../../../src/Develop/DieGildeAddOn/game/spiel.c) |
 | `gm_CreateBuildingEntity` | native disassembly | SIZE_MISMATCH | GOLD `0x00501580` | [`gm_CreateBuildingEntity.c`](../../../../src/Develop/DieGildeAddOn/game/gm_CreateBuildingEntity.c) |
 | `gm_BindBuildingSceneObjects` | native disassembly | RELOC | GOLDTL `0x005109f0` | [`gm_BindBuildingSceneObjects.c`](../../../../src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c) |

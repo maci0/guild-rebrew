@@ -10,14 +10,14 @@
   "sources": [
     {
       "function": "d3d_ApplyRenderOptions",
-      "file": "src/Develop/Units/d3/d3d_DrawTriangleList.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x00436560",
       "basis": "native"
     },
     {
       "function": "d3d_CreateRenderDevice",
-      "file": "src/Develop/Units/d3/d3d_CreateRenderDevice.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "module": "GOLD",
       "va": "0x00436160",
       "basis": "native"

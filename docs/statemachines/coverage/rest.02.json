@@ -597,12 +597,6 @@
     "reason": "Fills an ambient animal slot with a cow, pig or horse (kind 3, 6 or 7) at a random dummy object named after the kind, then stores position and kind and queues the fade-in action (kind 0x38)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.ch_SpawnEntityCharacter.c",
-    "verdict": "part-of",
-    "machine": "ch-character-slot-lifecycle",
-    "reason": "Gold edition of ch_SpawnEntityCharacter with the same steps; it uses the Gold scene lookup and portrait helpers and writes the back link at model +0x200."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/ch_SpawnEntityCharacter.c",
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
@@ -1093,11 +1087,6 @@
     "verdict": "part-of",
     "machine": "action-request-mode-dispatch",
     "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when d2_CheckActionBlocker(e, 2) and gm_CheckEntityStock(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/d3_GetObjectEntity.c",
-    "verdict": "stateless",
-    "reason": "Gold getter returning the entity pointer stored at +0x200 of a scene object."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/d3s_ReleaseCache.c",

@@ -16,7 +16,7 @@
     },
     {
       "function": "d3_SetRainEffectOptions",
-      "file": "src/Develop/Units/m_alloc/GOLD.d3_SetRainEffectOptions.c",
+      "file": "src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c",
       "module": "GOLD",
       "va": "0x00413d30",
       "basis": "source"

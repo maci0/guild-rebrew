@@ -117,11 +117,6 @@
     "machine": "d3-shadow-texture-cache-slot"
   },
   {
-    "file": "src/Develop/Units/d3/d3d_BeginScene.c",
-    "verdict": "machine",
-    "machine": "d3d-begin-scene-flags"
-  },
-  {
     "file": "src/Develop/Units/d3/d3d_LogResultError.c",
     "verdict": "lookup",
     "reason": "C body is a STUB. Native GOLD 0x00418e90 read: a switch on the last HRESULT at 0x14661a4; each arm copies the error name and message into a 1024-byte stack buffer and returns, with no call and no global write, so the text is never used in this build. Pure value to string table."
@@ -157,29 +152,9 @@
     "machine": "d3snd-voice-queue"
   },
   {
-    "file": "src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c",
-    "verdict": "machine",
-    "machine": "dd-display-mode-release"
-  },
-  {
-    "file": "src/Develop/Units/d3/dd_SelectDeviceDialogProc.c",
-    "verdict": "machine",
-    "machine": "dd-select-device-dialog"
-  },
-  {
     "file": "src/Develop/Units/d3/wr_object.c",
     "verdict": "part-of",
     "machine": "d3-scene-node-tree-writer"
-  },
-  {
-    "file": "src/Develop/Units/m_alloc/GOLD.d3_SetRainEffectOptions.c",
-    "verdict": "part-of",
-    "machine": "d3-rain-effect-options"
-  },
-  {
-    "file": "src/Develop/Units/m_alloc/GOLD.d3_SetSnowEffectOptions.c",
-    "verdict": "part-of",
-    "machine": "d3-snow-effect-options"
   },
   {
     "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",

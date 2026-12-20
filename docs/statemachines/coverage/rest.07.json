@@ -84,12 +84,6 @@
     "reason": "Adds an item icon cell with its season price formatted under it and returns the icon control id."
   },
   {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_DrawProduktionSlotGrid.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-produktion-ware-lane-header",
-    "reason": "GOLD build of the stock grid draw with the same lane header create and recount steps; only the window of the created header element and the control layout differ."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_DrawProduktionSlotGrid.c",
     "verdict": "machine",
     "machine": "ui-d2-produktion-ware-lane-header",

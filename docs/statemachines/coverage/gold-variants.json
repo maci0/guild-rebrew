@@ -1,35 +1,5 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_RunSkillDuelEvent.c",
-    "verdict": "part-of",
-    "machine": "he-run-skill-duel-event",
-    "reason": "GOLD edition body of he_RunSkillDuelEvent, added after the machine was written. Ruled by its GoldTL counterpart; the GOLD body has not been compared with the machine."
-  },
-  {
-    "file": "src/Develop/Unassigned/GOLD.d2_AddDirtyRect.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-gold-dirty-rect-pages",
-    "reason": "GOLD edition body of d2_AddDirtyRect: the adder of the page repair list. Checked by the part 38 reviewer."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_RunChooseHistoryLevelDialog.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-choose-history-level-dialog",
-    "reason": "GOLD edition body of d2_RunChooseHistoryLevelDialog: same flow as GOLD native 0x004b4280. Compared with the machine by the part 41 reviewer."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_RunPauseOptionsMenu.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-pause-options-menu",
-    "reason": "GOLD edition body of d2_RunPauseOptionsMenu: same control flow as GoldTL, only helper names differ. Compared with the machine by the part 44 reviewer."
-  },
-  {
-    "file": "src/Develop/Units/d2.v1/GOLD.d2_UpdateTrainingRows.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-training-row",
-    "reason": "GOLD edition body of d2_UpdateTrainingRows: same control flow as GoldTL. Compared with the machine by the part 50 reviewer."
-  },
-  {
     "file": "src/Develop/Units/d3/GOLD.d3_Init.c",
     "verdict": "part-of",
     "machine": "d3-engine-init",

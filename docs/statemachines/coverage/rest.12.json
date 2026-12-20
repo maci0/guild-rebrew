@@ -124,12 +124,6 @@
     "reason": "Allocates a floor record with its height and texture maps, loads the named floor textures and clears render flag bits 1 to 4 (and 0xe1), which resets the detail mode; native 0x004400b0 confirms the mask."
   },
   {
-    "file": "src/Develop/Units/m_alloc/GOLD.d3_CreateGoldParticleSystem.c",
-    "verdict": "part-of",
-    "machine": "d3-particle-effect-lifecycle",
-    "reason": "GOLD version of the particle system constructor: loads the texture, allocates the particle arrays with every slot dead, stores the update callback at +0x310 and appends the effect to the scene render list."
-  },
-  {
     "file": "src/Develop/Units/m_alloc/d3_CreateParticleSystem.c",
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",

@@ -80,7 +80,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_SelectDeviceDialogProc` | C source | RELOC | GOLD `0x0041c830` | [`dd_SelectDeviceDialogProc.c`](../../../../src/Develop/Units/d3/dd_SelectDeviceDialogProc.c) |
+| `dd_SelectDeviceDialogProc` | C source | RELOC | GOLD `0x0041c830` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Sub-machines
 

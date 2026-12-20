@@ -77,7 +77,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_RunFireExtinguishDialog` | C source | RELOC | GOLDTL `0x005c3cc0` | [`d2_RunFireExtinguishDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c) |
-| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLD `0x005b83f0` | [`GOLD.d2_RunFireExtinguishDialog.c`](../../../../src/Develop/Units/d2.v1/GOLD.d2_RunFireExtinguishDialog.c) |
+| `d2_RunFireExtinguishDialog` | C source | RELOC | GOLD `0x005b83f0` | [`d2_RunFireExtinguishDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunFireExtinguishDialog.c) |
 
 ## Notes
 

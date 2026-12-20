@@ -914,17 +914,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x0049ad70",
-  "within": "0x0049ab50",
-  "size": 201,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x0049a7b0",
-  "function": "ai_RunUseObjectAps",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartEducationObject.c",
-  "reason": "Same instructions; only the addresses of globals differ."
- },
- {
-  "module": "GOLD",
   "va": "0x0049c3d0",
   "size": 800,
   "verdict": "twin",
@@ -932,17 +921,6 @@
   "function": "ai_RunUseTrank",
   "file": "src/Develop/DieGildeAddOn/game/ai_RunUseTrank.c",
   "reason": "Same calls and constants."
- },
- {
-  "module": "GOLD",
-  "va": "0x0049c560",
-  "within": "0x0049c3d0",
-  "size": 389,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x0049bfa0",
-  "function": "ai_StartSpionage",
-  "file": "src/Develop/DieGildeAddOn/game/ai_StartSpionage.c",
-  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -973,17 +951,6 @@
   "function": "ai_StartBuergermeisterRathaus",
   "file": "src/Develop/DieGildeAddOn/game/ai_StartBuergermeisterRathaus.c",
   "reason": "Same calls and constants."
- },
- {
-  "module": "GOLD",
-  "va": "0x0049e230",
-  "within": "0x0049def0",
-  "size": 281,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x0049dc70",
-  "function": "ai_RunBuergermeisterRathaus",
-  "file": "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c",
-  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1147,17 +1114,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x004b5970",
-  "within": "0x004b5950",
-  "size": 684,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x004b5b40",
-  "function": "d2_RunActiveHistoryMissionDialog",
-  "file": "src/Develop/Units/d2.v1/d2_RunActiveHistoryMissionDialog.c",
-  "reason": "Same calls and constants in the same order; only the addresses of globals differ. It calls main_ExitToGameLoop, the head of this row."
- },
- {
-  "module": "GOLD",
   "va": "0x004b7bc0",
   "size": 1184,
   "verdict": "twin",
@@ -1168,28 +1124,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x004b7d80",
-  "within": "0x004b7bc0",
-  "size": 447,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x004b8130",
-  "function": "gm_HandleMsg19GrantBonusAndFavor",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg19GrantBonusAndFavor.c",
-  "reason": "Same instructions; only the addresses of globals differ."
- },
- {
-  "module": "GOLD",
-  "va": "0x004b7f40",
-  "within": "0x004b7bc0",
-  "size": 285,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x004b82f0",
-  "function": "gm_HandleMsg1aDropFavor",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg1aDropFavor.c",
-  "reason": "Same instructions; only the addresses of globals differ."
- },
- {
-  "module": "GOLD",
   "va": "0x004b8c80",
   "size": 1280,
   "verdict": "twin",
@@ -1197,17 +1131,6 @@
   "function": "gm_SabotageHandlungShipment",
   "file": "src/Develop/DieGildeAddOn/game/gm_SabotageHandlungShipment.c",
   "reason": "Same calls and constants."
- },
- {
-  "module": "GOLD",
-  "va": "0x004b8f70",
-  "within": "0x004b8c80",
-  "size": 518,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x004b9320",
-  "function": "gm_HandleMsg24PostHandlungNews",
-  "file": "src/Develop/DieGildeAddOn/game/gm_HandleMsg24PostHandlungNews.c",
-  "reason": "Same instructions; only the addresses of globals differ."
  },
  {
   "module": "GOLD",
@@ -1570,17 +1493,6 @@
  },
  {
   "module": "GOLD",
-  "va": "0x005317b0",
-  "within": "0x00531780",
-  "size": 627,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x00538250",
-  "function": "main_WindowProc",
-  "file": "src/Develop/DieGildeAddOn/game/main_WindowProc.c",
-  "reason": "Same message switch, close, paint, power, wheel and audio handling. On WM_ACTIVATEAPP GOLD waits for dd_RestoreAllSurfacesIfActive, flushes the dirty rectangles, redraws all GUI elements and presents the DirectDraw buffer, where GOLDTL waits for the Direct3D device and resets it. On WM_ERASEBKGND GOLD copies the back surface to the screen, GOLDTL clears a surface."
- },
- {
-  "module": "GOLD",
   "va": "0x00535a60",
   "size": 2014,
   "verdict": "twin",
@@ -1709,17 +1621,6 @@
   "function": "he_RunEvent053",
   "file": "src/Develop/DieGildeAddOn/game/he_RunEvent053.c",
   "reason": "Same calls and constants."
- },
- {
-  "module": "GOLD",
-  "va": "0x005487c0",
-  "within": "0x00548600",
-  "size": 405,
-  "verdict": "twin",
-  "twin": "GOLDTL 0x005507a0",
-  "function": "he_RunMeisterpruefungPrompt",
-  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
-  "reason": "Same calls and constants, with one difference: GOLD pays when d2_DialogButtonAction is 0, GOLDTL when it is 2. Decline is 1 in both."
  },
  {
   "module": "GOLD",
@@ -3338,5 +3239,11 @@
   "verdict": "library",
   "function": "_getdcwd",
   "reason": "Function of the Microsoft C runtime: _getdcwd. Named from its code, callers and callees."
- }
+ },
+  {
+    "module": "GOLDDETL",
+    "va": "0x00608484",
+    "verdict": "library",
+    "reason": "CRT ___onexitinit (47 bytes, LIBCMT; twin GOLDTL 0x006503c8)."
+  }
 ]

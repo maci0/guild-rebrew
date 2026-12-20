@@ -858,11 +858,6 @@
     "reason": "Empty function, EXACT at GOLDTL 0x00415300."
   },
   {
-    "file": "src/Develop/Units/d3/d3_PackSurfaceRgb.c",
-    "verdict": "stateless",
-    "reason": "Packs an RGB triple into the surface pixel format using the channel shift globals."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_PackTextureFlags.c",
     "verdict": "stateless",
     "reason": "GOLDTL/GOLDDETL twin of d3_EncodeTextureFlags: packs texture flag bits and control nibbles into two bytes."

@@ -21,11 +21,6 @@
     "machine": "net-server-discovery"
   },
   {
-    "file": "src/Develop/Units/net/nt_ReportWinsockError.c",
-    "verdict": "lookup",
-    "reason": "GOLD variant of nt_LogWinsockError: a switch that maps 16 winsock error codes to one log text each and formats unknown codes."
-  },
-  {
     "file": "src/Develop/Units/net/nt_ConnectTcp.c",
     "verdict": "machine",
     "machine": "net-connect-tcp"

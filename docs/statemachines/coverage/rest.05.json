@@ -1267,11 +1267,6 @@
     "reason": "Gold-only getter returning main_LanguageId."
   },
   {
-    "file": "src/Develop/Unassigned/main_ReturnTrue8000.c",
-    "verdict": "stateless",
-    "reason": "Gold-only function that returns 1."
-  },
-  {
     "file": "src/Develop/Units/Msx/GetSampleBankHandle.c",
     "verdict": "stateless",
     "reason": "Script command wrapper that returns sb_FindBankByName for the bank name argument."

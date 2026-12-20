@@ -494,12 +494,6 @@
     "reason": "Stores a new viewport size, origin, depth range, projection distance and screen mode when any of them changed, then rebuilds the frustum and projection and invalidates the render cache."
   },
   {
-    "file": "src/Develop/Units/d3/d3_SetZEnable.c",
-    "verdict": "machine",
-    "machine": "d3-wbuffer-mode",
-    "reason": "Gold d3_SetZEnable sets render state 7 to W-buffer or Z-buffer only when the remembered byte 0x0063342d differs; d3d_ReleaseRenderDevice in the same file clears that byte."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_SetupD3DLight.c",
     "verdict": "stateless",
     "reason": "Fills a Direct3D light from a scene light object (directional for kind 7, point otherwise) with power, colour and attenuation from the engine scales and sets it on the device."
@@ -515,12 +509,6 @@
     "verdict": "part-of",
     "machine": "ui-dialog-loop",
     "reason": "Modal frame loop of the map table: places a flag tower model for each of the four towns between the table's corner dummies, requests the loop end on a right click and destroys the towers afterwards."
-  },
-  {
-    "file": "src/Develop/Units/d3/GOLD.d3_ShowPflanzenMapEntries.c",
-    "verdict": "part-of",
-    "machine": "plant-slot-lifecycle",
-    "reason": "Gold build of the plant map display: for each of the 64 used plant entries creates the scene object when it is missing and makes its subtree visible."
   },
   {
     "file": "src/Develop/Units/d3/d3_ShutdownFinalNoop.c",
@@ -767,11 +755,6 @@
     "reason": "Gold unlock of a 2D surface record: refuses when its lock flag at +0x34 is clear, otherwise unlocks the surface, clears the pixel pointer and the lock flag."
   },
   {
-    "file": "src/Develop/Units/d3/d3_UnpackSurfaceRgb.c",
-    "verdict": "stateless",
-    "reason": "Gold function that splits a packed pixel into red, green and blue bytes with the shift values of the current pixel format."
-  },
-  {
     "file": "src/Develop/Units/d3/d3_UpsampleSurface16.c",
     "verdict": "stateless",
     "reason": "Gold bilinear upscaling of 16, 24 and 32 bit surfaces (all three in this file); native 0x0041f2b0 has no calls and no global accesses, so the STUB status hides no state."
@@ -899,28 +882,6 @@
     "verdict": "machine",
     "machine": "d3-wbuffer-mode",
     "reason": "The TL d3_SetFogEnabled writes render state 7 and d3_WBufferEnabled only when the request differs and the device supports W-buffering; d3_SetViewportAndProjection in the same file caches the viewport."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3d_CreateRenderDevice.c",
-    "verdict": "part-of",
-    "machine": "d3-wbuffer-mode",
-    "reason": "Gold device creation (SIZE_MISMATCH; the cache resets were checked in native 0x00436160): clears the cached W-buffer, blend, alpha and fog bytes, turns the remembered depth switch on, optionally creates and attaches a depth surface, creates the Direct3D device and viewport, fills the precache triangle, allocates the vertex buffer and chooses texture formats."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3d_DrawTriangleList.c",
-    "verdict": "machine",
-    "machine": "d3d-gold-render-options",
-    "reason": "Gold d3d_ApplyRenderOptions sends the full render state set once per device (byte 0x00633433), then only options that differ from the cached block at 0x00fe7670."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3d_GetVertexBufferStorage.c",
-    "verdict": "stateless",
-    "reason": "Gold getter that returns the shared vertex buffer pointer and its capacity of 0x800 vertices."
-  },
-  {
-    "file": "src/Develop/Units/d3/d3d_SelectDepthPixelFormat.c",
-    "verdict": "stateless",
-    "reason": "Gold depth format enumeration callback that copies a Z-buffer format whose bit depth lies in the requested range into the selection record."
   },
   {
     "file": "src/Develop/Units/d3/d3sm_3D2SuperMap.c",
@@ -1166,27 +1127,6 @@
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "d3snd_AttachSoundSource takes the first free source slot (no object), links it both ways with the object, marks the voice as queued, sets volume and range and computes the first volume and pan; d3snd_FindFreeSource is the slot search."
-  },
-  {
-    "file": "src/Develop/Units/d3/dd_DrawLine.c",
-    "verdict": "stateless",
-    "reason": "Locks the drawing buffer to draw a 16 bit line, derives channel shifts and losses from pixel masks into lookup tables, and tags a surface with a private-data string."
-  },
-  {
-    "file": "src/Develop/Units/d3/dd_GetBitDepthFlag.c",
-    "verdict": "lookup",
-    "reason": "Maps 8, 16, 24 and 32 bits per pixel to the DirectDraw depth flags 0x800, 0x400, 0x200 and 0x100, anything else to 0."
-  },
-  {
-    "file": "src/Develop/Units/d3/dd_ReleaseSurface.c",
-    "verdict": "stateless",
-    "reason": "Calls Release on a non-null COM surface and stores the result in dd_ComResult."
-  },
-  {
-    "file": "src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c",
-    "verdict": "part-of",
-    "machine": "runtime-dd-display-mode-enum",
-    "reason": "dd_SelectDirectDrawDriver enumerates DirectDraw drivers, takes the only one, the registry GUID, or prompts with the device dialog until one is chosen, then creates the DirectDraw4 object the display mode probe needs."
   },
   {
     "file": "src/Develop/Units/d3/ecmd_KillObject.c",

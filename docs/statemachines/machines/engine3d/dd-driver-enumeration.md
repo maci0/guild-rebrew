@@ -60,8 +60,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_EnumDriversCallback` | native disassembly | SIZE_MISMATCH | GOLD `0x0041bf80` | [`dd_RestoreAllSurfacesIfActive.c`](../../../../src/Develop/Units/d3/dd_RestoreAllSurfacesIfActive.c) |
-| `dd_SelectDirectDrawDriver` | C source | RELOC | GOLD `0x0041cfb0` | [`dd_ShowDeviceSelectionDialog.c`](../../../../src/Develop/Units/d3/dd_ShowDeviceSelectionDialog.c) |
+| `dd_EnumDriversCallback` | native disassembly | SIZE_MISMATCH | GOLD `0x0041bf80` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_SelectDirectDrawDriver` | C source | RELOC | GOLD `0x0041cfb0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Notes
 

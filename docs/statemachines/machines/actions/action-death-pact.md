@@ -155,7 +155,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `he_RunDeathPact` | native disassembly | NEAR_MATCHING | GOLDTL `0x00578ed0` | [`he_RunDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunDeathPact.c) |
-| `he_StartDeathPact` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
+| `he_StartDeathPact` | native disassembly | NEAR_MATCHING | GOLDTL `0x00578e10` | [`he_StartDeathPact.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartDeathPact.c) |
 | `he_AcceptDeathPactPayment` | C source | RELOC | GOLDTL `0x00579390` | [`he_AcceptDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_AcceptDeathPactPayment.c) |
 | `he_DeclineDeathPactPayment` | C source | RELOC | GOLDTL `0x00579410` | [`he_DeclineDeathPactPayment.c`](../../../../src/Develop/DieGildeAddOn/game/he_DeclineDeathPactPayment.c) |
 

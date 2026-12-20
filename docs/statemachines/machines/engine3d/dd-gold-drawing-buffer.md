@@ -73,10 +73,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `dd_LockDrawingBuffer` | C source | RELOC | GOLD `0x0041dec0` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
-| `dd_LockDrawingBufferWithWait` | C source | RELOC | GOLD `0x0041df80` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
-| `dd_UnlockDrawingBuffer` | C source | RELOC | GOLD `0x0041e050` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
-| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`d3_LockSurface.c`](../../../../src/Develop/Units/d3/d3_LockSurface.c) |
+| `dd_LockDrawingBuffer` | C source | RELOC | GOLD `0x0041dec0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_LockDrawingBufferWithWait` | C source | RELOC | GOLD `0x0041df80` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `dd_UnlockDrawingBuffer` | C source | RELOC | GOLD `0x0041e050` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
+| `d3_LockSurface` | C source | RELOC | GOLD `0x0041de30` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Sub-machines
 

@@ -61,7 +61,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "function": "d3_BuildTextureMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",

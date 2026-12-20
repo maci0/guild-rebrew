@@ -9,7 +9,7 @@
   "stateVar": "0x00631222",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "function": "d3_ClearSoftwareViewport",
       "module": "GOLD",
       "va": "0x0041e100",
@@ -17,7 +17,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/d3/d3_ClearSoftwareViewport.c",
+      "file": "src/Develop/Units/dd_vesa/dd_Dd_vesa.c",
       "function": "dd_PresentDrawingBuffer",
       "module": "GOLD",
       "va": "0x0041e390",

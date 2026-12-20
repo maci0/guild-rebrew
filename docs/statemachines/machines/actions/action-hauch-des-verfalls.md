@@ -133,7 +133,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `he_RunHauchDesVerfalls` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00578a10` | [`he_RunHauchDesVerfalls.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHauchDesVerfalls.c) |
+| `he_RunHauchDesVerfalls` | native disassembly | RELOC | GOLDTL `0x00578a10` | [`he_RunHauchDesVerfalls.c`](../../../../src/Develop/DieGildeAddOn/game/he_RunHauchDesVerfalls.c) |
 | `he_StartHauchDesVerfalls` | C source | RELOC | GOLDTL `0x00578860` | [`he_StartHauchDesVerfalls.c`](../../../../src/Develop/DieGildeAddOn/game/he_StartHauchDesVerfalls.c) |
 | `he_NotifyHauchDesVerfalls` | C source | RELOC | GOLDTL `0x005b3000` | [`he_NotifyHauchDesVerfalls.c`](../../../../src/Develop/DieGildeAddOn/game/he_NotifyHauchDesVerfalls.c) |
 

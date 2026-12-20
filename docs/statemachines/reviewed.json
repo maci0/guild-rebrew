@@ -436,6 +436,7 @@
  "cm-fragment-reassembly",
  "cm-game-speed",
  "cm-graveyard-command-dispatch",
+  "cm-graveyard-worker-allocation",
  "cm-health-clamp",
  "cm-last-created-id-slots",
  "cm-modify-entity-field-bits",

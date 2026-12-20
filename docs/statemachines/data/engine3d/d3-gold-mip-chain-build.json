@@ -8,7 +8,7 @@
   "summary": "GOLD d3_BuildTextureMipMaps fills the smaller copies of a DirectDraw texture: it finds the next attached mip surface, scales the current level down into it and calls itself for the next level. Each step event is the next phase of one call.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/d3_BuildTextureMipMaps.c",
+      "file": "src/Develop/Units/d3/d3_d3d.c",
       "function": "d3_BuildTextureMipMaps",
       "module": "GOLD",
       "va": "0x004371d0",

@@ -84,7 +84,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `dd_EnumerateDisplayModes` | C source | RELOC | GOLD `0x0041d230` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
-| `dd_EnumVideoModesCallback` | C source | EXACT | GOLD `0x0041d1c0` | [`dd_EnumVideoModesCallback.c`](../../../../src/Develop/Units/d3/dd_EnumVideoModesCallback.c) |
+| `dd_EnumVideoModesCallback` | C source | EXACT | GOLD `0x0041d1c0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 
 ## Notes
 

@@ -1215,12 +1215,6 @@
     "reason": "Returns the first used 0x24-byte mission job whose entity id equals query[1]."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_FindMostWantedCrimeTarget.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-seance-dialog",
-    "reason": "GOLD edition of the crime scan: groups the open crime records not yet linked to the actor as evidence by culprit and returns the culprit with the most, writing up to cap of that culprit's record ids."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_FindMostWantedCrimeTarget.c",
     "verdict": "part-of",
     "machine": "ui-d2-seance-dialog",
@@ -1884,5 +1878,16 @@
     "verdict": "machine",
     "machine": "bank-loan-offer-cache",
     "reason": "Rolls three loan offers from the borrower's wealth, privileges and the lender's cash and rate; for player borrowers it stores them at lender +0x71 and returns the stored ones while any slot is set, topping up the lender's cash in the first game years."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_AllocMissionJob.c",
+    "verdict": "part-of",
+    "machine": "action-mission-check",
+    "reason": "Fills the first free entry of the 128 mission jobs in gm_MissionJobs (slot 0 when mission index 5 is selected) with mission and entity id and a cleared sync timer, the job that action kind 0x4c later polls."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_CollectBuildingObjectSlots.c",
+    "verdict": "stateless",
+    "reason": "Sorts the persons tied to a building into its two worker groups, other residents and one special slot, and returns their count."
   }
 ]

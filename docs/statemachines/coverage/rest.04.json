@@ -497,11 +497,6 @@
     "reason": "Shuffles an int array in place with n/2 plus n/4 random swaps."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.gm_RankPlayers.c",
-    "verdict": "stateless",
-    "reason": "GOLD edition of gm_RankPlayers with literal addresses; same scoring."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_RankPlayers.c",
     "verdict": "stateless",
     "reason": "Scores up to 8 dynasties by skills, title, offices, average favor and wealth into rank rows for the ranking and compare dialogs."
@@ -1130,12 +1125,6 @@
     "verdict": "machine",
     "machine": "action-0x57-soeldner-pluendern",
     "reason": "Allocation handler for action 87: copies the start time from +0x44 to +0x52 and frees the record on a 50 percent roll."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/GOLD.he_AllocTalentBoost.c",
-    "verdict": "part-of",
-    "machine": "he-run-talent-boost",
-    "reason": "GOLD create handler: frees the action when the attribute is already high or another kind 0x60 action exists, else sets +0xac to 0x15, the boost amount at +0xad and the start and end times."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/he_AllocUnkendunk.c",

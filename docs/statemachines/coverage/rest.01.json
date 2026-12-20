@@ -2071,5 +2071,11 @@
     "verdict": "part-of",
     "machine": "ai-method-selection",
     "reason": "Score callback of bribery: during a running trial (action 0x2c) against the actor picks the judge or witness it likes least as target and scores the effects, else the law 0x10 weighted or base score."
+  },
+  {
+    "file": "src/Develop/DieGildeAddOn/game/GOLD.ai_LoadHistoricalDfn.c",
+    "verdict": "part-of",
+    "machine": "historical-entry-cursor",
+    "reason": "Loads /gamedata/ai/historical.dfn into the two historical lists that the cursors walk, freeing old lists, and fails on a bad magic or empty count."
   }
 ]
