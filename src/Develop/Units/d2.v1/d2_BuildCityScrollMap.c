@@ -52,8 +52,8 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_ENTITY(i) ((ENTITY_RECORD*) (0x770b80 + (i) * 0x21c))
 #define CITY_KIND(i) (((ENTITY_SLOT*) CITY_ENTITY(i))->grade.u8)
 #define CITY_WINDOW(i) ((char*) &d2_Windows[i])
-#define g_cur_dir (*(int*) 0x6ed938)
-#define g_cur_building (*(char**) 0x6ed980)
+#define g_cur_dir d2_CurrentWindowId
+#define g_cur_building d2_CurrentWindow
 #define CITY_CONTROL(i) (((D2_CONTROL_GOLD*) d2_Controls)[i])
 #define CITY_VISIBLE(i) CITY_CONTROL(i).value_04c
 #define CITY_FLAGS(i) CITY_CONTROL(i).flags_1c0
@@ -70,13 +70,13 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_WIN_HEIGHT (((GOLD_GUI_WINDOW*) g_cur_building)->height)
 #define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->scroll_state[0x0c])
 #define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
-#define CITY_CONTEXT (*(int*) 0x633444)
+#define CITY_CONTEXT d3_CurrentContextIndex
 #define CITY_AMBUSH "sp_AUFLAUERLEGEN_NORDEN"
 #define CITY_AMBUSH_END "HE_NULL"
 #define CITY_OBJECTS (*(char**) 0x6f26b0)
 #define CITY_VISITED (*(char**) 0x6f2308)
 #define CITY_INTERIOR (*(char**) 0x6f230c)
-#define CITY_CAMERA (*(char**) 0xfc2dec)
+#define CITY_CAMERA d3_ActiveCamera
 #define CITY_MAP_WIDTH (*(int*) 0x6f4ee8)
 #define CITY_MAP_HEIGHT (*(int*) 0x6f4ee4)
 #define CITY_SAMPLE d3_SampleHeightmap
@@ -129,6 +129,13 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_FORMAT d2_FormatPriceText
 #define CITY_FIND d3_FindSceneObject
 #endif
+#if defined(REBREW_GOLD)
+extern int d2_CurrentWindowId;
+extern char* d2_CurrentWindow;
+extern int d3_CurrentContextIndex;
+extern char* d3_ActiveCamera;
+#endif
+
 /* ADDRESS: GOLDTL 0x005b0230 */
 /* ADDRESS: GOLDDETL 0x00594c30 */
 /* ADDRESS: GOLD 0x005a6e00 */

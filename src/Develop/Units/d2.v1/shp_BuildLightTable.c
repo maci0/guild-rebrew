@@ -16,7 +16,8 @@ void d2_SetSurfaceClipRectGold(int a, int b, int c, int d, char* e)
 	}
 }
 
-#define shp_LightTable (*(unsigned short**) 0x6f0460)
+extern unsigned short* shp_ColorRemapTable16;
+#define shp_LightTable shp_ColorRemapTable16
 
 /* ADDRESS: GOLD 0x00479cf0 */
 int shp_BuildLightTable(signed char bias)
