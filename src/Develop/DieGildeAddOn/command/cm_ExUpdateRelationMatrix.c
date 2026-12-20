@@ -185,13 +185,12 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 			else if (kind == 0) {
 				relation_value =
 					(signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] + cmd->delta;
-				if (relation_value >= -0x7f) {
+				if (relation_value < -0x7f) {
+					relation_value = -0x7f;
+				} else {
 					if (relation_value >= 0x7f) {
 						relation_value = 0x7f;
 					}
-				}
-				else {
-					relation_value = -0x7f;
 				}
 				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
 			}

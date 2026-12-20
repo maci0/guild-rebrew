@@ -214,8 +214,8 @@ _end_735:;
 			extra.msg.f2 = 1;
 			extra.msg.f5 = 0x3ee147ae;
 			action.msg.mode = 4;
-			action.msg.f2 = 1;
 			action.msg.f1 = *(int*) (*(char**) (actorEntity + 0x170) + 1);
+			action.msg.f2 = 1;
 			r = ai_SelectBestMethod(4, *(unsigned short*) actorEntity, 1, &extra.msg, &action.msg);
 			_cond_378 = (r != 0);
 			if (_cond_378) {

@@ -18,7 +18,6 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 	char* sample_name_cursor;
 	int prepared_voice;
 	char* loop_marker;
-	char* repeat_marker;
 	int loop_count;
 	int repeat_interval;
 	int playback_range;
@@ -36,9 +35,10 @@ void d3snd_PlayNamedSceneSound(char* scene_object)
 	} while (*name_cursor++ != 0);
 
 	loop_marker = strstr(sample_name, str_l);
-	repeat_marker = strstr(sample_name, str_r);
+	/* name_cursor is dead here; MSVC reuses its register for the repeat marker */
+	name_cursor = strstr(sample_name, str_r);
 	loop_count = (loop_marker == 0);
-	if (repeat_marker != 0) {
+	if (name_cursor != 0) {
 		repeat_interval = 0x7d0;
 		loop_count = 0;
 	}

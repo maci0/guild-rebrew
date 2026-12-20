@@ -103,8 +103,8 @@ void ch_ExecuteTurn90(char* task)
 			frames[0].drehung[2] = 0.0f;
 			frames[0].position[0] = 0.0f;
 			frames[0].position[1] = 0.0f;
-			frames[0].position[2] = 0.0f;
 			frames[1].position[0] = 0.0f;
+			frames[0].position[2] = 0.0f;
 			frames[1].position[1] = 0.0f;
 			frames[1].position[2] = 0.0f;
 			*(int*) (owner + 0x78) =
