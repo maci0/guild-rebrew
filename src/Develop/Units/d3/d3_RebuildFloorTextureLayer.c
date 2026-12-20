@@ -390,6 +390,7 @@ static int d3_RoundWaterChannel(float value)
 }
 
 extern float d3_ProjectionDist;
+extern float d3_ViewportCenterY;
 
 /* Inferred: transform, light and queue the Gold floor chunk's water mesh. */
 /* ADDRESS: GOLD 0x004430c0 */
@@ -569,7 +570,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
 				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
-				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + *(float*) 0xfe7604;
+				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + d3_ViewportCenterY;
 				*(float*) (vertex + 0x1c) = inverse;
 
 				*(volatile float*) 0xfc294c = *(float*) vertex * *(float*) vertex +
@@ -599,7 +600,7 @@ void d3_PrepareFloorWaterBatch(char* floor, char* chunk)
 			if ((unsigned char) vertex[0x4c] & 0x80) {
 				inverse = *(float*) 0x5eb780 / *(float*) (vertex + 8);
 				*(float*) (vertex + 0x10) = *(float*) vertex * d3_ProjectionDist * inverse + *(float*) 0xfe75fc;
-				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + *(float*) 0xfe7604;
+				*(float*) (vertex + 0x14) = *(float*) (vertex + 4) * *(float*) 0xfc2944 * inverse + d3_ViewportCenterY;
 				*(float*) (vertex + 0x1c) = inverse;
 			}
 			vertex += 0x50;

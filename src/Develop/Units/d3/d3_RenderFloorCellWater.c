@@ -106,7 +106,6 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 	float f;
 	float cell_normal[3];
 	float d;
-	float base;
 
 	floor = o;
 	if (floor == 0 || cell == 0 || cell->waterSurfaceEnabled == 0 || cell->waterCellEnabled == 0 ||
@@ -199,21 +198,21 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 					}
 					col = (int) f;
 					lighting_sample = *((unsigned char*) ((D3_FLOOR_TL*) floor)->lightMask + idx);
-					base = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
+					d = (float) (unsigned char) (lighting_sample & 0x7f) * 2.0f;
 					if (lighting_sample < 0) {
-						f = base * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +
+						f = d * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA +
 							*(float*) SCENE_LIGHTING_X_VA;
 						red = (int) f;
 						if (red > 0xff) {
 							red = 0xff;
 						}
-						f = base * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA +
+						f = d * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA +
 							*(float*) SCENE_LIGHTING_Y_VA;
 						green = (int) f;
 						if (green > 0xff) {
 							green = 0xff;
 						}
-						f = base * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA +
+						f = d * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA +
 							*(float*) SCENE_LIGHTING_Z_VA;
 						blue = (int) f;
 						if (blue > 0xff) {
@@ -221,17 +220,17 @@ void d3_RenderFloorCellWater(char* o, D3_FLOOR_CELL* cell)
 						}
 					}
 					else {
-						f = base * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA;
+						f = d * *(float*) (floor + 0x90) + *(float*) SCENE_AMBIENT_RED_VA;
 						red = (int) f;
 						if (red > 0xff) {
 							red = 0xff;
 						}
-						f = base * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA;
+						f = d * *(float*) (floor + 0x94) + *(float*) SCENE_AMBIENT_GREEN_VA;
 						green = (int) f;
 						if (green > 0xff) {
 							green = 0xff;
 						}
-						f = base * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA;
+						f = d * *(float*) (floor + 0x98) + *(float*) SCENE_AMBIENT_BLUE_VA;
 						blue = (int) f;
 						if (blue > 0xff) {
 							blue = 0xff;

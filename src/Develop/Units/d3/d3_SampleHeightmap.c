@@ -41,6 +41,8 @@ char d3_SampleHeightmap(float* tex, float* pt, int* outx, int* outy, float* out)
 
 void d3_TransposeMatrix4x4(float*, float*);
 
+extern float d3_ProjectionScaleY;
+
 char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 {
 	float* cam;
@@ -60,7 +62,7 @@ char d3_PickSupermapCell(float* smap, int sx, int sy, int* outX, int* outY)
 	}
 	cam = d3_ActiveCamera;
 	px = (*(float*) ((char*) cam + 0x4c) - smap[0]) / smap[4];
-	ny = ((float) sy - d3_ViewportCenterY) / *(float*) 0xfc2944;
+	ny = ((float) sy - d3_ViewportCenterY) / d3_ProjectionScaleY;
 	pz = (*(float*) ((char*) cam + 0x54) - smap[2]) / smap[6];
 	nx = ((float) sx - d3_ViewportCenterX) / d3_ProjectionDist;
 	py = (*(float*) ((char*) cam + 0x50) - smap[1]) / smap[5];
