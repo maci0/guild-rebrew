@@ -1,5 +1,7 @@
 #include "Develop/Units/d3/d3_object.h"
 #if defined(REBREW_GOLD)
+extern float d3_FrustumCornerRays[20];
+extern float d3_FrustumPlanes[24];
 #include <math.h>
 
 /* ADDRESS: GOLD 0x004391d0 */
@@ -22,65 +24,65 @@ void d3_UpdateViewFrustum(void)
 	(d3_FrustumHalfFovX) = angle_x;
 	s = sin(angle_x);
 	c = cos(angle_x);
-	((float*) 0xfc5068)[0] = c;
-	((float*) 0xfc5068)[1] = 0.0f;
-	((float*) 0xfc5068)[2] = s;
-	((float*) 0xfc5068)[3] = (-2e-6f);
-	((float*) 0xfc5068)[6] = s;
-	((float*) 0xfc5068)[5] = 0.0f;
-	((float*) 0xfc5068)[4] = -c;
-	((float*) 0xfc5068)[7] = 2e-6f;
+	d3_FrustumPlanes[0] = c;
+	d3_FrustumPlanes[1] = 0.0f;
+	d3_FrustumPlanes[2] = s;
+	d3_FrustumPlanes[3] = (-2e-6f);
+	d3_FrustumPlanes[6] = s;
+	d3_FrustumPlanes[5] = 0.0f;
+	d3_FrustumPlanes[4] = -c;
+	d3_FrustumPlanes[7] = 2e-6f;
 	angle_y = atan2((d3_ViewportHalfHeight), -(d3_ProjectionScaleY));
 	(d3_FrustumHalfFovY) = angle_y;
-	((float*) 0xfc5068)[8] = 0.0f;
+	d3_FrustumPlanes[8] = 0.0f;
 	s = sin(angle_y);
 	c = cos(angle_y);
-	((float*) 0xfc5068)[9] = c;
-	((float*) 0xfc5068)[10] = s;
-	((float*) 0xfc5068)[11] = 2e-6f;
-	((float*) 0xfc5068)[12] = 0.0f;
-	((float*) 0xfc5068)[13] = -c;
-	((float*) 0xfc5068)[14] = s;
-	((float*) 0xfc5068)[15] = (-2e-6f);
+	d3_FrustumPlanes[9] = c;
+	d3_FrustumPlanes[10] = s;
+	d3_FrustumPlanes[11] = 2e-6f;
+	d3_FrustumPlanes[12] = 0.0f;
+	d3_FrustumPlanes[13] = -c;
+	d3_FrustumPlanes[14] = s;
+	d3_FrustumPlanes[15] = (-2e-6f);
 	a[0] = -angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*) 0xfc2960)[0] = (m[0] + m[4]) * (0.0f) + m[8];
-	((float*) 0xfc2960)[1] = (m[1] + m[5]) * (0.0f) + m[9];
-	((float*) 0xfc2960)[2] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[0] = (m[0] + m[4]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[1] = (m[1] + m[5]) * (0.0f) + m[9];
+	d3_FrustumCornerRays[2] = (m[2] + m[6]) * (0.0f) + m[10];
 	a[0] = -angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*) 0xfc2960)[4] = (m[0] + m[4]) * (0.0f) + m[8];
-	((float*) 0xfc2960)[5] = (m[1] + m[5]) * (0.0f) + m[9];
-	((float*) 0xfc2960)[6] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[4] = (m[0] + m[4]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[5] = (m[1] + m[5]) * (0.0f) + m[9];
+	d3_FrustumCornerRays[6] = (m[2] + m[6]) * (0.0f) + m[10];
 	a[0] = angle_y;
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*) 0xfc2960)[8] = (m[0] + m[4]) * (0.0f) + m[8];
-	((float*) 0xfc2960)[9] = (m[1] + m[5]) * (0.0f) + m[9];
-	((float*) 0xfc2960)[10] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumCornerRays[8] = (m[0] + m[4]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[9] = (m[1] + m[5]) * (0.0f) + m[9];
+	d3_FrustumCornerRays[10] = (m[2] + m[6]) * (0.0f) + m[10];
 	a[0] = angle_y;
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*) 0xfc2960)[18] = 1.0f;
-	((float*) 0xfc2960)[17] = 0.0f;
-	((float*) 0xfc2960)[16] = 0.0f;
-	((float*) 0xfc5068)[16] = 0.0f;
-	((float*) 0xfc5068)[17] = 0.0f;
-	((float*) 0xfc5068)[18] = 1.0f;
-	((float*) 0xfc5068)[19] = (d3_ViewportZNear);
-	((float*) 0xfc5068)[20] = 0.0f;
-	((float*) 0xfc2960)[12] = (m[0] + m[4]) * (0.0f) + m[8];
-	((float*) 0xfc2960)[13] = (m[1] + m[5]) * (0.0f) + m[9];
-	((float*) 0xfc2960)[14] = (m[2] + m[6]) * (0.0f) + m[10];
-	((float*) 0xfc5068)[21] = 0.0f;
-	((float*) 0xfc5068)[22] = -1.0f;
-	((float*) 0xfc5068)[23] = -(d3_ViewportZFar);
+	d3_FrustumCornerRays[18] = 1.0f;
+	d3_FrustumCornerRays[17] = 0.0f;
+	d3_FrustumCornerRays[16] = 0.0f;
+	d3_FrustumPlanes[16] = 0.0f;
+	d3_FrustumPlanes[17] = 0.0f;
+	d3_FrustumPlanes[18] = 1.0f;
+	d3_FrustumPlanes[19] = (d3_ViewportZNear);
+	d3_FrustumPlanes[20] = 0.0f;
+	d3_FrustumCornerRays[12] = (m[0] + m[4]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[13] = (m[1] + m[5]) * (0.0f) + m[9];
+	d3_FrustumCornerRays[14] = (m[2] + m[6]) * (0.0f) + m[10];
+	d3_FrustumPlanes[21] = 0.0f;
+	d3_FrustumPlanes[22] = -1.0f;
+	d3_FrustumPlanes[23] = -(d3_ViewportZFar);
 
 	for (mask = 0; mask < 64; ++mask) {
 		entry = (char*) 0xfc3020 + mask * 0x68;
@@ -96,7 +98,7 @@ void d3_UpdateViewFrustum(void)
 		for (plane = 0; plane < 6; ++plane) {
 			if (mask & (1U << plane)) {
 				for (i = 0; i < 4; ++i) {
-					((int*) (entry + 8))[count * 4 + i] = ((int*) 0xfc5068)[plane * 4 + i];
+					((int*) (entry + 8))[count * 4 + i] = ((int*) d3_FrustumPlanes)[plane * 4 + i];
 				}
 				++count;
 			}
@@ -155,15 +157,15 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 	common.b = 0x3f;
 	q = p + 2;
 	for (i = 8; i != 0; --i) {
-		f.b = (q[0] * ((float*) 0xfc5068)[2] + q[-1] * ((float*) 0xfc5068)[1] + q[-2] * ((float*) 0xfc5068)[0] <
-			   ((float*) 0xfc5068)[3]) &
+		f.b = (q[0] * d3_FrustumPlanes[2] + q[-1] * d3_FrustumPlanes[1] + q[-2] * d3_FrustumPlanes[0] <
+			   d3_FrustumPlanes[3]) &
 			  1;
-		f.s.b1 = q[0] * ((float*) 0xfc5068)[6] + q[-1] * ((float*) 0xfc5068)[5] + q[-2] * ((float*) 0xfc5068)[4] <
-				 ((float*) 0xfc5068)[7];
-		f.s.b2 = q[0] * ((float*) 0xfc5068)[10] + q[-1] * ((float*) 0xfc5068)[9] + q[-2] * ((float*) 0xfc5068)[8] <
-				 ((float*) 0xfc5068)[11];
-		f.s.b3 = q[0] * ((float*) 0xfc5068)[14] + q[-1] * ((float*) 0xfc5068)[13] + q[-2] * ((float*) 0xfc5068)[12] <
-				 ((float*) 0xfc5068)[15];
+		f.s.b1 = q[0] * d3_FrustumPlanes[6] + q[-1] * d3_FrustumPlanes[5] + q[-2] * d3_FrustumPlanes[4] <
+				 d3_FrustumPlanes[7];
+		f.s.b2 = q[0] * d3_FrustumPlanes[10] + q[-1] * d3_FrustumPlanes[9] + q[-2] * d3_FrustumPlanes[8] <
+				 d3_FrustumPlanes[11];
+		f.s.b3 = q[0] * d3_FrustumPlanes[14] + q[-1] * d3_FrustumPlanes[13] + q[-2] * d3_FrustumPlanes[12] <
+				 d3_FrustumPlanes[15];
 		f.s.b4 = (q[0] < d3_ViewportZNear);
 		f.s.b5 = (q[0] > d3_ViewportZFar);
 		flags.b |= f.b;
