@@ -67,9 +67,9 @@ void gv_UpdateGraveyardPlots(char* entity)
 
 	home = 0;
 	n = 0;
-	hits = 0;
-	count = 0;
 	total = 0;
+	count = 0;
+	hits = 0;
 	handle = -1;
 	if (*(unsigned short*) (entity + 0x27) != 0xffff &&
 		*(unsigned short*) (entity + 0x27) != *(unsigned short*) gm_CityEntity) {
