@@ -66,7 +66,7 @@ void d2_BlitRleShapePal16(int x, int y, int dstBase, void* shape)
 	src = (unsigned char*) shape + d2_RleSpriteDataOffset;
 	switch (((char*) shape)[0xd]) {
 	case 1:
-		pal = *(unsigned short**) 0x6f0460;
+		pal = shp_ColorRemapTable16;
 		while (rows != 0) {
 			spans = *(int*) src;
 			src += 4;

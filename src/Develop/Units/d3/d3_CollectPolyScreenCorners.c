@@ -1,3 +1,9 @@
+extern int d3_ScreenHeight;
+extern int d3_ScreenWidth;
+extern float d3_ProjectionDist;
+extern float d3_ViewportCenterX;
+extern float d3_ViewportCenterY;
+
 typedef struct {
 	int p0;
 	int p1;
@@ -103,7 +109,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->topLeftVertex[1] = poly->verts[k]->p1;
 					out_local->topLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if ((*(int*) 0x1463598 - 1 - x) + y < (*(int*) 0x1463598 - 1 - out_local->tr_x) + out_local->tr_y) {
+				if ((d3_ScreenWidth - 1 - x) + y < (d3_ScreenWidth - 1 - out_local->tr_x) + out_local->tr_y) {
 					out_local->tr_x = x;
 					out_local->tr_y = y;
 					out_local->topRightUv[0] = poly->uv[k].u;
@@ -112,7 +118,7 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->topRightVertex[1] = poly->verts[k]->p1;
 					out_local->topRightVertex[2] = poly->verts[k]->p2;
 				}
-				if (*(int*) 0x1463594 - y + x - 1 < out_local->bl_x - out_local->bl_y + *(int*) 0x1463594 - 1) {
+				if (d3_ScreenHeight - y + x - 1 < out_local->bl_x - out_local->bl_y + d3_ScreenHeight - 1) {
 					out_local->bl_x = x;
 					out_local->bottomLeftUv[1] = poly->uv[k].v;
 					out_local->bottomLeftUv[0] = poly->uv[k].u;
@@ -121,8 +127,8 @@ char d3_CollectPolyScreenCorners(char* node, D3_TEXTURE_CORNER_BOUNDS* out)
 					out_local->bottomLeftVertex[1] = poly->verts[k]->p1;
 					out_local->bottomLeftVertex[2] = poly->verts[k]->p2;
 				}
-				if (*(int*) 0x1463594 - y - x + *(int*) 0x1463598 - 2 <
-					*(int*) 0x1463594 - y - x + *(int*) 0x1463598 - 2) {
+				if (d3_ScreenHeight - y - x + d3_ScreenWidth - 2 <
+					d3_ScreenHeight - y - x + d3_ScreenWidth - 2) {
 					out_local->br_x = x;
 					out_local->br_y = y;
 					out_local->bottomRightUv[0] = poly->uv[k].u;
@@ -197,9 +203,9 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	}
 
 	corners.target_tex = texture;
-	corners.tl_x = *(int*) 0x1463598 - 1;
+	corners.tl_x = d3_ScreenWidth - 1;
 	corners.bl_x = corners.tl_x;
-	corners.tl_y = *(int*) 0x1463594 - 1;
+	corners.tl_y = d3_ScreenHeight - 1;
 	corners.tr_y = corners.tl_y;
 	corners.tr_x = 0;
 	corners.bl_y = 0;
@@ -298,9 +304,9 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	n[1] = ny;
 	n[2] = nz;
 
-	d[0] = screenX - *(float*) 0xfe75fc;
+	d[0] = screenX - d3_ViewportCenterX;
 	d[1] = -(screenY - *(float*) 0xfe7604);
-	d[2] = *(float*) 0xfc5348;
+	d[2] = d3_ProjectionDist;
 
 	if (!(1.0000000116860974e-07 < fabs((nz * d[2] + ny * d[1]) + nx * d[0]))) {
 		return 0;

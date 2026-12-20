@@ -178,7 +178,7 @@ void d2_BlitRleShape16(int x, int y, int dstBase, void* shape)
 	}
 	else if (mode == 3) {
 		unsigned short* lut;
-		lut = *(unsigned short**) 0x6f0460;
+		lut = shp_ColorRemapTable16;
 		do {
 			spans = *(int*) src;
 			src += 2;

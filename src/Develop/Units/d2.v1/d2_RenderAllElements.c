@@ -20,6 +20,8 @@ typedef struct {
 #include "Develop/Units/d2.v1/d2_screen_dimensions.h"
 
 extern int tp_d2_SelectedControl;
+extern int d2_RenderedFrameCounter;
+extern int d2_TooltipTargetElemId;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
@@ -94,7 +96,7 @@ void d2_RenderAllElements(int clearAll)
 
 	(void) clearAll;
 	i = 0;
-	*(int*) 0x6ed9b8 = 0;
+	d2_TooltipTargetElemId = 0;
 	*(int*) 0x6ed9bc = 0;
 	d2_UpdateAnimations();
 	if (!**(char***) 0x6ed964) {
@@ -139,11 +141,11 @@ void d2_RenderAllElements(int clearAll)
 				}
 				child = ((D2_CONTROL_VIEW_GOLD*) e2)->parent.p;
 			}
-			if (*(int*) 0x6ed9bc && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != *(int*) 0x6ed9b8 ||
+			if (*(int*) 0x6ed9bc && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != d2_TooltipTargetElemId ||
 									 !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 				d2_DrawElementTooltip(*(char**) 0x6ed9bc);
-				*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
+				d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
 				*(int*) 0x6ed9bc = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
@@ -382,7 +384,7 @@ void d2_RenderAllElements(int clearAll)
 					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl &&
 						!(((D2_CONTROL_VIEW_GOLD*) ent)->flags & 0x40) && !((D2_CONTROL_VIEW_GOLD*) ent)->hidden) {
 						*(int*) 0x6ed9bc = (int) ent;
-						*(int*) 0x6ed9b8 = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
+						d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
 					}
 				}
 				break;
@@ -505,7 +507,7 @@ done_loop:
 	if (*(int*) 0x6ed9bc) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		d2_DrawElementTooltip(*(char**) 0x6ed9bc);
-		*(int*) 0x6ed9b8 = 0;
+		d2_TooltipTargetElemId = 0;
 		*(int*) 0x6ed9bc = 0;
 	}
 	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
@@ -516,7 +518,7 @@ done_loop:
 	d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 	*(int*) 0x6ed948 = (int) d2_GetResourceData(d2_FindResourceByName(str_FONT));
 	d2_FontHeight = 0x18;
-	(*(int*) 0x6ed940)++;
+	(d2_RenderedFrameCounter)++;
 #else
 	struct {
 		D2_RENDER_CLIP_RECT screen;
