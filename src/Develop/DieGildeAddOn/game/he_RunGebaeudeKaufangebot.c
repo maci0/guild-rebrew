@@ -47,6 +47,7 @@ void cm_SendSetGebBesitzer(int a, int b, int c);
 #define OFFER_OWNER_BUILDING(i) (*(unsigned char**) ((i) * 0x21c + 0x7f4e10))
 #define OFFER_ACCEPT_ACTION 2
 #endif
+/* ADDRESS: GOLD 0x0055c220 */
 /* ADDRESS: GOLDTL 0x00564460 */
 /* ADDRESS: GOLDDETL 0x0054a610 */
 void he_RunGebaeudeKaufangebot(char* e)
@@ -66,7 +67,8 @@ void he_RunGebaeudeKaufangebot(char* e)
 		q = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b4.s32);
 		p = gm_SearchTable67(((HE_ACTION_RECORD*) e)->f_ac.s32);
 		if (q == 0 || p == 0) {
-			goto offer_cleanup;
+			he_FreeAction(e);
+			return;
 		}
 		type = *(unsigned char*) (p->owner_slot_index.u16 * 0x21c + (char*) gm_SlotTableKindView);
 		if (type == 6 || type == 7) {
@@ -142,15 +144,14 @@ void he_RunGebaeudeKaufangebot(char* e)
 				cm_SendSetGebBesitzer(p->entity_id.s32, q->entity_id.s32, -1);
 			}
 			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 2);
-			he_FreeAction(e);
-			return;
 		}
-		io_FormatTextBuffer(buf, 0x17ea, p->slot_index.u16, p);
-		he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
-		cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
-		d2_CloseActionPopup(e);
-		he_FreeAction(e);
-	offer_cleanup:
+		else {
+			io_FormatTextBuffer(buf, 0x17ea, p->slot_index.u16, p);
+			he_MessageBoxQuickjump(q->entity_id.s32, -1, buf, 0, 0x5ec, p->entity_id.s32, -1, 0, 0);
+			cm_RequestChangeBits(p->entity_id.s32, 0x5a, 2, 0, 0x200);
+			d2_CloseActionPopup(e);
+			he_FreeAction(e);
+		}
 		he_FreeAction(e);
 		return;
 	case 1:

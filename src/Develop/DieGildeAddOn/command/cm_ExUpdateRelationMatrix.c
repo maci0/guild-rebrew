@@ -17,6 +17,10 @@ typedef struct {
 } CM_RELATION_MATRIX_CMD;
 #pragma pack(pop)
 
+#define REL_MAX(a, b) (((a) > (b)) ? (a) : (b))
+#define REL_MIN(a, b) (((a) < (b)) ? (a) : (b))
+#define REL_FLOOR(a, b) (((a) >= (b)) ? (a) : (b))
+
 /* Updates one slot's relation matrix for the given update kind and mode.
  * Native body: 889 bytes at 0x004c8de0. */
 /* ADDRESS: GOLD 0x004c8240 */
@@ -98,14 +102,7 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 					else if (relation_value < lower_threshold) {
 						relation_value += lower_adjustment;
 					}
-					if (relation_value > -0x7f) {
-						if (relation_value >= 0x7f) {
-							relation_value = 0x7f;
-						}
-					}
-					else {
-						relation_value = -0x7f;
-					}
+					relation_value = REL_MIN(REL_MAX(relation_value, -0x7f), 0x7f);
 					gm_EntityRelationMatrix[row_index][column_index] = (signed char) relation_value;
 				}
 			}
@@ -123,12 +120,11 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 		}
 		if (kind == 3) {
 			excluded_entity_id = ((ENTITY_RECORD*) gm_EntitySlotTable)[lookup_slot_index].relationship_id;
-			target_delta_cell = &gm_RelationDeltaMatrix[0][lookup_slot_index];
 			for (row_index = 0; row_index < 0x300; row_index++) {
 				if (((ENTITY_RECORD*) gm_EntitySlotTable)[row_index].entity_id != excluded_entity_id) {
-					*target_delta_cell = (int) ((float) *target_delta_cell * cmd->factor);
+					gm_RelationDeltaMatrix[row_index][lookup_slot_index] =
+						(int) ((float) gm_RelationDeltaMatrix[row_index][lookup_slot_index] * cmd->factor);
 				}
-				target_delta_cell += 0x300;
 			}
 		}
 		else {
@@ -146,59 +142,31 @@ int cm_ExUpdateRelationMatrix(int* packet_words, unsigned char* changed)
 				relation_value = (signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index];
 				gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index] = 0;
 				relation_value += cmd->delta;
-				if (relation_value >= -0x7f) {
-					if (relation_value >= 0x7f) {
-						relation_value = 0x7f;
-					}
-				}
-				else {
-					relation_value = -0x7f;
-				}
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
 				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
 			}
 			else if (kind == 1) {
 				relation_value =
 					(signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] + cmd->delta;
-				if (relation_value >= -0x7f) {
-					if (relation_value >= 0x7f) {
-						relation_value = 0x7f;
-					}
-				}
-				else {
-					relation_value = -0x7f;
-				}
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
 				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
 				if (cmd->delta >= 0) {
 					relation_value = relation_value / 2;
 				}
 				relation_value += (signed char) gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index];
-				if (relation_value >= -0x7f) {
-					if (relation_value >= 0x7f) {
-						relation_value = 0x7f;
-					}
-				}
-				else {
-					relation_value = -0x7f;
-				}
-				gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
+				gm_RelationDeltaMatrix[lookup_slot_index][target_slot_index] =
+					(signed char) REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
 			}
 			else if (kind == 0) {
 				relation_value =
 					(signed char) gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] + cmd->delta;
-				if (relation_value < -0x7f) {
-					relation_value = -0x7f;
-				} else {
-					if (relation_value >= 0x7f) {
-						relation_value = 0x7f;
-					}
-				}
+				relation_value = REL_MIN(REL_FLOOR(relation_value, -0x7f), 0x7f);
 				gm_EntityRelationMatrix[lookup_slot_index][target_slot_index] = (signed char) relation_value;
 			}
 		}
 	}
-	if (changed == 0) {
-		return 0;
+	if (changed != 0) {
+		*changed = 1;
 	}
-	*changed = 1;
 	return 0;
 }
