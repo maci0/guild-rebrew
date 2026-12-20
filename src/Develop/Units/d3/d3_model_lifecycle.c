@@ -99,7 +99,7 @@ void d3_ReleaseStockModel(char* model)
 			maximum = index;
 		}
 	}
-	released = m_alloc(maximum + 1, (char*) 0x5fc108);
+	released = m_alloc(maximum + 1, "d3_io_t:DeleteStockObject");
 	for (i = 0; i < *(int*) (model + 0x4c); i++) {
 		index = *(int*) (*(char**) (model + 0x48) + i * 0x38 + 0x24);
 		if (index != -1 && released[index] == 0) {

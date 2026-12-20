@@ -27,7 +27,7 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		d3_FreeObjectAnimation(object);
 	}
 	if (*(int*) (object + 0x218) == 4 || *(int*) (object + 0x218) == 3 || *(int*) (object + 0x21c) == 4) {
-		animation = m_alloc(0x44, (char*) 0x5f929c);
+		animation = m_alloc(0x44, "d3_int:CreateObjAnim");
 		animation[0] = frame_count;
 		*(D3_ANIMATION_OPTIONS*) (animation + 11) = options;
 		animation[4] = 100;
@@ -35,7 +35,7 @@ int* d3_CreateObjectKeyframeAnimation(char* object, D3_ANIMATION_OPTIONS options
 		animation[15] = 0;
 		((unsigned char*) animation)[0x2d] &= 0xdf;
 		((unsigned char*) animation)[0x34] = (((unsigned char*) animation)[0x34] & 0xdf) | 0x10;
-		frame_data = m_alloc(frame_count * 0x58, (char*) 0x5f9280);
+		frame_data = m_alloc(frame_count * 0x58, "d3_int:CrObjAnimFrameData");
 		animation[16] = (int) frame_data;
 		keys_base = (int*) animation[16];
 		total_bytes = animation[0] * 0x58;

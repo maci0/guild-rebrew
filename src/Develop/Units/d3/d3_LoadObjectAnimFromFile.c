@@ -29,7 +29,7 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 		h = vfs_Tfopen(p, (char*) 0x5f1084, *(void**) 0x6333fc);
 		vfs_ReadDword(h, &hdr);
 		if (hdr == 0x3a610001) {
-			r = m_alloc(0x44, (char*) 0x5fc260);
+			r = m_alloc(0x44, "d3_io:ObjAnim");
 			vfs_ReadDword(h, r);
 			vfs_ReadDword(h, r + 0x2c);
 			((unsigned char*) r)[0x2d] &= 0xdf;

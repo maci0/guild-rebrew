@@ -25,7 +25,7 @@ void d3_InitFloorChunkGeometry(D3_FLOOR_CHUNK_GOLD* chunk, unsigned int width, u
 	count = count * count;
 	count = count * 5;
 	count = count << 4;
-	chunk->pointBuffer = m_alloc(count, (char*) 0x5fbae0);
+	chunk->pointBuffer = m_alloc(count, "d3_fl:TilePoints");
 L_47:
 	if (chunk->polygonBuffer != 0) {
 		goto L_69;
@@ -34,14 +34,14 @@ L_47:
 	count = count * count;
 	count = count * 5;
 	count = count << 4;
-	chunk->polygonBuffer = m_alloc(count, (char*) 0x5fbad0);
+	chunk->polygonBuffer = m_alloc(count, "d3_fl:TilePolys");
 L_69:
 	if (chunk->splitUpdateBuffer != 0) {
 		goto L_86;
 	}
 	count = side * 3 + 6;
 	count = count << 4;
-	chunk->splitUpdateBuffer = m_alloc(count, (char*) 0x5fbab8);
+	chunk->splitUpdateBuffer = m_alloc(count, "d3_fl:TileSplitUpdate");
 L_86:
 	if (chunk->bpBuffer != 0) {
 		goto L_b7;
@@ -53,7 +53,7 @@ L_86:
 	count = chunk->f_44 + count;
 	count = count * 3;
 	count = count << 3;
-	chunk->bpBuffer = m_alloc(count, (char*) 0x5fbaa4);
+	chunk->bpBuffer = m_alloc(count, "d3_fl:TileBPBuffer");
 L_b7:
 	if (chunk->f_34 != 0) {
 		goto L_cb;

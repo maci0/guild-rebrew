@@ -471,7 +471,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 		vertex[8] = (float) depthBits;
 		vertex += 8;
 	}
-	d3d_VertexBuffer = m_alloc(0x10000, (char*) 0x5f9674);
+	d3d_VertexBuffer = m_alloc(0x10000, "d3d:VertexBuffer");
 	*(unsigned char*) 0x633433 = 0;
 	d3d_ChooseTextureFormats(bits, fourCC, secondaryBits);
 	return 1;

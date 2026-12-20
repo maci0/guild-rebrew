@@ -13,14 +13,14 @@ void d3_InitFloorGeometryBuffers(D3_FLOOR_GOLD* floor)
 	void** mip;
 	if (floor->lightMask.vp == 0) {
 		side = floor->heightGridSide.s32;
-		floor->lightMask.vp = m_alloc((unsigned int) side * side + 1, (char*) 0x5fbb0c);
+		floor->lightMask.vp = m_alloc((unsigned int) side * side + 1, "d3fl:Inflate(f->light)");
 	}
 	i = 0;
 	mip = (void**) (((char*) floor) + 0x24);
 	for (; i < 3; ++i, ++mip) {
 		if (*mip == 0) {
 			side = floor->heightGridSide.s32 >> i;
-			*mip = m_alloc((unsigned int) side * side + 1, (char*) 0x5fbaf4);
+			*mip = m_alloc((unsigned int) side * side + 1, "d3fl:Inflate(f->divide)");
 		}
 	}
 	chunk = (D3_FLOOR_CHUNK_GOLD*) (((char*) floor) + 0xe0);

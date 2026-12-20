@@ -83,7 +83,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	int maxv;
 	int value;
 
-	floor_patch = m_alloc(0x1c78, (char*) 0x5fbcf0);
+	floor_patch = m_alloc(0x1c78, "d3_fl:Floor");
 	raw = (char*) floor_patch;
 	strcpy(raw + 0x19e4, (char*) floorSpec->height_map_basename);
 	texture_basename_or_layer_cursor = (char*) floorSpec->texture_map_basename;
@@ -93,7 +93,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		*(unsigned char*) &((D3_FLOOR_GOLD*) raw)->chunkRenderModeFlags;
 	if (floorSpec->height_map_data && floorSpec->grid_size > 0) {
 		*floor_patch = floorSpec->grid_size;
-		dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbce0);
+		dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Height");
 		floor_patch[4] = (int) dst;
 		name = (char*) floorSpec->height_map_data;
 		count = *floor_patch * *floor_patch;
@@ -112,7 +112,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height) {
 			*floor_patch = width;
-			dst = (char*) m_alloc(width * width, (char*) 0x5fbce0);
+			dst = (char*) m_alloc(width * width, "d3_fl:Height");
 			floor_patch[4] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
@@ -124,7 +124,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	floor_patch[3] = *floor_patch - 1;
 	if (floorSpec->water_record_count.s32 > 0 && floorSpec->water_records) {
 		if (floorSpec->water_height_map_data && floorSpec->grid_size > 0) {
-			dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fba70);
+			dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 			floor_patch[6] = (int) dst;
 			name = (char*) floorSpec->water_height_map_data;
 			count = *floor_patch * *floor_patch;
@@ -140,7 +140,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			strcat(path, (char*) floorSpec->height_map_basename);
 			strcat(path, "_h.bmp");
 			if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-				dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fba70);
+				dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Water(height)");
 				floor_patch[6] = (int) dst;
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			}
@@ -150,14 +150,14 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		}
 		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
-		dst = (char*) m_alloc(count, (char*) 0x5fbc2c);
+		dst = (char*) m_alloc(count, "d3_fl:Water(regions)");
 		floor_patch[0x678] = (int) dst;
 		name = (char*) floorSpec->water_records;
 		count = (unsigned int) ((D3_FLOOR_GOLD*) raw)->waterRegionCount * (int) sizeof(D3_FLOOR_MATERIAL);
 		memcpy(dst, name, count);
 	}
 	if (floorSpec->texture_map_data && floorSpec->grid_size > 0) {
-		dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbc1c);
+		dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 		floor_patch[5] = (int) dst;
 		name = (char*) floorSpec->texture_map_data;
 		count = *floor_patch * *floor_patch;
@@ -173,7 +173,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 		strcat(path, texture_basename_or_layer_cursor);
 		strcat(path, ".bmp");
 		if (vfs_ReadBmpInfo(path, &width, &height, 0) && width == height && width == *floor_patch) {
-			dst = (char*) m_alloc(*floor_patch * *floor_patch, (char*) 0x5fbc1c);
+			dst = (char*) m_alloc(*floor_patch * *floor_patch, "d3_fl:Texture");
 			floor_patch[5] = (int) dst;
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
@@ -184,7 +184,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 
 	width = 0;
 	if (floorSpec->light_offset_data != width && floorSpec->grid_size > width) {
-		dst = (char*) m_alloc(*floor_patch * *floor_patch * 4, (char*) 0x5fbb24);
+		dst = (char*) m_alloc(*floor_patch * *floor_patch * 4, "d3_fl:LightOffset");
 		floor_patch[8] = (int) dst;
 		name = (char*) floorSpec->light_offset_data;
 		count = *floor_patch * *floor_patch * 4;
