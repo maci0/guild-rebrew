@@ -83,10 +83,10 @@ extern Blob g_766320;
 #define SAVE_MENU_CONTROL_X(id) (d2_Controls[id].x)
 #define SAVE_MENU_CONTROL_Y(id) (d2_Controls[id].y)
 #define io_LeftButtonPressed (*(int*) 0x1467398)
-#define s_6acfdc ((char*) 0x62d82c)
-#define s_6acfcc ((char*) 0x62d81c)
-#define s_6acfb4 ((char*) 0x62d804)
-#define s_6ad004 ((char*) 0x62d854)
+#define s_6acfdc "menu\\loadgame_new"
+#define s_6acfcc "gamedata/saves"
+#define s_6acfb4 "Gamedata\\Saves\\%s.SAV"
+#define s_6ad004 "Gamedata/saves/GILDE_SAVEGAME_%i.SAV"
 #define g_14ac64c (*(char**) 0x14414ec)
 #define ls_SavePreviewPixels ((unsigned short*) 0x766320)
 #define d2_DestroyForm d2_FreeWindowSlot

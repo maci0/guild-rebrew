@@ -58,7 +58,7 @@ extern short g_f8a676;
 #define MOUSE_SOUND_BANK d2_MouseSoundBank
 extern const char str_MausclickLinks_s_01[];
 #define MOUSE_CLICK_SOUND str_MausclickLinks_s_01
-#define MOUSE_ALTERNATE_SOUND ((const char*) 0x5febd0)
+#define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
 #define MOUSE_PREVIOUS_BUTTON d2_MousePreviousButton
 #define MOUSE_PRESSED_CHILD d2_MousePressedChildId
 #define MOUSE_HOVERED_CONTROL tp_d2_HoveredControl
@@ -118,9 +118,9 @@ typedef D2_HUD_RECT_SLOT MouseRect;
 #define MOUSE_SOUND_BANK (d2_MouseSoundBank)
 #define MOUSE_CLICK_SOUND (str_MausclickLinks_s_01)
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x467b80 pushes 0x6280a4 (D18) */
-#define MOUSE_ALTERNATE_SOUND ((char*) 0x6280a4)
+#define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
 #else
-#define MOUSE_ALTERNATE_SOUND ((char*) 0x67d8f0)
+#define MOUSE_ALTERNATE_SOUND "MausclickRechts_s_01"
 #endif
 #define MOUSE_PREVIOUS_BUTTON (d2_MousePreviousButton)
 #define MOUSE_PRESSED_CHILD (d2_MousePressedChildId)

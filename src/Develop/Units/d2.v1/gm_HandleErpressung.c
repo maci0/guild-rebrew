@@ -49,7 +49,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define ERPRESSUNG_ACCEPT 0
-#define s_6acc74 ((char*) 0x62d4c4)
+#define s_6acc74 "privillegien\\erpressung2"
 #else
 #define ERPRESSUNG_ACCEPT 2
 #endif

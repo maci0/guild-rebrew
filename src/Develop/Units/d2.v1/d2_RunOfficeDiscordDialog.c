@@ -31,7 +31,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
-#define DISCORD_FORM ((char*) 0x62be50)
+#define DISCORD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define DISCORD_ACCEPT 0
 #define DISCORD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define DISCORD_BOUNDS d2_UpdateWindowSpriteBounds

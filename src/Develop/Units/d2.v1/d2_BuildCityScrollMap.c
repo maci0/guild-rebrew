@@ -71,8 +71,8 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define CITY_SCROLL_X (*(int*) &((GOLD_GUI_WINDOW*) g_cur_building)->scroll_state[0x0c])
 #define CITY_SCROLL_Y (((GOLD_GUI_WINDOW*) g_cur_building)->scroll)
 #define CITY_CONTEXT (*(int*) 0x633444)
-#define CITY_AMBUSH ((char*) 0x625720)
-#define CITY_AMBUSH_END ((char*) 0x625820)
+#define CITY_AMBUSH "sp_AUFLAUERLEGEN_NORDEN"
+#define CITY_AMBUSH_END "HE_NULL"
 #define CITY_OBJECTS (*(char**) 0x6f26b0)
 #define CITY_VISITED (*(char**) 0x6f2308)
 #define CITY_INTERIOR (*(char**) 0x6f230c)

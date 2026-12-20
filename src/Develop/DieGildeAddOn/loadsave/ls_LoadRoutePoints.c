@@ -20,9 +20,9 @@ OBJECT_INSTANCE* gm_FindRecordById(int id);
 #if defined(REBREW_GOLDDETL)
 #define LS_ROUTE_ALLOC_TAG str_rt_load
 #elif defined(REBREW_GOLD)
-#define LS_ROUTE_ALLOC_TAG ((char*) 0x602ae0)
+#define LS_ROUTE_ALLOC_TAG "rt_load"
 #else
-#define LS_ROUTE_ALLOC_TAG ((char*) 0x681748)
+#define LS_ROUTE_ALLOC_TAG "rt_load"
 #endif
 
 /* Reads a table of 0x40-byte records and appends each record to its owner list. */

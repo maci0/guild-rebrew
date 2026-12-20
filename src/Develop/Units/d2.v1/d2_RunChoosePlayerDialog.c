@@ -86,12 +86,12 @@ extern char str_Familienname[13];
 #define s_6a1e4c str_Network
 #define s_6a1e54 str_Name
 #define s_6a1e3c str_Familienname
-#define s_6a401c ((char*) 0x625108)
-#define s_6a4010 ((char*) 0x6250fc)
-#define s_6a4008 ((char*) 0x6250f4)
-#define s_6a3ffc ((char*) 0x6250e8)
-#define s_6a3ff4 ((char*) 0x6250e0)
-#define s_6a3fe0 ((char*) 0x6250cc)
+#define s_6a401c "Vorname"
+#define s_6a4010 "Nachname"
+#define s_6a4008 "Wappen"
+#define s_6a3ffc "Geschlecht"
+#define s_6a3ff4 "Glauben"
+#define s_6a3fe0 "Menu\\CHOOSEPLAYER"
 #define PLAYER_WINDOW_EXTENT (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define PLAYER_CONTROL_ADDRESS(id) ((char*) &((D2_CONTROL_GOLD*) d2_Controls)[id])
 #define PLAYER_CONTROL_VISIBLE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_048)

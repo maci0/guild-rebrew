@@ -41,7 +41,7 @@ int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
-#define GUILD_FORM ((char*) 0x62c0a4)
+#define GUILD_FORM "locations\\diebesgilde\\diebesgilde_informationen"
 #define GUILD_CLEAR str_dollar_C
 #define GUILD_WINDOW d2_CurrentWindowId
 #define GUILD_CHILD d2_GetWindowChildByIndex

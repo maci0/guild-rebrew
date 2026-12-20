@@ -68,7 +68,7 @@ void d2_DestroyForm(int);
 void io_FormatTextBuffer(char*, int, ...);
 
 #if defined(REBREW_GOLD)
-#define ERPRESSUNG_FORM ((char*) 0x62d4e0)
+#define ERPRESSUNG_FORM "privillegien\\erpressung"
 #define ERPRESSUNG_WIDTH (*(short*) (0xf8f128 + d2_CurrentWindowId * 0x3c4))
 #define ERPRESSUNG_MESSAGE (*(char**) 0x1441704)
 #else

@@ -35,7 +35,7 @@ typedef struct {
 
 #if defined(REBREW_GOLD)
 #define DIVORCE_ACCEPT 0
-#define DIVORCE_FORM ((char*) 0x62d4ac)
+#define DIVORCE_FORM "privillegien\\scheidung"
 #define dbl_0_12 0.12
 #define dbl_0_08 0.08
 #define dbl_neg_0_04 (-0.04)

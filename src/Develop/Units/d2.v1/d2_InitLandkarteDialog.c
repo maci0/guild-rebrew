@@ -26,7 +26,7 @@ int io_AppendText(char*, ...);
 
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
-#define LANDKARTE_FORM ((char*) 0x62c274)
+#define LANDKARTE_FORM "Misc\\Landkarte2"
 #define LANDKARTE_WINDOW d2_CurrentWindowId
 #define LANDKARTE_CONTEXT (*(int*) 0x6ed930)
 #define LANDKARTE_MAP_CONTEXT (*(int*) 0x6f26ac)

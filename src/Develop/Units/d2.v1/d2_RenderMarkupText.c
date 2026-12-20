@@ -76,8 +76,8 @@ int _isctype(int c, int type);
 #define MARKUP_FIELD_INDEX 0xfa6170
 #define MARKUP_FIELD_CURSOR 0xfa6174
 #define MARKUP_TEXT_IDS 0x143a1c0
-#define MARKUP_FONT_NAME ((const char*) 0x5fe800)
-#define MARKUP_IMAGE_NAME ((const char*) 0x5fe8f4)
+#define MARKUP_FONT_NAME "_FONT"
+#define MARKUP_IMAGE_NAME "_BUTTON_RED"
 #define MARKUP_FLAGS_OFFSET 0xc
 #define MARKUP_SOURCE_OFFSET 0x2c
 #define MARKUP_STATE_OFFSET 0x30

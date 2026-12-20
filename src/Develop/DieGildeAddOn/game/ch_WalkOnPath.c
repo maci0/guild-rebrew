@@ -49,8 +49,8 @@ void ch_WalkOnPath(char* obj)
 #define g_6629b4 (*(float*) 0x5eb894)
 #define flt_2_5 (*(float*) 0x5eb890)
 #define ch_GameWalkSpeedScale (*(float*) 0x5f1290)
-#define str_s_s_4 ((char*) 0x5f148c)
-#define str_bewegung_gehen ((char*) 0x5f1384)
+#define str_s_s_4 "%s_%s"
+#define str_bewegung_gehen "bewegung/gehen"
 #else
 #define CH_WALK_MODEL_FIELD 0x204
 #endif

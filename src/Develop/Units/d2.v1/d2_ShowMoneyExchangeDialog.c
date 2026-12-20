@@ -67,12 +67,12 @@ char* itoa(int, char*, int);
 #define EXCH_FRAME d2_DrawWindowFrame
 #define EXCH_VISIBLE d2_ApplyElementEnabled
 #define EXCH_CLEAR d2_ResetSelectedControl
-#define EXCH_FORM ((char*) 0x62bb44)
+#define EXCH_FORM "locations\\geldleihe\\geldleihe_Wechsel"
 #define EXCH_EMPTY ((char*) 0x631090)
 #define EXCH_TOOLTIP (*(char**) 0x144059c)
 #define EXCH_SAME_CURRENCY (*(char**) 0x14405b0)
 #define EXCH_SUCCESS (*(char**) 0x14405b8)
-#define EXCH_LOG ((char*) 0x62bb3c)
+#define EXCH_LOG "kredit"
 #define EXCH_REGIONS 0x7e3f94
 #define EXCH_PLAYER_ID (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].entity_id.s32)
 #define EXCH_PLAYER_LIST (((ENTITY_SLOT*) 0x770b80)[gm_LocalPlayerSlot].linked_list_head)

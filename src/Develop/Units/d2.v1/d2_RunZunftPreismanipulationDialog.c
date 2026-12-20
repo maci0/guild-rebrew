@@ -32,7 +32,7 @@ void d2_InitWindowBounds(int);
 int main_RunFrameLoop(void*, int);
 #if defined(REBREW_GOLD)
 #define ZUNFT_ENTITIES ((ENTITY_RECORD*) g_slot_table)
-#define ZUNFT_FORM ((char*) 0x62be34)
+#define ZUNFT_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL1"
 #define ZUNFT_ERROR ((int) txt_TextEntries[5766])
 #define ZUNFT_BUTTON1 txt_TextEntries[5701]
 #define ZUNFT_BUTTON2 txt_TextEntries[5702]

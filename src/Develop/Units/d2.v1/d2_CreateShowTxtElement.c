@@ -20,7 +20,7 @@ int d2_CalcTextWidth(const char*, int);
 #define SHOWTXT_FIELD(i, member) (SHOWTXT_ENTRY(i).member)
 #define SHOWTXT_TEXT(i) SHOWTXT_FIELD(i, value_078)
 #define SHOWTXT_ALLOCATE d2_AllocGuiElement
-#define SHOWTXT_TAG ((const char*) 0x5fe95c)
+#define SHOWTXT_TAG "d2:ShowTxt"
 /* These four-byte globals supply the low-word views stored in Gold controls. */
 #define SHOWTXT_FONT d2_DefaultFontId
 #define SHOWTXT_HEIGHT d2_FontHeight

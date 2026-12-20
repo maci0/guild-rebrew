@@ -27,7 +27,7 @@ void cm_RequestChangeAttribute(void);
 void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
-#define FREIGABE_FORM ((char*) 0x62babc)
+#define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
 #define FREIGABE_REGIONS 0x7e3f94
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0
@@ -60,7 +60,7 @@ void cm_RequestChangeAttribute(void);
 void d2_DestroyForm(int a);
 
 #if defined(REBREW_GOLD)
-#define FREIGABE_FORM ((char*) 0x62babc)
+#define FREIGABE_FORM "locations\\geldleihe\\geldleihe_KreditFreigabe"
 #define FREIGABE_REGIONS 0x7e3f94
 #define FREIGABE_PENDING d2_PendingTradeCartCostDelta
 #define FREIGABE_ACCEPT 0

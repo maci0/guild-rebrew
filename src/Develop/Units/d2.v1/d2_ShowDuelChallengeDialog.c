@@ -177,7 +177,7 @@ void d2_DestroyForm(int);
 
 #if defined(REBREW_GOLD)
 #define DUEL_ACCEPT 0
-#define s_6ac494 ((char*) 0x62cd48)
+#define s_6ac494 "misc\\perga_rolle"
 #else
 #define DUEL_ACCEPT 2
 #endif

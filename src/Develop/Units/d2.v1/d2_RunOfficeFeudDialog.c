@@ -29,7 +29,7 @@ void d2_DestroyForm(int);
 #if defined(REBREW_GOLD)
 void d2_UpdateWindowSpriteBounds(int);
 unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
-#define FEUD_FORM ((char*) 0x62be50)
+#define FEUD_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define FEUD_ACCEPT 0
 #define FEUD_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define FEUD_BOUNDS d2_UpdateWindowSpriteBounds

@@ -33,7 +33,7 @@ void d2_UpdateWindowSpriteBounds(int);
 unsigned int amt_ExecuteOfficeAction(char*, unsigned int*);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
-#define DISMISS_FORM ((char*) 0x62be50)
+#define DISMISS_FORM "LOCATIONS\\ZUNFTHAUS\\LEVEL3"
 #define DISMISS_ACCEPT 0
 #define DISMISS_ENTITIES ((ENTITY_SLOT*) g_slot_table)
 #define DISMISS_BOUNDS d2_UpdateWindowSpriteBounds

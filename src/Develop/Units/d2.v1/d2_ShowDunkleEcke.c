@@ -50,10 +50,10 @@ void d2_DestroyForm(int handle);
 #if defined(REBREW_GOLD)
 #include "Develop/Units/d2.v1/gold_window.h"
 #define gm_EntitySlotTable ((char*) g_slot_table)
-#define EVIDENCE_FORM ((char*) 0x62b81c)
+#define EVIDENCE_FORM "locations\\Wirtshaus\\DUNKLEECKE"
 #define EVIDENCE_WINDOW_WIDTH (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->width)
-#define EVIDENCE_LOG ((char*) 0x600f00)
-#define EVIDENCE_GONE_MESSAGE ((char*) 0x62b83c)
+#define EVIDENCE_LOG "buy dunkle ecke"
+#define EVIDENCE_GONE_MESSAGE "$Z$NDiese Information steht nicht mehr zum verkauf!"
 #define EVIDENCE_CALLBACK ((void*) 0x5993a0)
 #define EVIDENCE_BOUNDS d2_UpdateWindowSpriteBounds
 #else

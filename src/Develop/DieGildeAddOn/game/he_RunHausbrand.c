@@ -63,15 +63,15 @@ void cm_RequestPlayAnimation(int, char*, int);
 
 /* Gold native pushes name these existing string views and lookup callee. */
 #if defined(REBREW_GOLD)
-#define str_dummy_FAHNE ((char*) 0x62418c)
-#define str_Brand_Zerstoert ((char*) 0x627a80)
-#define str_arbeit_schoepfen ((char*) 0x627a90)
-#define str_Brand ((char*) 0x627aa4)
-#define str_brand_he_i_i ((char*) 0x627aac)
-#define str_specialEvents_hausbrand_esc ((char*) 0x627abc)
-#define str_Brand_Betroffen ((char*) 0x627ad8)
-#define str_Stichflamme_s ((char*) 0x627ae8)
-#define str_Brand_l ((char*) 0x627af8)
+#define str_dummy_FAHNE "dummy_FAHNE"
+#define str_Brand_Zerstoert "Brand_Zerstoert"
+#define str_arbeit_schoepfen "arbeit/schoepfen"
+#define str_Brand "Brand"
+#define str_brand_he_i_i "brand_he_%i_%i"
+#define str_specialEvents_hausbrand_esc "specialEvents\\hausbrand.esc"
+#define str_Brand_Betroffen "Brand_Betroffen"
+#define str_Stichflamme_s "Stichflamme_s"
+#define str_Brand_l "Brand_l"
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #endif
 

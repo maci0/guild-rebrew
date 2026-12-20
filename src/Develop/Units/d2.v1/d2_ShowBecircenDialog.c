@@ -25,7 +25,7 @@ void cm_RequestCopyEntityData(int targetId, int sourceId, int value, int mode);
 
 #if defined(REBREW_GOLD)
 #define BECIRCEN_ACCEPT 0
-#define BECIRCEN_FORM ((char*) 0x62d554)
+#define BECIRCEN_FORM "privillegien\\becircen"
 extern char g_slot_table[];
 #else
 #define BECIRCEN_ACCEPT 2

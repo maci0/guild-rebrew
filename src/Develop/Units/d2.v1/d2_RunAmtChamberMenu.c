@@ -9,7 +9,7 @@ extern char* d2_CurrentWindow;
 /* clang-format on */
 extern char s_6ac994[];
 #if defined(REBREW_GOLD)
-#define CHAMBER_FORM ((char*) 0x0062d224)
+#define CHAMBER_FORM "special\\amt1"
 #define CHAMBER_TITLES ((int*) 0x0143ec88)
 #else
 #define CHAMBER_FORM s_6ac994

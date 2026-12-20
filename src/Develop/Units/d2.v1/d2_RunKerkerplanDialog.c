@@ -16,7 +16,7 @@ void d2_DestroyForm(int);
 extern unsigned char g_entity_base[];
 #define KERKERPLAN_END ((int) g_entity_base)
 #if defined(REBREW_GOLD)
-#define KERKERPLAN_FORM ((char*) 0x62bffc)
+#define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"
 #define KERKERPLAN_TABLE ((char*) g_slot_table)
 #else
 #define KERKERPLAN_FORM "locations\\kerker\\kerkerplan"

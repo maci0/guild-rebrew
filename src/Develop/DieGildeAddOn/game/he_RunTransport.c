@@ -239,8 +239,8 @@ L786:
 #define TRANSPORT_BASE_CHANCE ((*(float*) 0x615bf8))
 #define TRANSPORT_SNOW_PENALTY ((*(float*) 0x615858))
 #define TRANSPORT_RAIN_PENALTY ((*(float*) 0x616fbc))
-#define TRANSPORT_ERROR_TEXT (((char*) 0x65065c))
-#define TRANSPORT_VOICE_TAG (((char*) 0x65064c))
+#define TRANSPORT_ERROR_TEXT "he_RunTransport: invalid type!"
+#define TRANSPORT_VOICE_TAG "Karrenrumpeln_r"
 #else
 #define TRANSPORT_ENTITY_SLOTS (gm_EntitySlotTable)
 #define TRANSPORT_VOICE_HANDLE (d3snd_CartSampleBank)

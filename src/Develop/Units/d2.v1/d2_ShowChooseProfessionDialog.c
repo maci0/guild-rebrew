@@ -38,7 +38,7 @@ void d2_DestroyForm(int);
 #define d2_DestroyForm d2_FreeWindowSlot
 #define d2_CurrentElementId (*(int*) 0x5fe710)
 #define g_14a5ad8 ((char**) 0x143a978)
-#define str_Menu_CHOOSEPROFESSION ((char*) 0x6250b4)
+#define str_Menu_CHOOSEPROFESSION "Menu\\CHOOSEPROFESSION"
 #define g_7e23e3 (*(char*) 0x75e5a3)
 #define PROFESSION_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define PROFESSION_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)

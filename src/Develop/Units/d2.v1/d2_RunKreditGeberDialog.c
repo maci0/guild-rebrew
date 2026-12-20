@@ -29,7 +29,7 @@ int d2_AddSpinControl(int, int, int, int, int, int*, int*, int*);
 #define KREDIT_FRAME d2_DrawWindowFrame
 #define KREDIT_WINDOW d2_GetWindowChildByIndex
 #define KREDIT_SCROLL d2_AddSpinControl
-#define KREDIT_FORM ((char*) 0x62baec)
+#define KREDIT_FORM "locations\\geldleihe\\geldleihe_KreditGeber"
 #define KREDIT_MARGIN(offset) (*(int*) (0xf8f4b8 + v + (offset)))
 #define KREDIT_BUTTON (*(int*) 0x1440534)
 #define KREDIT_ENTITIES ((char*) 0x770b80)

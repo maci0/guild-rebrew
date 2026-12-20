@@ -9,7 +9,7 @@ void io_FormatTextBuffer(void*, int, int, int, int, int, int);
 void he_PostEntityMessage(int, int, void*, int, int, void*);
 
 #if defined(REBREW_GOLD)
-#define str_NACHRICHTEN_FRIEDHOF_08 ((char*) 0x62c32c)
+#define str_NACHRICHTEN_FRIEDHOF_08 "_NACHRICHTEN_FRIEDHOF_08"
 #define GRAVE_ACTION_NAME(i) (((int*) 0x5eecd0)[i])
 #else
 #define GRAVE_ACTION_NAME(i) (*(int*) ((int) &he_GraveSlotTextIds + (i) * 4))

@@ -33,7 +33,7 @@ void d2_FreeWindowSlot(int index);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
-#define str_privillegien_Beweise_Details ((char*) 0x62cd7c)
+#define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 /* ADDRESS: GOLD 0x005cdce0 */
 int d2_RunBeweiseDetailsTrialDialog(char* actor, char* target)
@@ -151,7 +151,7 @@ int gs_StartCourtTrial(unsigned short*, unsigned short*, int, int);
 
 #if defined(REBREW_GOLD)
 #define g_14aa314 ((CRIME_DESCRIPTION_VIEW*) 0x143f1b4)
-#define str_privillegien_Beweise_Details ((char*) 0x62cd7c)
+#define str_privillegien_Beweise_Details "privillegien\\Beweise_Details"
 #endif
 
 /* ADDRESS: GOLDTL 0x005d9f70 */

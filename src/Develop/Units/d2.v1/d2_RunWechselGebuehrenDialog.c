@@ -20,7 +20,7 @@ void d2_FreeWindowSlot(int);
 #define d2_CenterDialogWindows d2_CenterTopLevelWindows
 #define d2_DestroyForm d2_FreeWindowSlot
 void d2_SetElementValue(int, ...);
-#define WECHSEL_FORM ((char*) 0x62bb6c)
+#define WECHSEL_FORM "locations\\geldleihe\\geldleihe_WechselGebuehren"
 #define WECHSEL_ACCEPT 0
 #define WECHSEL_VALUE d2_SetElementValue
 #else

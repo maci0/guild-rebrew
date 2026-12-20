@@ -42,7 +42,7 @@ void d2_SetFormVisibility(int, int);
 void d2_MoveElement(short, short, int);
 #define d2_ActionPopupFormId (*(int*) 0x6faa60)
 #define d2_ActionPopupSlots ((D2_ACTION_POPUP_SLOT*) 0x6faa80)
-#define EVENT_BAR_FORM ((char*) 0x6266ec)
+#define EVENT_BAR_FORM "Panel\\Event_Leiste"
 #define EVENT_BAR_WINDOW_HANDLE (*(int*) (0xf8f38c + d2_CurrentWindowId * 0x3c4))
 #define d2_PositionControl d2_MoveElement
 #else

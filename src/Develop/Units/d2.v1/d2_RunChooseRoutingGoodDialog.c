@@ -13,7 +13,7 @@ int main_RunFrameLoop(int, int);
 #endif
 #include "Develop/Units/d2.v1/client_dialog_state.h"
 #if defined(REBREW_GOLD)
-#define ROUTE_FORM ((char*) 0x602a80)
+#define ROUTE_FORM "misc\\routing_choose_good_enhanced"
 #define ROUTE_ENABLED(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].value_04c)
 #define ROUTE_STYLE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].flags_1c0)
 #define ROUTE_VALUE(entry) (((D2_CONTROL_GOLD*) d2_Controls)[entry].overlay_sprite_resource_id)
