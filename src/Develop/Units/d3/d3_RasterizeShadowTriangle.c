@@ -107,7 +107,7 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 		scanline_count = CEIL_FIXED_Y(d3_RasterVertexY[right_bottom_vertex]) - start_scanline;
 	}
 	d3_FillFlatTriangleRows(scanline_count);
-	if (d3_RasterVertexY[left_bottom_vertex] == d3_RasterVertexY[right_bottom_vertex]) {
+	if (d3_RasterVertexY[right_bottom_vertex] == d3_RasterVertexY[left_bottom_vertex]) {
 		goto exit_func;
 	}
 	if (left_edge_ends_first) {

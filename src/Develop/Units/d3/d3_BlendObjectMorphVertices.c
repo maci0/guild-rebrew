@@ -76,10 +76,10 @@ void d3_BlendObjectMorphVertices(char* object, char* mesh, float* matrix)
 				if (first) {
 					for (; i < *(int*) (mesh + 8); i++, vertex += 0x50) {
 						sumX = (currentBytes[0] * scale0[0] + bias0[0]) * currentWeight;
-						x = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
+						nextY = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
 						currentZ = (currentBytes[2] * scale0[2] + bias0[2]) * currentWeight;
 						z = (nextBytes[0] * scale1[0] + bias1[0]) * nextWeight;
-						nextY = (nextBytes[1] * scale1[1] + bias1[1]) * nextWeight;
+						x = (currentBytes[1] * scale0[1] + bias0[1]) * currentWeight;
 						nextZ = (nextBytes[2] * scale1[2] + bias1[2]) * nextWeight;
 						currentBytes += 3;
 						nextBytes += 3;

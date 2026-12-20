@@ -144,8 +144,8 @@ int d3_UpdateMouseDragCamera(void)
 		*(int*) 0x773e0c = r;
 		*(int*) 0x773e04 = *(int*) v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
-		*(int*) 0x773e10 = *(int*) &v[3];
 		d3_CameraDragLastY = io_PolledCursorY;
+		*(int*) 0x773e10 = *(int*) &v[3];
 		r = 1;
 	}
 	return r;

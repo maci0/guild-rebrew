@@ -145,6 +145,7 @@ typedef int (*D2_MARKUP_DRAW)(int, int, int, char*, int);
 #define ADDR_67D3B4 0x67d3b4
 #define ADDR_772608 0x772608
 #endif
+extern int d2_DefaultFontSpaceWidth;
 /* ADDRESS: GOLDTL 0x0046b5f0 */
 /* ADDRESS: GOLDDETL 0x0045ec70 */
 void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int newflags, int xstart, int xlimit)
@@ -186,7 +187,7 @@ void d2_RenderMarkupLine(int unused, int y, int surf, int win, int flag, int new
 	lastc = 0;
 #endif
 	sum = 0;
-	step = MARKUP_GAP;
+	step = d2_DefaultFontSpaceWidth;
 	lastc = 0;
 	rem = 0;
 	hflag = 0;

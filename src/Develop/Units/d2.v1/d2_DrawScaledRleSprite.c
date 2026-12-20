@@ -52,7 +52,7 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 			output = row_output;
 			for (i = 0; i < *line_count; i++) {
 				output += ((run[0] >> 1) + carry) / (unsigned int) divisor;
-				carry = (run[0] >> ((carry + 1) & 0x1f)) % (unsigned int) divisor;
+				carry = (run[0] >> (carry + 1)) % (unsigned int) divisor; /* x86 shr masks shift count by 0x1f */
 				if (emit) {
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {
@@ -77,7 +77,7 @@ int d2_DrawScaledRleSprite(int x, int y, int* surface, char* sprite, int factor)
 			emit = row % divisor == 0;
 			for (i = 0; i < *line_count; i++) {
 				output += ((run[0] >> 1) + carry) / (unsigned int) divisor;
-				carry = (run[0] >> ((carry + 1) & 0x1f)) % (unsigned int) divisor;
+				carry = (run[0] >> (carry + 1)) % (unsigned int) divisor; /* x86 shr masks shift count by 0x1f */
 				if (emit) {
 					pixels = (unsigned short*) (run + 2);
 					for (n = 0; n < (run[1] + carry) / (unsigned int) divisor; n++) {

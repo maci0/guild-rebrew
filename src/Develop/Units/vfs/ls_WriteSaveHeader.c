@@ -61,8 +61,8 @@ int ls_WriteSaveHeader(void* outputStream, int flags)
 	*(int*) (hdr + 9) = 0;
 	*(short*) (hdr + 0xd) = 0;
 	*(int*) (hdr + 4) = g_6a23bc;
-	hdr[8] = g_6a23c0;
 	hdr[0xf] = 0;
+	hdr[8] = g_6a23c0;
 	b0 = b1 = b2 = b3 = 0;
 	building_id = no_building_id;
 	ls_SaveVersion = 0x1005a;

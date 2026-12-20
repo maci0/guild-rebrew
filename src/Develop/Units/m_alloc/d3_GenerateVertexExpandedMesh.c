@@ -132,8 +132,8 @@ void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* mesh)
 	}
 	mesh->uvs = m_alloc(total * 8, str_d3io_StockObjectUV);
 	mesh->vrepeat = m_alloc(mesh->nverts * 4, str_d3io_StockObjectVertexRepeat);
-	uvIndex = 0;
 	list = repeat;
+	uvIndex = 0;
 	stride = maxRefsPerVertex * 4;
 	for (vertexIndex = 0; vertexIndex < mesh->nverts; vertexIndex++) {
 		i = 0;

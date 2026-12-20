@@ -156,9 +156,9 @@ void d2_RunGraveyardPickerDialog(
 
 	for (;;) {
 		flags = 0;
-		cur = selft;
 		saved = st.type;
 		found = 0;
+		cur = selft;
 		if ((unsigned int) gm_GameTicks > deadline) {
 			flags = 7;
 		}

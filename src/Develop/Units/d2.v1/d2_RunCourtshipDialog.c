@@ -92,7 +92,7 @@ int d2_RunCourtshipDialog(int entity, int* request)
 		*(unsigned short*) (buf + 0x34) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
 		buf[0x04] = 0x41;
 		buf[0x36] = 2;
-		*(int*) (buf + 0x5c) = q;
+		*(int*) (buf + 0x5c) = p->entity_id.s32;
 		cm_SendCopyEntityData(buf);
 		return 0x10;
 	}

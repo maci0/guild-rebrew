@@ -24,6 +24,7 @@ extern int d2_GetControlValue(int);
 #else
 #define ADDR_665F28 0x665f28
 #endif
+extern float flt_neg_twelfth_pi;
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
 void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
@@ -94,10 +95,10 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[5] = v[5] + 20.0f;
 
 	f = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
-	d1 = (v[0] - *(float*) 0x665f18) / (*(float*) 0x665f20 - *(float*) 0x665f18);
+	d1 = (v[0] - flt_neg_twelfth_pi) / (*(float*) 0x665f20 - flt_neg_twelfth_pi);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
-	z = o->f_2c;
 	c = d3_ActiveCamera;
+	z = o->f_2c;
 	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
 	u = 1.0f - o->f_20;
 	u = (float) sqrt(u) * 0.3f + u * 0.7f;

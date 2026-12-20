@@ -214,11 +214,12 @@ haveSelection:
 					v8 += ACTIVE_SELECTION[1];
 					ACTIVE_TEXT_X = v8;
 					ACTIVE_TEXT_Y = ACTIVE_SELECTION[2];
-					v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 					if (ACTIVE_CURSOR_ID == minusOne) {
+						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_CURSOR_ID = ACTIVE_CREATE((short) v8, (short) v7, ACTIVE_TOOLTIP_IMAGE);
 					}
 					else {
+						v7 = ACTIVE_TEXT_Y - ACTIVE_TOOLTIP_OFFSET;
 						ACTIVE_MOVE(v8, v7, ACTIVE_CURSOR_ID);
 					}
 				}
