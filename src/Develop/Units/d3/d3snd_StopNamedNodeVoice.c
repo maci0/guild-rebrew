@@ -6,7 +6,7 @@ void d3snd_StopNamedNodeVoice(char* s)
 {
 	int p;
 
-	if (strncmp(s, (const char*) 0x623240, 4) == 0) {
+	if (strncmp(s, "sfx_", 4) == 0) {
 		p = *(int*) (s + 0x20c);
 		if (p != 0) {
 			d3snd_StopSourceVoiceSafe(p);

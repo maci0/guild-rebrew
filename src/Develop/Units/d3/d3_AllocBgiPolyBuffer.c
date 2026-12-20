@@ -12,7 +12,7 @@ void d3_AllocBgiPolyBuffer(void* stream, char* object)
 	if (*count > 0 && *(void**) (object + 0x20) == 0) {
 		*(int*) (object + 0x18) = 0;
 		*(int*) (object + 0x1c) = 0;
-		*(void**) (object + 0x20) = m_alloc(0xe0000, (char*) 0x5fc918);
+		*(void**) (object + 0x20) = m_alloc(0xe0000, "d3_io_b:BGIPolyBuffer");
 	}
 }
 #else

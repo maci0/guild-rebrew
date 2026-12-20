@@ -101,11 +101,11 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 		while (*(char**) (tail + 8) != 0) {
 			tail = *(char**) (tail + 8);
 		}
-		node = m_alloc(count * 8 + 12, (const char*) 0x5fcc88);
+		node = m_alloc(count * 8 + 12, "d3_light:rlight_object");
 		*(char**) (tail + 8) = node;
 	}
 	else {
-		*(void**) (*(char**) (light + 0x1e8) + 0x198) = m_alloc(count * 8 + 12, (const char*) 0x5fcc88);
+		*(void**) (*(char**) (light + 0x1e8) + 0x198) = m_alloc(count * 8 + 12, "d3_light:rlight_object");
 		node = *(char**) (*(char**) (light + 0x1e8) + 0x198);
 	}
 	*(int*) node = count;

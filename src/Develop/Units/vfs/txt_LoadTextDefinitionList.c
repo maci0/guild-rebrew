@@ -40,7 +40,7 @@ int txt_LoadTextDefinitionList(const char* path)
 	}
 	stream = fopen(path, str_rt);
 	if (stream == 0) {
-		MessageBoxA(0, (char*) 0x5f8b64, str_Error, 0x30);
+		MessageBoxA(0, "Could not open Textfiledefinition!", str_Error, 0x30);
 		m_FreeTracked(*(void**) &txt_TextBuffer);
 		*(void**) &txt_TextBuffer = 0;
 		return 0;

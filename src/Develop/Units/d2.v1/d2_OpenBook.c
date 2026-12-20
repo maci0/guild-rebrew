@@ -119,6 +119,6 @@ void d2_CloseBook(char* book)
 			d3_SetZEnable(1);
 		}
 		m_FreeTracked(book);
-		sb_PlayVoice((char*) d3snd_BookSampleBank, (char*) 0x624444, 1, 0x3f, 0x7f, 0, 0);
+		sb_PlayVoice((char*) d3snd_BookSampleBank, "Zuklappen_s", 1, 0x3f, 0x7f, 0, 0);
 	}
 }

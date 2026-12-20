@@ -49,11 +49,11 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 	int vertex_or_face_index;
 	int adjacent_face_index;
 
-	points = m_alloc(mesh->vertexCount << 4, (char*) 0x5f9404);
-	normals = m_alloc(mesh->triangleCount << 4, (char*) 0x5f93dc);
+	points = m_alloc(mesh->vertexCount << 4, "d3_anim:CalculateAnimNormals(points)");
+	normals = m_alloc(mesh->triangleCount << 4, "d3_anim:CalculateAnimNormals(normals)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame = anim->frame_data + frame_index * 0xc0;
-		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, (char*) 0x5f93bc);
+		*(int*) (frame + 0xb8) = (int) m_alloc(mesh->vertexCount * 3, "d3_anim:CalculateAnimNormals");
 		if (*(int*) (frame + 0xbc) != 0) {
 			for (vertex_or_face_index = 0; vertex_or_face_index < anim->vertex_count; vertex_or_face_index++) {
 				points[vertex_or_face_index * 4 + 0] = *(float*) (mesh->f_40 + vertex_or_face_index * 0x18) +
@@ -149,7 +149,7 @@ void d3_BuildMorphFrameNormals(D3_ANIM* anim, D3_MESH* mesh)
 	}
 	m_FreeTracked(normals);
 	m_FreeTracked(points);
-	frame_bounds = m_alloc(anim->frame_count << 5, (char*) 0x5f9390);
+	frame_bounds = m_alloc(anim->frame_count << 5, "d3_anim:CalculateAnimNormals(bbox_points)");
 	for (frame_index = 0; frame_index < anim->frame_count; frame_index++) {
 		frame_bounds[frame_index * 8 + 0] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x3c);
 		frame_bounds[frame_index * 8 + 1] = *(float*) (anim->frame_data + frame_index * 0xc0 + 0x40);

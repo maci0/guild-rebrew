@@ -21,7 +21,7 @@ int gfx_CreateSurface(void)
 	int pfsize;
 	*(int*) (buf + 12) = 0;
 	*(int*) (buf + 16) = 0;
-	surf = (int*) (*(FnAlloc) 0xfffa9710)(64, (char*) 0x5fec90);
+	surf = (int*) (*(FnAlloc) 0xfffa9710)(64, "gfx:gfx_CreateSurface:s");
 	if (surf == 0) {
 		return 0;
 	}
@@ -40,7 +40,7 @@ int gfx_CreateSurface(void)
 			tmp = (*(unsigned char*) (surf + 5) >> 3) * surf[1];
 			surf[3] = tmp;
 			i = surf[2] * tmp;
-			surf[7] = (int) (*(FnAlloc) 0xfffa9710)(i, (char*) 0x5fec70);
+			surf[7] = (int) (*(FnAlloc) 0xfffa9710)(i, "gfx:gfx_CreateSurface:s->data");
 		}
 		else if (surf[14] != 0 && surf[8] != 0) {
 			*(int*) (buf + 136) = 124;
@@ -99,10 +99,10 @@ int gfx_CreateSurface(void)
 			tmp = ((FnCreate) (*(int***) tmp)[6])(tmp, (int*) (buf + 12), (int*) buf, 0);
 			*(int*) 0x63120c = tmp;
 			if (tmp != 0) {
-				(*(FnLog) 0xfffa01e0)((char*) 0x5fec10, 1087, (char*) 0x5fec30);
+				(*(FnLog) 0xfffa01e0)("D:\\develop\\Units\\d2.v1\\GFX.C", 1087, "dd_DD->lpVtbl->CreateSurface( dd_DD, &ddsd, &dd_DDSOne, NULL )");
 			}
 			tmp = *(int*) buf;
-			(*(FnRelease) 0xfffa5e50)(tmp, (char*) 0x5febfc, 0);
+			(*(FnRelease) 0xfffa5e50)(tmp, "gfx_CreateSurface", 0);
 			surf[8] = *(int*) buf;
 			tmp = surf[8];
 			((FnQuery) (*(int***) tmp)[29])(tmp, 8, (int*) (buf + 4));

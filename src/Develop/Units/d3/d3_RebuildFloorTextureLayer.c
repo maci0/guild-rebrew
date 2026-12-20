@@ -117,7 +117,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
 		else {
-			sprintf(msg, (char*) 0x5fbc90, path);
+			sprintf(msg, "Could not open HeightMap-File %s or HeightMap has wrong size!!!", path);
 		}
 	}
 	floor_patch[2] = (*floor_patch * *floor_patch - 1) | (*floor_patch - 1);
@@ -145,7 +145,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 				vfs_LoadBmpBuffer(path, dst, 0, 5);
 			}
 			else {
-				sprintf(msg, (char*) 0x5fbc44, path);
+				sprintf(msg, "Could not open WaterMap-File %s or WaterMap has wrong size!!!", path);
 			}
 		}
 		((D3_FLOOR_GOLD*) raw)->waterRegionCount = floorSpec->water_record_count.u8;
@@ -178,7 +178,7 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 			vfs_LoadBmpBuffer(path, dst, 0, 5);
 		}
 		else {
-			sprintf(msg, (char*) 0x5fbbc8, path);
+			sprintf(msg, "Could not open Texture-Information-File %s or Texture-Information has wrong size!!!", path);
 		}
 	}
 

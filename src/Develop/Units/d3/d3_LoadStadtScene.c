@@ -11,7 +11,7 @@ char d3_LoadStadtScene(int name)
 {
 	char buf[256];
 
-	sprintf(buf, (char*) 0x622ed4, name);
+	sprintf(buf, "scenes/*stadt_%s.ed3", name);
 	if (d3_LoadSceneStream(buf, 0, 0) == 0) {
 		return 0;
 	}

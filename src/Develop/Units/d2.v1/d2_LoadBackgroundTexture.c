@@ -29,7 +29,7 @@ void d2_LoadBackgroundTexture(char* name, int index)
 		loaded = d3_CreateSceneResource(name, 1);
 		((GOLD_GUI_WINDOW*) win)->background_texture = loaded;
 		if (loaded == 0) {
-			sprintf(text, (char*) 0x5fe90c);
+			sprintf(text, "d2_SetBackgroundTexture(): Could not open %s.BMP name");
 			ReportClientMessage(text);
 		}
 		*(int*) (win + 0x394) = 0x3f000000;

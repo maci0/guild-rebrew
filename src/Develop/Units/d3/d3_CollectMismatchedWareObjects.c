@@ -12,7 +12,7 @@ char d3_CollectMismatchedWareObjects(char* s, int b)
 	int inner;
 
 	inner = *(int*) (b + 0x16c);
-	if (strncmp(s, (const char*) 0x60d128, 5) == 0) {
+	if (strncmp(s, "WARE_", 5) == 0) {
 		rec = *(char**) (s + 0x200);
 		w = *(unsigned short*) inner;
 		if (*(int*) (rec + 0xa) != w) {

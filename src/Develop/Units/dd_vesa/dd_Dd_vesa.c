@@ -321,7 +321,7 @@ void dd_ReleaseDisplayResources(void)
 			d3d_LastResult =
 				((int(__stdcall*)(void*, void*, int))(*(void***) object)[20])(object, *(void**) 0x1463574, 8);
 			if (d3d_LastResult != 0) {
-				d3d_LogResultError((char*) 0x5f65e0, 0x1d9, (char*) 0x5f6608);
+				d3d_LogResultError("D:\\develop\\Units\\dd_vesa\\Dd_vesa.c", 0x1d9, "dd_DD->lpVtbl->SetCooperativeLevel(dd_DD, dd_Window, DDSCL_NORMAL)");
 			}
 			object = *(void**) 0x631204;
 			dd_ComResult = ((int(__stdcall*)(void*))(*(void***) object)[2])(object);
@@ -930,9 +930,9 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 			if (prompted) {
 				need_prompt = 0;
 			}
-			key = io_OpenRegistryKey((char*) 0x5f66b4, 1);
+			key = io_OpenRegistryKey("dd_vesa", 1);
 			if (key != -1) {
-				if (io_ReadRegistryString((HKEY) key, (char*) 0x5f6688, buffer)) {
+				if (io_ReadRegistryString((HKEY) key, "dd_Guid", buffer)) {
 					if (strcmp("00000000-0000-0000-0000000000000000", buffer) == 0) {
 						selected = 0;
 						need_prompt = 0;
@@ -959,7 +959,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 		selected = dd_Drivers[0].guid;
 	}
 	if (DirectDrawCreate(selected, (IDirectDraw**) 0x631200, 0) != 0) {
-		ReportClientMessage((char*) 0x5f6850);
+		ReportClientMessage("Unable to create DirectDraw-Object");
 		return 0;
 	}
 	object = *(void**) 0x631200;
@@ -967,7 +967,7 @@ char dd_SelectDirectDrawDriver(int mode, int dialog_argument, HWND owner, int di
 		*(void***) object
 	)[0])(object, &IID_IDirectDraw4, (void**) 0x631204);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError((char*) 0x5f65e0, 0x431, (char*) 0x5f6808);
+		d3d_LogResultError("D:\\develop\\Units\\dd_vesa\\Dd_vesa.c", 0x431, "dd_DDBase->lpVtbl->QueryInterface(dd_DDBase, &IID_IDirectDraw4, &dd_DD)");
 	}
 	if (d3d_LastResult == 0) {
 		return 1;
@@ -1770,7 +1770,7 @@ char dd_SetSurfaceStringTag(void* surface, char* text, unsigned char tag)
 		*(void***) surface
 	)[40])(surface, &key, text, strlen(text) + 1, 0);
 	if (d3d_LastResult != 0) {
-		d3d_LogResultError((char*) 0x5f65e0, 0xa31, (char*) 0x5f6cf0);
+		d3d_LogResultError("D:\\develop\\Units\\dd_vesa\\Dd_vesa.c", 0xa31, "surf->lpVtbl->SetPrivateData(surf, &userdata, (void *)data, strlen(data) + 1, 0)");
 	}
 	return d3d_LastResult == 0;
 }

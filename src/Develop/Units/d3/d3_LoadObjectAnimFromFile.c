@@ -24,9 +24,9 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 	if (*(char**) (object + 0x1d0)) {
 		d3_FreeObjectAnimation(object);
 	}
-	p = d3_AppendVfsAssetPath(path, (char*) 0x5fc270);
+	p = d3_AppendVfsAssetPath(path, ".oam");
 	if ((p && *(int*) (object + 0x218) == 4) || *(int*) (object + 0x218) == 3) {
-		h = vfs_Tfopen(p, (char*) 0x5f1084, *(void**) 0x6333fc);
+		h = vfs_Tfopen(p, "rb", *(void**) 0x6333fc);
 		vfs_ReadDword(h, &hdr);
 		if (hdr == 0x3a610001) {
 			r = m_alloc(0x44, "d3_io:ObjAnim");
@@ -37,7 +37,7 @@ char* d3_LoadObjectAnimFromFile(char* path, char* object, int flag)
 				((((unsigned char*) r)[0x34] ^ ((unsigned char) flag << 1)) & 2) ^ ((unsigned char*) r)[0x34];
 			n = bio_rd_array_quick(h, 0x58, (void**) (r + 0x40));
 			if (n != *(int*) r) {
-				ReportClientMessage((char*) 0x5fc220);
+				ReportClientMessage("d3_LoadObjectAnim: Wrong number of KeyFrames in saved array!");
 			}
 			*(int*) (*(char**) (r + 0x40) + (*(int*) r - 1) * 0x58) =
 				*(int*) (*(char**) (r + 0x40) + (*(int*) r - 2) * 0x58);

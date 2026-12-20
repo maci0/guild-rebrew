@@ -78,7 +78,7 @@ char* d3_CreateMorphTransition(
 		(target_mesh == 0 && (target_attachment_animation == 0 || target_frame == 0)) || transition_ticks <= 1) {
 		return 0;
 	}
-	animation = m_alloc(0x16c, (char*) 0x5f9378);
+	animation = m_alloc(0x16c, "d3_anim:CreateMorphAnim");
 	((D3_ANIM*) animation)->vertex_count = *(int*) (source_mesh + 0x44);
 	((D3_ANIM*) animation)->frame_count = 2;
 	name_cursor_or_delta_buffer = name;
@@ -88,7 +88,7 @@ char* d3_CreateMorphTransition(
 		name_cursor_or_delta_buffer++;
 	} while (copied_character != 0);
 
-	((D3_ANIM*) animation)->frame_data = m_alloc(((D3_ANIM*) animation)->frame_count * 0xc0, (char*) 0x5f9358);
+	((D3_ANIM*) animation)->frame_data = m_alloc(((D3_ANIM*) animation)->frame_count * 0xc0, "d3_anim:CreateMorphAnimFrame");
 	*(int*) ((D3_ANIM*) animation)->frame_data = 0;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 4) = transition_ticks * 3;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0x20) = *(int*) (source_frame + 0x20);
@@ -99,17 +99,17 @@ char* d3_CreateMorphTransition(
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0x34) = *(int*) (source_frame + 0x34);
 	if (*(int*) (source_frame + 0xbc) != 0) {
 		*(char**) (((D3_ANIM*) animation)->frame_data + 0xbc) =
-			m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, (char*) 0x5f9338);
+			m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, "d3_anim:CreateMorphAnimPoints0");
 		copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0xbc);
 		copy_src = *(char**) (source_frame + 0xbc);
 		copy_len = ((D3_ANIM*) animation)->vertex_count * 0xc;
 		memcpy(copy_dst, copy_src, copy_len);
 		*(char**) (((D3_ANIM*) animation)->frame_data + 0x17c) =
-			m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, (char*) 0x5f9318);
+			m_alloc(((D3_ANIM*) animation)->vertex_count * 0xc, "d3_anim:CreateMorphAnimPoints1");
 	}
 	if (*(int*) (source_frame + 0xb4) != 0) {
 		*(char**) (((D3_ANIM*) animation)->frame_data + 0xb4) =
-			m_alloc(((D3_ANIM*) animation)->vertex_count * 3, (char*) 0x5f92f8);
+			m_alloc(((D3_ANIM*) animation)->vertex_count * 3, "d3_anim:CreateMorphAnimWPoints0");
 		copy_dst = *(char**) (((D3_ANIM*) animation)->frame_data + 0xb4);
 		copy_src = *(char**) (source_frame + 0xb4);
 		copy_len = ((D3_ANIM*) animation)->vertex_count * 3;
@@ -121,7 +121,7 @@ char* d3_CreateMorphTransition(
 		*(int*) (((D3_ANIM*) animation)->frame_data + 0x18) = *(int*) (source_frame + 0x18);
 		*(int*) (((D3_ANIM*) animation)->frame_data + 0x1c) = *(int*) (source_frame + 0x1c);
 		*(char**) (((D3_ANIM*) animation)->frame_data + 0x174) =
-			m_alloc(((D3_ANIM*) animation)->vertex_count * 3, (char*) 0x5f92d8);
+			m_alloc(((D3_ANIM*) animation)->vertex_count * 3, "d3_anim:CreateMorphAnimWPoints1");
 	}
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0xc0) = transition_ticks;
 	*(int*) (((D3_ANIM*) animation)->frame_data + 0xc4) = transition_ticks * 3;
@@ -200,7 +200,7 @@ char* d3_CreateMorphTransition(
 			}
 		}
 		if (*(int*) (source_frame + 0xb4) != 0) {
-			name_cursor_or_delta_buffer = m_alloc(((D3_ANIM*) animation)->vertex_count << 4, (char*) 0x5f92b4);
+			name_cursor_or_delta_buffer = m_alloc(((D3_ANIM*) animation)->vertex_count << 4, "d3_anim:CreateMorph(TempWPoints)");
 			minx = 1e10f;
 			miny = 1e10f;
 			minz = 1e10f;

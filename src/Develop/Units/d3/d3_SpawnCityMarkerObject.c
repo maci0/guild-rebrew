@@ -31,8 +31,8 @@ void d3_ApplyObjectAnimation(Obj*, char*, int);
 #if defined(REBREW_GOLD)
 char d3_UpdateObjectLighting(char*);
 #define MARKER_FORMAT str_dummy_s
-#define MARKER_MODEL ((char*) 0x6251c4)
-#define MARKER_ANIMATION ((char*) 0x6251a4)
+#define MARKER_MODEL "sp_STADTPUNKT_K"
+#define MARKER_ANIMATION "sonstiges\\STADTPUNKT_ANM_K.baf"
 #else
 #define MARKER_FORMAT "dummy_%s"
 #define MARKER_MODEL "sp_STADTPUNKT_K"
