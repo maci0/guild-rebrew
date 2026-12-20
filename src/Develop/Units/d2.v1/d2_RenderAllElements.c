@@ -22,6 +22,8 @@ typedef struct {
 extern int tp_d2_SelectedControl;
 extern int d2_RenderedFrameCounter;
 extern int d2_TooltipTargetElemId;
+extern void* d2_TooltipTargetElement;
+extern void** d2_ZOrderStack;
 
 void d2_SetClipRect(int left, int top, int right, int bottom);
 void d2_DrawShapeFrame(int x, int y, int surf, char* font, unsigned char c);
@@ -97,16 +99,16 @@ void d2_RenderAllElements(int clearAll)
 	(void) clearAll;
 	i = 0;
 	d2_TooltipTargetElemId = 0;
-	*(int*) 0x6ed9bc = 0;
+	d2_TooltipTargetElement = 0;
 	d2_UpdateAnimations();
-	if (!**(char***) 0x6ed964) {
+	if (!*(char**) d2_ZOrderStack) {
 		goto done_loop;
 	}
 	while (1) {
 		if (i >= 0x2fe) {
 			goto done_loop;
 		}
-		ent = (*(char***) 0x6ed964)[i];
+		ent = ((char**) d2_ZOrderStack)[i];
 		dx = ((D2_CONTROL_VIEW_GOLD*) ent)->x;
 		dy = ((D2_CONTROL_VIEW_GOLD*) ent)->y;
 		if ((!((D2_CONTROL_VIEW_GOLD*) ent)->f_40.s32 || !*(int*) (((D2_CONTROL_VIEW_GOLD*) ent)->f_40.p + 0x198)) &&
@@ -141,12 +143,12 @@ void d2_RenderAllElements(int clearAll)
 				}
 				child = ((D2_CONTROL_VIEW_GOLD*) e2)->parent.p;
 			}
-			if (*(int*) 0x6ed9bc && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != d2_TooltipTargetElemId ||
-									 !*(int*) (*(char**) 0x6ed9bc + 0x30))) {
+			if (d2_TooltipTargetElement && (((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32 != d2_TooltipTargetElemId ||
+									 !*(int*) (((char*) d2_TooltipTargetElement) + 0x30))) {
 				d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-				d2_DrawElementTooltip(*(char**) 0x6ed9bc);
+				d2_DrawElementTooltip(((char*) d2_TooltipTargetElement));
 				d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
-				*(int*) 0x6ed9bc = 0;
+				d2_TooltipTargetElement = 0;
 			}
 			d2_SetClipRect(left, top, right, bottom);
 			surf = d2_ScreenSurface;
@@ -383,7 +385,7 @@ void d2_RenderAllElements(int clearAll)
 				if (ent[0xbc]) {
 					if ((char*) d2_Controls + d2_CurrentElementId * 0x2ec == ent && !tp_d2_SelectedControl &&
 						!(((D2_CONTROL_VIEW_GOLD*) ent)->flags & 0x40) && !((D2_CONTROL_VIEW_GOLD*) ent)->hidden) {
-						*(int*) 0x6ed9bc = (int) ent;
+						d2_TooltipTargetElement = ent;
 						d2_TooltipTargetElemId = ((D2_CONTROL_VIEW_GOLD*) ent)->parent.s32;
 					}
 				}
@@ -499,16 +501,16 @@ void d2_RenderAllElements(int clearAll)
 		}
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
 		i++;
-		if (!(*(char***) 0x6ed964)[i]) {
+		if (!((char**) d2_ZOrderStack)[i]) {
 			break;
 		}
 	}
 done_loop:
-	if (*(int*) 0x6ed9bc) {
+	if (d2_TooltipTargetElement) {
 		d2_SetClipRect(0, 0, d2_ViewportWidth, d2_ScreenHeight);
-		d2_DrawElementTooltip(*(char**) 0x6ed9bc);
+		d2_DrawElementTooltip(((char*) d2_TooltipTargetElement));
 		d2_TooltipTargetElemId = 0;
-		*(int*) 0x6ed9bc = 0;
+		d2_TooltipTargetElement = 0;
 	}
 	if (tp_d2_SelectedControl && *(signed char*) (tp_d2_SelectedControl + 0x28) < 0 &&
 		*(int*) (tp_d2_SelectedControl + 0x12c) != -1 &&

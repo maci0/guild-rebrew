@@ -22,13 +22,14 @@ int gm_FindHeadIconIndex(char* name);
 int main_RunFrameLoop(int handler_fn, int flags);
 
 #if defined(REBREW_GOLD)
+extern float d2_UiCenterScale;
 char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* matchName);
 #define d3_FindSceneObject d3_FindSceneObjectGold
 #define d2_CreateElement d2_CreateElementAt
 #define d2_DestroyElement d2_DestroyGuiElement
 #define evt_CallScriptFunction ((void (*)(void*, int, ...)) 0x429ab0)
 #define d2_Controls (*(char**) 0xf8f080)
-#define d2_UiScale (*(float*) 0x5fe708)
+#define d2_UiScale d2_UiCenterScale
 #define io_RightButtonReleased (*(int*) 0x14673a0)
 #define io_LastKeyScancode (*(char*) 0x1468410)
 #define d2_CurrentElementId (*(int*) 0x5fe710)
@@ -36,7 +37,7 @@ char* d3_FindSceneObjectGold(char* rootObj, int flags, char* matchPtr, char* mat
 #define d2_DialogCloseRequested (*(int*) 0x6f22a0)
 #define d2_PlayerHeadIcon (*(int*) 0x75e628)
 #define d2_PlayerGender (*(char*) 0x75e5a8)
-#define str_empty ((char*) 0x631090)
+#define str_empty ""
 #define MODEL_CONTROL_VALUE(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].value_04c)
 #define MODEL_CONTROL_FLAGS(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].flags_1c0)
 #define MODEL_SELECTION_NAME ((char*) 0x75e5f5)

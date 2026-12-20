@@ -1,6 +1,7 @@
 extern int d2_ClipBottom;
 extern int d2_ResourceCount;
 extern int d2_SuppressTextOutput;
+extern char* d2_FileObjTable;
 
 /* ADDRESS: GOLD 0x0046f190 */
 int d2_RenderWrappedText(void)
@@ -113,7 +114,7 @@ int d2_RenderWrappedText(void)
 		dst[p] = 0;
 		cur = 0;
 		for (q = 0; dst[q]; q++) {
-			cur += (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, dst + q);
+			cur += (*(int(__cdecl*)(int, char*)) 0x45b870)((int) d2_FileObjTable, dst + q);
 		}
 		if (!(idx * 96 + cur <= avail)) {
 			cur = avail;
@@ -141,14 +142,14 @@ int d2_RenderWrappedText(void)
 			if (flags & 8) {
 				cur = 0;
 				for (q = 0; cp[q]; q++) {
-					cur += (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, cp + q);
+					cur += (*(int(__cdecl*)(int, char*)) 0x45b870)((int) d2_FileObjTable, cp + q);
 				}
 				dx = x + (w - cur) / 2;
 			}
 			else if (flags & 0x10) {
 				cur = 0;
 				for (q = 0; cp[q]; q++) {
-					cur += (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, cp + q);
+					cur += (*(int(__cdecl*)(int, char*)) 0x45b870)((int) d2_FileObjTable, cp + q);
 				}
 				dx = x + w - cur;
 			}
@@ -156,7 +157,7 @@ int d2_RenderWrappedText(void)
 				if (cp[q] == 0x7e) {
 					cp[q] = 0x2d;
 				}
-				gw = (*(int(__cdecl*)(int, char*)) 0x45b870)(*(int*) 0x6ed918, cp + q);
+				gw = (*(int(__cdecl*)(int, char*)) 0x45b870)((int) d2_FileObjTable, cp + q);
 				adv = gw;
 				if (gw) {
 					adv += *(short*) ((char*) gw + 0x1a) + d2_ResourceCount;

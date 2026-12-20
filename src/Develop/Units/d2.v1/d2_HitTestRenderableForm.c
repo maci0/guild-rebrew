@@ -38,7 +38,7 @@ extern Win_1015f40 d2_Windows[0x60];
 #define HIT_PICK_Y(y) ((float) (y) + 5.0f)
 #define HIT_PX (*(int*) 0xfa5f08)
 #define HIT_PY (*(int*) 0xfa5f0c)
-#define HIT_RESULT (*(int*) 0x5fe72c)
+#define HIT_RESULT d2_HitWindowResult
 #else
 #define HIT_FORM_STRIDE 0x2bc
 #define HIT_NAME_OFFSET 0x1c
@@ -64,6 +64,10 @@ extern Win_1015f40 d2_Windows[0x60];
 #define HIT_FORM_BEGIN 0x10382d8
 #define HIT_FORM_END 0x1040618
 #endif
+#endif
+
+#if defined(REBREW_GOLD)
+extern int d2_HitWindowResult;
 #endif
 
 /* ADDRESS: GOLDTL 0x0046acf0 */

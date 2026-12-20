@@ -62,10 +62,10 @@ void d2_BuildItemList(void*, int, int, int);
 #define WECHSEL_VISIBLE d2_ApplyElementEnabled
 #define WECHSEL_CLEAR d2_ResetSelectedControl
 #define WECHSEL_VALUE d2_SetElementValue
-#define WECHSEL_X(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].x)
-#define WECHSEL_Y(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].y)
-#define WECHSEL_HEIGHT(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].height)
-#define WECHSEL_FONT(id) ((*(D2_CONTROL_GOLD**) 0xf8f080)[id].font)
+#define WECHSEL_X(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].x)
+#define WECHSEL_Y(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].y)
+#define WECHSEL_HEIGHT(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].height)
+#define WECHSEL_FONT(id) (((D2_CONTROL_GOLD*) d2_Controls)[id].font)
 #define WECHSEL_WINDOW_X (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->x)
 #define WECHSEL_WINDOW_Y (((GOLD_GUI_WINDOW*) d2_CurrentWindow)->y)
 #define WECHSEL_MARGIN(n) (((GOLD_GUI_WINDOW*) 0xf8f120)[i].margin[n])
