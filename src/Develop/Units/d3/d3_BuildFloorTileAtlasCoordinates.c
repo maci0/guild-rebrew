@@ -61,14 +61,14 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 	out = output + 32;
 
 	for (record = 0; record < 63; ++record) {
-		x1 = (float) rand() * *(float*) 0x5eb8f8;
-		y1 = (float) rand() * *(float*) 0x5eb8f8;
-		scale1 = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
+		x1 = (float) rand() * 3.051851e-05f;
+		y1 = (float) rand() * 3.051851e-05f;
+		scale1 = (float) rand() * 1.01728365e-05f + 0.9f;
 
 		angle1[0] = 0.0f;
 		prod1 = (float) rand() * *(float*) d3_TwoPi;
 		angle1[1] = 0.0f;
-		angle1[2] = prod1 * *(float*) 0x5eb8f8;
+		angle1[2] = prod1 * 3.051851e-05f;
 
 		d3_BuildEulerRotationMatrix(angle1, matrix);
 
@@ -91,14 +91,14 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[-4] = sum1 * scale1 + x1;
 		out[-3] = sum2 * scale1 + y1;
 
-		x2 = (float) rand() * *(float*) 0x5eb8f8;
-		y2 = (float) rand() * *(float*) 0x5eb8f8;
-		scale2 = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
+		x2 = (float) rand() * 3.051851e-05f;
+		y2 = (float) rand() * 3.051851e-05f;
+		scale2 = (float) rand() * 1.01728365e-05f + 0.9f;
 
 		angle2[0] = 0.0f;
 		prod1 = (float) rand() * *(float*) d3_TwoPi;
 		angle2[1] = 0.0f;
-		angle2[2] = prod1 * *(float*) 0x5eb8f8;
+		angle2[2] = prod1 * 3.051851e-05f;
 
 		d3_BuildEulerRotationMatrix(angle2, matrix);
 
@@ -125,14 +125,14 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[2] = sum1 * scale2 + x2;
 		out[3] = sum2 * scale2 + y2;
 
-		x3 = (float) rand() * *(float*) 0x5eb8f8;
-		y3 = (float) rand() * *(float*) 0x5eb8f8;
-		scale3 = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
+		x3 = (float) rand() * 3.051851e-05f;
+		y3 = (float) rand() * 3.051851e-05f;
+		scale3 = (float) rand() * 1.01728365e-05f + 0.9f;
 
 		angle3[0] = 0.0f;
 		prod1 = (float) rand() * *(float*) d3_TwoPi;
 		angle3[1] = 0.0f;
-		angle3[2] = prod1 * *(float*) 0x5eb8f8;
+		angle3[2] = prod1 * 3.051851e-05f;
 
 		d3_BuildEulerRotationMatrix(angle3, matrix);
 
@@ -153,14 +153,14 @@ void d3_BuildFloorTileAtlasCoordinates(float* output)
 		out[8] = sum1 * scale3 + x3;
 		out[9] = sum2 * scale3 + y3;
 
-		x4 = (float) rand() * *(float*) 0x5eb8f8;
-		y4 = (float) rand() * *(float*) 0x5eb8f8;
-		scale4 = (float) rand() * *(float*) 0x5ebad0 + *(float*) 0x5ebacc;
+		x4 = (float) rand() * 3.051851e-05f;
+		y4 = (float) rand() * 3.051851e-05f;
+		scale4 = (float) rand() * 1.01728365e-05f + 0.9f;
 
 		angle4[0] = 0.0f;
 		angle4[1] = 0.0f;
 		prod1 = (float) rand() * *(float*) d3_TwoPi;
-		angle4[2] = prod1 * *(float*) 0x5eb8f8;
+		angle4[2] = prod1 * 3.051851e-05f;
 
 		d3_BuildEulerRotationMatrix(angle4, matrix);
 

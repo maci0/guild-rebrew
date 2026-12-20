@@ -52,10 +52,10 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 	d3_VisitSceneObjectsUntilStopped(*(char**) &d3_ActiveScene, 0, 0xe, d3_CollectFloorLightCallback, context);
 	light = context[1];
 	if (light != 0) {
-		strength = *(float*) (light + 0x94) * *(float*) 0x5eb7ac;
-		self->lightRed = *(float*) (light + 0x5c) * *(float*) 0x5eba6c;
-		self->lightGreen = *(float*) (light + 0x60) * *(float*) 0x5eba6c;
-		self->lightBlue = *(float*) (light + 0x64) * *(float*) 0x5eba6c;
+		strength = *(float*) (light + 0x94) * 0.5f;
+		self->lightRed = *(float*) (light + 0x5c) * 0.003921569f;
+		self->lightGreen = *(float*) (light + 0x60) * 0.003921569f;
+		self->lightBlue = *(float*) (light + 0x64) * 0.003921569f;
 		d3_TransformDirection(light, d3_UnitAxisVectors, direction);
 		gradient = self->negativeCellStep;
 		gradient *= self->heightUnitScale.f32;
@@ -64,7 +64,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 		heights = self->heightMap.up;
 		vertical = self->negativeCellStep;
 		vertical *= self->horizontalCellSize.f32;
-		vertical *= *(float*) 0x5ebae0;
+		vertical *= (-4.0f);
 		horizontal = self->heightUnitScale.f32;
 		horizontal *= self->horizontalCellSize.f32;
 		horizontal += horizontal;
@@ -86,7 +86,7 @@ void d3_RebuildFloorLightMask(D3_FLOOR_GOLD* self)
 				dot = (direction[2] * (inverse_length * slope_y) + direction[1] * normal_y) + direction[0] * normal_x;
 				if (dot < 0.0f) {
 					channel_ptr = &channel_int;
-					channel_index = (int) (dot * *(double*) 0x5ebad8);
+					channel_index = (int) (dot * (-1023.0));
 					channel = strength * d3_FloorLightFalloffTable[-channel_index];
 					*channel_ptr = (int) channel;
 					channel_u = *channel_ptr;

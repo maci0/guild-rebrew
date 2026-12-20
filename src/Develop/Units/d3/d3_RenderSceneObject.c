@@ -169,7 +169,7 @@ int d3_RenderSceneObject(void)
 				f1 = *(float*) (*(int*) (cur + 8) + 8);
 			}
 			f2 = *(float*) 0x631020;
-			f2 *= *(float*) 0x5eba98;
+			f2 *= 16777216.0f;
 			f2 *= f1;
 			f2 *= 3.0f;
 			*(float*) &f3 = f2;

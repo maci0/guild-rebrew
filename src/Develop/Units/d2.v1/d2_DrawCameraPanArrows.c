@@ -91,7 +91,7 @@ void d2_DrawCameraPanArrows(void)
 	if (c == 2) {
 		d2_DrawShapeFrame(
 			HALF_H - 0x14,
-			(*(float*) 0x5fe708 * *(float*) 0x5edc50 - *(float*) 0x5eb81c),
+			(*(float*) 0x5fe708 * 525.0f - 30.0f),
 			d2_ScreenSurface,
 			rec,
 			0
@@ -100,7 +100,7 @@ void d2_DrawCameraPanArrows(void)
 	else if (c == 1) {
 		d2_DrawShapeFrame(
 			HALF_H - 0x14,
-			(*(float*) 0x5fe708 * *(float*) 0x5edc50 - *(float*) 0x5eb81c),
+			(*(float*) 0x5fe708 * 525.0f - 30.0f),
 			d2_ScreenSurface,
 			rec,
 			c
@@ -119,10 +119,10 @@ void d2_DrawCameraPanArrows(void)
 		d2_DrawShapeFrame(d2_ViewportWidth - 0x28, HALF_W + 0x14, d2_ScreenSurface, rec, 5);
 	}
 	if (d == 2) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), d2_ScreenSurface, rec, 6);
+		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * 75.0f), d2_ScreenSurface, rec, 6);
 	}
 	else if (d == 1) {
-		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * *(float*) 0x5eb7fc), d2_ScreenSurface, rec, 7);
+		d2_DrawShapeFrame(HALF_H - 0x14, (*(float*) 0x5fe708 * 75.0f), d2_ScreenSurface, rec, 7);
 	}
 }
 #else

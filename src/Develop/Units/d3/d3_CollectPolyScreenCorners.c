@@ -301,11 +301,11 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	d[1] = -(screenY - *(float*) 0xfe7604);
 	d[2] = *(float*) 0xfc5348;
 
-	if (!(*(double*) 0x5ebb38 < fabs((nz * d[2] + ny * d[1]) + nx * d[0]))) {
+	if (!(1.0000000116860974e-07 < fabs((nz * d[2] + ny * d[1]) + nx * d[0]))) {
 		return 0;
 	}
 
-	distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * *(float*) 0x5eb788) /
+	distance = (((nz * p[2] + ny * p[1]) + nx * p[0]) + ((nz + ny) + nx) * 0.0f) /
 			   ((nz * d[2] + ny * d[1]) + nx * d[0]);
 
 	inter[0] = distance * d[0];
@@ -321,7 +321,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 	c[1] = c[1] + by * ex;
 	c[2] = c[2] + bz * ex;
 
-	coefficientA = ((c[2] / az + c[1] / ay) + c[0] / ax) * *(float*) 0x5eb948;
+	coefficientA = ((c[2] / az + c[1] / ay) + c[0] / ax) * 0.33333334f;
 
 	if (coefficientA + coefficientB > 1.0) {
 		p[0] = ((float*) corners.topLeftVertex)[remaining * 4];
@@ -340,11 +340,11 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		crossXY4 = b[0] * a[1];
 		n[2] = crossXY3 - crossXY4;
 
-		if (!(fabs((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]) > *(double*) 0x5ebb38)) {
+		if (!(fabs((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]) > 1.0000000116860974e-07)) {
 			return 0;
 		}
 
-		distance2 = (((n[2] * p[2] + n[1] * p[1]) + n[0] * p[0]) + ((n[2] + n[1]) + n[0]) * *(float*) 0x5eb788) /
+		distance2 = (((n[2] * p[2] + n[1] * p[1]) + n[0] * p[0]) + ((n[2] + n[1]) + n[0]) * 0.0f) /
 					((n[2] * d[2] + n[1] * d[1]) + n[0] * d[0]);
 
 		inter[0] = distance2 * d[0];
@@ -360,7 +360,7 @@ char d3_PickTextureCoordinates(float screenX, float screenY, char* node, int tex
 		c[1] = c[1] + b[1] * ex;
 		c[2] = c[2] + b[2] * ex;
 
-		coefficientA = ((c[2] / a[2] + c[1] / a[1]) + c[0] / a[0]) * *(float*) 0x5eb948;
+		coefficientA = ((c[2] / a[2] + c[1] / a[1]) + c[0] / a[0]) * 0.33333334f;
 
 		if (!(coefficientA >= 0.0f && coefficientA <= 1.0f && coefficientB >= 0.0f && coefficientB <= 1.0f)) {
 			return 0;

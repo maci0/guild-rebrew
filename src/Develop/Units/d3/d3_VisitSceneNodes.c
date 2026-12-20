@@ -89,12 +89,12 @@ void d3_ProjectObjectVertices(char* object)
 				if (*(volatile float*) 0xfc294c > *(float*) 0xfc5330) {
 					fog = (sqrt(*(volatile float*) 0xfc294c) - *(float*) 0xfc300c) * *(float*) 0xfc2948;
 					if (255.0 < fog) {
-						fog = *(double*) 0x5eb978;
+						fog = 255.0;
 					}
-					fog = *(double*) 0x5eb978 - fog;
+					fog = 255.0 - fog;
 				}
 				else {
-					fog = *(double*) 0x5eb978;
+					fog = 255.0;
 				}
 				*(unsigned char*) (vertex + 0x4f) = (int) fog;
 			}

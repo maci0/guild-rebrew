@@ -14,8 +14,8 @@ int d3_FindTextureVariant(int, int);
 #if defined(REBREW_GOLD)
 #define d3_TextureFramePeriodByRate ((unsigned int*) 0x5ebc60)
 #define dbl_2_4 2.4
-#define dbl_2_5 (*(double*) 0x5ebaf8)
-#define dbl_2_6 (*(double*) 0x5ebae8)
+#define dbl_2_5 (2.5)
+#define dbl_2_6 (2.6)
 #define d3_FindTextureVariant(index, frame) ((int) d3_FindTextureFrame((index), (char) (frame)))
 #define FLOOR_TEXTURE_FRAME_COUNT 0x70
 #define FLOOR_TEXTURE_FRAME_RATE 0x72

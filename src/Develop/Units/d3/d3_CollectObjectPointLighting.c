@@ -60,12 +60,12 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 				continue;
 			}
 			index_ptr = (char*) &index;
-			scaled = dot * *(float*) 0x5ebb64;
+			scaled = dot * (-1023.0f);
 			vertex[0x4c] |= 0x80;
 			*(int*) index_ptr = scaled;
 			factor = 1.0f / (distance_squared * attenuation);
 			factor *= strength;
-			factor *= *(float*) 0x5ebb68;
+			factor *= 10.0f;
 			factor *= ((float*) 0xfb9940)[index];
 			++count;
 			*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
@@ -85,7 +85,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 				vertex[0x4c] |= 0x80;
 				factor = 1.0f / (distance_squared * attenuation);
 				factor *= strength;
-				factor *= *(float*) 0x5ebb68;
+				factor *= 10.0f;
 				++count;
 				*(float*) (vertex + 0x30) = factor * *(float*) (light + 0x5c);
 				*(float*) (vertex + 0x34) = factor * *(float*) (light + 0x60);
@@ -127,8 +127,8 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 		if (blue > maximum) {
 			maximum = blue;
 		}
-		if (maximum > *(float*) 0x5eb784) {
-			factor = *(float*) 0x5eb784 / maximum;
+		if (maximum > 255.0f) {
+			factor = 255.0f / maximum;
 			red *= factor;
 			green *= factor;
 			blue *= factor;
@@ -139,7 +139,7 @@ char d3_CollectObjectPointLighting(char* object, char* context)
 			entry[4] = (int) blue;
 		}
 		else {
-			entry[6] = (int) ((blue * *(float*) 0x5ebb34 + green * *(float*) 0x5eb99c) + red * *(float*) 0x5ebb30);
+			entry[6] = (int) ((blue * 0.11f + green * 0.59f) + red * 0.3f);
 		}
 		entry += 8;
 	}
