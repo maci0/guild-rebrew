@@ -19,7 +19,7 @@ int d2_SetForm();
 int d2_ClearSurface();
 void gm_ReplenishOfficeCandidates(void);
 int hst_ShowDueHistoryScroll();
-int plt_UpdatePlantStages();
+void plt_UpdatePlantStages(void* entries);
 int d3snd_QueueSound();
 int cm_RequestCopyEntityData();
 void cut_ResetEventSlots(int* event);
@@ -174,7 +174,7 @@ void gm_RunRoundUpdate(void)
 					1
 				);
 				d3_InitUniverse(3);
-				plt_UpdatePlantStages(bldPtr->plant_map.u32);
+				plt_UpdatePlantStages((void*) bldPtr->plant_map.u32);
 				d3_DeinitUniverse(3);
 				d3_SelectSceneContext(tmpVal, 1);
 			}

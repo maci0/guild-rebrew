@@ -15,6 +15,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, int);
 
 /* ADDRESS: GOLDTL 0x004b9320 */
+/* ADDRESS: GOLD 0x004b8f70 */
 /* ADDRESS: GOLDDETL 0x004a73d0 */
 int gm_HandleMsg24PostHandlungNews(char* request)
 {

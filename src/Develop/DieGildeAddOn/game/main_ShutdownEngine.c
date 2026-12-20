@@ -5,6 +5,7 @@
 void main_SetScreensaverActive(int v);
 
 /* ADDRESS: GOLDTL 0x00538220 */
+/* ADDRESS: GOLD 0x00531780 */
 /* ADDRESS: GOLDDETL 0x0051faf0 */
 void main_ShutdownEngine(void)
 {

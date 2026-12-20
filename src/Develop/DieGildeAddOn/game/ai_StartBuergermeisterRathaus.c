@@ -37,6 +37,7 @@ float gm_GetCityStatsSummary(char* p);
 unsigned short gm_RandomMod(int n);
 
 /* ADDRESS: GOLDTL 0x0049d930 */
+/* ADDRESS: GOLD 0x0049def0 */
 /* ADDRESS: GOLDDETL 0x0048c360 */
 int ai_StartBuergermeisterRathaus(
 	int method_or_building_id,

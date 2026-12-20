@@ -6,6 +6,9 @@ extern char str_upgr_rathaus[];
 
 #include <string.h>
 extern pos14_7f4c00 gm_GameTime;
+#if defined(REBREW_GOLD)
+extern unsigned short gm_GameTimeHour;
+#endif
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 char* gm_FindPublicTreasury(int k);
@@ -20,6 +23,7 @@ void cm_SendCopyEntityData(char* msg);
  * and the open flag, then runs the cm_SendLogAction/cm_RequestCopyEntityData/cm_SendCopyEntityData chain
  * and returns 0x31. */
 /* ADDRESS: GOLDTL 0x0049dc70 */
+/* ADDRESS: GOLD 0x0049e230 */
 /* ADDRESS: GOLDDETL 0x0048c6a0 */
 int ai_RunBuergermeisterRathaus(unsigned char* rec, unsigned char* obj, unsigned char* out)
 {

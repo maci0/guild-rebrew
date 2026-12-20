@@ -19,6 +19,7 @@ extern double dbl_1_0_alt;
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
 /* ADDRESS: GOLDTL 0x004b8130 */
+/* ADDRESS: GOLD 0x004b7d80 */
 /* ADDRESS: GOLDDETL 0x004a61e0 */
 int gm_HandleMsg19GrantBonusAndFavor(int* request)
 {

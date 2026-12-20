@@ -12769,8 +12769,17 @@
   },
   {
     "va": 4827984,
-    "size": 752,
-    "name": "fcn.0049ab50"
+    "size": 542,
+    "name": "fcn.0049ab50",
+    "extent_history": [
+      {
+        "old_size": 752,
+        "new_size": 542,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4828736,
@@ -12871,8 +12880,31 @@
   },
   {
     "va": 4834256,
-    "size": 800,
-    "name": "fcn.0049c3d0"
+    "size": 399,
+    "name": "fcn.0049c3d0",
+    "extent_history": [
+      {
+        "old_size": 800,
+        "new_size": 399,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4834656,
+    "size": 389,
+    "name": "fcn.0049c560",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 389,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4835056,
@@ -13072,8 +13104,31 @@
   },
   {
     "va": 4841200,
-    "size": 1120,
-    "name": "fcn.0049def0"
+    "size": 831,
+    "name": "fcn.0049def0",
+    "extent_history": [
+      {
+        "old_size": 1120,
+        "new_size": 831,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4842032,
+    "size": 281,
+    "name": "fcn.0049e230",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 281,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4842320,
@@ -15027,8 +15082,31 @@
   },
   {
     "va": 4938064,
-    "size": 716,
-    "name": "fcn.004b5950"
+    "size": 23,
+    "name": "fcn.004b5950",
+    "extent_history": [
+      {
+        "old_size": 716,
+        "new_size": 23,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4938096,
+    "size": 684,
+    "name": "fcn.004b5970",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 684,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4938784,
@@ -15229,8 +15307,45 @@
   },
   {
     "va": 4946880,
-    "size": 1184,
-    "name": "fcn.004b7bc0"
+    "size": 448,
+    "name": "fcn.004b7bc0",
+    "extent_history": [
+      {
+        "old_size": 1184,
+        "new_size": 448,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4947328,
+    "size": 447,
+    "name": "fcn.004b7d80",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 447,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4947776,
+    "size": 285,
+    "name": "fcn.004b7f40",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 285,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4948064,
@@ -15287,8 +15402,31 @@
   },
   {
     "va": 4951168,
-    "size": 1280,
-    "name": "fcn.004b8c80"
+    "size": 751,
+    "name": "fcn.004b8c80",
+    "extent_history": [
+      {
+        "old_size": 1280,
+        "new_size": 751,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4951920,
+    "size": 518,
+    "name": "fcn.004b8f70",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 518,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4952448,
@@ -15397,8 +15535,31 @@
   },
   {
     "va": 4959424,
-    "size": 624,
-    "name": "fcn.004bacc0"
+    "size": 352,
+    "name": "fcn.004bacc0",
+    "extent_history": [
+      {
+        "old_size": 624,
+        "new_size": 352,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 4959776,
+    "size": 259,
+    "name": "fcn.004bae20",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 259,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 4960048,
@@ -15602,7 +15763,7 @@
   },
   {
     "va": 4966608,
-    "size": 112,
+    "size": 104,
     "name": "fcn.004bc8d0",
     "extent_history": [
       {
@@ -15611,6 +15772,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.264639+00:00"
+      },
+      {
+        "old_size": 112,
+        "new_size": 104,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
       }
     ]
   },
@@ -18642,6 +18810,20 @@
         "reason": "Goal58 native second-slot registry callback. Complete code through RET4de322, one internal NOP and seven switch entries4de324..4de33f; next prologue4de340. All branch destinations are within the complete native body; physical case order0,1,2,3,6,4,5. Native signed16-bit window width and choice0 differ from TL. Source candidate remains unpromoted; no byte-match or provider claim. See .scratch/goal58/decision-boundaries.json.",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-15T22:26:47.239326+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5104448,
+    "size": 364,
+    "name": "fcn.004de340",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 364,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
       }
     ]
   },
@@ -25662,7 +25844,7 @@
   },
   {
     "va": 5445504,
-    "size": 688,
+    "size": 47,
     "name": "fcn.00531780",
     "extent_history": [
       {
@@ -25671,6 +25853,13 @@
         "reason": "Rizin full analysis finds a function entry on a code boundary inside this row; split the wrapped span into its owning routine and the hidden entries",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
         "changed_at": "2026-10-23T18:41:27.318094+00:00"
+      },
+      {
+        "old_size": 688,
+        "new_size": 47,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
       }
     ]
   },
@@ -26773,8 +26962,17 @@
   },
   {
     "va": 5539328,
-    "size": 864,
-    "name": "fcn.00548600"
+    "size": 447,
+    "name": "fcn.00548600",
+    "extent_history": [
+      {
+        "old_size": 864,
+        "new_size": 447,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 5540192,
@@ -26986,8 +27184,31 @@
   },
   {
     "va": 5548544,
-    "size": 2496,
-    "name": "fcn.0054aa00"
+    "size": 1646,
+    "name": "fcn.0054aa00",
+    "extent_history": [
+      {
+        "old_size": 2496,
+        "new_size": 1646,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5550192,
+    "size": 62,
+    "name": "fcn.0054b070",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 62,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 5551040,
@@ -28801,8 +29022,31 @@
   },
   {
     "va": 5709024,
-    "size": 592,
-    "name": "fcn.00571ce0"
+    "size": 224,
+    "name": "fcn.00571ce0",
+    "extent_history": [
+      {
+        "old_size": 592,
+        "new_size": 224,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
+  },
+  {
+    "va": 5709248,
+    "size": 360,
+    "name": "fcn.00571dc0",
+    "extent_history": [
+      {
+        "old_size": null,
+        "new_size": 360,
+        "reason": "Issue #47: Gold disassembly shows a ret or tail jump and nop padding at each boundary, and each piece compiles RELOC from its GoldTL twin source at the GoldTL size. Retired multi-function rows are split to their first function; the remaining starts are admitted.",
+        "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
+        "changed_at": "2026-12-20T00:32:44.997339+00:00"
+      }
+    ]
   },
   {
     "va": 5709616,

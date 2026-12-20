@@ -37,7 +37,7 @@ void he_RunDuellCutscene(void);
 void he_HandleAction0x4b(void);
 void he_InitAction0x52(void);
 void he_InitEvent053(void);
-void he_RunEvent053(void);
+void he_RunEvent053(int a);
 void he_InitAction0x56(void);
 void he_RunGambleBet(void);
 void he_RunPeriodicApDrain(void);
