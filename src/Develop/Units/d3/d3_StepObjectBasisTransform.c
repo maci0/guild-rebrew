@@ -70,7 +70,7 @@ int d3_StepObjectBasisTransform(D3_OBJECT_VIEW_TL* self, float* dir, float* pos,
 					z = t[1] * m[6] + t[0] * m[2] + 0.0f * m[10];
 				}
 				else {
-					ang = -d3_WrapYawDelta((float*) 0x662d40, t);
+					ang = -d3_WrapYawDelta((float*) d3_UnitAxisVectors, t);
 					t[2] = dir[1];
 					t[0] = dir[0];
 					x = (float) cos(ang) * t[0] + (float) sin(ang) * t[2];

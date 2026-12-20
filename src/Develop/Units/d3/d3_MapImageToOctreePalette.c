@@ -13,7 +13,7 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 {
 	unsigned int i;
 	unsigned int count;
-	unsigned char* map;
+	unsigned char* map = 0;
 	unsigned char* clamp;
 	short* cache;
 	int entries;

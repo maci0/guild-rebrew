@@ -30,6 +30,8 @@ extern char str_Voicesample_not_found_variation[]; /* "Voicesample not found in 
 int sb_PreparePrioritizedVoice(int bank, char* sample_name, int priority);
 int sb_PrepareVoice(int bank, char* sample_name);
 
+extern char gm_EntitySlotTable[];
+
 /* ADDRESS: GOLDTL 0x004c2de0 */
 /* ADDRESS: GOLD 0x004c2510 */
 /* ADDRESS: GOLDDETL 0x004b0890 */
@@ -72,7 +74,7 @@ int d3snd_PrepareVoiceSample(int speaker_code, int bank, char* sample_name, int 
 			else {
 				VOICE_ENTITY_RECORD* speaker_slot;
 
-				speaker_slot = &((VOICE_ENTITY_RECORD*) 0x7f4ca0)[speaker_code];
+				speaker_slot = &((VOICE_ENTITY_RECORD*) gm_EntitySlotTable)[speaker_code];
 				if (speaker_slot->gender == 1) {
 					sprintf(voice_suffix, str_voice_suffix_W_fmt, (speaker_slot->entity_id & 1) + 1);
 				}
