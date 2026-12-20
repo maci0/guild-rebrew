@@ -95,7 +95,7 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	grid->nodes[node & fail].f18 = (unsigned short) fail;
 	grid->nodes[node & fail].parent = (unsigned short) fail;
 	result = ch_PathStartNode;
-	if (ch_PathStartNode == ch_PathTargetNode) {
+	if (ch_PathTargetNode == ch_PathStartNode) {
 		goto done;
 	}
 	goal = ch_PathTargetNode;

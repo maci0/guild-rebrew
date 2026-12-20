@@ -21,14 +21,14 @@ void d3_InitializeFloorGrid(D3_FLOOR_GOLD* floor)
 	n = floor->heightGridSide.u32;
 	floor->fullResolutionSubdivision.vp = m_alloc(n * n, "d3_fl:Divide0");
 	n = floor->heightGridSide.u32;
-	floor->halfResolutionSubdivision = m_alloc((n * n) >> 2, (char*) 0x5fbb54);
+	floor->halfResolutionSubdivision = m_alloc((n * n) >> 2, "d3_fl:Divide1");
 	n = floor->heightGridSide.u32;
-	floor->quarterResolutionSubdivision = m_alloc((n * n) >> 4, (char*) 0x5fbb44);
+	floor->quarterResolutionSubdivision = m_alloc((n * n) >> 4, "d3_fl:Divide2");
 	n = floor->heightGridSide.u32;
-	floor->lightMask.vp = m_alloc(n * n, (char*) 0x5fbb38);
+	floor->lightMask.vp = m_alloc(n * n, "d3_fl:Light");
 	if (floor->lightOffsets.vp == 0) {
 		n = floor->heightGridSide.u32;
-		floor->lightOffsets.vp = m_alloc(n * n * 4, (char*) 0x5fbb24);
+		floor->lightOffsets.vp = m_alloc(n * n * 4, "d3_fl:LightOffset");
 	}
 	count = 0x64;
 	chunk[0] = ((char*) floor) + 0xe0;

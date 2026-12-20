@@ -189,8 +189,8 @@ L_174:
 				d3snd_PlayObjectClickSound(p);
 				p = sv_HoveredCharacter;
 			}
-			g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 			selected = d2_HoveredSceneObject;
+			g_6b5c48 = *(int*) &((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) p].unk_17c[8];
 			list = sv_HoveredObjekt;
 		}
 		if (sv_SelectedPersonCount == 0 && sv_SelectionGuardFlag == 0 && sv_HoveredBuilding != 0 &&
