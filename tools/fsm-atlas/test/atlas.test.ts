@@ -15,7 +15,7 @@ function rng(seed: number): (n: number) => number {
 }
 
 // Random events and inputs. A guard must evaluate, and a choice state must always find an exit.
-export function walk(m: Machine, runs: number, steps: number): { problems: Set<string>; reached: Set<string> } {
+function walk(m: Machine, runs: number, steps: number): { problems: Set<string>; reached: Set<string> } {
   const problems = new Set<string>();
   const reached = new Set<string>([m.initial]);
   const rand = rng(m.id.length * 7919 + m.states.length);
