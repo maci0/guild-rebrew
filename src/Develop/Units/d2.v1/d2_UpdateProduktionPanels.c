@@ -171,7 +171,7 @@ void d2_UpdateProduktionPanels(int formIdArg, int formTabArg, int panelCountArg)
 		}
 		else {
 			row = he_StartHandlungSearch(2, status, 8, 3, *(int*) (obj + 1));
-			while (row != (HE_ACTION_RECORD*) status &&
+			while ((HE_ACTION_RECORD*) status != row &&
 				   (int) row->f_ac.u16 != ((Panel*) d2_ProductionPanels)[i].product_id) {
 				row = he_fn_Handlung();
 			}

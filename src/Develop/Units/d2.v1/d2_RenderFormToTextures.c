@@ -222,8 +222,8 @@ void d2_RenderFormToTextures(int k)
 			}
 		}
 		d2_FlushQueuedQuads(saved, d2_RenderToSurface, surf);
-		ybase -= 0x100;
 		pp++;
+		ybase -= 0x100;
 	} while (ybase > -0x200);
 }
 #endif
