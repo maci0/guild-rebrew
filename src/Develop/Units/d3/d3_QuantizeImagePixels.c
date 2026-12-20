@@ -65,8 +65,8 @@ unsigned int d3_QuantizeImagePixels(unsigned char* input, char* output, int widt
 		free(map);
 		return 1;
 	}
-	reverse = 0;
 	clamp = malloc(768);
+	reverse = 0;
 	clamp_mid = clamp + 256;
 	size = (width * 3 + 6) * 2;
 	cache = malloc(65536);

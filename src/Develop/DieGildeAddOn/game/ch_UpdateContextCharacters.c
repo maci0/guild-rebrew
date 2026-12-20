@@ -157,7 +157,7 @@ void ch_UpdateContextCharacters(void)
 							d3_SetObjectEulerRotation(
 								*(char**) (o + 0x34),
 								*(int*) (*(char**) (o + 0x34) + 0x84),
-								v * 0.25 + *(float*) (*(char**) (o + 0x34) + 0x88),
+								v * 0.25f + *(float*) (*(char**) (o + 0x34) + 0x88),
 								*(int*) (*(char**) (o + 0x34) + 0x8c)
 							);
 						}

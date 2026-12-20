@@ -62,7 +62,7 @@ void d2_RenderFormToTextures(int k)
 	int cw;
 	char* txt;
 	int oh1;
-	int oh2;
+	int oh2 = 0;
 	volatile int tflags;
 
 	saved = d2_QueuedQuadCount;
