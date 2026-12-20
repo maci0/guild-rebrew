@@ -86,6 +86,8 @@ extern char str_empty[];
 #define ADDR_6A1E54 0x6a1e54
 #define ADDR_6A81D8 0x6a81d8
 #endif
+extern int d2_LobbyPlayerSlotButtons[];
+
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
 int d2_RunNetLobbySetup(void)
@@ -345,12 +347,12 @@ int d2_RunNetLobbySetup(void)
 				int i;
 				int sel = *(int*) 0x779ce0;
 				for (i = 0; i < *lb_LobbyPlayerList; i++) {
-					if (i != sel && key == ((int*) 0x779cc0)[i]) {
+					if (i != sel && key == d2_LobbyPlayerSlotButtons[i]) {
 						break;
 					}
 				}
 				if (i < *lb_LobbyPlayerList) {
-					int id = ((int*) 0x779cc0)[i];
+					int id = d2_LobbyPlayerSlotButtons[i];
 					*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) =
 						(*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) == 0);
 					if (*(int*) ((char*) d2_Controls + id * 0x2f4 + 0x38) != 0) {
@@ -363,7 +365,7 @@ int d2_RunNetLobbySetup(void)
 						int k;
 						for (k = 0; k < *lb_LobbyPlayerList; k++) {
 							if (i != k) {
-								*(int*) ((char*) d2_Controls + ((int*) 0x779cc0)[k] * 0x2f4 + 0x38) = 0;
+								*(int*) ((char*) d2_Controls + d2_LobbyPlayerSlotButtons[k] * 0x2f4 + 0x38) = 0;
 							}
 						}
 					}
