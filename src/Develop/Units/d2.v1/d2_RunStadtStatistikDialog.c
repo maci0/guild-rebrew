@@ -242,11 +242,7 @@ extern double dbl_2_5;
 void d2_RunStadtStatistikDialog(void)
 {
 	unsigned char colors[15];
-	char* cp;
 	char* dlg;
-	int r;
-	int g;
-	int b;
 	Gfx gfx;
 	int items[5];
 	char buf[256];
@@ -302,30 +298,19 @@ void d2_RunStadtStatistikDialog(void)
 	d2_SetForm(dlg, 3);
 	d2_DrawCityHistoryCharts(d2_CityStatsSeriesMask, gfx, d2_CurrentWindowId);
 	d2_SetForm(dlg, 4);
-	cp = (char*) &colors[1];
-	row = 0;
-	i = 4;
-	while (i < 0x9a) {
+	for (row = 0; row < 5; row++) {
 		mask = (1 << row) & (unsigned short) *(int*) &d2_CityStatsSeriesMask;
 		mask = mask != 0;
-		n = d2_AddElementToWindow(5, i + 1, 2, d2_CurrentWindowId);
+		n = d2_AddElementToWindow(5, row * 30 + 5, 2, d2_CurrentWindowId);
 		items[row] = n;
 		io_FormatTextBuffer(buf, row + 0x1f25);
-		d2_ShowTxt(0x19, i, buf, d2_CurrentWindowId);
+		d2_ShowTxt(0x19, row * 30 + 4, buf, d2_CurrentWindowId);
 		STATS_VALUE_05C = 1;
 		STATS_VALUE_058 = 1;
 		d2_SetElementValue(n, mask);
-		*(char*) &b = cp[1];
-		*(char*) &g = cp[0];
-		*(char*) &r = cp[-1];
-		j = i + 5;
-		do {
-			d2_DrawLine(STATS_WINDOW_WIDTH - 1, j, STATS_WINDOW_WIDTH - 0xb, j, r, g, b);
-			j++;
-		} while (j < i + 15);
-		i += 0x1e;
-		row++;
-		cp += 3;
+		for (j = 0; j < 10; j++) {
+			((void (*)(int, int, int, int, unsigned char, unsigned char, unsigned char)) d2_DrawLine)(STATS_WINDOW_WIDTH - 1, row * 30 + 9 + j, STATS_WINDOW_WIDTH - 0xb, row * 30 + 9 + j, colors[row * 3], colors[row * 3 + 1], colors[row * 3 + 2]);
+		}
 	}
 	d2_DialogButtonAction = -1;
 	for (;;) {

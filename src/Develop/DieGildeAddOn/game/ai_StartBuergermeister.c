@@ -24,22 +24,21 @@ int ai_StartBuergermeister(
 	unsigned int* secondary_order
 )
 {
-	int vals[6];
-	int ptrs[6];
+	int counts[3];
+	unsigned char* buildings[3];
 	unsigned char* e;
 	unsigned char* best;
-	char* prot;
+	unsigned char* prot;
 	int r;
 	int n;
 	unsigned short flags;
 	char val;
 	float buf[10];
-	float fp;
 
-	ptrs[0] = 0;
-	ptrs[1] = 0;
-	vals[0] = 0;
-	vals[1] = 0;
+	buildings[0] = 0;
+	buildings[1] = 0;
+	counts[0] = 0;
+	counts[1] = 0;
 	if (method_or_treasury != 0 || mode_or_remaining != 0 || *(unsigned char*) &actor[0xb3] != 0x0f) {
 		return 0;
 	}
@@ -50,8 +49,8 @@ int ai_StartBuergermeister(
 	r = gm_QueryEntities(*(int*) (r + 0x5d), 2, 6, 0, 0x115);
 	method_or_treasury = gm_SumQueryEntryValues(*(int*) (r + 0x14), gm_ActiveTownIndex);
 	gm_GetCityStatsSummary((char*) buf);
-	prot = lpGebaeudePROT;
 	e = lpGebaeudeINST;
+	prot = lpGebaeudePROT;
 	best = 0;
 	for (mode_or_remaining = 0x100; mode_or_remaining != 0; e += 0xa9, mode_or_remaining -= 1) {
 		if (*e == 0) {
@@ -68,33 +67,48 @@ int ai_StartBuergermeister(
 			if (*e == 3) {
 			}
 			else if (*e == 2) {
-				vals[1] += 1;
+				counts[1] += 1;
 				if ((flags & 0x45) == 0) {
-					ptrs[1] = (int) e;
+					buildings[1] = e;
 				}
 			}
 			else {
-				vals[0] += 1;
+				counts[0] += 1;
 				if ((flags & 0x45) == 0) {
-					ptrs[0] = (int) e;
+					buildings[0] = e;
 				}
 			}
 		}
 	}
-	if (buf[3] > (*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) {
-		if (vals[0] != 0 && ptrs[0] != 0) {
-			e = (unsigned char*) ptrs[0];
+	if ((float) ((*(float*) ((char*) actor + 0x100) - dbl_2_0) * dbl_0_4_f32) < buf[3]) {
+		if (counts[0] != 0 && buildings[0] != 0) {
 			*(unsigned char*) primary_order = 4;
 			primary_order[1] = 2;
-			fp = gm_GetTypeProductValue(2);
+			if ((float) gm_GetTypeProductValue(2) * flt_0_4 > method_or_treasury) {
+				return 0;
+			}
+			primary_order[2] = 1;
+			*(unsigned char*) secondary_order = 4;
+			secondary_order[1] = *(unsigned int*) (buildings[0] + 1);
+			secondary_order[2] = 1;
+			return 0x2e;
 		}
-		else if (vals[1] != 0 && ptrs[1] != 0) {
-			e = (unsigned char*) ptrs[1];
+		else if (counts[1] != 0 && buildings[1] != 0) {
 			*(unsigned char*) primary_order = 4;
 			primary_order[1] = 3;
-			fp = gm_GetTypeProductValue(3);
+			if ((float) gm_GetTypeProductValue(3) * flt_0_4 > method_or_treasury) {
+				return 0;
+			}
+			primary_order[2] = 1;
+			*(unsigned char*) secondary_order = 4;
+			secondary_order[1] = *(unsigned int*) (buildings[1] + 1);
+			secondary_order[2] = 1;
+			return 0x2e;
 		}
 		else {
+			int ptrs[6];
+			int vals[6];
+
 			*(unsigned char*) ptrs = 5;
 			ptrs[1] = 1;
 			n = gm_GetTypeProductValue(1);
@@ -112,18 +126,13 @@ int ai_StartBuergermeister(
 			memcpy(secondary_order, vals, 0x18);
 			return 0x2e;
 		}
-		if (fp * flt_0_4 > method_or_treasury) {
-			return 0;
-		}
-		primary_order[2] = 1;
-		*(unsigned char*) secondary_order = 4;
-		secondary_order[1] = *(unsigned int*) (e + 1);
-		secondary_order[2] = 1;
-		return 0x2e;
 	}
 	else if (best != 0) {
 		val = *(char*) (best + 0x5c);
 		if (val - (gm_RandomMod(0x20) & 0xffff) < 0x42) {
+			int ptrs[6];
+			int vals[6];
+
 			ptrs[1] = *(int*) (best + 1);
 			*(unsigned char*) ptrs = 4;
 			ptrs[2] = 1;

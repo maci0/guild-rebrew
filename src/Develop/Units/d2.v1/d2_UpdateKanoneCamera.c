@@ -26,6 +26,7 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 	int dcol;
 	int v;
 	int h;
+	float pitch;
 
 	v = 0;
 	h = 0;
@@ -39,42 +40,41 @@ void d2_UpdateKanoneCamera(char* o, float dt)
 		*(float*) (o + 0x20) = *(float*) (o + 0x20) - dt * 1.6f;
 	}
 	*(float*) (o + 0x20) =
-		*(float*) (o + 0x20) > 0.0f ? (*(float*) (o + 0x20) > flt_1_0 ? flt_1_0 : *(float*) (o + 0x20)) : 0.0f;
+		(*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) > 0.0f ? (*(float*) (o + 0x20) > 1.0f ? 1.0f : *(float*) (o + 0x20)) : 0.0f;
 	if (io_LeftButtonHeld != 0) {
-		if (io_ActiveCursorY >= 0x50) {
-			if ((int) io_ActiveCursorY <= d2_ScreenHeight - 0x50) {
-				if (*(int*) (o + 0x88) == 0) {
-					*(int*) (o + 0x80) = io_ActiveCursorX;
-					*(int*) (o + 0x84) = io_ActiveCursorY;
-					*(int*) (o + 0x88) = 1;
-					*(float*) (o + 0x60) = 0;
-					*(float*) (o + 0x5c) = 0;
-					*(float*) (o + 0x58) = 0;
-					*(float*) (o + 0x54) = 0;
-					goto tail;
-				}
-				if (*(int*) (o + 0x88) == 1) {
-					drow = io_ActiveCursorX - *(int*) (o + 0x80);
-					*(int*) (o + 0x80) = io_ActiveCursorX;
-					dcol = io_ActiveCursorY - *(int*) (o + 0x84);
-					*(int*) (o + 0x84) = io_ActiveCursorY;
-					*(float*) (o + 0x10) = *(float*) (o + 0x10) - (float) dcol * flt_inv_120_0;
-					*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * flt_inv_90_0;
-					goto tail;
-				}
-				goto no_track;
-			}
+		if (io_ActiveCursorY < 0x50) goto reset_drag;
+		if (io_ActiveCursorY > d2_ScreenHeight - 0x50) {
+reset_drag:
+			*(int*) (o + 0x88) = 0;
+			goto tail;
 		}
-		*(int*) (o + 0x88) = 0;
-		goto tail;
+		if (*(int*) (o + 0x88) == 0) {
+			*(int*) (o + 0x80) = io_ActiveCursorX;
+			*(int*) (o + 0x84) = io_ActiveCursorY;
+			*(int*) (o + 0x88) = 1;
+			*(float*) (o + 0x60) = 0;
+			*(float*) (o + 0x5c) = 0;
+			*(float*) (o + 0x58) = 0;
+			*(float*) (o + 0x54) = 0;
+			goto tail;
+		}
+
 	}
 	else if (*(int*) (o + 0x88) == 1) {
 		*(int*) (o + 0x88) = 0;
 		goto tail;
 	}
-	goto no_track;
+	if (*(int*) (o + 0x88) == 1) {
+		drow = io_ActiveCursorX - *(int*) (o + 0x80);
+		dcol = io_ActiveCursorY - *(int*) (o + 0x84);
+		*(int*) (o + 0x80) = io_ActiveCursorX;
+		pitch = *(float*) (o + 0x10) - (float) dcol * flt_inv_120_0;
+		*(int*) (o + 0x84) = io_ActiveCursorY;
+		*(float*) (o + 0x10) = pitch;
+		*(float*) (o + 0x14) = *(float*) (o + 0x14) - (float) drow * flt_inv_90_0;
+		goto tail;
+	}
 
-no_track:
 	if (io_UpKeyDown != 0 || io_ActiveCursorY <= 5) {
 		v = 1;
 	}

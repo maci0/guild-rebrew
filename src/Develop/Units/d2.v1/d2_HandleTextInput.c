@@ -67,8 +67,8 @@ int d2_CreateElement(int x, int y, int a3);
 char io_TranslateKeyCode(int shift, int ctrl, int alt, char key);
 
 #include "Develop/Units/d2.v1/d2_gui.h"
-/* ADDRESS: GOLDTL 0x00474300 */
 /* ADDRESS: GOLDDETL 0x00467000 */
+/* ADDRESS: GOLDTL 0x00474300 */
 void d2_HandleTextInput(void)
 {
 	int saved;
@@ -139,7 +139,15 @@ void d2_HandleTextInput(void)
 			for (i = d2_ComboCycleIndex + 1; i < list->count; i++) {
 				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
 					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
-					goto found15;
+					d2_ComboCycleIndex = i;
+					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+					controls = (D2_CTRL_VIEW*) d2_Controls;
+					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+					d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
+					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_ActiveControlIdleState = 0;
+					break;
 				}
 			}
 		}
@@ -150,21 +158,18 @@ void d2_HandleTextInput(void)
 			for (i = d2_ComboCycleIndex - 1; i >= 0; i--) {
 				if (((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].kind == 0x41 &&
 					((D2_CTRL_VIEW*) d2_Controls)[list->items[i]].D2_CTRL_HIDDEN == 0) {
-					goto found15;
+					d2_ComboCycleIndex = i;
+					((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
+					controls = (D2_CTRL_VIEW*) d2_Controls;
+					(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
+					controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
+					d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
+					d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
+					d2_ActiveControlIdleState = 0;
+					break;
 				}
 			}
 		}
-		goto tail15;
-	found15:
-		d2_ComboCycleIndex = i;
-		((D2_CTRL_VIEW*) d2_Controls)[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 0;
-		controls = (D2_CTRL_VIEW*) d2_Controls;
-		(*(Combo**) &tp_d2_SelectedControl) = (Combo*) *(int*) (&controls[list->items[i]].data);
-		controls[(*(Combo**) &tp_d2_SelectedControl)->sel].D2_CTRL_FLAG = 1;
-		d2_ActiveSliderOffsetY = d2_MouseBottomBoundary - saved;
-		d2_ActiveControlMaxLen = (*(Combo**) &tp_d2_SelectedControl)->text_len;
-		d2_ActiveControlIdleState = 0;
-	tail15:
 		if (d2_TextCaretElementId != -1) {
 			d2_DestroyElement(d2_TextCaretElementId);
 			d2_TextCaretElementId = -1;

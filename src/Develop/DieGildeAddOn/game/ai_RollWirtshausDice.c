@@ -1,6 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern unsigned short gm_RandomMod(int);
 extern float gm_RandomFloat01(void);
+extern float g_6641e8[][6];
 
 /* ADDRESS: GOLDTL 0x004929e0 */
 /* ADDRESS: GOLDDETL 0x00481890 */
@@ -32,8 +33,14 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		diceCount = (unsigned char*) (gameContext + 0x34);
 	}
 	else {
-		dice = (unsigned char*) *(volatile char**) &playerEntity;
-		diceCount = (unsigned char*) *(volatile char**) &playerEntity;
+		{
+			char* playerEntity;
+			dice = (unsigned char*) *(volatile char**) &playerEntity;
+		}
+		{
+			char* playerEntity;
+			diceCount = (unsigned char*) *(volatile char**) &playerEntity;
+		}
 	}
 	entity = playerEntity;
 	skill = gm_GetEntitySkill(entity, 2);
@@ -58,25 +65,22 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 			tier = (gm_RandomMod(8) == 0) ? 1 : 0;
 		}
 		r1 = gm_RandomFloat01();
-		tab = (float*) 0x6641e8 + skillTier * 6;
-		for (i = 0, p = tab; i < 6;) {
-			i++;
-			if (r1 <= *p) {
-				n0 = i;
+		for (i = 0; i < 6; i++) {
+			if (r1 <= g_6641e8[skillTier][i]) {
+				n0 = i + 1;
 				break;
 			}
-			p++;
 		}
 		r1 = gm_RandomFloat01();
-		for (i = 0, p = tab; i < 6; i++, p++) {
-			if (r1 <= *p) {
+		for (i = 0; i < 6; i++) {
+			if (r1 <= g_6641e8[skillTier][i]) {
 				n1 = i + 1;
 				break;
 			}
 		}
 		r1 = gm_RandomFloat01();
-		for (i = 0, p = tab; i < 6; i++, p++) {
-			if (r1 <= *p) {
+		for (i = 0; i < 6; i++) {
+			if (r1 <= g_6641e8[skillTier][i]) {
 				n2 = i + 1;
 				break;
 			}
@@ -123,8 +127,8 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 		int die;
 		skill = gm_GetEntitySkill(entity, 0);
 		r2 = gm_RandomFloat01();
-		sum = 0;
 		i = 0;
+		sum = 0;
 		val = *diceCount;
 		while (i < val) {
 			sum += dice[i];
@@ -163,11 +167,25 @@ void ai_RollWirtshausDice(char* gameContext, char* playerEntity, int initialRoll
 				off = gm_RandomMod(3) - 1;
 			}
 		}
-		tab = (float*) 0x6641e8 + skillTier * 6;
-		for (i = 0; i < 6; i++) {
-			if (r2 <= tab[i]) {
+		tab = g_6641e8[skillTier];
+		for (i = 0, p = tab; i < 6; i++, p++) {
+			if (r2 <= *p) {
 				val = off + i + 1;
-				die = val >= 6 ? 6 : val <= 1 ? 1 : val < 6 ? val : 6;
+				if (6 <= val) {
+					goto clamp_hi;
+				}
+				if (val > 1) {
+					if (val < 6) {
+						goto clamp_store;
+					}
+				clamp_hi:
+					val = 6;
+				}
+				else {
+					val = 1;
+				}
+			clamp_store:
+				die = val;
 				break;
 			}
 		}

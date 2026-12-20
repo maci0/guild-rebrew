@@ -17,12 +17,19 @@ unsigned int vfs_fwrite(void* buf, int size, int count, unsigned int handle);
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x509290: addresses read from its body (D18) */
 #define ADDR_7F4E24 0x79cec4
+#elif defined(REBREW_GOLD)
+#define ADDR_7F4E24 0x770d04
 #else
 #define ADDR_7F4E24 0x7f4e24
 #endif
-/* ADDRESS: GOLD 0x0051b020 */
+#if defined(REBREW_GOLD)
+#define OFS_200 0x200
+#else
+#define OFS_200 0x204
+#endif
 /* ADDRESS: GOLDTL 0x0051ffc0 */
 /* ADDRESS: GOLDDETL 0x00509290 */
+/* ADDRESS: GOLD 0x0051b020 */
 int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 {
 	CH_QUEUE_SLOT rec;
@@ -34,13 +41,12 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	int n;
 	int idx;
 
-	n = 0;
-	for (i = ADDR_7F4E24; i < ADDR_7F4E24 + 0x300 * 0x21c; i += 0x21c) {
-		if (*(int*) i != 0) {
-			n += 1;
+	count = 0;
+	for (i = 0; i < 0x300; i++) {
+		if (*(int*) (ADDR_7F4E24 + i * 0x21c) != 0) {
+			count++;
 		}
 	}
-	count = n;
 	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
 		return 0;
 	}
@@ -60,20 +66,18 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 	if (vfs_fwrite(&count, 4, 1, handle) <= 0) {
 		return 0;
 	}
-	i = 0;
-	do {
-		idx = *(unsigned short*) (i + (char*) lpObjekteINST);
+	for (i = 0; i < 0x5008; i++) {
+		src = (char*) lpObjekteINST + i * 0x43;
+		idx = *(unsigned short*) src;
 		if (*(((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[idx])) == 0x1d) {
-			n = *(int*) (i + (char*) lpObjekteINST + 0x3b);
-			if (vfs_WriteFigure(n, *(int*) (i + (char*) lpObjekteINST + 2), handle) == 0) {
+			n = *(int*) (src + 0x3b);
+			if (vfs_WriteFigure(n, *(int*) (src + 2), handle) == 0) {
 				return 0;
 			}
 		}
-		i += 0x43;
-	} while (i < 0x14f218);
-	i = 0;
-	do {
-		src = i + ch_ActionQueuePool;
+		}
+	for (i = 0; i < 0x7d0; i++) {
+		src = ch_ActionQueuePool + i * 0x194;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) *(int*) (src + 0x14);
 			*(int*) (src + 0x24) = ch_GetQueueEntryIndex(*(int*) (src + 0x24));
@@ -82,13 +86,11 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 		else {
 			memset(src, 0, 0x194);
 		}
-		i += 0x194;
-	} while (i < 0xc5440);
-	i = 0;
-	for (;;) {
+	}
+	for (i = 0; i < 0x7d0; i++) {
 		flag = 0;
 		memset(&rec, 0, 0x194);
-		src = i + ch_ActionQueuePool;
+		src = ch_ActionQueuePool + i * 0x194;
 		idx = *(int*) (src + 0x14);
 		if (idx >= 0 && idx < 0x300) {
 			object = *(char**) ((char*) ch_CharacterSlots + idx * 4);
@@ -109,7 +111,7 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				/* clang-format on */
 #endif
 			}
-			if (object != 0 && *(int*) (*(char**) (object + 0x34) + 0x204) != 0) {
+			if (object != 0 && *(int*) (*(char**) (object + 0x34) + OFS_200) != 0) {
 				flag = src[9];
 				memcpy(&rec, src, 0x194);
 				if (vfs_fwrite(&flag, 1, 1, handle) <= 0) {
@@ -144,20 +146,15 @@ int ls_SaveFiguresAndAnimQueue(unsigned int handle)
 				return 0;
 			}
 		}
-		i += 0x194;
-		if (i >= 0xc5440) {
-			break;
-		}
+
 	}
-	i = 0;
-	do {
-		src = i + ch_ActionQueuePool;
+	for (i = 0; i < 0x7d0; i++) {
+		src = ch_ActionQueuePool + i * 0x194;
 		if (src[9] != 0) {
 			*(int*) (src + 0x14) = *(int*) ((char*) ch_CharacterSlots + *(int*) (src + 0x14) * 4);
 			*(int*) (src + 0x24) = ch_GetQueueEntryByIndex(*(int*) (src + 0x24));
 			*(int*) (src + 0x28) = ch_GetQueueEntryByIndex(*(int*) (src + 0x28));
 		}
-		i += 0x194;
-	} while (i < 0xc5440);
+	}
 	return 1;
 }

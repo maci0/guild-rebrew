@@ -7,6 +7,7 @@ double gm_RandomFloat01(void);
 
 /* ADDRESS: GOLDTL 0x00492590 */
 /* ADDRESS: GOLDDETL 0x00481440 */
+/* ADDRESS: GOLD 0x00492fc0 */
 int gm_PickWirtshausGuest(int kind)
 {
 	float tab[15];
@@ -69,12 +70,10 @@ int gm_PickWirtshausGuest(int kind)
 	do {
 		if (r <= tab[cs * 5 + col]) {
 			resultBits = (col + 1) * 0x100;
-			goto done;
+			break;
 		}
 		col++;
-	} while (col < 5);
-	resultBits = v;
-done:
+	} while (col < 5 || (resultBits = v, 0));
 	memset(gm_WirtshausGuestScratch, 0, 0x21c);
 	sex = gm_RandomMod(2);
 	gm_WirtshausGuestScratch[9] = sex;
@@ -105,15 +104,11 @@ done:
 		bl = 0xa8;
 		sel = 0x54;
 		break;
-	default:
-		bl = v;
-		sel = v;
-		break;
 	}
 	for (i = 0; i < 5; i++) {
 		gm_WirtshausGuestScratch[0x80 + i] = (gm_RandomMod(sel) + bl + 1);
 	}
-	resultBits |= v;
+	col = v;
 	gm_WirtshausGuestScratch[2] = 10;
-	return resultBits;
+	return resultBits | col;
 }
