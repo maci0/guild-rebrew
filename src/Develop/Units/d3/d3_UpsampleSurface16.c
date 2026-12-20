@@ -288,7 +288,7 @@ void d3_UpsampleSurface32(unsigned int* destination, unsigned int* source)
 	unsigned int column;
 	unsigned int first_y;
 	unsigned int end_y;
-	unsigned int first_x;
+	unsigned int first_x = 0;
 	unsigned int end_x;
 	unsigned int width;
 	unsigned int height;

@@ -532,9 +532,9 @@ char d3_BuildShadowGridMesh(
 					face[1] = cVert1 - 0x48;
 					h3 = *(float*) (*(int*) cVert1 + 4);
 					face[4] = (int) &uvOut[0];
-					face[2] = cVert1 - 0x98;
-					face[5] = tex;
 					*(float*) &face[6] = -1.0f;
+					face[5] = tex;
+					face[2] = cVert1 - 0x98;
 					diff = (double) h3 - (double) h1;
 					steep = diff > 25.0 || diff < -25.0;
 					if (!steep) {
@@ -588,9 +588,9 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 	int vertUsed;
 
 	ok = 0;
-	tex = decal[0];
-	mat = (float*) decal[1];
 	drawData = *(int*) (*(int*) 0x633448 + 0x1ec) + 0xf4;
+	mat = (float*) decal[1];
+	tex = decal[0];
 	((unsigned char*) &color)[0] = (unsigned char) (int) mat[0x5c / 4];
 	((unsigned char*) &color)[1] = (unsigned char) (int) mat[0x60 / 4];
 	((unsigned char*) &color)[2] = (unsigned char) (int) mat[0x64 / 4];
@@ -634,7 +634,7 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 		if (x1 >= gridW) {
 			x1 = gridW - 1;
 		}
-		if (y0 < 0) {
+		if (y0 <= -1) {
 			uv[2] = ((float) (-y0) / (float) (y1 - y0));
 			y0 = 0;
 		}
@@ -666,7 +666,7 @@ char d3_SubmitShadowDecal(int* decal, void* lodMap)
 			lodVerts = (dx / ((int*) lodMap)[1] + 1) * dy;
 			lodVerts += (dy / ((int*) lodMap)[1] + 1) * dx;
 			lodVerts += needVerts;
-			lodVerts += *(int*) (drawData + 8);
+			lodVerts = *(int*) (drawData + 8) + lodVerts;
 			if (lodVerts < maxVerts) {
 				return d3_BuildShadowLodMesh(lodMap, bounds, uv, (int*) drawData, tex, color);
 			}

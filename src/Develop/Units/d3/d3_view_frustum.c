@@ -67,9 +67,9 @@ void d3_UpdateViewFrustum(void)
 	a[1] = angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	((float*) 0xfc2960)[16] = 0.0f;
-	((float*) 0xfc2960)[17] = 0.0f;
 	((float*) 0xfc2960)[18] = 1.0f;
+	((float*) 0xfc2960)[17] = 0.0f;
+	((float*) 0xfc2960)[16] = 0.0f;
 	((float*) 0xfc5068)[16] = 0.0f;
 	((float*) 0xfc5068)[17] = 0.0f;
 	((float*) 0xfc5068)[18] = 1.0f;
