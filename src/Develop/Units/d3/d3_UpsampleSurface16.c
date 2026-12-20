@@ -222,10 +222,10 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 			if (height <= 0) {
 				goto L_503;
 			}
-			rb = 0;
+			drr = dr - br;
 			drb = db - bb;
 			drg = dg - bg;
-			drr = dr - br;
+			rb = 0;
 			rg = 0;
 			dlb = cb - ab;
 			rr = 0;

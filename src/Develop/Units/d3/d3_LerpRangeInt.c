@@ -42,8 +42,8 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 	if (idx == used) {
 		((unsigned short*) entry[0])[0x3f00 + idx] = d3_PackSurfaceRgb(r, g, b);
 		lut = (unsigned short*) entry[0] + idx;
-		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 5] = g;
+		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
 		blueValue = b;
 		greenValue = g;

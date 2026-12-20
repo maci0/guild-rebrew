@@ -136,12 +136,12 @@ char d3sm_DrawMeshTriangles(D3SM_MESH_OBJ* o, D3SM_VIEWPORT_CTX* c)
 	flagbyte = flagbyte | ((o->flags & 4) == 4);
 	steps = (int) (50.0f / c->ext[0] + 0.5f) / 4;
 	steps = D3_MAX(D3_MIN(steps, 4), 1);
-	i = 0;
 	for (k = 1; k <= 3; k++) {
 		scale[k - 1] = 1.0f / c->ext[k - 1];
 	}
 
 	/* transform each instance vertex and project it into the viewport */
+	i = 0;
 	for (fp = &pts->y; i < mesh->count; i++, fp += 20) {
 		fp[-1] = o->matrix[10] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 2] +
 				 o->matrix[6] * ((D3SM_MESH_ARRAYS*) mesh->arrays)->verts[i * 3 + 1] +

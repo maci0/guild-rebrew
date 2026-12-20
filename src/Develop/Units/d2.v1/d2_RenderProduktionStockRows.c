@@ -177,8 +177,8 @@ void d2_RenderProduktionStockRows(int windowId, int formId, int rowCount, int fi
 
 		status = 0;
 		cnt = 0;
-		idofs = 0x26;
 		slot = row + 0x3c;
+		idofs = 0x26;
 		do {
 			if (*(int*) (slot - 0x38)) {
 				for (idx = 0; idx < stock.n; idx++) {

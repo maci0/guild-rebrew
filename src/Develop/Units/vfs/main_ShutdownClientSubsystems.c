@@ -225,9 +225,9 @@ int main_InitGraphicsAndUi(int mode)
 		dy = *(int*) 0x624a14;
 		width = *(int*) 0x624a04;
 		height = *(int*) 0x624a08;
-		selected = *(unsigned char*) 0x624a0c;
-		*(int*) 0x75dca0 = dx;
 		*(int*) 0x75dca4 = dy;
+		*(int*) 0x75dca0 = dx;
+		selected = *(unsigned char*) 0x624a0c;
 		*(int*) 0x5f8330 = width;
 		*(int*) 0x5f8334 = height;
 		*(char*) 0x5f8338 = selected;

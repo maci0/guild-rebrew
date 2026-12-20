@@ -352,8 +352,8 @@ void d3_RenderObjectShadowMap(
 					decal[4] = ((int*) smap)[8];
 					decal[10] = ((int*) smap)[4];
 					decal[11] = ((int*) smap)[5];
-					decal[12] = ((int*) smap)[6];
 					decal[14] = ((int*) smap)[0];
+					decal[12] = ((int*) smap)[6];
 					decal[15] = ((int*) smap)[1];
 					decal[16] = ((int*) smap)[2];
 					minX = ((double) decal[0x17] * (double) smap[4] + (double) smap[0]);
