@@ -199,7 +199,7 @@ extern char* d2_TradeRouteDefaultName;
 #define ADDR_779130 0x7214b0
 #define ADDR_665EE8 0x618dc0
 #define ADDR_68AED0 "RollenKurz_s_01"
-#define TRADE_ITEM_FORMAT 0x654350
+#define TRADE_ITEM_FORMAT "%s~ %li %s"
 #define ADDR_6ABB00 0x6556d0
 #define TRADE_MARKET_ENTITY 0x71d098
 #define ADDR_774698 0x71d7b4

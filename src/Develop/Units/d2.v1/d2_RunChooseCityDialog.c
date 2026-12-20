@@ -93,13 +93,13 @@ extern char str_sp_STADTTURM[];
 #define CITY_HIGHLIGHT_MODEL ((int) str_sp_STADTTURM)
 #define CITY_CLEAR_TEXT ((int) str_dollar_C)
 #define CITY_ACCEPT_ACTION 0
-#define CITY_HIGHLIGHT_ANIMATION 0x625154
-#define CITY_LEAVE_SCRIPT 0x625110
-#define CITY_MAIN_FORM 0x624efc
-#define CITY_INFO_FORM 0x625248
-#define CITY_OBJECT_PREFIX 0x625240
-#define CITY_INFO_KEY_FORMAT 0x625224
-#define CITY_ANIMATION_SLOT 0x625210
+#define CITY_HIGHLIGHT_ANIMATION "sonstiges\\wimpel_STADTTURM.baf"
+#define CITY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
+#define CITY_MAIN_FORM "Menu\\CHOOSECITY_HEADER"
+#define CITY_INFO_FORM "Menu\\CHOOSECITY"
+#define CITY_OBJECT_PREFIX "stadt_"
+#define CITY_INFO_KEY_FORMAT "_STADTAUSWAHL_%s_BESCHR+0"
+#define CITY_ANIMATION_SLOT "wimpel_STADTTURM"
 #else
 extern char str_sp_STADTTURM[];
 extern char str_sonstiges_wimpel_STADTTURM_baf[];

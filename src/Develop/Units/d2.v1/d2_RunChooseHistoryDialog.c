@@ -58,8 +58,8 @@ void hst_SetHistoryScrollMode(unsigned char);
 #define HISTORY_SCROLL_MODE_VALUE (*(unsigned char*) 0x6f0724)
 #define HISTORY_PARENT_DIALOG_ADDRESS 0x624940
 #define HISTORY_PARENT_TEXT_ADDRESS 0x1440da4
-#define HISTORY_ENTER_SCRIPT 0x62512c
-#define HISTORY_LEAVE_SCRIPT 0x625110
+#define HISTORY_ENTER_SCRIPT "Startmenu/B_Persoenliches.esc"
+#define HISTORY_LEAVE_SCRIPT "Startmenu/A_Stadtwahl.esc"
 #define HISTORY_ACCEPT_ACTION 0
 #elif defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x524ec0: paired native operands (D18) */
 extern int d2_HistoryMessageBoxForm;
