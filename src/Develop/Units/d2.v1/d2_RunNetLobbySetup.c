@@ -87,6 +87,10 @@ extern char str_empty[];
 #define ADDR_6A81D8 0x6a81d8
 #endif
 extern int d2_LobbyPlayerSlotButtons[];
+extern int d2_NetLobbyLeaveBtnId;
+extern int d2_NetLobbyReadyButtonId;
+extern int d2_NetLobbyEditCharBtnId;
+extern int d2_NetLobbySelectedPlayerIdx;
 
 /* ADDRESS: GOLDTL 0x005926f0 */
 /* ADDRESS: GOLDDETL 0x005783a0 */
@@ -295,7 +299,7 @@ int d2_RunNetLobbySetup(void)
 		}
 		if ((*(int*) ADDR_100F1DC) != -1) {
 			int key = d2_CurrentElementId;
-			if (key == *(int*) 0x6a9b98) {
+			if (key == d2_NetLobbyLeaveBtnId) {
 				d = lb_RequestLeaveLobby();
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
@@ -304,24 +308,24 @@ int d2_RunNetLobbySetup(void)
 				ret = -1;
 				goto next;
 			}
-			if (key == *(int*) 0x6a9b90) {
+			if (key == d2_NetLobbyReadyButtonId) {
 				d = lb_RequestToggleReady(*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0);
 				while (cm_GetCommandStatus(d) == 0) {
 					cm_StepCommandQueue();
 				}
-				*(int*) ((char*) d2_Controls + *(int*) 0x6a9b90 * 0x2f4 + 0x38) =
+				*(int*) ((char*) d2_Controls + d2_NetLobbyReadyButtonId * 0x2f4 + 0x38) =
 					*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				if (gm_AreAllMultiplayerReady()) {
 					d2_DialogCloseRequested = 1;
 				}
 			}
-			else if (key == *(int*) 0x6a9b94) {
+			else if (key == d2_NetLobbyEditCharBtnId) {
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) != 0) {
 					d = lb_RequestToggleReady(0);
 					while (cm_GetCommandStatus(d) == 0) {
 						cm_StepCommandQueue();
 					}
-					*(int*) ((char*) d2_Controls + *(int*) 0x6a9b90 * 0x2f4 + 0x38) =
+					*(int*) ((char*) d2_Controls + d2_NetLobbyReadyButtonId * 0x2f4 + 0x38) =
 						*(int*) (d2_LobbyLocalPlayerEntry + 4);
 				}
 				if (*(int*) (d2_LobbyLocalPlayerEntry + 4) == 0 && d2_RunPlayerEditorDialog(0x24087, 1)) {
@@ -345,7 +349,7 @@ int d2_RunNetLobbySetup(void)
 			}
 			else {
 				int i;
-				int sel = *(int*) 0x779ce0;
+				int sel = d2_NetLobbySelectedPlayerIdx;
 				for (i = 0; i < *lb_LobbyPlayerList; i++) {
 					if (i != sel && key == d2_LobbyPlayerSlotButtons[i]) {
 						break;
