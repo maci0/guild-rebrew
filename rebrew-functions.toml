@@ -836910,37 +836910,36 @@ symbol = "_ai_StartUseObjectAps"
 kind = "FUNCTION"
 ["GOLD.0x0047b340"]
 size = 741
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "test"
+updated_at = "2026-12-20T07:02:51+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawScaledRleSprite.c"
 name = "d2_DrawScaledRleSprite"
 symbol = "_d2_DrawScaledRleSprite"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 89.871086
+status = "RELOC"
+similarity = 100.0
 
 ["GOLD.0x0047b340".verification]
-source_hash = "2de48206f2fe75e37e37d9f58ed3785cd62c0b658e468ac9737bb1f325130e84"
+source_hash = "4e8d76b202b9a01a07db2123ef2d8e1432aefafb856305491ca47b3ffa91d5c6"
 reference_hash = "7c09f15d984c3280f977337b1a0a160185d7a00c1e031a902bfde67f9f96631f"
 reference_size = "741"
-headers_hash = "b1b11a83372a6521f75434cca579e3061047f6bc83dc884c3aa013a649db6fc1"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "716763d75882cc0e8ee556cf175e7dfa4b0adf6a7bb02f155f27232e5196eff2"
+compiler_hash = "1c29bb7481f4122f59eb671a27c1641e06d72702f0dd7523deb1a8ccb8e39a14"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47b340"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "55f191346d9c2f8b89b90b709fe20db621dfc6aaf5dc30a2f76263a047e14097"
-aligned_pairs = 244
+input_hash = "369d8b07ace31b664cd54bc3d3f3ee242a9a05000ec8fc73ba3814add1a72d7a"
+aligned_pairs = 270
 target_instructions = 270
-candidate_instructions = 273
-hunks = 22
-similarity = 89.871086
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+candidate_instructions = 270
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-20T07:02:51+00:00"
 
 [["GOLD.0x0047b340".binding_history]]
 action = "retire"
@@ -837012,6 +837011,12 @@ kind = "FUNCTION"
 old_status = "STUB"
 new_status = "SIZE_MISMATCH"
 changed_at = "2026-11-12T22:17:44.522844+00:00"
+updated_by = "test"
+
+[["GOLD.0x0047b340".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-20T07:02:51.694741+00:00"
 updated_by = "test"
 ["GOLD.0x0052eb80"]
 size = 754
