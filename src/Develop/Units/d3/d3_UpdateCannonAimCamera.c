@@ -40,9 +40,9 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	void** p;
 	int i;
 
-	a[1] = o->f_14.f32;
-	a[2] = 0.0f;
 	a[0] = 0.0f;
+	a[2] = 0.0f;
+	a[1] = o->f_14.f32;
 	d3_SetObjectRotation(o->f_98, a);
 
 	v[4] = o->f_10.f32;

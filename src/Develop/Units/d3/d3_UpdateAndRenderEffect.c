@@ -146,11 +146,11 @@ void d3_UpdateAndRenderEffect(void* arg)
 						v
 					);
 					for (i = k; i < cnt; i++) {
-						if (*(int*) (*(int*) (obj + 0x2c) + i * 4) == *(int*) p) {
+						if (*(int*) p == *(int*) (*(int*) (obj + 0x2c) + i * 4)) {
 							vobj = *(int*) (*(int*) (obj + 0x30) + i * 4);
-							*(int*) vert = *(int*) (vobj + 0x38);
-							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
 							*(int*) (vert + 8) = *(int*) (vobj + 0x40);
+							*(int*) (vert + 4) = *(int*) (vobj + 0x3c);
+							*(int*) vert = *(int*) (vobj + 0x38);
 							sum += *(float*) (vobj + 0x48);
 							if ((*(unsigned char*) (item + 0x5a) & 1) != 0) {
 								int a;

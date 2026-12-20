@@ -142,9 +142,9 @@ char d3_DrawRotatedTextureQuad(
 		vertices[i].y = sine * corners[i][0] + cosine * corners[i][1] + centerY;
 		*(int*) &vertices[i].z = zero;
 		vertices[i].rhw = 1;
-		vertices[i].diffuse = color;
-		vertices[i].u = corners[i][2];
 		vertices[i].v = corners[i][3];
+		vertices[i].u = corners[i][2];
+		vertices[i].diffuse = color;
 	}
 
 	d3d_LastResult = ((D3_QUAD_DRAW_METHOD) (*(void***) d3d_Device)[28])(d3d_Device, 6, 0x1c4, vertices, 4, 1);

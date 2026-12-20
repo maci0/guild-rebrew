@@ -184,8 +184,8 @@ void d3_InitShadowSystem(
 	*(float*) 0xfb9208 = 1.0f;
 	*(float*) 0xfb9210 = 0.0f;
 	*(float*) 0xfb920c = 1.0f;
-	*(float*) 0xfb9214 = 0.0f;
 	*(float*) 0xfb9240 = 1.0f;
+	*(float*) 0xfb9214 = 0.0f;
 	*(float*) 0xfb9244 = 1.0f;
 	*(float*) 0xfb9248 = 1.0f;
 	*(float*) 0xfb924c = 0.0f;
@@ -478,8 +478,8 @@ char d3_BuildShadowGridMesh(
 					hb = rowPtr[x];
 					vertCur += 0x50;
 					pos[0] = curX;
-					pos[2] = curZ;
 					pos[1] = ((float) hb + bias) * step[1] + biasY;
+					pos[2] = curZ;
 					*(unsigned int*) (vertCur - 0xc) = color;
 					*(float**) (vertCur - 8) = pos;
 					pos += 6;
