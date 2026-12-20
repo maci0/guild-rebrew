@@ -47,6 +47,7 @@ extern unsigned char d2_WindowElementIdView[];
 #else
 #define ADDR_6811B0 0x6811b0
 #endif
+extern int d2_CurrentElementId;
 /* ADDRESS: GOLDTL 0x005c1110 */
 /* ADDRESS: GOLDDETL 0x005a3550 */
 void d2_RunSchwarzesBrettDialog(void)
@@ -145,7 +146,7 @@ void d2_RunSchwarzesBrettDialog(void)
 		if (io_RightButtonReleased != 0) {
 			d2_DialogCloseRequested = 1;
 		}
-		else if (*&d2_DialogButtonAction != -1 && (r = *(int*) 0x67d370) != -1) {
+		else if (*&d2_DialogButtonAction != -1 && (r = d2_CurrentElementId) != -1) {
 			for (k = 0; k < 4; k++) {
 				if (a[k] == r) {
 					break;

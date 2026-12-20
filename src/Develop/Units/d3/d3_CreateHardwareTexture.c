@@ -2,6 +2,8 @@
 
 void* d3_AllocTextureSlot(int c, int* out);
 
+extern int d3_TextureCount;
+
 int* d3_CreateHardwareTexture(
 	char* name,
 	int texSize,
@@ -11,11 +13,11 @@ int* d3_CreateHardwareTexture(
 	char noMipmaps
 )
 {
+	unsigned char bl;
 	int outIdx;
 	volatile int len;
 	int* p;
 	unsigned char dl;
-	unsigned char bl;
 	unsigned char al;
 
 	p = d3_AllocTextureSlot(colorKey, &outIdx);
@@ -25,8 +27,8 @@ int* d3_CreateHardwareTexture(
 		memset((char*) outIdx, 0, name != 0 ? len : len);
 		bl = ((unsigned char*) p)[0x6a];
 		strncpy((char*) p, name, 0x3f);
-		p[0x1d] = texSize;
 		p[0x1e] = texSize;
+		p[0x1d] = texSize;
 		p[0x13] = texSize * texSize - 1 | (texSize - 1);
 		p[0x1b] = colorKey;
 		dl = bl;
@@ -57,7 +59,7 @@ int* d3_CreateHardwareTexture(
 		p[0x1c] = 0;
 		p[0x14] = -1;
 		((char*) p)[0x7c] = *(unsigned char*) 0xfe79e8;
-		*(int*) 0xfb91a8 = *(int*) 0xfb91a8 + 1;
+		d3_TextureCount = d3_TextureCount + 1;
 		return p;
 	}
 	return 0;

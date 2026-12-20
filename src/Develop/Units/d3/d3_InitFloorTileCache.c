@@ -15,7 +15,7 @@ void d3_InitFloorTileCache(unsigned int count)
 	char** patch_data_ptr;
 	unsigned char flag;
 	GOLD_FLOOR_CACHE_CAPACITY = count;
-	*(void**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = m_alloc(count * 68, (const char*) 0x5fb974);
+	*(void**) GOLD_FLOOR_CACHE_SLOTS_ADDRESS = m_alloc(count * 68, "d3_fl:TextureCache");
 	patch_size_ptr = &count;
 	patch_data_ptr = &patch_data;
 	offset = 0;

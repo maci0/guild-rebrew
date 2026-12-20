@@ -6,6 +6,8 @@
 #define CEIL16(v) ((int) ((unsigned int) (v) + 65535U) >> 16)
 #define ADD32(a, b) ((int) ((unsigned int) (a) + (unsigned int) (b)))
 
+extern int d3_RasterLeftX;
+
 /* Inferred: fills successive triangle spans in the selected 8/16-bit target. */
 /* ADDRESS: GOLD 0x0045a730 */
 void d3_FillFlatTriangleRows(int rows)
@@ -19,19 +21,19 @@ void d3_FillFlatTriangleRows(int rows)
 		count = rows;
 		if (count > 0) {
 			do {
-				left = CEIL16(LEFT_X);
+				left = CEIL16(d3_RasterLeftX);
 				width = ADD32(CEIL16(RIGHT_X), -left);
 				WIDTH = width;
 				if (width > 0) {
 					output8 = *(unsigned char**) 0xfc2940 + left;
 					color = *(int*) 0xfe75ac;
 					i = WIDTH;
-					while (i > 0) {
+					while (i >= 1) {
 						*output8++ = color;
 						--i;
 					}
 				}
-				LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
+				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
 				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
 				*(unsigned char**) 0xfc2940 += *(int*) 0x1463588;
 			} while (--count);
@@ -42,7 +44,7 @@ void d3_FillFlatTriangleRows(int rows)
 		if (count > 0) {
 			output = *(unsigned short**) 0xfe73b0;
 			do {
-				left = CEIL16(LEFT_X);
+				left = CEIL16(d3_RasterLeftX);
 				width = ADD32(CEIL16(RIGHT_X), -left);
 				WIDTH = width;
 				if (width > 0) {
@@ -55,7 +57,7 @@ void d3_FillFlatTriangleRows(int rows)
 					}
 					output = *(unsigned short**) 0xfe73b0;
 				}
-				LEFT_X = ADD32(LEFT_X, *(int*) 0xfc2de4);
+				d3_RasterLeftX = ADD32(d3_RasterLeftX, *(int*) 0xfc2de4);
 				RIGHT_X = ADD32(RIGHT_X, *(int*) 0xfc2df8);
 				output += *(int*) 0x14661a0;
 				*(unsigned short**) 0xfe73b0 = output;

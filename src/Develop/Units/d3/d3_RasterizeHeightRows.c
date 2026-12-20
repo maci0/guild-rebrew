@@ -2,9 +2,11 @@
 #include "Develop/Units/d3/d3_object.h"
 /* clang-format on */
 
-#define D3_RASTER_LEFT_X (*(int*) 0xfc5334)
+extern int d3_RasterLeftX;
+extern int d3_RasterLeftZ;
+#define D3_RASTER_LEFT_X d3_RasterLeftX
 #define RIGHT_X (*(int*) 0xfc533c)
-#define D3_RASTER_LEFT_Z (*(int*) 0xfc2de8)
+#define D3_RASTER_LEFT_Z d3_RasterLeftZ
 #define HEIGHT_STEP (*(int*) 0xfe73b8)
 #define ROW_WIDTH (*(int*) 0xfe73a0)
 #define GRID (*(char**) 0xfb9270)

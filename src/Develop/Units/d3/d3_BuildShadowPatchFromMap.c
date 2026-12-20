@@ -160,8 +160,8 @@ void* d3_BuildShadowPatchFromMap(
 					idx[4] = (x + row0);
 					idx[5] = (x + row0 + 1);
 				}
-				idxs = (char*) idxs + 0xc;
 				x++;
+				idxs = (char*) idxs + 0xc;
 			} while (x < w);
 		}
 		tile += map->stride / step;

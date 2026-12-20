@@ -65,8 +65,8 @@ void d3_BuildFloorGeometry(int* floor)
 	div[0] = 1;
 	div[1] = 2;
 	div[2] = 4;
-	w = floor[0];
 	mask = floor[3];
+	w = floor[0];
 	for (y = 0; y < w; y++) {
 		y1 = y + 1;
 		y1 &= mask;

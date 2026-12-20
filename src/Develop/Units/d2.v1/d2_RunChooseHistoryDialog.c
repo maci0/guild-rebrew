@@ -93,6 +93,7 @@ extern char str_Menu_CHOOSEHISTORY[19];
 #define HISTORY_HEAD_NAME_ADDRESS ((int) str_patrizier_MANN2)
 #define HISTORY_CALLBACK ((int) d2_RunChooseHistoryDialog)
 #define ADDR_68116C ((int) str_Menu_CHOOSEHISTORY)
+extern unsigned char hst_HistoryTextActive;
 /* ADDRESS: GOLDTL 0x0053dc20 */
 /* ADDRESS: GOLDDETL 0x00524ec0 */
 int d2_RunChooseHistoryDialog(void)
@@ -167,7 +168,7 @@ int d2_RunChooseHistoryDialog(void)
 				else if (d2_CurrentElementId == lastOption || io_LastKeyScancode == 0x1c) {
 					hst_SetHistoryScrollModeFlag(0);
 				}
-				mode = (unsigned char) HISTORY_SCROLL_MODE_VALUE;
+				mode = (unsigned char) hst_HistoryTextActive;
 				*(int*) HISTORY_MODE_ADDRESS = mode;
 				if (mode == 0) {
 					d2_SelectRadioGroup(dlg, 2);

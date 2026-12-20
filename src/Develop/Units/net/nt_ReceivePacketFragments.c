@@ -101,7 +101,7 @@ int nt_ReceivePacketFragments(void)
 			goto purge;
 		}
 		if ((*(char*) pkt == ' ') && (*(unsigned char*) (pkt + 0x10) == 0x0e)) {
-			sprintf(buf, (char*) 0x5f7eb8, aseq = *(int*) (pkt + 8), nt_LastRecvSequence);
+			sprintf(buf, "nt_Recv(): Received Sync, cmd->Count is %li, LastRequCnt is %li", aseq = *(int*) (pkt + 8), nt_LastRecvSequence);
 			pkt = nt_RecvBuffer;
 			goto purge;
 		}

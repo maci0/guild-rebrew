@@ -24,8 +24,8 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 	third_vertex = ((float**) face)[2];
 	second_vertex = ((float**) face)[1];
 	first_vertex = ((float**) face)[0];
-	if ((first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) >
-		(first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4])) {
+	if (!((first_vertex[5] - third_vertex[5]) * (first_vertex[4] - second_vertex[4]) <=
+		(first_vertex[5] - second_vertex[5]) * (first_vertex[4] - third_vertex[4]))) {
 		if (!(face[0x26] & 4)) {
 			return;
 		}
@@ -60,13 +60,7 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 		}
 	}
 	t1 = NEXT_VERTEX_INDEX(top_vertex_index);
-	if (d3_RasterVertexY[t1] == top_y_fixed) {
-		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
-		left_top_vertex = top_vertex_index;
-		right_top_vertex = t1;
-		right_bottom_vertex = NEXT_VERTEX_INDEX(t1);
-	}
-	else {
+	if (d3_RasterVertexY[t1] != top_y_fixed) {
 		if (d3_RasterVertexY[PREVIOUS_VERTEX_INDEX(top_vertex_index)] == top_y_fixed) {
 			left_top_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
 			left_bottom_vertex = NEXT_VERTEX_INDEX(left_top_vertex);
@@ -79,6 +73,12 @@ void d3_RasterizeShadowTriangle(char* face, unsigned char depth, int size)
 			right_top_vertex = top_vertex_index;
 			right_bottom_vertex = t1;
 		}
+	}
+	else {
+		left_bottom_vertex = PREVIOUS_VERTEX_INDEX(top_vertex_index);
+		left_top_vertex = top_vertex_index;
+		right_top_vertex = t1;
+		right_bottom_vertex = NEXT_VERTEX_INDEX(t1);
 	}
 	if (d3_RasterVertexY[left_bottom_vertex] - d3_RasterVertexY[left_top_vertex] <= 0) {
 		goto exit_func;
