@@ -709746,10 +709746,10 @@ file = "src/Develop/Units/d2.v1/d2_RunRoundSummaryDialog.c"
 symbol = "_d2_RunRoundSummaryDialog"
 name = "d2_RunRoundSummaryDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:56:56+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Full faithful body written from the pdg and live disassembly: 0x730c0 BLACK window creation/wait, 0x509570 entity selector, 0x7f4e40/0x7f4e44 slot counters, 0x438b40/0x438cb0 setup, 0x473a90/0x5272e0/0x537320/0x535570/0x471b60 modal open, the 0x2005/0x2007/0x2008/0x2009/0x2014/0x2016/0x201a/0x201b/0x201c/0x201d/0x200b..0x2010 counter blocks, 0x4727a0 page breaks, 0x68112c, 0x503fe0/0x503e80 entity walk with 0x50c1b0 attribute records, 0x50d640/0x50d5d0 random counters, 0x4fcda0/0x4fcb50 building lists, 0x50d2a0/0x2029, 0x5459a0/0x476970/0x469e30/0x46e830/0x4234e0 setup, the 0x24087 modal loop with 0x535630/0x5355f0, the +0x2c..+0x40 counter fold, 0x50db40 and the 0x114 panel record. Measured SIZE_MISMATCH: object 2237B vs 2511B, 190/2511 compared bytes, 26 relocations, diff summary exact 15 / reloc 1 / structural 726 of 742 instructions. WALL, not missing logic: reference frame is 0x200 with exactly three callee-saved pushes (ebx/ebp/edi) and its own three-variable zero-init pattern; our object adds an esi push and a different zero-init/colouring from instruction 4 on, and is ~90 instructions short because the entity/attribute loops and counter blocks compile tighter. Per-block register/file-frame allocation is not steerable from this source shape; rebrew match run GA did not converge (score 2692470 after 500s). Next levers: hand-transcribe each block against the disassembly with the reference block registers, or defer as a documented allocator wall."
+blocker = "Current GoldTL body measures 2476 bytes vs 2511 native. Moving stamp before revenue did not change the GoldTL object size or 517 positional matches. Borrower-loop setup reordering narrowed some positional differences but reduced aligned agreement and increased the size gap. Native frame homes for revenue, info and stamp remain unresolved."
 blocker_delta = 274
 similarity = 92.078537
 
