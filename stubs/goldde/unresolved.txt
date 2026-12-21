@@ -746,7 +746,6 @@ cut_RunOfficeSessions.c.obj : error LNK2001: unresolved external symbol _gm_Sele
 d2_ShowCombatEndCutscene.c.obj : error LNK2001: unresolved external symbol _cut_CombatAttackerEntity
 d2_camera_bookmarks.c.obj : error LNK2001: unresolved external symbol _d2_SetElementEnabled
 d2_group.c.obj : error LNK2001: unresolved external symbol _d2_AddWindowValueGauge
-d2_scroll_perga.c.obj : error LNK2001: unresolved external symbol _d2_CurrentWindow
 cut_QueueHideCharacter.c.obj : error LNK2001: unresolved external symbol _cut_DefaultStamp14
 cut_RandFloat.c.obj : error LNK2001: unresolved external symbol _str_cut_rndfloat_f
 cut_RandMod.c.obj : error LNK2001: unresolved external symbol _str_cut_rnd_i
@@ -825,7 +824,6 @@ d2_ShowMedicusDialog.c.obj : error LNK2001: unresolved external symbol _s_679060
 d2_ShowMedicusDialog.c.obj : error LNK2001: unresolved external symbol _s_6acc44
 d2_RunNetLobbySetup.c.obj : error LNK2001: unresolved external symbol _d2_SetBackdropResource
 dialog_5e3b.c.obj : error LNK2001: unresolved external symbol _d2_ClearScreen
-d2_RunKanoneUI.c.obj : error LNK2001: unresolved external symbol _d2_DirtyMinY
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_DirtyMaxY
 d2_ShowAmountDialog.c.obj : error LNK2001: unresolved external symbol _d2_DirtyMaxX
 d2_RunRoundSummaryDialog.c.obj : error LNK2001: unresolved external symbol _d2_DirtyMinX
@@ -1103,7 +1101,6 @@ gm_FindWerbungCandidates.c.obj : error LNK2001: unresolved external symbol _d2_S
 d2_LayoutScrolledItemDialog.c.obj : error LNK2001: unresolved external symbol _d2_ShowCenteredText
 d2_RunStammtischDialog.c.obj : error LNK2001: unresolved external symbol _d2_DrawPersonCard
 gm_FindWerbungCandidates.c.obj : error LNK2001: unresolved external symbol _gm_CalcWerbungSteps
-vfs_ShutdownResources.c.obj : error LNK2001: unresolved external symbol _d2_FileObjTable
 gm_FindWerbungCandidates.c.obj : error LNK2001: unresolved external symbol _str_privillegien_werbung1
 gm_FormatEntityName.c.obj : error LNK2001: unresolved external symbol _txt_TextEntries_view_at_1104
 gm_FreeHistoricalTable.c.obj : error LNK2001: unresolved external symbol _hst_HistoricalRulerEntryCount
@@ -2600,7 +2597,6 @@ d2_CreateGebaeudeListPanel.c.obj : error LNK2001: unresolved external symbol _d2
 d2_CreateGebaeudeTooltip.c.obj : error LNK2001: unresolved external symbol _s_6a99f4
 d2_UpdateBuildingGroundplan.c.obj : error LNK2001: unresolved external symbol _d2_ResourceOffset
 d2_CreateGuiElement.c.obj : error LNK2001: unresolved external symbol _d2_ResourceCount
-d2_CreateGuiWindow.c.obj : error LNK2001: unresolved external symbol _d2_WinBorderResourceId
 d2_CreateOverlaySprite.c.obj : error LNK2001: unresolved external symbol _str_d2_fadeinfo
 d2_CreateRadioGroup.c.obj : error LNK2001: unresolved external symbol _s_67d4b0
 d2_RenderPlayerDiceIcons.c.obj : error LNK2001: unresolved external symbol _str_CZ_s

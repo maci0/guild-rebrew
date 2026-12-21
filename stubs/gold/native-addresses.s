@@ -239,3 +239,12 @@
 .set _d3_ModelListSentinel, 0xfc4a40
 .globl _d3_DebugSelectedNode
 .set _d3_DebugSelectedNode, 0xfba944
+# d2_Open and d2_CreateGuiWindow access these by name, other sources by Gold address.
+.globl _d2_WinBorderResourceId
+.set _d2_WinBorderResourceId, 0x5fe744
+.globl _d2_CurrentWindow
+.set _d2_CurrentWindow, 0x6ed980
+.globl _d2_FileObjTable
+.set _d2_FileObjTable, 0x6ed918
+.globl _d2_DirtyMinY
+.set _d2_DirtyMinY, 0xfb906c
