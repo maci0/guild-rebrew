@@ -245,8 +245,8 @@ int d2_ShowServerBrowser(int load_saved_game)
 						*(int*) (scan_offset_or_result * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_FLAGS +
 								 (int) d2_Controls) = 1;
 						if (*(int*) ((int) ((int*) ((char*) hosts + 0x7c)) + host_record_offset) == 0x3f &&
-							((unsigned char*) hosts + 0x36)[host_record_offset] <=
-								((unsigned char*) hosts + 0x36)[host_record_offset + 1]) {
+							((unsigned char*) hosts + 0x36)[host_record_offset + 1] >=
+								((unsigned char*) hosts + 0x36)[host_record_offset]) {
 							d2_SetElementEnabled(scan_offset_or_result, 0);
 						}
 						*(int*) (scan_offset_or_result * BROWSER_CONTROL_STRIDE + BROWSER_CONTROL_KIND +
