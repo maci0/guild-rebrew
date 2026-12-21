@@ -531,8 +531,8 @@ void main_RunGameLoop(int skipBuildingInit)
 			goto l_gate;
 		}
 		if (!(gm_ClientModeFlags & 0x46)) {
-			2 [r].y = *(int*) ((int) (gm_GameTime + 4));
 			r[2].x = *(int*) ((int) gm_GameTime);
+			r[2].y = *(int*) ((int) (gm_GameTime + 4));
 			r[2].w = *(int*) ((int) (gm_GameTime + 8));
 			r[2].h = *(short*) ((int) (gm_GameTime + 12));
 			sim_SetSyncParams(&r[2], 6, 0, 0);
@@ -691,8 +691,8 @@ void main_RunGameLoop(int skipBuildingInit)
 					} while (p < ((int) (gm_SlotTableKindView + 0x65402)));
 				}
 				(buf + _mk_99)[0x30] = c;
-				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ((int) (gm_GameTime + 4));
 				*(int*) ((buf + 0x16c) + 0x18) = *(int*) ((int) gm_GameTime);
+				*(int*) ((buf + 0x16c) + 0x1c) = *(int*) ((int) (gm_GameTime + 4));
 				*(int*) ((buf + 0x16c) + 0x20) = *(int*) ((int) (gm_GameTime + 8));
 				*(short*) (buf + (0x16c + _mk_20)) = *(short*) ((int) (gm_GameTime + 12));
 				main_LoopFlags = 0x24087;

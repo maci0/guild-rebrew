@@ -310,12 +310,8 @@ int d2_RunProductionTradeDialog(char* building)
 				else {
 					*(int*) (row + 0x54) = 0;
 				}
+				memset(row + 4, 0, 0x10);
 				row += 0x58;
-				acc = (int*) (row - 0x54);
-				acc[0] = 0;
-				acc[1] = 0;
-				acc[2] = 0;
-				acc[3] = 0;
 				i--;
 			} while (i);
 		}
