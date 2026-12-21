@@ -108,8 +108,8 @@ void d2_DrawCityHistoryCharts(unsigned short flags, Gfx g, int win)
 	}
 	if (m != 0) {
 		x1 = w - 0x3c;
-		d2_DrawLine(x1, 8, x1, h - 0x13, 0x10, 0x10, 0x10);
 		x2 = w - 0x37;
+		d2_DrawLine(x1, 8, x1, h - 0x13, 0x10, 0x10, 0x10);
 		d2_DrawLine(x2, 8, x1, 8, 0x10, 0x10, 0x10);
 		d2_DrawLine(x2, (h - 0x1e) / 2 + 8, x1, (h - 0x1e) / 2 + 8, 0x10, 0x10, 0x10);
 		io_FormatTextBuffer(loc.buf, (char*) &str_fmt_i, m);
