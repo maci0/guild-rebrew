@@ -109,6 +109,7 @@ void he_RunEinbruch(char* aktions_rec)
 	char beute_summe_buf[0x400];
 
 	zeiger_c = 0;
+	erfolg_flag = 0;
 	menge = 0;
 	treffer_zahl = 0;
 	loot_container = 0;
