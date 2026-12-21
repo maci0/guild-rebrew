@@ -701979,35 +701979,35 @@ file = "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c"
 symbol = "_d3_EnumerateDisplayAdapters"
 name = "d3_EnumerateDisplayAdapters"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:08:54+00:00"
 status = "SIZE_MISMATCH"
-blocker = "1364B vs native 1359B (+5): 0x50 depth branch restructured to native CHECKFORMAT>=0 && CHECKDSMATCH>=0 form (jge); residual is MSVC6 codegen inserting extra jmp (+0x419) after memmove blocks and register swap in removal block (+0x421). Full body reconstructed; see docs/provenance.md."
-blocker_delta = 79
-similarity = 91.885143
+blocker = "1356B vs native 1359B (-3). Adapter fields are indexed as table + i*0x508 (native strength-reduces to [esi+tbl]); the remaining residue is the D16 (0x50) branch: native falls through CF(0x50)>=0 || CDS(0x50)<0 into the 0x50 store and lays the removal block after it, sharing the memmove tail with the filter removal; MSVC inverts it and lays the removal first with a different register order. Tried with identical output: if (CF>=0 || CDS<0) set else remove, if (CF<0 && CDS>=0) remove else set, removal without continue, positive filter test with the filter removal in a trailing else, nested if inside else. Duplicated 0x50 stores (else if (CDS<0) set; else remove) give native's removal register order but 1372-1375B."
+blocker_delta = 3
+similarity = 96.25
 moved_from = "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c"
 
 ["GOLDTL.0x0041a380".verification]
-source_hash = "60f7109e9ac0dc07f510c3a802eab4bc52fca6f65e0ea4c0d6863e614e3b6180"
+source_hash = "a21cb40536906b4669c8789e410a76f984d2b5943d3e8618a70c2f8cb3a175c7"
 reference_hash = "24ea78ac1cf682ad3bf7c5409fa385681dd56df1a42161c15901095f69362669"
 reference_size = "1359"
-headers_hash = "a04f1764a5d8ed0aa949eeef8a6d8d5dec17ea5701eede9f0fd271479fb3cf41"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "4b1c1ca676809ef81672c517317291afaab3dfcb29542c68c28bbb356d452891"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x41a380"
 context_hash = ""
 defines = "(none)"
-input_hash = "9ef7b41ed0feb261aa96b6165caae1572ab17268d860c738920447696ecb2a4e"
-aligned_pairs = 368
+input_hash = "3705b143bd5f69f041ded9e8bc0c69bfdad1e736f61692771e1fc3a6caf28cc1"
+aligned_pairs = 385
 target_instructions = 400
-candidate_instructions = 401
-hunks = 28
-similarity = 91.885143
+candidate_instructions = 400
+hunks = 6
+similarity = 96.25
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:45:04+00:00"
+measured_at = "2026-12-21T11:08:41+00:00"
 
 [["GOLDTL.0x0041a380".status_history]]
 old_status = "STUB"
@@ -1113227,32 +1113227,34 @@ kind = "FUNCTION"
 symbol = "_d3_EnumerateDisplayAdapters"
 size = 1359
 status = "SIZE_MISMATCH"
-similarity = 91.136079
-updated_by = "rehome"
-updated_at = "2026-12-21T08:09:03+00:00"
+similarity = 96.25
+updated_by = "blocker"
+updated_at = "2026-12-21T11:09:04+00:00"
 moved_from = "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c"
+blocker = "1356B vs native 1359B (-3). Adapter fields are indexed as table + i*0x508 (native strength-reduces to [esi+tbl]); the remaining residue is the D16 (0x50) branch: native falls through CF(0x50)>=0 || CDS(0x50)<0 into the 0x50 store and lays the removal block after it, sharing the memmove tail with the filter removal; MSVC inverts it and lays the removal first with a different register order. Tried with identical output: if (CF>=0 || CDS<0) set else remove, if (CF<0 && CDS>=0) remove else set, removal without continue, positive filter test with the filter removal in a trailing else, nested if inside else. Duplicated 0x50 stores (else if (CDS<0) set; else remove) give native's removal register order but 1372-1375B."
+blocker_delta = 3
 
 ["GOLDDETL.0x004180c0".verification]
-source_hash = "6e1fefa66fc8266ae864f325763ecc1fd70d460d580fa1cf36e10a0d031847dd"
+source_hash = "a21cb40536906b4669c8789e410a76f984d2b5943d3e8618a70c2f8cb3a175c7"
 reference_hash = "9bda358f15a6ace9b81d4e718926bc19ed26bfe0ad318deba035e858209c84de"
 reference_size = "1359"
-headers_hash = "f5c8603d84e848f839960f1556321fde9040e7dbeb5da1303e51f1021bca0784"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "4b1c1ca676809ef81672c517317291afaab3dfcb29542c68c28bbb356d452891"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4180c0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "a9b491c4842298ccbaba22823bc514b8820b3e2801af046793567db825e28e45"
-aligned_pairs = 365
+input_hash = "13a888d34dcd0ad8d34f7a27d4d3fdef375c27088771744f3c4019589d721269"
+aligned_pairs = 385
 target_instructions = 400
-candidate_instructions = 401
-hunks = 29
-similarity = 91.136079
-writer = "verify"
+candidate_instructions = 400
+hunks = 6
+similarity = 96.25
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:29+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:08:45+00:00"
 
 ["GOLDDETL.0x00440d50"]
 file = "src/Develop/Units/d3/d3_FinalizeStockObjectMesh.c"
