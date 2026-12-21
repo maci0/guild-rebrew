@@ -73,7 +73,7 @@ int cm_AppendPacketFieldDelta(unsigned char, unsigned char, unsigned short, char
 void cm_PollCommandQueue(void);
 int cm_ExecCommand(void);
 void cm_RequestMoveCredits(int, int, char, int);
-int cm_SendSellObjekt(int, int, short, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_RequestChangeAttribute(void);
 int cm_RequestCopyEntityData(int, int, int, int);
 void cm_SendCopyEntityData(Msg*);

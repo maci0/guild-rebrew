@@ -19,7 +19,7 @@ OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_ki
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 float eval_ObjektPreis2Credits(int id, int a1);
 int gm_GetStorageSlotCapacity(char* slot, int unused);
-int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void ReportClientMessage(const char* msg);
 
 /* ADDRESS: GOLDTL 0x00512b40 */

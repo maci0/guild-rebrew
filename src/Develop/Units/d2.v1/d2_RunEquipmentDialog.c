@@ -41,7 +41,7 @@ int d2_GetControlValue(int);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 int* gm_GetEquippedCombatGear(int);
 int gm_CheckBuildingCategoryForItem(void*, int);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_StepCommandQueue(void);
 void d2_ClearSelectedControl(void);
 int ch_UpdateHeldObjectAttachment(int);

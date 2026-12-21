@@ -25,7 +25,7 @@ void* gm_NextEntityQueryMatch(void);
 char* cm_GetCommandResult(int);
 void cm_AppendPacketFieldValue(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 unsigned short gm_RandomMod(unsigned short);
 void cm_StepCommandQueue(void);
 

@@ -29,7 +29,7 @@ extern void cm_RequestTransferCurrencyNoKill(
 	int amount
 );
 extern int gm_GetEntityTableEntry(int entity);
-extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+extern int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 extern int d2_RadioGroupItems[1];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x59c180: addresses read from its body (D18) */

@@ -113,7 +113,7 @@ int cm_RequestAllocRaum(unsigned char id, int value, ALLOC_RAUM_BLK* block, unsi
 /* ADDRESS: GOLD 0x004c4880 */
 /* ADDRESS: GOLDTL 0x004c51f0 */
 /* ADDRESS: GOLDDETL 0x004b2c00 */
-int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags)
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags)
 {
 	char buf[0x9c];
 

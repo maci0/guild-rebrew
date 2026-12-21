@@ -31,7 +31,7 @@ float gm_GetSeasonPrice(int id, unsigned char a);
 int gm_CheckEntityStock(void*, int, int);
 int gm_ConvertUnitsToAmount(int, int);
 void d2_DispatchTutorialInput(int, int, int, int);
-int cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, int);
 void d2_ShowStatusBanner(char*);
 void sb_PlayVoice(int, char*, int, int, int, int, int);

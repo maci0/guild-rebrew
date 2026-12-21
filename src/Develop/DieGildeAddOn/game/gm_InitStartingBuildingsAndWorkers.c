@@ -35,7 +35,7 @@ void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_RequestChangeAttribute(void);
 void cm_SendSetGebBesitzer(int, int, int);
 int cm_RequestAssignWorker(int player, char assignment_flag, int role_id, int worker_kind);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x004ffe60 */
 void gm_InitStartingBuildingsAndWorkers(void)

@@ -20,7 +20,7 @@ ENTITY_SLOT* gm_LookupEntityRecordById(int entity_id);
 int gm_ResolveEntityById(void** out, void** existing, void** static_ptr, int entity_id);
 void gm_CheckEntityObjectSlots(char* entity, int slotCount, HE_YIELD_SLOT* slots, HE_YIELD_COUNTS* counts);
 int io_FormatTextBuffer(char* dst, int id, ...);
-int cm_SendSellObjekt(int targetId, int buildingId, short itemId, int amount, char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void cm_RequestTransferCurrencyNoKill(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
 float gm_GetSeasonPrice(int id, unsigned char a);
 int he_PostEntityMessage(int id, int arg, char* text1, unsigned char flags, int value, char* text2);

@@ -43,7 +43,7 @@ typedef struct Req55c270 {
 extern char* gm_StartFilteredEntitySearch(int, int, int);
 extern int gm_CompareGameTime(char*, char*);
 extern unsigned char* gm_QueryEntities(int, int, int, int);
-extern int cm_SendSellObjekt(int, int, int, int, char, int);
+extern int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 extern char* cm_GetCommandResult(int);
 extern void cm_SendCopyEntityData(char*);
 extern char* gm_FindBuildingOwner(char*);

@@ -31,7 +31,7 @@ void io_FormatTextBuffer(char*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, char*);
 int gm_CompareGameTime(char* first_time, char* second_time);
 void gm_AddTime(char*, int, int, int);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 extern char gm_GameTime[];
 extern char* gm_CityEntity;

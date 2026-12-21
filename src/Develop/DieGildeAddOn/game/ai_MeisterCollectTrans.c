@@ -35,7 +35,7 @@ float eval_ObjektPreis2Credits(int, int);
 HE_ACTION_RECORD* he_StartHandlungSearch(int, int, int, int, int);
 HE_ACTION_RECORD* he_fn_Handlung(void);
 void cm_RequestMoveCredits(int, int, char, int);
-void cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_SendCopyEntityData(void*);
 int sprintf(char*, char*, ...);
 

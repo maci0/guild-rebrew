@@ -9,7 +9,7 @@ unsigned char* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_FindNextFilteredEntity(void);
 int gm_GetBuildingTypeCategory(int);
 unsigned short gm_RandomMod(int);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(void*, int, ...);
 void he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 

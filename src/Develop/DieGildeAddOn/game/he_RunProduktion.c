@@ -39,7 +39,7 @@ void gm_CountBuildingWorkers(char* objekt);
 float gm_CalcAvgEntityFavor(int besitzer, int anzahl, int* ids);
 struct unit* he_StartHandlungSearch(int anzahl, ...);
 void he_FreeAction(struct unit* objekt);
-int cm_SendSellObjekt(int targetId, int buildingId, int ware, int menge, char besitzer, int modus);
+int cm_SendSellObjekt(int targetId, int buildingId, int ware, int menge, unsigned char besitzer, int modus);
 int cm_SendProdObjekt(int objekt, int ware, int menge);
 int he_MessageBoxQuickjump(
 	int id,

@@ -71,7 +71,7 @@ int cm_SendCopyEntityData(void*);
 int cm_RequestMoveCredits(int, int, char, int);
 int cm_SendLogAction(int);
 int cm_SendTraceEnd(int);
-int cm_SendSellObjekt(int, int, short, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int gm_AddTime(void*, int, int, int);
 int gm_QueryEntitySum(int, int);
 

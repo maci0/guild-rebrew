@@ -21,7 +21,7 @@ void* gm_NextEntityQueryMatch(void);
 int gm_IsLocalSimEntity(void*);
 void* gm_StartFilteredEntitySearch(int, int, int);
 void cm_RequestChangeBits(int, int, int, int, int);
-void cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void io_FormatTextBuffer(char*, int, int);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
 /* ADDRESS: GOLDTL 0x005c6310 */

@@ -25,7 +25,7 @@ float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetSeasonTreasury(char*, char);
 void io_FormatTextBuffer(char*, int, ...);
 void he_PostEntityMessage(int, int, char*, int, int, char*);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLD 0x004bfc60 */
 /* ADDRESS: GOLDTL 0x004c0460 */

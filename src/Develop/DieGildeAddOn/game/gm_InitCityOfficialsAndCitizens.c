@@ -27,7 +27,7 @@ int cm_ExecCommand(void);
 Figure* cm_GetCommandResult(int);
 void cm_AppendPacketFieldDelta(int, int, int, void*);
 void cm_StepCommandQueue(void);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDDETL 0x004fc240 */
 void gm_InitCityOfficialsAndCitizens(void)

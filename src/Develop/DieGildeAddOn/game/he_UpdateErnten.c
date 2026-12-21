@@ -43,7 +43,7 @@ int cm_SendChainRecordLookup(
 	int action_serial
 );
 OBJECT_INSTANCE* gm_QueryEntities(int, int, ...);
-int cm_SendSellObjekt(int, int, unsigned int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_SendCopyEntityData(int);
 void gm_AddTime(void*, int, int, int);
 char* plt_FindPlantInfo(int);

@@ -40,7 +40,7 @@ void d2_DrawCombatParticipants(char*, int, int);
 int d2_DrawPartyStoreItems(int, int, int);
 char* gm_GetEntityTableEntry(char*);
 short* gm_ResolveParentEntity(short* entity);
-void cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 float gm_GetSeasonPrice(int, unsigned char);
 char* gm_NextEntityQueryMatch(void);
 void gm_IncrementMissionActionCount(char*, int);

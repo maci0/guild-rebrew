@@ -34,7 +34,7 @@ Shop* gm_QueryEntities(int, int, int, int, int);
 
 void cm_AppendPacketFieldDelta(int, int, int, int*);
 void cm_RequestChangeAttribute(void);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 Estate* gm_AddObjekt(void);
 Estate* gm_FindNextFilteredEntity(void);
 

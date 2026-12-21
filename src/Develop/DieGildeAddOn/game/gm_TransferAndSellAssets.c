@@ -7,7 +7,7 @@ extern double dbl_0_07;
 char* gm_QueryEntities(int, int, int, ...);
 int gm_AccumulateTyped2(char* entity);
 int cm_RequestMoveCredits(int destination_entity_id, int source_entity_id, char slot_kind, int amount);
-int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 float gm_GetSeasonPrice(int id, unsigned char a);
 unsigned int cut_RandMod(unsigned int n);
 int __ftol(void);

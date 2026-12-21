@@ -6,12 +6,11 @@
 
 #include <string.h>
 
-
 int d2_RunCityScrollMapDialog(int a, int* b, void* c, int d, int e);
 int gm_QueryEntities(int container_id, int arg_count, ...);
 OBJECT_INSTANCE* gm_NextEntityQueryMatch(void);
 double gm_RandomFloat01(void);
-void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void io_FormatTextBuffer(char* buf, int id, ...);
 void he_PostEntityMessage(int a, int b, char* buf, int c, int d, int e);
 

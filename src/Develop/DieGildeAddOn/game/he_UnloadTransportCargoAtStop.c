@@ -20,7 +20,7 @@ int gm_GetMsgField(char*, char*);
 int gm_eval_SlotVoll(char*, int, int);
 float gm_GetSeasonPrice(int, unsigned char);
 int gm_GetSeasonTreasury(char*, int);
-int cm_SendSellObjekt(int, int, int, int, int, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLDTL 0x004c0240 */
 /* ADDRESS: GOLDDETL 0x004addc0 */

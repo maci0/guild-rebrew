@@ -3,7 +3,7 @@
 /* clang-format on */
 
 float gm_GetSeasonPrice(int id, unsigned char a);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 
 /* ADDRESS: GOLD 0x0049c870 */
 /* ADDRESS: GOLDTL 0x0049c2b0 */

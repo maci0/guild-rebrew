@@ -20,7 +20,7 @@ int gm_RandomMod(unsigned short);
 int gm_AccumulateTyped2(int);
 void cm_SendLogAction(unsigned int);
 void cm_SendTraceEnd(unsigned int);
-int cm_SendSellObjekt(int, int, short, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_RequestTransferCurrencyNoKill(int, int, char, int);
 int cm_AppendPacketFieldValue(unsigned char, unsigned char, short, void*);
 void cm_BeginPacketFieldDelta(int, int);

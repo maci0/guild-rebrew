@@ -26,7 +26,7 @@ extern int gm_GetBuildingTechEffect(void* p, int a, int b);
 extern int he_CountActionActors(char* record);
 extern int gm_FindBuildingOwner(void* p);
 extern int gm_eval_SlotVoll(int a, int b, int c);
-extern void cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+extern int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 extern void io_FormatTextBuffer(char* buf, int id, ...);
 extern void he_MessageBoxQuickjump(int a, int b, char* c, int d, int e, int f, int g, int h, char* i);
 #include "Develop/DieGildeAddOn/game/he_action.h"

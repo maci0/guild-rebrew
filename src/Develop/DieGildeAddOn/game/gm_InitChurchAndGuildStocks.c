@@ -8,7 +8,7 @@ BUILDING_RECORD* gm_StartFilteredEntitySearch(int, int, int);
 unsigned char* gm_AddObjekt(void);
 OBJECT_INSTANCE* gm_QueryEntities(int, int, int, int);
 OBJECT_INSTANCE* gm_AllocObjekt(int, int, int);
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 unsigned short gm_RandomMod(int);
 
 /* ADDRESS: GOLDDETL 0x004fd220 */

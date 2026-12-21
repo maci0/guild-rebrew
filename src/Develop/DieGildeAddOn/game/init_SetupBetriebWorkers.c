@@ -43,7 +43,7 @@ extern unsigned char* lpGebaeudePROT;
 
 extern unsigned char gm_ActiveTownIndex;
 
-int cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int gm_ConvertUnitsToAmount(int, char);
 void cm_RequestMoveCredits(int, int, char, int);
 int gv_AssignGraveyardField(Player*);

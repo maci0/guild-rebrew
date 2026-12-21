@@ -46,7 +46,7 @@ void he_PostEntityMessage(int, int, char*, int, int, char*);
 void he_MessageBoxQuickjump(unsigned int, int, char*, int, int, int, int, int, char*);
 void cm_RequestTransferCurrencyNoKill(int, int, unsigned char, int);
 BUILDING_RECORD* gm_SetupEntityQuery(char*);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void gm_GetScaledEntitySkill(char*, int);
 void gm_EvalEntityInventoryValue(char*, int*);
 float gm_GetSeasonPrice(int, unsigned char);

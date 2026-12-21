@@ -26,7 +26,7 @@ typedef struct Ent {
 BUILDING_RECORD* gm_StartFilteredEntitySearch(int count, ...);
 int gm_CheckEntityType(unsigned char* e);
 OBJECT_INSTANCE* gm_QueryEntities(int container_id, int arg_count, int filter_kind, int filter_word_2);
-int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 void cm_RequestChangeBits(int entityId, int offset, int size, int setMask, int clearMask);
 void io_FormatTextBuffer(void* out, int id, ...);
 char* gm_FindBuildingOwner(unsigned char* e);

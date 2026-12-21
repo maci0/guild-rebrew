@@ -11,7 +11,7 @@ extern char str_cm_RequestSellObjekt_i_i_i_i_i_i[];
 int gm_QueryEntities(int, int, int, int);
 WEAPON_SPEC* gm_LookupWeaponSpec(int);
 int gm_CheckBuildingCategoryForItem(void*, int);
-void cm_SendSellObjekt(int, int, int, int, char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int sprintf(char*, char*, ...);
 
 extern char* lpObjektePROT;

@@ -639690,29 +639690,29 @@ symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 blocker = "SIZE_MISMATCH 724/4923 obj 4898 sim 82.93 aligned 1251. rec=0 before mode=0 (+2). Full climb moves LoadForm/CenterForm and SetForm/i init unsafely — reverted."
-similarity = 82.930062
+similarity = 83.344392
 
 ["GOLDTL.0x004d6170".verification]
-source_hash = "1b9f3e41d1c31bf36e10eedbde3f122759d11193cd8b0dc6cdfed0ef8e3454e0"
+source_hash = "13079b4032f9bf1748d6e7d2d08635901fa6f37490e5c3ddcaa702f31f983ebb"
 reference_hash = "14725d25255807ed54f0a178341a25e1afcef429a32775fbec3f343ee0e45870"
 reference_size = "4923"
-headers_hash = "0c3d96dee1be3ffe86279b40a90c19dbd4794b80adfcf7e0b7fcbe433710cf92"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "a8d808bf2b15edfbea73aec1302bffe878652194d461092eca268b2542e64d1c"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4d6170"
 context_hash = ""
 defines = "(none)"
-input_hash = "bc1c70db3877dfd15478cbbe82b59ad90ea20ed1fe219916acb7deba958401ec"
-aligned_pairs = 1251
+input_hash = "b5d150fffcf7d7b7144687c2fc5dd7c2968384a669f23dbad8b806e9ebd7df40"
+aligned_pairs = 1256
 target_instructions = 1507
-candidate_instructions = 1510
-hunks = 163
-similarity = 82.930062
+candidate_instructions = 1507
+hunks = 152
+similarity = 83.344392
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:59+00:00"
+measured_at = "2026-12-21T08:36:49+00:00"
 
 [["GOLDTL.0x004d6170".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -639735,29 +639735,29 @@ name = "d2_ShowCombatEndCutscene"
 symbol = "_d2_ShowCombatEndCutscene"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 82.836315
+similarity = 83.250414
 
 ["GOLD.0x004d4d70".verification]
-source_hash = "1b9f3e41d1c31bf36e10eedbde3f122759d11193cd8b0dc6cdfed0ef8e3454e0"
+source_hash = "13079b4032f9bf1748d6e7d2d08635901fa6f37490e5c3ddcaa702f31f983ebb"
 reference_hash = "e31a8fe62d8417a6b1849f58b483b13edf76e754e4ed09c0b5c2fd6dabcdcd53"
 reference_size = "4915"
-headers_hash = "0c3d96dee1be3ffe86279b40a90c19dbd4794b80adfcf7e0b7fcbe433710cf92"
-compiler_hash = "e4e431ffc627c0bb3ee1b1a04ef8ec06e0527f0089cd4b56907c4122ac6ea79c"
+headers_hash = "a8d808bf2b15edfbea73aec1302bffe878652194d461092eca268b2542e64d1c"
+compiler_hash = "0f16275bd2f28f2400c4c4b6b942ab2072494e2991d6212924733a031a3c47a1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4d4d70"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9a1103e99c9d6eb6409ef8eceed96a35efc4c1f405258e2d6ea9070f07a80ba7"
-aligned_pairs = 1250
+input_hash = "8c0bae7e6f2b487ac70dde0778fb39193e0666b1f496d843d7b6cf0a886ce588"
+aligned_pairs = 1255
 target_instructions = 1508
-candidate_instructions = 1510
-hunks = 163
-similarity = 82.836315
+candidate_instructions = 1507
+hunks = 152
+similarity = 83.250414
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:48:14+00:00"
+measured_at = "2026-12-21T08:36:53+00:00"
 
 [["GOLD.0x004d4d70".binding_history]]
 action = "retire"
@@ -1074047,31 +1074047,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowCombatEndCutscene"
 size = 4923
 status = "SIZE_MISMATCH"
-similarity = 82.930062
+similarity = 83.344392
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:57+00:00"
 
 ["GOLDDETL.0x004c30c0".verification]
-source_hash = "1b9f3e41d1c31bf36e10eedbde3f122759d11193cd8b0dc6cdfed0ef8e3454e0"
+source_hash = "13079b4032f9bf1748d6e7d2d08635901fa6f37490e5c3ddcaa702f31f983ebb"
 reference_hash = "c69d31257cba666b899b57eeae73849d12aaadc4977306337ffbde3ca971e99a"
 reference_size = "4923"
-headers_hash = "0c3d96dee1be3ffe86279b40a90c19dbd4794b80adfcf7e0b7fcbe433710cf92"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "a8d808bf2b15edfbea73aec1302bffe878652194d461092eca268b2542e64d1c"
+compiler_hash = "65ecc35f08a4f54a32f3cb89cf775f0a1b33c0f5dd5dedf61e5c8dd703289ed8"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4c30c0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "edbebbc5799461356c9e7e75708bd7e21bb343d097f53b3cc9c7e66c1c110d91"
-aligned_pairs = 1251
+input_hash = "b3fee32e09032f74b6f4024176ba812c7a6ec9f2cc89967875487a1827afec53"
+aligned_pairs = 1256
 target_instructions = 1507
-candidate_instructions = 1510
-hunks = 163
-similarity = 82.930062
+candidate_instructions = 1507
+hunks = 152
+similarity = 83.344392
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:48:29+00:00"
+measured_at = "2026-12-21T08:36:57+00:00"
 ["GOLDDETL.0x00577090"]
 file = "src/Develop/Units/d2.v1/d2_ShowContactTooltip.c"
 name = "d2_ShowContactTooltip"

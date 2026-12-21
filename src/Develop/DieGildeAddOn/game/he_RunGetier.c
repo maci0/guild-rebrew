@@ -19,7 +19,7 @@ int gm_FindBuildingPrimarySlot(int);
 int gm_FindBuildingOwner(int);
 int gm_GetBuildingTechEffect(int, int, int);
 float gm_CalcEntityFavor(unsigned int entityId, unsigned int targetId, unsigned int flags);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int io_FormatTextBuffer(char*, int, int, int);
 int he_MessageBoxQuickjump(int, int, char*, int, int, int, int, int, int);
 #include "Develop/DieGildeAddOn/game/he_action.h"

@@ -13,7 +13,7 @@ short* gm_ResolveParentEntity(short*);
 void* gm_NextEntityQueryMatch(void);
 short* gm_GetEntityTableEntry(char*);
 float gm_GetSeasonPrice(int, unsigned char);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 void cm_RequestMoveCredits(int, int, char, int);
 
 /* ADDRESS: GOLD 0x004d3ea0 */

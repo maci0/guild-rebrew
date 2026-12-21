@@ -56,7 +56,7 @@ unsigned short* gm_QueryEntities(int, int, int, ...);
 int gm_GetMsgField(void*, void*);
 int gm_RandomMod(unsigned short);
 float gm_RandomFloat01(void);
-void cm_SendSellObjekt(int, int, int, int, unsigned char, int);
+int cm_SendSellObjekt(int, int, int, int, unsigned char, int);
 int cm_SendMarktSlotDelta(MarktSlot*, unsigned char);
 char* gm_FindKind47ByOwner(int);
 void gm_AddTime(void*, int, int, int);

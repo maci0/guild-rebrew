@@ -2,7 +2,7 @@
 extern char* gm_DuelistEquippedItems[];
 #include "Develop/DieGildeAddOn/command/client_packet_builder.h"
 
-int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, char marketId, int flags);
+int cm_SendSellObjekt(int targetId, int buildingId, int itemId, int amount, unsigned char marketId, int flags);
 
 int cm_AppendPacketFieldDelta(unsigned char size, unsigned char count, unsigned short off, unsigned char* src);
 void cm_RequestChangeAttribute(void);
