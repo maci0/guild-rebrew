@@ -242,15 +242,14 @@ void cut_RunOfficeSessions(char* event)
 
 	event_personen = 0;
 	{
-		int* pa;
-		pa = (int*) (event + 0x34);
+		int* ids;
+		ids = (int*) (event + 0x34);
 		for (n = 0; n < *(unsigned char*) (event + 0x30); n++) {
-			k = gm_LookupEntityRecordById(*pa);
+			k = gm_LookupEntityRecordById(ids[n]);
 			if (k) {
 				blkB.event_entities[event_personen] = k;
 				event_personen += 1;
 			}
-			pa += 1;
 		}
 	}
 	k = event_personen;
