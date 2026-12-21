@@ -166,7 +166,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 		}
 		gm_CalcEntityInventoryStats(trade_cart, &st);
 		cart_contents = gm_QueryEntities(*(int*) (trade_cart + 0x14), 1, 0, 0x1dd);
-		for (i = 0, pPtr = (char*) st.goods_ids; i < st.goods_count; i++, pPtr += 2) {
+		pPtr = (char*) st.goods_ids;
+		for (i = 0; i < st.goods_count; i++, pPtr += 2) {
 			if (*(unsigned short*) pPtr != 0) {
 				sprintf(
 					log_message,
