@@ -383,10 +383,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "86060db7040dd03b1131f991b6e5edae37c4fa0ca6824cb7c22267ddc45da2db"
-headers_hash = "58b3e2093c30cbcc5596ba4733fe9f86fc2e38ae0fa6dba07a77ff1120bd3151"
+headers_hash = "a525abda3b9b1c10edb862caa7b431f9d357e0c01cafcc956c126325e219ed85"
 context_hash = "c64f764cd83daca788662d56da59758ac73d6c262235b18c9028bd73d3e1b3e0"
 binary_hash = "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45"
 
@@ -398,10 +398,10 @@ symbol = "Kind"
 size = 20
 native_size = 20
 extent = "allocation"
-evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Reviewed current Kind after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked). Rebound 2026-12-21 after command.h changed the cm_SendChainRecordLookup prototype; Kind unchanged (compiler-checked)."
 cflags = "/O2 /Gd"
 source_hash = "86060db7040dd03b1131f991b6e5edae37c4fa0ca6824cb7c22267ddc45da2db"
-headers_hash = "58b3e2093c30cbcc5596ba4733fe9f86fc2e38ae0fa6dba07a77ff1120bd3151"
+headers_hash = "a525abda3b9b1c10edb862caa7b431f9d357e0c01cafcc956c126325e219ed85"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 
