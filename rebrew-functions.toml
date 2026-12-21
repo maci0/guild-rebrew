@@ -245209,13 +245209,15 @@ measured_at = "2026-12-12T00:55:26+00:00"
 ["GOLDTL.0x004ee290"]
 size = 1082
 status = "NEAR_MATCHING"
-updated_by = "test"
-updated_at = "2026-10-26T19:01:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:47:59+00:00"
 file = "src/Develop/DieGildeAddOn/game/alchemistry_logic.c"
 symbol = "_ahm_ExAllocAlchemist"
 kind = "FUNCTION"
 name = "ahm_ExAllocAlchemist"
 similarity = 93.209876
+blocker = "Shared body: SERVER EXACT, SERVERDE RELOC (same sp5-pp codegen as GoldTL). GoldTL/GOLDDETL differ only in the counter block after memset (+0x150): native keeps gm_ActiveCharacterCount in edi (load, inc edi, store after the +4 store) and loads dynamic into ecx first; ours loads the count into ecx and stores it before the +0x170/+0x16c stores. Later residue is register rotation (edx/eax swaps in the name/description copy and the grid loop). The client-only name-copy block changes global allocation, so any fix must keep the server-tuned spelling (see inline comments); not attempted further in slice11."
+blocker_delta = 86
 
 ["GOLDTL.0x004ee290".verification]
 source_hash = "d3ca2729f445bd0c6df61d6c04e82c874af4c9b0d41ad04fc67efa87f4fb8a36"
@@ -897774,10 +897776,11 @@ name = "he_RunGebSpionage"
 symbol = "_he_RunGebSpionage"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:47:47+00:00"
+updated_at = "2026-12-21T04:54:59+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 14 instructions differ in order or operands and 0 only in register choice, first at +0x5f6 (native `mov eax, dword ptr [esi + 1]`, ours `mov dword ptr [esp + 0x38], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size: 14 instructions differ in order or operands and 0 only in register choice, first at +0x5f6 (native `mov eax, dword ptr [esi + 1]`, ours `mov dword ptr [esp + 0x38], ecx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status. Only residue: Msg56 build before cm_RequestAllocWarEvent; native loads h2->entity_id (eax) before the stamp+8 store and stores the stamp tail word after the three pushes. slice11 reordered m.f0e/m.stamp/m.f16 (f0e first 1540, f16 before f0e 1907, f16 first 1544, baseline 1911): all worse."
 similarity = 98.051948
+blocker_delta = 21
 
 ["GOLDTL.0x0056aef0".verification]
 source_hash = "e715e95fff693b7642de8ad6f1ca35ce6f49a7e6d11bd37969500eb7342af353"
