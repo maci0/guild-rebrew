@@ -47,9 +47,7 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 		category_bit_low = 1u << type;
 	}
 	category_filter_high = filterSpec[3];
-	if (!(category_filter_high < 0)) {
-	}
-	else {
+	if (category_filter_high & 0x80000000) {
 		if (gebaeude[0x5a] & 1) {
 			return 0;
 		}
@@ -66,6 +64,9 @@ unsigned int ai_MatchesBuildingFilter(short* requester, int* filterSpec, unsigne
 	}
 	else {
 		switch (filterSpec[4]) {
+		case 0:
+			accept = 1;
+			break;
 		case 1:
 			accept = ((BUILDING_RECORD*) gebaeude)->slot_index.u16 == 0xffff;
 			break;
