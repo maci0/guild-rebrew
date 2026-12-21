@@ -685137,11 +685137,12 @@ file = "src/Develop/DieGildeAddOn/game/evt_AllocScriptEngineBuffers.c"
 symbol = "_evt_AllocScriptEngineBuffers"
 name = "evt_AllocScriptEngineBuffers"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T12:23:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:43:35+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Body is 38 inlined strcpy literal copies into delimiter slots (char[29][5] at 0x14cb845) and keyword slots (char[9][16] at 0x14cb3a0); .rdata literal order matches native store order, so source order is: ' ', '.', '-', '+', '--', '++', '=', '==', '!=', '{', '}', '[', ']', '(', ')', '\"', ';', ',', '//', '<', '|', '&', '||', '&&', '<=', '>', '>=', '/', '*', then while, do, return, if, else, #include, #singlestep, #normalstep, #multistep. Current C hand-interleaves loads/stores at absolute addresses (729/948); it also stores 0 to normalstep bytes 4..7 where native copies the literal. strcpy into absolute-cast slots blocks scheduling (378/948); strcpy into extern arrays evt_Delimiters/evt_Keywords schedules interleaved (636/948, 927B) but rotates 2 regs and pushes esi where native rotates ax/cx/dx. Needs those arrays defined by the BSS owner first; then retry slot types/struct grouping."
 similarity = 91.463414
+blocker_delta = 219
 
 ["GOLDTL.0x00429920".verification]
 source_hash = "19cfd8b06729eb395f55b8b6610d6b9e2e134b225c6e98fb72dbb01759c547a8"
