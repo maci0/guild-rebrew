@@ -673171,11 +673171,11 @@ updated_by = "blocker"
 updated_at = "2026-12-21T04:59:57+00:00"
 status = "NEAR_MATCHING"
 blocker = "513/518: only +0xb8 differs, native add edi,0xfffff9c7 (imm32) vs ours sub edi,0x639 for portraitId - 0x639. Tried += -0x639, = x - 0x639, += 0xfffff9c7, (int)0xfffff9c7, -= 0x639u, unsigned add, -(0x639 - x), x - 1 - 0x638, x - 0x640 + 7: all emit sub. Child returns need symbols (ternary of &gm_BoyHeadSet/&gm_GirlHeadSet); constants fold to sbb."
-similarity = 99.489795
+similarity = 91.959798
 blocker_delta = 5
 
 ["GOLDTL.0x004fda30".verification]
-source_hash = "188989297677bbc9a9c623e08da874ac0d835c0d8c3b629673ea0fd98335a4a9"
+source_hash = "7fe34a0c883f762660efcbbb87c97cb5c407d87f4968263f5618e91944cdb9f3"
 reference_hash = "4d29294610dbe94977978a0785d22c15bd0c642daea64f56f0789691ca08141d"
 reference_size = "518"
 headers_hash = "bb71fcd80470a527ad8244b7ce50a3355fbcda3b6d470fba794832d9e25ff3e7"
@@ -673186,15 +673186,15 @@ module = "GOLDTL"
 va = "0x4fda30"
 context_hash = ""
 defines = "(none)"
-input_hash = "d9c71c9de1ea2745990ff741915734b9fd5edea4edec757587f6ea189642d8e5"
-aligned_pairs = 195
+input_hash = "2284af6ae986a4d8df6e51aaef61cc6cbb58c39255fedcb6ef909e365964f695"
+aligned_pairs = 183
 target_instructions = 196
-candidate_instructions = 196
-hunks = 1
-similarity = 99.489795
+candidate_instructions = 202
+hunks = 10
+similarity = 91.959798
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T06:10:43+00:00"
+measured_at = "2026-12-21T06:40:08+00:00"
 
 [["GOLDTL.0x004fda30".status_history]]
 old_status = "STUB"
@@ -676942,11 +676942,11 @@ updated_by = "blocker"
 updated_at = "2026-12-21T05:05:31+00:00"
 status = "NEAR_MATCHING"
 blocker = "561/584: only the last spawn block (+0x122..+0x138) differs. Native loads flags after fmul [flt_inv_32767] and stores tick between fmul and fadd; ours hoists mov al,[esi+0x51] above fild. Statement orders tried: tick/flags/point_size (543), point_size first then tick/flags or flags/tick (561), flags/point_size/tick (550), tick/point_size/flags (543); |= vs = | made no change. velocity_y needs flt_4 * (rand * flt_inv_32767) to keep native operand order."
-similarity = 98.101265
+similarity = 97.468354
 blocker_delta = 23
 
 ["GOLDTL.0x004172e0".verification]
-source_hash = "7c70eecb8498eebb6d407c039baa5bd8931fd76b4ba6ed150c13a2089de665e2"
+source_hash = "36068b984fc5da5aa5c8d53d1fd33762e45ae6349fd26cf71b2099b840974a61"
 reference_hash = "92ee8a3c9e9eb7f00459b7c4354b423ca7f9eb118ee6b258897ab59d718cc79d"
 reference_size = "584"
 headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
@@ -676957,15 +676957,15 @@ module = "GOLDTL"
 va = "0x4172e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "578826c4aec212cc46cd393bd67307c768049dc9044582290905735420d473ee"
-aligned_pairs = 155
+input_hash = "3e187fb35f8d90075cc5d0dc93a09011305a3a7a21ed350c10bec1e52489d435"
+aligned_pairs = 154
 target_instructions = 158
 candidate_instructions = 158
 hunks = 5
-similarity = 98.101265
+similarity = 97.468354
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T06:19:27+00:00"
+measured_at = "2026-12-21T06:40:19+00:00"
 
 [["GOLDTL.0x004172e0".status_history]]
 old_status = "STUB"
@@ -1021274,12 +1021274,12 @@ kind = "FUNCTION"
 symbol = "_gm_SelectEntityHeadSet"
 size = 518
 status = "NEAR_MATCHING"
-similarity = 99.489795
+similarity = 91.959798
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:30+00:00"
 
 ["GOLDDETL.0x004e9560".verification]
-source_hash = "188989297677bbc9a9c623e08da874ac0d835c0d8c3b629673ea0fd98335a4a9"
+source_hash = "7fe34a0c883f762660efcbbb87c97cb5c407d87f4968263f5618e91944cdb9f3"
 reference_hash = "46fb3e76f12828162a9ce67fe22bafe8b5c8a471dd60d30a4ef20aba16d4405d"
 reference_size = "518"
 headers_hash = "bb71fcd80470a527ad8244b7ce50a3355fbcda3b6d470fba794832d9e25ff3e7"
@@ -1021290,15 +1021290,15 @@ module = "GOLDDETL"
 va = "0x4e9560"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "b5b7822091e79b6636cde10205c7f8a4a7e19aead2e68c4556d8a2178ce22866"
-aligned_pairs = 195
+input_hash = "8dbaed8c98989dee795644274490f297c077c1f0a10ac72a9aef10e41b2546c6"
+aligned_pairs = 183
 target_instructions = 196
-candidate_instructions = 196
-hunks = 1
-similarity = 99.489795
+candidate_instructions = 202
+hunks = 10
+similarity = 91.959798
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T06:10:56+00:00"
+measured_at = "2026-12-21T06:40:12+00:00"
 
 [["GOLDDETL.0x004e9560".status_history]]
 old_status = "SIZE_MISMATCH"

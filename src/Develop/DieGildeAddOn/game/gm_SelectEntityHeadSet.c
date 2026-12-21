@@ -3,10 +3,6 @@
 
 int gm_RandomMod(unsigned short n);
 void gm_ResolveHeadSetIcons(HEAD_SET* hs);
-extern int gm_HeadSetRotationIdx;
-extern HEAD_SET gm_BoyHeadSet;
-extern HEAD_SET gm_GirlHeadSet;
-extern HEAD_SET gm_PortraitHeadSets[8];
 
 #if defined(REBREW_GOLDDETL) /* German twin GOLDDETL 0x4e9560: addresses read from its body (D18) */
 #define ADDR_7F4E94 0x79cf34
@@ -33,6 +29,7 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	int entOff;
 	int idx;
 	int portraitId;
+	int rot;
 	int dstOff;
 
 	headSet = 0;
@@ -40,7 +37,11 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	entOff = entityIndex * 0x21c;
 	if (!*(unsigned char*) (entOff + 0x7f4e04)) {
 		if ((float) *(unsigned short*) (entOff + 0x7f4caa) < *(float*) (entOff + 0x7f4cc0)) {
-			return *(unsigned char*) (entOff + 0x7f4ca9) == 0 ? &gm_BoyHeadSet : &gm_GirlHeadSet;
+			if (*(unsigned char*) (entOff + 0x7f4ca9) == 0) {
+				headSet = (HEAD_SET*) 0x6905b8;
+				goto done;
+			}
+			return (HEAD_SET*) 0x690600;
 		}
 	}
 	srcName = (char*) (entOff + 0x7f4e94);
@@ -48,10 +49,12 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 		char ch;
 		char* cp;
 		char* dst;
-		gm_HeadSetRotationIdx = (gm_HeadSetRotationIdx + 1) % 8;
-		idx = gm_HeadSetRotationIdx;
+		rot = *(int*) 0x773d60;
+		idx = (rot + 1) % 8;
+		*(int*) 0x773d60 = idx;
+		entOff = idx * 0x44;
 		cp = srcName;
-		dst = gm_PortraitHeadSets[idx].name;
+		dst = (char*) (entOff + 0x99ed64);
 		do {
 			ch = *cp;
 			*dst = ch;
@@ -59,11 +62,11 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 			dst++;
 		} while (ch);
 		portraitId += -0x639;
-		gm_PortraitHeadSets[idx].head[0] = portraitId;
-		gm_PortraitHeadSets[idx].head[1] = portraitId;
-		gm_PortraitHeadSets[idx].head[2] = portraitId;
-		gm_PortraitHeadSets[idx].head[3] = portraitId;
-		return &gm_PortraitHeadSets[idx];
+		*(int*) (entOff + 0x99ed94) = portraitId;
+		*(int*) (entOff + 0x99ed98) = portraitId;
+		*(int*) (entOff + 0x99ed9c) = portraitId;
+		*(int*) (entOff + 0x99eda0) = portraitId;
+		return (HEAD_SET*) (entOff + 0x99ed60);
 	}
 	if (*(char*) (entOff + 0x7f4ca2) == 0x11) {
 		dstOff = (gm_RandomMod(3) & 0xffff) * 0x44;
@@ -117,5 +120,6 @@ HEAD_SET* gm_SelectEntityHeadSet(unsigned int entityIndex)
 	else if (*(unsigned char*) (entOff + 0x7f4ca9) == 1) {
 		headSet = (HEAD_SET*) 0x690f98;
 	}
+done:
 	return headSet;
 }

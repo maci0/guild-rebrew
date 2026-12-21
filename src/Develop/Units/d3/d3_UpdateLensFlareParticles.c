@@ -56,16 +56,16 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 		emitter->spawn_requested = 0;
 		for (; particle_index < emitter->particle_count; particle_index++, particle++) {
 			if (!(particle->flags & 1)) {
-				particle->position_x = (float) ((float) rand() * flt_inv_32767 * dbl_4_0) - 2.0f;
-				particle->position_y = (float) ((float) rand() * flt_inv_32767 * dbl_3_0) - 1.5f;
-				particle->position_z = (float) ((float) rand() * flt_inv_32767 * dbl_4_0) - 2.0f;
-				particle->velocity_x = (float) ((float) rand() * flt_inv_32767 * dbl_10) - 5.0f;
-				particle->velocity_y = flt_4 * ((float) rand() * flt_inv_32767) + 0.5f;
-				particle->velocity_z = (float) ((float) rand() * flt_inv_32767 * dbl_9_6) - 4.8f;
+				particle->position_x = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
+				particle->position_y = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_3_0) - 1.5f;
+				particle->position_z = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_4_0) - 2.0f;
+				particle->velocity_x = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_10) - 5.0f;
+				particle->velocity_y = (float) rand() * 3.0518509447574615e-05f * flt_4 + 0.5f;
+				particle->velocity_z = (float) ((float) rand() * 3.0518509447574615e-05f * dbl_9_6) - 4.8f;
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
-				particle->point_size = (float) rand() * flt_inv_32767 + 1.0f;
 				particle->last_update_tick = current_tick;
 				particle->flags = particle->flags | 1;
+				particle->point_size = (float) rand() * 3.0518509447574615e-05f + 1.0f;
 			}
 		}
 	}
