@@ -677596,11 +677596,12 @@ file = "src/Develop/Units/d3/d3snd_PrepareVoiceSample.c"
 symbol = "_d3snd_PrepareVoiceSample"
 name = "d3snd_PrepareVoiceSample"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:03:06+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Body matches instruction-for-instruction except: (1) native shrink-wraps the d3snd_SoundEnabled early-out (sub esp,0x128; test; jne; xor eax,eax; add esp,0x128; ret) and schedules push ebx/esi/edi after it, interleaved with the speaker_code load and cmp -7; ours pushes first and pops in the early-out: +3B, shifts every later byte. (2) one register swap in the Voicesample_not_found_variation sprintf (native edx/ecx/eax, ours eax/edx/ecx). d3snd_QueueSound (RELOC) gets the same shrink-wrap from the same early-out spelling, so the trigger is elsewhere in this body or frame. Tried (slice11): function-scope locals instead of the inner block (no change)."
 similarity = 94.656488
+blocker_delta = 3
 
 ["GOLDTL.0x004c2de0".verification]
 source_hash = "887cc249588666142f0bc00da9a6042c1e89884fe3aadd8f1c8256763e60edbe"
