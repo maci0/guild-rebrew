@@ -914323,7 +914323,7 @@ name = "d2_RunSchleichendeLaehmungDialog"
 symbol = "_d2_RunSchleichendeLaehmungDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 93.718166
+similarity = 93.039049
 
 [["GOLD.0x00582070".binding_history]]
 action = "retire"
@@ -914356,26 +914356,26 @@ symbol = "_d2_RunSchleichendeLaehmungDialog"
 kind = "FUNCTION"
 
 ["GOLD.0x00582070".verification]
-source_hash = "60934de48f59267f1b3e95e66d6a5097a453e8f0d8d85d52972a980e5d9366ca"
+source_hash = "65374ad9ad5a69718be4ec289e3493b559fb2782074b5d8a36e74436892b6bd6"
 reference_hash = "c058798d7d79ef51db5ccbe7b4c3a3a72de1aacc7011d046db3888e8cd90d52c"
 reference_size = "1056"
-headers_hash = "3373bdccb19323aa6b79682a70ebb2cc0d6d0d5e708f44ac35793c2591c24b49"
-compiler_hash = "328222b79e5089544829a7d58f9cfd2e44dbbc60273e6abfdbdd1f722700fc17"
+headers_hash = "9a0903e5027c5e4a55ddc21f7d0f17e65e81053b7ccb3c23aa90bd20d251d788"
+compiler_hash = "8c8de4904ebe0d631a7562b20c9ca988927e31f81c8946bd2d8b5d50052f5e21"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x582070"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f189c53bffff302ed6ade46cb53cc39bdfce39edc85dc6b8ad7da0a3a4f7d33e"
-aligned_pairs = 276
+input_hash = "dd712dcc08856b3f23a602e724b73fb1530e8ad57710bec92c61797a71161607"
+aligned_pairs = 274
 target_instructions = 299
 candidate_instructions = 290
-hunks = 12
-similarity = 93.718166
+hunks = 14
+similarity = 93.039049
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T04:24:04+00:00"
+measured_at = "2026-12-21T05:21:18+00:00"
 ["GOLD.0x00587100"]
 size = 896
 updated_by = "blocker"
@@ -920277,34 +920277,41 @@ file = "src/Develop/Units/d2.v1/d2_RunSchleichendeLaehmungDialog.c"
 symbol = "_d2_RunSchleichendeLaehmungDialog"
 name = "d2_RunSchleichendeLaehmungDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:37:06+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Partial reconstruction (real body, measured SIZE_MISMATCH 11/1056, obj 138). Recovered: fcn_0050dac0(word[0x774970]) query setup, the 20-dword/8-dword stack clears, the query record (1,0x400,6), fcn_005cd440(&query,g_14b53d0,0,0), the fcn_00577ab0 probe and the 0x4030 text box/fcn_00526120 error path. Remaining: the long success path from 0x58a750 (list rows, 0xffff/-1 sentinels, the 1056-byte body tail)."
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:15+00:00"
+status = "NEAR_MATCHING"
+blocker = "Body complete, 895/1047. Residue: (1) query[0]=1/[1]=0x400/[4]=6 stores are scheduled after the d2_OpenTargetPicker argument pushes natively, before them in ours (moving them around the two memsets does not help); (2) HE_MESSAGE_99 stores: native emits year,slice (hoisted) then msg[4],msg[0x36],f_60,f_64,f_68,f_8,hour,f_c,tail,f_5c,f_6c with add esp,0x18 after the slice load; source order B C D E F G I M J K L A H is best found, orders starting with msg[4] move add esp above the memset (1041 bytes); (3) cmp eax,edi / mov [esp+0x10],eax swapped after cm_SendCopyEntityData."
 blocker_delta = 1045
-similarity = 95.172413
+similarity = 94.482758
 
 ["GOLDTL.0x0058a6b0".verification]
-source_hash = "60934de48f59267f1b3e95e66d6a5097a453e8f0d8d85d52972a980e5d9366ca"
+source_hash = "65374ad9ad5a69718be4ec289e3493b559fb2782074b5d8a36e74436892b6bd6"
 reference_hash = "d4601308884105289cd81cad525f468e7e5057187e06796dc9f0718b1fc5e9d3"
 reference_size = "1047"
-headers_hash = "3373bdccb19323aa6b79682a70ebb2cc0d6d0d5e708f44ac35793c2591c24b49"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "9a0903e5027c5e4a55ddc21f7d0f17e65e81053b7ccb3c23aa90bd20d251d788"
+compiler_hash = "694186db59fc00881f75fc68f91bb4dbfe12d2edb672693d52eb35a8787a59a7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x58a6b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "d49ac8b5f105ab5a25d2e3d0f231c02d4371d7910e95c0bfd653cc82c328a61c"
-aligned_pairs = 276
+input_hash = "462ef50363875cd6f1cdd14508a2a2bec45fc7dc358f9f140b6d6d358e085694"
+aligned_pairs = 274
 target_instructions = 290
 candidate_instructions = 290
-hunks = 11
-similarity = 95.172413
-status = "SIZE_MISMATCH"
+hunks = 13
+similarity = 94.482758
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T04:23:59+00:00"
+measured_at = "2026-12-21T05:20:05+00:00"
+
+
+[["GOLDTL.0x0058a6b0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:20:05.370296+00:00"
+updated_by = "test"
 ["GOLDTL.0x0049dc70"]
 size = 281
 file = "src/Develop/DieGildeAddOn/game/ai_RunBuergermeisterRathaus.c"
@@ -997752,32 +997759,39 @@ name = "d2_RunSchleichendeLaehmungDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunSchleichendeLaehmungDialog"
 size = 1047
-status = "SIZE_MISMATCH"
-similarity = 95.172413
-updated_by = "rehome"
-updated_at = "2026-12-01T03:37:06+00:00"
+status = "NEAR_MATCHING"
+similarity = 94.482758
+updated_by = "test"
+updated_at = "2026-12-21T05:22:16+00:00"
 
 ["GOLDDETL.0x00570370".verification]
-source_hash = "60934de48f59267f1b3e95e66d6a5097a453e8f0d8d85d52972a980e5d9366ca"
+source_hash = "65374ad9ad5a69718be4ec289e3493b559fb2782074b5d8a36e74436892b6bd6"
 reference_hash = "d09cd260b052c3318805d1d93e9b0e3d665a0c666b0e09ef7dc37cc736b26cf5"
 reference_size = "1047"
-headers_hash = "3373bdccb19323aa6b79682a70ebb2cc0d6d0d5e708f44ac35793c2591c24b49"
-compiler_hash = "fbddc00e29234c91b7f898aca495d5277b5cea9656facf584ab17f9c4cbeb4ee"
+headers_hash = "9a0903e5027c5e4a55ddc21f7d0f17e65e81053b7ccb3c23aa90bd20d251d788"
+compiler_hash = "694186db59fc00881f75fc68f91bb4dbfe12d2edb672693d52eb35a8787a59a7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x570370"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "40d9711f6b73bdfb944a7ae28a68399ea72d55ccf52e320563081b72d29946a2"
-aligned_pairs = 276
+input_hash = "58774b9ffb0b3186d77095056a18bccf9495afc1f700edfb7da705eeb8667110"
+aligned_pairs = 274
 target_instructions = 290
 candidate_instructions = 290
-hunks = 11
-similarity = 95.172413
-status = "SIZE_MISMATCH"
+hunks = 13
+similarity = 94.482758
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T04:24:10+00:00"
+measured_at = "2026-12-21T05:22:16+00:00"
+
+
+[["GOLDDETL.0x00570370".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:22:16.411416+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00581aa0"]
 file = "src/Develop/Units/d2.v1/d2_RunSchmiedeInteriorHud.c"
 name = "d2_RunSchmiedeInteriorHud"
