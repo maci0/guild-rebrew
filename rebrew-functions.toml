@@ -688221,10 +688221,10 @@ file = "src/Develop/Units/d3/d3_IsFloorBlockUniform.c"
 symbol = "_d3_BuildFloorGeometry"
 name = "d3_BuildFloorGeometry"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-13T17:59:37+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:05:27+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Register and frame-slot allocation in the two mip loops. Native: ebp = floor, mask and w homed at esp+0x1c/0x2c, row strength-reduced in ebx/[esp+0x28], y+1 and x+1 kept in slots and reused as the next counters, abs operands h[row+x]-h[y1+x1] and h[row+x1]-h[y1+x], (A*2|uniform)*0x40 as add al,al / or / shl 6. A clean rewrite with that operand order (no row/y1 no-op hacks) gives 921 B aligned 41.5; flipping only the abs operands in the current source gives 895 B 55.1 (current 883 B 55.6); << 6 instead of * 0x40 splits into shl 7 / shl 6. rebrew-sr size objective: +0.06 only (p2-01, 2026-12-21)."
 similarity = 52.881355
 
 ["GOLDTL.0x0043c2c0".verification]
