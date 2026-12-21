@@ -376,13 +376,10 @@ void he_RunSabotage(void* action)
 			return;
 		}
 	resolve_failed_duel:
+		target_entity = (ENTITY_SLOT*) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (target_building + 0x27)];
 		action_house_entity =
 			(ENTITY_SLOT*) &((ENTITY_RECORD*) ADDR_7F4CA0)[((HE_ACTION_RECORD*) action_record)->house];
-		if (gm_HasActiveSpecialObject(
-				target_entity =
-					(ENTITY_SLOT*) &((ENTITY_RECORD*) ADDR_7F4CA0)[*(unsigned short*) (target_building + 0x27)],
-				0x2c0
-			)) {
+		if (gm_HasActiveSpecialObject(target_entity, 0x2c0)) {
 			gm_ModifyHealth(action_house_entity->entity_id.s32, -1);
 			if (action_house_entity->entity_state.u8 == 6 || action_house_entity->entity_state.u8 == 7) {
 				io_FormatTextBuffer(text_buf, 0x1013, target_entity->entity_index.u16, target_building);
@@ -452,7 +449,6 @@ void he_RunSabotage(void* action)
 			unsigned char color[4];
 			int n;
 
-			savedSceneContext = d3_CurrentContextIndex;
 			patrol_oder_effekt[0] = -243.0f;
 			patrol_oder_effekt[1] = -90.0f;
 			patrol_oder_effekt[2] = 190.0f;
@@ -462,6 +458,7 @@ void he_RunSabotage(void* action)
 			patrol_oder_effekt[6] = 38.0f;
 			*(int*) (patrol_oder_effekt + 7) = 0;
 			explosionScale = 1.0f;
+			savedSceneContext = d3_CurrentContextIndex;
 			target_building =
 				(unsigned char*) gm_StartFilteredEntitySearch(1, 1, ((HE_ACTION_RECORD*) action_record)->f_ac.s32);
 			if (target_building == 0) {
