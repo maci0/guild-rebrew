@@ -1,5 +1,4 @@
 extern int unzlocal_GetCurrentFileInfoInternal(char*, char*, char*, int, int, int, int, int, int);
-/* ADDRESS: GOLD 0x00468700 */
 int unz_ReadCurrentFileMetadata(char* p, int value, unsigned int count)
 {
 	int result;

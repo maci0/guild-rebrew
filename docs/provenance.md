@@ -42220,3 +42220,13 @@ Strict lint passed all five targets with zero warnings. All client links
 matched the pre-move images. Both servers matched their references and
 the server gate passed. Checkpoint retained 206 existing overclaims,
 201 after documented exceptions. No stored status changed.
+
+## 2026-12-21 Retired Gold anchors
+
+maci requested a clean push. The statistics check rejected a retired
+address claim. Binding history assigns 0x4a61d0, 0x411440 and 0x468ea0
+to ai_CollectEligibleEntities, io_PopQueuedInputState and d2_AddDirtyRect.
+Minizip owns 0x468610 and 0x468700. Removed the five obsolete anchors
+from inactive files and refreshed the two changed charts. No active input
+or binding changed. Strict lint, client image comparisons and server checks
+passed. Checkpoint findings matched main.

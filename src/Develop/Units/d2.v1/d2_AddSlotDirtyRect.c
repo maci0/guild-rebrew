@@ -1,6 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-/* ADDRESS: GOLD 0x00468ea0 */
 void d2_AddSlotDirtyRect(int x, int y, int w, int h)
 {
 	int slot;

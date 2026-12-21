@@ -1,4 +1,3 @@
-/* ADDRESS: GOLD 0x00468610 */
 int unz_GetCurrentFilePosition(int param)
 {
 	int ptr;

@@ -9,7 +9,6 @@ typedef struct GOLD_INPUT_SNAPSHOT {
 	int pending;
 } GOLD_INPUT_SNAPSHOT;
 
-/* ADDRESS: GOLD 0x00411440 */
 void io_PollInputSnapshots(void)
 {
 	GOLD_INPUT_SNAPSHOT* current = (GOLD_INPUT_SNAPSHOT*) &io_CursorXGold;
