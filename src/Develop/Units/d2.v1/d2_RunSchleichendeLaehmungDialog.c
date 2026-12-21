@@ -143,19 +143,19 @@ void d2_RunSchleichendeLaehmungDialog(int gebaeudeArg)
 					);
 					gm_ModifyHealth(gm_EntitySlotTable[gm_LocalPlayerSlot].f4, -0x10);
 					memset(msg, 0, sizeof(msg));
-					msg[4] = 0x99;
 					((HE_MESSAGE_HEADER*) msg)->f_8.s32 = gm_EntitySlotTable[*(unsigned short*) (gebaeude + 0x27)].f4;
 					((HE_MESSAGE_HEADER*) msg)->f_c.s32 = *(int*) (gebaeude + 1);
 					((HE_MESSAGE_HEADER*) msg)->game_time = gm_GameTime.a;
 					((HE_MESSAGE_HEADER*) msg)->game_time_hour.s32 = gm_GameTime.b;
 					((HE_MESSAGE_HEADER*) msg)->game_time_slice = gm_GameTime.c;
 					((HE_MESSAGE_HEADER*) msg)->game_time_tail.s16 = gm_GameTime.d;
-					msg[0x36] = 2;
 					((HE_MESSAGE_99*) msg)->f_5c = *(int*) (gebaeude + 1);
+					((HE_MESSAGE_99*) msg)->f_6c = 0;
 					((HE_MESSAGE_99*) msg)->f_60 = ((ENTITY_SLOT*) sel)->entity_id.s32;
 					((HE_MESSAGE_99*) msg)->f_64 = -1;
 					((HE_MESSAGE_99*) msg)->f_68 = 4;
-					((HE_MESSAGE_99*) msg)->f_6c = 0;
+					msg[4] = 0x99;
+					msg[0x36] = 2;
 					if (((ENTITY_SLOT*) sel)->current_building.p != 0) {
 						((HE_MESSAGE_99*) msg)->f_58 = *(int*) (((ENTITY_SLOT*) sel)->current_building.p + 1);
 					}
