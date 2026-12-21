@@ -708032,11 +708032,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
 symbol = "_ai_DispatchMeisterAction"
 name = "ai_DispatchMeisterAction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
 similarity = 93.629205
+blocker_delta = 21
 
 ["GOLDTL.0x00487f90".verification]
 source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
@@ -892128,14 +892129,16 @@ kind = "FUNCTION"
 
 ["GOLD.0x004889e0"]
 size = 2309
-updated_by = "verify"
-updated_at = "2026-12-02T19:15:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:11+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_DispatchMeisterAction.c"
 name = "ai_DispatchMeisterAction"
 symbol = "_ai_DispatchMeisterAction"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 93.629205
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLD.0x004889e0".verification]
 source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
@@ -986511,8 +986514,10 @@ symbol = "_ai_DispatchMeisterAction"
 size = 2309
 status = "SIZE_MISMATCH"
 similarity = 93.629205
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:16+00:00"
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLDDETL.0x00476e60".verification]
 source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
@@ -1187861,8 +1187866,10 @@ symbol = "_ai_DispatchMeisterAction"
 size = 2309
 status = "SIZE_MISMATCH"
 similarity = 93.629205
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:21+00:00"
+blocker = "Worker-scan walker biased at slot+0x184 instead of native slot+0x165 (index and pointer loops, rebased pointer all tried); native cross-jumps the rec==0 send tail into the 0x15 branch (goto spelling worse); n = ctx8 + rem + quot reassociated to rem + quot then ctx8 (all spellings one IR)"
+blocker_delta = 21
 
 ["GOLDDE.0x004889f0".verification]
 source_hash = "f3587691691b0975dfa20b4ad8dc8ce6236b52a353f6111bc70bd0077a5b431a"
