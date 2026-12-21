@@ -79,46 +79,21 @@ void d2_ReadSurfacePixel(int x, int y, Surf* s, unsigned char* dst)
 	switch (s->bpp) {
 	case 15:
 	case 16:
-#if defined(REBREW_GOLD)
+		/* Dead in the native code: 15/16 and unknown depths share the
+		 * exit that stores c0..c2 unset. */
 		off = s->pitch * y + x;
-		d3_UnpackSurfaceRgb(((unsigned short*) s->bits)[off], &c0, &c1, &c2);
-#else
-		c0 = y;
-		c1 = y;
-		c2 = y;
-#endif
 		break;
 	case 24:
-		off = (s->pitch * y + x) * n;
-		b = s->bits + off;
-		c0 = b[0];
-		c1 = b[1];
-		c2 = b[2];
-
+		c0 = s->bits[(s->pitch * y + x) * n];
+		c1 = s->bits[(s->pitch * y + x) * n + 1];
+		c2 = s->bits[(s->pitch * y + x) * n + 2];
 		break;
 	case 32:
 		off = s->pitch * y + x;
 		b = s->bits + off * 4;
-#if defined(REBREW_GOLD)
-		c0 = b[0];
-		c1 = b[4];
-		c2 = b[8];
-#else
 		c0 = b[2];
 		c1 = b[1];
 		c2 = b[0];
-#endif
-
-		break;
-	default:
-		c0 = y;
-#if defined(REBREW_GOLD)
-		c1 = x;
-		c2 = (unsigned long) s;
-#else
-		c1 = y;
-		c2 = y;
-#endif
 		break;
 	}
 	dst[0] = c0;
