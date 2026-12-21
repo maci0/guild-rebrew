@@ -165,9 +165,9 @@ unsigned char d3_CalcBoxFrustumMask(float* p, float* pmin, float* pmax)
 			  1;
 		f.s.b1 = q[0] * d3_FrustumPlanes[6] + q[-2] * d3_FrustumPlanes[4] + q[-1] * d3_FrustumPlanes[5] <
 				 d3_FrustumPlanes[7];
-		f.s.b2 = q[0] * d3_FrustumPlanes[10] + q[-1] * d3_FrustumPlanes[9] + q[-2] * d3_FrustumPlanes[8] <
+		f.s.b2 = q[0] * d3_FrustumPlanes[10] + q[-2] * d3_FrustumPlanes[8] + q[-1] * d3_FrustumPlanes[9] <
 				 d3_FrustumPlanes[11];
-		f.s.b3 = q[0] * d3_FrustumPlanes[14] + q[-1] * d3_FrustumPlanes[13] + q[-2] * d3_FrustumPlanes[12] <
+		f.s.b3 = q[0] * d3_FrustumPlanes[14] + q[-2] * d3_FrustumPlanes[12] + q[-1] * d3_FrustumPlanes[13] <
 				 d3_FrustumPlanes[15];
 		f.s.b4 = (q[0] < d3_ViewportZNear);
 		f.s.b5 = (q[0] > d3_ViewportZFar);
