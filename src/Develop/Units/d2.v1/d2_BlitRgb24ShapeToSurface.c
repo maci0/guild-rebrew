@@ -7,7 +7,7 @@ typedef unsigned int u32;
 /* ADDRESS: GOLDDETL 0x00469980 */
 unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface)
 {
-	u32* outputWordCursor = 0;
+	u32* outputWordCursor;
 	u16 pixelValue;
 	u16* destinationPixel;
 	int rowPixelCount;
@@ -106,7 +106,7 @@ unsigned int d2_BlitRgb24ShapeToSurface(int x, int y, char* shape, char* surface
 					if (!pixelValue) {
 						*destinationRow = 0x421;
 					}
-					*(u8*) ((int) destinationRow + 1) = *(u8*) ((int) destinationRow + 1) | 0x80;
+					*destinationRow |= 0x8000;
 				}
 				destinationRow = destinationRow + 1;
 				sourceColorBytes = sourceColorBytes + 3;

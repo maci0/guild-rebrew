@@ -676024,33 +676024,32 @@ file = "src/Develop/Units/d2.v1/d2_BlitRgb24ShapeToSurface.c"
 symbol = "_d2_BlitRgb24ShapeToSurface"
 name = "d2_BlitRgb24ShapeToSurface"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-19T00:06:37+00:00"
-status = "NEAR_MATCHING"
-blocker = "NEAR 554/563: after inner run loop, independent loads of rowIndex [esp+0x10] and shape [esp+0x92c] into eax/edx are swapped vs native. cmp-rev/height-local/ri-temp probes no win; rebrew-sr --reg-wall 764 compiles no win."
-similarity = 99.453551
+updated_by = "test"
+updated_at = "2026-12-21T05:48:00+00:00"
+status = "EXACT"
+similarity = 100.0
 
 ["GOLDTL.0x0047a990".verification]
-source_hash = "b3e3c1a2e90201271f7e2c201b4096afb7f84ac12ba2f7bdcb02d4199b26339f"
+source_hash = "1d7b5f0444a938a46d83477c7895e34ec531478ec560d2144b76613af7044c5d"
 reference_hash = "2ebd98f6e6132940409e496dfb9251660fb5e5b00d30f36035aca49dc3726725"
 reference_size = "563"
 headers_hash = "786deb16b9dd4fa50c271cdfc8b9f9d2bd17fa15c7d28478efb243f6d508ec96"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "4b4b425f87af5ee3c7fe2bb5a391ffbd4124fca1de7458bf5f10d57c5e27d374"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47a990"
 context_hash = ""
 defines = "(none)"
-input_hash = "04e02f34cb0cd0434790f9f2989323ebaff0b0f424c4ddb80cdfbc644be66be8"
-aligned_pairs = 182
+input_hash = "5f0295ca282deefef87133b66cdb5f8920156a96769fa85a4d946bf73135d724"
+aligned_pairs = 183
 target_instructions = 183
 candidate_instructions = 183
-hunks = 2
-similarity = 99.453551
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "EXACT"
 writer = "test"
-measured_at = "2026-12-18T00:38:34+00:00"
+measured_at = "2026-12-21T05:48:00+00:00"
 
 [["GOLDTL.0x0047a990".status_history]]
 old_status = "STUB"
@@ -676063,6 +676062,12 @@ old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:21.445693+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0047a990".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "EXACT"
+changed_at = "2026-12-21T05:48:00.118071+00:00"
+updated_by = "test"
 ["GOLDTL.0x0050bc10"]
 size = 566
 file = "src/Develop/Units/d2.v1/d2_FormatCurrencyString.c"
@@ -1056282,39 +1056287,44 @@ name = "d2_BlitRgb24ShapeToSurface"
 kind = "FUNCTION"
 symbol = "_d2_BlitRgb24ShapeToSurface"
 size = 563
-status = "NEAR_MATCHING"
-similarity = 99.453551
-updated_by = "blocker"
-updated_at = "2026-12-19T00:06:41+00:00"
-blocker = "NEAR: same rowIndex/shape load-order wall as GoldTL twin (GOLDTL 0x47a990)."
+status = "EXACT"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-21T05:49:14+00:00"
 
 ["GOLDDETL.0x00469980".verification]
-source_hash = "b3e3c1a2e90201271f7e2c201b4096afb7f84ac12ba2f7bdcb02d4199b26339f"
+source_hash = "1d7b5f0444a938a46d83477c7895e34ec531478ec560d2144b76613af7044c5d"
 reference_hash = "2ebd98f6e6132940409e496dfb9251660fb5e5b00d30f36035aca49dc3726725"
 reference_size = "563"
 headers_hash = "786deb16b9dd4fa50c271cdfc8b9f9d2bd17fa15c7d28478efb243f6d508ec96"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "4b4b425f87af5ee3c7fe2bb5a391ffbd4124fca1de7458bf5f10d57c5e27d374"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x469980"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "2819c07c18f4cd03e6527155717d8c8ecd2b18569086a2dfecc7dfbfcc1247dd"
-aligned_pairs = 182
+input_hash = "2d7e9a73d2f0bb9060223efde9b49037138d881b1e533aad58a39acbc77d8083"
+aligned_pairs = 183
 target_instructions = 183
 candidate_instructions = 183
-hunks = 2
-similarity = 99.453551
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "EXACT"
 writer = "test"
-measured_at = "2026-12-18T00:39:17+00:00"
+measured_at = "2026-12-21T05:49:14+00:00"
 
 [["GOLDDETL.0x00469980".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:29.885262+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x00469980".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "EXACT"
+changed_at = "2026-12-21T05:49:14.820238+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00468790"]
 file = "src/Develop/Units/d2.v1/d2_BlitSurface.c"
 name = "d2_BlitSurface"
