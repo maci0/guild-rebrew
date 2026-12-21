@@ -16,7 +16,7 @@
     },
     {
       "function": "d2_DispatchDebugHotkey",
-      "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+      "file": "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c",
       "module": "GOLDTL",
       "va": "0x00535ec0",
       "status": "SIZE_MISMATCH",

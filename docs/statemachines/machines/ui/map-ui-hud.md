@@ -223,8 +223,8 @@ stateDiagram-v2
 | `d2_EnterGebaeudeInterior` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005a80d0` | [`d2_EnterGebaeudeInterior.c`](../../../../src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c) |
 | `d2_HandleEntityChooser` | C source | RELOC | GOLDTL `0x00599f90` | [`d2_HandleEntityChooser.c`](../../../../src/Develop/Units/d2.v1/d2_HandleEntityChooser.c) |
 | `d2_OpenEntityStatusPopup` | C source | RELOC | GOLDTL `0x004cfab0` | [`d2_OpenEntityStatusPopup.c`](../../../../src/Develop/Units/d2.v1/d2_OpenEntityStatusPopup.c) |
-| `d2_RefreshTownView` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/m_alloc/d2_RefreshTownView.c) |
-| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c) |
+| `d2_RefreshTownView` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00527f60` | [`d2_RefreshTownView.c`](../../../../src/Develop/Units/d2.v1/d2_RefreshTownView.c) |
+| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c) |
 | `d2_AllocHudRectSlot` | C source | RELOC | GOLDTL `0x00475290` | [`d2_hud_rect_slots.c`](../../../../src/Develop/Units/d2.v1/d2_hud_rect_slots.c) |
 | `d2_UpdateHudVisibility` | C source | RELOC | GOLDTL `0x005270c0` | [`d2_UpdateHudVisibility.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateHudVisibility.c) |
 | `d2_OpenBuildingInfoPanel` | C source | RELOC | GOLDTL `0x0052e5a0` | [`d2_OpenBuildingInfoPanel.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBuildingInfoPanel.c) |
@@ -232,7 +232,7 @@ stateDiagram-v2
 | `d2_UpdateProgressOverlay` | C source | RELOC | GOLDTL `0x00526bf0` | [`d2_UpdateProgressOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateProgressOverlay.c) |
 | `d2_UpdateMarktplatzInteractions` | C source | RELOC | GOLD `0x0059a950` | [`d2_UpdateMarktplatzInteractions.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateMarktplatzInteractions.c) |
 | `d2_HandleMarketSquareObjects` | C source | RELOC | GOLDTL `0x005a3b30` | [`d2_HandleMarketSquareObjects.c`](../../../../src/Develop/Units/d2.v1/d2_HandleMarketSquareObjects.c) |
-| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
+| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c) |
 | `d2_InitPlayerBar` | C source | RELOC | GOLDTL `0x0052a0c0` | [`d2_InitPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_InitPlayerBar.c) |
 | `d2_OpenPlayerBar` | C source | RELOC | GOLD `0x00525260` | [`d2_OpenPlayerBar.c`](../../../../src/Develop/Units/d2.v1/d2_OpenPlayerBar.c) |
 | `d2_UpdateQuickChatOverlay` | C source | RELOC | GOLDTL `0x00536b10` | [`d2_UpdateQuickChatOverlay.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateQuickChatOverlay.c) |

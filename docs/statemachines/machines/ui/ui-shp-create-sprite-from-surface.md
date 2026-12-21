@@ -79,11 +79,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `shp_CreateSpriteFromSurface` | C source | RELOC | GOLDTL `0x004788b0` | [`shp_CreateSpriteFromSurface.c`](../../../../src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c) |
-| `shp_CreateShapeFromSurface` | C source | RELOC | GOLD `0x0047b210` | [`shp_CreateShapeFromSurface.c`](../../../../src/Develop/Units/d3/shp_CreateShapeFromSurface.c) |
+| `shp_CreateSpriteFromSurface` | C source | RELOC | GOLDTL `0x004788b0` | [`shp_CreateSpriteFromSurface.c`](../../../../src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c) |
+| `shp_CreateShapeFromSurface` | C source | RELOC | GOLD `0x0047b210` | [`shp_CreateShapeFromSurface.c`](../../../../src/Develop/Units/d2.v1/shp_CreateShapeFromSurface.c) |
 
 ## Notes
 
 - All grabbers receive the origin, the size, the surface pixel pointer (+0x1c), the mode and the row stride.
-- GOLD twin shp_CreateShapeFromSurface (0x0047b210, file src/Develop/Units/d3/shp_CreateShapeFromSurface.c): same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.
+- GOLD twin shp_CreateShapeFromSurface (0x0047b210, file src/Develop/Units/d2.v1/shp_CreateShapeFromSurface.c): same switch and the same five grabbers. The row stride is read as a 16 bit value at surface +0x04 and passed as short. GOLDTL reads a 32 bit value at +0x04.
 - The kind byte matches the shape type byte tested by shp_ShowScaledShapeFromBank at shape +0x0c. That link is by offset only.

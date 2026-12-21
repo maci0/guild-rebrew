@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+      "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",

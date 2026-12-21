@@ -114,7 +114,7 @@ if(REBREW_BUILD_GOLD)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
-    src/Develop/Unassigned/d2_RunAbductionDialog.c)
+    src/Develop/Units/d2.v1/d2_RunAbductionDialog.c)
   # nt_packet_stats merged GOLD 0x4247e0..0x424810; keep it before FormatPacketStats.
   rebrew_gold_source_before(src/Develop/Units/net/nt_packet_stats.c
     src/Develop/Units/net/nt_FormatPacketStats.c)

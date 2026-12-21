@@ -1474,7 +1474,7 @@ seed_params = [
     "d2_GetShapeListEntry:0",
 ]
 skip_files = [
-    "src/Develop/Units/m_alloc/d2_BuildShapeBank.c",
+    "src/Develop/Units/d2.v1/d2_BuildShapeBank.c",
 ]
 
 [records.d2_shape_bank.field_records]
@@ -1944,8 +1944,8 @@ seed_locals = ["d3_AdvanceSceneObjectAnimation:st", "d3_UpdateSceneObjectAnimCal
 [records.d2_bmp_info_header]
 stack_storage = true
 struct_name = "D2_BMP_INFO_HEADER"
-header = "src/Develop/Units/m_alloc/d2_bmp_info_header.h"
-include = "Develop/Units/m_alloc/d2_bmp_info_header.h"
+header = "src/Develop/Units/d2.v1/d2_bmp_info_header.h"
+include = "Develop/Units/d2.v1/d2_bmp_info_header.h"
 stride = 0x28
 seed_locals = ["d2_ReadBmp24Pixels:hdr"]
 
@@ -2032,8 +2032,8 @@ param_index = 0
 [records.shp_shape_header]
 access_views = true
 struct_name = "SHP_SHAPE_HEADER"
-header = "src/Develop/Units/m_alloc/shp_shape_header.h"
-include = "Develop/Units/m_alloc/shp_shape_header.h"
+header = "src/Develop/Units/d2.v1/shp_shape_header.h"
+include = "Develop/Units/d2.v1/shp_shape_header.h"
 stride = 0x32
 producer_functions = ["shp_GrabBit16", "shp_GrabBit24", "shp_GrabBit24NoRS", "shp_Convert24To16", "shp_Convert8To16", "shp_EncodeSpriteBlock", "d2_GrabBit8", "d2_GetResourceBankEntry"]
 seed_locals = ["shp_EncodeSpriteBlock:b", "shp_GrabBit16:shapeBuf", "shp_GrabBit24:buf", "shp_GrabBit24NoRS:v6", "d2_GrabBit8:v7", "shp_Convert24To16:res", "shp_Convert8To16:res", "shp_Convert8To16:src"]

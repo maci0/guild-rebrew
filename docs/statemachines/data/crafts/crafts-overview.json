@@ -29,7 +29,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_PauseGameLoop",
       "module": "GOLDTL",
       "va": "0x005e4c50",
@@ -43,7 +43,7 @@
       "basis": "native"
     },
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_RunKerkerplanHotspot",
       "module": "GOLDTL",
       "va": "0x005acf90",

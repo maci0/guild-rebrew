@@ -83,7 +83,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunOfficeCandidateElection` | C source | RELOC | GOLD `0x004dab50` | [`d2_RunOfficeCandidateElection.c`](../../../../src/Develop/Unassigned/d2_RunOfficeCandidateElection.c) |
+| `d2_RunOfficeCandidateElection` | C source | RELOC | GOLD `0x004dab50` | [`d2_RunOfficeCandidateElection.c`](../../../../src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c) |
 
 ## Notes
 

@@ -73,8 +73,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewFadeIn.c) |
-| `d2_RunTownViewReturn` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Unassigned/d2_RunTownViewReturn.c) |
+| `d2_RunTownViewFadeIn` | C source | RELOC | GOLD `0x005d70f0` | [`d2_RunTownViewFadeIn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c) |
+| `d2_RunTownViewReturn` | C source | RELOC | GOLD `0x005d71d0` | [`d2_RunTownViewReturn.c`](../../../../src/Develop/Units/d2.v1/d2_RunTownViewReturn.c) |
 
 ## Notes
 

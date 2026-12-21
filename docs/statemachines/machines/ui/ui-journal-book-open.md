@@ -92,7 +92,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/m_alloc/d2_OpenJournalBook.c) |
+| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
 
 ## Notes
 

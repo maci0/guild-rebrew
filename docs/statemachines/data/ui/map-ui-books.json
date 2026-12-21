@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_OpenJournalBook.c",
+      "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
       "function": "d2_OpenJournalBook",
       "module": "GOLDTL",
       "va": "0x00534c40",

@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_RunChooseMissionDialogGold",
-      "file": "src/Develop/Unassigned/d2_RunChooseMissionDialogGold.c",
+      "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c",
       "module": "GOLD",
       "va": "0x004b4040",
       "basis": "source"

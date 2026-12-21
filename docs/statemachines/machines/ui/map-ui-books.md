@@ -78,7 +78,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d2_OpenBook` | C source | RELOC | GOLD `0x0052f390` | [`d2_OpenBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenBook.c) |
-| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/m_alloc/d2_OpenJournalBook.c) |
+| `d2_OpenJournalBook` | C source | RELOC | GOLDTL `0x00534c40` | [`d2_OpenJournalBook.c`](../../../../src/Develop/Units/d2.v1/d2_OpenJournalBook.c) |
 | `d2_UpdatePagedPanel` | C source | RELOC | GOLDTL `0x005350d0` | [`d2_UpdatePagedPanel.c`](../../../../src/Develop/Units/d2.v1/d2_UpdatePagedPanel.c) |
 | `d2_UpdateDependencyDiagram` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0050ee80` | [`d2_UpdateDependencyDiagram.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c) |
 | `d2_RunMeisterListeDialog` | C source | RELOC | GOLDTL `0x005c89a0` | [`d2_RunMeisterListeDialog.c`](../../../../src/Develop/Units/d2.v1/d2_RunMeisterListeDialog.c) |

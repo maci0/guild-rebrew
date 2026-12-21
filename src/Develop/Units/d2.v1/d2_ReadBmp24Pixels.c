@@ -1,5 +1,5 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
-#include "Develop/Units/m_alloc/d2_bmp_info_header.h"
+#include "Develop/Units/d2.v1/d2_bmp_info_header.h"
 
 #include <stdio.h>
 #include <stdlib.h>

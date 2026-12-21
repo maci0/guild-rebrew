@@ -23,7 +23,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_Show.c",
+      "file": "src/Develop/Units/d2.v1/d2_Show.c",
       "function": "d2_Show",
       "module": "GOLDTL",
       "va": "0x004659c0",
@@ -37,14 +37,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+      "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",
       "function": "d2_GetBMPData",
       "module": "GOLDTL",
       "va": "0x004754b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+      "file": "src/Develop/Units/d2.v1/d2_StartScreenFade.c",
       "function": "d2_StartScreenFade",
       "module": "GOLDTL",
       "va": "0x004730c0",
@@ -108,7 +108,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c",
+      "file": "src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c",
       "function": "shp_CreateSpriteFromSurface",
       "module": "GOLDTL",
       "va": "0x004788b0",

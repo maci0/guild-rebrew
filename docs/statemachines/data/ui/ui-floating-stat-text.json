@@ -9,7 +9,7 @@
   "stateVar": "d3_ActionTimers[i].ticks, d3_ActionTimers[i].handle, d3_ActionTimers[i].speed",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c",
       "function": "d2_UpdateFloatingStatTexts",
       "module": "GOLDTL",
       "va": "0x004cfca0",

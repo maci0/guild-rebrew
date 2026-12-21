@@ -641,54 +641,54 @@
     "reason": "Fills a free slot."
   },
   {
-    "file": "src/Develop/Units/d3/shp_CreateShapeFromSurface.c",
+    "file": "src/Develop/Units/d2.v1/shp_CreateShapeFromSurface.c",
     "verdict": "part-of",
     "machine": "ui-shp-create-sprite-from-surface",
     "reason": "GOLD only twin of shp_CreateSpriteFromSurface. Differences are in the machine notes."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+    "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
     "verdict": "machine",
     "machine": "ui-element-destroy",
     "reason": "Teardown dispatch on control kind and slot release."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c",
+    "file": "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c",
     "verdict": "machine",
     "machine": "runtime-d2-debug-hotkey-dispatch",
     "reason": "Jump table on scancode, read from GOLDTL bytes (C is SIZE_MISMATCH)."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+    "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",
     "verdict": "machine",
     "machine": "ui-bmp-rle8-decode",
     "reason": "RLE8 escape code dispatch with row and column counters."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_OpenJournalBook.c",
+    "file": "src/Develop/Units/d2.v1/d2_OpenJournalBook.c",
     "verdict": "machine",
     "machine": "ui-journal-book-open",
     "reason": "Book record creation with per page form loop and failure exits."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c",
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c",
     "verdict": "part-of",
     "machine": "ui-d2-screen-fade-overlay",
     "reason": "Frees an overlay and its slot."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+    "file": "src/Develop/Units/d2.v1/d2_StartScreenFade.c",
     "verdict": "machine",
     "machine": "ui-d2-screen-fade-overlay"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+    "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c",
     "verdict": "machine",
     "machine": "ui-floating-stat-text",
     "reason": "Slot lifecycle: scheduled, element shown, expired."
   },
   {
-    "file": "src/Develop/Units/m_alloc/shp_CreateSpriteFromSurface.c",
+    "file": "src/Develop/Units/d2.v1/shp_CreateSpriteFromSurface.c",
     "verdict": "machine",
     "machine": "ui-shp-create-sprite-from-surface",
     "reason": "Grabber dispatch on alpha and bit depth."

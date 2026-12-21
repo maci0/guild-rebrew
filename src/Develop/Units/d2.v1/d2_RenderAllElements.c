@@ -1,6 +1,6 @@
 #include "Develop/Units/d2.v1/d2_control_view_gold.h"
 #include "Develop/Units/d2.v1/d2_gui.h"
-#include "Develop/Units/m_alloc/shp_shape_header.h"
+#include "Develop/Units/d2.v1/shp_shape_header.h"
 
 #include <stdio.h>
 extern char str_FONT[6];

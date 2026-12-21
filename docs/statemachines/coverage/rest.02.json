@@ -1083,7 +1083,7 @@
     "reason": "cut_HandleUnitDefeat: below 5 percent health a fighter falls (death-fall action, scream), loses its can-fight byte +8 that the winner check tests, gets a random final health and drops the carried goods (+0x1ac) to the attacker's side; cut_CollectGroundItem hands a ground item to a fighter as carried loot and hides it."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/d2_ShowMedicusDialog.c",
+    "file": "src/Develop/Units/d2.v1/d2_ShowMedicusDialog.c",
     "verdict": "part-of",
     "machine": "action-request-mode-dispatch",
     "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when d2_CheckActionBlocker(e, 2) and gm_CheckEntityStock(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."

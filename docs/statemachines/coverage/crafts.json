@@ -45,7 +45,7 @@
     "machine": "bauplatz-vegetation-visibility"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+    "file": "src/Develop/Units/d2.v1/lc_location.c",
     "verdict": "machine",
     "machine": "game-pause-loop"
   },

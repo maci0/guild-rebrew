@@ -81,10 +81,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/m_alloc/d2_StartScreenFade.c) |
+| `d2_StartScreenFade` | C source | RELOC | GOLDTL `0x004730c0` | [`d2_StartScreenFade.c`](../../../../src/Develop/Units/d2.v1/d2_StartScreenFade.c) |
 | `d2_UpdateScreenFade` | C source | RELOC | GOLDTL `0x00473190` | [`d2_screen_fades.c`](../../../../src/Develop/Units/d2.v1/d2_screen_fades.c) |
 | `d2_SweepFadeOverlays` | C source | RELOC | GOLDTL `0x00473320` | [`d2_SweepFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_SweepFadeOverlays.c) |
-| `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2_ReleaseOverlaySprite.c`](../../../../src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c) |
+| `d2_ReleaseOverlaySprite` | C source | RELOC | GOLDTL `0x00473150` | [`d2_ReleaseOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c) |
 | `d2_TickFadeOverlays` | C source | RELOC | GOLD `0x00472a50` | [`d2_TickFadeOverlays.c`](../../../../src/Develop/Units/d2.v1/d2_TickFadeOverlays.c) |
 | `d2_CreateOverlaySprite` | C source | RELOC | GOLD `0x004767c0` | [`d2_CreateOverlaySprite.c`](../../../../src/Develop/Units/d2.v1/d2_CreateOverlaySprite.c) |
 

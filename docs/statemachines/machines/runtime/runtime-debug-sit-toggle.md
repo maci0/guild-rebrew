@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DispatchDebugHotkey` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00535ec0` | [`d2_DispatchDebugHotkey.c`](../../../../src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c) |
+| `d2_DispatchDebugHotkey` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00535ec0` | [`d2_DispatchDebugHotkey.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c) |
 
 ## Notes
 

@@ -1,52 +1,52 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/game/d2_OpenMeisterbriefDialog.c",
+    "file": "src/Develop/Units/d2.v1/d2_OpenMeisterbriefDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-open-meisterbrief-dialog",
     "reason": "Primary source of ui-d2-open-meisterbrief-dialog."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunAbductionDialog.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunAbductionDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-abduction-dialog",
     "reason": "Primary source of ui-d2-abduction-dialog."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunAmtChamberMenuEntry.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunAmtChamberMenuEntry.c",
     "verdict": "stateless",
     "reason": "GOLD wrapper: calls d2_RunAmtChamberMenu with a fixed callback and ends the camera and UI mode. The menu itself is ui-d2-amt-chamber-menu."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunChooseMissionDialogGold.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunChooseMissionDialogGold.c",
     "verdict": "machine",
     "machine": "ui-d2-choose-mission-dialog-gold",
     "reason": "Primary source of ui-d2-choose-mission-dialog-gold."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunIntroCutsceneGate.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunIntroCutsceneGate.c",
     "verdict": "stateless",
     "reason": "Applies the graphics option bytes to renderer settings (shadow size, mirror flag, model detail, texture quality, fog, camera limits, highlight mode). It compares the new shadow size, model detail and floor texture mode with the current values and rebuilds only on change. Settings, not phases; despite the name it is no intro gate."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c",
     "verdict": "machine",
     "machine": "ui-d2-mission-assignment-dialog",
     "reason": "Primary source of ui-d2-mission-assignment-dialog."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunOfficeCandidateElection.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunOfficeCandidateElection.c",
     "verdict": "machine",
     "machine": "ui-d2-office-candidate-election",
     "reason": "Primary source of ui-d2-office-candidate-election."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunTownViewFadeIn.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c",
     "verdict": "machine",
     "machine": "ui-d2-town-view-fade",
     "reason": "Primary source of ui-d2-town-view-fade."
   },
   {
-    "file": "src/Develop/Unassigned/d2_RunTownViewReturn.c",
+    "file": "src/Develop/Units/d2.v1/d2_RunTownViewReturn.c",
     "verdict": "part-of",
     "machine": "ui-d2-town-view-fade",
     "reason": "Secondary source of ui-d2-town-view-fade."

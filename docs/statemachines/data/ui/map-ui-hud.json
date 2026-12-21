@@ -51,14 +51,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+      "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
       "function": "d2_RefreshTownView",
       "module": "GOLDTL",
       "va": "0x00527f60",
       "basis": "native"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c",
+      "file": "src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c",
       "function": "d2_UpdateFloatingStatTexts",
       "module": "GOLDTL",
       "va": "0x004cfca0",
@@ -116,7 +116,7 @@
     },
     {
       "function": "d2_RunTownViewFadeIn",
-      "file": "src/Develop/Unassigned/d2_RunTownViewFadeIn.c",
+      "file": "src/Develop/Units/d2.v1/d2_RunTownViewFadeIn.c",
       "module": "GOLD",
       "va": "0x005d70f0",
       "basis": "source"

@@ -2,7 +2,7 @@
 #include "Develop/Units/d2.v1/d2_gui.h"
 
 #include "Develop/Units/d2.v1/d2_shape_entry.h"
-#include "Develop/Units/m_alloc/shp_shape_header.h"
+#include "Develop/Units/d2.v1/shp_shape_header.h"
 #include "Develop/Units/d2.v1/control_kinds.h"
 /* clang-format on */
 #if defined(REBREW_GOLD)

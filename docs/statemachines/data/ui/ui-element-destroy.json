@@ -9,7 +9,7 @@
   "stateVar": "d2_Controls[id].kind (control +0x20), d2_Controls[id].value_004 (in use)",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d2_DestroyElement.c",
+      "file": "src/Develop/Units/d2.v1/d2_DestroyElement.c",
       "function": "d2_DestroyElement",
       "module": "GOLDTL",
       "va": "0x0046b2b0",

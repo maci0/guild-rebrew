@@ -1,86 +1,86 @@
 [
   {
-    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter4.c",
+    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter4.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the chapter 4 lesson list (intro, steps D, B, E and outro nodes of 0x74 bytes) with the voice text ids, gold reward actions and the Ch4 action filter callbacks that the lesson machine walks."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter5.c",
+    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter5.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the GOLDDETL chapter 5 lesson list, wiring the lumber grant, Ch5 gate, office step and town message callbacks into each node the lesson machine steps through."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_DestroyAllHudPanels.c",
+    "file": "src/Develop/Units/d2.v1/d2_DestroyAllHudPanels.c",
     "verdict": "part-of",
     "machine": "ui-d2-selection-info-panel",
     "reason": "Destroys the ground plan elements, HUD surfaces, event bar button and top bar window, then sets d2_SelectionPanelDirty to 1 so the selection panel rebuilds."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_FreeAnimTrackList.c",
+    "file": "src/Develop/Units/d2.v1/d2_FreeAnimTrackList.c",
     "verdict": "part-of",
     "machine": "ui-d2-resource-cache",
     "reason": "Frees a cached shape bank's surface groups and track list when vfs_EvictOldestCacheEntry or vfs_ShutdownResources drops a resource entry of kind below 0x10."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_FreeTutorialNodes.c",
+    "file": "src/Develop/Units/d2.v1/d2_FreeTutorialNodes.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Recursively frees a tutorial lesson list through the +0x70 next link together with each node's two attached buffers."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_GrabBit8.c",
+    "file": "src/Develop/Units/d2.v1/d2_GrabBit8.c",
     "verdict": "stateless",
     "reason": "Scans an 8-bit pixel rectangle for its used bounds and marker colors and encodes the rows into a run-length shape block that it returns."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_InitHudPanels.c",
+    "file": "src/Develop/Units/d2.v1/d2_InitHudPanels.c",
     "verdict": "part-of",
     "machine": "ui-d2-game-options",
     "reason": "Creates the HUD clock slot, top bar window, the three tiled HUD surfaces, ground plan surface and event bar button; the options dialog calls it to rebuild the HUD after a panel layout change."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_InitTutorialMainIntro.c",
+    "file": "src/Develop/Units/d2.v1/d2_InitTutorialMainIntro.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Allocates the main intro lesson node (TUTORIAL_MAIN_INTRO, kind 0) and loads the intro and outro voice sample bank."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_InitTutorialMainOutro.c",
+    "file": "src/Develop/Units/d2.v1/d2_InitTutorialMainOutro.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Allocates the closing lesson node of kind 7 that shows TUTORIAL_MAIN_OUTRO."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_LoadBitmap8.c",
+    "file": "src/Develop/Units/d2.v1/d2_LoadBitmap8.c",
     "verdict": "stateless",
     "reason": "Reads the bitmap size, allocates a pixel buffer and fills it through d2_GetBMPData."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_LoadBmpToSurface.c",
+    "file": "src/Develop/Units/d2.v1/d2_LoadBmpToSurface.c",
     "verdict": "stateless",
     "reason": "Reads an uncompressed 24-bit BMP file and copies it into a 32-bit surface, making black pixels transparent."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_LoadCityMapImage.c",
+    "file": "src/Develop/Units/d2.v1/d2_LoadCityMapImage.c",
     "verdict": "part-of",
     "machine": "app-game-session",
     "reason": "Releases any previous city map surface and loads the active town's bmp\\maps image into d2_CityMapPreviewSurface, choosing the 7.5 or 5.33 map scale from the width; run at session start."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_LoadObj.c",
+    "file": "src/Develop/Units/d2.v1/d2_LoadObj.c",
     "verdict": "part-of",
     "machine": "ui-d2-open-init",
     "reason": "Reads one resource from the resource file into a new buffer, shifting the index by the resolution tier that d2_Open chose when the entry has flag 2."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_LoadShapeBank.c",
+    "file": "src/Develop/Units/d2.v1/d2_LoadShapeBank.c",
     "verdict": "stateless",
     "reason": "Reads a whole shape bank file into a zeroed buffer and returns it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_ReadBmp24Pixels.c",
+    "file": "src/Develop/Units/d2.v1/d2_ReadBmp24Pixels.c",
     "verdict": "stateless",
     "reason": "Reads the rows of an uncompressed 24-bit BMP into a caller buffer and swaps red and blue."
   },
@@ -370,7 +370,7 @@
     "reason": "Script command that stores three size values as floats at +0x68 to +0x70 of an emitter after a handle check."
   },
   {
-    "file": "src/Develop/Units/m_alloc/gfx_UnpackPixelRgb.c",
+    "file": "src/Develop/Units/d2.v1/gfx_UnpackPixelRgb.c",
     "verdict": "stateless",
     "reason": "Splits one packed pixel into its red, green and blue bytes for the current pixel format (565, 1555 or 32-bit)."
   },
@@ -482,22 +482,22 @@
     "reason": "Removes one named root sample or all root samples of the bank description, raising sbs_BankCount per removal."
   },
   {
-    "file": "src/Develop/Units/m_alloc/shp_Convert8To16.c",
+    "file": "src/Develop/Units/d2.v1/shp_Convert8To16.c",
     "verdict": "stateless",
     "reason": "Converts an 8-bit palette shape into a 16-bit shape for the current pixel format, halving colors in mode 1."
   },
   {
-    "file": "src/Develop/Units/m_alloc/shp_EncodeSpriteBlock.c",
+    "file": "src/Develop/Units/d2.v1/shp_EncodeSpriteBlock.c",
     "verdict": "stateless",
     "reason": "Crops a 16-bit pixel block to its non-key bounds and run-length encodes the rows into a shape."
   },
   {
-    "file": "src/Develop/Units/m_alloc/shp_SaveShapeFile.c",
+    "file": "src/Develop/Units/d2.v1/shp_SaveShapeFile.c",
     "verdict": "stateless",
     "reason": "Writes a shape block of the size stored at +0x30 to a file."
   },
   {
-    "file": "src/Develop/Units/m_alloc/shp_grab.c",
+    "file": "src/Develop/Units/d2.v1/shp_grab.c",
     "verdict": "stateless",
     "reason": "shp_GrabBit24 and shp_GrabBit24NoRS crop 24-bit pixel blocks against the key color, apply the marker colors and encode the rows into shapes."
   },
@@ -822,19 +822,19 @@
     "reason": "Reads and discards one int from a stream."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+    "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
     "verdict": "machine",
     "machine": "ui-d2-event-bar-toggle",
     "reason": "Holds the expanded flag and last icon count of the action popup event bar and also creates and destroys the city coat of arms button (ui-d2-hud-city-arms-button)."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_ReleaseSurfaceGroup.c",
+    "file": "src/Develop/Units/d2.v1/d2_ReleaseSurfaceGroup.c",
     "verdict": "part-of",
     "machine": "ui-d2-resource-cache",
     "reason": "Lowers the reference count of every surface in a shape bank group and releases surfaces at 0, adjusting d2_TextureMemoryBytes and d2_TextureSurfaceCount when a cached bank is freed."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_Show.c",
+    "file": "src/Develop/Units/d2.v1/d2_Show.c",
     "verdict": "machine",
     "machine": "ui-d2-resource-cache",
     "reason": "Loads a 2D resource entry on demand after evicting old entries to fit d2_ResourceCacheLimit, converts shape banks and adds the size to d2_ResourceCacheBytes."

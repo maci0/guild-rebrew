@@ -81,7 +81,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/m_alloc/d2_UpdateFloatingStatTexts.c) |
+| `d2_UpdateFloatingStatTexts` | C source | RELOC | GOLDTL `0x004cfca0` | [`d2_UpdateFloatingStatTexts.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingStatTexts.c) |
 | `d3_ScheduleActionTimer` | C source | RELOC | GOLDTL `0x004cfc40` | [`d3_ScheduleActionTimer.c`](../../../../src/Develop/Units/d3/d3_ScheduleActionTimer.c) |
 | `d3_ClearActionTimers` | C source | RELOC | GOLDTL `0x004cfe20` | [`d3_ClearActionTimers.c`](../../../../src/Develop/Units/d3/d3_ClearActionTimers.c) |
 | `d2_UpdateFloatingDamagePopups` | C source | RELOC | GOLD `0x004cee20` | [`d2_UpdateFloatingDamagePopups.c`](../../../../src/Develop/Units/d2.v1/d2_UpdateFloatingDamagePopups.c) |

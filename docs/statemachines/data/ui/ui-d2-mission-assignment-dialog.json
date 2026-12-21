@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "d2_RunMissionAssignmentDialog",
-      "file": "src/Develop/Unassigned/d2_RunMissionAssignmentDialog.c",
+      "file": "src/Develop/Units/d2.v1/d2_RunMissionAssignmentDialog.c",
       "module": "GOLD",
       "va": "0x004b3d50",
       "basis": "source"

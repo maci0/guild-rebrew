@@ -9,7 +9,7 @@
   "stateVar": "d2_FileObjTable[i].data (+0x34), d2_ResourceCacheBytes",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d2_Show.c",
+      "file": "src/Develop/Units/d2.v1/d2_Show.c",
       "function": "d2_Show",
       "module": "GOLDTL",
       "va": "0x004659c0",
@@ -37,7 +37,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_FreeAnimTrackList.c",
+      "file": "src/Develop/Units/d2.v1/d2_FreeAnimTrackList.c",
       "function": "d2_FreeAnimTrackList",
       "module": "GOLDTL",
       "va": "0x0047b5d0",

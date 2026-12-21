@@ -9,7 +9,7 @@
   "stateVar": "overlay->fade_flags",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d2_StartScreenFade.c",
+      "file": "src/Develop/Units/d2.v1/d2_StartScreenFade.c",
       "function": "d2_StartScreenFade",
       "module": "GOLDTL",
       "va": "0x004730c0",
@@ -30,7 +30,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_ReleaseOverlaySprite.c",
+      "file": "src/Develop/Units/d2.v1/d2_ReleaseOverlaySprite.c",
       "function": "d2_ReleaseOverlaySprite",
       "module": "GOLDTL",
       "va": "0x00473150",

@@ -9,7 +9,7 @@
   "stateVar": "rowIndex, rowOffset, rlePair",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d2_GetBMPData.c",
+      "file": "src/Develop/Units/d2.v1/d2_GetBMPData.c",
       "function": "d2_GetBMPData",
       "module": "GOLDTL",
       "va": "0x004754b0",

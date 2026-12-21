@@ -42164,3 +42164,10 @@ maci requested subsystem placement. Moved 14 files. The sb_, sbs_ and msx_ bindi
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 D2 placement
+
+maci requested subsystem placement. Moved 57 files. The d2_, gfx_ and shp_ definitions and bitmap and sprite records belong with the 2D renderer. Both functions in lc_location.c have d2_ bindings.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

@@ -8,7 +8,7 @@
   "summary": "d2_RunKerkerplanHotspot is the modal loop of a building visit that offers the Kerkerplan (dungeon plan) object. Every frame it registers the hotspot text; a click on it opens the Kerkerplan dialog. The loop ends when the frame loop ends.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/lc_location.c",
+      "file": "src/Develop/Units/d2.v1/lc_location.c",
       "function": "d2_RunKerkerplanHotspot",
       "module": "GOLDTL",
       "va": "0x005acf90",

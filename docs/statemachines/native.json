@@ -733,7 +733,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004659c0",
   "function": "d2_Show",
-  "file": "src/Develop/Units/m_alloc/d2_Show.c",
+  "file": "src/Develop/Units/d2.v1/d2_Show.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1478,7 +1478,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00527f60",
   "function": "d2_RefreshTownView",
-  "file": "src/Develop/Units/m_alloc/d2_RefreshTownView.c",
+  "file": "src/Develop/Units/d2.v1/d2_RefreshTownView.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {

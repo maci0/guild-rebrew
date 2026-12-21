@@ -87,11 +87,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_Show` | C source | RELOC | GOLDTL `0x004659c0` | [`d2_Show.c`](../../../../src/Develop/Units/m_alloc/d2_Show.c) |
+| `d2_Show` | C source | RELOC | GOLDTL `0x004659c0` | [`d2_Show.c`](../../../../src/Develop/Units/d2.v1/d2_Show.c) |
 | `vfs_EvictOldestCacheEntry` | C source | RELOC | GOLDTL `0x00465850` | [`vfs_ShutdownResources.c`](../../../../src/Develop/Units/m_alloc/vfs_ShutdownResources.c) |
 | `vfs_ShutdownResources` | C source | RELOC | GOLDTL `0x00465c60` | [`vfs_ShutdownResources.c`](../../../../src/Develop/Units/m_alloc/vfs_ShutdownResources.c) |
 | `d2_GetResourceData` | C source | RELOC | GOLDTL `0x00466190` | [`d2_GetResourceData.c`](../../../../src/Develop/Units/d2.v1/d2_GetResourceData.c) |
-| `d2_FreeAnimTrackList` | C source | RELOC | GOLDTL `0x0047b5d0` | [`d2_FreeAnimTrackList.c`](../../../../src/Develop/Units/m_alloc/d2_FreeAnimTrackList.c) |
+| `d2_FreeAnimTrackList` | C source | RELOC | GOLDTL `0x0047b5d0` | [`d2_FreeAnimTrackList.c`](../../../../src/Develop/Units/d2.v1/d2_FreeAnimTrackList.c) |
 
 ## Notes
 

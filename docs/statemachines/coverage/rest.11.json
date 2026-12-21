@@ -1317,25 +1317,25 @@
     "reason": "Returns -1 for an unknown entity id, otherwise copies the 0xf8 byte record plus the payload into a temporary block, stages it as raw payload and enqueues packet 0x1c."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_BuildShapeBank.c",
+    "file": "src/Develop/Units/d2.v1/d2_BuildShapeBank.c",
     "verdict": "part-of",
     "machine": "ui-d2-texture-surface-refcount",
     "reason": "Packs a shape list into texture surfaces (one per shape for large or uneven shapes, shared sheets otherwise), adds each surface to d2_TextureSurfaceCount and d2_TextureMemoryBytes, and on the DXT5 path raises the +0x48 use count of the converted surface for every node moved onto it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter1.c",
+    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter1.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the 11 lesson nodes of tutorial chapter 1 (intro kind 0, interactive kinds 1 and 2, outro kind 3) with their text ids, input codes and the d2_IsTutorialStepAllowed filter, linked through +0x70; frees the chain on allocation failure."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter2.c",
+    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter2.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the 9 lesson nodes of tutorial chapter 2 with their text ids and per lesson filters such as the Rathaus gates, linked through +0x70; frees the chain on allocation failure."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c",
+    "file": "src/Develop/Units/d2.v1/d2_CreateTutorialChapter3.c",
     "verdict": "part-of",
     "machine": "ui-d2-tutorial-lesson",
     "reason": "Builds the 10 lesson nodes of tutorial chapter 3 with the build, buy and control gates that drive the substep counter, linked through +0x70; frees the chain on allocation failure."

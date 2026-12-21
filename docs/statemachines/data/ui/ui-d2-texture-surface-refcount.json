@@ -16,7 +16,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d2_ReleaseSurfaceGroup.c",
+      "file": "src/Develop/Units/d2.v1/d2_ReleaseSurfaceGroup.c",
       "function": "d2_ReleaseSurfaceGroup",
       "module": "GOLDTL",
       "va": "0x0047ac60",
