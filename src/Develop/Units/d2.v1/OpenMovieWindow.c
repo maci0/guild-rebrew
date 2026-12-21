@@ -167,18 +167,7 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 		if (IsWindow(hwnd)) {
 			v = AllocVideoListNode();
 			if (v != (char*) 0) {
-				{
-					char* src;
-					int offset;
-					char c;
-					offset = (v + 0x10) - name;
-					src = name;
-					do {
-						c = *src;
-						src[offset] = c;
-						src++;
-					} while (c);
-				}
+				strcpy(v + 0x10, name);
 				pgraph = (Com**) (v + 0x11c);
 				*(void**) (v + 0x114) = hwnd;
 				*(int*) (v + 0xc) = flags;

@@ -530,7 +530,7 @@ void gm_BeginPlayerTurn(void)
 				if (ai_IsEntityTurnActive(SLOTPTR(i)) != 0 || *(unsigned char*) (SLOTPTR(i) + 2) == 1) {
 					zufalls_wurf = gm_RandomMod(0x5a);
 
-					if (zufalls_wurf > gm_GetEntityMood(objekt)) {
+					if (gm_GetEntityMood(objekt) < zufalls_wurf) {
 						ENTITY_TABLE_ENTRY* entity_id_feld;
 
 						kandidat = gm_CalculateGebaeudeValue(objekt, 0x64);
