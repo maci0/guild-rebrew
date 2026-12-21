@@ -659047,25 +659047,26 @@ file = "src/Develop/Units/d2.v1/d2_RenderHoverTooltips.c"
 symbol = "_d2_RenderHoverTooltips"
 name = "d2_RenderHoverTooltips"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:45:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:33:52+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "205/250, 19 structural rows, all in the DrawWordWrappedText tail: target pushes 0x28 before the name[0] branch and holds r[1] in edx, y in ecx, name in edx. An index loop (d2_HoverTooltipEntries[i].o/.name/.a) gives the same 205 with cleaner C. Tried (2026-12-21, all worse): x/y inline args (150), y-first orders (83-175), ?: name arg with x/y locals (166, ?: still evaluated before push 0x28), duplicated call in if/else (154), x=r[0]+(r[2]-r[0])/2 (166); rebrew-sr unblock 3 rounds + source-fixes/nudges: no gain."
 similarity = 86.075949
+blocker_delta = 45
 
 ["GOLDTL.0x00532650".verification]
 source_hash = "0f459d4128c2cc3db8b86d4bf048e6f0fd2b5343b69ed6cbc45fe96fe2a96d9f"
 reference_hash = "84a0a5d73d0d040db9535ba35502c6e2cdd557683bc908f69d76dc87ad4cbad4"
 reference_size = "250"
-headers_hash = "5935f7686406c69b50b3567cba3f2f83a9d5120bd704c7ea9338780b5fe5a4a6"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+headers_hash = "716763d75882cc0e8ee556cf175e7dfa4b0adf6a7bb02f155f27232e5196eff2"
+compiler_hash = "4846d1dc6cde11549cd5de47c04307062880b82748b191346c8b7bc09424f744"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x532650"
 context_hash = ""
 defines = "(none)"
-input_hash = "70bc70362382613c566004f8bb36716bc35f6b483cd131eb03ffa3e247f11119"
+input_hash = "b0d211c840837378b9b121d1f62268c905210a8b10aceea1cf234126969e2ab0"
 aligned_pairs = 68
 target_instructions = 79
 candidate_instructions = 79
@@ -659073,7 +659074,7 @@ hunks = 7
 similarity = 86.075949
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:45:12+00:00"
+measured_at = "2026-12-21T04:27:04+00:00"
 
 [["GOLDTL.0x00532650".status_history]]
 old_status = "STUB"
@@ -666626,33 +666627,34 @@ file = "src/Develop/Units/d3/d3_UpdateSceneObjectLodAndBounds.c"
 symbol = "_d3_UpdateSceneObjectLodAndBounds"
 name = "d3_UpdateSceneObjectLodAndBounds"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:22:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 80.0
+blocker = "313/391 (GOLDDETL 315), 392 B vs 391 (2026-12-21). Fixed: uninitialized result |= 0x40 (native reads the arg slot), ObjFlags214 bitfields (double 0x214 load, ebx reuse), index-form centroid loop (now exact), p loaded before the counters. Remaining: target pushes ebp lazily inside the transformObject != 0 branch (after the counter loads; pop ebp only on the two inner returns) and pops ebp first; ours pushes ebp in the prologue, 1 extra byte on the null return. Block-scoped p in the if made no difference."
+similarity = 93.150684
+blocker_delta = 78
 
 ["GOLDTL.0x00438450".verification]
-source_hash = "29478f73dd5e869aad3e53ce98adb36e960e2d5e493fd1d22921a8a3e9d1ef06"
+source_hash = "0d5dbfe932d8581b992ffd4b85e7bd75b4f3f8a25c3ed9c93833b40e7b276a5d"
 reference_hash = "d22819150a9a47e3137ec8aca01a1439830ff7f1085adacfccb8b2a056160276"
 reference_size = "391"
-headers_hash = "6c8ff6754897aa8e3f13782f456f504e84052fe9443b7db1a3e359ed5a9e67fa"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "b4961248ca9f415ce92efa1126df581f8f06ddb030dbdcf2e1a4ca4245c61346"
+compiler_hash = "4846d1dc6cde11549cd5de47c04307062880b82748b191346c8b7bc09424f744"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x438450"
 context_hash = ""
 defines = "(none)"
-input_hash = "aa40e52f442702667be75c99996b934516448755786a83f1c6da47904751dfbc"
-aligned_pairs = 88
+input_hash = "35d2547dbdccb7869f69c13fa6fd4caea7b0902cb6a89e5ba40c906ab2d12105"
+aligned_pairs = 102
 target_instructions = 109
-candidate_instructions = 111
-hunks = 20
-similarity = 80.0
+candidate_instructions = 110
+hunks = 11
+similarity = 93.150684
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T08:01:03+00:00"
+measured_at = "2026-12-21T05:21:10+00:00"
 
 [["GOLDTL.0x00438450".status_history]]
 old_status = "STUB"
@@ -672655,10 +672657,11 @@ symbol = "_gm_CollectEntityCrimesByGroup"
 name = "gm_CollectEntityCrimesByGroup"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:36+00:00"
+updated_at = "2026-12-21T04:42:51+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 116 instructions differ in order or operands and 6 only in register choice, first at +0x75 (native `lea eax, [eax*4 + gm_EntitySlotTable]`, ours `cmp dword ptr [esi - 4], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Two of three causes found (2026-12-21): (1) target tests n with test/jle and has no while-entry test, so the guard is 'if (n > 0)'; (2) target keeps a dead 'lea eax,[idx*4+gm_EntitySlotTable]' after loading slot_id, reproduced by a guard 'if (n > 0 && pp != 0)' that the compiler folds away (pp = entity row). With both, 145/154 insns exact, size 522/523. Remaining: target stores the record pointer from a new register (lea edx,[eax+cm_CrimeRecords]; mov found[n],edx), ours 'add eax,...; mov ...,eax' (1 byte short), and loads p/idx at loop end in the other order. Not fixed by: found[n++]=..., rec assigned before the state check (much worse), STRAFTAT_RECORD-typed indexing, nested 'pos != -1 && state > 0', 'rec != 0' guard (adds test), 'if (pp == 0) return 0' (not folded). rebrew-sr unblock 3 rounds from that 522 B state: no win. Accepting needs that last byte; alone (1)+(2) drop status to SIZE_MISMATCH."
 similarity = 95.145631
+blocker_delta = 94
 
 ["GOLDTL.0x004f61c0".verification]
 source_hash = "250c7d08926f4b8cc97eb9b7499d5f7ad475131e60f966ea2f7de3c5e543568a"
@@ -677161,11 +677164,12 @@ file = "src/Develop/Units/d2.v1/d2_RunSellGebaeudeDialog.c"
 symbol = "_d2_RunSellGebaeudeDialog"
 name = "d2_RunSellGebaeudeDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-11T23:50:59+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:59:09+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "433/586 (2026-12-21). Two causes: (1) target tests 'test byte ptr [esi+0x5b],4' in memory; 'state_flags.u16 & 0x400' (as in sibling dialogs) reproduces it, leaving only (2): target hoists byte 9 into bl for pkt[0x36] and stores f_c=-1 as an immediate, in the order 0x21, -1, 9; ours hoists -1 into ebx (or ebx,-1). Putting f_c=-1 before pkt[0x36]=9 (any of 10 orders) hoists 9 like the target but spills dlg to the stack (frame 0x104, ebp unused), 592 B. With u16 alone: 584 B, 113/179 insns exact. Not fixed by: local declaration order, separate ret local for gm_SearchTable67, inline (int)(w*0.5)/(int)(w*10.0) args, if(==1){...}else{msgbox}. rebrew-sr unblock 3 rounds: best still 592 B."
 similarity = 94.70752
+blocker_delta = 153
 
 ["GOLDTL.0x005c35d0".verification]
 source_hash = "485267ca342b65697c9c45a688ce60a80be8255b728a0babec10754e8709c3d7"
@@ -685525,10 +685529,11 @@ symbol = "_he_ProcessTradeCartRoute"
 name = "he_ProcessTradeCartRoute"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:05+00:00"
+updated_at = "2026-12-21T05:01:27+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 15 instructions differ in order or operands and 2 only in register choice, first at +0x24f (native `mov ecx, dword ptr [_g_current_year]`, ours `mov eax, dword ptr [ebx + 4]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "707/718, two spots in the found!=0 job packet (2026-12-21): (1) target loads gm_GameTime into ecx before the entity id into eax (same registers, only load order swapped); (2) target loads found+1 into edx and builds &job in ecx, ours ecx/edx. Tried, none better: statement orders aecfb/aefcb/aFcb/acFb/Facb for {eid=, a=, c=, f08=, b=} (661 or size 717/719), saving gm_GameTime in a local first (661), struct copy job.timestamp=*(pos14_7f4c00*)&gm_GameTime (720 B), four orders for f5c/f60/destination (690-704), void* prototype with &job, function-scope eid/destination (707). Earlier rebrew-sr unblock (3 passes) also failed."
 similarity = 97.572815
+blocker_delta = 11
 
 ["GOLDTL.0x005705a0".verification]
 source_hash = "7f7034ac7bfaaeb1314119c6a7c764f369b338bc80597b4626f2a604b4510759"
@@ -685733,11 +685738,11 @@ file = "src/Develop/DieGildeAddOn/game/hst_ParseText_Fake_2nd_Pass.c"
 symbol = "_hst_ParseText_Fake_2nd_Pass"
 name = "hst_ParseText_Fake_2nd_Pass"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:02:15+00:00"
 status = "NEAR_MATCHING"
-blocker = "Body written (hst_ParseText_Fake_2nd_Pass): memset/strcpy/ctype idiom/context expansion all decoded, but the native 6b align-up fill prelude (4 fills) and block-copy prelude are not reachable from C89 under the locked profile; candidate 724 bytes, frame 0x1dd8 vs native 0x1de0, 68/960. Extent spec 0x004b2a10=952 (ret 0x4b2dc7, 8 NOPs)."
-blocker_delta = 892
+blocker = "Stale text replaced 2026-12-21: now NEAR_MATCHING 616/952, same size, 279/335 insns exact. All remaining structural rows are temp-register choices in the sprintf error blocks and the slotname/label lea+push sequences: the dashes>2 block uses eax/edx/eax in the target, ecx/eax/ecx in ours; the syntax_error block is the mirror image (target ecx/eax/ecx), which also gives the 1-byte shift between +0x16b and +0x2ab (a1 vs 8b 0d load). Later lea/push blocks rotate eax/ecx/edx the same way. Operand order matches ((id - base) - 1, label pushed first), so the cause is MSVC6's per-block temp rotation, set by surrounding code shape, not by these expressions. Not attempted this round."
+blocker_delta = 336
 similarity = 91.343283
 
 ["GOLDTL.0x004b2a10".verification]
@@ -1094611,31 +1094616,31 @@ kind = "FUNCTION"
 symbol = "_d3_UpdateSceneObjectLodAndBounds"
 size = 391
 status = "SIZE_MISMATCH"
-similarity = 80.0
+similarity = 93.150684
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:54+00:00"
 
 ["GOLDDETL.0x004316a0".verification]
-source_hash = "29478f73dd5e869aad3e53ce98adb36e960e2d5e493fd1d22921a8a3e9d1ef06"
+source_hash = "0d5dbfe932d8581b992ffd4b85e7bd75b4f3f8a25c3ed9c93833b40e7b276a5d"
 reference_hash = "4a3beb03a018ddada67992fea10079d6de4e1223021ebaeff831fbeb959bd5fb"
 reference_size = "391"
-headers_hash = "6c8ff6754897aa8e3f13782f456f504e84052fe9443b7db1a3e359ed5a9e67fa"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "b4961248ca9f415ce92efa1126df581f8f06ddb030dbdcf2e1a4ca4245c61346"
+compiler_hash = "4846d1dc6cde11549cd5de47c04307062880b82748b191346c8b7bc09424f744"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4316a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "2fc8a90389c5d37b5e6a64132eba8c82a0993be0ffd875b57ea1468feefebefd"
-aligned_pairs = 88
+input_hash = "2c12d2f356c52de97cfe8eea1fd665233206fdc3b3f6ad4b1e47ae27b321f919"
+aligned_pairs = 102
 target_instructions = 109
-candidate_instructions = 111
-hunks = 20
-similarity = 80.0
+candidate_instructions = 110
+hunks = 11
+similarity = 93.150684
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T08:01:24+00:00"
+measured_at = "2026-12-21T05:21:57+00:00"
 ["GOLDDETL.0x0051d190"]
 file = "src/Develop/Units/d3/d3_UpdateSelectionBoxCharacters.c"
 name = "d3_UpdateSelectionBoxCharacters"
