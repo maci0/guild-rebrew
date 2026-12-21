@@ -176,9 +176,9 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		if (!(box.mx[1] > org[1])) {
 			box.mx[1] = org[1];
 		}
+		box.mn[2] = mn[2];
 		box.mn[0] = mn[0];
 		box.mx[0] = org[0];
-		box.mn[2] = mn[2];
 		box.mx[2] = maxz;
 	}
 	n = m[8];
@@ -192,8 +192,8 @@ void d3sm_Rebuild(int* m, unsigned char* t)
 		d3sm_BuildFromTerrain((int*) t, m);
 	}
 	else {
-		bytes = (unsigned char*) m[10];
 		fn = n * n;
+		bytes = (unsigned char*) m[10];
 		/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 		{
