@@ -179,7 +179,6 @@ int d3_StartCameraFlight(int duration, int count, ...)
 	}
 	va_end(waypoint_args);
 
-	keyframe_index = 1;
 	count = duration / resolved_waypoint_count;
 	active_camera = (float*) d3_ActiveCamera;
 	keyframes[0].rot[0] = 0.0f;
@@ -188,6 +187,7 @@ int d3_StartCameraFlight(int duration, int count, ...)
 	keyframes[0].pos[0] = 0.0f;
 	keyframes[0].pos[1] = 0.0f;
 	keyframes[0].pos[2] = 0.0f;
+	keyframe_index = 1;
 	keyframes[0].type = count;
 	for (waypoint_index = 0; waypoint_index < resolved_waypoint_count; waypoint_index++) {
 		waypoint_object = waypoint_objects[waypoint_index];

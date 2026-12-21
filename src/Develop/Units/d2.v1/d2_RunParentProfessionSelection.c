@@ -102,7 +102,7 @@ extern int d2_HistoryMessageBoxForm;
 /* ADDRESS: GOLDDE 0x005359f0 */
 int d2_RunParentProfessionSelection(void)
 {
-	int ret = 0;
+	int base;
 	Figure* rhFrau;
 	Figure* rhMann;
 	Figure* hwMann;
@@ -130,7 +130,7 @@ int d2_RunParentProfessionSelection(void)
 	int obj;
 	Figure* obj2 = 0;
 	char* found;
-	int base;
+	int ret = 0;
 	int sub;
 	VirtFn fn;
 
@@ -285,8 +285,8 @@ int d2_RunParentProfessionSelection(void)
 					}
 				}
 				else {
-					d2_DialogCloseRequested = 1;
 					ret = 0;
+					d2_DialogCloseRequested = 1;
 					d2_SetFormVisibility(obj, 1);
 				}
 			}

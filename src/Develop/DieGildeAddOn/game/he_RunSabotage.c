@@ -481,8 +481,8 @@ void he_RunSabotage(void* action)
 				msg[4] = 0x4f;
 				((HE_MESSAGE_HEADER*) msg)->f_c.s32 = -1;
 				msg[0x36] = 2;
-				msg[0xb0] = 0;
 				building_prototype = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*target_building];
+				msg[0xb0] = 0;
 				((HE_MESSAGE_HEADER*) msg)->f_8.s32 = *(int*) ((unsigned char*) &(
 																   (ENTITY_RECORD*) ADDR_7F4CA0
 															   )[((HE_ACTION_RECORD*) action_record)->house] +

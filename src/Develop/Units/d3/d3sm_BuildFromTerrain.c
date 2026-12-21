@@ -56,10 +56,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 	lines = count / width;
 	if (lines == 0) {
 		q = width / count;
-		div = q * q;
+		y0 = 0;
 		cells = 0x3c;
 		fill = widths;
-		y0 = 0;
+		div = q * q;
 		outrow = 0;
 		recordrow = 0;
 		for (rows = 0; rows < count; rows++) {
@@ -117,8 +117,7 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				}
 				/* clang-format on */
 #endif
-				for (yy = y0; yy < endy; yy++)
-				{
+				for (yy = y0; yy < endy; yy++) {
 					for (xx = x0; xx < endx; xx++) {
 						widths[d3sm_GetCellMaterial(xx, yy, text)]++;
 					}
@@ -166,10 +165,10 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				x0 = x * level;
 				right = (x0 + level) & (count - 1);
 				src = row_a + x0;
-				a = ((unsigned char*) fmt[10])[src];
+				d = ((unsigned char*) fmt[10])[row_b + right];
 				b = ((unsigned char*) fmt[10])[row_a + right];
 				c = ((unsigned char*) fmt[10])[row_b + x0];
-				d = ((unsigned char*) fmt[10])[row_b + right];
+				a = ((unsigned char*) fmt[10])[src];
 				avg = (int) (a + b + c + d) / 4;
 				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + b)) / 5U);
 				dst = (y0 + half) * count + x0;

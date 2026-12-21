@@ -24,8 +24,8 @@ int he_RunTransport(void)
 	edi = (*(F3*) 0x5aa940)(1, 0, 0x44);
 	ebp = (*(F3*) 0x5aa940)(1, 0, 0x45);
 	eax = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb0));
-	*(int*) (buf + 0x28) = eax;
 	ebx = (*(F3*) 0x5aa940)(1, 1, *(int*) (esi + 0xb4));
+	*(int*) (buf + 0x28) = eax;
 	if (edi == 0) {
 		*(int*) (esi + 0x70) = -1;
 	}
@@ -437,7 +437,7 @@ void he_RunTransport(char* action)
 			condition_chance_percent = (float) gm_GetBuildingTechEffect(r, 2, 1) + TRANSPORT_BASE_CHANCE;
 		}
 		if (TRANSPORT_SNOW_EFFECT != 0 && *TRANSPORT_SNOW_EFFECT > 0x64) {
-			condition_chance_percent = condition_chance_percent - TRANSPORT_SNOW_PENALTY;
+			condition_chance_percent = (condition_chance_percent - TRANSPORT_SNOW_PENALTY);
 		}
 		else {
 			if (TRANSPORT_RAIN_EFFECT != 0 && *TRANSPORT_RAIN_EFFECT > 200) {

@@ -379,8 +379,8 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 			d3_SetObjectVisible(h, 0);
 		}
 	} while (i < 9);
-	p = (int*) ((unsigned char*) arg + 0x100);
 	i = 0;
+	p = (int*) ((unsigned char*) arg + 0x100);
 	do {
 		slots[0] = 0;
 		slots[1] = 0;
@@ -399,8 +399,8 @@ void cut_SetupBattleArena(COMBAT_CUTSCENE_DLG* arg)
 				else {
 					cargo_container_id = *(int*) (ent + 0x14);
 					cargo_container = gm_QueryEntities(cargo_container_id, 1, 0, 0x1dd);
-					n = 0;
 					m = gm_QueryEntities(((OBJECT_INSTANCE*) cargo_container)->children, 1, 5, cargo_container_id);
+					n = 0;
 					while (n < 3 && m != 0) {
 						slots[n] = m;
 						n++;

@@ -91,10 +91,10 @@ void d2_RunAlchemyDialog(char* a0)
 	ALCHEMY_DRAW_SLOT* rp;
 
 	count = 0;
-	pt[1] = 0;
 	rec[0] = 0;
 	rec[1] = 0;
 	rec[2] = 0;
+	pt[1] = 0;
 	pt[0] = gm_FindOrAllocHeadSet(0, 0x52);
 	for (i = 0; i < 3; i++) {
 		r = ahm_GetDrawSlot(i);

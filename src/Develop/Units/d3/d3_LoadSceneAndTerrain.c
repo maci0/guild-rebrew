@@ -60,7 +60,7 @@ int d3_LoadSceneAndTerrain(void* stream)
 	save = d3_CurrentContextIndex;
 	d3_SelectSceneContext(0, 0);
 	if (((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor) != 0) {
-		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = *(unsigned char*) 0x61add8;
+		((struct D3_FLOOR_HEADER_GOLD*) d3_CurrentFloor)->mode = *"_HS_66";
 		d3_SetFloorTextureResolution(0x80);
 	}
 	d3_VisitSceneNodes(*(char**) &d3_ActiveScene, 0, 0x1c0, d3_ApplyMatchingSceneBindings);

@@ -29,6 +29,7 @@ extern void d3_SelectSceneContext(int, int);
 extern void d3_UpdateBuildStageMeshes(char*);
 extern char *gm_CityEntity, *gm_MarketEntity;
 extern int g_773d8c;
+extern char he_EventDispatchHandlers[];
 /* Reload the whole world state after a new game starts.  Every master record
  * of the type table is released and reallocated, the entity list is relinked
  * from the owner chains of the loaded objects, every live game object runs its
@@ -189,7 +190,7 @@ unsigned int gm_RebuildLoadedReferences(void)
 					if (resolved_entity_or_type_flag) {
 						*(unsigned char*) (r + 0xf0) &= 0xef;
 					}
-					(*(volatile void (**)(char*))(*(unsigned char*) r * 4 + 0x7dc440))(r);
+					(*(volatile void (**)(char*))(*(unsigned char*) r * 4 + he_EventDispatchHandlers))(r);
 					gm_InWorldHud = 0;
 					*(int*) (r + 0x70) = saved_scene_link;
 				}

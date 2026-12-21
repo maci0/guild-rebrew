@@ -19,8 +19,10 @@ void ReversePathLinks(PATH_LINK_GRID* grid, unsigned short start_node_index)
 {
 	int last_node_index;
 	int current_node_index;
+	int _sr_c;
 
-	if (grid->table[start_node_index].next == 0xffff) {
+	_sr_c = (grid->table[start_node_index].next == 0xffff);
+	if (_sr_c) {
 		return;
 	}
 	last_node_index = start_node_index;

@@ -116,8 +116,10 @@ void he_RunInvitation(char* action)
 		if (ai_CheckFavorRankAcceptance((unsigned short*) host_entity, (unsigned short*) guest_entity) == 1) {
 			if (((HE_ACTION_RECORD*) action)->f_bc == 0) {
 				idx = 0;
-				while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
-					idx++;
+				if (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32) {
+					do {
+						idx++;
+					} while (idx < 4 && *(int*) (guest_list_object + 0x1c + idx * 4) != guest_entity->entity_id.s32);
 				}
 			}
 			else {
@@ -193,7 +195,7 @@ void he_RunInvitation(char* action)
 					idx++;
 				}
 			}
-			if (idx < 4) {
+			if (idx <= (4) - 1) {
 				guest_slot_or_removed_id = guest_entity->entity_index.u16;
 				io_FormatTextBuffer(text, 0x1785, guest_slot_or_removed_id);
 				he_PostEntityMessage(host_entity->entity_id.s32, -1, text, 0, 0x5ec, 0);

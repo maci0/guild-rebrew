@@ -24,8 +24,8 @@ unsigned char d3_UpdateFloorChunkLods(char* floor)
 	int minLod;
 
 	cell = floor + 0x130;
-	changed = 0;
 	sum = 0.0f;
+	changed = 0;
 	count = 0;
 	for (y = 0; y < 8; y++) {
 		for (x = 0; x < 8; x++) {

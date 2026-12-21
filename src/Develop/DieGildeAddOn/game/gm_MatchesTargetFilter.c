@@ -28,7 +28,7 @@ int gm_MatchesTargetFilter(unsigned int self, unsigned int candidate, unsigned c
 	}
 	idx = cand & 0xffff;
 	off = idx * 0x21c;
-	if (*(short*) (g_slot_table + off) == -1) {
+	if (*(unsigned short*) (g_slot_table + off) == 0xffff) {
 		return 0;
 	}
 	if (g_slot_table[off + 0x1b1] > 0) {

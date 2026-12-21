@@ -32,6 +32,7 @@ char* d3_CreateMorphAnimation(
 	int end_frame
 )
 {
+	char* source_frame_local = source_frame;
 	char* p;
 	char* r;
 	char* res;
@@ -60,8 +61,8 @@ char* d3_CreateMorphAnimation(
 
 	dx = 0.0f;
 	res = 0;
-	if (source_frame == 0 || source_model == 0 || (target_model == 0 && (target_animation == 0 || target_frame == 0)) ||
-		end_frame <= 1) {
+	if (source_frame_local == 0 || source_model == 0 ||
+		(target_model == 0 && (target_animation == 0 || target_frame == 0)) || end_frame <= 1) {
 		goto out;
 	}
 	p = m_alloc(0x16c, str_d3_anim_CreateMorphAnim);
@@ -77,19 +78,19 @@ char* d3_CreateMorphAnimation(
 	*(char**) (p + 0x15c) = m_alloc(*(int*) (p + 0x148) * 0xc0, str_d3_anim_CreateMorphAnimFrame);
 	**(int**) (p + 0x15c) = 0;
 	*(int*) (*(int*) (p + 0x15c) + 4) = end_frame * 3;
-	*(int*) (*(int*) (p + 0x15c) + 0x20) = *(int*) (source_frame + 0x20);
-	*(int*) (*(int*) (p + 0x15c) + 0x24) = *(int*) (source_frame + 0x24);
-	*(int*) (*(int*) (p + 0x15c) + 0x28) = *(int*) (source_frame + 0x28);
-	*(int*) (*(int*) (p + 0x15c) + 0x2c) = *(int*) (source_frame + 0x2c);
-	*(int*) (*(int*) (p + 0x15c) + 0x30) = *(int*) (source_frame + 0x30);
-	*(int*) (*(int*) (p + 0x15c) + 0x34) = *(int*) (source_frame + 0x34);
-	if (*(int*) (source_frame + 0xbc) != 0) {
+	*(int*) (*(int*) (p + 0x15c) + 0x20) = *(int*) (source_frame_local + 0x20);
+	*(int*) (*(int*) (p + 0x15c) + 0x24) = *(int*) (source_frame_local + 0x24);
+	*(int*) (*(int*) (p + 0x15c) + 0x28) = *(int*) (source_frame_local + 0x28);
+	*(int*) (*(int*) (p + 0x15c) + 0x2c) = *(int*) (source_frame_local + 0x2c);
+	*(int*) (*(int*) (p + 0x15c) + 0x30) = *(int*) (source_frame_local + 0x30);
+	*(int*) (*(int*) (p + 0x15c) + 0x34) = *(int*) (source_frame_local + 0x34);
+	if (*(int*) (source_frame_local + 0xbc) != 0) {
 		int copy_len;
 		char* copy_src;
 		char* copy_dst;
 		*(char**) (*(int*) (p + 0x15c) + 0xbc) = m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints0);
 		copy_len = *(int*) (p + 0x140) * 0xc;
-		copy_src = *(char**) (source_frame + 0xbc);
+		copy_src = *(char**) (source_frame_local + 0xbc);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xbc);
 #ifdef NOASM
 		{
@@ -132,10 +133,10 @@ char* d3_CreateMorphAnimation(
 		*(char**) (*(int*) (p + 0x15c) + 0x17c) =
 			m_alloc(*(int*) (p + 0x140) * 0xc, str_d3_anim_CreateMorphAnimPoints1);
 	}
-	if (*(int*) (source_frame + 0xb4) != 0) {
+	if (*(int*) (source_frame_local + 0xb4) != 0) {
 		*(char**) (*(int*) (p + 0x15c) + 0xb4) = m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints0);
 		copy_len = *(int*) (p + 0x140) * 3;
-		copy_src = *(char**) (source_frame + 0xb4);
+		copy_src = *(char**) (source_frame_local + 0xb4);
 		copy_dst = *(char**) (*(int*) (p + 0x15c) + 0xb4);
 #ifdef NOASM
 		{
@@ -175,12 +176,12 @@ char* d3_CreateMorphAnimation(
 		}
 		/* clang-format on */
 #endif
-		*(int*) (*(int*) (p + 0x15c) + 8) = *(int*) (source_frame + 8);
-		*(int*) (*(int*) (p + 0x15c) + 0xc) = *(int*) (source_frame + 0xc);
-		*(int*) (*(int*) (p + 0x15c) + 0x10) = *(int*) (source_frame + 0x10);
-		*(int*) (*(int*) (p + 0x15c) + 0x14) = *(int*) (source_frame + 0x14);
-		*(int*) (*(int*) (p + 0x15c) + 0x18) = *(int*) (source_frame + 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x1c) = *(int*) (source_frame + 0x1c);
+		*(int*) (*(int*) (p + 0x15c) + 8) = *(int*) (source_frame_local + 8);
+		*(int*) (*(int*) (p + 0x15c) + 0xc) = *(int*) (source_frame_local + 0xc);
+		*(int*) (*(int*) (p + 0x15c) + 0x10) = *(int*) (source_frame_local + 0x10);
+		*(int*) (*(int*) (p + 0x15c) + 0x14) = *(int*) (source_frame_local + 0x14);
+		*(int*) (*(int*) (p + 0x15c) + 0x18) = *(int*) (source_frame_local + 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x1c) = *(int*) (source_frame_local + 0x1c);
 		*(char**) (*(int*) (p + 0x15c) + 0x174) = m_alloc(*(int*) (p + 0x140) * 3, str_d3_anim_CreateMorphAnimWPoints1);
 	}
 	*(int*) (*(int*) (p + 0x15c) + 0xc0) = end_frame;
@@ -194,12 +195,12 @@ char* d3_CreateMorphAnimation(
 				break;
 			}
 		}
-		*(int*) (*(int*) (p + 0x15c) + 0x54 + i * 0x18) = *(int*) (source_frame + 0x54 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x58 + i * 0x18) = *(int*) (source_frame + 0x58 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x5c + i * 0x18) = *(int*) (source_frame + 0x5c + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x60 + i * 0x18) = *(int*) (source_frame + 0x60 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x64 + i * 0x18) = *(int*) (source_frame + 0x64 + i * 0x18);
-		*(int*) (*(int*) (p + 0x15c) + 0x68 + i * 0x18) = *(int*) (source_frame + 0x68 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x54 + i * 0x18) = *(int*) (source_frame_local + 0x54 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x58 + i * 0x18) = *(int*) (source_frame_local + 0x58 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x5c + i * 0x18) = *(int*) (source_frame_local + 0x5c + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x60 + i * 0x18) = *(int*) (source_frame_local + 0x60 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x64 + i * 0x18) = *(int*) (source_frame_local + 0x64 + i * 0x18);
+		*(int*) (*(int*) (p + 0x15c) + 0x68 + i * 0x18) = *(int*) (source_frame_local + 0x68 + i * 0x18);
 	}
 	if (target_model != 0) {
 		for (i = 0; i < *(int*) (p + 0x144); i++) {
@@ -221,7 +222,7 @@ char* d3_CreateMorphAnimation(
 		*(float*) (*(int*) (p + 0x15c) + 0xec) = *(float*) (target_model + 0x5c) - *(float*) (source_model + 0x5c);
 		*(float*) (*(int*) (p + 0x15c) + 0xf0) = *(float*) (target_model + 0x60) - *(float*) (source_model + 0x60);
 		*(float*) (*(int*) (p + 0x15c) + 0xf4) = *(float*) (target_model + 0x64) - *(float*) (source_model + 0x64);
-		if (*(int*) (source_frame + 0xbc) != 0) {
+		if (*(int*) (source_frame_local + 0xbc) != 0) {
 			for (i = 0; i < *(int*) (p + 0x140); i++) {
 				*(float*) (*(int*) (*(int*) (p + 0x15c) + 0x17c) + i * 0xc) =
 					*(float*) (*(int*) (target_model + 0x27c) + i * 0xc) -
@@ -234,7 +235,7 @@ char* d3_CreateMorphAnimation(
 					*(float*) (*(int*) (source_model + 0x27c) + i * 0xc + 8);
 			}
 		}
-		if (*(int*) (source_frame + 0xb4) != 0) {
+		if (*(int*) (source_frame_local + 0xb4) != 0) {
 			r = m_alloc(*(int*) (p + 0x140) << 4, str_d3_anim_CreateMorph_TempWPoints);
 			minx = 1e10f;
 			miny = 1e10f;
@@ -258,7 +259,7 @@ char* d3_CreateMorphAnimation(
 				if (!(dy > miny)) {
 					miny = dy;
 				}
-				if (!(minz < dz)) {
+				if (!(dz > minz)) {
 					minz = dz;
 				}
 				if (!(dx < maxx)) {
@@ -313,7 +314,7 @@ char* d3_CreateMorphAnimation(
 		*(int*) (*(int*) (p + 0x15c) + 0xec) = *(int*) (target_frame + 0x2c);
 		*(int*) (*(int*) (p + 0x15c) + 0xf0) = *(int*) (target_frame + 0x30);
 		*(int*) (*(int*) (p + 0x15c) + 0xf4) = *(int*) (target_frame + 0x34);
-		if (*(int*) (source_frame + 0xbc) != 0) {
+		if (*(int*) (source_frame_local + 0xbc) != 0) {
 			copy_len = *(int*) (p + 0x140) * 0xc;
 			copy_src = *(char**) (target_frame + 0xbc);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x17c);
@@ -356,7 +357,7 @@ char* d3_CreateMorphAnimation(
 			/* clang-format on */
 #endif
 		}
-		if (*(int*) (source_frame + 0xb4) != 0) {
+		if (*(int*) (source_frame_local + 0xb4) != 0) {
 			copy_len = *(int*) (p + 0x140) * 3;
 			copy_src = *(char**) (target_frame + 0xb4);
 			copy_dst = *(char**) (*(int*) (p + 0x15c) + 0x174);

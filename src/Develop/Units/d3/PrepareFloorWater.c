@@ -827,6 +827,7 @@ void d3_AddRefTexture(void* texture, char all);
 /* ADDRESS: GOLDDE 0x00440360 */
 void PrepareFloorWater(char* floor)
 {
+	char* floor_local = floor;
 	char texture_slot_or_open_span;
 	int grid_or_region_cursor, mask_or_region_value, sample_or_cell_cursor, column_index, outer_index,
 		span_end_value_or_grid_size, column_or_triangle_count, span_start_value_or_strip_bytes,
@@ -836,61 +837,63 @@ void PrepareFloorWater(char* floor)
 	char textur_name[64], diagnose_text[256];
 	char *datensatz, *water_region_table, *water_region_record, *water_vertex, *water_triangle;
 	SCENE_RESOURCE* texture;
-	old_region_count_or_sample_index = ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
-	((D3_FLOOR_GOLD*) floor)->waterRegionCount = 0;
-	if (((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 == 0xff) {
+	old_region_count_or_sample_index = ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount;
+	((D3_FLOOR_GOLD*) floor_local)->waterRegionCount = 0;
+	if (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 == 0xff) {
 		for (column_index = 0; column_index < 8; column_index++) {
-			strcpy(textur_name, ((D3_FLOOR_GOLD*) floor)->textureNames + column_index * 0x40);
+			strcpy(textur_name, ((D3_FLOOR_GOLD*) floor_local)->textureNames + column_index * 0x40);
 			_strupr(textur_name);
 			if (strstr(textur_name, str_WASSER) != 0) {
-				((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 = column_index;
+				((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 = column_index;
 				break;
 			}
 		}
 	}
 	for (outer_index = 0; outer_index < 8; outer_index++) {
 		for (column_index = 0; column_index < 8; column_index++) {
-			*(unsigned char*) (floor + 0x140 + (outer_index * 8 + column_index) * 0x64) = 0;
+			*(unsigned char*) (floor_local + 0x140 + (outer_index * 8 + column_index) * 0x64) = 0;
 		}
 	}
-	if (((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 >= 0xff) {
+	if (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 >= 0xff) {
 		goto teardown;
 	}
 
 	water_mask = m_alloc(
-		((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32,
+		((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
 		str_d3_fl_Water_water_mask
 	);
 	row_region_or_vertex_index = 0;
 	texture_slot_or_open_span = 0;
-	if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4 > 0) {
+	if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4 > 0) {
 		do {
 			column_or_triangle_count = 0;
-			if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4 > 0) {
+			if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4 > 0) {
 				do {
-					grid_or_region_cursor = ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * row_region_or_vertex_index +
-											column_or_triangle_count;
-					if (*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap + grid_or_region_cursor) ==
-						((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8) {
+					grid_or_region_cursor =
+						((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * row_region_or_vertex_index +
+						column_or_triangle_count;
+					if (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 ==
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap + grid_or_region_cursor)) {
 						texture_slot_or_open_span = 1;
 						sample_or_cell_cursor =
-							row_region_or_vertex_index / ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
+							row_region_or_vertex_index / ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
 						sample_or_cell_cursor =
-							(int) (floor + ((column_or_triangle_count / ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32) +
-											sample_or_cell_cursor * 8) *
-											   0x64);
+							(int) (floor_local +
+								   ((column_or_triangle_count / ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32) +
+									sample_or_cell_cursor * 8) *
+									   0x64);
 						*(unsigned char*) (sample_or_cell_cursor + 0x140) = 1;
-						if (row_region_or_vertex_index % ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 == 0 &&
+						if (row_region_or_vertex_index % ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 == 0 &&
 							row_region_or_vertex_index > 0) {
 							*(unsigned char*) (sample_or_cell_cursor - 0x1e0) = 1;
 						}
-						if (column_or_triangle_count % ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 == 0 &&
+						if (column_or_triangle_count % ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 == 0 &&
 							column_or_triangle_count > 0) {
 							*(unsigned char*) (sample_or_cell_cursor + 0xdc) = 1;
 						}
-						if (column_or_triangle_count % ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 == 0 &&
+						if (column_or_triangle_count % ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 == 0 &&
 							column_or_triangle_count > 0 &&
-							row_region_or_vertex_index % ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 == 0 &&
+							row_region_or_vertex_index % ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 == 0 &&
 							row_region_or_vertex_index > 0) {
 							*(unsigned char*) (sample_or_cell_cursor - 0x244) = 1;
 						}
@@ -898,92 +901,93 @@ void PrepareFloorWater(char* floor)
 						neighbor_or_vertex_count = column_or_triangle_count + 1;
 						grid_or_region_cursor = column_or_triangle_count - 1;
 						water_mask
-							[((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * row_region_or_vertex_index +
-							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * row_region_or_vertex_index +
+							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 						water_mask
-							[((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * row_region_or_vertex_index +
-							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * row_region_or_vertex_index +
+							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
+							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
 							 column_or_triangle_count] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((row_region_or_vertex_index - 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+							 (grid_or_region_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
+							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
 							 column_or_triangle_count] = 0xff;
 						water_mask
-							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								 ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor)->gridWrapMask)] = 0xff;
+							[((row_region_or_vertex_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								 ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+							 (neighbor_or_vertex_count & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask)] = 0xff;
 					}
 					column_or_triangle_count++;
-				} while (column_or_triangle_count < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4);
+				} while (column_or_triangle_count < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4);
 			}
 			row_region_or_vertex_index++;
-		} while (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4);
+		} while (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4);
 	}
 
 	if (!texture_slot_or_open_span) {
-		((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 = 0xff;
+		((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 = 0xff;
 		goto free_water_mask;
 	}
-	if (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 != 0) {
-		for (sample_or_cell_cursor = 0; sample_or_cell_cursor < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 *
-																	((D3_FLOOR_GOLD*) floor)->heightGridSide.s32;
+	if (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 != 0) {
+		for (sample_or_cell_cursor = 0; sample_or_cell_cursor < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 *
+																	((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32;
 			 sample_or_cell_cursor++) {
-			*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + sample_or_cell_cursor) &=
+			*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + sample_or_cell_cursor) &=
 				water_mask[sample_or_cell_cursor];
 			if (water_mask[sample_or_cell_cursor] == 0xff &&
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + sample_or_cell_cursor) == 0) {
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + sample_or_cell_cursor) = 0xff;
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + sample_or_cell_cursor) == 0) {
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + sample_or_cell_cursor) = 0xff;
 			}
 		}
 	}
 	else {
-		((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 = (int) m_alloc(
-			((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32,
+		((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 = (int) m_alloc(
+			((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
 			str_d3_fl_Water_height
 		);
 		memcpy(
-			(void*) ((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32,
+			(void*) ((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32,
 			water_mask,
-			((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32
+			((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32
 		);
 	}
 
 	outer_index = 0;
-	if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 > 0) {
+	if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > 0) {
 		do {
 			texture_slot_or_open_span = 0;
 			column_index = 0;
-			if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 > 0) {
+			if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > 0) {
 				do {
-					grid_or_region_cursor = ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index + column_index;
+					grid_or_region_cursor =
+						((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index + column_index;
 					mask_or_region_value =
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + grid_or_region_cursor);
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + grid_or_region_cursor);
 					if (mask_or_region_value == 0xff && !texture_slot_or_open_span) {
 						texture_slot_or_open_span = 1;
 						sample_or_cell_cursor = column_index;
-						if (column_index > 0 && *(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 +
+						if (column_index > 0 && *(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 +
 																   grid_or_region_cursor - 1) > 0) {
 							span_start_value_or_strip_bytes =
-								MAX(1, *(unsigned char*) (*(int*) (floor + 0x18) + grid_or_region_cursor - 1));
+								MAX(1, *(unsigned char*) (*(int*) (floor_local + 0x18) + grid_or_region_cursor - 1));
 						}
 						else {
 							span_start_value_or_strip_bytes =
-								MAX(1, *(unsigned char*) (*(int*) (floor + 0x10) + grid_or_region_cursor) - 2);
+								MAX(1, *(unsigned char*) (*(int*) (floor_local + 0x10) + grid_or_region_cursor) - 2);
 						}
 					}
 					else if (mask_or_region_value == 0xff) {
@@ -995,11 +999,12 @@ void PrepareFloorWater(char* floor)
 						}
 						else {
 							span_end_value_or_grid_size =
-								MAX(1, *(unsigned char*) (*(int*) (floor + 0x10) + grid_or_region_cursor - 1) - 2);
+								MAX(1,
+									*(unsigned char*) (*(int*) (floor_local + 0x10) + grid_or_region_cursor - 1) - 2);
 						}
 						d3_InterpolateByteSpan(
-							((D3_FLOOR_GOLD*) floor)->waterHeightMap.up +
-								((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index,
+							((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.up +
+								((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index,
 							sample_or_cell_cursor,
 							column_index - 1,
 							span_start_value_or_strip_bytes,
@@ -1007,58 +1012,61 @@ void PrepareFloorWater(char* floor)
 						);
 					}
 					column_index++;
-				} while (column_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32);
+				} while (column_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
 			}
 			if (texture_slot_or_open_span) {
 				span_end_value_or_grid_size =
-					MAX(1, *(unsigned char*) (*(int*) (floor + 0x10) + (outer_index + 1) * *(int*) floor - 1) - 2);
+					MAX(1,
+						*(unsigned char*) (*(int*) (floor_local + 0x10) + (outer_index + 1) * *(int*) floor_local - 1) -
+							2);
 				d3_InterpolateByteSpan(
-					((D3_FLOOR_GOLD*) floor)->waterHeightMap.up +
-						((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index,
+					((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.up +
+						((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index,
 					sample_or_cell_cursor,
-					((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 1,
+					((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 1,
 					span_start_value_or_strip_bytes,
 					span_end_value_or_grid_size
 				);
 			}
 			outer_index++;
-		} while (outer_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32);
+		} while (outer_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
 	}
 
 	outer_index = 0;
-	if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 > 0) {
+	if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > 0) {
 		do {
 			column_index = 0;
-			if (((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 > 0) {
+			if (((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 > 0) {
 				do {
-					neighbor_or_vertex_count = (column_index + 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask;
-					scan_limit_or_buffer = ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index;
-					span_end_value_or_grid_size = (outer_index + 1) & ((D3_FLOOR_GOLD*) floor)->gridWrapMask;
+					neighbor_or_vertex_count = (column_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask;
+					scan_limit_or_buffer = ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index;
+					span_end_value_or_grid_size = (outer_index + 1) & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask;
 					mask_or_region_value =
-						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap + scan_limit_or_buffer +
-											column_index) == ((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8);
-					mask_or_region_value =
-						(mask_or_region_value << 1) |
-						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap +
-											span_end_value_or_grid_size * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-											column_index) == ((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8);
+						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap + scan_limit_or_buffer +
+											column_index) == ((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8);
 					mask_or_region_value =
 						(mask_or_region_value << 1) |
-						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap + scan_limit_or_buffer +
-											neighbor_or_vertex_count) == ((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8);
-					mask_or_region_value =
-						(mask_or_region_value << 1) |
-						(((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 ==
-						 *(unsigned char*) (((D3_FLOOR_GOLD*) floor)->textureMap +
-											span_end_value_or_grid_size * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-											neighbor_or_vertex_count));
+						(*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap +
+											span_end_value_or_grid_size *
+												((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+											column_index) == ((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8);
+					mask_or_region_value = (mask_or_region_value << 1) |
+										   (*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap +
+															   scan_limit_or_buffer + neighbor_or_vertex_count) ==
+											((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8);
+					mask_or_region_value = (mask_or_region_value << 1) |
+										   (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 ==
+											*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->textureMap +
+															   span_end_value_or_grid_size *
+																   ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+															   neighbor_or_vertex_count));
 					switch (mask_or_region_value) {
 					case 1:
 					case 7:
 					case 8:
 					case 9:
 					case 14:
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->fullResolutionSubdivision.s32 +
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->fullResolutionSubdivision.s32 +
 										   scan_limit_or_buffer + column_index) |= 0x80;
 						break;
 					case 2:
@@ -1066,69 +1074,70 @@ void PrepareFloorWater(char* floor)
 					case 6:
 					case 11:
 					case 13:
-						*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->fullResolutionSubdivision.s32 +
+						*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->fullResolutionSubdivision.s32 +
 										   scan_limit_or_buffer + column_index) &= 0x7f;
 						break;
 					}
 					column_index++;
-				} while (column_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32);
+				} while (column_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
 			}
 			outer_index++;
-		} while (outer_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32);
+		} while (outer_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32);
 	}
 
 	region_labels = m_alloc(
-		((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32,
+		((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
 		str_d3_fl_Water_CalcRegions
 	);
 	memset(
 		region_labels,
 		0xff,
-		((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32
+		((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32
 	);
-	for (outer_index = 0; outer_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 1; outer_index++) {
-		for (column_index = 0; column_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 1; column_index++) {
-			grid_or_region_cursor = ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index + column_index;
+	for (outer_index = 0; outer_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 1; outer_index++) {
+		for (column_index = 0; column_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 1; column_index++) {
+			grid_or_region_cursor = ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index + column_index;
 			if (region_labels[grid_or_region_cursor] == 255 &&
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + grid_or_region_cursor) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + grid_or_region_cursor +
-								   ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + grid_or_region_cursor + 1) > 0 &&
-				*(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 + grid_or_region_cursor +
-								   ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 + 1) > 0) {
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + grid_or_region_cursor) > 0 &&
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + grid_or_region_cursor +
+								   ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32) > 0 &&
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + grid_or_region_cursor + 1) >
+					0 &&
+				*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 + grid_or_region_cursor +
+								   ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 + 1) > 0) {
 				region_labels[grid_or_region_cursor] = 254;
 			}
 		}
 	}
-	for (outer_index = 0; outer_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 1; outer_index++) {
-		for (column_index = 0; column_index < ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 1; column_index++) {
-			if (region_labels[((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 * outer_index + column_index] == 254) {
+	for (outer_index = 0; outer_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 1; outer_index++) {
+		for (column_index = 0; column_index < ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 1; column_index++) {
+			if (region_labels[((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 * outer_index + column_index] == 254) {
 				d3_FillWaterRegion(
 					region_labels,
-					((D3_FLOOR_GOLD*) floor)->heightGridSide.s32,
+					((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32,
 					column_index,
 					outer_index,
 					254,
-					(((D3_FLOOR_GOLD*) floor)->waterRegionCount)++
+					(((D3_FLOOR_GOLD*) floor_local)->waterRegionCount)++
 				);
 			}
 		}
 	}
 
-	if (((D3_FLOOR_GOLD*) floor)->waterRegionCount != old_region_count_or_sample_index) {
-		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
-		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor)->waterRegionCount) {
+	if (((D3_FLOOR_GOLD*) floor_local)->waterRegionCount != old_region_count_or_sample_index) {
+		water_region_table = m_alloc(((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158, str_d3_fl_Water_Regions);
+		if (old_region_count_or_sample_index > ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount) {
 			memcpy(
 				water_region_table,
-				((D3_FLOOR_GOLD*) floor)->waterRegions.vp,
-				((D3_FLOOR_GOLD*) floor)->waterRegionCount * 0x158
+				((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp,
+				((D3_FLOOR_GOLD*) floor_local)->waterRegionCount * 0x158
 			);
 		}
 		else {
 			if (old_region_count_or_sample_index > 0) {
 				memcpy(
 					water_region_table,
-					((D3_FLOOR_GOLD*) floor)->waterRegions.vp,
+					((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp,
 					old_region_count_or_sample_index * 0x158
 				);
 			}
@@ -1140,14 +1149,14 @@ void PrepareFloorWater(char* floor)
 				}
 			}
 			for (row_region_or_vertex_index = old_region_count_or_sample_index;
-				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
+				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount;
 				 row_region_or_vertex_index++) {
 				water_region_record = water_region_table + row_region_or_vertex_index * 0x158;
 				*(SCENE_RESOURCE**) water_region_record = texture;
 				*(SCENE_RESOURCE**) (water_region_record + 4) = texture;
 				if (texture != 0) {
 					*(int*) (water_region_record + 8) = *(int*) ((char*) texture + 0x6c);
-					if (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount - 1) {
+					if (row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount - 1) {
 						d3_AddRefTexture(texture, 1);
 					}
 				}
@@ -1174,49 +1183,51 @@ void PrepareFloorWater(char* floor)
 				*(int*) (water_region_record + 0x150) = gm_GameTicks;
 			}
 		}
-		if (((D3_FLOOR_GOLD*) floor)->waterRegions.vp != 0) {
-			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->waterRegions.vp);
-			((D3_FLOOR_GOLD*) floor)->waterRegions.vp = 0;
+		if (((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp != 0) {
+			m_FreeTracked(((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp);
+			((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp = 0;
 		}
-		((D3_FLOOR_GOLD*) floor)->waterRegions.p = water_region_table;
+		((D3_FLOOR_GOLD*) floor_local)->waterRegions.p = water_region_table;
 	}
 	outer_index = 0;
 	do {
 		column_index = 0;
 		do {
 			sample_or_cell_cursor = column_index + outer_index * 8;
-			floor_cell_address = (int) (floor + 0xe0 + sample_or_cell_cursor * 0x64);
+			floor_cell_address = (int) (floor_local + 0xe0 + sample_or_cell_cursor * 0x64);
 			if (*(unsigned char*) (floor_cell_address + 0x60) != 0) {
 				scan_limit_or_buffer = (floor_cell_address + 0x34);
 				if (*(int*) scan_limit_or_buffer == 0) {
 					*(int*) scan_limit_or_buffer = (int) m_alloc(
-						((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 / 2 *
-							20,
+						((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 *
+							((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 / 2 * 20,
 						str_d3_fl_Water_strips
 					);
 				}
 				neighbor_or_vertex_count = 0;
 				column_or_triangle_count = 0;
-				span_end_value_or_grid_size = ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
-				mask_or_region_value = (outer_index == 7) ? ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4
+				span_end_value_or_grid_size = ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
+				mask_or_region_value = (outer_index == 7) ? ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4
 														  : (outer_index + 1) * span_end_value_or_grid_size;
 				row_region_or_vertex_index = span_end_value_or_grid_size * outer_index;
 				datensatz = (char*) *(int*) scan_limit_or_buffer;
 				if (row_region_or_vertex_index <= mask_or_region_value) {
 					do {
 						texture_slot_or_open_span = 0;
-						grid_or_region_cursor = (column_index == 7) ? ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 - 4
-																	: (column_index + 1) * span_end_value_or_grid_size;
+						grid_or_region_cursor = (column_index == 7)
+													? ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 - 4
+													: (column_index + 1) * span_end_value_or_grid_size;
 						span_or_strip_offset = span_end_value_or_grid_size * column_index;
 						sample_or_cell_cursor = span_or_strip_offset;
 						if (span_or_strip_offset <= grid_or_region_cursor) {
 							do {
 								old_region_count_or_sample_index =
-									((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 *
-										(row_region_or_vertex_index & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) +
-									(sample_or_cell_cursor & ((D3_FLOOR_GOLD*) floor)->gridWrapMask);
-								water_mask_byte = *(unsigned char*) (((D3_FLOOR_GOLD*) floor)->waterHeightMap.s32 +
-																	 old_region_count_or_sample_index);
+									((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 *
+										(row_region_or_vertex_index & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) +
+									(sample_or_cell_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask);
+								water_mask_byte =
+									*(unsigned char*) (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.s32 +
+													   old_region_count_or_sample_index);
 								if (texture_slot_or_open_span) {
 									if (water_mask_byte == 0) {
 										texture_slot_or_open_span = 0;
@@ -1235,7 +1246,7 @@ void PrepareFloorWater(char* floor)
 										(row_region_or_vertex_index > outer_index * span_end_value_or_grid_size &&
 										 region_labels
 												 [old_region_count_or_sample_index -
-												  ((D3_FLOOR_GOLD*) floor)->heightGridSide.s32] < 0xff) ||
+												  ((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32] < 0xff) ||
 										(sample_or_cell_cursor > column_index * span_end_value_or_grid_size &&
 										 region_labels[old_region_count_or_sample_index - 1] < 0xff)) {
 										texture_slot_or_open_span = 1;
@@ -1301,16 +1312,16 @@ void PrepareFloorWater(char* floor)
 					memset(*(void**) (floor_cell_address + 0x2c), 0, column_or_triangle_count * 0x28);
 				}
 				water_triangle = *(char**) (floor_cell_address + 0x2c);
-				for (row_region_or_vertex_index = outer_index * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
-					 row_region_or_vertex_index < (outer_index + 1) * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
+				for (row_region_or_vertex_index = outer_index * ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
+					 row_region_or_vertex_index < (outer_index + 1) * ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
 					 row_region_or_vertex_index++) {
-					for (sample_or_cell_cursor = column_index * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
-						 sample_or_cell_cursor < (column_index + 1) * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32;
+					for (sample_or_cell_cursor = column_index * ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
+						 sample_or_cell_cursor < (column_index + 1) * ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32;
 						 sample_or_cell_cursor++) {
 						old_region_count_or_sample_index =
-							(row_region_or_vertex_index & ((D3_FLOOR_GOLD*) floor)->gridWrapMask) *
-								((D3_FLOOR_GOLD*) floor)->heightGridSide.s32 +
-							(sample_or_cell_cursor & ((D3_FLOOR_GOLD*) floor)->gridWrapMask);
+							(row_region_or_vertex_index & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask) *
+								((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32 +
+							(sample_or_cell_cursor & ((D3_FLOOR_GOLD*) floor_local)->gridWrapMask);
 						if (region_labels[old_region_count_or_sample_index] < 255) {
 							*(int*) (water_triangle + 0x14) = 0;
 							*(int*) (water_triangle + 0x20) = 0;
@@ -1368,8 +1379,8 @@ void PrepareFloorWater(char* floor)
 					}
 				}
 				datensatz = *(char**) (floor_cell_address + 0x34);
-				span_start_value_or_strip_bytes =
-					((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 * ((D3_FLOOR_GOLD*) floor)->floorCellSpan.s32 / 2 * 20;
+				span_start_value_or_strip_bytes = ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 *
+												  ((D3_FLOOR_GOLD*) floor_local)->floorCellSpan.s32 / 2 * 20;
 				span_or_strip_offset = 20;
 				while (*(int*) (datensatz + 4) != -1) {
 					if (*(unsigned char*) (datensatz + 0x10) == 255) {
@@ -1380,7 +1391,7 @@ void PrepareFloorWater(char* floor)
 							*(int*) (datensatz + 8),
 							*(int*) (datensatz + 0xc),
 							*(int*) datensatz,
-							((D3_FLOOR_GOLD*) floor)->heightGridSide.s32
+							((D3_FLOOR_GOLD*) floor_local)->heightGridSide.s32
 						);
 						memcpy(datensatz, datensatz + 20, span_start_value_or_strip_bytes - span_or_strip_offset);
 						span_start_value_or_strip_bytes -= 20;
@@ -1401,7 +1412,7 @@ free_water_mask:
 teardown:
 	for (outer_index = 0; outer_index < 8; outer_index++) {
 		for (column_index = 0; column_index < 8; column_index++) {
-			datensatz = floor + 0x114 + (column_index + outer_index * 8) * 0x64;
+			datensatz = floor_local + 0x114 + (column_index + outer_index * 8) * 0x64;
 			if (datensatz[0x2c] == 0) {
 				if (*(void**) datensatz != 0) {
 					m_FreeTracked(*(void**) datensatz);
@@ -1418,24 +1429,24 @@ teardown:
 			}
 		}
 	}
-	if (((D3_FLOOR_GOLD*) floor)->waterTextureSlot.u8 == 255) {
-		if (((D3_FLOOR_GOLD*) floor)->waterRegions.vp != 0) {
+	if (((D3_FLOOR_GOLD*) floor_local)->waterTextureSlot.u8 == 255) {
+		if (((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp != 0) {
 			for (row_region_or_vertex_index = 0;
-				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor)->waterRegionCount;
+				 row_region_or_vertex_index < ((D3_FLOOR_GOLD*) floor_local)->waterRegionCount;
 				 row_region_or_vertex_index++) {
-				d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor)->waterRegions.p +
+				d3_ReleaseSceneResourceRef(*(SCENE_RESOURCE**) (((D3_FLOOR_GOLD*) floor_local)->waterRegions.p +
 																row_region_or_vertex_index * 0x158));
 			}
-			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->waterRegions.vp);
-			((D3_FLOOR_GOLD*) floor)->waterRegions.vp = 0;
+			m_FreeTracked(((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp);
+			((D3_FLOOR_GOLD*) floor_local)->waterRegions.vp = 0;
 		}
-		((D3_FLOOR_GOLD*) floor)->waterRegionCount = 0;
-		if (((D3_FLOOR_GOLD*) floor)->waterHeightMap.vp != 0) {
-			m_FreeTracked(((D3_FLOOR_GOLD*) floor)->waterHeightMap.vp);
-			((D3_FLOOR_GOLD*) floor)->waterHeightMap.vp = 0;
+		((D3_FLOOR_GOLD*) floor_local)->waterRegionCount = 0;
+		if (((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.vp != 0) {
+			m_FreeTracked(((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.vp);
+			((D3_FLOOR_GOLD*) floor_local)->waterHeightMap.vp = 0;
 		}
 	}
-	((D3_FLOOR_GOLD*) floor)->renderFlags.u8 |= 1;
+	((D3_FLOOR_GOLD*) floor_local)->renderFlags.u8 |= 1;
 }
 #undef MAX
 #endif

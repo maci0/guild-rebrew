@@ -171,14 +171,14 @@ void cut_ExecuteCutscene(int* event)
 #define CUT_SCENE_VA_68D604 0x60e948
 #endif
 	unsigned char* e;
-	int flag = 0;
+	int g480c;
 	unsigned char fl;
 	int ready = 0;
 	int saved_675308 = *(int*) CUT_SCENE_VA_675308;
 	int count = 0;
 	int saved_6b8061 = 0;
 	int saved_6b5c34 = *(int*) CUT_SCENE_VA_6B5C34;
-	int g480c;
+	int flag = 0;
 	int g4808;
 	int g4804;
 	int g4800;
@@ -212,9 +212,9 @@ void cut_ExecuteCutscene(int* event)
 	g4808 = *(int*) CUT_SCENE_VA_1040488;
 	g4800 = *(int*) CUT_SCENE_VA_1040480;
 	g4804 = *(int*) CUT_SCENE_VA_1040484;
-	g480c = *(int*) CUT_SCENE_VA_104048C;
-	*(int*) CUT_SCENE_VA_9A9648 = *(int*) CUT_SCENE_VA_6B8010;
 	*(int*) CUT_SCENE_VA_9B0E00 = *(int*) CUT_SCENE_VA_6791C8;
+	*(int*) CUT_SCENE_VA_9A9648 = *(int*) CUT_SCENE_VA_6B8010;
+	g480c = *(int*) CUT_SCENE_VA_104048C;
 	*(int*) CUT_SCENE_VA_772F2C = 0;
 	d3_ResetActionTimers();
 	a = 0x480;

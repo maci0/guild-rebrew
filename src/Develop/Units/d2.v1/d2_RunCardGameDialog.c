@@ -268,7 +268,7 @@ int d2_RunCardGameDialog(void)
 						d2_LayoutCardGameRow(1, 4, (void*) (CARDGAME_ROUND + 0x40));
 						d2_LayoutCardGameRow(2, 4, (void*) (CARDGAME_ROUND + 0x74));
 					}
-					else if (D((CARDGAME_CONTROLS + 0x8)) == auswahl) {
+					else if (auswahl == D((CARDGAME_CONTROLS + 0x8))) {
 						d2_DialogCloseRequested = 1;
 					}
 				}

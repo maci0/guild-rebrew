@@ -69,7 +69,7 @@ void he_RunUeberfall(char* obj)
 {
 #if defined(REBREW_GOLD)
 #define gm_GameTime (*(pos14_7f4c00*) 0x770ae0)
-#define flt_inv_42 (*(float*) 0x5ecedc)
+#define flt_inv_42 (flt_inv_42)
 #endif
 	int count;
 	int i;

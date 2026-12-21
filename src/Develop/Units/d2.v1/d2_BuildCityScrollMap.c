@@ -210,9 +210,9 @@ void d2_BuildCityScrollMap(char* town)
 	}
 	g_town_count(town) = 0;
 
-	count = 0;
 	p = (char*) gm_StartFilteredEntitySearch(2, 5, 9, 4, (unsigned short) gm_LocalPlayerSlot);
 	ent = gm_StartFilteredEntitySearch(1, 6);
+	count = 0;
 	candidate = (ScrollSlot*) (town + 0xe0);
 	if (ent != 0) {
 		do {
@@ -320,9 +320,9 @@ void d2_BuildCityScrollMap(char* town)
 
 	g_cur_dir = g_town_dir(town);
 	win = CITY_WINDOW(g_cur_dir);
-	g_cur_building = win;
-	tab = (int*) (town + 0x26dc);
 	i = 0;
+	tab = (int*) (town + 0x26dc);
+	g_cur_building = win;
 	if (g_town_count(town) > 0) {
 		slot = (ScrollSlot*) (town + 0xdc);
 		do {

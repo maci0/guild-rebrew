@@ -205,9 +205,9 @@ void d2_UpdateSelectionPanel(void)
 			x = ((((D2_WIN*) SELECTION_WINDOWS)[d2_CurrentWindowId].width - 0x30) >> 1);
 			n = d2_GetEntityGearIcons(s, kinds);
 			if (n > 0) {
-				x += 0x32;
-				y = 0x38;
 				k = 0;
+				y = 0x38;
+				x += 0x32;
 				while (k < n) {
 					if (kinds[k] >= 0xdf && kinds[k] < 0x3bb) {
 						d2_InfoPanelSlotIconIds[k] = d2_AddWindowImage(x, y, kinds[k], d2_CurrentWindowId, -2);

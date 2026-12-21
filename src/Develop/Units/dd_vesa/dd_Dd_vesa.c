@@ -395,18 +395,16 @@ int CALLBACK dd_EnumDriversCallback(GUID* guid, char* description, char* name, v
 	driver = &dd_Drivers[dd_DriverCount];
 	strcpy(driver->description, description);
 	strcpy(driver->name, name);
-	if (guid == 0) {
-		driver->guid = 0;
+	if (guid != 0) {
 		destination = driver->gap;
-		size = 16;
-		memset(destination, 0, size);
-	}
-	else {
-		destination = driver->gap;
-		size = 16;
-		memcpy(destination, guid, size);
+		memcpy(destination, guid, (16));
 		driver = &dd_Drivers[dd_DriverCount];
 		driver->guid = (GUID*) driver->gap;
+	}
+	else {
+		driver->guid = 0;
+		destination = driver->gap;
+		memset(destination, 0, (16));
 	}
 	dd_DriverCount++;
 	return dd_DriverCount != 8;
@@ -444,7 +442,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	device[0x30c] ^=
 		(device[0x30c] ^ ((((*(unsigned int*) (caps + 4) & 1) != 0 && *(int*) (caps + 0x18) == one)) << 3)) & 8;
 
-	if ((*(unsigned int*) (caps + 4) & 0x40) != 0) {
+	if (0 != (*(unsigned int*) (caps + 4) & 0x40)) {
 		device[0x30c] = (device[0x30c] & ~0x20) | ((((*(unsigned int*) (caps + 0x6c) >> 15) & 1) ^ 1) << 5);
 		if ((device[0x30c] & 0x20) != 0) {
 			*(int*) (device + 0x320) = one;
@@ -505,8 +503,8 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 	device[0x30d] ^= (device[0x30d] ^ (v << 1)) & 2;
 
 	*(unsigned int*) (device + 0x310) = *(unsigned int*) (caps + 0xac);
-	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
 	v = *(unsigned int*) (caps + 0xb4);
+	*(unsigned int*) (device + 0x314) = *(unsigned int*) (caps + 0xb0);
 	*(unsigned int*) (device + 0x318) = v;
 	if (v == 0) {
 		*(unsigned int*) (device + 0x318) = 0x400;
@@ -525,7 +523,7 @@ void dd_ExtractDeviceCaps(unsigned char* caps, unsigned char* device)
 		if ((*(unsigned int*) (caps + 0x78) & 0x20) != 0) {
 			*(int*) (device + 0x324) = 6;
 		}
-		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && (caps[0x74] & two) != 0) {
+		else if ((*(unsigned int*) (caps + 0x78) & two) != 0 && 0 != (caps[0x74] & two)) {
 			*(int*) (device + 0x324) = two;
 		}
 		else if ((*(unsigned int*) (caps + 0x78) & 4) != 0) {
@@ -606,8 +604,8 @@ int __stdcall dd_EnumDevicesCallback(
 		memcpy(dest[0], guid, size);
 		strcpy((char*) (device + 0x10), description);
 		strcpy((char*) (device + 0x110), name);
-		dest[0] = device + 0x210;
 		size = 0xfc;
+		dest[0] = device + 0x210;
 		memcpy(dest[0], caps, size);
 		device[0x30d] &= 0xfb;
 		dd_ExtractDeviceCaps(device + 0x210, device);
@@ -626,8 +624,8 @@ int __stdcall dd_EnumDevicesCallback(
 	caps = capsB;
 	depth = 0x10;
 	device = &dd_Devices[dd_DeviceCount];
-	size = depth;
 	dest[0] = device;
+	size = depth;
 	memcpy(dest[0], guid, size);
 	strcpy((char*) (device + 0x10), description);
 	strcpy((char*) (device + 0x110), name);
@@ -1312,11 +1310,11 @@ int d3_ClearSoftwareViewport(void)
 		if (!rect) {
 			return 0;
 		}
-		x = rect[0];
+		stride = *(int*) 0x1463568;
 		y = rect[1];
 		right = rect[2];
 		bottom = rect[3];
-		stride = *(int*) 0x1463568;
+		x = rect[0];
 		pitch = *(int*) 0x1464fac;
 		width = right - x;
 		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
@@ -1348,8 +1346,8 @@ int d3_ClearSoftwareViewport(void)
 		bottom = rect[3];
 		stride = *(int*) 0x1463568;
 		pitch = *(int*) 0x1464fac;
-		width = right - x;
 		p = *(unsigned char**) 0x1463584 + y * pitch + x * stride;
+		width = right - x;
 		if (y >= bottom) {
 			goto done;
 		}
@@ -1496,9 +1494,9 @@ void dd_PresentDrawingBuffer(void)
 		ClientToScreen(*(HWND*) 0x1463574, &origin);
 		OffsetRect(&destination, origin.x, origin.y);
 		source.left = source.top = flags;
-		source.bottom = d3_ScreenHeight;
 		source.right = d3_ScreenWidth;
 		primary = *(void**) 0x631210;
+		source.bottom = d3_ScreenHeight;
 		((DD_PRESENT_BLT) (*(void***)
 							   primary)[5])(primary, &destination, *(void**) 0x631208, &source, 0x1000200, flags);
 		return;

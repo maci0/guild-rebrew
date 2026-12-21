@@ -552,8 +552,11 @@ ltail:
 			if (((PRODUCTION_GOODS_RECORD*) rec)->flags & 8) {
 				st.rec = rec;
 				if (((OBJECT_PROTOTYPE*) lpObjektePROT)[((PRODUCTION_GOODS_RECORD*) rec)->goods_id].kind == 0x17) {
-					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category ==
+					if (((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) (meister->home_building.p)].category !=
 						0xb) {
+						st.kind = 3;
+					}
+					else {
 						st.kind = 0x28;
 						ai_DispatchMeisterAction((int*) &st);
 						if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
@@ -564,15 +567,12 @@ ltail:
 						}
 						goto next_rec;
 					}
-					else {
-						st.kind = 3;
-					}
 				}
 				else {
 					st.kind = 4;
 				}
 				ai_DispatchMeisterAction((int*) &st);
-				if (ai_MeisterDebugState.owner == (char*) meister->home_building.s32 &&
+				if ((char*) meister->home_building.s32 == ai_MeisterDebugState.owner &&
 					*(int*) RESOURCE_COPY_COUNT < 4) {
 					*(PRODUCTION_GOODS_RECORD*) (RESOURCE_COPY_BUFFER + *(int*) RESOURCE_COPY_COUNT * 0x58) =
 						*(PRODUCTION_GOODS_RECORD*) st.rec;

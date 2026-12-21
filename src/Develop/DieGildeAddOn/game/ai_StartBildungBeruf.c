@@ -216,9 +216,9 @@ int ai_StartBildungBeruf(int unused, char* obj, int busy, int* action_request, i
 				action.msg.f2 = 1;
 				action.msg.f5 = 0x3ee147ae;
 
-				extra.msg.mode = 4;
-				extra.msg.f1 = *(int*) (*(int*) (obj + 0x170) + 1);
 				extra.msg.f2 = 1;
+				extra.msg.f1 = *(int*) (*(int*) (obj + 0x170) + 1);
+				extra.msg.mode = 4;
 				r = ai_SelectBestMethod(5, *(unsigned short*) obj, 1, &action.msg, &extra.msg);
 				if (r != 0) {
 					for (loop = 0; loop < 6; loop++) {

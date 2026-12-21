@@ -128,8 +128,8 @@ void he_RunHandelsrouteTrade(char* a)
 	}
 	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
 	n = (unsigned char) q->f_1c.u8[0] < 3 ? (unsigned char) q->f_1c.u8[0] : 3;
-	found = 0;
 	i = 0;
+	found = 0;
 	ps = (unsigned short*) (a + 0xd6);
 scan1:
 	if (i >= n) {
@@ -384,8 +384,8 @@ finalloop1:
 		}
 	}
 	if (((HE_ACTION_RECORD*) a)->f_b0 == -1) {
-		i = 0;
 		pi = (int*) (a + 0xc4);
+		i = 0;
 		ps = (unsigned short*) (a + 0xd6);
 	finalloop2:
 		if (i < n) {

@@ -1,5 +1,8 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 
+extern char cm_CrimeRecords[];
+extern char gm_EntityIdField[];
+extern char gm_EntitySlotTable[];
 /* ADDRESS: GOLDDE 0x004f3dd0 */
 int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, unsigned int entityIndex)
 {
@@ -33,8 +36,8 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 	for (i = 0; i < 0x200; i++) {
 		found[i] = 0;
 	}
-	slot_id = *(int*) (0x770b84 + (entityIndex & 0xffff) * 0x1b0);
-	p = (unsigned char*) (0x770b80 + (entityIndex & 0xffff) * 0x1b0);
+	slot_id = *(int*) (gm_EntityIdField + (entityIndex & 0xffff) * 0x1b0);
+	p = (unsigned char*) (gm_EntitySlotTable + (entityIndex & 0xffff) * 0x1b0);
 	n = 0;
 	for (p = (unsigned char*) 0x91b6e4; (int) p < 0x91f6e4; p += 8) {
 		if (*(int*) (p - 4) != slot_id) {
@@ -48,7 +51,7 @@ int gm_CollectGroupedEntityCrimes(int* groupIds, int* flagCounts, int* totals, u
 		if (*(unsigned int*) (tmp + 0x91f725) <= 0) {
 			continue;
 		}
-		found[n] = (int) ((unsigned char*) 0x91f700 + tmp);
+		found[n] = (int) ((unsigned char*) cm_CrimeRecords + tmp);
 		n++;
 	}
 	if (n > 0) {

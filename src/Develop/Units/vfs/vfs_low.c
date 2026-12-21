@@ -442,8 +442,8 @@ read_pixels:
 					row++;
 					break;
 				case 1:
-					col = 0;
 					row = abs(bih.biHeight);
+					col = 0;
 					break;
 				case 2:
 					vfs_ReadData((char*) pair, 1, 2, f);

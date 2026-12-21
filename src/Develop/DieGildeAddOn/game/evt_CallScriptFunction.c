@@ -107,9 +107,9 @@ int evt_CallScriptFunction(char* scriptCtx, int argCount, ...)
 		return 0;
 	}
 	argp = &argCount;
-	kinds = (int*) (obj + 0x28);
 	stackSlots[0] = 0;
 	i = 0;
+	kinds = (int*) (obj + 0x28);
 	if (i < *(char*) (obj + 0x24)) {
 		stackSlots[1] = ADDR_14CB540;
 		while (i < *(char*) (obj + 0x24)) {

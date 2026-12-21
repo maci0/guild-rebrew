@@ -172,8 +172,8 @@ void gv_UpdateGraveyardPlots(char* entity)
 						result
 					);
 					n++;
-					total += out;
 					count++;
+					total += out;
 					continue;
 				}
 				handle = gv_SendSetGraveOwner(
@@ -186,8 +186,8 @@ void gv_UpdateGraveyardPlots(char* entity)
 			else {
 				memset(block, 0, sizeof(block));
 				((HE_MESSAGE_HEADER*) block)->f_4.u8 = 0x92;
-				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
 				((HE_MESSAGE_HEADER*) block)->f_c.s32 = *(int*) (entity + 1);
+				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
 				((HE_MESSAGE_HEADER*) block)->game_time = gm_GameTime;
 				((HE_MESSAGE_HEADER*) block)->game_time_hour.s32 = gm_GameTimeHour;
 				((HE_MESSAGE_HEADER*) block)->game_time_slice = gm_GameTimeSliceDword;

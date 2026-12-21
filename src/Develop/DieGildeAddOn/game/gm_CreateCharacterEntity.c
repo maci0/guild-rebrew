@@ -343,7 +343,7 @@ short gm_CreateCharacterEntity(
 					char* q;
 
 					q = (char*) 0x770bd4;
-					while (q < (char*) 0x7d5fd4) {
+					while ((int) q < (int) 0x7d5fd4) {
 						if (D(q, 0) == id) {
 							break;
 						}

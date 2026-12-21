@@ -208,10 +208,10 @@ int* d3_LoadFloorPatchFromSpec(D3_FLOOR_SPEC* floorSpec)
 	}
 	*(float*) (raw + 0x90) = (float) (-*floor_patch) * floorSpec->horizontal_cell_size * 0.5f;
 	floor_patch[1] = *floor_patch / 8;
-	*(float*) (raw + 0x94) = floorSpec->height_unit_scale * *(float*) 0x5ebae4;
+	*(float*) (raw + 0x94) = floorSpec->height_unit_scale * (-64.0f);
 	*(float*) (raw + 0x98) = (float) *floor_patch * floorSpec->horizontal_cell_size * 0.5f;
-	((D3_FLOOR_GOLD*) raw)->horizontalCellSize.f32 = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0xa4) = width;
+	((D3_FLOOR_GOLD*) raw)->horizontalCellSize.f32 = floorSpec->horizontal_cell_size;
 	*(int*) (raw + 0xa8) = width;
 	*(int*) (raw + 0xb0) = width;
 	*(int*) (raw + 0xb4) = width;

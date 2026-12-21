@@ -247,9 +247,9 @@ L_2d4:
 			continue;
 		}
 		d2_SetForm(book->f_228, 3);
-		f.rows[i].type = f.v18;
-		f.rows[i].a04 = f.v1c;
 		f.rows[i].a08 = f.v20;
+		f.rows[i].a04 = f.v1c;
+		f.rows[i].type = f.v18;
 		f.rows[i].a0c = f.v24;
 		f.rows[i].a14 = f.v28;
 		f.rows[i].a18 = f.v2c;

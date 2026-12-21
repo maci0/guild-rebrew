@@ -239,9 +239,37 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			surface
 		);
 	}
-	if (flags & 0x400) {
-		d3_PackSurfaceRgb(0xff, 0x80, 0);
+	if (!(flags & 0x400)) {
+		if ((flags & 0x10) && markPx > 0.0f) {
+			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
+			((BlitSubFn) 0x479470)(
+				0,
+				h * 2,
+				markPx,
+				h,
+				elem[0x26],
+				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				surface
+			);
+		}
+		if (fillPx > 0.0f) {
+			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
+			((BlitSubFn) 0x479470)(
+				0,
+				(flags & 8) ? h : 0,
+				fillPx,
+				h,
+				elem[0x26],
+				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
+				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
+				surface
+			);
+		}
+	}
+	else {
 		ratio = (double) fillPx / (double) fLen + (double) fillPx / (double) fLen;
+		d3_PackSurfaceRgb(0xff, 0x80, 0);
 		if (ratio < 1.0) {
 			cr = (0xc4 - (int) (-24.0 * ratio));
 			cg = (int) (220.0 * ratio);
@@ -306,34 +334,6 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 			tileW = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_6.u16;
 		}
 		d2_SetClipRect(((short*) elem)[15], ((short*) elem)[17], ((short*) elem)[16], ((short*) elem)[18]);
-	}
-	else {
-		if ((flags & 0x10) && markPx > 0.0f) {
-			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
-			((BlitSubFn) 0x479470)(
-				0,
-				h * 2,
-				markPx,
-				h,
-				elem[0x26],
-				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
-				surface
-			);
-		}
-		if (fillPx > 0.0f) {
-			h = ((SHP_SHAPE_HEADER*) fuell_kachel)->f_a.u16;
-			((BlitSubFn) 0x479470)(
-				0,
-				(flags & 8) ? h : 0,
-				fillPx,
-				h,
-				elem[0x26],
-				((SHP_SHAPE_HEADER*) ende_form)->f_6.u16 + ((short*) elem)[8],
-				((int) ((SHP_SHAPE_HEADER*) rahmen_form)->f_a.u16 - h) / 2 + ((short*) elem)[9],
-				surface
-			);
-		}
 	}
 	if ((flags & 0x20) == 0) {
 		if (d2_CurrentElementId == elem[0]) {

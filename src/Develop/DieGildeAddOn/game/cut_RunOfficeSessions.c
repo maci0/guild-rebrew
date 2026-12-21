@@ -631,8 +631,8 @@ void cut_RunOfficeSessions(char* event)
 								*(unsigned short*) amtsinhaber
 							);
 							cut_WaitSeconds(0xfa0);
-							if (((unsigned int*) event)[3] ==
-								*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
+							if (*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c) ==
+								((unsigned int*) event)[3]) {
 								if (teilnehmer_zahl > 0) {
 									n = teilnehmer_zahl;
 									paket_lauf = CUT_OFFICE_VA_9B0E30;
@@ -1102,7 +1102,7 @@ void cut_RunOfficeSessions(char* event)
 		gruppen_index += 1;
 	} while (gruppen_index < 6);
 	/* native 0x4dc199..0x4dc221: epilogue */
-	if (((unsigned int*) event)[3] == *(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c)) {
+	if (*(int*) (gm_EntityIdField + (unsigned int) gm_LocalPlayerSlot * 0x21c) == ((unsigned int*) event)[3]) {
 		amt_SyncAllOfficeSlots();
 	}
 	cut_UnloadSampleBank(stimmen_bank);

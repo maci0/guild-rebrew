@@ -219,10 +219,10 @@ void d2_RunPersonalbuchDialog(char* gebaeude, char* fenster_kontext)
 		zeilen[i].selection_element = -1;
 	}
 
-	iterator = (int*) (fenster + 0x22c);
+	i = 0;
 	anzahl = 0;
 	seite = 1;
-	i = 0;
+	iterator = (int*) (fenster + 0x22c);
 	while (1) {
 		if (i >= (((BUILDING_PROTOTYPE*) entity_zeiger)->capacity_232 +
 				  ((BUILDING_PROTOTYPE*) entity_zeiger)->capacity_231)) {

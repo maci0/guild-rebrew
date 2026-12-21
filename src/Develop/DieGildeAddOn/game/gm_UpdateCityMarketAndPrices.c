@@ -12,14 +12,15 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 	char calendar[10];
 	int* p;
 	int market_row_offset;
+	int _sr_i;
 	int year, month, curve_row_offset, last_curve_index, year_index, lo, curve_year, population_demand, previousYear,
 		slot_index;
 	unsigned char item_kind;
 	gm_PackGameTime(time_source, calendar);
 	year = *(short*) (calendar + 2);
+	last_curve_index = 0;
 	month = calendar[1];
 	curve_row_offset = town_index * 0x2f4;
-	last_curve_index = 0;
 	p = (int*) (curve_row_offset + 0x7e3fa4);
 	do {
 		if (p[0] >= p[2]) {
@@ -47,24 +48,24 @@ void gm_UpdateCityMarketAndPrices(int town_index, int* time_source)
 		*(int*) (market_row_offset + 0x7d6a60) = *(int*) (curve_row_offset + 0x7e3fa0 + last_curve_index * 8);
 	}
 	else {
-		curve_year = *(int*) (curve_row_offset + 0x7e3fa4 + year_index * 8);
+		_sr_i = year_index * 8;
+		curve_year = *(int*) (curve_row_offset + 0x7e3fa4 + _sr_i);
 		if (year == curve_year) {
 			market_row_offset = town_index * 0x2a90;
 			*(int*) (market_row_offset + 0x7d6a60) =
 				(month + (year - curve_year) * 12) *
-					(*(int*) (curve_row_offset + 0x7e3fb0 + year_index * 8) -
-					 *(int*) (curve_row_offset + 0x7e3fa8 + year_index * 8)) /
-					((*(int*) (curve_row_offset + 0x7e3fac + year_index * 8) - curve_year) * 12) +
-				*(int*) (curve_row_offset + 0x7e3fa8 + year_index * 8);
+					(*(int*) (curve_row_offset + 0x7e3fb0 + _sr_i) - *(int*) (curve_row_offset + 0x7e3fa8 + _sr_i)) /
+					((*(int*) (curve_row_offset + 0x7e3fac + _sr_i) - curve_year) * 12) +
+				*(int*) (curve_row_offset + 0x7e3fa8 + _sr_i);
 		}
 		else if (year_index > 0) {
 			market_row_offset = town_index * 0x2a90;
-			previousYear = *(int*) (curve_row_offset + 0x7e3f9c + year_index * 8);
-			*(int*) (market_row_offset + 0x7d6a60) = (month + (year - previousYear) * 12) *
-														 (*(int*) (curve_row_offset + 0x7e3fa8 + year_index * 8) -
-														  *(int*) (curve_row_offset + 0x7e3fa0 + year_index * 8)) /
-														 ((curve_year - previousYear) * 12) +
-													 *(int*) (curve_row_offset + 0x7e3fa0 + year_index * 8);
+			previousYear = *(int*) (curve_row_offset + 0x7e3f9c + _sr_i);
+			*(int*) (market_row_offset + 0x7d6a60) =
+				(month + (year - previousYear) * 12) *
+					(*(int*) (curve_row_offset + 0x7e3fa8 + _sr_i) - *(int*) (curve_row_offset + 0x7e3fa0 + _sr_i)) /
+					((curve_year - previousYear) * 12) +
+				*(int*) (curve_row_offset + 0x7e3fa0 + _sr_i);
 		}
 		else {
 			market_row_offset = town_index * 0x2a90;

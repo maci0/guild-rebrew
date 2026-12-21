@@ -204,7 +204,7 @@ unsigned int ai_StartZunftPreismanipulation(
 			continue;
 		}
 		kind--;
-		if (*(unsigned short*) (ent + 0x27) == actorEntity[0]) {
+		if (actorEntity[0] == *(unsigned short*) (ent + 0x27)) {
 			matched[kind] += rec->level;
 		}
 		total[kind] += rec->level;
@@ -266,7 +266,7 @@ unsigned int ai_StartZunftPreismanipulation(
 		tie = -1;
 	}
 	if (calc[best].avg < 1.0f || matched[best] * 2 + 1 >= total[best]) {
-		if (calc[k].avg > 1.0f) {
+		if (1.0f < calc[k].avg) {
 			return 0;
 		}
 		if (matched[k] == 0) {

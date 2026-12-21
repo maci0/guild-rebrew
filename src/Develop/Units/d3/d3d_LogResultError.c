@@ -60,8 +60,22 @@ int d3d_LogResultError(void)
 		}
 		else if (result > 0x8876024b) {
 			if (result > 0x8876017e) {
-				if (result > 0x887600d4) {
-					if (result > 0x8876005f) {
+				if (result >= (0x887600d4) + 1) {
+					if (result <= 0x8876005f) {
+						if (result <= 0x8876005f) {
+							buffer = buffer;
+							source = source;
+							destination = destination;
+							index = index;
+							count = count;
+							length = length;
+							value = value;
+						}
+						else {
+							break;
+						}
+					}
+					else {
 						if (result > 0x88760005) {
 							index = result - 0x88638743;
 							if (index > 0x50) {
@@ -82,18 +96,6 @@ int d3d_LogResultError(void)
 							value = value;
 							length = length;
 						}
-					}
-					else if (result > 0x8876005f) {
-						break;
-					}
-					else {
-						buffer = buffer;
-						source = source;
-						destination = destination;
-						index = index;
-						count = count;
-						length = length;
-						value = value;
 					}
 				}
 				else if (result > 0x887600d4) {

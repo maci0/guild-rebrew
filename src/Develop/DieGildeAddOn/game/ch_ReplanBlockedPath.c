@@ -176,7 +176,7 @@ int ch_ReplanBlockedPath(int character, int blocker_count, int* blockers)
 					goto advance_blocker;
 				}
 				if (grid_or_blocker_value & 2) {
-					if (*occupied_cell_or_blocker_cursor == path_grid_x_or_destination_y &&
+					if (path_grid_x_or_destination_y == *occupied_cell_or_blocker_cursor &&
 						(int*) occupied_cell_or_blocker_cursor[1] == path_grid_y_or_walkable_x) {
 						goto mark_matching_blocker;
 					}

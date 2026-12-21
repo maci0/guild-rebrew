@@ -297,7 +297,7 @@ int ai_StartBetriebBauen(int target_action, short* ent, int mode, Cmd* out1, Cmd
 						if (ratio < type) {
 							ratio = type - ratio;
 							v = gm_CalculateGebaeudeValue(p, (char) p[0x5c]);
-							if (!((((float) (type - v) / (float) v) * -0.5f + 0.25f) > (float) ratio / (float) cap)) {
+							if (!((float) ratio / (float) cap < (((float) (type - v) / (float) v) * -0.5f + 0.25f))) {
 								return 0;
 							}
 							out1->f2 = ratio;

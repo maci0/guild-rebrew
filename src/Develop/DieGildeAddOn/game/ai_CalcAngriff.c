@@ -197,7 +197,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				}
 				for (t = he_StartHandlungSearch(2, 0, 0x49, 3, *(int*) (attackerRec->home_building.p + 1)); t != 0;
 					 t = he_fn_Handlung()) {
-					if (*(int*) (cand + 1) == *(int*) (t + 0xac)) {
+					if (*(int*) (t + 0xac) == *(int*) (cand + 1)) {
 						goto log1;
 					}
 				}
@@ -213,19 +213,20 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 				*(short*) (msg + 0x34) = gm_GameTime.d;
 				msg[0x36] = 1;
 				*(int*) (msg + 0x58) = *(int*) (cand + 1);
-				*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
 				n = a2;
+				*(int*) (msg + 0x5c) = *(int*) (attackerRec->home_building.p + 1);
 				if (n >= 8) {
 					n = 8;
 				}
 				i = 0;
-				if (n > 0) {
+				if (n >= (0) + 1) {
 					rec = gm_EntitySlotTable;
 					do {
 						if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
 							break;
 						}
-						if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
+						if (*(unsigned short*) rec != 0xffff &&
+							*(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
 							*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 &&
 							*(int*) (rec + 0x184) != 0 &&
 							*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
@@ -291,7 +292,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					if ((int) (rec + 0x165) >= ((int) g_entity_base + 0x165)) {
 						break;
 					}
-					if (*(short*) rec != -1 && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
+					if (*(unsigned short*) rec != 0xffff && *(int*) (rec + 0x16c) == attackerRec->home_building.s32 &&
 						*(unsigned char*) (rec + 0x165) != 0 && *(int*) (rec + 0x17c) == 0 &&
 						*(int*) (rec + 0x184) != 0 &&
 						*(int*) (*(int*) (rec + 0x184) + 0x2c) == *(int*) (*(int*) (rec + 0x16c) + 1)) {
@@ -301,7 +302,7 @@ int ai_CalcAngriff(ENTITY_SLOT* attackerRec, int a2)
 					rec += 0x21c;
 				} while (i < n);
 			}
-			if (i < 8) {
+			if (8 > i) {
 				for (n = i; n < 8; n++) {
 					*(int*) (msg + 0x38 + n * 4) = -1;
 				}

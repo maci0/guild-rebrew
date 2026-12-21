@@ -30,9 +30,9 @@ void d3_UpdateViewFrustum(void)
 	d3_FrustumPlanes[1] = 0.0f;
 	d3_FrustumPlanes[2] = s;
 	d3_FrustumPlanes[3] = (-2e-6f);
-	d3_FrustumPlanes[6] = s;
-	d3_FrustumPlanes[5] = 0.0f;
 	d3_FrustumPlanes[4] = -c;
+	d3_FrustumPlanes[5] = 0.0f;
+	d3_FrustumPlanes[6] = s;
 	d3_FrustumPlanes[7] = 2e-6f;
 	angle_y = atan2((d3_ViewportHalfHeight), -(d3_ProjectionScaleY));
 	(d3_FrustumHalfFovY) = angle_y;
@@ -50,7 +50,7 @@ void d3_UpdateViewFrustum(void)
 	a[1] = -angle_x;
 	a[2] = 0.0f;
 	d3_BuildEulerRotationMatrix(a, m);
-	d3_FrustumCornerRays[0] = (m[0] + m[4]) * (0.0f) + m[8];
+	d3_FrustumCornerRays[0] = (m[4] + m[0]) * (0.0f) + m[8];
 	d3_FrustumCornerRays[1] = (m[1] + m[5]) * (0.0f) + m[9];
 	d3_FrustumCornerRays[2] = (m[2] + m[6]) * (0.0f) + m[10];
 	a[0] = -angle_y;

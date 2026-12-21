@@ -7,6 +7,7 @@ extern char str_MegaCam[8];
 void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 
+extern char d3_SceneRootSentinel[];
 /* Inferred Gold level initialization; object and effect lists start at sentinels. */
 /* ADDRESS: GOLD 0x004475f0 */
 /* ADDRESS: GOLDDE 0x004475f0 */
@@ -30,7 +31,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	d3_SetObjectRotation(camera, (float*) (((char*) level) + 0x98));
 	flags = camera[0x210];
 	*(char**) (camera + 0x208) = (char*) level;
-	*(void**) (camera + 0x1f0) = (void*) 0xfc2700;
+	*(void**) (camera + 0x1f0) = ((void*) d3_SceneRootSentinel);
 	*(void**) (camera + 0x1f4) = (void*) 0xfc5100;
 	camera[0x210] = flags | 3;
 	level->f_88 = camera;
@@ -44,10 +45,10 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	*(int*) (((char*) level) + 0xbc) = 0x43480000;
 	*(int*) (((char*) level) + 0xc0) = 0x43480000;
 	*(int*) (((char*) level) + 0xc4) = 0x43480000;
+	level->f_b0 = 0;
 	level->f_ac = 0;
 	level->f_b8 = 0;
 	level->f_b4 = 0;
-	level->f_b0 = 0;
 	level->f_c8 = 0;
 	level->f_cc = 0;
 	level->f_d0 = 0;

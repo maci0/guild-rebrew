@@ -22,6 +22,7 @@ int gm_CompareGameTime(GAME_TIMESTAMP* first_time, GAME_TIMESTAMP* second_time);
 int gm_GetElapsedMinutes(GAME_TIMESTAMP* a, GAME_TIMESTAMP* b);
 void gm_AddTime(GAME_TIMESTAMP* t, int a, int b, int c);
 
+extern pos14_7f4c00 gm_CurrentYear;
 /* Inferred name; native Gold action completion fraction and timestamp. */
 /* ADDRESS: GOLD 0x00504510 */
 /* ADDRESS: GOLDDE 0x00504510 */
@@ -33,7 +34,6 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 	int d;
 	int h;
 	int eb;
-	int ea;
 	float v;
 	float num;
 
@@ -83,15 +83,15 @@ float gm_EstimateActionCompletion(int idx, GAME_TIMESTAMP* out)
 			a.hour += 6;
 		}
 		d = ACTION_ENTITIES[idx].day;
-		h = ACTION_CLOCK.b;
+		h = gm_CurrentYear.b;
 		b.unit_0 = d;
 		b.hour = h;
 		if (gm_CompareGameTime(&b, &a) < 0) {
 			eb = gm_GetElapsedMinutes(&z, &b);
-			ea = gm_GetElapsedMinutes(&z, &a);
-			num = (float) ea;
+			n = gm_GetElapsedMinutes(&z, &a);
+			num = (float) n;
 			v = (float) eb / num;
-			gm_AddTime(&a, ACTION_CLOCK.a * 24 + (unsigned short) h, 0, 0);
+			gm_AddTime(&a, gm_CurrentYear.a * 24 + (unsigned short) h, 0, 0);
 			gm_AddTime(&a, -(unsigned short) h - d * 24, 0, 0);
 			*out = a;
 			return v;

@@ -25,6 +25,7 @@ extern int g_14661a4;
 /* ADDRESS: GOLDDE 0x004359f0 */
 int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* selection)
 {
+	unsigned int* selection_local = selection;
 	unsigned int bits;
 	unsigned int mask;
 	unsigned int sum;
@@ -34,13 +35,13 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 	int i;
 
 	bits = format[3];
-	if (((unsigned char*) selection)[0x4e] == 0 && (format[1] & 4) != 0 && selection[1] != 0 &&
-		format[2] == selection[1]) {
-		((unsigned char*) selection)[0x4e] = 1;
-		selection[0] = bits;
-		memcpy(selection + 2, format, 32);
+	if (((unsigned char*) selection_local)[0x4e] == 0 && 0 != (format[1] & 4) && selection_local[1] != 0 &&
+		format[2] == selection_local[1]) {
+		((unsigned char*) selection_local)[0x4e] = 1;
+		selection_local[0] = bits;
+		memcpy(selection_local + 2, format, 32);
 	}
-	if ((format[1] & 3) != 0 || bits < 8) {
+	if (0 != (format[1] & 3) || bits < 8) {
 		return 1;
 	}
 	if (bits == 8) {
@@ -52,11 +53,12 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		return 1;
 	}
 	sum = format[4] + format[5] + format[6];
-	if (((unsigned char*) selection)[0x4e] == 0 &&
-		(selection[5] == 0 ||
-		 (selection[0] <= bits && abs((bits - selection[0])) < abs((selection[5] - selection[0]))) ||
-		 (bits == selection[5] && selection[6] + selection[7] + selection[8] < sum))) {
-		memcpy(selection + 2, format, 32);
+	if (((unsigned char*) selection_local)[0x4e] == 0 &&
+		(selection_local[5] == 0 ||
+		 (bits >= selection_local[0] &&
+		  abs((bits - selection_local[0])) < abs((selection_local[5] - selection_local[0]))) ||
+		 (bits == selection_local[5] && selection_local[6] + selection_local[7] + selection_local[8] < sum))) {
+		memcpy(selection_local + 2, format, 32);
 	}
 	redBits = 0;
 	mask = format[4];
@@ -82,15 +84,16 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		}
 		mask >>= 1;
 	}
-	if (selection[14] == 0 ||
-		(selection[10] <= bits && abs((bits - selection[10])) < abs((selection[14] - selection[10]))) ||
-		(bits == selection[14] && selection[15] + selection[16] + selection[17] < sum &&
+	if (selection_local[14] == 0 ||
+		(selection_local[10] <= bits &&
+		 abs((bits - selection_local[10])) < abs((selection_local[14] - selection_local[10]))) ||
+		(bits == selection_local[14] && selection_local[15] + selection_local[16] + selection_local[17] < sum &&
 		 *(unsigned char*) 0xfe7a0c == 0)) {
 		if (redBits == *(unsigned char*) 0x1463570 && greenBits == *(unsigned char*) 0x1463580 &&
 			blueBits == *(unsigned char*) 0x1464fbd) {
 			*(unsigned char*) 0xfe7a0c = 1;
 		}
-		memcpy(selection + 11, format, 32);
+		memcpy(selection_local + 11, format, 32);
 	}
 	return 1;
 }
@@ -110,11 +113,11 @@ void d3d_ChooseTextureFormats(unsigned int bits, unsigned int fourCC, unsigned i
 	selection = (unsigned int*) 0xfe79c0;
 	memset(selection, 0, 0x50);
 	selection[0] = bits;
-	selection[1] = fourCC;
+	device = d3d_Device;
 	selection[10] = secondaryBits;
+	selection[1] = fourCC;
 	*(unsigned char*) 0xfe7a0e = 0;
 	*(unsigned char*) 0xfe7a0c = 0;
-	device = *(void**) 0x633418;
 	d3d_LastResult = ((int(__stdcall*)(void*, void*, void*))(
 		*(void***) device
 	)[8])(device, (void*) d3d_SelectTexturePixelFormat, selection);
@@ -388,11 +391,13 @@ void d3_PrecacheTexture(void* texture)
 	}
 }
 
+extern unsigned int tb_TimeCaps[];
 /* Inferred name: creates Gold's depth surface, device and current viewport. */
 /* ADDRESS: GOLD 0x00436160 */
 /* ADDRESS: GOLDDE 0x00436160 */
 char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int secondaryBits, int depthBits)
 {
+	int depthBits_local = depthBits;
 	unsigned int desc[31];
 	void* object;
 	void* ptr;
@@ -416,7 +421,7 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 	*(float*) 0x5f9444 = -1.0f;
 	*(float*) 0x5f9440 = -1.0f;
 	if ((flag & 0x20) != 0) {
-		*(int*) 0xfe7620 = depthBits;
+		*(int*) 0xfe7620 = depthBits_local;
 		object = *(void**) 0x633414;
 		d3d_LastResult = ((int(__stdcall*)(void*, void*, void*, void*))(
 			*(void***) object
@@ -430,16 +435,16 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			);
 		}
 		ptr = desc;
-		depthBits = 124;
-		memset(ptr, 0, depthBits);
+		depthBits_local = 124;
+		memset(ptr, 0, depthBits_local);
 		desc[0] = 124;
 		desc[1] = 0x1007;
 		desc[2] = d3_ScreenHeight;
 		desc[3] = d3_ScreenWidth;
 		desc[26] = *(unsigned int*) 0xfe7608 | 0x20000;
 		ptr = desc + 18;
-		depthBits = 32;
-		memcpy(ptr, (void*) 0xfe7628, depthBits);
+		depthBits_local = 32;
+		memcpy(ptr, (void*) 0xfe7628, depthBits_local);
 		object = *(void**) 0x631204;
 		d3d_LastResult =
 			((int(__stdcall*)(void*, void*, void**, void*))(*(void***) object)[6])(object, desc, (void**) 0x633420, 0);
@@ -517,15 +522,15 @@ char d3d_CreateRenderDevice(unsigned int bits, unsigned int fourCC, unsigned int
 			return 0;
 		}
 	}
-	vertex = (float*) 0xfe7a20;
-	for (depthBits = 0; vertex < (float*) 0xfe7a80; ++depthBits) {
-		vertex[1] = (float) depthBits;
-		vertex[2] = (float) depthBits;
+	vertex = ((float*) d3d_PrecacheBuffer);
+	for (depthBits_local = 0; vertex < ((float*) tb_TimeCaps); ++depthBits_local) {
+		vertex[1] = (float) depthBits_local;
+		vertex[2] = (float) depthBits_local;
 		vertex[3] = 0.0f;
 		vertex[4] = 1.0f;
 		((unsigned int*) vertex)[5] = 0xffffffff;
-		vertex[7] = (float) depthBits;
-		vertex[8] = (float) depthBits;
+		vertex[7] = (float) depthBits_local;
+		vertex[8] = (float) depthBits_local;
 		vertex += 8;
 	}
 	d3d_VertexBuffer = m_alloc(0x10000, "d3d:VertexBuffer");
@@ -653,8 +658,8 @@ void d3d_ApplyRenderOptions(unsigned char* options)
 	}
 	else {
 		OPTION_STATE(7, *(unsigned int*) 0xfe79a0, 0x238, 0x5fa1b8);
-		OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
 		copySize = 1;
+		OPTION_STATE(0x17, 4, 0x239, 0x5f9d10);
 		one = copySize;
 		OPTION_STATE(0x16, one, 0x23a, 0x5f9cb8);
 		OPTION_STAGE(one, 4, 0x23b, 0x5f9c58);
@@ -732,8 +737,7 @@ void d3d_SetViewportProjection(float width, float height, float x, float y, floa
 			void* object;
 
 			copySize = 44;
-			vp = viewport;
-			memset((void*) vp, 0, copySize);
+			memset((void*) (viewport), 0, copySize);
 			viewport[0] = 44;
 			viewport[1] = x;
 			viewport[2] = y;
@@ -1704,7 +1708,7 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 	unsigned int key[2];
 	unsigned int caps[4];
 	unsigned int i;
-	void* palette;
+	void* palette = 0;
 	void* dd;
 
 	key[0] = 0;
@@ -1724,13 +1728,13 @@ void d3d_SetTexturePaletteAndColorKey(unsigned int* desc, void* surface, unsigne
 		}
 		desc = localDesc;
 	}
-	if (count != 0 && desc[21] <= 8 && (desc[19] & 0x20) != 0) {
+	if (count != 0 && desc[21] <= 8 && 0 != (desc[19] & 0x20)) {
 		memset(rgba, 0, sizeof(rgba));
 		for (i = 0; i < count; ++i) {
 			rgba[i * 4 + 3] = 255;
-			rgba[i * 4 + 2] = rgb[i * 3 + 2];
-			rgba[i * 4 + 1] = rgb[i * 3 + 1];
 			rgba[i * 4] = rgb[i * 3];
+			rgba[i * 4 + 1] = rgb[i * 3 + 1];
+			rgba[i * 4 + 2] = rgb[i * 3 + 2];
 		}
 		rgba[3] = 0;
 		dd = *(void**) 0x631204;
@@ -1826,12 +1830,12 @@ void d3d_CreateSquareTexture(
 	}
 	memset(desc, 0, sizeof(desc));
 	desc[0] = 124;
-	if (size > *(unsigned int*) 0xfe7998) {
-		desc[2] = desc[3] = *(unsigned int*) 0xfe7998;
-	}
-	else if (size < *(unsigned int*) 0xfe7990) {
+	if (size < *(unsigned int*) 0xfe7990) {
 		desc[3] = *(unsigned int*) 0xfe7990;
 		desc[2] = *(unsigned int*) 0xfe7990;
+	}
+	else if (size > *(unsigned int*) 0xfe7998) {
+		desc[2] = desc[3] = *(unsigned int*) 0xfe7998;
 	}
 	else {
 		desc[3] = size;
@@ -1842,7 +1846,7 @@ void d3d_CreateSquareTexture(
 	desc[26] = 0x1000;
 	dimension = desc[2] > desc[3] ? desc[2] : desc[3];
 	levels = requestedLevels & 255;
-	if ((int) (dimension >> (levels & 31)) > 0) {
+	if ((int) (dimension >> (levels)) > 0) {
 		++levels;
 	}
 	else {

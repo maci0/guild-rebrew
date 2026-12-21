@@ -61,6 +61,7 @@ char d3_DrawRotatedTextureQuad(
 	float alpha
 )
 {
+	float angle_local = angle;
 	D3_TEXTURE_QUAD_VERTEX vertices[4];
 	float corners[4][4];
 	float oldWidth, oldHeight, oldX, oldY, halfWidth, halfHeight, textureSize;
@@ -74,7 +75,7 @@ char d3_DrawRotatedTextureQuad(
 	int vertexBytes;
 	D3_TEXTURE_QUAD_VERTEX* vertexPointer;
 
-	opacity = (int) (alpha * *(double*) 0x5eb978);
+	opacity = (int) (alpha * 255.0);
 	if (!texture || texture->level <= 0 || !d3d_Device || !*(unsigned char*) 0x633450 || d3_SceneRenderLock > 0) {
 		return 0;
 	}
@@ -140,8 +141,8 @@ char d3_DrawRotatedTextureQuad(
 	corners[3][1] = -halfHeight;
 
 	color = ((unsigned int) opacity << 24) | 0xffffff;
-	sine = sin(angle);
-	cosine = cos(angle);
+	sine = sin(angle_local);
+	cosine = cos(angle_local);
 
 	for (i = 0; i < 4; ++i) {
 		vertices[i].x = cosine * corners[i][0] - sine * corners[i][1] + centerX;

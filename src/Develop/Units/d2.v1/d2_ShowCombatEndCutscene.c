@@ -377,7 +377,7 @@ kind_done:;
 					}
 					sprintf(small, "%i %s$A", n, d2_ObjektNameTable[*(unsigned short*) entity * 2]);
 					strcat(text_buf, small);
-					if (cut_CombatActive == *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c)) {
+					if (*(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c) == cut_CombatActive) {
 						cm_SendSellObjekt(
 							rec->entity_id.s32,
 							*(int*) (aktuell + 2),

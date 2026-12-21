@@ -96,8 +96,7 @@ countcheck:
 		return 1;
 	}
 	max = 0;
-	cnt = d2_DependencyNodeCount;
-	for (i = 0; i < cnt; i++) {
+	for (i = 0; i < (d2_DependencyNodeCount); i++) {
 		v = d2_CalculateDependencyDepth(i);
 		((DEPENDENCY_DIAGRAM_NODE*) d2_DependencyDiagramNodes)[i].depth = v;
 		if (max <= (v & 0xffff)) {

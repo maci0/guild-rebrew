@@ -44,9 +44,9 @@ int gm_CalcWerbungSteps(int sourceId, int targetId)
 	int i;
 	int n;
 
-	f8 = 0.0f;
 	fc = 0.0f;
 	f10 = 0.0f;
+	f8 = 0.0f;
 	memset(buf, 0, sizeof buf);
 	buf[0] = 1;
 	p = gm_LookupEntityRecordById(sourceId);

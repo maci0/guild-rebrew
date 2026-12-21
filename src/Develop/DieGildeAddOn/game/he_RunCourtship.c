@@ -220,8 +220,8 @@ void he_RunCourtship(char* action_record)
 				io_FormatTextBuffer(zeile_buf, 0x1ceb, eltern_a->entity_index.u16, werber->entity_index.u16);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cee);
 				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cf2, zielperson->entity_index.u16);
-				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cef, ziel_ehepartner->entity_index.u16);
 				zwischen_person = eltern_a;
+				io_FormatTextBuffer(zeile_buf + strlen(zeile_buf), 0x1cef, ziel_ehepartner->entity_index.u16);
 			}
 			else {
 				io_FormatTextBuffer(zeile_buf, 0x1ceb, zielperson->entity_index.u16, werber->entity_index.u16);

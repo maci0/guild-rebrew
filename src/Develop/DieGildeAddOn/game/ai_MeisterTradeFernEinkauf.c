@@ -110,8 +110,7 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 	char log_message[0x400];
 	char* pPtr;
 
-	k = 0;
-	n = 0;
+	k = n = 0;
 	if (g_100b0e0 <= 0.0f || g_100b0f4 == 0) {
 		return 0;
 	}
@@ -216,8 +215,8 @@ int ai_MeisterTradeFernEinkauf(ENTITY_SLOT* meister, OBJECT_INSTANCE* warehouse)
 				}
 			}
 		}
-		currency_stock_totals[0] = 0;
 		currency_stock_totals[1] = 0;
+		currency_stock_totals[0] = 0;
 		n = 0;
 		currency_stock_totals[2] = 0;
 		currency_stock_totals[3] = 0;

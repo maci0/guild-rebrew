@@ -36,10 +36,12 @@ int gv_GetEntryIndexByKind(int, void*);
 int gv_SendSetGraveOwner(int*, char*, int, int);
 unsigned short gm_RandomMod(int);
 
+extern pos14_7f4c00 gm_CurrentYear;
 /* ADDRESS: GOLD 0x00544a90 */
 /* ADDRESS: GOLDDE 0x00544840 */
 void he_StepCourtshipAction(char* e)
 {
+	char* e_local = e;
 	char* fill_dst;
 	int fill_len;
 	ENTITY_SLOT* a;
@@ -55,40 +57,40 @@ void he_StepCourtshipAction(char* e)
 	char text[0x200];
 	char buf[0x200];
 
-	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_ac.s32);
-	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e)->f_b0);
-	if (((HE_ACTION_RECORD*) e)->action_state == -1 || ((HE_ACTION_RECORD*) e)->action_state == -2) {
+	a = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e_local)->f_ac.s32);
+	b = gm_LookupEntityRecordById(((HE_ACTION_RECORD*) e_local)->f_b0);
+	if (((HE_ACTION_RECORD*) e_local)->action_state == -1 || ((HE_ACTION_RECORD*) e_local)->action_state == -2) {
 		goto tail;
 	}
-	if ((e[0x78] & 4) != 0) {
+	if ((e_local[0x78] & 4) != 0) {
 		return;
 	}
 	if (a == 0 || b == 0 || a->gender.u8 == b->gender.u8) {
-		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+		*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+		gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+		((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(-1, e_local);
 		return;
 	}
-	if (((HE_ACTION_RECORD*) e)->pending_command_id != -1 &&
-		cm_GetCommandStatus(((HE_ACTION_RECORD*) e)->pending_command_id) == 0) {
+	if (((HE_ACTION_RECORD*) e_local)->pending_command_id != -1 &&
+		cm_GetCommandStatus(((HE_ACTION_RECORD*) e_local)->pending_command_id) == 0) {
 		return;
 	}
-	((HE_ACTION_RECORD*) e)->pending_command_id = -1;
-	switch (((HE_ACTION_RECORD*) e)->action_state) {
+	((HE_ACTION_RECORD*) e_local)->pending_command_id = -1;
+	switch (((HE_ACTION_RECORD*) e_local)->action_state) {
 	case 0:
-		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
+		v = gm_CanCourtEntity(((HE_ACTION_RECORD*) e_local)->f_ac.s32, ((HE_ACTION_RECORD*) e_local)->f_b0);
 		if (v == -0x405) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+			*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+			gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+			((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(-1, e_local);
 			io_FormatTextBuffer(text, 0x42f6, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
 		}
 		if (v == -0x406) {
-			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-			((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+			*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+			gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+			((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(-1, e_local);
 			io_FormatTextBuffer(text, 0x42f7, b->entity_index.u16);
 			he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, text, 1, 0x5f4, 0);
 			return;
@@ -116,17 +118,20 @@ void he_StepCourtshipAction(char* e)
 					}
 					he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 1, 0x5f4, 0);
 				}
-				*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+				*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
 				goto Lsend;
 			}
 			if (v == 1) {
-				e[0xb9] = gm_ComputeWerbungSteps(((HE_ACTION_RECORD*) e)->f_ac.s32, ((HE_ACTION_RECORD*) e)->f_b0);
-				e[0xb8] = e[0xb8] + 1;
+				e_local[0xb9] = gm_ComputeWerbungSteps(
+					((HE_ACTION_RECORD*) e_local)->f_ac.s32,
+					((HE_ACTION_RECORD*) e_local)->f_b0
+				);
+				e_local[0xb8] = e_local[0xb8] + 1;
 			}
-			if (e[0xb8] >= e[0xb9]) {
-				*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-				gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-				((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(1, e);
+			if (e_local[0xb8] >= e_local[0xb9]) {
+				*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+				gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+				((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(1, e_local);
 				return;
 			}
 			if (a->entity_state.u8 == 6) {
@@ -136,24 +141,24 @@ void he_StepCourtshipAction(char* e)
 					0x1cf4,
 					b->entity_index.u16,
 					0x5d,
-					(int) e[0xb9] - (int) e[0xb8],
+					(int) e_local[0xb9] - (int) e_local[0xb8],
 					0x5d
 				);
 				he_PostEntityMessage(a->entity_id.s32, a->entity_id.s32, line, 0, 0x5f4, 0);
 			}
 			else if (a->entity_state.u8 == 5) {
-				e[0xb8] = e[0xb8] + (char) gm_RandomMod(2) + 1;
+				e_local[0xb8] = e_local[0xb8] + (char) gm_RandomMod(2) + 1;
 			}
 			else if (gm_RandomMod(4) == 0) {
-				e[0xb8] = e[0xb8] + 1;
+				e_local[0xb8] = e_local[0xb8] + 1;
 			}
-			*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-			gm_AddTime((pos14_7f4c00*) (e + 0x52), 0x18, 0, 0);
-			((HE_ACTION_RECORD*) e)->f_56.u16 = 8;
-			e[0xba] = 1;
-			he_RollTripletEventScores(e, (unsigned char*) a, (unsigned char*) b);
-			((HE_ACTION_RECORD*) e)->pending_command_id = -1;
-			cm_SendSetHE(0, e);
+			*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+			gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0x18, 0, 0);
+			((HE_ACTION_RECORD*) e_local)->f_56.u16 = 8;
+			e_local[0xba] = 1;
+			he_RollTripletEventScores(e_local, (unsigned char*) a, (unsigned char*) b);
+			((HE_ACTION_RECORD*) e_local)->pending_command_id = -1;
+			cm_SendSetHE(0, e_local);
 			return;
 		}
 		if (a->entity_state.u8 != 6) {
@@ -189,16 +194,16 @@ void he_StepCourtshipAction(char* e)
 		cm_RequestChangeBits(b->entity_id.s32, 0x1c8, 4, 0x40000, 0);
 		cm_RequestChangeBits(a->entity_id.s32, 0x1c8, 4, 0x40000, 0);
 		cm_SendTraceEnd(str_werbung);
-		*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 1, 0);
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(5, e);
+		*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
+		gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 1, 0);
+		((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(5, e_local);
 		return;
 	case 2:
 	case 3:
 		return;
 	case 4:
-		gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-		((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+		gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+		((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(-1, e_local);
 		return;
 	case 5:
 		if ((a->spouse_entity_id == b->entity_id.s32) & (b->spouse_entity_id == a->entity_id.s32)) {
@@ -268,15 +273,15 @@ void he_StepCourtshipAction(char* e)
 #endif
 			((CM_CUTSCENE_PACKET_06*) msg)->f_34 = a->entity_id.s32;
 			((CM_CUTSCENE_PACKET_06*) msg)->f_38 = b->entity_id.s32;
-			msg_record->f_18 = gm_GameTime.a;
+			msg_record->f_18 = gm_CurrentYear.a;
 			msg[8] = 6;
 			msg[0x26] = 0xb2;
 			msg_record->f_14 = -1;
 			msg[0x30] = 2;
-			msg_record->f_24 = gm_GameTime.d;
+			msg_record->f_24 = gm_CurrentYear.d;
 			msg_record->f_c = *(int*) (gm_EntityIdField + gm_LocalPlayerSlot * 0x21c);
-			msg_record->f_1c.s32 = gm_GameTime.b;
-			msg_record->f_20 = gm_GameTime.c;
+			msg_record->f_1c.s32 = gm_CurrentYear.b;
+			msg_record->f_20 = gm_CurrentYear.c;
 			gm_AddTime((pos14_7f4c00*) (msg + 0x18), 2, 0, 0);
 			((CM_CUTSCENE_PACKET_06*) msg)->f_1e = 0;
 			if (msg_record->f_1c.u16 > 0x16) {
@@ -286,10 +291,10 @@ void he_StepCourtshipAction(char* e)
 			else if (msg_record->f_1c.u16 < 7) {
 				msg_record->f_1c.u16 = 0xb;
 			}
-			e[0xbb] = 1;
-			*(pos14_7f4c00*) (e + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
-			((HE_ACTION_RECORD*) e)->pending_command_id = -1;
-			cm_SendSetHE(4, e);
+			e_local[0xbb] = 1;
+			*(pos14_7f4c00*) (e_local + 0x52) = *(pos14_7f4c00*) (msg + 0x18);
+			((HE_ACTION_RECORD*) e_local)->pending_command_id = -1;
+			cm_SendSetHE(4, e_local);
 			cm_SendAllocCutscene(msg);
 			return;
 		}
@@ -318,7 +323,7 @@ void he_StepCourtshipAction(char* e)
 		return;
 	}
 tail:
-	if ((e[0x78] & 2) != 0) {
+	if ((e_local[0x78] & 2) != 0) {
 		if (b != 0 && (b->f_1c8.s32 & 0x40000) != 0) {
 			if (a != 0) {
 				goto tail_locked;
@@ -335,11 +340,11 @@ tail:
 		}
 	}
 tail_done:
-	he_FreeAction(e);
+	he_FreeAction(e_local);
 	return;
 Lneg:
-	*(pos14_7f4c00*) (e + 0x52) = gm_GameTime;
+	*(pos14_7f4c00*) (e_local + 0x52) = gm_CurrentYear;
 Lsend:
-	gm_AddTime((pos14_7f4c00*) (e + 0x52), 0, 2, 0);
-	((HE_ACTION_RECORD*) e)->pending_command_id = cm_SendSetHE(-1, e);
+	gm_AddTime((pos14_7f4c00*) (e_local + 0x52), 0, 2, 0);
+	((HE_ACTION_RECORD*) e_local)->pending_command_id = cm_SendSetHE(-1, e_local);
 }

@@ -21,8 +21,10 @@ int gm_HandleCourtshipCommand(int entity, int* command)
 	ENTITY_SLOT* s;
 	ENTITY_SLOT* p;
 	int r;
+	int _sr_c;
 
-	if (*command == 3 || *command == 1) {
+	_sr_c = (*command == 3 || *command == 1);
+	if (_sr_c) {
 		if (*(int*) (entity + 0x5c) != -1) {
 			s = gm_LookupEntityRecordById(*(int*) (entity + 0x5c));
 			if (s == 0) {

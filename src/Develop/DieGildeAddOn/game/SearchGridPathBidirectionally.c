@@ -107,8 +107,8 @@ unsigned short SearchGridPathBidirectionally(PathGrid* grid, int x, int y, int g
 	grid->nodes[goal & fail].flags = 9;
 	grid->nodes[goal & fail].f16 = (unsigned short) fail;
 	grid->nodes[goal & fail].f18 = (unsigned short) fail;
-	grid->nodes[goal & fail].parent = (unsigned short) fail;
 	d = g_678db8[kind];
+	grid->nodes[goal & fail].parent = (unsigned short) fail;
 	t = kind + kind * 2;
 	g_14cbc6c = (float) d;
 	d = g_678dd0[kind];

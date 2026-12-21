@@ -47,7 +47,7 @@ HE_ACTION* he_fn_Handlung(void)
 	target = he_HandlungFilterTarget;
 	for (;;) {
 		if (e->kind != 0) {
-			if ((kind != 0xff) && (e->kind != kind)) {
+			if ((kind != 0xff) && (kind != e->kind)) {
 				goto nomatch;
 			}
 			if (id != -1) {

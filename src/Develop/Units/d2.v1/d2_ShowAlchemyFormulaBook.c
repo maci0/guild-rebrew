@@ -146,8 +146,8 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	io_AppendText(str_dollar_C);
 	list = d2_CreateRadioGroup(0);
 	count = 0;
-	ids = items;
 	src = records + 3;
+	ids = items;
 	for (i = 6; i != 0; i--, src += 2) {
 		if (src[0] == 0) {
 			continue;

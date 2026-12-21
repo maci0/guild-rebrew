@@ -26,9 +26,9 @@ int evt_InitScriptEngine(void)
 	*(int*) evt_CommandEntryTable = 0;
 	strcpy(evt_OperatorText[25], " ");
 	strcpy(evt_OperatorText[28], ".");
+	strcpy(evt_OperatorText[4], "--");
 	strcpy(evt_OperatorText[5], "-");
 	strcpy(evt_OperatorText[3], "+");
-	strcpy(evt_OperatorText[4], "--");
 	strcpy(evt_OperatorText[2], "++");
 	strcpy(evt_OperatorText[1], "=");
 	strcpy(evt_OperatorText[0], "==");

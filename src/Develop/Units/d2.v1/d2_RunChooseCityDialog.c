@@ -215,8 +215,8 @@ int d2_RunChooseCityDialog(int unused, int network)
 	sel = city;
 	if (city != zero) {
 		pos[0] = *(float*) (city + 0x4c);
-		pos[1] = *(float*) (city + 0x50);
 		pos[2] = *(float*) (city + 0x54);
+		pos[1] = *(float*) (city + 0x50);
 		pos[3] = 0.0f;
 		dir[0] = 0.0f;
 		dir[1] = 0.0f;

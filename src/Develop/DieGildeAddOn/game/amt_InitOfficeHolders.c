@@ -80,10 +80,10 @@ int amt_InitOfficeHolders(void)
 	age_rank_credit_defaults[24] = 0x19;
 	age_rank_credit_defaults[25] = 0x1b;
 	age_rank_credit_defaults[26] = 0x1d;
+	m = 0;
 	age_rank_credit_defaults[27] = 0x20;
 	age_rank_credit_defaults[28] = 0x22;
 	age_rank_credit_defaults[29] = 0x25;
-	m = 0;
 	gm_RandomizeIntArray(4, &age_rank_credit_defaults[0]);
 	gm_RandomizeIntArray(4, &age_rank_credit_defaults[4]);
 	gm_RandomizeIntArray(4, &age_rank_credit_defaults[8]);

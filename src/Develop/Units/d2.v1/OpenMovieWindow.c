@@ -296,10 +296,12 @@ int OpenMovieWindow(char* name, void* hwnd, void* inst, int x, int y, int w, int
 			sprintf(msg, str_hwnd_ungueltig_filename_s_HWND_d, name, hwnd);
 		}
 	}
-	return result;
+	else {
+		return result;
 
-fail:
-	ReleaseVideoInterfaces(v);
-	FreeVideoListNode(v);
-	return 0;
+	fail:
+		ReleaseVideoInterfaces(v);
+		FreeVideoListNode(v);
+		return 0;
+	}
 }

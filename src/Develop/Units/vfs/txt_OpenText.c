@@ -75,10 +75,10 @@ int txt_OpenText(char* definitionPath, char* writeHeader)
 	indentation_limits[7] = 0x8c;
 	indentation_limits[8] = 0xa0;
 	indentation_limits[9] = 0xb4;
-	label_count = 0;
+	define_zahl = 0;
 	start_eintrag = 0;
 	block_comment_depth = 0;
-	define_zahl = 0;
+	label_count = 0;
 	entry_needs_semicolon = 0;
 	datei_zahl = 0;
 	txt_EntryCount = 0;
@@ -352,8 +352,8 @@ pass2_start:;
 					break;
 				case '"':
 					zeilen_pos++;
-					spalten_pos++;
 					cursor = strchr(line + zeilen_pos, '"');
+					spalten_pos++;
 					k = (cursor - (line + zeilen_pos));
 					if (k < 0) {
 						sprintf(msg, "Syntax error in file %s in line %i", datei_name, zeilen_nr);

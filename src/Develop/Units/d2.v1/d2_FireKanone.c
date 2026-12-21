@@ -177,10 +177,10 @@ int d2_FireKanone(Emitter* emitter, char* building)
 			o1,
 			o2
 		);
-		sel = 1;
+		ey = 50;
 		dx = 0;
 		dy = 0;
-		ey = 50;
+		sel = 1;
 	}
 	else if (emitter->mode == 1) {
 		px = dir1.x * 40.0f + emitter->pos.x;
@@ -243,7 +243,7 @@ int d2_FireKanone(Emitter* emitter, char* building)
 		pos0.y += dir3.y * (-3.0f);
 		pos0.y += py;
 		pos0.z = dir2.z * (-5.0f);
-		pos0.z += dir3.z * (-3.0f);
+		pos0.z = (dir3.z * (-3.0f)) + pos0.z;
 		pos0.z += pz;
 		d3_SpawnPhysicsParticle(&p2, &pos2, &emitter->dir1, speed, b, 7874.0f);
 		d3_SpawnPhysicsParticle(&p0, &pos0, &emitter->dir1, speed, b, 7874.0f);

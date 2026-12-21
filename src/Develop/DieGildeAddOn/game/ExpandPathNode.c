@@ -123,7 +123,7 @@ unsigned short ExpandPathNode(PathGrid* grid, unsigned short node)
 				x = (float) dist * ch_PathHeuristicScale;
 			}
 			q->parent = node;
-			score = x + ng;
+			score = (x + ng);
 			q->f = score;
 			q->g = ng;
 			q->h = x;

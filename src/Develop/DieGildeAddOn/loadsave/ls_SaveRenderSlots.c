@@ -21,129 +21,131 @@ int ls_SaveRenderSlots(int stream_handle)
 	if (vfs_fwrite((gm_CannonLastUpdateTime + 0x6), 4, 1, stream) <= 0) {
 		return 0;
 	}
-	if (vfs_fwrite((gm_CannonLastUpdateTime + 0xa), 4, 1, stream) <= 0) {
-		return 0;
+	else {
+		if (vfs_fwrite((gm_CannonLastUpdateTime + 0xa), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, stream) <= 0) {
+			return 0;
+		}
+		cannon_record_cursor = (int) &gm_ActiveCharacterCount - 0xb80;
+		do {
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x38), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x30), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x2c), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x28), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x24), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x20), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor - 0x10), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) cannon_record_cursor, 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x20), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x30), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x34), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x38), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x3c), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x44), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x48), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x58), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x68), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x88), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x98), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x9c), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xa0), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xa4), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xac), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xb0), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xc0), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xd0), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0xf0), 0x10, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x100), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x104), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x108), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x10c), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x114), 4, 1, stream) <= 0) {
+				return 0;
+			}
+			if (vfs_fwrite((void*) (cannon_record_cursor + 0x118), 0xc, 1, stream) <= 0) {
+				return 0;
+			}
+			cannon_record_cursor += 0x170;
+		} while (cannon_record_cursor < (int) &gm_ActiveCharacterCount);
+		return 1;
 	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[0]), 4, 1, stream) <= 0) {
-		return 0;
-	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[1]), 4, 1, stream) <= 0) {
-		return 0;
-	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[2]), 0xc, 1, stream) <= 0) {
-		return 0;
-	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[5]), 4, 1, stream) <= 0) {
-		return 0;
-	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[6]), 4, 1, stream) <= 0) {
-		return 0;
-	}
-	if (vfs_fwrite((void*) ((int) &d2_ActiveCannonUiState[7]), 4, 1, stream) <= 0) {
-		return 0;
-	}
-	cannon_record_cursor = (int) &gm_ActiveCharacterCount - 0xb80;
-	do {
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x38), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x30), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x2c), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x28), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x24), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x20), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor - 0x10), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) cannon_record_cursor, 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x20), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x30), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x34), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x38), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x3c), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x44), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x48), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x58), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x68), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x88), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x98), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x9c), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xa0), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xa4), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xac), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xb0), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xc0), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xd0), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0xf0), 0x10, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x100), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x104), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x108), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x10c), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x114), 4, 1, stream) <= 0) {
-			return 0;
-		}
-		if (vfs_fwrite((void*) (cannon_record_cursor + 0x118), 0xc, 1, stream) <= 0) {
-			return 0;
-		}
-		cannon_record_cursor += 0x170;
-	} while (cannon_record_cursor < (int) &gm_ActiveCharacterCount);
-	return 1;
 }

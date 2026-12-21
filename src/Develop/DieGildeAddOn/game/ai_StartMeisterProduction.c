@@ -104,8 +104,8 @@ void ai_StartMeisterProduction(Master47de* master)
 	int* fp;
 
 	bld = (Bld*) master;
-	found = 0;
 	prod = gm_QueryEntities(*(int*) (bld->x16c + 0x5d), 2, 6, 0, 0xff);
+	found = 0;
 	if (prod == found) {
 		return;
 	}
@@ -136,8 +136,8 @@ void ai_StartMeisterProduction(Master47de* master)
 			val = ai_ProductionGoodsPlans[i].flags | 8;
 			ai_ProductionGoodsPlans[i].flags = val;
 			ai_PlanGoodIngredients(bld, &ai_ProductionGoodsPlans[i]);
-			bld->id = ai_ProductionGoodsPlans[i].goods_id;
 			found = 1;
+			bld->id = ai_ProductionGoodsPlans[i].goods_id;
 			break;
 		}
 		bld->f1b4 = bld->f1b4 & 0xfffffeff;
@@ -182,7 +182,7 @@ void ai_StartMeisterProduction(Master47de* master)
 				}
 				rec = (PRODUCTION_GOODS_RECORD*) ((char*) ai_ProductionGoodsPlans + i * 0x58);
 				val = (int) ((Craft*) craft)->x1c;
-				if (val < ai_ProductionGoodsPlans[i].min_1) {
+				if (ai_ProductionGoodsPlans[i].min_1 > val) {
 					break;
 				}
 				val = (int) ((Craft*) craft)->x1d;
@@ -322,7 +322,7 @@ void ai_StartMeisterProduction(Master47de* master)
 done:
 	ai_RequestProductionGoods(craft);
 	ai_PlanResourceRestock(bld, craft);
-	if (0 < ai_ProductionGoodsCount) {
+	if (ai_ProductionGoodsCount > 0) {
 		for (i = 0; i < ai_ProductionGoodsCount; i++) {
 			if (ai_ProductionGoodsPlans[i].flags & 8) {
 				for (j = 0; j < 4; j++) {

@@ -40,9 +40,9 @@ CHARACTER_PORTRAIT_SPEC* gm_LookupPortraitSpec(unsigned int player)
 	name = (char*) (gm_EntitySlotTable + off + 0x1f4);
 	if (*name && (value = *(int*) (gm_EntitySlotTable + off + 0x18c)) != -1) {
 		i = (*(int*) 0x6f1bb0 + 1) % 8;
-		*(int*) 0x6f1bb0 = i;
 		src = name;
 		current = (CHARACTER_PORTRAIT_SPEC*) ((char*) (0x91ac44 + i * 0x44) - name);
+		*(int*) 0x6f1bb0 = i;
 		do {
 			((char*) current)[(unsigned int) src] = *src;
 		} while (*src++);

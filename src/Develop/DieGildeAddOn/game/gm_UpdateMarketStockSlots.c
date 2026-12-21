@@ -67,7 +67,10 @@ void gm_UpdateMarketStockSlots(int player)
 				i = 0;
 				if (ent != 0) {
 					p = s;
-					while (i < 0x55) {
+					while (1) {
+						if (i >= 0x55) {
+							break;
+						}
 						if (p->objekt_id != 0 && gm_QueryEntities(ent->children, 1, 0, p->objekt_id) != 0) {
 							p->active = 1;
 							o = (char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[p->objekt_id];

@@ -62,7 +62,6 @@ void d3_UpdateRain(Rain415710* self, float dt)
 	float d1;
 	float d2;
 	float wind_x;
-	float wind_z;
 	float hw;
 	float hh;
 	float half;
@@ -111,11 +110,11 @@ void d3_UpdateRain(Rain415710* self, float dt)
 		self->pz = cam_z;
 	}
 	wind_x = self->wind_x;
-	wind_z = self->wind_z;
+	d0 = self->wind_z;
 	m = (float*) (d3_ActiveCamera + 0x18c);
-	t[0] = wind_z * m[8] + wind_x * m[0] + m[4] * 0.0f;
-	t[1] = wind_x * m[1] + wind_z * m[9] + m[5] * 0.0f;
-	t[2] = wind_z * m[10] + wind_x * m[2] + m[6] * 0.0f;
+	t[0] = d0 * m[8] + wind_x * m[0] + m[4] * 0.0f;
+	t[1] = wind_x * m[1] + d0 * m[9] + m[5] * 0.0f;
+	t[2] = d0 * m[10] + wind_x * m[2] + m[6] * 0.0f;
 	u[0] = (m[8] + m[0]) * 0.0f - m[4] * 0.75f;
 	u[1] = (m[1] + m[9]) * 0.0f - m[5] * 0.75f;
 	u[2] = (m[2] + m[10]) * 0.0f - m[6] * 0.75f;

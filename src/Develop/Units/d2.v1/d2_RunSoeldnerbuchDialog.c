@@ -275,8 +275,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 
 	f.iterator = (int*) (fenster_zeiger + 0x22c);
 	f.anzahl = 0;
-	f.seite = 1;
 	i = 0;
+	f.seite = 1;
 	while (1) {
 		if (i >= (f.typ_datensatz[0x232] + f.typ_datensatz[0x231])) {
 			break;
@@ -577,9 +577,9 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		}
 
 		if (f.handle_b != -1 && f.handle_a != -1 && f.zeilen[f.handle_a].entity_record == 0) {
-			f.handle_a = -1;
-			f.handle_b = -1;
 			f.handle_c = -1;
+			f.handle_b = -1;
+			f.handle_a = -1;
 			f.handle_d = -1;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(*(int*) (f.fenster + 0x228 + i * 4), 2);

@@ -146,10 +146,10 @@ int main_InitGraphicsAndUi(int mode)
 		main_ScreenWidth = ((int*) 0x62d7b8)[selected_index * 2];
 		main_ScreenHeight = ((int*) 0x62d7b8)[selected_index * 2 + 1];
 	have_size:
-		d3_ViewportLeft_2 = 0;
+		d3_ViewportBottom_2 = main_ScreenHeight;
 		d3_ViewportTop_2 = 0;
 		d3_ViewportRight_2 = main_ScreenWidth - 0x6a;
-		d3_ViewportBottom_2 = main_ScreenHeight;
+		d3_ViewportLeft_2 = 0;
 		SystemParametersInfoA(0x30, 0, &work, 0);
 		width = work.right - work.left;
 		height = work.bottom - work.top;
@@ -233,8 +233,8 @@ int main_InitGraphicsAndUi(int mode)
 		*(int*) 0x5f8330 = width;
 		*(int*) 0x5f8334 = height;
 		*(char*) 0x5f8338 = selected;
-		sprintf(d2_FormsPath, "forms\\");
 		((void (*)(void)) 0x5d5d90)();
+		sprintf(d2_FormsPath, "forms\\");
 		sprintf(text, "gilde_add_on_%s.gfx", main_IniLanguage);
 		if (!d2_Open((int) main_GameWindow, main_ScreenWidth, main_ScreenHeight, str_project_game, text)) {
 			goto fail;

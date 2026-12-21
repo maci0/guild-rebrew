@@ -74,8 +74,8 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 							goto done;
 						}
 						scale = (float) (unsigned int) gm_GameTicks - (float) (unsigned int) action->f_ec;
-						speed = gm_GetGameSpeedSetting();
 						ret = 1;
+						speed = gm_GetGameSpeedSetting();
 						level = tp_ch_PathGrid;
 						action->f_ec = gm_GameTicks;
 						scale = ((float) (unsigned int) speed * 0.25f + 0.5f) * scale;

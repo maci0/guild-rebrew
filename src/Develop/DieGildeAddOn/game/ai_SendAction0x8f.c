@@ -59,11 +59,11 @@ void ai_SendAction0x8f(char* e)
 	}
 	*(int*) (s + 0x60) = r->entity_id.s32;
 #if defined(REBREW_GOLD)
-	p = (char*) 0x770b80;
+	p = ((char*) gm_EntitySlotTable);
 #elif defined(REBREW_GOLDDETL)
-	p = (char*) 0x79cd40;
+	p = gm_EntitySlotTable;
 #else
-	p = (char*) 0x7f4ca0;
+	p = gm_EntitySlotTable;
 #endif
 	do {
 		if ((int) (p + 0x17c) >= ((int) g_entity_base + 0x17c)) {

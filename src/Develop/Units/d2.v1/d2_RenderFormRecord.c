@@ -12,7 +12,6 @@ int d2_RenderFormRecord(void)
 	int b;
 	int c;
 	int d;
-	int i;
 	int j;
 	int w;
 	int h;
@@ -59,7 +58,7 @@ int d2_RenderFormRecord(void)
 	c = *(short*) (rec + 8) - *(int*) (rec + 0x398) - *(int*) (rec + 0x3a0);
 	d = *(short*) (rec + 0xa) - *(int*) (rec + 0x39c) - *(int*) (rec + 0x3a4);
 	if ((*(unsigned char*) (rec + 0xc) & 1) != 0 && *(int*) (rec + 0x270) == 2 && *(unsigned char*) 0x5fe71c != 1) {
-		if (*(int*) 0x9fe71c != 0 && surf == *(int*) 0x9fe720) {
+		if (*(int*) 0x9fe71c != 0 && *(int*) 0x9fe720 == surf) {
 			((void(__cdecl*)(int)) 0x407d20)(*(int*) 0x9fe720);
 			((void(__cdecl*)(int, int, int, int, float, float, int)) 0x44e410)(
 				*(int*) 0x9fe71c,
@@ -164,11 +163,11 @@ int d2_RenderFormRecord(void)
 				a = *(short*) (rec + 6) - *(int*) (rec + 0x248) % *(short*) ((char*) p + 0x52) -
 					*(short*) ((char*) p + 0x52);
 			}
-			for (i = 0; (float) i < (float) (*(short*) (rec + 0xa) / *(short*) ((char*) p + 0x52)) + 1.5f; i++) {
+			for (d = 0; (float) d < (float) (*(short*) (rec + 0xa) / *(short*) ((char*) p + 0x52)) + 1.5f; d++) {
 				for (j = 0; (float) j < (float) (*(short*) (rec + 8) / *(short*) ((char*) p + 0x50)) + 1.5f; j++) {
 					((void(__cdecl*)(int, int, int, int, int)) 0x40b330)(
 						*(short*) (rec + 4) + w + j * *(short*) ((char*) p + 0x50),
-						*(short*) (rec + 6) + h + i * *(short*) ((char*) p + 0x52),
+						*(short*) (rec + 6) + h + d * *(short*) ((char*) p + 0x52),
 						surf,
 						(int) tex,
 						0
@@ -197,9 +196,9 @@ int d2_RenderFormRecord(void)
 		else {
 			b = *(short*) (rec + 4) - *(int*) (rec + 0x258) % h - h;
 		}
-		i = *(short*) (rec + 0xa) / w + 2;
+		d = *(short*) (rec + 0xa) / w + 2;
 		j = *(short*) (rec + 8) / h + 2;
-		while (i > 0) {
+		while (d > 0) {
 			t = j;
 			while (t > 0) {
 				((
@@ -209,7 +208,7 @@ int d2_RenderFormRecord(void)
 				t--;
 			}
 			a += w;
-			i--;
+			d--;
 		}
 		((void(__cdecl*)(int, int, int, int, int)) 0x408910)(0, 0, *(short*) 0xa03fb0, *(short*) 0xa03fb2, surf);
 	}

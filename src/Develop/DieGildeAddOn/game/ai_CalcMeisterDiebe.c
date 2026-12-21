@@ -186,7 +186,7 @@ common:
 			}
 		}
 	}
-	if (meister->home_building.s32 == ai_MeisterDebugState.owner) {
+	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 		ai_MeisterHelperCount = treffer;
 		if (meister->ai_target_entity_id != -1) {
 			ai_MeisterAssignedEntityId = gm_SearchTable67(meister->ai_target_entity_id);
@@ -612,7 +612,7 @@ L1e81:
 	}
 	ressourcen_zahl = MIN(treffer, gm_RandomMod(3) + 1);
 	i = 0;
-	if (ressourcen_zahl > 0) {
+	if (ressourcen_zahl >= 1) {
 		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
 		do {
 			if ((int) p >= (int) g_entity_base + 0x165) {

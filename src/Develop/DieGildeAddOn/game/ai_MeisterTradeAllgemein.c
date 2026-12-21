@@ -244,7 +244,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 					}
 					if ((preis_faktor = eval_ObjektPreis2Credits(lauf->id, 100) /
 										gm_GetSeasonPrice(lauf->id, gm_ActiveTownIndex)) < flt_1_0 &&
-						preis_faktor <= gm_RandomFloat01() * flt_1_25) {
+						gm_RandomFloat01() * flt_1_25 >= preis_faktor) {
 						lauf->qty44 = lauf->qty3c;
 						if (((char*) besitzer) == *(char**) TRADE_MARKET) {
 							sprintf(
@@ -336,7 +336,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 						zwischen = 5;
 					}
 					lauf->qty44 = zwischen;
-					if (zwischen < price) {
+					if (zwischen <= (price) -1) {
 						price = zwischen;
 					}
 					lauf->qty44 = price;
@@ -660,7 +660,7 @@ int ai_MeisterTradeAllgemein(ENTITY_SLOT* besitzer, char* anfrage)
 
 				for (j = 0; !found && j < *(int*) PRODUCTION_GOODS_COUNT_ADDR;
 					 j++, lauf = (Town*) ((char*) lauf + 0x58)) {
-					if (lauf->id == id) {
+					if (id == lauf->id) {
 						found = 1;
 					}
 				}

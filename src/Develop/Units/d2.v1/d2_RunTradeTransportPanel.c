@@ -1291,11 +1291,11 @@ l_5bc3fa:
 		if (e->entity_ptr == 0 || e->entity_control_id != d2_CurrentElementId) {
 			continue;
 		}
-		if (!((*(char*) (e->entity_ptr + 0x20) & 1) != 0)) {
-			e->is_selected = (e->is_selected == 0) ? 1 : 0;
+		if ((*(char*) (e->entity_ptr + 0x20) & 1) != 0) {
+			d2_ShowStatusBanner(*(char**) 0x143a580);
 		}
 		else {
-			d2_ShowStatusBanner(*(char**) 0x143a580);
+			e->is_selected = (e->is_selected == 0) ? 1 : 0;
 		}
 	}
 	goto l_5bc1d3;
@@ -1639,7 +1639,7 @@ l_5bcd9a:
 	l_5bcf9f:
 		/* 0x5bcf9f: the row record of the transport dialog */
 		f.current_element_id = d2_CurrentElementId;
-		if (f.current_element_id == f.destination_button_id) {
+		if (f.destination_button_id == f.current_element_id) {
 			memset(f.dialog_workspace, 0, 0x50);
 			*(int*) (f.dialog_workspace + 4) = 0x400;
 			*(int*) (f.dialog_workspace + 0x10) = 0;

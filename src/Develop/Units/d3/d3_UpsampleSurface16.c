@@ -108,15 +108,15 @@ L_65:
 			drb = db - bb;
 			rb = 0;
 			drg = dg - bg;
-			drr = dr - br;
+			lb = 0;
 			rg = 0;
 			rr = 0;
-			dlb = cb - ab;
-			lb = 0;
+			drr = dr - br;
+			dlr = cr - ar;
 			dlg = cg - ag;
 			lg = 0;
 			lr = 0;
-			dlr = cr - ar;
+			dlb = cb - ab;
 		L_330:
 			if (y >= height) {
 				goto L_503;
@@ -136,8 +136,8 @@ L_65:
 				if (width > 0) {
 					xb = 0;
 					xg = 0;
-					xr = 0;
 					output += first_x;
+					xr = 0;
 				L_400:
 					*output++ = (unsigned short) (((left_b + xb / width) << bs) | ((left_g + xg / width) << gs) |
 												  ((left_r + xr / width) << rs));
