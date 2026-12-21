@@ -676687,33 +676687,34 @@ file = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
 symbol = "_d3_ComputeObjectFootprintCorners"
 name = "d3_ComputeObjectFootprintCorners"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 65.243902
+updated_by = "blocker"
+updated_at = "2026-12-21T11:07:27+00:00"
+status = "NEAR_MATCHING"
+blocker = "504/504 bytes; only x87 fmul operand order differs: native loads the vertex first in loop 1's x term ([esi] * [edi+0xc]) and keeps y before z in loop 2, ours swaps them. Source term order, parenthesization, matrix-index spellings ((float*)e)[3] and (float(*)[4]), reversed comparison and local declaration order all leave MSVC's operand order unchanged. rebrew-sr's M79 (copy height_limit to a local) fixes part of it but invents a local, so not kept."
+similarity = 96.428571
+blocker_delta = 12
 
 ["GOLDTL.0x00413480".verification]
-source_hash = "1736fddab4788314c317ed7c42a8330a88c2d4a4e899941eadf8fbedab9b0212"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "b4f968f722f6f25292bee1eafcd6d7ed57239a8cd62f0f574df93a9f0ec55b60"
 reference_size = "504"
-headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x413480"
 context_hash = ""
 defines = "(none)"
-input_hash = "905f0baf67daa4aec86cb98030dc9760a5e5be9fc5662535a219ddc60c0b6441"
-aligned_pairs = 107
+input_hash = "7cccff8d8033fa37f8ac35f372cbd118acee1b7bc4dff091adeca87dd3f69340"
+aligned_pairs = 162
 target_instructions = 168
-candidate_instructions = 160
-hunks = 27
-similarity = 65.243902
-status = "SIZE_MISMATCH"
+candidate_instructions = 168
+hunks = 4
+similarity = 96.428571
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:44:04+00:00"
+measured_at = "2026-12-21T11:07:05+00:00"
 
 [["GOLDTL.0x00413480".status_history]]
 old_status = "STUB"
@@ -676721,6 +676722,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T20:37:37.604020+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x00413480".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:07:05.692340+00:00"
+updated_by = "test"
 ["GOLDTL.0x00495690"]
 size = 497
 file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
@@ -800257,26 +800263,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00411d10".verification]
-source_hash = "935f3bf28169b2ed877335d9ce77aa95096ed4ef45d363f7a5c6e408d8e4a6ec"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "fcf0864be10668272e5813fb8b4815b7aced2846e388b00341290ef943014529"
 reference_size = "406"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x411d10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dea00ca393e4e3e757f1b291ca9fa18d36b47ddf4dbb657039986171ee769c2b"
+input_hash = "8c1f70e6a129ded33a4801bb6b2a6fd8cbf4d58981d28cd1b492ecec471b079a"
 aligned_pairs = 143
 target_instructions = 143
 candidate_instructions = 143
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:07:09+00:00"
 
 [["GOLD.0x00411d10".binding_history]]
 action = "retire"
@@ -1096192,33 +1096198,40 @@ name = "d3_ComputeObjectFootprintCorners"
 kind = "FUNCTION"
 symbol = "_d3_ComputeObjectFootprintCorners"
 size = 504
-status = "SIZE_MISMATCH"
-similarity = 65.030674
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+status = "NEAR_MATCHING"
+similarity = 96.428571
+updated_by = "blocker"
+updated_at = "2026-12-21T11:07:32+00:00"
+blocker = "504/504 bytes; only x87 fmul operand order differs: native loads the vertex first in loop 1's x term ([esi] * [edi+0xc]) and keeps y before z in loop 2, ours swaps them. Source term order, parenthesization, matrix-index spellings ((float*)e)[3] and (float(*)[4]), reversed comparison and local declaration order all leave MSVC's operand order unchanged. rebrew-sr's M79 (copy height_limit to a local) fixes part of it but invents a local, so not kept."
+blocker_delta = 12
 
 ["GOLDDETL.0x00411a30".verification]
-source_hash = "935f3bf28169b2ed877335d9ce77aa95096ed4ef45d363f7a5c6e408d8e4a6ec"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "d6f952b83852d98756349d6a6d601f2e5387db11807f5298efdf14e103ab66a8"
 reference_size = "504"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x411a30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "364e524e5e2c34ce386c9459bc64ac0a6468861a01349f6474e847e4805f36d0"
-aligned_pairs = 106
+input_hash = "35d657e9d722c59dd25234bcd713564db39fc8862c78ab5203ff6cb54ddf4ca7"
+aligned_pairs = 162
 target_instructions = 168
-candidate_instructions = 158
-hunks = 28
-similarity = 65.030674
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+candidate_instructions = 168
+hunks = 4
+similarity = 96.428571
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T11:07:16+00:00"
 
+[["GOLDDETL.0x00411a30".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:07:16.626853+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00412f10"]
 file = "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c"
 name = "d3_ComputeObjectWorldBounds"
@@ -1287188,26 +1287201,26 @@ updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x00411d10".verification]
-source_hash = "7d3c0e99c2f11e9c081ef04a2a11bdc2680d0f4014ea980051e20f8db218a638"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "c420c06c584ddeb33955e8a4ed9f0de09110f25cad8cd8ab379987872a8d4ffb"
 reference_size = "406"
-headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x411d10"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "faf2ef9207054f6c4687c6d11772b45846bf3e5c659b34bd8c88039c8ee58eab"
+input_hash = "13ddc3378c1144cce9977632c057238b03330e3a32b05e0627bae0c7e364ff1c"
 aligned_pairs = 143
 target_instructions = 143
 candidate_instructions = 143
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-21T09:10:34+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:07:13+00:00"
 
 ["GOLDDE.0x00413150"]
 file = "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c"
