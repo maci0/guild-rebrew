@@ -179,7 +179,6 @@ L2:
 	fl.b[1] |= 0x14;
 	fl.b[8] |= 2;
 	fl.b[1] |= 8;
-	cnt = 1;
 	stepTicks = duration / count;
 	frames[0].rot[0] = 0.0f;
 	frames[0].rot[1] = 0.0f;
@@ -188,18 +187,19 @@ L2:
 	frames[0].pos[1] = 0.0f;
 	frames[0].pos[2] = 0.0f;
 	frames[0].type = stepTicks;
+	cnt = 1;
 	for (i = 0; i < count; i++) {
 		waypoint = list[i];
 		if (waypoint != 0) {
 			d3_TransformPoint(waypoint, (float*) ((char*) waypoint + 0x4c), frames[i + 1].pos);
+			frames[i].type = stepTicks;
+			cnt++;
 			frames[i + 1].rot[0] -= *(float*) ((char*) obj + 0x84);
 			frames[i + 1].rot[1] -= *(float*) ((char*) obj + 0x88);
 			frames[i + 1].rot[2] -= *(float*) ((char*) obj + 0x8c);
 			frames[i + 1].pos[0] -= *(float*) ((char*) obj + 0x4c);
 			frames[i + 1].pos[1] -= *(float*) ((char*) obj + 0x50);
 			frames[i + 1].pos[2] -= *(float*) ((char*) obj + 0x54);
-			frames[i].type = stepTicks;
-			cnt++;
 		}
 	}
 	frames[cnt].type = 0;
