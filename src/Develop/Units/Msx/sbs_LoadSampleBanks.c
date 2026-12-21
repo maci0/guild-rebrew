@@ -73,8 +73,7 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 	}
 	/* clang-format on */
 #endif
-	if (fscanf(list_file, "%s", sbs_BankManager) == -1)
-	{
+	if (fscanf(list_file, "%s", sbs_BankManager) == -1) {
 		result = -1;
 		goto after_banks;
 	}
@@ -103,14 +102,14 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 			*(void**) (sbs_BankManager + 0x38) = new_record;
 		}
 		last_sample = new_record;
-		if (new_record == 0) {
+		if (last_sample == 0) {
 			result = -1;
 			goto done;
 		}
 		zero_byte_count = 0x108;
 #ifdef NOASM
 		{
-			char* fill_dst_ = (char*) (new_record);
+			char* fill_dst_ = (char*) (last_sample);
 			int fill_len_ = (int) (zero_byte_count);
 
 			while (fill_len_-- > 0) {
@@ -127,7 +126,7 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		 * (docs/handwritten-asm.md). */
 		/* clang-format off */
 		__asm {
-			mov edi, new_record      ; edi = destination
+			mov edi, last_sample     ; edi = destination
 			mov ebx, zero_byte_count ; ebx = byte count
 			xor eax, eax             ; fill value 0
 			lea ecx, [edi+edi*2]     ; ecx = 3 * destination
@@ -145,18 +144,18 @@ int sbs_LoadSampleBanks(char* sampleListPath, char* languageSuffix)
 		}
 		/* clang-format on */
 #endif
-		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0; token_cursor = strstr(token_cursor + 1, "~"))
-		{
+		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
+			 token_cursor = strstr(token_cursor + 1, "~")) {
 			*token_cursor = 0x20;
 		}
-		strncpy(new_record, token_buffer, 0x100);
+		strncpy(last_sample, token_buffer, 0x100);
 		token_cursor = strstr(token_buffer, "%lang");
 		if (token_cursor != 0) {
 			*token_cursor = 0;
 			strcat(token_buffer, languageSuffix);
-			strcat(token_buffer, (char*) new_record + (token_cursor - token_buffer) + 5);
+			strcat(token_buffer, (char*) last_sample + (token_cursor - token_buffer) + 5);
 		}
-		*(int*) ((char*) new_record + 0x100) = sbs_GetFileSize(token_buffer);
+		*(int*) ((char*) last_sample + 0x100) = sbs_GetFileSize(token_buffer);
 	}
 after_banks:
 	if (result != 0) {
@@ -222,8 +221,8 @@ after_banks:
 		}
 		/* clang-format on */
 #endif
-		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0; token_cursor = strstr(token_cursor + 1, "~"))
-		{
+		for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
+			 token_cursor = strstr(token_cursor + 1, "~")) {
 			*token_cursor = 0x20;
 		}
 		strncpy(sample_set, token_buffer, 0x32);
@@ -238,18 +237,19 @@ after_banks:
 			new_record = m_alloc(0x108, "sbs_Load");
 			if (last_sample != 0) {
 				*(void**) ((char*) last_sample + 0x104) = new_record;
-			} else {
+			}
+			else {
 				*(void**) ((char*) sample_set + 0x38) = new_record;
 			}
 			last_sample = new_record;
-			if (new_record == 0) {
+			if (last_sample == 0) {
 				result = -1;
 				goto done;
 			}
 			zero_byte_count = 0x108;
 #ifdef NOASM
 			{
-				char* fill_dst_ = (char*) (new_record);
+				char* fill_dst_ = (char*) (last_sample);
 				int fill_len_ = (int) (zero_byte_count);
 
 				while (fill_len_-- > 0) {
@@ -266,7 +266,7 @@ after_banks:
 			 * spelling emits this sequence (docs/handwritten-asm.md). */
 			/* clang-format off */
 			__asm {
-				mov edi, new_record      ; edi = destination
+				mov edi, last_sample     ; edi = destination
 				mov ebx, zero_byte_count ; ebx = byte count
 				xor eax, eax             ; fill value 0
 				lea ecx, [edi+edi*2]     ; ecx = 3 * destination
@@ -285,21 +285,20 @@ after_banks:
 			/* clang-format on */
 #endif
 			for (token_cursor = strstr(token_buffer, "~"); token_cursor != 0;
-				 token_cursor = strstr(token_cursor + 1, "~"))
-			{
+				 token_cursor = strstr(token_cursor + 1, "~")) {
 				*token_cursor = 0x20;
 			}
-			strncpy(new_record, token_buffer, 0x100);
+			strncpy(last_sample, token_buffer, 0x100);
 			token_cursor = strstr(token_buffer, "%lang");
 			if (token_cursor != 0) {
 				*token_cursor = 0;
 				strcat(token_buffer, languageSuffix);
-				strcat(token_buffer, (char*) new_record + (token_cursor - token_buffer) + 5);
+				strcat(token_buffer, (char*) last_sample + (token_cursor - token_buffer) + 5);
 			}
-			*(int*) ((char*) new_record + 0x100) = sbs_GetFileSize(token_buffer);
-			if (*(int*) ((char*) new_record + 0x100) != 0) {
-				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) new_record + 0x100);
-				*(int*) ((char*) sample_set + 0x34) += *(int*) ((char*) new_record + 0x100);
+			*(int*) ((char*) last_sample + 0x100) = sbs_GetFileSize(token_buffer);
+			if (*(int*) ((char*) last_sample + 0x100) != 0) {
+				*(int*) (sbs_BankManager + 0x34) += *(int*) ((char*) last_sample + 0x100);
+				*(int*) ((char*) sample_set + 0x34) += *(int*) ((char*) last_sample + 0x100);
 			}
 		}
 		last_set = sample_set;

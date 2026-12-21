@@ -52,8 +52,7 @@ unsigned int ai_StartZunftPreismanipulation(
 	int off;
 	int i;
 	int kind;
-	int bit_lo;
-	int bit_hi;
+	unsigned __int64 bits;
 	int k;
 	int best;
 	int tie;
@@ -189,16 +188,15 @@ unsigned int ai_StartZunftPreismanipulation(
 		if (*(unsigned short*) (ent + 0x27) == 0xffff) {
 			continue;
 		}
-		bit_lo = 0;
 		rec = &((GebProt_49f6d0*) lpGebaeudePROT)[ent[0]];
-		bit_hi = 0;
+		bits = 0;
 		if (rec->type > 0x1f) {
-			bit_hi = 1 << (rec->type - 0x20);
+			bits = (unsigned __int64) (1u << (rec->type - 0x20)) << 32;
 		}
 		else {
-			bit_lo = 1 << rec->type;
+			bits = 1u << rec->type;
 		}
-		if ((bit_lo & 0x744180) == 0 && (bit_hi & 0) == 0) {
+		if (((unsigned int) bits & 0x744180) == 0 && ((unsigned int) (bits >> 32) & 0) == 0) {
 			continue;
 		}
 		kind = gm_MapBuildingCatToGuildSlot(rec->type);

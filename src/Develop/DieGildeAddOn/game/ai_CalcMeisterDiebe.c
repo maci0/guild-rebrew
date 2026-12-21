@@ -75,13 +75,6 @@ typedef struct Master47de Master47de;
 
 extern char gm_SlotTableKindView[];
 extern unsigned char g_entity_base[];
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x470360: paired native operands (D18) */
-#define ADDR_7F4E05 0x79cea5
-#define ADDR_85A205 0x8022a5
-#else
-#define ADDR_7F4E05 0x7f4e05
-#define ADDR_85A205 0x85a205
-#endif
 /* ADDRESS: GOLDTL 0x004813b0 */
 /* ADDRESS: GOLDDETL 0x00470360 */
 /* ADDRESS: GOLDDE 0x00481ef0 */
@@ -138,22 +131,24 @@ void ai_CalcMeisterDiebe(Master47de* master)
 	ai_CollectGoodsResources((int) meister, (int) objekt_handle);
 	ai_PlanMeisterSupplies((int) meister, (int) objekt_handle, *(int*) (meister->home_building.s32 + 0x39));
 	ai_ArmMeisterWorkers((int) meister, (int) objekt_handle);
-	if (ai_MeisterDebugState.owner == meister->home_building.s32 && ai_TrackedGoodPlanCount < 4) {
+	if (ai_MeisterDebugState.owner == meister->home_building.s32) {
 		j = 0;
-		ressourcen_zahl = ai_ResourceRequestCount;
-		ressourcen_zeiger = (unsigned char*) ai_ResourceRequests;
-		do {
-			if (j >= ressourcen_zahl) {
-				break;
-			}
-			{
-				unsigned char* src = ressourcen_zeiger;
-				ressourcen_zeiger = ressourcen_zeiger + 0x40;
-				memcpy(&ai_TrackedGoodPlanEntries[ai_TrackedGoodPlanCount * 0x40], src, 0x40);
-			}
-			ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
-			j = j + 1;
-		} while (ai_TrackedGoodPlanCount < 4);
+		if (ai_TrackedGoodPlanCount < 4) {
+			ressourcen_zahl = ai_ResourceRequestCount;
+			ressourcen_zeiger = (unsigned char*) ai_ResourceRequests;
+			do {
+				if (j >= ressourcen_zahl) {
+					break;
+				}
+				{
+					unsigned char* src = ressourcen_zeiger;
+					ressourcen_zeiger = ressourcen_zeiger + 0x40;
+					memcpy(&ai_TrackedGoodPlanEntries[ai_TrackedGoodPlanCount * 0x40], src, 0x40);
+				}
+				ai_TrackedGoodPlanCount = ai_TrackedGoodPlanCount + 1;
+				j = j + 1;
+			} while (ai_TrackedGoodPlanCount < 4);
+		}
 	}
 	ai_MeisterCollectTrans((int) meister);
 	ai_MeisterTrade((int) meister, lager_handle);
@@ -177,19 +172,18 @@ common:
 	summe = 0;
 	treffer = 0;
 	{
-		int ea = ((int) gm_EntitySlotTable);
-		while (ea < ((int) g_entity_base)) {
-			ressourcen_zeiger = (unsigned char*) ea;
+		for (i = 0; i < 0x300; i++) {
+			ressourcen_zeiger = (unsigned char*) gm_EntitySlotTable + i * sizeof(ENTITY_RECORD);
 			if (ressourcen_zeiger[8] > 0 && *(unsigned short*) ressourcen_zeiger != 0xffff &&
 				ressourcen_zeiger[2] != 0x0a && *(int*) (ressourcen_zeiger + 0x16c) == meister->home_building.s32 &&
-				ressourcen_zeiger[0x165] != 0 && (objekt_ent = *(unsigned char**) (ressourcen_zeiger + 0x184)) != 0 &&
-				*(int*) (objekt_ent + 0x2c) == *(int*) (*(int*) (ressourcen_zeiger + 0x16c) + 1)) {
+				ressourcen_zeiger[0x165] != 0 && *(unsigned char**) (ressourcen_zeiger + 0x184) != 0 &&
+				*(int*) (*(unsigned char**) (ressourcen_zeiger + 0x184) + 0x2c) ==
+					*(int*) (*(int*) (ressourcen_zeiger + 0x16c) + 1)) {
 				summe = summe + 1;
 				if (*(int*) (ressourcen_zeiger + 0x17c) == 0) {
 					treffer = treffer + 1;
 				}
 			}
-			ea = ea + sizeof(ENTITY_RECORD);
 		}
 	}
 	if (meister->home_building.s32 == ai_MeisterDebugState.owner) {
@@ -289,7 +283,7 @@ L176c:
 				qa = pa;
 				for (b = 8; b != 0; b--) {
 					float f = (float) *(unsigned short*) (qa - 2) * 0.125f + (float) *(unsigned short*) qa;
-					if (!(f < max_faktor)) {
+					if (!(max_faktor > f)) {
 						max_faktor = f;
 					}
 					qa = qa + 0xc0;
@@ -414,8 +408,11 @@ L176c:
 	}
 	i = 0;
 	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) ADDR_7F4E05;
-		while ((int) p < ADDR_85A205) {
+		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
+		do {
+			if ((int) p >= (int) g_entity_base + 0x165) {
+				break;
+			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
@@ -423,10 +420,7 @@ L176c:
 				i = i + 1;
 			}
 			p = p + 0x21c;
-			if (i >= ressourcen_zahl) {
-				break;
-			}
-		}
+		} while (i < ressourcen_zahl);
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
@@ -492,8 +486,11 @@ Lcae:
 	}
 	i = 0;
 	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) ADDR_7F4E05;
-		while ((int) p < ADDR_85A205) {
+		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
+		do {
+			if ((int) p >= (int) g_entity_base + 0x165) {
+				break;
+			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
@@ -501,10 +498,7 @@ Lcae:
 				i = i + 1;
 			}
 			p = p + 0x21c;
-			if (i >= ressourcen_zahl) {
-				break;
-			}
-		}
+		} while (i < ressourcen_zahl);
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
@@ -619,8 +613,11 @@ L1e81:
 	ressourcen_zahl = MIN(treffer, gm_RandomMod(3) + 1);
 	i = 0;
 	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) ADDR_7F4E05;
-		while ((int) p < ADDR_85A205) {
+		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
+		do {
+			if ((int) p >= (int) g_entity_base + 0x165) {
+				break;
+			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
@@ -628,10 +625,7 @@ L1e81:
 				i = i + 1;
 			}
 			p = p + 0x21c;
-			if (i >= ressourcen_zahl) {
-				break;
-			}
-		}
+		} while (i < ressourcen_zahl);
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
@@ -667,8 +661,11 @@ L2267:
 	}
 	i = 0;
 	if (ressourcen_zahl > 0) {
-		unsigned char* p = (unsigned char*) ADDR_7F4E05;
-		while ((int) p < ADDR_85A205) {
+		unsigned char* p = (unsigned char*) gm_EntitySlotTable + 0x165;
+		do {
+			if ((int) p >= (int) g_entity_base + 0x165) {
+				break;
+			}
 			if (*(unsigned short*) (p - 0x165) != 0xffff && *(int*) (p + 7) == meister->home_building.s32 && *p != 0 &&
 				*(int*) (p + 0x17) == 0 && *(int*) (p + 0x1f) != 0 &&
 				*(int*) (*(int*) (p + 0x1f) + 0x2c) == *(int*) (*(int*) (p + 7) + 1)) {
@@ -676,10 +673,7 @@ L2267:
 				i = i + 1;
 			}
 			p = p + 0x21c;
-			if (i >= ressourcen_zahl) {
-				break;
-			}
-		}
+		} while (i < ressourcen_zahl);
 	}
 	if (i < 8) {
 		for (; i < 8; i++) {
