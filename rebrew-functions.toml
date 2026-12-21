@@ -701996,11 +701996,12 @@ file = "src/Develop/Units/d2.v1/d2_RenderFormToTextures.c"
 symbol = "_d2_RenderFormToTextures"
 name = "d2_RenderFormToTextures"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:10+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1433 vs 1440 B, aligned 91.8; the first 205 instructions match. At the text-widget case (5/8) the candidate hoists lea ebp,[esi+0x8c] and reuses it for the payload byte test and the d2_DrawWordWrappedText text argument, because base (frame +0x1c) lands in edi and ebp is free; native keeps base in ebp, tests mov al,[esi+0x8c] directly and computes lea edi,[esi+0x8c] at the call, so tflags |= 8 uses eax (or al,8) instead of edx. Byte-identical for: no txt local, ((char*) obj)[0x8c], (char) value_08c, *(char*) &value_08c, tflags |= 8. Gold/GoldDE bodies are still stubs (0/1605)."
 similarity = 90.727816
+blocker_delta = 7
 
 ["GOLDTL.0x00471490".verification]
 source_hash = "dc3f3874c67cfe1fbde510d9bb201900926ff89a78d750f0f6a8d0cf8659dbd9"
@@ -705685,34 +705686,34 @@ file = "src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c"
 symbol = "_d2_DispatchDebugHotkey"
 name = "d2_DispatchDebugHotkey"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-21T11:54:12+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 87.229862
+similarity = 87.905604
 moved_from = "src/Develop/Units/m_alloc/d2_DispatchDebugHotkey.c"
 
 ["GOLDTL.0x00535ec0".verification]
-source_hash = "70d44139f4196bf22b029b4ae73fe77a9415d154510ef4e94f31b269e990924e"
+source_hash = "3fcb2c83f6257a42c0cd2d8bfd26e7fe7ec671f5df9a1f336b10cafddf697354"
 reference_hash = "eb4e119d4cadba22ce0bed86691a645f5f9961a6f4f79e3cf76f7c355ebbda61"
 reference_size = "1808"
-headers_hash = "f633dd993ad0019f0e7b0b06cc1723ceda326006cdd6ffb206f1b65ee8bd68c4"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+headers_hash = "06987ff0618b015edaefeaeca21b7deed9ccabe148710ff9db4f06ae4cafc096"
+compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x535ec0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7967c1ff9df447c03a151476535887fd35bb6fef7a7b628d9b8b67f671c83fe8"
-aligned_pairs = 444
+input_hash = "3f1ff337a767c6bccc71668e1cf78a08c04d88eaa3b4be90a3471bec19a3d7cf"
+aligned_pairs = 447
 target_instructions = 510
-candidate_instructions = 508
-hunks = 22
-similarity = 87.229862
-status = "SIZE_MISMATCH"
+candidate_instructions = 507
+hunks = 17
+similarity = 87.905604
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:45:29+00:00"
+measured_at = "2026-12-21T11:54:12+00:00"
 
 [["GOLDTL.0x00535ec0".status_history]]
 old_status = "STUB"
@@ -705720,6 +705721,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T21:45:04.263439+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x00535ec0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:54:12.715134+00:00"
+updated_by = "test"
 ["GOLDTL.0x0043ef20"]
 size = 1814
 file = "src/Develop/Units/d3/d3_UpdateFloorLighting.c"

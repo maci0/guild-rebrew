@@ -47,9 +47,7 @@ void d2_DispatchDebugHotkey(void)
 	switch (io_LastKeyScancode) {
 	case 0x20: {
 		unsigned short slot_id;
-		unsigned short local_slot;
 		int slot_val;
-		int* l2;
 		char* p;
 		int n;
 		int i;
@@ -57,7 +55,6 @@ void d2_DispatchDebugHotkey(void)
 		for (i = 0; i < 0x45; i++) {
 			((int*) slot_buf)[i] = 0;
 		}
-		local_slot = gm_LocalPlayerSlot;
 		slot_buf[8] = 4;
 		slot_buf[0x26] = 0x22;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->f_14 = -1;
@@ -65,17 +62,16 @@ void d2_DispatchDebugHotkey(void)
 		slot_val = *(int*) (gm_EntitySlotTable + gm_LocalPlayerSlot * 0x21c + 4);
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->sender_entity_id = slot_val;
 		((CM_CUTSCENE_PACKET_04*) slot_buf)->actor_entity_id = slot_val;
-		l2 = (int*) (slot_buf + 0x34);
 		n = 1;
 		for (p = gm_EntitySlotTable; (int) p < (int) (gm_EntitySlotTable + 768 * 0x21c) && n < 2; p += 0x21c) {
 			slot_id = *(unsigned short*) p;
-			if (slot_id != 0xffff && *(unsigned char*) (p + 0x166) != 0 && local_slot != slot_id) {
-				l2[n] = *(int*) (p + 4);
+			if (slot_id != 0xffff && *(unsigned char*) (p + 0x166) != 0 && gm_LocalPlayerSlot != slot_id) {
+				((int*) (slot_buf + 0x34))[n] = *(int*) (p + 4);
 				n++;
 			}
 		}
-		*(int*) (slot_buf + 0x1c) = *(int*) ((char*) &gm_GameTime + 4);
 		*(int*) (slot_buf + 0x18) = *(int*) &gm_GameTime;
+		*(int*) (slot_buf + 0x1c) = *(int*) ((char*) &gm_GameTime + 4);
 		slot_buf[0x7c] = 0;
 		*(int*) (slot_buf + 0x20) = *(int*) ((char*) &gm_GameTime + 8);
 		*(unsigned short*) (slot_buf + 0x24) = *(unsigned short*) ((char*) &gm_GameTime + 0xc);
