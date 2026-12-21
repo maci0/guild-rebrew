@@ -30,7 +30,6 @@ int d2_StepTutorialStateMachine(void)
 	int cue_ready;
 	unsigned int cue_time;
 	unsigned int start_time;
-	unsigned int current_time;
 
 	if (d2_TutorialActive == 0) {
 		return -4;
@@ -175,9 +174,8 @@ int d2_StepTutorialStateMachine(void)
 		start_time = d2_TutorialState[3];
 		cues = *(int**) (d2_TutorialState[6] + 0x58);
 		cue_time = cues[d2_TutorialState[0x10] * 4];
-		current_time = gm_GameTicks;
 		deadline = cue_time + start_time;
-		cue_ready = current_time >= deadline;
+		cue_ready = (unsigned int) gm_GameTicks >= deadline;
 		tb_TimerPaused = cue_ready;
 		d2_SetElementEnabled(d2_TutorialState[0x13], cue_ready);
 		if (d2_CheckTutorialCueClicked() != 1) {

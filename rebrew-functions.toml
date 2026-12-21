@@ -678541,10 +678541,11 @@ symbol = "_d3_UpdateSunRays"
 name = "d3_UpdateSunRays"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:55+00:00"
+updated_at = "2026-12-21T05:02:14+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 627 bytes against native 626; 33 structural and 0 register differences, first at +0xd (native `je 0x26c`, ours `je 0x26d`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "The whole 1-byte gap is at +0x17d: for the second d3_Smoothstep argument (fmod(a, dbl_two_pi)) native flushes 8 of the 12 pending argument bytes from the previous Smoothstep call first (add esp,8; fstp dword [esp]); this build stores first (fstp dword [esp+8]; add esp,8), one byte longer. Gold 0x4172e0 has the same gap. Tried 2026-12-21: (float) cast on the argument, a temporary v, nesting the two fmod calls in one expression: all unchanged or worse."
 similarity = 99.404761
+blocker_delta = 1
 
 ["GOLDTL.0x00418860".verification]
 source_hash = "97b533a4f319c7c02343f026f8d3aa529dcfa47af53a59a1e6a3fabb88e12be1"
@@ -687198,11 +687199,12 @@ file = "src/Develop/DieGildeAddOn/game/ch_FindWalkableCell.c"
 symbol = "_ch_FindWalkableCell"
 name = "ch_FindWalkableCell"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:03:46+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Two residues. (1) Dead parameter slots hold different temporaries: native puts center_y-radius in the search_flags slot [esp+0x6c], size-1 in target_position's [esp+0x54], center_y-row in source_position's [esp+0x50] and row_end in supermap's [esp+0x4c]; this build uses 0x54/0x50/0x6c/0x4c for the same values, in both radius loops. (2) Native loads center_y into edx after the source_world_point copy (loads [1],[0],[2], stores [0],[2],[1]); this build loads it first. Tried 2026-12-21: all source_world_point store orders (1 0 2 gives 958 bytes but 316 pairs), swapping the out_grid -1 stores (size 1010)."
 similarity = 92.941176
+blocker_delta = 46
 
 ["GOLDTL.0x00407e30".verification]
 source_hash = "10c2f1b8c21fcf7e4b2fdffab078d0f78a514f34f6f5f139f1d3cbd69623c951"
@@ -700729,32 +700731,33 @@ symbol = "_d2_StepTutorialStateMachine"
 name = "d2_StepTutorialStateMachine"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-08T15:10:42+00:00"
+updated_at = "2026-12-21T05:10:37+00:00"
 status = "NEAR_MATCHING"
-blocker = "8 structural: case 6 cue deadline register allocation differs (native ecx=state[6], edx=index<<4, esi=start_time; candidate edx/esi/edi rotation); inline/no-current variants measured 1959-1967/1976, no-current improves but leaves block diff"
-similarity = 95.579649
+blocker = "Case 6 cue deadline: reading gm_GameTicks after the deadline sum (no current_time temp) gives 1967/1976; what remains is an ecx/edx swap there (native ecx=state[6]->cues then gm_GameTicks, edx=index<<4 then deadline; ours the reverse). Tried 2026-12-21 with no change: cues inlined, cues loaded before start_time, deadline=cues[...]+start_time, start_time+cue_time, a single-expression compare (1963)."
+similarity = 95.412844
+blocker_delta = 9
 
 ["GOLDTL.0x0057e0a0".verification]
-source_hash = "4bfb2cd1cd0664819bf98279a5278931a76fa516d703d50740f8f1ef7871ffcc"
+source_hash = "4cf97bb005fc148d0a07428fee59a825a991995562bfa04041ad0c0eab5867e2"
 reference_hash = "1171d60fa2d105818f79f510429ffc9017fc0caae192abf95f185d61163ffc10"
 reference_size = "1976"
-headers_hash = "dca485dee690755a5dde0b1215df7f0bf1f4ff0ec249f7e304b4c8410b7f96f5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "ed01a21a5c451c967675a3764d73598cb2c32bd3ea4d485e98833fedae043577"
+compiler_hash = "9c8324641f00a3959cbbc81e5f8e4f7006d7855d17f614d871c1711c3314901a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x57e0a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "901a7232421d4c146e8e4b9cee6e782cbcb8a986ecabbde30c77ff6099f1ba8e"
-aligned_pairs = 573
+input_hash = "d969b40d3656b18b537410574065bfa189d9847ff3a3615d4100484402a4bcbf"
+aligned_pairs = 572
 target_instructions = 595
 candidate_instructions = 604
 hunks = 3
-similarity = 95.579649
+similarity = 95.412844
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:33:35+00:00"
+measured_at = "2026-12-21T05:09:51+00:00"
 
 [["GOLDTL.0x0057e0a0".status_history]]
 old_status = "STUB"
@@ -1075489,31 +1075492,31 @@ kind = "FUNCTION"
 symbol = "_d2_StepTutorialStateMachine"
 size = 1976
 status = "NEAR_MATCHING"
-similarity = 95.420482
+similarity = 95.253955
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:00+00:00"
 
 ["GOLDDETL.0x00563e90".verification]
-source_hash = "4bfb2cd1cd0664819bf98279a5278931a76fa516d703d50740f8f1ef7871ffcc"
+source_hash = "4cf97bb005fc148d0a07428fee59a825a991995562bfa04041ad0c0eab5867e2"
 reference_hash = "88df059c629ff9b8ce47af7574869fa979752a069d2929a25fb0a7974ebc57c2"
 reference_size = "1976"
-headers_hash = "dca485dee690755a5dde0b1215df7f0bf1f4ff0ec249f7e304b4c8410b7f96f5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "ed01a21a5c451c967675a3764d73598cb2c32bd3ea4d485e98833fedae043577"
+compiler_hash = "9c8324641f00a3959cbbc81e5f8e4f7006d7855d17f614d871c1711c3314901a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x563e90"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "096a6c39a9e2fb72c5d5c85604383a50ebcba9dcfc7860bec7049618f3bfbf33"
-aligned_pairs = 573
+input_hash = "dc86fe3bc08cbfb4b5a81d130d795e84907c9d2c6ce97b6de1eb9e90eb667263"
+aligned_pairs = 572
 target_instructions = 597
 candidate_instructions = 604
 hunks = 3
-similarity = 95.420482
+similarity = 95.253955
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:33:39+00:00"
+measured_at = "2026-12-21T05:10:12+00:00"
 ["GOLDDETL.0x0045d280"]
 file = "src/Develop/Units/d2.v1/d2_SubRefcount.c"
 name = "d2_SubRefcount"
