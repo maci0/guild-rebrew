@@ -702242,10 +702242,10 @@ file = "src/Develop/Units/d2.v1/d2_RunRohstoffsuchenDialog.c"
 symbol = "_d2_RunRohstoffsuchenDialog"
 name = "d2_RunRohstoffsuchenDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:26:07+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Two walls. (1) The partner scan is a counted loop: for (i = 0; i < 0x300; i++) { if (j >= 4) break; if (gm_EntityIdField[i * 0x21c + 0x184]) ... } gives native's guard-free pointer loop with signed jl and the exact 1510 B size (aligned 95.6, kept in .scratch only), but the row then measures target-sized STUB (163 positional bytes) because of (2): native keeps n = 2 in ebx (push ebx to gm_QueryEntities, cmp al,bl for level >= n, mov [esp+0x10],ebx), an extra callee-saved push that shifts every esp offset by 4. MSVC here propagates n = 2 to immediates; unsigned char n, literal 2 at the call/compare, /O1, /Ox and /Oy- probes do not reproduce ebx. Land the counted loop once (2) is solved (p2-01, 2026-12-21)."
 similarity = 92.450638
 
 ["GOLDTL.0x0058d5f0".verification]
