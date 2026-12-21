@@ -187,6 +187,7 @@ unsigned int d2_DrawScaledRleSprite(int x, unsigned int y, char* s, unsigned sho
 			do {
 				off += *q >> 1;
 				d += off / zoom;
+				off = off % zoom;
 				if (first) {
 					src = q + 2;
 					r = 0;

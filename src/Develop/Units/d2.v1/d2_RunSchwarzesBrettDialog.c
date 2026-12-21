@@ -30,7 +30,7 @@ int cm_SendSetHE(int, char*);
 int cm_GetCommandStatus(int);
 int main_RunFrameLoop(void*, int);
 void d2_DestroyForm(int);
-int d3_EndCameraAndUiMode(void);
+void d3_EndCameraAndUiMode(void);
 int gm_ModifyHealth(int, int);
 #include "Develop/DieGildeAddOn/game/game_data.h"
 extern char str_misc_pamphlet_brett[20];
@@ -52,7 +52,7 @@ extern int d2_CurrentElementId;
 /* ADDRESS: GOLDDETL 0x005a3550 */
 void d2_RunSchwarzesBrettDialog(void)
 {
-	volatile int n;
+	int n;
 	unsigned int t;
 	unsigned short* p;
 	int a[4];
@@ -116,7 +116,8 @@ void d2_RunSchwarzesBrettDialog(void)
 								d2_GetWindowListItem(h, i, io_AppendText((char*) (BLACKBOARD_ENTRY_ACTION_TEXT_ID), 2));
 							*(int*) ((char*) b + k) = ent->handlung_id;
 							d2_SetSlotVisibility(
-								(int*) d2_WindowElementIdView[0xf3 * *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc)],
+								*(int*) (d2_WindowElementIdView +
+										 *(int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc) * 0x3cc),
 								1
 							);
 							n++;
@@ -127,16 +128,13 @@ void d2_RunSchwarzesBrettDialog(void)
 					ent = (D2_SCHWARZES_BRETT_ENTRY*) he_fn_Handlung();
 				} while (ent != 0);
 			}
-			if (n >= 5) {
-				goto done;
-			}
-			{
+			if (n < 5) {
 				q = (int*) ((char*) &d2_Forms + n * 8 + h * 0x2bc);
 				j = n * 2 - 1;
 				do {
 					d2_SetForm(h, j);
 					io_AppendText((char*) (ADDR_6811B0));
-					d2_SetSlotVisibility((int*) d2_WindowElementIdView[0xf3 * *q], 0);
+					d2_SetSlotVisibility(*(int*) (d2_WindowElementIdView + *q * 0x3cc), 0);
 					j += 2;
 					q += 2;
 				} while (j < 9);
