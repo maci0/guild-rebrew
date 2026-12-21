@@ -47,7 +47,7 @@ void cm_SendSetAttribute(void);
 void d2_ShowStatusBanner(int);
 int d2_SetControlText(int, int);
 int d2_SetFormVisibility(int, int);
-void d2_RunTradeRouteEditor(int);
+void d2_RunTradeRouteEditor(char*);
 int d2_GetControlValue(int);
 int gm_GetStorageSlotCapacity(int, int);
 int d2_AddWindowField(int, int, int, int, int);
@@ -904,7 +904,7 @@ l_sel:
 		if (*(int*) ((int) &d2_DialogButtonAction) != -1 &&
 			*(int*) ((int) &d2_CurrentElementId) == e->trade_route_control_id && (*(char*) (idx + 0x20) & 1) == 0) {
 			d2_SetFormVisibility(f.panel_form_id, 0);
-			d2_RunTradeRouteEditor(idx);
+			d2_RunTradeRouteEditor((char*) idx);
 			d2_SetFormVisibility(f.panel_form_id, 1);
 		}
 		if ((*(char*) (idx + 0x13) & 0x20) != 0 || (*(char*) (idx + 0x20) & 1) != 0) {
