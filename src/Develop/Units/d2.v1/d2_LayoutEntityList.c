@@ -39,11 +39,11 @@ int d2_LayoutEntityList(unsigned char* entity)
 	int off;
 	int count;
 	char* str;
-	int cmp;
 
 	slot = 0;
 	p = (int*) (entity + 0x1a4);
 	i = 0xf;
+	slot = 0;
 	do {
 		if (p[3] != 0 && p[0] != -1) {
 			slot = i + 1;
@@ -84,8 +84,8 @@ int d2_LayoutEntityList(unsigned char* entity)
 						str = *(char**) ((char*) d2_ObjektNameTable + slot_val * 8);
 						strcpy(name_b, str);
 					}
-					cmp = strcmp(name_a, name_b);
-					if (cmp == 1) {
+					k = strcmp(name_a, name_b);
+					if (k == 1) {
 						memcpy(tmp, prev_ptr, 0x1c);
 						memcpy(prev_ptr, next_field - 0xc, 0x1c);
 						memcpy(next_field - 0xc, tmp, 0x1c);

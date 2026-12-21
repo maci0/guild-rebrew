@@ -262,8 +262,8 @@ void d3_UpsampleSurface24(unsigned int* destination, unsigned int* source)
 					} while (x != 0);
 				}
 				lr += dlr;
-				lg += dlg;
 				lb += dlb;
+				lg += dlg;
 				rr += drr;
 				rg += drg;
 				rb += drb;

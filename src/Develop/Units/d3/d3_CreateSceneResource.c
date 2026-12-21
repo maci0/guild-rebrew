@@ -78,9 +78,9 @@ char d3_DrawRotatedTextureQuad(
 	}
 
 	++d3_SceneRenderLock;
+	oldWidth = *(float*) 0x5f9430;
 	oldX = *(float*) 0x5f9438;
 	oldHeight = *(float*) 0x5f9434;
-	oldWidth = *(float*) 0x5f9430;
 	oldY = *(float*) 0x5f943c;
 
 	d3d_SetViewportProjection(
@@ -113,8 +113,8 @@ char d3_DrawRotatedTextureQuad(
 	d3d_SetBlendAndAlphaState(((unsigned char*) texture)[0x6c] < 0xff, blendLow, blendHigh);
 
 	textureSize = texture->shifted;
-	halfWidth = width * *(float*) 0x5eb7ac * textureSize;
-	halfHeight = height * *(float*) 0x5eb7ac * textureSize;
+	halfWidth = width * 0.5f * textureSize;
+	halfHeight = height * 0.5f * textureSize;
 
 	corners[0][0] = halfWidth;
 	corners[0][1] = halfHeight;
