@@ -159470,29 +159470,29 @@ file = "src/Develop/Units/d3/d3_CalcCameraViewOffset.c"
 symbol = "_d3_CalcCameraViewOffset"
 kind = "FUNCTION"
 name = "d3_CalcCameraViewOffset"
-similarity = 82.45614
+similarity = 85.964912
 
 ["GOLDTL.0x004131e0".verification]
-source_hash = "f2d12c6cdac976b14d65c5ae45c5077f3ef4533407b12893f10eaeb73b3446d8"
+source_hash = "405012278bc312b6293d4a18f50b7d6df2bb197a7a0c076d8af1f382045c6f59"
 reference_hash = "10a077478fb5c282ccd6c58b17f64441cf3a4799e83fd2d6dc9a9bec09565f2d"
 reference_size = "183"
-headers_hash = "98449a4780f7e5d93a5ee432d5b8fe2ded90f5f6da926e634d5efbba3e9c2bbe"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "b0c730bcb57c542d03284dd4c4716f89da34a22d46e01e4918d6f49d43680c88"
+compiler_hash = "581a40e2da813829426095fa3d4e1dbe91b0a8b18a777fa40a9a3e61ff66246f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4131e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e55770aa2dcb7b753f91d7350d3413b4d759bed49452f51d05153885a7dc4c9b"
-aligned_pairs = 47
+input_hash = "4b04dbeb12ac05f0f5f8bbc0657ec833df726a81c5aa1785902f4037a30aa78d"
+aligned_pairs = 49
 target_instructions = 57
 candidate_instructions = 57
-hunks = 5
-similarity = 82.45614
-writer = "verify"
+hunks = 4
+similarity = 85.964912
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:27:26+00:00"
 
 [["GOLDTL.0x004131e0".status_history]]
 old_status = "NEAR_MATCHING"
@@ -694657,29 +694657,29 @@ updated_by = "test"
 updated_at = "2026-12-17T11:50:22+00:00"
 status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 90.686274
+similarity = 93.88753
 
 ["GOLDTL.0x005797a0".verification]
-source_hash = "7118861ffd9ae28a63d7364739895ca66abd1e065c9c198dbbcf05682468b561"
+source_hash = "e23b05a41914e04b2a5fc9c15be77650c06917061be51484c11d9bc1a0b5f78b"
 reference_hash = "e9ce785669784ea292fc0c8f12f59e1b91e0747f589aea32f2d196199780a8e1"
 reference_size = "1351"
-headers_hash = "c6f09a957cb060412d90875cff4821ecca6d9240722b38a2a86b4b3e0c4819c8"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "001c09e188392bbf3bf71f072006073b2cf8ab1fb021c6ef1384608e46c3679d"
+compiler_hash = "581a40e2da813829426095fa3d4e1dbe91b0a8b18a777fa40a9a3e61ff66246f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5797a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "333ace973648f92867c17ab911271e644631186e723d56dec47ebe8fa2c5f0b3"
-aligned_pairs = 370
+input_hash = "74d80342943dc97de8923e7f3975ba2ef32828b1ef23a1451ea1886aa9446c28"
+aligned_pairs = 384
 target_instructions = 409
-candidate_instructions = 407
-hunks = 26
-similarity = 90.686274
+candidate_instructions = 409
+hunks = 21
+similarity = 93.88753
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:29:48+00:00"
+measured_at = "2026-12-21T04:55:21+00:00"
 
 [["GOLDTL.0x005797a0".status_history]]
 old_status = "STUB"
@@ -868528,29 +868528,29 @@ name = "he_RunRohstoffsuchen"
 symbol = "_he_RunRohstoffsuchen"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 90.686274
+similarity = 93.88753
 
 ["GOLD.0x00571300".verification]
-source_hash = "7118861ffd9ae28a63d7364739895ca66abd1e065c9c198dbbcf05682468b561"
+source_hash = "e23b05a41914e04b2a5fc9c15be77650c06917061be51484c11d9bc1a0b5f78b"
 reference_hash = "f959679cb6912f8a8aafd459858d107f1fd6ac43a4b41854b23cc328c5ea9215"
 reference_size = "1351"
-headers_hash = "c6f09a957cb060412d90875cff4821ecca6d9240722b38a2a86b4b3e0c4819c8"
-compiler_hash = "a39e8c6f8922e9a409f5afbaaebf4ddc92ac171630b848154373ee5bd3a87c77"
+headers_hash = "001c09e188392bbf3bf71f072006073b2cf8ab1fb021c6ef1384608e46c3679d"
+compiler_hash = "ff46792f1a9b21b8f96b8b540ab1859402f55898a71fd0dc62dcda87aafc511e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x571300"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "aa33dd3f2ab060685c88e810f42e25802da2cfd0e4098f99d781b64bb00497ee"
-aligned_pairs = 370
+input_hash = "0bbd30cb817b6d88f5001c94e4eecb615114d9fab4f19d92449eecca24bfdad0"
+aligned_pairs = 384
 target_instructions = 409
-candidate_instructions = 407
-hunks = 26
-similarity = 90.686274
+candidate_instructions = 409
+hunks = 21
+similarity = 93.88753
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:29:57+00:00"
+measured_at = "2026-12-21T04:55:37+00:00"
 
 [["GOLD.0x00571300".binding_history]]
 action = "retire"
@@ -1034186,32 +1034186,31 @@ kind = "FUNCTION"
 symbol = "_he_RunRohstoffsuchen"
 size = 1351
 status = "NEAR_MATCHING"
-similarity = 90.686274
+similarity = 93.88753
 updated_by = "test"
 updated_at = "2026-12-18T01:30:03+00:00"
 
 ["GOLDDETL.0x0055f600".verification]
-source_hash = "7118861ffd9ae28a63d7364739895ca66abd1e065c9c198dbbcf05682468b561"
+source_hash = "e23b05a41914e04b2a5fc9c15be77650c06917061be51484c11d9bc1a0b5f78b"
 reference_hash = "798342b01151cf64967e8aff56decb9824e9d18115bd099ceef8d184bfdc38b5"
 reference_size = "1351"
-headers_hash = "c6f09a957cb060412d90875cff4821ecca6d9240722b38a2a86b4b3e0c4819c8"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "001c09e188392bbf3bf71f072006073b2cf8ab1fb021c6ef1384608e46c3679d"
+compiler_hash = "581a40e2da813829426095fa3d4e1dbe91b0a8b18a777fa40a9a3e61ff66246f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x55f600"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "dafb6f1dea3389801e4b99932e3e26996d2b5987abf9d0ee60f7fbde8f7524d4"
-aligned_pairs = 370
+input_hash = "5b92c9866141301c03a873ca7ea0e74ca7b9d381e1ffe3568ddb292200e1bdd9"
+aligned_pairs = 384
 target_instructions = 409
-candidate_instructions = 407
-hunks = 26
-similarity = 90.686274
+candidate_instructions = 409
+hunks = 21
+similarity = 93.88753
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T01:30:03+00:00"
-
+measured_at = "2026-12-21T04:55:49+00:00"
 
 [["GOLDDETL.0x0055f600".status_history]]
 old_status = "SIZE_MISMATCH"
