@@ -141,11 +141,10 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 		if (!dd_SelectDirectDrawDriver(GOLD_CONFIG.mode, GOLD_CONFIG.driver, a2, a3)) {
 			return 0;
 		}
-		if (GOLD_CONFIG.useD3D) {
-			GOLD_HARDWARE = d3d_SelectRenderDevice(GOLD_CONFIG.driver, a2, a3);
-		}
-		else {
+		if (!GOLD_CONFIG.useD3D) {
 			GOLD_HARDWARE = 0;
+		} else {
+			GOLD_HARDWARE = d3d_SelectRenderDevice(GOLD_CONFIG.driver, a2, a3);
 		}
 	}
 	if (!dd_InitDisplayMode(
@@ -224,8 +223,8 @@ char d3_Init(D3_GOLD_INIT_CONFIG* cfg, int a2, int a3)
 	d3_AddObjectDrawData(GOLD_SHADOW_OBJECT);
 	*(unsigned char*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0x96c) = 1;
 	*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) = *(char**) (GOLD_SHADOW_OBJECT + 0x1ec) + 0xf4;
-	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = (*(unsigned int*) 0x633dc4 >> 4) * 25;
+	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0x10) = 0;
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 0xc) = *(int*) 0x633dc4 * 2;
 	d3_AllocObjectGeometry(*(char**) (GOLD_SHADOW_OBJECT + 0x1cc));
 	*(int*) (*(char**) (GOLD_SHADOW_OBJECT + 0x1cc) + 8) = 0;
