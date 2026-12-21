@@ -640512,11 +640512,12 @@ name = "txt_OpenText"
 file = "src/Develop/Units/vfs/txt_OpenText.c"
 symbol = "_txt_OpenText"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T01:15:42+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:01:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native has a strided zero loop from the txt_TextBankBuffers interior view. Referencing that symbol directly held 5815 object bytes and 1300 GoldTL matched bytes. Remaining mismatch includes parser stack slot placement and block layout."
 similarity = 79.891156
+blocker_delta = 25
 
 ["GOLDTL.0x0042bf20".verification]
 source_hash = "4cfa79f87f1ad040150a347d43a43036e5f3e8e89d86add4e1597b983e9c0cbf"
@@ -704467,11 +704468,12 @@ file = "src/Develop/Units/d3/d3_RenderFloorCellWater.c"
 symbol = "_d3_RenderFloorCellWater"
 name = "d3_RenderFloorCellWater"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:53:24+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native stack slot reuse and span-loop layout differ. The contiguous normal memcpy regressed GoldTL from 1634 to 1630 object bytes and 272 to 184 matched bytes; separate component assignments retained."
 similarity = 51.393188
+blocker_delta = 155
 
 ["GOLDTL.0x00440870".verification]
 source_hash = "a8dc3d849d4da63cf499db4cd94b343c8f4abdd021652e58e81c4b31b53599ce"
@@ -705270,11 +705272,12 @@ file = "src/Develop/DieGildeAddOn/game/gm_LiquidateEntityAssets.c"
 symbol = "_gm_LiquidateEntityAssets"
 name = "gm_LiquidateEntityAssets"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:54:26+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native allocation uses EBP for zero where baseline uses EBX. Combining residence checks and sharing list insertion reduced 1846 to 1833 object bytes and 184 to 133 matched bytes; original retained."
 similarity = 88.494077
+blocker_delta = 24
 
 ["GOLDTL.0x00509fc0".verification]
 source_hash = "6e01af5ae54dbffe712e311041c9681be69342382e4894651582f12dddd8b885"
@@ -706399,11 +706402,12 @@ file = "src/Develop/Units/d2.v1/d2_RunParentProfessionSelection.c"
 symbol = "_d2_RunParentProfessionSelection"
 name = "d2_RunParentProfessionSelection"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:55:38+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native prologue loads EBX with 1; address-taken stack slots also differ. Reordering hwFrau and vhMann after hwMann held 2051 object bytes, 694 matched bytes and 90.25% aligned."
 similarity = 90.252707
+blocker_delta = 39
 
 ["GOLDTL.0x0053c560".verification]
 source_hash = "0d34f4584f926cd4b0a8d7ca40830213b2b0769ede0f70bcd50e833487f3269b"
@@ -707984,11 +707988,11 @@ file = "src/Develop/Units/d3/d3snd_UpdateAmbientSources.c"
 symbol = "_d3snd_UpdateAmbientSources"
 name = "d3snd_UpdateAmbientSources"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T16:09:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:57:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "comparison direction swap, instruction folding (lea vs mov), jump condition swap, loop rotation / branch layout, zero-extend pattern (xor vs mov)"
-blocker_delta = 2186
+blocker = "Native reserves 0xe8 stack bytes and saves EBP; baseline reserves 0xd4 without EBP. Splitting the slot and entry indices held 2226 object bytes and 274 matched bytes."
+blocker_delta = 81
 similarity = 66.931637
 
 ["GOLDTL.0x00419990".verification]
@@ -709222,10 +709226,10 @@ symbol = "_d2_RunNetLobbySetup"
 name = "d2_RunNetLobbySetup"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T05:28:08+00:00"
+updated_at = "2026-12-21T10:58:41+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Whole body transcribed (750 ref insns); residual is codegen shaping: first divergence at +0x43, where the reference keeps 0 in ESI and -1 in EBX across the fcn_004ce1c0 gate (cmp eax,esi) while this build keeps only -1 in ESI (test eax,eax). Larger windows remain in the table-index math (+0x3D9), the 0x9baadc INI-image block (+0x1A3) and the final itoa/WritePrivateProfile block. obj 2613/2584, 206 bytes matched."
-blocker_delta = 9
+blocker = "Native keeps 0 in ESI and -1 in EBX across the scene-state call (+0x43). Using ret for the first null store, comparison and returns held 2613 object bytes and 327 matched bytes. Table-index math (+0x3d9), INI image (+0x1a3) and final profile writes also diverge."
+blocker_delta = 29
 similarity = 73.839946
 
 ["GOLDTL.0x005926f0".verification]
@@ -710025,11 +710029,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartMeisterProduction.c"
 symbol = "_ai_StartMeisterProduction"
 name = "ai_StartMeisterProduction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:59:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native uses EBP for zero across the two entity queries; baseline uses EDI and a stack store. Deferring found initialization and testing query results against literal zero widened the size gap from 105 to 131 and reduced aligned agreement from 74.33% to 69.88%."
 similarity = 44.556962
+blocker_delta = 105
 
 ["GOLDTL.0x0047ebc0".verification]
 source_hash = "d907bdac78cdcc9bd94516f21ca22eec6120849ab2b421b80a092a32eaa5b6fd"
@@ -710105,11 +710110,12 @@ file = "src/Develop/Units/d2.v1/d2_RenderAllElements.c"
 symbol = "_d2_RenderAllElements"
 name = "d2_RenderAllElements"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:01:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native reserves 0x7c stack bytes vs 0x64. Sharing the horizontal offset addition shrank GoldTL from 2875 to 2867 object bytes but lowered matched bytes from 360 to 358 and aligned agreement from 76.62% to 74.65%."
 similarity = 76.623376
+blocker_delta = 27
 
 ["GOLDTL.0x0046a110".verification]
 source_hash = "2db7ea321ef1163ca46d904bbbe5201fe016b5b3db4d7f2d57cfb80c15bc3e5d"
@@ -711291,10 +711297,11 @@ symbol = "_d2_ChooseCharacterModel"
 name = "d2_ChooseCharacterModel"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T02:21:05+00:00"
+updated_at = "2026-12-21T11:01:46+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE 3662/3766: second f_8c|=8 is load/or/store after eax holds f_34 mask pointer; native memory-or. Field form, typed ch, guarded or, and or-before-mask probes held or dropped (3635). Do not climb."
+blocker = "Second f_8c |= 8 emits load/OR/store after the f_34 mask update, versus native memory OR. Field form, typed ch, guarded OR, and OR-before-mask already failed. A named mask pointer and argument sequencing reduced 3766 to 3763 object bytes but fell from 3662 to 3640 matched bytes. Do not climb."
 similarity = 99.735099
+blocker_delta = 7
 
 ["GOLDTL.0x0053b6b0".verification]
 source_hash = "9f52e727504bdae4695f27d7b5b62e0905c2df4c768eb198841063db9e8d7c78"
@@ -711654,12 +711661,13 @@ file = "src/Develop/Units/d2.v1/d2_RefreshTownView.c"
 symbol = "_d2_RefreshTownView"
 name = "d2_RefreshTownView"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:00:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "The direct negative popup-index check already matches native TEST/JL. The <= -1 spelling widened the size gap from 3 to 4 and lowered alignment. Adding a signed shift reaches native size by adding a non-native instruction at this site."
 similarity = 90.50791
 moved_from = "src/Develop/Units/m_alloc/d2_RefreshTownView.c"
+blocker_delta = 3
 
 ["GOLDTL.0x00527f60".verification]
 source_hash = "bba514df7d7d161f63558c16e28f6ce5213fe372eee8cd82148c0b679d2641b7"
