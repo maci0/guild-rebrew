@@ -288,21 +288,23 @@ int d2_RunCardGameDialog(void)
 				if (D((CARDGAME_ROUND + 0x5c)) != -1) {
 					auswahl = D((CARDGAME_ROUND + 0x38));
 					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x34)), auswahl + 0x30, auswahl + 0x40);
+					io_AppendText(text_buf);
 				}
 				else {
 					auswahl = D((CARDGAME_ROUND + 0x38));
 					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x38)), auswahl + 0x30, auswahl + 0x40);
+					io_AppendText(text_buf);
 				}
-				io_AppendText(text_buf);
 				if (D((CARDGAME_ROUND + 0x90)) != -1) {
 					auswahl = D((CARDGAME_ROUND + 0x6c));
 					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x34)), auswahl + 0x30, auswahl + 0x40);
+					io_AppendText(text_buf);
 				}
 				else {
 					auswahl = D((CARDGAME_ROUND + 0x6c));
 					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x38)), auswahl + 0x30, auswahl + 0x40);
+					io_AppendText(text_buf);
 				}
-				io_AppendText(text_buf);
 				if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
 					flags = gm_StepCardGameRound();
 				}

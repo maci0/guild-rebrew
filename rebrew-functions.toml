@@ -710667,36 +710667,38 @@ updated_by = "test"
 
 ["GOLDTL.0x005e6e00"]
 size = 3436
-updated_by = "verify"
-updated_at = "2026-11-28T11:56:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:07:37+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunCardGameDialog.c"
 name = "d2_RunCardGameDialog"
 symbol = "_d2_RunCardGameDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 85.567539
+similarity = 87.881873
+blocker = "3384/3436 bytes. Native cases 3, 5 and 9 share one cross-jumped body (bet conversion then jmp to the shared StepCardGameRound/layout tail); ours lays them out separately. Case 6 toggle and goto set_btn blocks are ordered differently. Native holds -1 in esi for d2_DialogButtonAction tests; ours compares with an immediate. x87 chance product load order: commuting operands inert (p2-13)."
+blocker_delta = 52
 
 ["GOLDTL.0x005e6e00".verification]
-source_hash = "081fdae0fd1adaa710d7b71c3fee671346ddd0b011dbab129b53defc34ed0326"
+source_hash = "b841316c0732f9a6335fe6ac7d275864f54af37f6c011a39901965678ae0b2d2"
 reference_hash = "787eed017674f67f3b0574a4723c8097a98b2bd361467c720c6fad63ef615e2e"
 reference_size = "3436"
-headers_hash = "a5b46253000bc1c5d35723e9dd294c638fb94fa47fef5d9438c5a00cad82a14c"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "575f76c3c5b5492cb4473e9a0ee8f52ffdae381bff67819906a356246bcc9e07"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5e6e00"
 context_hash = ""
 defines = "(none)"
-input_hash = "c4906d8ba2150e17a88b3977e989057d1dd7fa3e3b3bebce3966b35032880da8"
-aligned_pairs = 833
+input_hash = "363a79dd978501b14d0854eb8675270783e595f090f2844bbf0e099f4da50d44"
+aligned_pairs = 863
 target_instructions = 985
-candidate_instructions = 962
-hunks = 88
-similarity = 85.567539
+candidate_instructions = 979
+hunks = 72
+similarity = 87.881873
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:21:52+00:00"
+measured_at = "2026-12-21T12:07:28+00:00"
 
 [["GOLDTL.0x005e6e00".binding_history]]
 action = "retire"
@@ -929042,11 +929044,11 @@ file = "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c"
 symbol = "_ch_WalkOnPath58"
 name = "ch_WalkOnPath58"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-26T23:48:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:03:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Whole body transcribed from the reference listing. Measured 3192 B vs 3370 (-178), 717/3370 bytes equal, 105 relocs. Known divergences: (1) frame sub esp,0x188 vs 0x1a8 so every local access is 0x20 low: the reference reserves 0x28 of scalar slots (k=0 state, k=4 v/d, k=8 and k=0x20 x87 temps) while this body needs only 8; (2) block A reloads e->70 -> 0x4c/0x50/0x54/0x5c/0x74/0x6d separately, this body uses one local pointer; (3) the reference stores *(int*)(obj+0x34) at k=0 before the 0x413190 guard and passes it as the second 0x45b920 argument, here the compiler sinks the load; (4) r==0 traps compile to cmp instead of test; (5) create-branch string select uses push imm branches instead of mov/push; (6) speed-tail and x87 chains differ in a few operand forms. Kept: whole reconstruction, corrected calls 413120(1 arg), 435500(2), 404dc0(e,name,1), 43190 etc., 1.2 missed-threshold, reload of obj+0x14 for the 0x8c mask, hoisted obj+0x30/0x34."
-blocker_delta = 2852
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
+blocker_delta = 6
 similarity = 87.351574
 
 ["GOLDTL.0x0040aa00".verification]
@@ -999162,11 +999164,12 @@ name = "ch_WalkOnPath58"
 kind = "FUNCTION"
 symbol = "_ch_WalkOnPath58"
 size = 3370
-blocker = "Shared definition; GOLDTL blocker of the same definition applies: Whole body transcribed from the reference listing. Measured 3192 B vs 3370 (-178), 717/3370 bytes equal, 105 relocs. Known divergences: (1) frame sub esp,0x188 vs 0x1a8 so every local access is 0x20 low: the reference reserves 0x28 of scalar slots (k=0 state, k=4 v/d, k=8 and k=0x20 x87 temps) while this body needs only 8; (2) block A reloads e->70 -> 0x4c/0x50/0x54/0x5c/0x74/0x6d separately, this body uses one local pointer; (3) the reference stores *(int*)(obj+0x34) at k=0 before the 0x413190 guard and passes it as the second 0x45b920 argument, here the compiler sinks the load; (4) r==0 traps compile to cmp instead of test; (5) create-branch string select uses push imm branches instead of mov/push; (6) speed-tail and x87 chains differ in a few operand forms. Kept: whole reconstruction, corrected calls 413120(1 arg), 435500(2), 404dc0(e,name,1), 43190 etc., 1.2 missed-threshold, reload of obj+0x14 for the 0x8c mask, hoisted obj+0x30/0x34."
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
 status = "SIZE_MISMATCH"
 similarity = 72.025052
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:04:02+00:00"
+blocker_delta = 6
 
 ["GOLDDETL.0x00409900".verification]
 source_hash = "3ccff3f6683035ce6e6543ef640066a45af8389f77a1977b274c12e41257a5af"
@@ -1139216,10 +1139219,12 @@ name = "d2_RunCardGameDialog"
 kind = "FUNCTION"
 symbol = "_d2_RunCardGameDialog"
 status = "SIZE_MISMATCH"
-updated_by = "fix-sizes"
-updated_at = "2026-12-02T23:05:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:07:42+00:00"
 size = 3436
-similarity = 79.97957
+similarity = 88.469387
+blocker = "3384/3436 bytes. Native cases 3, 5 and 9 share one cross-jumped body (bet conversion then jmp to the shared StepCardGameRound/layout tail); ours lays them out separately. Case 6 toggle and goto set_btn blocks are ordered differently. Native holds -1 in esi for d2_DialogButtonAction tests; ours compares with an immediate. x87 chance product load order: commuting operands inert (p2-13)."
+blocker_delta = 52
 
 [["GOLDDETL.0x005c80b0".status_history]]
 old_status = "MISSING_SIZE"
@@ -1139228,26 +1139233,26 @@ changed_at = "2026-12-01T10:21:30.589349+00:00"
 updated_by = "test"
 
 ["GOLDDETL.0x005c80b0".verification]
-source_hash = "90cb9c69f6977934c0b8c3959c76d965156aeafe4b6527475ad71706a0bdca4d"
+source_hash = "b841316c0732f9a6335fe6ac7d275864f54af37f6c011a39901965678ae0b2d2"
 reference_hash = "927638914a589d500787a16b24333b72e4cda468c9106ec78d5c3413b2cbf1bd"
 reference_size = "3436"
-headers_hash = "e38720f0faf9910ea263ad8afdf00fd39bbcda5aac4933b5fd6089a00750f357"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "575f76c3c5b5492cb4473e9a0ee8f52ffdae381bff67819906a356246bcc9e07"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5c80b0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e7f0fd541e4d986eb58e11696ddfa8dd1fa52fe6514d5a0c90d672ca2d2de0c5"
-aligned_pairs = 783
+input_hash = "3a07b7b5a8cd62d5a7f01ad3c70fc477f54b87b959d7c44b6775b16dbc0af443"
+aligned_pairs = 867
 target_instructions = 982
-candidate_instructions = 976
-hunks = 123
-similarity = 79.97957
-writer = "verify"
+candidate_instructions = 978
+hunks = 69
+similarity = 88.469387
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:41+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:07:32+00:00"
 
 ["SERVERDE.0x10008d20"]
 file = "src/Develop/DieGildeAddOnServer/server.c"
@@ -1141312,14 +1141317,16 @@ updated_by = "test"
 
 ["GOLD.0x00409bd0"]
 size = 3370
-updated_by = "verify"
-updated_at = "2026-12-12T00:56:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:03:56+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_WalkOnPath58.c"
 name = "ch_WalkOnPath58"
 symbol = "_ch_WalkOnPath58"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 71.920668
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
+blocker_delta = 6
 
 [["GOLD.0x00409bd0".binding_history]]
 action = "rebind"
@@ -1199934,8 +1199941,10 @@ symbol = "_ch_WalkOnPath58"
 size = 3370
 status = "SIZE_MISMATCH"
 similarity = 70.904392
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:18+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:04:08+00:00"
+blocker = "3364/3370 bytes. Native obj in esi and inst in ebp (ours reversed). Frame: native buf is 0x100 bytes at esp+0x38 with scalar homes at 0x18..0x30 (floats at 0x18/0x1c/0x30), name at the same place as ours; buf[0x100] alone shrinks the frame to 0x188 and lowers alignment. Byte and-assign at +0x8c is a load/and/store in ours (char, ~8 and inst spellings inert or worse)."
+blocker_delta = 6
 
 ["GOLDDE.0x00409bd0".verification]
 source_hash = "87a4578ad22e7736e393c7fab2b573dad80c66394c8e781d9661a74b540a4c0d"
