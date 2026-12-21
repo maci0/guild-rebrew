@@ -143,9 +143,9 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 					used_width -= last_width;
 					split = last_length;
 					while (split >= 0) {
-						if (last[split] == '~' || last[split] == '-') {
-							if (last[split] == '~') {
-								last[split] = '-';
+						if (words[word_count - 1][split] == '~' || words[word_count - 1][split] == '-') {
+							if (words[word_count - 1][split] == '~') {
+								words[word_count - 1][split] = '-';
 							}
 							words[word_count - 1][split + 1] = 0;
 							if (d2_MeasureTextWidth(last, d2_CurrentFont) + used_width <= width) {
@@ -211,7 +211,7 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 						c = words[i][j];
 						if (c != '~') {
 							glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
-							if (right) {
+							if (j) {
 								draw_x -= glyph->f_11;
 							}
 							if (c != ' ') {

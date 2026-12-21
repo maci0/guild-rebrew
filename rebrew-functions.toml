@@ -920483,14 +920483,14 @@ symbol = "_d2_DrawWordWrappedText"
 name = "d2_DrawWordWrappedText"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T05:01:32+00:00"
+updated_at = "2026-12-21T05:03:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "1508/1518. Left: native swaps stack slots of right (0x34) and j (0x2c) vs ours, so right+spacing adds into eax not ecx; last[split] addresses as [ebx+esi] (native) vs [esi+ebx]. Declaration reorder of j/right and right+spacing operand order: no effect."
+blocker = "1516/1518: only draw_x > spacing + right remains; native adds into eax (right), ours into ecx (spacing). Tried both operand orders and reversed comparison (right + spacing < draw_x): no change."
 blocker_delta = 1506
-similarity = 97.807017
+similarity = 99.561403
 
 ["GOLDTL.0x0046bd20".verification]
-source_hash = "a7ada1bbe2966f049e91ead48eb0edfb13771d474fedfe424da1968e4facb305"
+source_hash = "7fbd24983bab3b585a0948819363727f229e063715a2d75a3f2c8f74acd2553f"
 reference_hash = "4c6f662bc0b4afcc627e93300b262d76f19f15dd2fae0f1ba758fe25d60f45b6"
 reference_size = "1518"
 headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
@@ -920501,15 +920501,15 @@ module = "GOLDTL"
 va = "0x46bd20"
 context_hash = ""
 defines = "(none)"
-input_hash = "678124cc388b25e04ca914f8ee04a1a9435d263fa79e66b22d9f02d01cfd81ce"
-aligned_pairs = 446
+input_hash = "a5d58b006ea29800ada1ba81df7ed8283050f64cb97945322f4a7cc8e25cf11e"
+aligned_pairs = 454
 target_instructions = 456
 candidate_instructions = 456
-hunks = 9
-similarity = 97.807017
+hunks = 1
+similarity = 99.561403
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T05:01:20+00:00"
+measured_at = "2026-12-21T05:03:32+00:00"
 
 [["GOLDTL.0x0046bd20".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1061506,12 +1061506,12 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWordWrappedText"
 size = 1518
 status = "NEAR_MATCHING"
-similarity = 97.807017
+similarity = 99.561403
 updated_by = "test"
 updated_at = "2026-12-21T05:01:24+00:00"
 
 ["GOLDDETL.0x0045f3a0".verification]
-source_hash = "a7ada1bbe2966f049e91ead48eb0edfb13771d474fedfe424da1968e4facb305"
+source_hash = "7fbd24983bab3b585a0948819363727f229e063715a2d75a3f2c8f74acd2553f"
 reference_hash = "5eb3e2797ce9bfa149cd3a1e4416e0545b42a99ff3716f87a03a797077b225c4"
 reference_size = "1518"
 headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
@@ -1061522,15 +1061522,15 @@ module = "GOLDDETL"
 va = "0x45f3a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "53706f1c8bb190d3103bafe786a299d7ad31ea8cac46967d99d8db34b9d88a4b"
-aligned_pairs = 446
+input_hash = "9a0a2ededd2e4b5c28e19b2d560741c6321088eceb09730ce13187f5cb25bad5"
+aligned_pairs = 454
 target_instructions = 456
 candidate_instructions = 456
-hunks = 9
-similarity = 97.807017
+hunks = 1
+similarity = 99.561403
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T05:01:24+00:00"
+measured_at = "2026-12-21T05:03:37+00:00"
 
 [["GOLDDETL.0x0045f3a0".status_history]]
 old_status = "SIZE_MISMATCH"
