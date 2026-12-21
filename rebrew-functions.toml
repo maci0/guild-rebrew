@@ -660435,11 +660435,12 @@ file = "src/Develop/Units/d3/d3_FindNearestConquerNode.c"
 symbol = "_d3_FindNearestConquerNode"
 name = "d3_FindNearestConquerNode"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native keeps d (sqrt result) on the x87 stack across both gm_EntitiesDifferByOwnerPtr calls (fsqrt; fstp st(3); fstp st(0); fstp st(0); push esi; push ebx; call), then fmul dbl_10/dbl_15_0/dbl_25_0 and fcom best. Ours spills float d (fst [esp+0x2c], pops before the call, reloads at each fmul): +10B. Native also keeps c in edi and parent in esi (ours swapped) and ends with two epilogues (xor eax,eax / mov eax,esi). Tried (slice11): flat else-if chain (same bytes as nested ifs), double d (aligned frame, far worse), return 0 early (becomes branchless sbb, worse)."
 similarity = 85.990338
+blocker_delta = 10
 
 ["GOLDTL.0x004d36e0".verification]
 source_hash = "6dcdfa10139c42f4771e0ab1d5d8fb9f0bf7f88005e17ec47facbb376d745763"
