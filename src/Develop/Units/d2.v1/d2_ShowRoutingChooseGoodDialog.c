@@ -97,10 +97,10 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 		do {
 			if (e->quantity >= one) {
 				t = d2_AddElementToWindow((n % 4) * 0x40, (n / 4) * 0x40, e->type.u16 + 0xdf, d2_CurrentWindowId);
-				items[n] = t;
-				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
 				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
+				items[n] = t;
+				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				gm_CollectedTradeItemIds[n] = e->type.u16;
 				n++;
 			}
@@ -122,9 +122,9 @@ unsigned int d2_ShowRoutingChooseGoodDialog(BUILDING_RECORD* building, int a1, u
 					d2_CurrentWindowId
 				);
 				items[n] = t;
-				ROUTE_VALUE(t, value_05c, 0x4c) = one;
-				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
 				ROUTE_VALUE(t, overlay_sprite_resource_id, 0x1d4) = 0x525;
+				ROUTE_VALUE(t, flags_1d0, 0x1c0) = 0x23;
+				ROUTE_VALUE(t, value_05c, 0x4c) = one;
 				ROUTE_VALUE(t, value_1dc, 0x1cc) = 4;
 				ROUTE_VALUE(t, value_1e0, 0x1d0) = 0xf;
 				sprintf(ROUTE_NAME(t), "%s", d2_ObjektNameTable[gm_CollectedTradeItemIds[n] * 2]);
@@ -137,8 +137,8 @@ tail:
 	gm_CollectedTradeItemIds[n] = 0;
 	t = d2_AddElementToWindow((n % 4) * 0x40 + 7, (n / 4) * 0x40 + 7, 0x527, d2_CurrentWindowId);
 	items[n] = t;
-	ROUTE_VALUE(t, value_05c, 0x4c) = one;
 	ROUTE_VALUE(t, flags_1d0, 0x1c0) = 3;
+	ROUTE_VALUE(t, value_05c, 0x4c) = one;
 	while (main_RunFrameLoop(ROUTE_CALLBACK, 0x657c7)) {
 		if (io_RightButtonReleased) {
 			d2_DialogCloseRequested = one;
