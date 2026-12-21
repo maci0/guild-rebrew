@@ -682180,10 +682180,10 @@ file = "src/Develop/Units/d2.v1/d2_EnterBuildingObjekt.c"
 symbol = "_d2_EnterBuildingObjekt"
 name = "d2_EnterBuildingObjekt"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T07:14:48+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:54:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native keeps constant 0 in ebp (later reused for saved) and constant 1 in ebx across the body, with hit in edi and the lpGebaeudePROT row base briefly in ebx (4 callee-saved pushes). Current source reaches 84.8 only because register int one is read uninitialized (ebx gets a stack value). Replacing zero/one with literals, or initializing one = 1, constant-propagates to immediates: 582 B, aligned 76.6 (match 55). saved = 0 at entry is dead-stored. rebrew-sr reg-wall found nothing (p2-01, 2026-12-21)."
 similarity = 84.8
 
 ["GOLDTL.0x00526920".verification]
