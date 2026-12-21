@@ -20,6 +20,7 @@ int d3_ComputeObjectFootprintCorners(
 	float* min_x_max_z
 )
 {
+	float height_limit_local = height_limit;
 	float lo[4];
 	float hi[4];
 	int i;
@@ -40,7 +41,7 @@ int d3_ComputeObjectFootprintCorners(
 	n = *(int*) (m + 8);
 	e = *(char**) m;
 	for (i = 0; i < n; e += 0x50, i++) {
-		if (*(float*) (e + 4) <= height_limit) {
+		if (*(float*) (e + 4) <= height_limit_local) {
 			q = *(float**) (e + 0x48);
 			lo[0] = q[0];
 			lo[1] = q[1];
@@ -52,7 +53,7 @@ int d3_ComputeObjectFootprintCorners(
 		}
 	}
 	for (; i < *(int*) (m + 8); i++, e += 0x50) {
-		if (*(float*) (e + 4) <= height_limit) {
+		if (*(float*) (e + 4) <= height_limit_local) {
 			q = *(float**) (e + 0x48);
 			for (j = 0; j < 3; j++) {
 				lo[j] = MIN(lo[j], q[j]);
@@ -71,7 +72,7 @@ int d3_ComputeObjectFootprintCorners(
 		e = *(char**) (obj + 0x1ec);
 		if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 				*(float*) (e + 0x3c) <=
-			height_limit) {
+			height_limit_local) {
 			q = *(float**) (m + 0x27c) + i * 3;
 			lo[0] = q[0];
 			lo[1] = q[1];
@@ -87,7 +88,7 @@ int d3_ComputeObjectFootprintCorners(
 		e = *(char**) (obj + 0x1ec);
 		if (p[1] * *(float*) (e + 0x1c) + p[2] * *(float*) (e + 0x2c) + p[0] * *(float*) (e + 0xc) +
 				*(float*) (e + 0x3c) <=
-			height_limit) {
+			height_limit_local) {
 			for (j = 0; j < 3; j++) {
 				lo[j] = MIN(lo[j], (*(float**) (m + 0x27c))[i * 3 + j]);
 				hi[j] = MAX(hi[j], (*(float**) (m + 0x27c))[i * 3 + j]);
