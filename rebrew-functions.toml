@@ -698533,33 +698533,34 @@ file = "src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c"
 symbol = "_gm_UpdateDisasterState"
 name = "gm_UpdateDisasterState"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:02:41+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 91.127819
+blocker = "GoldTL 1224/1252 bytes, 285 matched. The state copy is the hand-written block-copy __asm prelude (docs/handwritten-asm.md) and st is a Rec24_99f5a0 struct copy. Residual: native calls gm_RandomMod(0x10) separately in each of the three sel arms with push 0x10 hoisted above the first compare; MSVC tail-merges the per-arm calls into one (32 bytes). A switch over st.rest[7] and per-arm nextPhase += 1 do not keep them apart."
+similarity = 93.134328
+blocker_delta = 28
 
 ["GOLDTL.0x004fb7a0".verification]
-source_hash = "ecfe5064c0f43dfc8c5bbcf11c6b33102249e4ebbc05bcc643494c4f6d4fec87"
+source_hash = "5bc8256d00cbcd058b8cd91f56c2b9869d3576fbfb91d42386c7ffb52a2b736f"
 reference_hash = "dd2fec0fdc535a8e9269c4ccde1dcb4cd558b5c2450bc09cf97634ecf069ace1"
 reference_size = "1252"
-headers_hash = "68facfb469ff2d0166284a1f070a14fa37100e4c595d283fb44fbd630063e74d"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "96b9e675946484e90f6f1a4557083c22cd4a23175350f4ad34db3bec9423a7e0"
+compiler_hash = "70851b2e440302ec1660d3c877af6d6b87923639ef86b4ecd6eb77d5bb1b4263"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4fb7a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b55255de67330eca90d4b19b34a39ca5f3d6a585f80d3aa5404e55a01e945e84"
-aligned_pairs = 303
+input_hash = "c1a616034213e70615d330c65e58bc6b972f49adf9b3af77aa03c189c0a012ee"
+aligned_pairs = 312
 target_instructions = 338
-candidate_instructions = 327
-hunks = 27
-similarity = 91.127819
+candidate_instructions = 332
+hunks = 21
+similarity = 93.134328
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:41:39+00:00"
+measured_at = "2026-12-21T12:03:19+00:00"
 
 [["GOLDTL.0x004fb7a0".status_history]]
 old_status = "STUB"
@@ -873508,29 +873509,29 @@ name = "gm_UpdateDisasterState"
 symbol = "_gm_UpdateDisasterState"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 71.056661
+similarity = 93.134328
 
 ["GOLD.0x004f9220".verification]
-source_hash = "722d223a6d82661b812f110abbfbf40c7e35e1a9143d92532c94e974b001be8d"
+source_hash = "5bc8256d00cbcd058b8cd91f56c2b9869d3576fbfb91d42386c7ffb52a2b736f"
 reference_hash = "8fe28119f21d3bad9691c341a0b20ddd8660114f45627bb956e83c8419d237f7"
 reference_size = "1252"
-headers_hash = "cc5d623f81e88395bb12880110447d228b857c91dd09b4e075aca8e992161801"
-compiler_hash = "baf23c39555aa6b7c935420a2de0868fed27f7ab258e865a1a94ba0493acd4ef"
+headers_hash = "96b9e675946484e90f6f1a4557083c22cd4a23175350f4ad34db3bec9423a7e0"
+compiler_hash = "1f81f45e6ca5a5d6761849cf568caf4b9ce9c59e1a5c775a4eee004d9ff28bdd"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4f9220"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a4c9cd3e26b36ffb414d9c0bc2efe57b7fc3b2e8bd7c8dd4b303dfe46dbafa6b"
-aligned_pairs = 232
+input_hash = "ef152c1d56e89a80a1e9511280295ea2cc1bb76f97f8eec5529baadbc6e2ca81"
+aligned_pairs = 312
 target_instructions = 338
-candidate_instructions = 315
-hunks = 45
-similarity = 71.056661
-writer = "verify"
+candidate_instructions = 332
+hunks = 21
+similarity = 93.134328
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:10+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:03:24+00:00"
 
 [["GOLD.0x004f9220".binding_history]]
 action = "retire"
@@ -1033968,31 +1033969,31 @@ kind = "FUNCTION"
 symbol = "_gm_UpdateDisasterState"
 size = 1252
 status = "SIZE_MISMATCH"
-similarity = 71.056661
+similarity = 93.134328
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:58+00:00"
 
 ["GOLDDETL.0x004e73f0".verification]
-source_hash = "722d223a6d82661b812f110abbfbf40c7e35e1a9143d92532c94e974b001be8d"
+source_hash = "5bc8256d00cbcd058b8cd91f56c2b9869d3576fbfb91d42386c7ffb52a2b736f"
 reference_hash = "0a79a2845c38161b7d8f1aa7af9ca24d594124fb2a6f04fcf7a02c593f9c1423"
 reference_size = "1252"
-headers_hash = "cc5d623f81e88395bb12880110447d228b857c91dd09b4e075aca8e992161801"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "96b9e675946484e90f6f1a4557083c22cd4a23175350f4ad34db3bec9423a7e0"
+compiler_hash = "70851b2e440302ec1660d3c877af6d6b87923639ef86b4ecd6eb77d5bb1b4263"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4e73f0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "f668c8d511bf02c7ff1ed71fd0830a3f58da7e5d07354b3d4a7cfb1ea42c61b8"
-aligned_pairs = 232
+input_hash = "80de625c6c395bc4ddaedd7c4077c4f6176027fb5874317897c8a777e8ac2fa7"
+aligned_pairs = 312
 target_instructions = 338
-candidate_instructions = 315
-hunks = 45
-similarity = 71.056661
-writer = "verify"
+candidate_instructions = 332
+hunks = 21
+similarity = 93.134328
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:25+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:03:33+00:00"
 
 ["GOLDDETL.0x004e70a0"]
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c"
@@ -1225749,31 +1225750,31 @@ kind = "FUNCTION"
 symbol = "_gm_UpdateDisasterState"
 size = 1252
 status = "SIZE_MISMATCH"
-similarity = 91.127819
+similarity = 93.134328
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x004f9220".verification]
-source_hash = "20b7101aca341190e8e7d1bba128e0c012f44b0ffde56ae2671f7c9ab9d706a2"
+source_hash = "5bc8256d00cbcd058b8cd91f56c2b9869d3576fbfb91d42386c7ffb52a2b736f"
 reference_hash = "b3f49e65555c394a493cc7ebcbcec40d3712f95490485643cfd3e208a7e1fcea"
 reference_size = "1252"
-headers_hash = "68facfb469ff2d0166284a1f070a14fa37100e4c595d283fb44fbd630063e74d"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "96b9e675946484e90f6f1a4557083c22cd4a23175350f4ad34db3bec9423a7e0"
+compiler_hash = "1f81f45e6ca5a5d6761849cf568caf4b9ce9c59e1a5c775a4eee004d9ff28bdd"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4f9220"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "34c06a782819a1a92234c7b15674375287c9269bbf6b1d96ad44c29ae1633602"
-aligned_pairs = 303
+input_hash = "7fd364550061168579d2dede34e0b2b64c483f56afdd2f63e60ce011eee8d2a0"
+aligned_pairs = 312
 target_instructions = 338
-candidate_instructions = 327
-hunks = 27
-similarity = 91.127819
-writer = "verify"
+candidate_instructions = 332
+hunks = 21
+similarity = 93.134328
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:03:28+00:00"
 
 ["GOLDDE.0x004f8ed0"]
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateEconomyStats.c"
