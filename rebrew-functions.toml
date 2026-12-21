@@ -237861,13 +237861,14 @@ measured_at = "2026-12-19T07:35:51+00:00"
 ["GOLDTL.0x004d74b0"]
 size = 801
 status = "NEAR_MATCHING"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:53:44+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_NotifyCombatCutscene.c"
 symbol = "_cut_NotifyCombatCutscene"
 kind = "FUNCTION"
 name = "cut_NotifyCombatCutscene"
 similarity = 90.780141
+blocker = "Behaviour bug in current C: the targetIds loop has an unconditional break, so it checks one id; native checks three (i<3, i in memory @0x10). Native frame: i@0x10, combatType@0x14, partyB@0x18 (also in esi until inline strcat), targetObj@0x1c, buf@0x20, st@0x420; targetIds in edi. Plain C89 (no volatile; for-loop over pointer or event+0x100 index) gives i/targetIds edi/esi and spills partyB only to 0x10, losing more bytes than the current volatile hacks. Need a non-volatile shape where partyB outweighs i for esi."
 
 ["GOLDTL.0x004d74b0".verification]
 source_hash = "def6d89f2c06e91c77c6f1db1c8af59475007da4145a82cca1386ecbb68de040"
@@ -671547,9 +671548,9 @@ symbol = "_ai_SendAction0x8f"
 name = "ai_SendAction0x8f"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:28+00:00"
+updated_at = "2026-12-21T04:39:58+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 8 instructions differ in order or operands and 1 only in register choice, first at +0x1a8 (native `mov dl, byte ptr [esi - 0xf8]`, ours `mov dword ptr [esp + 0x6c], 2`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Behaviour difference at +0x1a8: native else-path (u>=v) stores s+0x58=*(p+4) unconditionally and, when v>=p[0x84], stores 4 AFTER push &s ([esp+0x70] post-push = s+0x5c), i.e. s+0x5c=4; current C writes s+0x58 and s+0x60 conditionally. Faithful C (s5c=2; s58=p4; if (v>=p84) s5c=4; with one shared send, or three separate sends) compiles to 514 B (SIZE_MISMATCH) because MSVC does not hoist the shared lea/push above the jb nor reorder the store after push; also flips ebx/ebp for e/cnt in the single-send shape. Next: find a shape where the arg push precedes the conditional store."
 similarity = 96.4539
 
 ["GOLDTL.0x00488e10".verification]
@@ -675681,10 +675682,10 @@ file = "src/Develop/Units/d2.v1/d2_CreateSurface.c"
 symbol = "_d2_CreateSurface"
 name = "d2_CreateSurface"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:49:03+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Two walls. (1) +0x109 max of rw/rh: native is if (rw <= rh) rw = rh; rh = rw; with rw=esi, rh=edi, but every shape that copies rh into rw first (also rh>=rw, ?:, if/else, swapped decls) flips esi/edi for both loops; current if (rh <= rw) rh = rw; rw = rh; keeps allocation but mirrors the cmp/movs. (2) GetDesc block: native loads height(eax) then width(ecx), stores tex[2], then loads format, cmp, then stores tex[1]; tried store order tex[2]/tex[1], interleaved assignments, direct desc.width/desc.height stores; each reorders loads instead."
 similarity = 97.209302
 
 ["GOLDTL.0x004770a0".verification]
@@ -694075,33 +694076,33 @@ file = "src/Develop/DieGildeAddOn/game/ai_wohnsitz_kaufen.c"
 symbol = "_ai_StartWohnsitzKaufen"
 name = "ai_StartWohnsitzKaufen"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T14:15:32+00:00"
-status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 87.041564
+updated_by = "blocker"
+updated_at = "2026-12-21T04:58:37+00:00"
+status = "SIZE_MISMATCH"
+blocker = "Frame is 4 bytes too big (0x240 vs 0x23c): native has no separate v; reusing i for the first branch's gm_CalculateGebaeudeValue result (as branch 2 already does) fixes the frame, but slot coloring then differs (A->float temp at 0x20 not 0x18; native reuses dead A@0x10/i@0x14/B@0x18 for the float temps), so the second branch's float block no longer cross-jumps into the first and the object grows to 1306 B (SIZE_MISMATCH, rejected). Native block order also puts the A<B float block before end1; a structured while-loop rewrite rotates the loop and swaps esi/edi (worse)."
+similarity = 90.130796
 
 ["GOLDTL.0x00497990".verification]
-source_hash = "eb7900d41272454e8b6d873066416649f3e7eb6f7d06bbf2059ecbd99e708e0c"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "d5a9b9868a6917b85c40efca4507c927a6dec1b8e5ba555e3fef5c0d0d6067da"
 reference_size = "1232"
 headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
-compiler_hash = "60f9e79a24f411aec58f81582edf96c920622ee297e54ad3f0ebd3cf2044c022"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x497990"
 context_hash = ""
 defines = "(none)"
-input_hash = "3b0ce9cc1e3ef3a60b90eabe1a81f2b2a36149f55dda2aacaec084f27df44001"
-aligned_pairs = 356
+input_hash = "d88db0a4e048dddeca664666554a57eda81f1af77dc4a3931eb3f34a80e71a71"
+aligned_pairs = 379
 target_instructions = 409
-candidate_instructions = 409
-hunks = 28
-similarity = 87.041564
-status = "NEAR_MATCHING"
+candidate_instructions = 432
+hunks = 15
+similarity = 90.130796
+status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T14:15:32+00:00"
+measured_at = "2026-12-21T04:57:36+00:00"
 
 [["GOLDTL.0x00497990".status_history]]
 old_status = "STUB"
@@ -694113,6 +694114,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-17T14:15:32.162816+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x00497990".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-21T04:57:36.219465+00:00"
 updated_by = "test"
 ["GOLDTL.0x005e9da0"]
 size = 1318
@@ -702686,10 +702693,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowCabinetSpyDialog.c"
 symbol = "_d2_ShowCabinetSpyDialog"
 name = "d2_ShowCabinetSpyDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:55:34+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Constant-register wall in the offer branch (+0x2b0..): native pushes -1 as an immediate to cm_RequestTransferCurrencyNoKill and only loads edi=-1 after the memset (used for f60/f64/act.count and the i != -1 loop test); ours CSEs all -1 into esi before the call. Native also CSEs 0 into ecx for ai_FindEntityInFavorRange args 2/4/5 (0, 0, 0.0f) and loads 0x7b4c4a0 via eax. Tried 0xffffffff literal for the first arg: no change. Next: check whether the native m/act field types or the ai_FindEntityInFavorRange prototype differ."
 similarity = 88.602941
 
 ["GOLDTL.0x00589930".verification]
@@ -867956,29 +867963,29 @@ name = "ai_StartWohnsitzKaufen"
 symbol = "_ai_StartWohnsitzKaufen"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 88.143712
+similarity = 90.130796
 
 ["GOLD.0x00497f90".verification]
-source_hash = "07e874c1e0d2740e5cbf7e54f138ff4d750e62006c384b279c38e760bcbb1d59"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "94f8816daf3d8571bced12e66bfd21bdadbbb7d8e1292d0d90b277cedc0d7108"
 reference_size = "1232"
-headers_hash = "44e1f3ebd8698a61088a6c078c2d7e7a904c572dc77bf89ce148a8f6ab0aaf37"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
+compiler_hash = "324c165e49c42bbfa97050959a09ac1c724682f598161bdb06e84c853d0a119f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x497f90"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "bab5a8639a4476b457ce6829b9b70775a0c87201be072f0c7b5c03809ab9b49d"
-aligned_pairs = 368
+input_hash = "2e28cd4a962d1513cf15c652d15e2fe406f3f62bcff4036a0893d959c8559e23"
+aligned_pairs = 379
 target_instructions = 409
-candidate_instructions = 426
-hunks = 28
-similarity = 88.143712
-writer = "verify"
+candidate_instructions = 432
+hunks = 15
+similarity = 90.130796
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:26+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:57:48+00:00"
 
 [["GOLD.0x00497f90".binding_history]]
 action = "retire"
@@ -920475,41 +920482,52 @@ file = "src/Develop/Units/d2.v1/d2_DrawWordWrappedText.c"
 symbol = "_d2_DrawWordWrappedText"
 name = "d2_DrawWordWrappedText"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:32+00:00"
 status = "NEAR_MATCHING"
-blocker = "Partial reconstruction (real body, measured SIZE_MISMATCH 12/1518, obj 143). TL row for GOLDTL module (a different 148-byte GOLD.0x0046bd20 row exists). Recovered: lazy fcn_00466190(fcn_00465950(\"_FONT\")) font handle at 0x772524, the 0x772544/0x772548/0x77254c=0x270f/0x772550=a2 resets, 0x1015ea4=word[font+8], the 0x180-dword stack clear and the recursive first layout call guarded by a5 != 0 and (a7 & 0xa0) != 0. Remaining: the recursive layout body after 0x46bdd8 (glyph run walking, 0x67224c/0x672db8 and the tail)."
+blocker = "1508/1518. Left: native swaps stack slots of right (0x34) and j (0x2c) vs ours, so right+spacing adds into eax not ecx; last[split] addresses as [ebx+esi] (native) vs [esi+ebx]. Declaration reorder of j/right and right+spacing operand order: no effect."
 blocker_delta = 1506
-similarity = 83.187772
+similarity = 97.807017
 
 ["GOLDTL.0x0046bd20".verification]
-source_hash = "db3d29f774b42d6d530ae06216b47eb809010e0376cb165f54e8a9e29b37555e"
+source_hash = "a7ada1bbe2966f049e91ead48eb0edfb13771d474fedfe424da1968e4facb305"
 reference_hash = "4c6f662bc0b4afcc627e93300b262d76f19f15dd2fae0f1ba758fe25d60f45b6"
 reference_size = "1518"
-headers_hash = "57380b2ab6a2bde1988c16bddac03a7bfe78366f14d731144b27d99150eb66e2"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x46bd20"
 context_hash = ""
 defines = "(none)"
-input_hash = "a590865e4ebc31f0a25a6039146977845fa7a67dc02de12b91f311582f2da8b2"
-aligned_pairs = 381
+input_hash = "678124cc388b25e04ca914f8ee04a1a9435d263fa79e66b22d9f02d01cfd81ce"
+aligned_pairs = 446
 target_instructions = 456
-candidate_instructions = 460
-hunks = 56
-similarity = 83.187772
-writer = "verify"
+candidate_instructions = 456
+hunks = 9
+similarity = 97.807017
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:21+00:00"
-
+writer = "test"
+measured_at = "2026-12-21T05:01:20+00:00"
 
 [["GOLDTL.0x0046bd20".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:21.366994+00:00"
 updated_by = "verify"
+
+[["GOLDTL.0x0046bd20".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-21T04:59:33.477934+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x0046bd20".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:01:20.789136+00:00"
+updated_by = "test"
 ["GOLDTL.0x005a51c0"]
 size = 634
 file = "src/Develop/Units/d2.v1/d2_LayoutEntityList.c"
@@ -922763,26 +922781,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x00497e60".verification]
-source_hash = "07e874c1e0d2740e5cbf7e54f138ff4d750e62006c384b279c38e760bcbb1d59"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "8afdf2ffb9e7c3c6f1882afb8c7a4378fe1492a22d7ff75d592098f249295fe7"
 reference_size = "95"
-headers_hash = "44e1f3ebd8698a61088a6c078c2d7e7a904c572dc77bf89ce148a8f6ab0aaf37"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x497e60"
 context_hash = ""
 defines = "(none)"
-input_hash = "81991926422909ab24a5565662d164332b5a85af8a2343ac398fbb4edaee95ea"
+input_hash = "3c077052fe69a8ba24552b057a86073908898e7d4adb6fcaaa79feac1e70e5c6"
 aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-13T04:22:21+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:57:36+00:00"
 
 [["GOLDTL.0x00497e60".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -968637,26 +968655,26 @@ updated_by = "test"
 updated_at = "2026-12-03T05:40:07+00:00"
 
 ["GOLDDETL.0x004868e0".verification]
-source_hash = "07e874c1e0d2740e5cbf7e54f138ff4d750e62006c384b279c38e760bcbb1d59"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "dc365434532c5515846561a728b7ec96c7f09a810a3754b9e2e98eddaf283573"
 reference_size = "95"
-headers_hash = "44e1f3ebd8698a61088a6c078c2d7e7a904c572dc77bf89ce148a8f6ab0aaf37"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4868e0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "9438062a6fd9e261808c1de55d59f97a8ed2b9eec966a7554b77b23dc2fa7649"
+input_hash = "65e5b2921fafdfbdbf65a60c2e2c906d3fae3b55709520bd58752a13561a545e"
 aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-13T04:22:30+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:57:55+00:00"
 
 [["GOLDDETL.0x004868e0".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -968670,31 +968688,31 @@ kind = "FUNCTION"
 symbol = "_ai_StartWohnsitzKaufen"
 size = 1232
 status = "SIZE_MISMATCH"
-similarity = 88.143712
+similarity = 90.130796
 updated_by = "rehome"
 updated_at = "2026-11-30T09:37:50+00:00"
 
 ["GOLDDETL.0x00486410".verification]
-source_hash = "07e874c1e0d2740e5cbf7e54f138ff4d750e62006c384b279c38e760bcbb1d59"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "ecefb7390eca03f0bc708ed78ab11d36e1bfd1ca97313ca3c06008487b7a1f73"
 reference_size = "1232"
-headers_hash = "44e1f3ebd8698a61088a6c078c2d7e7a904c572dc77bf89ce148a8f6ab0aaf37"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x486410"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4513f87e199ca61df57e25dc8ae0da94494b30f1cc63e99010edda3ebbc8f698"
-aligned_pairs = 368
+input_hash = "34658a0cf2a902b17e18d43ce54ca590002960befaaae10d3ee687909cbfec96"
+aligned_pairs = 379
 target_instructions = 409
-candidate_instructions = 426
-hunks = 28
-similarity = 88.143712
-writer = "verify"
+candidate_instructions = 432
+hunks = 15
+similarity = 90.130796
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:30+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:57:55+00:00"
 ["GOLDDETL.0x0049c450"]
 file = "src/Develop/DieGildeAddOn/game/hst_person_token_handlers.c"
 name = "gm_IsSlotActivePerson"
@@ -1061488,38 +1061506,49 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWordWrappedText"
 size = 1518
 status = "NEAR_MATCHING"
-similarity = 83.187772
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:29+00:00"
+similarity = 97.807017
+updated_by = "test"
+updated_at = "2026-12-21T05:01:24+00:00"
 
 ["GOLDDETL.0x0045f3a0".verification]
-source_hash = "db3d29f774b42d6d530ae06216b47eb809010e0376cb165f54e8a9e29b37555e"
+source_hash = "a7ada1bbe2966f049e91ead48eb0edfb13771d474fedfe424da1968e4facb305"
 reference_hash = "5eb3e2797ce9bfa149cd3a1e4416e0545b42a99ff3716f87a03a797077b225c4"
 reference_size = "1518"
-headers_hash = "57380b2ab6a2bde1988c16bddac03a7bfe78366f14d731144b27d99150eb66e2"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "22a1db8a8c5ec278354075ab5f72a089e9aa5f5330dca15239cd510084ace3c2"
+compiler_hash = "45ec6af2b481ba0659b0112c7ac90571036b180d2040dcb477c6a2e547fe5f00"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x45f3a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6893527929e2823dd0b238681c5201314d67af8a08c0d9fa05354a31bb6c1a00"
-aligned_pairs = 381
+input_hash = "53706f1c8bb190d3103bafe786a299d7ad31ea8cac46967d99d8db34b9d88a4b"
+aligned_pairs = 446
 target_instructions = 456
-candidate_instructions = 460
-hunks = 56
-similarity = 83.187772
-writer = "verify"
+candidate_instructions = 456
+hunks = 9
+similarity = 97.807017
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:29+00:00"
-
+writer = "test"
+measured_at = "2026-12-21T05:01:24+00:00"
 
 [["GOLDDETL.0x0045f3a0".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-13T04:22:29.823580+00:00"
 updated_by = "verify"
+
+[["GOLDDETL.0x0045f3a0".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "SIZE_MISMATCH"
+changed_at = "2026-12-21T04:59:38.182338+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x0045f3a0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T05:01:24.869542+00:00"
+updated_by = "test"
 ["GOLDDETL.0x005b51e0"]
 file = "src/Develop/Units/d2.v1/d2_DrawYellowHistoryGraph.c"
 name = "d2_DrawYellowHistoryGraph"
@@ -1150896,26 +1150925,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00498460".verification]
-source_hash = "07e874c1e0d2740e5cbf7e54f138ff4d750e62006c384b279c38e760bcbb1d59"
+source_hash = "d234f205a77b29d052ee2765cbbb9d84206aae9e63883f6ddbf1f04e85fb3a4b"
 reference_hash = "3cface694a4d91f4371fccead3f497a0434b345ff05a1385ee99b229bb631fe9"
 reference_size = "95"
-headers_hash = "44e1f3ebd8698a61088a6c078c2d7e7a904c572dc77bf89ce148a8f6ab0aaf37"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+headers_hash = "ef2f7b7ef43dc7169198ac09e82a3f61e78b0ecb4ccb5f96de0c58cea0ca44fe"
+compiler_hash = "324c165e49c42bbfa97050959a09ac1c724682f598161bdb06e84c853d0a119f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x498460"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "c293585d8b6b3c38d68c877162526a2e113a2de84885d7a4de884006c37dbbea"
+input_hash = "8f31e1f2140bc423ef771230d9c8e54131450030d5c21665b615bea805f851c1"
 aligned_pairs = 38
 target_instructions = 38
 candidate_instructions = 38
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-13T04:22:26+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:57:48+00:00"
 ["GOLD.0x0049cd20"]
 size = 117
 updated_by = "verify"

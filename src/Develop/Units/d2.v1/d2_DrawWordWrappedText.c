@@ -33,7 +33,6 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 	char* end;
 	char* last;
 	D2_SHAPE_ENTRY* glyph;
-	char* p;
 	int origin_x;
 	int origin_y;
 	int right;
@@ -164,9 +163,10 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 								word = words[0];
 								i = word_count;
 								do {
-									used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + d2_DefaultFontSpaceWidth;
+									used_width += d2_MeasureTextWidth(word, d2_CurrentFont);
+									used_width += d2_DefaultFontSpaceWidth;
 									word += 0x60;
-								} while (--i > 0);
+								} while (--i != 0);
 							}
 							used_width -= d2_DefaultFontSpaceWidth;
 						}
@@ -181,9 +181,10 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 							word = words[0];
 							i = word_count;
 							do {
-								used_width += d2_MeasureTextWidth(word, d2_CurrentFont) + d2_DefaultFontSpaceWidth;
+								used_width += d2_MeasureTextWidth(word, d2_CurrentFont);
+								used_width += d2_DefaultFontSpaceWidth;
 								word += 0x60;
-							} while (--i > 0);
+							} while (--i != 0);
 						}
 						used_width -= d2_DefaultFontSpaceWidth;
 					}
@@ -205,44 +206,39 @@ int d2_DrawWordWrappedText(int x, int y, int width, int height, int surface, int
 				if (d2_LastTextMinX >= draw_x) {
 					d2_LastTextMinX = draw_x;
 				}
-				if (word_count > 0) {
-					word = words[0];
-					i = word_count;
-					do {
-						for (p = word, j = 0; j < (int) strlen(word); j++, p++) {
-							c = *p;
-							if (c != '~') {
-								glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
-								if (right) {
-									draw_x -= glyph->f_11;
-								}
-								if (c != ' ') {
-									if (surface) {
-										if (flags & 2) {
-											d2_DrawHighlightSprite(draw_x, draw_y, surface, d2_CurrentFontBank, c);
-										}
-										else if (flags & 1) {
-											d2_DrawDimmedSpriteFrame(draw_x, draw_y, surface, d2_CurrentFontBank, c);
-										}
-										else if (draw(draw_x, draw_y, surface, d2_CurrentFontBank, c)) {
-											d2_DrawDepthIndex--;
-										}
+				for (i = 0; i < word_count; i++) {
+					for (j = 0; j < (int) strlen(words[i]); j++) {
+						c = words[i][j];
+						if (c != '~') {
+							glyph = d2_GetBankEntry(d2_CurrentFontBank, c);
+							if (right) {
+								draw_x -= glyph->f_11;
+							}
+							if (c != ' ') {
+								if (surface) {
+									if (flags & 2) {
+										d2_DrawHighlightSprite(draw_x, draw_y, surface, d2_CurrentFontBank, c);
 									}
-									draw_x += glyph->f_15;
-									draw_x += d2_DefaultFontSpacing;
+									else if (flags & 1) {
+										d2_DrawDimmedSpriteFrame(draw_x, draw_y, surface, d2_CurrentFontBank, c);
+									}
+									else if (draw(draw_x, draw_y, surface, d2_CurrentFontBank, c)) {
+										d2_DrawDepthIndex--;
+									}
 								}
-							}
-							if (draw_x > d2_DefaultFontSpacing + right) {
-								draw_y += d2_FontHeight;
-								draw_x = origin_x;
+								draw_x += glyph->f_15;
+								draw_x += d2_DefaultFontSpacing;
 							}
 						}
-						if (draw_x - origin_x > d2_LastTextWidth) {
-							d2_LastTextWidth = draw_x - origin_x;
+						if (draw_x > d2_DefaultFontSpacing + right) {
+							draw_y += d2_FontHeight;
+							draw_x = origin_x;
 						}
-						draw_x += d2_DefaultFontSpaceWidth;
-						word += 0x60;
-					} while (--i != 0);
+					}
+					if (draw_x - origin_x > d2_LastTextWidth) {
+						d2_LastTextWidth = draw_x - origin_x;
+					}
+					draw_x += d2_DefaultFontSpaceWidth;
 				}
 				x = origin_x;
 				y += d2_FontHeight;
