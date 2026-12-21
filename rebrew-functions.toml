@@ -643585,29 +643585,29 @@ symbol = "_gm_BeginPlayerTurn"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 blocker = "register rank wall after rounds 4-8: native needs obj=esi leftw=edi w=ebx n=ebp, ours is obj=esi leftw=ebp w=edi n=ebx. The only shapes that flip w/n need the merged long w web across both loop back edges, which forces a memory home and 19 extra bytes (4412 with frame 0x3bc). l1div (leftw = (int)(cand - agebits) / w in the loop-1 tail) gives obj=esi leftw=edi at 4395 frame 0x3b8 with only w/n swapped, costing 2 bytes. Every comparison idiom, callee prototype, ENTCLASS spelling and web split measured inert or worse"
-similarity = 91.918367
+similarity = 98.448979
 
 ["GOLDTL.0x00540020".verification]
-source_hash = "fbd5455e454639b2bada2fbd15820df7b3142668c7ba5156c5d96f4364da905c"
+source_hash = "469afa0db31220e672520c2de7b53358ecb9b3f1efbdecfba7a412d6028669b0"
 reference_hash = "03fb2e428ac720b68f52e8b8da5f549c8d71c565fe77e568e2d23e5fed84a5d3"
 reference_size = "4393"
-headers_hash = "c7fa7fefe6202e68bb1c839d146dd4bca0a2097540f75ba0af452f37b3f15646"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f4d5edcd481e36547984e103d347dac1cc2003baad3578cffb6b17296ee61ccc"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x540020"
 context_hash = ""
 defines = "(none)"
-input_hash = "89e50f4309a683b5642d16f224aef3031a9c014070aac4b978dcdfaed4ee1b42"
-aligned_pairs = 1126
+input_hash = "f97835349de7916367a714fc07231f0990f8cc6d7fe7489328d34d8b92782e8d"
+aligned_pairs = 1206
 target_instructions = 1225
 candidate_instructions = 1225
-hunks = 89
-similarity = 91.918367
-writer = "verify"
+hunks = 19
+similarity = 98.448979
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:57:27+00:00"
 
 [["GOLDTL.0x00540020".status_history]]
 old_status = "STUB"
@@ -643648,36 +643648,36 @@ updated_by = "test"
 ["GOLD.0x00538740"]
 size = 4402
 note = "Goal72 inferred role: Client round/day transition setup and entity refresh. Counterpart GOLDTL.0x00540020 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
-updated_by = "verify"
-updated_at = "2026-12-03T13:22:42+00:00"
+updated_by = "test"
+updated_at = "2026-12-21T10:57:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_BeginPlayerTurn.c"
 name = "gm_BeginPlayerTurn"
 symbol = "_gm_BeginPlayerTurn"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 75.320512
+status = "NEAR_MATCHING"
+similarity = 98.287112
 
 ["GOLD.0x00538740".verification]
-source_hash = "fbd5455e454639b2bada2fbd15820df7b3142668c7ba5156c5d96f4364da905c"
+source_hash = "469afa0db31220e672520c2de7b53358ecb9b3f1efbdecfba7a412d6028669b0"
 reference_hash = "c1336be644db666693ece66efe7d04f65175dc945328f94c668ab0a9a489ddee"
 reference_size = "4402"
-headers_hash = "c7fa7fefe6202e68bb1c839d146dd4bca0a2097540f75ba0af452f37b3f15646"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "f4d5edcd481e36547984e103d347dac1cc2003baad3578cffb6b17296ee61ccc"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x538740"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "5f0d8618d4215f825a8054e875d9e6a647052c237cc3256dbe07475227ccec67"
-aligned_pairs = 940
+input_hash = "c91be404dc77bc5639a544a01bdeba2727a4a9d3d0632dc5bf4f28728392a064"
+aligned_pairs = 1205
 target_instructions = 1226
-candidate_instructions = 1270
-hunks = 201
-similarity = 75.320512
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:31+00:00"
+candidate_instructions = 1226
+hunks = 21
+similarity = 98.287112
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T10:57:43+00:00"
 
 [["GOLD.0x00538740".binding_history]]
 action = "retire"
@@ -643824,6 +643824,11 @@ name = "gm_BeginPlayerTurn"
 symbol = "_gm_BeginPlayerTurn"
 kind = "FUNCTION"
 
+[["GOLD.0x00538740".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T10:57:43.920578+00:00"
+updated_by = "test"
 ["GOLDTL.0x00432410"]
 size = 111
 note = "Goal72 separate native entry: Fixed-width name/index lookup: requires nonnull base and+15c field, scans count+144 records of64 bytes beginning+40, returns matching index or-1. Reviewed split of old 4976-byte span at 432410:111-byte lookup plus1NOP, then4850-byte callback plus14NOP. Independent frames/returns, bounded branches and two callback PUSH references; no former source/status claim was truncated. Evidence .scratch/goal72/large/boundary-manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
@@ -1016538,31 +1016543,31 @@ kind = "FUNCTION"
 symbol = "_gm_BeginPlayerTurn"
 size = 4393
 status = "NEAR_MATCHING"
-similarity = 91.918367
+similarity = 98.448979
 updated_by = "test"
 updated_at = "2026-12-10T14:36:32+00:00"
 
 ["GOLDDETL.0x00526b30".verification]
-source_hash = "fbd5455e454639b2bada2fbd15820df7b3142668c7ba5156c5d96f4364da905c"
+source_hash = "469afa0db31220e672520c2de7b53358ecb9b3f1efbdecfba7a412d6028669b0"
 reference_hash = "d129d0b20873b7107a557eebd3e5b98f9e549bb5a221eaf3eef3b0fcfbb7de82"
 reference_size = "4393"
-headers_hash = "c7fa7fefe6202e68bb1c839d146dd4bca0a2097540f75ba0af452f37b3f15646"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f4d5edcd481e36547984e103d347dac1cc2003baad3578cffb6b17296ee61ccc"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x526b30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "288fb3b268fec1574d4b5a368809841fd5c2ce0cdf169e2bf67285d96aba4f7f"
-aligned_pairs = 1126
+input_hash = "abc6d124c4f1d6f86e3d1b2f3480ed23bd4725e2527566bea5b3f79786e25ef5"
+aligned_pairs = 1206
 target_instructions = 1225
 candidate_instructions = 1225
-hunks = 89
-similarity = 91.918367
-writer = "verify"
+hunks = 19
+similarity = 98.448979
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:58:14+00:00"
 
 [["GOLDDETL.0x00526b30".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1208887,31 +1208892,31 @@ kind = "FUNCTION"
 symbol = "_gm_BeginPlayerTurn"
 size = 4402
 status = "NEAR_MATCHING"
-similarity = 98.205546
+similarity = 98.287112
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x005384e0".verification]
-source_hash = "a727eacf433ce33890b5136c12ca87c6225eb3bee0aa1b9df8f382cf2a1a321d"
+source_hash = "469afa0db31220e672520c2de7b53358ecb9b3f1efbdecfba7a412d6028669b0"
 reference_hash = "dd52a20bcf4bf43552443706395d7e3d08b387ca8d13d5117322a483bb2050dc"
 reference_size = "4402"
-headers_hash = "0be62d1cb5170dc85f510254ad57fdcfab790ae45a5e8058ffb7e95224c34120"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "f4d5edcd481e36547984e103d347dac1cc2003baad3578cffb6b17296ee61ccc"
+compiler_hash = "263ad1e3f86690f6e15e687c0720a50e585b22772f9041ed1d88e1729cf2e212"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5384e0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "ad3d7ebbf2e3c7ca3171bdbc8996806b14282b09139c71d55b6c6966c90952a3"
-aligned_pairs = 1204
+input_hash = "76ae2ffae00cfca80c9e3f70b09a082903337c57e20d4030bbde0fa799698cb2"
+aligned_pairs = 1205
 target_instructions = 1226
 candidate_instructions = 1226
 hunks = 21
-similarity = 98.205546
-writer = "verify"
+similarity = 98.287112
 status = "NEAR_MATCHING"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:58:00+00:00"
 
 ["GOLDDE.0x0050d550"]
 file = "src/Develop/DieGildeAddOn/game/gm_BindBuildingSceneObjects.c"
