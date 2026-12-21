@@ -687842,18 +687842,18 @@ blocker = "Application code — pending per-function decompilation"
 similarity = 92.753623
 
 ["GOLDTL.0x005020e0".verification]
-source_hash = "0733a4128b05f671c58f5748412e0b8692bd97625edbad1d5fe60960212e9f12"
+source_hash = "948c1405b1e1f00c06e91cc6ae3fee26ce7960576866caf66f7d1b23c4af9d6d"
 reference_hash = "27153bdedea7e0d7eaadfd1742be29b5e2a7e82c1780caa1f4d0c563a1194a50"
 reference_size = "866"
-headers_hash = "963cbb5db360f43aa7baf278a9252abfa4e34732295b3ae32615839fcd07a411"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "444a20758cddb8618a7e7b60694f876bd635ed8dfc12c1d7e15bed3ee520ed69"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5020e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "ea59bd5a1fdbe045a433c9f606c0c87985abe7304aa3192e862ecd3c45bdd78f"
+input_hash = "f862f2a5216945e3433ba7aa731e76fe48a88f91c7fc0db1e386dc1875ce32ef"
 aligned_pairs = 256
 target_instructions = 273
 candidate_instructions = 279
@@ -687861,7 +687861,7 @@ hunks = 17
 similarity = 92.753623
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:28:24+00:00"
+measured_at = "2026-12-21T11:05:32+00:00"
 
 [["GOLDTL.0x005020e0".status_history]]
 old_status = "STUB"
@@ -1033714,18 +1033714,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDETL.0x004ed720".verification]
-source_hash = "0733a4128b05f671c58f5748412e0b8692bd97625edbad1d5fe60960212e9f12"
+source_hash = "948c1405b1e1f00c06e91cc6ae3fee26ce7960576866caf66f7d1b23c4af9d6d"
 reference_hash = "cf4ef9d3d081bd9da1eaee2a3febea2568a0afa3def4d96296fd2bea38757f24"
 reference_size = "866"
-headers_hash = "963cbb5db360f43aa7baf278a9252abfa4e34732295b3ae32615839fcd07a411"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "444a20758cddb8618a7e7b60694f876bd635ed8dfc12c1d7e15bed3ee520ed69"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4ed720"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "8dd908ed1dd809eee79f3e7ee50f05d246d54b09bfcfd7bdd02b683b768c6302"
+input_hash = "e296a43f949035bbcac07e55b22372aae732e4f2f2e89a3db78118ca70959b82"
 aligned_pairs = 256
 target_instructions = 273
 candidate_instructions = 279
@@ -1033733,7 +1033733,7 @@ hunks = 17
 similarity = 92.753623
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:28:38+00:00"
+measured_at = "2026-12-21T11:05:35+00:00"
 
 ["GOLDDETL.0x005135b0"]
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateWeatherAndSky.c"

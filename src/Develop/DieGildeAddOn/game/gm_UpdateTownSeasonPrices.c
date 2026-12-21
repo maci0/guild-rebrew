@@ -64,7 +64,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		}
 	}
 	if (year_index >= last_curve_index - 1) {
-		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].a[last_curve_index].val;
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) 0x8680c0)[town_index].a[last_curve_index].val;
 	}
 	else if (year == ((CurveRow*) 0x8680c0)[town_index].a[year_index].key) {
 		curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].a[year_index].key) * 12) *
@@ -74,7 +74,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 							((CurveRow*) 0x8680c0)[town_index].a[year_index].key) *
 						   12) +
 					  ((CurveRow*) 0x8680c0)[town_index].a[year_index + 1].val;
-		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = curve_value;
+		gm_SeasonTable[town_index].unk_00 = curve_value;
 	}
 	else if (year_index > 0) {
 		curve_value = (stamp.month + (year - ((CurveRow*) 0x8680c0)[town_index].a[year_index - 1].key) * 12) *
@@ -84,14 +84,13 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 							((CurveRow*) 0x8680c0)[town_index].a[year_index - 1].key) *
 						   12) +
 					  ((CurveRow*) 0x8680c0)[town_index].a[year_index].val;
-		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = curve_value;
+		gm_SeasonTable[town_index].unk_00 = curve_value;
 	}
 	else {
-		*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].a[1].val;
+		gm_SeasonTable[town_index].unk_00 = ((CurveRow*) 0x8680c0)[town_index].a[1].val;
 	}
-	unscaled_curve_value = *(int*) ((char*) 0x85ab80 + town_index * 0x2a90);
-	*(int*) ((char*) 0x85ab80 + town_index * 0x2a90) =
-		*(int*) ((char*) 0x85ab84 + town_index * 0x2a90) * unscaled_curve_value / 1000;
+	unscaled_curve_value = gm_SeasonTable[town_index].unk_00;
+	gm_SeasonTable[town_index].unk_00 = gm_SeasonTable[town_index].unk_04 * unscaled_curve_value / 1000;
 
 	for (last_curve_index = 0; last_curve_index < 9; last_curve_index++) {
 		if (((CurveRow*) 0x8680c0)[town_index].b[last_curve_index].key >=
@@ -108,7 +107,7 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		}
 	}
 	if (year_index >= last_curve_index - 1) {
-		*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) = ((CurveRow*) 0x8680c0)[town_index].b[last_curve_index].val;
+		gm_SeasonTable[town_index].unk_08 = ((CurveRow*) 0x8680c0)[town_index].b[last_curve_index].val;
 	}
 	else {
 		if (year == ((CurveRow*) 0x8680c0)[town_index].b[year_index].key) {
@@ -132,11 +131,10 @@ void gm_UpdateTownSeasonPrices(int town_index, char* time_source)
 		else {
 			curve_value = ((CurveRow*) 0x8680c0)[town_index].b[1].val;
 		}
-		*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) = curve_value;
+		gm_SeasonTable[town_index].unk_08 = curve_value;
 	}
-	unscaled_curve_value = *(int*) ((char*) 0x85ab88 + town_index * 0x2a90);
-	*(int*) ((char*) 0x85ab88 + town_index * 0x2a90) =
-		*(int*) ((char*) 0x85ab8c + town_index * 0x2a90) * unscaled_curve_value / 1000;
+	unscaled_curve_value = gm_SeasonTable[town_index].unk_08;
+	gm_SeasonTable[town_index].unk_08 = gm_SeasonTable[town_index].unk_0c * unscaled_curve_value / 1000;
 	for (slot_index = 0; slot_index < 85; slot_index++) {
 		item_prototype_address =
 			(int) lpObjektePROT + gm_SeasonTable[town_index].slots[slot_index].objekt_id * sizeof(OBJECT_PROTOTYPE);
