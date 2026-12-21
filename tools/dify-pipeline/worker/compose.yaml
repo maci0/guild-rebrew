@@ -1,0 +1,31 @@
+# Worker joins Dify's Compose network under the alias rebrew-worker.
+# No published ports, no Docker socket, read-only root filesystem.
+name: rebrew-worker
+services:
+  worker:
+    image: guild-rebrew/dify-worker:${WORKER_TAG:?run worker-build.sh}
+    restart: unless-stopped
+    environment:
+      PIPELINE_TOKEN: ${PIPELINE_TOKEN:?set PIPELINE_TOKEN}
+      PIPELINE_TIMEOUT: ${PIPELINE_TIMEOUT:-900}
+      PIPELINE_UNBLOCK_TIMEOUT: ${PIPELINE_UNBLOCK_TIMEOUT:-120}
+    volumes:
+      - ${PIPELINE_SNAPSHOT:?}:/snapshot:ro
+      - ${PIPELINE_ORIGINALS:?}:/originals:ro
+      - ${PIPELINE_REPORTS:?}:/reports
+    tmpfs:
+      - /work:size=2g,uid=10001
+      - /tmp:size=512m,mode=1777
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    pids_limit: 512
+    mem_limit: 4g
+    cpus: 4
+    networks:
+      dify:
+        aliases: [rebrew-worker]
+networks:
+  dify:
+    external: true
+    name: ${DIFY_NETWORK:-docker_default}
