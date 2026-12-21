@@ -543691,14 +543691,13 @@ changed_at = "2026-12-17T05:56:25.185564+00:00"
 updated_by = "verify"
 ["SERVER.0x100151e0"]
 size = 535
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:17:55+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-21T07:00:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_sim_FindAndMatchParents"
 kind = "FUNCTION"
 name = "sim_FindAndMatchParents"
-similarity = 100.0
 
 ["SERVER.0x100151e0".verification]
 source_hash = "0dd576e572dfcaad382ab69b248b28935d165aabf010bff7f4df3c1bf9a6e260"
@@ -543712,15 +543711,12 @@ module = "SERVER"
 va = "0x100151e0"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "98bb02644b13c6eef486f0035feed87c57937acd504f84c4952fdf79862c50b1"
-aligned_pairs = 168
-target_instructions = 168
-candidate_instructions = 168
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-21T06:21:03+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "4fea714f56fbe15143b6bad8c0f274e036152ff22077fa867bdfe26cf5a0d7fa"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-21T07:00:38+00:00"
 
 [["SERVER.0x100151e0".status_history]]
 old_status = "RELOC"
@@ -544723,18 +544719,23 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-21T06:17:55.097723+00:00"
 updated_by = "test"
+
+[["SERVER.0x100151e0".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-21T07:00:38.745057+00:00"
+updated_by = "verify"
 ["SERVER.0x10015400"]
 size = 83
-status = "RELOC"
+status = "EXACT"
 note = "Updates priority tracking for dynamic entity dispatch/update lists. Limits simultaneous update weight using GetStatPair constraints."
 analysis = "Updates priority tracking for dynamic entity dispatch/update lists. Limits simultaneous update weight using GetStatPair constraints."
-updated_by = "test"
-updated_at = "2026-12-21T06:17:55+00:00"
+updated_by = "verify"
+updated_at = "2026-12-21T07:00:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_sim_PriorityUpdate"
 kind = "FUNCTION"
 name = "sim_PriorityUpdate"
-similarity = 100.0
 
 ["SERVER.0x10015400".verification]
 source_hash = "0dd576e572dfcaad382ab69b248b28935d165aabf010bff7f4df3c1bf9a6e260"
@@ -544748,15 +544749,12 @@ module = "SERVER"
 va = "0x10015400"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "78522204f00d2e92f2e6eaf668f2b9be7a351fd2ebe2d100484d9a3c4fb46c93"
-aligned_pairs = 29
-target_instructions = 29
-candidate_instructions = 29
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-21T06:21:03+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "d5632bbdf87d4539be8fa37744639d2080063838ff93b35253f41bed58c10d28"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-21T07:00:38+00:00"
 
 [["SERVER.0x10015400".status_history]]
 old_status = "RELOC"
@@ -545789,16 +545787,21 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-21T06:17:55.111996+00:00"
 updated_by = "test"
+
+[["SERVER.0x10015400".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-21T07:00:38.758927+00:00"
+updated_by = "verify"
 ["SERVER.0x10015460"]
 size = 145
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:17:55+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-21T07:00:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_sim_StartEntityQueryByType"
 kind = "FUNCTION"
 name = "sim_StartEntityQueryByType"
-similarity = 100.0
 
 ["SERVER.0x10015460".verification]
 source_hash = "0dd576e572dfcaad382ab69b248b28935d165aabf010bff7f4df3c1bf9a6e260"
@@ -545812,15 +545815,12 @@ module = "SERVER"
 va = "0x10015460"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "2e7efd554d4a188ec724c7bee794cf68314ee42d462c1b7c246af66bacd36922"
-aligned_pairs = 62
-target_instructions = 62
-candidate_instructions = 62
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-21T06:21:03+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "83740396c3f2d3d5eff1f996cdae783bb560b3faf37e3c606b232dad29f60d74"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-21T07:00:38+00:00"
 
 [["SERVER.0x10015460".status_history]]
 old_status = "RELOC"
@@ -546829,16 +546829,21 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-21T06:17:55.127224+00:00"
 updated_by = "test"
+
+[["SERVER.0x10015460".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-21T07:00:38.773560+00:00"
+updated_by = "verify"
 ["SERVER.0x10015500"]
 size = 180
-status = "RELOC"
-updated_by = "test"
-updated_at = "2026-12-21T06:17:55+00:00"
+status = "EXACT"
+updated_by = "verify"
+updated_at = "2026-12-21T07:00:38+00:00"
 file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_sim_CreateCitizen"
 kind = "FUNCTION"
 name = "sim_CreateCitizen"
-similarity = 100.0
 
 ["SERVER.0x10015500".verification]
 source_hash = "0dd576e572dfcaad382ab69b248b28935d165aabf010bff7f4df3c1bf9a6e260"
@@ -546852,15 +546857,12 @@ module = "SERVER"
 va = "0x10015500"
 context_hash = ""
 defines = "REBREW_LEGACY_SERVER_LAYOUT\u0000REBREW_SERVER"
-input_hash = "220f9acead6fedda6ace80ea677088c126d541bacd55c6980f8cae8ddce71162"
-aligned_pairs = 56
-target_instructions = 56
-candidate_instructions = 56
-hunks = 0
-similarity = 100.0
-status = "RELOC"
-writer = "test"
-measured_at = "2026-12-21T06:21:03+00:00"
+linked_image = "build/server.dll"
+linked_image_hash = "3cc2ce9049e41ab6d0eea042df4966fbf57e5e27c67fb923e81709d2683609d1"
+input_hash = "4b78d090d58633eafaa66f8248a513cc922829ad7e5e0f64df80e76643b5fbe3"
+status = "EXACT"
+writer = "verify"
+measured_at = "2026-12-21T07:00:38+00:00"
 
 [["SERVER.0x10015500".status_history]]
 old_status = "RELOC"
@@ -547863,6 +547865,12 @@ old_status = "EXACT"
 new_status = "RELOC"
 changed_at = "2026-12-21T06:17:55.141881+00:00"
 updated_by = "test"
+
+[["SERVER.0x10015500".status_history]]
+old_status = "RELOC"
+new_status = "EXACT"
+changed_at = "2026-12-21T07:00:38.787305+00:00"
+updated_by = "verify"
 ["SERVER.0x100155c0"]
 size = 197
 status = "EXACT"
