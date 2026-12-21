@@ -4109,11 +4109,6 @@ int __cdecl d2_ReleaseQuadVertexBufferThunk(void)
 	return 0;
 }
 
-int __cdecl d2_ReturnEmptyLawTargetSelection(char* s)
-{
-	return 0;
-}
-
 int __cdecl d3_BlendLightSet(int a, int b, float c, int d)
 {
 	return 0;
