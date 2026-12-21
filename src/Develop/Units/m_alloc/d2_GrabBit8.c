@@ -37,6 +37,7 @@ unsigned int* d2_GrabBit8(
 	int stride
 )
 {
+	int stride_local = stride;
 	unsigned int scan_count_or_encoded_bytes;
 	unsigned int left_edge_or_row_run_count;
 	unsigned int scan_coordinate;
@@ -68,7 +69,7 @@ unsigned int* d2_GrabBit8(
 	scan_count_or_encoded_bytes = height;
 	temporary_shape = m_alloc((width * 8 + 4) * height + 0x32, (char*) SHP_TAG_TMP_ADDR);
 	if ((int) scan_count_or_encoded_bytes > 0) {
-		row_address = yOffset * SHP_PITCH(stride) + xOffset + pixelData;
+		row_address = yOffset * SHP_PITCH(stride_local) + xOffset + pixelData;
 		do {
 			column_or_palette_offset = 0;
 			if ((int) width > 0) {
@@ -93,7 +94,7 @@ unsigned int* d2_GrabBit8(
 				} while ((int) column_or_palette_offset < (int) width);
 			}
 			scan_coordinate += 1;
-			row_address += SHP_PITCH(stride);
+			row_address += SHP_PITCH(stride_local);
 		} while ((int) scan_coordinate < (int) scan_count_or_encoded_bytes);
 	}
 	if ((unsigned short) right_edge < (unsigned short) left_edge_or_row_run_count ||
@@ -135,7 +136,7 @@ unsigned int* d2_GrabBit8(
 	}
 	scan_count_or_encoded_bytes = 0;
 	if ((int) height > 0) {
-		source_row_offset = yOffset * SHP_PITCH(stride) + xOffset;
+		source_row_offset = yOffset * SHP_PITCH(stride_local) + xOffset;
 		source_row_offset += pixelData;
 		do {
 			scan_coordinate = 0;
@@ -170,7 +171,7 @@ unsigned int* d2_GrabBit8(
 				} while ((int) scan_coordinate < (int) width);
 			}
 			scan_count_or_encoded_bytes += 1;
-			source_row_offset += SHP_PITCH(stride);
+			source_row_offset += SHP_PITCH(stride_local);
 		} while ((int) scan_count_or_encoded_bytes < (int) height);
 	}
 	((SHP_SHAPE_HEADER*) temporary_shape)->f_16.s16 = left_edge_or_row_run_count;
@@ -180,7 +181,7 @@ unsigned int* d2_GrabBit8(
 	*temporary_shape = 0x32;
 	top_edge_or_encoded_row_index = 0;
 	if (((SHP_SHAPE_HEADER*) temporary_shape)->f_a.u16 > 0) {
-		bottom_exclusive_or_source_offset = yOffset * SHP_PITCH(stride);
+		bottom_exclusive_or_source_offset = yOffset * SHP_PITCH(stride_local);
 		source_row = (char*) (bottom_exclusive_or_source_offset + xOffset + pixelData);
 		source_row_offset = bottom_exclusive_or_source_offset;
 		do {
@@ -231,8 +232,8 @@ unsigned int* d2_GrabBit8(
 				} while (bottom_exclusive_or_source_offset < (int) (((SHP_SHAPE_HEADER*) temporary_shape)->f_6.u16));
 			}
 			top_edge_or_encoded_row_index += 1;
-			source_row_offset += SHP_PITCH(stride);
-			source_row += SHP_PITCH(stride);
+			source_row_offset += SHP_PITCH(stride_local);
+			source_row += SHP_PITCH(stride_local);
 			*row_run_count_slot = left_edge_or_row_run_count;
 		} while ((int) top_edge_or_encoded_row_index < (int) (((SHP_SHAPE_HEADER*) temporary_shape)->f_a.u16));
 	}

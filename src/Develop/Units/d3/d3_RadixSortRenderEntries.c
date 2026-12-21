@@ -99,9 +99,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	memset(hist_ptr, 0, size);
 
-	*(volatile unsigned int*) &short_keys = 2;
-	counter = count;
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	counter = count;
+	*(volatile unsigned int*) &short_keys = 2;
 	index = 0;
 	do {
 		offset = *src_ptr;
@@ -135,9 +135,9 @@ void d3_RadixSortRenderEntries(unsigned int count, unsigned char short_keys)
 	hist_ptr = (unsigned int*) 0xfc29c0;
 	memset(hist_ptr, 0, size);
 
-	*(volatile unsigned int*) &short_keys = 3;
-	counter = count;
 	src_ptr = *(unsigned char**) 0xfe73c0 + size;
+	counter = count;
+	*(volatile unsigned int*) &short_keys = 3;
 	index = 0;
 	do {
 		offset = *src_ptr;

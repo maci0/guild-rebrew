@@ -39,7 +39,7 @@ void d3_UpdateSnowFlakes(Ctx_416540* self, float dt)
 {
 	float in[4];
 	float dv0;
-	float dv1;
+	float dv1 = 0.0f;
 	float dv2;
 	float su;
 	float sv;
