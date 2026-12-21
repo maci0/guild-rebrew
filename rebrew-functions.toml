@@ -176682,14 +176682,14 @@ measured_at = "2026-12-12T00:55:22+00:00"
 ["GOLDTL.0x00437bc0"]
 size = 796
 status = "NEAR_MATCHING"
-updated_by = "test"
-updated_at = "2026-12-19T08:47:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:43+00:00"
 file = "src/Develop/Units/d3/d3_view_frustum.c"
 symbol = "_d3_UpdateViewFrustum"
 kind = "FUNCTION"
 name = "d3_UpdateViewFrustum"
 similarity = 98.192771
-blocker = "C compiles to 792 bytes against native 796; 137 structural and 6 register differences, first at +0x82 (native `fld st(0)`, ours `fst dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "796/796 bytes, 163/166 aligned, two x87 scheduling hunks: native loads float(angle_x) into edx before the corner-ray 0..2 chain (ours after it), and stores planes 21/22 after -ZFar (ours hoists them into the CR13 fmul slot). No effect (2026-12-21): tail store orders 21/22/23, literal 0.0f for flt_0_0, float angle locals (all worse). a[2]-first in block 2 raised matched bytes 666->706 but lowered aligned 163->161."
 
 ["GOLDTL.0x00437bc0".verification]
 source_hash = "734ff2626a4f9e2dac8460b9eb22007273eaaa528221497384c13e705bf226f7"
@@ -657996,9 +657996,9 @@ symbol = "_sbs_FreeSampleBank"
 name = "sbs_FreeSampleBank"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T07:58:13+00:00"
+updated_at = "2026-12-21T05:22:48+00:00"
 status = "SIZE_MISMATCH"
-blocker = "236 of 237 bytes, 90 of 100 instructions aligned. Native pushes edi before the set_name test and keeps the zero result in esi for the release-all path while returning -1 directly; this C either folds that zero to xor eax,eax or emits or esi,-1. The found path's count store is scheduled before the epilogue pops instead of between them."
+blocker = "98/100 aligned, 245 vs 237: native sends the result!=0 and empty-list jumps to the pop/ret tail after the first loop (0x71); ours to the last epilogue (long jcc). Tried 2026-12-21: early return after the named branch (236 B, 90 aligned), swapped arms, return -1 in the release loop, return inside the search loop, explicit returns everywhere (compiler then folds result to 0). Separately, sbs_BankManager (game_data.h) is UNRESOLVED; native reads sbs_CurrentBank 0x6b7d68."
 similarity = 98.0
 
 ["GOLDTL.0x00424040".verification]
@@ -672365,10 +672365,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_MatchesBuildingFilter.c"
 symbol = "_ai_MatchesBuildingFilter"
 name = "ai_MatchesBuildingFilter"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:25:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "496 vs 512, 148/191 aligned after case 0 and the bit-31 guard (2026-12-21). Native keeps case 0 code separate from the filterSpec[4]==0 arm (ours merges them), loads filterSpec[3] into ebx before the category bit, and compares case 6/7 against si=0xffff. Moving the filterSpec[3] load is worse; (unsigned short)other != 0xffff gives +1 aligned but -1 matched byte."
 similarity = 79.144385
 
 ["GOLDTL.0x005cfb00".verification]
@@ -674331,10 +674331,10 @@ file = "src/Develop/Units/d3/d3_view_frustum.c"
 symbol = "_d3_TestBoxAgainstFrustum"
 name = "d3_TestBoxAgainstFrustum"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T10:22:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "534 vs 537: native copies lo through the FPU (fld [ecx]; fstp) and tests hi with fld [ecx]; fld st(1); fcompp, ours uses mov/mov and fcom [ecx]. Tried 2026-12-21 without gain: Gold-branch !(hi > q[0]), !(lo < q[0]), >=/<= forms, else-if, ternaries, a float z = q[0] temp (worse)."
 similarity = 94.021739
 
 ["GOLDTL.0x00437ee0".verification]
@@ -677245,10 +677245,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartDomizil.c"
 symbol = "_ai_StartDomizil"
 name = "ai_StartDomizil"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "606 vs 584: native cross-jumps the two loan-request tails (second branch jumps to 0x144 after its own out[2] store) because it keeps out[2]=shortfall and kind=0x12 ahead of the ai_StartKreditNehmen pushes; ours sinks both stores below the pushes, so no merge. Tried 2026-12-21: swapped store order, direct call without cast, goto take_loan label (543 B, worse)."
 similarity = 87.700534
 
 ["GOLDTL.0x0048d6c0".verification]
@@ -680727,10 +680727,10 @@ file = "src/Develop/DieGildeAddOn/game/ch_ApplyCharacterSeparation.c"
 symbol = "_ch_ApplyCharacterSeparation"
 name = "ch_ApplyCharacterSeparation"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "741 vs 744: native saves ebp late around the first loop (push ebp at 0x5b, pop at 0xfd) holding limit, keeps i in ebx, loads the 0x8c flags as a word (mov ax; test al,0x18; bitfield?), and has 4 more frame bytes. Read only on 2026-12-21; see archived msvc6-c-shapes section 200 on deferred callee-saved saves."
 similarity = 87.201735
 
 ["GOLDTL.0x00402d00".verification]
@@ -685411,14 +685411,15 @@ changed_at = "2026-11-10T11:42:36.769481+00:00"
 updated_by = "test"
 ["GOLDTL.0x005e94b0"]
 size = 958
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:33+00:00"
 file = "src/Develop/Units/d3/d3_StepProjectile.c"
 name = "d3_StepProjectile"
 symbol = "_d3_StepProjectile"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 89.860139
+blocker = "958/958, 259/286 aligned. Native pushes the d3_TraceTerrainSegment arguments before the velocity/dv/next math (scheduled between push edi and push map); ours after. Loop force[1] product is f_50*vy*vy in native, vy*vy*f_50 in ours, and rewriting the C operand order does not change our output (2026-12-21)."
 
 ["GOLDTL.0x005e94b0".verification]
 source_hash = "feeef8f8350e0ecc55446224ba48d64166fbb3243e625a3651bc4cfb0efacc21"
@@ -703041,10 +703042,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowLoanDialog.c"
 symbol = "_d2_ShowLoanDialog"
 name = "d2_ShowLoanDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-03T05:16:49+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:59+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1225/1225, 321/368 aligned: register assignment differs across the whole function (native edi/ebp/esi/ebx vs ours ebp/edi/ebx/esi) plus a refresh/prev reordering near native 0x335. Read only on 2026-12-21; no variant tried."
 similarity = 83.695652
 
 ["GOLDTL.0x005a4490".verification]
@@ -932244,10 +932245,10 @@ file = "src/Develop/Units/d2.v1/d2_FinishHistoryMissionDialog.c"
 symbol = "_d2_FinishHistoryMissionDialog"
 name = "d2_FinishHistoryMissionDialog"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-27T13:14:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:22:08+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Diff: 87/139 exact; single invalid relocation binding wall plus epilogue stack-adjust divergence (add esp,0x7c); sizes 398/394."
+blocker = "139/139 aligned, 398 vs 394: both loop-exit jne in the r==0 and default arms go to the epilogue after main_ExitToGameLoop in native (short), to the final epilogue in ours (6-byte jcc). Tried 2026-12-21 without change: else-if order swaps, nested if, switch (two case orders), explicit returns in each arm, while(!status). See archived msvc6-c-shapes section 200 on epilogue merging."
 similarity = 100.0
 
 ["GOLDTL.0x004b62e0".verification]
