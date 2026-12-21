@@ -1,0 +1,13 @@
+# Pins Dify's floating images and lets its containers reach the host gateway.
+services:
+  api:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  worker:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  plugin_daemon:
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  ssrf_proxy:
+    image: ubuntu/squid:7.2-26.04
+    extra_hosts: ["host.docker.internal:host-gateway"]
+  nginx:
+    image: nginx:1.31.11
