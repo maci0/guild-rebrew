@@ -131,12 +131,18 @@ void d3_RenderScene(unsigned int pass, int overlay)
 #else
 int m_pool_clear();
 int d3_EndScenePass();
-int d3_SetRenderMaterialState();
+void d3_SetRenderMaterialState(
+	unsigned char alpha,
+	unsigned char flags,
+	int color,
+	unsigned char test,
+	unsigned char cull
+);
 int d3_RenderRootSceneObjects();
 int d3_RenderWaterFloorCells();
 int d3_RenderFloorTerrain();
 int d3_UpdateFloorVisibility();
-int d3_BeginScenePass();
+void d3_BeginScenePass(unsigned char fog, int color, char light);
 void d3_CollectSceneLights(int ctx, unsigned char mask);
 void d3_UpdateSceneLightFlickers(void);
 int d3_SelectActiveObjectLights();
@@ -199,7 +205,7 @@ extern int d3_PlanarReflectionTarget, d3_LastFramePolyCount;
 #endif
 /* ADDRESS: GOLDTL 0x0043ad20 */
 /* ADDRESS: GOLDDETL 0x00433ae0 */
-void d3_RenderScene(char update_light_flickers, int update_animated_materials)
+void d3_RenderScene(unsigned int pass, int overlay)
 {
 	int v3;
 	int cull_mode;
@@ -207,20 +213,15 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 	int* drawNode;
 	float fogDistance;
 	int drawFlags;
-	int water_animation_flag;
-	int lockTmp;
 	unsigned char matLo;
 	unsigned char matHi;
 	unsigned char matShift;
 	unsigned char nodeByte;
 
-	v3 = d3_SceneRenderLock;
-	water_animation_flag = update_animated_materials;
 	if (d3_SceneRenderLock < 0) {
-		v3 = 0;
-		d3_SceneRenderLock = v3;
+		d3_SceneRenderLock = 0;
 	}
-	if (d3_Initialized && !v3 && *(int*) &d3_ActiveCamera) {
+	if (d3_Initialized && !d3_SceneRenderLock && *(int*) &d3_ActiveCamera) {
 		cull_mode = 3;
 		d3_SceneRenderLock = 1;
 		DEV_43ad20->vtbl->Clear(DEV_43ad20, 1, d3_ViewportRect, 3, *(int*) ADDR_6B805C, 1.0f, 0);
@@ -231,7 +232,7 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 		}
 		*(int*) &d3_PlanarReflectionTarget = 0;
 		d3_CollectSceneLights(*(int*) &d3_ActiveCamera, ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) != 0);
-		if (update_light_flickers) {
+		if ((unsigned char) overlay) {
 			d3_UpdateSceneLightFlickers();
 		}
 		if ((unsigned char) d3_RenderQualityFlags[0] & 0x1c) {
@@ -302,7 +303,7 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 				matHi = (unsigned char) (matHi & 1);
 				matLo = (unsigned char) (matLo | (((unsigned char*) drawNode)[0x1e] & 1));
 				drawFlags = *(int*) ((int) drawNode + 0x20);
-				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c), matLo, drawFlags, matShift, matHi);
+				d3_SetRenderMaterialState(*(unsigned char*) ((int) drawNode + 0x1c), matLo, drawFlags, matHi, matShift);
 				if (!(*(unsigned char*) (v3 + 0x54) & 8) &&
 					((unsigned int) drawNode[6] >> 0x1b & 1) != (unsigned int) (cull_mode == 2)) {
 					cull_mode = (~drawNode[6] & 0x8000000U | 0x10000000) >> 0x1b;
@@ -318,25 +319,23 @@ void d3_RenderScene(char update_light_flickers, int update_animated_materials)
 			d3_RenderShadowPatches(*(int*) &d3_ActiveCamera);
 		}
 		if (*(int*) &d3_CurrentFloor) {
-			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, water_animation_flag);
+			d3_RenderWaterFloorCells(*(int*) &d3_CurrentFloor, overlay);
 		}
 		m_pool_clear((int) &d3_RenderNodePool);
 		d3_AlphaRenderListHead = 0;
 		d3_RenderSceneList();
 		d3_EndScenePass();
 		if (d3_FrameMinDepth == flt_1_0000ep10) {
-			*(int*) &d3_FrameMinDepth = 0;
+			d3_FrameMinDepth = 0.0f;
 		}
-		lockTmp = d3_SceneRenderLock;
-		*(int*) &d3_LastRenderedVertexCount = *(int*) &d3_RenderedVertexCount;
-		*(int*) &d3_LastRenderedFaceCount = d3_RenderedFaceCount;
-		*(int*) &d3_LastFrameFaceCount = d3_FrameFaceCount;
-		*(int*) &d3_LastSceneStat = *(int*) ADDR_1042A00;
-		lockTmp -= 1;
-		*(int*) &d3_LastFramePolyCount = d3_FrameVertexCount;
+		d3_LastRenderedFaceCount = d3_RenderedFaceCount;
+		d3_LastRenderedVertexCount = d3_RenderedVertexCount;
+		d3_LastFrameFaceCount = d3_FrameFaceCount;
+		d3_LastSceneStat = *(int*) ADDR_1042A00;
+		d3_LastFramePolyCount = d3_FrameVertexCount;
 		d3_AuxiliaryFrameStat = 0;
-		*(int*) &d3_LastSceneAuxStat = *(int*) ADDR_1052BB0;
-		d3_SceneRenderLock = lockTmp;
+		d3_LastSceneAuxStat = *(int*) ADDR_1052BB0;
+		d3_SceneRenderLock--;
 	}
 }
 #endif
