@@ -697288,10 +697288,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c"
 symbol = "_he_RunUmlandPatrol"
 name = "he_RunUmlandPatrol"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:47:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:14+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1049/1524. Current case 2 is decompiler residue: 'if (!(idx >= 6)) break;' is inverted against native (cmp edi,6; jge out), idx is short where native uses int counters, and house ids come from raw 0x774970/0x7f4ca4 instead of gm_LocalPlayerSlot/gm_EntityIdField. Slice14 2026-12-21 rewrite (patch in slice14 .scratch/he_RunUmlandPatrol-case2.patch): int idx/i, idx = obj->house and i = found->house held across memset, indexed ((int*)(msg+0xc0))[i] loops, correct idx>=6 break, for(;;) search with goto not_found, found copied to added. All message loops then match native, sim 92.42 but SIZE_MISMATCH 1516/1524: native re-tests found (test ebp,ebp; je not_found) after the search loop and before gm_RandomMod(2), and every tried loop form (while, if+for, goto-first, do-while, test on added) lets MSVC drop that test. Find the loop form that keeps it, then apply the patch."
 similarity = 90.83585
 
 ["GOLDTL.0x00554170".verification]
@@ -900087,10 +900087,11 @@ file = "src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c"
 symbol = "_d3snd_PlayNamedSceneSound"
 name = "d3snd_PlayNamedSceneSound"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:21:38+00:00"
 status = "NEAR_MATCHING"
 similarity = 86.451612
+blocker = "NEAR 209/218, only residue: native keeps loop_count in edi and prepared_voice in esi, ours swaps them. Slice14 2026-12-21 tried with no change: prepared_voice as void*/char*, declaration order, register on either local, loop_count as !marker / ?: form, strstr tested inline in the if, playback_range and sound_source_handle inlined, PrepareVoice assigned inside the if. Repeat marker assigned in the else branch drops to 180; else-first SIZE_MISMATCH. Allocator wall."
 
 ["GOLDTL.0x00515e10".verification]
 source_hash = "4b4fa9fc88a0f4df16b2bc6e5e39548d150d403968681f9c1dd30fdd82b46ce3"
