@@ -683731,10 +683731,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_ResolveCardGameWinner.c"
 symbol = "_gm_ResolveCardGameWinner"
 name = "gm_ResolveCardGameWinner"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:19:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "908 vs 920. One found cause: the r0==0&&r1==0 compare and switch case 4 (both gm_GetHighestCard(tbl+0xc,0) <= gm_GetHighestCard(tbl+0x40,0)) are tail-merged in both builds, but native keeps the copy in case 4 (0x4a843d) and the r0 path jumps forward into it, while this build keeps the r0-path copy and case 4 jumps back. The case 6/8 and case 1 b[0]<=b[1] tails are merged the same way natively (0x4a8458 -> 0x4a8462). Tried 2026-12-21: writing the compare as H(0x40) >= H(0xc) (setge, no gain). Next: if-chain order that makes case 4 the earlier block."
 similarity = 78.834355
 
 ["GOLDTL.0x004a82b0".verification]
@@ -930561,10 +930561,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_ParsePlagueCommand.c"
 symbol = "_gm_ParsePlagueCommand"
 name = "gm_ParsePlagueCommand"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:21:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "49/187 (obj 182/187). Clamp v=10 block must sit after ret with near jg (target 0x4b1dc1); MSVC6 /O2 keeps it inline short-jump. Store scheduling: p1 into ecx not eax, push &buf before -1/2 stores. Flag sweep (/O1 /Ox /G5 /G6 /GB) all worse or equal; GA 100+150 gens no gain."
+blocker = "49/187 (obj 180/187). Clamp v=10 block must sit after ret with near jg (target 0x4b1dc1) and jmp back; MSVC6 /O2 keeps it inline. Store scheduling now matches. Tried 2026-12-21 in addition to the earlier flag sweep and GA: if(v>10)v=10; else if(v<=1)v=1; two independent ifs; nested ternaries in both orders: all 180 bytes inline."
 similarity = 95.833333
 
 ["GOLDTL.0x004b1d10".verification]
