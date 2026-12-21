@@ -42314,3 +42314,5 @@ The maintainer requested a minor release and repository cleanup. Main carries ha
 
 ## 2026-12-21 Release 1.58.0
 The maintainer asked to fix the open problems from release 1.57.0 and cut a release. The State machine atlas check passes again (GildeGold's 166 native functions ruled as twins, docs regenerated), `tools/dify-pipeline/` is lint-clean, and the two obsolete branches `backup/xf-headers-pre-rebase-2` (`995a774d1`, every commit on main in rebased form) and `wip-goldde-snapshot` (`63d2a37ef`, a "wip" snapshot that later GildeGold work replaced) were deleted on the user's instruction. No C source or function metadata changed since 1.57.0. Verification: 303 tests pass; `bun run check` 5471/5471 ruled, 0 errors.
+
+- 2026-12-21. Refreshed reconstruction graphs from current project metadata for the push hook. Reason: keep published statistics current. Decision owner: maintainer. Verification: `scripts/refresh_readme_status.py` via pre-push.
