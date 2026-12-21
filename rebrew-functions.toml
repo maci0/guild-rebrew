@@ -286887,29 +286887,29 @@ file = "src/Develop/Units/d2.v1/d2_PopulateInventoryGrid.c"
 symbol = "_d2_PopulateInventoryGrid"
 kind = "FUNCTION"
 name = "d2_PopulateInventoryGrid"
-similarity = 98.867924
+similarity = 100.0
 
 ["GOLDTL.0x005a5440".verification]
-source_hash = "8c41e325a6f254d729e155a40e1c1380cbbd900573609239a291800f51cc3b68"
+source_hash = "38d64536af82d6c6637bfd59bfd14bfffdd75f59be22d78910903f4218c3e738"
 reference_hash = "f6d352f413cecb5a9d3d7c48a628cf16f11e6260e3d9aaa4075b8c8664656199"
 reference_size = "788"
-headers_hash = "1449031a885cad1bc79c60ab5e5eb55ceb7146376931bd2db32238187f5b9a4a"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "04951e1d1aa4e35cc9e14d492319074e99db2e58cccf00132a4d2e6bdb1d46d8"
+compiler_hash = "60100811a69d76b431b3e9790e125833f37f1adb74a9736fd3c17b7beb206e99"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5a5440"
 context_hash = ""
 defines = "(none)"
-input_hash = "7591342c2c5eb037b82e5469c1637e944a76ddc2105a160050a4475c3ccbeaff"
-aligned_pairs = 262
+input_hash = "a8985fa739d0851c20d0b7ccc51972a1be66e4cc0ecc493a0ca8a4b15a6afe41"
+aligned_pairs = 265
 target_instructions = 265
 candidate_instructions = 265
-hunks = 3
-similarity = 98.867924
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:55:29+00:00"
+writer = "test"
+measured_at = "2026-12-21T07:06:33+00:00"
 
 ["GOLDTL.0x005a5760"]
 size = 539
@@ -920913,18 +920913,18 @@ blocker_delta = 593
 similarity = 99.484536
 
 ["GOLDTL.0x005a51c0".verification]
-source_hash = "a7b181af05bf94af8c6a70f2de397421733bf32b217e2e07bdafc43c3f75e356"
+source_hash = "cc05d84f0bdd809ad16a72c6dc611ce7bfa15c975a8a9016b45d4455ccfcb112"
 reference_hash = "0b014a1a6c1c4e75b85f812bc742a7a56fbce07b6b2f39429ca37428d3991def"
 reference_size = "634"
-headers_hash = "7e5009322efc7a27de86ef605168c622be82c702887d80a7413871ff32a704ab"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "62ba45d5a8cba34da302e56f89f7cd627bd38d6aa84d60edd57a18929dc4f959"
+compiler_hash = "60100811a69d76b431b3e9790e125833f37f1adb74a9736fd3c17b7beb206e99"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5a51c0"
 context_hash = ""
 defines = "(none)"
-input_hash = "4a8648fd0e9de18065b8a326da034aa863315ebec46eba119dcb81dfc3f36d10"
+input_hash = "d7ff48f437663fdf4b81f66e70f0e81acf383a17c9f3146b5feb2f3fab96a006"
 aligned_pairs = 193
 target_instructions = 194
 candidate_instructions = 194
@@ -920932,7 +920932,7 @@ hunks = 2
 similarity = 99.484536
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T06:17:37+00:00"
+measured_at = "2026-12-21T07:01:46+00:00"
 
 [["GOLDTL.0x005a51c0".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1064308,18 +1064308,18 @@ updated_at = "2026-12-21T04:57:46+00:00"
 blocker = "Same residue as GOLDTL 0x5a51c0: y = 0 lands before the positioning loop guard (626/634)."
 
 ["GOLDDETL.0x00589ed0".verification]
-source_hash = "a7b181af05bf94af8c6a70f2de397421733bf32b217e2e07bdafc43c3f75e356"
+source_hash = "cc05d84f0bdd809ad16a72c6dc611ce7bfa15c975a8a9016b45d4455ccfcb112"
 reference_hash = "0f972e79f249fe6dfa881b30946054e88da8e0783c9b6bf6e8907f13b4d7c688"
 reference_size = "634"
-headers_hash = "7e5009322efc7a27de86ef605168c622be82c702887d80a7413871ff32a704ab"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "62ba45d5a8cba34da302e56f89f7cd627bd38d6aa84d60edd57a18929dc4f959"
+compiler_hash = "60100811a69d76b431b3e9790e125833f37f1adb74a9736fd3c17b7beb206e99"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x589ed0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "caa41fadf41b205d88b027713d850689651273139bd4402570e0d9ae4d8b0cd0"
+input_hash = "37c23412ff15b725b7856370861153d1fbfeca1a079d8a63f2da294703f5e8a8"
 aligned_pairs = 193
 target_instructions = 194
 candidate_instructions = 194
@@ -1064327,7 +1064327,7 @@ hunks = 2
 similarity = 99.484536
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-21T06:17:40+00:00"
+measured_at = "2026-12-21T07:01:50+00:00"
 
 [["GOLDDETL.0x00589ed0".status_history]]
 old_status = "SIZE_MISMATCH"
@@ -1066167,31 +1066167,31 @@ kind = "FUNCTION"
 symbol = "_d2_PopulateInventoryGrid"
 size = 788
 status = "RELOC"
-similarity = 98.867924
+similarity = 100.0
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:02+00:00"
 
 ["GOLDDETL.0x0058a150".verification]
-source_hash = "8c41e325a6f254d729e155a40e1c1380cbbd900573609239a291800f51cc3b68"
+source_hash = "38d64536af82d6c6637bfd59bfd14bfffdd75f59be22d78910903f4218c3e738"
 reference_hash = "eb9c847fe6ffd494e9f4ba1c4c96975168e2eb129e51b7146d53214049183795"
 reference_size = "788"
-headers_hash = "1449031a885cad1bc79c60ab5e5eb55ceb7146376931bd2db32238187f5b9a4a"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "04951e1d1aa4e35cc9e14d492319074e99db2e58cccf00132a4d2e6bdb1d46d8"
+compiler_hash = "60100811a69d76b431b3e9790e125833f37f1adb74a9736fd3c17b7beb206e99"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x58a150"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "354d48bb196fae82af38442e531e1b3bb551641db8944b2fdfe86647a4d40aaf"
-aligned_pairs = 262
+input_hash = "a4d4ac1f5ca69d2f4e36e17f9d47663ee18cbc514070e9788db92e4dca43105e"
+aligned_pairs = 265
 target_instructions = 265
 candidate_instructions = 265
-hunks = 3
-similarity = 98.867924
-writer = "verify"
+hunks = 0
+similarity = 100.0
 status = "RELOC"
-measured_at = "2026-12-12T00:57:40+00:00"
+writer = "test"
+measured_at = "2026-12-21T07:06:37+00:00"
 ["GOLDDETL.0x005ab170"]
 file = "src/Develop/Units/d2.v1/d2_PopulateKreditCards.c"
 name = "d2_PopulateKreditCards"

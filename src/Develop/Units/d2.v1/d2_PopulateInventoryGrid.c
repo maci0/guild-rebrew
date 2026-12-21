@@ -1,16 +1,7 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/object_instance.h"
+#include "Develop/Units/d2.v1/d2_entity_row.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
-typedef struct {
-	int icon;
-	int label;
-	int pad8;
-	int key;
-	int pad10;
-	int ent;
-	int count;
-} Row;
-/* SIZE 0x1c */
 
 typedef struct {
 	char pad0[0x18];
@@ -54,16 +45,15 @@ int d2_GetControlValue(int);
 void io_FormatTextBuffer(void*, int, ...);
 void d2_SetLabelText(int, char*);
 void d2_AddDisplayCounter(int key, int amt);
-void d2_LayoutEntityList(int);
 
 /* ADDRESS: GOLDDETL 0x0058a150 */
-int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
+int d2_PopulateInventoryGrid(int list, D2_ENTITY_ROW* rows, int a3, int a4, char sel)
 {
 	int changed;
 	int result;
 	unsigned short* p;
 	OBJECT_INSTANCE* q;
-	Row* r;
+	D2_ENTITY_ROW* r;
 	int key;
 	int i;
 	int j;
@@ -158,7 +148,7 @@ int d2_PopulateInventoryGrid(int list, Row* rows, int a3, int a4, char sel)
 	}
 	if (changed) {
 		d2_SetForm(a3, a4);
-		d2_LayoutEntityList((int) rows);
+		d2_LayoutEntityList(rows);
 	}
 	return result;
 }
