@@ -19,6 +19,7 @@ char d3_HandleDebugCameraHotkeys(void)
 	char* node;
 	void* dst;
 	int count;
+	int redraw;
 
 	if (io_LastKeyScancode != d3_DebugHotkeyLastScancode) {
 		count = 8;
@@ -62,9 +63,11 @@ char d3_HandleDebugCameraHotkeys(void)
 		/* clang-format on */
 #endif
 		d3_DebugHotkeyLastScancode = io_LastKeyScancode;
+		redraw = 0;
 		switch ((unsigned char) io_LastKeyScancode) {
 		case 0x30:
 			flags[0] ^= ((unsigned char) (~(flags[0] >> 1) << 1) ^ flags[0]) & 2;
+			redraw = 1;
 			break;
 		case 0x2e:
 			node = d3_ActiveCamera;
@@ -94,18 +97,19 @@ char d3_HandleDebugCameraHotkeys(void)
 				flags[0] = (flags[0] & 0xe7) | 4;
 			}
 			d3_TraverseSceneObjects(d3_ActiveScene, 0, 0x1ff, d3_ClearAuxSlotState);
+			redraw = 1;
 			break;
 		case 0x14:
 			d3_NoTextures = !d3_NoTextures;
-			return 0;
+			break;
 		case 0x15:
 			d3_SetFogEnabled(!d3_WBufferEnabled);
-			return 0;
-		default:
-			return 0;
+			break;
 		}
-		d3_InvalidateSceneRenderCache(0);
-		d3_ResetRenderStates(flags);
+		if (redraw) {
+			d3_InvalidateSceneRenderCache(0);
+			d3_ResetRenderStates(flags);
+		}
 	}
 	return 0;
 }

@@ -43,8 +43,8 @@ extern int d3_CompareDisplayModes(const void* a, const void* b);
 #define ADAPTERS ((char*) d3_DisplayAdapterTable)
 #define ADAPTERCOUNT d3_DisplayAdapterCount
 #define VTBL(off) (*(int*) (*(int*) D3D + (off)))
-#define MODES ((int*) (*(int*) (ADAPTERS + offset + 0x504)))
-#define MODECOUNT (*(unsigned int*) (ADAPTERS + offset + 0x500))
+#define MODES ((int*) (*(int*) (ADAPTERS + i * 0x508 + 0x504)))
+#define MODECOUNT (*(unsigned int*) (ADAPTERS + i * 0x508 + 0x500))
 #define MODEAT(k) ((unsigned int*) ((char*) MODES + (k) * 0x10))
 
 /* ADDRESS: GOLDTL 0x0041a380 */
@@ -54,7 +54,6 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 	MODE8 cur;
 	unsigned char reliable;
 	unsigned int i;
-	unsigned int offset;
 	unsigned int m;
 	unsigned int i2;
 	unsigned int j;
@@ -75,14 +74,13 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 	d3_DisplayAdapterTable = m_alloc(ADAPTERCOUNT * 0x508, "dd:AdapterInfo");
 	i = 0;
 	if (i < ADAPTERCOUNT) {
-		offset = 0;
 		do {
-			((ADAPTERIDENTFN) VTBL(0x14))((void*) D3D, i, 2, (ADAPTERS + offset));
-			((GETCAPSFN) VTBL(0x34))((void*) D3D, i, 1, (offset + ADAPTERS + 0x42c));
+			((ADAPTERIDENTFN) VTBL(0x14))((void*) D3D, i, 2, (ADAPTERS + i * 0x508));
+			((GETCAPSFN) VTBL(0x34))((void*) D3D, i, 1, (ADAPTERS + i * 0x508 + 0x42c));
 			((DISPLAYMODEFN) VTBL(0x20))((void*) D3D, i, &cur);
-			reliable = (~(*(unsigned int*) (ADAPTERS + offset + 0x450) >> 15) & 1);
+			reliable = (~(*(unsigned int*) (ADAPTERS + i * 0x508 + 0x450) >> 15) & 1);
 			MODECOUNT = ((MODECOUNTFN) VTBL(0x18))((void*) D3D, i);
-			*(int*) (ADAPTERS + offset + 0x504) = (int) m_alloc(MODECOUNT * 0x10, "dd:ModeInfo");
+			*(int*) (ADAPTERS + i * 0x508 + 0x504) = (int) m_alloc(MODECOUNT * 0x10, "dd:ModeInfo");
 			m = 0;
 			while (m < MODECOUNT) {
 				((ENUMMODEFN) VTBL(0x1c))((void*) D3D, i, m, (void*) MODEAT(m));
@@ -133,15 +131,13 @@ int d3_EnumerateDisplayAdapters(unsigned int minWidth, unsigned int minHeight, u
 			}
 			qsort((void*) MODES, MODECOUNT, 0x10, d3_CompareDisplayModes);
 			i++;
-			offset += 0x508;
 		} while (i < ADAPTERCOUNT);
 	}
-	for (i = 0, offset = 0; i < ADAPTERCOUNT; i++, offset += 0x508) {
-		if ((windowed && !(*(unsigned int*) (ADAPTERS + offset + 0x438) & 0x80000)) ||
-			*(unsigned int*) (ADAPTERS + offset + 0x500) == 0) {
+	for (i = 0; i < ADAPTERCOUNT; i++) {
+		if ((windowed && !(*(unsigned int*) (ADAPTERS + i * 0x508 + 0x438) & 0x80000)) ||
+			*(unsigned int*) (ADAPTERS + i * 0x508 + 0x500) <= 0) {
 			d3_RemoveDisplayAdapter(i);
 			i--;
-			offset -= 0x508;
 		}
 	}
 done:

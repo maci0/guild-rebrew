@@ -3018,7 +3018,6 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 	int version;
 	int held;
 	int id;
-	int j;
 	int best;
 	int pick;
 	int tie;
@@ -3060,7 +3059,7 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 		if (work.vote[0] > work.vote[1]) {
 			for (k = 0; k < count; k++) {
 				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1 && work.score[k] <= 2) {
+				if (id != *(int*) (self + 4) && id != -1 && work.score[k] < 3) {
 					if (work.score[k] == 0) {
 						cm_RequestCopyEntityData(id, *(int*) (self + 4), -10, 1);
 					}
@@ -3085,7 +3084,7 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 		else {
 			for (k = 0; k < count; k++) {
 				id = list[k].mplayerid;
-				if (id != *(int*) (self + 4) && id != -1 && work.score[k] <= 2) {
+				if (id != *(int*) (self + 4) && id != -1 && work.score[k] < 3) {
 					if (work.score[k] == 0) {
 						cm_RequestCopyEntityData(id, *(int*) (self + 4), -20, 1);
 					}
@@ -3182,22 +3181,22 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 				if (work.score[k] == -1) {
 					continue;
 				}
-				for (j = 0; j < n; j++) {
-					if (*(int*) ((char*) work.recs[j] + 4) == work.score[k]) {
-						work.vote[j]++;
+				for (i = 0; i < n; i++) {
+					if (*(int*) ((char*) work.recs[i] + 4) == work.score[k]) {
+						work.vote[i]++;
 					}
 				}
 			}
 			best = -1;
 			pick = -1;
 			tie = 1;
-			for (j = 0; j < n; j++) {
-				if ((int) work.vote[j] > best) {
+			for (i = 0; i < n; i++) {
+				if ((int) work.vote[i] > best) {
 					tie = 0;
-					best = work.vote[j];
-					pick = j;
+					best = work.vote[i];
+					pick = i;
 				}
-				else if ((int) work.vote[j] == best) {
+				else if ((int) work.vote[i] == best) {
 					tie = 1;
 				}
 			}
@@ -3214,7 +3213,7 @@ void amt_ResolveOfficeApplications(int office, int count, OFFICE_SLOT* list)
 			}
 			else {
 				k = (unsigned short) gm_RandomMod(n);
-				for (j = n; j != 0; j--) {
+				for (i = n; i != 0; i--) {
 					if (work.vote[k] == best) {
 						pick = k;
 						break;
