@@ -1089,7 +1089,7 @@
     "reason": "Physician visit. A computer character with at least 2 at +0x194 pays nothing up front, loses 2 health points and gets used-today bit 0x40 of +0x1c8 (which he_HandleMedicusRequest tests); on a coin flip he is paid back 2 percent of wealth, healed by half his health value and cured of one affliction. A human gets a dialog with the price; on OK, when d2_CheckActionBlocker(e, 2) and gm_CheckEntityStock(price) pass, he loses 2 health, gets bit 0x40 and on a coin flip the 2 percent credit move and an affliction cured, without the half heal."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/d3s_ReleaseCache.c",
+    "file": "src/Develop/Units/d3/d3s_ReleaseCache.c",
     "verdict": "part-of",
     "machine": "d3-shadow-system-lifecycle",
     "reason": "Releases the three shadow render textures, zeroes the shadow texture size limits, frees the shadow cache and the interior supermap."

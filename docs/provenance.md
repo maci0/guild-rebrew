@@ -42171,3 +42171,10 @@ maci requested subsystem placement. Moved 57 files. The d2_, gfx_ and shp_ defin
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 D3 placement
+
+maci requested subsystem placement. Moved 82 files. D3 bindings, shadow cache slots, water sound arrays and mesh views identify renderer code. Gold 0x416980 cites d3_tools.c. Kept colliding scene and floor files separate.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

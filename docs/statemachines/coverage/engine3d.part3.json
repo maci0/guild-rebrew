@@ -157,37 +157,37 @@
     "machine": "d3-scene-node-tree-writer"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateParticleEmitter.c",
+    "file": "src/Develop/Units/d3/d3_CreateParticleEmitter.c",
     "verdict": "machine",
     "machine": "d3-particle-emitter-lifecycle"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+    "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
     "verdict": "machine",
     "machine": "d3-snow-effect"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+    "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
     "verdict": "machine",
     "machine": "d3-display-adapter-enumeration"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c",
+    "file": "src/Develop/Units/d3/d3_SetRainEffectOptions.c",
     "verdict": "machine",
     "machine": "d3-rain-effect-options"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
+    "file": "src/Develop/Units/d3/d3_SetSnowEffectOptions.c",
     "verdict": "machine",
     "machine": "d3-snow-effect-options"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c",
+    "file": "src/Develop/Units/d3/d3_UpdateParticleTimeAndAlpha.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life"
   },
   {
-    "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+    "file": "src/Develop/Units/d3/d3_WriteSceneNodeTree.c",
     "verdict": "machine",
     "machine": "d3-scene-node-tree-writer"
   }

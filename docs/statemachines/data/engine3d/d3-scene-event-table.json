@@ -9,35 +9,35 @@
   "stateVar": "scene +0x3c8 / object +0x1d4 (table pointer)",
   "sources": [
     {
-      "file": "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c",
+      "file": "src/Develop/Units/d3/d3e_RegisterSceneEvent.c",
       "function": "d3e_RegisterSceneEvent",
       "module": "GOLDTL",
       "va": "0x0043b660",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d3_SetObjectEvent.c",
+      "file": "src/Develop/Units/d3/d3_SetObjectEvent.c",
       "function": "d3_SetObjectEvent",
       "module": "GOLDTL",
       "va": "0x0043b580",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c",
+      "file": "src/Develop/Units/d3/d3e_ReadSceneEvents.c",
       "function": "d3e_ReadSceneEvents",
       "module": "GOLDTL",
       "va": "0x0043b850",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d3_scene_helpers.c",
+      "file": "src/Develop/Units/d3/d3_scene_helpers.c",
       "function": "d3_ReadObjectEvents",
       "module": "GOLDTL",
       "va": "0x0043b7b0",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/d3_WriteEventTable.c",
+      "file": "src/Develop/Units/d3/d3_WriteEventTable.c",
       "function": "d3_WriteEventTable",
       "module": "GOLDDETL",
       "va": "0x004344f0",

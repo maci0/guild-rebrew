@@ -83,7 +83,7 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_UpdateDirectedEmitter` | C source | RELOC | GOLDTL `0x00452c60` | [`d3_particle_emitters.c`](../../../../src/Develop/Units/d3/d3_particle_emitters.c) |
 | `d3_UpdateDriftEmitter` | C source | RELOC | GOLDTL `0x00453470` | [`d3_particle_emitters.c`](../../../../src/Develop/Units/d3/d3_particle_emitters.c) |
-| `d3_UpdateParticleTimeAndAlpha` | C source | RELOC | GOLD `0x0040f4f0` | [`d3_UpdateParticleTimeAndAlpha.c`](../../../../src/Develop/Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c) |
+| `d3_UpdateParticleTimeAndAlpha` | C source | RELOC | GOLD `0x0040f4f0` | [`d3_UpdateParticleTimeAndAlpha.c`](../../../../src/Develop/Units/d3/d3_UpdateParticleTimeAndAlpha.c) |
 
 ## Notes
 

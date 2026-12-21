@@ -46,7 +46,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00416060",
   "function": "d3_CreateSnowEffect",
-  "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+  "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -571,7 +571,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044b480",
   "function": "d3_LoadAGF",
-  "file": "src/Develop/Units/m_alloc/d3_LoadAGF.c",
+  "file": "src/Develop/Units/d3/d3_LoadAGF.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -592,7 +592,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x0044f250",
   "function": "d3_LoadFastChunk",
-  "file": "src/Develop/Units/m_alloc/d3_LoadFastChunk.c",
+  "file": "src/Develop/Units/d3/d3_LoadFastChunk.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {

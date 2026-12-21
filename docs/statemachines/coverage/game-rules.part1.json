@@ -34,7 +34,7 @@
     "reason": "Gold twin of RunForwardPathSearch. SIZE_MISMATCH in C, but the Gold listing matches the RELOC GoldTL body 0x00421890 (206 instructions) once addresses are masked, as the grid-path-search notes record."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c",
+    "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Holds d3_SceneRenderLock one level up while d3_UpdateFloorLighting runs, the same nesting as d3_UpdateObjectLighting in the machine, so a d3_RenderScene call meanwhile finds the lock taken. Native GOLDTL 0x00450a00 checked: inc 0x6b86d4, call, dec 0x6b86d4. The d3_LightingUpdatePending branch is REBREW_GOLD only and has no Gold address; GOLD uses GOLD.d3_UpdateSceneLighting.c (d3-gold-scene-lighting-update)."

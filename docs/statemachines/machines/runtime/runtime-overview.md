@@ -143,7 +143,7 @@ stateDiagram-v2
 | `dd_BeginLines` | C source | RELOC | GOLDTL `0x0041b5b0` | [`dd_BeginLines.c`](../../../../src/Develop/Units/dd_vesa/dd_BeginLines.c) |
 | `d2_DispatchDebugHotkey` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00535ec0` | [`d2_DispatchDebugHotkey.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchDebugHotkey.c) |
 | `main_InitRuntime` | C source | RELOC | GOLDTL `0x00538710` | [`main_InitRuntime.c`](../../../../src/Develop/Units/m_alloc/main_InitRuntime.c) |
-| `PrepareFloorWater` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0043db70` | [`PrepareFloorWater.c`](../../../../src/Develop/Units/m_alloc/PrepareFloorWater.c) |
+| `PrepareFloorWater` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0043db70` | [`PrepareFloorWater.c`](../../../../src/Develop/Units/d3/PrepareFloorWater.c) |
 | `dd_EnumDevicesCallback` | native disassembly | SIZE_MISMATCH | GOLD `0x0041c460` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `dd_LockPrimarySurface` | C source | RELOC | GOLD `0x0041ddb0` | [`dd_Dd_vesa.c`](../../../../src/Develop/Units/dd_vesa/dd_Dd_vesa.c) |
 | `txt_OpenText` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0042bf20` | [`txt_OpenText.c`](../../../../src/Develop/Units/vfs/txt_OpenText.c) |
@@ -152,7 +152,7 @@ stateDiagram-v2
 | `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`SetEmitterFlags.c`](../../../../src/Develop/Units/m_alloc/SetEmitterFlags.c) |
 | `sbs_Compile` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004248a0` | [`sbs_Compile.c`](../../../../src/Develop/Units/Msx/sbs_Compile.c) |
 | `txt_loadTextFile` | C source | RELOC | GOLDTL `0x0042d880` | [`txt_loadTextFile.c`](../../../../src/Develop/Units/vfs/txt_loadTextFile.c) |
-| `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3sndw_Init.c`](../../../../src/Develop/Units/m_alloc/d3sndw_Init.c) |
+| `d3sndw_Init` | C source | RELOC | GOLDTL `0x00419480` | [`d3sndw_Init.c`](../../../../src/Develop/Units/d3/d3sndw_Init.c) |
 | `hp_UpdateProdSetting` | C source | RELOC | GOLDTL `0x005b1980` | [`hp_UpdateProdSetting.c`](../../../../src/Develop/Units/m_alloc/hp_UpdateProdSetting.c) |
 
 ## Sub-machines

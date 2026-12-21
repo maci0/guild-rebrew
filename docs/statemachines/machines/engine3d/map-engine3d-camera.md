@@ -88,7 +88,7 @@ stateDiagram-v2
 | `d3_AdjustCameraHeight` | C source | RELOC | GOLDTL `0x0052ad70` | [`d3_AdjustCameraHeight.c`](../../../../src/Develop/Units/d3/d3_AdjustCameraHeight.c) |
 | `d3_HandleDebugCameraHotkeys` | native disassembly | SIZE_MISMATCH | GOLDTL `0x00448b10` | [`d3_HandleDebugCameraHotkeys.c`](../../../../src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c) |
 | `d3_UpdateCameraController` | C source | RELOC | GOLDTL `0x0052c9b0` | [`d3_UpdateCameraController.c`](../../../../src/Develop/Units/d3/d3_UpdateCameraController.c) |
-| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_SelectSceneContext.c`](../../../../src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c) |
+| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`GOLDTL.d3_SelectSceneContext.c`](../../../../src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c) |
 | `d3_ResetWorldSceneState` | C source | RELOC | GOLDTL `0x00516f60` | [`d3_ResetWorldSceneState.c`](../../../../src/Develop/Units/d3/d3_ResetWorldSceneState.c) |
 
 ## Sub-machines

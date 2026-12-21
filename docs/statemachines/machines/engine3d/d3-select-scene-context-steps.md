@@ -57,19 +57,19 @@ stateDiagram-v2
 
 | # | From | Event | Guard | To | Meaning | Actions | Calls | Source |
 | ---: | --- | --- | --- | --- | --- | --- | --- | --- |
-| 0 | Not in a call | call | `!index_valid` | Not in a call | An index of 64 or more is rejected and the call returns 0 without touching any scene. | `ret = 0` |  | `d3_SelectSceneContext.c:77` |
-| 1 | Not in a call | call | `same_index` | Not in a call | The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch). | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `d3_SelectSceneContext.c:260` |
-| 2 | Not in a call | call |  | Save outgoing context | A real switch starts: the scene being left is written back to its slot so it can be resumed later. |  |  | `d3_SelectSceneContext.c:81` |
-| 3 | Save outgoing context | step | `target_empty` | Initialize empty target | The target slot was never used, so it first gets a camera and default lighting. |  | `d3_InitSceneLevel` | `d3_SelectSceneContext.c:164` |
-| 4 | Save outgoing context | step |  | Load target into globals | The target slot already holds a scene; its saved state is loaded into the engine globals. |  |  | `d3_SelectSceneContext.c:167` |
-| 5 | Initialize empty target | step |  | Load target into globals | The freshly initialized scene is loaded into the engine globals like any other. |  |  | `d3_SelectSceneContext.c:167` |
-| 6 | Load target into globals | step | `has_megacam` | Reapply MegaCam | The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera. |  | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_SetActiveCamera` | `d3_SelectSceneContext.c:235` |
-| 7 | Load target into globals | step | `quiet` | Not in a call | Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag. | `ret = 1` |  | `d3_SelectSceneContext.c:258` |
-| 8 | Load target into globals | step |  | Interior supermap | A visible switch without a main camera goes straight to the shadow map handling. |  |  | `d3_SelectSceneContext.c:240` |
-| 9 | Reapply MegaCam | step | `quiet` | Not in a call | Quiet switches stop after the camera is restored. | `ret = 1` |  | `d3_SelectSceneContext.c:258` |
-| 10 | Reapply MegaCam | step |  | Interior supermap | A visible switch continues with the shadow map handling. |  |  | `d3_SelectSceneContext.c:240` |
-| 11 | Interior supermap | step |  | Fog and switched flag | d3_RenderedFaceCount is reset to 0. |  |  | `d3_SelectSceneContext.c:254` |
-| 12 | Fog and switched flag | step |  | Not in a call | d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4). | `switched = 1`<br>`ret = 1` | `d3_SetFog` | `d3_SelectSceneContext.c:255` |
+| 0 | Not in a call | call | `!index_valid` | Not in a call | An index of 64 or more is rejected and the call returns 0 without touching any scene. | `ret = 0` |  | `GOLDTL.d3_SelectSceneContext.c:77` |
+| 1 | Not in a call | call | `same_index` | Not in a call | The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch). | `ret = 1`<br>`switched = quiet ? switched : 1` |  | `GOLDTL.d3_SelectSceneContext.c:336` |
+| 2 | Not in a call | call |  | Save outgoing context | A real switch starts: the scene being left is written back to its slot so it can be resumed later. |  |  | `GOLDTL.d3_SelectSceneContext.c:81` |
+| 3 | Save outgoing context | step | `target_empty` | Initialize empty target | The target slot was never used, so it first gets a camera and default lighting. |  | `d3_InitSceneLevel` | `GOLDTL.d3_SelectSceneContext.c:202` |
+| 4 | Save outgoing context | step |  | Load target into globals | The target slot already holds a scene; its saved state is loaded into the engine globals. |  |  | `GOLDTL.d3_SelectSceneContext.c:205` |
+| 5 | Initialize empty target | step |  | Load target into globals | The freshly initialized scene is loaded into the engine globals like any other. |  |  | `GOLDTL.d3_SelectSceneContext.c:205` |
+| 6 | Load target into globals | step | `has_megacam` | Reapply MegaCam | The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera. |  | `d3_SetNodePosition` `d3_SetObjectRotation` `d3_SetActiveCamera` | `GOLDTL.d3_SelectSceneContext.c:311` |
+| 7 | Load target into globals | step | `quiet` | Not in a call | Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag. | `ret = 1` |  | `GOLDTL.d3_SelectSceneContext.c:334` |
+| 8 | Load target into globals | step |  | Interior supermap | A visible switch without a main camera goes straight to the shadow map handling. |  |  | `GOLDTL.d3_SelectSceneContext.c:316` |
+| 9 | Reapply MegaCam | step | `quiet` | Not in a call | Quiet switches stop after the camera is restored. | `ret = 1` |  | `GOLDTL.d3_SelectSceneContext.c:334` |
+| 10 | Reapply MegaCam | step |  | Interior supermap | A visible switch continues with the shadow map handling. |  |  | `GOLDTL.d3_SelectSceneContext.c:316` |
+| 11 | Interior supermap | step |  | Fog and switched flag | d3_RenderedFaceCount is reset to 0. |  |  | `GOLDTL.d3_SelectSceneContext.c:330` |
+| 12 | Fog and switched flag | step |  | Not in a call | d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4). | `switched = 1`<br>`ret = 1` | `d3_SetFog` | `GOLDTL.d3_SelectSceneContext.c:331` |
 
 ## Events
 
@@ -94,7 +94,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`d3_SelectSceneContext.c`](../../../../src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c) |
+| `d3_SelectSceneContext` | C source | RELOC | GOLDTL `0x004432d0` | [`GOLDTL.d3_SelectSceneContext.c`](../../../../src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c) |
 | `d3_InitSceneLevel` | C source | RELOC | GOLDTL `0x00443030` | [`d3_InitSceneLevel.c`](../../../../src/Develop/Units/d3/d3_InitSceneLevel.c) |
 
 ## Sub-machines

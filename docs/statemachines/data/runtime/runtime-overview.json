@@ -31,7 +31,7 @@
     },
     {
       "function": "PrepareFloorWater",
-      "file": "src/Develop/Units/m_alloc/PrepareFloorWater.c",
+      "file": "src/Develop/Units/d3/PrepareFloorWater.c",
       "module": "GOLDTL",
       "va": "0x0043db70",
       "status": "SIZE_MISMATCH",
@@ -98,7 +98,7 @@
     },
     {
       "function": "d3sndw_Init",
-      "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+      "file": "src/Develop/Units/d3/d3sndw_Init.c",
       "module": "GOLDTL",
       "va": "0x00419480",
       "basis": "source"

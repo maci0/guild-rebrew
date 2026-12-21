@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_EnumerateDisplayAdapters",
-      "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+      "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
       "module": "GOLDTL",
       "va": "0x0041a380",
       "status": "SIZE_MISMATCH",
@@ -18,7 +18,7 @@
     },
     {
       "function": "d3_EnumerateDisplayAdapters",
-      "file": "src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c",
+      "file": "src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c",
       "module": "GOLDDETL",
       "va": "0x004180c0",
       "status": "SIZE_MISMATCH",

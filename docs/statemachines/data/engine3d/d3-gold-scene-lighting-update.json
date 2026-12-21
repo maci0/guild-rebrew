@@ -9,7 +9,7 @@
   "stateVar": "d3_LightingUpdatePending",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c",
+      "file": "src/Develop/Units/d3/UpdateSceneLighting.c",
       "function": "d3_UpdateSceneLighting",
       "module": "GOLD",
       "va": "0x00453890",

@@ -196,7 +196,7 @@
     "reason": "Tutorial helpers: hide the hint form, destroy the progress dialog, reset the step fields +0x1c and +0x20, test d2_TutorialActive, and start the tutorial with a five page argument."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d3snd_PlaySoundEffectIfAllowed.c",
+    "file": "src/Develop/Units/d3/d3snd_PlaySoundEffectIfAllowed.c",
     "verdict": "part-of",
     "machine": "cut-execute-cutscene",
     "reason": "Plays a sound effect unless cut_SkipMode is set, so skipped cutscenes stay silent."

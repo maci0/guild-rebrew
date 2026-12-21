@@ -83,8 +83,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetRainEffectOptions` | C source | RELOC | GOLDTL `0x00415510` | [`d3_SetRainEffectOptions.c`](../../../../src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c) |
-| `d3_SetRainEffectOptions` | C source | RELOC | GOLD `0x00413d30` | [`d3_SetRainEffectOptions.c`](../../../../src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c) |
+| `d3_SetRainEffectOptions` | C source | RELOC | GOLDTL `0x00415510` | [`d3_SetRainEffectOptions.c`](../../../../src/Develop/Units/d3/d3_SetRainEffectOptions.c) |
+| `d3_SetRainEffectOptions` | C source | RELOC | GOLD `0x00413d30` | [`d3_SetRainEffectOptions.c`](../../../../src/Develop/Units/d3/d3_SetRainEffectOptions.c) |
 
 ## Notes
 

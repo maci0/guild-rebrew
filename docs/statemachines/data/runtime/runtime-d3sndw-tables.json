@@ -10,14 +10,14 @@
   "sources": [
     {
       "function": "d3sndw_Init",
-      "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+      "file": "src/Develop/Units/d3/d3sndw_Init.c",
       "module": "GOLDTL",
       "va": "0x00419480",
       "basis": "source"
     },
     {
       "function": "d3sndw_Shutdown",
-      "file": "src/Develop/Units/m_alloc/d3sndw_Shutdown.c",
+      "file": "src/Develop/Units/d3/d3sndw_Shutdown.c",
       "module": "GOLDTL",
       "va": "0x004195f0",
       "basis": "source"

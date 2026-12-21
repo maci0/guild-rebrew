@@ -2,7 +2,7 @@
 #include "Develop/Units/d3/d3_floor_material.h"
 #include "Develop/Units/d3/d3_gold_cache_views.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/m_alloc/d3_floor_spec.h"
+#include "Develop/Units/d3/d3_floor_spec.h"
 #include "Develop/Units/vfs/vfs.h"
 extern unsigned char d3_FogEnabled;
 extern float d3_FogInvRange;

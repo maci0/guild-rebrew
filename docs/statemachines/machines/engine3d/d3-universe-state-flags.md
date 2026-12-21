@@ -77,13 +77,13 @@ stateDiagram-v2
 | --- | --- | --- | --- | --- |
 | `d3_DeinitUniverse` | C source | RELOC | GOLDTL `0x0043a9c0` | [`d3_DeinitUniverse.c`](../../../../src/Develop/Units/d3/d3_DeinitUniverse.c) |
 | `d3_InitUniverse` | C source | RELOC | GOLDTL `0x0043aa30` | [`d3_InitUniverse.c`](../../../../src/Develop/Units/d3/d3_InitUniverse.c) |
-| `d3_SetSceneVisitFlags` | C source | RELOC | GOLD `0x0043db30` | [`d3_SetSceneVisitFlags.c`](../../../../src/Develop/Unassigned/d3_SetSceneVisitFlags.c) |
-| `d3_RefreshSceneForFlags` | C source | RELOC | GOLD `0x0043deb0` | [`d3_RefreshSceneForFlags.c`](../../../../src/Develop/Unassigned/d3_RefreshSceneForFlags.c) |
+| `d3_SetSceneVisitFlags` | C source | RELOC | GOLD `0x0043db30` | [`d3_SetSceneVisitFlags.c`](../../../../src/Develop/Units/d3/d3_SetSceneVisitFlags.c) |
+| `d3_RefreshSceneForFlags` | C source | RELOC | GOLD `0x0043deb0` | [`d3_RefreshSceneForFlags.c`](../../../../src/Develop/Units/d3/d3_RefreshSceneForFlags.c) |
 | `d3_ClearSceneState` | C source | RELOC | GOLDTL `0x00442e30` | [`d3_ClearSceneState.c`](../../../../src/Develop/Units/d3/d3_ClearSceneState.c) |
 | `d3_DisposeSceneContext` | C source | RELOC | GOLDTL `0x004437a0` | [`d3_DisposeSceneContext.c`](../../../../src/Develop/Units/d3/d3_DisposeSceneContext.c) |
 
 ## Notes
 
-- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (d3_SelectSceneContext.c:97 and :175).
+- The value is saved per context at slot +0x3d8 and restored by d3_SelectSceneContext (GOLDTL.d3_SelectSceneContext.c:97 and :213).
 - Both calls format a debug line ('du ...' and 'iu ...') into a local buffer that is never printed.
 - d3_InflateObject (GOLD 0x0043dbc0, NEAR_MATCHING) is only referenced as a callee. Its body was not used as evidence.

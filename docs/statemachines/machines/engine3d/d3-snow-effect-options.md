@@ -86,8 +86,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_SetSnowEffectOptions` | C source | RELOC | GOLDTL `0x00416300` | [`d3_SetSnowEffectOptions.c`](../../../../src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c) |
-| `d3_SetSnowEffectOptions` | C source | RELOC | GOLD `0x00414c60` | [`d3_SetSnowEffectOptions.c`](../../../../src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c) |
+| `d3_SetSnowEffectOptions` | C source | RELOC | GOLDTL `0x00416300` | [`d3_SetSnowEffectOptions.c`](../../../../src/Develop/Units/d3/d3_SetSnowEffectOptions.c) |
+| `d3_SetSnowEffectOptions` | C source | RELOC | GOLD `0x00414c60` | [`d3_SetSnowEffectOptions.c`](../../../../src/Develop/Units/d3/d3_SetSnowEffectOptions.c) |
 
 ## Notes
 

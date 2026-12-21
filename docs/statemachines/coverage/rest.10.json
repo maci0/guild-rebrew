@@ -547,7 +547,7 @@
     "reason": "Unless cutscenes are skipped, creates the cutscene sky dome as the active sky, adds one cloud layer and starts its transition to alpha 0xff over 10 units."
   },
   {
-    "file": "src/Develop/Units/d3/d3_InitSnowMipMaps.c",
+    "file": "src/Develop/Units/d3_tools/d3_InitSnowMipMaps.c",
     "verdict": "stateless",
     "reason": "GOLD: builds the 8, 16 and 32-bit snow mip chains from snow_256_ns (or a blank source) and smoothed random dither maps; a one-time asset build."
   },

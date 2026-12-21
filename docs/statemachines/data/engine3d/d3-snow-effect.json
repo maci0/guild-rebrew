@@ -9,14 +9,14 @@
   "sources": [
     {
       "function": "d3_CreateSnowEffect",
-      "file": "src/Develop/Units/m_alloc/d3_CreateSnowEffect.c",
+      "file": "src/Develop/Units/d3/d3_CreateSnowEffect.c",
       "module": "GOLDTL",
       "va": "0x00416060",
       "basis": "source"
     },
     {
       "function": "d3_SetSnowEffectOptions",
-      "file": "src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c",
+      "file": "src/Develop/Units/d3/d3_SetSnowEffectOptions.c",
       "module": "GOLDTL",
       "va": "0x00416300",
       "basis": "source"

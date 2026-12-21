@@ -85,167 +85,167 @@
     "reason": "Reads the rows of an uncompressed 24-bit BMP into a caller buffer and swaps red and blue."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_AttachCachedModelParts.c",
+    "file": "src/Develop/Units/d3/d3_AttachCachedModelParts.c",
     "verdict": "stateless",
     "reason": "Looks up cached model variants by formatted name and attaches the base part, the extra part and, in LOD mode 1, up to two more LOD parts to the object's draw data."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_BuildSceneQuadtree.c",
+    "file": "src/Develop/Units/d3/d3_BuildSceneQuadtree.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Collects the active mesh objects of the scene into a root cell, splits it into the quad tree that the frustum walk visits and resets each object's cell stamp at +0xb0 to -1."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c",
+    "file": "src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c",
     "verdict": "stateless",
     "reason": "Builds the per-region material index and vertex lists of a terrain tile, choosing the material mask with the least overdraw; pure geometry output."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CalculateAnimNormals.c",
+    "file": "src/Develop/Units/d3/d3_CalculateAnimNormals.c",
     "verdict": "stateless",
     "reason": "Computes per-frame face and vertex normals, bounds and radius offset for a morph animation."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CollectActiveMeshObjects.c",
+    "file": "src/Develop/Units/d3/d3_CollectActiveMeshObjects.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Visitor that appends an object with draw data, an enabled mesh and flag bit 1 at +0x217 to the object list of the quad tree cell being built."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CollectQuadtreeNode.c",
+    "file": "src/Develop/Units/d3/d3_CollectQuadtreeNode.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "GOLD twin of the quad tree object collector, testing the mesh field at +0x104 and bit 4 of +0x213 before linking the object into the cell."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateFloor.c",
+    "file": "src/Develop/Units/d3/d3_CreateFloor.c",
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "Allocates a floor record with its height and texture maps, loads the named floor textures and clears render flag bits 1 to 4 (and 0xe1), which resets the detail mode; native 0x004400b0 confirms the mask."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateParticleSystem.c",
+    "file": "src/Develop/Units/d3/d3_CreateParticleSystem.c",
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Allocates a particle effect with its texture and particle arrays, marks every particle slot dead, stores the update callback at +0x310 and appends the effect to the active scene's render list."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateRain.c",
+    "file": "src/Develop/Units/d3/d3_CreateRain.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Allocates the rain record with current, target and capacity counts, camera snapshot and randomly seeded drops; the daily weather rebuild calls it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateSky.c",
+    "file": "src/Develop/Units/d3/d3_CreateSky.c",
     "verdict": "part-of",
     "machine": "d3-sky-dome-update",
     "reason": "Allocates the sky record, sets the invalid index -1 at +0x8 and the start tick, then builds the dome buffers and normals that the per-frame sky update uses."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_CreateSkyLayer.c",
+    "file": "src/Develop/Units/d3/d3_CreateSkyLayer.c",
     "verdict": "part-of",
     "machine": "d3-sky-dome-update",
     "reason": "Allocates a sky layer with its texture and alpha start values and links it at the head or tail of the sky's layer list that the per-frame update walks."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_DestroyRain.c",
+    "file": "src/Develop/Units/d3/d3_DestroyRain.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Frees the rain drop list and the rain record when the daily weather rebuild drops the rain effect."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_DestroySnowEffect.c",
+    "file": "src/Develop/Units/d3/d3_DestroySnowEffect.c",
     "verdict": "part-of",
     "machine": "weather-day",
     "reason": "Releases the snowflake texture and frees the flake list and snow record when the weather rebuild replaces snow."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_FinalizeStockObjectMesh.c",
+    "file": "src/Develop/Units/d3/d3_FinalizeStockObjectMesh.c",
     "verdict": "stateless",
     "reason": "Recomputes bounds and normals of a loaded mesh, builds its render mesh, finds a mirror plane from a flagged material and converts faces into per-texture material and UV arrays."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_FreeMeshObject.c",
+    "file": "src/Develop/Units/d3/d3_FreeMeshObject.c",
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Unlinks a finished particle effect from the scene render list (fixing the scene's head and tail), releases its texture and frees its particle arrays and record."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_FreeQuadtreeNode.c",
+    "file": "src/Develop/Units/d3/d3_FreeQuadtreeNode.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Recursively returns a quad tree cell, its four children and its object links to their pools."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_GenerateVertexExpandedMesh.c",
+    "file": "src/Develop/Units/d3/d3_GenerateVertexExpandedMesh.c",
     "verdict": "stateless",
     "reason": "Splits shared vertices whose corners use different UVs so each vertex has one texture coordinate; geometry only."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_InitAGIPolyBuffer.c",
+    "file": "src/Develop/Units/d3/d3_InitAGIPolyBuffer.c",
     "verdict": "stateless",
     "reason": "Parses the polygon count token and allocates the 0xe0000 byte polygon buffer once when the count is positive and no buffer exists yet."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_InitLightBuffers.c",
+    "file": "src/Develop/Units/d3/d3_InitLightBuffers.c",
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Fills the floor light falloff table, allocates the active and sorted light lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_LoadAGF.c",
+    "file": "src/Develop/Units/d3/d3_LoadAGF.c",
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
     "reason": "Loads a .BGF model through its fast chunk; on a miss it appends the chunk with d3_AddFLChunk and retries, and only then parses the raw points, polygons and textures."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_LoadFastChunk.c",
+    "file": "src/Develop/Units/d3/d3_LoadFastChunk.c",
     "verdict": "part-of",
     "machine": "runtime-vfs-fast-chunk-scan",
     "reason": "Opens the 0xfab50005 fast chunk through vfs_OpenFastChunk and reads the precomputed points, triangles and texture records into a mesh object."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_LoadFloorTexture.c",
+    "file": "src/Develop/Units/d3/d3_LoadFloorTexture.c",
     "verdict": "stateless",
     "reason": "Puts the _high variant of a texture into the given or first empty floor texture slot, releasing the slot's previous texture."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_LoadTextureSet.c",
+    "file": "src/Develop/Units/d3/d3_LoadTextureSet.c",
     "verdict": "stateless",
     "reason": "Reads a .TXS texture name grid (magic 0x23f209ae) into a freshly allocated table and returns its width and height."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_RebuildSceneQuadtree.c",
+    "file": "src/Develop/Units/d3/d3_RebuildSceneQuadtree.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "Frees the old d3_SceneCellTree, marks the scene objects and builds a new quad tree (split limit 8, depth 7) that the frustum walk uses."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_RemoveDisplayAdapter.c",
+    "file": "src/Develop/Units/d3/d3_RemoveDisplayAdapter.c",
     "verdict": "part-of",
     "machine": "d3-display-adapter-enumeration",
     "reason": "Frees one adapter's mode data, decrements d3_DisplayAdapterCount and closes the gap in the table, freeing the whole table when the last adapter goes; the enumeration uses it to drop adapters without usable modes."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_RemoveSkyLayer.c",
+    "file": "src/Develop/Units/d3/d3_RemoveSkyLayer.c",
     "verdict": "part-of",
     "machine": "d3-sky-dome-update",
     "reason": "Unlinks one layer from the sky's layer list (head or inside), releases its texture and frees it, so the per-frame sky walk no longer draws it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_FreeSkyDome.c",
+    "file": "src/Develop/Units/d3/d3_FreeSkyDome.c",
     "verdict": "part-of",
     "machine": "d3-sky-dome-update",
     "reason": "Removes every layer of a sky through d3_RemoveSkyLayer, releases the dome buffers and frees the sky record."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_ResetLightBuffers.c",
+    "file": "src/Develop/Units/d3/d3_ResetLightBuffers.c",
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "GOLDDETL teardown of the light lists: zeroes the light counters, frees both lists and resets d3_SceneRenderLock to 0."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_SaveFloor.c",
+    "file": "src/Develop/Units/d3/d3_SaveFloor.c",
     "verdict": "stateless",
     "reason": "Writes the floor name, water regions with their flag bits, patch and texture names to a scene stream; a serializer with no state of its own."
   },
@@ -256,71 +256,71 @@
     "reason": "GOLD script commands SetEmitterInitFill (bit 5 of +0xcc), SetEmitterTriggerOnce (trigger-once bit of +0xcc) and TriggerEmitter (bit 1 of +0xcd); each first checks the handle with m_is_tracked."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_floor.c",
+    "file": "src/Develop/Units/d3/d3_floor_grid.c",
     "verdict": "part-of",
     "machine": "d3-floor-detail-level",
     "reason": "d3_InitFloorGrid sets render flag bit 0 and fills the UV grid; d3_LoadFloorPatch loads the height, water and texture maps and clears render flag bits 1 to 4 (and 0xe1), confirmed in native GOLDTL 0x0043ffe0 since the C body is SIZE_MISMATCH."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_int_io_LoadFloor.c",
+    "file": "src/Develop/Units/d3/d3_int_io_LoadFloor.c",
     "verdict": "stateless",
     "reason": "Reads a floor description whose optional blocks depend on the scene file version (0x3a6c0009 to 0x3a6c00bb); GOLD's STUB body was checked at 0x0044b920 and branches on the same version constants."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_quadtree.c",
+    "file": "src/Develop/Units/d3/d3_quadtree.c",
     "verdict": "part-of",
     "machine": "d3-frustum-cell-visibility",
     "reason": "d3_CollectObjectsInBounds gathers a cell's objects inside a box and d3_SplitQuadtreeNode computes cell bounds and splits cells into four children down to the depth limit, building the tree the frustum walk visits."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3s_AllocCache.c",
+    "file": "src/Develop/Units/d3/d3s_AllocCache.c",
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "Sets the shadow cache capacity and slot size and allocates the 20-byte cache entries that the slot machine manages."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3s_CreateCache.c",
+    "file": "src/Develop/Units/d3/d3s_CreateCache.c",
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "GOLD version of the shadow cache allocation: stores capacity and slot size and allocates the entry array."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3s_FreeCache.c",
+    "file": "src/Develop/Units/d3/d3s_FreeCache.c",
     "verdict": "part-of",
     "machine": "d3-shadow-texture-cache-slot",
     "reason": "Zeroes the shadow cache capacity and slot size and frees the entry array."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3sm_CreateMap.c",
+    "file": "src/Develop/Units/d3/d3sm_CreateMap.c",
     "verdict": "stateless",
     "reason": "Allocates a 0x34 byte map record with its height grid and optional entry grid for a floor and fills it through d3sm_Rebuild."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3snd_FreeSoundSources.c",
+    "file": "src/Develop/Units/d3/d3snd_FreeSoundSources.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Frees tp_SoundSources, the positional sound source array, and clears the pointer at module shutdown so a later d3snd_InitSources can allocate again."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3snd_InitSources.c",
+    "file": "src/Develop/Units/d3/d3snd_InitSources.c",
     "verdict": "part-of",
     "machine": "d3snd-positional-source-voice",
     "reason": "Allocates and zeroes tp_SoundSources (0x54 bytes per source, count remembered in d3snd_SourceCount); returns -1 when the array already exists or allocation fails."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3snd_RemoveActiveVoice.c",
+    "file": "src/Develop/Units/d3/d3snd_RemoveActiveVoice.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Unlinks one voice from the tracked voice list, clears its flag 0x10 and frees the node."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3snd_Shutdown.c",
+    "file": "src/Develop/Units/d3/d3snd_Shutdown.c",
     "verdict": "part-of",
     "machine": "msx-wave-driver",
     "reason": "Releases all sample banks, frees the sb_Voices pool and releases the wave driver through msx_ReleaseWaveDriver, clearing sb_WaveDriver."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3snd_StopTrackedVoices.c",
+    "file": "src/Develop/Units/d3/d3snd_StopTrackedVoices.c",
     "verdict": "part-of",
     "machine": "d3snd-voice-queue",
     "reason": "Ends an active fanfare (restoring the master volume over 2000 ms) and empties the tracked voice list, clearing flag 0x10 on each voice."
@@ -544,35 +544,35 @@
     "reason": "Writes a length and then the buffer bytes to a stream."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_CheckVfsHeaderFlag.c",
+    "file": "src/Develop/Units/d3/d3_CheckVfsHeaderFlag.c",
     "verdict": "stateless",
     "reason": "Reads a model file header and returns 0 when the type byte is 2 and its flag byte has bit 2, else 1."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_LoadSceneHeaderAndObjects.c",
+    "file": "src/Develop/Units/d3/d3_LoadSceneHeaderAndObjects.c",
     "verdict": "stateless",
     "reason": "Reads scene lighting, fog and lighting presets and then every object record from a scene file of version 0x3a6c00b9 or newer."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_SaveScene.c",
+    "file": "src/Develop/Units/d3/d3_SaveScene.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the scene file (version 0x3a6c00bb, lighting, visible node trees, floor and the scene event table); gm_SaveSceneSnapshot calls it while saving."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_SaveSceneFile.c",
+    "file": "src/Develop/Units/d3/d3_SaveSceneFile.c",
     "verdict": "part-of",
     "machine": "d3-scene-render-lock",
     "reason": "Writes the scene header and all object nodes while holding d3_SceneRenderLock one level higher."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_WriteSceneObjectCallback.c",
+    "file": "src/Develop/Units/d3/d3_WriteSceneObjectCallback.c",
     "verdict": "part-of",
     "machine": "d3-scene-node-tree-writer",
     "reason": "Writes a marker byte and the object's node tree, hiding the +0x1f4 field for the duration of the write."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_WriteTxsFile.c",
+    "file": "src/Develop/Units/d3/d3_WriteTxsFile.c",
     "verdict": "stateless",
     "reason": "Writes a model's texture name grid as a .TXS file (magic 0x23f209ae)."
   },
@@ -846,31 +846,31 @@
     "reason": "vfs_EvictOldestCacheEntry frees the oldest unreferenced unpinned resource entry and vfs_ShutdownResources frees every loaded entry and the 2D element pools at shutdown."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_ReleaseAGFMesh.c",
+    "file": "src/Develop/Units/d3/d3_ReleaseAGFMesh.c",
     "verdict": "machine",
     "machine": "d3-cached-model-refcount",
     "reason": "Decrements the cached model's reference count at +0x1e0 and at 0 unlinks it from d3_ModelList and frees its textures, meshes and arrays."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_SetObjectEvent.c",
+    "file": "src/Develop/Units/d3/d3_SetObjectEvent.c",
     "verdict": "machine",
     "machine": "d3-scene-event-table",
     "reason": "Sets or clears one of the 7 script event slots of an object's +0x1d4 table, allocating the table on first set and freeing it when the last slot is cleared."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3_scene_helpers.c",
+    "file": "src/Develop/Units/d3/d3_scene_helpers.c",
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "d3_ReadObjectEvents reads an object's event name/script pairs from a scene file into d3_SetObjectEvent; the file also holds d3_InitAGIPointBuffer and d3_SetEffectPosition, which keep no state."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c",
+    "file": "src/Develop/Units/d3/d3e_ReadSceneEvents.c",
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "Reads the scene event count and name/script pairs and registers each slot on d3_ActiveScene with the handler from d3e_EventHandlerResolver."
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c",
+    "file": "src/Develop/Units/d3/d3e_RegisterSceneEvent.c",
     "verdict": "machine",
     "machine": "d3-scene-event-table",
     "reason": "Sets or clears one of the 7 script event slots of the scene's +0x3c8 table, allocating the table on first set and freeing it when the last slot is cleared."
@@ -888,7 +888,7 @@
     "reason": "Returns an already loaded bank with its reference count raised or reads a new bank with count 1, adds it to MemUsed and optionally preloads all samples."
   },
   {
-    "file": "src/Develop/Units/vfs/d3_WriteEventTable.c",
+    "file": "src/Develop/Units/d3/d3_WriteEventTable.c",
     "verdict": "part-of",
     "machine": "d3-scene-event-table",
     "reason": "Writes the number of set event slots and each slot's event name and script name to a scene file, or 0 when the table pointer is null."

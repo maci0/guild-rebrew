@@ -13,6 +13,10 @@ function(rebrew_client_path_order sources)
     d2_ShowMedicusDialog.c
     lc_location.c
   )
+  REBREW_CLIENT_SLOTS(DieGildeAddOn/game Units/d3
+    UpdateSceneLighting.c
+    d3s_ReleaseCache.c
+  )
   REBREW_CLIENT_SLOTS(Unassigned Units/d2.v1
     d2_BlitSurfaceClipped.c
     d2_ClearSurfaceClippedRect.c
@@ -31,11 +35,30 @@ function(rebrew_client_path_order sources)
     d2_SetControlTextByIndex.c
     d2_ShowTutorialOptionsDialog.c
   )
+  REBREW_CLIENT_SLOTS(Unassigned Units/d3
+    d3_CollectHullEdges.c
+    d3_GetSceneById.c
+    d3_ProjectPointsToScreen.c
+    d3_RefreshObjectMesh.c
+    d3_RefreshSceneForFlags.c
+    d3_ReleaseSceneTexturesAndFree.c
+    d3_ReloadObjectModel.c
+    d3_RestoreItemStates.c
+    d3_SetSceneVisitFlags.c
+    d3_SetViewportProjectionParams.c
+    d3_VisitBuildingScene651c0.c
+  )
   REBREW_CLIENT_SLOTS(Units/d2.v1 Units/Msx
     msx_StartMusicIfAllowed.c
   )
+  REBREW_CLIENT_SLOTS(Units/d2.v1 Units/d3
+    d3snd_PlaySoundEffectIfAllowed.c
+  )
   REBREW_CLIENT_SLOTS(Units/d3 Units/d2.v1
     shp_CreateShapeFromSurface.c
+  )
+  REBREW_CLIENT_SLOTS(Units/d3 Units/d3_tools
+    d3_InitSnowMipMaps.c
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc Units/Msx
     msx_OpenDigOutput.c
@@ -89,6 +112,76 @@ function(rebrew_client_path_order sources)
     shp_SaveShapeFile.c
     shp_grab.c
   )
+  REBREW_CLIENT_SLOTS(Units/m_alloc Units/d3
+    GetRndSubObjectHandle.c
+    PrepareFloorWater.c
+    SelectTextureSet.c
+    d3_AttachCachedModelParts.c
+    d3_BuildSceneQuadtree.c
+    d3_BuildTerrainTileMeshes.c
+    d3_CalculateAnimNormals.c
+    d3_CollectActiveMeshObjects.c
+    d3_CollectQuadtreeNode.c
+    d3_CreateFloor.c
+    d3_CreateParticleEmitter.c
+    d3_CreateParticleSystem.c
+    d3_CreateRain.c
+    d3_CreateSky.c
+    d3_CreateSkyLayer.c
+    d3_CreateSnowEffect.c
+    d3_DestroyRain.c
+    d3_DestroySnowEffect.c
+    d3_EnumerateDisplayAdapters.c
+    d3_FinalizeStockObjectMesh.c
+    d3_FreeMeshObject.c
+    d3_FreeQuadtreeNode.c
+    d3_FreeSkyDome.c
+    d3_GenerateVertexExpandedMesh.c
+    d3_InitAGIPolyBuffer.c
+    d3_InitLightBuffers.c
+    d3_LoadAGF.c
+    d3_LoadFastChunk.c
+    d3_LoadFloorTexture.c
+    d3_LoadTextureSet.c
+    d3_RebuildSceneQuadtree.c
+    d3_ReleaseAGFMesh.c
+    d3_RemoveDisplayAdapter.c
+    d3_RemoveSkyLayer.c
+    d3_ResetLightBuffers.c
+    d3_SaveFloor.c
+    d3_SetObjectEvent.c
+    d3_SetRainEffectOptions.c
+    d3_SetSnowEffectOptions.c
+    d3_UpdateParticleTimeAndAlpha.c
+    d3_int_io_LoadFloor.c
+    d3_quadtree.c
+    d3_scene_helpers.c
+    d3e_ReadSceneEvents.c
+    d3e_RegisterSceneEvent.c
+    d3s_AllocCache.c
+    d3s_CreateCache.c
+    d3s_FreeCache.c
+    d3sm_CreateMap.c
+    d3snd_FreeSoundSources.c
+    d3snd_InitSources.c
+    d3snd_RemoveActiveVoice.c
+    d3snd_Shutdown.c
+    d3snd_StopTrackedVoices.c
+    d3sndw_Init.c
+    d3sndw_Shutdown.c
+  )
+  REBREW_CLIENT_SLOTS(Units/vfs Units/d3
+    d3_CheckVfsHeaderFlag.c
+    d3_LoadSceneHeaderAndObjects.c
+    d3_SaveScene.c
+    d3_SaveSceneFile.c
+    d3_WriteEventTable.c
+    d3_WriteSceneNodeTree.c
+    d3_WriteSceneObjectCallback.c
+    d3_WriteTxsFile.c
+  )
+  string(CONCAT "slot_Units/d3/GOLDTL.d3_SelectSceneContext.c" "DieGildeAddOn/game/d3_SelectSceneContext.c")
+  string(CONCAT "slot_Units/d3/d3_floor_grid.c" "Units/m_alloc/d3_floor.c")
 
   set(ordered)
   foreach(source IN LISTS ${sources})

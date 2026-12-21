@@ -1152,7 +1152,7 @@
     "reason": "Script command that resets the shared default emitter settings (radii, up vector, colour 255, flag 0x20) and creates a particle emitter of the given kind and count under the parent node."
   },
   {
-    "file": "src/Develop/Units/m_alloc/GetRndSubObjectHandle.c",
+    "file": "src/Develop/Units/d3/GetRndSubObjectHandle.c",
     "verdict": "stateless",
     "reason": "Collects up to 32 sub objects of a tracked object whose name matches and returns one picked with rand(), or 0."
   },
@@ -1163,7 +1163,7 @@
     "reason": "Script command that frees a tracked emitter object, or logs a script error for an invalid handle."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SelectTextureSet.c",
+    "file": "src/Develop/Units/d3/SelectTextureSet.c",
     "verdict": "part-of",
     "machine": "d3-object-lod-bounds-refresh",
     "reason": "Switches a draw part to texture set lod (returns at once when that set is already current), sets the dirty bit 0x04 of the owner's flag byte +0x214, loads each replacement texture, rebinds it and releases the old one; fails when the set index is out of range or a texture is missing."

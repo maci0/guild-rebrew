@@ -15,7 +15,7 @@
     "machine": "runtime-dd-display-mode-enum"
   },
   {
-    "file": "src/Develop/Units/m_alloc/PrepareFloorWater.c",
+    "file": "src/Develop/Units/d3/PrepareFloorWater.c",
     "verdict": "machine",
     "machine": "runtime-d3-floor-water-prepare"
   },
@@ -25,7 +25,7 @@
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3sndw_Init.c",
+    "file": "src/Develop/Units/d3/d3sndw_Init.c",
     "verdict": "machine",
     "machine": "runtime-d3sndw-tables"
   },
@@ -110,7 +110,7 @@
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/m_alloc/d3sndw_Shutdown.c",
+    "file": "src/Develop/Units/d3/d3sndw_Shutdown.c",
     "verdict": "part-of",
     "machine": "runtime-d3sndw-tables"
   },

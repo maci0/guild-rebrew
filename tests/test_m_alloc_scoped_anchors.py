@@ -17,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DEVELOP = ROOT / "src/Develop"
 
 EXPECTED = {
-    "Units/m_alloc/d3_scene_helpers.c": {
+    "Units/d3/d3_scene_helpers.c": {
         "d3_SetEffectPosition": [
             ("GOLD", "0x00455a10"),
             ("GOLDTL", "0x004526d0"),
@@ -27,45 +27,45 @@ EXPECTED = {
     "Units/m_alloc/d3_TriggerEmitter.c": {
         "d3_TriggerEmitter": [("GOLD", "0x0040f8a0")],
     },
-    "Units/m_alloc/d3s_AllocCache.c": {
+    "Units/d3/d3s_AllocCache.c": {
         "d3s_AllocCache": [
             ("GOLDTL", "0x00456530"),
             ("GOLDDETL", "0x0044bcf0"),
         ]
     },
-    "Units/m_alloc/d3sndw_Init.c": {
+    "Units/d3/d3sndw_Init.c": {
         "d3sndw_Init": [
             ("GOLD", "0x00417ec0"),
             ("GOLDTL", "0x00419480"),
             ("GOLDDETL", "0x004171c0"),
         ]
     },
-    "Units/m_alloc/d3_RemoveDisplayAdapter.c": {
+    "Units/d3/d3_RemoveDisplayAdapter.c": {
         "d3_RemoveDisplayAdapter": [
             ("GOLDTL", "0x0041a2c0"),
             ("GOLDDETL", "0x00418000"),
         ]
     },
-    "Units/m_alloc/d3_SetSnowEffectOptions.c": {
+    "Units/d3/d3_SetSnowEffectOptions.c": {
         "d3_SetSnowEffectOptions": [
             ("GOLDTL", "0x00416300"),
             ("GOLDDETL", "0x00414700"),
         ]
     },
-    "Units/m_alloc/d3e_RegisterSceneEvent.c": {
+    "Units/d3/d3e_RegisterSceneEvent.c": {
         "d3e_RegisterSceneEvent": [
             ("GOLD", "0x0043e820"),
             ("GOLDTL", "0x0043b660"),
             ("GOLDDETL", "0x00434410"),
         ]
     },
-    "Units/m_alloc/d3sm_CreateMap.c": {
+    "Units/d3/d3sm_CreateMap.c": {
         "d3sm_CreateMap": [
             ("GOLDTL", "0x0045b700"),
             ("GOLDDETL", "0x004507c0"),
         ]
     },
-    "Units/m_alloc/d3snd_StopTrackedVoices.c": {
+    "Units/d3/d3snd_StopTrackedVoices.c": {
         "d3snd_StopTrackedVoices": [
             ("GOLD", "0x004c01b0"),
             ("GOLDTL", "0x004c09b0"),
@@ -162,7 +162,7 @@ EXPECTED = {
             ("GOLDDETL", "0x0041eeb0"),
         ]
     },
-    "Units/m_alloc/d3_UpdateParticleTimeAndAlpha.c": {
+    "Units/d3/d3_UpdateParticleTimeAndAlpha.c": {
         "d3_UpdateParticleTimeAndAlpha": [
             ("GOLD", "0x0040f4f0"),
         ]
@@ -323,10 +323,10 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
     # through IAT slots. Sources must include CRT/SDK headers and must not
     # define those library symbols or cast raw library-band addresses.
     expectations = {
-        "Units/m_alloc/d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
-        "Units/m_alloc/d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
-        "Units/m_alloc/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
-        "Units/m_alloc/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
+        "Units/d3/d3_RemoveDisplayAdapter.c": ("#include <string.h>", "memmove("),
+        "Units/d3/d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
+        "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
+        "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
         "Units/m_alloc/evt_AllocVariable.c": ("#include <string.h>", "memset("),
         "Units/m_alloc/hmt_CreateBinaryFile.c": (
             "#include <windows.h>",
@@ -339,7 +339,7 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         text = (DEVELOP / name).read_text(encoding="latin-1")
         assert include in text, name
         assert call in text, name
-    snow = (DEVELOP / "Units/m_alloc/d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
+    snow = (DEVELOP / "Units/d3/d3_SetSnowEffectOptions.c").read_text(encoding="latin-1")
     assert "#include <string.h>" in snow
     assert "memcpy(" in snow
     dig = (DEVELOP / "Units/Msx/msx_OpenDigOutput.c").read_text(encoding="latin-1")

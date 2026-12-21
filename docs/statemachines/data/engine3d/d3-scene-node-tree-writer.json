@@ -10,7 +10,7 @@
   "sources": [
     {
       "function": "d3_WriteSceneNodeTree",
-      "file": "src/Develop/Units/vfs/d3_WriteSceneNodeTree.c",
+      "file": "src/Develop/Units/d3/d3_WriteSceneNodeTree.c",
       "module": "GOLDTL",
       "va": "0x00446540",
       "basis": "source"

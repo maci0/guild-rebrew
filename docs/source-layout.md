@@ -29,7 +29,7 @@ Native paths attested in the binaries' strings: `DieGildeAddOn\auxillary\plant.c
 `DieGildeAddOn\game\{aemter,alchemistry_logic,friedhof_logic,sim,spiel}.c`,
 `DieGildeAddOn\loadsave\loadsave.c`, `DieGildeAddOnServer\server.c`, `Units\d2.v1\GFX.C`,
 `Units\d3\{d3_d3d,d3_engine,d3_interface,d3_sky,ts_texture}.c`,
-`Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
+`Units\d3_tools\d3_tools.c`, `Units\dd_vesa\Dd_vesa.c`, `Units\Error\Error.c`, `Units\m_alloc\m_alloc.c`,
 `Units\Msx\msx.c`, `Units\net\{broadcast,net}.c`, `Units\vfs\vfs.c`.
 
 A file whose original unit is unknown goes to the directory of its function's subsystem prefix
@@ -53,6 +53,8 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |
 | `d3_`, `d3snd_`, `d3sm_`, `d3e_`, `d3d_` | `Units/d3/` | attested D3 engine; `d3sm_`, `d3e_` inferred |
+| `d3s_`, `d3sndw_` | `Units/d3/` | inferred from the shadow cache in `d3_shadow_textures.h` and water sound slots in `d3_object.h` |
+| `d3_InitSnowMipMaps` | `Units/d3_tools/` | Gold 0x416980 cites `d3_tools.c` directly |
 | `m_`, `hp_` | `Units/m_alloc/` | attested allocation unit; `hp_` inferred |
 | `d8_vesa` files (`d8_vesa.c`, `d3d_device_view.h`) | `Units/d8_vesa/` | D3D device view unit; no `d8_` function prefix attested |
 

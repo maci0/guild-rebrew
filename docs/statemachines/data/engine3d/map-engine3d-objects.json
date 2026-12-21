@@ -77,7 +77,7 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c",
+      "file": "src/Develop/Units/d3/d3e_RegisterSceneEvent.c",
       "function": "d3e_RegisterSceneEvent",
       "module": "GOLDTL",
       "va": "0x0043b660",

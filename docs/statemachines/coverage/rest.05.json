@@ -1205,44 +1205,44 @@
     "reason": "Gold twin of the message filter dialog: nine check boxes for message types 0x605 to 0x60d; right click or Escape closes it and writes each box through d2_ToggleMessageFilterFlag."
   },
   {
-    "file": "src/Develop/Unassigned/d3_CollectHullEdges.c",
+    "file": "src/Develop/Units/d3/d3_CollectHullEdges.c",
     "verdict": "stateless",
     "reason": "Gold-only: for each unmarked point pair it builds a plane through the origin and keeps the pair as a hull edge when no other point lies below it, marking the pair in the caller's flag matrix."
   },
   {
-    "file": "src/Develop/Unassigned/d3_GetSceneById.c",
+    "file": "src/Develop/Units/d3/d3_GetSceneById.c",
     "verdict": "stateless",
     "reason": "Gold-only wrapper that returns d3_LookupSceneEntry(id)."
   },
   {
-    "file": "src/Develop/Unassigned/d3_ProjectPointsToScreen.c",
+    "file": "src/Develop/Units/d3/d3_ProjectPointsToScreen.c",
     "verdict": "stateless",
     "reason": "Gold-only: mirrors each 20-float vertex across the reflection plane, stores the plane distance and projects it to screen x and y."
   },
   {
-    "file": "src/Develop/Unassigned/d3_RefreshObjectMesh.c",
+    "file": "src/Develop/Units/d3/d3_RefreshObjectMesh.c",
     "verdict": "stateless",
     "reason": "Gold-only scene visitor callback: for objects of the requested scene kind it reports progress, strips a 3D/LW suffix from the model name, reloads the model and reassigns the mesh, or only counts objects in counting mode."
   },
   {
-    "file": "src/Develop/Unassigned/d3_ReleaseSceneTexturesAndFree.c",
+    "file": "src/Develop/Units/d3/d3_ReleaseSceneTexturesAndFree.c",
     "verdict": "part-of",
     "machine": "d3-texture-bank-reload",
     "reason": "Gold-only: releases a scene's resource reference and buffer, resets the colour key of the referenced texture slots whose name matches the prefix (reloading surfaces on failure), reloads the floor mipmaps of the other scene contexts and the current floor, then frees the scene."
   },
   {
-    "file": "src/Develop/Unassigned/d3_ReloadObjectModel.c",
+    "file": "src/Develop/Units/d3/d3_ReloadObjectModel.c",
     "verdict": "stateless",
     "reason": "Gold-only: disposes an object's attached and child nodes, reloads its model under a new name, reassigns the mesh and textures and updates lighting; returns 1 when a mesh name results."
   },
   {
-    "file": "src/Develop/Unassigned/d3_SetViewportProjectionParams.c",
+    "file": "src/Develop/Units/d3/d3_SetViewportProjectionParams.c",
     "verdict": "part-of",
     "machine": "map-engine3d-frame",
     "reason": "Gold-only: when any viewport or projection parameter changed it stores them, recomputes centres and inverse far plane, and on a new viewport rectangle clears the two viewport-cleared flags that d3_ClearViewport tests, then updates the frustum and invalidates the render cache."
   },
   {
-    "file": "src/Develop/Unassigned/d3_VisitBuildingScene651c0.c",
+    "file": "src/Develop/Units/d3/d3_VisitBuildingScene651c0.c",
     "verdict": "stateless",
     "reason": "Gold-only: for entities of slot kinds 5, 6 or 7 with a scene object it visits that object's subtree with callback 0x5281c0, hiding the sibling link during the walk for unshared nodes."
   },

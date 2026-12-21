@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
-| `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDDETL `0x004180c0` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/m_alloc/d3_EnumerateDisplayAdapters.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDTL `0x0041a380` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c) |
+| `d3_EnumerateDisplayAdapters` | native disassembly | SIZE_MISMATCH | GOLDDETL `0x004180c0` | [`d3_EnumerateDisplayAdapters.c`](../../../../src/Develop/Units/d3/d3_EnumerateDisplayAdapters.c) |
 
 ## Notes
 

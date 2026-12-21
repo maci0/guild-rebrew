@@ -8,7 +8,7 @@
   "summary": "Phases of one d3_SelectSceneContext call that really switches context. The call event enters the first phase, each step event is the next phase inside the same call.",
   "sources": [
     {
-      "file": "src/Develop/DieGildeAddOn/game/d3_SelectSceneContext.c",
+      "file": "src/Develop/Units/d3/GOLDTL.d3_SelectSceneContext.c",
       "function": "d3_SelectSceneContext",
       "module": "GOLDTL",
       "va": "0x004432d0",
@@ -136,7 +136,7 @@
         "ret = 0"
       ],
       "doc": "An index of 64 or more is rejected and the call returns 0 without touching any scene.",
-      "src": "d3_SelectSceneContext.c:77"
+      "src": "GOLDTL.d3_SelectSceneContext.c:77"
     },
     {
       "from": "idle",
@@ -148,14 +148,14 @@
         "switched = quiet ? switched : 1"
       ],
       "doc": "The requested scene is already current, so only the scene-changed flag is raised (unless the caller asked for a quiet switch).",
-      "src": "d3_SelectSceneContext.c:260"
+      "src": "GOLDTL.d3_SelectSceneContext.c:336"
     },
     {
       "from": "idle",
       "to": "save-outgoing",
       "event": "call",
       "doc": "A real switch starts: the scene being left is written back to its slot so it can be resumed later.",
-      "src": "d3_SelectSceneContext.c:81"
+      "src": "GOLDTL.d3_SelectSceneContext.c:81"
     },
     {
       "from": "save-outgoing",
@@ -166,21 +166,21 @@
         "d3_InitSceneLevel"
       ],
       "doc": "The target slot was never used, so it first gets a camera and default lighting.",
-      "src": "d3_SelectSceneContext.c:164"
+      "src": "GOLDTL.d3_SelectSceneContext.c:202"
     },
     {
       "from": "save-outgoing",
       "to": "restore",
       "event": "step",
       "doc": "The target slot already holds a scene; its saved state is loaded into the engine globals.",
-      "src": "d3_SelectSceneContext.c:167"
+      "src": "GOLDTL.d3_SelectSceneContext.c:205"
     },
     {
       "from": "init-target",
       "to": "restore",
       "event": "step",
       "doc": "The freshly initialized scene is loaded into the engine globals like any other.",
-      "src": "d3_SelectSceneContext.c:167"
+      "src": "GOLDTL.d3_SelectSceneContext.c:205"
     },
     {
       "from": "restore",
@@ -193,7 +193,7 @@
         "d3_SetActiveCamera"
       ],
       "doc": "The target scene has a main camera, so its saved position and rotation are reapplied and it becomes the active camera.",
-      "src": "d3_SelectSceneContext.c:235"
+      "src": "GOLDTL.d3_SelectSceneContext.c:311"
     },
     {
       "from": "restore",
@@ -204,14 +204,14 @@
         "ret = 1"
       ],
       "doc": "Quiet switches (used for background work on another scene) stop here: no shadow map, fog or changed flag.",
-      "src": "d3_SelectSceneContext.c:258"
+      "src": "GOLDTL.d3_SelectSceneContext.c:334"
     },
     {
       "from": "restore",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch without a main camera goes straight to the shadow map handling.",
-      "src": "d3_SelectSceneContext.c:240"
+      "src": "GOLDTL.d3_SelectSceneContext.c:316"
     },
     {
       "from": "camera",
@@ -222,21 +222,21 @@
         "ret = 1"
       ],
       "doc": "Quiet switches stop after the camera is restored.",
-      "src": "d3_SelectSceneContext.c:258"
+      "src": "GOLDTL.d3_SelectSceneContext.c:334"
     },
     {
       "from": "camera",
       "to": "supermap",
       "event": "step",
       "doc": "A visible switch continues with the shadow map handling.",
-      "src": "d3_SelectSceneContext.c:240"
+      "src": "GOLDTL.d3_SelectSceneContext.c:316"
     },
     {
       "from": "supermap",
       "to": "fog",
       "event": "step",
       "doc": "d3_RenderedFaceCount is reset to 0.",
-      "src": "d3_SelectSceneContext.c:254"
+      "src": "GOLDTL.d3_SelectSceneContext.c:330"
     },
     {
       "from": "fog",
@@ -250,7 +250,7 @@
         "d3_SetFog"
       ],
       "doc": "d3_SetFog takes fog start, fog end and the saved flag word from the target slot (+0xd8, +0xdc, +0xd4).",
-      "src": "d3_SelectSceneContext.c:255"
+      "src": "GOLDTL.d3_SelectSceneContext.c:331"
     }
   ],
   "notes": [

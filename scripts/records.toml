@@ -1320,8 +1320,8 @@ seed_params = [
 [records.d3_floor_spec]
 access_views = true
 struct_name = "D3_FLOOR_SPEC"
-header = "src/Develop/Units/m_alloc/d3_floor_spec.h"
-include = "Develop/Units/m_alloc/d3_floor_spec.h"
+header = "src/Develop/Units/d3/d3_floor_spec.h"
+include = "Develop/Units/d3/d3_floor_spec.h"
 stride = 0xa4
 tables = []
 table_addrs = []

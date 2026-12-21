@@ -103,14 +103,13 @@ if(REBREW_BUILD_GOLD)
     src/Develop/DieGildeAddOn/command/cm_ExRemoveCutsceneParticipant.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_PropagateTextureAliasState.c
     src/Develop/Units/d3/d3_ReloadTextureSurfaces.c)
-  # Shared d3e_ReadSceneEvents now lives in Units/m_alloc (its TL/GOLDDETL home);
-  # keep its Gold contribution at the former Units/d3 slot.
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c
+  # Keep the shared scene reader before the shadow map builder in Gold.
+  rebrew_gold_source_before(src/Develop/Units/d3/d3e_ReadSceneEvents.c
     src/Develop/Units/d3/d3sm_Build.c)
   # d2_ShowAlignedText merged the GOLD 0x5bd210..0x5bd340 trio from
   # Unassigned; keep it at the former slot before d3_GetSceneById.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowAlignedText.c
-    src/Develop/Unassigned/d3_GetSceneById.c)
+    src/Develop/Units/d3/d3_GetSceneById.c)
   # d2_ShowSceneSelection merged GOLD 0x58ac10..0x58b070 from Unassigned;
   # keep it at the former slot.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_ShowSceneSelection.c
@@ -138,14 +137,14 @@ if(REBREW_BUILD_GOLD)
   # PrepareFloorWater merged GOLD 0x4402f0 and 0x440360 from
   # Units/d3/d3_InterpolateByteSpan.c; keep the merged TU at the former
   # d3 slot, before d3_InflateObject.c.
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/PrepareFloorWater.c
+  rebrew_gold_source_before(src/Develop/Units/d3/PrepareFloorWater.c
     src/Develop/Units/d3/d3_InflateObject.c)
   # GOLD.* edition twins folded into shared files; keep each contribution
   # at the former GOLD.* slot (apply later slots first).
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_CreateParticleSystem.c
-    src/Develop/Units/m_alloc/GetRndSubObjectHandle.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_CreateParticleSystem.c
+    src/Develop/Units/d3/GetRndSubObjectHandle.c)
   rebrew_gold_source_before(src/Develop/Units/m_alloc/cm_SendRawEntityPacket.c
-    src/Develop/Units/m_alloc/d3_CreateParticleSystem.c)
+    src/Develop/Units/d3/d3_CreateParticleSystem.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditGeberDialog.c
     src/Develop/Units/d2.v1/d2_RunMissionDialog.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_RunKreditFreigabeDialog.c
@@ -178,14 +177,14 @@ if(REBREW_BUILD_GOLD)
     src/Develop/Units/d3/GOLD.d3_Init.c)
   rebrew_gold_source_before(src/Develop/Units/d3/d3_BuildBasisMatrixFromDir.c
     src/Develop/Units/d3/d3_ClearMatchingAuxSlot.c)
-  rebrew_gold_source_before(src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c
+  rebrew_gold_source_before(src/Develop/Units/d3/UpdateSceneLighting.c
     src/Develop/Unassigned/ahm_SaveAlchemyData.c)
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_AddDirtyRect.c
-    src/Develop/DieGildeAddOn/game/UpdateSceneLighting.c)
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c
-    src/Develop/Units/m_alloc/GetRndSubObjectHandle.c)
-  rebrew_gold_source_before(src/Develop/Units/m_alloc/d3_SetRainEffectOptions.c
-    src/Develop/Units/m_alloc/d3_SetSnowEffectOptions.c)
+    src/Develop/Units/d3/UpdateSceneLighting.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetSnowEffectOptions.c
+    src/Develop/Units/d3/GetRndSubObjectHandle.c)
+  rebrew_gold_source_before(src/Develop/Units/d3/d3_SetRainEffectOptions.c
+    src/Develop/Units/d3/d3_SetSnowEffectOptions.c)
   # d2 GOLD cluster, later slots first, ending at PlayVideo.
   rebrew_gold_source_before(src/Develop/Units/d2.v1/d2_UpdateTrainingRows.c
     src/Develop/Units/d2.v1/PlayVideo.c)

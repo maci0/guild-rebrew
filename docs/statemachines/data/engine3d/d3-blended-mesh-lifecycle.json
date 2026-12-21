@@ -34,7 +34,7 @@
     },
     {
       "function": "d3_ReleaseAGFMesh",
-      "file": "src/Develop/Units/m_alloc/d3_ReleaseAGFMesh.c",
+      "file": "src/Develop/Units/d3/d3_ReleaseAGFMesh.c",
       "module": "GOLDTL",
       "va": "0x0044a120",
       "status": "RELOC",

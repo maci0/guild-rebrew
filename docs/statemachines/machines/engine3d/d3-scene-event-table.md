@@ -69,11 +69,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3e_RegisterSceneEvent.c`](../../../../src/Develop/Units/m_alloc/d3e_RegisterSceneEvent.c) |
-| `d3_SetObjectEvent` | C source | RELOC | GOLDTL `0x0043b580` | [`d3_SetObjectEvent.c`](../../../../src/Develop/Units/m_alloc/d3_SetObjectEvent.c) |
-| `d3e_ReadSceneEvents` | C source | RELOC | GOLDTL `0x0043b850` | [`d3e_ReadSceneEvents.c`](../../../../src/Develop/Units/m_alloc/d3e_ReadSceneEvents.c) |
-| `d3_ReadObjectEvents` | C source | RELOC | GOLDTL `0x0043b7b0` | [`d3_scene_helpers.c`](../../../../src/Develop/Units/m_alloc/d3_scene_helpers.c) |
-| `d3_WriteEventTable` | C source | RELOC | GOLDDETL `0x004344f0` | [`d3_WriteEventTable.c`](../../../../src/Develop/Units/vfs/d3_WriteEventTable.c) |
+| `d3e_RegisterSceneEvent` | C source | RELOC | GOLDTL `0x0043b660` | [`d3e_RegisterSceneEvent.c`](../../../../src/Develop/Units/d3/d3e_RegisterSceneEvent.c) |
+| `d3_SetObjectEvent` | C source | RELOC | GOLDTL `0x0043b580` | [`d3_SetObjectEvent.c`](../../../../src/Develop/Units/d3/d3_SetObjectEvent.c) |
+| `d3e_ReadSceneEvents` | C source | RELOC | GOLDTL `0x0043b850` | [`d3e_ReadSceneEvents.c`](../../../../src/Develop/Units/d3/d3e_ReadSceneEvents.c) |
+| `d3_ReadObjectEvents` | C source | RELOC | GOLDTL `0x0043b7b0` | [`d3_scene_helpers.c`](../../../../src/Develop/Units/d3/d3_scene_helpers.c) |
+| `d3_WriteEventTable` | C source | RELOC | GOLDDETL `0x004344f0` | [`d3_WriteEventTable.c`](../../../../src/Develop/Units/d3/d3_WriteEventTable.c) |
 
 ## Notes
 
