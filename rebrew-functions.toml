@@ -705091,11 +705091,12 @@ file = "src/Develop/DieGildeAddOn/game/rd_ConnectBuildingToSupermap.c"
 symbol = "_rd_ConnectBuildingToSupermap"
 name = "rd_ConnectBuildingToSupermap"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:57:06+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:14:42+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 1738/1792 bytes, 704 matched. Native has five inline epilogues: lc_GetBauplatzPrefix, rd_GetBKSize and the first ai_FindPathFromNearestWalkable failures each free the path map and return 0 in place, and the goto-fail sites jump into the third ai_FindPathFromNearestWalkable failure block (mov ecx,[rd_SupermapPathMap], xor eax,eax scheduled between the pops). Ours cross-jumps the first ai_FindPath failure into the fail block (one ret fewer). Moving the fail label into that branch and returning through an ok variable both compile to identical bytes. Earlier notes: native copies the middle position component with integer MOVs; volatile float, plain float and four-byte memcpy keep FLD/FSTP; swapping the horizontal branch initializers lowers alignment."
 similarity = 83.398437
+blocker_delta = 54
 
 ["GOLDTL.0x004bd4e0".verification]
 source_hash = "b479fb37df62fa725c376f5c9b4421f178865b18ff089c81a992b83b4fb3be25"
