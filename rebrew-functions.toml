@@ -675024,33 +675024,33 @@ file = "src/Develop/Units/d2.v1/d2_CollectDynastyCandidates.c"
 symbol = "_d2_CollectDynastyCandidates"
 name = "d2_CollectDynastyCandidates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:32:23+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:14:30+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 86.633663
+blocker = "572 vs 551 bytes, 82 match. (1) First scan: without the dead e==END check MSVC biases the walker to e+4 (lea eax,[edx-4]; cmp eax,edi); native walks e unbiased. Inline e->key, a for/continue form, and table+0x300 as the bound keep the bias. (2) Second scan: native keeps n in ebx and re-reads subject from [esp+0x14] at each use; ours enregisters subject in ebx and spills n into the capacity slot. Dropping register on n changes nothing. Native first-loop hit is n++; break (inc ebx falls into the shared return)."
+similarity = 82.469135
 
 ["GOLDTL.0x005cb440".verification]
-source_hash = "f1fe031b67a4b523c091fc1ca12e96018b482a672a79bd441fd73f1df38d1338"
+source_hash = "b078744b135b6e3396a89011aa12c5693419d84dd5c9de729d08f4a6afe97f09"
 reference_hash = "4518c98e5627c90548b727aeacf679e6d70082663dca7bc94174dff186ba5394"
 reference_size = "551"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+compiler_hash = "fc7c7319600314fb0068bbfdc23ac2ab10f9dcb4a56d4d4e5b524f9c818abfe6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5cb440"
 context_hash = ""
 defines = "(none)"
-input_hash = "464e5a6a575b62dd2e66a988378394089990795ea36ee0b0bc23dbca99ad4f70"
-aligned_pairs = 175
+input_hash = "694c6ae48be33dfa26d92723790e8fe12d6a55c480944ce22657ce9aea5e296c"
+aligned_pairs = 167
 target_instructions = 201
-candidate_instructions = 203
-hunks = 28
-similarity = 86.633663
+candidate_instructions = 204
+hunks = 32
+similarity = 82.469135
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:20:09+00:00"
+measured_at = "2026-12-21T05:12:33+00:00"
 
 [["GOLDTL.0x005cb440".status_history]]
 old_status = "STUB"
@@ -814278,36 +814278,37 @@ symbol = "_fcn_00446180"
 kind = "FUNCTION"
 ["GOLD.0x005bf220"]
 size = 551
-updated_by = "verify"
-updated_at = "2026-12-04T01:04:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:14:51+00:00"
 file = "src/Develop/Units/d2.v1/d2_CollectDynastyCandidates.c"
 name = "d2_CollectDynastyCandidates"
 symbol = "_d2_CollectDynastyCandidates"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 82.469135
+blocker = "572 vs 551 bytes, 82 match. (1) First scan: without the dead e==END check MSVC biases the walker to e+4 (lea eax,[edx-4]; cmp eax,edi); native walks e unbiased. Inline e->key, a for/continue form, and table+0x300 as the bound keep the bias. (2) Second scan: native keeps n in ebx and re-reads subject from [esp+0x14] at each use; ours enregisters subject in ebx and spills n into the capacity slot. Dropping register on n changes nothing. Native first-loop hit is n++; break (inc ebx falls into the shared return)."
 
 ["GOLD.0x005bf220".verification]
-source_hash = "284296344c71218c6162feb05b37f52fe73eac0cb8a6f5128d02db817186032f"
+source_hash = "b078744b135b6e3396a89011aa12c5693419d84dd5c9de729d08f4a6afe97f09"
 reference_hash = "52eefbc88792527c8b04a868e411b1245ba832167c59ad98b66a3567168fd368"
 reference_size = "551"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "94a7f5b485ab16f72ae9da5f6ead0300d8bbd387ac1de9dcd47cfdab0db0c8fa"
+compiler_hash = "c166bb30b973cf561d585a6fc4bd41f61de2b3a276d9237bcacb87daa6363462"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5bf220"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "b3c5cf7abe62e91f60aa4988d0ea8d6c5a54b44f7c01ea408b70997127e2d2cb"
+input_hash = "06c0ce24dde44285fad09a012852d1be570eb6540a6d28120f6c3ad9319c1b77"
 aligned_pairs = 167
 target_instructions = 201
 candidate_instructions = 204
 hunks = 32
 similarity = 82.469135
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T05:13:00+00:00"
 
 [["GOLD.0x005bf220".binding_history]]
 action = "retire"
@@ -994628,31 +994629,32 @@ kind = "FUNCTION"
 symbol = "_d2_CollectDynastyCandidates"
 size = 551
 status = "SIZE_MISMATCH"
-similarity = 80.882352
-updated_by = "rehome"
-updated_at = "2026-12-01T03:32:23+00:00"
+similarity = 82.469135
+updated_by = "blocker"
+updated_at = "2026-12-21T05:15:17+00:00"
+blocker = "572 vs 551 bytes, 82 match. (1) First scan: without the dead e==END check MSVC biases the walker to e+4 (lea eax,[edx-4]; cmp eax,edi); native walks e unbiased. Inline e->key, a for/continue form, and table+0x300 as the bound keep the bias. (2) Second scan: native keeps n in ebx and re-reads subject from [esp+0x14] at each use; ours enregisters subject in ebx and spills n into the capacity slot. Dropping register on n changes nothing. Native first-loop hit is n++; break (inc ebx falls into the shared return)."
 
 ["GOLDDETL.0x005aced0".verification]
-source_hash = "284296344c71218c6162feb05b37f52fe73eac0cb8a6f5128d02db817186032f"
+source_hash = "b078744b135b6e3396a89011aa12c5693419d84dd5c9de729d08f4a6afe97f09"
 reference_hash = "075317928fe3d990cb51a9f791137b95ca7fb05c524bca9e5a2b53820b4db84f"
 reference_size = "551"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+compiler_hash = "fc7c7319600314fb0068bbfdc23ac2ab10f9dcb4a56d4d4e5b524f9c818abfe6"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5aced0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0de5dc2af82c5ea8f45e7ff14b57d91e3ecb1bfba35b2b792e45160ec5358ad2"
-aligned_pairs = 165
+input_hash = "b68c8afdab25d265c5cef43d10b4104fd560f9d0b4714b5e06e2fd23c511d00d"
+aligned_pairs = 167
 target_instructions = 201
-candidate_instructions = 207
-hunks = 35
-similarity = 80.882352
-writer = "verify"
+candidate_instructions = 204
+hunks = 32
+similarity = 82.469135
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T04:22:32+00:00"
+writer = "test"
+measured_at = "2026-12-21T05:13:37+00:00"
 ["GOLDDETL.0x005ada40"]
 file = "src/Develop/Units/d2.v1/d2_CollectOfficePeers.c"
 name = "d2_CollectOfficePeers"
