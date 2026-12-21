@@ -369,7 +369,6 @@ void vfs_AddFile(
 	int lo;
 	int hi;
 	int mid;
-	int i;
 	int len;
 	int off;
 	char* dst;
@@ -403,16 +402,16 @@ void vfs_AddFile(
 					mid++;
 				}
 				len = strlen(name) + 1;
-				for (i = 0; i < dir->count; i++) {
-					len += strlen(dir->files[i].name) + 1;
+				for (lo = 0; lo < dir->count; lo++) {
+					len += strlen(dir->files[lo].name) + 1;
 				}
 				mem = (VFS_FILE*) m_alloc(len + (dir->count + 1) * sizeof(VFS_FILE), "vfs:AddFile(sorted, insert)");
 				dst = (char*) mem;
 				names = (char*) (mem + dir->count + 1);
-				for (i = 0; i < dir->count; i++) {
-					strcpy(names, dir->files[i].name);
-					dir->files[i].name = names;
-					names += strlen(dir->files[i].name) + 1;
+				for (lo = 0; lo < dir->count; lo++) {
+					strcpy(names, dir->files[lo].name);
+					dir->files[lo].name = names;
+					names += strlen(dir->files[lo].name) + 1;
 				}
 				off = mid * sizeof(VFS_FILE);
 				src = (char*) dir->files;
@@ -454,8 +453,8 @@ void vfs_AddFile(
 				}
 				/* clang-format on */
 #endif
-				dst = (char*) (mem + mid + 1);
 				src = (char*) dir->files + off;
+				dst = (char*) (mem + mid + 1);
 				cnt = dir->count * sizeof(VFS_FILE) - off;
 #ifdef NOASM
 				{
@@ -516,10 +515,10 @@ void vfs_AddFile(
 			return;
 		}
 		if (offset > f->offset || offset == (unsigned int) -1 || archive < f->archive) {
-			f->offset = offset;
 			f->archive = archive;
 			f->source = source;
 			f->stamp = stamp;
+			f->offset = offset;
 			f->packed = packed;
 		}
 		else if (offset == f->offset && source == 0) {

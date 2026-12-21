@@ -51,7 +51,7 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 			   d3_ProjectileTimeScale) *
 			  flt_1_2) *
 			 flt_0_5;
-		gy = (((((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * (obj->f_50 * obj->velocityY * obj->velocityY)) *
+		gy = (((((obj->velocityY > 0.0) ? flt_1_0 : flt_neg_1_0) * ((obj->f_50 * obj->velocityY) * obj->velocityY)) *
 			   d3_ProjectileTimeScale) *
 			  flt_1_2) *
 			 flt_0_5;
@@ -74,8 +74,8 @@ int d3_StepProjectilePhysics(D3_PROJECTILE_ENTRY* obj)
 		obj->velocityX = step[0] + obj->velocityX + initial[0];
 		obj->velocityY = obj->velocityY - gravity + step[1] + initial[1];
 		obj->velocityZ = step[2] + obj->velocityZ + initial[2];
-		disp[0] = (obj->velocityX * flt_inches_per_meter) * flt_inv_74;
-		disp[1] = (obj->velocityY * flt_inches_per_meter) * flt_inv_74;
+		disp[0] = obj->velocityX * flt_inches_per_meter * flt_inv_74;
+		disp[1] = obj->velocityY * flt_inches_per_meter * flt_inv_74;
 		disp[2] = (obj->velocityZ * flt_inches_per_meter) * flt_inv_74;
 		next[0] = disp[0] + next[0];
 		next[1] = disp[1] + next[1];
