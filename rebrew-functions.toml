@@ -659152,10 +659152,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_HandleCourtshipCommand.c"
 symbol = "_gm_HandleCourtshipCommand"
 name = "gm_HandleCourtshipCommand"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:54+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 247/251. Two residues: (1) native places the 'return 1' fail block last and falls into ok after 'cmp [eax+2],0xf; jne fail'; ours inverts to 'je ok' with fail inline. (2) native returns esi (r) on the found path; ours folds r==2 to 'mov eax,2'. 2026-12-21 slice06: '&&' goto-fail form and single-condition form (byte-identical); early 'return 1' (260 bytes, duplicate epilogues); dropping 'r = 2' in the loop (242 bytes, entity/command registers swap)."
 similarity = 91.891891
 
 ["GOLDTL.0x004f7210".verification]
@@ -666543,10 +666543,10 @@ file = "src/Develop/DieGildeAddOn/game/evt_CallScriptFunction.c"
 symbol = "_evt_CallScriptFunction"
 name = "evt_CallScriptFunction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:15+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 379/396 with stackSlots/argp fakes. Native strength-reduces i*4 into the kinds pointer (ebx) and hoists -0x28-obj into a spilled local, so evt_CommandLineArgs[i] stores as [CLA + (kinds-(obj+0x28))] with a tail-merged store for kinds 1/2; frame 8 with i in the scriptCtx arg slot. 2026-12-21 slice06: Gold-style for loop with kinds++ (375, aligned 105), index form kind=((int*)(obj+0x28))[i] + evt_CommandLineArgs[i] (363, aligned 77, store tail-merge appears but i stays in ebp with [esi+ebp*4]), kinds[i] and kinds++ with CLA[i] (337/363): all worse."
 similarity = 84.732824
 
 ["GOLDTL.0x00428340".verification]
@@ -672309,9 +672309,9 @@ symbol = "_gm_CalcWorkMinutesBetween"
 name = "gm_CalcWorkMinutesBetween"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T02:02:23+00:00"
+updated_at = "2026-12-21T05:22:24+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 495/497: endTime int-to-float stores [esp+0x28] then fild; native reuses minutes/arg0 spill [esp+0x24] (minutes live in ebp). Probes: stage-via-clamped, edi-stage, minutes save/restore (DCE'd), 0&endTime[0] (DCE'd), volatile endTime keepalive (broke early filds to 0x28, match 237). rebrew-sr unblock 635 compiles + source-fixes: PURE_REG_OR_OPERAND_DIFF, TARGET_CONST_PAIRS=0x28->0x24. Need non-DCE keepalive of endTime arg slot across fild without volatile, or RA nudge that prefers arg0 for cvt temp."
+blocker = "NEAR 495/497: endTime-minute int-to-float temp lands in the endTime arg slot [esp+0x28]; native uses the startTime slot [esp+0x24] (shared with the minutes home), conv3 uses 0x28 in both. Earlier: stage-via-clamped, edi-stage, minutes save/restore, volatile keepalive, rebrew-sr unblock 635 compiles. 2026-12-21 slice06, all byte-identical to current: staging conv2 via end_day_or_days_remaining, cursor_day, a new minute_of_day int (conv1+2, all three, conv2+3; copy-propagated away), startTime = endTime alias, explicit (float) cast, loop as while/for/'minutes += 1020.0f'. Next: RA nudge that makes conv2 reuse the conv1 temp slot."
 similarity = 98.75
 
 ["GOLDTL.0x0050cad0".verification]
@@ -676119,10 +676119,10 @@ file = "src/Develop/Units/d3/d3_FindGridCellOutsideRadius.c"
 symbol = "_d3_FindGridCellOutsideRadius"
 name = "d3_FindGridCellOutsideRadius"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:04:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:48+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 538/562. Native clamps miny/minx branchlessly (mov reg,0; sub; sets; dec; and) = ternary source; m in ebp, found in ebx, row reloaded from its stack slot every use (address-taken), maxx in the originNode arg slot, frame 0x4c. Ours caches row in ebp, spills m, found in memory. 2026-12-21 slice06: ternary clamps (both shapes) give the setcc idiom but 563-565 bytes, aligned 118-119 (frame 0x50); 'register int found' no effect."
 similarity = 79.155672
 
 ["GOLDTL.0x004cecf0".verification]
@@ -682700,10 +682700,10 @@ file = "src/Develop/Units/d2.v1/d2_UpdateSceneTooltip.c"
 symbol = "_d2_UpdateSceneTooltip"
 name = "d2_UpdateSceneTooltip"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T09:00:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:25:18+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 859/862. Native: ebp=latched hover id, ebx=0 register, compares d2_SceneTooltipEntityId with imm -1; ours swaps ebx/ebp and reuses the latched register as known -1 ('cmp [EntityId], ebx'). Native also loads d2_MouseX before the -1 stores and stores contact_name=0 after the pushes. 2026-12-21 slice06: global d2_HoverLatchedFlag in the first test (78 bytes matched), deferring the local loads, unsigned / 0xffffffff compares: no gain."
 similarity = 85.544554
 
 ["GOLDTL.0x00590670".verification]
@@ -682905,10 +682905,10 @@ file = "src/Develop/DieGildeAddOn/game/he_AssignActionSlot.c"
 symbol = "_he_AssignActionSlot"
 name = "he_AssignActionSlot"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:26:41+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 1290/1296. Native: esi=old (slot->assigned_action), ebx=slot; ours swaps them and reloads slot->0x17c after the script-exit block. 2026-12-21 slice06: separate variable for the evt_FindScriptById result without the reload drops all targets (GoldTL 790->663, Gold 641->519). Jump-table padding differs only as a consequence of code length."
 similarity = 85.505481
 
 ["GOLDTL.0x00529160".verification]
@@ -686436,9 +686436,9 @@ symbol = "_gm_MatchesTargetFilter"
 name = "gm_MatchesTargetFilter"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:07+00:00"
+updated_at = "2026-12-21T05:25:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 973 bytes against native 982; 95 structural and 3 register differences, first at +0xd (native `je 0x3bc`, ours `je 0x3c6`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "SIZE 973/982. Only real difference is the tail: native [fcomp hi; jne ret1][shared return 0 (target of all early returns, 0x3bc)][f<lo return 0 with fstp][ret1 last]; ours falls into ret1 and puts the shared return 0 last. 2026-12-21 slice06: nested-if, '&&', '||' forms byte-identical; 'f<lo return 0; goto ret1' 973; final 'return 1' without the ret1 label (or gotos -> return 1) 1062-1069 bytes."
 similarity = 97.101449
 
 ["GOLDTL.0x005cf720".verification]
@@ -692575,10 +692575,10 @@ file = "src/Develop/Units/d3/d3_UpdateSnowFlakes.c"
 symbol = "_d3_UpdateSnowFlakes"
 name = "d3_UpdateSnowFlakes"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:44:41+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:11+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 772/1244, frame 0x8c vs native 0xa4. Native keeps dv0-2 on the x87 stack and consumes them in place in transformZ (fld st(0); fmul mem for X,Y), stores transformX/Y then scales by 0.0025 via reload, and px/py/pz stores follow the scaling; ours emits fld mem; fmul st(i) and pops dv with 3x fstp st(0). 2026-12-21 slice06: moving px stores after the *=0.0025 lines (1228 bytes, 224 aligned), swapping operand order (no effect, canonicalized), inlining dv as repeated subexpressions (aligned 218/226): all worse. Viewport iw/ih ints are also interleaved with t0-t2 in native."
 similarity = 71.20743
 
 ["GOLDTL.0x00416540".verification]
@@ -695808,10 +695808,10 @@ file = "src/Develop/Units/d3/d3_QuantizeImagePixels.c"
 symbol = "_d3_QuantizeImagePixels"
 name = "d3_QuantizeImagePixels"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:26:20+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 1425/1427 (883 bytes, 411 aligned after the allocation-order fix). Clamp-table loop: native stores clamp_mid[x]=x, clamp[x]=0, clamp[x+512]=255 with eax=clamp_mid base; ordering clamp[x]=0 first + clamp[x+512] reproduces the setup but swaps the first two stores (1430, aligned 415); native order gives a different base (401). Removing the volatile _t_29 fake shrinks to 1410 (a/clamp stack slots move). Row setup: native assigns up before down in both branches."
 similarity = 91.231964
 
 ["GOLDTL.0x0041c470".verification]
@@ -700582,10 +700582,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowBuildingMenu.c"
 symbol = "_d2_ShowBuildingMenu"
 name = "d2_ShowBuildingMenu"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 1960/1955, aligned 537/541. Residue: the fake 'flag = i - 10' after the build-category loop (lea ebx,[esi-0xa]) and test vs native cmp reg,ebx where ebx holds 0. Without the fake the loop allocation flips (i->ebx, flag->esi) and stores of 0 become imm: 1966 bytes, 486 aligned. 2026-12-21 slice06, all 1966/486: drop the fake, literal 0/1 for flag/i uses after the loop (full and partial), declaration order of i/flag/count, dropping earlier flag=0 inits (worse). Native ebx=flag known 0 after the loop is reused as the constant-0 register (cmp ebp,ebx for mode, cmp eax,ebx for io_RightButtonReleased, idx=0 without xor)."
 similarity = 89.833641
 
 ["GOLDTL.0x00599350".verification]
