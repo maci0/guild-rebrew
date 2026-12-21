@@ -695812,29 +695812,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T23:09:26+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 90.566037
+similarity = 91.231964
 
 ["GOLDTL.0x0041c470".verification]
-source_hash = "f9aa499c0fc07041ea649f3869ec19d7d89c13753b4d1892511f63390b2b311d"
+source_hash = "87f128673ad4c1aa063dc0029d8e2a1c9c28a5f9d0f045f57704180eb752c7e7"
 reference_hash = "6db01c238ba89e54979c291f822f9b249c7189cbaabf1042366092e541c6065f"
 reference_size = "1427"
 headers_hash = "aae2f7d0c39904c8f9ba6d63905fbc9b973ceab6295f00c973a01ce321e14dc3"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+compiler_hash = "6877115f1dfca41083cf38278e6b72bb3c63770325b4c2a531e245307ad85ee7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x41c470"
 context_hash = ""
 defines = "(none)"
-input_hash = "3cffc96d1d7a917da641f343d5b40330efe54eeb968372283b5cae0703802178"
-aligned_pairs = 408
+input_hash = "78074cc3b933d75e8b8b4478a0cb9bb0a335f2baf6ed04b84d06104c3e47968c"
+aligned_pairs = 411
 target_instructions = 451
 candidate_instructions = 450
-hunks = 40
-similarity = 90.566037
+hunks = 36
+similarity = 91.231964
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:56:16+00:00"
+measured_at = "2026-12-21T04:59:51+00:00"
 
 [["GOLDTL.0x0041c470".status_history]]
 old_status = "STUB"
@@ -1088757,31 +1088757,31 @@ kind = "FUNCTION"
 symbol = "_d3_QuantizeImagePixels"
 size = 1427
 status = "SIZE_MISMATCH"
-similarity = 90.566037
+similarity = 91.231964
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:53+00:00"
 
 ["GOLDDETL.0x0041a110".verification]
-source_hash = "f9aa499c0fc07041ea649f3869ec19d7d89c13753b4d1892511f63390b2b311d"
+source_hash = "87f128673ad4c1aa063dc0029d8e2a1c9c28a5f9d0f045f57704180eb752c7e7"
 reference_hash = "9545210dc2d7fd5c978ccdc365b4dcef08e95c7b880600e3ccff3e2f6a1ad5ba"
 reference_size = "1427"
 headers_hash = "aae2f7d0c39904c8f9ba6d63905fbc9b973ceab6295f00c973a01ce321e14dc3"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+compiler_hash = "6877115f1dfca41083cf38278e6b72bb3c63770325b4c2a531e245307ad85ee7"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x41a110"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "3c547a3fdc5994b512eb92415f3c7341fafcf1dc04d5b1a86f2fc58fa5bad315"
-aligned_pairs = 408
+input_hash = "2fae7497b6f57b7edd2c905c2afcae7bfbe70ffce86e28e603e0678975ef0ef9"
+aligned_pairs = 411
 target_instructions = 451
 candidate_instructions = 450
-hunks = 40
-similarity = 90.566037
+hunks = 36
+similarity = 91.231964
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:56:31+00:00"
+measured_at = "2026-12-21T04:59:55+00:00"
 ["GOLDDETL.0x0044b620"]
 file = "src/Develop/Units/d3/d3_RasterizeHeightSpanAndMarkGrid.c"
 name = "d3_RasterizeHeightSpanAndMarkGrid"
