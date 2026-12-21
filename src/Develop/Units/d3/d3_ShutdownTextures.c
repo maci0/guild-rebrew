@@ -63,10 +63,12 @@ void d3_ShutdownTextures(void)
 	/* clang-format on */
 #endif
 	d3_TextureCount = 0;
-	d3_TextureScrollUOffsets[3] = 0;
-	d3_TextureScrollUOffsets[2] = 0;
-	d3_TextureScrollUOffsets[1] = 0;
-	d3_TextureScrollUOffsets[0] = 0;
+	/* The scroll offsets hold floats (d3_UpdateTextureScrollOffsets);
+	 * d3_object.h still types them int. */
+	((float*) d3_TextureScrollUOffsets)[3] = 0.0f;
+	((float*) d3_TextureScrollUOffsets)[2] = 0.0f;
+	((float*) d3_TextureScrollUOffsets)[1] = 0.0f;
+	((float*) d3_TextureScrollUOffsets)[0] = 0.0f;
 	d3_NextTextureId = 0;
 	d3_TextureScrollLastTick = gm_GameTicks;
 	d3_TextureReloadResetState = 0;

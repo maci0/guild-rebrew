@@ -27885,7 +27885,7 @@
   },
   {
     "va": 4626880,
-    "size": 624,
+    "size": 609,
     "name": "fcn.004699c0",
     "extent_history": [
       {
@@ -27901,6 +27901,13 @@
         "reason": "Reviewed native boundary repair: the inventory entry ends mid-body and the following gap continues the same function with no new prologue (capstone decodes the gap continuously as code and the next inventory entry is a split part). Extending the preceding entry restores one owner for the split span.",
         "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
         "changed_at": "2026-10-25T06:15:08.723376+00:00"
+      },
+      {
+        "old_size": 624,
+        "new_size": 609,
+        "reason": "Jump table (5 entries) and index table (17 bytes) end at 0x469c21; 0x469c21-0x469c2f is NOP alignment fill before the next function. GOLDDETL twin 0x45d2e0 is already 609.",
+        "binary_hash": "6fe7a24c93192f6511bc8595eb82fd166db44f6cbeaf7c2f036838f3b6b4af45",
+        "changed_at": "2026-12-21T04:45:34.481013+00:00"
       }
     ]
   },
