@@ -633836,10 +633836,10 @@ name = "ai_MeisterTradeFernEinkauf"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeFernEinkauf.c"
 symbol = "_ai_MeisterTradeFernEinkauf"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-21T05:07:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:11:48+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1399/2046 same size (GoldDETL 1405), slice10 2026-12-21. Native enters the goods loop with i=0 stored from the zero already in edi (the 0 argument of gm_QueryEntities(...,1,0,0x1dd)), tests st.goods_count with 'test eax,eax' and the goods id with 'test ax,ax'. Current source (pPtr set before the for) still caches a zero in ecx ('xor ecx,ecx; cmp eax,ecx') and re-zeroes edi; the extra xor only restores the size. Indexing st.goods_ids[i] instead of pPtr removes the edi re-zero and the cmp ax,cx (aligned 510/568, 511 with 'n = 0; k = 0;' order, which also fixes the n/k slot swap at esp+0x10/0x14) but leaves the 'xor ecx,ecx; cmp eax,ecx' entry test, so it is 2 bytes short (2044). Remaining: find why the entry test i<count uses a register zero; then the indexed form should give a same-size near-total alignment."
 similarity = 89.357959
 
 ["GOLDTL.0x0048c5b0".verification]
@@ -675164,10 +675164,10 @@ file = "src/Develop/Units/d3/d3_LoadObjectFile.c"
 symbol = "_d3_LoadObjectFile"
 name = "d3_LoadObjectFile"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-19T03:18:41+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:00+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 284/288 same size: 4 jump displacements (s==0 / attach-skip / bad-magic skip-close). Native shares epilogue at +0x103 before bad-magic; compile jumps those sites to second epilogue at +0x118 after CloseVfsStream. CFG node 99.6 edge 76.7. Probes (early-return, invert-magic, goto_done, return-inside-magic, goto-after-success) and rebrew-sr unblock 609 compiles leave 284/288 or worse."
+blocker = "NEAR 284/288 same size: 4 jump displacements (s==0 / attach-skip / bad-magic skip-close). Native shares epilogue at +0x103 before bad-magic; compile jumps those sites to second epilogue at +0x118 after CloseVfsStream. CFG node 99.6 edge 76.7. Probes (early-return, invert-magic, goto_done, return-inside-magic, goto-after-success) and rebrew-sr unblock 609 compiles leave 284/288 or worse. Slice10 2026-12-21 also tried: bad-magic block returning 0 early (284 bytes obj, 85 match), 'if (s == 0) return 0' with success return inside the magic test (287 obj), magic < 0x3a6c00ae branch first with 'else if (stream == 0)' close (STUB 164), and 'return result' for the attach-skip case (NEAR 260)."
 similarity = 100.0
 
 ["GOLDTL.0x004488e0".verification]
@@ -695306,10 +695306,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_UpdateMarketStockSlots.c"
 symbol = "_gm_UpdateMarketStockSlots"
 name = "gm_UpdateMarketStockSlots"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:19:26+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE_MISMATCH 195/1407 (obj 1398). Slice10 2026-12-21: native compares player == gm_ActiveTownIndex as int (cmp ecx,eax), not the (unsigned char) cast; and its slot loop is top-tested with a jmp back (while (1) { if (i >= 0x55) break; ... }). Both together give the native size 1407 but only 310 bytes (STUB under the 60% threshold, so not kept): ours keeps s in edi and caches 0x55 in ebp for the loop test, where native keeps s in ebx (spilled to esp+0x14 and reloaded after the inner loops), uses ebx as the inner 0x55 down-counter and stores the do-while count 0x55 into esp+0x14. Count-up inner loops (n < 0x55, v < 4) compile identically. Next step: the register choice for s."
 similarity = 91.460674
 
 ["GOLDTL.0x005017a0".verification]
