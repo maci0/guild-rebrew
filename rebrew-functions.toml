@@ -672780,34 +672780,32 @@ file = "src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c"
 symbol = "_d3_HandleDebugCameraHotkeys"
 name = "d3_HandleDebugCameraHotkeys"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-18T05:19:09+00:00"
-status = "SIZE_MISMATCH"
-blocker = "12 bytes long. Native lays the shared InvalidateSceneRenderCache/ResetRenderStates tail right after case 0x30, falls into the single return-0 block (also the target of the scancode-equal test, the default and both 0x2e sentinel exits), and case 0x1f jumps back. MSVC6 moves the tail after case 0x1f, copies the epilogue into it and keeps the return-0 block last. Only a default that reaches the tail (default: break) reproduces the native layout and size (425), which changes behaviour. Also tried: tail inside case 0x30 with goto from 0x1f, default placed first or right after 0x30, goto done at the final return, inverted outer test, return inside the if. Rechecked under msvc-6.0-sp5-pp (rebrew test): current source 437/425; default: break gives NEAR_MATCHING 424/425 but native's ja and the default table entry both go to the return-0 block at 0x448baf, so unknown keys must not reach the tail; goto tail inside case 0x30, goto from both cases, case 0x1f first (429), default after 0x30, default: goto out, an early return and an extra return-0 case (441) do not help."
-similarity = 80.985915
-blocker_delta = 12
+updated_by = "test"
+updated_at = "2026-12-21T10:58:41+00:00"
+status = "RELOC"
+similarity = 92.253521
 
 ["GOLDTL.0x00448b10".verification]
-source_hash = "27e041a9bce8ecc22a188c30d08274378f07b01fe797ce5ed31043c352ab0d50"
+source_hash = "da46c3a397e4260df7a9c99e5717e2ecec5d1155ac069d84197c65d010da003b"
 reference_hash = "ae1ba84a9ffcfd896d3d8fed0f250db313ff2795c876609056ec847e46523ebe"
 reference_size = "425"
-headers_hash = "a627592819bfee02b0a48dbb1ed2c3281df400c6e83db01524dd9699b9a1b569"
-compiler_hash = "bea03dcac4b1e6132fe395dbc9535a3c59a122cfeda0e8c2171473e44a13af5f"
+headers_hash = "353c681809ed51f2823855dbd743558ca200f39957a0ba69ebfa6ca733ef4dd1"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x448b10"
 context_hash = ""
 defines = "(none)"
-input_hash = "9379fd6cd60ae26e51c41b4d46a7441e8d5b91be2c22a6c015231ad13edb2c38"
-aligned_pairs = 115
+input_hash = "e563f6dc0ecfb46bf5dfe11e5372f30f19b58f7d78787bf5a07ac2b23dd777b0"
+aligned_pairs = 131
 target_instructions = 139
 candidate_instructions = 145
-hunks = 5
-similarity = 80.985915
-status = "SIZE_MISMATCH"
+hunks = 1
+similarity = 92.253521
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-17T07:55:58+00:00"
+measured_at = "2026-12-21T10:58:41+00:00"
 
 [["GOLDTL.0x00448b10".status_history]]
 old_status = "STUB"
@@ -672827,6 +672825,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-12-17T07:55:58.146301+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x00448b10".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-21T10:58:41.836112+00:00"
+updated_by = "test"
 ["GOLDTL.0x0047bdd0"]
 size = 423
 file = "src/Develop/Units/d2.v1/d2_DrawTintedSprite.c"
