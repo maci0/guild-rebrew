@@ -539,7 +539,8 @@ next_request:
 			((char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id]) + 1
 		);
 		produzent = 0;
-		for (produzent_b = (Prod*) PRODUCER_TABLE_BASE; produzent_b < (Prod*) TOWN_STOCK_TABLE_BASE && produzent == 0;
+		for (produzent_b = (Prod*) PRODUCER_TABLE_BASE;
+			 (int) produzent_b < (int) TOWN_STOCK_TABLE_BASE && produzent == 0;
 			 produzent_b++) {
 			if (produzent_b->object_id == id) {
 				produzent = produzent_b;
