@@ -509,7 +509,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x00427830",
   "function": "evt_ParseVarDecl",
-  "file": "src/Develop/Units/m_alloc/evt_ParseVarDecl.c",
+  "file": "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c",
   "reason": "Same calls, constants and texts."
  },
  {
@@ -1170,7 +1170,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004bcf20",
   "function": "init_SetPflanzenMap",
-  "file": "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c",
+  "file": "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions."
  },
  {
@@ -1291,7 +1291,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x004e4730",
   "function": "cut_StartSceneCutscene",
-  "file": "src/Develop/Units/d3/cut_StartSceneCutscene.c",
+  "file": "src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c",
   "reason": "Same calls and texts in the same order. Some code differs between the editions. GOLD has 499 bytes, GOLDTL 376."
  },
  {

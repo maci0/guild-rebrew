@@ -261,7 +261,7 @@ has none of these strings. [Naming](naming_conventions.md) owns adoption rules.
 - Both client images contain `ch_Create:Too many characters!`. Keep that
   spelling, including the missing space, when reviewing the GoldTL `0x00403200`
   name. The current definition is `ch_Create` in
-  `src/Develop/Units/m_alloc/ch_Create.c` and reports the string through
+  `src/Develop/DieGildeAddOn/game/ch_Create.c` and reports the string through
   `ReportClientMessage`.
 - GoldTL `0x004050c0` and Gold `0x004047a0` are named `ch_RemoveQueueEntry`.
   That name describes the body. No original spelling is attested for it.

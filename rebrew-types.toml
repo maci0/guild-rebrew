@@ -1204,15 +1204,15 @@ position = 4
 rotation = 20
 unknown_20 = 32
 [types."main.graphics_config.gold".GOLD]
-file = "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c"
+file = "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c"
 symbol = "MAIN_GRAPHICS_CONFIG"
 size = 96
 native_size = 96
 extent = "allocation"
-evidence = "Reviewed current MAIN_GRAPHICS_CONFIG after game_data/d3_camera header consolidation; size, native extent and modeled offsets unchanged (compiler-checked)."
+evidence = "Gold 0x531fc7..0x532042 sets up the 96-byte graphics configuration. The move preserves the structure and field offsets."
 cflags = "/O2 /Gd"
-source_hash = "82721f516f0a370f48d6febb1a204cf2e81d787961f1dca40529f4003cb3861f"
-headers_hash = "5cb93429285a3dfc17b43641da4ca390b519602b27104ca81c0d3aef25879e00"
+source_hash = "a756e36b74fb1ba3d5bdf983565486c091938df2adceb515e0320be9e2785708"
+headers_hash = "1f931fa6c6bc90344d91b0405db84545d2b57f4abb4cd2d9b0eaf49907e8ef19"
 context_hash = "a690f269814c85cbe10b297816f0bbf61c3efa9e869690883cd30860f5d7cf39"
 binary_hash = "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8"
 

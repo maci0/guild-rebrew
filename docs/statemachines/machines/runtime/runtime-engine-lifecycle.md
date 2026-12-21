@@ -95,8 +95,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `main_InitRuntime` | C source | RELOC | GOLDTL `0x00538710` | [`main_InitRuntime.c`](../../../../src/Develop/Units/m_alloc/main_InitRuntime.c) |
-| `main_ShutdownClientSubsystems` | C source | RELOC | GOLDTL `0x00538790` | [`main_ShutdownClientSubsystems.c`](../../../../src/Develop/Units/vfs/main_ShutdownClientSubsystems.c) |
+| `main_InitRuntime` | C source | RELOC | GOLDTL `0x00538710` | [`main_InitRuntime.c`](../../../../src/Develop/DieGildeAddOn/game/main_InitRuntime.c) |
+| `main_ShutdownClientSubsystems` | C source | RELOC | GOLDTL `0x00538790` | [`main_ShutdownClientSubsystems.c`](../../../../src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c) |
 
 ## Sub-machines
 

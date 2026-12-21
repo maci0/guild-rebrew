@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "cut_RunAuctionBidDialog",
-      "file": "src/Develop/Units/d2.v1/cut_RunAuctionBidDialog.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_RunAuctionBidDialog.c",
       "module": "GOLDTL",
       "va": "0x004e3de0",
       "basis": "source"

@@ -1047,14 +1047,15 @@ built_va = "0x1cef418"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f26a4"]
-file = "src/Develop/Units/m_alloc/ecmd_SetPos.c"
+file = "src/Develop/DieGildeAddOn/game/ecmd_SetPos.c"
 name = "str_ecmd_SetPos_Could_not_find"
 kind = "GLOBAL"
 type = "char[49]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:53:17+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 49
+moved_from = "src/Develop/Units/m_alloc/ecmd_SetPos.c"
 
 ["GOLD.0x005f26a4".verification]
 status = "DISPLACED"
@@ -1104,14 +1105,15 @@ built_va = "0x1cef8df"
 placement_method = "link-symbol"
 measured_at = "2026-12-17T23:57:07+00:00"
 ["GOLD.0x005f2ba4"]
-file = "src/Develop/Units/m_alloc/evt_SetEmitterRebirthFill.c"
+file = "src/Develop/DieGildeAddOn/game/evt_SetEmitterRebirthFill.c"
 name = "str_SetEmitterRebirthFill_invalid_handle"
 kind = "GLOBAL"
 type = "char[41]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:53:21+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 41
+moved_from = "src/Develop/Units/m_alloc/evt_SetEmitterRebirthFill.c"
 
 ["GOLD.0x005f2ba4".verification]
 status = "DISPLACED"
@@ -5660,14 +5662,15 @@ built_va = "0x877ee4"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067534c"]
-file = "src/Develop/Units/m_alloc/ch_Create.c"
+file = "src/Develop/DieGildeAddOn/game/ch_Create.c"
 name = "str_ch_Create_Too_many_characters"
 kind = "GLOBAL"
 type = "char[31]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-19T05:54:30+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 31
+moved_from = "src/Develop/Units/m_alloc/ch_Create.c"
 
 ["GOLDTL.0x0067534c".verification]
 status = "DISPLACED"
@@ -5678,14 +5681,15 @@ built_va = "0x877fb1"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x0067536c"]
-file = "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c"
+file = "src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c"
 name = "str_ch_Create_Character"
 kind = "GLOBAL"
 type = "char[20]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T18:14:20+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 20
+moved_from = "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c"
 
 ["GOLDTL.0x0067536c".verification]
 status = "DISPLACED"
@@ -5732,15 +5736,16 @@ built_va = "0x877fc2"
 placement_method = "link-symbol"
 measured_at = "2026-11-03T20:26:48+00:00"
 ["GOLDTL.0x006766f0"]
-file = "src/Develop/Units/d3/ecmd_KillObject.c"
+file = "src/Develop/DieGildeAddOn/game/ecmd_KillObject.c"
 name = "str_ecmd_KillObject_not_found"
 kind = "GLOBAL"
 type = "char[50]"
 section = ".data"
-updated_by = "data"
-updated_at = "2026-12-14T07:11:52+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 storage_kind = "literal"
 size = 50
+moved_from = "src/Develop/Units/d3/ecmd_KillObject.c"
 
 ["GOLDTL.0x006766f0".verification]
 status = "DISPLACED"
@@ -25104,11 +25109,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "float[4]"
 name = "d3_ZeroVec4"
 section = ".rdata"
-file = "src/Develop/Units/m_alloc/CreateEmitter.c"
+file = "src/Develop/DieGildeAddOn/game/CreateEmitter.c"
 note = "Type conflict canonicalized: majority .c declaration 'float[4]' (5 of 7 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:15:48+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 16
+moved_from = "src/Develop/Units/m_alloc/CreateEmitter.c"
 
 ["GOLDTL.0x00662d70".verification]
 status = "DISPLACED"
@@ -26302,11 +26308,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "int"
 name = "nt_NetSyncFlags"
 section = ".bss"
-file = "src/Develop/Units/d2.v1/hst_ShowDueHistoryScroll.c"
+file = "src/Develop/DieGildeAddOn/game/hst_ShowDueHistoryScroll.c"
 note = "Type conflict canonicalized: majority .c declaration 'int' (4 of 5 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 4
+moved_from = "src/Develop/Units/d2.v1/hst_ShowDueHistoryScroll.c"
 
 ["GOLDTL.0x0077494c".verification]
 status = "DISPLACED"
@@ -26537,11 +26544,12 @@ measured_at = "2026-11-03T20:26:48+00:00"
 type = "unsigned short *"
 name = "cut_CombatDefenderEntity"
 section = ".bss"
-file = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
+file = "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c"
 note = "Type conflict canonicalized: majority .c declaration 'unsigned short *' (7 of 12 .c files)."
-updated_by = "data"
-updated_at = "2026-12-08T01:17:39+00:00"
+updated_by = "rehome"
+updated_at = "2026-12-21T08:15:33+00:00"
 size = 4
+moved_from = "src/Develop/Units/d3/cut_UpdateActiveBombs.c"
 
 ["GOLDTL.0x00772e9c".verification]
 status = "DISPLACED"

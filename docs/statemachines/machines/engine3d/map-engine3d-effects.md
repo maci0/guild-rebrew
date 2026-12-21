@@ -121,7 +121,7 @@ stateDiagram-v2
 | `EvtSensenmann` | C source | RELOC | GOLDTL `0x00558e80` | [`EvtSensenmann.c`](../../../../src/Develop/Units/d3/EvtSensenmann.c) |
 | `d3_UpdateSmokeParticles` | C source | RELOC | GOLDTL `0x00417f00` | [`d3_UpdateSmokeParticles.c`](../../../../src/Develop/Units/d3/d3_UpdateSmokeParticles.c) |
 | `d3_CreateSnowEffect` | C source | RELOC | GOLDTL `0x00416060` | [`d3_CreateSnowEffect.c`](../../../../src/Develop/Units/d3/d3_CreateSnowEffect.c) |
-| `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_UpdateActiveBombs.c`](../../../../src/Develop/Units/d3/cut_UpdateActiveBombs.c) |
+| `cut_UpdateActiveBombs` | C source | RELOC | GOLDTL `0x004cf180` | [`cut_UpdateActiveBombs.c`](../../../../src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c) |
 
 ## Sub-machines
 

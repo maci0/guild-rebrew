@@ -326,46 +326,46 @@
     "reason": "Ends an active fanfare (restoring the master volume over 2000 ms) and empties the tracked voice list, clearing flag 0x10 on each voice."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ecmd_SetPos.c",
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_SetPos.c",
     "verdict": "stateless",
     "reason": "Script command that copies x, y, z into an object's position and calls d3_SetNodePosition, logging a script error for a null handle."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_AllocVariable.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_AllocVariable.c",
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Appends a variable record (type 1, 2, 6 or 7) with a zeroed data block to the script's variable table and increments the count at +0x114 while a script is parsed."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_ParseVarDecl.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_ParseVarDecl.c",
     "verdict": "part-of",
     "machine": "script-slot-lifecycle",
     "reason": "Parses one declaration while evt_ParseScript loads a script: a plain or initialized variable, a function header (records its body start) or an array, adding new symbols with evt_AllocVariable."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_SetEmitterColor.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterColor.c",
     "verdict": "stateless",
     "reason": "GOLD script command that writes the red, green, blue and alpha bytes at +0xc8 to +0xcb of an emitter after a handle check."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_SetEmitterDirection.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterDirection.c",
     "verdict": "stateless",
     "reason": "GOLD script command that stores the emitter direction (hundredths) as floats at +0x6c to +0x74."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_SetEmitterFlags.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterFlags.c",
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags",
     "reason": "GOLD SetEmitterFlags: stores the scale and the 5-bit kind and four flag bits of the emitter mode word at +0xcc."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_SetEmitterRebirthFill.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterRebirthFill.c",
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags",
     "reason": "GOLD script command that sets bit 6 of the emitter mode byte at +0xcc (rebirth fill) after a handle check."
   },
   {
-    "file": "src/Develop/Units/m_alloc/evt_SetEmitterSize.c",
+    "file": "src/Develop/DieGildeAddOn/game/evt_SetEmitterSize.c",
     "verdict": "stateless",
     "reason": "Script command that stores three size values as floats at +0x68 to +0x70 of an emitter after a handle check."
   },
@@ -375,13 +375,13 @@
     "reason": "Splits one packed pixel into its red, green and blue bytes for the current pixel format (565, 1555 or 32-bit)."
   },
   {
-    "file": "src/Develop/Units/m_alloc/gm_AllocAmbientAnimals.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_AllocAmbientAnimals.c",
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Allocates the ambient animal slot table, sets the active count to 0 and empties the first slot."
   },
   {
-    "file": "src/Develop/Units/m_alloc/gm_FreeAmbientAnimalSlots.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_FreeAmbientAnimalSlots.c",
     "verdict": "part-of",
     "machine": "ambient-animal-slot",
     "reason": "Frees the ambient animal slot table and clears gm_AmbientAnimals."
@@ -534,7 +534,7 @@
     "reason": "Stores the voice retention value (keepVoice, +0x50) of a positional sound source, restarting the source first when the value is nonzero."
   },
   {
-    "file": "src/Develop/Units/vfs/ahm_LoadAlchemyData.c",
+    "file": "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyData.c",
     "verdict": "stateless",
     "reason": "Loads the alchemy player and recipe prototype tables from alchemy.dfn (magic 0x61486d52, at most 100 rows each), freeing both on any error."
   },
@@ -577,13 +577,13 @@
     "reason": "Writes a model's texture name grid as a .TXS file (magic 0x23f209ae)."
   },
   {
-    "file": "src/Develop/Units/vfs/gm_SaveSceneSnapshot.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Switches to scene context 0, stores building ids in the scene objects, saves the scene, restores the object back links and returns to the previous context."
   },
   {
-    "file": "src/Develop/Units/vfs/gv_SaveGraveyardField.c",
+    "file": "src/Develop/DieGildeAddOn/game/gv_SaveGraveyardField.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes a graveyard or field building's slot: type, four work flags, the entry table and the worker table."

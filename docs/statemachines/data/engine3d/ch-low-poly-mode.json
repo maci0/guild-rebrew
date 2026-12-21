@@ -9,7 +9,7 @@
   "stateVar": "ch_LowPolyMode",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/ch_SetLowPolyMode.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_SetLowPolyMode.c",
       "function": "ch_SetLowPolyMode",
       "module": "GOLDTL",
       "va": "0x00403330",

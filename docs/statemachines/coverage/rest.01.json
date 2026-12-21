@@ -1037,7 +1037,7 @@
     "reason": "Method start callback that returns 0 for a nonzero first argument, else 1 when no result buffer is given."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/command/command_c/ecmd_KillParticle.c",
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_KillParticle.c",
     "verdict": "part-of",
     "machine": "d3-particle-effect-lifecycle",
     "reason": "Script command that destroys the particle effect behind a tracked handle, or logs an invalid handle error."

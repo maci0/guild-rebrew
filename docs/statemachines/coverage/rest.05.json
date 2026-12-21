@@ -1148,12 +1148,12 @@
     "reason": "Handler that ignores its three arguments and returns 1."
   },
   {
-    "file": "src/Develop/Unassigned/ahm_SaveAlchemyData.c",
+    "file": "src/Develop/DieGildeAddOn/game/ahm_SaveAlchemyData.c",
     "verdict": "stateless",
     "reason": "Gold-only writer of /gamedata/ai/alchemy.dfn: magic 'RmHa', then the alchemist player prototypes and the recipe prototypes; returns 0 on a write error."
   },
   {
-    "file": "src/Develop/Unassigned/amt_GetOfficeScore.c",
+    "file": "src/Develop/DieGildeAddOn/game/amt_GetOfficeScore.c",
     "verdict": "stateless",
     "reason": "Gold-only getter: returns role level + 1 of the person's office (1 without a template, 0 without an office) or, unless local_only, the higher score of the linked person."
   },
@@ -1247,7 +1247,7 @@
     "reason": "Gold-only: for entities of slot kinds 5, 6 or 7 with a scene object it visits that object's subtree with callback 0x5281c0, hiding the sibling link during the walk for unshared nodes."
   },
   {
-    "file": "src/Develop/Unassigned/he_GetPoemValue51.c",
+    "file": "src/Develop/DieGildeAddOn/game/he_GetPoemValue51.c",
     "verdict": "stateless",
     "reason": "Gold-only constant getter returning 0x33."
   },
@@ -1257,7 +1257,7 @@
     "reason": "Gold-only wrapper that forwards to m_FreeTracked."
   },
   {
-    "file": "src/Develop/Unassigned/main_GetLanguageId.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_GetLanguageId.c",
     "verdict": "stateless",
     "reason": "Gold-only getter returning main_LanguageId."
   },

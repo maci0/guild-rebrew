@@ -20,7 +20,7 @@
     "machine": "runtime-d3-floor-water-prepare"
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
     "verdict": "machine",
     "machine": "runtime-emitter-mode-flags"
   },
@@ -35,7 +35,7 @@
     "machine": "runtime-hp-prod-share-normalize"
   },
   {
-    "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
     "verdict": "machine",
     "machine": "runtime-display-setup"
   },
@@ -65,7 +65,7 @@
     "machine": "runtime-ls-net-save-load"
   },
   {
-    "file": "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c",
     "verdict": "machine",
     "machine": "runtime-gold-resolution-fallback"
   },
@@ -100,12 +100,12 @@
     "machine": "runtime-err-context-stack"
   },
   {
-    "file": "src/Develop/Units/m_alloc/main_InitRuntime.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
     "verdict": "machine",
     "machine": "runtime-engine-lifecycle"
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterTextureMode.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterTextureMode.c",
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
@@ -140,12 +140,12 @@
     "machine": "runtime-err-context-stack"
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterIsTrigger.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterIsTrigger.c",
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterTriggerOnce.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterTriggerOnce.c",
     "verdict": "part-of",
     "machine": "runtime-emitter-mode-flags"
   },

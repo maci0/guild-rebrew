@@ -75,7 +75,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ch_SetLowPolyMode` | C source | RELOC | GOLDTL `0x00403330` | [`ch_SetLowPolyMode.c`](../../../../src/Develop/Units/d3/ch_SetLowPolyMode.c) |
+| `ch_SetLowPolyMode` | C source | RELOC | GOLDTL `0x00403330` | [`ch_SetLowPolyMode.c`](../../../../src/Develop/DieGildeAddOn/game/ch_SetLowPolyMode.c) |
 | `cut_ExecuteCutscene` | native disassembly | SIZE_MISMATCH | GOLDTL `0x004e5a00` | [`cut_ExecuteCutscene.c`](../../../../src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c) |
 
 ## Notes

@@ -42178,3 +42178,10 @@ maci requested subsystem placement. Moved 82 files. D3 bindings, shadow cache sl
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 GAME placement
+
+maci requested subsystem placement. Moved 63 files. Game and script bindings, emitter diagnostics and evt_CurrentScript identify the game handlers. Rebound main.graphics_config.gold at the same 96-byte extent and offsets.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

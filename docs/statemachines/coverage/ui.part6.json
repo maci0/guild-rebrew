@@ -596,12 +596,12 @@
     "reason": "Storage and pixel format dispatch read from GOLD bytes (C is a STUB)."
   },
   {
-    "file": "src/Develop/Units/d2.v1/gm_HandleErpressung.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c",
     "verdict": "machine",
     "machine": "ui-d2-erpressung-victim-dialog"
   },
   {
-    "file": "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c",
     "verdict": "machine",
     "machine": "ui-d2-verhoer-mode2"
   },

@@ -1,6 +1,6 @@
 [
   {
-    "file": "src/Develop/DieGildeAddOn/auxillary/init_SetPflanzenMap.c",
+    "file": "src/Develop/DieGildeAddOn/game/init_SetPflanzenMap.c",
     "verdict": "machine",
     "machine": "plant-model-select"
   },

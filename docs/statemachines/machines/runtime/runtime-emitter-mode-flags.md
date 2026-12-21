@@ -106,10 +106,10 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`SetEmitterFlags.c`](../../../../src/Develop/Units/m_alloc/SetEmitterFlags.c) |
-| `SetEmitterTextureMode` | C source | RELOC | GOLDTL `0x00410660` | [`SetEmitterTextureMode.c`](../../../../src/Develop/Units/m_alloc/SetEmitterTextureMode.c) |
-| `SetEmitterIsTrigger` | C source | RELOC | GOLDTL `0x004106b0` | [`SetEmitterIsTrigger.c`](../../../../src/Develop/Units/m_alloc/SetEmitterIsTrigger.c) |
-| `SetEmitterTriggerOnce` | C source | RELOC | GOLDTL `0x00410710` | [`SetEmitterTriggerOnce.c`](../../../../src/Develop/Units/m_alloc/SetEmitterTriggerOnce.c) |
+| `SetEmitterFlags` | C source | RELOC | GOLDTL `0x004104e0` | [`SetEmitterFlags.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterFlags.c) |
+| `SetEmitterTextureMode` | C source | RELOC | GOLDTL `0x00410660` | [`SetEmitterTextureMode.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterTextureMode.c) |
+| `SetEmitterIsTrigger` | C source | RELOC | GOLDTL `0x004106b0` | [`SetEmitterIsTrigger.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterIsTrigger.c) |
+| `SetEmitterTriggerOnce` | C source | RELOC | GOLDTL `0x00410710` | [`SetEmitterTriggerOnce.c`](../../../../src/Develop/DieGildeAddOn/game/SetEmitterTriggerOnce.c) |
 
 ## Notes
 

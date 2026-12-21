@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "main_CreateGameWindowAndDevice",
-      "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+      "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
       "module": "GOLDTL",
       "va": "0x00538850",
       "basis": "source"

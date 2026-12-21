@@ -30,7 +30,7 @@
     },
     {
       "function": "ch_Create",
-      "file": "src/Develop/Units/m_alloc/ch_Create.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_Create.c",
       "module": "GOLDTL",
       "va": "0x00403200",
       "basis": "source"

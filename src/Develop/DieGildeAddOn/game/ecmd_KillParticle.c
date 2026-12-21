@@ -21,8 +21,8 @@ int ecmd_KillParticle(int* p)
 #else
 extern char* evt_CurrentScript;
 
-#include "../../../Units/Error/error.h"
-#include "../command_internal.h"
+#include "Develop/Units/Error/error.h"
+#include "Develop/DieGildeAddOn/command/command_internal.h"
 #include "Develop/Units/m_alloc/m_alloc_checks.h"
 int d3_FreeMeshObject(int);
 int evt_LogScriptError(void*, int, char*);

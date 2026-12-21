@@ -8,7 +8,7 @@
   "summary": "The player has picked a victim and is asked whether to go through with the Erpressung (blackmail). d2_RunErpressungDialog calls this after the choice. Accepting rolls the evidence against a random number below 8: with enough evidence action 0x45, HE_ERPRESSUNG, starts with the player as blackmailer; otherwise the attempt costs favor and 2 action points. The form is privillegien\\erpressung2. The machine id says victim, but the dialog belongs to the blackmailer.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/gm_HandleErpressung.c",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c",
       "function": "gm_HandleErpressung",
       "module": "GOLDTL",
       "va": "0x005d5670",

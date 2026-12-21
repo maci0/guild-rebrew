@@ -8,6 +8,12 @@ endmacro()
 
 # Sort selected inputs before applying edition-specific anchors.
 function(rebrew_client_path_order sources)
+  REBREW_CLIENT_SLOTS(DieGildeAddOn/auxillary DieGildeAddOn/game
+    init_SetPflanzenMap.c
+  )
+  REBREW_CLIENT_SLOTS(DieGildeAddOn/command/command_c DieGildeAddOn/game
+    ecmd_KillParticle.c
+  )
   REBREW_CLIENT_SLOTS(DieGildeAddOn/game Units/d2.v1
     d2_OpenMeisterbriefDialog.c
     d2_ShowMedicusDialog.c
@@ -16,6 +22,12 @@ function(rebrew_client_path_order sources)
   REBREW_CLIENT_SLOTS(DieGildeAddOn/game Units/d3
     UpdateSceneLighting.c
     d3s_ReleaseCache.c
+  )
+  REBREW_CLIENT_SLOTS(Unassigned DieGildeAddOn/game
+    ahm_SaveAlchemyData.c
+    amt_GetOfficeScore.c
+    he_GetPoemValue51.c
+    main_GetLanguageId.c
   )
   REBREW_CLIENT_SLOTS(Unassigned Units/d2.v1
     d2_BlitSurfaceClipped.c
@@ -48,17 +60,76 @@ function(rebrew_client_path_order sources)
     d3_SetViewportProjectionParams.c
     d3_VisitBuildingScene651c0.c
   )
+  REBREW_CLIENT_SLOTS(Units/d2.v1 DieGildeAddOn/game
+    cut_RunAuctionBidDialog.c
+    cut_RunOfficeSessions.c
+    cut_ShowSessionDialog.c
+    gm_HandleErpressung.c
+    gm_HandleVerhoerMode2.c
+    hst_ShowDueHistoryScroll.c
+    main_FrameLoopNoop.c
+  )
   REBREW_CLIENT_SLOTS(Units/d2.v1 Units/Msx
     msx_StartMusicIfAllowed.c
   )
   REBREW_CLIENT_SLOTS(Units/d2.v1 Units/d3
     d3snd_PlaySoundEffectIfAllowed.c
   )
+  REBREW_CLIENT_SLOTS(Units/d3 DieGildeAddOn/game
+    ch_DestroyCharacter.c
+    ch_SetLowPolyMode.c
+    cut_StartSceneCutscene.c
+    cut_UpdateActiveBombs.c
+    ecmd_KillObject.c
+    gm_LoadCityMap.c
+    main_ReleasePreloadedSampleBanks.c
+  )
   REBREW_CLIENT_SLOTS(Units/d3 Units/d2.v1
     shp_CreateShapeFromSurface.c
   )
   REBREW_CLIENT_SLOTS(Units/d3 Units/d3_tools
     d3_InitSnowMipMaps.c
+  )
+  REBREW_CLIENT_SLOTS(Units/m_alloc DieGildeAddOn/game
+    CreateEmitter.c
+    KillEmitter.c
+    SetEmitterAmplitude.c
+    SetEmitterColor.c
+    SetEmitterDirection.c
+    SetEmitterFlags.c
+    SetEmitterInitFill.c
+    SetEmitterIsTrigger.c
+    SetEmitterMaxTrigger.c
+    SetEmitterPhasespeed.c
+    SetEmitterRebirthFill.c
+    SetEmitterSize.c
+    SetEmitterTextureMode.c
+    SetEmitterTimeAndAlpha.c
+    SetEmitterTriggerOnce.c
+    SetEmitterVelocity.c
+    SetParticlePos.c
+    TriggerEmitter.c
+    ahm_FreeAlchemyPrototypes.c
+    ahm_LoadAlchemyDataIni.c
+    ch_AllocMap.c
+    ch_AllocateCharacterSlot.c
+    ch_AttachTransport.c
+    ch_Create.c
+    ch_FreeAuxData.c
+    ch_FreeMap.c
+    ch_ValidateActorPtrs.c
+    ecmd_SetPos.c
+    evt_AllocVariable.c
+    evt_ParseVarDecl.c
+    evt_SetEmitterColor.c
+    evt_SetEmitterDirection.c
+    evt_SetEmitterFlags.c
+    evt_SetEmitterRebirthFill.c
+    evt_SetEmitterSize.c
+    gm_AllocAmbientAnimals.c
+    gm_FreeAmbientAnimalSlots.c
+    main_CreateGameWindowAndDevice.c
+    main_InitRuntime.c
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc Units/Msx
     msx_OpenDigOutput.c
@@ -169,6 +240,12 @@ function(rebrew_client_path_order sources)
     d3snd_StopTrackedVoices.c
     d3sndw_Init.c
     d3sndw_Shutdown.c
+  )
+  REBREW_CLIENT_SLOTS(Units/vfs DieGildeAddOn/game
+    ahm_LoadAlchemyData.c
+    gm_SaveSceneSnapshot.c
+    gv_SaveGraveyardField.c
+    main_ShutdownClientSubsystems.c
   )
   REBREW_CLIENT_SLOTS(Units/vfs Units/d3
     d3_CheckVfsHeaderFlag.c

@@ -9,7 +9,7 @@
   "stateVar": "d3_ActiveBombs[i].object",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/cut_UpdateActiveBombs.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c",
       "function": "cut_UpdateActiveBombs",
       "module": "GOLDTL",
       "va": "0x004cf180",

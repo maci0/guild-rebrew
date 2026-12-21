@@ -9,14 +9,14 @@
   "sources": [
     {
       "function": "main_InitRuntime",
-      "file": "src/Develop/Units/m_alloc/main_InitRuntime.c",
+      "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
       "module": "GOLDTL",
       "va": "0x00538710",
       "basis": "source"
     },
     {
       "function": "main_ShutdownClientSubsystems",
-      "file": "src/Develop/Units/vfs/main_ShutdownClientSubsystems.c",
+      "file": "src/Develop/DieGildeAddOn/game/main_ShutdownClientSubsystems.c",
       "module": "GOLDTL",
       "va": "0x00538790",
       "basis": "source"

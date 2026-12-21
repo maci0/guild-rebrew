@@ -24,7 +24,7 @@
     },
     {
       "function": "main_InitRuntime",
-      "file": "src/Develop/Units/m_alloc/main_InitRuntime.c",
+      "file": "src/Develop/DieGildeAddOn/game/main_InitRuntime.c",
       "module": "GOLDTL",
       "va": "0x00538710",
       "basis": "source"
@@ -62,7 +62,7 @@
     },
     {
       "function": "main_CreateGameWindowAndDevice",
-      "file": "src/Develop/Units/m_alloc/main_CreateGameWindowAndDevice.c",
+      "file": "src/Develop/DieGildeAddOn/game/main_CreateGameWindowAndDevice.c",
       "module": "GOLDTL",
       "va": "0x00538850",
       "basis": "source"
@@ -76,7 +76,7 @@
     },
     {
       "function": "SetEmitterFlags",
-      "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+      "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
       "module": "GOLDTL",
       "va": "0x004104e0",
       "basis": "source"

@@ -202,13 +202,13 @@
     "reason": "Plays a sound effect unless cut_SkipMode is set, so skipped cutscenes stay silent."
   },
   {
-    "file": "src/Develop/Units/d2.v1/hst_ShowDueHistoryScroll.c",
+    "file": "src/Develop/DieGildeAddOn/game/hst_ShowDueHistoryScroll.c",
     "verdict": "part-of",
     "machine": "history-text-reader",
     "reason": "Requests system message 5, spins the command queue while hst_DueHistoryScrollActive is set, then shows the text scroll for hst_HistoryTextActive 1 or the history scroll dialog for 2."
   },
   {
-    "file": "src/Develop/Units/d2.v1/main_FrameLoopNoop.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_FrameLoopNoop.c",
     "verdict": "stateless",
     "reason": "Empty frame loop callback."
   },
@@ -360,7 +360,7 @@
     "reason": "Scene script command that moves the active camera to a named dummy's position and rotation, logging a script error when it is missing."
   },
   {
-    "file": "src/Develop/Units/d3/ch_DestroyCharacter.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_DestroyCharacter.c",
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle"
   },

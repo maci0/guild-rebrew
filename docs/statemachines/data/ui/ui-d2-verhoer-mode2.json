@@ -8,7 +8,7 @@
   "summary": "The second version of the Verhoer (interrogation) privilege. It sends action 0x45, HE_ERPRESSUNG (blackmail), with a nonzero mode at +0xb4: for 24 hours instead of 96 the target counts as blackmailed and the holder can use the target's privileges. The mode is 2 here. A human player picks a target from an office list and confirms in the dialog privillegien\\verhoer. A computer character decides at once and returns a status code.",
   "sources": [
     {
-      "file": "src/Develop/Units/d2.v1/gm_HandleVerhoerMode2.c",
+      "file": "src/Develop/DieGildeAddOn/game/gm_HandleVerhoerMode2.c",
       "function": "gm_HandleVerhoerMode2",
       "module": "GOLDTL",
       "va": "0x005db6a0",

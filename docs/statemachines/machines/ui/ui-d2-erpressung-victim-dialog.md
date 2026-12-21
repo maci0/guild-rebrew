@@ -66,7 +66,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `gm_HandleErpressung` | C source | RELOC | GOLDTL `0x005d5670` | [`gm_HandleErpressung.c`](../../../../src/Develop/Units/d2.v1/gm_HandleErpressung.c) |
+| `gm_HandleErpressung` | C source | RELOC | GOLDTL `0x005d5670` | [`gm_HandleErpressung.c`](../../../../src/Develop/DieGildeAddOn/game/gm_HandleErpressung.c) |
 
 ## Notes
 

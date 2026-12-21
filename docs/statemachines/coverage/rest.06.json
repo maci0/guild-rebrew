@@ -251,7 +251,7 @@
     "machine": "ui-d2-status-text-hotspot-cache"
   },
   {
-    "file": "src/Develop/Units/d2.v1/cut_ShowSessionDialog.c",
+    "file": "src/Develop/DieGildeAddOn/game/cut_ShowSessionDialog.c",
     "verdict": "part-of",
     "machine": "ui-cut-office-sessions",
     "reason": "Shows the council session candidate form with a 1500-tick timeout gauge and returns the entity id the local office holder clicks, or the AI pick from ai_SelectOfficeCandidate when time runs out."

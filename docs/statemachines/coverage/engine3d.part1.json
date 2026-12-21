@@ -35,17 +35,17 @@
     "machine": "anm-queued-animal-models"
   },
   {
-    "file": "src/Develop/Units/d3/ch_SetLowPolyMode.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_SetLowPolyMode.c",
     "verdict": "machine",
     "machine": "ch-low-poly-mode"
   },
   {
-    "file": "src/Develop/Units/d3/cut_StartSceneCutscene.c",
+    "file": "src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c",
     "verdict": "machine",
     "machine": "cut-start-scene-cutscene"
   },
   {
-    "file": "src/Develop/Units/d3/cut_UpdateActiveBombs.c",
+    "file": "src/Develop/DieGildeAddOn/game/cut_UpdateActiveBombs.c",
     "verdict": "machine",
     "machine": "cut-active-bombs"
   },

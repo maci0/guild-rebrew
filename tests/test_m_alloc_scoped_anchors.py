@@ -72,23 +72,23 @@ EXPECTED = {
             ("GOLDDETL", "0x004ae530"),
         ]
     },
-    "Units/m_alloc/evt_AllocVariable.c": {
+    "DieGildeAddOn/game/evt_AllocVariable.c": {
         "evt_AllocVariable": [
             ("GOLD", "0x00428eb0"),
             ("GOLDTL", "0x00427740"),
             ("GOLDDETL", "0x004221a0"),
         ]
     },
-    "Units/m_alloc/evt_SetEmitterFlags.c": {
+    "DieGildeAddOn/game/evt_SetEmitterFlags.c": {
         "evt_SetEmitterFlags": [("GOLD", "0x0040f5d0")],
     },
-    "Units/m_alloc/evt_SetEmitterSize.c": {
+    "DieGildeAddOn/game/evt_SetEmitterSize.c": {
         "evt_SetEmitterSize": [
             ("GOLDTL", "0x004101d0"),
             ("GOLDDETL", "0x0040efd0"),
         ]
     },
-    "Units/m_alloc/gm_AllocAmbientAnimals.c": {
+    "DieGildeAddOn/game/gm_AllocAmbientAnimals.c": {
         "gm_AllocAmbientAnimals": [
             ("GOLDTL", "0x004bbd20"),
             ("GOLDDETL", "0x004a9c70"),
@@ -128,7 +128,7 @@ EXPECTED = {
             ("GOLDDETL", "0x00596840"),
         ],
     },
-    "Units/m_alloc/main_InitRuntime.c": {
+    "DieGildeAddOn/game/main_InitRuntime.c": {
         "main_InitRuntime": [
             ("GOLD", "0x00531c00"),
             ("GOLDTL", "0x00538710"),
@@ -306,7 +306,7 @@ def test_scoped_definitions_stack_edition_anchors() -> None:
 
 
 def test_scoped_library_imports_use_sdk_declarations() -> None:
-    init = (DEVELOP / "Units/m_alloc/main_InitRuntime.c").read_text(encoding="latin-1")
+    init = (DEVELOP / "DieGildeAddOn/game/main_InitRuntime.c").read_text(encoding="latin-1")
     assert "#include <windows.h>" in init
     assert "__declspec(dllimport) int __stdcall CreateDirectoryA" not in init
     assert "typedef void* HWND;" not in init
@@ -327,12 +327,12 @@ def test_scoped_game_bodies_call_not_copy_crt_or_miles() -> None:
         "Units/d3/d3_SetSnowEffectOptions.c": ("#include <stdlib.h>", "rand()"),
         "Units/d3/d3e_RegisterSceneEvent.c": ("#include <string.h>", "strncpy("),
         "Units/d3/d3sm_CreateMap.c": ("#include <stdlib.h>", "abs(n)"),
-        "Units/m_alloc/evt_AllocVariable.c": ("#include <string.h>", "memset("),
+        "DieGildeAddOn/game/evt_AllocVariable.c": ("#include <string.h>", "memset("),
         "Units/m_alloc/hmt_CreateBinaryFile.c": (
             "#include <windows.h>",
             "GetPrivateProfileStringA(",
         ),
-        "Units/m_alloc/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
+        "DieGildeAddOn/game/main_InitRuntime.c": ("#include <stdio.h>", "CreateDirectoryA("),
         "Units/m_alloc/rt_AllocRoutePoint.c": ("#include <string.h>", "memset("),
     }
     for name, (include, call) in expectations.items():

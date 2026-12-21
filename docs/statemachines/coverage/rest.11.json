@@ -1129,24 +1129,24 @@
     "reason": "d3snd_AttachSoundSource takes the first free source slot (no object), links it both ways with the object, marks the voice as queued, sets volume and range and computes the first volume and pan; d3snd_FindFreeSource is the slot search."
   },
   {
-    "file": "src/Develop/Units/d3/ecmd_KillObject.c",
+    "file": "src/Develop/DieGildeAddOn/game/ecmd_KillObject.c",
     "verdict": "stateless",
     "reason": "Script command that destroys the referenced scene object, or logs a script error when the reference is null."
   },
   {
-    "file": "src/Develop/Units/d3/gm_LoadCityMap.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_LoadCityMap.c",
     "verdict": "part-of",
     "machine": "ui-main-menu",
     "reason": "Runs when a city is picked in the main menu: resets the entity id counter, loads the city scene and building proxies, allocates the city player STADT with 200000000 credits per town, sets up shop and market stocks, and builds the scene supermap."
   },
   {
-    "file": "src/Develop/Units/d3/main_ReleasePreloadedSampleBanks.c",
+    "file": "src/Develop/DieGildeAddOn/game/main_ReleasePreloadedSampleBanks.c",
     "verdict": "part-of",
     "machine": "app-engine-open",
     "reason": "Releases every non-null sample bank in the 128 entry table that main_PreloadSound filled at engine open; called from main_ShutdownGameModules."
   },
   {
-    "file": "src/Develop/Units/m_alloc/CreateEmitter.c",
+    "file": "src/Develop/DieGildeAddOn/game/CreateEmitter.c",
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
     "reason": "Script command that resets the shared default emitter settings (radii, up vector, colour 255, flag 0x20) and creates a particle emitter of the given kind and count under the parent node."
@@ -1157,7 +1157,7 @@
     "reason": "Collects up to 32 sub objects of a tracked object whose name matches and returns one picked with rand(), or 0."
   },
   {
-    "file": "src/Develop/Units/m_alloc/KillEmitter.c",
+    "file": "src/Develop/DieGildeAddOn/game/KillEmitter.c",
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
     "reason": "Script command that frees a tracked emitter object, or logs a script error for an invalid handle."
@@ -1169,84 +1169,84 @@
     "reason": "Switches a draw part to texture set lod (returns at once when that set is already current), sets the dirty bit 0x04 of the owner's flag byte +0x214, loads each replacement texture, rebinds it and releases the old one; fails when the set index is out of range or a texture is missing."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterAmplitude.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterAmplitude.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the position and size wave amplitudes (+0x48..+0x54 in TL) and the opacity amplitude (+0xb8) that the particle update uses for the opacity wave."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterColor.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterColor.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the emitter's base blue, green, red and colour mask bytes (+0xd0..+0xd3) given to new particles."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterDirection.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterDirection.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the radial speed vector (+0x74..+0x7c) in hundredths that new particles start with."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterInitFill.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterInitFill.c",
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
     "reason": "Sets or clears bit 0x20 of +0xd4, the prewarm flag that the first emitter update consumes."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterMaxTrigger.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterMaxTrigger.c",
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
     "reason": "Stores the particle capacity fraction at +0xb4 that limits spawning of a gated emitter to count times fraction."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterPhasespeed.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterPhasespeed.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the position and size wave phase rates (+0x58..+0x64 in TL) and the opacity phase rate (+0xbc) that advance each particle's waves."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterRebirthFill.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterRebirthFill.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Sets or clears bit 0x40 of +0xd4, one of the prewarm bits that give respawned particles a random age and radius."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterSize.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterSize.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Gold script command that writes three floats at +0x60..+0x68, which match the TL start and end radius fields after the 8 byte Gold layout shift."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterTimeAndAlpha.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterTimeAndAlpha.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the base opacity (+0xc0) and the fade-in end, fade-out start and lifetime end ages (+0xc4..+0xcc) that drive the particle fade phases."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetEmitterVelocity.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetEmitterVelocity.c",
     "verdict": "part-of",
     "machine": "d3-emitter-particle-life",
     "reason": "Writes the base particle velocity in hundredths (+0x80..+0x88 in TL, +0x78 in Gold)."
   },
   {
-    "file": "src/Develop/Units/m_alloc/SetParticlePos.c",
+    "file": "src/Develop/DieGildeAddOn/game/SetParticlePos.c",
     "verdict": "stateless",
     "reason": "Moves a tracked effect object to the given position with d3_SetEffectPosition."
   },
   {
-    "file": "src/Develop/Units/m_alloc/TriggerEmitter.c",
+    "file": "src/Develop/DieGildeAddOn/game/TriggerEmitter.c",
     "verdict": "part-of",
     "machine": "d3-particle-emitter-lifecycle",
     "reason": "Sets the trigger bit 0x02 of +0xd5 so a finite or gated emitter spawns another burst on its next update."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ahm_FreeAlchemyPrototypes.c",
+    "file": "src/Develop/DieGildeAddOn/game/ahm_FreeAlchemyPrototypes.c",
     "verdict": "part-of",
     "machine": "alchemy-candidate-deal",
     "reason": "Frees the alchemist player prototypes and recipe prototypes and sets both counts, including ahm_PlayerPrototypeCount that the candidate deal draws from, to 0."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ahm_LoadAlchemyDataIni.c",
+    "file": "src/Develop/DieGildeAddOn/game/ahm_LoadAlchemyDataIni.c",
     "verdict": "part-of",
     "machine": "alchemy-candidate-deal",
     "reason": "Loads ahm_PlayerPrototypeCount alchemist prototypes (four essences clamped to 0..252, kind 0x12..0x1e, recipe object) and the recipe prototypes (two score bonuses clamped to 0..1) from alchemy_data.ini, dropping both tables and counts on any failure."
@@ -1272,41 +1272,41 @@
     "reason": "Reads a size word, allocates that many bytes under the caller's tag and reads the buffer into it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_AllocMap.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_AllocMap.c",
     "verdict": "stateless",
     "reason": "Allocates a 0x14 byte ch_map record and stores the map value at +0x10."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c",
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Allocates a zeroed 0x244 byte character and installs it in ch_CharacterSlots at the given index unless that slot is taken; the record's first word is its index."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_AttachTransport.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_AttachTransport.c",
     "verdict": "part-of",
     "machine": "gm-alloc-karren-spawn",
     "reason": "Allocates the 0x18 byte transport link at character +0x124, places the cart node at the character's anchor point with its rotation, and marks the node attached, not detached, hidden and not moving."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_Create.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_Create.c",
     "verdict": "machine",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Allocates a zeroed 0x244 byte character and installs it in the first free of the 0x300 ch_CharacterSlots, or frees it and reports too many characters."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_FreeAuxData.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_FreeAuxData.c",
     "verdict": "part-of",
     "machine": "ch-character-slot-lifecycle",
     "reason": "Frees the transport link at character +0x124 and clears the pointer."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_FreeMap.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_FreeMap.c",
     "verdict": "stateless",
     "reason": "Frees a ch_map record with m_FreeTracked."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ch_ValidateActorPtrs.c",
+    "file": "src/Develop/DieGildeAddOn/game/ch_ValidateActorPtrs.c",
     "verdict": "stateless",
     "reason": "Debug check that breaks into the debugger when the actor or any of its object pointers (+0x34, +0x70..+0x80 and their +0x68 links) is not a tracked allocation."
   },

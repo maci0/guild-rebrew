@@ -8,7 +8,7 @@
   "summary": "cut_StartSceneCutscene loads a cutscene scene into a free context, sets floor detail from the terrain detail option, raises the cutscene depth counter and starts the black fade. Each step event is the next phase of the one call.",
   "sources": [
     {
-      "file": "src/Develop/Units/d3/cut_StartSceneCutscene.c",
+      "file": "src/Develop/DieGildeAddOn/game/cut_StartSceneCutscene.c",
       "function": "cut_StartSceneCutscene",
       "module": "GOLDTL",
       "va": "0x004e4730",

@@ -10,21 +10,21 @@
   "sources": [
     {
       "function": "ch_Create",
-      "file": "src/Develop/Units/m_alloc/ch_Create.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_Create.c",
       "module": "GOLDTL",
       "va": "0x00403200",
       "basis": "source"
     },
     {
       "function": "ch_AllocateCharacterSlot",
-      "file": "src/Develop/Units/m_alloc/ch_AllocateCharacterSlot.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_AllocateCharacterSlot.c",
       "module": "GOLDTL",
       "va": "0x00403270",
       "basis": "source"
     },
     {
       "function": "ch_DestroyCharacter",
-      "file": "src/Develop/Units/d3/ch_DestroyCharacter.c",
+      "file": "src/Develop/DieGildeAddOn/game/ch_DestroyCharacter.c",
       "module": "GOLDTL",
       "va": "0x004030e0",
       "basis": "source"

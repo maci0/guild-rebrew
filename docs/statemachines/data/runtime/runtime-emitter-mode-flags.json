@@ -10,28 +10,28 @@
   "sources": [
     {
       "function": "SetEmitterFlags",
-      "file": "src/Develop/Units/m_alloc/SetEmitterFlags.c",
+      "file": "src/Develop/DieGildeAddOn/game/SetEmitterFlags.c",
       "module": "GOLDTL",
       "va": "0x004104e0",
       "basis": "source"
     },
     {
       "function": "SetEmitterTextureMode",
-      "file": "src/Develop/Units/m_alloc/SetEmitterTextureMode.c",
+      "file": "src/Develop/DieGildeAddOn/game/SetEmitterTextureMode.c",
       "module": "GOLDTL",
       "va": "0x00410660",
       "basis": "source"
     },
     {
       "function": "SetEmitterIsTrigger",
-      "file": "src/Develop/Units/m_alloc/SetEmitterIsTrigger.c",
+      "file": "src/Develop/DieGildeAddOn/game/SetEmitterIsTrigger.c",
       "module": "GOLDTL",
       "va": "0x004106b0",
       "basis": "source"
     },
     {
       "function": "SetEmitterTriggerOnce",
-      "file": "src/Develop/Units/m_alloc/SetEmitterTriggerOnce.c",
+      "file": "src/Develop/DieGildeAddOn/game/SetEmitterTriggerOnce.c",
       "module": "GOLDTL",
       "va": "0x00410710",
       "basis": "source"
