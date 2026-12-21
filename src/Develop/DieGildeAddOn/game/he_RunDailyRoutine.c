@@ -85,8 +85,8 @@ void he_RunDailyRoutine(char* action)
 	float home_world_position[4];
 	float current_building_world_position[4];
 
-	home_building_or_move_count = 0;
 	hour = gm_GetSeason((int*) &gm_GameTime);
+	home_building_or_move_count = 0;
 	switch (((HE_ACTION_RECORD*) action)->action_state) {
 	case 0:
 		for (idx = 0, p = (char*) (DAILY_7F4E0C - 0x18); (int) p < ADDR_85A20C - 0x18; p += 0x21c, idx += 1) {
