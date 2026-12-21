@@ -183,19 +183,18 @@ void gv_UpdateGraveyardPlots(char* entity)
 				);
 			}
 			else {
-				list = (char*) *(int*) (entity + 0x65);
 				memset(block, 0, sizeof(block));
-				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
-				((HE_MESSAGE_HEADER*) block)->game_time = gm_GameTime;
-				((HE_MESSAGE_HEADER*) block)->game_time_slice = gm_GameTimeSliceDword;
-				((HE_MESSAGE_HEADER*) block)->f_c.s32 = *(int*) (entity + 1);
-				((HE_MESSAGE_HEADER*) block)->game_time_hour.s32 = gm_GameTimeHour;
-				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
 				((HE_MESSAGE_HEADER*) block)->f_4.u8 = 0x92;
+				((HE_MESSAGE_HEADER*) block)->f_8.s32 = slot->entity_id.s32;
+				((HE_MESSAGE_HEADER*) block)->f_c.s32 = *(int*) (entity + 1);
+				((HE_MESSAGE_HEADER*) block)->game_time = gm_GameTime;
+				((HE_MESSAGE_HEADER*) block)->game_time_hour.s32 = gm_GameTimeHour;
+				((HE_MESSAGE_HEADER*) block)->game_time_slice = gm_GameTimeSliceDword;
 				((HE_MESSAGE_HEADER*) block)->game_time_tail.u16 = gm_GameTimeTailWord;
 				((HE_MESSAGE_HEADER*) block)->f_36.u8 = 9;
+				*(int*) ((char*) block + 0x58) = *(int*) (entity + 1);
 				*(int*) ((char*) block + 0x5c) = entry[0];
-				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex(list, entry);
+				*((char*) block + 0x60) = (char) gm_GetEntitySlotIndex((char*) *(int*) (entity + 0x65), entry);
 				*(int*) ((char*) block + 0x64) = result;
 				*(int*) ((char*) block + 0x68) = 10;
 				handle = cm_SendCopyEntityData(block);

@@ -12,7 +12,7 @@ int gm_ConvertUnitsToAmount(int a, unsigned char k);
 /* ADDRESS: GOLD 0x004f2330 */
 /* ADDRESS: GOLDTL 0x004f4440 */
 /* ADDRESS: GOLDDETL 0x004e0500 */
-int gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out)
+int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out)
 {
 	double v;
 	double f;

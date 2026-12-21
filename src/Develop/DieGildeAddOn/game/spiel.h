@@ -385,7 +385,7 @@ int gm_IsGebaeudeOpen(unsigned char* p, int* lo, int* hi);
 int gm_IncreaseEntitySkill(unsigned char* e, int idx);
 int ahm_CalcWorkshopOutputScore(char* a0);
 int gm_FindRichestEntity(short* out, int* value);
-int gv_CalcGravePrice(int handle, int value, int mode, int flag, int* out);
+int gv_CalcGravePrice(int handle, unsigned char value, int mode, int flag, int* out);
 #endif
 
 #ifndef REBREW_SERVER
