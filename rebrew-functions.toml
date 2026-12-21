@@ -710811,11 +710811,12 @@ file = "src/Develop/Units/d2.v1/d2_BuildCityScrollMap.c"
 symbol = "_d2_BuildCityScrollMap"
 name = "d2_BuildCityScrollMap"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:31:50+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:29:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "GoldTL 2924/2962 bytes, 336 matched; register coloring wall from the entry on. Native loads town into esi before the offs table stores and keeps 1 in ebx, -1 in edx, 0 in ebp; ours puts town in ebx, 1 in esi and -1 in eax, so the slot-reset loop and most of the body use different registers. rebrew-sr --reg-wall --objective size (515 compiles) found no candidate that keeps every edition; its -1 -> 0xff and statement swaps lower Gold. Moving offs[0] = 0 before the city-coordinate loads also kept the 2924-byte body."
 similarity = 76.931883
+blocker_delta = 38
 
 ["GOLDTL.0x005b0230".verification]
 source_hash = "2f0cd5043c89bb369f6c6bf1654a6401216dd65717758a57d2cec98b6739d5bb"
