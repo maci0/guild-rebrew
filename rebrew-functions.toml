@@ -640654,9 +640654,9 @@ file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
 symbol = "_ai_SpawnRoundImmigrants"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:50:41+00:00"
+updated_at = "2026-12-21T11:02:47+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe) — reverted."
+blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe) — reverted. Inverting the typ_zaehler[32] credit branch gained 22 positional matches in every edition but grew 5594 to 5598 bytes against native 5595 and reduced alignment."
 blocker_delta = 1357
 similarity = 92.044482
 
@@ -642993,13 +642993,13 @@ updated_by = "test"
 size = 2753
 note = "Goal71 native-only role: Residence feast configuration and guest invitation panel. Uses locations\\wohnsitz\\fest2 for feast settings and summary, locations\\wohnsitz\\fest for guest selection, and the exact $ZZum Fest einladen literal. Finds query-type0x37 actions for the building, restores or configures location/settings, scans the existing four guest slots, computes invitation costs and issues packet/command services from confirmed selections. Two native inputs are used as byte-addressed building and companion-record views; this review adopts no C prototype, packed layout, ownership or provider claim. Original identifier and TU placement unknown; retain the address name. Complete executable extent 2753 bytes; native inventory span 2768 includes explicit alignment. Gold counterpart 0x5b5fd0 is supported by complete per-body native/resource/caller comparison, not a compiled-source or selected-provider proof. Library misses remain inconclusive. No source, symbol, status, storage owner or raw-link provider is registered. Evidence .scratch/goal71/boundary-ui/REPORT.md and manifest.json."
 name = "d2_ShowFestInvitation"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:28+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowFestInvitation.c"
 symbol = "_d2_ShowFestInvitation"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2782-byte object against 2753 native after recovering the choice constant scheduling across REP STOSD. Source-target comparison gains 38 GoldTL matches. Residual timer frame homes and packed timer field store widths differ."
 similarity = 75.690235
 
 ["GOLDTL.0x005c18e0".verification]
@@ -643413,12 +643413,12 @@ size = 4632
 note = "Goal72 inferred role: Combat scene task/actor command progression. Counterpart GOLD.0x004d76a0 supported by full native structure, resources and callers, not a compiled shared-provider claim. See .scratch/goal72/large/REPORT.md and manifest.json. Native-only mapping; original TU, source spelling and selected build provider remain unresolved. No source, symbol, status, verification or storage owner is registered. Complete comparison span includes local tables/internal alignment; separately verified trailing NOPs are excluded. No new matched bytes."
 name = "gm_UpdateTaskProgress"
 updated_by = "blocker"
-updated_at = "2026-12-08T09:04:44+00:00"
+updated_at = "2026-12-21T11:02:43+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_UpdateTaskProgress.c"
 symbol = "_gm_UpdateTaskProgress"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 4608 vs 4632 (-24): prologue scheduling. Target: push ebx/ebp, xor edx,edx (i), push esi/edi, spill edx to [esp+0x68]/[esp+0x6c], ecx=base to [esp+0x1c]. Candidate: xor ebx,ebx first, pushes interleaved differently, spills at [esp+0x70]/[esp+0x18]. base-first and i-init-hoist variants unchanged (1428 structural). Verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH obj 4608 vs 4632, 351 matched. File header already documents ent34 tail-sharing divergence; prologue is separate residual."
+blocker = "SIZE_MISMATCH 4608 vs 4632 (-24): prologue scheduling. Target: push ebx/ebp, xor edx,edx (i), push esi/edi, spill edx to [esp+0x68]/[esp+0x6c], ecx=base to [esp+0x1c]. Candidate: xor ebx,ebx first, pushes interleaved differently, spills at [esp+0x70]/[esp+0x18]. base-first and i-init-hoist variants unchanged (1428 structural). Verified 2026-12-08 rebrew test --source-targets: still SIZE_MISMATCH obj 4608 vs 4632, 351 matched. File header already documents ent34 tail-sharing divergence; prologue is separate residual. Current object is 4648 against 4632 native. Commuting one combat equality gained three GoldTL positional matches while lowering alignment in every bound edition."
 similarity = 91.566265
 blocker_delta = 24
 
@@ -705641,9 +705641,9 @@ symbol = "_d2_RunChoosePlayerDialog"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:24+00:00"
+updated_at = "2026-12-21T10:55:51+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native CreateButtonRow calls share one address-taken scratch array. Reusing it in C changed GoldTL object 1912 to 1896 bytes against 1936 native and reduced 933 to 902 matched bytes. Both TL editions regress. Other frame homes and dialog tail merging still differ."
 similarity = 90.454124
 
 ["GOLDTL.0x0053d490".verification]
@@ -705680,10 +705680,10 @@ file = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
 symbol = "_d3_PickObjectSurfaceUV"
 name = "d3_PickObjectSurfaceUV"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:53:13+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native uses a 0x108-byte frame and retains UV minima on the x87 stack with early spills. Current 1784/1923 bytes, 202 positional matches. Direct fr.min updates yielded 1780 bytes and lowered both TL editions by 31 matched bytes."
 similarity = 57.743785
 
 ["GOLDTL.0x00444860".verification]
@@ -707562,10 +707562,10 @@ file = "src/Develop/Units/d2.v1/d2_BuildShapeBank.c"
 symbol = "_d2_BuildShapeBank"
 name = "d2_BuildShapeBank"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:56:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Current object 2272 bytes against native 2268. Native sz < 0x40 clamp spelling restored CMP/JGE, but both bound editions lost one matched byte and size stayed unchanged. Packing branch layout and stack homes still differ."
 similarity = 39.114917
 moved_from = "src/Develop/Units/m_alloc/d2_BuildShapeBank.c"
 
@@ -708952,10 +708952,10 @@ file = "src/Develop/DieGildeAddOn/game/amt_InitOfficeHolders.c"
 symbol = "_amt_InitOfficeHolders"
 name = "amt_InitOfficeHolders"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:57:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native clears the counter between pushing shuffle arguments and writing remaining defaults. Hoisting the C clear ahead of the table grew 2584 to 2608 bytes against native 2577 and regressed all editions. Later local lifetimes and frame operand ordering also differ."
 similarity = 85.527177
 
 ["GOLDTL.0x00511c60".verification]
@@ -710185,10 +710185,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 symbol = "_ai_BuildActionCandidates"
 name = "ai_BuildActionCandidates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Named unbiassed entity base recovered native word compare but shrank 2948 to 2925 bytes against 2951 native. GoldTL gained 10 matched bytes and GildeGold lost 8. Branch and allocator residue remains."
 similarity = 92.125134
 
 ["GOLDTL.0x004a3530".verification]
@@ -711330,10 +711330,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunEinbruch.c"
 symbol = "_he_RunEinbruch"
 name = "he_RunEinbruch"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T08:17:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "float compare and flag-store block not reachable from plain C: native @0x56a84e emits call gm_RandomFloat01; fld; fld; fmul qword [0x665ed0]; fsubp st(1); fst [esp+0x10]; fcompp; fnstsw ax; and eax,0x4100; jne; mov [esp+0x14],1; jmp; mov [esp+0x14],0 (58 bytes). Plain source cannot emit the non-popping fst, because fv is dead after the compare so the compiler fuses the subtraction into the comparison, and the jne polarity needs the negated condition !(fv > rnd). The mov 1/jmp/mov 0 if-else body is never emitted for two simple stores: this compiler merges to one hoisted store plus one conditional store. Only a volatile qualifier forces fst, and it is match-neutral with no native evidence, so it was rejected"
+blocker = "float compare and flag-store block not reachable from plain C: native @0x56a84e emits call gm_RandomFloat01; fld; fld; fmul qword [0x665ed0]; fsubp st(1); fst [esp+0x10]; fcompp; fnstsw ax; and eax,0x4100; jne; mov [esp+0x14],1; jmp; mov [esp+0x14],0 (58 bytes). Plain source cannot emit the non-popping fst, because fv is dead after the compare so the compiler fuses the subtraction into the comparison, and the jne polarity needs the negated condition !(fv > rnd). The mov 1/jmp/mov 0 if-else body is never emitted for two simple stores: this compiler merges to one hoisted store plus one conditional store. Only a volatile qualifier forces fst, and it is match-neutral with no native evidence, so it was rejected Reversing the four prologue zero assignments preserved the 3800-byte object and all four edition scores. Native 3772 bytes, action pointer in ESI, frame 0x738 against candidate 0x73c."
 similarity = 81.354549
 
 ["GOLDTL.0x00569ff0".verification]
@@ -928906,10 +928906,10 @@ file = "src/Develop/Units/d2.v1/d2_RunSoeldnerbuchDialog.c"
 symbol = "_d2_RunSoeldnerbuchDialog"
 name = "d2_RunSoeldnerbuchDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:37:12+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:02:40+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte)."
+blocker = "SIZE_MISMATCH, obj 4008 vs native 3794 (+214), match 290/4008, 9 relocs. First divergence offset 0x4c (0x5b78cc): native 'or ebp,0xffffffff' vs 'or edi,0xffffffff'. Root cause: native keeps the window handle in a callee-saved register (EDI in the header/row-fill region, ESI in the dialog loop, reloading only at 0x5b7b6b and 0x5b7d04); this build reloads f.win from its frame slot at every use, so EDI is free and takes the -1 common subexpression, and every later region inherits a different register assignment (1143 insns vs 1068). Making win a local char* makes the pointer promotable but costs 4 frame bytes (chkstk 0x1110 vs 0x110c) and lowers match. Kept: separate double for (tv+128.0)*100.0 then *1/255 (native fadd 128.0, fmul 100.0, fmul 1/255; source previously folded to one 0.39215686 fmul), unsigned char compares at 0x14cf950 (0xcd and 0xcb) and obj+0x165 (native byte compares; signed char made the 0xcd test impossible), and a dword copy into msg+0x58 (native mov eax,[obj+4]; mov [msg+0x58],eax; source stored one truncated byte). Current baseline was 3979 bytes. Moving portrait sentinel before the GUI value store yields 3977 bytes and gains 19 GoldTL and 18 German TL matched bytes. Window handle and frame residue remains."
 blocker_delta = 214
 similarity = 60.435571
 
