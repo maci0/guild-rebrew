@@ -56,7 +56,6 @@ int ai_MeisterHelperCount = 0;
 int ai_NextTurnEntityIndex = 0;
 int ai_ProductionGoodsCount = 0;
 char ai_ProductionGoodsPlans[1] = {0};
-int ai_ResourceCount = 0;
 int ai_ResourceRequestCount = 0;
 char ai_ResourceRequests[1] = {0};
 int ai_ScoreBuergermeister = 0;
@@ -3318,6 +3317,9 @@ char str_historie_prefix[1] = {0};
 char str_historie_text_H_s[1] = {0};
 char str_hmt_CreateBinaryFile[1] = {0};
 char str_hp_AddProdSetting[1] = {0};
+char str_hst_ParseContext_failed_Unknown_Replacement[1] = {0};
+char str_hst_ParseContext_failed_Wrong_group_reference[1] = {0};
+char str_hst_ParseContext_failed_Wrong_slot_reference_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Label_i_i[1] = {0};
 char str_hst_ParseText_Fake_1st_Pass_failed_Syntax_Er[1] = {0};
 char str_hund_HUND[1] = {0};
@@ -4688,9 +4690,8 @@ void __cdecl d2_RunContactMenu(void* a)
 {
 }
 
-int __cdecl d2_RunDeathPactDialog(char* gebaeude)
+void __cdecl d2_RunDeathPactDialog(char* gebaeude)
 {
-	return 0;
 }
 
 void __cdecl d2_RunDomizilKanoneMenu(int a, void* b)
@@ -4942,9 +4943,8 @@ void __cdecl d2_ShowPersonalbuch(char* a, char* b)
 {
 }
 
-int __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
+void __cdecl d2_ShowTaschendiebstahlDialog(char* obj)
 {
-	return 0;
 }
 
 void __cdecl d2_ShowTechTreeEffects(int a)

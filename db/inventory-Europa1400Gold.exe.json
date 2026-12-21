@@ -12839,7 +12839,7 @@
         "new_size": 1164,
         "reason": "Last 4 bytes of the 1168-byte extent are NOP alignment after the switch table (GoldTL 0x0049b67c-0x0049b67f, Gold 0x0049bc3c-0x0049bc3f)",
         "binary_hash": "7d1f178f6463ab41f90987451187a93056814293832a5d2c76444dbd087e3ae8",
-        "changed_at": "2026-12-21T07:23:19.378148+00:00"
+        "changed_at": "2026-12-21T09:33:29.151378+00:00"
       }
     ]
   },
