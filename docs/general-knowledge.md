@@ -195,6 +195,67 @@ under plain SP5. The rest of their files match only under the Processor Pack
 ([O10](de/decisions.md)). A mixed toolchain in the German release would fit a
 team that had both kinds of installation, but this is not established.
 
+### Why the Processor Pack
+
+**What it is.** The Visual C++ 6.0 Processor Pack is an add-on for VC6 SP5.
+Its installer checks the service pack level, and VC6 SP6 removes it
+([KB 872907, archived](https://ftp.zx.net.nz/pub/archive/ftp.microsoft.com/MISC/KB/en-us/872/907.HTM),
+[compatibility notes](https://kiwix.lema.org/stackoverflow.com_en_all_2023-11/questions/186207/visual-studio-6-processor-pack-compatibility)).
+It adds compiler intrinsics and headers for MMX, SSE, SSE2 and 3DNow!
+(`mmintrin.h`, `xmmintrin.h`, `mm3dnow.h`), and assembler support for those
+instruction sets. It also replaces the code generator. The profile
+`msvc-6.0-sp5-pp` runs `cl.exe` 12.00.8804 and `c1.dll` 12.00.8867 with
+`c2.dll` 13.00.9044 ([O19](de/decisions.md)). A version 13.00 `c2.dll`
+belongs to the Visual C++ .NET generation, so every function compiles
+differently, including code without any SIMD instruction. The x87 compares
+are the visible case: `fnstsw ax; test ah,0x44/0x05` against plain VC6's
+`test ah,0x40/0x01`. That is why the Processor Pack idiom appears all over the
+five images that used it, and why a profile change moves whole targets.
+
+**SIMD instructions in the six images** (`.text`, counted by mnemonic with
+`objdump -d`, 2026-12-21; a linear sweep can decode data as instructions, so
+single hits are not evidence):
+
+| Image | MMX | SSE | 3DNow! | Where |
+| --- | ---: | ---: | ---: | --- |
+| `Europa1400Gold.exe`, `GildeGold.exe` | at least 22, one `emms` | 2 `movups` decodes, not attributed | 0 | the MMX floor blitter below |
+| `Europa1400Gold_TL.exe` | about 3,600 | about 2,300 | about 2,300 | mostly the linked D3DX8 library (VC 7.0 objects, Rich 0x1c/0x1d 9178); game code not attributed |
+| `GildeGold_TL.exe` | about 3,400 | about 1,500 | about 2,200 | as GoldTL |
+| both `server.dll` | 0 | 1 `movups` decode | 0 | not attributed |
+
+The DirectDraw clients choose a floor blitter at run time.
+`d3_InitFloorTileCache` (Gold 0x0043f180) stores
+`d3_BlitWeightedFloorRows16` (0x0043ed70) in the blitter pointer at
+0x005fb970 when the byte at 0x00631220 is set, and the plain blitter at
+0x0043eab0 otherwise. `d3_BlitWeightedFloorRows16` contains an MMX loop
+(`pcmpeqb`, `psrlw`, `punpcklbw`, `pmaddwd`, `movd`, `movq` on all eight MMX
+registers). `d3_BlitFloorTileCells` (0x0043eef0) ends with `emms` when the
+same byte is set; the reconstruction writes it as `_mm_empty()`. The byte at
+0x00631220 is presumably the MMX capability flag; its writer is not yet
+identified.
+
+**Why the developers had it (inference, not established).** The binaries
+show no instruction that only the Processor Pack can produce. VC6's inline
+assembler accepts MMX instructions without it
+([Q154853](https://jeffpar.github.io/kbarchive/kb/154/Q154853)), and the MMX
+loop, which names every MMX register directly, reads like a hand-written
+`__asm` block. If the original used `_mm_empty()` or other intrinsics
+instead, it needed the Processor Pack headers. Whether intrinsics or
+`__asm` produced these instructions is not established. Other plausible
+reasons: the engine programmers used SIMD intrinsics elsewhere or in code
+that did not ship, the Processor Pack was part of the team's standard VC6 SP5
+setup for Direct3D work, or they wanted its newer code generator. Nothing in
+the files decides between these. The English server's build machine did not
+have it ([why the English server differs](#why-the-english-server-differs)).
+
+**Consequences for this project.** A profile must use the code generator of
+the image it reproduces: `msvc-6.0-sp5-pp` for the five Processor Pack images
+and plain `msvc-6.0-sp5` for the English server. SP6 cannot host the
+Processor Pack, so no SP6 profile can reproduce the five. A function that
+matches under the wrong generator is not evidence for its profile: some
+bodies compile identically under both
+([configured build](#configured-build)).
+
 ## Cross-target recovery
 
 Match reference bytes, native calls, fields and literals before sharing a body.
