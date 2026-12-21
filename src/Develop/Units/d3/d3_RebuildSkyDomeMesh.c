@@ -191,9 +191,9 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 		d3_FrustumCornerRays[0] * matrix[1] + d3_FrustumCornerRays[1] * matrix[5] + d3_FrustumCornerRays[2] * matrix[9];
 	corner_a[2] = d3_FrustumCornerRays[0] * matrix[2] + d3_FrustumCornerRays[1] * matrix[6] +
 				  d3_FrustumCornerRays[2] * matrix[10];
-	directions = (float*) (sky + 0x94);
-	visible_cell = sky + 0x30;
 	alpha = sky + 0x60;
+	visible_cell = sky + 0x30;
+	directions = (float*) (sky + 0x94);
 	for (row = 0; row < 6; row++) {
 		row_fraction = (float) row * 0.2f;
 		d3_LerpVec3(corner_d, corner_b, row_fraction, edge_db);

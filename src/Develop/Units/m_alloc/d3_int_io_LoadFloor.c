@@ -90,6 +90,7 @@ int d3_int_io_LoadFloor(void)
 /* ADDRESS: GOLDDETL 0x0043f5b0 */
 int d3_int_io_LoadFloor(char* stream, unsigned int version)
 {
+    int result;
 	FLOOR_DESC desc;
 	char skip[0x100];
 	char flag;
@@ -112,8 +113,8 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		{
 			void* fill_dst;
 			int fill_size;
-			fill_dst = &desc;
 			fill_size = sizeof(desc);
+			fill_dst = &desc;
 #ifdef NOASM
 			{
 				char* fill_dst_ = (char*) (fill_dst);
@@ -281,12 +282,15 @@ int d3_int_io_LoadFloor(char* stream, unsigned int version)
 		if (desc.listC != 0) {
 			m_FreeTracked((void*) desc.listC);
 			desc.listC = 0;
-			return (int) obj;
+			result = (int) obj;
+			goto done;
 		}
 	}
 	else {
 		ReportClientMessage("Incompatible Floor-Versions... Sorry!");
 	}
-	return (int) obj;
+	result = (int) obj;
+done:
+	return result;
 }
 #endif
