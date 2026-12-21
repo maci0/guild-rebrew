@@ -637589,11 +637589,12 @@ name = "ai_CalcAngriff"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcAngriff.c"
 symbol = "_ai_CalcAngriff"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:26+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native hoists the 0xffff slot sentinel into BX and compares the final participant ID via memory. Unsigned sentinel checks in both scans improve raw agreement from 767 to 774 but widen the gap from 10 to 13 bytes. Reversing the fill guard widens it to 15 bytes. rebrew-sr 0.83.1: best 84.73 (worse)."
 similarity = 80.252479
+blocker_delta = 10
 
 ["GOLDTL.0x00480c60".verification]
 source_hash = "4ad08618214b1902499bbd23a1b979edd32c95d7d38d8e0639cbb66714ea1bd5"
@@ -637782,11 +637783,12 @@ name = "ai_MeisterTradeAllgemein"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTradeAllgemein.c"
 symbol = "_ai_MeisterTradeAllgemein"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:47+00:00"
 status = "SIZE_MISMATCH"
-blocker = "615/5062: faithful region fixes (price int, no phantom o+0x1b8, market recomputes, dead post-loop compare) each lower the positional score; 116-byte excess is allocator spread across nine bands with a whole-body slot-assignment difference; frame 0x694 exact, 1452 vs 1446 instructions"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native compares budget in EAX then spills at ESP+0x24; ours compares volatile storage at ESP+0x28. Removing volatile (with or without a separate trade flag) gives 4996 vs 5004 bytes and 648 -> 662 GoldTL matches, but aligned falls 68.44 -> 67.50 and German Gold drops 883 -> 882. Broad frame-slot remapping remains."
 similarity = 68.439226
+blocker_delta = 11
 
 ["GOLDTL.0x0048b220".verification]
 source_hash = "27c574bed8c600018e257c69bf3ba21c4a454ae03be9140a56bc1ccb21d0afed"
@@ -639666,11 +639668,12 @@ name = "io_AppendText"
 file = "src/Develop/DieGildeAddOn/game/io_AppendText.c"
 symbol = "_io_AppendText"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T08:09:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:51+00:00"
 status = "SIZE_MISMATCH"
-blocker = "third callee-saved register unreachable from source, with the register roles mapped on both sides. Reference keeps the text index in ebx, zeroed at 0x5191a6 and used as the zero for early stores, compared at 0x519289 and indexed as [esp+ebx+0x260]; it keeps the state base in esi, loaded at 0x519295 and reused at 0x519902; edi is scratch. This build keeps the index in esi and spills it to [esp+0x8] around the copy intrinsic, and the state base is memory-resident at [esp+0x24], reloaded thirteen times. Twelve shapes measured and none produced the third push: aggregate sizes that do not change the aligned size are inert, both 0x17cc and 0x17d0 give 0x2fa0; separate state pointer, retyped pointer, declaration-first, initialiser form, split reuse, live-across-call and nested-loop rotation all keep two pushes and 0x31f0. The state base is not a register candidate in this build at all, since it is rematerialised rather than kept. Frame invariant to respect: immediate plus four times pushes equals text offset plus 0x2fa0, so the reference immediate 0x31f4 follows only from a third push. Do not change flags: an /O1 build reproduces the x87 form and drops windows to 51 but shrinks the object to 6544, a false realignment"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native uses EBX for the text index, ESI for the state base and EDI as scratch; candidate uses ESI for the index and rematerializes the state base. Frame invariant: probe immediate plus four times saved-register pushes equals text offset plus 0x2fa0; native probe 0x31f4 follows from three pushes, versus 0x31f8 and two here. Aggregate sizing, separate/retyped state pointer, declaration and lifetime rewrites, char* cursor: inert. 7403 vs 7527 bytes. rebrew-sr 0.83.1: no gain."
 similarity = 54.048187
+blocker_delta = 124
 
 ["GOLDTL.0x00519190".verification]
 source_hash = "e105eff3e1c6d77825e397c3a153dc7ac1b624de99638b73e0d82ea20f198917"
@@ -699031,9 +699034,9 @@ symbol = "_d2_UpdateBuildingGroundplan"
 name = "d2_UpdateBuildingGroundplan"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:19:34+00:00"
+updated_at = "2026-12-21T12:07:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "p2-02 2026-12-21: 10 bytes short. Native computes the OBJECT_PROTOTYPE kind address in ecx (mov ecx,eax; add ecx,ebp; mov cl,[ecx]) in both component loops where ours folds [eax+ebp] (2x3 bytes), and zeroes esi separately before the interior loop. Inert: lpObjektePROT[id*sizeof(OBJECT_PROTOTYPE)]. Worse: OBJECT_PROTOTYPE* op local (90.95). rebrew-sr two passes: no keeper."
+blocker = "p2-02 2026-12-21: 10 bytes short. Native computes the OBJECT_PROTOTYPE kind address in ecx (mov ecx,eax; add ecx,ebp; mov cl,[ecx]) in both component loops where ours folds [eax+ebp] (2x3 bytes). Any pointer temp read twice (op->kind, char* p, (op = &..)->kind, (OBJECT_PROTOTYPE*) PROT + id) gives the unfolded add but puts the pointer in eax and id in ecx (683 bytes, 90.95). Inert: char index, byte-offset cast, char local for kind, op declaration order. rebrew-sr 0.83.0/0.83.1 including reg-wall on the pointer variant: no keeper."
 similarity = 99.019607
 
 ["GOLDTL.0x005279f0".verification]
@@ -703299,11 +703302,12 @@ file = "src/Develop/Units/d2.v1/d2_BuildDependencyDiagram.c"
 symbol = "_d2_BuildDependencyDiagram"
 name = "d2_BuildDependencyDiagram"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): allocator wall. Native keeps the lookup index in ECX and record in ESI and uses ESI as the zero for the node x/y stores; ours swaps index/record registers and zeroes EBP. Moving index initialization after the count load preserves 1618 bytes and all client counts. Reloading the node count in the depth loop leaves the +9 size delta. rebrew-sr 0.83.1 (two option sets): no gain."
 similarity = 91.081593
+blocker_delta = 9
 
 ["GOLDTL.0x0050e830".verification]
 source_hash = "bbe00df10abcf0c325e2c790e92b35541491439384d2026d23bfe37110ea1909"
@@ -706498,10 +706502,11 @@ symbol = "_cut_ExecuteCutscene"
 name = "cut_ExecuteCutscene"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T08:01:51+00:00"
+updated_at = "2026-12-21T12:06:30+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Block layout: native places the skip-mode mark/resume block after the scene setup and reaches it by jumps from the participant checks; MSVC6 places the goto-target block right after those checks, and a store-then-test if/else variant is not jump-threaded (measured 76.09 similarity but 2020 bytes), so the body differs in layout and is 5 bytes short. Raw-address macros still stand in for about 20 operands without data rows"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native places mark/resume after scene setup, while the compiler places it after the participant checks. Store-then-test emitted 2020 bytes. Explicitly jumping to setup over mark/resume emits 2029 versus 2028 but drops agreement from 452 to 439. Moving the viewport float product before the flag store emits 2037 with lower alignment. About 20 operands still use raw-address macros. rebrew-sr 0.83.1: no gain."
 similarity = 74.935842
+blocker_delta = 5
 
 ["GOLDTL.0x004e5a00".verification]
 source_hash = "8fdc5153de5e851dc89cbfca14ecf640e7a547599fdce1fff515c98bcdfbd9d5"
@@ -706602,9 +706607,9 @@ symbol = "_d3_GenerateVertexExpandedMesh"
 name = "d3_GenerateVertexExpandedMesh"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:19:31+00:00"
+updated_at = "2026-12-21T12:07:13+00:00"
 status = "SIZE_MISMATCH"
-blocker = "p2-02 2026-12-21: residue is frame-slot assignment: native keeps maxRefsPerVertex with a home at [esp+0x14] (stores 0, then store+reload per update) and repeat at [esp+0x18]; ours homes them at 0x1c/0x24, shifting every slot. rebrew-sr two passes: best traces lower alignment (80.74, 66.49)."
+blocker = "p2-02 2026-12-21: residue is frame-slot assignment: native keeps maxRefsPerVertex with a home at [esp+0x14] (stores 0, then store+reload per update: cmp ebp,eax; jg; mov [esp+0x14],eax; mov ebp,[esp+0x14]) and repeat at [esp+0x18]; ours keeps max in ebp through the loop and homes it at 0x1c, shifting every slot. Five ternary/if spellings of the max update are inert or worse (80.58-81.11). rebrew-sr 0.83.0/0.83.1: best traces lower alignment (66.49)."
 similarity = 80.05284
 moved_from = "src/Develop/Units/m_alloc/d3_GenerateVertexExpandedMesh.c"
 
@@ -707807,11 +707812,12 @@ file = "src/Develop/Units/d2.v1/d2_RunProduktionDialog.c"
 symbol = "_d2_RunProduktionDialog"
 name = "d2_RunProduktionDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:36:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native category chain uses lea eax,[edi+eax*4]; mov al,[eax] (reading *prow in every test reproduces it), and compares d2_CurrentElementId against the row table as cmp reg,[mem] (written global-first it matches); together 2309 vs 2311 and sim 89.92 -> 90.20, but matched bytes fall 1417 -> 637 because native also hoists mov ecx,[lpObjektePROT] before the stock-cell loop (an int prot cache local gives 88.30). Saved dialog handle slot ESP+0x50 vs 0x54; moving its declaration is inert."
 similarity = 89.923558
+blocker_delta = 1
 
 ["GOLDTL.0x005944d0".verification]
 source_hash = "b751cc41dab65dd52617bbf326196ee8631a2ca663117c337420d2eb24e22b08"
@@ -709572,11 +709578,11 @@ file = "src/Develop/Units/d2.v1/d2_ShowLagerOptions.c"
 symbol = "_d2_ShowLagerOptions"
 name = "d2_ShowLagerOptions"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:38+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body kept (Handels-Lageroptionen dialog builder, from pdg at true entry). Current file: obj 2761B vs target 2676B (+85), 239/2676 matched, SIZE_MISMATCH. Residual: frame/argument homing still divergent (first param ebp in target, ebx here; extra scoped slots), so the whole call/stack band is shifted; no NEAR reachable without re-homing the frame."
-blocker_delta = 85
+blocker = "p2-02 2026-12-21 (with p2-12 notes): the body runs on a frame[0x718] byte array with macro-named locals, so slots are pinned by hand. Native zero-extends building kind into ECX and saves the prototype at ESP+0x10 versus AL and ESP+0x1c here. The natural &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*rec] gives 2689 bytes and 73.88 (frame layout shifts). Needs a rewrite to real locals before byte work."
+blocker_delta = 7
 similarity = 80.449141
 
 ["GOLDTL.0x005be140".verification]
@@ -710627,11 +710633,12 @@ file = "src/Develop/Units/d2.v1/d2_UpdateSelectionPanel.c"
 symbol = "_d2_UpdateSelectionPanel"
 name = "d2_UpdateSelectionPanel"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T16:09:05+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:06:42+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21 (with p2-12 notes): native reloads d2_SelectedPerson for d2_GetEntityGearIcons and retests the cached pointer after the count check (if (count < 2 && s)). Both spellings raise sim (89.44 -> 90.31) but a later tail then equals another block and MSVC6 cross-jumps it, shrinking 3279 -> 3256 and dropping matched bytes 1318 -> 815. The guard alone: 3283 bytes, 89.55, 1292 matched."
 similarity = 89.435897
+blocker_delta = 10
 
 ["GOLDTL.0x0052ea30".verification]
 source_hash = "e50f900eee1d39eb94e1b97d00372edf5945d0d6172052c7709cbd46292af6cb"
