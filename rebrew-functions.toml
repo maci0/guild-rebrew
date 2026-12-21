@@ -815,6 +815,22 @@ evidence = "The German GildeGold.exe body at 0x0042ebc0 equals Gold 0x0042ebc0 o
 [source.definitions."src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c".d3_HandleDebugCameraHotkeys.GOLDTL]
 source_hash = "a0a65257c922f25e11eeaf184ac1dc2016665931435dd97de26a827ac7b5b753"
 evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c".gm_UpdateDisasterState.GOLDTL]
+source_hash = "2b101fc69d9921aa85f090d48be660296094e2e9a1cfbe9f6a72c6c99a04ae8b"
+evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x004fbc41..0x004fbc62: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c".gm_UpdateDisasterState.GOLD]
+source_hash = "2b101fc69d9921aa85f090d48be660296094e2e9a1cfbe9f6a72c6c99a04ae8b"
+evidence = "Original fixed-EBX inline copy core at GOLD native 0x004f96c1..0x004f96e2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c".gm_UpdateDisasterState.GOLDDE]
+source_hash = "2b101fc69d9921aa85f090d48be660296094e2e9a1cfbe9f6a72c6c99a04ae8b"
+evidence = "Original fixed-EBX inline copy core at GOLDDE native 0x004f96c1..0x004f96e2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence."
+
+[source.definitions."src/Develop/DieGildeAddOn/game/gm_UpdateDisasterState.c".gm_UpdateDisasterState.GOLDDETL]
+source_hash = "2b101fc69d9921aa85f090d48be660296094e2e9a1cfbe9f6a72c6c99a04ae8b"
+evidence = "Original fixed-EBX inline copy core at GOLDDETL native 0x004e7891..0x004e78b2: the C locals copyInfo[1], copyInfo[0] and copyInfo[2] are homed to [ebp-0x6c], [ebp-0x70] and [ebp-0x68] and reloaded into EDI, ESI and EBX, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the block-copy prelude of docs/handwritten-asm.md. No MSVC 6 memcpy spelling emits this sequence."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
