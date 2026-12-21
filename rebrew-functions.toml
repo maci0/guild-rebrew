@@ -699553,12 +699553,13 @@ file = "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c"
 symbol = "_ls_WriteSaveHeader"
 name = "ls_WriteSaveHeader"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:25:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:36:49+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Flag-dependent stream consumer body remains a zero placeholder; only the opaque stream formal and full-width success return were reviewed. Reconstruct all 1344 native bytes before claiming a match."
+blocker = "constant-register choice: native holds -1 (building_id fallback) in ebp and i=0 in ebx, storing header zeros through eax; this build keeps 0 in ebp, sets i first so byte zeros use bl, and stores -1 as imm32. Copying town+0x44 straight into coords[1] (no tmp) gives 1339 B but sim 77.1; i=0 moved after the building_id init gives sim 84.6 but 1358 B and fewer positional matches."
 similarity = 84.395604
 moved_from = "src/Develop/Units/vfs/ls_WriteSaveHeader.c"
+blocker_delta = 13
 
 ["GOLDTL.0x0051e490".verification]
 source_hash = "bd2d1ac8c16b43bb7577354623a13a5dafbf728e958b62d898e79f4a20a0db5f"
