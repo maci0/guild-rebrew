@@ -668114,9 +668114,9 @@ symbol = "_ai_StartGrabpflege"
 name = "ai_StartGrabpflege"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:21+00:00"
+updated_at = "2026-12-21T04:38:44+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x16d (native `mov eax, dword ptr [ebp]`, ours `mov word ptr [esp + 0x48], dx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size, 413/426: native hoists mov eax,[ebp] (*e for s+0x5c) above the game_time_tail word store and s[0x36]=1; ours loads after them. rebrew-sr unblock (default, --reg-wall --nudges, --source-fixes) found nothing. Slice14 2026-12-21 tried with no gain: pos14_7f4c00 struct copy of gm_GameTime (as siblings ai_RepairMeisterObjects/ai_SendAction0x8f), every order of struct copy / s[0x36]=1 / e copy (373-413), e as int*/unsigned char*, tail as s16, f_36.c store. Scheduler alias wall; next try needs s as a typed message struct or a different TU context."
 similarity = 99.212598
 
 ["GOLDTL.0x004831f0".verification]
@@ -675316,33 +675316,33 @@ symbol = "_d2_ConvertShapeBankTo16"
 name = "d2_ConvertShapeBankTo16"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T05:27:47+00:00"
+updated_at = "2026-12-21T04:54:56+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 442/464; 6 structural + 21 register-only. Registers ecx/esi/edx/si homing is swapped from target (target size in ecx, total in esi, dl for byte flags; ours esi/ecx/edx). Four declaration-order permutations measured 428/428/427/428 at the time: allocator wall."
+blocker = "NEAR 453/464 (GOLDTL and GOLD): indexed sum loop fixed the q/lea placement. Remaining: size/q homing swap, target size in ecx and q in edx (f_34 in dl), ours edx/ecx. Slice14 2026-12-21 tried: decl order of size/total/sum, size without =0 init, no size local (bank->f_30 direct), (int) cast on f_2a, sum+size order: all 452-453."
 blocker_delta = 36
-similarity = 89.502762
+similarity = 93.922651
 
 ["GOLDTL.0x00479660".verification]
-source_hash = "fec21e2d572a7e949db0e5c2aa89c02f2a62e9b7bf6cc76396cc2766e53e3729"
+source_hash = "f0f497651b16839a64035c7cbb1ccaa004abf0dac4be7704b3a0ae569ce554be"
 reference_hash = "609a1efa360af9833b435fb5348640beebdd0fa9f1b2b9048dd698b955740f23"
 reference_size = "464"
-headers_hash = "db467a3ef4948725e911bd97e6ec8ca89ecf93e1970e72706248707a4d5b124f"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f2bfd090f34e3eeb40bf215d7b3c780cbd7cc71cab5765b0d06b6d5d7409c655"
+compiler_hash = "4a812042470c3bc27d9770519d35d3edab89b4731c6a5a0c3f43a488412272c0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x479660"
 context_hash = ""
 defines = "(none)"
-input_hash = "46f60b13833d75fba7702bcf592510f28c3fa367c0acb0758b1a386b3180e2b6"
-aligned_pairs = 162
+input_hash = "1cbefc34a456726f7b32ec9e017ae7d78ec68888f00475b15d18ecf91dc57ff6"
+aligned_pairs = 170
 target_instructions = 181
 candidate_instructions = 181
-hunks = 11
-similarity = 89.502762
-writer = "verify"
+hunks = 8
+similarity = 93.922651
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:02+00:00"
 
 [["GOLDTL.0x00479660".status_history]]
 old_status = "STUB"
@@ -677277,9 +677277,9 @@ symbol = "_d2_FlushQueuedQuads"
 name = "d2_FlushQueuedQuads"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:53+00:00"
+updated_at = "2026-12-21T04:59:28+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 14 instructions differ in order or operands and 1 only in register choice, first at +0x0 (native `sub esp, 0x1c`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size 537/582. Two residues: (1) prologue, ours hoists the d2_QueuedQuadCount load above sub esp and homes &out in esi, native computes &out (idx param slot) in eax first; (2) first = d2_QueuedQuads + idx multiply chain uses eax/ecx swapped. rebrew-sr unblock (default, --reg-wall --nudges, --source-fixes) found nothing. Slice14 2026-12-21 tried with no change: i/id/dev statement order, &d2_QueuedQuads[idx], out typed as BankData*/void*, (void*)&out. Inlining count*0x18 - idx*0x18 into the Lock call folds to (count-idx)*24 (SIZE_MISMATCH), so the two separate products need separate locals."
 similarity = 96.354166
 
 ["GOLDTL.0x0047c560".verification]
@@ -692281,10 +692281,10 @@ file = "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c"
 symbol = "_gv_UpdateGraveyardPlots"
 name = "gv_UpdateGraveyardPlots"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:15+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 888/1211. Root cause found (slice14 2026-12-21): native passes gv_CalcGravePrice arg 2 as a raw byte (mov dl,[esi+0xc]; push edx, no xor edx,edx), so the prototype in spiel.h and the gv_CalcGravePrice definition need 'unsigned char value'. With that header change, gv_CalcGravePrice, gv_CalcGraveUpgradePrice, ai_StartHandleGrave and d2_ConfirmRentAGrave stay RELOC in every client, and writing the 0x92 message block in field order (f_4, f_8, f_c, game_time, hour, slice, tail, f_36, +0x58, +0x5c, +0x60 with the list load inline) gives NEAR 1076/1211 GOLDTL, 1049 GOLD, 1074 GOLDDETL. Without the header change that order is SIZE_MISMATCH 1213. Remaining after that: stack slots result/value and hits/count/total permuted (declaration order and init order do not move them), and register choice around gm_GetEntitySlotIndex arg loads."
 similarity = 87.836107
 
 ["GOLDTL.0x004f3ef0".verification]
@@ -697542,10 +697542,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunUmlandPatrol.c"
 symbol = "_he_RunUmlandPatrol"
 name = "he_RunUmlandPatrol"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:47:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:14+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1049/1524. Current case 2 is decompiler residue: 'if (!(idx >= 6)) break;' is inverted against native (cmp edi,6; jge out), idx is short where native uses int counters, and house ids come from raw 0x774970/0x7f4ca4 instead of gm_LocalPlayerSlot/gm_EntityIdField. Slice14 2026-12-21 rewrite (patch in slice14 .scratch/he_RunUmlandPatrol-case2.patch): int idx/i, idx = obj->house and i = found->house held across memset, indexed ((int*)(msg+0xc0))[i] loops, correct idx>=6 break, for(;;) search with goto not_found, found copied to added. All message loops then match native, sim 92.42 but SIZE_MISMATCH 1516/1524: native re-tests found (test ebp,ebp; je not_found) after the search loop and before gm_RandomMod(2), and every tried loop form (while, if+for, goto-first, do-while, test on added) lets MSVC drop that test. Find the loop form that keeps it, then apply the patch."
 similarity = 90.83585
 
 ["GOLDTL.0x00554170".verification]
@@ -799455,29 +799455,29 @@ name = "d2_ConvertShapeBankTo16"
 symbol = "_d2_ConvertShapeBankTo16"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-similarity = 89.502762
+similarity = 93.922651
 
 ["GOLD.0x0047c400".verification]
-source_hash = "fec21e2d572a7e949db0e5c2aa89c02f2a62e9b7bf6cc76396cc2766e53e3729"
+source_hash = "f0f497651b16839a64035c7cbb1ccaa004abf0dac4be7704b3a0ae569ce554be"
 reference_hash = "11b46968a54e35ad10edcc4afb7b1d439fde140f1f1421be14444b2c2e324be9"
 reference_size = "464"
-headers_hash = "db467a3ef4948725e911bd97e6ec8ca89ecf93e1970e72706248707a4d5b124f"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "f2bfd090f34e3eeb40bf215d7b3c780cbd7cc71cab5765b0d06b6d5d7409c655"
+compiler_hash = "a2429d12fcad70c5341a4ce9bea4ab987da7950b5e3f704e35bf5db70dde1a81"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47c400"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "f5ef4281a078f3748143a9e6fba8202a9b408fe06181b72afdd1778ba3348296"
-aligned_pairs = 162
+input_hash = "876ef72265953b7bb4d3d620e6038e1e93a2b4cc2e706a0dc39f87a47210d005"
+aligned_pairs = 170
 target_instructions = 181
 candidate_instructions = 181
-hunks = 11
-similarity = 89.502762
-writer = "verify"
+hunks = 8
+similarity = 93.922651
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:25+00:00"
 
 [["GOLD.0x0047c400".binding_history]]
 action = "retire"
@@ -900371,10 +900371,11 @@ file = "src/Develop/Units/d3/d3snd_PlayNamedSceneSound.c"
 symbol = "_d3snd_PlayNamedSceneSound"
 name = "d3snd_PlayNamedSceneSound"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-28T00:42:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:21:38+00:00"
 status = "NEAR_MATCHING"
 similarity = 86.451612
+blocker = "NEAR 209/218, only residue: native keeps loop_count in edi and prepared_voice in esi, ours swaps them. Slice14 2026-12-21 tried with no change: prepared_voice as void*/char*, declaration order, register on either local, loop_count as !marker / ?: form, strstr tested inline in the if, playback_range and sound_source_handle inlined, PrepareVoice assigned inside the if. Repeat marker assigned in the else branch drops to 180; else-first SIZE_MISMATCH. Allocator wall."
 
 ["GOLDTL.0x00515e10".verification]
 source_hash = "4b4fa9fc88a0f4df16b2bc6e5e39548d150d403968681f9c1dd30fdd82b46ce3"
@@ -958376,14 +958377,15 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:30+00:00"
 ["GOLDTL.0x005e90e0"]
 size = 964
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:55+00:00"
 file = "src/Develop/Units/d3/d3_StepProjectilePhysics.c"
 symbol = "_d3_StepProjectilePhysics"
 name = "d3_StepProjectilePhysics"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 90.243902
+blocker = "NEAR 826/964 sim 90.24. Residues: (1) gz product: native fld f_50; fmul vz; fmul vz, ours fld vz first. Redundant parens matter here: ((f_50*vz)*vz) or vz*(f_50*vz) gives 839/964 but sim 89.90 (not accepted, sim falls); f_50*vz*vz, vz*vz*f_50, vz*f_50*vz all 826; (vz*vz)*f_50 and f_50*(vz*vz) SIZE_MISMATCH. (2) native schedules the d3_TraceTerrainSegment arg pushes (&ny,&nx,y,x,next,obj+0x30) before the velocity/disp/next x87 block, ours after it. Slice14 2026-12-21: hit folded into the if, next[i] += disp[i], &obj->positionX arg: no change. Siblings d3_StepProjectileHeun/StepBallisticProjectile/StepProjectile are unmatched, so they give no verified spelling."
 
 ["GOLDTL.0x005e90e0".verification]
 source_hash = "e29aab6d6cf60fc78dcf20d245cb1ab51f0a7f56e31d3cfd8e47d809f5aeb4a5"
