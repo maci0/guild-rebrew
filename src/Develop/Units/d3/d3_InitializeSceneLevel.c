@@ -64,9 +64,9 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 		*(int*) (slot + 4) = *(int*) (((char*) level) + 0xdc);
 		slot += 12;
 	}
-	src = ((char*) level) + 0xe0;
-	n = 0x48;
 	slot = ((char*) level) + 0x12c;
+	n = 0x48;
+	src = ((char*) level) + 0xe0;
 	for (i = 0; i < 7; ++i) {
 		*(int*) (slot - 4) = *(int*) (((char*) level) + 0xbc);
 		*(int*) slot = *(int*) (((char*) level) + 0xc0);
