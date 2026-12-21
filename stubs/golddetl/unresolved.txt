@@ -2223,7 +2223,6 @@ d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_I
 d2_ShowBuildingInfoPanel.c.obj : error LNK2001: unresolved external symbol _d2_CurrentValueBar
 d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_InfoPanelBuildingIconId
 d2_DestroySelectionPanel.c.obj : error LNK2001: unresolved external symbol _d2_InfoPanelSlotIconIds
-d2_DispatchLawTargetDialog.c.obj : error LNK2001: unresolved external symbol _d2_ReturnEmptyLawTargetSelection
 d2_DrawBankSpriteColored.c.obj : error LNK2001: unresolved external symbol _d2_ActiveTextColorRgb
 d2_DrawCameraPanArrows.c.obj : error LNK2001: unresolved external symbol _flt_525_0
 d2_perfume_production_menus.c.obj : error LNK2001: unresolved external symbol _d2_SelectedEntityUiFlags

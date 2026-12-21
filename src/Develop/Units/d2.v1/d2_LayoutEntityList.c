@@ -6,16 +6,7 @@ extern char* d2_CurrentWindow;
 extern int d2_ObjektNameTable[];
 void d2_PositionControl(int, int, int);
 
-/* One 0x1c-byte inventory row; d2_PopulateInventoryGrid passes 16 of them. */
-typedef struct {
-	int icon;
-	int label;
-	int pad8;
-	int key;
-	int pad10;
-	int ent;
-	int count;
-} D2_ENTITY_ROW;
+#include "Develop/Units/d2.v1/d2_entity_row.h"
 
 /* Sorts the used rows by object name (the active town's own key first, empty
  * keys last) and stacks their icon and label controls down the window. */
