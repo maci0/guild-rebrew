@@ -677068,9 +677068,9 @@ symbol = "_d2_FlushQueuedQuads"
 name = "d2_FlushQueuedQuads"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:53+00:00"
+updated_at = "2026-12-21T04:59:28+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 14 instructions differ in order or operands and 1 only in register choice, first at +0x0 (native `sub esp, 0x1c`, ours `mov eax, dword ptr [0]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size 537/582. Two residues: (1) prologue, ours hoists the d2_QueuedQuadCount load above sub esp and homes &out in esi, native computes &out (idx param slot) in eax first; (2) first = d2_QueuedQuads + idx multiply chain uses eax/ecx swapped. rebrew-sr unblock (default, --reg-wall --nudges, --source-fixes) found nothing. Slice14 2026-12-21 tried with no change: i/id/dev statement order, &d2_QueuedQuads[idx], out typed as BankData*/void*, (void*)&out. Inlining count*0x18 - idx*0x18 into the Lock call folds to (count-idx)*24 (SIZE_MISMATCH), so the two separate products need separate locals."
 similarity = 96.354166
 
 ["GOLDTL.0x0047c560".verification]
@@ -692033,10 +692033,10 @@ file = "src/Develop/DieGildeAddOn/game/gv_UpdateGraveyardPlots.c"
 symbol = "_gv_UpdateGraveyardPlots"
 name = "gv_UpdateGraveyardPlots"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:15+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 888/1211. Root cause found (slice14 2026-12-21): native passes gv_CalcGravePrice arg 2 as a raw byte (mov dl,[esi+0xc]; push edx, no xor edx,edx), so the prototype in spiel.h and the gv_CalcGravePrice definition need 'unsigned char value'. With that header change, gv_CalcGravePrice, gv_CalcGraveUpgradePrice, ai_StartHandleGrave and d2_ConfirmRentAGrave stay RELOC in every client, and writing the 0x92 message block in field order (f_4, f_8, f_c, game_time, hour, slice, tail, f_36, +0x58, +0x5c, +0x60 with the list load inline) gives NEAR 1076/1211 GOLDTL, 1049 GOLD, 1074 GOLDDETL. Without the header change that order is SIZE_MISMATCH 1213. Remaining after that: stack slots result/value and hits/count/total permuted (declaration order and init order do not move them), and register choice around gm_GetEntitySlotIndex arg loads."
 similarity = 87.836107
 
 ["GOLDTL.0x004f3ef0".verification]
@@ -958065,14 +958065,15 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:30+00:00"
 ["GOLDTL.0x005e90e0"]
 size = 964
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:55+00:00"
 file = "src/Develop/Units/d3/d3_StepProjectilePhysics.c"
 symbol = "_d3_StepProjectilePhysics"
 name = "d3_StepProjectilePhysics"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
 similarity = 90.243902
+blocker = "NEAR 826/964 sim 90.24. Residues: (1) gz product: native fld f_50; fmul vz; fmul vz, ours fld vz first. Redundant parens matter here: ((f_50*vz)*vz) or vz*(f_50*vz) gives 839/964 but sim 89.90 (not accepted, sim falls); f_50*vz*vz, vz*vz*f_50, vz*f_50*vz all 826; (vz*vz)*f_50 and f_50*(vz*vz) SIZE_MISMATCH. (2) native schedules the d3_TraceTerrainSegment arg pushes (&ny,&nx,y,x,next,obj+0x30) before the velocity/disp/next x87 block, ours after it. Slice14 2026-12-21: hit folded into the if, next[i] += disp[i], &obj->positionX arg: no change. Siblings d3_StepProjectileHeun/StepBallisticProjectile/StepProjectile are unmatched, so they give no verified spelling."
 
 ["GOLDTL.0x005e90e0".verification]
 source_hash = "e29aab6d6cf60fc78dcf20d245cb1ab51f0a7f56e31d3cfd8e47d809f5aeb4a5"
