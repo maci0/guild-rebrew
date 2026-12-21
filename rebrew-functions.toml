@@ -668679,10 +668679,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_FindPathFromNearestWalkable.c"
 symbol = "_ai_FindPathFromNearestWalkable"
 name = "ai_FindPathFromNearestWalkable"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21: native keeps row in ebx from function entry (xor ebx,ebx doubles as the zero for the i/j/n compares), dy in ebp with home [esp+0x14], col esi, (col-x) ecx, map spilled, map->cells reloaded per row, fld st(0)/fcomp. Tried: i<0||j<0 order with row=0 hoisted (44.73), (row-y)/(col-x) form with (row*n+col) indexing (42.37, 83 bytes), explicit offset (47.26), do/while with hoisted row (45.11); baseline 55.23. rebrew-sr CONST_REGISTER Rule B trace lowered to 50.63."
 similarity = 55.230125
 
 ["GOLDTL.0x004bdbe0".verification]
@@ -682698,10 +682698,10 @@ file = "src/Develop/Units/d3/d3_RenderRootSceneObjects.c"
 symbol = "_d3_RenderRootSceneObjects"
 name = "d3_RenderRootSceneObjects"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:52:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body reconstructed from asm (pool-record allocator over a0->0x1cc->0x318 entities). 171/608 = 28%, but the body is instruction-identical up to +0x68 and after realigning past one extra instruction. Wall: the reference reuses eax from mov eax,[edi+0x318] (+0x69) for the loop pre-check at +0xa2 (mov ecx,[eax+0x1e4]); ours re-loads the pointer (+0xa2 mov eax,[edi+0x318], +0xa8 mov ecx,[eax+0x1e4]), 6 bytes that shift everything after. Only stack-local stores sit between the two uses, no call and no aliasing store, so this is MSVC 6 /O2 keeping a load live across the if join, not a statement shape. Tail also picks ecx instead of eax for mov [0x6b8054] (+1 byte). Trialed: v15 as ternary (165 identical), v15 before v14 (149), hoisted int* sp for the float add + loop init (144, frame 0x10->0x14 so sp spills, no rematerialization), sp for every 0x318 access (73). Evidence: reference 0x438649..0x4386a8 vs object 0x69..0xb4. Code extent is 600 bytes; the row size 608 includes 8 alignment nops at 0x438838."
+blocker = "p2-02 2026-12-21: earlier eax-reuse wall is solved; the only residue is the SetTexture (vtbl+0xf4) call: native loads the device first (mov eax,[0x6b5de0], 5-byte A1 form) then rec+0x50 into edx; ours loads rec+0x50 into eax and the device into ecx (6 bytes): 601 vs 600. Inert: void* this/cast, int return, texture in a local. Worse: device local (612)."
 blocker_delta = 437
 similarity = 96.531791
 
@@ -689934,10 +689934,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_UseSmokeOrUnkendunkEffect.c"
 symbol = "_gm_UseSmokeOrUnkendunkEffect"
 name = "gm_UseSmokeOrUnkendunkEffect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:19+00:00"
 status = "NEAR_MATCHING"
-blocker = "wall: 12-parameter staged packet struct and frame-pointer class; faithful body measured 32/944"
+blocker = "p2-02 2026-12-21: residue is load/store scheduling of the three HE packet header blocks (native loads gm_GameTime before entity+4, hour before slice, entity_id after the tail word). Reordering the C assignments (gt,f8,sl,hr / f8,gt,hr,sl / gt,f8,hr,sl / f8,gt,sl,hr, all with buf[4],f_c,tail,0x36,0x58 order) gave 86.54, 84.23, 86.15, 84.62 against baseline 86.54. rebrew-sr best (store swap) 86.15."
 similarity = 85.76923
 
 ["GOLDTL.0x005dc5e0".verification]
@@ -690116,10 +690116,10 @@ file = "src/Develop/Units/d3/d3_UpdateCameraAtScreenEdges.c"
 symbol = "_d3_UpdateCameraAtScreenEdges"
 name = "d3_UpdateCameraAtScreenEdges"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:28+00:00"
 status = "SIZE_MISMATCH"
-blocker = "codegen wall: register-class inversion and branch scheduling; frame 0x30 reproduced, 155/944"
+blocker = "p2-02 2026-12-21: native cross-jumps the horizontal idx==0 block into the identical vertical idx==0 block (jne +2; jmp) and interleaves the chains (H-1, V head, V0, H0 test, H1, V-1, V1). Current if/else chains keep two copies with different scratch registers (983). switch in both branches: 934 but 76.48; goto center: 926, 84.84; globals instead of idx: identical; reordered bound computations: 67.38. Baseline 88.70."
 similarity = 88.69936
 
 ["GOLDTL.0x0052ae80".verification]
@@ -695504,10 +695504,10 @@ file = "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c"
 symbol = "_d2_RunUnterschlagungDialog"
 name = "d2_RunUnterschlagungDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T12:21:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:16+00:00"
 status = "NEAR_MATCHING"
-blocker = "Inventory row spans MULTIPLE independent functions: 0x5d6c50 ends at ret 0x5d6e9d (frame 0x118 body written here); independent function prologue starts 0x5d6ea0 (sub esp,0x108), further rets at 0x5d6f15 and 0x5d70b0/0x5d70ba before the row extent ends at 0x5d70bb. Kept faithful body for the 0x5d6c50 function only, hence obj 584B vs row size 1131B (62/1131). Lead must split the inventory row before a byte match is possible."
+blocker = "p2-02 2026-12-21: row is now split (590B); only residue is an ebx/ebp swap between p (entity record, native ebp, needs disp8 on [ebp]) and the __ftol result h2 (native ebx): 589 vs 590, 174/183 aligned, mnemonics 100%. Inert: h2 declared before p, register int h2, v reused for the command handle, do/while frame loop. Worse: p assigned directly without q (587). rebrew-sr two passes (default; --reg-wall --nudges --source-fixes): no change."
 blocker_delta = 547
 similarity = 94.535519
 
@@ -699031,9 +699031,9 @@ symbol = "_d2_UpdateBuildingGroundplan"
 name = "d2_UpdateBuildingGroundplan"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:12+00:00"
+updated_at = "2026-12-21T11:19:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 1295 bytes against native 1305; 207 structural and 4 register differences, first at +0x151 (native `jmp 0x504`, ours `jmp 0x4fa`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "p2-02 2026-12-21: 10 bytes short. Native computes the OBJECT_PROTOTYPE kind address in ecx (mov ecx,eax; add ecx,ebp; mov cl,[ecx]) in both component loops where ours folds [eax+ebp] (2x3 bytes), and zeroes esi separately before the interior loop. Inert: lpObjektePROT[id*sizeof(OBJECT_PROTOTYPE)]. Worse: OBJECT_PROTOTYPE* op local (90.95). rebrew-sr two passes: no keeper."
 similarity = 99.019607
 
 ["GOLDTL.0x005279f0".verification]
@@ -700705,10 +700705,10 @@ file = "src/Develop/Units/d3/d3_LoadFastChunk.c"
 symbol = "_d3_LoadFastChunk"
 name = "d3_LoadFastChunk"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:37+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21: native spills the three packed-flag fields to byte locals ([esp+0xfb]/0xfd/0xfe) and rebuilds the flag byte inline in each d3_LoadOrReuseTexture arm after a register-pointer copy loop. Inline per-call expressions reproduce the arm code but grow the frame to 0x10c and keep the fields in al/cl/dl (1423 bytes, 64.72 against 79.02); dedicated src/dst copy pointers are inert."
 similarity = 76.436107
 moved_from = "src/Develop/Units/m_alloc/d3_LoadFastChunk.c"
 
@@ -706601,10 +706601,10 @@ file = "src/Develop/Units/d3/d3_GenerateVertexExpandedMesh.c"
 symbol = "_d3_GenerateVertexExpandedMesh"
 name = "d3_GenerateVertexExpandedMesh"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:31+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "p2-02 2026-12-21: residue is frame-slot assignment: native keeps maxRefsPerVertex with a home at [esp+0x14] (stores 0, then store+reload per update) and repeat at [esp+0x18]; ours homes them at 0x1c/0x24, shifting every slot. rebrew-sr two passes: best traces lower alignment (80.74, 66.49)."
 similarity = 80.05284
 moved_from = "src/Develop/Units/m_alloc/d3_GenerateVertexExpandedMesh.c"
 
@@ -928870,10 +928870,10 @@ file = "src/Develop/Units/d2.v1/OpenMovieWindow.c"
 symbol = "_OpenMovieWindow"
 name = "OpenMovieWindow"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-06T09:04:35+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:19:40+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Inventory extent repaired: row was 1354B (warm part only) with a 127B discoverer-split sibling at 0x41ebca covering the 0x41ebca/0x41ec28 internal cold blocks. Merged 0x41ebca into 0x41e680 (--merge) then resized to the true 1488B span to 0x41ec50 (7-byte alignment tail before 0x41ec50), with the reviewed reason recorded. Body extended from live disassembly: fopen(name,\"rb\")/fclose existence check, WNDCLASSEXA registration of MOVIEWNDCLASS with WndProc 0x41e530 (LoadCursorA/RegisterClassExA, g_14cc5b8 atom), CreateWindowExA arms for flags==0 keyed on the sign of the height byte, then the movie object from fcn_0041f8f0 with the name copied to +0x10, flags to +0x114, +0xc, and the handle counter g_14cc5bc stored at +0x8. Measured SIZE_MISMATCH: object 2008B vs 1488B, 138/1488 compared bytes. Remaining delta: this body covers the entry/window path only; the reference then drives DirectShow-style interface pointers (vtables at +0x34/+0x74/+0x24/+0x88/+0x9c/+0x94/+0x44 over the objects from 0x41f8f0), centre/clip the movie rect for each alignment arm, SetWindowPos/ShowWindow, and only then returns the g_14cc5bc handle; that second half is not yet transcribed, and the window-creation args still need the exact exstyle/style/rect derivation from the disassembly."
+blocker = "p2-02 2026-12-21: native frame 0x36c vs ours 0x368 (one 4-byte local missing) and native holds 0 in esi (xor esi,esi; push esi for zero args, cmp eax,esi) with name in ebx, flags in edi; ours uses immediates with name in ebp. Find the missing local first. rebrew-sr two passes: M95 guard-else 78.15 (+0.08), store swap 78.07; neither kept."
 blocker_delta = 520
 similarity = 78.065241
 
