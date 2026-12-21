@@ -39,6 +39,23 @@ extern char* d2_TradeRouteDefaultName;
 #else
 #define ADDR_102CBC8 0x102cbc8
 #endif
+/* ADDRESS: GOLD 0x004bdaa0 */
+/* ADDRESS: GOLDTL 0x004be340 */
+/* ADDRESS: GOLDDETL 0x004abec0 */
+int rt_CountRoutePoints(char* head)
+{
+	ROUTING_NODE* point = (ROUTING_NODE*) head;
+	int count;
+
+	count = 0;
+	while (point != 0) {
+		point = point->next;
+		count++;
+	}
+	return count;
+}
+
+#if !defined(REBREW_GOLD)
 /* ADDRESS: GOLDTL 0x004bfe00 */
 /* ADDRESS: GOLDDETL 0x004ad980 */
 void d2_RunTradeRouteEditor(char* obj)
@@ -73,8 +90,8 @@ void d2_RunTradeRouteEditor(char* obj)
 	d2_BuildCityScrollMap(town);
 	d2_RouteRadioSlotCount = 0;
 	for (i = 0; i < 8; i++) {
-		*(int*) (0x10058a0 + i * 8) = -1;
-		*(int*) (0x10058a4 + i * 8) = 0;
+		d2_RadioSlots[i].id = -1;
+		d2_RadioSlots[i].b = 0;
 	}
 	if (d2_ActiveRouteListHead == 0) {
 		changed = 1;
@@ -116,7 +133,7 @@ void d2_RunTradeRouteEditor(char* obj)
 				if (d2_RouteRadioGroupId != -1) {
 					v = *(int*) (d2_RouteRadioGroupId * 35 * 4 + ADDR_102CBC8);
 					if (v != -1) {
-						d2_EditRoutePointDialog(*(ROUTING_NODE**) (0x10058a4 + v * 8), (int*) town);
+						d2_EditRoutePointDialog((ROUTING_NODE*) d2_RadioSlots[v].b, (int*) town);
 					}
 				}
 			}
@@ -137,7 +154,7 @@ void d2_RunTradeRouteEditor(char* obj)
 				if (*(int*) (town + 0xdc + i * 0x18) == d2_CurrentElementId) {
 					d2_SelectedRoutePointObj = (char*) *(int*) (town + 0xdc + i * 0x18 + 4);
 					for (j = 0; j < 8; j++) {
-						v = *(int*) (0x10058a4 + j * 8);
+						v = d2_RadioSlots[j].b;
 						if (v != 0 && (v = *(int*) (v + 4)) != -1 &&
 							(int) d2_SelectedRoutePointObj == gm_SearchTable67(v)) {
 							d2_SelectRadioGroup(d2_RouteRadioGroupId, j);
@@ -179,3 +196,4 @@ void d2_RunTradeRouteEditor(char* obj)
 	}
 	rt_FreeRoutePoints((void*) d2_ActiveRouteListHead);
 }
+#endif

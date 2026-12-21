@@ -75793,35 +75793,36 @@ kind = "FUNCTION"
 ["GOLD.0x004bdaa0"]
 size = 19
 updated_by = "rehome"
-updated_at = "2026-12-06T08:58:11+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+updated_at = "2026-12-21T07:04:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "rt_CountRoutePoints"
 symbol = "_rt_CountRoutePoints"
 kind = "FUNCTION"
 status = "EXACT"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
 
 ["GOLD.0x004bdaa0".verification]
-source_hash = "9302fed99b5dacb9618436413cad998a1541b86a37fa6ff9fca95b8074f31719"
+source_hash = "9a92199adeff05176f105bce88df79e4e05f81ed836a2f58410f11ed38fd6497"
 reference_hash = "6977f75d8f1aec9a6c2cc740f3e77d6190e605c044e03bbecd8555587d3b0125"
 reference_size = "19"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
+compiler_hash = "3259762f8cb2e8d03fd6050ea09bff074cee706b069ae76552a5e6337da8cb44"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4bdaa0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "058f5991ec3d9afdb3f0edcbfa4d78a16b8528de1dc59de0f1c3bcaa06740ca9"
+input_hash = "d88843c73663487d0dfe8ba7f397979aa285efe4fadae38a0567044595f134c7"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:56:29+00:00"
+writer = "test"
+measured_at = "2026-12-21T07:05:58+00:00"
 
 [["GOLD.0x004bdaa0".binding_history]]
 action = "retire"
@@ -227003,34 +227004,35 @@ measured_at = "2026-12-12T00:55:25+00:00"
 size = 19
 status = "EXACT"
 updated_by = "rehome"
-updated_at = "2026-12-06T08:59:09+00:00"
-file = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+updated_at = "2026-12-21T07:04:41+00:00"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_rt_CountRoutePoints"
 kind = "FUNCTION"
 name = "rt_CountRoutePoints"
 similarity = 100.0
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
 
 ["GOLDTL.0x004be340".verification]
-source_hash = "9302fed99b5dacb9618436413cad998a1541b86a37fa6ff9fca95b8074f31719"
+source_hash = "9a92199adeff05176f105bce88df79e4e05f81ed836a2f58410f11ed38fd6497"
 reference_hash = "6977f75d8f1aec9a6c2cc740f3e77d6190e605c044e03bbecd8555587d3b0125"
 reference_size = "19"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4be340"
 context_hash = ""
 defines = "(none)"
-input_hash = "8a40a812cd16eeabe721fac45f526551ac57f37351d2e1c7c899ba9fe0fc8532"
+input_hash = "8a8cfb03f0bf21a57dca964e292d33d276596b6f03728df9e7e9e0e62ee99be9"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:55:25+00:00"
+writer = "test"
+measured_at = "2026-12-21T07:05:54+00:00"
 
 ["GOLDTL.0x004be360"]
 size = 30
@@ -689707,33 +689709,32 @@ file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 symbol = "_d2_RunTradeRouteEditor"
 name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
-updated_by = "blocker"
-updated_at = "2026-12-21T04:58:45+00:00"
-status = "NEAR_MATCHING"
-blocker = "NEAR 998/1088, aligned 316/324. Only residue is the tail: native keeps d2_ActiveRouteListHead in edx across the rt_CountRoutePoints (0x4be340) call and pops esi/edi before the jle. A diagnostic compile with rt_CountRoutePoints defined earlier in this file gives RELOC 1088/1088: MSVC6 uses the known register kill set of an earlier function in the same TU. Fix needs the TU merge (rt_CountRoutePoints.c into this file, or both into the original routing TU), outside this file."
-similarity = 97.530864
+updated_by = "test"
+updated_at = "2026-12-21T07:05:54+00:00"
+status = "RELOC"
+similarity = 100.0
 
 ["GOLDTL.0x004bfe00".verification]
-source_hash = "64df050fbb2042823f560b1678d4e83e13e90273c4895af630b45990ba150a1b"
+source_hash = "9a92199adeff05176f105bce88df79e4e05f81ed836a2f58410f11ed38fd6497"
 reference_hash = "66935ea093559f66979e3888f0ad0d3515e2f4001a260c249e0efdf99fe4a02d"
 reference_size = "1088"
 headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4bfe00"
 context_hash = ""
 defines = "(none)"
-input_hash = "278f678ca747702574e471c143e8cf435dec16f09d02172b3490e5c7031a4356"
-aligned_pairs = 316
+input_hash = "6f5cc73f5e2fca5452b99d2e62dfb8c3d7de49e5bc52ad310606bba46d64408b"
+aligned_pairs = 324
 target_instructions = 324
 candidate_instructions = 324
-hunks = 7
-similarity = 97.530864
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-21T06:18:17+00:00"
+measured_at = "2026-12-21T07:05:54+00:00"
 
 [["GOLDTL.0x004bfe00".status_history]]
 old_status = "STUB"
@@ -689745,6 +689746,12 @@ updated_by = "test"
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-21T04:58:05.750308+00:00"
+updated_by = "test"
+
+[["GOLDTL.0x004bfe00".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T07:05:54.746165+00:00"
 updated_by = "test"
 ["GOLDTL.0x0043ad20"]
 size = 1089
@@ -1051292,7 +1051299,7 @@ writer = "verify"
 status = "RELOC"
 measured_at = "2026-12-12T00:57:38+00:00"
 ["GOLDDETL.0x004abec0"]
-file = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
+file = "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c"
 name = "rt_CountRoutePoints"
 kind = "FUNCTION"
 symbol = "_rt_CountRoutePoints"
@@ -1051300,29 +1051307,30 @@ size = 19
 status = "EXACT"
 similarity = 100.0
 updated_by = "rehome"
-updated_at = "2026-12-06T08:59:57+00:00"
+updated_at = "2026-12-21T07:04:41+00:00"
+moved_from = "src/Develop/DieGildeAddOn/game/rt_CountRoutePoints.c"
 
 ["GOLDDETL.0x004abec0".verification]
-source_hash = "9302fed99b5dacb9618436413cad998a1541b86a37fa6ff9fca95b8074f31719"
+source_hash = "9a92199adeff05176f105bce88df79e4e05f81ed836a2f58410f11ed38fd6497"
 reference_hash = "6977f75d8f1aec9a6c2cc740f3e77d6190e605c044e03bbecd8555587d3b0125"
 reference_size = "19"
-headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4abec0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "961b54a2cee4929ed1703a8650df383d8433307fc24111ce309508cc78bedc8d"
+input_hash = "ad04e828d234ae43516a8cf22c00896c6fa1f2f3d431bbb6a635ce1acba601a3"
 aligned_pairs = 9
 target_instructions = 9
 candidate_instructions = 9
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "EXACT"
-measured_at = "2026-12-12T00:57:38+00:00"
+writer = "test"
+measured_at = "2026-12-21T07:06:01+00:00"
 ["GOLDDETL.0x00427d40"]
 file = "src/Develop/Units/m_alloc/tb_IsCallbackPaused.c"
 name = "tb_IsCallbackPaused"
@@ -1071327,38 +1071335,43 @@ name = "d2_RunTradeRouteEditor"
 kind = "FUNCTION"
 symbol = "_d2_RunTradeRouteEditor"
 size = 1088
-status = "NEAR_MATCHING"
-similarity = 97.530864
-updated_by = "blocker"
-updated_at = "2026-12-21T04:58:53+00:00"
-blocker = "NEAR 982/1088. Same tail residue as GoldTL 0x4bfe00: edx held across rt_CountRoutePoints needs that function in the same TU (diagnostic compile reaches RELOC on GoldTL)."
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-21T07:06:01+00:00"
 
 ["GOLDDETL.0x004ad980".verification]
-source_hash = "64df050fbb2042823f560b1678d4e83e13e90273c4895af630b45990ba150a1b"
+source_hash = "9a92199adeff05176f105bce88df79e4e05f81ed836a2f58410f11ed38fd6497"
 reference_hash = "e761d4bff5916d91cbe7e1285f87c0468cdd83960011b522c7810f3ff59276b6"
 reference_size = "1088"
 headers_hash = "e4ba372cd6ea3a35f85411398d602744aa3b370a300ff79d5f378c138219cbf9"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+compiler_hash = "898e3d6227e9ac3aa7130c32473cede467847fe3fe52fb2ea9ad6959e294c22e"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4ad980"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6235d9e9ed610329f17d3ee001500a9b86df7fb5f017d7d4b6fe62ac6bc7ae92"
-aligned_pairs = 316
+input_hash = "97c78641d3aa2d2e401eb43961db500f0252d06fcadda09cc072e6f44b3e0af8"
+aligned_pairs = 324
 target_instructions = 324
 candidate_instructions = 324
-hunks = 7
-similarity = 97.530864
-status = "NEAR_MATCHING"
+hunks = 0
+similarity = 100.0
+status = "RELOC"
 writer = "test"
-measured_at = "2026-12-21T06:18:21+00:00"
+measured_at = "2026-12-21T07:06:01+00:00"
 
 [["GOLDDETL.0x004ad980".status_history]]
 old_status = "SIZE_MISMATCH"
 new_status = "NEAR_MATCHING"
 changed_at = "2026-12-21T04:58:12.810353+00:00"
+updated_by = "test"
+
+[["GOLDDETL.0x004ad980".status_history]]
+old_status = "NEAR_MATCHING"
+new_status = "RELOC"
+changed_at = "2026-12-21T07:06:01.404215+00:00"
 updated_by = "test"
 ["GOLDDETL.0x005b84b0"]
 file = "src/Develop/Units/d2.v1/d2_RunUnterschlagungDialog.c"
