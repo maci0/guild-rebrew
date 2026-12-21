@@ -708072,11 +708072,11 @@ file = "src/Develop/Units/d3/d3_RenderProjectedShadow.c"
 symbol = "_d3_RenderProjectedShadow"
 name = "d3_RenderProjectedShadow"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:45:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Partial reconstruction kept (no STUB): SIZE_MISMATCH 4/2324, obj 142. Recovered: the 12-argument unpack (arg5 -> dst[7..9] from arg5[0..2], arg8 -> dst), the dst+0x98 branch, fcn_00455350(a1,a1+0x4c,&box), the 0x662a98/0x662db8 box shrink math into the dst edge slots, and the early fcn_00455350 path. Remaining: everything from 0x458394 (the second transform branch with 0x1040600 matrices, the fcn_0064d228 group, the vertex/index loops with fixed-point 0x6629c8/0x662db0 constants) to the tail at 0x458c..; the function is a render/skinning path with 12+ args."
-blocker_delta = 2320
+blocker = "2303/2324 B, 947 positional. Native keeps rec[0x1a] in ebx from the bounds test (spilled to esp+0x20) and reuses it for the z clamp, spills the clamped z, and copies the min/max z with fld/fstp where ours uses mov; its frame has 0xc more bytes below d (early transform output esp+0x30 vs 0x24). Separate z0 local: identical; cached zr local: 2289 B, sim 80.5; ternary min/max: identical or 72.3; reusing point for the transform (p2-11): 2293 B, 76.9."
+blocker_delta = 21
 similarity = 88.212927
 
 ["GOLDTL.0x004582d0".verification]
