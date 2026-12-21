@@ -920443,32 +920443,33 @@ file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamAI.c"
 symbol = "_cut_UpdateCombatTeamAI"
 name = "cut_UpdateCombatTeamAI"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-26T20:47:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:02:11+00:00"
 status = "SIZE_MISMATCH"
-similarity = 88.161209
+similarity = 88.383838
+blocker = "SIZE 420/597 (obj 592), aligned 175/198, void return now matches native. Residue is block layout only: native tests status>=0x14 (jge) then rand>0x1e (ja) and places the cut_FindCombatTarget branch first, with its je to the loop latch long (0f84); every C form tried (&&/|| either branch first, !(a&&b), nested ifs with continue, no-continue merged send) compiles escape-branch first, 5 bytes shorter. Native also reuses the ctx param slot for map_x (ctx lives in ebp)."
 
 ["GOLDTL.0x004d7fa0".verification]
-source_hash = "5df2222e1c249f81f91136906e62ccfcf9001cb0875720958d3847ac416248ae"
+source_hash = "d8656f5e66b322285e9fef00964dcf85a97c3d36db560f80cb7dde7c8cade635"
 reference_hash = "63b2a9ba3832855901768441da3a0fd6c687ab9ef8c3c3202fa2db8974d9d8c0"
 reference_size = "597"
 headers_hash = "2a0100ea6e15fa92751ea77f78da318ed45bbe24a30d5314c35cb616cfb0d636"
-compiler_hash = "60f9e79a24f411aec58f81582edf96c920622ee297e54ad3f0ebd3cf2044c022"
+compiler_hash = "e771b384f83d90811f5add246a57092b031bcb98f9b5d0828555ee326bb9941b"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4d7fa0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8cea91ab5836a2c559d4e1a2716af19794a7c21ee27f6ab37433508fa9f0e2d2"
+input_hash = "852b561879c9fda3cc0157973b9881057e98c01310786c932fd3c6988155394e"
 aligned_pairs = 175
 target_instructions = 198
-candidate_instructions = 199
-hunks = 9
-similarity = 88.161209
+candidate_instructions = 198
+hunks = 7
+similarity = 88.383838
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T14:18:25+00:00"
+measured_at = "2026-12-21T05:02:04+00:00"
 
 [["GOLDTL.0x004d7fa0".status_history]]
 old_status = "STUB"

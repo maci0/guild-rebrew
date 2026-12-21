@@ -19,7 +19,7 @@ int __ftol(void);
 void* memcpy(void* dst, const void* src, unsigned int n);
 
 /* ADDRESS: GOLDTL 0x004d7fa0 */
-int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
+void cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 {
 	int level;
 	int countC0;
@@ -41,7 +41,7 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 
 	level = cut_DuelTurnCounter;
 	if (level < 1) {
-		return level;
+		return;
 	}
 	list = cut_ActiveBattleContext;
 	if (teamPtr == (int) cut_CombatDefenderEntity) {
@@ -87,12 +87,12 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			i++;
 		}
 		if (found == 0) {
-			return 0;
+			return;
 		}
 		slotPtr = gm_FindOrCreateEntitySlot(ctx, found);
 		slotPtr->f_0 = ((ENTITY_SLOT*) found)->entity_id.s32;
 		slotPtr->f_4 = 5;
-		return (int) slotPtr;
+		return;
 	}
 	for (i = 0; i < 0x10; i++) {
 		entityId = *(int*) (base + i * 4);
@@ -132,5 +132,4 @@ int cut_UpdateCombatTeamAI(int ctx, int teamPtr)
 			cm_SendUpdateCutsceneEntitySlot(*(int*) (ctx + 0x10), tmp);
 		}
 	}
-	return 0;
 }
