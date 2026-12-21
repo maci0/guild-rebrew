@@ -929076,29 +929076,29 @@ updated_at = "2026-12-01T03:53:11+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Measured SIZE_MISMATCH: reference 2040 B, object 1820 B (-220), 148/2040 bytes equal (baseline 127/1542). Body rebuilt to the native shape: one uvs/depth copy loop with the max/min depth search, neighbour table 0x662c7c (stride 8, 3 entries) for the split, split delta 0.875*plane[0]/plane[2], ternary uv clamp min(hi, max(x,0.0f)), else-if depth clamp 1.0/254.0, char result. Remaining windows, largest first: (1) prologue/register assignment: reference saves ebx/ebp/esi then loads arg0 from [esp+0x68]; the body loads arg0 into eax before the pushes and keeps mesh in edi, so every register operand and the 0x58 frame map differ (first divergence at offset 3); (2) uv clamp codegen: reference keeps hi in an x87 register and compares st0 vs st1 (fld/fld st(1)/fcompp, 27 insns per component), the body compares hi against memory (fcom/fcomp, 16 insns), so the clamp-only path is 71 instructions short; (3) 0x451d70 test: fabs(plane[1]) < 0.05 with the area block as the else arm matches, but the flag store/cmp order still differs; (4) 0x456080 argument evaluation order differs (arity and order match). Extent 2040 not exceeded."
 blocker_delta = 220
-similarity = 68.820678
+similarity = 94.542536
 
 ["GOLDTL.0x0045a9d0".verification]
-source_hash = "30d9ad3749a9a8e560cece509373bf47fa6ee9ecd4f884f4b86db47918f54151"
+source_hash = "f98c86c28afea55d1e3df8d2e74ef8365cab6fb0fbe4ea484d693b333719f00d"
 reference_hash = "5e1a26af9442969988e0fbfb46a17d89cd545012c8be22b35e50ad146cac7313"
 reference_size = "2040"
-headers_hash = "d632a781940a569bc3eed9da756824b94de8b356d5e74212c68ec33bd6f9288a"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "dfe15ccb4243cd30387dd5e7d13bffeea3ceccd5a4b5d3032f9f03a53a9a2195"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45a9d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "b35f3b106debd9bb0dd014bb5da59322801679b7eb305885171baa44e58d24e6"
-aligned_pairs = 426
+input_hash = "ea11a88279b3b4dc8f93f93dc1c77f20b6e9e10b691185b638fdcc589106adfc"
+aligned_pairs = 589
 target_instructions = 624
-candidate_instructions = 614
-hunks = 93
-similarity = 68.820678
-writer = "verify"
+candidate_instructions = 622
+hunks = 21
+similarity = 94.542536
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:16+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:08:41+00:00"
 
 [["GOLDTL.0x0045a9d0".status_history]]
 old_status = "STUB"
@@ -1115082,31 +1115082,31 @@ kind = "FUNCTION"
 symbol = "_d3sm_DrawMeshTriangles"
 size = 2040
 status = "SIZE_MISMATCH"
-similarity = 68.820678
+similarity = 94.542536
 updated_by = "rehome"
 updated_at = "2026-12-01T03:53:11+00:00"
 
 ["GOLDDETL.0x0044fa90".verification]
-source_hash = "30d9ad3749a9a8e560cece509373bf47fa6ee9ecd4f884f4b86db47918f54151"
+source_hash = "f98c86c28afea55d1e3df8d2e74ef8365cab6fb0fbe4ea484d693b333719f00d"
 reference_hash = "6fd27804404033d72bfc3e2227d58e219de685bb7a9565cf5aff8234dd52ded5"
 reference_size = "2040"
-headers_hash = "d632a781940a569bc3eed9da756824b94de8b356d5e74212c68ec33bd6f9288a"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "dfe15ccb4243cd30387dd5e7d13bffeea3ceccd5a4b5d3032f9f03a53a9a2195"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x44fa90"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "2a5645ef0e4ff2be70d2d7e1ca6d40b1cd3667b88513ce443dc0cc58dde8b984"
-aligned_pairs = 426
+input_hash = "816b428ab3c1de8840e79d596ba223b03b8d72b61b0af8ebe62ed6904f1ae9cf"
+aligned_pairs = 589
 target_instructions = 624
-candidate_instructions = 614
-hunks = 93
-similarity = 68.820678
-writer = "verify"
+candidate_instructions = 622
+hunks = 21
+similarity = 94.542536
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:25+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:08:44+00:00"
 
 ["GOLDDETL.0x00416950"]
 file = "src/Develop/Units/d3/d3snd_InitSources.c"
