@@ -352,7 +352,7 @@ after:
 		if (ai_ProductionGoodsPlans[i].flags & 4) {
 			continue;
 		}
-		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0] < ai_ProductionGoodsPlans[i].min_1) {
+		if (ai_ProductionGoodsPlans[i].min_1 > (int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[0]) {
 			continue;
 		}
 		if ((int) ((OBJECT_INSTANCE*) craft_slot)->f_1c.u8[1] < ai_ProductionGoodsPlans[i].min_2) {

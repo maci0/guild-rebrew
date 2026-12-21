@@ -640795,10 +640795,10 @@ name = "d3_BuildTerrainTileMeshes"
 file = "src/Develop/Units/d3/d3_BuildTerrainTileMeshes.c"
 symbol = "_d3_BuildTerrainTileMeshes"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:59:10+00:00"
 status = "SIZE_MISMATCH"
-blocker = "register live range around the inline assembly fills, with geometry and aggregate sizes cleared. Region base (x + y*8)*500, record 13*i*4, the 0xa0 base, 0xbc material, 0x34 stride, 8 materials, the H*H and (H+1)*(H+1)*4 lengths and the 0x802c and 0x8030 offsets all reproduce native's displacements exactly, so the layout is right. The first mismatch is offset 11 where native does push edi and this build does xor ebx,ebx: native carries no function-wide zero register and remakes it per block, while this build hoists xor ebx,ebx and xor edx,edx into the prologue. That home costs 52 bytes in the f2 to f3 region, where six frees store mov [edi+X],ebx in three bytes instead of reloading r and storing an immediate zero in eleven, and the inline assembly has no clobber list, so values live across the five fill blocks are homed. The 32 bytes across sixteen x87 sites come from an fxch before fadd st(0),st(0) that C cannot avoid: every shape removing it moves the frame to 0x64 and breaks the prologue, and reversing the float association is not the lever since both spellings round to the same form"
+blocker = "5542/5419 bytes. Native first material pass uses different row-address and zero-register lifetimes. Explicit row pointers gave 5566 bytes and fewer matches. Earlier inline-fill and x87 findings remain applicable."
 blocker_delta = 411
 similarity = 41.480675
 moved_from = "src/Develop/Units/m_alloc/d3_BuildTerrainTileMeshes.c"
@@ -703424,10 +703424,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_FireCannonVolley.c"
 symbol = "_ai_FireCannonVolley"
 name = "ai_FireCannonVolley"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:56:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1598/1629 bytes, 513 positional matches. Two-shot x87 paths diverge at the Y/Z product spills. Explicit temporary products and field copies gave 1581 bytes and fewer matches in all four editions."
 similarity = 80.138568
 
 ["GOLDTL.0x004a6550".verification]
@@ -704018,10 +704018,10 @@ file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_LoadBmpBuffer"
 name = "vfs_LoadBmpBuffer"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:55:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:56:57+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1584/1718 bytes, 218 positional matches. Native frame is 0x360, ours 0x354, with divergent register roles and failure epilogue placement. Splitting failed-open from the close-and-return path gave 1589 bytes and 109 matches."
 similarity = 59.420289
 
 ["GOLDTL.0x00401650".verification]
@@ -704843,10 +704843,10 @@ file = "src/Develop/Units/d3/d3_UpdateFloorLighting.c"
 symbol = "_d3_UpdateFloorLighting"
 name = "d3_UpdateFloorLighting"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:57:14+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1744/1814 bytes. Native saves EDI after the guard and reloads the light mask by ESI displacement. Giving the mask pointer a named local left the byte and instruction counts unchanged."
 similarity = 38.634321
 
 ["GOLDTL.0x0043ef20".verification]
@@ -708065,10 +708065,10 @@ file = "src/Develop/Units/d3/d3_RenderProjectedShadow.c"
 symbol = "_d3_RenderProjectedShadow"
 name = "d3_RenderProjectedShadow"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:57:38+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Partial reconstruction kept (no STUB): SIZE_MISMATCH 4/2324, obj 142. Recovered: the 12-argument unpack (arg5 -> dst[7..9] from arg5[0..2], arg8 -> dst), the dst+0x98 branch, fcn_00455350(a1,a1+0x4c,&box), the 0x662a98/0x662db8 box shrink math into the dst edge slots, and the early fcn_00455350 path. Remaining: everything from 0x458394 (the second transform branch with 0x1040600 matrices, the fcn_0064d228 group, the vertex/index loops with fixed-point 0x6629c8/0x662db0 constants) to the tail at 0x458c..; the function is a render/skinning path with 12+ args."
+blocker = "2303/2324 bytes, 947 positional matches. Early transform destination is native ESP+0x30 versus ours ESP+0x24. Reusing the later point vector shrank to 2293 bytes and reduced alignment to 76.86%."
 blocker_delta = 2320
 similarity = 88.212927
 
@@ -708423,10 +708423,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
 symbol = "_ai_UpdateMeisterBuilding"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:56:14+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:57:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2394/2372 bytes. Native passes immediate zero in the first entity query, while ours carries EBP through the guard. Merging the production-flag store before the success branch kept the size and lowered alignment."
 similarity = 84.726224
 
 ["GOLDTL.0x0047e270".verification]
@@ -709716,10 +709716,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_RunWorkshopMaster.c"
 symbol = "_ai_RunWorkshopMaster"
 name = "ai_RunWorkshopMaster"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:58:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Repaired against the reference disassembly: seven defects proven and fixed. Five globals were declared as pointers but the reference addresses them as absolute arrays (g_7f4ca0, g_100d0c0, g_100b0c4, g_100b0e8, g_100dc40), so every access dropped a pointer load. can_start re-reads type_entry(p->id) at the stock compare instead of reusing the cached type. The loop guard compares the entry limit against the type limit as limit >= type_limit. The count cache was removed because the reference reloads 0x100b0ac at all 11 loop bounds. The snapshot destination index is (g_100dc40[s] + s*4)*0x40. The slot scan bound is 0x300*0x21c, not 0x600*0x21c. The slot+8 guard is an unsigned <= 0 test (jbe). Object 2445B vs 2694B, 328/2694 same-offset, frame 0x198 vs 0x1ac. Remaining 249B: the reference keeps the entity argument in ebx and this build keeps it in ebp, so the counters and the zero constant land in different registers, and the reference spills n/built to the stack where this build keeps them in registers. The reference also zero-initialises four extra frame slots before the plan loop."
+blocker = "2523/2694 bytes, 444 positional matches. Initial EBX master pointer and 0x1ac frame now agree. Jumping directly from timed production success to after_start left counts unchanged. Remaining body and branch layout still diverge."
 blocker_delta = 206
 similarity = 69.050715
 
@@ -710347,25 +710347,25 @@ file = "src/Develop/DieGildeAddOn/game/ai_RunResourceMaster.c"
 symbol = "_ai_RunResourceMaster"
 name = "ai_RunResourceMaster"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:58:05+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "3204/3193 bytes, 878 positional matches. Reversed the craft-slot threshold comparison to recover one matching byte in each client. The master argument and first query result still occupy different registers. Removing register qualifiers left counts unchanged."
 similarity = 83.780991
 
 ["GOLDTL.0x0047f6b0".verification]
-source_hash = "c9c1cab8a0b9c919ebe062b51085807c8490048e801373bb409f8b3b7736c665"
+source_hash = "91e698492c1de203265ae8573fb82a9cf144dfe5a02cbb2cad25d0210d44b802"
 reference_hash = "8ae8ad356be3370ef8ad988fb675bde45c439127826ec3e2b6b8d9b7112662c3"
 reference_size = "3193"
-headers_hash = "90024790d566e24f53153394f85f011f06b94455eb67935456afb0402fc97b2c"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "750ed6e5cc18b77c5a1ec374acc3c7e3f973655aa2dca943285e367f13c2c30e"
+compiler_hash = "fe4e42e1246412b49346c10efd8a131f146c56fdcf314e9636dac640f6e6a5a3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47f6b0"
 context_hash = ""
 defines = "(none)"
-input_hash = "993a6c0e1191a1f36107712712c8eba6006685ed20180ed86185a0997e86f3b0"
+input_hash = "fabe6b897b9fe755080c075422dd178f1cd0387c78176b5e588baba834bf3ee7"
 aligned_pairs = 811
 target_instructions = 966
 candidate_instructions = 970
@@ -710373,7 +710373,7 @@ hunks = 106
 similarity = 83.780991
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T07:17:15+00:00"
+measured_at = "2026-12-21T10:58:26+00:00"
 
 [["GOLDTL.0x0047f6b0".status_history]]
 old_status = "STUB"
@@ -711035,10 +711035,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunCourtship.c"
 symbol = "_he_RunCourtship"
 name = "he_RunCourtship"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:58:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "3376/3480 bytes. Native shares the format/post tail in the earlier error arm. Combining both error arms with a ternary for the format ID shrank to 3328 bytes and lowered alignment to 76.80%."
 similarity = 82.765151
 
 ["GOLDTL.0x0054ca10".verification]
@@ -711879,10 +711879,10 @@ file = "src/Develop/Units/d3/PrepareFloorWater.c"
 symbol = "_PrepareFloorWater"
 name = "PrepareFloorWater"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T10:58:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "4322/4544 bytes. Native uses an integer texture slot and a stride-0x40 name cursor in the initial search. Spelling that cursor explicitly gave 4330 bytes but reduced positional matches from 246 to 209."
 similarity = 39.856957
 moved_from = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
 
@@ -898195,18 +898195,18 @@ status = "SIZE_MISMATCH"
 similarity = 83.660806
 
 ["GOLD.0x004801e0".verification]
-source_hash = "c9c1cab8a0b9c919ebe062b51085807c8490048e801373bb409f8b3b7736c665"
+source_hash = "91e698492c1de203265ae8573fb82a9cf144dfe5a02cbb2cad25d0210d44b802"
 reference_hash = "bbfc57228b9d49b9c7f19340d0e899389ac4a62b263d419abca5a4e33f845136"
 reference_size = "3190"
-headers_hash = "90024790d566e24f53153394f85f011f06b94455eb67935456afb0402fc97b2c"
-compiler_hash = "71e30c47aaf7019bf6831d4ca7de4a57ecdc57219afd3f8d6ca183a2b916dfe8"
+headers_hash = "750ed6e5cc18b77c5a1ec374acc3c7e3f973655aa2dca943285e367f13c2c30e"
+compiler_hash = "53698a52b4b6c98c00f07698b389068200fda7a0968c3d0f9b76f73d1187e400"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4801e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "fcf6e6e2d2a5f924c9bbe309ce9c6fa65660cd1071d11227797142bc29c0efb9"
+input_hash = "2a7604d92f3dc5c8af1ff5f3cf358b7791e0df41c2cdaf66ae33c6971452d159"
 aligned_pairs = 809
 target_instructions = 965
 candidate_instructions = 969
@@ -898214,7 +898214,7 @@ hunks = 107
 similarity = 83.660806
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T07:17:19+00:00"
+measured_at = "2026-12-21T10:58:59+00:00"
 
 [["GOLD.0x004801e0".binding_history]]
 action = "retire"
@@ -905779,9 +905779,9 @@ name = "cut_RunProzess"
 symbol = "_cut_RunProzess"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:43:33+00:00"
+updated_at = "2026-12-21T10:57:25+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1710/8798 obj 8776 sim 91.08 aligned 2129. Nested i-clamp (short jge) + hnd[7] before hnd[6]. Missing early [esp+0x1c]/[esp+0x2c] zeros (p3c/p48; DSE). Cold i=4 in RandMod music gap. Climb 2974 false (frame 0x75c, sim 77.7) reverted."
+blocker = "SIZE_MISMATCH 1710/8798, object 8776, alignment 91.08%. Native houses the cold i=4 clamp arm between the music paths. Ternary music selection gave 8775 bytes and 1610 matches. Missing early ESP+0x1c/0x2c zero stores remain. Prior climb reduced alignment and was reverted."
 similarity = 91.080213
 
 ["GOLDTL.0x004dcf50".verification]
@@ -990554,18 +990554,18 @@ updated_by = "verify"
 updated_at = "2026-11-28T15:52:55+00:00"
 
 ["GOLDDETL.0x0046e660".verification]
-source_hash = "c9c1cab8a0b9c919ebe062b51085807c8490048e801373bb409f8b3b7736c665"
+source_hash = "91e698492c1de203265ae8573fb82a9cf144dfe5a02cbb2cad25d0210d44b802"
 reference_hash = "13ac5b0c41500db17483ed11579007097e2bcce2e79a5e8b5966b8e9cacd85ef"
 reference_size = "3193"
-headers_hash = "90024790d566e24f53153394f85f011f06b94455eb67935456afb0402fc97b2c"
-compiler_hash = "c72befd35aa255932319bf43a40c60a1b1ef6e531fdbc1ed1e755b8ebf303d31"
+headers_hash = "750ed6e5cc18b77c5a1ec374acc3c7e3f973655aa2dca943285e367f13c2c30e"
+compiler_hash = "fe4e42e1246412b49346c10efd8a131f146c56fdcf314e9636dac640f6e6a5a3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x46e660"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0a3c1b71898cf188787f4c62031ba08f9ac1da43961536ee4581026862e1bb43"
+input_hash = "4869148f1b12bc2cfdaf266f569cf6b1a3d184458a567377ca4d39e1cb0ac2fc"
 aligned_pairs = 811
 target_instructions = 966
 candidate_instructions = 970
@@ -990573,7 +990573,7 @@ hunks = 106
 similarity = 83.780991
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T07:17:22+00:00"
+measured_at = "2026-12-21T10:59:31+00:00"
 
 ["GOLDDETL.0x00487f00"]
 file = "src/Develop/DieGildeAddOn/game/ai_RunSabotieren.c"
@@ -1191519,26 +1191519,26 @@ updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x004801f0".verification]
-source_hash = "c2417de2dfd3b134aa64d99a67a182f6e46ea9edc54983086a8b1d5d556c1cbf"
+source_hash = "91e698492c1de203265ae8573fb82a9cf144dfe5a02cbb2cad25d0210d44b802"
 reference_hash = "7ea05374d494f4c09b0eec265806b6f2bf87df47ca98971e11ab1e696c0a8f69"
 reference_size = "3190"
-headers_hash = "90024790d566e24f53153394f85f011f06b94455eb67935456afb0402fc97b2c"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "750ed6e5cc18b77c5a1ec374acc3c7e3f973655aa2dca943285e367f13c2c30e"
+compiler_hash = "53698a52b4b6c98c00f07698b389068200fda7a0968c3d0f9b76f73d1187e400"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4801f0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "c887a7491b66fc8c10cafeba23f398410a3fbc799888948022bedd6a1d7c743d"
+input_hash = "a0417273b8e673381534ea9c012f9e61f35aade6858ffdbb14f0f2313714e102"
 aligned_pairs = 809
 target_instructions = 965
 candidate_instructions = 969
 hunks = 107
 similarity = 83.660806
-writer = "verify"
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:59:18+00:00"
 
 ["GOLDDE.0x00499a90"]
 file = "src/Develop/DieGildeAddOn/game/ai_RunSabotieren.c"
