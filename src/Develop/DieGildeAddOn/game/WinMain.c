@@ -217,18 +217,7 @@ int WINAPI WinMain(void* instance, void* previous, char* command, int show)
 	}
 
 	GetModuleFileNameA(*(HMODULE*) main_AppInstance, (char*) ADDR_7E22C0, 0x104);
-#if defined(REBREW_GOLD)
-	n = 0;
-	do {
-		((char*) ADDR_7E2080)[n] = ((char*) ADDR_7E22C0)[n];
-	} while (((char*) ADDR_7E22C0)[n++] != 0);
-#else
-	n = 0;
-	do {
-		((char*) ADDR_7E2080)[n] = ((char*) ADDR_7E22C0)[n];
-	} while (((char*) ADDR_7E22C0)[n++] != 0);
-	((char*) ADDR_7E2080)[n - 1] = 0;
-#endif
+	strcpy(main_IniDirPath, io_GameIniPath);
 	p = strrchr((char*) ADDR_7E2080, 0x5c);
 	*p = 0;
 	p = strrchr((char*) ADDR_7E22C0, 0x5c) + 1;

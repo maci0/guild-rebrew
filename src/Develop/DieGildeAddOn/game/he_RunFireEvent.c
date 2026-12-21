@@ -42,6 +42,9 @@ void he_RunFireEvent(char* a0)
 	float p1[4];
 	float p2[4];
 	float d;
+	float dx;
+	float dy;
+	float dz;
 	char m[0xf8];
 	char* rec;
 	BUILDING_RECORD* cand;
@@ -75,10 +78,10 @@ void he_RunFireEvent(char* a0)
 			}
 			d3_TransformPoint((char*) *(int*) (rec + 0x61), (char*) (*(int*) (rec + 0x61) + 0x4c), p1);
 			d3_TransformPoint((char*) cand->scene_object.s32, (char*) (cand->scene_object.s32 + 0x4c), p2);
-			d = sqrt(
-				(p1[2] - p2[2]) * (p1[2] - p2[2]) + (p1[1] - p2[1]) * (p1[1] - p2[1]) +
-				(p1[0] - p2[0]) * (p1[0] - p2[0])
-			);
+			dx = p1[0] - p2[0];
+			dy = p1[1] - p2[1];
+			dz = p1[2] - p2[2];
+			d = sqrt(dz * dz + dy * dy + dx * dx);
 			if (d < best) {
 				best = d;
 				found = cand;

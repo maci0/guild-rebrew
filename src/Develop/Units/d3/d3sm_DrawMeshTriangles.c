@@ -64,7 +64,7 @@ typedef struct {
 	int f24;   /* +0x24 */
 	int f28;   /* +0x28 */
 	char pad2c[0x30 - 0x2c];
-	unsigned char flags; /* +0x30 */
+	char flags; /* +0x30 */
 } D3SM_VIEWPORT_CTX;
 
 /* clang-format off */
