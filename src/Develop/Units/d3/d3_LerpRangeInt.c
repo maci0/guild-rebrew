@@ -31,10 +31,10 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 
 	idx = 0;
 	used = 0x100 - (unsigned int) entry[0xc1];
-	if (used != 0) {
+	if (0 < (unsigned) used) {
 		rgb = (unsigned char*) entry + 5;
 		while (idx < used) {
-			if (rgb[-1] == r && rgb[0] == g && b == rgb[1]) {
+			if (rgb[-1] == r && rgb[0] == g && rgb[1] == b) {
 				break;
 			}
 			idx++;
@@ -47,8 +47,8 @@ unsigned char d3_AddPaletteColor(unsigned char r, unsigned char g, unsigned char
 		((unsigned char*) entry)[idx * 3 + 5] = g;
 		((unsigned char*) entry)[idx * 3 + 4] = r;
 		((unsigned char*) entry)[idx * 3 + 6] = b;
-		blueValue = b;
 		greenValue = g;
+		blueValue = b;
 		redValue = r;
 		for (level = 0; level < 0x3f; level++) {
 			lut[level * 0x100] = d3_PackSurfaceRgb(

@@ -42329,3 +42329,5 @@ The maintainer asked to fix the open problems from release 1.57.0 and cut a rele
 - 2026-12-22. Merged origin/main (Wave 106 Batches 4 and 5, Wave 107 Batches 1 and 3) after sweep round 3; no file changed on both sides. Re-recorded the GOLD and GOLDDE assembly evidence of `d3_SelectSceneContext` after Wave 106 Batch 4 (`80aaeb99f`) changed C statements in the file (lint W020/W031); no `__asm` instruction changed. Decision owner: user ("merge them cleanly"). Verification: lint 0 errors and 0 warnings on all six targets.
 
 - 2026-12-22. Refreshed reconstruction graphs from current project metadata for the push hook. Reason: keep published statistics current. Decision owner: maintainer. Verification: `scripts/refresh_readme_status.py` via pre-push.
+
+- 2026-12-22. Merged origin/main (Wave 108 Batches 2 and 5) into main; no file changed on both sides. Decision owner: user ("merge them cleanly"). Verification: lint 0 errors and 0 warnings on all six targets.
