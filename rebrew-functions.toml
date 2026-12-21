@@ -641507,9 +641507,9 @@ file = "src/Develop/DieGildeAddOn/game/ai_SpawnRoundImmigrants.c"
 symbol = "_ai_SpawnRoundImmigrants"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T01:50:41+00:00"
+updated_at = "2026-12-21T12:42:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe) — reverted."
+blocker = "SIZE_MISMATCH 1562/5595 obj 5594 sim 92.04 aligned 1614. Counter-home/shared-slot wall (rebrew-sr): n7a/sel/msk share native -292; a/r share -288; v/p1 share -284; ebx holds 0. Clamp reshape and unions drop positional match. Aligned climb moves tb init past loop (unsafe), reverted. 2026-12-21: if/else clamp gives 92.29 obj 5589 but 417 matched (p2-09); inverting the typ_zaehler[32] credit branch gains 22 matched bytes per edition but grows to 5598 and lowers alignment (p2-19). Native places the clamp-to-4 block out of line."
 blocker_delta = 1357
 similarity = 92.044482
 
@@ -645483,12 +645483,12 @@ size = 1276
 note = "Goal73 native-only role: Resource lookup/cache entry: four arguments (name pointer, full four-byte style, low-byte flags/control), resource-pointer/NULL result. Original names unknown. Complete native frame, branches, calls, ownership and narrow flag/control forwarding review in .scratch/goal73/terrain-services/manifest.json, interfaces.json and REPORT.md. Seven existing source files retain incompatible declarations; no canonical cutover is claimed. Original identifier and TU unknown; keep address label. No source, symbol, status, verification, selected provider or storage owner is registered. Library misses remain inconclusive; no new matched bytes."
 name = "d3_LoadOrReuseTexture"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:01+00:00"
+updated_at = "2026-12-21T11:59:16+00:00"
 file = "src/Develop/Units/d3/d3_LoadOrReuseTexture.c"
 symbol = "_d3_LoadOrReuseTexture"
 kind = "FUNCTION"
 status = "NEAR_MATCHING"
-blocker = "Stack slot layout: same size, locals at different frame offsets (9 structural, 2 register differences), first at +0x63 (native `mov dword ptr [ebp - 0x14], esi`, ours `mov dword ptr [ebp - 0x1c], esi`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Stack slot layout: same size, locals at different frame offsets. Native homes: existing_texture -0x14, texture_index and the first fill byte count share -0x1c, fill destination -0x20, height -0x10; ours: existing_texture -0x1c, texture_index and new_texture share -0x14, clear_size -0x20. rebrew-sr unblock (default, --reg-wall --nudges, --source-fixes, --source-targets) found nothing that keeps every target's status. 2026-12-21 p2-09: texture_index/candidate scoped to the if block: no change; clear_size per fill block: 96.69; block-local fill_dst/fill_size at the first site only puts both fill homes on native slots but moves height/existing_texture (97.10); both sites block-local: 96.89. Base 97.72 kept."
 similarity = 97.722567
 
 ["GOLDTL.0x0045c5b0".verification]
@@ -681032,9 +681032,9 @@ symbol = "_init_AssignBuildingNames"
 name = "init_AssignBuildingNames"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:39:22+00:00"
+updated_at = "2026-12-21T12:16:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 537 vs 561, 168 matched. Register wall: native keeps i in ebx with cnt and p on the stack; ours gives ebx to p/cnt/e (rebrew-sr FRAME_OWNERS: e and i swapped, no win). Dropping volatile from p plus a real gm_RandomMod(unsigned short) prototype gives sim 82.83 obj 548 but 161 matched, rejected. Table-expression, pointer-walk and reordering rewrites all scored lower."
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 537 vs 561, 168 matched, sim 82.74. Native: gm_RandomMod takes unsigned short (xor dx,dx; mov dl,al), p is not volatile, the name copy into p is a hand-written two-pointer byte loop with cnt++ and p += 0x40 stored before it (do { ch = *c++; *d++ = ch; } while (ch);), i lives in ebx and the second-loop entity pointer on the stack. Those three edits give sim 85.56 obj 542 but ours keeps e in ebx (pushed in the prologue), so positional matches fall 168 -> 26; rejected. Separate pointer for the second loop, the table expression written twice, block-scoping cnt/p/i/j/src/q, volatile e: no gain."
 similarity = 82.739726
 blocker_delta = 24
 
@@ -689075,11 +689075,12 @@ file = "src/Develop/Units/d3/d3_RasterizeHeightTriangle.c"
 symbol = "_d3_RasterizeHeightTriangle"
 name = "d3_RasterizeHeightTriangle"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:06+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 898 vs 889, 100 matched, sim 75.67. Native converts the z step with an inlined asm helper: fstp [esp+0x20]; fld [esp+0x20]; mov edx, offset d3_RasterSpanZStep; fistp dword ptr [edx] (rounds in the current x87 mode; our C truncates through ftol). A file-local static __inline helper with __asm { fld value; mov edx, dst; fistp dword ptr [edx] } reproduces it byte for byte (obj 894, matched 112) but shifts registers (sim 74.24). Native also loads d3_RasterVertexY[lower2] once before d3_SetupRightEdgeStep and reuses it for flip and count (y2 held in edi); doing that with the helper gives obj 885, matched 140, sim 65.65 because ymin leaves ebp and lower1 moves. Remaining wall: native esi=lower1, ebx=lower2, ebp=ymin."
 similarity = 75.665399
+blocker_delta = 9
 
 ["GOLDTL.0x00456080".verification]
 source_hash = "865b9456f6e90b53a2d0273104487bd61589130fce6aa78e4c064299f8c90ea9"
@@ -693437,10 +693438,10 @@ file = "src/Develop/Units/d3/d3_ProjectFloorCellBounds.c"
 symbol = "_d3_ProjectFloorCellBounds"
 name = "d3_ProjectFloorCellBounds"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:31+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: NEAR_MATCHING 955/1034, same size, every instruction pairs. Residue is x87/integer scheduling at the boundary between corner 3 and the second z load: native starts the cell index arithmetic (lea chain, mov eax,[esp+0x24]) before the last fadd/fstp and the two fstp st(0) pops; ours finishes the FP pops first. rebrew-sr (aligned objective): no win."
 similarity = 94.945848
 
 ["GOLDTL.0x00440260".verification]
@@ -701010,10 +701011,10 @@ file = "src/Develop/DieGildeAddOn/game/sv_UpdateObjectSelection.c"
 symbol = "_sv_UpdateObjectSelection"
 name = "sv_UpdateObjectSelection"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 1381 vs 1363, sim 83.21. Native loop induction variable is the slot base, ours base+8; a pointer-walk loop scored 80.76. Frame homes: native map -144, cell -140, b -132; ours map -148, b -140, cell -132 (rebrew-sr FRAME_OWNERS). The goto-structured body leaves no block to scope them."
 similarity = 83.206106
 
 ["GOLDTL.0x00531620".verification]
@@ -703313,14 +703314,16 @@ updated_by = "test"
 
 ["GOLDTL.0x005e2b60"]
 size = 1517
-updated_by = "verify"
-updated_at = "2026-11-28T11:56:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:03:40+00:00"
 file = "src/Develop/Units/d2.v1/d2_ShowGraphicsOptions.c"
 name = "d2_ShowGraphicsOptions"
 symbol = "_d2_ShowGraphicsOptions"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 93.099671
+blocker = "2026-12-21 p2-09: GoldTL SIZE_MISMATCH obj 1505 vs 1517, 297 matched, sim 86.08 (Gold/GildeGold RELOC). Two residues: (1) native copies button_ids[0..2] into three locals after d2_CreateButtonRow and compares clicked id against the third copy (frame 0x3c); adding advanced_button_id = button_ids[2] gives frame 0x3c, obj 1513, matched 376 but sim 84.40, not kept alone. (2) register wall: native keeps resolution_control in a stack slot ([esp+0x10]) with ebp=detail, ebx=texture, edi=terrain; ours puts resolution in ebp. Declaration order of the control variables does not change the choice."
+blocker_delta = 12
 
 ["GOLDTL.0x005e2b60".verification]
 source_hash = "40e5497d141b7878f32e61beca3b98445d302665feefecb8602289d89eb9ef10"
@@ -705582,11 +705585,12 @@ file = "src/Develop/Units/d2.v1/d2_UpdateBuildingCameraAndUi.c"
 symbol = "_d2_UpdateBuildingCameraAndUi"
 name = "d2_UpdateBuildingCameraAndUi"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:58:11+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:19:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 1776 vs 1798, 110 matched, sim 94.12. Most of the 22 bytes: native keeps local d in a stack slot (push ecx; mov [esp+8], edi at entry; read once at the end as the last fallback of the v4 chain; never otherwise written). Our d = 0 is constant-propagated; char* volatile d forces the slot but moves the zero register edi->ebx (sim 75.2); a one-element array is propagated too. Rest: native lays out the 0x11/0x26/0x69 modal store inline after the compares (ours out of line), and the camera release block after the DialogCloseRequested path. Inverting the main_FrameLoopDepth test, else-if inversion and a switch: no gain."
 similarity = 94.117647
+blocker_delta = 22
 
 ["GOLDTL.0x00533090".verification]
 source_hash = "7809bff4ae0f21484ea0acd0eede81b08e4710e80977eb0bccbe04c04d09889c"
@@ -706603,9 +706607,9 @@ symbol = "_d2_RunChoosePlayerDialog"
 name = "d2_RunChoosePlayerDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:24+00:00"
+updated_at = "2026-12-21T12:42:36+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 1912 vs 1936, sim 90.45. Native caches io_LastKeyScancode in al across the key tests (unsigned char declaration: no change). Native passes one address-taken scratch array to both d2_CreateButtonRow calls; sharing one int row_ids[2] in C gave 1896 bytes and 933 -> 902 matched bytes (p2-19). Other frame homes and dialog tail merging still differ."
 similarity = 90.454124
 
 ["GOLDTL.0x0053d490".verification]
@@ -706642,10 +706646,10 @@ file = "src/Develop/Units/d3/d3_PickObjectSurfaceUV.c"
 symbol = "_d3_PickObjectSurfaceUV"
 name = "d3_PickObjectSurfaceUV"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:34+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 1784 vs 1923, sim 57.7. Native uses a 0x108-byte frame (ours 0xec) and keeps the UV minima on the x87 stack with early spills (fst [esp+0x50], fstp [esp+0x4c]). Updating fr.min directly instead of scalar mn0/mn1 gave 1780 bytes and lost 31 matched bytes in both TL editions (p2-19). rebrew-sr: x87 compare polarity and stack offsets, no win."
 similarity = 57.743785
 
 ["GOLDTL.0x00444860".verification]
@@ -708530,10 +708534,10 @@ file = "src/Develop/Units/d2.v1/d2_BuildShapeBank.c"
 symbol = "_d2_BuildShapeBank"
 name = "d2_BuildShapeBank"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:03:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:39+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-19: SIZE_MISMATCH obj 2272 vs 2268, sim 39.1. The native clamp is if (sz < 0x40) sz = 0x40; (CMP/JGE); restoring that spelling lost one matched byte in both bound editions at unchanged size. Packing branch layout and stack homes still differ. rebrew-sr: no win."
 similarity = 39.114917
 moved_from = "src/Develop/Units/m_alloc/d2_BuildShapeBank.c"
 
@@ -709924,11 +709928,12 @@ file = "src/Develop/DieGildeAddOn/game/amt_InitOfficeHolders.c"
 symbol = "_amt_InitOfficeHolders"
 name = "amt_InitOfficeHolders"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:15+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09: SIZE_MISMATCH obj 2584 vs 2577, 776 matched, sim 85.53. Frame layout (same 0x2c0 frame): native homes, frame-top relative, roughly generated_holder_ages -120, office_holder_slots -240, office_slot_record -264, office_type_36_slot -288, shuffledIds -408, office_type_35_slot -432, office_type_37_slot -456, role_template -480; ours puts type35 above office_slot_record and type36/type37 just above shuffledIds (-456), so every array lea is off by 0x18-0x30. Function-scope vs block-scope declaration of the three office_type arrays, declaration position and local names do not change the layout. p2-19 (same day): hoisting the counter clear ahead of the defaults table grew the object to 2608 and regressed all editions."
 similarity = 85.527177
+blocker_delta = 7
 
 ["GOLDTL.0x00511c60".verification]
 source_hash = "365efdc008c8243cc3bf244f20a25a33507bdee09b8ea3e9b647e4552e4946f5"
@@ -711165,10 +711170,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_BuildActionCandidates.c"
 symbol = "_ai_BuildActionCandidates"
 name = "ai_BuildActionCandidates"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:42:42+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2026-12-21 p2-09/p2-19: SIZE_MISMATCH obj 2948 vs 2951. Native keeps each office-slot loop count in [esp+0x10], decremented in place, with esi loaded from it; ours counts in [esp+0x20] and loads esi from another slot before the loop. Naming entity_zeiger - 2 as a block-local base recovers the native word compare but shrinks to 2925 bytes (GoldTL +10 matched, GildeGold -8) (p2-19). Branch and allocator residue remains."
 similarity = 92.125134
 
 ["GOLDTL.0x004a3530".verification]
