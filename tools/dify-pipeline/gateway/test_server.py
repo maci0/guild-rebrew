@@ -16,8 +16,8 @@ ROOT = Path(__file__).resolve().parents[3]
 TOKEN = "t" * 32
 
 
-def cfg(tmp: Path) -> server.Config:
-    return server.Config(project=ROOT, originals=ROOT / "original", work_root=tmp / "w",
+def cfg(tmp: Path, mode: str = "host") -> server.Config:
+    return server.Config(mode=mode, project=ROOT, originals=ROOT / "original", work_root=tmp / "w",
                          report_root=tmp / "r", base_rev="HEAD", rebrew_sr=None, token=TOKEN,
                          targets=server.load_targets(ROOT / "rebrew-project.toml"))
 
@@ -59,6 +59,30 @@ class ParseJob(unittest.TestCase):
     def test_source_only_for_candidate(self):
         self.bad(action="test", target="Europa1400Gold_TL.exe", va="0x401000",
                  source_path="src/a.c", source="x")
+
+    def test_worker_actions(self):
+        w = cfg(Path("/nonexistent"), "worker")
+        server.parse_job({"action": "unblock", "target": "GildeGold_TL.exe", "va": "0x401000"}, w)
+        for bad in ({"action": "test", "target": "GildeGold_TL.exe", "va": "0x401000"},
+                    {"action": "unblock", "target": "server.dll", "va": "0x10001000"}):
+            with self.assertRaises(server.ValidationError):
+                server.parse_job(bad, w)
+
+    def test_function_index(self):
+        meta = server.FunctionIndex(ROOT).get("GOLDTL", "0x4a4fb0")
+        self.assertEqual(meta["symbol"], "_ai_FindMissingBuildingUpgrade")
+
+    def test_unified_patch_applies(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            (Path(d) / "src").mkdir()
+            (Path(d) / "src/a.c").write_text("int a;\nint b;\n")
+            patch = server.unified_patch("src/a.c", "int a;\nint b;\n", "int a;\nint c;\n")
+            (Path(d) / "p.diff").write_text(patch)
+            subprocess.run(["git", "apply", "p.diff"], cwd=d, check=True)
+            self.assertEqual((Path(d) / "src/a.c").read_text(), "int a;\nint c;\n")
+        self.assertEqual(server.unified_patch("src/a.c", "x\n", "x\n"), "")
 
     def test_find_status(self):
         self.assertEqual(server.find_status({"results": [{"status": "RELOC"}]}), "RELOC")

@@ -25,7 +25,10 @@ if [[ ! -f .env ]]; then
 # guild-rebrew pipeline: loopback console, gateway reachable through the SSRF proxy.
 EXPOSE_NGINX_PORT=127.0.0.1:8088
 EXPOSE_NGINX_SSL_PORT=127.0.0.1:8448
-EXPOSE_PLUGIN_DEBUGGING_PORT=127.0.0.1:5003
+# Bare port: Dify validates it as an int; compose.override.yaml binds it to loopback.
+EXPOSE_PLUGIN_DEBUGGING_PORT=5003
+# Containerized worker (worker/compose.yaml) and optional host gateway.
+SSRF_PROXY_ALLOW_PRIVATE_DOMAINS=rebrew-worker
 SSRF_PROXY_ALLOW_PRIVATE_IPS=$gateway_ip/32
 SSRF_DEFAULT_READ_TIME_OUT=960
 HTTP_REQUEST_MAX_READ_TIMEOUT=960
