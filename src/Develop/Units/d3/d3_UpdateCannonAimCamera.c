@@ -25,6 +25,7 @@ extern int d2_GetControlValue(int);
 #define ADDR_665F28 0x665f28
 #endif
 extern float flt_neg_twelfth_pi;
+extern float flt_quarter_pi;
 /* ADDRESS: GOLDTL 0x00587a50 */
 /* ADDRESS: GOLDDETL 0x0056d710 */
 /* ADDRESS: GOLDDE 0x0057f0e0 */
@@ -36,6 +37,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	float iv_scale;
 	float u;
 	float v[8];
+	float m[16];
 	float a[3];
 	void* c;
 	void** p;
@@ -62,7 +64,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	*(int*) &v[7] = i;
 
 	p = (void**) d3_GetDefaultParticleColor();
-	D3DXMatrixTranspose(v, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
+	D3DXMatrixTranspose(m, ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix);
 	f = d3_WrapYawDelta((int) d3_UnitAxisVectors, (int) p) - flt_half_pi;
 	*(int*) &v[2] = i;
 	*(int*) &v[4] = i;
@@ -73,15 +75,15 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		d3_UpdateCannonAimMatrices((char*) o);
 	}
 
-	v[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[8] * *(float*) 0x662d48 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[4] * *(float*) 0x662d44 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0];
-	v[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[9] * *(float*) 0x662d48 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[5] * *(float*) 0x662d44 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0];
-	v[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * *(float*) 0x662d48 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * *(float*) 0x662d44 +
-		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0];
+	v[0] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[0] * d3_UnitAxisVectors[0] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[4] * d3_UnitAxisVectors[1] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[8] * d3_UnitAxisVectors[2];
+	v[1] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[1] * d3_UnitAxisVectors[0] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[5] * d3_UnitAxisVectors[1] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[9] * d3_UnitAxisVectors[2];
+	v[2] = ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[2] * d3_UnitAxisVectors[0] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[6] * d3_UnitAxisVectors[1] +
+		   ((struct D3_CANNON_CAMERA_NODE*) o->f_98)->worldMatrix[10] * d3_UnitAxisVectors[2];
 	d3_NormalizeVector(v);
 
 	f = v[0] * 30.0f;
@@ -96,7 +98,7 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 	v[5] = v[5] + 20.0f;
 
 	f = (v[0] - *(float*) 0x665f1c) / (*(float*) 0x665f20 - *(float*) 0x665f1c);
-	d1 = (v[0] - flt_neg_twelfth_pi) / (*(float*) 0x665f20 - flt_neg_twelfth_pi);
+	d1 = (v[0] - flt_neg_twelfth_pi) / (flt_quarter_pi - flt_neg_twelfth_pi);
 	iv_scale = (float) d2_GetControlValue(o->f_b4) * 0.01f;
 	v[5] = ((0.5f - 0.25f * iv_scale) * d1 * o->f_20 + f) * 30.0f + v[5];
 	z = o->f_2c;
@@ -150,8 +152,8 @@ void d3_UpdateCannonAimCamera(D2_CANNON_STATE* o)
 		v[2] = o->f_8 - v[2];
 		d3_SetNodePosition(o->f_98, v);
 		v[4] = d3_UnitAxisVectors[0] * u + *(float*) ADDR_665F28;
-		v[5] = *(float*) 0x662d44 * u + *(float*) (ADDR_665F28 + 4);
-		v[6] = *(float*) 0x662d48 * u + *(float*) (ADDR_665F28 + 8);
+		v[5] = d3_UnitAxisVectors[1] * u + *(float*) (ADDR_665F28 + 4);
+		v[6] = d3_UnitAxisVectors[2] * u + *(float*) (ADDR_665F28 + 8);
 		d3_SetNodePosition(o->f_9c, v + 4);
 		return;
 	}
