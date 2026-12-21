@@ -121,8 +121,8 @@ void d3_GenerateVertexExpandedMesh(D3_MESH_OBJ* mesh)
 						}
 					}
 				}
-				i++;
 				p++;
+				i++;
 			} while (i < list[0]);
 		}
 		list += maxRefsPerVertex;

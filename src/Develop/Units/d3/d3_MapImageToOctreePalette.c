@@ -96,9 +96,9 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 				down = b + width * 3;
 			}
 			else {
-				step = -1;
-				input += width * 3 - 3;
 				output += width - 1;
+				input += width * 3 - 3;
+				step = -1;
 				up = b + 3;
 				down = a + width * 3;
 			}
@@ -133,8 +133,8 @@ unsigned int d3_MapImageToOctreePalette(unsigned char* input, char* output, int 
 				dg += key;
 				down[7] += (short) dg;
 				dg += key;
-				down[4] += (short) dg;
 				up[1] += (short) (key += dg);
+				down[4] += (short) dg;
 				key = db + db;
 				down[2] = db;
 				db += key;
