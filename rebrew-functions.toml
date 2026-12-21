@@ -699778,11 +699778,12 @@ file = "src/Develop/Units/d2.v1/d2_UpdateProduktionPanels.c"
 symbol = "_d2_UpdateProduktionPanels"
 name = "d2_UpdateProduktionPanels"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:30:22+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "native keeps status=0 in ebx as a zero register and compares against it; literal zeros give 1375 B / 84.2 vs 91.56"
 similarity = 90.51282
+blocker_delta = 27
 
 ["GOLDTL.0x00594de0".verification]
 source_hash = "cb4baf75b4edcead0d4e557a27659585affe07fc04292ecd588a2639259cac68"
