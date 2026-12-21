@@ -630942,10 +630942,10 @@ name = "gm_AllocObjekt"
 kind = "FUNCTION"
 symbol = "_gm_AllocObjekt"
 size = 2003
-updated_by = "test"
-updated_at = "2026-12-08T18:36:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:12:10+00:00"
 status = "NEAR_MATCHING"
-blocker = "Shared C89 cart renderer recovered; remaining native LOD byte ADD/TEST shape shifts late instructions by one byte (symbol extent remains2003 including switches). Renderer declarations/providers and complete operands remain open. See .scratch/goal50 and docs/TODO.md."
+blocker = "One byte short at the cart LOD select (spiel.c lod = owner_entity[0x54] + 0x67): native computes in al, re-tests with test al,al before storing lod@0x1c, and loads lod/kontext into ecx/edx; ours computes in cl, branches on the add flags (no test) and uses edx/eax. Tried dropping the (unsigned char) cast and signed char lod: no change."
 similarity = 96.425855
 
 ["GOLDTL.0x00502fe0".verification]
@@ -948233,14 +948233,15 @@ status = "RELOC"
 measured_at = "2026-12-12T00:55:25+00:00"
 ["GOLDTL.0x004d4430"]
 size = 391
-updated_by = "verify"
-updated_at = "2026-12-02T02:51:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:15:05+00:00"
 file = "src/Develop/DieGildeAddOn/game/cut_UpdateCombatTeamOrders.c"
 name = "cut_UpdateCombatTeamOrders"
 kind = "FUNCTION"
 symbol = "_cut_UpdateCombatTeamOrders"
 status = "SIZE_MISMATCH"
 similarity = 84.920634
+blocker = "Native keeps a0 in its parameter slot (reloaded from [esp+0x34]) and base in ebp; ours (volatile self copy) adds a 4-byte store, hence 395 vs 391. Dropping self and using a0 directly gives a0 ebp, spills base to the stack and flips the v>=20||rand<=30 block order. Need a shape where base outweighs a0 for ebp without volatile/register."
 
 ["GOLDTL.0x004d4430".verification]
 source_hash = "a5e94f4fe89071dd3d29d6b4326d06bc55ec3f650da066e35f1f1770d2ea1066"
