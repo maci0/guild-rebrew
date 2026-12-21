@@ -159,6 +159,7 @@ void d2_DestroyForm(int);
 #define d2_SetValueGaugeStepLabels d2_SetElementPipeStrings
 #endif
 
+extern char d3_GfxDetails[];
 /* ADDRESS: GOLDTL 0x005e2b60 */
 /* ADDRESS: GOLDDETL 0x005c40b0 */
 /* ADDRESS: GOLD 0x005d6120 */
@@ -214,7 +215,7 @@ void d2_ShowGraphicsOptions(void)
 		*(unsigned int*) GFX_OPTIONS_RESOLUTION_STEP1,
 		*(unsigned int*) GFX_OPTIONS_RESOLUTION_STEP2
 	);
-	d2_SetElementValue(detail_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING & 0xff);
+	d2_SetElementValue(detail_control, 0, 2, *(unsigned int*) d3_GfxDetails & 0xff);
 	d2_SetValueGaugeFlags(detail_control, 0x82);
 	d2_SetValueGaugeLabel(detail_control, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_LABEL);
 	d2_SetValueGaugeStepLabels(
@@ -224,7 +225,7 @@ void d2_ShowGraphicsOptions(void)
 		*(unsigned int*) GFX_OPTIONS_COMMON_STEP1,
 		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
 	);
-	d2_SetElementValue(texture_detail_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING >> 8 & 0xff);
+	d2_SetElementValue(texture_detail_control, 0, 2, *(unsigned int*) d3_GfxDetails >> 8 & 0xff);
 	d2_SetValueGaugeFlags(texture_detail_control, 0x82);
 	d2_SetValueGaugeLabel(texture_detail_control, *(unsigned int*) GFX_OPTIONS_TEXTURE_DETAIL_LABEL);
 	d2_SetValueGaugeStepLabels(
@@ -262,7 +263,7 @@ void d2_ShowGraphicsOptions(void)
 		*(unsigned int*) GFX_OPTIONS_COMMON_STEP0,
 		*(unsigned int*) GFX_OPTIONS_COMMON_STEP2
 	);
-	d2_SetElementValue(shadow_quality_control, 0, 2, *(unsigned int*) GFX_OPTIONS_SCENE_DETAIL_SETTING >> 0x18);
+	d2_SetElementValue(shadow_quality_control, 0, 2, *(unsigned int*) d3_GfxDetails >> 0x18);
 	d2_SetValueGaugeFlags(shadow_quality_control, 0x82);
 	d2_SetValueGaugeLabel(shadow_quality_control, *(unsigned int*) GFX_OPTIONS_SHADOW_QUALITY_LABEL);
 	d2_SetValueGaugeStepLabels(
@@ -339,7 +340,7 @@ void d2_ShowGraphicsOptions(void)
 			}
 		} while (main_RunFrameLoop((void*) d2_ShowGraphicsOptions, frame_flags_or_resolution));
 		if (apply_settings) {
-			*(unsigned char*) GFX_OPTIONS_SCENE_DETAIL_SETTING = d2_GetControlValue(detail_control);
+			*(unsigned char*) d3_GfxDetails = d2_GetControlValue(detail_control);
 			*(unsigned char*) GFX_OPTIONS_TEXTURE_DETAIL_SETTING = d2_GetControlValue(texture_detail_control);
 			*(unsigned char*) GFX_OPTIONS_LOD_SETTING = d2_GetControlValue(lod_control);
 			*(unsigned char*) GFX_OPTIONS_SHADOW_QUALITY_SETTING = d2_GetControlValue(shadow_quality_control);
