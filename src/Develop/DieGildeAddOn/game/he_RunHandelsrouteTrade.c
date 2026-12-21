@@ -127,8 +127,8 @@ void he_RunHandelsrouteTrade(char* a)
 		return;
 	}
 	q = (OBJECT_INSTANCE*) gm_QueryEntities(((OBJECT_INSTANCE*) pktA)->children, 1, 0, 0x1dd);
-	found = 0;
 	n = (unsigned char) q->f_1c.u8[0] < 3 ? (unsigned char) q->f_1c.u8[0] : 3;
+	found = 0;
 	i = 0;
 	ps = (unsigned short*) (a + 0xd6);
 scan1:
@@ -193,8 +193,8 @@ freeact:
 	he_FreeAction(a);
 	return;
 scan2init:
-	i = 0;
 	found = 0;
+	i = 0;
 	ps = (unsigned short*) (a + 0xd0);
 scan2:
 	if (i < n) {

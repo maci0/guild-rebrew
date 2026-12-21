@@ -250,13 +250,13 @@ void io_FormatTextBuffer(char* output, int format_selector, ...)
 					else {
 						ergebnis = io_SelectDelimitedString(io_DirectivePrefixU[art], r, 8);
 					}
-					if (e > -1) {
+					if (e < 0) {
+						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
+					}
+					else {
 						k = io_CopyTrailingDigits(text.haupt_buf, e, scratch.slot258);
 						sprintf(text.zwischen_buf, str_s_s_s, ergebnis, scratch.slot258, eingabe_zeiger);
 						k = i - k;
-					}
-					else {
-						sprintf(text.zwischen_buf, str_s_s, ergebnis, eingabe_zeiger);
 					}
 					if (main_GetLanguage() == 0 && grammatik_zustand == 2) {
 						text.zwischen_buf[0] = toupper(text.zwischen_buf[0]);
