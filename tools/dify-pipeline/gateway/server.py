@@ -72,6 +72,17 @@ RANK = {
 # rebrew-sr unblock knows these client modules by its own names.
 SR_TARGETS = {"GOLDTL": "GOLDTL", "GOLD": "GOLD", "GOLDDETL": "GOLDDE"}
 SNAPSHOT_COPY = ("src", "references")
+UNBLOCK_ROOT = "src/Develop/Units/"
+UNBLOCK_MAX_BYTES = 1600
+UNBLOCK_RESERVED = {"d2_UpdateDependencyDiagram.c", "gm_GetElapsedMinutes.c", "gm_CalcActionCompletionTime.c"}
+
+
+def in_unblock_scope(file: str, size: int) -> bool:
+    return (
+        file.startswith(UNBLOCK_ROOT)
+        and PurePosixPath(file).name not in UNBLOCK_RESERVED
+        and 0 < size <= UNBLOCK_MAX_BYTES
+    )
 
 
 @dataclass(frozen=True)
@@ -409,8 +420,8 @@ class Pipeline:
         if meta is None:
             raise RuntimeError(f"{target.module}.{job.va} has no source binding")
         rel = str(meta["file"])
-        if not SRC_RE.match(rel):
-            raise RuntimeError("bound source is outside src/")
+        if not SRC_RE.fullmatch(rel) or not in_unblock_scope(rel, int(meta["size"])):
+            raise RuntimeError("bound function is outside the unattended Units scope")
         wt.mkdir(parents=True)
         for name in SNAPSHOT_COPY:
             if (cfg.project / name).is_dir():
@@ -435,6 +446,8 @@ class Pipeline:
                 str(meta["symbol"]),
                 "--project-dir",
                 str(wt),
+                "--symbols",
+                str(wt / "rebrew-functions.toml"),
                 "--target",
                 SR_TARGETS[target.module],
                 "--wibo",
@@ -451,6 +464,11 @@ class Pipeline:
                 "4",
                 "--timeout",
                 str(cfg.unblock_timeout),
+                "--iterate",
+                "--max-passes",
+                "0",
+                "--profile",
+                "--keep-sim",
                 "--no-verify-rebrew",
                 "--apply-best",
             ],
@@ -522,9 +540,7 @@ class Pipeline:
         cfg = self.cfg
         rdir = cfg.report_root / report_id
         out: JSON = {"id": report_id, "mode": "verify", "steps": []}
-        vfile = rdir / "verification.json"
-        if vfile.is_file():
-            return summarize(json.loads(vfile.read_text()))
+        verified = cfg.work_root / "results" / report_id
         wt = cfg.work_root / f"verify-{report_id}"
         step = self._stepper(out)
         try:
@@ -533,6 +549,11 @@ class Pipeline:
                 {k: src.get("job", {}).get(k) for k in ("action", "target", "va")},
                 replace(cfg, mode="worker"),
             )
+            meta = self.functions.get(cfg.targets[job.target].module, job.va)
+            if job.action != "unblock" or meta is None or not in_unblock_scope(
+                str(meta["file"]), int(meta["size"])
+            ):
+                raise RuntimeError("report is outside the unattended Units scope")
             out["job"] = job.__dict__
             pfile = rdir / "candidate.patch"
             if not pfile.is_file():
@@ -557,7 +578,10 @@ class Pipeline:
         finally:
             self._cleanup(wt)
             if out.get("verdict") not in (None, "NO_PATCH"):
-                vfile.write_text(json.dumps(out, indent=2))
+                verified.mkdir(parents=True, exist_ok=True)
+                receipt = verified / "verification.json.tmp"
+                receipt.write_text(json.dumps(out, indent=2))
+                receipt.replace(verified / "verification.json")
         return summarize(out)
 
 
@@ -578,7 +602,10 @@ def gate(target: str, va: str, rel: str, patch: str, wt: Path, report: JSON, ste
         report["verdict"] = "REJECTED"
         report["error"] = "patch does not apply"
         return
-    step(["git", "apply", "candidate.patch"], wt)
+    if step(["git", "apply", "candidate.patch"], wt)["rc"] != 0:
+        report["verdict"] = "ERROR"
+        report["error"] = "could not apply the checked patch"
+        return
     (wt / "candidate.patch").unlink()
     rows, problems = measure(step, wt, rel)
     key = f"{target}:0x{int(va, 16):08x}"
@@ -747,7 +774,10 @@ def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHan
                 return self._send(404, {"error": "not found"})
             if not self._authorized():
                 return self._send(401, {"error": "unauthorized"})
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return self._send(400, {"error": "invalid Content-Length"})
             if length <= 0 or length > MAX_BODY:
                 return self._send(413, {"error": f"body must be 1..{MAX_BODY} bytes"})
             try:
@@ -758,6 +788,8 @@ def make_handler(pipeline: Pipeline, server_url: str) -> type[BaseHTTPRequestHan
                     result = pipeline.execute(parse_job(payload, cfg))
             except ValueError as e:  # includes ValidationError and bad JSON
                 return self._send(422, {"error": str(e)})
+            except OSError:
+                return self._send(500, {"error": "could not persist job artifacts"})
             self._send(503 if result.get("state") == "busy" else 200, result)
 
         @override

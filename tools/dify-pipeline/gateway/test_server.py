@@ -13,6 +13,7 @@ import urllib.request
 from http.server import ThreadingHTTPServer
 from pathlib import Path
 from typing import Any, override
+from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).parent))
 import server
@@ -100,6 +101,14 @@ class ParseJob(unittest.TestCase):
         self.bad(self.worker, action="candidate", target=TL, va="0x401000")
         self.bad(self.worker, action="unblock", target="server.dll", va="0x10001000")
 
+    def test_unattended_scope(self) -> None:
+        self.assertTrue(server.in_unblock_scope("src/Develop/Units/d3/file.c", 1600))
+        self.assertFalse(server.in_unblock_scope("src/Develop/Units/d3/file.c", 1601))
+        self.assertFalse(server.in_unblock_scope(BOUND, 533))
+        self.assertFalse(
+            server.in_unblock_scope("src/Develop/Units/d2.v1/d2_UpdateDependencyDiagram.c", 900)
+        )
+
     def test_parse_verify(self) -> None:
         self.assertEqual(
             server.parse_verify({"report_id": "20261221T015930-26b6f454"}),
@@ -178,6 +187,39 @@ class Gate(unittest.TestCase):
         self.assertEqual(self.run_gate([], patch="")["verdict"], "REJECTED")
         foreign = server.unified_patch("src/b.c", "x\n", "y\n")
         self.assertEqual(self.run_gate([], patch=foreign)["verdict"], "REJECTED")
+
+
+class VerifyReceipt(unittest.TestCase):
+    def test_receipt_uses_host_directory(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            config = cfg(Path(tmp))
+            pipeline = server.Pipeline(config)
+            report_id = "20261221T015930-26b6f454"
+            report_dir = config.report_root / report_id
+            report_dir.mkdir(parents=True)
+            commit = "a" * 40
+            (report_dir / "report.json").write_text(json.dumps({
+                "job": {"action": "unblock", "target": TL, "va": "0x00414fb0"},
+                "base_commit": commit,
+            }))
+            (report_dir / "candidate.patch").write_text("patch")
+
+            def gate(
+                target: str, va: str, rel: str, patch_text: str, wt: Path,
+                report: server.JSON, step: server.Step,
+            ) -> None:
+                report["verdict"] = "REJECTED"
+
+            with (
+                patch.object(pipeline, "_stepper", return_value=fake_step([])),
+                patch.object(pipeline, "_worktree", return_value=commit),
+                patch.object(pipeline, "_cleanup"),
+                patch.object(server, "gate", side_effect=gate),
+            ):
+                self.assertEqual(pipeline.verify(report_id)["verdict"], "REJECTED")
+            self.assertFalse((report_dir / "verification.json").exists())
+            path = config.work_root / "results" / report_id / "verification.json"
+            self.assertEqual(json.loads(path.read_text())["verdict"], "REJECTED")
 
 
 class Http(unittest.TestCase):

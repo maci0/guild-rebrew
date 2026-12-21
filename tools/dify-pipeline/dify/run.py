@@ -36,7 +36,10 @@ def main() -> int:
         with urlopen(request, timeout=args.timeout) as response:
             receipt: dict[str, Any] = json.load(response)
         print(json.dumps(receipt, indent=2))
-        return 0 if receipt.get("data", {}).get("status") == "succeeded" else 1
+        run = receipt.get("data", {})
+        outputs = run.get("outputs") or {}
+        status_code = outputs.get("status_code", 200)
+        return 0 if run.get("status") == "succeeded" and 200 <= int(status_code) < 300 else 1
     except HTTPError as exc:
         print(
             f"Dify returned HTTP {exc.code}: {exc.read().decode(errors='replace')}", file=sys.stderr

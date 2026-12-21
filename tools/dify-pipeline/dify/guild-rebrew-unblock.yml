@@ -37,7 +37,8 @@ workflow:
       - {id: e2, source: lift, target: unblock, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: http-request}}
       - {id: e3, source: unblock, target: report_id, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: code}}
       - {id: e4, source: report_id, target: verify, sourceHandle: source, targetHandle: target, data: {sourceType: code, targetType: http-request}}
-      - {id: e5, source: verify, target: end, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: end}}
+      - {id: e5, source: verify, target: check, sourceHandle: source, targetHandle: target, data: {sourceType: http-request, targetType: code}}
+      - {id: e6, source: check, target: end, sourceHandle: source, targetHandle: target, data: {sourceType: code, targetType: end}}
     nodes:
       - id: start
         position: {x: 0, y: 0}
@@ -95,14 +96,20 @@ workflow:
           code: |
             import json
 
-            def main(body: str) -> dict:
-                try:
-                    rid = json.loads(body).get("id") or ""
-                except ValueError:
-                    rid = ""
-                return {"report_id": rid}
+            def main(body: str, status: int, lift_body: str, lift_status: int) -> dict:
+                if not 200 <= lift_status < 300 or not 200 <= status < 300:
+                    raise ValueError(f"Worker HTTP status: lift={lift_status} unblock={status}")
+                if json.loads(lift_body).get("verdict") not in {"LIFTED", "NOT_LIFTED"}:
+                    raise ValueError("Worker lift failed")
+                report = json.loads(body)
+                if report.get("verdict") not in {"NO_CHANGE", "UNVERIFIED_PATCH"}:
+                    raise ValueError(f"Worker search failed: {report.get('error') or report.get('verdict')}")
+                return {"report_id": report["id"]}
           variables:
             - {variable: body, value_selector: [unblock, body]}
+            - {variable: status, value_selector: [unblock, status_code]}
+            - {variable: lift_body, value_selector: [lift, body]}
+            - {variable: lift_status, value_selector: [lift, status_code]}
           outputs:
             report_id: {type: string, children: null}
       - id: verify
@@ -124,13 +131,34 @@ workflow:
                 value: '{"report_id":"{{#report_id.report_id#}}"}'
           timeout: {max_connect_timeout: 10, max_read_timeout: 960, max_write_timeout: 60}
           retry_config: {retry_enabled: false, max_retries: 0, retry_interval: 0}
-      - id: end
+      - id: check
         position: {x: 1500, y: 0}
+        data:
+          type: code
+          title: Check verification response
+          code_language: python3
+          code: |
+            import json
+
+            def main(body: str, status: int) -> dict:
+                if not 200 <= status < 300:
+                    raise ValueError(f"Verifier HTTP status: {status}")
+                report = json.loads(body)
+                if report.get("verdict") not in {"NO_PATCH", "ACCEPTED", "REJECTED"}:
+                    raise ValueError(f"Verification incomplete: {report.get('error') or report.get('verdict')}")
+                return {"verified": body}
+          variables:
+            - {variable: body, value_selector: [verify, body]}
+            - {variable: status, value_selector: [verify, status_code]}
+          outputs:
+            verified: {type: string, children: null}
+      - id: end
+        position: {x: 1800, y: 0}
         data:
           type: end
           title: Report
           outputs:
             - {variable: lift, value_selector: [lift, body]}
             - {variable: unblock, value_selector: [unblock, body]}
-            - {variable: verification, value_selector: [verify, body]}
+            - {variable: verification, value_selector: [check, verified]}
             - {variable: status_code, value_selector: [verify, status_code]}
