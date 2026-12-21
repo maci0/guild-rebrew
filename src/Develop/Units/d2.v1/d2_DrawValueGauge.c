@@ -585,8 +585,8 @@ void d2_DrawValueGauge(int slotIndex, int surface)
 
 	e = (int*) ((char*) &((D2_CONTROL_TL*) d2_Controls)[slotIndex]);
 	f.v34 = 0;
-	f.v2c = 0;
 	bank_handle = (char*) *(int*) (&(*(D2_CONTROL_TL*) e).data);
+	f.v2c = 0;
 	f.v14 = (int) bank_handle;
 	fuell_kachel_tl = d2_GetBankEntry(bank_handle, 1);
 	ende_form_tl = d2_GetBankEntry(bank_handle, 0);
