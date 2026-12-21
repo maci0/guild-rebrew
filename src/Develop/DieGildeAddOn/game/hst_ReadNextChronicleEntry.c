@@ -16,46 +16,42 @@ int hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 	int result;
 	int diff;
 	int slot[4];
-	int va0;
-	int va2;
+	unsigned char active;
 
 	pos = hst_HistoryTextCursor;
-	va0 = a0;
-	va2 = a2;
 	do {
-		if (hst_HistoryTextActive != 0) {
-			if (hst_ParseDate(pos, 3, slot, va0)) {
-				diff = gm_GameTime.a - slot[0];
-				if (diff == 1) {
-					pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, va2);
-					result = 1;
-					if (pos == 0) {
-						result = 5;
-					}
+		active = hst_HistoryTextActive;
+		if (active != 0 && hst_ParseDate(pos, 3, slot, (char*) a0)) {
+			diff = gm_GameTime.a - slot[0];
+			if (diff == 1) {
+				pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, a2);
+				result = 1;
+				if (pos == 0) {
+					result = 5;
 				}
-				else if (diff <= 1) {
-					result = 2;
-					break;
-				}
-				else {
-					result = 0;
-				}
-				if (result == 1 && *outputText == 0) {
-					result = 6;
-				}
-				pos = hst_HistoryTextCursor + 3;
-				hst_HistoryTextCursor = pos;
-				if (hst_HistoryTextSize < pos) {
-					hst_HistoryTextActive = 0;
-				}
+			}
+			else if (diff <= 1) {
+				result = 2;
+				break;
 			}
 			else {
+				result = 0;
+			}
+			if (result == 1 && *outputText == 0) {
+				result = 6;
+			}
+			pos = hst_HistoryTextCursor + 3;
+			hst_HistoryTextCursor = pos;
+			if (hst_HistoryTextSize < pos) {
 				hst_HistoryTextActive = 0;
-				return 4;
 			}
 		}
-		else {
+		else if (active == 0) {
 			return 3;
+		}
+		else {
+			hst_HistoryTextActive = 0;
+			return 4;
 		}
 	} while (result == 0 || result == 6 || result == 5);
 	return result;
