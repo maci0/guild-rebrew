@@ -138820,3 +138820,57 @@ size = 51
 section = ".data"
 updated_by = "data"
 updated_at = "2026-12-21T09:12:32+00:00"
+
+["GOLDTL.0x014cb3a0"]
+type = "char[9][16]"
+name = "evt_Keywords"
+size = 144
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:55+00:00"
+
+["GOLDTL.0x014cb845"]
+type = "char[29][5]"
+name = "evt_Delimiters"
+size = 145
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:55+00:00"
+
+["GOLDDETL.0x01470320"]
+type = "char[9][16]"
+name = "evt_Keywords"
+size = 144
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:59+00:00"
+
+["GOLDDETL.0x014707c5"]
+type = "char[29][5]"
+name = "evt_Delimiters"
+size = 145
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:12:59+00:00"
+
+["GOLD.0x01460260"]
+type = "char[9][16]"
+name = "evt_Keywords"
+size = 144
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:13:00+00:00"
+
+["GOLD.0x01460705"]
+type = "char[29][5]"
+name = "evt_Delimiters"
+size = 145
+section = ".data"
+kind = "GLOBAL"
+updated_by = "data"
+updated_at = "2026-12-21T09:13:00+00:00"
