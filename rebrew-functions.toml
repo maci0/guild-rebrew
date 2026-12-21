@@ -709067,10 +709067,10 @@ updated_at = "2026-12-21T10:59:24+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Frame is now 0x80 in both bodies. Loading the clamp from its native double storage gives 667 matches, with object 2363 versus native 2367. Moving step calculation before the cursor Y read brings positional agreement to 1193 but widens the gap to six bytes. Residue includes instruction scheduling, x87 clamp branches, and camera-state operands."
 blocker_delta = 4
-similarity = 90.90909
+similarity = 90.73593
 
 ["GOLDTL.0x0052b720".verification]
-source_hash = "1c2d5633b314f3fd4f196f1bada0b19a2793048590bd9cc50a417b2fbaff0fa4"
+source_hash = "19d61aae3b9f7aed699b0e548f5ef29a4b605cee2970ee69446cb1572f81d73e"
 reference_hash = "c4577c1f738a5f5dd29d89b7ca5cc2e41b5933807875b33d3400874857777623"
 reference_size = "2367"
 headers_hash = "a4250f860f2acfa1524e8ce68991fc01f6b9fbae34635ec94c855cce2b59b56c"
@@ -709081,15 +709081,15 @@ module = "GOLDTL"
 va = "0x52b720"
 context_hash = ""
 defines = "(none)"
-input_hash = "14a6b70832a7a8b8043083a7a82179559a1223c8708eda56d236dc18055c0e06"
-aligned_pairs = 525
+input_hash = "a92ed18f1ff1188bf369247b7dd80b3ff4a5fa8da3e3b73a983f6e96390e09a5"
+aligned_pairs = 524
 target_instructions = 578
 candidate_instructions = 577
-hunks = 29
-similarity = 90.90909
+hunks = 30
+similarity = 90.73593
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:00:15+00:00"
+measured_at = "2026-12-21T12:07:13+00:00"
 
 [["GOLDTL.0x0052b720".status_history]]
 old_status = "STUB"
@@ -893969,10 +893969,10 @@ name = "d3_PanCameraFromInput"
 symbol = "_d3_PanCameraFromInput"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 90.311418
+similarity = 90.138408
 
 ["GOLD.0x005263e0".verification]
-source_hash = "1c2d5633b314f3fd4f196f1bada0b19a2793048590bd9cc50a417b2fbaff0fa4"
+source_hash = "19d61aae3b9f7aed699b0e548f5ef29a4b605cee2970ee69446cb1572f81d73e"
 reference_hash = "8ea7a50ea6231b04cbd1a1d9a1d4d7685d35ca990ca6bb172720ae482a5d582a"
 reference_size = "2370"
 headers_hash = "a4250f860f2acfa1524e8ce68991fc01f6b9fbae34635ec94c855cce2b59b56c"
@@ -893983,15 +893983,15 @@ module = "GOLD"
 va = "0x5263e0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "42c227a877ff5379ff6e3bc788a887ab5b95fb94412cc2e5461799f62f9d439c"
-aligned_pairs = 522
+input_hash = "81d052776eab3a0a5de3a9b96efe8f8497b2f2892fe47531fb05b61de37824a4"
+aligned_pairs = 521
 target_instructions = 579
 candidate_instructions = 577
-hunks = 33
-similarity = 90.311418
+hunks = 34
+similarity = 90.138408
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:00:19+00:00"
+measured_at = "2026-12-21T12:07:18+00:00"
 
 [["GOLD.0x005263e0".binding_history]]
 action = "retire"
@@ -1101537,12 +1101537,12 @@ kind = "FUNCTION"
 symbol = "_d3_PanCameraFromInput"
 size = 2367
 status = "SIZE_MISMATCH"
-similarity = 90.90909
+similarity = 90.73593
 updated_by = "verify"
 updated_at = "2026-11-28T15:52:59+00:00"
 
 ["GOLDDETL.0x00514440".verification]
-source_hash = "1c2d5633b314f3fd4f196f1bada0b19a2793048590bd9cc50a417b2fbaff0fa4"
+source_hash = "19d61aae3b9f7aed699b0e548f5ef29a4b605cee2970ee69446cb1572f81d73e"
 reference_hash = "65b0207a176f3489e4e687a65a014dac5aca8cf03dd4c82916895c4660773083"
 reference_size = "2367"
 headers_hash = "a4250f860f2acfa1524e8ce68991fc01f6b9fbae34635ec94c855cce2b59b56c"
@@ -1101553,15 +1101553,15 @@ module = "GOLDDETL"
 va = "0x514440"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "a9d773ee072981420df367948240c28fff9617ef723041c08bfd06e90036c33d"
-aligned_pairs = 525
+input_hash = "c09774673d51e167d971e447d40d067c6d27dbbe659fc846e1731053d827dc75"
+aligned_pairs = 524
 target_instructions = 578
 candidate_instructions = 577
-hunks = 29
-similarity = 90.90909
+hunks = 30
+similarity = 90.73593
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:00:26+00:00"
+measured_at = "2026-12-21T12:07:27+00:00"
 
 ["GOLDDETL.0x004191b0"]
 file = "src/Develop/Units/d3/d3_ParseDisplayMode.c"
@@ -1293269,12 +1293269,12 @@ kind = "FUNCTION"
 symbol = "_d3_PanCameraFromInput"
 size = 2370
 status = "SIZE_MISMATCH"
-similarity = 90.311418
+similarity = 90.138408
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x005263a0".verification]
-source_hash = "1c2d5633b314f3fd4f196f1bada0b19a2793048590bd9cc50a417b2fbaff0fa4"
+source_hash = "19d61aae3b9f7aed699b0e548f5ef29a4b605cee2970ee69446cb1572f81d73e"
 reference_hash = "43ba962f6549af50f033ac962a1fd60933a888abae75d9b85f493630105b8f68"
 reference_size = "2370"
 headers_hash = "a4250f860f2acfa1524e8ce68991fc01f6b9fbae34635ec94c855cce2b59b56c"
@@ -1293285,15 +1293285,15 @@ module = "GOLDDE"
 va = "0x5263a0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "04f2de4c6404729ad01acbf9e0b32c3ea76ab6b9e670c48b4d844d488a8b46e6"
-aligned_pairs = 522
+input_hash = "72b7a9ef9807c3a62835cd15f43760314da8d9130193f52cf10a823198493940"
+aligned_pairs = 521
 target_instructions = 579
 candidate_instructions = 577
-hunks = 33
-similarity = 90.311418
+hunks = 34
+similarity = 90.138408
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:00:23+00:00"
+measured_at = "2026-12-21T12:07:23+00:00"
 
 ["GOLDDE.0x0044e6f0"]
 file = "src/Develop/Units/d3/d3_ParseMatBaseMap.c"

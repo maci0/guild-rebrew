@@ -76,7 +76,7 @@ int d3_PanCameraFromInput(void)
 		f = 1.0f;
 	}
 	if (!(f < 4.0)) {
-		f = dbl_4_0;
+		f = 4.0;
 	}
 	pos = io_ActiveCursorX;
 	d3_CameraPanLastTick = gm_GameTicks;
