@@ -51,9 +51,9 @@ int d3_CreateFlightAnimation(int* object, int duration, int count, void** waypoi
 	obj = (char*) object;
 	memset(frames, 0, sizeof(frames));
 	memset(&options, 0, sizeof(options));
+	stepTicks = duration / count;
 	options.layer = 0x1c;
 	options.queue = 1;
-	stepTicks = duration / count;
 	frames[0].duration = stepTicks;
 	used = 1;
 	for (i = 0; i < count; i++) {
