@@ -18,19 +18,17 @@ void* d2_ConvertShapeBankTo16(D2_SHAPE_BANK* bank, int mode, int keepOriginal)
 {
 	int _t312;
 	char* p;
-	int* q;
 	int total;
 	int size = 0;
 	int sum = 0;
 	D2_SHAPE_BANK* n;
 
-	q = (int*) (((char*) bank) + 0x45);
 	size = bank->f_30;
 	if (size == 0) {
 		return 0;
 	}
-	for (total = bank->f_2a; total > 0; total--) {
-		sum += *(volatile int*) (((char*) bank) + *q++ + 0x2e);
+	for (total = 0; total < bank->f_2a; total++) {
+		sum += *(int*) (((char*) bank) + ((int*) (((char*) bank) + 0x45))[total] + 0x2e);
 	}
 	if (bank->f_34 == 2 && mode == 1) {
 		n = m_alloc(size - sum, s_67da58);
