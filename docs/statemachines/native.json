@@ -3245,5 +3245,1482 @@
     "va": "0x00608484",
     "verdict": "library",
     "reason": "CRT ___onexitinit (47 bytes, LIBCMT; twin GOLDTL 0x006503c8)."
-  }
+  },
+ {
+  "module": "GOLDDE",
+  "va": "0x00414590",
+  "size": 854,
+  "verdict": "twin",
+  "twin": "GOLD 0x00414590",
+  "function": "d3_RenderRainLines",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004148f0",
+  "size": 607,
+  "verdict": "twin",
+  "twin": "GOLD 0x004148f0",
+  "function": "d3_CreateSnowEffect",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00415380",
+  "size": 793,
+  "verdict": "twin",
+  "twin": "GOLD 0x00415380",
+  "function": "d3_RenderSnowLines",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00415ad0",
+  "size": 960,
+  "verdict": "twin",
+  "twin": "GOLD 0x00415ad0",
+  "function": "d3_CreateObjectParticleEffect",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a229",
+  "size": 83,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a229",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a27c",
+  "size": 115,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a27c",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a2ef",
+  "size": 83,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a2ef",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a342",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a342",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a392",
+  "size": 83,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a392",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a3e5",
+  "size": 113,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a3e5",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a456",
+  "size": 84,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a456",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a4aa",
+  "size": 82,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a4aa",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a4fc",
+  "size": 116,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a4fc",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a570",
+  "size": 83,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a570",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a5c3",
+  "size": 123,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a5c3",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a63e",
+  "size": 113,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a63e",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a6af",
+  "size": 114,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a6af",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a721",
+  "size": 81,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a721",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a772",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a772",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a7c2",
+  "size": 79,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a7c2",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a811",
+  "size": 84,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a811",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a865",
+  "size": 81,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a865",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a8b6",
+  "size": 103,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a8b6",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a91d",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a91d",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a96d",
+  "size": 82,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a96d",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041a9bf",
+  "size": 81,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041a9bf",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041aa10",
+  "size": 81,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041aa10",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041aa61",
+  "size": 114,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041aa61",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041aad3",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041aad3",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ab23",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ab23",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ab73",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ab73",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041abc3",
+  "size": 103,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041abc3",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ac2a",
+  "size": 81,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ac2a",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ac7b",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ac7b",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041accb",
+  "size": 78,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041accb",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ad19",
+  "size": 115,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ad19",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ad8c",
+  "size": 82,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ad8c",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041adde",
+  "size": 117,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041adde",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041ae53",
+  "size": 111,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041ae53",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041aec2",
+  "size": 79,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041aec2",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041af11",
+  "size": 82,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041af11",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041af63",
+  "size": 83,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041af63",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041afb6",
+  "size": 80,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041afb6",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b006",
+  "size": 84,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b006",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b05a",
+  "size": 125,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b05a",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b0d7",
+  "size": 78,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b0d7",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b125",
+  "size": 100,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b125",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b189",
+  "size": 123,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b189",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041b204",
+  "size": 3020,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041b204",
+  "function": "d3d_LogResultError",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0041d2e0",
+  "size": 2768,
+  "verdict": "twin",
+  "twin": "GOLD 0x0041d2e0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00422dc0",
+  "size": 1481,
+  "verdict": "twin",
+  "twin": "GOLD 0x00422dc0",
+  "function": "OpenMovieWindow",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0043a7d0",
+  "size": 2211,
+  "verdict": "twin",
+  "twin": "GOLD 0x0043a7d0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0043b080",
+  "size": 636,
+  "verdict": "twin",
+  "twin": "GOLD 0x0043b080",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0043e090",
+  "size": 125,
+  "verdict": "twin",
+  "twin": "GOLD 0x0043e090",
+  "function": "d3_ReloadSceneResources",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0043eab0",
+  "size": 704,
+  "verdict": "twin",
+  "twin": "GOLD 0x0043eab0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0044c610",
+  "size": 949,
+  "verdict": "twin",
+  "twin": "GOLD 0x0044c610",
+  "function": "d3_AttachModelPart",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0044d330",
+  "size": 3088,
+  "verdict": "twin",
+  "twin": "GOLD 0x0044d330",
+  "function": "d3_LoadAGF",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00450860",
+  "size": 1369,
+  "verdict": "twin",
+  "twin": "GOLD 0x00450850",
+  "function": "d3_LoadFastChunk",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00451f10",
+  "size": 924,
+  "verdict": "twin",
+  "twin": "GOLD 0x00451f00",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004535b0",
+  "size": 739,
+  "verdict": "twin",
+  "twin": "GOLD 0x004535a0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00454890",
+  "size": 844,
+  "verdict": "twin",
+  "twin": "GOLD 0x00454880",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00454be0",
+  "size": 721,
+  "verdict": "twin",
+  "twin": "GOLD 0x00454bd0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00454f70",
+  "size": 358,
+  "verdict": "twin",
+  "twin": "GOLD 0x00454f60",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00456350",
+  "size": 2054,
+  "verdict": "twin",
+  "twin": "GOLD 0x00456340",
+  "reason": "Same code at the address offset of the neighbouring twins (0x10); all 575 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00456b60",
+  "size": 4048,
+  "verdict": "twin",
+  "twin": "GOLD 0x00456b50",
+  "function": "d3_UpdateDriftEmitter",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004586d0",
+  "size": 161,
+  "verdict": "twin",
+  "twin": "GOLD 0x004586c0",
+  "function": "d3_RemoveObjectFromCellTree",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00459980",
+  "size": 303,
+  "verdict": "twin",
+  "twin": "GOLD 0x00459970",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00459d80",
+  "size": 204,
+  "verdict": "twin",
+  "twin": "GOLD 0x00459d70",
+  "function": "d3_SetupRightEdgeStep",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (0x10) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0045a2e0",
+  "size": 905,
+  "verdict": "twin",
+  "twin": "GOLD 0x0045a2d0",
+  "function": "d3_RasterizeHeightTriangle",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0045a670",
+  "size": 204,
+  "verdict": "twin",
+  "twin": "GOLD 0x0045a660",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (0x10) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0045c9c0",
+  "size": 48,
+  "verdict": "twin",
+  "twin": "GOLD 0x0045c9b0",
+  "reason": "Same code at the address offset of the neighbouring twins (0x10); all 12 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0045e05f",
+  "size": 275,
+  "verdict": "twin",
+  "twin": "GOLD 0x0045e04f",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00468900",
+  "size": 400,
+  "verdict": "twin",
+  "twin": "GOLD 0x004688f0",
+  "function": "d2_Show",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00468c70",
+  "size": 115,
+  "verdict": "twin",
+  "twin": "GOLD 0x00468c60",
+  "function": "d2_ClearOwnerDirtyRects",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0046c290",
+  "size": 248,
+  "verdict": "twin",
+  "twin": "GOLD 0x0046c280",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00475850",
+  "size": 32,
+  "verdict": "twin",
+  "twin": "GOLD 0x00475840",
+  "function": "d2_CenterForm",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00478b50",
+  "size": 122,
+  "verdict": "twin",
+  "twin": "GOLD 0x00478b40",
+  "function": "d2_LoadBmp24Surface",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0047dd90",
+  "size": 86,
+  "verdict": "twin",
+  "twin": "GOLD 0x0047dd80",
+  "function": "ai_IsEntityTurnActive",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0048d010",
+  "size": 2046,
+  "verdict": "twin",
+  "twin": "GOLD 0x0048d000",
+  "function": "ai_MeisterTradeFernEinkauf",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004984d0",
+  "size": 1446,
+  "verdict": "twin",
+  "twin": "GOLD 0x004984c0",
+  "function": "ai_StartWohnsitzBauen",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00498c70",
+  "size": 1568,
+  "verdict": "twin",
+  "twin": "GOLD 0x00498c60",
+  "function": "ai_StartBetriebBauen",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00499c10",
+  "size": 1040,
+  "verdict": "twin",
+  "twin": "GOLD 0x00499c00",
+  "function": "ai_StartBeatUp",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0049e350",
+  "size": 813,
+  "verdict": "twin",
+  "twin": "GOLD 0x0049e350",
+  "function": "ai_StartBuergermeisterKerker",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0049e7a0",
+  "size": 746,
+  "verdict": "twin",
+  "twin": "GOLD 0x0049e7a0",
+  "function": "ai_StartBaumeister",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004b3350",
+  "size": 645,
+  "verdict": "twin",
+  "twin": "GOLD 0x004b3350",
+  "function": "hst_ShowDueTextScroll",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004bacc0",
+  "size": 352,
+  "verdict": "twin",
+  "twin": "GOLD 0x004bacc0",
+  "function": "gm_HandleEntityMsg38",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004bc940",
+  "size": 592,
+  "verdict": "twin",
+  "twin": "GOLD 0x004bc940",
+  "function": "init_SetPflanzenMap",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004be3b0",
+  "size": 990,
+  "verdict": "twin",
+  "twin": "GOLD 0x004be3b0",
+  "function": "d2_ChooseRoutingGood",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004bf5b0",
+  "size": 1158,
+  "verdict": "twin",
+  "twin": "GOLD 0x004bf5b0",
+  "function": "d2_RunTradeRouteEditor",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004c2d20",
+  "size": 960,
+  "verdict": "twin",
+  "twin": "GOLD 0x004c2d20",
+  "function": "d3snd_PlayWorkerOrderVoice",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004c60b0",
+  "size": 56,
+  "verdict": "twin",
+  "twin": "GOLD 0x004c60b0",
+  "function": "gv_EnqueueSlotCommand",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004ccf90",
+  "size": 127,
+  "verdict": "twin",
+  "twin": "GOLD 0x004ccf10",
+  "function": "cm_ExAllocGraveyardWorker",
+  "file": "src/Develop/DieGildeAddOn/command/command.c",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004ce5d0",
+  "size": 599,
+  "verdict": "twin",
+  "twin": "GOLD 0x004ce5d0",
+  "function": "cut_SpawnBombThrow",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004d3300",
+  "size": 139,
+  "verdict": "twin",
+  "twin": "GOLD 0x004d3300",
+  "function": "ch_RunDeathFallAction",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004e2e60",
+  "size": 499,
+  "verdict": "twin",
+  "twin": "GOLD 0x004e2e60",
+  "function": "cut_StartSceneCutscene",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004e5470",
+  "size": 697,
+  "verdict": "twin",
+  "twin": "GOLD 0x004e5470",
+  "function": "d2_ShowMessageBox",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (0) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004ec500",
+  "size": 1082,
+  "verdict": "twin",
+  "twin": "GOLD 0x004ec500",
+  "function": "ahm_ExAllocAlchemist",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004f9190",
+  "size": 132,
+  "verdict": "twin",
+  "twin": "GOLD 0x004f9190",
+  "function": "gm_InitDisasterState",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x004fb890",
+  "size": 750,
+  "verdict": "twin",
+  "twin": "GOLD 0x004fb890",
+  "function": "ch_AssignHeadIcon",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00503c60",
+  "size": 540,
+  "verdict": "twin",
+  "twin": "GOLD 0x00503c60",
+  "function": "gm_KillSpieler",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00511f20",
+  "size": 1450,
+  "verdict": "twin",
+  "twin": "GOLD 0x00511f50",
+  "function": "d3_UpdateBuildingSlotVisibility",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0051bdb0",
+  "size": 16,
+  "verdict": "twin",
+  "twin": "GOLD 0x0051bde0",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (-0x30) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00521150",
+  "size": 697,
+  "verdict": "twin",
+  "twin": "GOLD 0x00521180",
+  "function": "d2_ShowModalMessageBox",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Two Gold functions share this code; the address offset of the neighbouring twins (-0x30) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00521410",
+  "size": 644,
+  "verdict": "twin",
+  "twin": "GOLD 0x00521440",
+  "function": "d2_ShowGreenMessageBox",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00522f10",
+  "size": 4351,
+  "verdict": "twin",
+  "twin": "GOLD 0x00522f50",
+  "function": "d2_RefreshTownView",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0052fe10",
+  "size": 752,
+  "verdict": "twin",
+  "twin": "GOLDTL 0x00536810",
+  "function": "d2_RunChatConsole",
+  "file": "src/Develop/Units/d2.v1/d2_RunChatConsole.c",
+  "reason": "96% of the instruction sequence agrees with the GoldTL function; the German build places its code at other offsets."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0053d6f0",
+  "size": 270,
+  "verdict": "twin",
+  "twin": "GOLD 0x0053d950",
+  "function": "d2_CreateActionPopupSlot",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0053d800",
+  "size": 303,
+  "verdict": "twin",
+  "twin": "GOLD 0x0053da60",
+  "function": "d2_CloseActionPopup",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00543ac0",
+  "size": 2160,
+  "verdict": "twin",
+  "twin": "GOLD 0x00543d10",
+  "function": "he_RunInvitation",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00547ba0",
+  "size": 820,
+  "verdict": "twin",
+  "twin": "GOLD 0x00547df0",
+  "function": "he_RunDuellCutscene",
+  "reason": "Same code at the address offset of the neighbouring twins (-0x250); all 232 instructions agree once absolute addresses and external call targets are masked. The Gold inventory row is 12 bytes longer."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005485b0",
+  "size": 405,
+  "verdict": "twin",
+  "twin": "GOLDDETL 0x00536bd0",
+  "function": "he_RunMeisterpruefungPrompt",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunMeisterpruefungPrompt.c",
+  "reason": "84% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005489b0",
+  "size": 436,
+  "verdict": "twin",
+  "twin": "GOLD 0x00548c00",
+  "reason": "Same code at the address offset of the neighbouring twins (-0x250); all 122 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0054a7b0",
+  "size": 1646,
+  "verdict": "twin",
+  "twin": "GOLD 0x0054aa00",
+  "function": "he_RunTaschendieb",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0054ae60",
+  "size": 773,
+  "verdict": "twin",
+  "twin": "GOLD 0x0054b0b0",
+  "function": "he_RunSchutzgeldDialog",
+  "reason": "Same code at the address offset of the neighbouring twins (-0x250); all 244 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00552920",
+  "size": 622,
+  "verdict": "twin",
+  "twin": "GOLD 0x00552b70",
+  "function": "he_RunDailyCouncilEvent",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005628e0",
+  "size": 1932,
+  "verdict": "twin",
+  "twin": "GOLDDETL 0x00550ef0",
+  "function": "he_RunGebSpionage",
+  "file": "src/Develop/DieGildeAddOn/game/he_RunGebSpionage.c",
+  "reason": "98% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005719e0",
+  "size": 224,
+  "verdict": "twin",
+  "twin": "GOLD 0x00571ce0",
+  "function": "he_RunDeathPactCollection",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00575860",
+  "size": 1976,
+  "verdict": "twin",
+  "twin": "GOLDDETL 0x00563e90",
+  "function": "d2_StepTutorialStateMachine",
+  "file": "src/Develop/Units/d2.v1/d2_StepTutorialStateMachine.c",
+  "reason": "96% of instructions agree in place with the GildeGold_TL function once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058af50",
+  "size": 2347,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058b220",
+  "function": "d2_RunPlayerEditorDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058ba70",
+  "size": 348,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058bb50",
+  "function": "d2_RefreshNetLobbyChatLog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058bd60",
+  "size": 2335,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058be40",
+  "function": "d2_RunProduktionDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058c680",
+  "size": 1421,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058c760",
+  "function": "d2_UpdateProduktionPanels",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058cc10",
+  "size": 2827,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058ccf0",
+  "function": "d2_RenderProduktionStockRows",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058dd00",
+  "size": 1058,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058dde0",
+  "function": "d2_RefreshWorkshopInventoryGrids",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058e440",
+  "size": 608,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058e520",
+  "function": "d2_LayoutProduktionSlotGrid",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058e6a0",
+  "size": 1936,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058e780",
+  "function": "d2_UpdateProduktionSlotTile",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0058ff00",
+  "size": 2709,
+  "verdict": "twin",
+  "twin": "GOLD 0x0058ffe0",
+  "function": "lc_GebaeudeAusrichten",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00592b90",
+  "size": 1457,
+  "verdict": "twin",
+  "twin": "GOLD 0x00592c70",
+  "function": "d2_RunProductionTradeDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00593150",
+  "size": 1894,
+  "verdict": "twin",
+  "twin": "GOLD 0x00593230",
+  "function": "d2_RunMetalProduktionDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00595480",
+  "size": 1408,
+  "verdict": "twin",
+  "twin": "GOLD 0x00595560",
+  "function": "d2_ShowHandelSearch",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x00599ef0",
+  "size": 967,
+  "verdict": "twin",
+  "twin": "GOLD 0x00599fd0",
+  "function": "d2_ShowCityTradeInfoDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0059b160",
+  "size": 1232,
+  "verdict": "twin",
+  "twin": "GOLD 0x0059b2b0",
+  "function": "d2_ShowLoanDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0059b630",
+  "size": 592,
+  "verdict": "twin",
+  "twin": "GOLD 0x0059b780",
+  "function": "d2_RunBorrowerKrediteDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0059be90",
+  "size": 653,
+  "verdict": "twin",
+  "twin": "GOLD 0x0059bfe0",
+  "function": "d2_LayoutEntityList",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x0059c120",
+  "size": 814,
+  "verdict": "twin",
+  "twin": "GOLD 0x0059c270",
+  "function": "d2_PopulateInventoryGrid",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005aa9a0",
+  "size": 476,
+  "verdict": "twin",
+  "twin": "GOLD 0x005aaaf0",
+  "function": "d2_UpdateWorkerOverlaySlots",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005ac110",
+  "size": 3824,
+  "verdict": "twin",
+  "twin": "GOLD 0x005ac260",
+  "function": "d2_RunSoeldnerbuchDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005ad150",
+  "size": 4322,
+  "verdict": "twin",
+  "twin": "GOLD 0x005ad2a0",
+  "function": "d2_RunPersonalbuchDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b2180",
+  "size": 944,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b22d0",
+  "function": "d2_RunCityScrollMapDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b3130",
+  "size": 1271,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b3280",
+  "function": "d2_RunTalenteDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b3630",
+  "size": 2304,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b3780",
+  "function": "d2_RunSabotageDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b4340",
+  "size": 581,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b4490",
+  "function": "d2_ShowBeweiseDetails",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b4590",
+  "size": 1632,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b46e0",
+  "function": "d2_RunOwnBeweiseSichtenDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b5690",
+  "size": 900,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b57e0",
+  "function": "d2_RunSchwarzesBrettDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b6fe0",
+  "size": 1701,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b7130",
+  "function": "d2_RunRoomUpgradeDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b7b80",
+  "size": 585,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b7cd0",
+  "function": "d2_RunSellGebaeudeDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b7dd0",
+  "size": 1219,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b7f20",
+  "function": "d2_ShowTechTreeEffects",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005b9730",
+  "size": 1657,
+  "verdict": "twin",
+  "twin": "GOLD 0x005b9880",
+  "function": "ob_HandleBepflanzung",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005bb350",
+  "size": 1527,
+  "verdict": "twin",
+  "twin": "GOLD 0x005bb4a0",
+  "function": "d2_RunEquipmentDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005bc0f0",
+  "size": 29,
+  "verdict": "twin",
+  "twin": "GOLD 0x005bc240",
+  "function": "d2_ClearPreviewTexture",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ. Three Gold functions share this code; the address offset of the neighbouring twins (-0x150) picks this one."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005bc420",
+  "size": 686,
+  "verdict": "twin",
+  "twin": "GOLD 0x005bc570",
+  "function": "d2_RunGeldInfoDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005be3b0",
+  "size": 872,
+  "verdict": "twin",
+  "twin": "GOLD 0x005be500",
+  "function": "d2_DrawPersonCard",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005bea50",
+  "size": 1655,
+  "verdict": "twin",
+  "twin": "GOLD 0x005beba0",
+  "function": "d2_RunOfficeListDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005c1130",
+  "size": 976,
+  "verdict": "twin",
+  "twin": "GOLD 0x005c1280",
+  "function": "d2_OpenTargetPicker",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005c33c0",
+  "size": 982,
+  "verdict": "twin",
+  "twin": "GOLD 0x005c3510",
+  "function": "gm_MatchesTargetFilter",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005c3bb0",
+  "size": 1357,
+  "verdict": "twin",
+  "twin": "GOLD 0x005c3d00",
+  "function": "d2_RunLawTargetSelectDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005cd400",
+  "size": 1211,
+  "verdict": "twin",
+  "twin": "GOLD 0x005cd550",
+  "function": "d2_RunProfessionSelectDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005cde90",
+  "size": 775,
+  "verdict": "twin",
+  "twin": "GOLD 0x005cdfe0",
+  "function": "d2_RunBeweiseSichtenDialog",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005d7160",
+  "size": 448,
+  "verdict": "twin",
+  "twin": "GOLD 0x005d72b0",
+  "function": "ls_CaptureSavePreview",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005da030",
+  "size": 3516,
+  "verdict": "twin",
+  "twin": "GOLD 0x005da180",
+  "function": "d2_RunCardGameDialog",
+  "reason": "At the address offset of the neighbouring twins (-0x150); 995 of 1014 instructions agree in place once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005dadf0",
+  "size": 789,
+  "verdict": "twin",
+  "twin": "GOLD 0x005daf40",
+  "function": "d2_LayoutCardGameRow",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005dd3e0",
+  "size": 4208,
+  "verdict": "twin",
+  "twin": "GOLD 0x005dd530",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005de571",
+  "size": 185,
+  "verdict": "twin",
+  "twin": "GOLD 0x005de6c1",
+  "reason": "Same code at the address offset of the neighbouring twins (-0x150); all 64 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005e0b13",
+  "size": 47,
+  "verdict": "twin",
+  "twin": "GOLD 0x005e0c63",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005e7558",
+  "size": 34,
+  "verdict": "twin",
+  "twin": "GOLD 0x005e76a8",
+  "reason": "Same code at the address offset of the neighbouring twins (-0x150); all 9 instructions agree once absolute addresses and external call targets are masked."
+ },
+ {
+  "module": "GOLDDE",
+  "va": "0x005e8f58",
+  "size": 21,
+  "verdict": "twin",
+  "twin": "GOLD 0x005e90a8",
+  "reason": "Same size and same code; only absolute addresses and external call targets differ."
+ }
 ]
