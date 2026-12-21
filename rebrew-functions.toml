@@ -711411,10 +711411,10 @@ updated_at = "2026-12-17T08:17:51+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Object is 3855 bytes against 3872, 791 of 1102 instructions aligned in 200 hunks. The native slot scans keep the index in esi and mirror it to a stack slot, and later keep the action counter at 0x773d70 in ebx; this C holds the index in edx and the counter in memory, so register allocation diverges from the first scan on and the rest of the body needs statement and variable-lifetime work."
 blocker_delta = 3868
-similarity = 72.387037
+similarity = 72.47832
 
 ["GOLDTL.0x0050a7e0".verification]
-source_hash = "9aeab0e0d206397c9a52182941fc78be6a237620ed29f1ff441628f2b37fc33f"
+source_hash = "473ec64c30cb50d3137d3d3c43f606433506fae3a14d2c3909ea512dd3bf4136"
 reference_hash = "eb5f5d927dfb20803364fe0ad3cd6eee86ea6eee8d269c358a906ee7367a74d3"
 reference_size = "3872"
 headers_hash = "e20dfa568986b4d6afa21a4a724440b3147f65b12278c84bb1c49d791323cc8c"
@@ -711425,15 +711425,15 @@ module = "GOLDTL"
 va = "0x50a7e0"
 context_hash = ""
 defines = "(none)"
-input_hash = "1e6cf9f5fa282a863024d600341892aa64767f2f7bb76319bc47349513662122"
-aligned_pairs = 793
+input_hash = "1b65ff3a2a5f8eeb92b6391c0836f0c6b2f05ca0460ddf00fe0d6eb3530237d8"
+aligned_pairs = 794
 target_instructions = 1102
 candidate_instructions = 1089
-hunks = 199
-similarity = 72.387037
+hunks = 198
+similarity = 72.47832
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:28:56+00:00"
+measured_at = "2026-12-21T12:36:30+00:00"
 
 [["GOLDTL.0x0050a7e0".status_history]]
 old_status = "STUB"
@@ -1140339,10 +1140339,10 @@ name = "gm_AllocClientSpieler"
 kind = "FUNCTION"
 symbol = "_gm_AllocClientSpieler"
 status = "SIZE_MISMATCH"
-similarity = 70.920692
+similarity = 71.01185
 
 ["GOLDDETL.0x004f5860".verification]
-source_hash = "9aeab0e0d206397c9a52182941fc78be6a237620ed29f1ff441628f2b37fc33f"
+source_hash = "473ec64c30cb50d3137d3d3c43f606433506fae3a14d2c3909ea512dd3bf4136"
 reference_hash = "df382784fda364e876b7fc70a3bff5a396f66da79d836495a88b7885cb0dfd4d"
 reference_size = "3872"
 headers_hash = "e20dfa568986b4d6afa21a4a724440b3147f65b12278c84bb1c49d791323cc8c"
@@ -1140353,15 +1140353,15 @@ module = "GOLDDETL"
 va = "0x4f5860"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "d0cb32358371cc191cf901c664e457e0289007a7c16367aba990e432e985c9f8"
-aligned_pairs = 778
+input_hash = "17ff024ac2fdff130caba42a27f4a3218d419b2de98210716df0966e5fd11d93"
+aligned_pairs = 779
 target_instructions = 1102
 candidate_instructions = 1092
-hunks = 201
-similarity = 70.920692
+hunks = 200
+similarity = 71.01185
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-21T12:28:59+00:00"
+measured_at = "2026-12-21T12:36:34+00:00"
 
 ["SERVERDE.0x100137a0"]
 file = "src/Develop/DieGildeAddOn/command/lobbycommands.c"

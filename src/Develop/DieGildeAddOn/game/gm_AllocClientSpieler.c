@@ -356,7 +356,7 @@ short gm_AllocClientSpieler(
 				for (id = 0x59a; id < 0x5a2; id++) {
 					char* q;
 
-					for (q = (char*) GM_ALLOC_VA_7F4CF4; q < (char*) GM_ALLOC_VA_85A0F4; q += 0x21c) {
+					for (q = (char*) GM_ALLOC_VA_7F4CF4; (int) q < GM_ALLOC_VA_85A0F4; q += 0x21c) {
 						if (D(q, 0) == id) {
 							break;
 						}
