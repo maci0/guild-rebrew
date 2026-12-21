@@ -1568,8 +1568,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		REBREW_VFS_LAYOUT_LOG("D:\\Develop\\Units\\vfs\\vfs.c", 1088, "vfs_Tfopen(): invalid parameter", 1);
 		goto done;
 	}
-	read = 1;
 	binary = 1;
+	read = 1;
 	packed = 1;
 	for (p = mode; *p != 0; p++) {
 		switch (toupper(*p)) {
@@ -1671,8 +1671,8 @@ void* vfs_Tfopen(char* path, char* mode, VFS_DIR* root)
 		((vfs_mode_bits*) (stream + 0x13c))->read = 1;
 	set_mode:
 		((vfs_mode_bits*) (stream + 0x13c))->b1 = binary;
-		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
 		vfs_OpenStreamCount++;
+		((vfs_mode_bits*) (stream + 0x13c))->compressed = packed;
 		return stream;
 	}
 	for (p = path; *p == '\\' || *p == '/'; p++) {

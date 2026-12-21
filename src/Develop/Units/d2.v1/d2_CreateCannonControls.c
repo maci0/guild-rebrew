@@ -95,6 +95,7 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	int id2;
 	int tmp;
 
+    int v_hoist;
 	width = d2_ViewportWidth;
 	height = d2_ScreenHeight;
 	half = (height - (width >> 4) * 9) >> 1;
@@ -165,7 +166,8 @@ void d2_CreateCannonControls(D2_CANNON_STATE* w, int a1)
 	);
 	d2_SetForm(w->f_c0, one);
 	w->f_a8 = d2_AddWindowValueGauge(0x96, 0xb, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
-	d2_SetElementValue(w->f_a8, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
+	v_hoist = w->f_a8;
+	d2_SetElementValue(v_hoist, 0, 100, (int) (gm_GetNormalizedWeatherStrength(one) * 100.0f));
 	d2_SetValueGaugeLabel(w->f_a8, *(int*) CANNON_LABEL_14B5498);
 	tmp = d2_AddWindowValueGauge(0x96, 0x1f, 200, 0, 100, 0x75, 0x4c2, *&d2_CurrentWindowId);
 	w->f_ac = tmp;

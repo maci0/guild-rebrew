@@ -190,8 +190,8 @@ void d2_UpdateSceneTooltip(void)
 		}
 	}
 	if (tooltipWindow != -1) {
-		d2_SuppressOverlay = 1;
 		*(int*) ADDR_774A28 = 1;
+		d2_SuppressOverlay = 1;
 		d2_BringFormToFront(tooltipWindow);
 		return;
 	}

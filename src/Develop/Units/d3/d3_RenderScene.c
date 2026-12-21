@@ -328,10 +328,10 @@ void d3_RenderScene(unsigned int pass, int overlay)
 		if (d3_FrameMinDepth == flt_1_0000ep10) {
 			d3_FrameMinDepth = 0.0f;
 		}
+		d3_LastSceneStat = *(int*) ADDR_1042A00;
 		d3_LastRenderedFaceCount = d3_RenderedFaceCount;
 		d3_LastRenderedVertexCount = d3_RenderedVertexCount;
 		d3_LastFrameFaceCount = d3_FrameFaceCount;
-		d3_LastSceneStat = *(int*) ADDR_1042A00;
 		d3_LastFramePolyCount = d3_FrameVertexCount;
 		d3_AuxiliaryFrameStat = 0;
 		d3_LastSceneAuxStat = *(int*) ADDR_1052BB0;
