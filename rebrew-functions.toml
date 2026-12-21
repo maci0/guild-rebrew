@@ -711892,12 +711892,13 @@ file = "src/Develop/Units/d3/PrepareFloorWater.c"
 symbol = "_PrepareFloorWater"
 name = "PrepareFloorWater"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-21T08:08:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:09:04+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "4322/4544 B, 246 positional. The first tile scan lines up instruction for instruction except register roles: native keeps the floor pointer in esi and reuses ebx as a scratch (bound, then [esi+0x14], then the cell pointer), this build keeps the floor in ebx and spills the cell pointer; from the 3x3 0xff marking block on the sequence aligner loses the body (inserts of 69 and 85 instructions). A separate int slot and stride-0x40 name cursor (p2-11): 4330 B, 209 positional."
 similarity = 39.856957
 moved_from = "src/Develop/Units/m_alloc/PrepareFloorWater.c"
+blocker_delta = 222
 
 ["GOLDTL.0x0043db70".verification]
 source_hash = "3c3ced4b12325436e5add4deeb111561cb33f4a65474d569104471f63229c206"
