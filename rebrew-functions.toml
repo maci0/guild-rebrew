@@ -704431,29 +704431,29 @@ updated_by = "rehome"
 updated_at = "2026-11-27T15:55:24+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 89.915174
+similarity = 89.934148
 
 ["GOLDTL.0x00506380".verification]
-source_hash = "b40014b893ca4a9cb1e1227a441a8ca34a6145b4b25450f4de02f9f6a7276756"
+source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
 reference_hash = "e4a3c2d2e0388fdd59673c33a05946d389cd1a1355724228b1a5791395c74496"
 reference_size = "1776"
-headers_hash = "7f340cd2bfd9616d5fe816614e5878218169c7d69104f0b96d878c2dcba6d5e0"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "9441fc52a6d0d8851412dbba4b5f8ae327e889cc2772caa15aaa94e53f962373"
+compiler_hash = "022c6c519bc30e0105e4f0a1099d97255dfcae9af7c6569264cb4aad519276f3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x506380"
 context_hash = ""
 defines = "(none)"
-input_hash = "8814f7d7e6c0f36d72a274545b39a4d386fe32e80bb7d922c36e913261c2b116"
-aligned_pairs = 477
+input_hash = "eca825d59550e5d3c5888fe6bb8acbc6087cf50f39e7190bf9a46f754abc08f8"
+aligned_pairs = 478
 target_instructions = 528
-candidate_instructions = 533
-hunks = 10
-similarity = 89.915174
+candidate_instructions = 535
+hunks = 9
+similarity = 89.934148
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:42:50+00:00"
+measured_at = "2026-12-21T10:55:01+00:00"
 
 [["GOLDTL.0x00506380".status_history]]
 old_status = "STUB"
@@ -885796,29 +885796,29 @@ name = "gm_GetEntityUiFlags"
 symbol = "_gm_GetEntityUiFlags"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 84.141791
+similarity = 88.224299
 
 ["GOLD.0x00503530".verification]
-source_hash = "3c3471dcb1283046b6bedf8bdf33862210ea4f0a32842c64ffc225ed6d3a60da"
+source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
 reference_hash = "c18c3df644de731608d2e2172c933f6b188eb297956dbff686d668d51b394a4e"
 reference_size = "1776"
-headers_hash = "ae05846d49d7a68d378e78df64741c4fa64ccc9020fd15653730130ef3bce369"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "9441fc52a6d0d8851412dbba4b5f8ae327e889cc2772caa15aaa94e53f962373"
+compiler_hash = "e9a40a7c5ec9a3776de3e996b9c730aee2f991cbafd22a0a7712d3f97e5ed57a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x503530"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "9b98b2c38552f00bbaf118e4984ab5cecbc45938034c136de3381b5dc64c112a"
-aligned_pairs = 451
+input_hash = "be970bfd0d5b8993d5d1e07e02a58d660ed2ee2b4a8bcc34dcd06f0f78540a39"
+aligned_pairs = 472
 target_instructions = 535
-candidate_instructions = 537
-hunks = 31
-similarity = 84.141791
-writer = "verify"
+candidate_instructions = 535
+hunks = 13
+similarity = 88.224299
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:31+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:55:25+00:00"
 
 [["GOLD.0x00503530".binding_history]]
 action = "retire"
@@ -1022819,31 +1022819,31 @@ kind = "FUNCTION"
 symbol = "_gm_GetEntityUiFlags"
 size = 1773
 status = "SIZE_MISMATCH"
-similarity = 86.323957
+similarity = 90.573372
 updated_by = "fix-sizes"
 updated_at = "2026-12-02T23:05:26+00:00"
 
 ["GOLDDETL.0x004f1700".verification]
-source_hash = "3c3471dcb1283046b6bedf8bdf33862210ea4f0a32842c64ffc225ed6d3a60da"
+source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
 reference_hash = "d33b3efabc3e88a95a0772e8c6a9786d1bd14a8b2473e4a83ff8f14b6e451656"
 reference_size = "1773"
-headers_hash = "ae05846d49d7a68d378e78df64741c4fa64ccc9020fd15653730130ef3bce369"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "9441fc52a6d0d8851412dbba4b5f8ae327e889cc2772caa15aaa94e53f962373"
+compiler_hash = "022c6c519bc30e0105e4f0a1099d97255dfcae9af7c6569264cb4aad519276f3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4f1700"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "edd8a07efea7d8b0e4249622eeb2047a4664d712e8a6d381d1009ce1bec02d8b"
-aligned_pairs = 445
+input_hash = "be634e7679b834c9e1738ac02810a6db12e793b5ec3ae406d881a4137c91df76"
+aligned_pairs = 466
 target_instructions = 494
-candidate_instructions = 537
-hunks = 27
-similarity = 86.323957
-writer = "verify"
+candidate_instructions = 535
+hunks = 9
+similarity = 90.573372
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:39+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:56:01+00:00"
 
 ["GOLDDETL.0x004bbdb0"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetEquippedCombatGear.c"
@@ -1214827,31 +1214827,31 @@ kind = "FUNCTION"
 symbol = "_gm_GetEntityUiFlags"
 size = 1776
 status = "SIZE_MISMATCH"
-similarity = 88.202247
+similarity = 88.224299
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x00503530".verification]
-source_hash = "195013f28d1c598103889fc5a36fadb29fe041f904028f91a2a95f2a9e1634bd"
+source_hash = "144a9eb8f1a82c08c0deed762dad042fae196677ba07db128b9cdbc8ab6819df"
 reference_hash = "b38026e334ab1531cceb2073cc0a11bc1f943f1fb22de64633684d4e17067031"
 reference_size = "1776"
-headers_hash = "6b54714891a0680669d1cd29ba6798a7d1874ff833c115070cf276d6e215d992"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "9441fc52a6d0d8851412dbba4b5f8ae327e889cc2772caa15aaa94e53f962373"
+compiler_hash = "e9a40a7c5ec9a3776de3e996b9c730aee2f991cbafd22a0a7712d3f97e5ed57a"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x503530"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "dcdba1752800082b95202101017802a408f4405f35820d0de27249a799a4eff6"
-aligned_pairs = 471
+input_hash = "a0e2252388ba55e5f5ab05bc177854f9018838fd40e9faf7c42570c329983b22"
+aligned_pairs = 472
 target_instructions = 535
-candidate_instructions = 533
-hunks = 14
-similarity = 88.202247
-writer = "verify"
+candidate_instructions = 535
+hunks = 13
+similarity = 88.224299
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T10:55:44+00:00"
 
 ["GOLDDE.0x004cda50"]
 file = "src/Develop/DieGildeAddOn/game/gm_GetEquippedCombatGear.c"
