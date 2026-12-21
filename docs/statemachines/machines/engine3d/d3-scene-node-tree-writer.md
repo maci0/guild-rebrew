@@ -97,7 +97,7 @@ stateDiagram-v2
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
 | `d3_WriteSceneNodeTree` | C source | RELOC | GOLDTL `0x00446540` | [`d3_WriteSceneNodeTree.c`](../../../../src/Develop/Units/d3/d3_WriteSceneNodeTree.c) |
-| `wr_object` | C source | RELOC | GOLD `0x0044a2c0` | [`wr_object.c`](../../../../src/Develop/Units/d3/wr_object.c) |
+| `wr_object` | C source | RELOC | GOLD `0x0044a2c0` | [`wr_object.c`](../../../../src/Develop/Unassigned/wr_object.c) |
 
 ## Notes
 

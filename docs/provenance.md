@@ -42199,3 +42199,10 @@ maci requested subsystem placement. Moved 35 files. Save and preview functions u
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 UNKNOWN placement
+
+maci requested subsystem placement. Moved 11 files. The layout table reserves rt_, tb_ and wr_ for Unassigned. No direct native path overrides it.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

@@ -878,12 +878,12 @@
     "reason": "Transforms a world point into the object's space and scales it to supermap cell coordinates using the context's origin and cell size."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c",
+    "file": "src/Develop/Unassigned/rt_CloneRoutePoints.c",
     "verdict": "stateless",
     "reason": "Allocates a copy of a route point list, copying ware slots, target id and owner of each point, and returns the new head."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c",
+    "file": "src/Develop/Unassigned/rt_FreeRoutePoints.c",
     "verdict": "stateless",
     "reason": "Frees every point of a route point list with m_FreeTracked."
   },

@@ -428,7 +428,7 @@
     "reason": "Unlinks a route point from its prev/next chain at +0x38/+0x3c and frees it when the route editor deletes a point."
   },
   {
-    "file": "src/Develop/Units/m_alloc/rt_AllocRoutePoint.c",
+    "file": "src/Develop/Unassigned/rt_AllocRoutePoint.c",
     "verdict": "part-of",
     "machine": "ui-d2-trade-route-editor",
     "reason": "Appends a zeroed route point with target -1 to a route, refusing when the route already has 8 points."

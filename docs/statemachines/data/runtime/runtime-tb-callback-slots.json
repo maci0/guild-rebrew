@@ -10,35 +10,35 @@
   "sources": [
     {
       "function": "tb_OpenFunction",
-      "file": "src/Develop/Units/m_alloc/tb_OpenFunction.c",
+      "file": "src/Develop/Unassigned/tb_OpenFunction.c",
       "module": "GOLDTL",
       "va": "0x0042de90",
       "basis": "source"
     },
     {
       "function": "tb_CloseFunction",
-      "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
+      "file": "src/Develop/Unassigned/tb_CloseFunction.c",
       "module": "GOLDTL",
       "va": "0x0042def0",
       "basis": "source"
     },
     {
       "function": "tb_SetCallbackPaused",
-      "file": "src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c",
+      "file": "src/Develop/Unassigned/tb_SetCallbackPaused.c",
       "module": "GOLDTL",
       "va": "0x0042df30",
       "basis": "source"
     },
     {
       "function": "tb_IsCallbackPaused",
-      "file": "src/Develop/Units/m_alloc/tb_IsCallbackPaused.c",
+      "file": "src/Develop/Unassigned/tb_IsCallbackPaused.c",
       "module": "GOLDTL",
       "va": "0x0042df70",
       "basis": "source"
     },
     {
       "function": "tb_TimerCallback",
-      "file": "src/Develop/Units/m_alloc/tb_TimerCallback.c",
+      "file": "src/Develop/Unassigned/tb_TimerCallback.c",
       "module": "GOLDTL",
       "va": "0x0042dcd0",
       "basis": "source"

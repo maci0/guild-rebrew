@@ -649,7 +649,7 @@
     "reason": "Primary source of d3-sun-rays-fade."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/tb_CloseFunction.c",
+    "file": "src/Develop/Unassigned/tb_CloseFunction.c",
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots",
     "reason": "Clears a timer callback slot."

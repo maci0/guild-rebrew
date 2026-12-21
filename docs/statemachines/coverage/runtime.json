@@ -45,17 +45,17 @@
     "machine": "runtime-sbs-compile"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tb_OpenFunction.c",
+    "file": "src/Develop/Unassigned/tb_OpenFunction.c",
     "verdict": "machine",
     "machine": "runtime-tb-callback-slots"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tb_StartTimer.c",
+    "file": "src/Develop/Unassigned/tb_StartTimer.c",
     "verdict": "machine",
     "machine": "runtime-tb-timer-lifecycle"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tb_TimerCallback.c",
+    "file": "src/Develop/Unassigned/tb_TimerCallback.c",
     "verdict": "machine",
     "machine": "runtime-tb-timer-tick"
   },
@@ -115,7 +115,7 @@
     "machine": "runtime-d3sndw-tables"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tb_ShutdownTimer.c",
+    "file": "src/Develop/Unassigned/tb_ShutdownTimer.c",
     "verdict": "part-of",
     "machine": "runtime-tb-timer-lifecycle"
   },
@@ -150,7 +150,7 @@
     "machine": "runtime-emitter-mode-flags"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tb_IsCallbackPaused.c",
+    "file": "src/Develop/Unassigned/tb_IsCallbackPaused.c",
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   },
@@ -165,7 +165,7 @@
     "machine": "runtime-vfs-fast-chunk-scan"
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c",
+    "file": "src/Develop/Unassigned/tb_SetCallbackPaused.c",
     "verdict": "part-of",
     "machine": "runtime-tb-callback-slots"
   }

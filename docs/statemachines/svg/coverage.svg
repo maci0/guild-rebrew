@@ -2275,7 +2275,7 @@
 <rect x="953" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/gm_LoadCityMap.c</title></rect>
 <rect x="964" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/main_ReleasePreloadedSampleBanks.c</title></rect>
 <rect x="975" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/auxillary/plt_UpdatePlantStages.c</title></rect>
-<rect x="986" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/wr_object.c</title></rect>
+<rect x="986" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/wr_object.c</title></rect>
 <rect x="997" y="609" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_BuildSceneQuadtree.c</title></rect>
 <rect x="150" y="620" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_CollectActiveMeshObjects.c</title></rect>
 <rect x="161" y="620" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/d3/d3_CollectQuadtreeNode.c</title></rect>
@@ -3373,8 +3373,8 @@
 <rect x="623" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/gm_werbung_steps.c</title></rect>
 <rect x="634" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/offer_tables.c</title></rect>
 <rect x="645" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/play_character.c</title></rect>
-<rect x="656" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/tb_CloseFunction.c</title></rect>
-<rect x="667" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c</title></rect>
+<rect x="656" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/tb_CloseFunction.c</title></rect>
+<rect x="667" y="821" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/tb_SetCallbackPaused.c</title></rect>
 <rect x="678" y="821" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/DieGildeAddOn/game/gm_CalcCombatStrength.c</title></rect>
 <rect x="689" y="821" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/DieGildeAddOn/game/gm_CanBuildBuildingType.c</title></rect>
 <rect x="700" y="821" width="9" height="9" rx="1.5" fill="#3fbf68"><title>src/Develop/DieGildeAddOn/game/gm_CheckStraftatCategoryClass.c</title></rect>
@@ -3648,8 +3648,8 @@
 <rect x="216" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/gm_slot_kind_checks.c</title></rect>
 <rect x="227" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/gm_stat_ranges.c</title></rect>
 <rect x="238" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/gm_storage_slot_capacity.c</title></rect>
-<rect x="249" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/rt_CloneRoutePoints.c</title></rect>
-<rect x="260" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/rt_FreeRoutePoints.c</title></rect>
+<rect x="249" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/rt_CloneRoutePoints.c</title></rect>
+<rect x="260" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/Unassigned/rt_FreeRoutePoints.c</title></rect>
 <rect x="271" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/sinus.c</title></rect>
 <rect x="282" y="865" width="9" height="9" rx="1.5" fill="#2f3b6e"><title>src/Develop/DieGildeAddOn/game/zufall.c</title></rect>
 <text class="s" x="32" y="897">loadsave</text>
@@ -3984,9 +3984,9 @@
 <rect x="337" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/Msx/sbs_AddSample.c</title></rect>
 <rect x="348" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/Msx/sbs_Compile.c</title></rect>
 <rect x="359" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/Msx/sbs_CreateSet.c</title></rect>
-<rect x="370" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/m_alloc/tb_OpenFunction.c</title></rect>
-<rect x="381" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/m_alloc/tb_StartTimer.c</title></rect>
-<rect x="392" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/m_alloc/tb_TimerCallback.c</title></rect>
+<rect x="370" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Unassigned/tb_OpenFunction.c</title></rect>
+<rect x="381" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Unassigned/tb_StartTimer.c</title></rect>
+<rect x="392" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Unassigned/tb_TimerCallback.c</title></rect>
 <rect x="403" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/Units/vfs/vfs_ShutdownResources.c</title></rect>
 <rect x="414" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c</title></rect>
 <rect x="425" y="1048" width="9" height="9" rx="1.5" fill="#e3b44b"><title>src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c</title></rect>
@@ -4047,15 +4047,15 @@
 <rect x="172" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c</title></rect>
 <rect x="183" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/m_UnlinkAndFreeNode.c</title></rect>
 <rect x="194" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/msx_ReleaseWaveDriver.c</title></rect>
-<rect x="205" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/rt_AllocRoutePoint.c</title></rect>
+<rect x="205" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/rt_AllocRoutePoint.c</title></rect>
 <rect x="216" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sb_Init.c</title></rect>
 <rect x="227" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sbs_AddSampleToSet.c</title></rect>
 <rect x="238" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sbs_FreeSampleBank.c</title></rect>
 <rect x="249" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sbs_LoadSampleBanks.c</title></rect>
 <rect x="260" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sbs_RemoveSetSamples.c</title></rect>
 <rect x="271" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Msx/sbs_UnloadSoundBanks.c</title></rect>
-<rect x="282" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/tb_IsCallbackPaused.c</title></rect>
-<rect x="293" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/m_alloc/tb_ShutdownTimer.c</title></rect>
+<rect x="282" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/tb_IsCallbackPaused.c</title></rect>
+<rect x="293" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Unassigned/tb_ShutdownTimer.c</title></rect>
 <rect x="304" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/Error/tr_AllocTraceBuffer.c</title></rect>
 <rect x="315" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/Units/vfs/SetSoundControlValue.c</title></rect>
 <rect x="326" y="1059" width="9" height="9" rx="1.5" fill="#9a7a33"><title>src/Develop/DieGildeAddOn/game/gm_SaveSceneSnapshot.c</title></rect>

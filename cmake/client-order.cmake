@@ -14,6 +14,12 @@ function(rebrew_client_path_order sources)
   REBREW_CLIENT_SLOTS(DieGildeAddOn/command/command_c DieGildeAddOn/game
     ecmd_KillParticle.c
   )
+  REBREW_CLIENT_SLOTS(DieGildeAddOn/game Unassigned
+    rt_CloneRoutePoints.c
+    rt_FreeRoutePoints.c
+    tb_CloseFunction.c
+    tb_SetCallbackPaused.c
+  )
   REBREW_CLIENT_SLOTS(DieGildeAddOn/game Units/d2.v1
     d2_OpenMeisterbriefDialog.c
     d2_ShowMedicusDialog.c
@@ -97,6 +103,9 @@ function(rebrew_client_path_order sources)
     gm_LoadCityMap.c
     main_ReleasePreloadedSampleBanks.c
   )
+  REBREW_CLIENT_SLOTS(Units/d3 Unassigned
+    wr_object.c
+  )
   REBREW_CLIENT_SLOTS(Units/d3 Units/d2.v1
     shp_CreateShapeFromSurface.c
   )
@@ -149,6 +158,14 @@ function(rebrew_client_path_order sources)
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc DieGildeAddOn/loadsave
     ls_CaptureSavePreview.c
+  )
+  REBREW_CLIENT_SLOTS(Units/m_alloc Unassigned
+    rt_AllocRoutePoint.c
+    tb_IsCallbackPaused.c
+    tb_OpenFunction.c
+    tb_ShutdownTimer.c
+    tb_StartTimer.c
+    tb_TimerCallback.c
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc Units/Error
     tr_AllocTraceBuffer.c

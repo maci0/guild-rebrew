@@ -93,11 +93,11 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `tb_OpenFunction` | C source | RELOC | GOLDTL `0x0042de90` | [`tb_OpenFunction.c`](../../../../src/Develop/Units/m_alloc/tb_OpenFunction.c) |
-| `tb_CloseFunction` | C source | RELOC | GOLDTL `0x0042def0` | [`tb_CloseFunction.c`](../../../../src/Develop/DieGildeAddOn/game/tb_CloseFunction.c) |
-| `tb_SetCallbackPaused` | C source | RELOC | GOLDTL `0x0042df30` | [`tb_SetCallbackPaused.c`](../../../../src/Develop/DieGildeAddOn/game/tb_SetCallbackPaused.c) |
-| `tb_IsCallbackPaused` | C source | RELOC | GOLDTL `0x0042df70` | [`tb_IsCallbackPaused.c`](../../../../src/Develop/Units/m_alloc/tb_IsCallbackPaused.c) |
-| `tb_TimerCallback` | C source | RELOC | GOLDTL `0x0042dcd0` | [`tb_TimerCallback.c`](../../../../src/Develop/Units/m_alloc/tb_TimerCallback.c) |
+| `tb_OpenFunction` | C source | RELOC | GOLDTL `0x0042de90` | [`tb_OpenFunction.c`](../../../../src/Develop/Unassigned/tb_OpenFunction.c) |
+| `tb_CloseFunction` | C source | RELOC | GOLDTL `0x0042def0` | [`tb_CloseFunction.c`](../../../../src/Develop/Unassigned/tb_CloseFunction.c) |
+| `tb_SetCallbackPaused` | C source | RELOC | GOLDTL `0x0042df30` | [`tb_SetCallbackPaused.c`](../../../../src/Develop/Unassigned/tb_SetCallbackPaused.c) |
+| `tb_IsCallbackPaused` | C source | RELOC | GOLDTL `0x0042df70` | [`tb_IsCallbackPaused.c`](../../../../src/Develop/Unassigned/tb_IsCallbackPaused.c) |
+| `tb_TimerCallback` | C source | RELOC | GOLDTL `0x0042dcd0` | [`tb_TimerCallback.c`](../../../../src/Develop/Unassigned/tb_TimerCallback.c) |
 
 ## Notes
 
