@@ -698174,29 +698174,29 @@ updated_at = "2026-11-27T23:09:27+00:00"
 status = "SIZE_MISMATCH"
 blocker = "Frame/spill layout not reproduced: target sub esp,0x78 with six 4-byte slots at 0x78..0x64 (0x78 factor, 0x74 int result, 0x70 ratio, 0x6c unsigned-conversion high, 0x68 f2c copy) then v[8] at 0x60 and m[16] at 0x40; this body spills only three slots (sub esp,0x6c) so every esp displacement after the prologue is 12 bytes low and the source is 65 bytes short. Instruction-by-instruction semantics are decoded and correct; the gap is MSVC 6 x87 spill-slot and literal-pool reproduction."
 blocker_delta = 65
-similarity = 73.879443
+similarity = 69.551777
 
 ["GOLDTL.0x00587a50".verification]
-source_hash = "96fa8e4c8ff7587a2d2fee940070f7071f21a7115a1f33d60041854cd2914885"
+source_hash = "d19e88d0a2f2d791d01e8811358ccc05cb978e256e1004676255e082d7873104"
 reference_hash = "c69915e120ce3a3c3cfa263658b0566a7c8ba986ac1a585deebceb9a05c41fd6"
 reference_size = "1253"
-headers_hash = "251196ba82208f24e356d5604b27ec24ac47a5c3d73f2bc071c4cfbffb03d2af"
-compiler_hash = "36e8ae0286cfe9ec1523b8465a8ca047a448d5175eaaa306fd1b8870fc2b9767"
+headers_hash = "84cdba6a52036fcc7f150a91e7163ef76072a12d562d47bac0e9e6c5b58d6aa8"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x587a50"
 context_hash = ""
 defines = "(none)"
-input_hash = "2d4a4786be4cf06ab1b769633942baa48fa8d725593986348a7441d02b9424a7"
-aligned_pairs = 239
+input_hash = "5e437a20c300c51ffe8100b330f662a264affa9b81789abe826ca3482527e27d"
+aligned_pairs = 225
 target_instructions = 334
 candidate_instructions = 313
-hunks = 44
-similarity = 73.879443
+hunks = 53
+similarity = 69.551777
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:51:07+00:00"
+measured_at = "2026-12-21T11:46:59+00:00"
 
 [["GOLDTL.0x00587a50".status_history]]
 old_status = "STUB"
@@ -873026,29 +873026,29 @@ name = "d3_UpdateCannonAimCamera"
 symbol = "_d3_UpdateCannonAimCamera"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 54.920634
+similarity = 68.62442
 
 ["GOLD.0x0057f3a0".verification]
-source_hash = "b69b24c5aa372a29a8f9aee71a88cb831c358699fdb6edf4135d14153a35e0c3"
+source_hash = "d19e88d0a2f2d791d01e8811358ccc05cb978e256e1004676255e082d7873104"
 reference_hash = "070e8eaf44fac3a727b87d1f35fd869b3b1b5ea44dc295c16351df318744c58d"
 reference_size = "1254"
-headers_hash = "92fff082b502ce7b20337229d50582b04fd648f891f1478983c180d007461c66"
-compiler_hash = "baf23c39555aa6b7c935420a2de0868fed27f7ab258e865a1a94ba0493acd4ef"
+headers_hash = "84cdba6a52036fcc7f150a91e7163ef76072a12d562d47bac0e9e6c5b58d6aa8"
+compiler_hash = "0edfbefe5bc081b04ae95031ae45a518560e7d50688e55515a1f94a15235604d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x57f3a0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "2ff0ff805833254a03b197ed7121255148110aaacb6f2ee2dbbd212b7b5e2126"
-aligned_pairs = 173
+input_hash = "9111e56f9e36b917671e7ad3f3d70fef6dbf09efbf13fa84dda00a0f65c2cbfa"
+aligned_pairs = 222
 target_instructions = 334
-candidate_instructions = 296
-hunks = 67
-similarity = 54.920634
-writer = "verify"
+candidate_instructions = 313
+hunks = 55
+similarity = 68.62442
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:10+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:47:03+00:00"
 
 [["GOLD.0x0057f3a0".binding_history]]
 action = "retire"
@@ -1107271,31 +1107271,31 @@ kind = "FUNCTION"
 symbol = "_d3_UpdateCannonAimCamera"
 size = 1253
 status = "SIZE_MISMATCH"
-similarity = 55.873015
+similarity = 69.551777
 updated_by = "verify"
 updated_at = "2026-11-28T15:53:01+00:00"
 
 ["GOLDDETL.0x0056d710".verification]
-source_hash = "b69b24c5aa372a29a8f9aee71a88cb831c358699fdb6edf4135d14153a35e0c3"
+source_hash = "d19e88d0a2f2d791d01e8811358ccc05cb978e256e1004676255e082d7873104"
 reference_hash = "f17676d5afc0604502d97e7ce0eeb7988b5b9e99e16a1e4e9c0a848cd46f56dc"
 reference_size = "1253"
-headers_hash = "92fff082b502ce7b20337229d50582b04fd648f891f1478983c180d007461c66"
-compiler_hash = "d9348d48dd22f082e34dc733a34fa7fb638d38b2c77bfb5ebb092d0ac6d44dd8"
+headers_hash = "84cdba6a52036fcc7f150a91e7163ef76072a12d562d47bac0e9e6c5b58d6aa8"
+compiler_hash = "73a9f2402fdc02af9ad6120120b5d986ba692c7123ca97db1e20c406af2e4f03"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x56d710"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "5264101923d26907f5537e6e8e5225b1be4376ef9feb391b8036b09ae496430c"
-aligned_pairs = 176
+input_hash = "736573f495be0e922ef7cd4ddd76cac0b6b2a5046c1e61cdb5325e1f442d8d1b"
+aligned_pairs = 225
 target_instructions = 334
-candidate_instructions = 296
-hunks = 67
-similarity = 55.873015
-writer = "verify"
+candidate_instructions = 313
+hunks = 53
+similarity = 69.551777
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T17:27:26+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:47:10+00:00"
 
 ["GOLDDETL.0x0056dc00"]
 file = "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c"
@@ -1299443,31 +1299443,31 @@ kind = "FUNCTION"
 symbol = "_d3_UpdateCannonAimCamera"
 size = 1254
 status = "SIZE_MISMATCH"
-similarity = 72.642967
+similarity = 68.62442
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0057f0e0".verification]
-source_hash = "ab100d8b354a483a678e347d0152e359bcaf2e955399e322d29e61eb9a6286be"
+source_hash = "d19e88d0a2f2d791d01e8811358ccc05cb978e256e1004676255e082d7873104"
 reference_hash = "58a2652bab69aaeb7588419c147a6b25270a826486d0ffd721665c12abfebfe1"
 reference_size = "1254"
-headers_hash = "ceacd6659635da815f0dd988971301ba57c57a9785a62420d5ce880465d7f8d0"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "84cdba6a52036fcc7f150a91e7163ef76072a12d562d47bac0e9e6c5b58d6aa8"
+compiler_hash = "0edfbefe5bc081b04ae95031ae45a518560e7d50688e55515a1f94a15235604d"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x57f0e0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "18be2db38daaefb3bdaedd38a371063c779770ce69e5b0ca161274faeb1e4045"
-aligned_pairs = 235
+input_hash = "13e9593f506ced486f14cf4d779b29afba6b813eb0f1341ade8bac258ece6a68"
+aligned_pairs = 222
 target_instructions = 334
 candidate_instructions = 313
-hunks = 44
-similarity = 72.642967
-writer = "verify"
+hunks = 55
+similarity = 68.62442
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:47:06+00:00"
 
 ["GOLDDE.0x0057f5d0"]
 file = "src/Develop/Units/d3/d3_UpdateCannonAimMatrices.c"
