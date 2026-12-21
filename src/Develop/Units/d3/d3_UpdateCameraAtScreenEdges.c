@@ -33,9 +33,9 @@ void d3_UpdateCameraAtScreenEdges(void)
 	int next[4];
 	int cur[4];
 
-	miny = d2_MouseTopBoundary + 1;
 	minx = io_MouseLeftBound + 1;
 	maxx = d2_MouseRightBoundary - 1;
+	miny = d2_MouseTopBoundary + 1;
 	maxy = d2_MouseBottomBoundary - 1;
 	ref[0] = 0.0f;
 	ref[1] = 0.0f;

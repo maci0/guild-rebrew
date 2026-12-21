@@ -46,7 +46,7 @@ int d3_RenderSceneObject(void)
 	al <<= 3;
 	al ^= cl;
 	*b210 = al;
-	if (*(int*) (ebp + 0xb0) == *(int*) 0x631000) {
+	if (*(int*) 0x631000 == *(int*) (ebp + 0xb0)) {
 		al = *(unsigned char*) (ebp + 0x96d);
 		al |= 0x40;
 		goto store96d;

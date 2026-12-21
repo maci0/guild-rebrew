@@ -153,7 +153,7 @@ unsigned char d3_CollectObjectScreenCorners(int sceneObject, int* selectionBound
 				}
 				bound = (selectionBounds[0x1c] - selectionBounds[0x1b]) + d3_ScreenWidth - 1;
 				val = (d3_ScreenWidth - px) + py - 1;
-				if ((unsigned int) bound > (unsigned int) val) {
+				if ((unsigned int) val < (unsigned int) bound) {
 					selectionBounds[0x1b] = px;
 					selectionBounds[0x1c] = py;
 					selectionBounds[0x13] = *(int*) ((char*) ((D3_MESH*) model)->faceCornerUVs + m);
