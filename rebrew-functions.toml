@@ -700106,14 +700106,16 @@ updated_by = "test"
 
 ["GOLDTL.0x005e9870"]
 size = 1318
-updated_by = "verify"
-updated_at = "2026-11-28T11:56:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:20:30+00:00"
 file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 name = "d3_StepBallisticProjectile"
 symbol = "_d3_StepBallisticProjectile"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 79.487179
+blocker = "1271/1318 bytes. Native frame is 0x98 (ours 0x88): 16 more bytes of float homes; native stores the scaled velocity products and m[2] to stack slots inside the integration loop where ours keeps them on the x87 stack. step operand order is canonicalized (swap inert)."
+blocker_delta = 47
 
 ["GOLDTL.0x005e9870".verification]
 source_hash = "07332f5beb8aaaa123876fcf435289bc48deff31940ca4bf4f7d222253b257c4"
@@ -702818,11 +702820,12 @@ file = "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c"
 symbol = "_d2_EnterGebaeudeInterior"
 name = "d2_EnterGebaeudeInterior"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T07:15:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:22:44+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1475/1488 bytes. Callee-saved registers rotated: native idx=ebx, offset=ebp, building=esi, zero=edi; ours zero=ebx, idx=ebp, offset=esi, building=edi. Because building's register is free at the end, ours holds -1 in edi from the context_index test on; native materializes -1 in esi only after graphics_script dies. Using the parameter directly with a separate saved-context local, and moving graphics_script_id = -1, were inert or worse."
 similarity = 80.0
+blocker_delta = 13
 
 ["GOLDTL.0x005a80d0".verification]
 source_hash = "8d7eab1aac39b8ced5065f154ac3d19cbf2a7fde0e5d8a27eee0299ebed30835"
@@ -704129,33 +704132,34 @@ file = "src/Develop/Units/d2.v1/d2_DrawOfficeCandidateGrid.c"
 symbol = "_d2_DrawOfficeCandidateGrid"
 name = "d2_DrawOfficeCandidateGrid"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:27:29+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 88.110403
+blocker = "1609/1610 bytes. Native reads layout_mode before sub esp and holds the constant 1 in esi (layout_mode == 1 test and valid_layout store); ours uses immediates. Frame slots of valid_layout and card_index swapped (esp+0x10 <-> esp+0x14). Caption sums are add/add in native, lea in ours."
+similarity = 88.98305
+blocker_delta = 1
 
 ["GOLDTL.0x005c9f10".verification]
-source_hash = "2bd89a16e5040b37f1c33063c217f09e67e2502e2fa35beeca0b3d30f21085d2"
+source_hash = "77b896ef5221349a70394bd0d8c6c6f9aa19e4e2f57c1dd781f1051264f7b3fb"
 reference_hash = "36003469bdc9c4219d30d2dd195c6d6195b5bd17cd1225593361485e21210032"
 reference_size = "1610"
-headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
-compiler_hash = "450961e86ae131b7862eb670a8d6376c58ce060882378e43b6623df751c66541"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5c9f10"
 context_hash = ""
 defines = "(none)"
-input_hash = "e78422a461149647121ae02cdaaf51b93fcf9233041e9df0eaffaa9308c99d13"
-aligned_pairs = 415
+input_hash = "24a7a9f057fe57b4675471bee589103e06d8f81a4d498e2d17212f8957624b14"
+aligned_pairs = 420
 target_instructions = 474
-candidate_instructions = 468
-hunks = 39
-similarity = 88.110403
+candidate_instructions = 470
+hunks = 41
+similarity = 88.98305
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:19:52+00:00"
+measured_at = "2026-12-21T12:27:09+00:00"
 
 [["GOLDTL.0x005c9f10".status_history]]
 old_status = "STUB"
@@ -875850,14 +875854,16 @@ updated_by = "test"
 
 ["GOLD.0x005dc5f0"]
 size = 1318
-updated_by = "verify"
-updated_at = "2026-12-01T11:09:18+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:20:34+00:00"
 file = "src/Develop/Units/d3/d3_StepBallisticProjectile.c"
 name = "d3_StepBallisticProjectile"
 symbol = "_d3_StepBallisticProjectile"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 74.719101
+blocker = "1271/1318 bytes. Native frame is 0x98 (ours 0x88): 16 more bytes of float homes; native stores the scaled velocity products and m[2] to stack slots inside the integration loop where ours keeps them on the x87 stack. step operand order is canonicalized (swap inert)."
+blocker_delta = 47
 
 ["GOLD.0x005dc5f0".verification]
 source_hash = "96c444f4faa0919a8d4554c1df8fca4d2293c0c336f67c85267f7a2b791daed6"
@@ -882201,14 +882207,16 @@ kind = "FUNCTION"
 
 ["GOLD.0x0059ef90"]
 size = 1488
-updated_by = "verify"
-updated_at = "2026-12-02T19:06:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:22:48+00:00"
 file = "src/Develop/Units/d2.v1/d2_EnterGebaeudeInterior.c"
 name = "d2_EnterGebaeudeInterior"
 symbol = "_d2_EnterGebaeudeInterior"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
 similarity = 84.666666
+blocker = "1475/1488 bytes. Callee-saved registers rotated: native idx=ebx, offset=ebp, building=esi, zero=edi; ours zero=ebx, idx=ebp, offset=esi, building=edi. Because building's register is free at the end, ours holds -1 in edi from the context_index test on; native materializes -1 in esi only after graphics_script dies. Using the parameter directly with a separate saved-context local, and moving graphics_script_id = -1, were inert or worse."
+blocker_delta = 13
 
 ["GOLD.0x0059ef90".verification]
 source_hash = "8d7eab1aac39b8ced5065f154ac3d19cbf2a7fde0e5d8a27eee0299ebed30835"
@@ -884798,36 +884806,38 @@ kind = "FUNCTION"
 
 ["GOLD.0x005bdcb0"]
 size = 1633
-updated_by = "verify"
-updated_at = "2026-12-04T01:01:24+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:27:33+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawOfficeCandidateGrid.c"
 name = "d2_DrawOfficeCandidateGrid"
 symbol = "_d2_DrawOfficeCandidateGrid"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 76.715176
+similarity = 85.893416
+blocker = "1609/1610 bytes. Native reads layout_mode before sub esp and holds the constant 1 in esi (layout_mode == 1 test and valid_layout store); ours uses immediates. Frame slots of valid_layout and card_index swapped (esp+0x10 <-> esp+0x14). Caption sums are add/add in native, lea in ours."
+blocker_delta = 1
 
 ["GOLD.0x005bdcb0".verification]
-source_hash = "908b7b2a515092fa24d7d96efd2a95c91e259290e11b9af81576874d0f3abdcf"
+source_hash = "77b896ef5221349a70394bd0d8c6c6f9aa19e4e2f57c1dd781f1051264f7b3fb"
 reference_hash = "e990a4bfe3d467dda7a3f0a7ccc2606750b1bc11cad43a6780b1503871d176fa"
 reference_size = "1633"
-headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x5bdcb0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "6c29d9d34ab78de807242f6533a8be52d48fb2cac859fe82c812981ed3795741"
-aligned_pairs = 369
+input_hash = "3642c2150a7724a5bc9b9dd3b408454e68bbef4ddd24b37b83eebe0d8b44a377"
+aligned_pairs = 411
 target_instructions = 481
-candidate_instructions = 481
-hunks = 44
-similarity = 76.715176
-writer = "verify"
+candidate_instructions = 476
+hunks = 50
+similarity = 85.893416
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:32+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:27:13+00:00"
 
 [["GOLD.0x005bdcb0".binding_history]]
 action = "retire"
@@ -1006210,8 +1006220,10 @@ symbol = "_d2_EnterGebaeudeInterior"
 size = 1475
 status = "NEAR_MATCHING"
 similarity = 75.919335
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:22:52+00:00"
+blocker = "1475/1488 bytes. Callee-saved registers rotated: native idx=ebx, offset=ebp, building=esi, zero=edi; ours zero=ebx, idx=ebp, offset=esi, building=edi. Because building's register is free at the end, ours holds -1 in edi from the context_index test on; native materializes -1 in esi only after graphics_script dies. Using the parameter directly with a separate saved-context local, and moving graphics_script_id = -1, were inert or worse."
+blocker_delta = 13
 
 ["GOLDDETL.0x0058cdd0".verification]
 source_hash = "8d7eab1aac39b8ced5065f154ac3d19cbf2a7fde0e5d8a27eee0299ebed30835"
@@ -1074098,31 +1074110,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawOfficeCandidateGrid"
 size = 1610
 status = "SIZE_MISMATCH"
-similarity = 79.662802
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+similarity = 88.98305
+updated_by = "blocker"
+updated_at = "2026-12-21T12:27:37+00:00"
+blocker = "1609/1610 bytes. Native reads layout_mode before sub esp and holds the constant 1 in esi (layout_mode == 1 test and valid_layout store); ours uses immediates. Frame slots of valid_layout and card_index swapped (esp+0x10 <-> esp+0x14). Caption sums are add/add in native, lea in ours."
+blocker_delta = 1
 
 ["GOLDDETL.0x005ab9a0".verification]
-source_hash = "908b7b2a515092fa24d7d96efd2a95c91e259290e11b9af81576874d0f3abdcf"
+source_hash = "77b896ef5221349a70394bd0d8c6c6f9aa19e4e2f57c1dd781f1051264f7b3fb"
 reference_hash = "34d3da531dcced7ebf1ed8111993a27f41170d4a0b9e36efdf61099ba32b57d2"
 reference_size = "1610"
-headers_hash = "c672330ae7138a0689b9783ccc28d25dc0f5625eb22d06d76822413ab7a937bf"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5ab9a0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "71aec8faf573545c4f4601cd7b143ae8f465f7699915e4001e4cdefeb62f492d"
-aligned_pairs = 378
+input_hash = "05302b597cd9ad3b9cb4c801617c4578008fe8fb2048ba6fdfc6cb37503398cb"
+aligned_pairs = 420
 target_instructions = 474
-candidate_instructions = 475
-hunks = 35
-similarity = 79.662802
-writer = "verify"
+candidate_instructions = 470
+hunks = 41
+similarity = 88.98305
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:41+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:27:20+00:00"
 
 ["GOLDDETL.0x0051c6b0"]
 file = "src/Develop/Units/d2.v1/d2_DrawPanelFrame.c"
@@ -1140396,10 +1140410,12 @@ name = "d3_StepBallisticProjectile"
 kind = "FUNCTION"
 symbol = "_d3_StepBallisticProjectile"
 status = "SIZE_MISMATCH"
-updated_by = "test"
-updated_at = "2026-12-01T10:26:00+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:20:38+00:00"
 size = 976
 similarity = 71.333333
+blocker = "1271/1318 bytes. Native frame is 0x98 (ours 0x88): 16 more bytes of float homes; native stores the scaled velocity products and m[2] to stack slots inside the integration loop where ours keeps them on the x87 stack. step operand order is canonicalized (swap inert)."
+blocker_delta = 47
 
 [["GOLDDETL.0x005ca390".status_history]]
 old_status = "MISSING_SIZE"
@@ -1264013,31 +1264029,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawOfficeCandidateGrid"
 size = 1633
 status = "SIZE_MISMATCH"
-similarity = 85.235602
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
+similarity = 85.893416
+updated_by = "blocker"
+updated_at = "2026-12-21T12:27:41+00:00"
+blocker = "1609/1610 bytes. Native reads layout_mode before sub esp and holds the constant 1 in esi (layout_mode == 1 test and valid_layout store); ours uses immediates. Frame slots of valid_layout and card_index swapped (esp+0x10 <-> esp+0x14). Caption sums are add/add in native, lea in ours."
+blocker_delta = 1
 
 ["GOLDDE.0x005bdb60".verification]
-source_hash = "c7023ebc5c3e933489b0ecf236334127bc6bc2b5fa372c38cfcd2df81407585b"
+source_hash = "77b896ef5221349a70394bd0d8c6c6f9aa19e4e2f57c1dd781f1051264f7b3fb"
 reference_hash = "36e9cc20add96e8c93388460dca7a986af1800b440cc998f29f8e471eb7c02cd"
 reference_size = "1633"
-headers_hash = "7e5009322efc7a27de86ef605168c622be82c702887d80a7413871ff32a704ab"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5bdb60"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "d18402fbc1ce2b04ebbf55422a5e9b1e0048a50f6441ff66c003cb62e6ad8f0d"
-aligned_pairs = 407
+input_hash = "c7362d7e873f94254b21121f363b1a05bfba698ab1bbec0549afbc694c5e8b4e"
+aligned_pairs = 411
 target_instructions = 481
-candidate_instructions = 474
-hunks = 51
-similarity = 85.235602
-writer = "verify"
+candidate_instructions = 476
+hunks = 50
+similarity = 85.893416
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:21+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:27:16+00:00"
 
 ["GOLDDE.0x0047c830"]
 file = "src/Develop/Units/d2.v1/d2_DrawOrMeasureSpriteFrame.c"
@@ -1264940,8 +1264958,10 @@ symbol = "_d2_EnterGebaeudeInterior"
 size = 1483
 status = "SIZE_MISMATCH"
 similarity = 85.044642
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:22:57+00:00"
+blocker = "1475/1488 bytes. Callee-saved registers rotated: native idx=ebx, offset=ebp, building=esi, zero=edi; ours zero=ebx, idx=ebp, offset=esi, building=edi. Because building's register is free at the end, ours holds -1 in edi from the context_index test on; native materializes -1 in esi only after graphics_script dies. Using the parameter directly with a separate saved-context local, and moving graphics_script_id = -1, were inert or worse."
+blocker_delta = 13
 
 ["GOLDDE.0x0059ee40".verification]
 source_hash = "f975c426da45ad388a9906278d094aa5e695742a1c6dcc877b83f9553e70c11a"
@@ -1299336,8 +1299356,10 @@ symbol = "_d3_StepBallisticProjectile"
 size = 1318
 status = "SIZE_MISMATCH"
 similarity = 79.487179
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:20:42+00:00"
+blocker = "1271/1318 bytes. Native frame is 0x98 (ours 0x88): 16 more bytes of float homes; native stores the scaled velocity products and m[2] to stack slots inside the integration loop where ours keeps them on the x87 stack. step operand order is canonicalized (swap inert)."
+blocker_delta = 47
 
 ["GOLDDE.0x005dc4a0".verification]
 source_hash = "bc582232b740b15ad8561fed52281f787824258044dfa3f2425ea0b00cb51996"
