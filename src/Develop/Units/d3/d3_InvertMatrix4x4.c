@@ -10,8 +10,8 @@ void d3_InvertMatrix4x4(float* a, float* out)
 	float u;
 	float first, determinant, scale;
 
-	p = a[10] * a[15] - a[14] * a[11];
 	q = a[6] * a[15] - a[14] * a[7];
+	p = a[10] * a[15] - a[14] * a[11];
 	r = a[6] * a[11] - a[7] * a[10];
 	first = a[5] * p - a[9] * q + a[13] * r;
 	s = a[15] * a[2] - a[14] * a[3];
