@@ -10,7 +10,7 @@ int hst_ParseTextPasses(char*, int, int);
 
 /* ADDRESS: GOLDTL 0x004b3720 */
 /* ADDRESS: GOLDDETL 0x004a1a40 */
-int hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
+int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2)
 {
 	int pos;
 	int result;
@@ -21,7 +21,7 @@ int hst_ReadNextChronicleEntry(int a0, char* outputText, int a2)
 	pos = hst_HistoryTextCursor;
 	do {
 		active = hst_HistoryTextActive;
-		if (active != 0 && hst_ParseDate(pos, 3, slot, (char*) a0)) {
+		if (active != 0 && hst_ParseDate(pos, 3, slot, a0)) {
 			diff = gm_GameTime.a - slot[0];
 			if (diff == 1) {
 				pos = hst_ParseTextPasses(outputText, hst_HistoryTextCursor, a2);

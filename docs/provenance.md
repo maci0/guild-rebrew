@@ -42232,3 +42232,5 @@ or binding changed. Strict lint, client image comparisons and server checks
 passed. Checkpoint findings matched main.
 
 - 2026-12-21. `he_UpdateErnten.c` declares `cm_SendChainRecordLookup` returning `int`, as `command.h` does. Reason: finishes the `cm_SendChainRecordLookup` reconciliation above now that slice04 is on main. Decision owner: user (xf-headers group B). Evidence: the `he_UpdateErnten.c` object's code sections and relocations equal the base build on Gold, GoldTL and GoldDETL. Verification: shared xf-headers checks in the type rebind entry below.
+
+- 2026-12-21. `hst_ReadNextChronicleEntry` takes the chronicle text as `char* a0` in `game_data.h` and its definition; the definition passes it to `hst_ParseDate` without slice04's cast, and `d2_ShowHistoryScrollDialog.c` drops its two `(int) name` casts. Reason: the parameter is the text pointer. Decision owner: user (xf-headers group B). Evidence: both objects keep identical code sections and relocations on Gold, GoldTL and GoldDETL. Verification: shared xf-headers checks below.

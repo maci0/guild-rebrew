@@ -1172,7 +1172,7 @@ extern int hst_HistoryTextSize;
 int hst_IsCandidateUnlisted(int id);
 void hst_LoadHistoryText(void);
 int hst_ParseCommandline_2nd_Pass(int textRef);
-int hst_ReadNextChronicleEntry(int a0, char* outputText, int a2);
+int hst_ReadNextChronicleEntry(char* a0, char* outputText, int a2);
 void hst_ResetHistoryState(void);
 void hst_SetHistoryScrollMode(unsigned char value);
 void hst_ShowDueTextScroll(void);

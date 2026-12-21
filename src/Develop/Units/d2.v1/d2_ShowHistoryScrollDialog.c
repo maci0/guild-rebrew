@@ -362,7 +362,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 		/* clang-format on */
 #endif
 	}
-	if (hst_ReadNextChronicleEntry((int) name, text, arg) == 1) {
+	if (hst_ReadNextChronicleEntry(name, text, arg) == 1) {
 		h = d2_CreateScrollPerga();
 		d2_SetOverlayAnimation(0, 0);
 		d2_SetForm(h, 1);
@@ -472,7 +472,7 @@ void d2_ShowHistoryScrollDialog(int arg)
 					/* clang-format on */
 #endif
 				}
-				if (hst_ReadNextChronicleEntry((int) name, text, arg) != 1) {
+				if (hst_ReadNextChronicleEntry(name, text, arg) != 1) {
 					d2_DialogCloseRequested = 1;
 				}
 				else {
