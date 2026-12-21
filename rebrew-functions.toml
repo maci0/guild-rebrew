@@ -654725,10 +654725,10 @@ file = "src/Develop/DieGildeAddOn/game/he_EnsureAhmAction0x98.c"
 symbol = "_he_EnsureAhmAction0x98"
 name = "he_EnsureAhmAction0x98"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:08:25+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Same size, 5 instrs: native loads h->entity_id before the seed store and stores msg.flag after 'push ecx'. 2026-12-21 slice17: all 12 orders tried of type/seed/id/flag/pos (struct copy and field-wise gm_GameTime copies) score <=169/188; best stays the current tsifp order. Statement order does not reach it; try declaration/type of msg (char[0xf8] + HE_MESSAGE_HEADER view as in ai_SendHauchDesVerfalls) next."
 similarity = 92.982456
 
 ["GOLDTL.0x005473a0".verification]
@@ -654952,9 +654952,9 @@ symbol = "_d2_SetElementScale"
 name = "d2_SetElementScale"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:04+00:00"
+updated_at = "2026-12-21T05:07:21+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 3 instructions differ in order or operands and 0 only in register choice, first at +0x4b (native `sub eax, esi`, ours `mov edi, dword ptr [esp + 0x14]`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "Same size, 3 instrs: native schedules 'sub eax,esi' of the 0x2f4 index chain before the w/h loads; ours after. 2026-12-21 slice17: no change from Gold-style &id out-param + idx copy, h0/w0 order swaps, copies after the value_080 store (worse), direct w/h use (size drop), char*-offset, struct-index and pointer-add spellings, sizeof form. All give the same 174/184. Earlier rebrew-sr 3 passes also failed."
 similarity = 98.550724
 
 ["GOLDTL.0x00472680".verification]
@@ -664277,10 +664277,10 @@ file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_CollectPopulationStats"
 name = "gm_CollectPopulationStats"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:22:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Needs same-TU callees: native keeps the age-bucket index in edx across calls to gm_GetEntityHealth/gm_GetEntityMaxHealth (0x4fef80/0x4feff0, in gm_entity_health.c, native address just below sim.c's 0x4fffb0). Scratch TU with gm_entity_health.c merged into sim.c: 60 -> 252/354 (obj 357). Remaining: native computes 'lea edx,[edx*4+0x99f668]' before the max-health call; index/pointer spellings of that += line did not change it. Merge is outside slice17's files."
 similarity = 83.422459
 
 ["GOLDTL.0x00500a40".verification]
@@ -670993,10 +670993,10 @@ file = "src/Develop/DieGildeAddOn/game/gv_BuryInGrave.c"
 symbol = "_gv_BuryInGrave"
 name = "gv_BuryInGrave"
 kind = "FUNCTION"
-updated_by = "rename"
-updated_at = "2026-11-28T14:56:13+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:09:35+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Register assignment, same in GOLD/GOLDTL/GOLDDETL: native holds e in ebx (loaded right after push ebx), ent in edi and loads q straight into ebp; ours e->edi, ent->ebx, q via eax then 'mov ebp,eax' (+2 bytes). 2026-12-21 slice17: r=q before/inside the null test (worse 183), declaration order, int ent, dropping r (485 bytes, worse) did not help."
 similarity = 92.987012
 
 ["GOLDTL.0x004f2350".verification]
@@ -671433,10 +671433,10 @@ file = "src/Develop/DieGildeAddOn/game/sim.c"
 symbol = "_gm_FindAvailableResidence"
 name = "gm_FindAvailableResidence"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T20:30:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:08:47+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Frame layout only (464/484). Native frame: bestd 0, selected 4..0xc, current 0xc..0x14, building_position 0x14, near_position 0x24, list 0x34; the fild int->float temp shares selected.word[0] (frame 4). Ours puts the temp at 4, current at 8, selected at 0x10. 2026-12-21 slice17: declaration order, block-scoping building/near/list, function-scope current (size grows), dropping currentExtra (worse) and building_position[4] (frame 0x78) all fail."
 similarity = 89.375
 
 ["GOLDTL.0x004ffff0".verification]
@@ -681220,10 +681220,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_ScheduleLevelTraining.c"
 symbol = "_ai_ScheduleLevelTraining"
 name = "ai_ScheduleLevelTraining"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:10:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Frame 0xd28 native vs 0xd24: native keeps entity_cursor memory-homed at [ebp-0x18] (flag_buffer's slot) with an edi cache, decrements edi in place for the record block, then reloads the cursor after cm_SendCopyEntityData; best_candidate reuses edi. Ours keeps the cursor in edi throughout. 2026-12-21 slice17: a separate record variable gives frame 0xd28 but strength-reduces the cursor (782 bytes, worse); sharing the asm fill variables with the cursors changes nothing (live ranges split)."
 similarity = 64.777327
 
 ["GOLDTL.0x00493f80".verification]
