@@ -633955,10 +633955,10 @@ name = "amt_ExecGebaeudeBauen"
 file = "src/Develop/DieGildeAddOn/game/aemter_c/amt_ExecGebaeudeBauen.c"
 symbol = "_amt_ExecGebaeudeBauen"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-10-27T06:53:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:03+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native returns 0 through two inline epilogues right after the building_spec != 5 and site_spec != 12 tests (pop ebp; xor eax,eax; pop ebx; add esp,0x400; ret, each with je over it) and keeps the Keine-Group return separate (xor eax,eax before the pops). Early-return C (both separate ifs, or one || test) still jumps to a single shared return-0 block that the Keine-Group path also falls into, 528 vs 543 bytes, no byte gain. The Keine-Group sprintf argument is the same (BUILDING_PROTOTYPE*)lpGebaeudePROT)[id] + 1 expression as the strcat one."
 similarity = 82.428115
 
 ["GOLDTL.0x004a4d90".verification]
@@ -647697,10 +647697,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_FindNextMissionSpec.c"
 symbol = "_gm_FindNextMissionSpec"
 name = "gm_FindNextMissionSpec"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-21T04:33:43+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:21:37+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Structured rewrite (for loop over gm_MissionSpecs[i], return &gm_MissionSpecs[i], guard previous >= &gm_MissionSpecs[47] then for (p = previous + 1; p <= &gm_MissionSpecs[47]; p++)) aligns 29/32 instructions but is 93 bytes: native loads 0x6810f4 into ecx once for the guard and the loop-entry test (mov ecx,imm; cmp eax,ecx twice) and uses the immediate only in the loop back edge; this compiler emits the immediate in all three compares. Tried a last local, if (p < last) wrapper, while (++p <= last), int* stepping by 7, explicit do-while with separate entry test, p < &gm_MissionSpecs[48] (changes the compares). Kept the old body (NEAR 62/92). Candidate in .scratch of slice13 only."
 similarity = 84.375
 
 ["GOLDTL.0x004b3ce0".verification]
@@ -690283,10 +690283,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowGiftDialog.c"
 symbol = "_d2_ShowGiftDialog"
 name = "d2_ShowGiftDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T03:13:43+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:05+00:00"
 status = "NEAR_MATCHING"
-blocker = "Extended body kept: full close-push/gift flow with the reference's duplicated x87 threshold blocks (0.005F via 0x664138 and 0.05F via 0x662b10, each fcn_0050dac0/fcn_0050d2a0 call recomputing the 0x7f4ca0 + word[0x774970]*0x21c address chain through the SHP_ID macro), the four 519190 message ids, 472250/472380 item wiring with the single 519190(0x1f4e) reused for the +1 item, and the gift path with one 50b750 result feeding 526010/4c5150. obj 1215 vs 1133 (delta +82, 111/1215 bytes). Residual: MSVC 6 codegen class, not missing logic: slot reuse is still flatter than the reference (the reference saves several call results into reused argument/return slots), the loop is compiled as a while with continue instead of the reference's block shape, and register allocation differs, so most instruction offsets diverge."
+blocker = "1106/1133. Every local slot at frame 0x00-0x14 already matches native, but this C reserves one unused 4-byte slot at the top of the frame (sub esp,0x1c vs 0x18), which shifts every parameter offset by 4; the other residue is two scheduling swaps (fmul [0.05] vs the SHP_ID lea, fstp vs lea gm_EntitySlotTable). Tried without effect on the frame: dropping the unsigned char _mk_26 = -1 initialiser of v14, and typing the second parameter ENTITY_SLOT* instead of copying it into arg3."
 blocker_delta = 82
 similarity = 91.53605
 
@@ -690911,10 +690911,10 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartUseObjectGemeinheit.c"
 symbol = "_ai_StartUseObjectGemeinheit"
 name = "ai_StartUseObjectGemeinheit"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:05:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Inventory extent 1168 includes 4 NOP fill bytes after the switch index table (body ends 0x49b67c; GOLDDETL twin is 1164). A structured rewrite (if/else instead of gotos; no sv pointer so &slot[i] becomes the spilled CSE temp at [esp+0x5c] and ebx holds -1; colour pick as if/else-if/else, which stops the sbb if-conversion; ai_FeudTargetEntity == 0 || (call, found == -1) comma form; gm_RandomMod returning unsigned short gives the mov bp,ax / and ebp,0xffff idiom) reaches frame 0x11c and the native instruction stream, but measured 321/1184 against the stored 446: stack slot order still differs (native bottom-up found, ids, 4-byte gap, k, b, fild temp, colors, a, &slot[i] temp, cnt, slot; declaration order has no effect), and path 1 loads k and *e before its jmp, so the two ai_SelectBestMethod call sites merge only at the call (+20 bytes)."
 similarity = 80.680061
 
 ["GOLDTL.0x0049b1f0".verification]
@@ -704369,10 +704369,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_FormatEntityTitleAndName.c"
 symbol = "_gm_FormatEntityTitleAndName"
 name = "gm_FormatEntityTitleAndName"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:00:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:15:52+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Object 2756 vs 2752. The 4 bytes are the two early exits (city name, NoEntityName): native pushes only esi/edi at entry and defers push ebx/ebp to the switch head (0x517d1e), so those epilogues pop two registers; this C saves all four at entry. Native also takes je for 0xfffe (special path after the table lookup) and gives the city block its own return (a2 != 2 jumps to its local epilogue). Tried without effect on the prologue: if (entityIndex != 0xfffe) orientation, city block as if (a2 == 2) strcat; return 1;, the no-entity test inverted around a goto, all goto ret_one turned into returns (2812). The remaining instruction stream after the switch head is aligned once the pushes move."
 similarity = 90.18143
 
 ["GOLDTL.0x00517c00".verification]
