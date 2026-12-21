@@ -166,9 +166,9 @@ void d2_ShowCabinetSpyDialog(char* building)
 					memset(&m, 0, sizeof(m));
 					m.kind = 0x99;
 					m.code = 2;
-					m.f60 = -1;
 					m.f64 = -1;
 					m.f68 = 3;
+					m.f60 = -1;
 					m.selected_offer_index = j;
 					act.count = -1;
 					m.owner = ((ENTITY_RECORD*) gm_EntitySlotTable)[*(unsigned short*) (building + 0x27)].entity_id;
