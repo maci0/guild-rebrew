@@ -34,15 +34,14 @@ int d3_UpdateMouseDragCamera(void)
 	r = 0;
 	my = io_PolledCursorY;
 	mx = *(short*) io_PolledCursorState;
-	i = io_MiddleButtonHeld;
-	if (i != 0 && d3_CameraDragActive == 0) {
+	if (io_MiddleButtonHeld != 0 && d3_CameraDragActive == 0) {
 		d3_CameraDragLastX = mx;
 		d3_CameraDragActive = 1;
 		d3_CameraDragLastY = my;
 	}
 	if (io_LeftButtonHeld != 0) {
 		p = d3_ActiveCamera;
-		if (p != 0 && i != 0) {
+		if (p != 0 && io_MiddleButtonHeld != 0) {
 			if (io_TabKeyDown != 0) {
 				d[0] = (float) ((int) my - d3_CameraDragLastY) * flt_0_0025 + *(float*) (p + 0x84);
 				*(float*) 0x7e26f0 = d[0];
@@ -79,11 +78,11 @@ int d3_UpdateMouseDragCamera(void)
 	else {
 		p = d3_ActiveCamera;
 	}
-	if (i == 0 && d3_CameraDragActive != 0) {
+	if (io_MiddleButtonHeld == 0 && d3_CameraDragActive != 0) {
 		d3_CameraDragActive = 0;
 		return 0;
 	}
-	if (p != 0 && i != 0 && io_LeftButtonHeld == 0) {
+	if (p != 0 && io_MiddleButtonHeld != 0 && io_LeftButtonHeld == 0) {
 		p += 0x18c;
 		D3DXMatrixTranspose(m, (float*) p);
 		d[0] = (float) ((int) *(short*) io_PolledCursorState - d3_CameraDragLastX);
@@ -144,8 +143,8 @@ int d3_UpdateMouseDragCamera(void)
 		*(int*) 0x773e0c = r;
 		*(int*) 0x773e04 = *(int*) v;
 		d3_CameraDragLastX = *(short*) io_PolledCursorState;
-		d3_CameraDragLastY = io_PolledCursorY;
 		*(int*) 0x773e10 = *(int*) &v[3];
+		d3_CameraDragLastY = io_PolledCursorY;
 		r = 1;
 	}
 	return r;
