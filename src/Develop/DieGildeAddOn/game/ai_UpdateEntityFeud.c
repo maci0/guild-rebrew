@@ -49,7 +49,7 @@ AI_TURN_ENTITY* ai_UpdateEntityFeud(AI_TURN_ENTITY* entityArg)
 		best = -1;
 		bestscore = 128.0f;
 		i = 0;
-		for (h = gm_EntitySlotTable + 2; h < gm_EntitySlotTable + 2 + 256 * sizeof(ENTITY_RECORD);
+		for (h = gm_EntitySlotTable + 2; (int) h < (int) (gm_EntitySlotTable + 2 + 0x300 * sizeof(ENTITY_RECORD));
 			 h += (int) sizeof(ENTITY_RECORD), i++) {
 			if (!((i != (int) entity->entity_index.u16 && h[0] == 6) || h[0] == 7)) {
 				if (gm_IsNpcEntityState(h - 2) == 0 || (h[0x164] == 0 && h[0x167] == 0)) {

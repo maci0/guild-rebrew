@@ -700217,34 +700217,34 @@ file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 symbol = "_ai_UpdateEntityFeud"
 name = "ai_UpdateEntityFeud"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body reconstructed from live disassembly and compiles; measured SIZE_MISMATCH 97/1382 with a 1361B object. Covers the interaction gate, the 0x90e0a0/0x869480 influence scoring loop over 0x7f4ca0 with 0x508eb0/0x50f980/0x42e410, the -50-rand gate, the 0x7747b4 pulse clamp, script events 0x210-0x218 and the 0x5b2560/0x5b2620/0x5b24b0 helpers. Residual is frame/register shape (frame 0x1c vs 0x14) and the switch/if block order; push NEAR by matching the small frame and the two entry paths."
-blocker_delta = 21
-similarity = 57.048458
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
+similarity = 68.445475
 
 ["GOLDTL.0x0047d2a0".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "2b548ef5562d75051dccdbd80bb9330e593c7a1334b60f744913518b12aec463"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47d2a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7f20126f6aec01b811bd76dd866159f88c253fd9d38f38051ec27b4af892ab06"
-aligned_pairs = 259
+input_hash = "d1a5a55a8c7bbeb6daefed8f32a6b39e454f6917c04cb740ee68a55a481bfeba"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:36:56+00:00"
 
 [["GOLDTL.0x0047d2a0".status_history]]
 old_status = "STUB"
@@ -877234,36 +877234,38 @@ updated_by = "test"
 
 ["GOLD.0x0047dde0"]
 size = 1382
-updated_by = "verify"
-updated_at = "2026-12-02T19:24:16+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 name = "ai_UpdateEntityFeud"
 symbol = "_ai_UpdateEntityFeud"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 57.048458
+similarity = 68.445475
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLD.0x0047dde0".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "cb1aa56b88ab663a1e20882a01fb84b6c8fa4aab2121d7e0e1cb08048ffec190"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47dde0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a4789ee0c18ac8007e3dc61d0afc4d17db5b3198fe7bb54f742bbeea90ede902"
-aligned_pairs = 259
+input_hash = "0281a9a76be49f532473585b955724ea1234964d2ed72d758db42ca21d5478c6"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:00+00:00"
 
 [["GOLD.0x0047dde0".binding_history]]
 action = "retire"
@@ -995156,31 +995158,33 @@ kind = "FUNCTION"
 symbol = "_ai_UpdateEntityFeud"
 size = 1382
 status = "SIZE_MISMATCH"
-similarity = 57.048458
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 68.445475
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:29+00:00"
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLDDETL.0x0046c260".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "b7e2d4dc0011e75ebebdfa59e2966ed77734a5b78767799a0283406c305a8fea"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x46c260"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0f9c25bc0502a97180ff9b30e4ffbe97b7d826a68960c59b14ae4180f7a27e71"
-aligned_pairs = 259
+input_hash = "e26e428d9992a856455b5dd5fb805d86ef060b51a3fb5d3fb26ca760dd1bdf11"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:07+00:00"
 
 ["GOLDDETL.0x0046c7d0"]
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
@@ -1195426,31 +1195430,33 @@ kind = "FUNCTION"
 symbol = "_ai_UpdateEntityFeud"
 size = 1382
 status = "SIZE_MISMATCH"
-similarity = 68.213457
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+similarity = 68.445475
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:25+00:00"
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLDDE.0x0047ddf0".verification]
-source_hash = "84ac4149b1e25db2970a8c10fef09554bbaa1e17a587fe3c69c093216c794c87"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "648c2c08404b1392af059527d20837015f749b46a4d8b914e2bf1dae2fbab789"
 reference_size = "1382"
 headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x47ddf0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "0dd5233a13cbd91dcb432313021f8efa5edbe1e681d3d35455997206956e610b"
-aligned_pairs = 294
+input_hash = "02f6ac2e8840bc68036f481c134cb90ce5335b9132880c80c0dfc7b8ba699949"
+aligned_pairs = 295
 target_instructions = 445
 candidate_instructions = 417
-hunks = 61
-similarity = 68.213457
-writer = "verify"
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:04+00:00"
 
 ["GOLDDE.0x0047e360"]
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
