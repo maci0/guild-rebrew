@@ -236,11 +236,10 @@ after_banks:
 				break;
 			}
 			new_record = m_alloc(0x108, "sbs_Load");
-			if (last_sample == 0) {
-				*(void**) ((char*) sample_set + 0x38) = new_record;
-			}
-			else {
+			if (last_sample != 0) {
 				*(void**) ((char*) last_sample + 0x104) = new_record;
+			} else {
+				*(void**) ((char*) sample_set + 0x38) = new_record;
 			}
 			last_sample = new_record;
 			if (new_record == 0) {
