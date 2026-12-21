@@ -5,12 +5,12 @@ typedef struct GOODS_PLAN_ENTRY {
 	int goods_id;
 	int parent_index;
 	char* supplier;
-	int unk_0c;
+	char* container;
 	int unk_10;
 	int requested;
 	int unk_18;
 	float price;
-	int unk_20;
+	float margin;
 	int allocated;
 	int stock;
 	int capacity;
