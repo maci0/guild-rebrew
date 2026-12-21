@@ -928871,33 +928871,33 @@ symbol = "_OpenMovieWindow"
 name = "OpenMovieWindow"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-21T11:19:40+00:00"
+updated_at = "2026-12-21T11:28:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "p2-02 2026-12-21: native frame 0x36c vs ours 0x368 (one 4-byte local missing) and native holds 0 in esi (xor esi,esi; push esi for zero args, cmp eax,esi) with name in ebx, flags in edi; ours uses immediates with name in ebp. Find the missing local first. rebrew-sr two passes: M95 guard-else 78.15 (+0.08), store swap 78.07; neither kept."
+blocker = "p2-02 2026-12-21: native keeps result in esi (xor esi,esi; zero args pushed from esi; sprintf epilogue mov eax,esi), name in ebx, inst and v sharing ebp; ours folds result to 0, pushes immediates, name in ebp. Falling through to the final return unfolds result but allocates it to ebx and spills it (73.09); reading *(Com**)(v+0x130) in the tail instead of a window local gives the native 0x36c frame but 72.91. rebrew-sr reg-wall on that variant: nothing."
 blocker_delta = 520
-similarity = 78.065241
+similarity = 78.378378
 
 ["GOLDTL.0x0041e680".verification]
-source_hash = "70fde97bbd11645f618406a186fac63333daa8146d6e9c21bec782eb6bd20bb8"
+source_hash = "c80de6983cedf7a030790f0be7c9dee25feec54c81f60ba0de4f3cf71ff62caf"
 reference_hash = "1d271020c736ea76a539fea4f98821d96834197c96d0907ae23c8059188363fb"
 reference_size = "1481"
-headers_hash = "a235f287c03ad4c0c7860adbe392720a047f8430e3f12d0c22263108a2ad1b53"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x41e680"
 context_hash = ""
 defines = "(none)"
-input_hash = "8d6f0d51a85e9eca248f99a1e4bc51525693d1708d5fe69d064c24b9ea3f8b9d"
-aligned_pairs = 347
+input_hash = "6d54122791a85bf30a9455c16a72d20eda220835edef35755fec1e38503c8ed8"
+aligned_pairs = 348
 target_instructions = 451
-candidate_instructions = 438
-hunks = 73
-similarity = 78.065241
+candidate_instructions = 437
+hunks = 72
+similarity = 78.378378
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:45:29+00:00"
+measured_at = "2026-12-21T11:28:42+00:00"
 
 [["GOLDTL.0x0041e680".status_history]]
 old_status = "STUB"
@@ -1061324,31 +1061324,31 @@ kind = "FUNCTION"
 symbol = "_OpenMovieWindow"
 size = 1481
 status = "SIZE_MISMATCH"
-similarity = 74.690663
+similarity = 78.378378
 updated_by = "rehome"
 updated_at = "2026-12-06T09:04:54+00:00"
 
 ["GOLDDETL.0x0041c0b0".verification]
-source_hash = "0c63e83a2a23af1b76adceae2961f3dc59bd3742cce74d1329ae7cc15416f405"
+source_hash = "c80de6983cedf7a030790f0be7c9dee25feec54c81f60ba0de4f3cf71ff62caf"
 reference_hash = "754258a412f2992805dd1e7a2ab2b0c3f1b0f6654b0f92dccde9f27d8e0483db"
 reference_size = "1481"
-headers_hash = "2b57f11cb4c7470b4d613ed82c759057a567b7c3aa52f397392b85955b196be1"
-compiler_hash = "200523eee8ab48b9af006412d7da3c6f10f86bf38153b0eeb400cbade11b6a34"
+headers_hash = "2419d0071695537b51aa06e1c024ac41d7ce9354a61304aa76cc8136ace70b90"
+compiler_hash = "2d83ba4091e1cc09296bc04853c76901feb2293ec2d121464e91729c8b93fd70"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x41c0b0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "3ade0e3c6576ce0a82b8a4616045da9837933a8b225bf47196548d6f0de02efa"
-aligned_pairs = 332
+input_hash = "b1f55f25e2bc489670e356b0e6bc037809b55ef5ea5f7c0607779722ac4e253d"
+aligned_pairs = 348
 target_instructions = 451
-candidate_instructions = 438
-hunks = 81
-similarity = 74.690663
+candidate_instructions = 437
+hunks = 72
+similarity = 78.378378
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-14T22:44:17+00:00"
+measured_at = "2026-12-21T11:28:46+00:00"
 
 ["GOLDDETL.0x0040fd50"]
 file = "src/Develop/Units/Msx/PlaySample.c"
