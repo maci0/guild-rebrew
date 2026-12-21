@@ -106,10 +106,8 @@ void ai_PlanMasterProduction(Master47de* master)
 		int n;
 
 		n = ai_ProductionGoodsCount;
-		gate = 0;
-		gate = *(unsigned short*) &((ENTITY_SLOT*) entityRecord)->f_1bc;
 		for (sp = (void*) ai_ProductionGoodsPlans, i = 0; i < n; i++, sp = (char*) sp + 0x58) {
-			if (*(int*) sp == gate) {
+			if (*(int*) sp == *(unsigned short*) &((ENTITY_SLOT*) entityRecord)->f_1bc) {
 				sp = (void*) (i * 0x58 + (int) ai_ProductionGoodsPlans);
 				if (*(int*) (i * 0x58 + (int) ai_ProductionGoodsPlans + 0x40) >=
 						(int) *(unsigned short*) (*(int*) ADDR_99EC10 + (*(int*) sp << 6) + *(int*) sp + 0x36) &&
@@ -135,11 +133,8 @@ void ai_PlanMasterProduction(Master47de* master)
 		int n;
 
 		n = ai_ProductionGoodsCount;
-		gate = 0;
-		gate = *(unsigned short*) &((ENTITY_SLOT*) entityRecord)->f_1bc;
-		gate &= 0xffff;
 		for (sp = (void*) ai_ProductionGoodsPlans, i = 0; i < n; i++, sp = (char*) sp + 0x58) {
-			if (*(int*) sp == gate) {
+			if (*(int*) sp == *(unsigned short*) &((ENTITY_SLOT*) entityRecord)->f_1bc) {
 				sp = (void*) (i * 0x58 + (int) ai_ProductionGoodsPlans);
 				if (*(int*) (i * 0x58 + (int) ai_ProductionGoodsPlans + 0x40) >=
 						(int) *(unsigned short*) (*(int*) ADDR_99EC10 + (*(int*) sp << 6) + *(int*) sp + 0x36) &&

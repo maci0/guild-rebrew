@@ -298,18 +298,17 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 	if (hdr.anzahl_tex > 0) {
 		seen = m_alloc(hdr.anzahl_tex, str_d3_io_RemoveDoubleMaterials);
 		if (hdr.anzahl_tex > 0) {
-			n = 1;
 			off = 0;
-			do {
-				if (seen[n - 1] == 0) {
-					seen[n - 1] = 1;
-					if (n < hdr.anzahl_tex) {
+			for (n = 0; n < hdr.anzahl_tex; n++) {
+				if (seen[n] == 0) {
+					seen[n] = 1;
+					if (n + 1 < hdr.anzahl_tex) {
 						off2 = off + 0xe0;
-						for (j = n; j < hdr.anzahl_tex; j++) {
+						for (j = n + 1; j < hdr.anzahl_tex; j++) {
 							if (memcmp((char*) hdr.tex + off, (char*) hdr.tex + off2, 0xe0) == 0) {
 								for (k = 0; k < hdr.anzahl_pol; k++) {
 									if (hdr.pol[k].material == j) {
-										hdr.pol[k].material = n - 1;
+										hdr.pol[k].material = n;
 									}
 								}
 								seen[j] = 1;
@@ -318,9 +317,8 @@ BGF_OBJ* d3_LoadAGF(char* name, char* objectName, char* nametab, int namestep, i
 						}
 					}
 				}
-				n++;
 				off += 0xe0;
-			} while (n - 1 < hdr.anzahl_tex);
+			}
 		}
 		m_FreeTracked(seen);
 

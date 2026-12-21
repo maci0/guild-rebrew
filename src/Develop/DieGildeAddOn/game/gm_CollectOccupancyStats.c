@@ -183,10 +183,10 @@ void gm_CollectOccupancyStats(float* out)
 	} while ((int) rec < ADDR_99F590);
 	lit = gm_CalcWeightedLawFactor(buf_a);
 	out[2] = ((1.0 - (gm_CalcLaw00And01Factor(buf_a) * dbl_0_3 + lit * flt_0_7)) * (double) accum);
-	scale = flt_1_0 - out[3];
+	accum = flt_1_0 - out[2];
 	cell = flt_1_0 - out[1];
 	f = out[0];
-	accum = flt_1_0 - out[2];
+	scale = flt_1_0 - out[3];
 	lit = scale * cell * f * accum;
 	lit = lit + lit;
 	out[9] = (((accum + f + cell + scale) * flt_0_25) + lit) * flt_one_third;

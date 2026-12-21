@@ -193,7 +193,7 @@ short gm_AllocClientSpieler(
 				for (anzahl = (int) ((float) W(slot_zeiger, 0xa) - F(slot_zeiger, 0x20)); anzahl > 0; anzahl--) {
 					decay = decay - akkumulator + akkumulator / decay;
 				}
-				if (decay <= 1.0f) {
+				if (!(decay > 1.0f)) {
 					decay = 1.0f;
 				}
 				F(slot_zeiger, 0x1c) = decay;
@@ -356,7 +356,7 @@ short gm_AllocClientSpieler(
 				for (id = 0x59a; id < 0x5a2; id++) {
 					char* q;
 
-					for (q = (char*) GM_ALLOC_VA_7F4CF4; q < (char*) GM_ALLOC_VA_85A0F4; q += 0x21c) {
+					for (q = (char*) GM_ALLOC_VA_7F4CF4; (int) q < GM_ALLOC_VA_85A0F4; q += 0x21c) {
 						if (D(q, 0) == id) {
 							break;
 						}
