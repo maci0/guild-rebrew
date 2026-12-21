@@ -662505,33 +662505,33 @@ file = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
 symbol = "_gm_FindRichestEntity"
 name = "gm_FindRichestEntity"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:24+00:00"
-status = "SIZE_MISMATCH"
+updated_by = "test"
+updated_at = "2026-12-21T10:50:09+00:00"
+status = "NEAR_MATCHING"
 blocker = "Application code — pending per-function decompilation"
-similarity = 77.697841
+similarity = 94.366197
 
 ["GOLDTL.0x004fd400".verification]
-source_hash = "910e5e531962397816ef8a4c04e12a2cbb5515f43a8fe90d147b03bad386c564"
+source_hash = "e86d195a4d7f936eeda2cc1bb6267cb11bc17f11040ff387dccfc8d9eacd0550"
 reference_hash = "a9f7640fa0a1ab58b756106197619bf22c20e23536d0f8b5797bdd212bd18581"
 reference_size = "232"
-headers_hash = "7355becf5b6dbdb3686e22cbffb70b6d1586557e7fa230051ab487813810bdbe"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "bf92a5d0fa9b69c1d03208faa40398f29fbc4dea98be8c14e0484efd5b99b2a0"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x4fd400"
 context_hash = ""
 defines = "(none)"
-input_hash = "05b6833c8210b1f870ccbfcc6cab384ed650089bbdc02216ceabd0e33fb08739"
-aligned_pairs = 54
+input_hash = "4e8825a1afd046c1494d90d98c44148d62381e93d3f18b8a02e063fcaf858c1f"
+aligned_pairs = 67
 target_instructions = 71
-candidate_instructions = 68
-hunks = 14
-similarity = 77.697841
-status = "SIZE_MISMATCH"
+candidate_instructions = 71
+hunks = 3
+similarity = 94.366197
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:41:54+00:00"
+measured_at = "2026-12-21T10:50:09+00:00"
 
 [["GOLDTL.0x004fd400".status_history]]
 old_status = "STUB"
@@ -662539,6 +662539,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T19:23:20.808565+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x004fd400".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T10:50:09.093558+00:00"
+updated_by = "test"
 ["GOLDTL.0x00509480"]
 size = 240
 file = "src/Develop/DieGildeAddOn/game/gm_IsEligibleHeir.c"
@@ -772735,36 +772740,36 @@ updated_by = "test"
 
 ["GOLD.0x004fad60"]
 size = 232
-updated_by = "verify"
-updated_at = "2026-12-03T03:23:54+00:00"
+updated_by = "test"
+updated_at = "2026-12-21T10:50:13+00:00"
 file = "src/Develop/DieGildeAddOn/game/gm_FindRichestEntity.c"
 name = "gm_FindRichestEntity"
 symbol = "_gm_FindRichestEntity"
 kind = "FUNCTION"
-status = "SIZE_MISMATCH"
-similarity = 70.422535
+status = "NEAR_MATCHING"
+similarity = 94.366197
 
 ["GOLD.0x004fad60".verification]
-source_hash = "aff7c7a9864026ac0b255bb8f2aeb4728de83350d0ae85178e2e7ea5270c9660"
+source_hash = "e86d195a4d7f936eeda2cc1bb6267cb11bc17f11040ff387dccfc8d9eacd0550"
 reference_hash = "2d50cdba0512d45c60677d720a99b74e932635cc5d023a1eaef4a822d1604082"
 reference_size = "232"
-headers_hash = "3aed841967985a93d493a458c4e617f9b6a42c85b853e009ddb634fac9e38135"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "bf92a5d0fa9b69c1d03208faa40398f29fbc4dea98be8c14e0484efd5b99b2a0"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x4fad60"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "460af2944e1c6085f6cc34fee2b9c5e95e4dcbaa1b59be8ccb4e08b698de73ab"
-aligned_pairs = 50
+input_hash = "fb3f3ef7f71656699bdf2bf6d7f45fc78d8e7aa92dbe677c3c60c3eb2b7b8106"
+aligned_pairs = 67
 target_instructions = 71
 candidate_instructions = 71
-hunks = 14
-similarity = 70.422535
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:30+00:00"
+hunks = 3
+similarity = 94.366197
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T10:50:13+00:00"
 
 [["GOLD.0x004fad60".binding_history]]
 action = "retire"
@@ -772970,6 +772975,11 @@ name = "gm_FindRichestEntity"
 symbol = "_gm_FindRichestEntity"
 kind = "FUNCTION"
 
+[["GOLD.0x004fad60".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T10:50:13.118799+00:00"
+updated_by = "test"
 ["GOLD.0x00474d80"]
 size = 240
 updated_by = "test"
@@ -1021703,33 +1021713,38 @@ name = "gm_FindRichestEntity"
 kind = "FUNCTION"
 symbol = "_gm_FindRichestEntity"
 size = 232
-status = "SIZE_MISMATCH"
-similarity = 70.422535
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:58+00:00"
+status = "NEAR_MATCHING"
+similarity = 94.366197
+updated_by = "test"
+updated_at = "2026-12-21T10:50:21+00:00"
 
 ["GOLDDETL.0x004e8f30".verification]
-source_hash = "aff7c7a9864026ac0b255bb8f2aeb4728de83350d0ae85178e2e7ea5270c9660"
+source_hash = "e86d195a4d7f936eeda2cc1bb6267cb11bc17f11040ff387dccfc8d9eacd0550"
 reference_hash = "396c05ace379524000baf82702a45f6f2a633b83728fa616836f050cd88d6f30"
 reference_size = "232"
-headers_hash = "3aed841967985a93d493a458c4e617f9b6a42c85b853e009ddb634fac9e38135"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "bf92a5d0fa9b69c1d03208faa40398f29fbc4dea98be8c14e0484efd5b99b2a0"
+compiler_hash = "2cef749409aff6d8d330693bc41a754eca47df62be6b56485635a38e9ac92e45"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x4e8f30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "dea32b8d9b4e35cd950ec872fb35a5e35ee6081d5c49cc9160de5216a9c3ed48"
-aligned_pairs = 50
+input_hash = "566abf0b7aa6817645949f64d141d6349b8b2d5993d9718c4ab18df6819f6703"
+aligned_pairs = 67
 target_instructions = 71
 candidate_instructions = 71
-hunks = 14
-similarity = 70.422535
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:38+00:00"
+hunks = 3
+similarity = 94.366197
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T10:50:21+00:00"
 
+[["GOLDDETL.0x004e8f30".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T10:50:21.211490+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00494360"]
 file = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
 name = "gm_FindSimilarEntities"
@@ -1213605,33 +1213620,38 @@ name = "gm_FindRichestEntity"
 kind = "FUNCTION"
 symbol = "_gm_FindRichestEntity"
 size = 232
-status = "SIZE_MISMATCH"
-similarity = 70.422535
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:20+00:00"
+status = "NEAR_MATCHING"
+similarity = 94.366197
+updated_by = "test"
+updated_at = "2026-12-21T10:50:17+00:00"
 
 ["GOLDDE.0x004fad60".verification]
-source_hash = "87b2c7ef83eab264f8a915f5ad1ac9869ea4ce0299a7fa49999df0db1e285950"
+source_hash = "e86d195a4d7f936eeda2cc1bb6267cb11bc17f11040ff387dccfc8d9eacd0550"
 reference_hash = "bf1c356041057561712c4a778ad1c9769a6ac070a0b4658858a24a6bca5d9350"
 reference_size = "232"
-headers_hash = "7355becf5b6dbdb3686e22cbffb70b6d1586557e7fa230051ab487813810bdbe"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "bf92a5d0fa9b69c1d03208faa40398f29fbc4dea98be8c14e0484efd5b99b2a0"
+compiler_hash = "a9eded9182b57442f5fdd0ce12995f368402e00faa80ef3fb0958a57beafacfe"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x4fad60"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "cdff68e9c77715fda1095437f4db84c4e153665cfa05dc01683fc7298c3ee115"
-aligned_pairs = 50
+input_hash = "dd51e76d095370dfcbc0aca5d1a3fd2b1177b4c117f959f98d0084f6d4010372"
+aligned_pairs = 67
 target_instructions = 71
 candidate_instructions = 71
-hunks = 14
-similarity = 70.422535
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+hunks = 3
+similarity = 94.366197
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T10:50:17+00:00"
 
+[["GOLDDE.0x004fad60".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T10:50:17.467710+00:00"
+updated_by = "test"
 ["GOLDDE.0x004a5ef0"]
 file = "src/Develop/DieGildeAddOn/game/gm_FindSimilarEntities.c"
 name = "gm_FindSimilarEntities"
