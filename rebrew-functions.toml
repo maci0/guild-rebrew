@@ -634715,10 +634715,10 @@ name = "he_fn_Handlung"
 file = "src/Develop/DieGildeAddOn/game/he_fn_Handlung.c"
 symbol = "_he_fn_Handlung"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:46:54+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:05+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 153/252 (stored source keeps matchclimb artifacts _mk_86, matched^=matched, if(0)). Native CFG: cursor load after the slot check, kind match also sets matched=1, target miss falls to matched=0. That clean form gives 246B (e in eax, base esi). Loading the cursor before the slot check (as stored) plus the clean CFG gives 254B, al 80/86: only residue is filter kind in cl (mov cl,[moffs] 6B, cmp cl,0xff 3B) where native has al and e->kind temp in cl. Decl order, register, assignment-in-condition: no effect."
 similarity = 92.39766
 
 ["GOLDTL.0x005462a0".verification]
@@ -646373,10 +646373,10 @@ file = "src/Develop/Units/d2.v1/d2_DispatchLawTargetDialog.c"
 symbol = "_d2_DispatchLawTargetDialog"
 name = "d2_DispatchLawTargetDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:25:01+00:00"
 status = "SIZE_MISMATCH"
-blocker = "42/91 obj91: the pointer/zero gate and the fcn_0050e520 call match. Residual is the arm1 shape: target spills p into the dead arg1 slot and tail-jumps 0x5cff68, candidate emits a call with a different arg push order; the p out-param is c2-allocated into the dead arg2 stack slot. Remaining delta is that tail-call transformation."
+blocker = "42/91 obj91: pointer/zero gate and gm_GetBuildingCategorySlot call match. Native tail-jumps to d2_ReturnEmptyLawTargetSelection (0x5cff10, xor eax,eax; ret) with p written to arg1; ours calls. Probe defining d2_ReturnEmptyLawTargetSelection(char*){return 0;} in this TU still emits a call (76B), so same-TU visibility alone does not trigger the tail jump."
 blocker_delta = 24
 similarity = 90.625
 
@@ -663813,10 +663813,10 @@ file = "src/Develop/Units/d2.v1/d2_DrawGrayscaleRleSprite.c"
 symbol = "_d2_DrawGrayscaleRleSprite"
 name = "d2_DrawGrayscaleRleSprite"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:05+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 333/347, 169B. Pixel body matches modulo stack offsets. Native frame 0x1c: base [esp+0x10], r [0x14], i [0x18]; segment counter in x's arg slot, pixel counter in y's arg slot (memory; ebp holds only x at entry and row_count at outer loop end). Ours: frame 0x18, pixel counter in ebp, base parked in a dead arg slot, r reloaded at loop top behind a jmp. Reusing x/y as the counters (either assignment) still gives 333B."
 similarity = 60.869565
 
 ["GOLDTL.0x00478d50".verification]
@@ -672905,10 +672905,10 @@ file = "src/Develop/Units/m_alloc/d2_LoadBmpToSurface.c"
 symbol = "_d2_LoadBmpToSurface"
 name = "d2_LoadBmpToSurface"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:28+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 381/521. Dropping row/b/g/r/h locals gives frame 0x2c and al 168/195 but 512B. Residue: (w*3)&3 folds to (-w)&3 (native keeps lea edx,w*3 before jle, then mov ebp,edx; and ebp,3; a row local also folds; row%4 hits 521B but emits the signed % sequence, not faithful); the two fread arms tail-merge (native keeps width in eax, height in ecx across the loop); pixel sum loads p[2] first in every source order, native p[0] via [eax+ecx]."
 similarity = 63.565891
 
 ["GOLDTL.0x00475a00".verification]
@@ -691065,10 +691065,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowRoutingChooseGoodDialog.c"
 symbol = "_d2_ShowRoutingChooseGoodDialog"
 name = "d2_ShowRoutingChooseGoodDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 1188/1173. Native keeps one=1 as a live ebx variable from each branch's n=0; one=1 through tail and frame loop (DialogCloseRequested=ebx), win in ebp. Ours const-propagates one: branch-1 Ids[n-1] becomes a strength-reduced pointer in ebx (mov ebx,Ids; sub ebx,4), win->ebx, tail puts 1 in edi. Tried Ids[n - 1] and reusing param a1 as one: identical bytes."
 similarity = 93.063583
 
 ["GOLDTL.0x004be560".verification]
@@ -900816,10 +900816,11 @@ file = "src/Develop/Units/d2.v1/d2_RunBorrowerKrediteDialog.c"
 symbol = "_d2_RunBorrowerKrediteDialog"
 name = "d2_RunBorrowerKrediteDialog"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:40+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:49+00:00"
 status = "NEAR_MATCHING"
 similarity = 75.155279
+blocker = "NEAR 556/585. Only residue: inner kredit loop swaps i/acc (native i=edi, acc=ebx; ours i=ebx, acc=edi), xor edi placement, cmp eax,ebx vs test eax,eax. ebx is the known-zero register for LoadForm/SetForm/overlay pushes, so acc must stay one ebx web. Tried: drop acc=0 before he_GetActiveKrediteByBorrower (acc->ebp, dlg->ebx, 595B), for(i=0), literal zeros, acc=0 after the call, swap acc=0/esi=0: none better."
 
 ["GOLDTL.0x005a4960".verification]
 source_hash = "df05eaa9741558e8a62ad9bd6aafd5943343256090420e242c4bde8cab31796d"
