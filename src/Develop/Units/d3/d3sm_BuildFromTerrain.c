@@ -45,7 +45,6 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 	unsigned int src;
 	unsigned int dst;
 	unsigned int a;
-	unsigned int b;
 	unsigned int c;
 	unsigned int d;
 	int avg;
@@ -56,12 +55,12 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 	lines = count / width;
 	if (lines == 0) {
 		q = width / count;
-		y0 = 0;
-		cells = 0x3c;
-		fill = widths;
-		div = q * q;
 		outrow = 0;
+		cells = 0x3c;
 		recordrow = 0;
+		div = q * q;
+		y0 = 0;
+		fill = widths;
 		for (rows = 0; rows < count; rows++) {
 			endy = y0 + q;
 			x0 = 0;
@@ -122,8 +121,8 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 						widths[d3sm_GetCellMaterial(xx, yy, text)]++;
 					}
 				}
-				best = 0;
 				besti = -1;
+				best = 0;
 				for (i = 0; i < 15; i++) {
 					if (widths[i] > best) {
 						best = widths[i];
@@ -166,11 +165,11 @@ void d3sm_BuildFromTerrain(int* text, int* fmt)
 				right = (x0 + level) & (count - 1);
 				src = row_a + x0;
 				d = ((unsigned char*) fmt[10])[row_b + right];
-				b = ((unsigned char*) fmt[10])[row_a + right];
+				sum = ((unsigned char*) fmt[10])[row_a + right];
 				c = ((unsigned char*) fmt[10])[row_b + x0];
 				a = ((unsigned char*) fmt[10])[src];
-				avg = (int) (a + b + c + d) / 4;
-				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + b)) / 5U);
+				avg = (int) (a + sum + c + d) / 4;
+				((unsigned char*) fmt[10])[src + half] = ((avg + 2U * (a + sum)) / 5U);
 				dst = (y0 + half) * count + x0;
 				((unsigned char*) fmt[10])[dst] =
 					((avg + 2U * ((unsigned int) ((unsigned char*) fmt[10])[row_b + x0] +
