@@ -704027,11 +704027,12 @@ file = "src/Develop/Units/vfs/vfs_low.c"
 symbol = "_vfs_LoadBmpBuffer"
 name = "vfs_LoadBmpBuffer"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:55:32+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:02:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1584/1718 B, 218 positional. Register roles are permuted from the first call: native keeps 0 in edi (pixels, pal2, the zero compares), f in ebx (also homed at ebp-0x58) and flags in esi; this build uses ebx, esi and edi for the same three. Native's frame is 0x360 (bih at ebp-0x54) vs 0x354 (ebp-0x48), and it zeroes the flag bytes through two registers (cl for bpp24/noflip, dl for flip and needpal at ebp-0x19). The bad-format close/return block is inline in native and out of line here; plain returns instead of the bad_ret goto give 1589 B and 109 positional (also found by p2-11)."
 similarity = 59.420289
+blocker_delta = 134
 
 ["GOLDTL.0x00401650".verification]
 source_hash = "791ec2e38abe6ba97c48123859e6b62291ac84c5b97bda203edfc8c2e1de5f9e"
