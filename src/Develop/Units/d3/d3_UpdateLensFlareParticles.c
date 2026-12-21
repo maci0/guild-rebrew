@@ -46,9 +46,9 @@ typedef struct LENS_FLARE_EMITTER {
 /* ADDRESS: GOLDTL 0x004172e0 */
 unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned int current_tick)
 {
-	LENS_FLARE_PARTICLE* particle;
-	int particle_index;
 	float delta_time;
+	int particle_index;
+	LENS_FLARE_PARTICLE* particle;
 
 	particle_index = 0;
 	if (emitter->spawn_requested != 0) {
@@ -63,7 +63,7 @@ unsigned char d3_UpdateLensFlareParticles(LENS_FLARE_EMITTER* emitter, unsigned 
 				particle->velocity_y = flt_4 * ((float) rand() * flt_inv_32767) + 0.5f;
 				particle->velocity_z = (float) ((float) rand() * flt_inv_32767 * dbl_9_6) - 4.8f;
 				particle->alpha_level = ((rand() & 0x7f) + 0x7f);
-				particle->point_size = (float) rand() * flt_inv_32767 + 1.0f;
+				particle->point_size = (float) rand() * flt_inv_32767 + flt_1_0;
 				particle->last_update_tick = current_tick;
 				particle->flags = particle->flags | 1;
 			}
