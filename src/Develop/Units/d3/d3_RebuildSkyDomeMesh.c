@@ -148,7 +148,6 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	int column;
 	int index_count;
 	int sample_index;
-	unsigned char* alpha_cell;
 	unsigned char* visible_cell;
 	unsigned char* alpha;
 
@@ -223,26 +222,25 @@ void d3_RebuildSkyDomeMesh(int sky_handle)
 	buffer_vtable = *(void***) index_buffer;
 	((void(__stdcall*)(void*, unsigned int, unsigned int, void**, unsigned int))
 		 buffer_vtable[11])(index_buffer, 0, 0x1a4, &locked_indices, 0x2000);
-	sample_index = 0;
-	alpha_cell = sky + 0x60;
 	indices = locked_indices;
 	for (row = 0; row < 5; row++) {
-		for (column = 0; column < 7; column++, alpha_cell++, sample_index++) {
-			if (alpha_cell[-0x30] && sky[0x31 + sample_index] && sky[0x38 + sample_index] && sky[0x39 + sample_index]) {
-				/* Native code reuses visibility for the final alpha test. */
-				if (alpha_cell[0] > 0 || sky[0x61 + sample_index] > 0 || sky[0x68 + sample_index] > 0 ||
+		for (column = 0; column < 7; column++) {
+			sample_index = column + row * 8;
+			if (sky[0x30 + sample_index] && sky[0x31 + sample_index] && sky[0x38 + sample_index] &&
+				sky[0x39 + sample_index]) {
+				if (sky[0x60 + sample_index] > 0 || sky[0x61 + sample_index] > 0 || sky[0x68 + sample_index] > 0 ||
 					sky[0x39 + sample_index] > 0) {
-					indices[index_count] = (short) sample_index;
+					indices[index_count] = (short) (column + row * 8);
 					index_count++;
-					indices[index_count] = (short) (sample_index + 1);
+					indices[index_count] = (short) (column + row * 8 + 1);
 					index_count++;
-					indices[index_count] = (short) (sample_index + 8);
+					indices[index_count] = (short) (column + row * 8 + 8);
 					index_count++;
-					indices[index_count] = (short) (sample_index + 1);
+					indices[index_count] = (short) (column + row * 8 + 1);
 					index_count++;
-					indices[index_count] = (short) (sample_index + 9);
+					indices[index_count] = (short) (column + row * 8 + 9);
 					index_count++;
-					indices[index_count] = (short) (sample_index + 8);
+					indices[index_count] = (short) (column + row * 8 + 8);
 					index_count++;
 				}
 			}
