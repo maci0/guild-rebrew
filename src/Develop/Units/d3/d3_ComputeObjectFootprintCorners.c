@@ -21,13 +21,13 @@ int d3_ComputeObjectFootprintCorners(
 {
 	float lo[4];
 	float hi[4];
-	float t[4];
+	int i;
 	char* m;
 	float* p;
 	float* q;
-	char* e;
+	char*e = 0;
 	int n;
-	int i;
+	float t[4];
 	int j;
 
 	if (*(int*) (obj + 0x218) != 4) {
@@ -78,8 +78,8 @@ int d3_ComputeObjectFootprintCorners(
 				hi[0] = q[0];
 				lo[1] = q[1];
 				hi[1] = q[1];
-				lo[2] = q[2];
 				hi[2] = q[2];
+				lo[2] = q[2];
 				break;
 			}
 			i++;
