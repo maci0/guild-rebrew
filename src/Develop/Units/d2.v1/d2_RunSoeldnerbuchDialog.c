@@ -12,11 +12,12 @@ extern unsigned short gm_LocalPlayerSlot;
  * (3794 bytes), chkstk frame 0x110c, no frame pointer, saved registers
  * ebx/ebp/esi/edi.  Native order:
  *
- * 1. Building record and book window (d2_OpenJournalBook / d2_UpdatePagedPanel), id
- *    buffers through gm_FormatEntityTitleAndName, header labels and the four slot buttons.
+ * 1. Building record and book window (d2_OpenJournalBook /
+ * d2_UpdatePagedPanel), id buffers through gm_FormatEntityTitleAndName, header
+ * labels and the four slot buttons.
  * 2. Twelve 0x5c-byte row records laid out over three pages, four zeilen per
- *    page; each row carries a radio button (d2_CreateRadioGroup / d2_AddToRadioGroup), a
- *    d2 icon, a label and a value control.
+ *    page; each row carries a radio button (d2_CreateRadioGroup /
+ * d2_AddToRadioGroup), a d2 icon, a label and a value control.
  * 3. Dialog loop: broadcast gating, per-row packet builds (types 6, 0x31,
  *    0x32), row refresh from the entity table at 0x7f4ca0 (0x21c-byte
  *    entities), the alte_zeilen-area diff and the label/value repaint.
@@ -184,7 +185,8 @@ extern short gm_GameTimeTailWord;
 extern int sv_SelectedBuilding;
 extern int io_RightButtonReleased;
 extern unsigned char io_LastKeyScancode;
-#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native operands (D18) */
+#if defined(REBREW_GOLDDETL) /* German twins GOLDDETL 0x59a080: paired native  \
+                                operands (D18) */
 #define ADDR_1015F4C 0xfbb3ac
 #define ADDR_1015F50 0xfbb3b0 /* window-table delta 0x5aba0, as 0x1015f4c */
 #define ADDR_14ABBB0 0x1450b10
@@ -570,8 +572,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 					GUI(zeile->name_label).height = 0x28;
 					d2_SetLabelText(zeile->value_label, str_empty);
 				}
-				zeile++;
 				f.iterator++;
+				zeile++;
 				f.steuerwert_3--;
 			} while (f.steuerwert_3 != 0);
 		}
@@ -579,8 +581,8 @@ void d2_RunSoeldnerbuchDialog(unsigned char* gebaeude, int gebaeude_id)
 		if (f.handle_b != -1 && f.handle_a != -1 && f.zeilen[f.handle_a].entity_record == 0) {
 			f.handle_c = -1;
 			f.handle_b = -1;
-			f.handle_a = -1;
 			f.handle_d = -1;
+			f.handle_a = -1;
 			for (i = 0; i < 3; i++) {
 				d2_SetForm(*(int*) (f.fenster + 0x228 + i * 4), 2);
 				io_AppendText(str_dollar_C);

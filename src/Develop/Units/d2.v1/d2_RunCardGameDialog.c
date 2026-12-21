@@ -305,7 +305,7 @@ int d2_RunCardGameDialog(void)
 					sprintf(text_buf, (char*) D((CARDGAME_TEXT + 0x38)), auswahl + 0x30, auswahl + 0x40);
 					io_AppendText(text_buf);
 				}
-				if (d2_DialogButtonAction != -1 && D((CARDGAME_CONTROLS + 0x10)) == D(CARDGAME_SELECTED_ACTION)) {
+				if (d2_DialogButtonAction != -1 && D(CARDGAME_SELECTED_ACTION) == D((CARDGAME_CONTROLS + 0x10))) {
 					flags = gm_StepCardGameRound();
 				}
 				break;

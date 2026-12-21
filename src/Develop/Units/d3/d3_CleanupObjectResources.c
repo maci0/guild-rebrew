@@ -12,6 +12,7 @@ char d3_VisitSceneObjectsUntilStopped(
 	char (*callback)(char*, void*),
 	void* context
 );
+char d3_ClearMatchingAuxSlot(char* this, int id);
 
 /* ADDRESS: GOLD 0x0043c670 */
 /* ADDRESS: GOLDDE 0x0043c670 */
@@ -49,7 +50,7 @@ void d3_CleanupObjectResources(D3_OBJECT_VIEW_GOLD* o)
 	}
 	d3_VisitSceneObjectsUntilStopped(scene, 0, 7, (char (*)(char*, void*)) d3_FreeObjectLightNodes, o);
 	if (o->f_218.s32 == 8) {
-		d3_VisitSceneObjectsUntilStopped(scene, 0, 0x40, (char (*)(char*, void*)) 0x45cd50, o);
+		d3_VisitSceneObjectsUntilStopped(scene, 0, 0x40, (char (*)(char*, void*)) d3_ClearMatchingAuxSlot, o);
 	}
 	if ((o->f_211.c & 4) != 0) {
 		d3_CleanupObjectAuxSlots((D3_OBJECT*) o);

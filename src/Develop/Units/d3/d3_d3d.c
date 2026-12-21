@@ -49,7 +49,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 			return 1;
 		}
 	}
-	else if (bits >= 9 && (format[1] & 0x40) == 0) {
+	else if (bits > 8 && (format[1] & 0x40) == 0) {
 		return 1;
 	}
 	sum = format[4] + format[5] + format[6];
@@ -85,7 +85,7 @@ int __stdcall d3d_SelectTexturePixelFormat(unsigned int* format, unsigned int* s
 		mask >>= 1;
 	}
 	if (selection_local[14] == 0 ||
-		(selection_local[10] <= bits &&
+		(bits >= selection_local[10] &&
 		 abs((bits - selection_local[10])) < abs((selection_local[14] - selection_local[10]))) ||
 		(bits == selection_local[14] && selection_local[15] + selection_local[16] + selection_local[17] < sum &&
 		 *(unsigned char*) 0xfe7a0c == 0)) {
@@ -1860,8 +1860,8 @@ void d3d_CreateSquareTexture(
 	if (levels > 1) {
 		desc[26] = 0x401008;
 		desc[1] = 0x21007;
-		desc[6] = levels;
 		desc[27] = 0x10;
+		desc[6] = levels;
 	}
 	else {
 		desc[27] = 0x14;

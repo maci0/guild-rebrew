@@ -271,8 +271,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		ratio = (double) fillPx / (double) fLen + (double) fillPx / (double) fLen;
 		d3_PackSurfaceRgb(0xff, 0x80, 0);
 		if (ratio < 1.0) {
-			cr = (0xc4 - (int) (-24.0 * ratio));
 			cg = (int) (220.0 * ratio);
+			cr = (0xc4 - (int) (-24.0 * ratio));
 			cb = 0;
 		}
 		else {
@@ -465,8 +465,8 @@ void d2_DrawValueGauge(int slotIndex, int surfaceArg)
 		d2_AddDirtyRect(
 			((short*) elem)[8] + 4 + ((short*) elem)[10],
 			((short*) elem)[9] - n,
-			*(int*) 0x6ed968,
-			*(int*) 0x6ed96c
+			d2_LastTextWidth,
+			d2_LastTextHeight
 		);
 	}
 	if (((char*) elem)[0x9c] != 0) {
@@ -565,7 +565,8 @@ typedef struct {
 void d2_DrawValueGauge(int slotIndex, int surface)
 {
 #if defined(REBREW_GOLDDETL)
-/* German operands paired with the native TL body; raw ones have no GOLDDETL owner yet. */
+/* German operands paired with the native TL body; raw ones have no GOLDDETL
+ * owner yet. */
 #define d2_CurrentFont (*(int*) 0x627b80)
 #define d2_DefaultFont d2_DefaultFontId
 #define d2_MouseX (*(int*) 0xfb66e0)

@@ -8,7 +8,9 @@ void d3_SetNodePosition(char*, float*);
 void d3_SetObjectRotation(char*, float*);
 
 extern char d3_SceneRootSentinel[];
-/* Inferred Gold level initialization; object and effect lists start at sentinels. */
+extern char d3_SceneRenderListTailSentinel[];
+/* Inferred Gold level initialization; object and effect lists start at
+ * sentinels. */
 /* ADDRESS: GOLD 0x004475f0 */
 /* ADDRESS: GOLDDE 0x004475f0 */
 char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
@@ -23,8 +25,8 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	}
 	camera = d3_SpawnObject(3, str_MegaCam);
 	*(char**) (((char*) level) + 0x8c) = 0;
-	*(char**) (((char*) level) + 0x90) = 0;
 	*(char**) (((char*) level) + 0x94) = (char*) 0xc3800000;
+	*(char**) (((char*) level) + 0x90) = 0;
 	d3_SetNodePosition(camera, (float*) (((char*) level) + 0x8c));
 	*(char**) (((char*) level) + 0x9c) = 0;
 	*(char**) (((char*) level) + 0xa0) = 0;
@@ -37,7 +39,7 @@ char d3_InitializeSceneLevel(D3_UNIVERSE_VIEW_GOLD* level)
 	level->f_88 = camera;
 	level->f_84 = camera;
 	level->f_80 = camera;
-	level->f_a4 = (void*) 0xfb9280;
+	level->f_a4 = ((void*) d3_SceneRenderListTailSentinel);
 	level->f_a8 = (void*) 0xfb95e0;
 	glow = *(char*) 0x633450;
 	level->f_3d8 = 0;
