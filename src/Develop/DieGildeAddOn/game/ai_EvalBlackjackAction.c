@@ -28,7 +28,7 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 	int strategy_mode;
 	unsigned char self_card_count;
 	unsigned char other_card_count;
-	volatile int extra;
+	int extra;
 	int card_index;
 	int points_to_seventeen;
 	int count_below_six;
@@ -39,18 +39,16 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 		return 0;
 	}
 	if ((void*) player == blackjack_state->first_player) {
-		hand_total = 0;
 		strategy_mode = blackjack_state->first_strategy_mode;
-		count = blackjack_state->f14;
+		count = blackjack_state->f14 & 0xff;
 		self_card_count = blackjack_state->first_card_count;
 		self_card_values = blackjack_state->first_card_values;
 		other_card_count = blackjack_state->second_card_count;
 		extra = 0;
 	}
 	else if ((void*) player == blackjack_state->second_player) {
-		hand_total = 0;
 		strategy_mode = blackjack_state->second_strategy_mode;
-		count = blackjack_state->f38;
+		count = blackjack_state->f38 & 0xff;
 		self_card_count = blackjack_state->second_card_count;
 		self_card_values = blackjack_state->second_card_values;
 		other_card_count = blackjack_state->first_card_count;
@@ -59,8 +57,7 @@ int ai_EvalBlackjackAction(BLACKJACK_STATE* blackjack_state, char* player)
 	else {
 		return 0;
 	}
-	count &= 0xff;
-	for (card_index = 0; (int) self_card_count > card_index; card_index++) {
+	for (card_index = 0, hand_total = 0; (int) self_card_count > card_index; card_index++) {
 		hand_total += self_card_values[card_index];
 	}
 	switch (strategy_mode) {

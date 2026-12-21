@@ -2103,12 +2103,12 @@ uint gv_ExAllocGraveyardWorker(void* req)
 		*(int*) (g_slot_table + 0x5c + off + worker_entry_index * 4) = -1;
 	}
 #else
-	for (worker_entry_index = 0; worker_entry_index < 8; worker_entry_index++) {
-		*(int*) (g_slot_table + 0x5c + off + worker_entry_index * 4) = -1;
-	}
 #if GV_ADDON_CLIENT
 	*(unsigned short*) grave = 0xffff;
 #endif
+	for (worker_entry_index = 0; worker_entry_index < 8; worker_entry_index++) {
+		*(int*) (g_slot_table + 0x5c + off + worker_entry_index * 4) = -1;
+	}
 #endif
 	/* Plain /O2 issues equal-priority stores in source order.
 	 * The slot-index store through the symbol may alias every later `grave`
@@ -2224,16 +2224,13 @@ uint gv_ExAllocGraveyardWorker(void* req)
 #endif
 	if (*(int*) entry == *(int*) ((char*) slot + 4)) {
 		int n;
-#if defined(REBREW_SERVERDE)
+#if defined(REBREW_SERVERDE) || GV_ADDON_CLIENT
 		n = 0;
 #endif
 		count = gv_GraveWorkerEntryCapacityByType[*(int*) ((char*) req + 0xc)];
 		if (count > 0) {
 			slot_ptr = *(void**) ((char*) slot + 0x10);
 #if GV_ADDON_CLIENT || defined(REBREW_SERVERDE)
-#if !defined(REBREW_SERVERDE)
-			n = 0;
-#endif
 			do {
 				if (*(int*) slot_ptr != -1 && *(int*) slot_ptr != *(int*) entry) {
 					*(int*) ((char*) slot + 4) = *(int*) slot_ptr;

@@ -22,13 +22,6 @@ void d3_SetNodePosition(char*, float*);
 /* ADDRESS: GOLDDETL 0x0053e9e0 */
 int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 {
-	float pos1[4];
-	float pos2[4];
-	float dir[4];
-	char flag[4];
-	int keys[4];
-	float len;
-	float scale;
 	int saved;
 	int level;
 	int handle;
@@ -48,6 +41,15 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 				if (rec != 0) {
 					level = *(int*) (rec + 0x1cc);
 					if (level != 0 && *(int*) (level + SENSEN_MODEL_READY_OFF) != 0) {
+						float pos1[4];
+						float pos2[4];
+						float dir[4];
+						int row;
+						int keys[2];
+						float len;
+						float scale;
+						int speed;
+
 						if (*(int*) (action->f_c8.s32 + 0x1d0) != 0) {
 							action->f_ec = gm_GameTicks;
 							d3_SelectSceneContext(saved, 1);
@@ -60,24 +62,22 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						dir[1] = 0.0f;
 						dir[2] = pos1[2] - pos2[2];
 						len = sqrt((dir[0] * dir[0] + dir[2] * dir[2]));
-						d3sm_3D2SuperMap(tp_ch_PathGrid, pos1, keys, (int*) flag, &scale);
+						d3sm_3D2SuperMap(tp_ch_PathGrid, pos1, keys, &row, &scale);
 						pos1[1] = scale + 80.0f;
 						dir[0] = pos1[0] - pos2[0];
 						dir[1] = pos1[1] - pos2[1];
 						dir[2] = pos1[2] - pos2[2];
 						if (len < 45.0f) {
-							action->f_c4.s32 = 0;
 							ret = 2;
+							action->f_c4.s32 = 0;
 							goto done;
 						}
-						keys[0] = action->f_ec;
-						keys[1] = 0;
-						scale = (float) (unsigned int) gm_GameTicks - (float) keys[0];
-						keys[2] = gm_GetGameSpeedSetting();
+						scale = (float) (unsigned int) gm_GameTicks - (float) (unsigned int) action->f_ec;
+						speed = gm_GetGameSpeedSetting();
 						ret = 1;
 						level = tp_ch_PathGrid;
 						action->f_ec = gm_GameTicks;
-						scale = ((float) (unsigned int) keys[2] * 0.25f + 0.5f) * scale;
+						scale = ((float) (unsigned int) speed * 0.25f + 0.5f) * scale;
 						d3_NormalizeVector(dir);
 						dir[0] = scale * dir[0];
 						dir[1] = scale * dir[1];
@@ -85,7 +85,7 @@ int he_StepSensenmannMove(HE_ACTION_RECORD* action)
 						pos1[0] = dir[0] + pos2[0];
 						pos1[1] = dir[1] + pos2[1];
 						pos1[2] = dir[2] + pos2[2];
-						d3sm_3D2SuperMap(level, pos1, (int*) flag, keys, &len);
+						d3sm_3D2SuperMap(level, pos1, &row, keys, &len);
 						if (pos1[1] < len + 80.0f) {
 							pos1[1] = scale * 0.978 + pos1[1];
 							pos1[0] = scale * dir[0] * 0.1f + pos2[0];
