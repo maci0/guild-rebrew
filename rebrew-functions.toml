@@ -686211,18 +686211,18 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLDTL.0x005cd440".verification]
-source_hash = "84b4f9091d7d65a34946acff02e05ffebcc5be9f28c4f8ee5bca90614ee2c53e"
+source_hash = "6a1da30289b72686bcf7021174f3c6d3782aef95123c6330c30e7738f6d7f895"
 reference_hash = "d264d003580d2b6c4cd4abd8676ba82e7c269664f67e5b150a792ff6dc033f5f"
 reference_size = "964"
 headers_hash = "f53bad249e0faf3f57d59c95143690a3399dbfd97caf48ff4950e74e417afa22"
-compiler_hash = "f9fd912f2930205bea48d1472ca8cb7a5e7c13587401e8db8db4793344fb00f2"
+compiler_hash = "4b4b425f87af5ee3c7fe2bb5a391ffbd4124fca1de7458bf5f10d57c5e27d374"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5cd440"
 context_hash = ""
 defines = "(none)"
-input_hash = "ed1a14d0373a8916c432058bd8912d068f2b8cf8179d3c138624bd4a64ce13ce"
+input_hash = "4691e13164e648a1db9f0d30a62e31a2275e1040be6df615d495452e33ea8e85"
 aligned_pairs = 265
 target_instructions = 265
 candidate_instructions = 265
@@ -686230,7 +686230,7 @@ hunks = 0
 similarity = 100.0
 status = "RELOC"
 writer = "test"
-measured_at = "2026-12-20T13:05:09+00:00"
+measured_at = "2026-12-21T06:32:05+00:00"
 
 [["GOLDTL.0x005cd440".status_history]]
 old_status = "STUB"
@@ -1065510,32 +1065510,39 @@ name = "d2_OpenTargetPicker"
 kind = "FUNCTION"
 symbol = "_d2_OpenTargetPicker"
 size = 964
-status = "SIZE_MISMATCH"
-similarity = 91.666666
-updated_by = "verify"
-updated_at = "2026-11-28T15:53:02+00:00"
+status = "RELOC"
+similarity = 100.0
+updated_by = "test"
+updated_at = "2026-12-21T06:33:06+00:00"
 
 ["GOLDDETL.0x005aeed0".verification]
-source_hash = "a14d2b13178cc679dd45bc658c574b15d9bf32fee2f917735c2f6673f886f2d7"
+source_hash = "6a1da30289b72686bcf7021174f3c6d3782aef95123c6330c30e7738f6d7f895"
 reference_hash = "5d3a666f3c478dbb81801972fbc99e686d0e6cec62d0c68c97ecad8852aa119e"
 reference_size = "964"
-headers_hash = "e43ab5be6a3f226e6e6c3d4abc90893661d8044c0cd940810c24709f0cab2d7a"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "f53bad249e0faf3f57d59c95143690a3399dbfd97caf48ff4950e74e417afa22"
+compiler_hash = "4b4b425f87af5ee3c7fe2bb5a391ffbd4124fca1de7458bf5f10d57c5e27d374"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x5aeed0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "e26afe3984e027b86cd843136bc170f47bc24a13a835428bcd8f5a4cbbb5657d"
-aligned_pairs = 242
+input_hash = "625892820d37528a9d6be69f7d195a2d3ce79d408d0b24e7b266ae5cc5444d64"
+aligned_pairs = 265
 target_instructions = 265
-candidate_instructions = 263
-hunks = 17
-similarity = 91.666666
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:41+00:00"
+candidate_instructions = 265
+hunks = 0
+similarity = 100.0
+status = "RELOC"
+writer = "test"
+measured_at = "2026-12-21T06:33:06+00:00"
+
+
+[["GOLDDETL.0x005aeed0".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "RELOC"
+changed_at = "2026-12-21T06:33:06.515296+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00592850"]
 file = "src/Develop/Units/d2.v1/d2_OpenTaschendiebstahlDialog.c"
 name = "d2_OpenTaschendiebstahlDialog"

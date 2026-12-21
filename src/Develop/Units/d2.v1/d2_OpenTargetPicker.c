@@ -17,6 +17,8 @@ void d2_DestroyForm(int);
 int d2_RunOfficeListDialog(int, char*, char*, int, void*);
 int d2_ShowTabbedSelectionDialog(char*, char*, int, void*);
 
+extern char g_14a9de8[];
+
 /* ADDRESS: GOLDTL 0x005cd440 */
 /* ADDRESS: GOLDDETL 0x005aeed0 */
 int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback)
@@ -67,7 +69,7 @@ int d2_OpenTargetPicker(char* query, int titleTextId, int unused, void* callback
 		}
 		e = btn[i];
 		((D2_CONTROL_TL*)d2_Controls)[e].font = 0x55;
-		d2_ShowCenteredText(*(int*) (0x14a9de8 + order[i] * 4),
+		d2_ShowCenteredText(*(int*) (g_14a9de8 + order[i] * 4),
 			     ((D2_CONTROL_TL*)d2_Controls)[e].x
 				 - *(int*) (d2_CurrentWindow + 4) + 0x20,
 			     ((D2_CONTROL_TL*)d2_Controls)[e].y
