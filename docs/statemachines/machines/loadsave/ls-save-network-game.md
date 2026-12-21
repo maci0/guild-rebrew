@@ -89,8 +89,8 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`ls_SaveNetworkGame.c`](../../../../src/Develop/Units/vfs/ls_SaveNetworkGame.c) |
-| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/Units/vfs/ls_SaveGame.c) |
+| `ls_SaveNetworkGame` | C source | RELOC | GOLDTL `0x005e41b0` | [`ls_SaveNetworkGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c) |
+| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c) |
 
 ## Notes
 

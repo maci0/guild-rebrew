@@ -55,12 +55,12 @@
     "machine": "ls-load-network-game"
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c",
     "verdict": "machine",
     "machine": "ls-save-game"
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveNetworkGame.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c",
     "verdict": "machine",
     "machine": "ls-save-network-game"
   },

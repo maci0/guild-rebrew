@@ -1,5 +1,5 @@
-#include "Develop/DieGildeAddOn/game/hp_prod_node.h"
-#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/hp_prod_node.h"
+#include "Develop/Units/m_alloc/hp_prod_entry.h"
 #include "Develop/Units/m_alloc/m_alloc.h"
 /* ADDRESS: GOLD 0x005a8a50 */
 /* ADDRESS: GOLDTL 0x005b1ed0 */

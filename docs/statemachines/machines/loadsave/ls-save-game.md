@@ -210,7 +210,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/Units/vfs/ls_SaveGame.c) |
+| `ls_SaveGame` | C source | RELOC | GOLDTL `0x0051e080` | [`ls_SaveGame.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c) |
 | `ls_SaveEntities` | C source | RELOC | GOLDTL `0x0051f480` | [`loadsave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/loadsave.c) |
 
 ## Notes

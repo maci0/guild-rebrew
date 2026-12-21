@@ -42192,3 +42192,10 @@ maci requested subsystem placement. Moved 5 files. The cm_, lb_ and plt_ prefixe
 Remeasured affected client functions. All three client raw links were
 unchanged and both servers matched their references. The server gate passed.
 No new lint warnings, checkpoint findings or stored status falls.
+
+## 2026-12-21 IO placement
+
+maci requested subsystem placement. Moved 35 files. Save and preview functions use ls_. Binary readers pair with bio_wr_buffer. Trace allocation shares the ErrorContext stack. The m_ and hp_ files follow the allocation rule.
+Remeasured affected client functions. All three client raw links were
+unchanged and both servers matched their references. The server gate passed.
+No new lint warnings, checkpoint findings or stored status falls.

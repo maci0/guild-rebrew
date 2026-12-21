@@ -60,6 +60,9 @@ function(rebrew_client_path_order sources)
     d3_SetViewportProjectionParams.c
     d3_VisitBuildingScene651c0.c
   )
+  REBREW_CLIENT_SLOTS(Unassigned Units/m_alloc
+    m_FreeTrackedGold.c
+  )
   REBREW_CLIENT_SLOTS(Units/d2.v1 DieGildeAddOn/game
     cut_RunAuctionBidDialog.c
     cut_RunOfficeSessions.c
@@ -74,6 +77,9 @@ function(rebrew_client_path_order sources)
   )
   REBREW_CLIENT_SLOTS(Units/d2.v1 Units/d3
     d3snd_PlaySoundEffectIfAllowed.c
+  )
+  REBREW_CLIENT_SLOTS(Units/d2.v1 Units/vfs
+    vfs_ResourceShutdownNoop.c
   )
   REBREW_CLIENT_SLOTS(Units/d3 DieGildeAddOn/auxillary
     plt_ExecutePlantSlotCommand.c
@@ -140,6 +146,12 @@ function(rebrew_client_path_order sources)
     gm_FreeAmbientAnimalSlots.c
     main_CreateGameWindowAndDevice.c
     main_InitRuntime.c
+  )
+  REBREW_CLIENT_SLOTS(Units/m_alloc DieGildeAddOn/loadsave
+    ls_CaptureSavePreview.c
+  )
+  REBREW_CLIENT_SLOTS(Units/m_alloc Units/Error
+    tr_AllocTraceBuffer.c
   )
   REBREW_CLIENT_SLOTS(Units/m_alloc Units/Msx
     msx_OpenDigOutput.c
@@ -251,11 +263,44 @@ function(rebrew_client_path_order sources)
     d3sndw_Init.c
     d3sndw_Shutdown.c
   )
+  REBREW_CLIENT_SLOTS(Units/m_alloc Units/vfs
+    bio_rd_array_debug.c
+    bio_rd_array_quick.c
+    bio_rd_block_quick.c
+    bio_rd_buffer.c
+    vfs_CalcBmpAverageColor.c
+    vfs_ShutdownResources.c
+  )
   REBREW_CLIENT_SLOTS(Units/vfs DieGildeAddOn/game
     ahm_LoadAlchemyData.c
     gm_SaveSceneSnapshot.c
     gv_SaveGraveyardField.c
     main_ShutdownClientSubsystems.c
+  )
+  REBREW_CLIENT_SLOTS(Units/vfs DieGildeAddOn/loadsave
+    ls_SaveAlchemyDrawSlots.c
+    ls_SaveAvatarStates.c
+    ls_SaveAvatarStatesThunk.c
+    ls_SaveCameraBookmarks.c
+    ls_SaveCityStatsAndCrimeGrid.c
+    ls_SaveCrimeRecords.c
+    ls_SaveCutscenes.c
+    ls_SaveDynamicEntities.c
+    ls_SaveGame.c
+    ls_SaveHighOfficeTargets.c
+    ls_SaveHistoryState.c
+    ls_SaveMarketsAndSeasons.c
+    ls_SaveMissionJobs.c
+    ls_SaveNetworkGame.c
+    ls_SaveNodePools.c
+    ls_SaveRelationMatrices.c
+    ls_SaveRoutes.c
+    ls_SaveWeatherAndSlots.c
+    ls_SaveWeatherState.c
+    ls_WaitAndLoadNetSave.c
+    ls_WriteBuildingEntityState.c
+    ls_WriteSaveHeader.c
+    ls_fio_SaveObjekteINST.c
   )
   REBREW_CLIENT_SLOTS(Units/vfs Units/d3
     d3_CheckVfsHeaderFlag.c

@@ -9,7 +9,7 @@
   "stateVar": "position in ls_SaveGame",
   "sources": [
     {
-      "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c",
       "function": "ls_SaveGame",
       "module": "GOLDTL",
       "va": "0x0051e080",

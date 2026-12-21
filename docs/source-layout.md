@@ -49,6 +49,8 @@ A file whose original unit is unknown goes to the directory of its function's su
 | `srv_` | `DieGildeAddOnServer/` | server prefix (see [naming prefixes](naming_conventions.md#module-prefix-system)); server-named files are not moved by prefix below |
 | `nt_` | `Units/net/` | attested network unit |
 | `vfs_` | `Units/vfs/` | attested VFS unit |
+| `bio_` | `Units/vfs/` | inferred from binary stream reads and the paired `bio_wr_buffer` |
+| `tr_` | `Units/Error/` | inferred from the 0x84-byte trace stack shared with `ErrorContext.c` |
 | `txt_` | `Units/vfs/` | inferred: every txt_ function loads, parses, looks up or releases text-bank data, whose type and file loader (`vfs_text.c`, `txt_loadTextFile.c`) are in the VFS unit |
 | `dd_` | `Units/dd_vesa/` | attested display driver unit |
 | `d2_`, `gfx_`, `shp_` | `Units/d2.v1/` | attested 2D unit; `shp_` inferred |

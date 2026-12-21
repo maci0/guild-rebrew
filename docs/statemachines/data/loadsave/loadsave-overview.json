@@ -29,14 +29,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/ls_SaveGame.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveGame.c",
       "function": "ls_SaveGame",
       "module": "GOLDTL",
       "va": "0x0051e080",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/vfs/ls_SaveNetworkGame.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNetworkGame.c",
       "function": "ls_SaveNetworkGame",
       "module": "GOLDTL",
       "va": "0x005e41b0",

@@ -1,6 +1,6 @@
 /* Preserve the translation unit’s established header order. */
 /* clang-format off */
-#include "Develop/DieGildeAddOn/loadsave/hp_prod_entry.h"
+#include "Develop/Units/m_alloc/hp_prod_entry.h"
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/DieGildeAddOn/game/building_record.h"
 #include "Develop/Units/m_alloc/m_alloc.h"

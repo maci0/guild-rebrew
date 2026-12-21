@@ -60,7 +60,7 @@
     "machine": "runtime-tb-timer-tick"
   },
   {
-    "file": "src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c",
     "verdict": "machine",
     "machine": "runtime-ls-net-save-load"
   },
@@ -135,7 +135,7 @@
     "machine": "runtime-dd-line-batch"
   },
   {
-    "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+    "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
     "verdict": "part-of",
     "machine": "runtime-err-context-stack"
   },

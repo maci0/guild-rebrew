@@ -1252,22 +1252,22 @@
     "reason": "Loads ahm_PlayerPrototypeCount alchemist prototypes (four essences clamped to 0..252, kind 0x12..0x1e, recipe object) and the recipe prototypes (two score bonuses clamped to 0..1) from alchemy_data.ini, dropping both tables and counts on any failure."
   },
   {
-    "file": "src/Develop/Units/m_alloc/bio_rd_array_debug.c",
+    "file": "src/Develop/Units/vfs/bio_rd_array_debug.c",
     "verdict": "stateless",
     "reason": "Reads element size and count from a stream, skips the data and returns 0 on a count mismatch, otherwise allocates and reads the array."
   },
   {
-    "file": "src/Develop/Units/m_alloc/bio_rd_array_quick.c",
+    "file": "src/Develop/Units/vfs/bio_rd_array_quick.c",
     "verdict": "stateless",
     "reason": "Reads element size and count, skips and reports invalid array sizes on a count mismatch, otherwise allocates and reads the array (separate Gold and TL bodies)."
   },
   {
-    "file": "src/Develop/Units/m_alloc/bio_rd_block_quick.c",
+    "file": "src/Develop/Units/vfs/bio_rd_block_quick.c",
     "verdict": "stateless",
     "reason": "Reads a size word, allocates that many bytes and reads the block into it."
   },
   {
-    "file": "src/Develop/Units/m_alloc/bio_rd_buffer.c",
+    "file": "src/Develop/Units/vfs/bio_rd_buffer.c",
     "verdict": "stateless",
     "reason": "Reads a size word, allocates that many bytes under the caller's tag and reads the buffer into it."
   },

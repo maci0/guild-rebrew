@@ -174,7 +174,7 @@ EXPECTED = {
             ("GOLDDETL", "0x005968d0"),
         ]
     },
-    "Units/m_alloc/ls_CaptureSavePreview.c": {
+    "DieGildeAddOn/loadsave/ls_CaptureSavePreview.c": {
         "ls_CaptureSavePreview": [
             ("GOLDTL", "0x005e3d20"),
             ("GOLDDETL", "0x005c5270"),

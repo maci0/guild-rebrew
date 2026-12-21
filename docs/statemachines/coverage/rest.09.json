@@ -248,7 +248,7 @@
     "reason": "Blits a bank shape with its draw mode byte temporarily set to 1 (RLE) or 3 and restored afterwards."
   },
   {
-    "file": "src/Develop/Units/d2.v1/vfs_ResourceShutdownNoop.c",
+    "file": "src/Develop/Units/vfs/vfs_ResourceShutdownNoop.c",
     "verdict": "stateless",
     "reason": "Empty resource shutdown hook."
   },

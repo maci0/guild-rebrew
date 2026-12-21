@@ -2434,7 +2434,7 @@
   "verdict": "twin",
   "twin": "GOLDTL 0x005e3d20",
   "function": "ls_CaptureSavePreview",
-  "file": "src/Develop/Units/m_alloc/ls_CaptureSavePreview.c",
+  "file": "src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c",
   "reason": "Called at the same place by ls_QuickSave and d2_RunPauseOptionsMenu in both editions."
  },
  {

@@ -416,7 +416,7 @@
     "reason": "hp_AddProdSetting creates a building's production plan on first use (random seed, factor 1.0) and normalizes it with hp_UpdateProdSetting; hp_FindProdSetting looks it up."
   },
   {
-    "file": "src/Develop/Units/m_alloc/ls_CaptureSavePreview.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_CaptureSavePreview.c",
     "verdict": "part-of",
     "machine": "ui-d2-pause-options-menu",
     "reason": "Scales the current screen into a 160x120 surface and copies it into ls_SavePreviewPixels, which ls_WriteSaveHeader later writes into the save."
@@ -502,7 +502,7 @@
     "reason": "shp_GrabBit24 and shp_GrabBit24NoRS crop 24-bit pixel blocks against the key color, apply the marker colors and encode the rows into shapes."
   },
   {
-    "file": "src/Develop/Units/m_alloc/vfs_CalcBmpAverageColor.c",
+    "file": "src/Develop/Units/vfs/vfs_CalcBmpAverageColor.c",
     "verdict": "stateless",
     "reason": "Returns the pixel-weighted average palette color of an 8-bit bitmap."
   },
@@ -595,121 +595,121 @@
     "reason": "Writes the historical persons table to /gamedata/ai/historical.dfn (magic 0x68466153) for hmt_CreateBinaryFile."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveAlchemyDrawSlots.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveAlchemyDrawSlots.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the alchemy draw slot cursors, steps, RNG seed and the three draw slots."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveAvatarStates.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStates.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 32 preset character slots (id and state byte) for the save, reached through ls_SaveAvatarStatesThunk."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveAvatarStatesThunk.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveAvatarStatesThunk.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Save step that forwards to ls_SaveAvatarStates."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveCameraBookmarks.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCameraBookmarks.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 11 camera bookmarks (hotkey, scene table id, entity id)."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveCityStatsAndCrimeGrid.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCityStatsAndCrimeGrid.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the city history samples, population, slope, statistics buffer, disaster state and the 8x8 crime grid."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveCrimeRecords.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCrimeRecords.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the crime table version 0x1d, the 29 crime counters, the last crime id, live crime records and live evidence links."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveCutscenes.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveCutscenes.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes every used cutscene slot (id not -1) of the 96 cutscene records."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveDynamicEntities.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveDynamicEntities.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the 16 dynamic entity save entries, including the extra fields of save version 0x10014 and newer."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveHighOfficeTargets.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveHighOfficeTargets.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the current and next historical office and ruler ids and the selected special office."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveHistoryState.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveHistoryState.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the history text flag, reading cursors, event flags and the four history groups."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveMarketsAndSeasons.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveMarketsAndSeasons.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the season table rows and the market part of every town record."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveMissionJobs.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveMissionJobs.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the selected mission index and all 128 mission job records."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveNodePools.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveNodePools.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the command queue and client packet pools with links turned into indices, their head pointers and the command status queue."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveRelationMatrices.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveRelationMatrices.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the two 0x300 by 0x300 relation matrices byte by byte."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveRoutes.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveRoutes.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the count and every route point of the trade carts that have routes."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveWeatherAndSlots.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherAndSlots.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the snow mode and 24 hourly weather samples, then the weather wave and render slots."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_SaveWeatherState.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_SaveWeatherState.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the gm_WeatherWave record field by field."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_WriteBuildingEntityState.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_WriteBuildingEntityState.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the building table, with plant fields, graveyard fields and alchemy info for the matching building types, then the auxiliary entity buffer."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_WriteSaveHeader.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_WriteSaveHeader.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes save version 0x1005a, town and player summary, current building, net peer checksums, the 160x120 preview from ls_SavePreviewPixels, difficulty and save title."
   },
   {
-    "file": "src/Develop/Units/vfs/ls_fio_SaveObjekteINST.c",
+    "file": "src/Develop/DieGildeAddOn/loadsave/ls_fio_SaveObjekteINST.c",
     "verdict": "part-of",
     "machine": "ls-save-game",
     "reason": "Writes the count and every used object instance record."
@@ -840,7 +840,7 @@
     "reason": "Loads a 2D resource entry on demand after evicting old entries to fit d2_ResourceCacheLimit, converts shape banks and adds the size to d2_ResourceCacheBytes."
   },
   {
-    "file": "src/Develop/Units/m_alloc/vfs_ShutdownResources.c",
+    "file": "src/Develop/Units/vfs/vfs_ShutdownResources.c",
     "verdict": "machine",
     "machine": "ui-d2-resource-cache",
     "reason": "vfs_EvictOldestCacheEntry frees the oldest unreferenced unpinned resource entry and vfs_ShutdownResources frees every loaded entry and the 2D element pools at shutdown."

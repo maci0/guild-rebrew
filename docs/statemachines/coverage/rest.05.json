@@ -1252,7 +1252,7 @@
     "reason": "Gold-only constant getter returning 0x33."
   },
   {
-    "file": "src/Develop/Unassigned/m_FreeTrackedGold.c",
+    "file": "src/Develop/Units/m_alloc/m_FreeTrackedGold.c",
     "verdict": "stateless",
     "reason": "Gold-only wrapper that forwards to m_FreeTracked."
   },

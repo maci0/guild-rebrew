@@ -9,7 +9,7 @@
   "sources": [
     {
       "function": "ls_WaitAndLoadNetSave",
-      "file": "src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c",
+      "file": "src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c",
       "module": "GOLDTL",
       "va": "0x00525b40",
       "basis": "source"

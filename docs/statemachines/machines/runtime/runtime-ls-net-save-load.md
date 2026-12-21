@@ -135,7 +135,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `ls_WaitAndLoadNetSave` | C source | RELOC | GOLDTL `0x00525b40` | [`ls_WaitAndLoadNetSave.c`](../../../../src/Develop/Units/vfs/ls_WaitAndLoadNetSave.c) |
+| `ls_WaitAndLoadNetSave` | C source | RELOC | GOLDTL `0x00525b40` | [`ls_WaitAndLoadNetSave.c`](../../../../src/Develop/DieGildeAddOn/loadsave/ls_WaitAndLoadNetSave.c) |
 
 ## Notes
 

@@ -16,14 +16,14 @@
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/vfs_ShutdownResources.c",
+      "file": "src/Develop/Units/vfs/vfs_ShutdownResources.c",
       "function": "vfs_EvictOldestCacheEntry",
       "module": "GOLDTL",
       "va": "0x00465850",
       "basis": "source"
     },
     {
-      "file": "src/Develop/Units/m_alloc/vfs_ShutdownResources.c",
+      "file": "src/Develop/Units/vfs/vfs_ShutdownResources.c",
       "function": "vfs_ShutdownResources",
       "module": "GOLDTL",
       "va": "0x00465c60",

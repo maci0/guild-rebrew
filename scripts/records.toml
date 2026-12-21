@@ -2465,8 +2465,8 @@ struct = "CHARACTER_STAT_RECORD"
 
 [records.hp_prod_node]
 struct_name = "HP_PROD_NODE"
-header = "src/Develop/DieGildeAddOn/game/hp_prod_node.h"
-include = "Develop/DieGildeAddOn/game/hp_prod_node.h"
+header = "src/Develop/Units/m_alloc/hp_prod_node.h"
+include = "Develop/Units/m_alloc/hp_prod_node.h"
 stride = 0x4c
 access_views = true
 producer_functions = ["hp_FindProdSettingNode"]

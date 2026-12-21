@@ -10,14 +10,14 @@
   "sources": [
     {
       "function": "tr_AllocTraceBuffer",
-      "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+      "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
       "module": "GOLDTL",
       "va": "0x0042dfb0",
       "basis": "source"
     },
     {
       "function": "tr_FreeStartupBuffer",
-      "file": "src/Develop/Units/m_alloc/tr_AllocTraceBuffer.c",
+      "file": "src/Develop/Units/Error/tr_AllocTraceBuffer.c",
       "module": "GOLDTL",
       "va": "0x0042e0e0",
       "basis": "source"
