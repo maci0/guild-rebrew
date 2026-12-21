@@ -896066,29 +896066,29 @@ updated_by = "blocker"
 updated_at = "2026-12-18T02:47:45+00:00"
 status = "NEAR_MATCHING"
 blocker = "Same size: 9 instructions differ in order or operands and 0 only in register choice, first at +0xc7 (native `mov dword ptr [esp + 0x54], edx`, ours `mov dword ptr [esp + 0x34], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
-similarity = 97.368421
+similarity = 97.894736
 
 ["GOLDTL.0x005513d0".verification]
-source_hash = "eb77c4e0a8325497a4dca647be252584224ef52a41bf59626145eb8364f8649e"
+source_hash = "5c7ad3a8b5e0e5981ce87cc14242b0da037bf688bca42da12c14a33eee93c72e"
 reference_hash = "78fc6f53da9d8ace0796b914a407189a58e3e633b56754f5532e0939eab4dbc4"
 reference_size = "639"
 headers_hash = "ab4a7e76c5f8e12f77ddc2c0fdd001c823f82e67673a9e241e321021ff18be46"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "581a40e2da813829426095fa3d4e1dbe91b0a8b18a777fa40a9a3e61ff66246f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x5513d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "78f135b3f115f856b47dd05bd773264f5e3e52c266a5fa861b659524fecf5b82"
-aligned_pairs = 185
+input_hash = "862102b7ff07b625918a73754dd966e52fa841e05e946167ed9dac038708fa08"
+aligned_pairs = 186
 target_instructions = 190
 candidate_instructions = 190
 hunks = 5
-similarity = 97.368421
+similarity = 97.894736
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T00:29:11+00:00"
+measured_at = "2026-12-21T04:58:18+00:00"
 
 [["GOLDTL.0x005513d0".status_history]]
 old_status = "STUB"
@@ -1032155,32 +1032155,32 @@ kind = "FUNCTION"
 symbol = "_he_RunChildBirth"
 size = 639
 status = "NEAR_MATCHING"
-similarity = 97.368421
+similarity = 97.894736
 updated_by = "blocker"
 updated_at = "2026-12-18T02:49:05+00:00"
 blocker = "Same size: 9 instructions differ in order or operands and 0 only in register choice, first at +0xc7 (native `mov dword ptr [esp + 0x54], edx`, ours `mov dword ptr [esp + 0x34], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 
 ["GOLDDETL.0x00537780".verification]
-source_hash = "eb77c4e0a8325497a4dca647be252584224ef52a41bf59626145eb8364f8649e"
+source_hash = "5c7ad3a8b5e0e5981ce87cc14242b0da037bf688bca42da12c14a33eee93c72e"
 reference_hash = "a6affb8f276983685356e74d491f503c6dafdfd4db9ef71728565f2f1a85c68b"
 reference_size = "639"
 headers_hash = "ab4a7e76c5f8e12f77ddc2c0fdd001c823f82e67673a9e241e321021ff18be46"
-compiler_hash = "4b2eb9d7057f88570ec67d402763fb6dcf41ba105d1ea4736b7dc72aa1743e78"
+compiler_hash = "581a40e2da813829426095fa3d4e1dbe91b0a8b18a777fa40a9a3e61ff66246f"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x537780"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "a0723e3432b75176d5f1b190b67400724281df89335862a32d45c2fd33c195c0"
-aligned_pairs = 185
+input_hash = "4ee6a6cb6c70e9fc22d058f70dc58e6fe4ee1b2559e713ff53c5f69cd131eb46"
+aligned_pairs = 186
 target_instructions = 190
 candidate_instructions = 190
 hunks = 5
-similarity = 97.368421
+similarity = 97.894736
 status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-18T00:31:47+00:00"
+measured_at = "2026-12-21T04:58:23+00:00"
 
 [["GOLDDETL.0x00537780".status_history]]
 old_status = "NEAR_MATCHING"
