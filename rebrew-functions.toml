@@ -639359,11 +639359,12 @@ name = "sv_HandleObjects"
 file = "src/Develop/DieGildeAddOn/game/sv_HandleObjects.c"
 symbol = "_sv_HandleObjects"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:12:59+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native compares the 8-byte name with an inline `repe cmpsb` (ecx 8, no sbb tail) where the source has a byte loop; memcmp(...) == 0 compiles to cmpsd x2 and i = memcmp(...) keeps an sbb tail, both moving the zero register edi to esi (match 132 to 99/105). Native also duplicates the HoveredSceneObject reload paths in the InsideBuildingActive block (-25 bytes)."
 similarity = 70.508474
+blocker_delta = 25
 
 ["GOLDTL.0x005305d0".verification]
 source_hash = "ca882774d80fe42687bab993c8157e12db4a2bd3a257e96862b9088e54b32923"
@@ -639866,11 +639867,12 @@ name = "lc_GebaeudeAusrichten"
 file = "src/Develop/DieGildeAddOn/game/lc_GebaeudeAusrichten.c"
 symbol = "_lc_GebaeudeAusrichten"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:14:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Building-alignment / 3D object-group loader; SIZE_MISMATCH 29/2718, object 136B. Frame is reproduced exactly: target is mov eax,0x4110 / call __chkstk then push ebx/ebp/esi with the argument loaded at [esp+0x4120], no frame pointer (no optimize y pragma); the body declares char loc[0x4110] and compiles to the same mov eax,0x4110 + __chkstk prologue. Only the entry validation prefix is translated so far: g_868050[type*0x24d] == 2 gate, the fcn_00503fe0/fcn_00503e80 entity scan comparing *p against the type, and the fcn_0051af00/fcn_00526120 text check with the early return. The pdg hint at the true entry is not usable for the rest: with the 0x4110 chkstk frame rz-ghidra splits the frame into 30+ fake stack arguments (arg_410h, arg_810h, arg_1110h, arg_4114h, arg_c10h, arg_4934h ... all reported as removed because they do not fit the proto model) and addresses the real locals as stack0x00000410/810/1110, so every call in the hint has lost its arguments. What is established from the strings and the frame: the function enumerates 3D object groups for the building type through the '%sgebaeude/*%s.ogr' and '%sgebaeude/*%s_%c.ogr' patterns into a 0x60-stride table at frame+0x1110, keeps up to 128 entries, falls back to '%*sp_BAU_WIMPEL.ogr' and 'sonstiges\\sp_WIMPEL.baf', and reports \"lc_GebaeudeAusrichten(): Could not load 3D-Object-Group '%s'...\" and \"...Could not find any 3D-Object-Group fitting this building...\". Next step is a manual frame-slot map (0x410 and 0x810 buffers, 0x1110 table, and the two stack arrays at 0x114/0x1110) recovered from the disassembly rather than the pdg, then translate the group enumeration and the instance placement loop against it."
+blocker = "Building-alignment / 3D object-group loader; SIZE_MISMATCH 29/2718, object 136B. Frame is reproduced exactly: target is mov eax,0x4110 / call __chkstk then push ebx/ebp/esi with the argument loaded at [esp+0x4120], no frame pointer (no optimize y pragma); the body declares char loc[0x4110] and compiles to the same mov eax,0x4110 + __chkstk prologue. Only the entry validation prefix is translated so far: g_868050[type*0x24d] == 2 gate, the fcn_00503fe0/fcn_00503e80 entity scan comparing *p against the type, and the fcn_0051af00/fcn_00526120 text check with the early return. The pdg hint at the true entry is not usable for the rest: with the 0x4110 chkstk frame rz-ghidra splits the frame into 30+ fake stack arguments (arg_410h, arg_810h, arg_1110h, arg_4114h, arg_c10h, arg_4934h ... all reported as removed because they do not fit the proto model) and addresses the real locals as stack0x00000410/810/1110, so every call in the hint has lost its arguments. What is established from the strings and the frame: the function enumerates 3D object groups for the building type through the '%sgebaeude/*%s.ogr' and '%sgebaeude/*%s_%c.ogr' patterns into a 0x60-stride table at frame+0x1110, keeps up to 128 entries, falls back to '%*sp_BAU_WIMPEL.ogr' and 'sonstiges\\sp_WIMPEL.baf', and reports \"lc_GebaeudeAusrichten(): Could not load 3D-Object-Group '%s'...\" and \"...Could not find any 3D-Object-Group fitting this building...\". Next step is a manual frame-slot map (0x410 and 0x810 buffers, 0x1110 table, and the two stack arrays at 0x114/0x1110) recovered from the disassembly rather than the pdg, then translate the group enumeration and the instance placement loop against it. p2-00 (2026-12-21): 2666/2718; native inline strcpy(pGruppe, f.cPfad) is a two-pointer byte loop, every C form tried gives the dest-minus-src index loop; rebrew-sr lowers aligned 70.9% to 67.9%."
 similarity = 70.873167
+blocker_delta = 52
 
 ["GOLDTL.0x005988b0".verification]
 source_hash = "13cc2622c7533ea88d18859f2b45259f0fa204a86710bc37947917857b85f604"
@@ -640334,10 +640336,11 @@ file = "src/Develop/Units/d2.v1/d2_ShowPersonalbuch.c"
 symbol = "_d2_ShowPersonalbuch"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T02:22:50+00:00"
+updated_at = "2026-12-21T12:13:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE 481/5643: prologue wants entity in esi before push edi/stos (native mov esi,[esp+arg] then stos); rebuilt rematerializes into edi after stos. Null-check probe dropped to 296. *entity-after-clear reorder inert. Do not climb."
+blocker = "SIZE 481/5643: prologue wants entity in esi before push edi/stos (native mov esi,[esp+arg] then stos); rebuilt rematerializes into edi after stos. Null-check probe dropped to 296. *entity-after-clear reorder inert. Do not climb. p2-00 (2026-12-21): Native zero-extends f.row[0x223] and compares f.row[0x230] as bytes; casting both to unsigned char is locally right but lowers matches 488 to 473-476 and aligned similarity 63.1 to 62.9 because register choice shifts elsewhere in the 5.5 KB body. Size residue +144 is elsewhere."
 similarity = 63.131152
+blocker_delta = 144
 
 ["GOLDTL.0x005b6300".verification]
 source_hash = "e39d6f63e966baf988515b7264c06d077a8d6002d9de16ac9e8722404ab9b040"
@@ -642978,14 +642981,15 @@ kind = "FUNCTION"
 size = 4297
 note = "Goal70 native-only role mapping: Building personnel / worker-slot book controller. Original identifier and source-unit placement remain unresolved; retain the address placeholder. Builds the Personalbuch_2/3/4 or Soeldnerbuch_1 book view for a supplied entity, creates up to12 worker-slot rows in0x5c-byte local records, refreshes assignments and worker controls, and sends packet-builder operations after selections. Calls the shared UI loop and restores UI state through an external tail service. Complete executable extent 4297 bytes; inventory span 4304 bytes, with alignment kept separate. Related Gold native body 0x5ad2a0 (4322 executable bytes) is supported by complete native/Kuna role comparison and paired resources; its source, full operands and selected provider remain unverified. Kuna follows the532ef0 shared tail and loses the alloca-probe stack frame, presenting18 apparent arguments; this is not an established native prototype. The catalog dossier also contains the next809-byte transport-cart dialog and its resource string; that next entry is excluded from this role. Stock LIBCMT miss is inconclusive for other libraries; partial FLIRT failure-helper collisions are rejected using the complete game/UI body. No C source, comparison verdict, storage owner or raw-link provider is registered. Evidence .scratch/goal70/no-source-large/manifest.json and REPORT.md; reviewed boundary repair is recorded separately."
 name = "d2_RunPersonalbuchDialog"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:13:46+00:00"
 file = "src/Develop/Units/d2.v1/d2_RunPersonalbuchDialog.c"
 symbol = "_d2_RunPersonalbuchDialog"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-blocker = "prologue register cascade unreachable from C: native is ent->eax, -1->ebx, 0->ebp, base->edx, and every source form makes MSVC hoist the constant and take eax; volatile forces the stores but emits 8-byte immediates. Best measured 428 match at object 4300 with volatile hD, nSlots=0 and pkt 0xfc"
+blocker = "prologue register cascade unreachable from C: native is ent->eax, -1->ebx, 0->ebp, base->edx, and every source form makes MSVC hoist the constant and take eax; volatile forces the stores but emits 8-byte immediates. Best measured 428 match at object 4300 with volatile hD, nSlots=0 and pkt 0xfc p2-00 (2026-12-21): Native re-indexes ((BUILDING_PROTOTYPE*) lpGebaeudePROT)[*(unsigned char*) gebaeude].worker_kind[0] for the hire message (line 451) instead of the cached entity_zeiger: 4264 -> 4283 of 4297, aligned 77.5% -> 78.7%, but positional matches 997 -> 993, so not applied; doing the same at line 403 drops to 419 matches. Remaining: native holds -1 in esi for the DialogButtonAction tests and packet stores, loads gebaeude into ebx at packet2, and duplicates that block tail (jmp 0x96a); frame offsets differ by 4 from 0x34 up."
 similarity = 77.534133
+blocker_delta = 33
 
 ["GOLDTL.0x005b88b0".verification]
 source_hash = "623287867d48e29d70e0f81fe1bb4122fc0f20ca735e39408547a0ef931b02c9"
@@ -687789,11 +687793,12 @@ file = "src/Develop/DieGildeAddOn/game/cut_ExecuteCombatAttack.c"
 symbol = "_cut_ExecuteCombatAttack"
 name = "cut_ExecuteCombatAttack"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:13:49+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Source reads the actor through actorArg after d3sm_3D2SuperMap overwrote it, and reads +0x16c/+0x83 from the active item when f_58 is 1 or 2; native keeps the actor in ebp (w = actorArg) and uses the parameter slots only as out-variables. Using w for every actor read compiles to 850 bytes (frame 0x38 from a CSE of w+4); also replacing the final cm_RequestChangeBits argument with ev.ent gives 847 bytes, match +6 on every target but aligned similarity 77.2 -> 75.5 (actor in ebx, scene spilled; native ebp/ebx). Not applied; current source is 870 bytes."
 similarity = 77.199281
+blocker_delta = 39
 
 ["GOLDTL.0x004d89c0".verification]
 source_hash = "da42aa01abba16360c3ad918892b5b7b57f769a5206bb8efc33681f19123b1fb"
@@ -689239,11 +689244,12 @@ file = "src/Develop/Units/d3/d3_ComputeNodeBoundsBox.c"
 symbol = "_d3_ComputeNodeBoundsBox"
 name = "d3_ComputeNodeBoundsBox"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:13:13+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "885/892: native copies each new min/max with fld/fstp after the fcomp; this compiler copies through eax for every C form tried (cast, float or double temp, ternary, scalar locals, toy tests), and native saves edi before the 0x310 test and esi after it. rebrew-sr best lowers aligned 83.4% to 75.1%."
 similarity = 83.433133
+blocker_delta = 7
 
 ["GOLDTL.0x00455910".verification]
 source_hash = "035c7b3939631551795218bf9a6c5313c0af48c2bcfdc8cb89d0611f5a89a148"
@@ -699156,11 +699162,12 @@ file = "src/Develop/DieGildeAddOn/game/aemter.c"
 symbol = "_amt_ResolveOfficeApplications"
 name = "amt_ResolveOfficeApplications"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T05:06:38+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:13:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1271/1275 after merging the vote-loop counter into i and testing score < 3. Remaining: native keeps count in ebx and zero in edi (ours swapped), keeps remain in [esp+0x10] in the status-3 pass, walks that pass with p = list and [p+0x10] (ours biases p by 0xc), and stores the vote zeros before the score -1s."
 similarity = 62.38938
+blocker_delta = 4
 
 ["GOLDTL.0x004e99e0".verification]
 source_hash = "e0b3dc91082cb4f81d3baac824f9c3935683971eb693d0042fdf8c5c77e3523d"
@@ -699966,11 +699973,12 @@ file = "src/Develop/Units/d3/d3_ResampleHeightMapRegion.c"
 symbol = "_d3_ResampleHeightMapRegion"
 name = "d3_ResampleHeightMapRegion"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:12:48+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1325/1324; residue is register and frame-slot assignment (native first_column in edi, region_size in ebp; ours swapped). Merging segment_column into sample_row and/or rows_remaining into first_sample_row, as the rebrew-sr FRAME_OWNERS diagnosis suggests, drops aligned similarity 73.3 to 56-62%; rebrew-sr M28 statement swaps drop it to 61.4%."
 similarity = 73.287671
+blocker_delta = 1
 
 ["GOLDTL.0x00441f90".verification]
 source_hash = "08c1ffbb8026b61af74f22b5d2cf385409e749845ebd3a8f5c792f76a43cb33a"
@@ -705918,33 +705926,34 @@ file = "src/Develop/Units/d2.v1/d2_ShowAlchemyFormulaBook.c"
 symbol = "_d2_ShowAlchemyFormulaBook"
 name = "d2_ShowAlchemyFormulaBook"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-30T08:28:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:12:56+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 74.481514
+blocker = "1838/1839 after the owner/btn1 declaration swap and the owner/prev/stamp reorder. Native pushes the d2_AddToRadioGroup arguments before the value_05c and associated_object control stores and keeps records in ebx; ours stores first and spills dlg. See p2-10 findings for the count last-use rewrite (native length in GoldTL, loses GOLDDE matches)."
+similarity = 75.022542
+blocker_delta = 1
 
 ["GOLDTL.0x00585030".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "6651033534f8e7d5726bef66365263a65194524e50d8bbe9490b8013fa5ab107"
 reference_size = "1839"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x585030"
 context_hash = ""
 defines = "(none)"
-input_hash = "d1dc2b9ca41be323c08a51f9104cd9aa9f7f9b316b4eb8af8ddcf7b4fd53ca1c"
-aligned_pairs = 413
+input_hash = "10c1ad87d7e156f66bd87c2255b90a84ab626dc71173a0fda9e456a69154c34e"
+aligned_pairs = 416
 target_instructions = 554
 candidate_instructions = 555
-hunks = 86
-similarity = 74.481514
+hunks = 87
+similarity = 75.022542
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:13+00:00"
+measured_at = "2026-12-21T11:58:22+00:00"
 
 [["GOLDTL.0x00585030".status_history]]
 old_status = "STUB"
@@ -708131,11 +708140,12 @@ file = "src/Develop/DieGildeAddOn/game/he_RunInvitation.c"
 symbol = "_he_RunInvitation"
 name = "he_RunInvitation"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:13:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "+140 bytes: native case 1 keeps the loop index in esi and reloads action from [esp+0x220] at one shared Close/Free/return tail reached by four jmps; ours keeps action in esi for the whole function, so MSVC duplicates that short tail into each predecessor. break-for-return (identical object), direct entity_index.u16 argument (1585, aligned 71.3%), char kind compares (1576, 74.3%) and a case 2 restructure (1579, 68.8%) all lower aligned similarity from 76.4%."
 similarity = 76.447876
+blocker_delta = 140
 
 ["GOLDTL.0x0054bc90".verification]
 source_hash = "ad1f6bb30d79307822c9497f0bbed75ed8b7a62c2aadffc999d5a1191ce2e8e2"
@@ -888245,29 +888255,29 @@ name = "d2_ShowAlchemyFormulaBook"
 symbol = "_d2_ShowAlchemyFormulaBook"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 80.355555
+similarity = 80.888888
 
 ["GOLD.0x0057c950".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "f6d9ec4031c43d3d1f2ce73936573b38fa679cb2ee287f1982b8467f273b609e"
 reference_size = "1871"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "e4e431ffc627c0bb3ee1b1a04ef8ec06e0527f0089cd4b56907c4122ac6ea79c"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "6ffbd5eb31811debf00379291d40afd54cca419336633e1623737f54284b48f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x57c950"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a321a3b70fbd40061984e6894ef2feb3b68b63d53a186f548eeda877cf82ab7a"
-aligned_pairs = 452
+input_hash = "72773a3fc6bbe550eb6fe5aa853a3bc7918b6a351b316d1cb326f05536fa042d"
+aligned_pairs = 455
 target_instructions = 563
 candidate_instructions = 562
-hunks = 71
-similarity = 80.355555
+hunks = 72
+similarity = 80.888888
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:25+00:00"
+measured_at = "2026-12-21T11:58:26+00:00"
 
 [["GOLD.0x0057c950".binding_history]]
 action = "retire"
@@ -1067511,31 +1067521,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowAlchemyFormulaBook"
 size = 1839
 status = "SIZE_MISMATCH"
-similarity = 74.481514
+similarity = 75.022542
 updated_by = "rehome"
 updated_at = "2026-11-30T08:28:09+00:00"
 
 ["GOLDDETL.0x0056acf0".verification]
-source_hash = "568107c2679f20a66a09359c0d882a0cbb6b0b09deaa44a7b77f9d9c04c37a13"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "f59c1dcd0fe603621b93a980bdae17eae59b39c01d9383afc2311f2c83ae6401"
 reference_size = "1839"
-headers_hash = "4965e49c866cff9699b527ff7727a81594e6c4ffc282bda1fc962709bd3ee408"
-compiler_hash = "8b45d9356fbace57247f16397f42fcf78931d53da0b3c75f63e180c7864ea502"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "84b40659ade51b1d32c61bfcdf80a27015d541d87741afcfb045ec57812843d9"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x56acf0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "6f25f66c307972597bb6dce2fa11f56a85fde4edd4ec0bfdc65a03ac6b4d030a"
-aligned_pairs = 413
+input_hash = "61071738b3a4262c56af3494966301d83b5afd85e8c5ab58e3068532efa8aaf4"
+aligned_pairs = 416
 target_instructions = 554
 candidate_instructions = 555
-hunks = 86
-similarity = 74.481514
+hunks = 87
+similarity = 75.022542
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-19T07:47:34+00:00"
+measured_at = "2026-12-21T11:58:33+00:00"
 
 ["GOLDDETL.0x005a2460"]
 file = "src/Develop/Units/d2.v1/d2_RunOwnBeweiseSichtenDialog.c"
@@ -1277063,31 +1277073,31 @@ kind = "FUNCTION"
 symbol = "_d2_ShowAlchemyFormulaBook"
 size = 1871
 status = "SIZE_MISMATCH"
-similarity = 80.355555
+similarity = 80.888888
 updated_by = "verify"
 updated_at = "2026-12-21T08:26:20+00:00"
 
 ["GOLDDE.0x0057c690".verification]
-source_hash = "8352e79b81a131cb8f8e49fda22258af7989004486775103b6682ff11b3c5972"
+source_hash = "180fa70ca2a0f5a3a146de0cc262732b6bba942b423aad81a335dd672e3636a1"
 reference_hash = "44c996ee37f367404b29691a35a62a53de9913ad55cd177fe1120098f37389d3"
 reference_size = "1871"
-headers_hash = "3222a35367c98d6dabdd2ad4eaa48cefa31d2531c0975b35a94005cdeea745d4"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "3a82db600b428b3ef76d6b9282d82d99976d8cf6984f36cc27a3cee10995f869"
+compiler_hash = "6ffbd5eb31811debf00379291d40afd54cca419336633e1623737f54284b48f0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x57c690"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "541b7775f5c25997da8ec0e6bce3c19cf8b4d625a2bf71a72e9a858ee6c0e63a"
-aligned_pairs = 452
+input_hash = "f4673f8fa36efc8baec9b74cd27071d0b8708bf3d88ad233e7329f6b6db37fd1"
+aligned_pairs = 455
 target_instructions = 563
 candidate_instructions = 562
-hunks = 71
-similarity = 80.355555
-writer = "verify"
+hunks = 72
+similarity = 80.888888
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:20+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:58:29+00:00"
 
 ["GOLDDE.0x005bd0c0"]
 file = "src/Develop/Units/d2.v1/d2_ShowAlignedText.c"

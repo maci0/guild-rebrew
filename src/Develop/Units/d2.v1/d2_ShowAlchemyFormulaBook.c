@@ -96,10 +96,10 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 	int items[6];
 	int two[2];
 	int btn0;
-	int btn1;
+	int owner;
 	char buf[0x100];
 	char buf2[0x100];
-	int owner;
+	int btn1;
 	float frac;
 	int win;
 	int list;
@@ -199,9 +199,9 @@ void d2_ShowAlchemyFormulaBook(int alchemyObjectArg)
 		d2_SetElementEnabled(btn1, d2_RadioGroupItems[list].n != -1 && count != 0 && sel == 0);
 		d2_SetElementEnabled(btn0, sel == 0);
 		if (sel != prev || gm_GameTicks > (unsigned int) (stamp + 0x32)) {
-			stamp = gm_GameTicks;
-			prev = sel;
 			owner = d2_RadioGroupItems[list].n;
+			prev = sel;
+			stamp = gm_GameTicks;
 			d2_ClearRadioGroup(list);
 			d2_SetForm(win, 2);
 			io_AppendText(str_dollar_C);
