@@ -811,10 +811,6 @@ evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definitio
 [source.definitions."src/Develop/Units/Error/tr_AllocTraceBuffer.c".tr_FreeStartupBuffer.GOLDDE]
 source_hash = "6924dfefa160a0952a5d5d16edfe73409463e741a838320938a2589477790eba"
 evidence = "The German GildeGold.exe body at 0x0042ebc0 equals Gold 0x0042ebc0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
-
-[source.definitions."src/Develop/Units/d2.v1/d2_DrawScaledSprite16.c".d2_DrawScaledSprite16.GOLDTL]
-source_hash = "84b38c58a518b7cb9f9c7c28dda7f42063c7f60c2c509e44f269c2b424420893"
-evidence = "Inline assembly row loops at native GOLDTL 0x478f02-0x478f43 and 0x478f4c-0x478f93 inside an EBP compiler frame: 'cmp ax, 0' (66 3d 00 00) where MSVC 6 C emits test, the 8.8 integer part read through ch and bh ('mov al, ch', 'cmp ch, byte ptr [ebp+0x13]'), 'shl eax, 1' (d1 e0) for the pixel scale and unsigned 'mul dword ptr [ebp+8]', with the loop source pointer reloaded from its frame slot every column. Byte agreement alone is not the claim; docs/handwritten-asm.md."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
@@ -663668,33 +663664,33 @@ file = "src/Develop/Units/d2.v1/d2_DrawScaledSprite16.c"
 symbol = "_d2_DrawScaledSprite16"
 name = "d2_DrawScaledSprite16"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-21T10:59:46+00:00"
-status = "EXACT"
+updated_by = "rehome"
+updated_at = "2026-11-27T23:09:27+00:00"
+status = "SIZE_MISMATCH"
 blocker = "Application code — pending per-function decompilation"
-similarity = 100.0
+similarity = 34.951456
 
 ["GOLDTL.0x00478eb0".verification]
-source_hash = "853ab5de129f1c0b75a39b57f8acb3e10b9e1271b17fbbc084014e39b293f5f2"
+source_hash = "4f4eeacb1304359ff2b6f0ecdc1a2741ea022054b6e2e0f891121111ce6dba58"
 reference_hash = "e7ac9bc0e6b4fcb337ae677af17b0d75d94fe889d213ef6334f596e7bf315631"
 reference_size = "236"
 headers_hash = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-compiler_hash = "56c1b5c936e39e71f0e21f497dad44287a3d9dafbc56e7f40d00b687420ed7d1"
+compiler_hash = "8ffb35b9ca6adbc4600d3b9e43378489ccf19793a65df298eb7cc09d707104a0"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x478eb0"
 context_hash = ""
 defines = "(none)"
-input_hash = "01dacf0898f83983d63695c8e244c346ae50f66d72d7d2b41a6068dd884ea188"
-aligned_pairs = 98
+input_hash = "a77e66e58d26fa8b1f912779ed44012a76f7be8fa80bbc80cebfdd29f84ef88a"
+aligned_pairs = 36
 target_instructions = 98
-candidate_instructions = 98
-hunks = 0
-similarity = 100.0
-status = "EXACT"
-writer = "test"
-measured_at = "2026-12-21T10:59:46+00:00"
+candidate_instructions = 108
+hunks = 19
+similarity = 34.951456
+writer = "verify"
+status = "SIZE_MISMATCH"
+measured_at = "2026-12-13T13:06:39+00:00"
 
 [["GOLDTL.0x00478eb0".status_history]]
 old_status = "STUB"
@@ -663702,11 +663698,6 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T19:28:55.930053+00:00"
 updated_by = "test"
 
-[["GOLDTL.0x00478eb0".status_history]]
-old_status = "SIZE_MISMATCH"
-new_status = "EXACT"
-changed_at = "2026-12-21T10:59:46.823442+00:00"
-updated_by = "test"
 ["GOLDTL.0x0060da5b"]
 size = 243
 updated_by = "rehome"

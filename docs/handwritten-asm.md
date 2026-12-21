@@ -69,19 +69,6 @@ and 16-bit math on 32-bit values.
 - Status: SIZE_MISMATCH 25/586 (plain C) to RELOC 586/586.
 - NOASM: compiles; the previous plain C copy loop, without the dead loops.
 
-## d2_DrawScaledSprite16
-
-- GoldTL 0x478eb0 (236 bytes). No Gold or GoldDETL binding.
-- Native: an EBP compiler frame computes the source, destination and step
-  slots, then two row loops (0x478f02 opaque, 0x478f4c zero-keyed) read the
-  8.8 integer part through `ch`/`bh` (`mov al, ch`, `cmp ch, byte ptr
-  [ebp+0x13]`), scale by `shl eax, 1` (`d1 e0`), test the pixel with
-  `cmp ax, 0` (`66 3d 00 00`; C gives `test`) and step rows with
-  `mul dword ptr [ebp+8]`.
-- Reconstruction: C frame and setup, one `__asm` block per branch.
-- Status: SIZE_MISMATCH 26/236 (plain C) to EXACT 236/236.
-- NOASM: compiles; plain C, does not match.
-
 ## Gold RLE blitters
 
 All five sit in Europa1400Gold.exe only and share the d2_BlitRleSprite
