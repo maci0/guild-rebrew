@@ -688481,29 +688481,29 @@ updated_by = "verify"
 updated_at = "2026-12-13T04:22:22+00:00"
 status = "NEAR_MATCHING"
 blocker = "163/896: native reuses one zero register (xor edi,edi at 8 sites) and this compiler rematerialises constants (codegen-walls 47, no C lever); that single divergence also rotates the state-2 loop and changes cmp/test; slot colour order not steerable (reuse already matches). Object is 4 bytes over from the rotated countdown."
-similarity = 86.476868
+similarity = 90.74733
 
 ["GOLDTL.0x0056caf0".verification]
-source_hash = "cda31127ad437b4ef359daed5cfb15001fb6677b61a22e29091b0f3cb5ba3f90"
+source_hash = "5af1f7c991ae79e76fe84ebea1b931a9218aad36180618221c562ca16e85ca19"
 reference_hash = "2aec74fce3f9eb8c46de76b27edd704aea335c86a17c5645e2bce1bd2f8de1bd"
 reference_size = "892"
-headers_hash = "b82066d809c6175feb04dc75d47158558983a5a5d5b7644d4da53141f5e0c2a9"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "41a14ce04ceead003fdd325128859ceb8ecf92e3bb119b8313b1058234a2dd0e"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x56caf0"
 context_hash = ""
 defines = "(none)"
-input_hash = "8b8d5dd82a1418b7896b832bd49ea43d695dbf655c3628e1f7aa34842a3da918"
-aligned_pairs = 243
+input_hash = "1ca0b1fcf45d78ef0a2678fea85555e3b6be560241f5a79145b188ebf3166896"
+aligned_pairs = 255
 target_instructions = 280
 candidate_instructions = 282
-hunks = 21
-similarity = 86.476868
-writer = "verify"
+hunks = 9
+similarity = 90.74733
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:22+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:56:09+00:00"
 
 [["GOLDTL.0x0056caf0".status_history]]
 old_status = "STUB"
@@ -1138041,7 +1138041,7 @@ status = "NEAR_MATCHING"
 updated_by = "verify"
 updated_at = "2026-12-13T04:22:31+00:00"
 size = 892
-similarity = 86.785714
+similarity = 91.071428
 blocker = "German twin of GOLDTL 0x56caf0, sharing its body (212/896 bytes match here): the TL blocker applies unchanged. Native reuses one zero register (xor edi,edi at 8 sites) while this compiler rematerialises constants; that divergence rotates the state-2 loop and changes cmp/test."
 
 [["GOLDDETL.0x00552af0".status_history]]
@@ -1138057,26 +1138057,26 @@ changed_at = "2026-12-13T04:22:31.604100+00:00"
 updated_by = "verify"
 
 ["GOLDDETL.0x00552af0".verification]
-source_hash = "cda31127ad437b4ef359daed5cfb15001fb6677b61a22e29091b0f3cb5ba3f90"
+source_hash = "5af1f7c991ae79e76fe84ebea1b931a9218aad36180618221c562ca16e85ca19"
 reference_hash = "5ae7de4ce0d730400841abff03feb8a1a09716c73384742fdd805cd48dd47dac"
 reference_size = "892"
-headers_hash = "b82066d809c6175feb04dc75d47158558983a5a5d5b7644d4da53141f5e0c2a9"
-compiler_hash = "25e24a11a6cd5e355db4a8659ed904f1b50526b54c1d9327a9484b03d409319e"
+headers_hash = "41a14ce04ceead003fdd325128859ceb8ecf92e3bb119b8313b1058234a2dd0e"
+compiler_hash = "75078165072de2ab91f96f7536409aaee22566e378c3a44a8d30c317a88cfad3"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x552af0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "10b395bb25aa4782abe54ed2631b73138413e065668032cd53c49bacd9eebb43"
-aligned_pairs = 243
+input_hash = "0597f76bd25a96515d12b0f77ab91854ae9f4bc507b2b523e78aabc653495f39"
+aligned_pairs = 255
 target_instructions = 278
 candidate_instructions = 282
-hunks = 21
-similarity = 86.785714
-writer = "verify"
+hunks = 9
+similarity = 91.071428
 status = "NEAR_MATCHING"
-measured_at = "2026-12-13T04:22:31+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:56:17+00:00"
 
 ["GOLDDETL.0x00552fc0"]
 file = "src/Develop/DieGildeAddOn/game/he_RunHausbrand.c"
@@ -1313161,32 +1313161,31 @@ kind = "FUNCTION"
 symbol = "_he_RunFireEvent"
 size = 892
 status = "NEAR_MATCHING"
-similarity = 90.552584
+similarity = 90.90909
 updated_by = "verify"
 updated_at = "2026-12-21T08:43:07+00:00"
 
 ["GOLDDE.0x005644e0".verification]
-source_hash = "93c9bd84eec8d7c7cc38828a811d99c153ed8d81118fce716c7a9e3d4cf30507"
+source_hash = "5af1f7c991ae79e76fe84ebea1b931a9218aad36180618221c562ca16e85ca19"
 reference_hash = "5d46c78e7cf213bf353286b85c2316d2f02539544124dd6b368cf84784840479"
 reference_size = "892"
-headers_hash = "f7fed5f824098f90956ec2bb173397800655962d4b8292ee6a2c9e96d68cfffd"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "41a14ce04ceead003fdd325128859ceb8ecf92e3bb119b8313b1058234a2dd0e"
+compiler_hash = "42de6f5aea3c5ec75e022b694467ff4ceb83aba5ac6a8eb714d6c2d642588ed2"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x5644e0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "91fe032af3a8f924369cfacabcae4d089fd273fca0317d67d4376ada13b701b0"
-aligned_pairs = 254
+input_hash = "9f261b6a9c519171d141218bf33bd3164b0b4bdc4f65f02eb302ff3cbaf66ba7"
+aligned_pairs = 255
 target_instructions = 279
 candidate_instructions = 282
-hunks = 11
-similarity = 90.552584
-writer = "verify"
+hunks = 9
+similarity = 90.90909
 status = "NEAR_MATCHING"
-measured_at = "2026-12-21T08:43:07+00:00"
-
+writer = "test"
+measured_at = "2026-12-21T11:56:14+00:00"
 
 [["GOLDDE.0x005644e0".status_history]]
 old_status = "SIZE_MISMATCH"
