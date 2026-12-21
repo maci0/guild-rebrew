@@ -73,7 +73,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_DispatchLawTargetDialog` | native disassembly | SIZE_MISMATCH | GOLDTL `0x005d0460` | [`d2_DispatchLawTargetDialog.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchLawTargetDialog.c) |
+| `d2_DispatchLawTargetDialog` | C source | RELOC | GOLDTL `0x005d0460` | [`d2_DispatchLawTargetDialog.c`](../../../../src/Develop/Units/d2.v1/d2_DispatchLawTargetDialog.c) |
 
 ## Notes
 

@@ -845,7 +845,7 @@ Game functions cited as the source of a machine.
 | `d2_DispatchDebugHotkey` | [Debug hotkey dispatch](machines/runtime/runtime-d2-debug-hotkey-dispatch.md) | native | SIZE_MISMATCH |
 | `d2_DispatchDebugHotkey` | [Debug sit toggle (A key)](machines/runtime/runtime-debug-sit-toggle.md) | native | SIZE_MISMATCH |
 | `d2_DispatchDebugHotkey` | [Runtime services overview](machines/runtime/runtime-overview.md) | native | SIZE_MISMATCH |
-| `d2_DispatchLawTargetDialog` | [Law target dialog dispatch](machines/ui/ui-d2-law-target-dialog-dispatch.md) | native | SIZE_MISMATCH |
+| `d2_DispatchLawTargetDialog` | [Law target dialog dispatch](machines/ui/ui-d2-law-target-dialog-dispatch.md) | source | RELOC |
 | `d2_DispatchMissionBriefing` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | RELOC |
 | `d2_DispatchMissionDialog` | [Mission turn end dialog routing](machines/ui/ui-d2-mission-turn-end-dialogs.md) | source | RELOC |
 | `d2_DispatchTutorialEvent` | [Tutorial lesson sequencer](machines/ui/ui-d2-tutorial-lesson.md) | source | RELOC |
@@ -1262,7 +1262,7 @@ Game functions cited as the source of a machine.
 | `d2_RunTradeInventoryPanel` | [Handel/Transport panel (carts, storage and trade)](machines/ui/ui-d2-trade-inventory-panel.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: moving goods by click](machines/ui/ui-d2-trade-inventory-transfer.md) | native | SIZE_MISMATCH |
 | `d2_RunTradeInventoryPanel` | [Trade panel: who may move goods in which direction](machines/ui/ui-d2-trade-panel-mode.md) | native | SIZE_MISMATCH |
-| `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | native | NEAR_MATCHING |
+| `d2_RunTradeRouteEditor` | [Trade route editor (cart route map)](machines/ui/ui-d2-trade-route-editor.md) | source | RELOC |
 | `d2_RunTransportDialog` | [Trade transport dialog (import/export pages)](machines/ui/ui-d2-transport-dialog.md) | source | RELOC |
 | `d2_RunTutorialOfficeStep` | [New game, mission and network screens](machines/ui/map-ui-session.md) | source | RELOC |
 | `d2_RunTutorialOfficeStep` | [Tutorial office step](machines/ui/ui-d2-tutorial-office-step.md) | source | RELOC |
@@ -3281,7 +3281,7 @@ Game functions cited as the source of a machine.
 | `sim_AdvanceGameClock` | [Game clock and season](machines/game-core/gm-game-clock.md) | source | EXACT |
 | `sim_AdvanceGameClock` | [Server game loop pass (sync and clock)](machines/server/server-game-loop-tick.md) | source | EXACT |
 | `sim_ClaimResident` | [Citizen reserved for hiring flag](machines/game-core/gm-spieler-reserved-flag.md) | source | UNKNOWN |
-| `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | EXACT |
+| `sim_CreateCitizen` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
 | `sim_CreateCitizenClient` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
 | `sim_CreateCitizenFromFlags` | [Citizen creation by flags](machines/game-core/sim-create-citizen.md) | source | RELOC |
 | `sim_FindAndMatchParents` | [Random parent pair search](machines/game-core/sim-find-and-match-parents.md) | source | RELOC |

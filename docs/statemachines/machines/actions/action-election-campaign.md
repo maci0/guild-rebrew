@@ -84,7 +84,7 @@ stateDiagram-v2
 | `building_found` | input | bool | 1 |  | gm_ResolveEntityById found the building named by +0xac. |
 | `room_found` | input | bool | 1 |  | gm_QueryEntities(building+0x5d, 2, 6, 0, 0x12d) found the room object. |
 | `owner_valid` | input | bool | 1 |  | The building owner slot (+0x27) is not 0xffff, is not gm_CityEntity, has nonzero health byte (+8) and entity_type (+2) is not 0xf. |
-| `deadline_open` | input | bool | 1 |  | gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start. |
+| `deadline_open` | input | bool | 1 |  | gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, sim.c), and the native call at 0x0054a3c7 passes gm_GameTime as start. |
 | `command` | output | int | 0 | 0 = none, 1 = 'new ' 0x6e657720, 2 = 'exec' 0x65786563, 3 = 'cler' 0x636c6572 leave request | Last command sent. |
 
 ## Sources

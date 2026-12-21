@@ -114,7 +114,7 @@ stateDiagram-v2
 
 | Function | Evidence | Byte verdict | Address | File |
 | --- | --- | --- | --- | --- |
-| `d2_RunTradeRouteEditor` | native disassembly | NEAR_MATCHING | GOLDTL `0x004bfe00` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
+| `d2_RunTradeRouteEditor` | C source | RELOC | GOLDTL `0x004bfe00` | [`d2_RunTradeRouteEditor.c`](../../../../src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c) |
 
 ## Sub-machines
 

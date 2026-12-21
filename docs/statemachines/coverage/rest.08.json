@@ -24,12 +24,6 @@
     "reason": "Sets d2_TutorialPaused to 1, the value the tutorial step tests as updates enabled."
   },
   {
-    "file": "src/Develop/Units/d2.v1/d2_ReturnEmptyLawTargetSelection.c",
-    "verdict": "part-of",
-    "machine": "ui-d2-law-target-dialog-dispatch",
-    "reason": "Returns 0, the empty law target selection used for buildings with a building category slot."
-  },
-  {
     "file": "src/Develop/Units/d2.v1/d2_RollSeanceAudioPairs.c",
     "verdict": "part-of",
     "machine": "ui-d2-seance",
