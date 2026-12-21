@@ -640322,11 +640322,11 @@ name = "ai_MeisterTrade"
 file = "src/Develop/DieGildeAddOn/game/ai_MeisterTrade.c"
 symbol = "_ai_MeisterTrade"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:52+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:49:20+00:00"
 status = "SIZE_MISMATCH"
-blocker = "whole-body allocator wall: 95 call targets and 22 string constants verified against the listing, Msg field offsets verified, so the body operations are right while register and stack assignment and interleaving differ (1662 of 1785 instructions structural). First divergence at offset 230 is the pricing-loop counter, native [esp+0x14] against the object's [esp+0x28]; redeclaring locals does not move it because slot assignment follows the whole function's expression set. Native keeps o in edi across the pricing loop while the object reloads it because o is volatile and hoists 0x100e748 into ebx"
-blocker_delta = 480
+blocker = "whole-body allocator wall: 95 call targets and 22 string constants verified against the listing, Msg field offsets verified, so the body operations are right while register and stack assignment and interleaving differ (1662 of 1785 instructions structural). First divergence at offset 230 is the pricing-loop counter, native [esp+0x14] against the object's [esp+0x28]; redeclaring locals does not move it because slot assignment follows the whole function's expression set. Native keeps o in edi across the pricing loop while the object reloads it because o is volatile and hoists 0x100e748 into ebx Pass 2: obj 6355 vs 6055 (441/6055 after the signed producer-walker compare). rebrew-sr v0.83.2 reports NARROW_ARG_PUSH: four calls push a byte/word load directly where native widens first, so a callee prototype visible here is narrower than the one native was compiled against (header fix, outside this slice); its winning trace (a (Prod*) i + base respelling) changes the arithmetic and was rejected."
+blocker_delta = 300
 similarity = 42.936906
 
 ["GOLDTL.0x00489a70".verification]
