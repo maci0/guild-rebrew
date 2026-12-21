@@ -655923,10 +655923,11 @@ file = "src/Develop/DieGildeAddOn/game/gm_HandleRankBelow3Privilege.c"
 symbol = "_gm_HandleRankBelow3Privilege"
 name = "gm_HandleRankBelow3Privilege"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:22:49+00:00"
 status = "SIZE_MISMATCH"
 similarity = 82.539682
+blocker = "SIZE 58/201. Native keeps the result in edi (mov edi,2 / mov edi,4; every exit mov eax,edi), so r reaches a merged return with two defs; layout is v3/e2==6 block, r=4 exit, then v==1 block, and the e2!=6 edge goes to the v==1 test without threading. Tried: if/else with else-if or separate ifs (205 B, esi-held r, A,B,r4 order), r=4 first (190 B), inverted rank>=3 if/else (201 B but r4 block first, aligned 48), return r inside A (206 B), *command re-reads: none give A,r4,B order. Siblings (gm_CheckPrivRank3Building etc.) use plain return constants."
 
 ["GOLDTL.0x004f7310".verification]
 source_hash = "592c3472299afd9fcdad260532aff0b2f7074975fa6beb92c72799ba76c23a89"
@@ -667878,9 +667879,9 @@ symbol = "_msx_OpenDigOutput"
 name = "msx_OpenDigOutput"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-19T00:31:26+00:00"
+updated_at = "2026-12-21T05:21:20+00:00"
 status = "NEAR_MATCHING"
-blocker = "NEAR 422/423: after test ebx,ebx native jl vs compile js. Signed index<0 emits jl but recolors ebx to edi (408/423). Sign-bit forms keep ebx. No C89 spelling found for ebx+jl. See cg-misc 4b / provenance 2026-12-19."
+blocker = "NEAR 422/423: after test ebx,ebx native jl vs compile js. Signed index<0 emits jl but swaps index (ebx) with the avg_bytes temp (edi), 408/423. Also tried with index<0: (index=f())<0, !(index>=0), 0L, self-assign, no block var, no loaded var, rate-first and channels-first products, index declared first: all 408/423. Sign-bit forms keep 422 with js. See cg-misc 4b / provenance 2026-12-19."
 similarity = 99.285714
 
 ["GOLDTL.0x0042a120".verification]
@@ -674034,10 +674035,10 @@ file = "src/Develop/DieGildeAddOn/game/he_InflictAffliction.c"
 symbol = "_he_InflictAffliction"
 name = "he_InflictAffliction"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:20:09+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 65/558, aligned 168/199. Native reads off->affliction_flags from memory in each kind branch (kind==2/1 via eax, else via edi after gm_RandomMod) instead of one flags local, and loads it once more into edi right before gm_GetKindRecord; flags local is only written (mov [esp+0x10], edi) after the xor-mask chain, just before cm_AppendPacketFieldDelta. Next: read the field per branch and assign flags = field ^ mask at the end. Not attempted in source yet."
 similarity = 83.790523
 
 ["GOLDTL.0x0057a890".verification]
@@ -683365,10 +683366,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_RebuildLoadedReferences.c"
 symbol = "_gm_RebuildLoadedReferences"
 name = "gm_RebuildLoadedReferences"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:44:58+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:13:51+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 631/893 but the source has two behaviour bugs vs native: the 0x7d2020 he_StartHandlungSearch loop has a stray break (native walks all records, add esi,0xa4) and the 0xfb5766 reference loop steps 20 (rec+=10 twice; native add esi,0xa once). Fixing both plus dropping the volatile reads and the sete flag (native tests al==0x11 before the 0x70/hud stores and indexes the call table with eax&0xff) gives SIZE 532/901, aligned 293/313 (was 286). Remaining gap: native keeps 0 in ecx (xor ecx,ecx; cmp edi,ecx; mov [esi+0x70],ecx; c8/cc/b0 stores), ours folds immediates (+8 bytes); also local slot order of dynamic_entity/existing_instance/resolved. Candidate kept at .scratch/keep in slice01."
 similarity = 90.937996
 
 ["GOLDTL.0x00525670".verification]
@@ -684960,10 +684961,10 @@ file = "src/Develop/Units/d2.v1/d2_QueueScaledQuad.c"
 symbol = "_d2_QueueScaledQuad"
 name = "d2_QueueScaledQuad"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:27+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 172/949. Native shares one return-0 epilogue (the flush-fail one at +0x56) for every early exit; ours duplicates one for the BuildQuadVertices failure. Folding w<=0 || h<=0 || BuildQuadVertices(...)==0 into one return gets the sharing (obj 935, aligned 264, sim 94.8) but positional matches fall to 164, so not landed. Remaining: native loads d2_QueuedQuadCount into ecx (reloaded into ecx on the flush path at +0x60), ours eax; RENDER_QUAD indexing and un-nesting the flush check change nothing."
 similarity = 94.326241
 
 ["GOLDTL.0x0047ba20".verification]
@@ -692403,10 +692404,10 @@ file = "src/Develop/Units/d3/d3_UpdateFreeCameraInput.c"
 symbol = "_d3_UpdateFreeCameraInput"
 name = "d3_UpdateFreeCameraInput"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:17:04+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 975/1219. Right-drag block differs: native converts d3_ScreenHeight as unsigned (fild qword of {H,0}, stored once as float temp and reused for both vertical divides) while source uses (float) d3_ScreenHeight (signed fild). Native keeps both drag scales (min(3.0, ...)) on the x87 stack across the two ternaries, ours spills horizontal_drag_scale to a qword. Writing (float)(unsigned int) d3_ScreenHeight alone moves to SIZE 589/1231 (aligned 259 unchanged); float or long double scale vars do not keep them enregistered. Locals motion/rotate also sit in swapped stack slots."
 similarity = 81.132075
 
 ["GOLDTL.0x00449130".verification]
