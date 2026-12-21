@@ -64,7 +64,7 @@
       "role": "input",
       "type": "bool",
       "init": 1,
-      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, gm_GetElapsedMinutes.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
+      "doc": "gm_GetElapsedMinutes(&gm_GameTime, action+0xb0) > 0: the session deadline at +0xb0 lies in the future. Every writer sets it to now + 24 hours and then overwrites its hour (+0xb4) with gm_RandomMod(4) + 0x13 and its minute and second words (+0xb6) with 0, so the deadline is the next day at 19:00, 20:00, 21:00 or 22:00. gm_GetElapsedMinutes(start, end) returns end - start in minutes (EXACT, sim.c), and the native call at 0x0054a3c7 passes gm_GameTime as start."
     },
     {
       "name": "command",

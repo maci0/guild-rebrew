@@ -876,11 +876,6 @@
     "reason": "AI social method executors: pamphlet (message 0x35 against a person), threaten (skill 4 duel roll, message 0x2e, costs 2) and denounce (message 0x2f, costs 3)."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_entity_health.c",
-    "verdict": "stateless",
-    "reason": "Health getters: current and maximum health from age-interpolated bounds, their ratio and a health score of 0.8 ratio plus 0.0002 times the maximum."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_entity_money_messages.c",
     "verdict": "machine",
     "machine": "entity-turn-event-handlers-00-1b",

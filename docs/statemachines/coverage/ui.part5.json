@@ -87,7 +87,7 @@
   "file": "src/Develop/Units/d2.v1/d2_RunTradeRouteEditor.c",
   "verdict": "machine",
   "machine": "ui-d2-trade-route-editor",
-  "reason": "Primary source of ui-d2-trade-route-editor."
+  "reason": "Primary source of ui-d2-trade-route-editor. Also holds rt_CountRoutePoints, which returns the number of points in a route point list."
  },
  {
   "file": "src/Develop/Units/d2.v1/d2_RunTradeTransportPanel.c",

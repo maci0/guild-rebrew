@@ -494,12 +494,6 @@
     "reason": "Sale of a building: pays the previous owner (or the town for an unowned building), assigns the new owner with cm_SendSetGebBesitzer, optionally makes it the buyer's residence, schedules the order's follow-up event and changes bits 0x5a."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcActionCompletionTime.c",
-    "verdict": "part-of",
-    "machine": "meisterpruefung-trigger",
-    "reason": "Guard of the training check (NEAR_MATCHING): from the person's trade skill computes the training duration and returns the completed fraction, writing the completion time, or 1.0 when training is done."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcArtillerySpread.c",
     "verdict": "part-of",
     "machine": "cannon-shot-solution",
@@ -523,9 +517,9 @@
     "reason": "Returns the build price of a building type from its product value, the construction law 6 level and a 15 percent discount for office code 0xe."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingProductivity.c",
+    "file": "src/Develop/DieGildeAddOn/game/gm_building_productivity.c",
     "verdict": "stateless",
-    "reason": "Computes the productivity factor shown in the object tooltip (NEAR_MATCHING) from tech level, owner bonus, workers' health and trade match, average favor, flag 0x1000 of +0x5a and the building level."
+    "reason": "gm_FindBuildingOwner returns the first player, dynasty or kind 1 or 2 person whose workplace at +0x16c is the given building. gm_CalcBuildingProductivity computes the productivity factor shown in the object tooltip from tech level, owner bonus, workers' health and trade match, average favor, flag 0x1000 of +0x5a and the building level."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_CalcBuildingRepairCost.c",
@@ -910,11 +904,6 @@
     "reason": "Copies the goods ids of the recipe row matching a building's type into the global list gm_CollectedTradeItemIds for the caller to read at once."
   },
   {
-    "file": "src/Develop/DieGildeAddOn/game/gm_CompareGameTime.c",
-    "verdict": "stateless",
-    "reason": "Compares two game times by day and then by second of day, returning -1, 0 or 1."
-  },
-  {
     "file": "src/Develop/DieGildeAddOn/game/gm_CompareRecordArraysMaxSum.c",
     "verdict": "stateless",
     "reason": "Finds the record with the highest sum of five score bytes in each of two arrays and returns which array holds the better one (1, 0 or -1, -2 when both are empty); no caller in the C sources."
@@ -1096,11 +1085,6 @@
     "verdict": "part-of",
     "machine": "cut-combat-unit-order",
     "reason": "Searches the battle map cells within a radius for the walkable cell with the highest position balance score and returns it when the score exceeds 5."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingOwner.c",
-    "verdict": "stateless",
-    "reason": "Returns the first player, dynasty or kind 1 or 2 person whose workplace at +0x16c is the given building."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_FindBuildingPrimarySlot.c",
@@ -1497,11 +1481,6 @@
     "file": "src/Develop/DieGildeAddOn/game/gm_GetDynastyCounter.c",
     "verdict": "stateless",
     "reason": "Returns the int at 0x773d68; no caller in the C sources."
-  },
-  {
-    "file": "src/Develop/DieGildeAddOn/game/gm_GetElapsedMinutes.c",
-    "verdict": "stateless",
-    "reason": "Returns the game minutes between two day, hour and minute stamps."
   },
   {
     "file": "src/Develop/DieGildeAddOn/game/gm_GetEntityControlMask.c",

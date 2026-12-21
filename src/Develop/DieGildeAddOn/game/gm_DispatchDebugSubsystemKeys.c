@@ -19,7 +19,7 @@ extern char str_update_d3_off[14];
 extern char str_update_panel_on[16];
 extern char str_update_panel_off[17];
 void d2_ShowStatusBanner(char*);
-int d2_RunTradeRouteEditor(char*);
+void d2_RunTradeRouteEditor(char*);
 unsigned short* gm_QueryEntities(int, int, ...);
 void cm_RequestSysMessage(char, char*);
 
