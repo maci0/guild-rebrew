@@ -708430,11 +708430,12 @@ file = "src/Develop/DieGildeAddOn/game/ai_UpdateMeisterBuilding.c"
 symbol = "_ai_UpdateMeisterBuilding"
 name = "ai_UpdateMeisterBuilding"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:56:14+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:53:00+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2394/2372 B, 223 positional. Hoisted zero register: this build puts 0 in ebp from the prologue (push ebp, cmp esi,ebp) where native pushes imm 0 and sets n=0 later; the guard spelling and nested ifs compile identically. The tracking globals are fields of ai_MeisterDebugState (count +0x18, entry counts +0x20, plans +0x40, debug records +0x1a0, entries +0x300, helper count +0x14, debug count +0x1c), so native reloads the count after each store: a file-local view of that struct reproduces the tracked block (2388 B, 229 positional) but moves n to the stack and craft to ebp (sim 89.7); the view for the helper/debug stores only gives sim 92.2 but 221 positional. The data layout splits the struct (this file owns rows 0x100dc40 and 0x100df20), so the view also needs a data-row merge."
 similarity = 84.726224
+blocker_delta = 22
 
 ["GOLDTL.0x0047e270".verification]
 source_hash = "f67402f0dd545ec5c8b72f5ac8ad7516a3f60cf17727b2a1a5bcbf2c82c42590"
