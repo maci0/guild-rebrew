@@ -15,6 +15,7 @@ int gm_CompareGameTime(void* first_time, void* second_time);
 void he_FreeAction(char* u);
 
 /* ADDRESS: GOLDTL 0x00558220 */
+/* ADDRESS: GOLD 0x00550170 */
 /* ADDRESS: GOLDDETL 0x0053e580 */
 /* ADDRESS: GOLDDE 0x0054ff20 */
 void he_RunUnkendunk(char* obj)
@@ -24,6 +25,7 @@ void he_RunUnkendunk(char* obj)
 	void* q;
 	int v;
 	int i;
+	int* id;
 
 	v = ((HE_ACTION_RECORD*) obj)->action_state;
 	if (v < -2) {
@@ -43,15 +45,16 @@ void he_RunUnkendunk(char* obj)
 	}
 	for (i = 0; i < 768; i++) {
 		slot = &((ENTITY_SLOT*) gm_EntitySlotTable)[i];
+		id = &slot->entity_id.s32;
 		if (slot->health.u8 > 0 && slot->character_instance.s32 != 0 && slot->home_building.vp == q &&
 			slot->current_building.s32 != 0 && gm_RandomFloat01() > 0.5 &&
 			*(int*) (slot->character_instance.p + 0x2c) == ((HE_ACTION_RECORD*) obj)->f_ac.s32) {
 			e = (char*) sim_StartEntityQueryByType(slot->current_building.up);
-			cm_RequestChangePlayerHe(slot->entity_id.s32, 0, 0);
-			cm_RequestCancelEntityEvent(slot->entity_id.s32);
+			cm_RequestChangePlayerHe(*id, 0, 0);
+			cm_RequestCancelEntityEvent(*id);
 			if (e != 0) {
 				ch_StartMovement(
-					slot->entity_id.s32,
+					*id,
 					*(int*) (slot->current_building.p + 1),
 					*(int*) (e + 2),
 					0,
