@@ -705357,33 +705357,34 @@ file = "src/Develop/Units/d2.v1/d2_DrawWindow.c"
 symbol = "_d2_DrawWindow"
 name = "d2_DrawWindow"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:50+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 86.089644
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+similarity = 90.023201
+blocker_delta = 31
 
 ["GOLDTL.0x0046dff0".verification]
-source_hash = "6eee6470d0b45a2bdf7c8d2ee29dc13008643cdeafe55afbf44a578f3243cda5"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "5c5c0093c175a2be2a3693c6f192eff37e482234235742c3aa8e062559b39ee4"
 reference_size = "1876"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x46dff0"
 context_hash = ""
 defines = "(none)"
-input_hash = "39c32baa1d24b3ca55cdbda8f6d6d058c0abea94e94bae43f404bd44ec0e558f"
-aligned_pairs = 557
+input_hash = "3c0a58f2c608e7183eccf171d91f1487cd5ec6dbe27d83031c6eadbf314b7e93"
+aligned_pairs = 582
 target_instructions = 653
-candidate_instructions = 641
-hunks = 60
-similarity = 86.089644
+candidate_instructions = 640
+hunks = 43
+similarity = 90.023201
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:27:24+00:00"
+measured_at = "2026-12-21T12:00:33+00:00"
 
 [["GOLDTL.0x0046dff0".status_history]]
 old_status = "STUB"
@@ -887168,36 +887169,38 @@ kind = "LIBRARY"
 
 ["GOLD.0x00471a80"]
 size = 1871
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:54+00:00"
 file = "src/Develop/Units/d2.v1/d2_DrawWindow.c"
 name = "d2_DrawWindow"
 symbol = "_d2_DrawWindow"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 49.685534
+similarity = 50.0
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLD.0x00471a80".verification]
-source_hash = "64370afa6730805aee3c6c877b3bdf4d9912be55f31a13942c82323cc9e03bdd"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "efd8bcaf5cbefb37fb8caa30d0e7c8d6375d3ec0864b24d818f9d7f5222dfb90"
 reference_size = "1871"
-headers_hash = "702aef8fb6ec96d825ce2f7c850c0db96975249a7d7921cb45b0f3e1f387ed7c"
-compiler_hash = "781014587af6ffba3d9a6b849c13663eb85d7a0f6d9ef7965f10a4d553b63fdd"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x471a80"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "8cedbe4573633269059625117fb6137ebbb19b4f0524829c6a371f633ee84c04"
-aligned_pairs = 316
+input_hash = "cde86c498b47c38c4fc8b9942fd6970933e7cfba307f5493e9285cfeec342612"
+aligned_pairs = 318
 target_instructions = 612
 candidate_instructions = 660
-hunks = 136
-similarity = 49.685534
-writer = "verify"
+hunks = 141
+similarity = 50.0
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-13T13:06:42+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:00:37+00:00"
 
 [["GOLD.0x00471a80".binding_history]]
 action = "retire"
@@ -1073689,31 +1073692,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWindow"
 size = 1876
 status = "SIZE_MISMATCH"
-similarity = 86.089644
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 90.023201
+updated_by = "blocker"
+updated_at = "2026-12-21T12:00:59+00:00"
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLDDETL.0x00461670".verification]
-source_hash = "6eee6470d0b45a2bdf7c8d2ee29dc13008643cdeafe55afbf44a578f3243cda5"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "04d7834bba9ef3e4fa10a1ad4786a75d6e91a17f2e0355a8d3705f61a448bdb2"
 reference_size = "1876"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "fdb97a0616f9b60bb4e8b372fa03ee0ae1582046df0f89c104d3b70633e64e6d"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x461670"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "93cb618d7879607f36893b4c84601fabdce7142d3ed172b73ce18d14aea75ec6"
-aligned_pairs = 557
+input_hash = "a80108edef265a028955e8cc100f012bf2d749c95ae8f9114711f9b6b6d03c91"
+aligned_pairs = 582
 target_instructions = 653
-candidate_instructions = 641
-hunks = 60
-similarity = 86.089644
+candidate_instructions = 640
+hunks = 43
+similarity = 90.023201
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T12:27:31+00:00"
+measured_at = "2026-12-21T12:00:45+00:00"
 
 ["GOLDDETL.0x004613e0"]
 file = "src/Develop/Units/d2.v1/d2_DrawWindowBackground.c"
@@ -1263663,31 +1263668,33 @@ kind = "FUNCTION"
 symbol = "_d2_DrawWindow"
 size = 1871
 status = "SIZE_MISMATCH"
-similarity = 52.160251
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+similarity = 50.0
+updated_by = "blocker"
+updated_at = "2026-12-21T12:01:03+00:00"
+blocker = "Bit-15 flag test now matches native (test ah,ah; jns). Native border loop keeps vert*i in a stack home and cross-jumps only the call of the last-tile arm; ours merges the whole second call of the saved-1 arm into the else arm. y = b+8 - K + b+0x10 loads +0x10 first in every operand order (one IR)."
+blocker_delta = 31
 
 ["GOLDDE.0x00471a90".verification]
-source_hash = "373ae86aba682718c54829f82c1c9b49fba6fbccdb066d2082fd2badc1fb0886"
+source_hash = "ce8d78b8eb50be7a1455faecbc1f7b587962eb259640051a2b3f24415395b395"
 reference_hash = "b88566d89b7c8bfa1a489f02cfd54ee8e84883c07cec1b14337aa7536e3c0ebb"
 reference_size = "1871"
-headers_hash = "feb14b867bcb2a1ca7e656e643083eab50b0eec80490fe2e1985202694c18bee"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "9ff8f622f74af8772888c7de76d4e7d8e8ad3618d824f3ca36ea3144842971c4"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x471a90"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "41574b24cfe5cccad64c79fdbba8807301313b129afea4739fcc91996419f778"
-aligned_pairs = 332
+input_hash = "a1e27a3e0a215672502780847fc78538254141d7ebebc3bbf06033887d11781f"
+aligned_pairs = 318
 target_instructions = 612
-candidate_instructions = 661
-hunks = 131
-similarity = 52.160251
-writer = "verify"
+candidate_instructions = 660
+hunks = 141
+similarity = 50.0
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T12:00:41+00:00"
 
 ["GOLDDE.0x0052e6d0"]
 file = "src/Develop/Units/d2.v1/d2_DrawWindowFrame.c"
