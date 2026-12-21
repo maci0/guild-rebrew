@@ -227,16 +227,16 @@ unsigned int ai_StartZunftPreismanipulation(
 		calc[i].id = ids[i];
 		calc[i].count = 0;
 		count = total[i];
-		if (count > 0xf) {
+		if (count >= 0xf) {
 			count = 0xf;
 		}
 		have = matched[i];
-		if (have > 0xf) {
+		if (have >= 0xf) {
 			have = 0xf;
 		}
 		total[i] = count;
 		matched[i] = have;
-		if (count >= 1 && ai_EvalRecipePriceRatios(&calc[i])) {
+		if (count > 0 && ai_EvalRecipePriceRatios(&calc[i])) {
 			score = ((float) total[i] + 1.0f - (float) matched[i]) / (float) total[i] *
 					((16.0f - (float) matched[i]) * 0.06666667f) * calc[i].avg;
 			scores[i] = score;
@@ -246,7 +246,10 @@ unsigned int ai_StartZunftPreismanipulation(
 			else if (score < scores[k]) {
 				k = 1;
 			}
-			if (best == -1 || scores[best] < score) {
+			if (best == -1) { /* NOLINT(bugprone-branch-clone): native tests best == -1 first, like k. */
+				best = i;
+			}
+			else if (scores[best] < score) {
 				best = i;
 			}
 		}
@@ -264,31 +267,23 @@ unsigned int ai_StartZunftPreismanipulation(
 		}
 		tie = -1;
 	}
-	if (calc[best].avg < 1.0f) {
-		goto check_target;
+	if (calc[best].avg < 1.0f || matched[best] * 2 + 1 >= total[best]) {
+		if (calc[k].avg > 1.0f) {
+			return 0;
+		}
+		if (matched[k] == 0) {
+			return 0;
+		}
+		tie = 1;
 	}
-	if (matched[best] * 2 + 1 < total[best]) {
-		goto random_tie;
-	}
-check_target:
-	if (calc[k].avg > 1.0f) {
-		return 0;
-	}
-	if (matched[k] == 0) {
-		return 0;
-	}
-	tie = 1;
-	goto set_result;
-random_tie:
-	if (tie == 0) {
+	else if (tie == 0) {
 		tie = (gm_RandomMod(4) & 0xffff) - 1;
 	}
-	if (tie != -1 && tie != 1) {
-		return 0;
+	if (tie == -1 || tie == 1) {
+		*price_order = 0x15;
+		*(int*) (price_order + 4) = k + 1;
+		*(int*) (price_order + 0x10) = tie;
+		return 0x36;
 	}
-set_result:
-	*price_order = 0x15;
-	*(int*) (price_order + 4) = k + 1;
-	*(int*) (price_order + 0x10) = tie;
-	return 0x36;
+	return 0;
 }
