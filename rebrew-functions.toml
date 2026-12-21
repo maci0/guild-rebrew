@@ -655319,10 +655319,10 @@ file = "src/Develop/DieGildeAddOn/game/he_StartDeathPact.c"
 symbol = "_he_StartDeathPact"
 name = "he_StartDeathPact"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-19T08:44:53+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:06:00+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native keeps 4 in eax (mov eax,4; test byte [esi+0x78],al; push eax) and 0 in ecx (xor ecx,ecx; push ecx x3 for mask, minFavor, maxFavor) and tests flags before forming the record address; this idiom occurs nowhere else in GoldTL .text. Callee prototype is (unsigned short*, int, int, int, float, float, int, int*). Literal args, int/char/short/unsigned/register/const locals, a float zero, variable reuse, n*flag, an __inline helper with constant parameters and diagnostic /O1 /Ox /Os /Oy- all propagate the constants to immediates (179 bytes, test-first order); the stored C hoists the record address and keeps 181 bytes."
 similarity = 77.477477
 
 ["GOLDTL.0x00578e10".verification]
@@ -655459,10 +655459,10 @@ file = "src/Develop/DieGildeAddOn/game/ReversePathLinks.c"
 symbol = "_ReversePathLinks"
 name = "ReversePathLinks"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-06T08:59:09+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:06:11+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native masks the start param in place (esi = param & 0xffff, compared as a 32-bit int) and later reloads the raw param dword into edi for the last node, so the walk index is (unsigned short) start and last = start copies an int argument. An int param with int node_index = (unsigned short) start_node_index matches the loop core and tail instruction for instruction, but MSVC keeps the param in edi and copies it (194 of 196 bytes). Declaration order, & 0xffff, a short param and an unsigned short last did not reproduce the reload. Callers declare (PathGrid*, unsigned short)."
 similarity = 72.897196
 
 ["GOLDTL.0x00421f10".verification]
@@ -681807,10 +681807,10 @@ file = "src/Develop/Units/d3/d3_UpdateMineExplosions.c"
 symbol = "_d3_UpdateMineExplosions"
 name = "d3_UpdateMineExplosions"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:06:23+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "One hunk, register allocation: native computes n = x + z * floor->w with floor in eax, z in edx, x in ecx; ours loads x into ebp. Operand order, p->x spelling and the map/condition operand order did not move it. The body still carries steering constructs (register dummy locals, count & 0, if (0), color[_mk_18], hard-coded 0x9b9ec0 bounds) that need a faithfulness review."
 similarity = 91.561181
 
 ["GOLDTL.0x004cf6b0".verification]
@@ -687144,9 +687144,9 @@ symbol = "_gm_SimulatePoliticians"
 name = "gm_SimulatePoliticians"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-17T07:57:16+00:00"
+updated_at = "2026-12-21T05:06:32+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body compiles at 997 of 1001 bytes, 94.3% aligned. Remaining: MSVC places record at esp+0x10 and divisor at esp+0x14 where the native has them swapped; the native stores divisor/2+1 to its slot and reloads it into edi before idiv while the candidate keeps it in ebx (2 bytes); the native materializes the final lpGebaeudePROT row address before reading its type byte (2 bytes). Declaration order, local names and three formulations of the divisor step did not move either."
+blocker = "Body compiles at 997 of 1001 bytes, 94.3% aligned. Remaining: MSVC places record at esp+0x10 and divisor at esp+0x14 where the native has them swapped; the native stores divisor/2+1 to its slot and reloads it into edi before idiv while the candidate keeps it in ebx (2 bytes); the native materializes the final lpGebaeudePROT row address before reading its type byte (2 bytes). Declaration order, local names and three formulations of the divisor step did not move either. Writing divisor = divisor / 2 + 1 and dividing by divisor directly grows the frame to 0x90 and swaps ebx/ebp (1015 bytes)."
 similarity = 94.273127
 blocker_delta = 4
 
@@ -696643,10 +696643,10 @@ file = "src/Develop/Units/d2.v1/d2_RunCourtshipDialog.c"
 symbol = "_d2_RunCourtshipDialog"
 name = "d2_RunCourtshipDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:35:01+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:06:57+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "Native loads q = p->entity_id into edx between lea edi and rep stosd of the memset (p in edx, health byte in al) and stores q at buf+0x5c; game time is copied dword by dword through ecx at buf+0x28/0x2c/0x30/0x34 with the three entity+4 stores between. Using q at 0x5c with q assigned before memset moves p to eax (1477 bytes); assigning q after memset loads it after rep stosd. A pos14 struct copy reaches 1479 bytes but classifies STUB (sim 92.05 vs 94.19). Other hunks: mode 2 io_AppendText argument evaluation order and mode 4 lv/t0/t1 register assignment."
 similarity = 91.92399
 
 ["GOLDTL.0x005d3120".verification]
@@ -698400,9 +698400,9 @@ symbol = "_d2_RunOfficeListDialog"
 name = "d2_RunOfficeListDialog"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:46:19+00:00"
+updated_at = "2026-12-21T05:06:43+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 1650 bytes against native 1655; 428 structural and 3 register differences, first at +0x1b (native `mov dword ptr [esp + 0x1c], ebx`, ours `mov dword ptr [esp + 0x28], ebx`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "C compiles to 1650 bytes against native 1655. Native zeroes p (frame 0x10, from ebx) before d2_LoadForm and a second local (frame 0x1c) after d2_CenterDialogWindows; ours never zeroes p and zeroes frame 0x1c early through the count initializer. Adding p = 0 (top, before or after res/sel, or after CenterDialogWindows) reallocates sel/res (1622-1644 bytes); moving count = 0 after CenterDialogWindows alone stays at 1650 (sim 97.39). rebrew-sr unblock (3 passes with --source-targets) found no change that keeps every target's status."
 similarity = 97.59519
 
 ["GOLDTL.0x005cadc0".verification]
@@ -948055,14 +948055,15 @@ status = "EXACT"
 measured_at = "2026-12-12T00:55:21+00:00"
 ["GOLDTL.0x004092d0"]
 size = 485
-updated_by = "verify"
-updated_at = "2026-12-02T02:51:03+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:08:01+00:00"
 file = "src/Develop/DieGildeAddOn/game/ch_StartTurn90Animation.c"
 name = "ch_StartTurn90Animation"
 kind = "FUNCTION"
 symbol = "_ch_StartTurn90Animation"
 status = "SIZE_MISMATCH"
 similarity = 53.636363
+blocker = "Rewriting the body in ch_ExecuteTurn90's shape (memset(&flags); bits 1_2, 1_4, 8_1, 1_3 in that order; int copies of frame-0x8c/-0x90 into a 3-float dir; frame zeroes in the sibling's order) makes the no-animation branch instruction-exact and the frame 0xc8 (a 4-float dir gives 0xcc). The animation branch still differs: native loads frame-0x94 straight onto x87 (fld; fchs, no store), keeps flags byte 8 in bl (push ebx) and is 16 bytes longer; ours is 467-470 bytes. Not applied because positional match fell from 102 to 64-81. ch_ExecuteTurn90 (0x4079f0) has the same unresolved block."
 
 ["GOLDTL.0x004092d0".verification]
 source_hash = "797b42e4f3132ce5809c00502c991101aa63ad39036682bc9487843711f6bee9"
