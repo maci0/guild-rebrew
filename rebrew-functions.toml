@@ -811,6 +811,10 @@ evidence = "The GOLD reference at 0x0042ebc0 matches the shared GOLDTL definitio
 [source.definitions."src/Develop/Units/Error/tr_AllocTraceBuffer.c".tr_FreeStartupBuffer.GOLDDE]
 source_hash = "6924dfefa160a0952a5d5d16edfe73409463e741a838320938a2589477790eba"
 evidence = "The German GildeGold.exe body at 0x0042ebc0 equals Gold 0x0042ebc0 once relocated operands are masked (docs/de/map-en-de-gold.csv). The reviewed GOLD evidence for this definition applies."
+
+[source.definitions."src/Develop/Units/d3/d3_HandleDebugCameraHotkeys.c".d3_HandleDebugCameraHotkeys.GOLDTL]
+source_hash = "a0a65257c922f25e11eeaf184ac1dc2016665931435dd97de26a827ac7b5b753"
+evidence = "Original fixed-EBX inline copy core at GOLDTL native 0x00448b39..0x00448b5d: the C locals dst and count are spilled to [ebp-8]/[ebp-4] and reloaded into EDI and EBX around MOV ESI,0x1052bd0, then LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; JLE and REP MOVSB/MOVSD/MOVSB, the same copy macro reviewed in d3_SelectSceneContext. No MSVC 6 memcpy spelling emits this sequence."
 [source.files."src/crt_region/data_restore.c".SERVER]
 purpose = "Historical raw .data gap blob for the retired postlink experiment; excluded from the current server build."
 
