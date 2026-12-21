@@ -159464,13 +159464,14 @@ measured_at = "2026-12-12T00:55:21+00:00"
 ["GOLDTL.0x004131e0"]
 size = 183
 status = "NEAR_MATCHING"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:20+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:21:43+00:00"
 file = "src/Develop/Units/d3/d3_CalcCameraViewOffset.c"
 symbol = "_d3_CalcCameraViewOffset"
 kind = "FUNCTION"
 name = "d3_CalcCameraViewOffset"
 similarity = 85.964912
+blocker = "NEAR 161/183. Native keeps scale (-amount*flt_0_0) in st(1) and also in memory at [esp+0x10], multiplying m0/m1/m2 by the memory copy, so the compiler did not equate v.x with v.y. Frame 0x70 fits float cam[4], v[4], r[4], mat[16]. Natural float[4] rewrites (v[0]=v[1]=scale; separate products; reversed term order) all fold m0+m4 and drop the v slot (obj 161-187 bytes, 52-98 matched). The volatile-hole source remains best."
 
 ["GOLDTL.0x004131e0".verification]
 source_hash = "405012278bc312b6293d4a18f50b7d6df2bb197a7a0c076d8af1f382045c6f59"
@@ -636793,9 +636794,9 @@ file = "src/Develop/Units/m_alloc/d2_CreateTutorialChapter3.c"
 symbol = "_d2_CreateTutorialChapter3"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-08T15:10:24+00:00"
+updated_at = "2026-12-21T05:25:24+00:00"
 status = "NEAR_MATCHING"
-blocker = "11 structural diffs: three constant triples (35.0/142.0/71.0 sites at offsets 0x20/0x24/0x28 etc) stored in index order 9,8,a and a,8,9 / 15,13,14 in source vs native immediate order; reordering all three triples to 8,9,a measured 5281/5386 (was 5369) so compiler reorders immediate stores by index"
+blocker = "NEAR 5369/5386: 11 structural diffs from three 35/142/71 triples. Constant registers: native edx=35, ecx=142, edi=71 with ascending stores. Float spelling ((float*) p[0x19])[i] = 35.0f gives identical bytes. All 18 combinations of site1 8,9,a with site2/site3 orders tried: best 5347; sorting site1 alone 5344; sorting sites 2+3 gives ascending stores but edx=pointer, ecx=35 (5366)."
 similarity = 99.340478
 
 ["GOLDTL.0x00581e20".verification]
@@ -668723,10 +668724,10 @@ file = "src/Develop/Units/d3/d3_CreateObjectAnimation.c"
 symbol = "_d3_CreateObjectAnimation"
 name = "d3_CreateObjectAnimation"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T03:49:45+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:26:12+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 240/446 (obj 445). Native lays out the (flags&2)==0 arm first, but writing it that way scores 238. Other diffs: bit clears on +0x2d/+0x34 done sequentially through cl (ours interleave bl), animation reloaded into edx after the asm copy (ours esi)."
 similarity = 68.589743
 
 ["GOLDTL.0x004339e0".verification]
@@ -685688,10 +685689,10 @@ file = "src/Develop/Units/d2.v1/d2_CreateWindow.c"
 symbol = "_d2_CreateWindow"
 name = "d2_CreateWindow"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T13:06:39+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:30+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 912/950. Native returns -1 via 'or eax,eax' on the i==-1 path (source returns 0: behaviour gap); return i/-1 tail-merges with the loop exit (obj 940), return saved gives 952. Native loads width/flags/y/x into edx/ebx/ecx/eax and stores left,width,top,height; all 24 orders of the four rect stores tried, best 913 by register luck only."
 similarity = 94.964028
 
 ["GOLDTL.0x0046e940".verification]
@@ -689992,10 +689993,10 @@ file = "src/Develop/Units/d2.v1/d2_RunSpionageDialog.c"
 symbol = "_d2_RunSpionageDialog"
 name = "d2_RunSpionageDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:33:46+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:57+00:00"
 status = "NEAR_MATCHING"
-blocker = "dialog branch added (0x5bf687..0x5bf9d5): create locations\\\\wohnsitz\\\\spy via 470820, rows 473a90/471b60/4727a0/5340f0/46fac0/472900/4677e0/472380/468bb0, selection pump 533a60+5373e0(fcn_005bf580,0x677c7), gift packet op 0x18 (fields +8/+0xc/+0x36/+0x58/+0x70/+0x94/+0x9c) gated by 526010 and spionage 4c4eb0/4c5530/4c4ef0, message ids 0x42bf/0x42b8/0x42c0/0x42c1, teardown 471e30+532ef0. front-end control flow corrected to the target: dialog on q==0 or tries<5, 0x42c0 only when tries>4. frame 0x510 matched with packet[0xf8] at local 0x28 and buf[0x3fc] at 0x120. remain: 130/1123 bytes, obj 1123 vs 1110; register allocation (target pushes ebx,esi up front, keeps ebp unused until the branch and saves it there; candidate saves ebp in the prologue) and the +13B codegen delta"
+blocker = "NEAR 1029/1110. Two walls: p/q get esi/edi swapped (decl order, p=rec elimination and assignment order leave bytes unchanged), and native stores pkt+0x90=n after the ea ternary; moving that store reaches 294 pairs but flips h from ebp to edi and drops to 829 bytes."
 blocker_delta = 0
 similarity = 90.064102
 
@@ -694658,10 +694659,10 @@ file = "src/Develop/DieGildeAddOn/game/he_RunRohstoffsuchen.c"
 symbol = "_he_RunRohstoffsuchen"
 name = "he_RunRohstoffsuchen"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T11:50:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:22+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1326/1351 after gm_GameTime struct copies and search/param/count test order. Residue is stack-slot packing: native slots hour-value+search 0x18, tech temp 0x1c, elapsed+increment 0x20, param 0x24, handle 0x28, mode+ycc 0x10; ours differ. Splitting value into hour+value leaves bytes unchanged. Try declaration-order search (rebrew-sr) next."
 similarity = 93.88753
 
 ["GOLDTL.0x005797a0".verification]
@@ -699787,10 +699788,10 @@ file = "src/Develop/Units/d2.v1/d2_EditRoutePointDialog.c"
 symbol = "_d2_EditRoutePointDialog"
 name = "d2_EditRoutePointDialog"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:21+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:24:53+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 1268/1840. Native keeps edx live across calls to d2_ResetElementTriple (0x4bf1a0, immediately before in GoldTL, Gold and GoldDETL): MSVC6 only does this when the callee is in the same TU. Copying its definition into this file reproduces the edx loop counter. Needs d2_ResetElementTriple.c merged into this file (outside the slice); then icons/labels -1 stores (edx for icons after the GetStorageSlotCapacity call, eax for labels) remain."
 similarity = 93.261455
 
 ["GOLDTL.0x004bf1b0".verification]
@@ -896068,9 +896069,9 @@ name = "he_RunChildBirth"
 symbol = "_he_RunChildBirth"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:47:45+00:00"
+updated_at = "2026-12-21T05:23:04+00:00"
 status = "NEAR_MATCHING"
-blocker = "Same size: 9 instructions differ in order or operands and 0 only in register choice, first at +0xc7 (native `mov dword ptr [esp + 0x54], edx`, ours `mov dword ptr [esp + 0x34], eax`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "NEAR 612/639 after passing msg+0x18 (the copied gm_GameTime) to gm_AddTime. Residue is store scheduling in the packet block: native stores hour, f_38, then f_18 and pushes before the byte stores. Five orders of the f_c/f_34/f_18/hour/f_38 lines and a struct-copy of gm_GameTime at +0x18 all score lower (250-604)."
 similarity = 97.894736
 
 ["GOLDTL.0x005513d0".verification]
