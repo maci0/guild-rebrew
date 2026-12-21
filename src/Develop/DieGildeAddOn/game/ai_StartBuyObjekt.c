@@ -29,38 +29,39 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 	int i;
 	int cnt;
 	int owner;
+	char* bld;
 
 	if (argCount != 1) {
-		goto fail;
+		return 0;
 	}
 	if (*itemCmd != 2) {
-		goto fail;
+		return 0;
 	}
 	id = *(unsigned int*) (itemCmd + 4);
 	if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id].value_040) != 0) {
-		goto fail;
+		return 0;
 	}
 	if ((*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[id].kind) == 2) {
-		goto fail;
+		return 0;
 	}
-	ent = 0;
 	rec = 0;
+	ent = 0;
 	owner = 0;
 	if (*targetCmd == 1) {
 		rec = gm_FindRecordById(*(unsigned int*) (targetCmd + 4));
 		if (rec == 0) {
-			goto fail;
+			return 0;
 		}
 		kind = (*(char*) &((OBJECT_PROTOTYPE*) lpObjektePROT)[(unsigned int) rec->type.u16].kind);
 		if (kind != 2 && kind != 6) {
 			goto done;
 		}
 		if (gm_QueryEntities(rec->children, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
-			goto fail;
+			return 0;
 		}
 		ent = gm_SearchTable67(rec->parent_entity_id.u32);
 		if (ent == 0) {
-			goto fail;
+			return 0;
 		}
 		tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) ent->type.u8];
 		cnt = ((BUILDING_PROTOTYPE*) tbl)->component_count;
@@ -68,37 +69,37 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != rec->type.u16) {
 			i++;
 		}
-		if (i >= cnt) {
-			goto fail;
+		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
+			return 0;
 		}
 		i++;
 		if (i >= cnt) {
-			goto fail;
+			return 0;
 		}
 		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned int*) (itemCmd + 4)) {
 			i++;
 		}
-		if (i >= cnt) {
-			goto fail;
+		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
+			return 0;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
 			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)) == 0) {
-				goto fail;
+				return 0;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
 			if (gm_QueryEntities(rec->children, 1, 0, (unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)) == 0) {
-				goto fail;
+				return 0;
 			}
 		}
 	}
 	else if (*targetCmd == 4) {
 		ent = gm_SearchTable67(*(unsigned int*) (targetCmd + 4));
 		if (ent == 0) {
-			goto fail;
+			return 0;
 		}
 		if (gm_QueryEntities(ent->object_list_head.s32, 1, 0, *(unsigned int*) (itemCmd + 4)) != 0) {
-			goto fail;
+			return 0;
 		}
 		tbl = (unsigned char*) &((BUILDING_PROTOTYPE*) lpGebaeudePROT)[(unsigned int) ent->type.u8];
 		cnt = ((BUILDING_PROTOTYPE*) tbl)->component_count;
@@ -106,8 +107,8 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		while (i < cnt && (*(unsigned short*) (tbl + 0x23 + i * 2) & 0x7fff) != *(unsigned int*) (itemCmd + 4)) {
 			i++;
 		}
-		if (i >= cnt) {
-			goto fail;
+		if (i >= ((BUILDING_PROTOTYPE*) tbl)->component_count) {
+			return 0;
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa3) != 0) {
 			if (gm_QueryEntities(
@@ -116,7 +117,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 					0,
 					(unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa3)
 				) == 0) {
-				goto fail;
+				return 0;
 			}
 		}
 		if (*(unsigned short*) (tbl + i * 4 + 0xa5) != 0) {
@@ -126,7 +127,7 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 					0,
 					(unsigned int) *(unsigned short*) (tbl + i * 4 + 0xa5)
 				) == 0) {
-				goto fail;
+				return 0;
 			}
 		}
 	}
@@ -137,37 +138,37 @@ int ai_StartBuyObjekt(int actionKind, int unused, int argCount, char* itemCmd, c
 		}
 	}
 	else {
-		goto fail;
+		return 0;
 	}
 done:
-	if (actionKind == 0x39) {
-		i = *(int*) (targetCmd + 0x10);
-		*(int*) (itemCmd + 0x10) = 0x39;
-	}
-	else {
+	if (actionKind != 0x39) {
 		if (rec != 0) {
-			owner = (int) gm_ResolveEntityOwnerBuilding((short*) rec);
+			bld = (char*) gm_ResolveEntityOwnerBuilding((short*) rec);
 		}
 		else if (ent != 0) {
 			if (ent->slot_index.u16 == 0xffff) {
-				goto fail;
+				return 0;
 			}
-			owner = (unsigned int) ent->slot_index.u16 * 0x21c + 0x7f4ca0;
+			bld = (char*) ((unsigned int) ent->slot_index.u16 * 0x21c + 0x7f4ca0);
 		}
-		else if (owner == 0) {
-			goto fail;
+		else {
+			if (owner == 0) {
+				return 0;
+			}
+			bld = (char*) owner;
 		}
-		if (owner == 0) {
-			goto fail;
+		if (bld == 0) {
+			return 0;
 		}
-		i = gm_GetSeasonTreasury((char*) owner, gm_ActiveTownIndex);
+		i = gm_GetSeasonTreasury(bld, gm_ActiveTownIndex);
 		*(int*) (itemCmd + 0x10) = 0;
+	}
+	else {
+		i = *(int*) (targetCmd + 0x10);
+		*(int*) (itemCmd + 0x10) = 0x39;
 	}
 	if (*(float*) (itemCmd + 0x14) > 0.0f && *(float*) (itemCmd + 0x14) < 1.0f) {
 		i = ((float) i * *(float*) (itemCmd + 0x14));
 	}
 	return ((i < (int) gm_GetSeasonPrice(*(int*) (itemCmd + 4), gm_ActiveTownIndex)) - 1U) & 0xb;
-
-fail:
-	return 0;
 }

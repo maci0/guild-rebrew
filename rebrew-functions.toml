@@ -637637,10 +637637,10 @@ name = "ai_CalcMeisterWache"
 file = "src/Develop/DieGildeAddOn/game/ai_CalcMeisterWache.c"
 symbol = "_ai_CalcMeisterWache"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:10:34+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:45+00:00"
 status = "SIZE_MISMATCH"
-blocker = "SIZE_MISMATCH: object 2321B vs 2340B target, 294/2340 bytes exact, 23 relocs. Frame now matches the reference exactly (0x50c: idx1/idx2/dist/count/name at 0x0/0x4/0x8/0xc/0x10, msg[0xf8] at 0x14, buf[0x400] at 0x10c). Fixed against the reference: 0x502cd0 arity 5 (was 4, cleanup 0x14), 0x503fe0 arity 2 (1,6), 0x42e450 return type double and the 0.85 gate as a double with >, ids merged into the 0xf8 packet at +0x38/+0x58/+0x70 instead of a separate int[8], sprintf arities for the two-string messages (missing cand+5) and the gm_GetGebaeudeHauptraum error (no master arg), table index idx1+idx2*8, kind computed once. Residual is codegen shape: the reference keeps meister in EDI and the zero temp in EBX while this build keeps meister in EBX and the zero in EDI, and MSVC lays the city/pruefen/umland packet blocks in the opposite order (umland, pruefen, city vs city, pruefen, umland), so every operand-bearing instruction differs from the prologue on. First divergence at offset 6 (push ebp vs mov ebx,[esp+0x510])."
+blocker = "2338/2340. The first slot scan: native keeps 10 in bl through the loop (left from the earlier calls) and runs the slot pointer unbiased from gm_EntitySlotTable to g_entity_base with a signed jl. Respelling the bound as (int) p < END, an index loop over 0x300 slots, or one && condition gives the right compare but moves count into ebx, frees bl and biases the pointer by +2 (2321-2327 bytes); the current (p + 2) bound keeps bl but biases by +0x184. The bias follows the function-wide register choice, not the loop spelling."
 blocker_delta = 2178
 similarity = 77.785663
 
@@ -676790,33 +676790,34 @@ file = "src/Develop/Units/d3/d3_ComputeObjectFootprintCorners.c"
 symbol = "_d3_ComputeObjectFootprintCorners"
 name = "d3_ComputeObjectFootprintCorners"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:26+00:00"
-status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 65.243902
+updated_by = "blocker"
+updated_at = "2026-12-21T11:07:27+00:00"
+status = "NEAR_MATCHING"
+blocker = "504/504 bytes; only x87 fmul operand order differs: native loads the vertex first in loop 1's x term ([esi] * [edi+0xc]) and keeps y before z in loop 2, ours swaps them. Source term order, parenthesization, matrix-index spellings ((float*)e)[3] and (float(*)[4]), reversed comparison and local declaration order all leave MSVC's operand order unchanged. rebrew-sr's M79 (copy height_limit to a local) fixes part of it but invents a local, so not kept."
+similarity = 96.428571
+blocker_delta = 12
 
 ["GOLDTL.0x00413480".verification]
-source_hash = "1736fddab4788314c317ed7c42a8330a88c2d4a4e899941eadf8fbedab9b0212"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "b4f968f722f6f25292bee1eafcd6d7ed57239a8cd62f0f574df93a9f0ec55b60"
 reference_size = "504"
-headers_hash = "cb94f9270e3b2287485af1e0c4264d2cad786baf00e3068d09dbdf3c292a3b39"
-compiler_hash = "9f368b817b4c2450fdca28b4408af8b2dd2572dbd66c561b97aa42cbfbca141f"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x413480"
 context_hash = ""
 defines = "(none)"
-input_hash = "905f0baf67daa4aec86cb98030dc9760a5e5be9fc5662535a219ddc60c0b6441"
-aligned_pairs = 107
+input_hash = "7cccff8d8033fa37f8ac35f372cbd118acee1b7bc4dff091adeca87dd3f69340"
+aligned_pairs = 162
 target_instructions = 168
-candidate_instructions = 160
-hunks = 27
-similarity = 65.243902
-status = "SIZE_MISMATCH"
+candidate_instructions = 168
+hunks = 4
+similarity = 96.428571
+status = "NEAR_MATCHING"
 writer = "test"
-measured_at = "2026-12-17T11:44:04+00:00"
+measured_at = "2026-12-21T11:07:05+00:00"
 
 [["GOLDTL.0x00413480".status_history]]
 old_status = "STUB"
@@ -676824,6 +676825,11 @@ new_status = "SIZE_MISMATCH"
 changed_at = "2026-10-19T20:37:37.604020+00:00"
 updated_by = "test"
 
+[["GOLDTL.0x00413480".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:07:05.692340+00:00"
+updated_by = "test"
 ["GOLDTL.0x00495690"]
 size = 497
 file = "src/Develop/DieGildeAddOn/game/ai_RunSelectedMethod.c"
@@ -688018,33 +688024,34 @@ file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"
 symbol = "_ai_StartBuyObjekt"
 name = "ai_StartBuyObjekt"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:19+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:31:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 83.66013
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+similarity = 98.98305
+blocker_delta = 5
 
 ["GOLDTL.0x00497030".verification]
-source_hash = "c2827b9690a65efb755ae1f87dd6dec9639118182a4ce1fafa207d1ac4677b26"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "5d8462eac36141d3a94434ef879a43ff8e3abeb39a10a5731877111beae31a65"
 reference_size = "869"
-headers_hash = "1b62d113b582f376bc10b667c384833c736558642a551645459d4bca9616b7d5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x497030"
 context_hash = ""
 defines = "(none)"
-input_hash = "e94d81dc31e898d194fa54b98264e2e74cc410024bd4a48b54bdc13042ce431a"
-aligned_pairs = 256
+input_hash = "2c6e8fda65bf33ee72ed5250e1f09db4603438a423eb4ec5fa2f58fd1b9d3f60"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:23:43+00:00"
+measured_at = "2026-12-21T11:32:26+00:00"
 
 [["GOLDTL.0x00497030".status_history]]
 old_status = "STUB"
@@ -692544,10 +692551,10 @@ file = "src/Develop/Units/d2.v1/d2_RunChooseHistoryDialog.c"
 symbol = "_d2_RunChooseHistoryDialog"
 name = "d2_RunChooseHistoryDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:49+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1044/1016. Ours keeps constant 1 in esi and spills dlg to [esp+0x14] (frame 0x20); native keeps dlg in esi, pushes 1 as an immediate, has a 0x24 frame (one more spilled local) and tail-merges the three d2_SelectRadioGroup calls after push 2/0/1. Not attempted beyond diagnosis."
 similarity = 80.305343
 
 ["GOLDTL.0x0053dc20".verification]
@@ -695904,10 +695911,10 @@ file = "src/Develop/Units/d3/d3_UpdateAndRenderEffect.c"
 symbol = "_d3_UpdateAndRenderEffect"
 name = "d3_UpdateAndRenderEffect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-01T07:22:29+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:57+00:00"
 status = "SIZE_MISMATCH"
-blocker = "first-pass semantic body from pseudo: obj 1066 vs 1139, 47/1139 bytes. residual: vtable callback call sites modeled as indirect calls with reconstructed argument lists; the two per-vertex draw branches and color packing are summarized; stack-slot model (0x60 frame, struct at arg+0x310, fields +0xd8/+0x28/+0x2c/+0x30/+0xe8/+0x2fc) is not byte-matched"
+blocker = "1146/1139. Native keeps the effect pointer cursor in [esp+0x74] and adds 0x54 per entry, tests counts against ebp=0 and reads slot pointers through [esp+0x18]; ours holds the cursor in ebx, uses test eax,eax and inlines the per-entry 0x38..0x48 copy before the loop compare. Not attempted beyond diagnosis."
 similarity = 55.647382
 
 ["GOLDTL.0x00452740".verification]
@@ -700315,34 +700322,34 @@ file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 symbol = "_ai_UpdateEntityFeud"
 name = "ai_UpdateEntityFeud"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:17+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Body reconstructed from live disassembly and compiles; measured SIZE_MISMATCH 97/1382 with a 1361B object. Covers the interaction gate, the 0x90e0a0/0x869480 influence scoring loop over 0x7f4ca0 with 0x508eb0/0x50f980/0x42e410, the -50-rand gate, the 0x7747b4 pulse clamp, script events 0x210-0x218 and the 0x5b2560/0x5b2620/0x5b24b0 helpers. Residual is frame/register shape (frame 0x1c vs 0x14) and the switch/if block order; push NEAR by matching the small frame and the two entry paths."
-blocker_delta = 21
-similarity = 57.048458
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
+similarity = 68.445475
 
 ["GOLDTL.0x0047d2a0".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "2b548ef5562d75051dccdbd80bb9330e593c7a1334b60f744913518b12aec463"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x47d2a0"
 context_hash = ""
 defines = "(none)"
-input_hash = "7f20126f6aec01b811bd76dd866159f88c253fd9d38f38051ec27b4af892ab06"
-aligned_pairs = 259
+input_hash = "d1a5a55a8c7bbeb6daefed8f32a6b39e454f6917c04cb740ee68a55a481bfeba"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:36:56+00:00"
 
 [["GOLDTL.0x0047d2a0".status_history]]
 old_status = "STUB"
@@ -704652,10 +704659,10 @@ file = "src/Develop/Units/d2.v1/d2_RunChooseCityDialog.c"
 symbol = "_d2_RunChooseCityDialog"
 name = "d2_RunChooseCityDialog"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-12-17T03:09:48+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "1778/1778. Frame slots: native puts result/highlight/prev at esp+0x2c/0x30/0x34 in declaration order, ours permutes them; declaration order of the three has no effect (all 6 permutations identical). The hdr->langName fallback copy is an index loop in native (xor eax,eax; [esp+eax+0x9d] -> [esp+eax+0x58]); every C spelling tried (for(;;)/while/do-while with index, strcpy) strength-reduces to a pointer, and strcpy/do-while move the size to 1779/1776 (+3 aligned pairs but would drop NEAR to SIZE_MISMATCH)."
 similarity = 93.503937
 
 ["GOLDTL.0x0053ed60".verification]
@@ -706389,10 +706396,10 @@ file = "src/Develop/Units/d2.v1/d2_ShowProductionDialog.c"
 symbol = "_d2_ShowProductionDialog"
 name = "d2_ShowProductionDialog"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-12-02T08:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:41:53+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "2004/2006. Remaining residue is store scheduling of the stacked packet/record fields around 0x10162e8..0x10162f4 and the [esp+0x6c..0x9c] locals (statement order and which loads share registers), spread over about 60 hunks; no single structural cause found in this pass."
 similarity = 85.240464
 
 ["GOLDTL.0x0059b260".verification]
@@ -800367,26 +800374,26 @@ status = "RELOC"
 similarity = 100.0
 
 ["GOLD.0x00411d10".verification]
-source_hash = "935f3bf28169b2ed877335d9ce77aa95096ed4ef45d363f7a5c6e408d8e4a6ec"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "fcf0864be10668272e5813fb8b4815b7aced2846e388b00341290ef943014529"
 reference_size = "406"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x411d10"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "dea00ca393e4e3e757f1b291ca9fa18d36b47ddf4dbb657039986171ee769c2b"
+input_hash = "8c1f70e6a129ded33a4801bb6b2a6fd8cbf4d58981d28cd1b492ecec471b079a"
 aligned_pairs = 143
 target_instructions = 143
 candidate_instructions = 143
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-12T00:56:27+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:07:09+00:00"
 
 [["GOLD.0x00411d10".binding_history]]
 action = "retire"
@@ -854113,12 +854120,14 @@ kind = "FUNCTION"
 
 ["GOLD.0x00497650"]
 size = 869
-updated_by = "rehome"
-updated_at = "2026-12-17T23:58:51+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:31:57+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_StartBuyObjekt.c"
 name = "ai_StartBuyObjekt"
 symbol = "_ai_StartBuyObjekt"
 kind = "FUNCTION"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLD.0x00497650".verification]
 source_hash = "ddea10593735f002fe7e567f4eb3b48527d50a89717e0675a68ae90a4915783d"
@@ -877335,36 +877344,38 @@ updated_by = "test"
 
 ["GOLD.0x0047dde0"]
 size = 1382
-updated_by = "verify"
-updated_at = "2026-12-02T19:24:16+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:21+00:00"
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityFeud.c"
 name = "ai_UpdateEntityFeud"
 symbol = "_ai_UpdateEntityFeud"
 kind = "FUNCTION"
 status = "SIZE_MISMATCH"
-similarity = 57.048458
+similarity = 68.445475
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLD.0x0047dde0".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "cb1aa56b88ab663a1e20882a01fb84b6c8fa4aab2121d7e0e1cb08048ffec190"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "b831cda9cb9729f3b7d57bb496eca3afc22e88f0eb61b0d3de538452794b89b0"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLD"
 va = "0x47dde0"
 context_hash = ""
 defines = "REBREW_GOLD"
-input_hash = "a4789ee0c18ac8007e3dc61d0afc4d17db5b3198fe7bb54f742bbeea90ede902"
-aligned_pairs = 259
+input_hash = "0281a9a76be49f532473585b955724ea1234964d2ed72d758db42ca21d5478c6"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:56:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:00+00:00"
 
 [["GOLD.0x0047dde0".binding_history]]
 action = "retire"
@@ -993665,31 +993676,33 @@ kind = "FUNCTION"
 symbol = "_ai_StartBuyObjekt"
 size = 869
 status = "SIZE_MISMATCH"
-similarity = 83.66013
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:56+00:00"
+similarity = 98.98305
+updated_by = "blocker"
+updated_at = "2026-12-21T11:32:05+00:00"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLDDETL.0x00485ad0".verification]
-source_hash = "c2827b9690a65efb755ae1f87dd6dec9639118182a4ce1fafa207d1ac4677b26"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "c78ed76e9e990126d0d6aaeeffcef47a8eb98de9a7430d24aecb1db779a350be"
 reference_size = "869"
-headers_hash = "1b62d113b582f376bc10b667c384833c736558642a551645459d4bca9616b7d5"
-compiler_hash = "7751b113866e151b783a293f2a8198307f5b00ca72f32a360f4e7b3e74a50286"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x485ad0"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "4638a9aff7cc54b543df34181bce4116246d0886fc1984c4f19e186277c3b3a0"
-aligned_pairs = 256
+input_hash = "535366c102458255afe9058671740c060ee56b2faaabe3771f40e9b030f684b5"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-18T00:24:07+00:00"
+measured_at = "2026-12-21T11:32:33+00:00"
 
 ["GOLDDETL.0x0047d480"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartCannonTower.c"
@@ -995254,31 +995267,33 @@ kind = "FUNCTION"
 symbol = "_ai_UpdateEntityFeud"
 size = 1382
 status = "SIZE_MISMATCH"
-similarity = 57.048458
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:55+00:00"
+similarity = 68.445475
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:29+00:00"
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLDDETL.0x0046c260".verification]
-source_hash = "e81a6f4b5377ca2a43b86ee47753f104483585879f7f3d5ce03c2b8e4541aed9"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "b7e2d4dc0011e75ebebdfa59e2966ed77734a5b78767799a0283406c305a8fea"
 reference_size = "1382"
-headers_hash = "463a3cc63c090315f6305251213f3fd5a6610a7e2f2fab0c1ed34fbff7d90f40"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x46c260"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "0f9c25bc0502a97180ff9b30e4ffbe97b7d826a68960c59b14ae4180f7a27e71"
-aligned_pairs = 259
+input_hash = "e26e428d9992a856455b5dd5fb805d86ef060b51a3fb5d3fb26ca760dd1bdf11"
+aligned_pairs = 295
 target_instructions = 445
-candidate_instructions = 463
-hunks = 69
-similarity = 57.048458
-writer = "verify"
+candidate_instructions = 417
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:07+00:00"
 
 ["GOLDDETL.0x0046c7d0"]
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
@@ -1096306,33 +1096321,40 @@ name = "d3_ComputeObjectFootprintCorners"
 kind = "FUNCTION"
 symbol = "_d3_ComputeObjectFootprintCorners"
 size = 504
-status = "SIZE_MISMATCH"
-similarity = 65.030674
-updated_by = "verify"
-updated_at = "2026-11-28T15:52:53+00:00"
+status = "NEAR_MATCHING"
+similarity = 96.428571
+updated_by = "blocker"
+updated_at = "2026-12-21T11:07:32+00:00"
+blocker = "504/504 bytes; only x87 fmul operand order differs: native loads the vertex first in loop 1's x term ([esi] * [edi+0xc]) and keeps y before z in loop 2, ours swaps them. Source term order, parenthesization, matrix-index spellings ((float*)e)[3] and (float(*)[4]), reversed comparison and local declaration order all leave MSVC's operand order unchanged. rebrew-sr's M79 (copy height_limit to a local) fixes part of it but invents a local, so not kept."
+blocker_delta = 12
 
 ["GOLDDETL.0x00411a30".verification]
-source_hash = "935f3bf28169b2ed877335d9ce77aa95096ed4ef45d363f7a5c6e408d8e4a6ec"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "d6f952b83852d98756349d6a6d601f2e5387db11807f5298efdf14e103ab66a8"
 reference_size = "504"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "e72aafeb7138cf492666f266e2f6ef09dd3cc991e37c444dbe828a91d5bd3722"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x411a30"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "364e524e5e2c34ce386c9459bc64ac0a6468861a01349f6474e847e4805f36d0"
-aligned_pairs = 106
+input_hash = "35d657e9d722c59dd25234bcd713564db39fc8862c78ab5203ff6cb54ddf4ca7"
+aligned_pairs = 162
 target_instructions = 168
-candidate_instructions = 158
-hunks = 28
-similarity = 65.030674
-writer = "verify"
-status = "SIZE_MISMATCH"
-measured_at = "2026-12-12T00:57:36+00:00"
+candidate_instructions = 168
+hunks = 4
+similarity = 96.428571
+status = "NEAR_MATCHING"
+writer = "test"
+measured_at = "2026-12-21T11:07:16+00:00"
 
+[["GOLDDETL.0x00411a30".status_history]]
+old_status = "SIZE_MISMATCH"
+new_status = "NEAR_MATCHING"
+changed_at = "2026-12-21T11:07:16.626853+00:00"
+updated_by = "test"
 ["GOLDDETL.0x00412f10"]
 file = "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c"
 name = "d3_ComputeObjectWorldBounds"
@@ -1195524,31 +1195546,33 @@ kind = "FUNCTION"
 symbol = "_ai_UpdateEntityFeud"
 size = 1382
 status = "SIZE_MISMATCH"
-similarity = 68.213457
-updated_by = "verify"
-updated_at = "2026-12-21T08:26:19+00:00"
+similarity = 68.445475
+updated_by = "blocker"
+updated_at = "2026-12-21T11:37:25+00:00"
+blocker = "Loop now scans all 0x300 entity slots with a signed bound like native (cmp ebp,table+2+0x300*0x21c; jl) in all four editions; the old 256-slot bound was a behaviour difference. Still 1299/1382 bytes: native keeps the relation-matrix row pointer (+0x300 per slot) in [esp+0x28], best in ebx and the best==-1 return as a separate epilogue; ours keeps different register homes and folds the matrix rows. Replacing ret/goto done with direct returns lowers the match (1293 bytes, 0.662)."
+blocker_delta = 83
 
 ["GOLDDE.0x0047ddf0".verification]
-source_hash = "84ac4149b1e25db2970a8c10fef09554bbaa1e17a587fe3c69c093216c794c87"
+source_hash = "872c9d49fdcd5ff5126a0e66d1ab332b6f34074f9e2210337bce662e503b3ea8"
 reference_hash = "648c2c08404b1392af059527d20837015f749b46a4d8b914e2bf1dae2fbab789"
 reference_size = "1382"
 headers_hash = "97a82d64f26eab7d8b759682bfce743cd8554bc30c147fd4f94ca8fa6a995e42"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x47ddf0"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "0dd5233a13cbd91dcb432313021f8efa5edbe1e681d3d35455997206956e610b"
-aligned_pairs = 294
+input_hash = "02f6ac2e8840bc68036f481c134cb90ce5335b9132880c80c0dfc7b8ba699949"
+aligned_pairs = 295
 target_instructions = 445
 candidate_instructions = 417
-hunks = 61
-similarity = 68.213457
-writer = "verify"
+hunks = 62
+similarity = 68.445475
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:26:19+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:37:04+00:00"
 
 ["GOLDDE.0x0047e360"]
 file = "src/Develop/DieGildeAddOn/game/ai_UpdateEntityTurn.c"
@@ -1287309,26 +1287333,26 @@ updated_by = "verify"
 updated_at = "2026-12-21T08:26:19+00:00"
 
 ["GOLDDE.0x00411d10".verification]
-source_hash = "7d3c0e99c2f11e9c081ef04a2a11bdc2680d0f4014ea980051e20f8db218a638"
+source_hash = "d73694be59848e06453806a1fa6a0e40337861923119dcf3b1ae2a95d7b5b965"
 reference_hash = "c420c06c584ddeb33955e8a4ed9f0de09110f25cad8cd8ab379987872a8d4ffb"
 reference_size = "406"
-headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "82e2422c71482788592578e7785884dfbdc2f7f0bd0c6b709ed18ccc82fe8d31"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x411d10"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "faf2ef9207054f6c4687c6d11772b45846bf3e5c659b34bd8c88039c8ee58eab"
+input_hash = "13ddc3378c1144cce9977632c057238b03330e3a32b05e0627bae0c7e364ff1c"
 aligned_pairs = 143
 target_instructions = 143
 candidate_instructions = 143
 hunks = 0
 similarity = 100.0
-writer = "verify"
 status = "RELOC"
-measured_at = "2026-12-21T09:10:34+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:07:13+00:00"
 
 ["GOLDDE.0x00413150"]
 file = "src/Develop/Units/d3/d3_ComputeObjectWorldBounds.c"
@@ -1312967,31 +1312991,33 @@ kind = "FUNCTION"
 symbol = "_ai_StartBuyObjekt"
 size = 869
 status = "SIZE_MISMATCH"
-similarity = 83.66013
-updated_by = "verify"
-updated_at = "2026-12-21T08:29:28+00:00"
+similarity = 98.98305
+updated_by = "blocker"
+updated_at = "2026-12-21T11:32:01+00:00"
+blocker = "864/869 bytes after the return-0 rewrite, separate bld variable and inverted actionKind test. Native reloads rec (mov ebp,[esp+0x20]) at both component-loop exits, ours only before the 0xa3 query (-4 bytes); native forms &lpObjektePROT[rec->type] with add eax,edx and reads kind through [eax], ours folds it into [eax+edx] (-1 byte). for+break loops, inline kind compares and other proto spellings do not change either."
+blocker_delta = 5
 
 ["GOLDDE.0x00497660".verification]
-source_hash = "97ef771db2e942b6ff45750c84cf48cd6c48d6e96eed856670b62ba050abe3cc"
+source_hash = "3e5d7d48f8aeab9695232fbfb65f027711794ada3283af266982cd8d6b2c8a84"
 reference_hash = "a34743d5d4e17c3352d5efa10a15540d6f7664ce9785042da71357e679a5c83a"
 reference_size = "869"
-headers_hash = "32f70fa818e7af42fd5a7b52ddefc60a87e3a2a90ef1b6d5b0d48e61c223f885"
-compiler_hash = "073be7649a00eec354983f43c3a0ecb9548218a2309cdffda4805efb16472608"
+headers_hash = "777fecbe087825ae75bbb90d86d67b018d42bc8a8e9d224d5778ba2ca5bb17da"
+compiler_hash = "d09b91e5cd052fcf91dc4d9f8d3aee0d638f2e2e36ca52c2397b7149ac5e0309"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDE"
 va = "0x497660"
 context_hash = ""
 defines = "REBREW_GOLD\u0000REBREW_GOLDDE"
-input_hash = "1aa2cb0ba2d6eb69b4a5832d818331c36e3a99513d31d092ca6b254afece6741"
-aligned_pairs = 256
+input_hash = "01bb47d7b8320a03530bfe0e03fc88f6679e5a05ae0b5bdf7ba56a5d397c8016"
+aligned_pairs = 292
 target_instructions = 296
-candidate_instructions = 316
-hunks = 26
-similarity = 83.66013
-writer = "verify"
+candidate_instructions = 294
+hunks = 4
+similarity = 98.98305
 status = "SIZE_MISMATCH"
-measured_at = "2026-12-21T08:29:28+00:00"
+writer = "test"
+measured_at = "2026-12-21T11:32:30+00:00"
 
 ["GOLDDE.0x0049fc90"]
 file = "src/Develop/DieGildeAddOn/game/ai_StartZunftPreismanipulation.c"
