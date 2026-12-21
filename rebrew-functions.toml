@@ -659650,33 +659650,33 @@ file = "src/Develop/Units/d3/d3_CreateTexture.c"
 symbol = "_d3_CreateTexture"
 name = "d3_CreateTexture"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T05:34:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:54:58+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 80.392156
+blocker = "NEAR 216/257 (2026-12-21 slice18). Solved: out index is the fill-destination slot (fd), bitfield stores at +0x54/+0x56, store order. Left: (1) frame slots of fd/fn swapped (native fd=-8, fn=-4; renames, decl order, char*/int types did not flip it); (2) tail: native pushes mipFlag/format/p before the +0x54 store and increments the counter after the pushes; moving the counter anywhere earlier breaks size."
+similarity = 82.352941
 
 ["GOLDTL.0x0045d0d0".verification]
-source_hash = "2b3eb91422398e00f884dd15a20f93268d46ea96e98244f8fd6aa3f04781fb05"
+source_hash = "824b1dc1bf149efb40c1d15ffeabb723b8eb65ab225e4d107fd6528be89b66f2"
 reference_hash = "8a407639218a5b300cd75256b16089a077a91d522ffdffc8d3e80a87a7558f11"
 reference_size = "257"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45d0d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "52b1bf137fd4cd38864800c2c852ce55aaf4142f46959ab4578f67693c6b5caa"
-aligned_pairs = 82
+input_hash = "fddf1fac354004dd0f4e1113fa59ba55c8b329f6a71111c50ed70dced3286a1b"
+aligned_pairs = 84
 target_instructions = 102
 candidate_instructions = 102
-hunks = 11
-similarity = 80.392156
-writer = "verify"
+hunks = 8
+similarity = 82.352941
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:28+00:00"
 
 [["GOLDTL.0x0045d0d0".status_history]]
 old_status = "STUB"
@@ -1122228,32 +1122228,33 @@ name = "d3_CreateTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateTexture"
 size = 257
-updated_by = "test"
-updated_at = "2026-12-01T05:52:33+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:55:08+00:00"
 status = "NEAR_MATCHING"
-similarity = 81.372549
+similarity = 80.392156
+blocker = "NEAR 206/257 (2026-12-21 slice18); shares the GOLDTL definition, see GOLDTL 0x0045d0d0 blocker."
 
 ["GOLDDETL.0x00452080".verification]
-source_hash = "2b3eb91422398e00f884dd15a20f93268d46ea96e98244f8fd6aa3f04781fb05"
+source_hash = "824b1dc1bf149efb40c1d15ffeabb723b8eb65ab225e4d107fd6528be89b66f2"
 reference_hash = "ab7d4aa539b845d1a216c7a3d90c99a74d3af135beb2244c825f2f8040ba2bd4"
 reference_size = "257"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x452080"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "42aa20f2b3ac309f6923d7250ef68349a87fa88d8d1bfc7dbdef69a5985fbfce"
-aligned_pairs = 83
+input_hash = "8118c34da231ba25464e2ddb4f4701ea132d39f4440c75e32e5b6febe6b62b27"
+aligned_pairs = 82
 target_instructions = 102
 candidate_instructions = 102
-hunks = 12
-similarity = 81.372549
-writer = "verify"
+hunks = 11
+similarity = 80.392156
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:42+00:00"
 
 ["GOLDDETL.0x0041fe90"]
 file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"

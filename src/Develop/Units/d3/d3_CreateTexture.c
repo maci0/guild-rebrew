@@ -1,12 +1,38 @@
 #include "Develop/DieGildeAddOn/game/game_data.h"
 #include "Develop/Units/d3/d3_object.h"
-#include "Develop/Units/d3/d3_texture_tl.h"
 #pragma optimize("y", off)
 
 #include <string.h>
 
 void* d3_AllocTextureSlot(int c, int* out);
 char* strncpy(char* d, const char* s, unsigned int n);
+
+/* SIZE 0x70 */
+typedef struct D3_TEXTURE_CREATE_RECORD {
+	char name[0x40];                   /* 0x00 */
+	int reference_count;               /* 0x40 */
+	int coordinate_mask;               /* 0x44 */
+	int animation_group_id;            /* 0x48 */
+	int pad4c;                         /* 0x4c */
+	int texture_handle;                /* 0x50 */
+	unsigned char load_flag_bit_0 : 1; /* 0x54 */
+	unsigned char is_alias : 1;
+	unsigned char mip_enabled : 1;
+	unsigned char b37 : 5;
+	unsigned char high_control_bits;       /* 0x55 */
+	unsigned char frame_delay_control : 5; /* 0x56 */
+	unsigned char x56 : 3;
+	char pad57;                          /* 0x57 */
+	unsigned int style_key;              /* 0x58 */
+	unsigned char animation_frame_count; /* 0x5c */
+	unsigned char animation_frame_index; /* 0x5d */
+	unsigned char animation_rate_flags;  /* 0x5e */
+	char pad5f;                          /* 0x5f */
+	int format;                          /* 0x60 */
+	int width;                           /* 0x64 */
+	int source_width;                    /* 0x68 */
+	unsigned int repeated_color_byte;    /* 0x6c */
+} D3_TEXTURE_CREATE_RECORD;
 
 /* ADDRESS: GOLDTL 0x0045d0d0 */
 /* ADDRESS: GOLDDETL 0x00452080 */
@@ -27,20 +53,23 @@ int* d3_CreateTexture(
 #define CREATE_TEXTURE_COUNT d3_TextureCount
 #endif
 	int* p;
-	int n;
-	unsigned char b;
+	int fn;
+	char* fd;
+	D3_TEXTURE_CREATE_RECORD* t;
 	int g;
 
-	p = d3_AllocTextureSlot(colorKey, &n);
+	/* The native passes the fill-destination slot as the unused out index. */
+	p = d3_AllocTextureSlot(colorKey, (int*) &fd);
+	fd = (char*) p;
 	if (p == 0) {
 		return 0;
 	}
-	n = 4;
+	fn = 4;
 	/* Reviewed original operand-homed fill (inline fill/copy block). */
 #ifdef NOASM
 	{
-		char* fill_dst_ = (char*) (p);
-		int fill_len_ = (int) (n);
+		char* fill_dst_ = (char*) (fd);
+		int fill_len_ = (int) (fn);
 
 		while (fill_len_-- > 0) {
 			*fill_dst_++ = 0;
@@ -55,8 +84,8 @@ int* d3_CreateTexture(
 	 * MSVC 6 memset spelling emits this sequence (docs/handwritten-asm.md). */
 	/* clang-format off */
 	__asm {
-		mov edi, p           ; edi = destination
-		mov ebx, n           ; ebx = byte count
+		mov edi, fd          ; edi = destination
+		mov ebx, fn          ; ebx = byte count
 		xor eax, eax         ; fill value 0
 		lea ecx, [edi+edi*2] ; ecx = 3 * destination
 		and ecx, 3           ; low 2 bits: bytes up to the next 4-byte boundary
@@ -74,22 +103,23 @@ int* d3_CreateTexture(
 	/* clang-format on */
 #endif
 	strncpy((char*) p, name, 0x3f);
-	((D3_TEXTURE_TL*) p)->width = texSize;
-	((D3_TEXTURE_TL*) p)->source_width = texSize;
-	p[0x11] = (texSize * texSize - 1) | (texSize - 1);
-	p[0x13] = 0;
-	((D3_TEXTURE_TL*) p)->style_key = colorKey;
-	((D3_TEXTURE_TL*) p)->texture_handle.s32 = 0;
+	t = (D3_TEXTURE_CREATE_RECORD*) p;
+	t->width = texSize;
+	t->source_width = texSize;
+	t->coordinate_mask = (texSize * texSize - 1) | (texSize - 1);
+	t->pad4c = 0;
+	t->style_key = colorKey;
+	t->texture_handle = 0;
 	g = ((unsigned char*) &colorKey)[1];
-	((D3_TEXTURE_TL*) p)->repeated_color_byte = (g << 8 | g) << 8 | g;
-	p[0x17] = 0;
-	((D3_TEXTURE_TL*) p)->format = format;
-	((D3_TEXTURE_TL*) p)->animation_group_id = -1;
-	((D3_TEXTURE_TL*) p)->reference_count = 1;
-	b = ((((unsigned char*) p)[0x54] & 0xfc) ^ (flagBit0 & 1));
-	((D3_TEXTURE_TL*) p)->frame_delay_control =
-		(((((D3_TEXTURE_TL*) p)->frame_delay_control ^ frameDelay) & 0x1f) ^ ((D3_TEXTURE_TL*) p)->frame_delay_control);
-	((unsigned char*) p)[0x54] = (((((noMipmaps == 0) * 4) ^ b) & 4) ^ b);
+	t->repeated_color_byte = (g << 8 | g) << 8 | g;
+	*(int*) &t->animation_frame_count = 0;
+	t->format = format;
+	t->reference_count = 1;
+	t->animation_group_id = -1;
+	t->load_flag_bit_0 = flagBit0;
+	t->frame_delay_control = frameDelay;
+	t->is_alias = 0;
+	t->mip_enabled = noMipmaps == 0;
 	CREATE_TEXTURE_COUNT++;
 	d3_CreateTextureSurface((char*) p, format, mipFlag);
 	return p;
