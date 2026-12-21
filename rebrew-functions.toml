@@ -429,12 +429,12 @@ source_hash = "f6d59fa6513e2e10ebdf8b6404752d29550f89e4390669a36de7ded7cf6bdc52"
 evidence = "Shared inline helper with GOLDTL. GOLDDETL rows in this file that measure EXACT/RELOC (rebrew test 2026-11-27; 0x00440280) reproduce the German native bytes including this core, so the GOLDTL evidence applies to them. GOLDTL evidence: Inference: very likely original inline assembly at the reviewed native GOLDTL core sites 0x449c6f. Positive structural evidence is the fixed EBX count, LEA(3*EDI)&3 alignment and three REP passes across distinct native contexts. Native building-table instances in both clients spill literal 0x3f0 and reload EBX before the core; that operand homing supports the family inference. Goal108 freshly checks 209 distinct target/site pairs, including these sites; the building-table spill/reload is independently rechecked in both clients. Compiler controls and stock-library exclusions only corroborate that structural inference. Neither an unsuccessful C search nor byte agreement establishes provenance or impossibility of a C spelling. No original macro name, authorship, whole-function verdict, provider, layout or storage owner is claimed. Native checks and historical receipt details: .scratch/goal108-assembly-provenance/native-cores.json and before.json; docs/assembly-audit.md and docs/msvc6-allocator.md. The later formatting change leaves the reviewed instruction block intact."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateTexture.c".d3_CreateTexture.GOLDTL]
-source_hash = "59ae525a09d3b420e20c01ad8ed6d8331060f64104017d4083174801b4dfa88b"
-evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x45d106 (Europa1400Gold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed."
+source_hash = "2a50ce7e3d348c84150640620561bf7985a692ee8232175e7768ed2b571dbf90"
+evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x45d106 (Europa1400Gold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDE to GOLDDETL rename and formatting: only module names, preprocessor guards, comments and inline qualifier order changed; no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed."
 
 [source.definitions."src/Develop/Units/d3/d3_CreateTexture.c".d3_CreateTexture.GOLDDETL]
-source_hash = "59ae525a09d3b420e20c01ad8ed6d8331060f64104017d4083174801b4dfa88b"
-evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x4520b6 (GildeGold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed."
+source_hash = "2a50ce7e3d348c84150640620561bf7985a692ee8232175e7768ed2b571dbf90"
+evidence = "Reviewed fixed-EBX inline fill core (LEA ECX,[EDI+EDI*2]; AND ECX,3; SUB EBX,ECX; REP STOSB/STOSD/STOSB, operands homed from locals) at native 0x4520b6 (GildeGold_TL.exe, rebrew binary asm show), the documented original-assembly family (725 native sites in the TL client; see vfs_AddFile and d3_LoadFloorPatch). GOLDTL 0x0045d0d0 and GOLDDETL 0x00452080 share this definition (German anchor added 2026-12-01 by lane 180; German core 0x4520b6..0x4520ce matches TL 0x45d106..0x45d11e). Only this block is assembly; the rest of the definition is C. The C changes reorder texture initialization and revise the flag expression. The original fill block is unchanged. Rechecked 2026-12-17 after the GOLDDETL rename, formatting and the Gold duplicate merges: no __asm instruction changed. Rechecked 2026-12-21 (slice18): only the operand locals changed (mov edi,p / mov ebx,n became mov edi,fd / mov ebx,fn; native homes EDI from [ebp-8] and EBX from [ebp-4]); no __asm instruction changed."
 
 [source.definitions."src/Develop/DieGildeAddOn/game/cut_ExecuteCutscene.c".cut_ExecuteCutscene.GOLDDETL]
 source_hash = "258411503a15b9da6a79667250ee1cefb6622862eb2b8813320dab666e4a9eec"
@@ -659839,33 +659839,33 @@ file = "src/Develop/Units/d3/d3_CreateTexture.c"
 symbol = "_d3_CreateTexture"
 name = "d3_CreateTexture"
 kind = "FUNCTION"
-updated_by = "test"
-updated_at = "2026-11-30T05:34:08+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:54:58+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
-similarity = 80.392156
+blocker = "NEAR 216/257 (2026-12-21 slice18). Solved: out index is the fill-destination slot (fd), bitfield stores at +0x54/+0x56, store order. Left: (1) frame slots of fd/fn swapped (native fd=-8, fn=-4; renames, decl order, char*/int types did not flip it); (2) tail: native pushes mipFlag/format/p before the +0x54 store and increments the counter after the pushes; moving the counter anywhere earlier breaks size."
+similarity = 82.352941
 
 ["GOLDTL.0x0045d0d0".verification]
-source_hash = "2b3eb91422398e00f884dd15a20f93268d46ea96e98244f8fd6aa3f04781fb05"
+source_hash = "824b1dc1bf149efb40c1d15ffeabb723b8eb65ab225e4d107fd6528be89b66f2"
 reference_hash = "8a407639218a5b300cd75256b16089a077a91d522ffdffc8d3e80a87a7558f11"
 reference_size = "257"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x45d0d0"
 context_hash = ""
 defines = "(none)"
-input_hash = "52b1bf137fd4cd38864800c2c852ce55aaf4142f46959ab4578f67693c6b5caa"
-aligned_pairs = 82
+input_hash = "fddf1fac354004dd0f4e1113fa59ba55c8b329f6a71111c50ed70dced3286a1b"
+aligned_pairs = 84
 target_instructions = 102
 candidate_instructions = 102
-hunks = 11
-similarity = 80.392156
-writer = "verify"
+hunks = 8
+similarity = 82.352941
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:55:24+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:28+00:00"
 
 [["GOLDTL.0x0045d0d0".status_history]]
 old_status = "STUB"
@@ -663864,10 +663864,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_EvaluateCardGameBoard.c"
 symbol = "_gm_EvaluateCardGameBoard"
 name = "gm_EvaluateCardGameBoard"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T22:59:30+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:05:16+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
+blocker = "SIZE 348 vs 345, 157 bytes (2026-12-21 slice18). Loops match through +0x52 except duplicateRows/maxRowCount stack slots swapped ([esp+0x14]/[esp+0x18]). Tail: native holds state in ESI, constant 2 in EDI and the 0xb5 state byte as an unsigned char in DL (cmp dl,5/jae; mov eax,edx/and eax,0xff), with 1 as an immediate. This build holds state in EDX, an int stateByte in ESI and 1 in EDI. Declaring stateByte unsigned char or char, or reading state[0xb5] directly (with or without the value=2 local), moves it to BL and reshuffles all registers (14-22 bytes)."
 similarity = 78.60262
 
 ["GOLDTL.0x004a7be0".verification]
@@ -675646,9 +675646,9 @@ symbol = "_d2_LoadResourceFile"
 name = "d2_LoadResourceFile"
 kind = "FUNCTION"
 updated_by = "blocker"
-updated_at = "2026-12-18T02:45:45+00:00"
+updated_at = "2026-12-21T05:08:55+00:00"
 status = "SIZE_MISMATCH"
-blocker = "C compiles to 531 bytes against native 525; 48 structural and 2 register differences, first at +0x148 (native `jne 0x1d8`, ours `jne 0x1de`). rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
+blocker = "C compiles to 531 bytes against native 525; the only structural difference is the sub-entry loop (2026-12-21 slice18): this build enters it with jmp past a top-of-loop reload of the counter from [esp+0x10] and the back-edge targets that reload (+6 bytes); native has no entry jmp, keeps the counter in EAX from xor eax,eax and the bottom compare, and loops back to the FileObjTable load. Tried with no effect: guarded do-while, a separate loop counter i (packs into a different slot, still rotated), ++size inside the d2_GetBankEntry call. Earlier: rebrew-sr unblock (3 passes with --source-targets: default, --reg-wall --nudges, --source-fixes) found no change that keeps every target's status."
 similarity = 99.358974
 
 ["GOLDTL.0x00473400".verification]
@@ -680306,33 +680306,33 @@ file = "src/Develop/Units/d3/d3_EmitOrientedNodeEffect.c"
 symbol = "_d3_EmitOrientedNodeEffect"
 name = "d3_EmitOrientedNodeEffect"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T23:09:27+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:23:30+00:00"
 status = "SIZE_MISMATCH"
-blocker = "Application code — pending per-function decompilation"
-similarity = 71.022727
+blocker = "SIZE 715 vs 719, 348 bytes (2026-12-21 slice18; was 693, 175). Clamp spelling acos(__min(dot < -1.0 ? -1.0 : dot, 1.0)) reproduces native's three-compare clamp; remaining: native compares against -1.0 with fld st(0)/fcomp (8 bytes) where this build emits fcom (6), twice per clamp; float dot, an inline macro expression and >=/! forms did not change it. Stack layout differs: native level at +0x50, angles at +0x24, pos at +0x40 (this build: level +0x40, angles +0x50, pos +0x20); native scales s in place (s[i] *= k) before pos = base + s, but that rewrite alone dropped to 289/711."
+similarity = 73.184357
 
 ["GOLDTL.0x0052d1f0".verification]
-source_hash = "51fa2241f8dba938eed99c4214ed8145fd0340b2ab1b8538233634b963109cdf"
+source_hash = "baef64a1db8d9fbcd9e77225dac789e93190c67fc8fdd112d787aebb8e8f8681"
 reference_hash = "f63d71d34ef26e40ff73d07ffbba11dea2993ddfa777b04649e381a5966d5d93"
 reference_size = "719"
-headers_hash = "2abca24a86427981a1c25f88bac534aa81b5e90e422843ecff11f2d2e612c618"
-compiler_hash = "8ce88ad30b0c3ce503aa3d98b4abb46e5607b346319416668be0be417ee75135"
+headers_hash = "a62a6d343d5745a426094157e7d1e31a3fc824b49904ea9b629925c86e27a0c0"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDTL"
 va = "0x52d1f0"
 context_hash = ""
 defines = "(none)"
-input_hash = "e21267d7318e592513e22ac1c2165bc7c8b326f176f29a3c1f744924d1a6f7e0"
-aligned_pairs = 125
+input_hash = "0b23f29092d39d7a158f37994509891ba5cc2d4c5e33fec9928277834da30e64"
+aligned_pairs = 131
 target_instructions = 181
-candidate_instructions = 171
+candidate_instructions = 177
 hunks = 37
-similarity = 71.022727
+similarity = 73.184357
 status = "SIZE_MISMATCH"
 writer = "test"
-measured_at = "2026-12-17T11:46:06+00:00"
+measured_at = "2026-12-21T05:25:29+00:00"
 
 [["GOLDTL.0x0052d1f0".status_history]]
 old_status = "STUB"
@@ -685836,10 +685836,10 @@ file = "src/Develop/DieGildeAddOn/game/gm_TransferDynastyEstate.c"
 symbol = "_gm_TransferDynastyEstate"
 name = "gm_TransferDynastyEstate"
 kind = "FUNCTION"
-updated_by = "verify"
-updated_at = "2026-12-13T04:22:22+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:00:27+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 854/953 (2026-12-21 slice18). Native diff is only the rec_a field-copy block after amt_ClearEntityOffices. Native loads p->entity_index into SI once, stores it to rec_a.entity_index and passes the same ESI to gm_CheckStatLevel after two calls (a local, e.g. idx = p->entity_index, reproduces this but drops the file to 722 because later scheduling shifts). Native also reads q->age (+0x164) as unsigned into DL, zero-extends with mov eax,edx/and eax,0xff, then stores DL into found[rank+0x74] after two calls; no C spelling tried (q->age, local unsigned char age) reuses EDX across the calls. Reading rec_a.entity_index instead of p reloads from the stack (346, SIZE)."
 similarity = 91.489361
 
 ["GOLDTL.0x00509620".verification]
@@ -689132,10 +689132,10 @@ file = "src/Develop/Units/d2.v1/d2_RenderCandidateStatCards.c"
 symbol = "_d2_RenderCandidateStatCards"
 name = "d2_RenderCandidateStatCards"
 kind = "FUNCTION"
-updated_by = "rehome"
-updated_at = "2026-11-27T15:55:25+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T05:01:41+00:00"
 status = "NEAR_MATCHING"
-blocker = "Application code — pending per-function decompilation"
+blocker = "NEAR 955/1077 (2026-12-21 slice18). Register allocation wall in the two record loops: native keeps -1 in EBP (or ebp,-1; cmp [edx],ebp; stores ebp), spills the loop counter i to [esp+0x10] (shared with the main-loop i, loaded into EBP per iteration), candidate_count in ESI, candidate_group in EBX. Candidate gives EBP to i, EBX to candidate_count, ESI to candidate_group and uses immediates for -1. Using a separate counter for the padding loop (stat_index) changed nothing. Next: rebrew-sr unblock on the allocator."
 similarity = 85.060975
 
 ["GOLDTL.0x0058bfd0".verification]
@@ -1122649,32 +1122649,33 @@ name = "d3_CreateTexture"
 kind = "FUNCTION"
 symbol = "_d3_CreateTexture"
 size = 257
-updated_by = "test"
-updated_at = "2026-12-01T05:52:33+00:00"
+updated_by = "blocker"
+updated_at = "2026-12-21T04:55:08+00:00"
 status = "NEAR_MATCHING"
-similarity = 81.372549
+similarity = 80.392156
+blocker = "NEAR 206/257 (2026-12-21 slice18); shares the GOLDTL definition, see GOLDTL 0x0045d0d0 blocker."
 
 ["GOLDDETL.0x00452080".verification]
-source_hash = "2b3eb91422398e00f884dd15a20f93268d46ea96e98244f8fd6aa3f04781fb05"
+source_hash = "824b1dc1bf149efb40c1d15ffeabb723b8eb65ab225e4d107fd6528be89b66f2"
 reference_hash = "ab7d4aa539b845d1a216c7a3d90c99a74d3af135beb2244c825f2f8040ba2bd4"
 reference_size = "257"
-headers_hash = "6cb6c3f9fbfa8b9654c399e2bf1c07d0ea78361d791b1c3867590859bb3e86d4"
-compiler_hash = "bfd0d5b68116c52341150680bcf7417fca92efa9641e3d9029a116fd4dc867d8"
+headers_hash = "2b907a2dc9a616ac3fd223bf8547351b8bc984a1b91551a45a8cb3e0948c405f"
+compiler_hash = "1effa47c00299adcc005836061835e0d1fb3de144b200d32819d1f01295dcc0c"
 toolchain = "(default)"
 cflags = "/O2 /Gd"
 module = "GOLDDETL"
 va = "0x452080"
 context_hash = ""
 defines = "REBREW_GOLDDETL"
-input_hash = "42aa20f2b3ac309f6923d7250ef68349a87fa88d8d1bfc7dbdef69a5985fbfce"
-aligned_pairs = 83
+input_hash = "8118c34da231ba25464e2ddb4f4701ea132d39f4440c75e32e5b6febe6b62b27"
+aligned_pairs = 82
 target_instructions = 102
 candidate_instructions = 102
-hunks = 12
-similarity = 81.372549
-writer = "verify"
+hunks = 11
+similarity = 80.392156
 status = "NEAR_MATCHING"
-measured_at = "2026-12-12T00:57:37+00:00"
+writer = "test"
+measured_at = "2026-12-21T04:54:42+00:00"
 
 ["GOLDDETL.0x0041fe90"]
 file = "src/Develop/Units/Msx/sb_FindVoiceBySample.c"
