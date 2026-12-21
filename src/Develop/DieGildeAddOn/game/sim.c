@@ -86,8 +86,6 @@ void m_FreeTracked(void*);
 void d2_ReleaseSurface(int h);
 char* m_alloc(int size, char* tag);
 float gm_GetEntityAge(int);
-float gm_GetEntityHealth(void*);
-float gm_GetEntityMaxHealth(void*);
 #endif
 
 /* Simulation entity records are 0x21c bytes, based at g_slot_table
@@ -109,6 +107,112 @@ float gm_GetEntityMaxHealth(void*);
  * toward LINK's .reloc reservation. */
 #if defined(REBREW_SERVERDE)
 #include "gm_ApplyEntityHealthDelta.c"
+#endif
+
+#if !defined(REBREW_SERVER)
+typedef struct {
+	unsigned short id;
+	char pad2[6];
+	unsigned char x8;
+	char pad9;
+	unsigned short xa;
+	char padc[4];
+	float f10;
+	char pad14[8];
+	float f1c;
+	float f20;
+	int x24;
+} ENTITY_HEALTH_OBJ;
+/* SIZE 0x28 */
+
+/* ADDRESS: GOLDDETL 0x004eaa00 */
+float gm_GetEntityHealth(ENTITY_HEALTH_OBJ* p)
+{
+	float x;
+	float v;
+
+	if (p->id == 0xffff) {
+		return -1.0f;
+	}
+	if (p->x8 == 0) {
+		return -1.0f;
+	}
+	x = p->xa;
+	if (x <= p->f20) {
+		v = x * ((p->f1c - p->f10) / p->f20) + p->f10;
+	}
+	else {
+		v = p->f1c;
+	}
+	v += p->x24;
+	return (v > 0.0 ? v : 0.0);
+}
+
+typedef struct {
+	unsigned short id;
+	char p2[6];
+	char active;
+	char p9;
+	unsigned short cur;
+	char pc[4];
+	float lo;
+	char p14[8];
+	float hi;
+	float max;
+} ENTITY_HEALTH_VIEW;
+/* SIZE 0x24 */
+
+/* ADDRESS: GOLDDETL 0x004eaa70 */
+float gm_GetEntityMaxHealth(ENTITY_HEALTH_VIEW* bar)
+{
+	float v;
+
+	if (bar->id == 0xffff) {
+		return -1.0f;
+	}
+	if (bar->active == 0) {
+		return -1.0f;
+	}
+	v = bar->cur;
+	if (v <= bar->max) {
+		return (bar->hi - bar->lo) / bar->max * v + bar->lo;
+	}
+	return bar->hi;
+}
+
+/* ADDRESS: GOLDTL 0x004ff040 */
+/* ADDRESS: GOLDDETL 0x004eaac0 */
+float gm_GetEntityHealthRatio(char* ent)
+{
+	ENTITY_HEALTH_VIEW* bar = (ENTITY_HEALTH_VIEW*) ent;
+	if (bar->id == 0xffff) {
+		return flt_0_0;
+	}
+	if (bar->active == 0) {
+		return flt_0_0;
+	}
+	return gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) bar) / gm_GetEntityMaxHealth(bar);
+}
+
+/* Named float addends: the two rounding stores die late and leave the
+ * reference's fxch; fxch before faddp. */
+/* ADDRESS: GOLDTL 0x004ff080 */
+float gm_CalcEntityHealthScore(unsigned short id)
+{
+	ENTITY_HEALTH_VIEW* p;
+	float v;
+	float a;
+	float b;
+
+	p = (ENTITY_HEALTH_VIEW*) (((char*) &((ENTITY_RECORD_VIEW*) gm_EntitySlotTable)[id]));
+	if (p->active == 1 || p->active == 0) {
+		return flt_0_0;
+	}
+	v = gm_GetEntityMaxHealth(p);
+	a = (gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) p) / v * 0.8);
+	b = (v * 0.001f * 0.2);
+	return a + b;
+}
 #endif
 
 int sim_IsUnrelated(unsigned char* entity)
@@ -1020,6 +1124,17 @@ void gm_FreeHeadIconTable(void)
 #endif
 
 #if !defined(REBREW_SERVER) && !defined(REBREW_GOLD)
+/* gm_SimCityStatsRecord fields. */
+typedef struct {
+	int count;
+	int age_count[8];
+	float over_age_pct;
+	float health[8];
+	float max_health[8];
+} SIM_CITY_STATS;
+/* SIZE 0x68 */
+#define SIM_CITY_STATS_REC ((SIM_CITY_STATS*) gm_SimCityStatsRecord)
+
 /* ADDRESS: GOLDTL 0x00500a40 */
 /* ADDRESS: GOLDDETL 0x004ec1b0 */
 void gm_CollectPopulationStats(void)
@@ -1040,25 +1155,26 @@ void gm_CollectPopulationStats(void)
 	do {
 		if (*(unsigned short*) entity_record != 0xffff && *(unsigned char*) (entity_record + 8) > 0 &&
 			*(unsigned char*) (entity_record + 2) < 0xa) {
-			*(int*) &gm_SimCityStatsRecord[0] += 1;
+			SIM_CITY_STATS_REC->count += 1;
 			idx = (int) MAX(MIN(gm_GetEntityAge(slot_index) * 0.1f, 7.0f), 0.0f);
-			((int*) 0x99f624)[idx] += 1;
+			SIM_CITY_STATS_REC->age_count[idx] += 1;
 			if (gm_CheckEntityAgeLimit(slot_index) != 0) {
-				*(float*) 0x99f644 += 1.0f;
+				SIM_CITY_STATS_REC->over_age_pct += 1.0f;
 			}
-			((float*) 0x99f648)[idx] += gm_GetEntityHealth(entity_record);
-			((float*) 0x99f668)[idx] += gm_GetEntityMaxHealth(entity_record);
+			SIM_CITY_STATS_REC->health[idx] += gm_GetEntityHealth((ENTITY_HEALTH_OBJ*) entity_record);
+			SIM_CITY_STATS_REC->max_health[idx] += gm_GetEntityMaxHealth((ENTITY_HEALTH_VIEW*) entity_record);
 		}
 		entity_record += 0x21c;
 		slot_index++;
 	} while ((int) entity_record < entityTableEnd);
-	max_health_cursor = (float*) 0x99f668;
+	max_health_cursor = SIM_CITY_STATS_REC->max_health;
 	do {
 		*(max_health_cursor - 8) = (*(max_health_cursor - 8) / *max_health_cursor) * flt_100_0;
 		*max_health_cursor = *max_health_cursor / (float) *(int*) ((char*) max_health_cursor - 0x44);
 		max_health_cursor++;
-	} while ((int) max_health_cursor < 0x99f688);
-	*(float*) 0x99f644 = (*(float*) 0x99f644 / (float) *(int*) &gm_SimCityStatsRecord[0]) * flt_100_0;
+	} while ((int) max_health_cursor < (int) (SIM_CITY_STATS_REC->max_health + 8));
+	SIM_CITY_STATS_REC->over_age_pct =
+		(SIM_CITY_STATS_REC->over_age_pct / (float) SIM_CITY_STATS_REC->count) * flt_100_0;
 }
 #endif
 
